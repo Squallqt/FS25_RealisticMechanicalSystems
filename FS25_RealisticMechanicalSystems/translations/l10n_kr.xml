@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d개월 초과"/>
         <text name="rms_fleet_bales_late" text="베일 %d개 초과"/>
         <text name="rms_fleet_wear" text="마모"/>
-        <text name="rms_fleet_wear_faster" text="더 빠르게"/>
+        <text name="rms_fleet_wear_condition" text="기계 상태"/>
+        <text name="rms_fleet_wear_working" text="작업 중 마모"/>
         <text name="rms_fleet_wear_normal" text="정상 마모"/>
-        <text name="rms_fleet_wear_late" text="그리스 주입 지연"/>
+        <text name="rms_fleet_wear_after_greasing" text="윤활 후"/>
         <text name="rms_fleet_wear_repair_greases" text="수리 시 그리스 주입"/>
         <text name="rms_fleet_wear_repair" text="정비소 수리"/>
-        <text name="rms_fleet_wear_none" text="없음"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="차량 반납"/>
         <text name="rms_sell_dialog_section_vehicle" text="차량"/>

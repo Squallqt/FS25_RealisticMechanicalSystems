@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d ay gecikme"/>
         <text name="rms_fleet_bales_late" text="%d balya gecikme"/>
         <text name="rms_fleet_wear" text="Aşınma"/>
-        <text name="rms_fleet_wear_faster" text="Daha hızlı"/>
+        <text name="rms_fleet_wear_condition" text="Makinenin durumu"/>
+        <text name="rms_fleet_wear_working" text="Çalışma sırasında aşınma"/>
         <text name="rms_fleet_wear_normal" text="Normal aşınma"/>
-        <text name="rms_fleet_wear_late" text="Gresleme gecikmesi"/>
+        <text name="rms_fleet_wear_after_greasing" text="Yağlamadan sonra"/>
         <text name="rms_fleet_wear_repair_greases" text="Onarımda greslenir"/>
         <text name="rms_fleet_wear_repair" text="Atölyede onarım"/>
-        <text name="rms_fleet_wear_none" text="Yok"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Araç İadesi"/>
         <text name="rms_sell_dialog_section_vehicle" text="Araç"/>

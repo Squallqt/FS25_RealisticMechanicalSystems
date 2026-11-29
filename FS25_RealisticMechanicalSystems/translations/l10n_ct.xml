@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="逾期 %d 個月"/>
         <text name="rms_fleet_bales_late" text="逾期 %d 捆"/>
         <text name="rms_fleet_wear" text="磨損"/>
-        <text name="rms_fleet_wear_faster" text="磨損加快"/>
+        <text name="rms_fleet_wear_condition" text="機具狀態"/>
+        <text name="rms_fleet_wear_working" text="作業磨損"/>
         <text name="rms_fleet_wear_normal" text="正常磨損"/>
-        <text name="rms_fleet_wear_late" text="打黃油逾期"/>
+        <text name="rms_fleet_wear_after_greasing" text="打黃油後"/>
         <text name="rms_fleet_wear_repair_greases" text="修理時打黃油"/>
         <text name="rms_fleet_wear_repair" text="維修廠修理"/>
-        <text name="rms_fleet_wear_none" text="無"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="返還機具"/>
         <text name="rms_sell_dialog_section_vehicle" text="機具"/>

@@ -466,6 +466,9 @@
     <Profile name="rms_workshopValuePillCentered" extends="rms_workshopValuePill">
         <rmsPillAnchor value="center"/>
     </Profile>
+    <Profile name="rms_workshopCenteredPillOnCard" extends="rms_workshopValuePillCentered">
+        <color value="$preset_colorBlack50"/>
+    </Profile>
     <Profile name="rms_workshopVehicleRow" extends="rms_workshopBlock">
         <size value="341px 44px"/>
     </Profile>
@@ -1681,6 +1684,18 @@
         <textMinSize value="14px"/>
         <textMaxNumLines value="1"/>
         <textAlignment value="center"/>
+    </Profile>
+    <Profile name="rms_fleetWearConditionLabel" extends="rms_ringOutdated">
+        <textSize value="11px"/>
+        <textMaxNumLines value="1"/>
+        <textLayoutMode value="resize"/>
+        <textUpperCase value="true"/>
+        <textColor value="$preset_fs25_colorMainHighlight"/>
+    </Profile>
+    <Profile name="rms_fleetWearIncrease" extends="rms_workshopPillValue">
+        <textSize value="12px"/>
+        <textMaxNumLines value="1"/>
+        <textAutoWidth value="true"/>
     </Profile>
     <Profile name="rms_fleetSystemName" extends="rms_workshopSystemName">
         <textSize value="14px"/>

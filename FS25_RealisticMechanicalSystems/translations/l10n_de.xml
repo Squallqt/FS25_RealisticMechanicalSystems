@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d Monate überfällig"/>
         <text name="rms_fleet_bales_late" text="%d Ballen überfällig"/>
         <text name="rms_fleet_wear" text="Verschleiß"/>
-        <text name="rms_fleet_wear_faster" text="Schneller"/>
+        <text name="rms_fleet_wear_condition" text="Zustand des Geräts"/>
+        <text name="rms_fleet_wear_working" text="Verschleiß bei der Arbeit"/>
         <text name="rms_fleet_wear_normal" text="Normal"/>
-        <text name="rms_fleet_wear_late" text="Schmierverzug"/>
+        <text name="rms_fleet_wear_after_greasing" text="Nach dem Abschmieren"/>
         <text name="rms_fleet_wear_repair_greases" text="Bei Reparatur geschmiert"/>
         <text name="rms_fleet_wear_repair" text="Reparatur in der Werkstatt"/>
-        <text name="rms_fleet_wear_none" text="Keiner"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Fahrzeugrückgabe"/>
         <text name="rms_sell_dialog_section_vehicle" text="Fahrzeug"/>

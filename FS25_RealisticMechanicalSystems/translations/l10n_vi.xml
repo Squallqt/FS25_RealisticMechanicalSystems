@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="Trễ %d tháng"/>
         <text name="rms_fleet_bales_late" text="Trễ %d kiện"/>
         <text name="rms_fleet_wear" text="Hao mòn"/>
-        <text name="rms_fleet_wear_faster" text="Nhanh hơn"/>
+        <text name="rms_fleet_wear_condition" text="Tình trạng máy"/>
+        <text name="rms_fleet_wear_working" text="Hao mòn khi làm việc"/>
         <text name="rms_fleet_wear_normal" text="Bình thường"/>
-        <text name="rms_fleet_wear_late" text="Trễ bơm mỡ"/>
+        <text name="rms_fleet_wear_after_greasing" text="Sau khi bơm mỡ"/>
         <text name="rms_fleet_wear_repair_greases" text="Bơm mỡ khi sửa chữa"/>
         <text name="rms_fleet_wear_repair" text="Sửa chữa tại xưởng"/>
-        <text name="rms_fleet_wear_none" text="Không"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Trả lại xe"/>
         <text name="rms_sell_dialog_section_vehicle" text="Xe"/>

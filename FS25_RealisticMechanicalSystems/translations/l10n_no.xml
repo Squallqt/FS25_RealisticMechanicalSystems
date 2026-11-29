@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d måneder forsinket"/>
         <text name="rms_fleet_bales_late" text="%d baller forsinket"/>
         <text name="rms_fleet_wear" text="Slitasje"/>
-        <text name="rms_fleet_wear_faster" text="Raskere"/>
+        <text name="rms_fleet_wear_condition" text="Maskinens tilstand"/>
+        <text name="rms_fleet_wear_working" text="Slitasje under arbeid"/>
         <text name="rms_fleet_wear_normal" text="Normal slitasje"/>
-        <text name="rms_fleet_wear_late" text="Smøreforsinkelse"/>
+        <text name="rms_fleet_wear_after_greasing" text="Etter smøring"/>
         <text name="rms_fleet_wear_repair_greases" text="Smøres ved reparasjon"/>
         <text name="rms_fleet_wear_repair" text="Reparasjon på verksted"/>
-        <text name="rms_fleet_wear_none" text="Ingen"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Innlevering av kjøretøyet"/>
         <text name="rms_sell_dialog_section_vehicle" text="Kjøretøy"/>

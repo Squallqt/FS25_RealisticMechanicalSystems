@@ -222,7 +222,7 @@
                                 </BoxLayout>
                                 <GuiElement profile="rms_cardFoot" size="328px 56px">
                                     <Text profile="rms_workshopCenteredDetail" position="20px 0px" size="288px 24px" textMaxNumLines="1" text="$l10n_rms_fleet_greasing_next" />
-                                    <RoundCorner profile="rms_workshopValuePillCentered" id="greasingFootPill" position="40px -26px" size="248px 30px" />
+                                    <RoundCorner profile="rms_workshopCenteredPillOnCard" id="greasingFootPill" position="40px -26px" size="248px 30px" />
                                     <Text profile="rms_workshopPillValue" id="greasingFootValue" position="52px -26px" size="224px 30px" />
                                 </GuiElement>
                             </GuiElement>
@@ -237,21 +237,37 @@
                                 <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="273px 1px" />
                             </GuiElement>
                             <GuiElement profile="rms_workshopBlock" id="wearRingArea" position="72px -51px" size="184px 184px" onDraw="onDrawWearRing" />
-                            <BoxLayout profile="rms_ringValueStack" position="106px -95px" size="116px 96px">
+                            <BoxLayout profile="rms_ringValueStack" position="96px -95px" size="136px 96px">
                                 <Text profile="rms_ringValue" id="wearValue" size="116px 40px" />
-                                <Text profile="rms_ringOutdated" id="wearState" size="116px 18px" />
+                                <Text profile="rms_fleetWearConditionLabel" size="136px 18px" text="$l10n_rms_fleet_wear_condition" />
                             </BoxLayout>
-                            <BoxLayout profile="rms_workshopStack" position="20px -242px" size="289px 222px" elementSpacing="8px">
-                                <GuiElement profile="rms_workshopBlock" id="wearRowTemplate" size="289px 38px">
+                            <BoxLayout profile="rms_workshopStack" id="wearRows" position="20px -242px" size="289px 222px" elementSpacing="8px">
+                                <Text profile="rms_workshopSectionTitle" size="289px 16px" text="$l10n_rms_fleet_wear_working" />
+                                <GuiElement profile="rms_workshopBlock" id="wearLateRow" size="289px 78px" visible="false">
                                     <RoundCorner profile="rms_workshopSurfaceSoft" />
-                                    <Text profile="rms_workshopRowLabel" name="label" position="14px 0px" size="82px 38px" />
-                                    <RoundCorner profile="rms_workshopValuePill" name="pill" position="102px -5px" size="175px 28px" />
-                                    <Text profile="rms_workshopPillValue" name="value" position="114px -5px" size="151px 28px" />
+                                    <Text profile="rms_workshopRowLabel" name="label" position="14px 0px" size="167px 38px" />
+                                    <RoundCorner profile="rms_workshopValuePill" name="pill" position="189px -5px" size="88px 28px" />
+                                    <Text profile="rms_workshopPillValue" name="value" position="201px -5px" size="64px 28px" />
+                                    <GuiElement profile="rms_workshopBlock" id="wearLateTrack" position="14px -39px" size="263px 15px" onDraw="onDrawWearLateTrack" />
+                                    <Text profile="rms_fleetWearIncrease" id="wearIncreaseValue" position="14px -56px" size="96px 16px" />
+                                </GuiElement>
+                                <GuiElement profile="rms_workshopBlock" id="wearNormalRow" size="289px 53px">
+                                    <RoundCorner profile="rms_workshopSurfaceSoft" />
+                                    <Text profile="rms_workshopRowLabel" name="label" position="14px 0px" size="167px 38px" />
+                                    <RoundCorner profile="rms_workshopValuePill" name="pill" position="189px -5px" size="88px 28px" />
+                                    <Text profile="rms_workshopPillValue" name="value" position="201px -5px" size="64px 28px" />
+                                    <GuiElement profile="rms_workshopBlock" position="14px -39px" size="263px 6px" onDraw="onDrawWearNormalTrack" />
+                                </GuiElement>
+                                <GuiElement profile="rms_workshopBlock" id="wearRepairRow" size="289px 38px">
+                                    <RoundCorner profile="rms_workshopSurfaceSoft" />
+                                    <Text profile="rms_workshopRowLabel" name="label" position="14px 0px" size="167px 38px" text="$l10n_rms_fleet_wear_repair_greases" />
+                                    <RoundCorner profile="rms_workshopValuePill" name="pill" position="189px -5px" size="88px 28px" />
+                                    <Text profile="rms_workshopPillValue" name="value" position="201px -5px" size="64px 28px" text="$l10n_ui_yes" />
                                 </GuiElement>
                             </BoxLayout>
                             <GuiElement profile="rms_cardFoot" size="329px 56px">
                                 <Text profile="rms_workshopCenteredDetail" position="20px 0px" size="289px 24px" textMaxNumLines="1" text="$l10n_rms_fleet_wear_repair" />
-                                <RoundCorner profile="rms_workshopValuePillCentered" id="wearFootPill" position="40px -26px" size="249px 30px" />
+                                <RoundCorner profile="rms_workshopCenteredPillOnCard" id="wearFootPill" position="40px -26px" size="249px 30px" />
                                 <Text profile="rms_workshopPillValue" id="wearFootValue" position="52px -26px" size="225px 30px" />
                             </GuiElement>
                         </GuiElement>
@@ -276,7 +292,7 @@
                             </BoxLayout>
                             <GuiElement profile="rms_cardFoot" size="329px 56px">
                                 <Text profile="rms_workshopCenteredDetail" id="serviceFootLabel" position="20px 0px" size="289px 24px" textMaxNumLines="1" />
-                                <RoundCorner profile="rms_workshopValuePillCentered" id="serviceFootPill" position="40px -26px" size="249px 30px" />
+                                <RoundCorner profile="rms_workshopCenteredPillOnCard" id="serviceFootPill" position="40px -26px" size="249px 30px" />
                                 <Text profile="rms_workshopPillValue" id="serviceFootValue" position="52px -26px" size="225px 30px" />
                             </GuiElement>
                         </GuiElement>

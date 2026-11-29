@@ -348,7 +348,9 @@ function RMS_InGameMenuFrame:initialize()
     self.factRows = RMS_Utils.cloneTemplate(self.factRowTemplate, 4)
     self.serviceRows = RMS_Utils.cloneTemplate(self.serviceRowTemplate, 5)
     self.greasingRows = RMS_Utils.cloneTemplate(self.greasingRowTemplate, 5)
-    self.wearRows = RMS_Utils.cloneTemplate(self.wearRowTemplate, 2)
+    RMS_Utils.fitValuePills(self.wearRepairRow)
+    self.wearLateRow:getDescendantByName("value"):setTextColor(unpack(RMS_Breakdowns.COLORS.WARNING))
+    self.wearIncreaseValue:setTextColor(unpack(RMS_Breakdowns.COLORS.WARNING))
 
     self.locationButton.getIsSelected = function()
         return self.showMap
@@ -1088,31 +1090,80 @@ function RMS_InGameMenuFrame:updateImplementDossier(row)
         greasing.due > 0 and g_i18n:getText("rms_fleet_greasing_now") or nextText)
     self.greasingFootValue:setTextColor(unpack(greasing.due > 0 and color or self.pillValueColor))
 
-    local factor, dryFactor = RMS_Greasing.getWearFactor(vehicle), RMS_Config.GREASING.DRY_WEAR_FACTOR
-    local isFaster = factor > 1
-    self.wearRingRatio = (factor - 1) / (dryFactor - 1)
-    self.wearValue:setText("×" .. g_i18n:formatNumber(factor, isFaster and 2 or 0))
-    self.wearValue:setTextColor(unpack(isFaster and RMS_Utils.COLOR.ALERT or RMS_Utils.COLOR.TEXT))
-    self.wearState:setText(g_i18n:getText(isFaster and "rms_fleet_wear_faster" or "rms_fleet_wear_normal"))
-    self.wearState:setTextColor(unpack(isFaster and RMS_Utils.COLOR.ALERT or RMS_Utils.COLOR.HIGHLIGHT))
+    self:updateImplementWear(vehicle, greasing)
+end
 
-    local late = greasing.latest ~= nil and greasing.latest.late > 0
-    local rows = {
-        {"rms_fleet_wear_late", late and RMS_Utils.formatGreasingAmount(greasing.latest, greasing.latest.late) or g_i18n:getText("rms_fleet_wear_none"),
-            late and color or RMS_Utils.COLOR.HIGHLIGHT},
-        {"rms_fleet_wear_repair_greases", g_i18n:getText("ui_yes"), RMS_Utils.COLOR.HIGHLIGHT}
-    }
-    for index, entry in ipairs(rows) do
-        local wearRow = self.wearRows[index]
-        RMS_Utils.writeRow(wearRow, g_i18n:getText(entry[1]), entry[2])
-        wearRow:getDescendantByName("value"):setTextColor(unpack(entry[3]))
+---Shows the implement's condition and the wear added by late greasing
+-- @param table vehicle implement
+-- @param table greasing current greasing reading
+function RMS_InGameMenuFrame:updateImplementWear(vehicle, greasing)
+    self.wearCondition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1)
+    self.wearValue:setText(string.format("%.0f%%", self.wearCondition * 100))
+
+    self.wearFactor = RMS_Greasing.getWearFactor(vehicle)
+    local isLate = self.wearFactor > 1
+    self.wearLateRow:setVisible(isLate)
+    RMS_Utils.writeRow(self.wearNormalRow,
+        g_i18n:getText(isLate and "rms_fleet_wear_after_greasing" or "rms_fleet_wear_normal"), "×1")
+    if isLate then
+        local extra = (self.wearFactor - 1) * 100
+        local decimals = extra < 0.5 and 3 or 0
+        RMS_Utils.writeRow(self.wearLateRow, formatTierDelay(greasing.latest, greasing.latest.late),
+            "×" .. g_i18n:formatNumber(self.wearFactor, 2 + decimals))
+        self.wearIncreaseValue:setText("+" .. g_i18n:formatNumber(MathUtil.round(extra, decimals), decimals) .. "%")
+
+        local trackX, trackWidth = self.wearLateTrack.position[1], self.wearLateTrack.size[1]
+        local deltaWidth = self.wearIncreaseValue.size[1]
+        local center = trackX + (trackWidth + trackWidth / self.wearFactor) * 0.5
+        self.wearIncreaseValue:setPosition(math.min(center - deltaWidth * 0.5, trackX + trackWidth - deltaWidth), nil)
     end
+    self.wearRows:invalidateLayout()
     RMS_Utils.fitValuePill(self.wearFootPill, self.wearFootValue, "center", g_i18n:formatMoney(vehicle:getRepairPrice(), 0, true, false))
 end
 
----Draws the wear of the implement against that of a dry joint
+---Draws the implement's remaining condition
 function RMS_InGameMenuFrame:onDrawWearRing()
-    RMS_ProgressRing.renderInArea(self.wearRingArea, self.wearRingRatio, RMS_Utils.COLOR.ALERT)
+    RMS_ProgressRing.renderInArea(self.wearRingArea, self.wearCondition)
+end
+
+---Draws a rectangle with a menu colour
+-- @param float x left edge
+-- @param float y bottom edge
+-- @param float width width on screen
+-- @param float height height on screen
+-- @param table color RGBA colour
+local function drawWearRect(x, y, width, height, color)
+    -- GuiElement:draw uses this native binding, which is missing from the SDK stubs.
+    ---@diagnostic disable-next-line: undefined-global
+    drawFilledRect(x, y, width, height, unpack(color))
+end
+
+---Draws normal wear on the same scale as the delayed wear
+-- @param table area drawing element
+function RMS_InGameMenuFrame:onDrawWearNormalTrack(area)
+    local x, y = unpack(area.absPosition)
+    local width, height = unpack(area.absSize)
+    drawWearRect(x, y, width, height, RMS_Utils.COLOR.RING_TRACK)
+    drawWearRect(x, y, width / self.wearFactor, height, RMS_Utils.COLOR.HIGHLIGHT)
+end
+
+---Draws the delayed wear and brackets the additional share
+-- @param table area drawing element
+function RMS_InGameMenuFrame:onDrawWearLateTrack(area)
+    local x, y = unpack(area.absPosition)
+    local width, height = unpack(area.absSize)
+    local normalWidth = width / self.wearFactor
+    local extraX, extraWidth = x + normalWidth, width - normalWidth
+    local barY, barHeight = y + height * 9 / 15, height * 6 / 15
+    local color = RMS_Breakdowns.COLORS.WARNING
+    drawWearRect(x, barY, normalWidth, barHeight, RMS_Utils.COLOR.HIGHLIGHT)
+    drawWearRect(extraX, barY, extraWidth, barHeight, color)
+
+    local tickWidth = math.min(g_pixelSizeX, extraWidth * 0.5)
+    local tickHeight = height * 5 / 15
+    drawWearRect(extraX, y, extraWidth, g_pixelSizeY, color)
+    drawWearRect(extraX, y, tickWidth, tickHeight, color)
+    drawWearRect(x + width - tickWidth, y, tickWidth, tickHeight, color)
 end
 
 ---Draws the share of the implement's grease points greased

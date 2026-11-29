@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d hónap késés"/>
         <text name="rms_fleet_bales_late" text="%d bála késés"/>
         <text name="rms_fleet_wear" text="Kopás"/>
-        <text name="rms_fleet_wear_faster" text="Gyorsabban"/>
+        <text name="rms_fleet_wear_condition" text="A gép állapota"/>
+        <text name="rms_fleet_wear_working" text="Kopás munka közben"/>
         <text name="rms_fleet_wear_normal" text="Normál kopás"/>
-        <text name="rms_fleet_wear_late" text="Zsírzási késés"/>
+        <text name="rms_fleet_wear_after_greasing" text="Kenés után"/>
         <text name="rms_fleet_wear_repair_greases" text="Javításkor zsírozva"/>
         <text name="rms_fleet_wear_repair" text="Műhelyi javítás"/>
-        <text name="rms_fleet_wear_none" text="Nincs"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Jármű visszaadása"/>
         <text name="rms_sell_dialog_section_vehicle" text="Jármű"/>

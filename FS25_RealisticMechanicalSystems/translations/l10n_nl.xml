@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d maanden te laat"/>
         <text name="rms_fleet_bales_late" text="%d balen te laat"/>
         <text name="rms_fleet_wear" text="Slijtage"/>
-        <text name="rms_fleet_wear_faster" text="Sneller"/>
+        <text name="rms_fleet_wear_condition" text="Staat van de machine"/>
+        <text name="rms_fleet_wear_working" text="Slijtage tijdens gebruik"/>
         <text name="rms_fleet_wear_normal" text="Normale slijtage"/>
-        <text name="rms_fleet_wear_late" text="Smeerachterstand"/>
+        <text name="rms_fleet_wear_after_greasing" text="Na het smeren"/>
         <text name="rms_fleet_wear_repair_greases" text="Gesmeerd bij reparatie"/>
         <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats"/>
-        <text name="rms_fleet_wear_none" text="Geen"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Voertuig inleveren"/>
         <text name="rms_sell_dialog_section_vehicle" text="Voertuig"/>

@@ -52,7 +52,7 @@
                     </BoxLayout>
                     <GuiElement profile="rms_cardFoot" size="281px 56px">
                         <Text profile="rms_workshopCenteredDetail" id="relAndMainLabel" position="20px 0px" size="241px 24px" textMaxNumLines="1" />
-                        <RoundCorner profile="rms_workshopValuePillCentered" position="40px -26px" size="201px 30px" />
+                        <RoundCorner profile="rms_workshopCenteredPillOnCard" position="40px -26px" size="201px 30px" />
                         <Text profile="rms_workshopPillValue" id="relAndMainValue" position="52px -26px" size="177px 30px" />
                     </GuiElement>
                 </GuiElement>

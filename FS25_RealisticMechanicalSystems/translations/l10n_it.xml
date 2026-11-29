@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d mesi di ritardo"/>
         <text name="rms_fleet_bales_late" text="%d balle di ritardo"/>
         <text name="rms_fleet_wear" text="Usura"/>
-        <text name="rms_fleet_wear_faster" text="Più rapida"/>
+        <text name="rms_fleet_wear_condition" text="Stato della macchina"/>
+        <text name="rms_fleet_wear_working" text="Usura durante il lavoro"/>
         <text name="rms_fleet_wear_normal" text="Usura normale"/>
-        <text name="rms_fleet_wear_late" text="Ritardo ingrassaggio"/>
+        <text name="rms_fleet_wear_after_greasing" text="Dopo l'ingrassaggio"/>
         <text name="rms_fleet_wear_repair_greases" text="Ingrassato in riparazione"/>
         <text name="rms_fleet_wear_repair" text="Riparazione in officina"/>
-        <text name="rms_fleet_wear_none" text="Nessuno"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Restituzione del veicolo"/>
         <text name="rms_sell_dialog_section_vehicle" text="Veicolo"/>

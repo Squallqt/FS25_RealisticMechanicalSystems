@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="Opóźnienie %d mies."/>
         <text name="rms_fleet_bales_late" text="Opóźnienie %d bel"/>
         <text name="rms_fleet_wear" text="Zużycie"/>
-        <text name="rms_fleet_wear_faster" text="Szybciej"/>
+        <text name="rms_fleet_wear_condition" text="Stan maszyny"/>
+        <text name="rms_fleet_wear_working" text="Zużycie podczas pracy"/>
         <text name="rms_fleet_wear_normal" text="Normalne zużycie"/>
-        <text name="rms_fleet_wear_late" text="Opóźnienie smarowania"/>
+        <text name="rms_fleet_wear_after_greasing" text="Po smarowaniu"/>
         <text name="rms_fleet_wear_repair_greases" text="Smarowane przy naprawie"/>
         <text name="rms_fleet_wear_repair" text="Naprawa w warsztacie"/>
-        <text name="rms_fleet_wear_none" text="Brak"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Zwrot pojazdu"/>
         <text name="rms_sell_dialog_section_vehicle" text="Pojazd"/>

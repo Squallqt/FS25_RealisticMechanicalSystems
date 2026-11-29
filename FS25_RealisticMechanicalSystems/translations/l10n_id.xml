@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="Terlambat %d bulan"/>
         <text name="rms_fleet_bales_late" text="Terlambat %d bal"/>
         <text name="rms_fleet_wear" text="Keausan"/>
-        <text name="rms_fleet_wear_faster" text="Lebih cepat"/>
+        <text name="rms_fleet_wear_condition" text="Kondisi alat"/>
+        <text name="rms_fleet_wear_working" text="Keausan saat bekerja"/>
         <text name="rms_fleet_wear_normal" text="Keausan normal"/>
-        <text name="rms_fleet_wear_late" text="Keterlambatan pelumasan"/>
+        <text name="rms_fleet_wear_after_greasing" text="Setelah pelumasan"/>
         <text name="rms_fleet_wear_repair_greases" text="Dilumasi saat perbaikan"/>
         <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel"/>
-        <text name="rms_fleet_wear_none" text="Tidak ada"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Pengembalian Kendaraan"/>
         <text name="rms_sell_dialog_section_vehicle" text="Kendaraan"/>

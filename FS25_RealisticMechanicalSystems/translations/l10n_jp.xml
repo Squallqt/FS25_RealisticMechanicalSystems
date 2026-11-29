@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%dか月超過"/>
         <text name="rms_fleet_bales_late" text="%d 個超過"/>
         <text name="rms_fleet_wear" text="摩耗"/>
-        <text name="rms_fleet_wear_faster" text="進行が速い"/>
+        <text name="rms_fleet_wear_condition" text="機械の状態"/>
+        <text name="rms_fleet_wear_working" text="作業時の摩耗"/>
         <text name="rms_fleet_wear_normal" text="通常の摩耗"/>
-        <text name="rms_fleet_wear_late" text="グリース遅れ"/>
+        <text name="rms_fleet_wear_after_greasing" text="グリース作業後"/>
         <text name="rms_fleet_wear_repair_greases" text="修理時にグリース"/>
         <text name="rms_fleet_wear_repair" text="ワークショップで修理"/>
-        <text name="rms_fleet_wear_none" text="なし"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="車両返却"/>
         <text name="rms_sell_dialog_section_vehicle" text="車両"/>

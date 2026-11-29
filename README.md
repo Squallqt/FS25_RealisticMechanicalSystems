@@ -361,7 +361,7 @@ An electric machine is tracked like any other, with the parts it really has: an 
 2. In `Equipment fleet`, open a category or `All equipment`, highlight the machine and press `X` (`Exclude from RMS`): RMS stops tracking its wear.
 3. Go back to `Equipment fleet` with the button under the list, open `Untracked equipment` in its place and pick a category: each machine states why it is left out, and `X` (`Include in RMS`) brings a supported machine back in. A machine that was never tracked starts from its resale value, like a used one.
 
-Implements with grease points are listed in `Equipment fleet`, in their category beside the machines: their row and their file show the grease points due, how often they come back, and how much faster the implement wears while its greasing is late. Implements without grease points stay in `Untracked equipment`. Implements that require tractor power show it under their category, in both lists.
+Implements with grease points are listed in `Equipment fleet`, in their category beside the machines. Their row and file show the grease points due and how often they come back. The Wear card shows the implement's current condition and compares its wear when greasing is overdue with normal wear after greasing. Implements without grease points stay in `Untracked equipment`. Implements that require tractor power show it under their category, in both lists.
 4. On a server, only an admin can make this choice, and a machine under a workshop procedure cannot be excluded until it is done.
 
 ## Debug Window
@@ -400,6 +400,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Added a hydraulic oil overheating warning to tractors with a separate hydraulic oil
 - Added a warning when the starter has turned too long
 - Added a warning when the PTO shaft of a towed implement bends too far
+- Added implement condition and wear comparison to the fleet
 
 #### Changes
 

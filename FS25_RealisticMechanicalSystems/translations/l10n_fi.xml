@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d kk myöhässä"/>
         <text name="rms_fleet_bales_late" text="%d paalia myöhässä"/>
         <text name="rms_fleet_wear" text="Kuluminen"/>
-        <text name="rms_fleet_wear_faster" text="Nopeammin"/>
+        <text name="rms_fleet_wear_condition" text="Koneen kunto"/>
+        <text name="rms_fleet_wear_working" text="Kuluminen työssä"/>
         <text name="rms_fleet_wear_normal" text="Normaali"/>
-        <text name="rms_fleet_wear_late" text="Rasvauksen viive"/>
+        <text name="rms_fleet_wear_after_greasing" text="Voitelun jälkeen"/>
         <text name="rms_fleet_wear_repair_greases" text="Rasvataan korjauksessa"/>
         <text name="rms_fleet_wear_repair" text="Korjaus korjaamolla"/>
-        <text name="rms_fleet_wear_none" text="Ei ole"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Ajoneuvon palautus"/>
         <text name="rms_sell_dialog_section_vehicle" text="Ajoneuvo"/>

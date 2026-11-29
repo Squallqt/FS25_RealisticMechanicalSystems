@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="Прострочено на %d міс."/>
         <text name="rms_fleet_bales_late" text="Прострочено на %d тюків"/>
         <text name="rms_fleet_wear" text="Знос"/>
-        <text name="rms_fleet_wear_faster" text="Швидше"/>
+        <text name="rms_fleet_wear_condition" text="Стан машини"/>
+        <text name="rms_fleet_wear_working" text="Знос під час роботи"/>
         <text name="rms_fleet_wear_normal" text="Звичайний знос"/>
-        <text name="rms_fleet_wear_late" text="Прострочка змащування"/>
+        <text name="rms_fleet_wear_after_greasing" text="Після змащування"/>
         <text name="rms_fleet_wear_repair_greases" text="Змащування під час ремонту"/>
         <text name="rms_fleet_wear_repair" text="Ремонт у майстерні"/>
-        <text name="rms_fleet_wear_none" text="Немає"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Повернення техніки"/>
         <text name="rms_sell_dialog_section_vehicle" text="Техніка"/>

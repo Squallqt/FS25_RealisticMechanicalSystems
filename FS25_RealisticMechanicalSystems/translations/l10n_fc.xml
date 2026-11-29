@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d mois de retard"/>
         <text name="rms_fleet_bales_late" text="%d balles de retard"/>
         <text name="rms_fleet_wear" text="Usure"/>
-        <text name="rms_fleet_wear_faster" text="Plus vite"/>
+        <text name="rms_fleet_wear_condition" text="État de la machine"/>
+        <text name="rms_fleet_wear_working" text="Usure au travail"/>
         <text name="rms_fleet_wear_normal" text="Usure normale"/>
-        <text name="rms_fleet_wear_late" text="Retard de graissage"/>
+        <text name="rms_fleet_wear_after_greasing" text="Après graissage"/>
         <text name="rms_fleet_wear_repair_greases" text="Graissé à la réparation"/>
         <text name="rms_fleet_wear_repair" text="Réparation à l'atelier"/>
-        <text name="rms_fleet_wear_none" text="Aucun"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Restitution du véhicule"/>
         <text name="rms_sell_dialog_section_vehicle" text="Véhicule"/>

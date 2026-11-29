@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d luni întârziere"/>
         <text name="rms_fleet_bales_late" text="%d baloți întârziere"/>
         <text name="rms_fleet_wear" text="Uzură"/>
-        <text name="rms_fleet_wear_faster" text="Mai rapid"/>
+        <text name="rms_fleet_wear_condition" text="Starea utilajului"/>
+        <text name="rms_fleet_wear_working" text="Uzură în timpul lucrului"/>
         <text name="rms_fleet_wear_normal" text="Uzură normală"/>
-        <text name="rms_fleet_wear_late" text="Întârziere gresare"/>
+        <text name="rms_fleet_wear_after_greasing" text="După ungere"/>
         <text name="rms_fleet_wear_repair_greases" text="Gresat la reparație"/>
         <text name="rms_fleet_wear_repair" text="Reparație la atelier"/>
-        <text name="rms_fleet_wear_none" text="Niciuna"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Returnarea vehiculului"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vehicul"/>

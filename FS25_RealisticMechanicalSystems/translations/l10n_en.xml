@@ -953,12 +953,12 @@
         <text name="rms_fleet_months_late" text="%d months overdue"/>
         <text name="rms_fleet_bales_late" text="%d bales overdue"/>
         <text name="rms_fleet_wear" text="Wear"/>
-        <text name="rms_fleet_wear_faster" text="Faster"/>
+        <text name="rms_fleet_wear_condition" text="Machine condition"/>
+        <text name="rms_fleet_wear_working" text="Wear during work"/>
         <text name="rms_fleet_wear_normal" text="Normal wear"/>
-        <text name="rms_fleet_wear_late" text="Greasing delay"/>
+        <text name="rms_fleet_wear_after_greasing" text="After greasing"/>
         <text name="rms_fleet_wear_repair_greases" text="Greased when repaired"/>
         <text name="rms_fleet_wear_repair" text="Workshop repair"/>
-        <text name="rms_fleet_wear_none" text="None"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Vehicle Return"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vehicle"/>
