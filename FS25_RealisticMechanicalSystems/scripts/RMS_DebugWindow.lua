@@ -824,14 +824,12 @@ local function drawDashboard(reading, x, y, w, h)
         table.insert(lamps, {text = lamp.text, color = color, dot = true})
     end
     list(lamps)
-    for _, entry in ipairs({{"DISPLAY", "codes the dashboard shows", alerts.display}, {"CODES", "what the diagnostic tool reads", alerts.codes}}) do
-        section(entry[1], entry[2])
-        local codes = {}
-        for _, text in ipairs(entry[3]) do
-            table.insert(codes, {text = text, color = text:find("hidden", 1, true) and COLOR.label or COLOR.text, background = COLOR.chip})
-        end
-        list(codes)
+    section("CODES", "what the diagnostic tool reads")
+    local codes = {}
+    for _, text in ipairs(alerts.codes) do
+        table.insert(codes, {text = text, color = text:find("hidden", 1, true) and COLOR.label or COLOR.text, background = COLOR.chip})
     end
+    list(codes)
     section("EFFECTS", "what the faults change")
     local effects = {}
     for _, effect in ipairs(alerts.effects) do

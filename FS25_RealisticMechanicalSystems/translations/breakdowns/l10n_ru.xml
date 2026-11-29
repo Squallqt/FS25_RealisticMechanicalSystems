@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Дефект"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Система работает нормально, но осмотр выявил дефектную деталь. У неё не осталось запаса надёжности, поэтому рекомендуется профилактическая замена во избежание внезапной неисправности."/>
         <text name="rms_breakdowns_dead_battery_message" text="Аккумулятор слишком слаб"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Тяговая батарея холодная: запас хода и мощность снижены"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Система работает нормально, но полностью зависит от временного ремонта. Чтобы избежать неисправности под нагрузкой, как можно скорее выполните полную замену деталей."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Износ подшипников турбокомпрессора. Слышен слабый свист и наблюдается небольшая потеря мощности на высоких оборотах."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Утечка через уплотнения турбокомпрессора. Заметная потеря мощности, повышенный расход топлива."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Двигатель перешёл в режим защиты. Мощность ограничена, пока температура не снизится."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Защита от перегрева: мощность снижена"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Защита от перегрева усиливается. Двигатель выдаёт лишь половину мощности."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Защита от перегрева: мощность снижена вдвое"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Лёгкая неисправность масляного насоса. Давление масла снижено, крутящий момент двигателя немного уменьшен, температура двигателя повышена, возможен механический стук."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Умеренная неисправность масляного насоса. Давление масла недостаточно, крутящий момент заметно снижен, температура двигателя повышена, механический стук отчётливо слышен."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Сильная неисправность масляного насоса. Давление масла критически низкое, крутящий момент сильно снижен, вероятен перегрев, механический стук выражен, двигатель может глохнуть."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Уборка невозможна: уборочный узел сломан"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Забивание: уборка остановлена"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Измельчитель сломан: солома падает в валок"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Измельчитель сломан: солома падает неизмельчённой"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Начальный износ приводных ремней. Под нагрузкой они немного проскальзывают."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Умеренный износ приводных ремней. Узел замедляется под нагрузкой, и сигнал оборотов иногда останавливает уборку."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Сильный износ приводных ремней. Производительность падает, остановки повторяются снова и снова."/>

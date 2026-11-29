@@ -311,7 +311,6 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     streamWriteFloat32(streamId, spec.realOperatingTime)
     streamWriteFloat32(streamId, spec._fuelUsageRaw)
     streamWriteFloat32(streamId, spec.dynamicMotorLoad)
-    streamWriteBool(streamId, spec.isHarvestLoad)
     streamWriteFloat32(streamId, spec.motorDemand)
 
     -- [Group 4] Thermal
@@ -390,7 +389,6 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     local syncFuelRaw = streamReadFloat32(streamId)
     spec._fuelUsageRaw = syncFuelRaw
     spec.dynamicMotorLoad = streamReadFloat32(streamId)
-    spec.isHarvestLoad = streamReadBool(streamId)
     spec.motorDemand = streamReadFloat32(streamId)
     self.spec_motorized.lastFuelUsage = syncFuelRaw
 
@@ -497,7 +495,6 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
             streamWriteFloat32(streamId, spec.realOperatingTime)
             streamWriteFloat32(streamId, spec._fuelUsageRaw)
             streamWriteFloat32(streamId, spec.dynamicMotorLoad)
-            streamWriteBool(streamId, spec.isHarvestLoad)
             streamWriteFloat32(streamId, spec.motorDemand)
             streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.wheelSlipIntensity, 0, 0, 1))
             streamWriteFloat32(streamId, spec.fuelState.wetStackingLevel)
@@ -576,7 +573,6 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec.realOperatingTime = streamReadFloat32(streamId)
             spec._fuelUsageRaw = streamReadFloat32(streamId)
             spec.dynamicMotorLoad = streamReadFloat32(streamId)
-            spec.isHarvestLoad = streamReadBool(streamId)
             spec.motorDemand = streamReadFloat32(streamId)
             spec.wheelSlipIntensity = streamReadFloat32(streamId)
             spec.fuelState.wetStackingLevel = streamReadFloat32(streamId)

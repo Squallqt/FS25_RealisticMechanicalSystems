@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defect"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="The system is functioning normally, but the inspection has revealed a defective part. The part no longer offers any safety margin, so preventive replacement is recommended to avoid sudden failure."/>
         <text name="rms_breakdowns_dead_battery_message" text="Battery too weak"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Traction battery cold: range and power reduced"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="The system is functioning normally, but relies entirely on a temporary repair. To avoid a breakdown under load, a full replacement of the parts is recommended as soon as possible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Worn turbocharger bearings. A faint whistling is audible and a slight loss of power appears at high engine speed."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Leaking turbocharger seals. Noticeable power loss and increased fuel consumption."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="The engine has entered protection mode. Power is limited until the temperature drops."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Overheat protection: power reduced"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Overheat protection is tightening. The engine delivers only half its power."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Overheat protection: power halved"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Light oil pump malfunction. Oil pressure is reduced, engine torque drops slightly, engine temperature rises and mechanical knocking may appear."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderate oil pump malfunction. Oil pressure is insufficient, engine torque is noticeably reduced, engine temperature is increased, and mechanical knocking is clearly audible."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Severe oil pump malfunction. Oil pressure is critically low, engine torque is heavily reduced, engine overheating is likely, mechanical knocking is severe, and engine stalls may occur."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Harvesting impossible: a harvesting part is broken"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Blockage: harvesting has stopped"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Chopper broken: the straw drops in a swath"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Chopper broken: the straw falls unchopped"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Early wear of the drive belts. They slip a little under load."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderate wear of the drive belts. A part slows down under load and the speed alarm sometimes stops harvesting."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Severe wear of the drive belts. Throughput drops and the stops come back again and again."/>

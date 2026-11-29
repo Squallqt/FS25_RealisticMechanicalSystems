@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (front axle disengaged)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (front axle engaged)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Drive mode: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differential lock engaged"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differential lock released"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Drivetrain wind-up! Disengage the front axle to turn on a high-grip surface."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Drivetrain wind-up! Release the differential lock or reduce the steering angle."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parking brake engaged!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parking brake not engaged!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start the engine to release the parking brake"/>
-        <text name="rms_preheat_ignition_message" text="Ignition on: preheating in progress"/>
-        <text name="rms_preheat_system_failure_message" text="Preheating system failure: cold start unavailable"/>
-        <text name="rms_preheat_start_failed_message" text="Engine did not start"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Check the vehicle"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Sets whether the debug window is shown in the vehicle you drive. The %s key opens it too; in multiplayer, only administrators see it."/>
         <text name="rms_debugLog_label" text="Detailed Log"/>
         <text name="rms_debugLog_tooltip" text="Sets whether the console receives the detailed RMS logs, to attach to a bug report, without opening the debug window."/>
-        <text name="rms_warningMessages_label" text="Warning Messages"/>
-        <text name="rms_warningMessages_tooltip" text="Sets whether warnings such as a cold engine or overheating are shown. Thermal power-limit messages are always shown."/>
         <text name="rms_serviceInterval_label" text="Maintenance spacing"/>
         <text name="rms_serviceInterval_tooltip" text="Sets the hours between two engine oil changes on a model launched in 2010 or later, or of unknown year. An older model has its oil changed more often:&#10;2000 to 2009: %s&#10;1980 to 1999: %s&#10;1960 to 1979: %s&#10;Before 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Vehicle Lifespan"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Show report"/>
         <text name="rms_log_empty" text="Log is still empty"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Thermal protection: power limit cleared"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue level low: refill AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue level very low: refill AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue level very low: engine power reduced. Refill AdBlue."/>
-        <text name="rms_adblue_empty_message" text="AdBlue tank empty: refill AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue tank empty: engine power greatly reduced. Refill AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue refilled: engine power restored."/>
         <text name="rms_breakdown_at_progress_message" text="in progress"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Warning! Engine cold: it wears until it has warmed up."/>
         <text name="rms_spec_overheat_engine_message" text="Warning! Engine overheating."/>
         <text name="rms_spec_overheat_transmission_message" text="Warning! Transmission overheating."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Warning! Hydraulic oil overheating."/>
         <text name="rms_spec_overhaul_partial" text="Partial"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Full"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="The starting aid works only at 12 V."/>
         <text name="rms_charger_error_busy" text="A charger is already connected."/>
         <text name="rms_charger_error_full" text="This battery is already charged."/>
-        <text name="rms_charger_connected" text="Charger connected. Charging started."/>
-        <text name="rms_charger_disconnected" text="Charger disconnected."/>
-        <text name="rms_charger_stopped_motor" text="Charging stopped: engine start"/>
         <text name="rms_charger_error_player_distance" text="Approach the charger on foot."/>
         <text name="rms_charger_mode_start" text="Starting aid"/>
         <text name="rms_charger_start_ready" text="START ready"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Wait: %d s"/>
         <text name="rms_charger_start_wait" text="Wait for the 30 seconds between starts to end."/>
         <text name="rms_charger_unplug_before_start" text="Disconnect the charger or select START before starting."/>
-        <text name="rms_charger_start_connected" text="Starting aid (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Charge the battery"/>
 
         <!-- Isolator and codes -->

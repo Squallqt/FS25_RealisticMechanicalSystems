@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="АВТО"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (передний мост отключён)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (передний мост подключён)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD АВТО"/>
-        <text name="rms_drivetrain_notify_mode" text="Режим привода: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Блокировка дифференциала включена"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Блокировка дифференциала выключена"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Трансмиссия под напряжением! Перед поворотом на покрытии с хорошим сцеплением отключите передний мост."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Блокировка дифференциала под напряжением! Отключите её или уменьшите угол поворота."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Затянут стояночный тормоз!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Стояночный тормоз не затянут!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Запустите двигатель, чтобы отпустить стояночный тормоз"/>
-        <text name="rms_preheat_ignition_message" text="Зажигание включено: идёт предпусковой подогрев"/>
-        <text name="rms_preheat_system_failure_message" text="Отказ системы накаливания: холодный запуск невозможен"/>
-        <text name="rms_preheat_start_failed_message" text="Двигатель не запустился"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Проверить технику"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Определяет, показывается ли окно отладки в управляемой машине. Клавиша %s тоже открывает его; в сетевой игре его видят только администраторы."/>
         <text name="rms_debugLog_label" text="Подробный журнал"/>
         <text name="rms_debugLog_tooltip" text="Определяет, получает ли консоль подробные журналы RMS для отчёта об ошибке, не открывая окно отладки."/>
-        <text name="rms_warningMessages_label" text="Предупреждающие сообщения"/>
-        <text name="rms_warningMessages_tooltip" text="Определяет, показываются ли предупреждения, например о холодном двигателе или перегреве. Сообщения об ограничении мощности из-за температуры показываются всегда."/>
         <text name="rms_serviceInterval_label" text="Периодичность обслуживания"/>
         <text name="rms_serviceInterval_tooltip" text="Задаёт часы между двумя заменами моторного масла у модели, представленной с 2010 года, или с неизвестным годом. Более старой модели замена нужна чаще:&#10;С 2000 по 2009 год: %s&#10;С 1980 по 1999 год: %s&#10;С 1960 по 1979 год: %s&#10;До 1960 года: %s"/>
         <text name="rms_vehicleLifespan_label" text="Ресурс техники"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Показать отчёт"/>
         <text name="rms_log_empty" text="В журнале нет записей"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Тепловая защита: ограничение мощности снято"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Низкий уровень AdBlue: заправьте AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Очень низкий уровень AdBlue: заправьте AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Очень низкий уровень AdBlue: мощность двигателя снижена. Заправьте AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Бак AdBlue пуст: заправьте AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Бак AdBlue пуст: мощность двигателя сильно снижена. Заправьте AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue заправлен: мощность двигателя восстановлена."/>
         <text name="rms_breakdown_at_progress_message" text="в процессе"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Внимание! Двигатель холодный: он изнашивается, пока не прогреется."/>
         <text name="rms_spec_overheat_engine_message" text="Внимание! Перегрев двигателя."/>
         <text name="rms_spec_overheat_transmission_message" text="Внимание! Перегрев трансмиссии."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Внимание! Перегрев гидравлического масла."/>
         <text name="rms_spec_overhaul_partial" text="Частичный"/>
         <text name="rms_spec_overhaul_standard" text="Стандартный"/>
         <text name="rms_spec_overhaul_full" text="Полный"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Помощь при запуске работает только при 12 В."/>
         <text name="rms_charger_error_busy" text="Зарядное устройство уже подключено."/>
         <text name="rms_charger_error_full" text="Этот аккумулятор уже заряжен."/>
-        <text name="rms_charger_connected" text="Зарядное устройство подключено. Зарядка началась."/>
-        <text name="rms_charger_disconnected" text="Зарядное устройство отключено."/>
-        <text name="rms_charger_stopped_motor" text="Зарядка прервана: запуск"/>
         <text name="rms_charger_error_player_distance" text="Подойдите к зарядному устройству пешком."/>
         <text name="rms_charger_mode_start" text="Помочь при запуске"/>
         <text name="rms_charger_start_ready" text="START готов"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Ожидание: %d с"/>
         <text name="rms_charger_start_wait" text="Подождите 30 секунд между попытками запуска."/>
         <text name="rms_charger_unplug_before_start" text="Отключите зарядное устройство или выберите START перед запуском."/>
-        <text name="rms_charger_start_connected" text="Помощь при запуске (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Зарядить аккумулятор"/>
 
         <!-- Isolator and codes -->

@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Vehicle dashboard and notifications
+---Vehicle dashboard
 RMS_Hud = {}
 local RMS_Hud_mt = Class(RMS_Hud, HUDDisplay)
 
@@ -10,8 +10,7 @@ RMS_Hud.INSPECTION_PERCENT_SHARE = 0.22
 RMS_Hud.INSPECTION_SHADE_ALPHA = 0.55
 RMS_Hud.INSPECTION_LABEL_SIZE = 17
 RMS_Hud.POWER_REFRESH_MS = 250
-RMS_Hud.GEARBOX_OIL_ALERT_TEMP = { DEFAULT = 105, TRUCK = 121 }
-RMS_Hud.NOTIFICATION_DURATION_MS = 3000
+RMS_Hud.GEARBOX_OIL_ALERT_TEMP = 105
 RMS_Hud.LAMP_BLINK = { PHASE_MS = 500, SHORT_PHASES = 8 }
 RMS_Hud.LIT_LAMP_COLOR = { oil = "CRITICAL", battery = "CRITICAL", coolant = "CRITICAL", engine = "WARNING",
     preheat = "WARNING", dpf = "WARNING", service = "WARNING", tractionBattery = "WARNING", limitedPower = "WARNING" }
@@ -252,7 +251,6 @@ function RMS_Hud:draw()
     end
 
     local vehicle = self.vehicle
-    self:drawNotification()
     self:drawInspectionProgress()
     RMS_DebugWindow.draw(vehicle)
     if vehicle ~= nil then
@@ -262,15 +260,6 @@ function RMS_Hud:draw()
 
     setTextStyle(RenderText.ALIGN_LEFT, RenderText.VERTICAL_ALIGN_BASELINE, false)
     setTextColor(1, 1, 1, 1)
-end
-
----Shows a notification on the shared HUD instance, with its sound
--- @param string text text
--- @param string title title
-function RMS_Hud.showNotification(text, title)
-    if RMS_Main.hud ~= nil then
-        RMS_Main.hud:setNotification(text, title)
-    end
 end
 
 ---Sets the inspection progress on the shared HUD instance
@@ -288,14 +277,6 @@ function RMS_Hud.showInspectionMessage(text, durationMs)
     if RMS_Main.hud ~= nil then
         RMS_Main.hud:setInspectionMessage(text, durationMs)
     end
-end
-
----Shows a notification in place of the one on screen, with its sound
--- @param string text text
--- @param string title title
-function RMS_Hud:setNotification(text, title)
-    self.notification = { text = text, title = utf8ToUpper(title), endTime = g_time + RMS_Hud.NOTIFICATION_DURATION_MS }
-    RMS_SoundManager.playSample(RMS_Main.samples.notification2D)
 end
 
 ---Stores the progress the inspection ring draws, absent to hide it
@@ -348,80 +329,6 @@ function RMS_Hud:drawInspectionProgress()
     local percentSize = ringHeight * RMS_Hud.INSPECTION_PERCENT_SHARE
     renderText(centerX, centerY - percentSize * 0.4, percentSize, string.format("%d%%", math.floor(ratio * 100 + 1e-6)))
     renderText(centerX, centerY + ringHeight * 0.5 + labelSize * 0.6, labelSize, g_i18n:getText("rms_field_inspection_progress"))
-end
-
----Tells whether a notification is on screen
--- @return boolean isShown true while one shows
-function RMS_Hud:getIsNotificationShown()
-    local notification = self.notification
-    return notification ~= nil and g_time < notification.endTime
-end
-
----Returns the widest notification
--- @return float width width (screen)
-function RMS_Hud:getNotificationMaxWidth()
-    local speedMeter = g_currentMission.hud.speedMeter
-    local meterX = speedMeter.speedBg.x + speedMeter.speedGaugeCenterOffsetX
-    local left = meterX + self:scalePixelToScreenWidth(RMS_HudLayout.left)
-    return (left - 0.5 - self.messagePaddingX) * 2
-end
-
----Returns the bottom of a notification, above the cards and action band
--- @return float bottom bottom (screen)
-function RMS_Hud:getNotificationBottom()
-    local hud = g_currentMission.hud
-    local band = hud.contextActionDisplay
-    local bottom = g_hudAnchorBottom + RMS_Hud.getSpeedMeterLift(self.vehicle)
-    if not band:getVisible() or band.controls == nil or hud.ingameMessage:getVisible() then
-        return bottom
-    end
-    -- the band as its draw lays it out
-    setTextWrapWidth(band.textMaxWidth)
-    local height = getTextHeight(band.textSize, band.text) + band.titleTextOffsetY + band.titleTextSize
-    setTextWrapWidth(0)
-    height = math.max(height, band.iconOverlay.height, band.buttonHeight)
-    local _, bandY = band:getPosition()
-    return math.max(bottom, bandY + height + self.messagePaddingY)
-end
-
----Draws the notification: title, line, text and line
-function RMS_Hud:drawNotification()
-    if not self:getIsNotificationShown() then
-        return
-    end
-
-    local notification = self.notification
-    local title = notification.title
-    local paddingX, paddingY = self.messagePaddingX, self.messagePaddingY
-    setTextStyle(RenderText.ALIGN_CENTER, RenderText.VERTICAL_ALIGN_TOP, false)
-    local posY = self:getNotificationBottom()
-    local width = getTextWidth(self.messageTextSize, notification.text) + 2 * paddingX
-    width = math.max(math.min(width, self:getNotificationMaxWidth()), self.messageWidth)
-    setTextWrapWidth(width - 2 * paddingX)
-    local textHeight = getTextHeight(self.messageTextSize, notification.text)
-    setTextBold(true)
-    local titleHeight = getTextHeight(self.messageTitleSize, title)
-    local height = textHeight + 2 * paddingY + titleHeight + 2 * self.messageTitleGap + self.messageBottomGap + 2 * g_pixelSizeY
-
-    local posX = 0.5 - width * 0.5
-    local background = HUD.COLOR.BACKGROUND_DARK
-    drawFilledRectRound(posX, posY, width, height, 0.25, background[1], background[2], background[3], background[4])
-
-    local green = RMS_Hud.COLOR_GAME_GREEN
-    local lineStart, lineEnd = posX + paddingX, posX + width - paddingX
-    local textY = posY + height - paddingY
-    setTextColor(green[1], green[2], green[3], green[4])
-    renderText(0.5, textY, self.messageTitleSize, title)
-    textY = textY - titleHeight - self.messageTitleGap - g_pixelSizeY * 0.5
-    drawRule(lineStart, textY - g_pixelSizeY * 0.5, lineEnd - lineStart, g_pixelSizeY, green)
-    textY = textY - g_pixelSizeY * 0.5 - self.messageTitleGap
-    local lineY = textY - textHeight - self.messageBottomGap - g_pixelSizeY * 0.5
-    drawRule(lineStart, lineY - g_pixelSizeY * 0.5, lineEnd - lineStart, g_pixelSizeY, green)
-
-    setTextBold(false)
-    setTextColor(1, 1, 1, 1)
-    renderText(0.5, textY, self.messageTextSize, notification.text)
-    setTextWrapWidth(0)
 end
 
 ---Sizes the icon of a card, in a square of px reference pixels
@@ -478,12 +385,6 @@ function RMS_Hud:storeScaledValues()
     self:storeCardIcon(self.fuelConsumptionHud, fuelIcon.SIZE)
     self:storeCardIcon(self.loadMassHud, weightSize)
 
-    self.messageWidth = self:scalePixelToScreenWidth(640)
-    self.messagePaddingX, self.messagePaddingY = self:scalePixelValuesToScreenVector(20, 20)
-    self.messageTitleSize = self:scalePixelToScreenHeight(19)
-    self.messageTextSize = self:scalePixelToScreenHeight(17)
-    self.messageTitleGap = self:scalePixelToScreenHeight(10)
-    self.messageBottomGap = self:scalePixelToScreenHeight(15)
 end
 
 ---Tells whether a full particulate filter waits for its regeneration
@@ -597,8 +498,12 @@ function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultCo
     if gearboxFault ~= colors.DEFAULT and (lampColors.warning == colors.DEFAULT or gearboxFault == colors.CRITICAL) then
         lampColors.warning = gearboxFault
     end
-    local oilAlertTemp = RMS_Hud.GEARBOX_OIL_ALERT_TEMP[spec.isTruck and "TRUCK" or "DEFAULT"]
-    lampColors.transmission = spec.transmissionTemperature > oilAlertTemp and colors.WARNING or colors.DEFAULT
+    lampColors.transmission = spec.transmissionTemperature > RMS_Hud.GEARBOX_OIL_ALERT_TEMP and colors.WARNING or colors.DEFAULT
+    -- a separate hydraulic oil has no lamp of its own
+    local hydraulic = spec.hydraulicTemperature
+    if hydraulic ~= nil and hydraulic > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD and lampColors.warning == colors.DEFAULT then
+        lampColors.warning = colors.WARNING
+    end
 
     if spec.fanReversalTime > 0 then
         lampColors.fanReversal, isRoutine.fanReversal = RMS_Hud.COLOR_GAME_GREEN, true
@@ -658,10 +563,7 @@ function RMS_Hud:updatePowerReading(vehicle, isRunning)
         self.powerReading = reading
     end
     reading.time = reading.time + g_currentDt
-    local isShown, screenLoad = RMS_Utils.getHarvestModScreenLoad(vehicle)
-    if screenLoad ~= nil then
-        reading.time, reading.figure = 0, math.min(math.floor(screenLoad + 0.5), 100)
-    elseif not isShown and reading.time > RMS_Hud.POWER_REFRESH_MS then
+    if reading.time > RMS_Hud.POWER_REFRESH_MS then
         reading.time, reading.figure = 0, figure
     end
     -- full load is shown at once, before the engine lugs
@@ -3071,17 +2973,6 @@ function RMS_Hud:showInfoVehicle(box)
     end
 end
 
----Hides the machine name while an RMS message shows
--- @param table hud HUD of the game
--- @param function superFunc original function
-function RMS_Hud.drawVehicleName(hud, superFunc)
-    if RMS_Main.hud ~= nil and RMS_Main.hud:getIsNotificationShown() then
-        return
-    end
-    superFunc(hud)
-end
-
 Vehicle.showInfo = Utils.appendedFunction(Vehicle.showInfo, RMS_Hud.showInfoVehicle)
 SpeedMeterDisplay.draw = Utils.overwrittenFunction(SpeedMeterDisplay.draw, RMS_Hud.drawSpeedMeter)
 FillLevelsDisplay.draw = Utils.overwrittenFunction(FillLevelsDisplay.draw, RMS_Hud.drawFillLevels)
-HUD.drawVehicleName = Utils.overwrittenFunction(HUD.drawVehicleName, RMS_Hud.drawVehicleName)

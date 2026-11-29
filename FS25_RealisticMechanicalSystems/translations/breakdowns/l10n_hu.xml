@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Hiba"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="A rendszer normálisan működik, de az átvizsgálás hibás alkatrészt talált. Az alkatrésznek már nincs biztonsági tartaléka, ezért a hirtelen meghibásodás elkerülésére megelőző csere ajánlott."/>
         <text name="rms_breakdowns_dead_battery_message" text="Az akkumulátor túl gyenge"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Hideg hajtóakkumulátor: csökkent hatótáv és teljesítmény"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="A rendszer normálisan működik, de teljes mértékben egy ideiglenes javítástól függ. A terhelés alatti meghibásodás elkerülésére mielőbbi teljes alkatrészcsere ajánlott."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="A turbófeltöltő kopott csapágyai miatt halk fütyülés hallható, és magas fordulaton enyhe teljesítményvesztés jelentkezik."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="A turbófeltöltő tömítései szivárognak. Érezhető teljesítményvesztés és megnövekedett üzemanyag-fogyasztás."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="A motor védelmi módba kapcsolt. A teljesítmény korlátozott, amíg a hőmérséklet nem csökken."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Túlmelegedés elleni védelem: teljesítmény csökkentve"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="A túlmelegedés elleni védelem erősödik. A motor már csak a teljesítménye felét adja le."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Túlmelegedés elleni védelem: teljesítmény felére csökkentve"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Enyhe meghibásodás az olajszivattyúban. Az olajnyomás csökkent, a motor nyomatéka enyhén visszaesett, a motor hőmérséklete magasabb, és mechanikus kopogás is hallható lehet."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Közepes meghibásodás az olajszivattyúban. Az olajnyomás elégtelen, a motor nyomatéka érezhetően csökkent, a motor hőmérséklete magasabb, és a mechanikus kopogás jól hallható."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Súlyos meghibásodás az olajszivattyúban. Az olajnyomás kritikusan alacsony, a motor nyomatéka erősen csökkent, túlmelegedés valószínű, a mechanikus kopogás erős, és motorleállás is előfordulhat."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Betakarítás lehetetlen: egy betakarító egység eltört"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Dugulás: a betakarítás leállt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Szecskázó elromlott: a szalma rendre hullik"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Szecskázó elromlott: a szalma szecskázatlanul hullik"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="A hajtószíjak kezdődő kopása. Terhelés alatt kissé csúsznak."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="A hajtószíjak közepes kopása. Egy egység terhelés alatt lelassul, és a fordulatszám-riasztás időnként leállítja a betakarítást."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="A hajtószíjak súlyos kopása. A teljesítmény csökken, és a leállások újra meg újra visszatérnek."/>

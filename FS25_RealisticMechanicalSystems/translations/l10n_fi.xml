@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Takaveto (etuakseli irtikytketty)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Neliveto (etuakseli kytketty)"/>
-        <text name="rms_drivetrain_mode_auto" text="Neliveto AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Vetotila: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Tasauspyörästön lukko kytketty"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Tasauspyörästön lukko vapautettu"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Voimansiirto kuormittuu! Kytke etuakseli pois ennen kääntymistä pitävällä alustalla."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Tasauspyörästön lukko kuormittuu! Vapauta lukko tai vähennä ohjauskulmaa."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Seisontajarru kytketty!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Seisontajarru ei ole kytketty!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Käynnistä moottori vapauttaaksesi seisontajarrun"/>
-        <text name="rms_preheat_ignition_message" text="Virta kytketty: hehkutus käynnissä"/>
-        <text name="rms_preheat_system_failure_message" text="Hehkutusjärjestelmän vika: kylmäkäynnistys ei ole mahdollista"/>
-        <text name="rms_preheat_start_failed_message" text="Moottori ei käynnistynyt"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Tarkista ajoneuvo"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Määrittää, näkyykö virheenkorjausikkuna ajettavassa koneessa. Näppäin %s avaa sen myös; moninpelissä sen näkevät vain ylläpitäjät."/>
         <text name="rms_debugLog_label" text="Tarkka loki"/>
         <text name="rms_debugLog_tooltip" text="Määrittää, saako konsoli RMS:n tarkat lokitiedot virheraporttiin liitettäviksi avaamatta virheenkorjausikkunaa."/>
-        <text name="rms_warningMessages_label" text="Varoitusviestit"/>
-        <text name="rms_warningMessages_tooltip" text="Määrittää, näytetäänkö varoitukset kuten kylmä moottori tai ylikuumeneminen. Lämpötilasta johtuvan tehonrajoituksen viestit näytetään aina."/>
         <text name="rms_serviceInterval_label" text="Huoltojen väli"/>
         <text name="rms_serviceInterval_tooltip" text="Määrittää tunnit kahden moottoriöljynvaihdon välillä vuonna 2010 tai myöhemmin julkaistussa mallissa tai mallissa, jonka vuosi on tuntematon. Vanhempi malli tarvitsee öljynvaihdon useammin:&#10;2000–2009: %s&#10;1980–1999: %s&#10;1960–1979: %s&#10;Ennen vuotta 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Ajoneuvon käyttöikä"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Näytä raportti"/>
         <text name="rms_log_empty" text="Loki on tyhjä"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Lämpösuojaus: tehonrajoitus poistettu"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue-taso matala: tankkaa AdBlueta."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue-taso erittäin matala: tankkaa AdBlueta."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue-taso erittäin matala: moottorin tehoa on rajoitettu. Tankkaa AdBlueta."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-säiliö on tyhjä: tankkaa AdBlueta."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-säiliö on tyhjä: moottorin tehoa on rajoitettu voimakkaasti. Tankkaa AdBlueta."/>
-        <text name="rms_adblue_restored_message" text="AdBlue tankattu: moottorin teho palautettu."/>
         <text name="rms_breakdown_at_progress_message" text="käynnissä"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Varoitus! Moottori on kylmä: se kuluu, kunnes se lämpenee."/>
         <text name="rms_spec_overheat_engine_message" text="Varoitus! Moottori ylikuumenee."/>
         <text name="rms_spec_overheat_transmission_message" text="Varoitus! Vaihteisto ylikuumenee."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Varoitus! Hydrauliöljy ylikuumenee."/>
         <text name="rms_spec_overhaul_partial" text="Osittainen"/>
         <text name="rms_spec_overhaul_standard" text="Standardi"/>
         <text name="rms_spec_overhaul_full" text="Täydellinen"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Käynnistysapu toimii vain 12 V:n jännitteellä."/>
         <text name="rms_charger_error_busy" text="Laturi on jo kytketty."/>
         <text name="rms_charger_error_full" text="Tämä akku on jo ladattu."/>
-        <text name="rms_charger_connected" text="Laturi kytketty. Lataus aloitettu."/>
-        <text name="rms_charger_disconnected" text="Laturi irrotettu."/>
-        <text name="rms_charger_stopped_motor" text="Lataus pysähtyi: käynnistys"/>
         <text name="rms_charger_error_player_distance" text="Siirry laturin luo jalan."/>
         <text name="rms_charger_mode_start" text="Anna käynnistysapua"/>
         <text name="rms_charger_start_ready" text="START valmis"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Odota: %d s"/>
         <text name="rms_charger_start_wait" text="Odota 30 sekuntia käynnistysyritysten välillä."/>
         <text name="rms_charger_unplug_before_start" text="Irrota laturi tai valitse START ennen käynnistystä."/>
-        <text name="rms_charger_start_connected" text="Käynnistysapu (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Lataa akku"/>
 
         <!-- Isolator and codes -->

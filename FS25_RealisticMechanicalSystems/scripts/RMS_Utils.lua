@@ -3182,7 +3182,7 @@ function RMS_Utils.getWorkingWidth(vehicle)
     return width
 end
 
----Returns the engine load, the harvest load while a harvest loads the engine, else the torque it gives against the torque it has
+---Returns the engine load, at most full load
 -- @param table vehicle vehicle
 -- @return float load engine load
 function RMS_Utils.getMotorLoad(vehicle)
@@ -3208,20 +3208,6 @@ end
 function RMS_Utils.getIsHarvestModArcade()
     local modEnv = _G.FS25_RealisticHarvesting
     return modEnv.g_realisticHarvestManager.settings.difficultyMotor == modEnv.RHMSettings.DIFFICULTY_ARCADE
-end
-
----Returns the load the screen of the harvesting mod shows for a machine, in the frame it refreshes its figures
--- @param table vehicle vehicle
--- @return boolean isShown true while its screen shows a harvester of this machine
--- @return float? load load shown (%), nil between its refreshes
-function RMS_Utils.getHarvestModScreenLoad(vehicle)
-    local modEnv = _G.FS25_RealisticHarvesting
-    local manager = modEnv ~= nil and modEnv.g_realisticHarvestManager or nil
-    local screen = manager ~= nil and manager.hud or nil
-    if screen == nil or screen.vehicle == nil or screen.vehicle.rootVehicle ~= vehicle then
-        return false, nil
-    end
-    return true, screen.displayTimer == 0 and screen.displayData.load or nil
 end
 
 ---Returns the share of the engine in the power the harvesting mod reads

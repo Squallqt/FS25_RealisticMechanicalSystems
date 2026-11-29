@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (gandar depan dinonaktifkan)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (gandar depan diaktifkan)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD OTOMATIS"/>
-        <text name="rms_drivetrain_notify_mode" text="Mode penggerak: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Pengunci diferensial diaktifkan"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Pengunci diferensial dinonaktifkan"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Sistem penggerak mengalami tegangan! Nonaktifkan gandar depan untuk berbelok di permukaan dengan daya cengkeram tinggi."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Pengunci diferensial mengalami tegangan! Nonaktifkan atau kurangi sudut kemudi."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Rem parkir diaktifkan!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Rem parkir belum diaktifkan!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Nyalakan mesin untuk melepaskan rem parkir"/>
-        <text name="rms_preheat_ignition_message" text="Kontak dinyalakan: pemanasan awal berlangsung"/>
-        <text name="rms_preheat_system_failure_message" text="Kegagalan sistem pemanasan awal: mesin tidak dapat dinyalakan dalam kondisi dingin"/>
-        <text name="rms_preheat_start_failed_message" text="Mesin tidak menyala"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Periksa kendaraan"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Mengatur apakah jendela debug muncul di mesin yang kamu kemudikan. Tombol %s juga membukanya; dalam multipemain, hanya administrator yang melihatnya."/>
         <text name="rms_debugLog_label" text="Log Terperinci"/>
         <text name="rms_debugLog_tooltip" text="Mengatur apakah konsol menerima log terperinci RMS untuk dilampirkan pada laporan bug, tanpa membuka jendela debug."/>
-        <text name="rms_warningMessages_label" text="Pesan Peringatan"/>
-        <text name="rms_warningMessages_tooltip" text="Mengatur apakah peringatan seperti mesin dingin atau terlalu panas ditampilkan. Pesan pembatasan tenaga akibat suhu selalu ditampilkan."/>
         <text name="rms_serviceInterval_label" text="Jarak antarperawatan"/>
         <text name="rms_serviceInterval_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010 atau yang tahunnya tidak diketahui. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Masa Pakai Kendaraan"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Tampilkan laporan"/>
         <text name="rms_log_empty" text="Log masih kosong"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Perlindungan termal: pembatasan daya dinonaktifkan"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Level AdBlue rendah: isi ulang AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Level AdBlue sangat rendah: isi ulang AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Level AdBlue sangat rendah: daya mesin dikurangi. Isi ulang AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Tangki AdBlue kosong: isi ulang AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Tangki AdBlue kosong: daya mesin sangat dikurangi. Isi ulang AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue telah diisi: daya mesin pulih."/>
         <text name="rms_breakdown_at_progress_message" text="berlangsung"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Peringatan! Mesin dingin: akan aus sampai mesin panas."/>
         <text name="rms_spec_overheat_engine_message" text="Peringatan! Mesin mengalami panas berlebih."/>
         <text name="rms_spec_overheat_transmission_message" text="Peringatan! Transmisi mengalami panas berlebih."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Peringatan! Oli hidraulis mengalami panas berlebih."/>
         <text name="rms_spec_overhaul_partial" text="Parsial"/>
         <text name="rms_spec_overhaul_standard" text="Standar"/>
         <text name="rms_spec_overhaul_full" text="Lengkap"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Bantuan starter hanya berfungsi pada 12 V."/>
         <text name="rms_charger_error_busy" text="Pengisi sudah terhubung."/>
         <text name="rms_charger_error_full" text="Baterai ini sudah terisi."/>
-        <text name="rms_charger_connected" text="Pengisi terhubung. Pengisian dimulai."/>
-        <text name="rms_charger_disconnected" text="Pengisi dilepaskan."/>
-        <text name="rms_charger_stopped_motor" text="Pengisian berhenti: mesin hidup"/>
         <text name="rms_charger_error_player_distance" text="Dekati pengisi dengan berjalan kaki."/>
         <text name="rms_charger_mode_start" text="Bantu penyalaan"/>
         <text name="rms_charger_start_ready" text="START siap"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Tunggu: %d dtk"/>
         <text name="rms_charger_start_wait" text="Tunggu 30 detik di antara dua kali menyalakan mesin."/>
         <text name="rms_charger_unplug_before_start" text="Lepaskan pengisi daya atau pilih START sebelum menyalakan mesin."/>
-        <text name="rms_charger_start_connected" text="Bantuan starter (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Isi ulang aki"/>
 
         <!-- Isolator and codes -->

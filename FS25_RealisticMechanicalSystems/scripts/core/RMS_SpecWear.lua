@@ -859,7 +859,7 @@ local function measureHarvestWork(vehicle, state, input, now)
     end
     local rowMs = math.sqrt(g_currentMission:getFruitPixelsToSqm()) * 3600 / math.max(vehicle:getLastSpeed(), C.MIN_CUTTING_SPEED)
     local sinceBatch = now - input.countedTime
-    local liters = sinceBatch <= 2 * rowMs and input.batchLiters or 0
+    local liters = vehicle:getLastSpeed() > C.MIN_CUTTING_SPEED and sinceBatch <= 2 * rowMs and input.batchLiters or 0
 
     local fruitTypeIndex = input.fruitTypeIndex or spec_combine.lastValidInputFruitType
     local fruitDesc = g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex)
@@ -880,23 +880,27 @@ local function measureHarvestWork(vehicle, state, input, now)
     local demand = 1 + (effects.HARVEST_POWER_DEMAND ~= nil and effects.HARVEST_POWER_DEMAND.value or 0)
     local isChopping = spec_combine.chopper.isAvailable and not spec_combine.isSwathActive and effects.CHOPPER_FAILURE == nil
     local rotaryKw, chopperKw, powerKw = nil, 0, nil
-    state.grain = 0
+    state.grain, state.emptyKw, state.isWholeMachine = 0, nil, false
     if state.kind == "grain" then
         local mogPerGrain = fruitDesc ~= nil and strawRatio > C.WHOLE_PLANT_STRAW_RATIO and getMogPerGrain(fruitDesc) or nil
         local model = mogPerGrain ~= nil and C.SMALL_GRAIN or C.MAIZE
         local flow = mogPerGrain ~= nil and grainTph * mogPerGrain * strawRatio or grainTph
         rotaryKw = (model.a + model.c * flow) * demand
         powerKw = mogPerGrain ~= nil and (model.a + C.ENGINE_MOG_ENERGY * flow) * demand or nil
+        state.emptyKw, state.isWholeMachine = model.a * demand, powerKw ~= nil
         state.grain = getFullWorkShare(flow, model, engineKw)
         chopperKw = isChopping and mogPerGrain ~= nil and C.CHOPPER_ENERGY * grainTph or 0
     elseif state.kind == "forage" then
         local model = isPickup and C.WILTED_FORAGE or C.FORAGE
         local flow = grainTph * C.FORAGE_DRY_MATTER
         rotaryKw = (model.a + model.c * flow) * demand
+        state.emptyKw = model.a * demand
         state.grain = getFullWorkShare(flow, model, engineKw)
     elseif C.WIDTH_POWER[state.kind] ~= nil then
         local model = C.WIDTH_POWER[state.kind]
-        powerKw = grainTph > 0 and (model.b + model.draft * vehicle:getLastSpeed() / 3.6) * getHarvestWidth(vehicle) * demand or 0
+        local width = getHarvestWidth(vehicle)
+        powerKw = (model.b + (grainTph > 0 and model.draft * vehicle:getLastSpeed() / 3.6 or 0)) * width * demand
+        state.emptyKw = model.b * width * demand
     end
     state.powerKw = powerKw or rotaryKw
 
@@ -920,7 +924,7 @@ local function measureHarvestWork(vehicle, state, input, now)
 
     if rotaryKw ~= nil then
         local harvestLoad = vehicle.spec_rmsHarvestLoad
-        local asked = state.source == "rh" and harvestLoad ~= nil and harvestLoad.shownLoad or rotaryKw / engineKw
+        local asked = state.source == "rh" and harvestLoad ~= nil and harvestLoad.askedLoad or rotaryKw / engineKw
         local engineGiven = 1 / math.max(asked, 1)
         effort, chopper, state.grain = effort * engineGiven, chopper * engineGiven, state.grain * engineGiven
         rotaryKw, chopperKw = rotaryKw * engineGiven, chopperKw * engineGiven
@@ -1455,7 +1459,10 @@ local DIRECT_FAILURES = {
         read = function(spec) return getEngineTemperature(spec) end },
     { partId = "TRANSMISSION_PUMP_MALFUNCTION", abuse = "heat", levels = "TRANSMISSION_HEAT",
         read = function(spec) return math.clamp(spec.rawTransmissionTemperature, -99, 180) end },
-    { partId = "HYDRAULIC_PUMP_MALFUNCTION", abuse = "heat", levels = "HYDRAULIC_HEAT", read = getHydraulicOilTemperature },
+    { partId = "HYDRAULIC_PUMP_MALFUNCTION", abuse = "heat", read = getHydraulicOilTemperature,
+        getLevels = function(_, spec)
+            return getHeatLevels(RMS_Thermal.getHasSeparateHydraulicCircuit(spec) and "HYDRAULIC_HEAT" or "TRANSMISSION_HEAT")
+        end },
     { partId = "PTO_OUTPUT_SHAFT_FAILURE", abuse = "pto_angle", read = function(spec) return spec.ptoShaftAngle end,
         getLevels = function(_, spec) return spec.ptoShaftLimit, RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
     { partId = "FRONT_PTO_CLUTCH_FAILURE", abuse = "pto_angle", read = function(spec) return spec.frontPtoShaftAngle end,

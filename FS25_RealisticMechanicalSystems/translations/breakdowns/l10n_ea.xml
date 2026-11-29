@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defecto"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="El sistema funciona con normalidad, pero la inspección ha revelado una pieza defectuosa. La pieza ya no ofrece margen de seguridad, por lo que se recomienda una sustitución preventiva para evitar una avería repentina."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batería demasiado débil"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Batería de tracción fría: autonomía y potencia reducidas"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="El sistema funciona con normalidad, pero depende por completo de una reparación provisional. Para evitar una avería bajo carga, se recomienda una sustitución completa de las piezas lo antes posible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Cojinetes del turbocompresor desgastados. Se oye un ligero silbido y hay una leve pérdida de potencia a alto régimen."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Fugas en las juntas del turbocompresor. Pérdida notable de potencia y mayor consumo de combustible."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="El motor ha entrado en modo de protección. La potencia está limitada hasta que baje la temperatura."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protección contra sobrecalentamiento: potencia reducida"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protección contra sobrecalentamiento se refuerza. El motor solo entrega la mitad de su potencia."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Protección contra sobrecalentamiento: potencia reducida a la mitad"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Mal funcionamiento leve de la bomba de aceite. La presión de aceite se reduce, el par del motor disminuye ligeramente, la temperatura del motor aumenta y puede aparecer golpeteo mecánico."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mal funcionamiento moderado de la bomba de aceite. La presión de aceite es insuficiente, el par del motor se reduce notablemente, la temperatura del motor aumenta y se escucha claramente un golpeteo mecánico."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Mal funcionamiento severo de la bomba de aceite. La presión de aceite es críticamente baja, el par del motor está muy reducido, es probable que el motor se sobrecaliente, el golpeteo mecánico es severo y pueden ocurrir caladas."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Cosecha imposible: un órgano de cosecha está roto"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Atasco: la cosecha se ha detenido"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Picador roto: la paja cae en hilera"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Picador roto: la paja cae sin picar"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Desgaste inicial de las correas de los órganos. Patinan un poco con carga."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Desgaste moderado de las correas de los órganos. Un órgano se ralentiza con carga y la alarma de régimen a veces detiene la cosecha."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Desgaste severo de las correas de los órganos. El rendimiento baja y las paradas se repiten."/>

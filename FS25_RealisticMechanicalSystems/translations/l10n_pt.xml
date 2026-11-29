@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (eixo dianteiro desengatado)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (eixo dianteiro engatado)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Modo de tração: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Bloqueio de diferencial engatado"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Bloqueio de diferencial libertado"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Transmissão sob tensão! Desengata o eixo dianteiro antes de virar em solo aderente."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Bloqueio do diferencial sob tensão! Liberta-o ou reduz o ângulo de viragem."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Travão de estacionamento acionado!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Travão de estacionamento não acionado!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Liga o motor para libertar o travão de estacionamento"/>
-        <text name="rms_preheat_ignition_message" text="Ignição ligada: pré-aquecimento em curso"/>
-        <text name="rms_preheat_system_failure_message" text="Avaria no sistema de pré-aquecimento: arranque a frio impossível"/>
-        <text name="rms_preheat_start_failed_message" text="O motor não arrancou"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Verificar o veículo"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Define se a janela de depuração aparece na máquina que conduzes. A tecla %s também a abre; no multijogador, só os administradores a veem."/>
         <text name="rms_debugLog_label" text="Registo detalhado"/>
         <text name="rms_debugLog_tooltip" text="Define se a consola recebe os registos detalhados do RMS, para anexar a um relatório de erro, sem abrir a janela de depuração."/>
-        <text name="rms_warningMessages_label" text="Mensagens de aviso"/>
-        <text name="rms_warningMessages_tooltip" text="Define se são apresentados avisos como motor frio ou sobreaquecimento. As mensagens de limitação térmica de potência são sempre apresentadas."/>
         <text name="rms_serviceInterval_label" text="Espaçamento das manutenções"/>
         <text name="rms_serviceInterval_tooltip" text="Define as horas entre duas mudanças de óleo do motor de um modelo lançado a partir de 2010 ou de ano desconhecido. Um modelo mais antigo muda o óleo mais vezes:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Vida útil do veículo"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Mostrar relatório"/>
         <text name="rms_log_empty" text="O registo está vazio"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Proteção térmica: limitação de potência retirada"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Nível de AdBlue baixo: abasteça AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Nível de AdBlue muito baixo: abasteça AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Nível de AdBlue muito baixo: potência do motor reduzida. Abasteça AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Depósito de AdBlue vazio: abasteça AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Depósito de AdBlue vazio: potência do motor muito reduzida. Abasteça AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue abastecido: potência do motor restabelecida."/>
         <text name="rms_breakdown_at_progress_message" text="em curso"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Motor frio! Desgasta-se até aquecer."/>
         <text name="rms_spec_overheat_engine_message" text="Aviso! Motor a sobreaquecer."/>
         <text name="rms_spec_overheat_transmission_message" text="Aviso! Transmissão a sobreaquecer."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Aviso! Óleo hidráulico a sobreaquecer."/>
         <text name="rms_spec_overhaul_partial" text="Parcial"/>
         <text name="rms_spec_overhaul_standard" text="Padrão"/>
         <text name="rms_spec_overhaul_full" text="Completa"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="O auxílio de partida só funciona a 12 V."/>
         <text name="rms_charger_error_busy" text="Já existe um carregador ligado."/>
         <text name="rms_charger_error_full" text="Esta bateria já está carregada."/>
-        <text name="rms_charger_connected" text="Carregador ligado. Carregamento iniciado."/>
-        <text name="rms_charger_disconnected" text="Carregador desligado."/>
-        <text name="rms_charger_stopped_motor" text="Carregamento parado: arranque"/>
         <text name="rms_charger_error_player_distance" text="Aproxima-te do carregador a pé."/>
         <text name="rms_charger_mode_start" text="Ajudar no arranque"/>
         <text name="rms_charger_start_ready" text="START pronto"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Aguarde: %d s"/>
         <text name="rms_charger_start_wait" text="Aguarde os 30 segundos entre duas partidas."/>
         <text name="rms_charger_unplug_before_start" text="Desconecte o carregador ou escolha START antes de dar a partida."/>
-        <text name="rms_charger_start_connected" text="Auxílio de partida (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Recarregar a bateria"/>
 
         <!-- Isolator and codes -->

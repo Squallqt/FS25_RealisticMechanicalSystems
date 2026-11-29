@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (cầu trước đã ngắt)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (cầu trước đã gài)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD TỰ ĐỘNG"/>
-        <text name="rms_drivetrain_notify_mode" text="Chế độ dẫn động: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Khóa vi sai đã khóa"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Khóa vi sai đã mở"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Hệ truyền động chịu ứng suất! Hãy ngắt cầu trước để rẽ trên bề mặt có độ bám cao."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Khóa vi sai chịu ứng suất! Hãy mở khóa hoặc giảm góc lái."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Phanh đỗ đang được kéo!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Phanh đỗ chưa được kéo!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Hãy khởi động động cơ để nhả phanh đỗ"/>
-        <text name="rms_preheat_ignition_message" text="Đã bật khóa điện: đang sấy nóng"/>
-        <text name="rms_preheat_system_failure_message" text="Hỏng hệ thống sấy nóng: không thể khởi động nguội"/>
-        <text name="rms_preheat_start_failed_message" text="Động cơ không khởi động"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Kiểm tra xe"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Xác định xem có hiển thị cửa sổ gỡ lỗi trên máy đang lái hay không. Phím %s cũng mở cửa sổ; trong nhiều người chơi, chỉ quản trị viên nhìn thấy."/>
         <text name="rms_debugLog_label" text="Nhật ký chi tiết"/>
         <text name="rms_debugLog_tooltip" text="Xác định xem có gửi nhật ký chi tiết của RMS đến bảng điều khiển để đính kèm báo cáo lỗi mà không mở cửa sổ gỡ lỗi hay không."/>
-        <text name="rms_warningMessages_label" text="Thông báo cảnh báo"/>
-        <text name="rms_warningMessages_tooltip" text="Xác định xem có hiển thị các cảnh báo như động cơ lạnh hoặc quá nhiệt hay không. Thông báo giới hạn công suất do nhiệt luôn được hiển thị."/>
         <text name="rms_serviceInterval_label" text="Khoảng cách bảo dưỡng"/>
         <text name="rms_serviceInterval_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010 hoặc không rõ năm. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Tuổi thọ xe"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Hiển thị báo cáo"/>
         <text name="rms_log_empty" text="Nhật ký hiện vẫn trống"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Bảo vệ nhiệt: đã gỡ giới hạn công suất"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Mức AdBlue thấp: hãy châm thêm AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Mức AdBlue rất thấp: hãy châm thêm AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Mức AdBlue rất thấp: công suất động cơ bị giảm. Hãy châm thêm AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Bình AdBlue đã cạn: hãy châm thêm AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Bình AdBlue đã cạn: công suất động cơ bị giảm mạnh. Hãy châm thêm AdBlue."/>
-        <text name="rms_adblue_restored_message" text="Đã châm AdBlue: công suất động cơ được khôi phục."/>
         <text name="rms_breakdown_at_progress_message" text="đang thực hiện"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Cảnh báo! Động cơ nguội: sẽ hao mòn cho đến khi nóng lên."/>
         <text name="rms_spec_overheat_engine_message" text="Cảnh báo! Động cơ quá nhiệt."/>
         <text name="rms_spec_overheat_transmission_message" text="Cảnh báo! Hộp số quá nhiệt."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Cảnh báo! Dầu thủy lực quá nhiệt."/>
         <text name="rms_spec_overhaul_partial" text="Một phần"/>
         <text name="rms_spec_overhaul_standard" text="Tiêu chuẩn"/>
         <text name="rms_spec_overhaul_full" text="Toàn diện"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Hỗ trợ khởi động chỉ hoạt động ở 12 V."/>
         <text name="rms_charger_error_busy" text="Đã có bộ sạc kết nối."/>
         <text name="rms_charger_error_full" text="Ắc quy này đã sạc đầy."/>
-        <text name="rms_charger_connected" text="Đã kết nối bộ sạc. Bắt đầu sạc."/>
-        <text name="rms_charger_disconnected" text="Đã ngắt bộ sạc."/>
-        <text name="rms_charger_stopped_motor" text="Ngừng sạc: khởi động máy"/>
         <text name="rms_charger_error_player_distance" text="Đi bộ đến gần bộ sạc."/>
         <text name="rms_charger_mode_start" text="Hỗ trợ khởi động"/>
         <text name="rms_charger_start_ready" text="START sẵn sàng"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Chờ: %d giây"/>
         <text name="rms_charger_start_wait" text="Chờ 30 giây giữa hai lần khởi động."/>
         <text name="rms_charger_unplug_before_start" text="Ngắt bộ sạc hoặc chọn START trước khi khởi động."/>
-        <text name="rms_charger_start_connected" text="Hỗ trợ khởi động (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Sạc lại ắc quy"/>
 
         <!-- Isolator and codes -->

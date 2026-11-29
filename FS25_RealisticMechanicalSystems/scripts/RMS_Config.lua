@@ -49,7 +49,6 @@ RMS_Config = {
             SERVICE_EXPIRED_MAX = 6,
             MOTOR_IDLING_THRESHOLD = 0.05,
             MOTOR_OVERLOADED_THRESHOLD = 1.0,
-            IDLE_LOAD_SHARE = 0.05,
             SHOWN_LOAD_TAU = 0.45,
             TORQUE_LIFE_EXPONENT = 10 / 3,
             LUGGING_MULTIPLIER = 3.0,
@@ -57,7 +56,6 @@ RMS_Config = {
             COLD_MOTOR_TEMP_THRESHOLD = 55,
             COLD_MOTOR_WEAR_SLOPE = 0.032,
             COLD_MOTOR_MEASURED_MIN = 18,
-            COLD_MOTOR_WARNING_EXPOSURE_MS = 2000,
             OVERHEAT_MOTOR_THRESHOLD = 94,
             OVERHEAT_MOTOR_WARNING = 105,
             OVERHEAT_MOTOR_WARNING_LOAD = 0.3,
@@ -133,7 +131,9 @@ RMS_Config = {
             LOAD_TICK_SHARE = 0.05,
             FILL_TIME = 7,
             SHOWN_LOAD_STOP_TAU = 0.2,
-            SHOWN_LOAD_STOP_SPEED = 0.4,
+            MOTION_RESISTANCE = { HARD_BN = 80, TILLED_BN = 40, BASE = 0.04, SLIP = 0.5 },
+            DRIVE_EFFICIENCY = 0.68,
+            HEADER_POWER = 1.3,
             KINDS = {
                 HARVESTERS = "grain", RICEHARVESTERS = "grain", FORAGEHARVESTERS = "forage",
                 BEETHARVESTERS = "beet", POTATOHARVESTING = "potato", COTTONHARVESTERS = "cotton",
@@ -226,7 +226,7 @@ RMS_Config = {
 
         DIRECT_FAILURES = {
             ENGINE_HEAT = { limit = 115, release = 105 },
-            TRANSMISSION_HEAT = { limit = 105, release = 95 },
+            TRANSMISSION_HEAT = { limit = 110, release = 95 },
             HYDRAULIC_HEAT = { limit = 104, release = 82 },
             PTO_SHAFT_ANGLE = { limit = 35, release = 25 },
             PTO_SHAFT_ANGLE_TURNING = { limit = 45, release = 25 },
@@ -269,7 +269,6 @@ RMS_Config = {
         },
 
         CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE = 15,
-        ENABLE_WARNING_MESSAGES = true,
 
         AI_WORKER = {
             MIN_SPEED = 5,
@@ -1679,7 +1678,6 @@ end
 RMS_Config.SHARED_SETTINGS = {
     { group = "CORE", field = "BASE_SERVICE_WEAR", isFloat = true },
     { group = "CORE", field = "BASE_SYSTEMS_WEAR", isFloat = true },
-    { group = "CORE", field = "ENABLE_WARNING_MESSAGES" },
     { group = "MAINTENANCE", field = "INSTANT_INSPECTION" },
     { group = "MAINTENANCE", field = "INSTANT_MAINTENANCE_REPAIR" },
     { group = "MAINTENANCE", field = "INSTANT_BODYWORK" },

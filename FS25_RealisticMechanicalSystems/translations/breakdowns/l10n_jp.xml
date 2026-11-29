@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="不良"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="システムは正常に作動していますが、点検で不良部品が見つかりました。この部品には安全上の余裕が残っていないため、突然の故障を避けるには予防交換を推奨します。"/>
         <text name="rms_breakdowns_dead_battery_message" text="バッテリー電力不足"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="駆動用バッテリー低温：航続距離と出力が低下"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="システムは正常に作動していますが、応急修理だけに依存しています。負荷時の故障を避けるため、できるだけ早く部品を完全に交換することを推奨します。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="ターボチャージャーのベアリングが摩耗しています。かすかなヒューという音が聞こえ、高回転時にわずかな出力低下が生じます。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="ターボチャージャーのシールからもれています。明らかな出力低下と燃料消費量の増加が生じます。"/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="エンジンが保護モードに入りました。温度が下がるまで出力が制限されます。"/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="過熱保護：出力低下"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="過熱保護が強化されています。エンジン出力は半分に制限されています。"/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="過熱保護：出力半減"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="オイルポンプに軽度の不具合が発生しています。油圧が低下し、エンジントルクがわずかに減少して、エンジン温度が上昇し、機械的なノッキングが発生することがあります。"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="オイルポンプに中度の不具合が発生しています。油圧が不足し、エンジントルクが明らかに低下して、エンジン温度が上昇し、機械的なノッキングがはっきり聞こえます。"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="オイルポンプに重度の不具合が発生しています。油圧がきけんな水準まで低下し、エンジントルクが大幅に減少して、過熱や激しいノッキング、エンジン停止が発生するおそれがあります。"/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="収穫不能：収穫部品が壊れています"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="詰まり：収穫が停止しました"/>
         <text name="rms_breakdowns_chopper_failure_message" text="チョッパー故障：わらが列状に落ちます"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="チョッパー故障：わらが細断されずに落ちます"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="駆動ベルトが摩耗し始めています。負荷がかかると少し滑ります。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="駆動ベルトが中度に摩耗しています。負荷で回転が落ちる部品があり、回転数警報でときどき収穫が止まります。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="駆動ベルトが重度に摩耗しています。処理量が落ち、停止が何度も繰り返されます。"/>

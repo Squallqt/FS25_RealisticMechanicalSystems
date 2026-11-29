@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4RM"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="tr/min"/>
-        <text name="rms_drivetrain_mode_4x2" text="2RM (pont avant débrayé)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4RM (pont avant embrayé)"/>
-        <text name="rms_drivetrain_mode_auto" text="4RM AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Mode de transmission : %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Blocage de différentiel enclenché"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Blocage de différentiel désenclenché"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Transmission sous contrainte ! Débrayez le pont avant pour braquer sur sol adhérent."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Blocage de différentiel sous contrainte ! Désenclenchez-le ou réduisez le braquage."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Frein de parking serré !"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Frein de parking non serré !"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Démarrez le moteur pour desserrer le frein de parking"/>
-        <text name="rms_preheat_ignition_message" text="Contact mis : préchauffage en cours"/>
-        <text name="rms_preheat_system_failure_message" text="Panne du système de préchauffage : démarrage à froid impossible"/>
-        <text name="rms_preheat_start_failed_message" text="Le moteur n'a pas démarré"/>
         <text name="rms_hud_vehicle_notification" text="%s : %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Contrôler le véhicule"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Détermine si la fenêtre de débogage s'affiche dans la machine conduite. La touche %s l'ouvre aussi ; en multijoueur, seuls les administrateurs la voient."/>
         <text name="rms_debugLog_label" text="Journal détaillé"/>
         <text name="rms_debugLog_tooltip" text="Détermine si la console reçoit les journaux détaillés de RMS, à joindre à un rapport de bug, sans ouvrir la fenêtre de débogage."/>
-        <text name="rms_warningMessages_label" text="Messages d'avertissement"/>
-        <text name="rms_warningMessages_tooltip" text="Détermine si les avertissements comme le moteur froid ou la surchauffe s'affichent. Les messages de limitation thermique de puissance restent toujours affichés."/>
         <text name="rms_serviceInterval_label" text="Espacement des entretiens"/>
         <text name="rms_serviceInterval_tooltip" text="Définit les heures entre deux vidanges moteur d'un modèle lancé depuis 2010 ou d'année inconnue. Un modèle plus ancien est vidangé plus souvent :&#10;2000 à 2009 : %s&#10;1980 à 1999 : %s&#10;1960 à 1979 : %s&#10;Avant 1960 : %s"/>
         <text name="rms_vehicleLifespan_label" text="Durée de vie du véhicule"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Afficher le rapport"/>
         <text name="rms_log_empty" text="Journal vide pour le moment"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Protection thermique : limitation de puissance levée"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Niveau d'AdBlue bas : faites le plein d'AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Niveau d'AdBlue très bas : faites le plein d'AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Niveau d'AdBlue très bas : puissance du moteur réduite. Faites le plein d'AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Réservoir d'AdBlue vide : faites le plein d'AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Réservoir d'AdBlue vide : puissance du moteur fortement réduite. Faites le plein d'AdBlue."/>
-        <text name="rms_adblue_restored_message" text="Plein d'AdBlue fait : puissance du moteur rétablie."/>
         <text name="rms_breakdown_at_progress_message" text="en cours"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Attention ! Moteur froid : il s'use tant qu'il n'a pas chauffé."/>
         <text name="rms_spec_overheat_engine_message" text="Attention ! Surchauffe du moteur."/>
         <text name="rms_spec_overheat_transmission_message" text="Attention ! Surchauffe de la transmission."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Attention ! Surchauffe de l'huile hydraulique."/>
         <text name="rms_spec_overhaul_partial" text="Partielle"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Complète"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="L'aide au démarrage ne fonctionne qu'en 12 V."/>
         <text name="rms_charger_error_busy" text="Un chargeur est déjà raccordé."/>
         <text name="rms_charger_error_full" text="Cette batterie est déjà chargée."/>
-        <text name="rms_charger_connected" text="Chargeur branché. Recharge en cours."/>
-        <text name="rms_charger_disconnected" text="Chargeur débranché."/>
-        <text name="rms_charger_stopped_motor" text="Recharge coupée : démarrage"/>
         <text name="rms_charger_error_player_distance" text="Approchez-vous du chargeur à pied."/>
         <text name="rms_charger_mode_start" text="Aide au démarrage"/>
         <text name="rms_charger_start_ready" text="START prêt"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Attente : %d s"/>
         <text name="rms_charger_start_wait" text="Attendez la fin des 30 secondes entre deux démarrages."/>
         <text name="rms_charger_unplug_before_start" text="Débranchez le chargeur ou choisissez START avant de démarrer."/>
-        <text name="rms_charger_start_connected" text="Aide au démarrage (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Recharger la batterie"/>
 
         <!-- Isolator and codes -->

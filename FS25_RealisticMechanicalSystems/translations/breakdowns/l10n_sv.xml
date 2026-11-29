@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defekt"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Systemet fungerar normalt, men inspektionen har avslöjat en defekt del. Delen har ingen säkerhetsmarginal kvar, och ett förebyggande byte rekommenderas för att undvika ett plötsligt haveri."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteriet är för svagt"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Traktionsbatteri kallt: minskad räckvidd och effekt"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Systemet fungerar normalt, men vilar helt på en nödreparation. För att undvika ett haveri under belastning rekommenderas ett fullständigt byte av delarna så snart som möjligt."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Slitna turbolager. Ett svagt vinande hörs, och det finns en lätt effektförlust vid högt varvtal."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Otäta tätningar i turboaggregatet. Märkbar effektförlust och ökad bränsleförbrukning."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motorn har gått i skyddsläge. Effekten är begränsad tills temperaturen sjunker igen."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Överhettningsskydd: minskad effekt"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Överhettningsskyddet griper in hårdare. Motorn levererar bara halva sin effekt."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Överhettningsskydd: halverad effekt"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lätt funktionsfel i oljepumpen. Oljetrycket är lägre, motormomentet sjunker något, motortemperaturen stiger, och mekaniska knackningar kan uppstå."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Måttligt funktionsfel i oljepumpen. Oljetrycket är otillräckligt, motormomentet sjunker tydligt, motortemperaturen stiger, och de mekaniska knackningarna hörs klart."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Allvarligt funktionsfel i oljepumpen. Oljetrycket är kritiskt, motormomentet faller kraftigt, överhettning är sannolik, knackningarna är våldsamma, och motorn kan stanna."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Skörd omöjlig: en skördedel är trasig"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Stopp: skörden har stannat"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmhacken trasig: halmen faller i sträng"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Halmhacken trasig: halmen faller ohackad"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begynnande slitage på drivremmarna. De slirar lite under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Måttligt slitage på drivremmarna. En del tappar varvtal under belastning och varvtalslarmet stoppar ibland skörden."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Allvarligt slitage på drivremmarna. Kapaciteten sjunker och stoppen kommer om och om igen."/>

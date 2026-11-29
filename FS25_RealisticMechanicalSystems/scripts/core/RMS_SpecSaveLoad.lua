@@ -527,9 +527,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems._fuelUsageRaw  = 0
     self.spec_RealisticMechanicalSystems.lastBlinkingWarningMessage = ""
     self.spec_RealisticMechanicalSystems.blinkingWarningTimer = 0
-    self.spec_RealisticMechanicalSystems.coldEngineExposureMs = 0
-    self.spec_RealisticMechanicalSystems.coldEngineWarningShown = false
-    self.spec_RealisticMechanicalSystems.pendingSideNotifications = {}
+    self.spec_RealisticMechanicalSystems.isThermalNoticePending = false
 
     RMS_Start.initSpec(self)
     RMS_Exhaust.initSpec(self)
@@ -613,8 +611,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.roofLastRaycastTime = nil
     self.spec_RealisticMechanicalSystems.roofWasStationary = false
     self.spec_RealisticMechanicalSystems.dynamicMotorLoad = 0
-    self.spec_RealisticMechanicalSystems.shownMotorLoad = 0
-    self.spec_RealisticMechanicalSystems.isHarvestLoad = false
+    self.spec_RealisticMechanicalSystems.workMotorLoad = 0
     self.spec_RealisticMechanicalSystems.motorDemand = 0
     self.spec_RealisticMechanicalSystems.rpmDrop = 0
     self.spec_RealisticMechanicalSystems.activeDraftMaxForce = 0

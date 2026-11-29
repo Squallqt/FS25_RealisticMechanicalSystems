@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="四驅"/>
         <text name="rms_hud_drive_auto" text="自動"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="兩輪驅動（前軸分離）"/>
-        <text name="rms_drivetrain_mode_4wd" text="四輪驅動（前軸接合）"/>
-        <text name="rms_drivetrain_mode_auto" text="四輪驅動（自動）"/>
-        <text name="rms_drivetrain_notify_mode" text="驅動模式：%s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="差速鎖已鎖定"/>
-        <text name="rms_drivetrain_notify_lock_off" text="差速鎖已解除"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="傳動系統承受應力！在高附著力地面轉彎時請分離前軸。"/>
         <text name="rms_drivetrain_warning_difflock_windup" text="差速鎖承受應力！請解除差速鎖或減小轉向角度。"/>
         <text name="rms_drivetrain_warning_parkbrake" text="駐車煞車已啟用！"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="駐車煞車未啟用！"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="請啟動發動機以解除駐車煞車"/>
-        <text name="rms_preheat_ignition_message" text="點火開關已打開：正在預熱"/>
-        <text name="rms_preheat_system_failure_message" text="預熱系統故障：無法冷啟動"/>
-        <text name="rms_preheat_start_failed_message" text="發動機未啟動"/>
         <text name="rms_hud_vehicle_notification" text="%s：%s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="進行作業前檢查"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="設定是否在駕駛的機器中顯示除錯視窗。%s鍵也可開啟視窗；多人遊戲中僅管理員可見。"/>
         <text name="rms_debugLog_label" text="詳細記錄"/>
         <text name="rms_debugLog_tooltip" text="設定是否向主控台輸出RMS的詳細記錄，可附在錯誤回報中，無需開啟除錯視窗。"/>
-        <text name="rms_warningMessages_label" text="警告訊息"/>
-        <text name="rms_warningMessages_tooltip" text="設定是否顯示發動機低溫或過熱等警告。因溫度限制動力的訊息始終顯示。"/>
         <text name="rms_serviceInterval_label" text="保養間隔"/>
         <text name="rms_serviceInterval_tooltip" text="設定2010年及以後推出或年份不明的車型兩次更換發動機機油之間的小時數。較舊的車型換油更頻繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
         <text name="rms_vehicleLifespan_label" text="機具使用期限"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="顯示報告"/>
         <text name="rms_log_empty" text="紀錄仍為空"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="過熱保護：功率限制已解除"/>
-        <text name="rms_adblue_title" text="車用尿素"/>
-        <text name="rms_adblue_low_message" text="車用尿素液位低：請加注車用尿素。"/>
-        <text name="rms_adblue_very_low_message" text="車用尿素液位過低：請加注車用尿素。"/>
         <text name="rms_adblue_very_low_derate_message" text="車用尿素液位過低：發動機功率已降低。請加注車用尿素。"/>
-        <text name="rms_adblue_empty_message" text="車用尿素罐已空：請加注車用尿素。"/>
         <text name="rms_adblue_empty_derate_message" text="車用尿素罐已空：發動機功率大幅降低。請加注車用尿素。"/>
-        <text name="rms_adblue_restored_message" text="車用尿素已加注：發動機功率已恢復。"/>
         <text name="rms_breakdown_at_progress_message" text="進行中"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="警告！發動機溫度低，升溫前會持續磨損。"/>
         <text name="rms_spec_overheat_engine_message" text="警告！發動機過熱。"/>
         <text name="rms_spec_overheat_transmission_message" text="警告！變速箱過熱。"/>
+        <text name="rms_spec_overheat_hydraulic_message" text="警告！液壓油過熱。"/>
         <text name="rms_spec_overhaul_partial" text="部分"/>
         <text name="rms_spec_overhaul_standard" text="標準"/>
         <text name="rms_spec_overhaul_full" text="全面"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="啟動輔助僅適用於12 V。"/>
         <text name="rms_charger_error_busy" text="已有充電器連接。"/>
         <text name="rms_charger_error_full" text="這顆電池已充滿。"/>
-        <text name="rms_charger_connected" text="充電器已連接。充電已開始。"/>
-        <text name="rms_charger_disconnected" text="充電器已斷開。"/>
-        <text name="rms_charger_stopped_motor" text="充電停止：發動機啟動"/>
         <text name="rms_charger_error_player_distance" text="下車並走近充電器。"/>
         <text name="rms_charger_mode_start" text="輔助啟動"/>
         <text name="rms_charger_start_ready" text="START已就緒"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="等待：%d秒"/>
         <text name="rms_charger_start_wait" text="兩次啟動之間請等待30秒。"/>
         <text name="rms_charger_unplug_before_start" text="啟動前請斷開充電器或選擇START。"/>
-        <text name="rms_charger_start_connected" text="啟動輔助 (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="為電池充電"/>
 
         <!-- Isolator and codes -->

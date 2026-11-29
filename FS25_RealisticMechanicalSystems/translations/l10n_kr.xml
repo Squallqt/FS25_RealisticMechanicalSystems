@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="자동"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (전륜축 해제)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (전륜축 결합)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD 자동"/>
-        <text name="rms_drivetrain_notify_mode" text="구동 모드: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="차동 잠금 작동"/>
-        <text name="rms_drivetrain_notify_lock_off" text="차동 잠금 해제"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="구동계에 응력이 발생합니다! 접지력이 높은 노면에서 조향하려면 전륜축을 해제하십시오."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="차동 잠금에 부하가 걸리고 있습니다! 잠금을 해제하거나 조향각을 줄이십시오."/>
         <text name="rms_drivetrain_warning_parkbrake" text="주차 브레이크가 체결되어 있습니다!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="주차 브레이크가 체결되어 있지 않습니다!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="주차 브레이크를 해제하려면 엔진 시동을 거십시오"/>
-        <text name="rms_preheat_ignition_message" text="점화 켜짐: 예열 진행 중"/>
-        <text name="rms_preheat_system_failure_message" text="예열 시스템 고장: 저온 시동 불가"/>
-        <text name="rms_preheat_start_failed_message" text="엔진이 시동되지 않음"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="차량 점검"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="운전 중인 기계에 디버그 창을 표시할지 설정합니다. %s 키로도 열 수 있습니다. 멀티플레이에서는 관리자만 볼 수 있습니다."/>
         <text name="rms_debugLog_label" text="상세 로그"/>
         <text name="rms_debugLog_tooltip" text="디버그 창을 열지 않고 RMS의 상세 로그를 콘솔에 보낼지 설정합니다. 오류 보고에 첨부할 수 있습니다."/>
-        <text name="rms_warningMessages_label" text="경고 메시지"/>
-        <text name="rms_warningMessages_tooltip" text="엔진 저온이나 과열 등의 경고를 표시할지 설정합니다. 온도로 인한 출력 제한 메시지는 항상 표시됩니다."/>
         <text name="rms_serviceInterval_label" text="정비 간격"/>
         <text name="rms_serviceInterval_tooltip" text="2010년부터 출시된 모델 또는 출시 연도를 알 수 없는 모델의 엔진 오일 교환 간격을 시간으로 설정합니다. 더 오래된 모델은 더 자주 교환합니다.&#10;2000년부터 2009년까지: %s&#10;1980년부터 1999년까지: %s&#10;1960년부터 1979년까지: %s&#10;1960년 이전: %s"/>
         <text name="rms_vehicleLifespan_label" text="차량 수명"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="보고서 보기"/>
         <text name="rms_log_empty" text="기록이 없습니다"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="과열 보호: 출력 제한 해제"/>
-        <text name="rms_adblue_title" text="요소수"/>
-        <text name="rms_adblue_low_message" text="요소수 잔량 부족: 요소수를 보충하십시오."/>
-        <text name="rms_adblue_very_low_message" text="요소수 잔량 매우 부족: 요소수를 보충하십시오."/>
         <text name="rms_adblue_very_low_derate_message" text="요소수 잔량 매우 부족: 엔진 출력이 제한됩니다. 요소수를 보충하십시오."/>
-        <text name="rms_adblue_empty_message" text="요소수 탱크가 비었습니다: 요소수를 보충하십시오."/>
         <text name="rms_adblue_empty_derate_message" text="요소수 탱크가 비었습니다: 엔진 출력이 크게 제한됩니다. 요소수를 보충하십시오."/>
-        <text name="rms_adblue_restored_message" text="요소수 보충 완료: 엔진 출력이 복구되었습니다."/>
         <text name="rms_breakdown_at_progress_message" text="진행 중"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="경고! 엔진이 차갑습니다. 예열될 때까지 마모됩니다."/>
         <text name="rms_spec_overheat_engine_message" text="경고! 엔진 과열 중."/>
         <text name="rms_spec_overheat_transmission_message" text="경고! 변속기 과열 중."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="경고! 유압유 과열 중."/>
         <text name="rms_spec_overhaul_partial" text="부분"/>
         <text name="rms_spec_overhaul_standard" text="표준"/>
         <text name="rms_spec_overhaul_full" text="전체"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="시동 보조는 12 V에서만 작동합니다."/>
         <text name="rms_charger_error_busy" text="이미 충전기가 연결되어 있습니다."/>
         <text name="rms_charger_error_full" text="이 배터리는 이미 충전되었습니다."/>
-        <text name="rms_charger_connected" text="충전기가 연결되었습니다. 충전이 시작되었습니다."/>
-        <text name="rms_charger_disconnected" text="충전기가 분리되었습니다."/>
-        <text name="rms_charger_stopped_motor" text="충전 중단: 엔진 시동"/>
         <text name="rms_charger_error_player_distance" text="차량에서 내려 충전기에 가까이 가십시오."/>
         <text name="rms_charger_mode_start" text="시동 보조하기"/>
         <text name="rms_charger_start_ready" text="START 준비 완료"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="대기: %d초"/>
         <text name="rms_charger_start_wait" text="시동을 다시 걸기 전에 30초 기다리세요."/>
         <text name="rms_charger_unplug_before_start" text="시동 전에 충전기를 분리하거나 START를 선택하세요."/>
-        <text name="rms_charger_start_connected" text="시동 보조 (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="배터리 충전하기"/>
 
         <!-- Isolator and codes -->

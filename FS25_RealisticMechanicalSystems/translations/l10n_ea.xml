@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4x4"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="4x2 (eje delantero desconectado)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4x4 (eje delantero conectado)"/>
-        <text name="rms_drivetrain_mode_auto" text="4x4 AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Modo de tracción: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Bloqueo de diferencial activado"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Bloqueo de diferencial desactivado"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="¡Transmisión bajo tensión! Desconecta el eje delantero para girar sobre suelo con buen agarre."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="¡Bloqueo de diferencial bajo tensión! Desactívalo o reduce el ángulo de giro."/>
         <text name="rms_drivetrain_warning_parkbrake" text="¡Freno de estacionamiento accionado!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="¡Freno de estacionamiento sin accionar!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Arranca el motor para liberar el freno de estacionamiento"/>
-        <text name="rms_preheat_ignition_message" text="Contacto encendido: precalentamiento en curso"/>
-        <text name="rms_preheat_system_failure_message" text="Fallo del sistema de precalentamiento: arranque en frío no disponible"/>
-        <text name="rms_preheat_start_failed_message" text="El motor no arrancó"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Comprobar el vehículo"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Establece si la ventana de depuración se muestra en la máquina que conduces. La tecla %s también la abre; en multijugador, solo la ven los administradores."/>
         <text name="rms_debugLog_label" text="Registro detallado"/>
         <text name="rms_debugLog_tooltip" text="Establece si la consola recibe los registros detallados de RMS, para adjuntarlos a un informe de error, sin abrir la ventana de depuración."/>
-        <text name="rms_warningMessages_label" text="Mensajes de advertencia"/>
-        <text name="rms_warningMessages_tooltip" text="Establece si se muestran avisos como motor frío o sobrecalentamiento. Los mensajes de limitación térmica de potencia se muestran siempre."/>
         <text name="rms_serviceInterval_label" text="Espaciado del mantenimiento"/>
         <text name="rms_serviceInterval_tooltip" text="Establece las horas entre dos cambios de aceite del motor de un modelo lanzado desde 2010 o de año desconocido. Un modelo más antiguo cambia el aceite más a menudo:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Vida útil del vehículo"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Mostrar informe"/>
         <text name="rms_log_empty" text="El registro aún está vacío"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Protección térmica: limitación de potencia desactivada"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Nivel de AdBlue bajo: recargue AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Nivel de AdBlue muy bajo: recargue AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Nivel de AdBlue muy bajo: potencia del motor reducida. Recargue AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Tanque de AdBlue vacío: recargue AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Tanque de AdBlue vacío: potencia del motor muy reducida. Recargue AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue recargado: potencia del motor restablecida."/>
         <text name="rms_breakdown_at_progress_message" text="en curso"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="¡Atención! Motor frío: se desgasta hasta que se calienta."/>
         <text name="rms_spec_overheat_engine_message" text="¡Atención! Sobrecalentamiento del motor."/>
         <text name="rms_spec_overheat_transmission_message" text="¡Atención! Sobrecalentamiento de la transmisión."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="¡Atención! Sobrecalentamiento del aceite hidráulico."/>
         <text name="rms_spec_overhaul_partial" text="Parcial"/>
         <text name="rms_spec_overhaul_standard" text="Estándar"/>
         <text name="rms_spec_overhaul_full" text="Completa"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="La ayuda de arranque solo funciona a 12 V."/>
         <text name="rms_charger_error_busy" text="Ya hay un cargador conectado."/>
         <text name="rms_charger_error_full" text="Esta batería ya está cargada."/>
-        <text name="rms_charger_connected" text="Cargador conectado. Recarga iniciada."/>
-        <text name="rms_charger_disconnected" text="Cargador desconectado."/>
-        <text name="rms_charger_stopped_motor" text="Recarga detenida: arranque"/>
         <text name="rms_charger_error_player_distance" text="Acércate al cargador a pie."/>
         <text name="rms_charger_mode_start" text="Ayudar al arranque"/>
         <text name="rms_charger_start_ready" text="START listo"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Espera: %d s"/>
         <text name="rms_charger_start_wait" text="Espera los 30 segundos entre dos arranques."/>
         <text name="rms_charger_unplug_before_start" text="Desconecta el cargador o elige START antes de arrancar."/>
-        <text name="rms_charger_start_connected" text="Ayuda de arranque (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Recargar la batería"/>
 
         <!-- Isolator and codes -->

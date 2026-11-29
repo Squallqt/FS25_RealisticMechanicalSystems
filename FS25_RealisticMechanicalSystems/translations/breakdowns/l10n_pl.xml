@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Wada"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Układ działa normalnie, ale przegląd wykazał wadliwą część. Część nie zapewnia już żadnego marginesu bezpieczeństwa, dlatego zaleca się jej profilaktyczną wymianę, aby uniknąć nagłej awarii."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akumulator zbyt słaby"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Zimny akumulator trakcyjny: zasięg i moc zmniejszone"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Układ działa normalnie, ale opiera się wyłącznie na naprawie tymczasowej. Aby uniknąć awarii pod obciążeniem, zaleca się jak najszybszą pełną wymianę części."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Zużyte łożyska turbosprężarki. Słychać lekki świst, a przy wysokich obrotach pojawia się niewielka utrata mocy."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Nieszczelne uszczelnienia turbosprężarki. Wyraźna utrata mocy i zwiększone zużycie paliwa."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Silnik przeszedł w tryb ochronny. Moc jest ograniczona do czasu spadku temperatury."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Ochrona przed przegrzaniem: moc zmniejszona"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Ochrona przed przegrzaniem nasila się. Silnik dostarcza już tylko połowę mocy."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Ochrona przed przegrzaniem: moc zmniejszona o połowę"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lekkie uszkodzenie pompy oleju. Niższe ciśnienie, niewielki spadek momentu obrotowego silnika, wzrost temperatury i delikatne stuki mechaniczne."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Umiarkowane uszkodzenie pompy oleju. Ciśnienie oleju jest zbyt niskie, moment obrotowy silnika wyraźnie spada, temperatura rośnie, a stuki mechaniczne są dobrze słyszalne."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Poważne uszkodzenie pompy oleju. Ciśnienie oleju jest krytycznie niskie, moment obrotowy silnika mocno spada, przegrzanie jest prawdopodobne, stuki są silne i może dochodzić do gaśnięcia silnika."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Zbiór niemożliwy: zespół żniwny jest uszkodzony"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Zapchanie: zbiór został zatrzymany"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Rozdrabniacz uszkodzony: słoma spada w pokos"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Rozdrabniacz uszkodzony: słoma spada nierozdrobniona"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Początkowe zużycie pasów napędowych. Lekko ślizgają się pod obciążeniem."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Umiarkowane zużycie pasów napędowych. Zespół zwalnia pod obciążeniem, a alarm obrotów czasem zatrzymuje zbiór."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Poważne zużycie pasów napędowych. Wydajność spada, a postoje wciąż się powtarzają."/>
