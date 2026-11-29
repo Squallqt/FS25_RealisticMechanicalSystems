@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defekt"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Systemet fungerer normalt, men inspektionen har afsløret en defekt del. Delen har ingen sikkerhedsmargen tilbage, og en forebyggende udskiftning anbefales for at undgå et pludseligt svigt."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteriet er for svagt"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Traktionsbatteri koldt: rækkevidde og effekt reduceret"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Systemet fungerer normalt, men hviler helt på en nødreparation. For at undgå et svigt under belastning anbefales en fuld udskiftning af delene hurtigst muligt."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Slidte turboladerlejer. En svag hvinen kan høres, og der er et let effekttab ved højt omdrejningstal."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Utætte pakninger i turboladeren. Mærkbart effekttab og øget brændstofforbrug."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motoren er gået i beskyttelsestilstand. Effekten er begrænset, indtil temperaturen falder igen."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Overophedningsbeskyttelse: effekt reduceret"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Overophedningsbeskyttelsen griber hårdere ind. Motoren leverer kun halvdelen af sin effekt."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Overophedningsbeskyttelse: effekt halveret"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Let fejlfunktion i oliepumpen. Olietrykket er lavere, motormomentet falder en smule, motortemperaturen stiger, og der kan opstå mekaniske bankelyde."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat fejlfunktion i oliepumpen. Olietrykket er utilstrækkeligt, motormomentet falder tydeligt, motortemperaturen stiger, og de mekaniske bankelyde er klart hørbare."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig fejlfunktion i oliepumpen. Olietrykket er kritisk, motormomentet falder kraftigt, overophedning er sandsynlig, bankelydene er voldsomme, og motoren kan gå i stå."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Høst umulig: en høstdel er i stykker"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tilstopning: høsten er stoppet"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Snitter i stykker: halmen falder i skår"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Snitter i stykker: halmen falder usnittet"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begyndende slid på drivremmene. De glider lidt under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderat slid på drivremmene. En del sakker under belastning, og omdrejningsalarmen stopper af og til høsten."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Alvorligt slid på drivremmene. Kapaciteten falder, og stoppene kommer igen og igen."/>

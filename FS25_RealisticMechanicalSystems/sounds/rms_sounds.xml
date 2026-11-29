@@ -419,6 +419,5 @@
         <lowpassGain indoor="0.50" outdoor="1.00" />
         <randomization minVolume="0.0" maxVolume="0.1" isInside="true" isOutside="true" />
     </inspection>
-    <notification2D file="$data/sounds/ui/uiNotification.ogg" volume="1.0" pitch="1.0" />
     <maintenanceCompleted2D file="$data/sounds/ui/uiConfigWrench.ogg" volume="1.0" pitch="1.0" />
 </sounds>

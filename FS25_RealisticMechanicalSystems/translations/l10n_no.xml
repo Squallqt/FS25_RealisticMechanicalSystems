@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Bakhjulstrekk (forakselen frakoblet)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Firehjulstrekk (forakselen tilkoblet)"/>
-        <text name="rms_drivetrain_mode_auto" text="Firehjulstrekk AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Trekkmodus: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differensialsperre aktivert"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differensialsperre deaktivert"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Drivlinjen er belastet! Koble fra forakselen før du svinger på underlag med godt feste."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Differensialsperren er belastet! Deaktiver den, eller sving mindre."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeringsbremsen er satt på!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeringsbremsen er ikke satt på!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start motoren for å slippe parkeringsbremsen"/>
-        <text name="rms_preheat_ignition_message" text="Tenningen er på: forvarming pågår"/>
-        <text name="rms_preheat_system_failure_message" text="Svikt i forvarmingssystemet: kaldstart er ikke mulig"/>
-        <text name="rms_preheat_start_failed_message" text="Motoren startet ikke"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Kontroller kjøretøyet"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Angir hvorvidt feilsøkingsvinduet vises i maskinen du kjører. Tasten %s åpner det også; i flerspiller ser bare administratorer det."/>
         <text name="rms_debugLog_label" text="Detaljert logg"/>
         <text name="rms_debugLog_tooltip" text="Angir hvorvidt konsollen får de detaljerte loggene fra RMS, til å legge ved en feilrapport, uten å åpne feilsøkingsvinduet."/>
-        <text name="rms_warningMessages_label" text="Varselmeldinger"/>
-        <text name="rms_warningMessages_tooltip" text="Angir hvorvidt advarsler som kald motor eller overoppheting vises. Meldinger om termisk effektbegrensning vises alltid."/>
         <text name="rms_serviceInterval_label" text="Avstand mellom service"/>
         <text name="rms_serviceInterval_tooltip" text="Angir timene mellom to motoroljeskift på en modell lansert fra 2010 eller med ukjent år. En eldre modell får oljeskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Kjøretøyets levetid"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Vis rapport"/>
         <text name="rms_log_empty" text="Loggen er fortsatt tom"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Termisk vern: effektbegrensningen opphevet"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Lavt AdBlue-nivå: fyll på AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Svært lavt AdBlue-nivå: fyll på AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Svært lavt AdBlue-nivå: motoreffekten er redusert. Fyll på AdBlue."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-tanken er tom: fyll på AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tanken er tom: motoreffekten er kraftig redusert. Fyll på AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue fylt på: motoreffekten er gjenopprettet."/>
         <text name="rms_breakdown_at_progress_message" text="pågår"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Advarsel! Motoren er kald: den slites til den er varm."/>
         <text name="rms_spec_overheat_engine_message" text="Advarsel! Motoren overopphetes."/>
         <text name="rms_spec_overheat_transmission_message" text="Advarsel! Transmisjonen overopphetes."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Advarsel! Hydraulikkoljen overopphetes."/>
         <text name="rms_spec_overhaul_partial" text="Delvis"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Fullstendig"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Starthjelp fungerer bare ved 12 V."/>
         <text name="rms_charger_error_busy" text="En lader er allerede tilkoblet."/>
         <text name="rms_charger_error_full" text="Dette batteriet er allerede ladet."/>
-        <text name="rms_charger_connected" text="Lader tilkoblet. Lading startet."/>
-        <text name="rms_charger_disconnected" text="Lader frakoblet."/>
-        <text name="rms_charger_stopped_motor" text="Ladestopp: motorstart"/>
         <text name="rms_charger_error_player_distance" text="Gå bort til laderen."/>
         <text name="rms_charger_mode_start" text="Gi starthjelp"/>
         <text name="rms_charger_start_ready" text="START klar"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Vent: %d s"/>
         <text name="rms_charger_start_wait" text="Vent de 30 sekundene mellom to starter."/>
         <text name="rms_charger_unplug_before_start" text="Koble fra laderen eller velg START før motorstart."/>
-        <text name="rms_charger_start_connected" text="Starthjelp (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Lad batteriet"/>
 
         <!-- Isolator and codes -->

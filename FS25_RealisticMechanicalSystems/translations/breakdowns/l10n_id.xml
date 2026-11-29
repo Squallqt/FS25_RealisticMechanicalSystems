@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Cacat"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Sistem berfungsi normal, tetapi inspeksi mengungkap suku cadang yang cacat. Suku cadang tersebut tidak lagi memiliki margin keselamatan, sehingga penggantian pencegahan disarankan untuk menghindari kegagalan mendadak."/>
         <text name="rms_breakdowns_dead_battery_message" text="Baterai terlalu lemah"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Baterai traksi dingin: jarak tempuh dan daya berkurang"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Sistem berfungsi normal, tetapi sepenuhnya bergantung pada perbaikan sementara. Untuk menghindari kerusakan saat dibebani, penggantian lengkap suku cadang disarankan sesegera mungkin."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Bantalan turbocharger aus. Terdengar siulan halus dan terjadi sedikit kehilangan daya pada putaran mesin tinggi."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Seal turbocharger bocor. Kehilangan daya terasa jelas dan konsumsi bahan bakar meningkat."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Mesin memasuki mode perlindungan. Daya dibatasi hingga suhu turun."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Perlindungan panas berlebih: daya dikurangi"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Perlindungan panas berlebih diperketat. Mesin hanya menghasilkan separuh dayanya."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Perlindungan panas berlebih: daya dikurangi separuh"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Gangguan ringan pada pompa oli. Tekanan oli berkurang, torsi mesin sedikit menurun, suhu mesin meningkat, dan ketukan mekanis dapat muncul."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Gangguan sedang pada pompa oli. Tekanan oli tidak memadai, torsi mesin jelas menurun, suhu mesin meningkat, dan ketukan mekanis terdengar jelas."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Gangguan berat pada pompa oli. Tekanan oli sangat rendah, torsi mesin turun drastis, panas berlebih mungkin terjadi, ketukan mekanis sangat kuat, dan mesin dapat mati."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Panen tidak mungkin: satu bagian panen rusak"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Penyumbatan: panen terhenti"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Pencacah rusak: jerami jatuh membentuk barisan"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Pencacah rusak: jerami jatuh tanpa dicacah"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Awal keausan sabuk penggerak. Sabuk sedikit selip saat terbebani."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Keausan sedang pada sabuk penggerak. Satu bagian melambat saat terbebani dan alarm putaran sesekali menghentikan panen."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Keausan berat pada sabuk penggerak. Kapasitas turun dan penghentian terjadi berulang kali."/>

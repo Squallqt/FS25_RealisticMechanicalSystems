@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4駆"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2駆（前輪駆動解除）"/>
-        <text name="rms_drivetrain_mode_4wd" text="4駆（前輪駆動作動）"/>
-        <text name="rms_drivetrain_mode_auto" text="4駆 AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="駆動モード：%s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="デフロック作動"/>
-        <text name="rms_drivetrain_notify_lock_off" text="デフロック解除"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="駆動系に応力がかかっています！グリップの高い路面で旋回する場合は前輪駆動を解除してください。"/>
         <text name="rms_drivetrain_warning_difflock_windup" text="デフロックに応力がかかっています！解除するか、舵角を小さくしてください。"/>
         <text name="rms_drivetrain_warning_parkbrake" text="駐車ブレーキが作動しています！"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="駐車ブレーキが作動していません！"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="駐車ブレーキを解除するにはエンジンを始動してください"/>
-        <text name="rms_preheat_ignition_message" text="イグニッションON：予熱中"/>
-        <text name="rms_preheat_system_failure_message" text="予熱システム故障：冷間始動不可"/>
-        <text name="rms_preheat_start_failed_message" text="エンジンを始動できませんでした"/>
         <text name="rms_hud_vehicle_notification" text="%s：%s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="車両を点検"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="運転中の車両にデバッグ画面を表示するか設定します。%sキーでも開けます。マルチプレイでは管理者だけに表示されます。"/>
         <text name="rms_debugLog_label" text="詳細ログ"/>
         <text name="rms_debugLog_tooltip" text="デバッグ画面を開かずに、RMSの詳細なログをコンソールに出力するか設定します。不具合の報告に添付できます。"/>
-        <text name="rms_warningMessages_label" text="警告メッセージ"/>
-        <text name="rms_warningMessages_tooltip" text="エンジンの冷えや過熱などの警告を表示するか設定します。温度による出力制限のメッセージは常に表示されます。"/>
         <text name="rms_serviceInterval_label" text="整備の間隔"/>
         <text name="rms_serviceInterval_tooltip" text="2010年以降に発売されたモデル、または発売年不明のモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
         <text name="rms_vehicleLifespan_label" text="車両耐用期間"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="報告書を表示"/>
         <text name="rms_log_empty" text="履歴はまだありません"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="過熱保護：出力制限が解除されました"/>
-        <text name="rms_adblue_title" text="尿素水"/>
-        <text name="rms_adblue_low_message" text="尿素水の残量が少なくなっています：尿素水を補給してください。"/>
-        <text name="rms_adblue_very_low_message" text="尿素水の残量がわずかです：尿素水を補給してください。"/>
         <text name="rms_adblue_very_low_derate_message" text="尿素水の残量がわずかです：エンジン出力が低下しています。尿素水を補給してください。"/>
-        <text name="rms_adblue_empty_message" text="尿素水タンクが空です：尿素水を補給してください。"/>
         <text name="rms_adblue_empty_derate_message" text="尿素水タンクが空です：エンジン出力が大きく低下しています。尿素水を補給してください。"/>
-        <text name="rms_adblue_restored_message" text="尿素水を補給しました：エンジン出力が回復しました。"/>
         <text name="rms_breakdown_at_progress_message" text="進行中"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="警告！エンジンが冷えています。温まるまで摩耗が進みます。"/>
         <text name="rms_spec_overheat_engine_message" text="警告！エンジンが過熱しています。"/>
         <text name="rms_spec_overheat_transmission_message" text="警告！ミッションが過熱しています。"/>
+        <text name="rms_spec_overheat_hydraulic_message" text="警告！作動油が過熱しています。"/>
         <text name="rms_spec_overhaul_partial" text="部分"/>
         <text name="rms_spec_overhaul_standard" text="標準"/>
         <text name="rms_spec_overhaul_full" text="完全"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="エンジン始動補助は12 Vでのみ使用できます。"/>
         <text name="rms_charger_error_busy" text="充電器がすでに接続されています。"/>
         <text name="rms_charger_error_full" text="このバッテリーは充電済みです。"/>
-        <text name="rms_charger_connected" text="充電器を接続しました。充電を開始します。"/>
-        <text name="rms_charger_disconnected" text="充電器を取り外しました。"/>
-        <text name="rms_charger_stopped_motor" text="充電中断：エンジン始動"/>
         <text name="rms_charger_error_player_distance" text="徒歩で充電器に近づいてください。"/>
         <text name="rms_charger_mode_start" text="始動を補助する"/>
         <text name="rms_charger_start_ready" text="START準備完了"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="待機：%d秒"/>
         <text name="rms_charger_start_wait" text="次の始動まで30秒待ってください。"/>
         <text name="rms_charger_unplug_before_start" text="始動前に充電器を外すか、STARTを選択してください。"/>
-        <text name="rms_charger_start_connected" text="エンジン始動補助 (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="バッテリーを充電する"/>
 
         <!-- Isolator and codes -->

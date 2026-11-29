@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="质量问题"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="系统运行正常，但检查发现了一个有质量问题的部件。该部件已没有安全余量，建议预防性更换，以避免突然失效。"/>
         <text name="rms_breakdowns_dead_battery_message" text="电池电力不足"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="动力电池低温：续航和功率降低"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="系统运行正常，但完全依赖临时修理。为避免负载下发生故障，建议尽快彻底更换相关部件。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="涡轮增压器轴承磨损。可听到轻微尖鸣声，高转速时功率略有下降。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="涡轮增压器密封处有油液外流。功率明显下降，燃油消耗增加。"/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="发动机已进入保护模式。温度下降前，功率会受到限制。"/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="过热保护：功率降低"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="过热保护进一步加强。发动机只能输出一半功率。"/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="过热保护：功率减半"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="机油泵发生轻微故障。机油压力降低，发动机扭矩略有下降，发动机温度升高，并可能出现机械撞击声。"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="机油泵发生中度故障。机油压力不足，发动机扭矩明显下降，发动机温度升高，并能清楚听到机械撞击声。"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="机油泵发生严重故障。机油压力降至不安全水平，发动机扭矩大幅下降，很可能过热，机械撞击严重，并可能停止运转。"/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="无法收获：一个收获部件已损坏"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="堵塞：收获已停止"/>
         <text name="rms_breakdowns_chopper_failure_message" text="切碎器损坏：秸秆落成草条"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="切碎器损坏：秸秆未经切碎直接落下"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="部件传动带开始磨损。负载时略有打滑。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="部件传动带中度磨损。某个部件负载时转速下降，转速报警有时会停止收获。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="部件传动带严重磨损。通过量下降，停机反复发生。"/>

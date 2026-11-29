@@ -4245,7 +4245,6 @@ RMS_HudLayout = {
         readingRule = 58.5,
         panel = 116
     },
-    left = -252.1944,
     slices = {
         ["rms_HudGlass.dial_screen"] = {
             box = { -133.75, -110.75, 132.25, 110.75 }

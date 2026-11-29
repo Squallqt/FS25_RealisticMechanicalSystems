@@ -1175,14 +1175,11 @@ addBreakdown("COLD_TRACTION_BATTERY", {
         isCanProgress = never
 }, {
     { { "FUEL_CONSUMPTION_MODIFIER", 0.1 }, { "ENGINE_TORQUE_MODIFIER", -0.05 }, severity = REDUCED_POWER },
-    { { "FUEL_CONSUMPTION_MODIFIER", 0.25, { message = "rms_breakdowns_cold_traction_battery_message" } },
-        { "ENGINE_TORQUE_MODIFIER", -0.1 }, severity = REDUCED_POWER,
+    { { "FUEL_CONSUMPTION_MODIFIER", 0.25 }, { "ENGINE_TORQUE_MODIFIER", -0.1 }, severity = REDUCED_POWER,
         lamps = { { db.TRACTION_BATTERY, color.COOL }, { db.LIMITED_POWER, color.WARNING } } },
-    { { "FUEL_CONSUMPTION_MODIFIER", 0.5, { message = "rms_breakdowns_cold_traction_battery_message" } },
-        { "ENGINE_TORQUE_MODIFIER", -0.25 }, severity = REDUCED_POWER,
+    { { "FUEL_CONSUMPTION_MODIFIER", 0.5 }, { "ENGINE_TORQUE_MODIFIER", -0.25 }, severity = REDUCED_POWER,
         lamps = { { db.TRACTION_BATTERY, color.COOL }, { db.LIMITED_POWER, color.WARNING } } },
-    { { "FUEL_CONSUMPTION_MODIFIER", 1.0, { message = "rms_breakdowns_cold_traction_battery_message" } },
-        { "ENGINE_TORQUE_MODIFIER", -0.4 }, severity = REDUCED_POWER,
+    { { "FUEL_CONSUMPTION_MODIFIER", 1.0 }, { "ENGINE_TORQUE_MODIFIER", -0.4 }, severity = REDUCED_POWER,
         lamps = { { db.TRACTION_BATTERY, color.COOL }, { db.LIMITED_POWER, color.WARNING } } }
 })
 
@@ -1213,11 +1210,9 @@ addBreakdown("ENGINE_THERMAL_PROTECTION", {
     isPartFault = false, system = systems.ENGINE, part = parts.VEHICLE, isApplicable = getHasThermalProtection,
         isCanProgress = never
 }, {
-    { { "ENGINE_THERMAL_TORQUE_LIMIT", 0.8, { message = "rms_breakdowns_overheat_protection_stage1_message" } },
-        severity = REDUCED_POWER, description = "rms_breakdowns_overheat_protection_stage1_description",
+    { { "ENGINE_THERMAL_TORQUE_LIMIT", 0.8 }, severity = REDUCED_POWER, description = "rms_breakdowns_overheat_protection_stage1_description",
         lamps = { { db.WARNING, color.WARNING }, { db.LIMITED_POWER, color.WARNING } } },
-    { { "ENGINE_THERMAL_TORQUE_LIMIT", 0.5, { message = "rms_breakdowns_overheat_protection_stage2_message" } },
-        severity = REDUCED_POWER, description = "rms_breakdowns_overheat_protection_stage2_description",
+    { { "ENGINE_THERMAL_TORQUE_LIMIT", 0.5 }, severity = REDUCED_POWER, description = "rms_breakdowns_overheat_protection_stage2_description",
         lamps = { { db.WARNING, color.CRITICAL }, { db.LIMITED_POWER, color.WARNING } } }
 })
 

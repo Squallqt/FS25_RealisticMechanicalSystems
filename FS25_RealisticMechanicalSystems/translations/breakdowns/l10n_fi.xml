@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Vika"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Järjestelmä toimii normaalisti, mutta tarkastuksessa havaittiin viallinen osa. Osa ei enää tarjoa turvamarginaalia, joten ennaltaehkäisevää vaihtoa suositellaan äkillisen vian välttämiseksi."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akku liian heikko"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Ajoakku kylmä: toimintamatka ja teho alentuneet"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Järjestelmä toimii normaalisti, mutta on täysin tilapäiskorjauksen varassa. Osat kannattaa vaihtaa kokonaan mahdollisimman pian, jotta vältetään vika kuormituksessa."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Turboahdinlaakerien kuluminen. Kuuluu heikko vinkuna ja pienehkö tehonlasku suurilla kierroksilla."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Turboahtimen tiivisteet vuotavat. Teho laskee selvästi ja polttoaineen kulutus kasvaa."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Moottori on siirtynyt suojaustilaan. Teho on rajoitettu, kunnes lämpötila laskee."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Ylikuumenemissuoja: teho alennettu"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Ylikuumenemissuoja tehostuu. Moottori tuottaa enää puolet tehostaan."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Ylikuumenemissuoja: teho alennettu puoleen"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lievä öljypumpun toimintahäiriö. Öljynpaine on alentunut, moottorin vääntömomentti on hieman alentunut, moottorin lämpötila on kohonnut ja mekaaninen kopina saattaa esiintyä."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Kohtalainen öljypumpun toimintahäiriö. Öljynpaine on riittämätön, moottorin vääntömomentti on havaittavasti alentunut, moottorin lämpötila on noussut ja mekaaninen kopina on selvästi kuultavissa."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Vakava öljypumpun toimintahäiriö. Öljynpaine on kriittisen alhainen, moottorin vääntömomentti on voimakkaasti alentunut, moottorin ylikuumeneminen on todennäköistä, mekaaninen kopina on voimakasta ja moottorin sammuminen on mahdollista."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Korjuu mahdoton: korjuuosa on rikki"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tukos: korjuu on pysähtynyt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Silppuri rikki: oljet putoavat karhoon"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Silppuri rikki: oljet putoavat silppuamatta"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Vetohihnojen alkava kuluminen. Ne luistavat hieman kuormituksessa."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Vetohihnojen kohtalainen kuluminen. Osa hidastuu kuormituksessa, ja kierroslukuhälytys pysäyttää toisinaan korjuun."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Vetohihnojen vakava kuluminen. Kapasiteetti laskee, ja pysähdykset toistuvat yhä uudelleen."/>

@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defect"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Sistemul funcționează normal, dar inspecția a descoperit o piesă defectă. Piesa nu mai oferă nicio marjă de siguranță, așadar se recomandă înlocuirea preventivă pentru a evita o avarie bruscă."/>
         <text name="rms_breakdowns_dead_battery_message" text="Baterie prea slabă"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Baterie de tracțiune rece: autonomie și putere reduse"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Sistemul funcționează normal, dar depinde în întregime de o reparație provizorie. Pentru a evita o avarie sub sarcină, se recomandă înlocuirea completă a pieselor cât mai curând posibil."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Rulmenți uzați ai turbocompresorului. Se aude un șuierat slab și apare o ușoară pierdere de putere la turație ridicată."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Garnituri neetanșe ale turbocompresorului. Pierdere vizibilă de putere și consum crescut de combustibil."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motorul a intrat în modul de protecție. Puterea este limitată până când temperatura scade."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protecție la supraîncălzire: putere redusă"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Protecția la supraîncălzire se intensifică. Motorul mai furnizează doar jumătate din putere."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Protecție la supraîncălzire: putere redusă la jumătate"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Defecțiune ușoară a pompei de ulei. Presiunea uleiului este redusă, cuplul motor scade ușor, temperatura motorului crește și pot apărea bătăi mecanice."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Defecțiune moderată a pompei de ulei. Presiunea uleiului este insuficientă, cuplul motor scade vizibil, temperatura motorului crește, iar bătăile mecanice sunt clar audibile."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Defecțiune gravă a pompei de ulei. Presiunea uleiului este critică, cuplul motor scade puternic, supraîncălzirea este probabilă, bătăile mecanice sunt puternice și motorul se poate opri."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Recoltare imposibilă: un organ de recoltare este rupt"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Înfundare: recoltarea s-a oprit"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Tocător defect: paiele cad în brazdă"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Tocător defect: paiele cad netocate"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Uzură incipientă a curelelor de transmisie. Patinează puțin sub sarcină."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Uzură moderată a curelelor de transmisie. Un organ încetinește sub sarcină, iar alarma de turație oprește uneori recoltarea."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Uzură gravă a curelelor de transmisie. Debitul scade, iar opririle revin mereu."/>

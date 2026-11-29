@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Hátsókerék-hajtás (első híd kikapcsolva)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Összkerékhajtás (első híd bekapcsolva)"/>
-        <text name="rms_drivetrain_mode_auto" text="Automatikus összkerékhajtás"/>
-        <text name="rms_drivetrain_notify_mode" text="Hajtásmód: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differenciálzár bekapcsolva"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differenciálzár kioldva"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="A hajtáslánc terhelés alatt áll! Tapadós talajon kanyarodás előtt kapcsold ki az összkerékhajtást."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="A differenciálzár feszül! Oldd ki, vagy csökkentsd a kormányzási szöget."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Behúzott rögzítőfék!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="A rögzítőfék nincs behúzva!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="A rögzítőfék kiengedéséhez indítsd be a motort"/>
-        <text name="rms_preheat_ignition_message" text="Gyújtás bekapcsolva: előizzítás folyamatban"/>
-        <text name="rms_preheat_system_failure_message" text="Az előizzító rendszer hibája: hidegindítás nem lehetséges"/>
-        <text name="rms_preheat_start_failed_message" text="A motor nem indult el"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Jármű ellenőrzése"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Meghatározza, hogy megjelenjen-e a hibakereső ablak a vezetett gépben. A %s billentyű is megnyitja; többjátékos módban csak az adminisztrátorok látják."/>
         <text name="rms_debugLog_label" text="Részletes napló"/>
         <text name="rms_debugLog_tooltip" text="Meghatározza, hogy a konzol megkapja-e az RMS részletes naplóit hibajelentéshez csatolásra, a hibakereső ablak megnyitása nélkül."/>
-        <text name="rms_warningMessages_label" text="Figyelmeztető üzenetek"/>
-        <text name="rms_warningMessages_tooltip" text="Meghatározza, hogy megjelenjenek-e a figyelmeztetések, például hideg motor vagy túlmelegedés esetén. A hő miatti teljesítménykorlátozás üzenetei mindig megjelennek."/>
         <text name="rms_serviceInterval_label" text="Karbantartások távolsága"/>
         <text name="rms_serviceInterval_tooltip" text="Meghatározza a két motorolajcsere közötti órákat a 2010-ben vagy később bevezetett, illetve ismeretlen évű modelleknél. A régebbi modellek gyakrabban kapnak olajcserét:&#10;2000 és 2009 között: %s&#10;1980 és 1999 között: %s&#10;1960 és 1979 között: %s&#10;1960 előtt: %s"/>
         <text name="rms_vehicleLifespan_label" text="Jármű élettartama"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Jelentés megnyitása"/>
         <text name="rms_log_empty" text="A napló üres"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Hővédelem: a teljesítménykorlátozás megszűnt"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Alacsony AdBlue-szint: töltsön utána AdBlue-t."/>
-        <text name="rms_adblue_very_low_message" text="Nagyon alacsony AdBlue-szint: töltsön utána AdBlue-t."/>
         <text name="rms_adblue_very_low_derate_message" text="Nagyon alacsony AdBlue-szint: a motor teljesítménye csökkentve. Töltsön utána AdBlue-t."/>
-        <text name="rms_adblue_empty_message" text="Az AdBlue-tartály üres: töltsön utána AdBlue-t."/>
         <text name="rms_adblue_empty_derate_message" text="Az AdBlue-tartály üres: a motor teljesítménye erősen csökkentve. Töltsön utána AdBlue-t."/>
-        <text name="rms_adblue_restored_message" text="AdBlue feltöltve: a motor teljesítménye helyreállt."/>
         <text name="rms_breakdown_at_progress_message" text="folyamatban"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="A motor hideg! Amíg fel nem melegszik, kopik."/>
         <text name="rms_spec_overheat_engine_message" text="Figyelem! A motor túlmelegszik."/>
         <text name="rms_spec_overheat_transmission_message" text="Figyelem! A váltó túlmelegszik."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Figyelem! A hidraulikaolaj túlmelegszik."/>
         <text name="rms_spec_overhaul_partial" text="Részleges"/>
         <text name="rms_spec_overhaul_standard" text="Normál"/>
         <text name="rms_spec_overhaul_full" text="Teljes"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Az indítássegítés csak 12 V-on működik."/>
         <text name="rms_charger_error_busy" text="Már csatlakozik egy töltő."/>
         <text name="rms_charger_error_full" text="Ez az akkumulátor már fel van töltve."/>
-        <text name="rms_charger_connected" text="Töltő csatlakoztatva. Töltés elindítva."/>
-        <text name="rms_charger_disconnected" text="Töltő leválasztva."/>
-        <text name="rms_charger_stopped_motor" text="Töltés leállt: indítás"/>
         <text name="rms_charger_error_player_distance" text="Gyalog menj a töltőhöz."/>
         <text name="rms_charger_mode_start" text="Indítás segítése"/>
         <text name="rms_charger_start_ready" text="START kész"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Várakozás: %d s"/>
         <text name="rms_charger_start_wait" text="Két indítás között várj 30 másodpercet."/>
         <text name="rms_charger_unplug_before_start" text="Indítás előtt válaszd le a töltőt vagy válaszd a START módot."/>
-        <text name="rms_charger_start_connected" text="Indítássegítés (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Akkumulátor feltöltése"/>
 
         <!-- Isolator and codes -->

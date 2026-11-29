@@ -2164,8 +2164,7 @@ local function updateChopperFailure(vehicle)
     if state.status == "IDLE" then
         state.status = "ALARMED"
         RMS_Breakdowns.soundShaftAlarm(vehicle)
-        RMS_EffectSyncEvent.send(vehicle, "CHOPPER_FAILURE", isSwath and "SWATH" or "UNCHOPPED")
-        showWarning(vehicle, isSwath and "rms_breakdowns_chopper_failure_message" or "rms_breakdowns_chopper_failure_unchopped_message", 4000)
+        RMS_EffectSyncEvent.send(vehicle, "CHOPPER_FAILURE", "BROKEN")
     end
 end
 

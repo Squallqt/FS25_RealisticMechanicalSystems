@@ -63,18 +63,63 @@ local function updateActiveDraftStats(vehicle)
     spec.activeDraftEffectiveForceCap = result.effectiveForceCap
 end
 
----Stores the load asked of the engine, the harvest load while a harvest loads it, and the engine load at stock power
+---Returns the load the engine carries beside a harvest: moving the machine and turning what it drives, over what it gives at its speed
+-- @param table vehicle vehicle
+-- @param table motor motor
+-- @return float load load, 1 at full load
+local function getWorkLoad(vehicle, motor)
+    local rpm = motor:getLastRealMotorRpm()
+    if rpm <= 0 then
+        return 0
+    end
+    local rotSpeed = rpm * math.pi / 30
+    local netTorque = motor:getTorqueCurveValue(rpm) - motor:getDampingRateFullThrottle() * rotSpeed
+    local organPower = RMS_HarvestLoad.getOrganPower(vehicle)
+    local skipped = {}
+    local power = 0
+    if organPower ~= nil then
+        skipped[vehicle] = true
+        for cutter in pairs(vehicle.spec_combine.attachedCutters) do
+            skipped[cutter] = true
+        end
+        power = organPower + RMS_HarvestLoad.getPropulsionPower(vehicle)
+    elseif not getIsSleeping(vehicle.rootNode) then
+        local pedal = math.abs(motor.lastAcceleratorPedal)
+        local friction = (motor:getDampingRateFullThrottle() * pedal + motor:getDampingRateZeroThrottleClutchEngaged() * (1 - pedal))
+            * motor:getMotorRotSpeed()
+        power = math.max(motor.lastMotorAppliedTorque - motor.lastMotorExternalTorque - friction, 0) * rotSpeed
+    end
+    local ptoTorque = 0
+    for _, child in ipairs(vehicle.childVehicles) do
+        if child.getConsumedPtoTorque ~= nil and not skipped[child] then
+            local torque, multiplier = child:getConsumedPtoTorque(nil, true)
+            ptoTorque = ptoTorque + torque * multiplier
+        end
+    end
+    local torque = power / rotSpeed + ptoTorque / motor:getPtoMotorRpmRatio()
+    if netTorque <= 0 then
+        return torque > 0 and 1 or 0
+    end
+    return torque / netTorque
+end
+
+---Stores the load asked of the engine, the figure of the harvesting mod while it counts, else the larger of its work and of a harvest,
+-- and the engine load at stock power
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateDynamicMotorLoad(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motor = vehicle:getMotor()
-    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
-    local load = (motor:getMotorAppliedTorque() / math.max(motor:getMotorAvailableTorque(), 0.0001) - C.IDLE_LOAD_SHARE) / (1 - C.IDLE_LOAD_SHARE)
-    spec.shownMotorLoad = spec.shownMotorLoad + (load - spec.shownMotorLoad) * (1 - math.exp(-dt * 0.001 / C.SHOWN_LOAD_TAU))
-    local harvestLoad = RMS_HarvestLoad.getEngineLoad(vehicle)
-    spec.isHarvestLoad = harvestLoad ~= nil
-    spec.motorDemand = harvestLoad or spec.shownMotorLoad
+    local load = 0
+    if vehicle:getIsMotorStarted() then
+        spec.workMotorLoad = getWorkLoad(vehicle, motor)
+        local harvestLoad, isFromMod = RMS_HarvestLoad.getEngineLoad(vehicle)
+        load = isFromMod and harvestLoad or math.max(spec.workMotorLoad, harvestLoad or 0)
+    else
+        spec.workMotorLoad = 0
+    end
+    local tau = load == 0 and RMS_Config.CORE.HARVEST_FACTOR_DATA.SHOWN_LOAD_STOP_TAU or RMS_Config.CORE.ENGINE_FACTOR_DATA.SHOWN_LOAD_TAU
+    spec.motorDemand = spec.motorDemand + (load - spec.motorDemand) * (1 - math.exp(-dt * 0.001 / tau))
     spec.dynamicMotorLoad = RealisticMechanicalSystems.sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, RMS_Utils.getMotorLoad(vehicle)),
         0, 0, 1.5)
 end
@@ -846,10 +891,10 @@ end)
 
 VehicleMotor.getSmoothLoadPercentage = Utils.overwrittenFunction(VehicleMotor.getSmoothLoadPercentage, function(self, superFunc)
     local spec = RMS_Breakdowns.getLoadedSpec(self.vehicle)
-    if spec == nil or not spec.isHarvestLoad then
+    if spec == nil or spec.isExcludedVehicle or self.smoothedLoadPercentage < 0 then
         return superFunc(self)
     end
-    return superFunc(self) - self.smoothedLoadPercentage + RMS_Utils.getMotorLoad(self.vehicle)
+    return RMS_Utils.getMotorLoad(self.vehicle)
 end)
 
 ---Refreshes the vehicle state on the server, each group on its interval

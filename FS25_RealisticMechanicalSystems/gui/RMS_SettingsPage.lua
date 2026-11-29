@@ -26,7 +26,6 @@ local function hasWorkshopHours(values)
 end
 
 local SETTINGS = {
-    { row = "rmsWarningMessages", key = "enableWarningMessages", group = "CORE", field = "ENABLE_WARNING_MESSAGES" },
     { row = "rmsDebugWindow", key = "debugWindow", isPersonal = true },
     { row = "rmsDebugLog", key = "debugLog", field = "DEBUG" },
     { row = "rmsServiceWear", key = "baseServiceWear", group = "CORE", field = "BASE_SERVICE_WEAR", intervalWear = 0.5,

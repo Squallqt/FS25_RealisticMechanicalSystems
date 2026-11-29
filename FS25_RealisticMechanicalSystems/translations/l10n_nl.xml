@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Achterwielaandrijving (vooras uitgeschakeld)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Vierwielaandrijving (vooras ingeschakeld)"/>
-        <text name="rms_drivetrain_mode_auto" text="Vierwielaandrijving AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Aandrijfmodus: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differentieelslot ingeschakeld"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differentieelslot uitgeschakeld"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Aandrijflijn onder spanning! Schakel de vooras uit voordat je op een ondergrond met veel grip stuurt."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Differentieelslot onder spanning! Schakel het uit of verklein de stuurhoek."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeerrem aangetrokken!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeerrem niet aangetrokken!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start de motor om de parkeerrem los te zetten"/>
-        <text name="rms_preheat_ignition_message" text="Contact aan: voorverwarmen wordt uitgevoerd"/>
-        <text name="rms_preheat_system_failure_message" text="Storing voorverwarmingssysteem: koude start niet mogelijk"/>
-        <text name="rms_preheat_start_failed_message" text="Motor niet gestart"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Voertuig controleren"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Bepaalt of het debugvenster in de bestuurde machine verschijnt. De toets %s opent het ook; in multiplayer zien alleen beheerders het."/>
         <text name="rms_debugLog_label" text="Gedetailleerd logboek"/>
         <text name="rms_debugLog_tooltip" text="Bepaalt of de console de gedetailleerde logboeken van RMS ontvangt, om bij een foutmelding te voegen, zonder het debugvenster te openen."/>
-        <text name="rms_warningMessages_label" text="Waarschuwingsberichten"/>
-        <text name="rms_warningMessages_tooltip" text="Bepaalt of waarschuwingen zoals een koude motor of oververhitting worden getoond. Meldingen over thermische vermogensbegrenzing blijven altijd zichtbaar."/>
         <text name="rms_serviceInterval_label" text="Onderhoudsafstand"/>
         <text name="rms_serviceInterval_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht of waarvan het jaar onbekend is. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Levensduur voertuig"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Rapport weergeven"/>
         <text name="rms_log_empty" text="Logboek is nog leeg"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Thermische beveiliging: vermogensbegrenzing opgeheven"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue-niveau laag: vul AdBlue bij."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue-niveau zeer laag: vul AdBlue bij."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue-niveau zeer laag: motorvermogen verlaagd. Vul AdBlue bij."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-tank leeg: vul AdBlue bij."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tank leeg: motorvermogen sterk verlaagd. Vul AdBlue bij."/>
-        <text name="rms_adblue_restored_message" text="AdBlue bijgevuld: motorvermogen hersteld."/>
         <text name="rms_breakdown_at_progress_message" text="loopt"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Waarschuwing! Motor koud: hij slijt tot hij warmgedraaid is."/>
         <text name="rms_spec_overheat_engine_message" text="Waarschuwing! Motor oververhit."/>
         <text name="rms_spec_overheat_transmission_message" text="Waarschuwing! Transmissie oververhit."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Waarschuwing! Hydrauliekolie oververhit."/>
         <text name="rms_spec_overhaul_partial" text="Gedeeltelijk"/>
         <text name="rms_spec_overhaul_standard" text="Standaard"/>
         <text name="rms_spec_overhaul_full" text="Volledig"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Starthulp werkt alleen bij 12 V."/>
         <text name="rms_charger_error_busy" text="Er is al een lader aangesloten."/>
         <text name="rms_charger_error_full" text="Deze accu is al opgeladen."/>
-        <text name="rms_charger_connected" text="Lader aangesloten. Opladen gestart."/>
-        <text name="rms_charger_disconnected" text="Lader losgekoppeld."/>
-        <text name="rms_charger_stopped_motor" text="Laden gestopt: motorstart"/>
         <text name="rms_charger_error_player_distance" text="Loop naar de lader toe."/>
         <text name="rms_charger_mode_start" text="Starthulp geven"/>
         <text name="rms_charger_start_ready" text="START gereed"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Wachten: %d s"/>
         <text name="rms_charger_start_wait" text="Wacht 30 seconden tussen twee startpogingen."/>
         <text name="rms_charger_unplug_before_start" text="Koppel de lader los of kies START voordat je start."/>
-        <text name="rms_charger_start_connected" text="Starthulp (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Accu opladen"/>
 
         <!-- Isolator and codes -->

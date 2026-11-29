@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="OTO"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (ön aks devre dışı)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (ön aks devrede)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD OTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Çekiş modu: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Diferansiyel kilidi devrede"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Diferansiyel kilidi devre dışı"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Aktarma organları zorlanıyor! Tutunmalı zeminde dönüş için ön aksı devre dışı bırak."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Diferansiyel kilidi zorlanıyor! Kilidi bırak veya direksiyon açısını azalt."/>
         <text name="rms_drivetrain_warning_parkbrake" text="El freni çekili!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="El freni çekili değil!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="El frenini bırakmak için motoru çalıştır"/>
-        <text name="rms_preheat_ignition_message" text="Kontak açık: ön ısıtma sürüyor"/>
-        <text name="rms_preheat_system_failure_message" text="Ön ısıtma sistemi arızası: soğuk çalıştırma kullanılamıyor"/>
-        <text name="rms_preheat_start_failed_message" text="Motor çalışmadı"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Aracı kontrol et"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Sürülen makinede hata ayıklama penceresinin gösterilip gösterilmeyeceğini belirler. %s tuşu da pencereyi açar; çok oyunculuda yalnızca yöneticiler görür."/>
         <text name="rms_debugLog_label" text="Ayrıntılı Günlük"/>
         <text name="rms_debugLog_tooltip" text="Hata ayıklama penceresi açılmadan konsola RMS'nin ayrıntılı günlüklerinin gönderilip gönderilmeyeceğini belirler; bunlar bir hata raporuna eklenebilir."/>
-        <text name="rms_warningMessages_label" text="Uyarı Mesajları"/>
-        <text name="rms_warningMessages_tooltip" text="Soğuk motor veya aşırı ısınma gibi uyarıların gösterilip gösterilmeyeceğini belirler. Sıcaklığa bağlı güç sınırlama mesajları her zaman gösterilir."/>
         <text name="rms_serviceInterval_label" text="Bakımlar arası süre"/>
         <text name="rms_serviceInterval_tooltip" text="2010'dan itibaren piyasaya sürülen veya yılı bilinmeyen bir modelde iki motor yağı değişimi arasındaki saati belirler. Daha eski modellerde yağ daha sık değiştirilir:&#10;2000 ile 2009 arası: %s&#10;1980 ile 1999 arası: %s&#10;1960 ile 1979 arası: %s&#10;1960'tan önce: %s"/>
         <text name="rms_vehicleLifespan_label" text="Aracın Kullanım Ömrü"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Raporu Göster"/>
         <text name="rms_log_empty" text="Henüz kayıt yok"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Isıl koruma: güç sınırlaması kaldırıldı"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue seviyesi düşük: AdBlue doldurun."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue seviyesi çok düşük: AdBlue doldurun."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue seviyesi çok düşük: motor gücü düşürüldü. AdBlue doldurun."/>
-        <text name="rms_adblue_empty_message" text="AdBlue tankı boş: AdBlue doldurun."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue tankı boş: motor gücü büyük ölçüde düşürüldü. AdBlue doldurun."/>
-        <text name="rms_adblue_restored_message" text="AdBlue dolduruldu: motor gücü geri geldi."/>
         <text name="rms_breakdown_at_progress_message" text="devam ediyor"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Dikkat! Motor soğuk: ısınana kadar aşınır."/>
         <text name="rms_spec_overheat_engine_message" text="Uyarı! Motor aşırı ısınmış."/>
         <text name="rms_spec_overheat_transmission_message" text="Uyarı! Şanzıman aşırı ısınıyor."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Uyarı! Hidrolik yağı aşırı ısınıyor."/>
         <text name="rms_spec_overhaul_partial" text="Kısmi"/>
         <text name="rms_spec_overhaul_standard" text="Standart"/>
         <text name="rms_spec_overhaul_full" text="Tam"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Marş desteği yalnızca 12 V’ta çalışır."/>
         <text name="rms_charger_error_busy" text="Bir şarj cihazı zaten bağlı."/>
         <text name="rms_charger_error_full" text="Bu akü zaten şarj edilmiş."/>
-        <text name="rms_charger_connected" text="Şarj cihazı bağlandı. Şarj başladı."/>
-        <text name="rms_charger_disconnected" text="Şarj cihazının bağlantısı kesildi."/>
-        <text name="rms_charger_stopped_motor" text="Şarj durdu: motor çalıştırma"/>
         <text name="rms_charger_error_player_distance" text="Şarj cihazına yürüyerek yaklaş."/>
         <text name="rms_charger_mode_start" text="Marş desteği sağla"/>
         <text name="rms_charger_start_ready" text="START hazır"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Bekleyin: %d sn"/>
         <text name="rms_charger_start_wait" text="İki çalıştırma arasında 30 saniye bekleyin."/>
         <text name="rms_charger_unplug_before_start" text="Çalıştırmadan önce şarj cihazını ayırın veya START seçin."/>
-        <text name="rms_charger_start_connected" text="Marş desteği (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Aküyü şarj et"/>
 
         <!-- Isolator and codes -->

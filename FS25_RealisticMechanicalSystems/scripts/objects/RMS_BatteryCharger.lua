@@ -97,7 +97,7 @@ local function playClamps(charger, previousState)
     end
 end
 
----Plays the clamps and notifies the owner of a state change
+---Plays the clamps and notifies the owner of a full battery, a short current or an interruption other than a start
 -- @param table charger battery charger
 -- @param integer previousState RMS_BatteryCharger.STATE before the change
 -- @param boolean previousInsufficient true when the current was short before the change
@@ -110,22 +110,11 @@ local function notifyChange(charger, previousState, previousInsufficient, previo
     local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
     local message
     if spec.state ~= previousState then
-        if spec.state == RMS_BatteryCharger.STATE.CHARGING then
-            message = g_i18n:getText(spec.mode == RMS_BatteryCharger.MODE.START
-                and "rms_charger_start_connected" or "rms_charger_connected")
-        elseif spec.state == RMS_BatteryCharger.STATE.FULL then
+        if spec.state == RMS_BatteryCharger.STATE.FULL then
             message = g_i18n:getText("rms_charger_full")
-        elseif spec.state == RMS_BatteryCharger.STATE.IDLE then
-            if previousState == RMS_BatteryCharger.STATE.CHARGING or previousState == RMS_BatteryCharger.STATE.FULL then
-                message = g_i18n:getText("rms_charger_disconnected")
-            end
-        elseif spec.reason == "motor" then
-            message = g_i18n:getText("rms_charger_stopped_motor")
-        elseif spec.reason ~= "" then
-            message = string.format(g_i18n:getText("rms_charger_interrupted_reason"),
-                g_i18n:getText("rms_charger_error_" .. spec.reason))
-        else
-            message = g_i18n:getText("rms_charger_interrupted")
+        elseif spec.state == RMS_BatteryCharger.STATE.INTERRUPTED and spec.reason ~= "motor" then
+            message = spec.reason ~= "" and string.format(g_i18n:getText("rms_charger_interrupted_reason"),
+                g_i18n:getText("rms_charger_error_" .. spec.reason)) or g_i18n:getText("rms_charger_interrupted")
         end
     elseif spec.state == RMS_BatteryCharger.STATE.CHARGING and spec.insufficient and not previousInsufficient then
         message = g_i18n:getText("rms_charger_consumers")
@@ -436,7 +425,7 @@ function RMS_BatteryCharger.onBatteryUpdated(target, current, netCurrent)
     local battery = target.spec_RealisticMechanicalSystems
     local previousInsufficient = spec.insufficient
     local insufficient = spec.mode ~= RMS_BatteryCharger.MODE.START
-        and spec.state == RMS_BatteryCharger.STATE.CHARGING and netCurrent <= 0 and battery.batterySoc < 1
+        and spec.state == RMS_BatteryCharger.STATE.CHARGING and current > 0 and netCurrent <= 0 and battery.batterySoc < 1
     local changed = math.abs(spec.publishedCurrent - current) >= 0.1
         or math.abs(spec.publishedSoc - battery.batterySoc) >= 0.001
         or math.abs(spec.publishedVoltage - battery.systemVoltageV) >= 0.02

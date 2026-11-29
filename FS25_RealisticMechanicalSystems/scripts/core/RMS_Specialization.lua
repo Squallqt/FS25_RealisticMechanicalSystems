@@ -384,7 +384,7 @@ function RealisticMechanicalSystems:setRMSUserExcluded(isExcluded)
             RMS_Exhaust.reset(self)
         end
         RMS_Drivetrain.releaseControl(self)
-        spec.pendingSideNotifications = {}
+        spec.isThermalNoticePending = false
     end
 
     self:recalculateAndApplyEffects()
@@ -604,7 +604,7 @@ local function getSyncGroups()
             watch(function(_, spec) return RMS_Utils.serializeInvoice(spec.pendingServiceInvoice) end) } },
         { group = GROUP.TELEMETRY, watches = {
             watch(getSyncOperatingTime, 60000.0), watch("realOperatingTime", 60000.0), watch("_fuelUsageRaw", 0.3),
-            watch("dynamicMotorLoad", 0.01), watch("isHarvestLoad"), watch("motorDemand", 0.01),
+            watch("dynamicMotorLoad", 0.01), watch("motorDemand", 0.01),
             watch("wheelSlipIntensity", 0.01), watch("liftedMass", 10.0),
             watch("tripFuelLitres", 0.5), watch("tripEngineTime", 60000.0), watch("tripWorkFuelLitres", 0.5),
             watch("tripWorkedHectares", 0.01) } },
@@ -1537,11 +1537,9 @@ local function syncDisableAiWorkers(vehicle)
     end
 end
 
-local COLD_ENGINE_WARNING_MESSAGE = 'rms_spec_cold_engine_message'
-
----Returns the wear a cold engine at work adds
+---Returns the wear a cold engine adds, at any load
 -- @param table vehicle vehicle
--- @return float stress extra wear, 0 when warm or idle
+-- @return float stress extra wear, 0 when warm, stopped or driven by a helper
 local function getColdEngineStress(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
@@ -1560,38 +1558,28 @@ RealisticMechanicalSystems.getColdEngineStress = getColdEngineStress
 -- delay before the same blinking warning shows again, in ms
 local BLINKING_WARNING_REPEAT_MS = 180000
 
----Returns the thermal warning, a cold engine or past an alert temperature, and whether the engine is cold
+---Returns the overheating warning of the engine, the gearbox or a separate hydraulic oil
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
--- @param float dt time of the step (ms)
 -- @return string? message l10n key, nil without a warning
--- @return boolean isCold true while the engine is cold
-local function getThermalWarning(vehicle, spec, dt)
+local function getThermalWarning(vehicle, spec)
     local ENGINE = RMS_Config.CORE.ENGINE_FACTOR_DATA
-    local message, isCold = nil, false
-    -- -90 and below: no temperature read yet
-    if spec.engineTemperature > -90 then
-        isCold = spec.engineTemperature < ENGINE.COLD_MOTOR_TEMP_THRESHOLD
-        if isCold then
-            spec.coldEngineExposureMs = spec.coldEngineExposureMs + dt
-            if spec.coldEngineExposureMs >= ENGINE.COLD_MOTOR_WARNING_EXPOSURE_MS and not spec.coldEngineWarningShown then
-                message = COLD_ENGINE_WARNING_MESSAGE
-            end
-        end
-        if message == nil and spec.engineTemperature >= ENGINE.OVERHEAT_MOTOR_WARNING
-            and RMS_Utils.getMotorLoad(vehicle) > ENGINE.OVERHEAT_MOTOR_WARNING_LOAD then
-            message = "rms_spec_overheat_engine_message"
-        end
+    if spec.engineTemperature >= ENGINE.OVERHEAT_MOTOR_WARNING and RMS_Utils.getMotorLoad(vehicle) > ENGINE.OVERHEAT_MOTOR_WARNING_LOAD then
+        return "rms_spec_overheat_engine_message"
     end
-
-    local transmissionLimit = RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING
-    if message == nil and spec.transmissionTemperature > -90 and spec.transmissionTemperature >= transmissionLimit then
-        message = "rms_spec_overheat_transmission_message"
+    -- the first gearbox alert, before its oil lamp
+    if spec.transmissionTemperature >= RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING then
+        return "rms_spec_overheat_transmission_message"
     end
-    return message, isCold
+    -- only a separate hydraulic oil has its own temperature
+    local hydraulic = spec.hydraulicTemperature
+    if hydraulic ~= nil and hydraulic > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD then
+        return "rms_spec_overheat_hydraulic_message"
+    end
+    return nil
 end
 
----Blinks a thermal or breakdown warning, again after a delay
+---Blinks an overheating warning, or a battery warning no lamp gives, again after a delay
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function syncBlinkingWarning(vehicle, dt)
@@ -1599,33 +1587,17 @@ local function syncBlinkingWarning(vehicle, dt)
     if not vehicle.isClient then
         return
     end
-    if spec.engineTemperature >= RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD then
-        spec.coldEngineExposureMs, spec.coldEngineWarningShown = 0, false
-    end
-    local effects = spec.activeEffects
-    -- Warnings off, the thermal power limit still warns
-    if not RMS_Config.CORE.ENABLE_WARNING_MESSAGES and effects.ENGINE_THERMAL_TORQUE_LIMIT == nil then
-        return
-    end
     spec.blinkingWarningTimer = math.max(spec.blinkingWarningTimer - dt, 0)
 
     local isDriven = vehicle:getIsActiveForInput(true)
     local isAiActive = vehicle:getIsAIActive()
     local isUnderService = vehicle:isUnderService()
-    local message, isCold = nil, false
+    local message = nil
     if vehicle:getIsMotorStarted() and isDriven and not isAiActive and not spec.isElectricVehicle then
-        message, isCold = getThermalWarning(vehicle, spec, dt)
+        message = getThermalWarning(vehicle, spec)
     end
-    if not isCold then
-        spec.coldEngineExposureMs = math.max(spec.coldEngineExposureMs - dt, 0)
-    end
-
-    local limit = effects.ENGINE_THERMAL_TORQUE_LIMIT
-    if limit ~= nil and not isUnderService then
-        message = limit.extraData.message
-    end
-    if message == nil and isDriven and not isUnderService then
-        for _, effect in pairs(effects) do
+    if message == nil and isDriven and not isUnderService and not RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "battery") then
+        for _, effect in pairs(spec.activeEffects) do
             if effect.extraData ~= nil and effect.extraData.message ~= nil then
                 message = effect.extraData.message
                 break
@@ -1638,67 +1610,20 @@ local function syncBlinkingWarning(vehicle, dt)
         g_currentMission:showBlinkingWarning(g_i18n:getText(message), 3600)
         spec.lastBlinkingWarningMessage = message
         spec.blinkingWarningTimer = BLINKING_WARNING_REPEAT_MS
-        if message == COLD_ENGINE_WARNING_MESSAGE then
-            spec.coldEngineWarningShown = true
-        end
     end
 end
 
----Shows the fault code messages on display, waiting for the driver
+---Tells the owner once that a machine nobody sits in loses power to overheating
 -- @param table vehicle vehicle
-local function syncFaultCodeMessages(vehicle)
+local function syncThermalNotice(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local pending = spec.pendingFaultCodeMessages
-    if pending == nil or pending[1] == nil then
+    if not spec.isThermalNoticePending then
         return
     end
-    local warningsEnabled = RMS_Config.CORE.ENABLE_WARNING_MESSAGES
-    local driverReads = vehicle:getIsActiveForInput(true) and not vehicle:getIsAIActive() and not vehicle:isUnderService()
-    local waiting = {}
-    for _, message in ipairs(pending) do
-        if warningsEnabled and spec.displayedFaultCodes[message.key] then
-            if not message.toDriver then
-                g_currentMission.hud:addSideNotification(message.isCritical and RMS_Breakdowns.COLORS.CRITICAL
-                    or RMS_Breakdowns.COLORS.WARNING, string.format(g_i18n:getText("rms_hud_vehicle_notification"),
-                    vehicle:getFullName(), message.text))
-            elseif driverReads then
-                g_currentMission:showBlinkingWarning(message.text, 3600)
-            else
-                table.insert(waiting, message)
-            end
-        end
-    end
-    spec.pendingFaultCodeMessages = waiting
-end
-
----Shows the side notifications the effects left, once each
--- @param table vehicle vehicle
-local function syncSideNotifications(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if not vehicle.isClient then
-        return
-    end
-
-    -- Pending warnings are runtime state, not join history
-    local pending = spec.pendingSideNotifications
-    spec.pendingSideNotifications = {}
-    if next(pending) == nil or vehicle:getOwnerFarmId() ~= g_currentMission:getFarmId() then
-        return
-    end
-
-    local warningsEnabled = RMS_Config.CORE.ENABLE_WARNING_MESSAGES
-    local shownMessages = {}
-    for effectId, messageKey in pairs(pending) do
-        local effect = spec.activeEffects[effectId]
-        local thermalRecovery = effectId == "ENGINE_THERMAL_TORQUE_LIMIT"
-            and messageKey == "rms_thermal_power_restored_message" and effect == nil
-        if (warningsEnabled or effectId == "ENGINE_THERMAL_TORQUE_LIMIT")
-                and (thermalRecovery or (effect ~= nil and effect.extraData ~= nil and effect.extraData.message == messageKey))
-                and not shownMessages[messageKey] then
-            g_currentMission.hud:addSideNotification(RMS_Breakdowns.COLORS.WARNING, string.format(
-                g_i18n:getText("rms_hud_vehicle_notification"), vehicle:getFullName(), g_i18n:getText(messageKey)))
-            shownMessages[messageKey] = true
-        end
+    spec.isThermalNoticePending = false
+    if spec.activeEffects.ENGINE_THERMAL_TORQUE_LIMIT ~= nil and vehicle:getOwnerFarmId() == g_currentMission:getFarmId() then
+        g_currentMission.hud:addSideNotification(RMS_Breakdowns.COLORS.WARNING, string.format(g_i18n:getText("rms_hud_vehicle_notification"),
+            vehicle:getFullName(), g_i18n:getText("rms_breakdowns_overheat_protection_stage1_message")))
     end
 end
 
@@ -1878,9 +1803,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     
     syncBlinkingWarning(self, updateDt)
 
-    syncSideNotifications(self)
-
-    syncFaultCodeMessages(self)
+    syncThermalNotice(self)
 
     RMS_AdBlue.updateMessages(self)
 
@@ -2130,16 +2053,19 @@ function RealisticMechanicalSystems:isUnderRoofRaycastCallback()
     self.spec_RealisticMechanicalSystems.roofRaycastHit = true
 end
 
----Tells whether the vehicle is indoors, or under a roof once parked
+---Tells whether the vehicle is indoors as the map paints it, or under a roof once parked
 -- @return boolean isUnderRoof true indoors or under a roof
 function RealisticMechanicalSystems:isUnderRoof()
     local spec = self.spec_RealisticMechanicalSystems
     local x, y, z = getWorldTranslation(self.rootNode)
     local mission = g_currentMission
 
+    if mission.indoorMask:getIsIndoorAtWorldPosition(x, z) then
+        return true
+    end
     if self.rootVehicle:getLastSpeed(true) > RMS_Config.ROOF_STATIONARY_SPEED_LIMIT then
         spec.roofWasStationary, spec.roofLastRaycastTime, spec.roofRaycastResult = false, nil, nil
-        return mission.indoorMask:getIsIndoorAtWorldPosition(x, z)
+        return false
     end
 
     local now = mission.time

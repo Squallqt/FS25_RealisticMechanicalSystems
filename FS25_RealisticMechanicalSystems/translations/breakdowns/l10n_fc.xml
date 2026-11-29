@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Défaut"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Le système fonctionne normalement, mais l'inspection a révélé une pièce défectueuse. La pièce n'offre plus de marge de sécurité, un remplacement préventif est recommandé pour éviter une panne soudaine."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batterie trop faible"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Batterie de traction froide : autonomie et puissance réduites"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Le système fonctionne normalement, mais repose entièrement sur une réparation de fortune. Pour éviter une panne sous charge, un remplacement complet des pièces est recommandé dès que possible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Roulements de turbocompresseur usés. Un léger sifflement est audible et une légère perte de puissance est constatée à haut régime."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Fuites au niveau des joints du turbocompresseur. Perte de puissance notable, augmentation de la consommation de carburant."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Le moteur est passé en mode de protection. La puissance est bridée le temps que la température redescende."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protection anti-surchauffe : puissance réduite"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protection anti-surchauffe se renforce. Le moteur ne délivre plus que la moitié de sa puissance."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Protection anti-surchauffe : puissance réduite de moitié"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Dysfonctionnement léger de la pompe à huile. La pression d'huile est réduite, le couple moteur baisse légèrement, la température moteur augmente et des cognements mécaniques peuvent apparaître."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Dysfonctionnement modéré de la pompe à huile. La pression d'huile est insuffisante, le couple moteur diminue nettement, la température moteur augmente et les cognements mécaniques sont clairement audibles."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Dysfonctionnement sévère de la pompe à huile. La pression d'huile est critique, le couple moteur chute fortement, une surchauffe est probable, les cognements mécaniques sont sévères et des calages peuvent se produire."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Récolte impossible : un organe est cassé"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Bourrage : la récolte s'est arrêtée"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Broyeur cassé : la paille tombe en andain"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Broyeur cassé : la paille tombe sans être broyée"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Usure naissante des courroies des organes. Elles patinent un peu sous la charge."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Usure modérée des courroies des organes. Un organe ralentit sous la charge et l'alarme de régime arrête parfois la récolte."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Usure sévère des courroies des organes. Le débit baisse et les arrêts se répètent."/>

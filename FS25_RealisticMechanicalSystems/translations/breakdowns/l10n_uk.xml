@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Дефект"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Система працює нормально, але огляд виявив дефектну деталь. Вона більше не має запасу міцності, тому для уникнення раптової несправності рекомендовано профілактичну заміну."/>
         <text name="rms_breakdowns_dead_battery_message" text="Акумулятор надто слабкий"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Тягова батарея холодна: запас ходу та потужність знижені"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Система працює нормально, але повністю залежить від тимчасового ремонту. Щоб уникнути несправності під навантаженням, рекомендується якомога швидше повністю замінити деталі."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Зношені підшипники турбокомпресора. Чутно легкий свист і помітна невелика втрата потужності на високих обертах."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Негерметичність ущільнень турбокомпресора. Помітна втрата потужності та підвищена витрата палива."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Двигун перейшов у режим захисту. Потужність обмежена, доки температура не знизиться."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Захист від перегріву: потужність знижена"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Захист від перегріву посилюється. Двигун видає лише половину потужності."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Захист від перегріву: потужність знижена вдвічі"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Легка несправність оливного насоса. Тиск оливи знижений, крутний момент двигуна трохи падає, температура двигуна зростає, а також може з’явитися механічний стукіт."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Помірна несправність оливного насоса. Тиск оливи недостатній, крутний момент двигуна помітно знижується, температура двигуна зростає, а механічний стукіт чітко чутно."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Сильна несправність оливного насоса. Тиск оливи критично низький, крутний момент двигуна різко падає, імовірний перегрів, механічний стукіт стає сильним, а двигун може глухнути."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Збирання неможливе: збиральний вузол зламано"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Забивання: збирання зупинилося"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Подрібнювач зламано: солома падає у валок"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Подрібнювач зламано: солома падає неподрібненою"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Початковий знос привідних пасів. Під навантаженням вони трохи прослизають."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Помірний знос привідних пасів. Вузол сповільнюється під навантаженням, і сигнал обертів іноді зупиняє збирання."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Сильний знос привідних пасів. Продуктивність падає, зупинки повторюються знову і знову."/>

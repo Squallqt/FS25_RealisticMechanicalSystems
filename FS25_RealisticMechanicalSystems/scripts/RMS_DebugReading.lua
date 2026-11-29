@@ -624,12 +624,6 @@ local function readFaults(vehicle, spec, reading)
         table.insert(lamps, {text = (indicatorId:gsub("(%l)(%u)", "%1 %2"):lower()), color = colours[indicator.color]})
     end
     table.sort(lamps, function(a, b) return a.text < b.text end)
-    local shown = {}
-    for key in pairs(spec.displayedFaultCodes or {}) do
-        local spn, fmi = key:match("^(%d+) (%d+)$")
-        table.insert(shown, string.format("SPN %s FMI %s", spn, fmi))
-    end
-    table.sort(shown)
     local readCodes = RMS_DiagnosticTool.readFaultCodes(vehicle)
     local codes = {}
     if readCodes == nil then
@@ -653,7 +647,7 @@ local function readFaults(vehicle, spec, reading)
         end
     end
     table.sort(effects, function(a, b) return a.label < b.label end)
-    reading.alerts = {lamps = lamps, display = shown, codes = codes, effects = effects}
+    reading.alerts = {lamps = lamps, codes = codes, effects = effects}
 end
 
 ---Reads the workshop work under way
@@ -1056,7 +1050,7 @@ local function readDrive(vehicle, spec, groups)
         item(spec.isElectricVehicle and "motor" or "engine", string.format("%.0f rpm", motor:getLastModulatedMotorRpm())), item("gear", getGear(motor)),
         item("to the transmission", string.format("%.0f kW", drivePower)), item("to PTO and hydraulics", string.format("%.0f kW", otherPower))}))
     table.insert(rows, itemsRow("Load", isRunning and {item("RMS", pct(spec.dynamicMotorLoad)), item("game", pct(motor.smoothedLoadPercentage)),
-        item("asked", pct(spec.motorDemand))}
+        item("asked", pct(spec.motorDemand)), item("moving and driven parts", pct(spec.workMotorLoad))}
         or {item("", stopped)}))
 
     local drive = spec.drivetrain
@@ -1114,10 +1108,10 @@ local function readWorkRows(vehicle, spec, groups)
         local effect = spec.activeEffects.HARVEST_GRAIN_LOSS
         local loss = math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.CORE.HARVEST_FACTOR_DATA.MAX_GRAIN_LOSS)
         local harvestLoad = vehicle.spec_rmsHarvestLoad
-        local load = harvestLoad ~= nil and harvestLoad.shownLoad or nil
+        local load = harvestLoad ~= nil and harvestLoad.askedLoad or nil
         local items = {item("kind", state.kind or RMS_Drivetrain.getHarvestKind(vehicle)),
             item("measured by", state.source == "rh" and "Realistic Harvesting" or "RMS"),
-            item("engine carries", load ~= nil and pct(load) or "the load the game gives")}
+            item("engine carries", load ~= nil and pct(load) or "no harvest")}
         if spec.isHarvestRunning then
             table.insert(items, item("crop", tostring(state.crop):lower()))
             table.insert(items, item("flow", string.format("%.0f t/h", state.tonPerHour)))

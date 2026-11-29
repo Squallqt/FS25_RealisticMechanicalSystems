@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4x4"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="4x2 (punte față decuplată)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4x4 (punte față cuplată)"/>
-        <text name="rms_drivetrain_mode_auto" text="4x4 AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Mod de tracțiune: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Blocare diferențial activată"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Blocare diferențial dezactivată"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Transmisie solicitată! Decuplează puntea față pentru a vira pe o suprafață cu aderență ridicată."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Blocare diferențial solicitată! Dezactiveaz-o sau redu unghiul de virare."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Frână de parcare acționată!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Frâna de parcare nu este acționată!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Pornește motorul pentru a elibera frâna de parcare"/>
-        <text name="rms_preheat_ignition_message" text="Contact pornit: preîncălzire în curs"/>
-        <text name="rms_preheat_system_failure_message" text="Defecțiune a sistemului de preîncălzire: pornirea la rece este imposibilă"/>
-        <text name="rms_preheat_start_failed_message" text="Motorul nu a pornit"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Verifică vehiculul"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Stabilește dacă fereastra de depanare apare în utilajul condus. Și tasta %s o deschide; în multiplayer, doar administratorii o văd."/>
         <text name="rms_debugLog_label" text="Jurnal detaliat"/>
         <text name="rms_debugLog_tooltip" text="Stabilește dacă consola primește jurnalele detaliate RMS, de atașat la un raport de eroare, fără a deschide fereastra de depanare."/>
-        <text name="rms_warningMessages_label" text="Mesaje de avertizare"/>
-        <text name="rms_warningMessages_tooltip" text="Stabilește dacă sunt afișate avertizări precum motor rece sau supraîncălzire. Mesajele de limitare termică a puterii rămân mereu afișate."/>
         <text name="rms_serviceInterval_label" text="Distanța dintre întrețineri"/>
         <text name="rms_serviceInterval_tooltip" text="Stabilește orele între două schimburi de ulei de motor la un model lansat din 2010 încoace sau cu an necunoscut. Un model mai vechi are nevoie de schimb mai des:&#10;Între 2000 și 2009: %s&#10;Între 1980 și 1999: %s&#10;Între 1960 și 1979: %s&#10;Înainte de 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Durata de viață a vehiculului"/>
@@ -202,19 +191,13 @@
         <text name="rms_log_button_show_report" text="Afișează raportul"/>
         <text name="rms_log_empty" text="Jurnalul este încă gol"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Protecție termică: limitarea puterii dezactivată"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Nivel AdBlue scăzut: alimentați cu AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Nivel AdBlue foarte scăzut: alimentați cu AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Nivel AdBlue foarte scăzut: puterea motorului redusă. Alimentați cu AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Rezervorul de AdBlue este gol: alimentați cu AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Rezervorul de AdBlue este gol: puterea motorului mult redusă. Alimentați cu AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue alimentat: puterea motorului restabilită."/>
         <text name="rms_breakdown_at_progress_message" text="în curs"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Atenție! Motor rece: se uzează până se încălzește."/>
         <text name="rms_spec_overheat_engine_message" text="Atenție! Motorul se supraîncălzește."/>
         <text name="rms_spec_overheat_transmission_message" text="Atenție! Transmisia se supraîncălzește."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Atenție! Uleiul hidraulic se supraîncălzește."/>
         <text name="rms_spec_overhaul_partial" text="Parțială"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Completă"/>
@@ -1155,9 +1138,6 @@
         <text name="rms_charger_error_voltage" text="Asistența la pornire funcționează doar la 12 V."/>
         <text name="rms_charger_error_busy" text="Un încărcător este deja conectat."/>
         <text name="rms_charger_error_full" text="Această baterie este deja încărcată."/>
-        <text name="rms_charger_connected" text="Încărcător conectat. Încărcarea a început."/>
-        <text name="rms_charger_disconnected" text="Încărcător deconectat."/>
-        <text name="rms_charger_stopped_motor" text="Încărcare oprită: pornire"/>
         <text name="rms_charger_error_player_distance" text="Apropie-te de încărcător pe jos."/>
         <text name="rms_charger_mode_start" text="Asistă pornirea"/>
         <text name="rms_charger_start_ready" text="START pregătit"/>
@@ -1166,7 +1146,6 @@
         <text name="rms_charger_start_countdown" text="Așteaptă: %d s"/>
         <text name="rms_charger_start_wait" text="Așteaptă 30 de secunde între două porniri."/>
         <text name="rms_charger_unplug_before_start" text="Deconectează încărcătorul sau alege START înainte de pornire."/>
-        <text name="rms_charger_start_connected" text="Asistență la pornire (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Reîncarcă bateria"/>
 
         <!-- Isolator and codes -->

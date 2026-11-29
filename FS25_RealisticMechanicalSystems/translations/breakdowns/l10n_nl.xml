@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defect"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Het systeem werkt normaal, maar de inspectie heeft een defect onderdeel aangetoond. Het onderdeel biedt geen veiligheidsmarge meer; preventieve vervanging wordt aanbevolen om een plotselinge storing te voorkomen."/>
         <text name="rms_breakdowns_dead_battery_message" text="Accu te zwak"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Tractieaccu koud: actieradius en vermogen verlaagd"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Het systeem werkt normaal, maar is volledig afhankelijk van een noodreparatie. Om een storing onder belasting te voorkomen, wordt zo snel mogelijk volledige vervanging van de onderdelen aanbevolen."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Versleten turboladerlagers. Een zacht fluitgeluid is hoorbaar en bij hoog toerental treedt licht vermogensverlies op."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Lekkende afdichtingen van de turbolader. Duidelijk vermogensverlies en hoger brandstofverbruik."/>
@@ -261,7 +260,6 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="De motor staat in de beveiligingsmodus. Het vermogen blijft begrensd totdat de temperatuur daalt."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Oververhittingsbeveiliging: vermogen verlaagd"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="De oververhittingsbeveiliging grijpt sterker in. De motor levert nog maar de helft van zijn vermogen."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Oververhittingsbeveiliging: vermogen gehalveerd"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lichte storing van de oliepomp. De oliedruk is verminderd, het motorkoppel daalt licht, de motortemperatuur stijgt en er kunnen mechanische klopgeluiden ontstaan."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Matige storing van de oliepomp. De oliedruk is onvoldoende, het motorkoppel daalt duidelijk, de motortemperatuur stijgt en mechanisch kloppen is goed hoorbaar."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Ernstige storing van de oliepomp. De oliedruk is kritiek laag, het motorkoppel daalt sterk, oververhitting is waarschijnlijk, het mechanische kloppen is ernstig en de motor kan afslaan."/>
@@ -825,7 +823,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Oogsten onmogelijk: een oogstonderdeel is kapot"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Verstopping: het oogsten is gestopt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Hakselaar kapot: het stro valt in een zwad"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Hakselaar kapot: het stro valt ongehakseld"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Beginnende slijtage van de aandrijfriemen. Ze slippen een beetje onder belasting."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Matige slijtage van de aandrijfriemen. Een onderdeel loopt terug onder belasting en het toerentalalarm stopt soms het oogsten."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Ernstige slijtage van de aandrijfriemen. De doorvoer daalt en het oogsten stopt steeds weer."/>
