@@ -78,6 +78,7 @@ Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystem
 Changelog 1.0.0.0-beta.4:
 - Added a hydraulic oil overheating warning to tractors with a separate hydraulic oil
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
+- Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
 - Removed the Warning Messages setting
 - Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
@@ -154,6 +155,7 @@ Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystem
 Changelog 1.0.0.0-beta.4:
 - Überhitzungswarnung für getrenntes Hydrauliköl an Traktoren hinzugefügt
 - Motorlast von Leistungsanzeige, Kabinenbildschirmen und Motorklang an allen Maschinen verbessert
+- Lesbarkeit des Diagramms zur Motoroptimierung verbessert
 - Meldungen geändert: Sie zeigen nur noch, was keine Kontrollleuchte, kein Ton und keine Aktion des Spielers schon anzeigt
 - Einstellung Warnmeldungen entfernt
 - Ausfall der Getriebe- oder Hydraulikpumpe durch Ölüberhitzung vor dem Aufleuchten der Ölkontrollleuchte behoben
@@ -230,6 +232,7 @@ Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSyste
 Changelog 1.0.0.0-beta.4 :
 - Ajout d'une alerte de surchauffe de l'huile hydraulique sur les tracteurs à huile hydraulique séparée
 - Amélioration de la charge du moteur sur la jauge de puissance, les écrans de cabine et le son de toutes les machines
+- Amélioration de la lisibilité du graphique de reprogrammation moteur
 - Modification des messages, qui ne montrent plus que ce qu'aucun voyant, son ou geste du joueur ne dit déjà
 - Suppression du réglage Messages d'avertissement
 - Correction de la surchauffe d'huile qui faisait tomber en panne la pompe de boîte ou hydraulique avant l'allumage du voyant

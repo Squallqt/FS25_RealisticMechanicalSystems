@@ -33,7 +33,6 @@ local MAX_ROWS, MAX_COLUMNS = 8, 3
 local CELL_PROFILES = { [2] = "rms_workshopLevelCellDone", [1] = "rms_workshopLevelCellLight", [0] = "rms_workshopLevelCellNone" }
 local SYSTEM_WIDTH, SYSTEM_HEIGHT, SYSTEM_GAP, SYSTEMS_PER_ROW, MAX_SYSTEMS = 148, 48, 9, 4, 8
 local QUALITY_WIDTH, QUALITY_GAP, QUALITY_GAUGE_MIN = 201, 8, 0.04
--- top of a card's moving lines in px: a part, filters, a price alone
 local QUALITY_LAYOUTS = {
     part = { origin = 78, factory = 110, delta = 129 },
     filter = { origin = 55, delta = 71 },
@@ -47,7 +46,6 @@ local COVER_TEXTS = {
     lease = { price = "rms_option_menu_lease_service_text", fluids = "rms_fluid_lease_covered" }
 }
 local FLAT_RATE_NAMED = { [STATUS.BODYWORK] = true, [STATUS.REMAP] = true }
--- the slider lane stays kept: rows never change width
 local QUOTE_WIDTH, QUOTE_LIST, QUOTE_ROW_WIDTH = 372, 166, 334
 
 -- remap chart, in reference pixels of its area
@@ -57,15 +55,16 @@ local CHART_INTERVALS = 6
 local POWER_STEPS = { 10, 20, 25, 50, 100, 200, 250, 500 }
 local TORQUE_STEPS = { 50, 100, 200, 250, 500, 1000, 2000 }
 local RPM_STEPS = { 100, 200, 250, 500, 1000 }
--- band of gained power filled two screen pixels at a time
-local BAND_STEP = 2
+local CHART_IMAGE_MAX_WIDTH, CHART_IMAGE_MAX_HEIGHT = 1024, 340
+local CHART_STROKE_PADDING = 3
 local CHART_GREY = { 0.20156, 0.20156, 0.20156, 1 }
 local CHART_GRID = { 0.89627, 0.92158, 0.81485, 0.07 }
 local CHART_AXIS = { 0.89627, 0.92158, 0.81485, 0.16 }
 local CHART_FILL = { 0.22323, 0.40724, 0.00368, 0.16 }
+local CHART_IMAGE_COLORS = { CHART_FILL, CHART_GREY, RMS_Utils.COLOR.HIGHLIGHT }
 local CHART_PILL_STOCK = { 0.04231, 0.04231, 0.04231, 1 }
+local CHART_PILL_HEIGHT_SCALE = 1.8
 local CHART_BLOCK = { 0.0123, 0.0123, 0.0123, 1 }
--- legend: colour for remapped or stock, dash for torque
 local LEGEND = {
     { key = "rms_remap_legend_remapped", color = RMS_Utils.COLOR.HIGHLIGHT },
     { key = "rms_remap_legend_stock", color = CHART_GREY },
@@ -209,6 +208,7 @@ end
 
 ---Deletes the page and its color row template
 function RMS_WorkshopInterventionsFrame:delete()
+    RMS_Chart.deleteImage(self.remapChartImage)
     self.colorTemplate:delete()
     RMS_WorkshopInterventionsFrame:superClass().delete(self)
 end
@@ -303,6 +303,8 @@ end
 -- @param table vehicle vehicle
 -- @param string? workshopType workshop, nil for the record alone
 function RMS_WorkshopInterventionsFrame:setVehicle(vehicle, workshopType)
+    RMS_Chart.deleteImage(self.remapChartImage)
+    self.remapChartImage, self.remapCurve = nil, nil
     RMS_WorkshopInterventionsFrame:superClass().setVehicle(self, vehicle, workshopType)
     self.serviceType, self.refusedService = nil, nil
     self.stockQuote = nil
@@ -1149,6 +1151,19 @@ function RMS_WorkshopInterventionsFrame:populateCellForItemInSection(_list, _sec
     RMS_FluidWorkshop.populateQuoteCell(cell, self.quoteLines[index], self.quoteUnitX, QUOTE_ROW_WIDTH)
 end
 
+local function hasSameRemapCurve(previous, curve)
+    if previous == nil or previous.peakRpm ~= curve.peakRpm or #previous.rpm ~= #curve.rpm then
+        return false
+    end
+    for index, rpm in ipairs(curve.rpm) do
+        if previous.rpm[index] ~= rpm or previous.stockHp[index] ~= curve.stockHp[index] or previous.remapHp[index] ~= curve.remapHp[index]
+            or previous.stockTorque[index] ~= curve.stockTorque[index] or previous.remapTorque[index] ~= curve.remapTorque[index] then
+            return false
+        end
+    end
+    return true
+end
+
 ---Writes the remap offer: figures, bench curves, notes and recap
 function RMS_WorkshopInterventionsFrame:updateRemap()
     local vehicle, workshopType, remap = self.vehicle, self.workshopType, STATUS.REMAP
@@ -1157,7 +1172,10 @@ function RMS_WorkshopInterventionsFrame:updateRemap()
     local green, light = RMS_Utils.COLOR.HIGHLIGHT, RMS_Utils.COLOR.TEXT
     self.choice = offer.option
     self.remapOffer = offer
-    self.remapCurve = RMS_EngineRemap.getCurve(vehicle, not isRestore and workshopType or nil)
+    local curve = RMS_EngineRemap.getCurve(vehicle, not isRestore and workshopType or nil)
+    if not hasSameRemapCurve(self.remapCurve, curve) then
+        self.remapCurve = curve
+    end
 
     local shownHp, otherHp, shownTorque, otherTorque = offer.remapHp, offer.stockHp, offer.remapTorque, offer.stockTorque
     if isRestore then
@@ -1221,17 +1239,7 @@ end
 ---Draws the stroke of a legend entry, dashed for torque
 -- @param table element swatch element
 function RMS_WorkshopInterventionsFrame:onDrawLegendSwatch(element)
-    local entry = element.legendEntry
-    local x, width = element.absPosition[1], element.absSize[1]
-    local y = element.absPosition[2] + element.absSize[2] * 0.5
-    local pixel = element.absSize[2] * g_screenHeight / 20
-    if entry.isDashed then
-        for dash = 0, 2 do
-            RMS_Chart.drawLine(x + width * dash * 10 / 26, y, x + width * (dash * 10 + 6) / 26, y, 2.2 * pixel, entry.color)
-        end
-    else
-        RMS_Chart.drawLine(x, y, x + width, y, 3 * pixel, entry.color)
-    end
+    RMS_Chart.drawLegendSwatch(element, element.legendEntry)
 end
 
 ---Returns the bottom and the step of a chart axis holding low to high in CHART_INTERVALS steps
@@ -1276,7 +1284,7 @@ end
 local function drawPill(x, y, text, size, background, textColor)
     setTextBold(true)
     local width = getTextWidth(size, text) + size * 1.2 * g_screenHeight / g_screenWidth
-    local height = size * 1.8
+    local height = size * CHART_PILL_HEIGHT_SCALE
     local radius = height * 0.5 * g_screenHeight / g_screenWidth
     drawFilledRect(x - width * 0.5 + radius, y - height * 0.5, width - 2 * radius, height, background[1], background[2], background[3], background[4])
     RMS_Chart.drawDisc(x - width * 0.5 + radius, y, height * g_screenHeight, background)
@@ -1316,26 +1324,29 @@ function RMS_WorkshopInterventionsFrame:onDrawRemapChart()
             CHART_GRID[4])
     end
 
-    local xs, stockPower, remapPower, stockTorque, remapTorque = {}, {}, {}, {}, {}
-    for index, rpm in ipairs(rpms) do
-        xs[index] = x(rpm)
-        stockPower[index], remapPower[index] = yPower(curve.stockHp[index]), yPower(curve.remapHp[index])
-        stockTorque[index], remapTorque[index] = yTorque(curve.stockTorque[index]), yTorque(curve.remapTorque[index])
-    end
-    local step, point = BAND_STEP / g_screenWidth, 1
-    for bandX = xs[1], xs[#xs] - step, step do
-        while xs[point + 1] < bandX do
-            point = point + 1
+    local imageLeft, imageTop = px(PLOT_LEFT - CHART_STROKE_PADDING), py(PLOT_TOP - CHART_STROKE_PADDING)
+    local imageWidth = (PLOT_RIGHT - PLOT_LEFT + 2 * CHART_STROKE_PADDING) * unitX
+    local imageHeight = (plotHeight + 2 * CHART_STROKE_PADDING) * unitY
+    local screenWidth, screenHeight = imageWidth * g_screenWidth, imageHeight * g_screenHeight
+    local scale = math.min(1, CHART_IMAGE_MAX_WIDTH / screenWidth, CHART_IMAGE_MAX_HEIGHT / screenHeight)
+    local width = math.min(CHART_IMAGE_MAX_WIDTH, math.ceil(screenWidth * scale))
+    local height = math.min(CHART_IMAGE_MAX_HEIGHT, math.ceil(screenHeight * scale))
+    local image = self.remapChartImage
+    if image == nil or image.curve ~= curve or image.width ~= width or image.height ~= height then
+        RMS_Chart.deleteImage(image)
+        local sx, sy = width / imageWidth, height / imageHeight
+        local xs, stockPower, remapPower, stockTorque, remapTorque = {}, {}, {}, {}, {}
+        for index, rpm in ipairs(rpms) do
+            xs[index] = (x(rpm) - imageLeft) * sx
+            stockPower[index], remapPower[index] = (imageTop - yPower(curve.stockHp[index])) * sy, (imageTop - yPower(curve.remapHp[index])) * sy
+            stockTorque[index], remapTorque[index] = (imageTop - yTorque(curve.stockTorque[index])) * sy,
+                (imageTop - yTorque(curve.remapTorque[index])) * sy
         end
-        local share = (bandX - xs[point]) / (xs[point + 1] - xs[point])
-        local low = stockPower[point] + (stockPower[point + 1] - stockPower[point]) * share
-        local high = remapPower[point] + (remapPower[point + 1] - remapPower[point]) * share
-        drawFilledRect(bandX, low, step, high - low, CHART_FILL[1], CHART_FILL[2], CHART_FILL[3], CHART_FILL[4])
+        image = RMS_Chart.createImage(width, height, xs, stockPower, remapPower, stockTorque, remapTorque, unitY * sy)
+        image.curve, image.width, image.height = curve, width, height
+        self.remapChartImage = image
     end
-    RMS_Chart.drawCurve(xs, stockTorque, 2 * pixel, CHART_GREY, 6 * pixel)
-    RMS_Chart.drawCurve(xs, remapTorque, 2.2 * pixel, RMS_Utils.COLOR.HIGHLIGHT, 6 * pixel)
-    RMS_Chart.drawCurve(xs, stockPower, 2.4 * pixel, CHART_GREY)
-    RMS_Chart.drawCurve(xs, remapPower, 3 * pixel, RMS_Utils.COLOR.HIGHLIGHT)
+    RMS_Chart.drawImage(image, imageLeft, imageTop - imageHeight, imageWidth, imageHeight, CHART_IMAGE_COLORS)
 
     local peakX = x(curve.peakRpm)
     local peakStock, peakRemap = yPower(offer.stockHp), yPower(offer.remapHp)
@@ -1362,8 +1373,21 @@ function RMS_WorkshopInterventionsFrame:onDrawRemapChart()
     drawAxisText(px(PLOT_RIGHT), labelY, textSize, g_i18n:getText("unit_rpmShort"), RMS_Utils.COLOR.TEXT, true, RenderText.ALIGN_RIGHT)
 
     local pillSize = 13 * unitY
-    drawPill(peakX, peakRemap + 22 * unitY, formatPower(offer.remapHp), pillSize, RMS_Utils.COLOR.HIGHLIGHT, RMS_Utils.COLOR.MAIN_DARK)
-    drawPill(peakX, peakStock + 20 * unitY, formatPower(offer.stockHp), pillSize, CHART_PILL_STOCK, RMS_Utils.COLOR.TEXT)
+    local pillHeight, gap = pillSize * CHART_PILL_HEIGHT_SCALE, 4 * unitY
+    local maxCenterY = self.remapLegend.absPosition[2] - gap - pillHeight * 0.5
+    local remapOffset, stockOffset = 22 * unitY, 20 * unitY
+    local remapY, stockY = peakRemap + remapOffset, peakStock + stockOffset
+    if remapY > maxCenterY then
+        remapY = peakRemap - remapOffset
+    end
+    if stockY > maxCenterY then
+        stockY = peakStock - stockOffset
+    end
+    if math.abs(remapY - stockY) < pillHeight + gap then
+        stockY = math.min(peakStock - stockOffset, remapY - pillHeight - gap)
+    end
+    drawPill(peakX, remapY, formatPower(offer.remapHp), pillSize, RMS_Utils.COLOR.HIGHLIGHT, RMS_Utils.COLOR.MAIN_DARK)
+    drawPill(peakX, stockY, formatPower(offer.stockHp), pillSize, CHART_PILL_STOCK, RMS_Utils.COLOR.TEXT)
 
     setTextBold(false)
     setTextColor(1, 1, 1, 1)

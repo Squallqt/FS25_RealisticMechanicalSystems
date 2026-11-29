@@ -402,6 +402,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 #### Changes
 
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
+- Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
 - Removed the Warning Messages setting
 
