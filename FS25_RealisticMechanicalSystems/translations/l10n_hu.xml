@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Figyelem! A motor túlmelegszik."/>
         <text name="rms_spec_overheat_transmission_message" text="Figyelem! A váltó túlmelegszik."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Figyelem! A hidraulikaolaj túlmelegszik."/>
+        <text name="rms_start_overcranked_message" text="Túlterhelt önindító: hagyja abba az indítást, és hagyja lehűlni."/>
+        <text name="rms_pto_shaft_bent_message" text="Túl nagy kardántengely-szög: kormányozzon kevésbé, vagy kapcsolja ki a TLT-t."/>
         <text name="rms_spec_overhaul_partial" text="Részleges"/>
         <text name="rms_spec_overhaul_standard" text="Normál"/>
         <text name="rms_spec_overhaul_full" text="Teljes"/>

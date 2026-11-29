@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="¡Atención! Sobrecalentamiento del motor."/>
         <text name="rms_spec_overheat_transmission_message" text="¡Atención! Sobrecalentamiento de la transmisión."/>
         <text name="rms_spec_overheat_hydraulic_message" text="¡Atención! Sobrecalentamiento del aceite hidráulico."/>
+        <text name="rms_start_overcranked_message" text="Motor de arranque forzado: detenga el arranque y deje que se enfríe."/>
+        <text name="rms_pto_shaft_bent_message" text="Ángulo del cardán excesivo: gire menos o desconecte la toma de fuerza."/>
         <text name="rms_spec_overhaul_partial" text="Parcial"/>
         <text name="rms_spec_overhaul_standard" text="Estándar"/>
         <text name="rms_spec_overhaul_full" text="Completa"/>

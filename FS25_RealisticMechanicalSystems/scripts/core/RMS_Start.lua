@@ -262,6 +262,9 @@ function RMS_Start.update(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if vehicle.isClient then
         updateClientUx(vehicle)
+        if spec.isStarterHot and RMS_Start.getIsCranking(vehicle) then
+            RMS_Breakdowns.showWarning(vehicle, "rms_start_overcranked_message", 500)
+        end
     end
     if not vehicle.isServer then
         return

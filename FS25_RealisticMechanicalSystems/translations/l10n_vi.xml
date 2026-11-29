@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Cảnh báo! Động cơ quá nhiệt."/>
         <text name="rms_spec_overheat_transmission_message" text="Cảnh báo! Hộp số quá nhiệt."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Cảnh báo! Dầu thủy lực quá nhiệt."/>
+        <text name="rms_start_overcranked_message" text="Khởi động quá lâu: hãy dừng khởi động và để máy khởi động nguội đi."/>
+        <text name="rms_pto_shaft_bent_message" text="Góc trục các-đăng quá lớn: đánh lái ít lại hoặc ngắt trục PTO."/>
         <text name="rms_spec_overhaul_partial" text="Một phần"/>
         <text name="rms_spec_overhaul_standard" text="Tiêu chuẩn"/>
         <text name="rms_spec_overhaul_full" text="Toàn diện"/>

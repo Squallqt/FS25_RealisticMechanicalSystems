@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="경고! 엔진 과열 중."/>
         <text name="rms_spec_overheat_transmission_message" text="경고! 변속기 과열 중."/>
         <text name="rms_spec_overheat_hydraulic_message" text="경고! 유압유 과열 중."/>
+        <text name="rms_start_overcranked_message" text="시동 모터 과다 사용: 시동을 중단하고 시동 모터를 식히십시오."/>
+        <text name="rms_pto_shaft_bent_message" text="PTO 축 각도 과다: 조향을 줄이거나 PTO를 해제하십시오."/>
         <text name="rms_spec_overhaul_partial" text="부분"/>
         <text name="rms_spec_overhaul_standard" text="표준"/>
         <text name="rms_spec_overhaul_full" text="전체"/>

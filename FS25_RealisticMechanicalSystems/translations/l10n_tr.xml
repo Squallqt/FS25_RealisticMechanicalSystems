@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Uyarı! Motor aşırı ısınmış."/>
         <text name="rms_spec_overheat_transmission_message" text="Uyarı! Şanzıman aşırı ısınıyor."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Uyarı! Hidrolik yağı aşırı ısınıyor."/>
+        <text name="rms_start_overcranked_message" text="Marş motoru zorlanmış: çalıştırmayı durdurun ve soğumasını bekleyin."/>
+        <text name="rms_pto_shaft_bent_message" text="Kardan açısı çok büyük: daha az direksiyon kırın veya kuyruk milini ayırın."/>
         <text name="rms_spec_overhaul_partial" text="Kısmi"/>
         <text name="rms_spec_overhaul_standard" text="Standart"/>
         <text name="rms_spec_overhaul_full" text="Tam"/>

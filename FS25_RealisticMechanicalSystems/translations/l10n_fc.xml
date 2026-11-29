@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Attention ! Surchauffe du moteur."/>
         <text name="rms_spec_overheat_transmission_message" text="Attention ! Surchauffe de la transmission."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Attention ! Surchauffe de l'huile hydraulique."/>
+        <text name="rms_start_overcranked_message" text="Démarreur trop sollicité : arrêtez le démarrage et laissez-le refroidir."/>
+        <text name="rms_pto_shaft_bent_message" text="Cardan trop plié : braquez moins ou débrayez la prise de force."/>
         <text name="rms_spec_overhaul_partial" text="Partielle"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Complète"/>

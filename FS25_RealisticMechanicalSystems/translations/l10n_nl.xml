@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Waarschuwing! Motor oververhit."/>
         <text name="rms_spec_overheat_transmission_message" text="Waarschuwing! Transmissie oververhit."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Waarschuwing! Hydrauliekolie oververhit."/>
+        <text name="rms_start_overcranked_message" text="Startmotor overbelast: stop met starten en laat hem afkoelen."/>
+        <text name="rms_pto_shaft_bent_message" text="Hoek aftakas te groot: stuur minder of schakel de aftakas uit."/>
         <text name="rms_spec_overhaul_partial" text="Gedeeltelijk"/>
         <text name="rms_spec_overhaul_standard" text="Standaard"/>
         <text name="rms_spec_overhaul_full" text="Volledig"/>

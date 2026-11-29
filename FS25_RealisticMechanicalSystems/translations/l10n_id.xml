@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Peringatan! Mesin mengalami panas berlebih."/>
         <text name="rms_spec_overheat_transmission_message" text="Peringatan! Transmisi mengalami panas berlebih."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Peringatan! Oli hidraulis mengalami panas berlebih."/>
+        <text name="rms_start_overcranked_message" text="Starter dipaksa terlalu lama: hentikan penyalaan dan biarkan starter mendingin."/>
+        <text name="rms_pto_shaft_bent_message" text="Sudut poros PTO terlalu besar: kurangi belokan atau lepaskan PTO."/>
         <text name="rms_spec_overhaul_partial" text="Parsial"/>
         <text name="rms_spec_overhaul_standard" text="Standar"/>
         <text name="rms_spec_overhaul_full" text="Lengkap"/>

@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Varning! Motorn överhettas."/>
         <text name="rms_spec_overheat_transmission_message" text="Varning! Transmissionen överhettas."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Varning! Hydrauloljan överhettas."/>
+        <text name="rms_start_overcranked_message" text="Startmotor överbelastad: avbryt startförsöket och låt den svalna."/>
+        <text name="rms_pto_shaft_bent_message" text="För stor kardanvinkel: styr mindre eller koppla ur kraftuttaget."/>
         <text name="rms_spec_overhaul_partial" text="Delvis"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Fullständig"/>

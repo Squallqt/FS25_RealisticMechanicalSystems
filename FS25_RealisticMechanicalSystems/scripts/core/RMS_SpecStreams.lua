@@ -279,6 +279,7 @@ local function writeElectricalState(spec, streamId)
     streamWriteBool(streamId, spec.preheatLampTestActive)
     streamWriteBool(streamId, spec.preheatWasRequired)
     streamWriteUInt8(streamId, spec.preheatColdStartFaultSeverity)
+    streamWriteBool(streamId, spec.isStarterHot)
 end
 
 
@@ -326,6 +327,7 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     -- [Group 7] Wear
     writeWearState(spec, streamId)
     streamWriteBool(streamId, spec.isHeaderSlipping)
+    streamWriteBool(streamId, spec.isPtoShaftBent)
 
     -- [Group 8] Breakdowns
     streamWriteString(streamId, RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
@@ -411,6 +413,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.preheatLampTestActive = streamReadBool(streamId)
     spec.preheatWasRequired = streamReadBool(streamId)
     spec.preheatColdStartFaultSeverity = streamReadUInt8(streamId)
+    spec.isStarterHot = streamReadBool(streamId)
 
     -- [Group 6] Field care
     readFieldcareState(self, spec, streamId)
@@ -422,6 +425,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     -- [Group 7] Wear
     readWearState(spec, streamId)
     spec.isHeaderSlipping = streamReadBool(streamId)
+    spec.isPtoShaftBent = streamReadBool(streamId)
 
     -- [Group 8] Breakdowns
     spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(streamReadString(streamId))
@@ -522,6 +526,7 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.WEAR) ~= 0) then
             writeWearState(spec, streamId)
             streamWriteBool(streamId, spec.isHeaderSlipping)
+            streamWriteBool(streamId, spec.isPtoShaftBent)
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS) ~= 0) then
@@ -607,6 +612,7 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec.preheatLampTestActive = streamReadBool(streamId)
             spec.preheatWasRequired = streamReadBool(streamId)
             spec.preheatColdStartFaultSeverity = streamReadUInt8(streamId)
+            spec.isStarterHot = streamReadBool(streamId)
         end
 
         -- [6] Field care
@@ -623,6 +629,7 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
         if streamReadBool(streamId) then
             readWearState(spec, streamId)
             spec.isHeaderSlipping = streamReadBool(streamId)
+            spec.isPtoShaftBent = streamReadBool(streamId)
         end
 
         -- [8] Breakdowns

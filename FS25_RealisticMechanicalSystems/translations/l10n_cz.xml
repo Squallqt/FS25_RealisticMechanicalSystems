@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Varování! Přehřívání motoru"/>
         <text name="rms_spec_overheat_transmission_message" text="Varování! Přehřívání převodovky"/>
         <text name="rms_spec_overheat_hydraulic_message" text="Varování! Přehřívání hydraulického oleje"/>
+        <text name="rms_start_overcranked_message" text="Přetížený startér: přerušte startování a nechte ho vychladnout."/>
+        <text name="rms_pto_shaft_bent_message" text="Příliš velký úhel kloubového hřídele: zatáčejte méně nebo vypněte vývodový hřídel."/>
         <text name="rms_spec_overhaul_partial" text="Částečná"/>
         <text name="rms_spec_overhaul_standard" text="Standardní"/>
         <text name="rms_spec_overhaul_full" text="Kompletní"/>

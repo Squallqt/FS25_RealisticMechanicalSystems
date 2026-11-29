@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Увага! Перегрів двигуна."/>
         <text name="rms_spec_overheat_transmission_message" text="Увага! Перегрів трансмісії."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Увага! Перегрів гідравлічної оливи."/>
+        <text name="rms_start_overcranked_message" text="Перевантаження стартера: припиніть пуск і дайте йому охолонути."/>
+        <text name="rms_pto_shaft_bent_message" text="Надто великий кут карданного вала: зменште поворот або вимкніть ВВП."/>
         <text name="rms_spec_overhaul_partial" text="Частковий"/>
         <text name="rms_spec_overhaul_standard" text="Стандартний"/>
         <text name="rms_spec_overhaul_full" text="Повний"/>

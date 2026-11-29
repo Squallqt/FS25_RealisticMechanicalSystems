@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Warning! Engine overheating."/>
         <text name="rms_spec_overheat_transmission_message" text="Warning! Transmission overheating."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Warning! Hydraulic oil overheating."/>
+        <text name="rms_start_overcranked_message" text="Starter overcranked: stop cranking and let it cool down."/>
+        <text name="rms_pto_shaft_bent_message" text="PTO shaft angle too steep: steer less or disengage the PTO."/>
         <text name="rms_spec_overhaul_partial" text="Partial"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Full"/>

@@ -674,22 +674,23 @@ local function getStarterHeatTimes(vehicle)
     return limitS, limitS * C.STARTER_REST_PER_CRANK / math.log(C.STARTER_PERMISSIBLE_RISE_K / RMS_Config.CORE.HEAT_HALVING_K)
 end
 
----Heats the starter while it turns and cools it at rest
+---Heats the starter while it turns, cools it at rest, and tells when its manual gives up the start
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 -- @param boolean isTurning true while the starter turns
 function RMS_Electrical.updateStarterHeat(vehicle, dt, isTurning)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local C = RMS_Config.ELECTRICAL
-    local riseK = C.STARTER_PERMISSIBLE_RISE_K
     local limitS, coolingS = getStarterHeatTimes(vehicle)
+    local referenceK = C.STARTER_PERMISSIBLE_RISE_K / (1 - math.exp(-limitS / coolingS))
     local targetK = 0
     if isTurning then
         local curve = C.STARTER_CURRENT_CURVE
         local currentRatio = interpolate(curve, RMS_Utils.getAmbientTemperature()) / curve[#curve][2]
-        targetK = riseK / (1 - math.exp(-limitS / coolingS)) * currentRatio ^ 2
+        targetK = referenceK * currentRatio ^ 2
     end
     spec.starterHeatK = targetK + (spec.starterHeatK - targetK) * math.exp(-dt / 1000 / coolingS)
+    spec.isStarterHot = spec.starterHeatK >= referenceK * (1 - math.exp(-limitS * C.STARTER_GIVE_UP_SHARE / coolingS))
 end
 
 ---Tells whether the starter is hotter than cranks and rests as its manual asks ever make it

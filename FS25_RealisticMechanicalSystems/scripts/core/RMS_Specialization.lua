@@ -608,19 +608,18 @@ local function getSyncGroups()
             watch("wheelSlipIntensity", 0.01), watch("liftedMass", 10.0),
             watch("tripFuelLitres", 0.5), watch("tripEngineTime", 60000.0), watch("tripWorkFuelLitres", 0.5),
             watch("tripWorkedHectares", 0.01) } },
-        -- The engine temperature is brought up to date before it is compared
         { group = GROUP.THERMAL, prepare = function(vehicle) RMS_Thermal.getEngineTemperature(vehicle) end, watches = {
             watch("rawHydraulicTemperature", 0.05), watch("tractionBatteryTempC", 0.05), watch("rawEngineTemperature", 0.05),
             watch("rawTransmissionTemperature", 0.05), watch("thermostatState", 0.05), watch("transmissionThermostatState", 0.05) } },
         { group = GROUP.ELECTRICAL, watches = {
             watch("batterySoc", 0.01), watch("batteryIsolated"), watch("systemVoltageV", 0.01), watch("startState"),
-            watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity") } },
+            watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity"), watch("isStarterHot") } },
         { group = GROUP.FIELDCARE, watches = fieldcare },
         { group = GROUP.WEAR, watches = {
             watch("serviceLevel", 0.001), watch("transmissionServiceLevel", 0.001), watch("coolantServiceLevel", 0.001),
             watch("hydraulicServiceLevel", 0.001), mapText("serviceCalendar"), mapText("partWarranty"), mapText("usedPartWarranty"),
             watch("warrantyPlan"), watch("warrantyVoided"), watch("remapMotor"), watch("remapAge"), watch("remapByDealer"), watch("conditionLevel", 0.001),
-            watch("isHeaderSlipping"),
+            watch("isHeaderSlipping"), watch("isPtoShaftBent"),
             { read = readSystemsSync, hasMoved = haveSystemsMoved } } },
         { group = GROUP.BREAKDOWNS, watches = {
             watch(function(_, spec) return serializeBreakdownsForDirtyCheck(spec.activeBreakdowns) end), mapText("preventiveParts") } },
@@ -1627,6 +1626,14 @@ local function syncThermalNotice(vehicle)
     end
 end
 
+---Tells the driver while the PTO shaft of a towed implement bends past its continuous angle
+-- @param table vehicle vehicle
+local function syncShaftWarning(vehicle)
+    if vehicle.isClient and vehicle.spec_RealisticMechanicalSystems.isPtoShaftBent then
+        RMS_Breakdowns.showWarning(vehicle, "rms_pto_shaft_bent_message", 500)
+    end
+end
+
 ---Copies the fuel use the server measures to the clients, shown as is
 -- @param table vehicle vehicle
 local function syncFuelConsumption(vehicle)
@@ -1802,6 +1809,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     syncCVTaddonBreakdown(self)
     
     syncBlinkingWarning(self, updateDt)
+    syncShaftWarning(self)
 
     syncThermalNotice(self)
 

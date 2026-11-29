@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Varoitus! Moottori ylikuumenee."/>
         <text name="rms_spec_overheat_transmission_message" text="Varoitus! Vaihteisto ylikuumenee."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Varoitus! Hydrauliöljy ylikuumenee."/>
+        <text name="rms_start_overcranked_message" text="Käynnistin ylikuormitettu: keskeytä käynnistys ja anna sen jäähtyä."/>
+        <text name="rms_pto_shaft_bent_message" text="Nivelakselin kulma liian suuri: käännä vähemmän tai kytke voimanotto pois."/>
         <text name="rms_spec_overhaul_partial" text="Osittainen"/>
         <text name="rms_spec_overhaul_standard" text="Standardi"/>
         <text name="rms_spec_overhaul_full" text="Täydellinen"/>

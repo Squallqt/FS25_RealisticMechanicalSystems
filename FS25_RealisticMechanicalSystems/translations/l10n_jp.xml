@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="警告！エンジンが過熱しています。"/>
         <text name="rms_spec_overheat_transmission_message" text="警告！ミッションが過熱しています。"/>
         <text name="rms_spec_overheat_hydraulic_message" text="警告！作動油が過熱しています。"/>
+        <text name="rms_start_overcranked_message" text="スターターの過度な使用：始動を中止し、スターターを冷ましてください。"/>
+        <text name="rms_pto_shaft_bent_message" text="PTOシャフト角度過大：ハンドルを戻すか、PTOを切ってください。"/>
         <text name="rms_spec_overhaul_partial" text="部分"/>
         <text name="rms_spec_overhaul_standard" text="標準"/>
         <text name="rms_spec_overhaul_full" text="完全"/>

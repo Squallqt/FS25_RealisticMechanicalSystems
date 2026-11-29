@@ -849,9 +849,9 @@ local function addJointStrain(shaft, data, bend, isWide, isUnderPower, torqueSha
     if bend / limit > shaft.angle / shaft.limit then
         shaft.angle, shaft.limit = bend, limit
     end
-    -- a cross lasts its rated life up to its rating angle
-    local cross = math.max(bend / (isWide and 2 or 1), C.SHAFT_ANGLE_REFERENCE)
-    local lifeLoss = getCrossLife(C.SHAFT_ANGLE_REFERENCE) / getCrossLife(cross) - 1
+    local cross = bend / (isWide and 2 or 1)
+    shaft.crossAngle = math.max(shaft.crossAngle, cross)
+    local lifeLoss = getCrossLife(C.SHAFT_ANGLE_REFERENCE) / getCrossLife(math.max(cross, C.SHAFT_ANGLE_REFERENCE)) - 1
     data.shaftWear = math.max(data.shaftWear, lifeLoss * torqueShare ^ C.SHAFT_TORQUE_EXPONENT)
 end
 
@@ -962,8 +962,8 @@ function RMS_Utils.getConnectedPtoData(vehicle, side)
         connectedVehicles = {},
         activeLinks = {},
         engagementTorques = {},
-        rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit },
-        frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit },
+        rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
+        frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         shaftWear = 0
     }
     local visited = {}

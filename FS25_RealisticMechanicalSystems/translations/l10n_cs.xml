@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="警告！发动机过热。"/>
         <text name="rms_spec_overheat_transmission_message" text="警告！变速箱过热。"/>
         <text name="rms_spec_overheat_hydraulic_message" text="警告！液压油过热。"/>
+        <text name="rms_start_overcranked_message" text="起动机过度使用：请停止启动并让其冷却。"/>
+        <text name="rms_pto_shaft_bent_message" text="传动轴角度过大：请减小转向或断开动力输出轴。"/>
         <text name="rms_spec_overhaul_partial" text="部分"/>
         <text name="rms_spec_overhaul_standard" text="标准"/>
         <text name="rms_spec_overhaul_full" text="全面"/>

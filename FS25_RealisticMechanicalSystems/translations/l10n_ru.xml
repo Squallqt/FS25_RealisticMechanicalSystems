@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Внимание! Перегрев двигателя."/>
         <text name="rms_spec_overheat_transmission_message" text="Внимание! Перегрев трансмиссии."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Внимание! Перегрев гидравлического масла."/>
+        <text name="rms_start_overcranked_message" text="Перегрузка стартера: прекратите пуск и дайте ему остыть."/>
+        <text name="rms_pto_shaft_bent_message" text="Слишком большой угол карданного вала: уменьшите поворот или отключите ВОМ."/>
         <text name="rms_spec_overhaul_partial" text="Частичный"/>
         <text name="rms_spec_overhaul_standard" text="Стандартный"/>
         <text name="rms_spec_overhaul_full" text="Полный"/>

@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Atenție! Motorul se supraîncălzește."/>
         <text name="rms_spec_overheat_transmission_message" text="Atenție! Transmisia se supraîncălzește."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Atenție! Uleiul hidraulic se supraîncălzește."/>
+        <text name="rms_start_overcranked_message" text="Demaror suprasolicitat: opriți pornirea și lăsați-l să se răcească."/>
+        <text name="rms_pto_shaft_bent_message" text="Unghi prea mare al cardanului: virați mai puțin sau decuplați priza de putere."/>
         <text name="rms_spec_overhaul_partial" text="Parțială"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Completă"/>

@@ -811,6 +811,7 @@ local function updatePtoState(vehicle)
         spec.ptoShaftLimit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit
         spec.frontPtoShaftLimit = spec.ptoShaftLimit
         spec.ptoShaftWear = 0
+        spec.isPtoShaftBent = false
         if next(spec.ptoPreviousActiveLinks) ~= nil then
             spec.ptoPreviousActiveLinks = {}
         end
@@ -843,6 +844,8 @@ local function updatePtoState(vehicle)
     spec.frontPtoShaftAngle = isAIActive and 0 or ptoData.frontShaft.angle
     spec.frontPtoShaftLimit = ptoData.frontShaft.limit
     spec.ptoShaftWear = isAIActive and 0 or ptoData.shaftWear
+    spec.isPtoShaftBent = not isAIActive and math.max(ptoData.rearShaft.crossAngle, ptoData.frontShaft.crossAngle)
+        > RMS_Config.CORE.PTO_FACTOR_DATA.SHAFT_CONTINUOUS_ANGLE
 
     local motor = vehicle:getMotor()
     spec.ptoLastRpmShare = math.max(RMS_Utils.getMotorRpmShareAboveIdle(vehicle)

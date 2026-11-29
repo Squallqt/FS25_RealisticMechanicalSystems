@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Aviso! Motor a sobreaquecer."/>
         <text name="rms_spec_overheat_transmission_message" text="Aviso! Transmissão a sobreaquecer."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Aviso! Óleo hidráulico a sobreaquecer."/>
+        <text name="rms_start_overcranked_message" text="Motor de arranque sobrecarregado: interrompa o arranque e deixe-o arrefecer."/>
+        <text name="rms_pto_shaft_bent_message" text="Ângulo do cardã excessivo: vire menos ou desligue a TDF."/>
         <text name="rms_spec_overhaul_partial" text="Parcial"/>
         <text name="rms_spec_overhaul_standard" text="Padrão"/>
         <text name="rms_spec_overhaul_full" text="Completa"/>

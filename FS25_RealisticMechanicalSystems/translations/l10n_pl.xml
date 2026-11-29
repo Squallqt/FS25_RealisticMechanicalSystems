@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Uwaga! Przegrzanie silnika."/>
         <text name="rms_spec_overheat_transmission_message" text="Uwaga! Przegrzanie skrzyni biegów."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Uwaga! Przegrzanie oleju hydraulicznego."/>
+        <text name="rms_start_overcranked_message" text="Przeciążony rozrusznik: przerwij rozruch i pozwól mu ostygnąć."/>
+        <text name="rms_pto_shaft_bent_message" text="Za duży kąt wału WOM: skręcaj mniej lub wyłącz WOM."/>
         <text name="rms_spec_overhaul_partial" text="Częściowy"/>
         <text name="rms_spec_overhaul_standard" text="Standardowy"/>
         <text name="rms_spec_overhaul_full" text="Pełny"/>

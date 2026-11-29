@@ -177,10 +177,11 @@ local CAUSES = {
     plf = {"PTO load", "PTO load", function(_, spec) return pct(spec.ptoUtilization) .. " of its power" end},
     pef = {"PTO engagements", "engagements", function(_, spec) return string.format("%d engagements", spec.ptoEngagementCount) end},
     prf = {"PTO shaft angle", "shaft angle", function(_, spec)
+        local warning = spec.isPtoShaftBent and ", too bent" or ""
         if spec.frontPtoShaftAngle / spec.frontPtoShaftLimit > spec.ptoShaftAngle / spec.ptoShaftLimit then
-            return string.format("front joint %.0f of %.0f deg", spec.frontPtoShaftAngle, spec.frontPtoShaftLimit)
+            return string.format("front joint %.0f of %.0f deg%s", spec.frontPtoShaftAngle, spec.frontPtoShaftLimit, warning)
         end
-        return string.format("rear joint %.0f of %.0f deg", spec.ptoShaftAngle, spec.ptoShaftLimit) end},
+        return string.format("rear joint %.0f of %.0f deg%s", spec.ptoShaftAngle, spec.ptoShaftLimit, warning) end},
     hef = {"Harvest overload", "overload", function(f) return "effort " .. pct(f.harvestEffort) end},
     hgf = {"Grain flow", "grain flow", function(f) return "flow " .. pct(f.harvestGrain) end},
     hsf = {"Chopper load", "chopper", function(f) return "load " .. pct(f.harvestChopper) end},
@@ -1010,7 +1011,7 @@ local function readStarting(vehicle, spec, groups)
     end
     local need = RMS_Start.getCrankNeed(vehicle)
     table.insert(rows, itemsRow("Start", {item("state", string.format("%s for %.1f s", RMS_Start.STATE_NAME[spec.startState], spec.startTimerMs / 1000)),
-        item("starter heat", string.format("%.0f K", spec.starterHeatK)),
+        item("starter heat", string.format("%.0f K%s", spec.starterHeatK, spec.isStarterHot and ", too hot to crank" or "")),
         item("cranked", string.format("%.1f of %s s", spec.crankProgressS, need == nil and "0.0" or need == math.huge and "never" or string.format("%.1f", need)))}))
     if RMS_Preheat.isDieselVehicle(vehicle) then
         table.insert(rows, itemsRow("Preheat", {item("needed", string.format("%.1f s", spec.preheatRequiredMs / 1000)),

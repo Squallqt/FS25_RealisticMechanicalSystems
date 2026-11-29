@@ -559,6 +559,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.alternatorHealth = 1.0
     self.spec_RealisticMechanicalSystems.starterHealth = 1.0
     self.spec_RealisticMechanicalSystems.starterHeatK = 0
+    self.spec_RealisticMechanicalSystems.isStarterHot = false
     self.spec_RealisticMechanicalSystems.parkBrakeDrag = 0
     self.spec_RealisticMechanicalSystems.externalPowerConnection = nil
 
@@ -648,6 +649,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.frontPtoShaftLimit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit
     self.spec_RealisticMechanicalSystems.ptoShaftWear = 0
     self.spec_RealisticMechanicalSystems.isHeaderSlipping = false
+    self.spec_RealisticMechanicalSystems.isPtoShaftBent = false
     self.spec_RealisticMechanicalSystems.ptoPreviousActiveLinks = {}
     self.spec_RealisticMechanicalSystems.chassisVibState = {
         prevSuspension = {},

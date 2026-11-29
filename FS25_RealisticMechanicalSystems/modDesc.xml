@@ -17,6 +17,7 @@ WEAR
 - Each part wears faster under what strains it: driving against the parking brake wears the parking brake, an engine pushed cold its valve train
 - About fourteen breakdowns over the life of a machine in normal use, few when new and more as it ages, more on the parts you strain
 - Overdue service accelerates wear in the systems covered by the overdue fluid
+- The PTO shaft of a towed implement wears faster the more it bends in a turn and breaks past the limit of its joint; bent past the angle it takes in continuous work, a message tells the driver to steer less or disengage the PTO
 - On a combine or a forage harvester, the header drive wears too: its belt and its driveline U-joints while the header turns, and its slip clutch when the header is engaged with the engine revved up, heard slipping until the header is up to speed; engaged at idle, or with the threshing already running, it does not slip. A header left standing two weeks (half a game month) seizes its slip clutch until it is greased, and a blockage meanwhile breaks its driveline with a bang
 - The engine load is what the engine gives against what it can give at its speed, 0 at idle and 100 % at full load. On a self-propelled harvester, it is the power the harvest takes, as Realistic Harvesting shows it whenever it counts, and otherwise as RMS computes it on combines, forage harvesters and beet, potato and cotton harvesters, from their harvesting parts and their rolling resistance instead of the fixed figures of the game: the power gauge shows it up to 100 %, its squares and its figure together, and the cab screens, the fuel, the engine sound, heat and wear follow it; the gauge turns amber only at 100 %, and past it the engine pulls down, heard and on the rev counter, coming back up as the harvest eases and wearing as overloaded the further it pulls down. Whatever the setting, the harvesting parts never get more than the engine gives
 
@@ -50,7 +51,7 @@ DAILY CARE
 
 SIMULATION
 - Engine and oil temperatures driven by work, weather and radiator fouling; traction batteries warm during work and charging; a separate hydraulic oil too hot lights the warning lamp and shows a message
-- Battery, alternator and starter sized for each machine by its power and age, in 12 or 24 V: charge kept out of reach by the cold, a starter that slows as the voltage drops, a battery disconnect switch for long storage, and jumper cables between vehicles
+- Battery, alternator and starter sized for each machine by its power and age, in 12 or 24 V: charge kept out of reach by the cold, a starter that slows as the voltage drops and tells the driver to let it cool once it has turned too long, a battery disconnect switch for long storage, and jumper cables between vehicles
 - Diesel preheating that takes longer as it gets colder, and its own glow-plug breakdown
 - Exhaust smoke driven by vehicle age, engine wear, load and active faults: black soot, blue oil or white unburnt fuel; a hot engine makes the air shimmer above its pipe, even with no smoke
 - AdBlue on modern diesels, burnt with the diesel and no longer filled by the diesel nozzle; its gauge beside the fuel lights its lamp below 10 %, and Stage IV and V engines lose power below 2.5 % and more once empty, until AdBlue is poured in
@@ -77,6 +78,8 @@ Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystem
 
 Changelog 1.0.0.0-beta.4:
 - Added a hydraulic oil overheating warning to tractors with a separate hydraulic oil
+- Added a warning when the starter has turned too long
+- Added a warning when the PTO shaft of a towed implement bends too far
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
@@ -94,6 +97,7 @@ VERSCHLEISS
 - Jedes Teil verschleißt schneller unter dem, was es beansprucht: Fahren gegen die angezogene Feststellbremse verschleißt die Feststellbremse, ein kalt geforderter Motor seinen Ventiltrieb
 - Etwa vierzehn Defekte im Leben einer normal genutzten Maschine, wenige im Neuzustand und mehr mit dem Alter, mehr an den Teilen, die Sie überlasten
 - Überfällige Wartung beschleunigt den Verschleiß der vom überfälligen Flüssigkeitswechsel betroffenen Systeme
+- Die Gelenkwelle eines gezogenen Geräts verschleißt umso schneller, je stärker sie in der Kurve abgewinkelt ist, und bricht über der Grenze ihres Gelenks; über dem Winkel, den sie im Dauerbetrieb verträgt, fordert eine Meldung auf, weniger einzulenken oder die Zapfwelle auszuschalten
 - An Mähdrescher und Feldhäcksler verschleißt auch der Vorsatzantrieb: Riemen und Kreuzgelenke der Gelenkwelle, solange der Vorsatz läuft, und die Rutschkupplung, wenn der Vorsatz bei hochgedrehtem Motor eingekuppelt wird, hörbar rutschend, bis der Vorsatz auf Drehzahl ist; im Leerlauf oder bei bereits laufendem Dreschwerk eingekuppelt, rutscht sie nicht. An einem zwei Wochen (einen halben Spielmonat) abgestellten Vorsatz rostet die Rutschkupplung fest, bis er abgeschmiert wird, und eine Verstopfung bricht in dieser Zeit seine Gelenkwelle mit einem Knall
 - Die Motorlast ist, was der Motor gibt, gegenüber dem, was er bei seiner Drehzahl geben kann, 0 im Leerlauf und 100 % bei Volllast. An einer selbstfahrenden Erntemaschine ist sie die Leistung, die die Ernte verlangt, wie Realistic Harvesting sie anzeigt, sobald es rechnet, und sonst wie RMS sie an Mähdreschern, Feldhäckslern sowie Rüben-, Kartoffel- und Baumwollerntemaschinen berechnet, aus ihren Ernteorganen und ihrem Rollwiderstand statt aus den festen Werten des Spiels: Die Leistungsanzeige zeigt sie bis 100 %, Segmente und Zahl immer gleich, und Kabinenbildschirme, Kraftstoffverbrauch, Motorklang, Erwärmung und Verschleiß folgen ihr; die Anzeige färbt sich erst bei 100 % gelb, und darüber wird der Motor gedrückt, hörbar und am Drehzahlmesser, dreht wieder hoch, sobald die Ernte nachlässt, und verschleißt umso mehr als überlastet, je tiefer er gedrückt wird. In jeder Einstellung erhalten die Ernteorgane nie mehr, als der Motor hergibt
 
@@ -127,7 +131,7 @@ TÄGLICHE PFLEGE
 
 SIMULATION
 - Motor- und Öltemperaturen nach Arbeit, Wetter und Kühlerverschmutzung; Traktionsbatterien erwärmen sich beim Arbeiten und Laden; ein zu heißes getrenntes Hydrauliköl lässt die Warnleuchte aufleuchten und zeigt eine Meldung
-- Batterie, Lichtmaschine und Anlasser jeder Maschine nach Leistung und Baujahr ausgelegt, in 12 oder 24 V: Kälte hält einen Teil der Ladung zurück, der Anlasser dreht bei sinkender Spannung langsamer, ein Batterietrennschalter für lange Standzeiten und Starthilfekabel zwischen Fahrzeugen
+- Batterie, Lichtmaschine und Anlasser jeder Maschine nach Leistung und Baujahr ausgelegt, in 12 oder 24 V: Kälte hält einen Teil der Ladung zurück, der Anlasser dreht bei sinkender Spannung langsamer und meldet, wenn er zu lange gedreht hat und abkühlen muss, ein Batterietrennschalter für lange Standzeiten und Starthilfekabel zwischen Fahrzeugen
 - Diesel-Vorglühen, das bei Kälte länger dauert, mit eigener Glühkerzenstörung
 - Abgasrauch nach Fahrzeugalter, Motorverschleiß, Last und aktiven Defekten: schwarzer Ruß, blaues Öl oder weißer unverbrannter Kraftstoff; ein warmer Motor lässt die Luft über dem Auspuff flimmern, auch ohne Rauch
 - AdBlue bei modernen Dieselmotoren, mit dem Diesel verbraucht und nicht mehr von der Dieselzapfpistole gefüllt; seine Anzeige neben dem Kraftstoff schaltet unter 10 % die Kontrollleuchte ein, und Motoren der Stufen IV und V verlieren unter 2,5 % Leistung und leer noch mehr, bis AdBlue nachgefüllt wird
@@ -154,6 +158,8 @@ Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystem
 
 Changelog 1.0.0.0-beta.4:
 - Überhitzungswarnung für getrenntes Hydrauliköl an Traktoren hinzugefügt
+- Warnung bei zu lange betätigtem Anlasser hinzugefügt
+- Warnung bei zu stark abgewinkelter Gelenkwelle eines gezogenen Geräts hinzugefügt
 - Motorlast von Leistungsanzeige, Kabinenbildschirmen und Motorklang an allen Maschinen verbessert
 - Lesbarkeit des Diagramms zur Motoroptimierung verbessert
 - Meldungen geändert: Sie zeigen nur noch, was keine Kontrollleuchte, kein Ton und keine Aktion des Spielers schon anzeigt
@@ -171,6 +177,7 @@ USURE
 - Chaque pièce s'use plus vite sous ce qui la sollicite : rouler frein de parking serré use le frein de parking, un moteur poussé à froid ses soupapes
 - Environ quatorze pannes sur la vie d'une machine menée normalement, peu quand elle est neuve et davantage en vieillissant, davantage sur les pièces que vous malmenez
 - Un entretien en retard accélère l'usure des systèmes couverts par le fluide à remplacer
+- Le cardan d'un outil traîné s'use d'autant plus vite qu'il plie en virage et casse au-delà de la limite de son joint ; plié au-delà de l'angle qu'il tient en continu, un message demande de braquer moins ou de débrayer la prise de force
 - Sur une moissonneuse ou une ensileuse, l'entraînement de la coupe s'use aussi : sa courroie et les croisillons de son arbre quand la coupe tourne, et son limiteur de couple quand la coupe est embrayée moteur monté dans les tours, qu'on entend glisser jusqu'à ce que la coupe ait pris son régime ; embrayée au ralenti, ou batteuse déjà en marche, il ne glisse pas. Une coupe remisée deux semaines (un demi-mois du jeu) grippe son limiteur jusqu'à ce qu'on la graisse, et un bourrage entre-temps casse son arbre dans un claquement
 - La charge du moteur est ce que donne le moteur face à ce qu'il peut donner à son régime, 0 au ralenti et 100 % à pleine charge. Sur une machine de récolte automotrice, c'est la puissance que demande la récolte, telle que l'affiche Realistic Harvesting dès qu'il compte, et sinon telle que la calcule RMS sur les moissonneuses, les ensileuses, les arracheuses de betteraves et de pommes de terre et les récolteuses de coton, d'après leurs organes de récolte et leur résistance au roulement au lieu des valeurs fixes du jeu : la jauge de puissance l'affiche jusqu'à 100 %, ses points et son chiffre toujours ensemble, et les écrans de la cabine, le gazole, le son, la chauffe et l'usure du moteur la suivent ; la jauge ne passe à l'orange qu'à 100 %, et au-delà le moteur perd des tours, à l'oreille comme au compte-tours, les reprend quand la récolte s'allège, et s'use en surcharge d'autant plus qu'il en perd. Quel que soit le réglage, les organes de récolte ne reçoivent jamais plus que ce que donne le moteur
 
@@ -204,7 +211,7 @@ ENTRETIEN QUOTIDIEN
 
 SIMULATION
 - Températures du moteur et des huiles selon le travail, la météo et l'encrassement du radiateur ; les batteries de traction chauffent au travail et en recharge ; une huile hydraulique séparée trop chaude allume le voyant d'alerte et affiche un message
-- Batterie, alternateur et démarreur de chaque machine selon sa puissance et son époque, en 12 ou 24 V : une part de la charge retenue par le froid, un démarreur qui ralentit quand la tension baisse, un coupe-batterie pour les longs arrêts et des câbles de démarrage entre véhicules
+- Batterie, alternateur et démarreur de chaque machine selon sa puissance et son époque, en 12 ou 24 V : une part de la charge retenue par le froid, un démarreur qui ralentit quand la tension baisse et prévient quand il a trop tourné et doit refroidir, un coupe-batterie pour les longs arrêts et des câbles de démarrage entre véhicules
 - Préchauffage diesel d'autant plus long qu'il fait froid, et sa propre panne de bougies
 - Fumée d'échappement pilotée par l'âge du véhicule, l'usure moteur, la charge et les pannes actives : suie noire, huile bleue ou carburant imbrûlé blanc ; un moteur chaud fait trembler l'air au-dessus de son pot, même sans fumée
 - AdBlue sur les diesels récents, consommé avec le gazole et que le pistolet à gazole ne remplit plus ; sa jauge à côté du carburant allume son voyant sous 10 %, et les moteurs de phase IV et V perdent de la puissance sous 2,5 % et davantage à vide, jusqu'au plein d'AdBlue
@@ -231,6 +238,8 @@ Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSyste
 
 Changelog 1.0.0.0-beta.4 :
 - Ajout d'une alerte de surchauffe de l'huile hydraulique sur les tracteurs à huile hydraulique séparée
+- Ajout d'une alerte quand le démarreur a trop tourné
+- Ajout d'une alerte quand le cardan d'un outil traîné est trop plié
 - Amélioration de la charge du moteur sur la jauge de puissance, les écrans de cabine et le son de toutes les machines
 - Amélioration de la lisibilité du graphique de reprogrammation moteur
 - Modification des messages, qui ne montrent plus que ce qu'aucun voyant, son ou geste du joueur ne dit déjà

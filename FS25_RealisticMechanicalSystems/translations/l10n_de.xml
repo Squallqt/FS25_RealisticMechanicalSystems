@@ -198,6 +198,8 @@
         <text name="rms_spec_overheat_engine_message" text="Warnung! Motor überhitzt."/>
         <text name="rms_spec_overheat_transmission_message" text="Warnung! Getriebe überhitzt."/>
         <text name="rms_spec_overheat_hydraulic_message" text="Warnung! Hydrauliköl überhitzt."/>
+        <text name="rms_start_overcranked_message" text="Anlasser überlastet: Startvorgang abbrechen und Anlasser abkühlen lassen."/>
+        <text name="rms_pto_shaft_bent_message" text="Gelenkwelle zu stark abgewinkelt: weniger einlenken oder Zapfwelle ausschalten."/>
         <text name="rms_spec_overhaul_partial" text="Teilweise"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Vollständig"/>
