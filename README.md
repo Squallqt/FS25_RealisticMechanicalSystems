@@ -199,7 +199,7 @@ The three service choices show their covered changes and applicable intervals. `
 
 Vehicles also age: production year affects how much the machine smokes and which breakdowns can occur.
 
-The `Exhaust Smoke` setting turns the model on or off for the server. Turning it off brings back the game's own exhaust.
+The `Exhaust Smoke` setting turns the model on or off in each player's own game: any player can change it, for every machine they see, and the other players keep their own choice. Turning it off brings back the game's own exhaust.
 
 ## Buying Used
 
@@ -422,6 +422,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
 - Changed the fan reversal key to no longer restart a reversal already running
+- Changed the Exhaust Smoke setting so each player sets it for their own game
 - Removed the Warning Messages setting
 
 #### Fixes

@@ -90,6 +90,7 @@ Changelog 1.0.0.0-beta.4:
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
 - Changed the fan reversal key to no longer restart a reversal already running
+- Changed the Exhaust Smoke setting so each player sets it for their own game
 - Removed the Warning Messages setting
 - Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
 - Fixed machines parked in some farm buildings aging as if they were outdoors
@@ -180,6 +181,7 @@ Changelog 1.0.0.0-beta.4:
 - Lesbarkeit des Diagramms zur Motoroptimierung verbessert
 - Meldungen geändert: Sie zeigen nur noch, was keine Kontrollleuchte, kein Ton und keine Aktion des Spielers schon anzeigt
 - Lüfterumkehrtaste geändert: Sie startet eine laufende Umkehr nicht mehr neu
+- Einstellung Abgasrauch geändert: Jeder Spieler stellt sie für sein eigenes Spiel ein
 - Einstellung Warnmeldungen entfernt
 - Ausfall der Getriebe- oder Hydraulikpumpe durch Ölüberhitzung vor dem Aufleuchten der Ölkontrollleuchte behoben
 - Fehler behoben, durch den in manchen Hofgebäuden abgestellte Maschinen wie im Freien alterten
@@ -270,6 +272,7 @@ Changelog 1.0.0.0-beta.4 :
 - Amélioration de la lisibilité du graphique de reprogrammation moteur
 - Modification des messages, qui ne montrent plus que ce qu'aucun voyant, son ou geste du joueur ne dit déjà
 - Modification de la touche d'inversion du ventilateur, qui ne relance plus une inversion en cours
+- Modification du réglage Fumée d'échappement, que chaque joueur règle pour son propre jeu
 - Suppression du réglage Messages d'avertissement
 - Correction de la surchauffe d'huile qui faisait tomber en panne la pompe de boîte ou hydraulique avant l'allumage du voyant
 - Correction des machines garées dans certains bâtiments de ferme qui vieillissaient comme dehors

@@ -1046,6 +1046,7 @@ function RMS_Main:loadMap()
     RMS_Gui.loadResources()
     RMS_Gui.loadFrames()
     RMS_Config.loadFromXMLFile()
+    RMS_Config.loadPlayerSettings()
     self:registerShopMenuPage()
 
     if g_currentMission:getIsServer() then

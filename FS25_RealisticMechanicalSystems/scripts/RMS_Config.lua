@@ -1750,15 +1750,54 @@ RMS_Config.SHARED_SETTINGS = {
     { group = "WORKSHOP", field = "CLOSE_HOUR", isFloat = true },
     { group = "DRIVETRAIN", field = "ENABLED", element = "DRIVETRAIN_ENABLED" },
     { group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED", element = "DRIVETRAIN_PARKBRAKE_ENABLED" },
-    { group = "EXHAUST", field = "ENABLED", element = "EXHAUST_SMOKE_ENABLED" },
     { field = "DEBUG", element = "DEBUG_MODE" }
 }
 
+RMS_Config.PLAYER_SETTINGS = {
+    { group = "EXHAUST", field = "ENABLED", element = "EXHAUST_SMOKE_ENABLED" }
+}
+RMS_Config.playerFile = "player.xml"
+
+local modName = g_currentModName
+
 ---Returns the table of the configuration holding a setting
--- @param table setting entry of RMS_Config.SHARED_SETTINGS
+-- @param table setting entry of RMS_Config.SHARED_SETTINGS or RMS_Config.PLAYER_SETTINGS
 -- @return table table table holding the setting
 function RMS_Config.getSettingTable(setting)
     return setting.group ~= nil and RMS_Config[setting.group] or RMS_Config
+end
+
+---Writes settings under the root of a settings file
+-- @param integer xmlFile settings file
+-- @param string root root of the file
+-- @param table settings settings to write
+local function writeSettings(xmlFile, root, settings)
+    for _, setting in ipairs(settings) do
+        local key, value = root .. "." .. (setting.element or setting.field), RMS_Config.getSettingTable(setting)[setting.field]
+        if setting.isFloat then
+            setXMLFloat(xmlFile, key, value)
+        else
+            setXMLBool(xmlFile, key, value)
+        end
+    end
+end
+
+---Reads settings under the root of a settings file, a missing one keeping its value
+-- @param integer xmlFile settings file
+-- @param string root root of the file
+-- @param table settings settings to read
+local function readSettings(xmlFile, root, settings)
+    for _, setting in ipairs(settings) do
+        local key, value = root .. "." .. (setting.element or setting.field), nil
+        if setting.isFloat then
+            value = getXMLFloat(xmlFile, key)
+        else
+            value = getXMLBool(xmlFile, key)
+        end
+        if value ~= nil then
+            RMS_Config.getSettingTable(setting)[setting.field] = value
+        end
+    end
 end
 
 ---Writes the settings file
@@ -1772,16 +1811,7 @@ local function writeConfigFile(xmlFileName)
 
     local root = "realisticMechanicalSystems"
     setXMLInt(xmlFile, root .. "#saveVersion", RMS_Config.CONFIG_VERSION)
-
-    for _, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        local key, value = root .. "." .. (setting.element or setting.field), RMS_Config.getSettingTable(setting)[setting.field]
-        if setting.isFloat then
-            setXMLFloat(xmlFile, key, value)
-        else
-            setXMLBool(xmlFile, key, value)
-        end
-    end
-
+    writeSettings(xmlFile, root, RMS_Config.SHARED_SETTINGS)
     RMS_Welcome.saveToXMLFile(xmlFile, root .. ".welcome")
 
     saveXMLFile(xmlFile)
@@ -1823,23 +1853,50 @@ function RMS_Config.loadFromXMLFile()
     local root = "realisticMechanicalSystems"
     RMS_Config.loadedConfigVersion = getXMLInt(xmlFile, root .. "#saveVersion") or 0
     logSettingsDebug("LOAD VERSION %s CURRENT %s", RMS_Config.loadedConfigVersion, RMS_Config.CONFIG_VERSION)
-    for _, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        local key, value = root .. "." .. (setting.element or setting.field), nil
-        if setting.isFloat then
-            value = getXMLFloat(xmlFile, key)
-        else
-            value = getXMLBool(xmlFile, key)
-        end
-        if value ~= nil then
-            RMS_Config.getSettingTable(setting)[setting.field] = value
-        end
-    end
+    readSettings(xmlFile, root, RMS_Config.SHARED_SETTINGS)
 
     if g_currentMission:getIsServer() then
         RMS_Welcome.loadFromXMLFile(xmlFile, root .. ".welcome")
     end
 
     RMS_Config.applyLoadedVersion()
+    delete(xmlFile)
+end
+
+---Writes the settings of the local player in his profile
+function RMS_Config.savePlayerSettings()
+    local folder = getUserProfileAppPath() .. "modSettings"
+    if not fileExists(folder) then
+        createFolder(folder)
+    end
+    folder = folder .. "/" .. modName
+    if not fileExists(folder) then
+        createFolder(folder)
+    end
+
+    local xmlFile = createXMLFile("realisticMechanicalSystems", folder .. "/" .. RMS_Config.playerFile, "realisticMechanicalSystems")
+    if xmlFile == 0 then
+        logSettingsDebug("SAVE ERROR - createXMLFile failed for the player settings")
+        return
+    end
+    writeSettings(xmlFile, "realisticMechanicalSystems", RMS_Config.PLAYER_SETTINGS)
+    saveXMLFile(xmlFile)
+    delete(xmlFile)
+end
+
+---Reads the settings of the local player from his profile
+function RMS_Config.loadPlayerSettings()
+    local xmlFileName = getUserProfileAppPath() .. "modSettings/" .. modName .. "/" .. RMS_Config.playerFile
+    if not fileExists(xmlFileName) then
+        return
+    end
+
+    local xmlFile = loadXMLFile("realisticMechanicalSystems", xmlFileName)
+    if xmlFile == 0 then
+        logSettingsDebug("LOAD ERROR - loadXMLFile failed for the player settings")
+        return
+    end
+    readSettings(xmlFile, "realisticMechanicalSystems", RMS_Config.PLAYER_SETTINGS)
     delete(xmlFile)
 end
 

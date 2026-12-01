@@ -32,7 +32,7 @@ local SETTINGS = {
         hours = listHours({ { 1, 20, 1 }, { 22, 50, 2 }, { 55, 100, 5 }, { 200, 1000, 100 } }) },
     { row = "rmsConditionWear", key = "baseSystemsWear", group = "CORE", field = "BASE_SYSTEMS_WEAR", intervalWear = 1,
         hours = listHours({ { 40, 200, 10 }, { 220, 500, 20 }, { 550, 1000, 50 }, { 2000, 10000, 1000 }, { 20000, 50000, 10000 } }) },
-    { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED" },
+    { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },
     { row = "rmsInstantInspection", key = "instantInspection", group = "MAINTENANCE", field = "INSTANT_INSPECTION" },
     { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "MAINTENANCE", field = "INSTANT_MAINTENANCE_REPAIR" },
     { row = "rmsInstantBodywork", key = "instantBodywork", group = "MAINTENANCE", field = "INSTANT_BODYWORK" },
@@ -115,7 +115,7 @@ local function updateRowLocks(page)
     local pending = RMS_SettingsPage.pending
     for option, setting in pairs(page.rmsSettings) do
         local reason
-        if not isAdmin then
+        if not isAdmin and not setting.isPlayerSetting then
             reason = "rms_settings_admin_required"
         elseif setting.isNeeded ~= nil and not setting.isNeeded(pending) then
             reason = setting.lockReason
@@ -216,7 +216,7 @@ function RMS_SettingsPage.applyChanges()
 
     -- changed group, or key of a setting outside any group
     local changed = {}
-    local isShared = false
+    local isShared, isPlayerChanged = false, false
     for _, setting in ipairs(SETTINGS) do
         local value = pending[setting.key]
         if value ~= saved[setting.key] then
@@ -224,8 +224,13 @@ function RMS_SettingsPage.applyChanges()
                 RMS_Config.getSettingTable(setting)[setting.field] = value
             end
             changed[setting.group or setting.key] = true
-            isShared = isShared or not setting.isPersonal
+            isShared = isShared or not (setting.isPersonal or setting.isPlayerSetting)
+            isPlayerChanged = isPlayerChanged or setting.isPlayerSetting == true
         end
+    end
+
+    if isPlayerChanged then
+        RMS_Config.savePlayerSettings()
     end
 
     if changed.debugWindow then
