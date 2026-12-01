@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s of %s"/>
         <text name="rms_service_month" text="%s maand"/>
         <text name="rms_service_calendar_due" text="Kalendertermijn bereikt"/>
+        <text name="rms_service_late" text="%s achterstallig"/>
         <text name="rms_service_program_estimated" text="Geschat onderhoudsschema"/>
         <text name="rms_ws_levels_recommended_for" text="Aanbevolen voor deze machine"/>
         <text name="rms_ws_levels_interval" text="Elke %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Slijtage"/>
         <text name="rms_fleet_wear_condition" text="Staat van de machine"/>
         <text name="rms_fleet_wear_working" text="Slijtage tijdens gebruik"/>
-        <text name="rms_fleet_wear_normal" text="Normale slijtage"/>
         <text name="rms_fleet_wear_after_greasing" text="Na het smeren"/>
-        <text name="rms_fleet_wear_repair_greases" text="Gesmeerd bij reparatie"/>
-        <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats"/>
+        <text name="rms_fleet_wear_normal" text="Normale slijtage"/>
+        <text name="rms_fleet_wear_extra" text="slijtage"/>
+        <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats, smeren inbegrepen"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Voertuig inleveren"/>
         <text name="rms_sell_dialog_section_vehicle" text="Voertuig"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Terugbetaalde borg"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Met Realistic Mechanical Systems slijten je machines en gaan ze kapot zoals echte. Drie regels zijn genoeg om te spelen zonder voortdurende storingen:&#10;&#10;1. Doe het onderhoud op tijd. Het Mechanisch dashboard in het spelmenu toont het volgende onderhoud van elke machine.&#10;2. Bereid je machines elke dag voor. Houd %s ingedrukt bij een machine om hem te controleren: vloeistofniveaus, radiateur, luchtfilter, smeren. Reinig de radiateur en het luchtfilter met de persluchtblazer en smeer de machines met de vetspuit. Ook je werktuigen en aanhangers moeten gesmeerd worden: het Mechanisch dashboard toont welke aan de beurt zijn. Persluchtblazer, vetspuit en vetpatronen vind je in de winkel, categorie Onderhoud.&#10;3. Spaar je machines: overbelasting, oververhitting, werken met een koude motor en wielslip verslijten ze.&#10;&#10;Vind je het spel te moeilijk, verhoog dan de Levensduur voertuig en de Onderhoudsafstand op het tabblad RMS-INSTELLINGEN van het Mechanisch dashboard."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-lader op een wagen, 150 A bij 12 V, 80 A bij 24 V. Sluit hem bij het voertuig aan om de accu op te laden met de stroom die deze aankan of om starthulp te geven (START, 200 A bij 12 V). Het opladen volgt de tijdsnelheid van het spel."/>

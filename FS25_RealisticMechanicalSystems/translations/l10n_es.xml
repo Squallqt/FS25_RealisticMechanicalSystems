@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s o %s"/>
         <text name="rms_service_month" text="%s mes"/>
         <text name="rms_service_calendar_due" text="Plazo del calendario alcanzado"/>
+        <text name="rms_service_late" text="retraso de %s"/>
         <text name="rms_service_program_estimated" text="Programa estimado"/>
         <text name="rms_ws_levels_recommended_for" text="Recomendado para esta máquina"/>
         <text name="rms_ws_levels_interval" text="Cada %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Desgaste"/>
         <text name="rms_fleet_wear_condition" text="Estado de la máquina"/>
         <text name="rms_fleet_wear_working" text="Desgaste al trabajar"/>
-        <text name="rms_fleet_wear_normal" text="Desgaste normal"/>
         <text name="rms_fleet_wear_after_greasing" text="Después de engrasar"/>
-        <text name="rms_fleet_wear_repair_greases" text="Engrasado al reparar"/>
-        <text name="rms_fleet_wear_repair" text="Reparación en el taller"/>
+        <text name="rms_fleet_wear_normal" text="Desgaste normal"/>
+        <text name="rms_fleet_wear_extra" text="de desgaste"/>
+        <text name="rms_fleet_wear_repair" text="Reparación en el taller, engrase incluido"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Devolución del vehículo"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vehículo"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Devolución de la fianza"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, tus máquinas se desgastan y se averían como las de verdad. Tres reglas bastan para jugar sin averías constantes:&#10;&#10;1. Haz el mantenimiento a tiempo. El Panel mecánico, en el menú del juego, muestra el próximo mantenimiento de cada máquina.&#10;2. Prepara tus máquinas cada día. Mantén %s cerca de una máquina para revisarla: niveles, radiador, filtro de aire, engrase. Limpia su radiador y su filtro de aire con el soplador de aire y engrásalas con la pistola de engrase. Tus aperos y remolques también se engrasan: el Panel mecánico indica los que hay que engrasar. El soplador de aire, la pistola de engrase y los cartuchos de grasa están en la tienda, categoría Mantenimiento.&#10;3. Cuida tus máquinas: la sobrecarga, el sobrecalentamiento, trabajar con el motor frío y el patinaje de las ruedas las desgastan.&#10;&#10;Si la partida te resulta demasiado difícil, alarga la Vida útil del vehículo y el Espaciado del mantenimiento en la pestaña AJUSTES DE RMS del Panel mecánico."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Cargador Telwin con carro, 150 A a 12 V, 80 A a 24 V. Conéctalo cerca del vehículo para recargar su batería a la corriente que admite o para ayudar al arranque (START, 200 A a 12 V). La recarga sigue la velocidad del tiempo de la partida."/>

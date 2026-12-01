@@ -204,7 +204,7 @@
         <text name="rms_spec_overhaul_standard" text="Normál"/>
         <text name="rms_spec_overhaul_full" text="Teljes"/>
         <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Ebben a hónapban"/>
+        <text name="rms_spec_this_month" text="E hónapban"/>
         <text name="rms_spec_tomorrow_at" text="holnap ekkor: "/>
         <text name="rms_spec_never" text="Soha"/>
         <text name="rms_spec_day_after_tomorrow_at" text="holnapután ekkor: "/>
@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s v. %s"/>
         <text name="rms_service_month" text="%s hónap"/>
         <text name="rms_service_calendar_due" text="Naptári határidő elérve"/>
+        <text name="rms_service_late" text="késés: %s"/>
         <text name="rms_service_program_estimated" text="Becsült karbantartási terv"/>
         <text name="rms_ws_levels_recommended_for" text="Ajánlott ehhez a géphez"/>
         <text name="rms_ws_levels_interval" text="Időköz: %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Kopás"/>
         <text name="rms_fleet_wear_condition" text="A gép állapota"/>
         <text name="rms_fleet_wear_working" text="Kopás munka közben"/>
-        <text name="rms_fleet_wear_normal" text="Normál kopás"/>
         <text name="rms_fleet_wear_after_greasing" text="Kenés után"/>
-        <text name="rms_fleet_wear_repair_greases" text="Javításkor zsírozva"/>
-        <text name="rms_fleet_wear_repair" text="Műhelyi javítás"/>
+        <text name="rms_fleet_wear_normal" text="Normál kopás"/>
+        <text name="rms_fleet_wear_extra" text="kopás"/>
+        <text name="rms_fleet_wear_repair" text="Műhelyi javítás, zsírzással együtt"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Jármű visszaadása"/>
         <text name="rms_sell_dialog_section_vehicle" text="Jármű"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Visszakapott kaució"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="A Realistic Mechanical Systems modban a gépeid úgy kopnak és hibásodnak meg, mint a valódiak. Három szabály elég ahhoz, hogy folytonos meghibásodások nélkül játssz:&#10;&#10;1. Végezd el időben a karbantartást. A játék menüjében a Gépészeti áttekintés mutatja minden gép következő karbantartását.&#10;2. Készítsd fel a gépeidet minden nap. Egy gép mellett tartsd lenyomva a(z) %s gombot az ellenőrzéshez: folyadékszintek, hűtő, légszűrő, zsírzás. A hűtőt és a légszűrőt tisztítsd meg a légfúvóval, a gépeket pedig zsírozd le a zsírzópisztollyal. Az eszközeidet és pótkocsijaidat is zsírozni kell: a Gépészeti áttekintés felsorolja az esedékeseket. A légfúvó, a zsírzópisztoly és a zsírpatronok a boltban, a Karbantartás kategóriában találhatók.&#10;3. Kíméld a gépeidet: a túlterhelés, a túlmelegedés, a hideg motorral végzett munka és a kerékcsúszás koptatja őket.&#10;&#10;Ha túl nehéz a játék, növeld a Jármű élettartama és a Karbantartások távolsága beállítást a Gépészeti áttekintés RMS BEÁLLÍTÁSOK lapján."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Kocsira szerelt Telwin töltő, 150 A 12 V-on, 80 A 24 V-on. Csatlakoztasd a jármű közelében az akkumulátor által fogadott árammal történő töltéshez vagy indítássegítéshez (START, 200 A 12 V-on). A töltés a játék idősebességét követi."/>

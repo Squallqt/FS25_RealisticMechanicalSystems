@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s oder %s"/>
         <text name="rms_service_month" text="%s Monat"/>
         <text name="rms_service_calendar_due" text="Kalenderfrist erreicht"/>
+        <text name="rms_service_late" text="seit %s überfällig"/>
         <text name="rms_service_program_estimated" text="Geschätzter Wartungsplan"/>
         <text name="rms_ws_levels_recommended_for" text="Empfohlen für diese Maschine"/>
         <text name="rms_ws_levels_interval" text="Alle %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Verschleiß"/>
         <text name="rms_fleet_wear_condition" text="Zustand des Geräts"/>
         <text name="rms_fleet_wear_working" text="Verschleiß bei der Arbeit"/>
-        <text name="rms_fleet_wear_normal" text="Normal"/>
         <text name="rms_fleet_wear_after_greasing" text="Nach dem Abschmieren"/>
-        <text name="rms_fleet_wear_repair_greases" text="Bei Reparatur geschmiert"/>
-        <text name="rms_fleet_wear_repair" text="Reparatur in der Werkstatt"/>
+        <text name="rms_fleet_wear_normal" text="Normaler Verschleiß"/>
+        <text name="rms_fleet_wear_extra" text="Verschleiß"/>
+        <text name="rms_fleet_wear_repair" text="Reparatur in der Werkstatt, inkl. Schmierung"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Fahrzeugrückgabe"/>
         <text name="rms_sell_dialog_section_vehicle" text="Fahrzeug"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Kautionserstattung"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Mit Realistic Mechanical Systems verschleißen deine Maschinen und fallen aus wie echte. Drei Regeln genügen, um ohne ständige Pannen zu spielen:&#10;&#10;1. Halte die Wartung pünktlich ein. Die Technikübersicht im Spielmenü zeigt die nächste Wartung jeder Maschine.&#10;2. Bereite deine Maschinen jeden Tag vor. Halte %s neben einer Maschine gedrückt, um sie zu prüfen: Füllstände, Kühler, Luftfilter, Schmierung. Reinige Kühler und Luftfilter mit dem Druckluftgebläse und schmiere die Maschinen mit der Fettpresse ab. Auch deine Geräte und Anhänger müssen abgeschmiert werden: Die Technikübersicht listet die fälligen auf. Druckluftgebläse, Fettpresse und Fettkartuschen gibt es im Shop in der Kategorie Wartung.&#10;3. Schone deine Maschinen: Überlastung, Überhitzung, Arbeit mit kaltem Motor und Radschlupf verschleißen sie.&#10;&#10;Wenn dir das Spiel zu schwer ist, erhöhe Fahrzeuglebensdauer und Wartungsabstände im Reiter RMS-EINSTELLUNGEN der Technikübersicht."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-Ladegerät auf Fahrgestell, 150 A bei 12 V, 80 A bei 24 V. Schließe es in der Nähe des Fahrzeugs an, um dessen Batterie mit dem zulässigen Ladestrom aufzuladen oder Starthilfe zu geben (START, 200 A bei 12 V). Die Ladung folgt der Zeitgeschwindigkeit des Spiels."/>

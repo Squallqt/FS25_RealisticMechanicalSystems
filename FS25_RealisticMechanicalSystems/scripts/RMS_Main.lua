@@ -188,6 +188,7 @@ function RMS_Main.initSpec()
     g_specializationManager:addSpecialization("RealisticMechanicalSystems", "RealisticMechanicalSystems", g_currentModDirectory.."scripts/core/RMS_Specialization.lua", "")
     g_specializationManager:addSpecialization("rmsImplementGreasing", "RMS_ImplementGreasing", g_currentModDirectory .. "scripts/RMS_ImplementGreasing.lua", "")
     g_specializationManager:addSpecialization("rmsHarvestLoad", "RMS_HarvestLoad", g_currentModDirectory .. "scripts/RMS_HarvestLoad.lua", "")
+    g_specializationManager:addSpecialization("rmsToolPower", "RMS_ToolPower", g_currentModDirectory .. "scripts/RMS_ToolPower.lua", "")
     TypeManager.finalizeTypes = Utils.appendedFunction(TypeManager.finalizeTypes, RMS_Main.registerSpecializationToVehicles)
 end
 
@@ -256,6 +257,9 @@ function RMS_Main.registerSpecializationToVehicles()
 		end
 		if getIsHarvesterType(vehicleType) then
 			addSpecialization(vehicleType, "rmsHarvestLoad")
+		end
+		if vehicleType.specializationsByName.powerConsumer ~= nil and vehicleType.specializationsByName.rmsToolPower == nil then
+			addSpecialization(vehicleType, "rmsToolPower")
 		end
 	end
 end

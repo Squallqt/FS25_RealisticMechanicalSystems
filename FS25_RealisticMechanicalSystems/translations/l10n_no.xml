@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s eller %s"/>
         <text name="rms_service_month" text="%s måned"/>
         <text name="rms_service_calendar_due" text="Kalenderfrist nådd"/>
+        <text name="rms_service_late" text="overskredet med %s"/>
         <text name="rms_service_program_estimated" text="Anslått serviceplan"/>
         <text name="rms_ws_levels_recommended_for" text="Anbefalt for denne maskinen"/>
         <text name="rms_ws_levels_interval" text="Hver %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Slitasje"/>
         <text name="rms_fleet_wear_condition" text="Maskinens tilstand"/>
         <text name="rms_fleet_wear_working" text="Slitasje under arbeid"/>
-        <text name="rms_fleet_wear_normal" text="Normal slitasje"/>
         <text name="rms_fleet_wear_after_greasing" text="Etter smøring"/>
-        <text name="rms_fleet_wear_repair_greases" text="Smøres ved reparasjon"/>
-        <text name="rms_fleet_wear_repair" text="Reparasjon på verksted"/>
+        <text name="rms_fleet_wear_normal" text="Normal slitasje"/>
+        <text name="rms_fleet_wear_extra" text="slitasje"/>
+        <text name="rms_fleet_wear_repair" text="Reparasjon på verksted, smøring inkludert"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Innlevering av kjøretøyet"/>
         <text name="rms_sell_dialog_section_vehicle" text="Kjøretøy"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Tilbakebetalt depositum"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slites maskinene dine og bryter sammen som ekte maskiner. Tre regler er nok til å spille uten stadige havarier:&#10;&#10;1. Utfør service i tide. Mekanisk oversikt i spillmenyen viser neste service for hver maskin.&#10;2. Gjør maskinene dine klare hver dag. Hold %s inne ved en maskin for å kontrollere den: væskenivåer, kjøler, luftfilter, smøring. Rens kjøler og luftfilter med trykkluftblåseren, og smør maskinene med fettpressen. Redskapene og hengerne dine må også smøres: Mekanisk oversikt viser dem som står for tur. Trykkluftblåser, fettpresse og fettpatroner finnes i butikken under kategorien Vedlikehold.&#10;3. Skån maskinene dine: overbelastning, overoppheting, arbeid med kald motor og hjulspinn sliter på dem.&#10;&#10;Hvis spillet føles for vanskelig, øk Kjøretøyets levetid og Avstand mellom service under fanen RMS-INNSTILLINGER i Mekanisk oversikt."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-lader på vogn, 150 A ved 12 V, 80 A ved 24 V. Koble den til nær kjøretøyet for å lade batteriet med strømmen det kan ta imot, eller for å gi starthjelp (START, 200 A ved 12 V). Ladingen følger spillets tidshastighet."/>

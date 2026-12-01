@@ -53,23 +53,24 @@ function RMS_Thermal.getHasSeparateHydraulicCircuit(spec)
     return not spec.hasCommonSump and getSystemEnabled(spec, "hydraulics") and spec.fluidCapacities.hydraulicFluid > 0
 end
 
----Reads native load, real rpm and applied power against the native peak
+---Reads the load and speed of the engine and the power it gives against its peak
 -- @param table vehicle vehicle
 -- @param boolean isMotorStarted true while the engine runs
 -- @return table inputs load, rpm, power and fan of the engine
 function RMS_Thermal.getNativeThermalInputs(vehicle, isMotorStarted)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motor = vehicle:getMotor()
-    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, RMS_Utils.getMotorLoad(vehicle)), 0, 0, 1.5)
+    local work = math.min(spec.workMotorLoad, 1)
+    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, work), 0, 0, 1.5)
         * RMS_Thermal.getEngineTorqueFactor(vehicle)
+    local motorRpm = RMS_Utils.getMotorRpm(vehicle)
     local maxRpm = sanitizeNumber(motor:getMaxRpm(), 0, 0)
-    local rpm = maxRpm > 0 and sanitizeNumber(RMS_Utils.getMotorRpm(vehicle) / maxRpm, 0, 0, 1.5) or 0
+    local rpm = maxRpm > 0 and sanitizeNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0
     local ratedRpm = sanitizeNumber(motor.peakMotorPowerRotSpeed, 0, 0) * 30 / math.pi
-    local fanSpeed = ratedRpm > 0 and sanitizeNumber(RMS_Utils.getMotorRpm(vehicle) / ratedRpm, 0, 0, 1) or 0
+    local fanSpeed = ratedRpm > 0 and sanitizeNumber(motorRpm / ratedRpm, 0, 0, 1) or 0
     local applied = sanitizeNumber(motor:getMotorAppliedTorque(), 0, 0)
     local peakPower = sanitizeNumber(motor.peakMotorPower, 0, 0)
-    local rotation = sanitizeNumber(motor:getMotorRotSpeed(), 0, 0)
-    local power = peakPower > 0 and applied * rotation / peakPower or nil
+    local power = peakPower > 0 and work * motor:getTorqueCurveValue(motorRpm) * motorRpm * math.pi / 30 / peakPower or nil
     local external = sanitizeNumber(motor:getMotorExternalTorque(), 0, 0)
     local externalShare = applied > 0 and math.clamp(external / math.max(applied, external), 0, 1) or 0
     local externalLoad = load * externalShare
@@ -646,12 +647,24 @@ function RMS_Thermal.registerReversibleFan()
         end)
 end
 
+---Plays the fan sound when reversal switches on or off
+-- @param table vehicle vehicle
+-- @param float time remaining reversal time (ms)
+function RMS_Thermal.setFanReversalTime(vehicle, time)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local wasReversing = spec.fanReversalTime > 0
+    spec.fanReversalTime = time
+    if vehicle.isClient and wasReversing ~= (time > 0) then
+        RMS_SoundManager.playSample(spec.samples.fanReversal)
+    end
+end
+
 ---Starts a fan reversal on a running engine
 -- @param table vehicle vehicle
 function RMS_Thermal.startFanReversal(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if spec.hasReversibleFan and vehicle:getIsMotorStarted() then
-        spec.fanReversalTime = RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
+        RMS_Thermal.setFanReversalTime(vehicle, RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS)
         spec.fanRunningSinceReversal = 0
     end
 end
@@ -662,7 +675,7 @@ function RMS_Thermal:updateFanReversal(dt)
     local spec = self.spec_RealisticMechanicalSystems
     if not spec.hasReversibleFan or not self:getIsMotorStarted() then
         if spec.fanReversalTime > 0 then
-            spec.fanReversalTime = 0
+            RMS_Thermal.setFanReversalTime(self, 0)
             RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
         end
         return
@@ -676,7 +689,7 @@ function RMS_Thermal:updateFanReversal(dt)
         end
         return
     end
-    spec.fanReversalTime = math.max(spec.fanReversalTime - dt, 0)
+    RMS_Thermal.setFanReversalTime(self, math.max(spec.fanReversalTime - dt, 0))
     spec.radiatorClogging = math.max(spec.radiatorClogging - RMS_Config.FIELD_CARE.CLEANING_SPEED / 1000 * dt, 0)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end

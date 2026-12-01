@@ -4153,7 +4153,6 @@ RMS_HudLayout = {
             count = 24,
             footAngle = -32.4515,
             topAngle = 36.3383,
-            zone = 0.9,
             pieces = {
                 "rms_HudGlass.gaugePower1",
                 "rms_HudGlass.gaugePower2",

@@ -320,6 +320,7 @@ function RMS_EngineRemap.complete(vehicle, option)
     else
         RMS_EngineRemap.reset(vehicle)
     end
+    vehicle:updateMotorProperties()
 end
 
 ---Puts the stock software back

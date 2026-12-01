@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s или %s"/>
         <text name="rms_service_month" text="%s мес."/>
         <text name="rms_service_calendar_due" text="Календарный срок достигнут"/>
+        <text name="rms_service_late" text="просрочка %s"/>
         <text name="rms_service_program_estimated" text="Ориентировочный график"/>
         <text name="rms_ws_levels_recommended_for" text="Рекомендуется для этой машины"/>
         <text name="rms_ws_levels_interval" text="Каждые %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Износ"/>
         <text name="rms_fleet_wear_condition" text="Состояние машины"/>
         <text name="rms_fleet_wear_working" text="Износ при работе"/>
-        <text name="rms_fleet_wear_normal" text="Обычный износ"/>
         <text name="rms_fleet_wear_after_greasing" text="После смазки"/>
-        <text name="rms_fleet_wear_repair_greases" text="Смазка при ремонте"/>
-        <text name="rms_fleet_wear_repair" text="Ремонт в мастерской"/>
+        <text name="rms_fleet_wear_normal" text="Обычный износ"/>
+        <text name="rms_fleet_wear_extra" text="к износу"/>
+        <text name="rms_fleet_wear_repair" text="Ремонт в мастерской, смазка включена"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Возврат техники"/>
         <text name="rms_sell_dialog_section_vehicle" text="Техника"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Возврат залога"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="С Realistic Mechanical Systems ваша техника изнашивается и ломается, как настоящая. Чтобы играть без постоянных поломок, достаточно трёх правил:&#10;&#10;1. Проводите обслуживание вовремя. Панель состояния техники в меню игры показывает следующее обслуживание каждой машины.&#10;2. Готовьте технику каждый день. Удерживайте %s рядом с машиной, чтобы проверить её: уровни жидкостей, радиатор, воздушный фильтр, смазка. Очищайте радиатор и воздушный фильтр воздуходувкой и смазывайте машины смазочным шприцем. Орудия и прицепы тоже нужно смазывать: Панель состояния техники показывает те, которым пора. Воздуходувка, смазочный шприц и картриджи со смазкой продаются в магазине, в категории Техобслуживание.&#10;3. Берегите технику: перегрузка, перегрев, работа на холодном двигателе и пробуксовка колёс её изнашивают.&#10;&#10;Если игра кажется слишком сложной, увеличьте Ресурс техники и Периодичность обслуживания на вкладке НАСТРОЙКИ RMS Панели состояния техники."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Зарядное устройство Telwin на тележке, 150 А при 12 В, 80 А при 24 В. Подключите его рядом с машиной, чтобы зарядить аккумулятор допустимым для него током или помочь при запуске (START, 200 А при 12 В). Зарядка следует скорости игрового времени."/>

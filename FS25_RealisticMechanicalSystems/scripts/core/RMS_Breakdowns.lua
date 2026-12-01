@@ -771,8 +771,12 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL then
         rpmCap = math.min(rpmCap or math.huge, config.PARTICULATE_FILTER.DERATE_RPM)
     end
+    local isChanged = spec.engineTorqueCap ~= torqueCap or rpmCap ~= spec.engineRpmCap
     spec.engineRpmCap = rpmCap
     spec.isEngineDerated = rpmCap ~= nil or spec.engineTorqueCap < 1
+    if isChanged then
+        vehicle:updateMotorProperties()
+    end
 end
 
 VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTorqueCurveValue, function(self, superFunc, rpm)
@@ -920,6 +924,35 @@ local function getVariatorSlip(motor, spec, slip, minRatio, maxRatio)
         acceleration >= 0.98 and speedFactor < 0.8
 end
 
+---Returns the ratios a variator takes at full load, letting the engine down under its held speed
+-- @param table motor motor
+-- @param table spec RMS specialization of the vehicle
+-- @param float minRatio lowest gear ratio
+-- @param float maxRatio highest gear ratio
+-- @return float minRatio lowest gear ratio
+-- @return float maxRatio highest gear ratio
+local function getDroopRatio(motor, spec, minRatio, maxRatio)
+    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local vehicle = motor.vehicle
+    local seconds = getSlipSeconds(spec, "droopLastUpdateMs")
+    local isFullLoad = motor.lastMotorAppliedTorque >= C.VARIATOR_DROOP_LOAD * motor.lastMotorAvailableTorque
+    spec.droopReleaseTime = isFullLoad and 0 or (spec.droopReleaseTime or 0) + seconds
+    local maxSpeed = maxRatio > 0 and motor:getMaximumForwardSpeed() or motor:getMaximumBackwardSpeed()
+    local isHeldBack = spec.drivenWheelSpeed * 3.6 < math.min(motor:getSpeedLimit(), maxSpeed * 3.6) - C.VARIATOR_DROOP_SPEED_MARGIN
+    local targetRpm = motor.peakMotorPowerRotSpeed * 30 / math.pi * (1 - C.VARIATOR_DROOP)
+    if maxRatio == 0 or not isHeldBack or motor.lastAcceleratorPedal == 0 or getIsSleeping(vehicle.rootNode)
+        or vehicle:getLastSpeed() < C.VARIATOR_DROOP_MIN_SPEED or spec.droopRatio == nil and not isFullLoad
+        or spec.droopReleaseTime > C.VARIATOR_DROOP_RELEASE_TIME or targetRpm < motor:getRequiredMotorRpmRange() then
+        spec.droopRatio = nil
+        return minRatio, maxRatio
+    end
+    local lowest, highest = math.min(math.abs(minRatio), math.abs(maxRatio)), math.max(math.abs(minRatio), math.abs(maxRatio))
+    local ratio = spec.droopRatio or math.abs(motor.gearRatio)
+    ratio = ratio * math.exp(C.VARIATOR_DROOP_RATE * (targetRpm - motor:getLastRealMotorRpm()) / targetRpm * seconds)
+    spec.droopRatio = math.clamp(ratio, lowest, highest)
+    return minRatio, spec.droopRatio * math.sign(maxRatio)
+end
+
 -- a ratio a hundred times longer leaves the wheels no drive at all
 VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinMaxGearRatio, function(self, superFunc)
     local minRatio, maxRatio = superFunc(self)
@@ -956,6 +989,10 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
     local pressureDrop = spec.effectStates.CVT_PRESSURE_DROP_CHANCE
     if pressureDrop ~= nil and pressureDrop.timer > 0 then
         minRatio = minRatio * 1.5
+    end
+
+    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(self.vehicle) then
+        return getDroopRatio(self, spec, minRatio, maxRatio)
     end
     return minRatio, maxRatio
 end)

@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s lub %s"/>
         <text name="rms_service_month" text="%s mies."/>
         <text name="rms_service_calendar_due" text="Termin kalendarzowy osiągnięty"/>
+        <text name="rms_service_late" text="opóźnienie %s"/>
         <text name="rms_service_program_estimated" text="Plan szacunkowy"/>
         <text name="rms_ws_levels_recommended_for" text="Zalecany dla tej maszyny"/>
         <text name="rms_ws_levels_interval" text="Co %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Zużycie"/>
         <text name="rms_fleet_wear_condition" text="Stan maszyny"/>
         <text name="rms_fleet_wear_working" text="Zużycie podczas pracy"/>
-        <text name="rms_fleet_wear_normal" text="Normalne zużycie"/>
         <text name="rms_fleet_wear_after_greasing" text="Po smarowaniu"/>
-        <text name="rms_fleet_wear_repair_greases" text="Smarowane przy naprawie"/>
-        <text name="rms_fleet_wear_repair" text="Naprawa w warsztacie"/>
+        <text name="rms_fleet_wear_normal" text="Normalne zużycie"/>
+        <text name="rms_fleet_wear_extra" text="zużycia"/>
+        <text name="rms_fleet_wear_repair" text="Naprawa w warsztacie, smarowanie w cenie"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Zwrot pojazdu"/>
         <text name="rms_sell_dialog_section_vehicle" text="Pojazd"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Zwrot kaucji"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Z Realistic Mechanical Systems Twoje maszyny zużywają się i psują jak prawdziwe. Wystarczą trzy zasady, by grać bez ciągłych awarii:&#10;&#10;1. Wykonuj obsługę na czas. Panel mechaniczny w menu gry pokazuje najbliższą obsługę każdej maszyny.&#10;2. Codziennie przygotowuj maszyny. Przytrzymaj %s przy maszynie, aby ją skontrolować: poziomy płynów, chłodnica, filtr powietrza, smarowanie. Czyść chłodnicę i filtr powietrza dmuchawą sprężonego powietrza, a maszyny smaruj ręczną smarownicą. Twoje narzędzia i przyczepy też trzeba smarować: Panel mechaniczny pokazuje te, na które przyszła pora. Dmuchawa, smarownica i wkłady ze smarem są w sklepie, w kategorii Obsługa techniczna.&#10;3. Oszczędzaj maszyny: przeciążenie, przegrzanie, praca na zimnym silniku i poślizg kół je zużywają.&#10;&#10;Jeśli gra wydaje Ci się zbyt trudna, zwiększ Okres eksploatacji pojazdu i Odstęp między przeglądami w zakładce USTAWIENIA RMS Panelu mechanicznego."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Ładowarka Telwin na wózku, 150 A przy 12 V, 80 A przy 24 V. Podłącz ją blisko pojazdu, aby doładować akumulator prądem, który może przyjąć, lub wspomóc rozruch (START, 200 A przy 12 V). Ładowanie przebiega zgodnie z prędkością czasu w grze."/>

@@ -801,20 +801,23 @@ end
 -- greasing units from the most frequent: worked days, months, bales
 local UNIT_RANK = { day = 1, months = 2, bales = 3 }
 
----Returns the intervals with the latest due, the next and the shortest
+---Returns the latest due interval and the next interval in each unit
 -- @param table vehicle machine or implement
 -- @return table greasing intervals, totals and state of the greasing
 function RMS_Greasing.read(vehicle)
     local greasing = { tiers = RMS_Greasing.getTierStates(vehicle), total = RMS_Greasing.getTotalPoints(vehicle),
-        due = RMS_Greasing.getDuePoints(vehicle), state = RMS_Greasing.getStatus(vehicle) }
+        due = RMS_Greasing.getDuePoints(vehicle), state = RMS_Greasing.getStatus(vehicle), nextByUnit = {}, progress = 0 }
     for _, tier in ipairs(greasing.tiers) do
         if tier.due > 0 then
             if greasing.latest == nil or tier.late / tier.interval > greasing.latest.late / greasing.latest.interval then
                 greasing.latest = tier
             end
-        elseif (tier.unit ~= "day" or tier.interval > 1) and (greasing.next == nil
-            or 1 - tier.elapsed / tier.interval < 1 - greasing.next.elapsed / greasing.next.interval) then
-            greasing.next = tier
+        elseif tier.unit ~= "day" or tier.interval > 1 then
+            local nextTier = greasing.nextByUnit[tier.unit]
+            if nextTier == nil or tier.interval - tier.elapsed < nextTier.interval - nextTier.elapsed then
+                greasing.nextByUnit[tier.unit] = tier
+            end
+            greasing.progress = math.max(greasing.progress, tier.elapsed / tier.interval)
         end
         if greasing.frequent == nil or UNIT_RANK[tier.unit] < UNIT_RANK[greasing.frequent.unit]
             or tier.unit == greasing.frequent.unit and tier.interval < greasing.frequent.interval then
@@ -822,6 +825,22 @@ function RMS_Greasing.read(vehicle)
         end
     end
     return greasing
+end
+
+---Formats the next greasing, whichever of its clocks reaches its interval first
+-- @param table greasing greasing reading
+-- @return string? text time until next greasing, nil with only the daily interval
+function RMS_Greasing.formatNext(greasing)
+    local nextByUnit = greasing.nextByUnit
+    local text
+    for _, unit in ipairs({ "day", "months", "bales" }) do
+        local tier = nextByUnit[unit]
+        if tier ~= nil then
+            local amount = RMS_Utils.formatGreasingLeft(tier)
+            text = text == nil and amount or string.format(g_i18n:getText("rms_service_either"), text, amount)
+        end
+    end
+    return text
 end
 
 ---Returns all the grease points of a machine, every interval together

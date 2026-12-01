@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s veya %s"/>
         <text name="rms_service_month" text="%s ay"/>
         <text name="rms_service_calendar_due" text="Takvim sınırına ulaşıldı"/>
+        <text name="rms_service_late" text="%s gecikti"/>
         <text name="rms_service_program_estimated" text="Tahmini bakım programı"/>
         <text name="rms_ws_levels_recommended_for" text="Bu makine için önerilen"/>
         <text name="rms_ws_levels_interval" text="Her %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Aşınma"/>
         <text name="rms_fleet_wear_condition" text="Makinenin durumu"/>
         <text name="rms_fleet_wear_working" text="Çalışma sırasında aşınma"/>
-        <text name="rms_fleet_wear_normal" text="Normal aşınma"/>
         <text name="rms_fleet_wear_after_greasing" text="Yağlamadan sonra"/>
-        <text name="rms_fleet_wear_repair_greases" text="Onarımda greslenir"/>
-        <text name="rms_fleet_wear_repair" text="Atölyede onarım"/>
+        <text name="rms_fleet_wear_normal" text="Normal aşınma"/>
+        <text name="rms_fleet_wear_extra" text="aşınma"/>
+        <text name="rms_fleet_wear_repair" text="Atölyede onarım, gresleme dahil"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Araç İadesi"/>
         <text name="rms_sell_dialog_section_vehicle" text="Araç"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Depozito iadesi"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Realistic Mechanical Systems ile makinelerin gerçekleri gibi aşınır ve arızalanır. Sık sık arıza yaşamadan oynamak için üç kural yeterli:&#10;&#10;1. Bakımı zamanında yap. Oyun menüsündeki Mekanik gösterge paneli, her makinenin bir sonraki bakımını gösterir.&#10;2. Makinelerini her gün hazırla. Kontrol etmek için bir makinenin yanında %s tuşunu basılı tut: sıvı seviyeleri, radyatör, hava filtresi, gresleme. Radyatörü ve hava filtresini hava üfleyiciyle temizle, makineleri gres tabancasıyla gresle. Ekipmanların ve römorkların da greslenmeli: Mekanik gösterge paneli zamanı gelenleri listeler. Hava üfleyici, gres tabancası ve gres kartuşları mağazada, Bakım kategorisinde.&#10;3. Makinelerine iyi bak: aşırı yük, aşırı ısınma, soğuk motorla çalışma ve patinaj onları aşındırır.&#10;&#10;Oyun sana fazla zor geliyorsa Mekanik gösterge panelinin RMS AYARLARI sekmesinden Aracın Kullanım Ömrü ve Bakımlar arası süre ayarlarını artır."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Tekerlekli Telwin şarj cihazı, 12 V’ta 150 A, 24 V’ta 80 A. Aküyü kabul ettiği akımla şarj etmek veya marş desteği sağlamak için aracın yakınına bağla (START, 12 V’ta 200 A). Şarj, oyunun zaman hızını izler."/>

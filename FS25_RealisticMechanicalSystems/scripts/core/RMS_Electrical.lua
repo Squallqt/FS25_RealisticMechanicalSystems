@@ -10,24 +10,7 @@ local MIN_CAPACITY_AH = 0.01
 local PAIR_STEP_MS = 30000
 local PAIR_MAX_STEPS = 120
 
----Returns the value of a curve at x, held at its ends
--- @param table curve points {x, value}
--- @param float x x
--- @return float value value
-local function interpolate(curve, x)
-    if x <= curve[1][1] then
-        return curve[1][2]
-    end
-
-    for i = 2, #curve do
-        local low, high = curve[i - 1], curve[i]
-        if x <= high[1] then
-            return low[2] + (high[2] - low[2]) * (x - low[1]) / (high[1] - low[1])
-        end
-    end
-
-    return curve[#curve][2]
-end
+local interpolate = RMS_Utils.interpolate
 
 ---Returns the value of the first step reaching x
 -- @param table steps steps {up to x, value}

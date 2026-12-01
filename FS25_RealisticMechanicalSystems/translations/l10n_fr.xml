@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s ou %s"/>
         <text name="rms_service_month" text="%s mois"/>
         <text name="rms_service_calendar_due" text="Échéance calendaire atteinte"/>
+        <text name="rms_service_late" text="en retard de %s"/>
         <text name="rms_service_program_estimated" text="Programme estimé"/>
         <text name="rms_ws_levels_recommended_for" text="Recommandé pour cette machine"/>
         <text name="rms_ws_levels_interval" text="Toutes les %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Usure"/>
         <text name="rms_fleet_wear_condition" text="État de la machine"/>
         <text name="rms_fleet_wear_working" text="Usure au travail"/>
-        <text name="rms_fleet_wear_normal" text="Usure normale"/>
         <text name="rms_fleet_wear_after_greasing" text="Après graissage"/>
-        <text name="rms_fleet_wear_repair_greases" text="Graissé à la réparation"/>
-        <text name="rms_fleet_wear_repair" text="Réparation à l'atelier"/>
+        <text name="rms_fleet_wear_normal" text="Usure normale"/>
+        <text name="rms_fleet_wear_extra" text="d’usure"/>
+        <text name="rms_fleet_wear_repair" text="Réparation à l'atelier, graissage compris"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Restitution du véhicule"/>
         <text name="rms_sell_dialog_section_vehicle" text="Véhicule"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Caution rendue"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Avec Realistic Mechanical Systems, vos machines s'usent et tombent en panne comme les vraies. Trois règles suffisent pour jouer sans pannes à répétition :&#10;&#10;1. Faites l'entretien à l'heure. Le Tableau de bord mécanique, dans le menu du jeu, montre le prochain entretien de chaque machine.&#10;2. Préparez vos machines chaque jour. Maintenez %s près d'une machine pour la contrôler : niveaux, radiateur, filtre à air, graissage. Nettoyez leur radiateur et leur filtre à air au souffleur d'air comprimé, graissez-les au pistolet à graisse. Vos outils et remorques se graissent aussi : le Tableau de bord mécanique liste ceux qui sont à graisser. Souffleur, pistolet et cartouches de graisse sont au magasin, catégorie Entretien.&#10;3. Ménagez vos machines : la surcharge, la surchauffe, le travail moteur froid et le patinage les usent.&#10;&#10;Si la partie vous paraît trop dure, allongez la durée de vie du véhicule et l'espacement des entretiens dans l'onglet PARAMÈTRES RMS du Tableau de bord mécanique."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Chargeur Telwin sur chariot, 150 A en 12 V, 80 A en 24 V. Branchez-le près du véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START, 200 A en 12 V). La recharge suit la vitesse du temps de la partie."/>

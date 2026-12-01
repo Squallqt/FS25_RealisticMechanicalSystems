@@ -1041,6 +1041,7 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getServiceReferenceInterval", RealisticMechanicalSystems.getServiceReferenceInterval)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClocks", RealisticMechanicalSystems.getServiceClocks)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClockHours", RealisticMechanicalSystems.getServiceClockHours)
+    SpecializationUtil.registerFunction(vehicleType, "readServiceClock", RealisticMechanicalSystems.readServiceClock)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClockLevel", RealisticMechanicalSystems.getServiceClockLevel)
     SpecializationUtil.registerFunction(vehicleType, "getServiceSchedule", RealisticMechanicalSystems.getServiceSchedule)
     SpecializationUtil.registerFunction(vehicleType, "getNextServiceClock", RealisticMechanicalSystems.getNextServiceClock)
@@ -1311,23 +1312,24 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
     end
 end
 
----Returns the wear of each part of an average machine at its hours
+---Returns the wear of each part of a machine at its hours under an owner of a care
 -- @param table vehicle vehicle
 -- @param float hours operating hours
+-- @param string care care of the owner
 -- @return table wear wear by part id
-function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours)
+function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, care)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local preventivePeriod = math.huge
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         if clock.maintenanceType == "PREVENTIVE" then
-            preventivePeriod = getOwnerServicePeriod(clock, "regular")
+            preventivePeriod = getOwnerServicePeriod(clock, care)
         end
     end
 
     local wear = {}
     for systemKey, systemParts in pairs(spec.systemParts) do
         for index, partId in ipairs(systemParts) do
-            local rate = getHistoryWearRate(spec, systemKey, index, partId, "regular")
+            local rate = getHistoryWearRate(spec, systemKey, index, partId, care)
             local renewedAt = 0
             if table.hasElement(RealisticMechanicalSystems.MAJOR_SERVICE_CHECKS, partId) then
                 for due = preventivePeriod, hours, preventivePeriod do
@@ -1348,7 +1350,7 @@ end
 -- @return float price price
 function RealisticMechanicalSystems.getCatchUpPrice(vehicle, hours)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local average = RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours)
+    local average = RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, "regular")
     local price = 0
     for partId, averageWear in pairs(average) do
         local ahead = spec.partWear[partId] - averageWear

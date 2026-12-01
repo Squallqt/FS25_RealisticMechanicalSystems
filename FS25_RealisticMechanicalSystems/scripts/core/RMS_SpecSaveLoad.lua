@@ -189,7 +189,7 @@ RealisticMechanicalSystems.SAMPLE_NAMES = {
     "starterRelayClick", "batteryClicking", "preheatRelay",
     "hvContactor", "alarm", "warning", "transmissionShiftFailed", "gearDisengage", "powershiftClunk", "brakes",
     "parkBrakeLeverApply", "parkBrakeLeverRelease", "parkBrakeAutoApply", "parkBrakeAutoRelease", "parkBrakeSwitchOn",
-    "parkBrakeSwitchOff", "fanReversalSwitch", "parkBrakeTruckApply", "parkBrakeTruckRelease",
+    "parkBrakeSwitchOff", "fanReversalSwitch", "fanReversal", "parkBrakeTruckApply", "parkBrakeTruckRelease",
     "engineKnocking", "pistonSlap", "valveTrainNoise", "injectorKnock", "highPressurePump", "turboWhistle", "fanNoice", "fanBladeImbalance",
     "accessoryBelt", "headerBelt", "headerSlipClutch", "headerShaftBreak", "waterPumpBearing", "gearWhineNoise", "gearboxBearingNoise", "transmissionPump", "hydrostaticWhine",
     "hydraulicPump", "coolantSteam", "gasLeak", "parkBrakeDrag", "steeringLinkage", "steeringKnuckle", "steeringOrbitrol",
@@ -619,6 +619,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.activeDraftEffectiveForceCap = 0
     self.spec_RealisticMechanicalSystems.isCranking = false
     self.spec_RealisticMechanicalSystems.wheelSlipIntensity = 0
+    self.spec_RealisticMechanicalSystems.drivenWheelSpeed = 0
     self.spec_RealisticMechanicalSystems._wheelSlipPreviousSample = 0
     self.spec_RealisticMechanicalSystems._wheelSlipOlderSample = 0
     self.spec_RealisticMechanicalSystems.avgTireGroundFrictionCoeff = 0

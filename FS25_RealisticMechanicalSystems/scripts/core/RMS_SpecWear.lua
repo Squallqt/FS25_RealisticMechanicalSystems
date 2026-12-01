@@ -8,22 +8,49 @@ local isMissionVehicle = RealisticMechanicalSystems.isMissionVehicle
 local sanitizeNumber = RealisticMechanicalSystems.sanitizeNumber
 
 
+---Returns the condition of a system with its parts at a wear
+-- @param table spec RMS specialization of the vehicle
+-- @param string systemKey key of the system
+-- @param table partWear wear by part id
+-- @return float condition condition
+local function getSystemCondition(spec, systemKey, partWear)
+    local parts = spec.systemParts[systemKey]
+    local totalWear = 0
+    for _, partId in ipairs(parts) do
+        totalWear = totalWear + math.min(partWear[partId], 1)
+    end
+    return math.clamp(1 - totalWear / #parts, 0.001, 1.0)
+end
+
 ---Sets the condition of a system from the wear of its parts
 -- @param table spec RMS specialization of the vehicle
 -- @param string systemKey key of the system
 local function refreshSystemCondition(spec, systemKey)
-    local parts = spec.systemParts[systemKey]
-    if #parts == 0 then
-        return
+    if #spec.systemParts[systemKey] > 0 then
+        spec.systems[systemKey].condition = getSystemCondition(spec, systemKey, spec.partWear)
     end
-
-    local totalWear = 0
-    for _, partId in ipairs(parts) do
-        totalWear = totalWear + math.min(spec.partWear[partId], 1)
-    end
-    spec.systems[systemKey].condition = math.clamp(1 - totalWear / #parts, 0.001, 1.0)
 end
 RealisticMechanicalSystems.refreshSystemCondition = refreshSystemCondition
+
+---Returns the condition of the machine, each system weighed by its share
+-- @param table spec RMS specialization of the vehicle
+-- @param table? partWear wear by part id to weigh, the systems' own condition without it
+-- @return float condition condition
+function RealisticMechanicalSystems.getWeightedCondition(spec, partWear)
+    local weights = RMS_Config.CORE.SYSTEM_WEIGHTS
+    local weighted, totalWeight = 0, 0
+    for systemKey, system in pairs(spec.systems) do
+        if system.enabled then
+            local condition = system.condition
+            if partWear ~= nil and #spec.systemParts[systemKey] > 0 then
+                condition = getSystemCondition(spec, systemKey, partWear)
+            end
+            weighted = weighted + condition * weights[systemKey]
+            totalWeight = totalWeight + weights[systemKey]
+        end
+    end
+    return totalWeight > 0 and math.clamp(weighted / totalWeight, 0.001, 1.0) or 1.0
+end
 
 ---Builds the parts of each system and the share of each cause on them
 -- @param table vehicle vehicle
@@ -85,41 +112,22 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle)
     end
 end
 
-local SERVICE_LEVEL_KEY_BY_SYSTEM = {}
-for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-    for _, systemKey in ipairs(clock.systems) do
-        SERVICE_LEVEL_KEY_BY_SYSTEM[systemKey] = clock.levelKey
-    end
-end
-
 ---Returns the wear an overdue service adds to a system
 -- @param table vehicle vehicle
 -- @param string systemKey key of the system
 -- @param table C wear configuration
 -- @return float factor extra wear
 local function getExpiredServiceFactor(vehicle, systemKey, C)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local serviceLevel = spec[SERVICE_LEVEL_KEY_BY_SYSTEM[systemKey]]
-    -- the clocks getServiceClocks last resolved, the definitions before it first runs
-    for _, clock in ipairs(spec.serviceClocks or RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        for _, coveredSystem in ipairs(clock.systems) do
-            if coveredSystem == systemKey then
-                serviceLevel = spec[clock.levelKey]
-                local startAge = spec.serviceCalendar[clock.key]
-                if clock.months ~= nil and startAge ~= nil then
-                    local elapsed = math.max(vehicle.age - startAge, 0)
-                    serviceLevel = math.min(serviceLevel, spec.baseServiceLevel - elapsed / clock.months
-                        * (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD))
-                end
-            end
+    -- intervals run by the clock of the system, none when no circuit of the machine serves it
+    local intervals = 0
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        if table.hasElement(clock.systems, systemKey) then
+            intervals = vehicle:readServiceClock(clock).progress
         end
     end
-
-    local threshold = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    if serviceLevel >= threshold then
+    if intervals <= 1 then
         return 0
     end
-    local intervals = 1 + (threshold - serviceLevel) / threshold
     local knee = RMS_Config.CORE.SERVICE_EXPIRED_KNEE[systemKey]
     if knee == nil then
         return math.min((intervals - 1) * C.SERVICE_EXPIRED_MULTIPLIER, C.SERVICE_EXPIRED_MAX)
@@ -170,16 +178,7 @@ end
 ---Sets the condition of the machine, each system weighed by its share
 function RealisticMechanicalSystems:updateConditionLevel()
     local spec = self.spec_RealisticMechanicalSystems
-    local weights = RMS_Config.CORE.SYSTEM_WEIGHTS
-    local weighted, totalWeight = 0, 0
-    for systemKey, system in pairs(spec.systems) do
-        local weight = weights[systemKey]
-        if system.enabled then
-            weighted = weighted + system.condition * weight
-            totalWeight = totalWeight + weight
-        end
-    end
-    spec.conditionLevel = totalWeight > 0 and math.clamp(weighted / totalWeight, 0.001, 1.0) or 1.0
+    spec.conditionLevel = RealisticMechanicalSystems.getWeightedCondition(spec)
 end
 
 ---Returns the heat abuse while the red coolant lamp is lit
@@ -445,12 +444,12 @@ local function getEngineTemperature(spec)
     return math.clamp(spec.rawEngineTemperature, -99, 160)
 end
 
----Tells whether the engine idles on a machine standing still
+---Tells whether the engine idles on a machine standing still, turning nothing but itself
 -- @param table vehicle vehicle
--- @param float motorLoad engine load
 -- @return boolean isIdling true while it idles
-local function getIsIdling(vehicle, motorLoad)
-    return motorLoad < RMS_Config.CORE.ENGINE_FACTOR_DATA.MOTOR_IDLING_THRESHOLD and vehicle:getLastSpeed() < 0.003
+local function getIsIdling(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.workMotorLoad < RMS_Config.CORE.ENGINE_FACTOR_DATA.MOTOR_IDLING_THRESHOLD
+        and vehicle:getLastSpeed() < 0.003
 end
 
 ---Returns the wear rate of a machine standing outdoors, in game hours
@@ -522,7 +521,7 @@ local function updateElectricMotorSystem(vehicle, dt, systemKey)
         addCause(wear, "motorLoadFactor", RMS_Utils.getLifeLawFactor(torque, C.TORQUE_LIFE_EXPONENT))
         local overload = math.max(torque - 1, 0) / C.OVERLOAD_HEATING_SHARE * C.OVERLOAD_HEATING_K
         addCause(wear, "hotMotorFactor", RMS_Utils.getHeatWearFactor(temperature + overload, getNormalTop(spec)))
-        if getIsIdling(vehicle, RMS_Utils.getMotorLoad(vehicle)) then
+        if getIsIdling(vehicle) then
             wear.rate = wear.rate * C.MOTOR_STANDSTILL_MULTIPLIER
         end
     else
@@ -553,7 +552,6 @@ function RealisticMechanicalSystems:updateEngineSystem(dt)
     local wear = startWear(1.0, ENGINE_CAUSES)
     local temperature = getEngineTemperature(spec)
     if self:getIsMotorStarted() then
-        local motorLoad = RMS_Utils.getMotorLoad(self)
         addTorqueWear(self, wear, spec.dynamicMotorLoad, RMS_EngineRemap.getStockLoad(self, spec.motorDemand), C, "motorLoadFactor")
 
         if spec.airFilterClogging > C.AIR_FILTER_CLOGGING_THRESHOLD then
@@ -564,7 +562,7 @@ function RealisticMechanicalSystems:updateEngineSystem(dt)
         addCause(wear, "coldMotorFactor", getColdEngineStress(self))
         addCause(wear, "hotMotorFactor", RMS_Utils.getHeatWearFactor(temperature, C.OVERHEAT_MOTOR_THRESHOLD))
 
-        if getIsIdling(self, motorLoad) then
+        if getIsIdling(self) then
             wear.rate = wear.rate * C.MOTOR_IDLING_MULTIPLIER
         end
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "engine", C))
@@ -605,7 +603,7 @@ local function addTransmissionWork(vehicle, wear, driveLoad, transTemp)
 
     addCause(wear, "hotTransFactor", RMS_Utils.getHeatWearFactor(transTemp, C.OVERHEAT_TRANSMISSION_THRESHOLD))
 
-    if getIsIdling(vehicle, motorLoad) then
+    if getIsIdling(vehicle) then
         wear.rate = wear.rate * C.TRANSMISSION_IDLING_MULTIPLIER
     end
     addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(vehicle, "transmission", C))
@@ -626,7 +624,7 @@ function RealisticMechanicalSystems:updateTransmissionSystem(dt)
     local applied = sanitizeNumber(motor:getMotorAppliedTorque(), 0, 0)
     local external = sanitizeNumber(motor:getMotorExternalTorque(), 0, 0)
     local driveShare = applied > 0 and math.clamp((applied - external) / applied, 0, 1) or 0
-    local driveLoad = spec.dynamicMotorLoad * driveShare
+    local driveLoad = RMS_EngineRemap.getStockLoad(self, math.min(spec.workMotorLoad, 1)) * driveShare
     local transTemp = math.clamp(spec.rawTransmissionTemperature, -99, 180)
     local isRunning = self:getIsMotorStarted()
     local wear = startWear(1.0, TRANSMISSION_CAUSES)
@@ -637,7 +635,7 @@ function RealisticMechanicalSystems:updateTransmissionSystem(dt)
 
     -- the transmission addon owns the wear of its gearbox
     if hasCVTAddon(self) and isRunning then
-        if getIsIdling(self, RMS_Utils.getMotorLoad(self)) then
+        if getIsIdling(self) then
             wear.rate = wear.rate * C.TRANSMISSION_IDLING_MULTIPLIER
         end
     elseif isRunning then
@@ -886,8 +884,9 @@ local function measureHarvestWork(vehicle, state, input, now)
         local model = mogPerGrain ~= nil and C.SMALL_GRAIN or C.MAIZE
         local flow = mogPerGrain ~= nil and grainTph * mogPerGrain * strawRatio or grainTph
         rotaryKw = (model.a + model.c * flow) * demand
-        powerKw = mogPerGrain ~= nil and (model.a + C.ENGINE_MOG_ENERGY * flow) * demand or nil
-        state.emptyKw, state.isWholeMachine = model.a * demand, powerKw ~= nil
+        local baseKw = C.THRESHING_SHARE * engineKw
+        powerKw = (baseKw + (mogPerGrain ~= nil and C.ENGINE_MOG_ENERGY or model.c) * flow) * demand
+        state.emptyKw, state.isWholeMachine = baseKw * (1 - C.THRESHING_HEADER_SHARE) * demand, mogPerGrain ~= nil
         state.grain = getFullWorkShare(flow, model, engineKw)
         chopperKw = isChopping and mogPerGrain ~= nil and C.CHOPPER_ENERGY * grainTph or 0
     elseif state.kind == "forage" then

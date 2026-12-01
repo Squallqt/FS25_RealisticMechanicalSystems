@@ -28,6 +28,7 @@ RMS_Config = {
         BASE_SYSTEMS_WEAR = 0.01,
 
         SERVICE_EXPIRED_THRESHOLD = 0.5,
+        DUE_SOON_RATIO = 0.8,
         SERVICE_EXPIRED_KNEE = { engine = { 1.3, 1.7 }, transmission = { 1.3, 1.7 }, hydraulics = { 1.3, 1.7 },
             cooling = { 1.3, 1.7 } },
         SERVICE_EXPIRED_DOUBLING = 0.4,
@@ -50,6 +51,15 @@ RMS_Config = {
             MOTOR_IDLING_THRESHOLD = 0.05,
             MOTOR_OVERLOADED_THRESHOLD = 1.0,
             SHOWN_LOAD_TAU = 0.45,
+            FRICTION_TORQUE = { { 850, 0.06 }, { 1000, 0.07 }, { 1200, 0.07 }, { 1300, 0.08 }, { 1500, 0.08 }, { 1600, 0.09 },
+                { 1700, 0.09 }, { 1800, 0.10 }, { 1900, 0.10 }, { 2000, 0.11 }, { 2100, 0.12 } }, -- rpm, share of the peak torque
+            ACCESSORY_TORQUE = 0.07,
+            VARIATOR_DROOP = 0.04,
+            VARIATOR_DROOP_RATE = 2,
+            VARIATOR_DROOP_LOAD = 0.97,
+            VARIATOR_DROOP_RELEASE_TIME = 1,
+            VARIATOR_DROOP_SPEED_MARGIN = 0.3,
+            VARIATOR_DROOP_MIN_SPEED = 2,
             TORQUE_LIFE_EXPONENT = 10 / 3,
             LUGGING_MULTIPLIER = 3.0,
             LUGGING_MOTORLOAD_THRESHOLD = 0.80,
@@ -113,7 +123,10 @@ RMS_Config = {
             ROTARY_SHARE = 0.60,
             CHOPPER_SHARE = 0.20,
             SMALL_GRAIN = { a = 20, c = 3.6 },
-            ENGINE_MOG_ENERGY = 9.6,
+            ENGINE_MOG_ENERGY = 7.8,
+            THRESHING_SHARE = 0.20,
+            THRESHING_HEADER_SHARE = 0.104,
+            UNLOADING_SHARE = 0.18,
             MAIZE = { a = 35, c = 1.6 },
             FORAGE = { a = 6, c = 3.3 },
             WILTED_FORAGE = { a = 6, c = 4.0 },
@@ -132,9 +145,11 @@ RMS_Config = {
             LOAD_TICK_SHARE = 0.05,
             FILL_TIME = 7,
             SHOWN_LOAD_STOP_TAU = 0.2,
-            MOTION_RESISTANCE = { HARD_BN = 80, TILLED_BN = 40, BASE = 0.04, SLIP = 0.5 },
-            DRIVE_EFFICIENCY = 0.68,
-            HEADER_POWER = 1.3,
+            FIELD_RESISTANCE = 0.085,
+            ROAD_RESISTANCE = 0.020,
+            FIELD_DRIVE_EFFICIENCY = { { 0.034, 0.33 }, { 0.068, 0.41 }, { 0.108, 0.47 }, { 0.149, 0.50 }, { 0.189, 0.52 } }, -- share of the engine
+            ROAD_DRIVE_EFFICIENCY = { { 0.047, 0.26 }, { 0.068, 0.32 }, { 0.108, 0.37 }, { 0.162, 0.40 }, { 0.230, 0.44 }, { 0.324, 0.47 } },
+            HEADER_POWER = 1.0,
             KINDS = {
                 HARVESTERS = "grain", RICEHARVESTERS = "grain", FORAGEHARVESTERS = "forage",
                 BEETHARVESTERS = "beet", POTATOHARVESTING = "potato", COTTONHARVESTERS = "cotton",
@@ -142,6 +157,44 @@ RMS_Config = {
                 VEGETABLEHARVESTERS = "vegetable", GREENBEANHARVESTERS = "vegetable", PEAHARVESTERS = "vegetable",
                 SPINACHHARVESTERS = "vegetable"
             }
+        },
+
+        TOOL_POWER = {
+            SOIL = {
+                plough = { F = 0.70, A = 652, B = 0, C = 5.1, depth = 20.3, typicalSpeed = 7.0 },
+                subsoiler = { F = 0.70, A = 226, B = 0, C = 1.8, spacing = 0.762, depth = 38.1, typicalSpeed = 7.2 },
+                chisel = { F = 0.85, A = 123, B = 7.3, C = 0, spacing = 0.305, depth = 16.5, typicalSpeed = 8.0 },
+                fieldCultivator = { F = 0.85, A = 32, B = 1.9, C = 0, spacing = 0.152, depth = 10.2, typicalSpeed = 11.0 },
+                disc = { F = 0.88, A = 216, B = 11.2, C = 0, depth = 12.7, typicalSpeed = 10.0 },
+                roller = { F = 1.0, A = 600, B = 0, C = 0, depth = 1 },
+                hoe = { F = 0.85, A = 140, B = 7.0, C = 0, spacing = 0.75, depth = 7.6, typicalSpeed = 8.0 },
+                tineWeeder = { F = 1.0, A = 250, B = 0, C = 0, depth = 1 },
+                pneumaticDrill = { F = 1.0, A = 3700, B = 0, C = 0, depth = 1 },
+                drillNarrow = { F = 1.0, A = 400, B = 0, C = 0, spacing = 0.125, depth = 1 },
+                drillMedium = { F = 1.0, A = 300, B = 0, C = 0, spacing = 0.125, depth = 1 },
+                drillWide = { F = 1.0, A = 200, B = 0, C = 0, spacing = 0.125, depth = 1 },
+                vegetableNarrow = { F = 1.0, A = 400, B = 0, C = 0, spacing = 0.1875, depth = 1 },
+                vegetableMedium = { F = 1.0, A = 300, B = 0, C = 0, spacing = 0.1875, depth = 1 },
+                vegetableWide = { F = 1.0, A = 200, B = 0, C = 0, spacing = 0.1875, depth = 1 },
+                planterMounted = { F = 1.0, A = 500, B = 0, C = 0, spacing = 0.75, depth = 1 },
+                planterDrawn = { F = 1.0, A = 900, B = 0, C = 0, spacing = 0.75, depth = 1 }
+            }, -- draft N per unit and cm, spacing m, depth cm, speed km/h
+            DRILL_WIDTHS = { 2.4, 3.7 }, -- m
+            ENGINE_TO_DRAWBAR = 0.648,
+            ROTOR = { EMPTY = 2.65, PER_SPEED = 2.66 }, -- kW per m, per m and m/s
+            WIDTH_POWER = { mower = 5.0, tedder = 1.5, windrower = 2.0, mulcher = 10 }, -- kW per m
+            SQUARE_BALER = { BASE = 4, PER_TON = 1.3, STRAW_MULTIPLIER = 1.2, PEAK_SHARE = 0.2704, DECAY = 0.277, PERIOD = 1304 },
+            ROUND_BALER = { EMPTY = 5, START = 20, FULL = { GRASS_WINDROW = 45, DRYGRASS_WINDROW = 35, STRAW = 40 } }, -- kW
+            INTAKE_WINDOW = 2000, -- ms
+            FORAGE_WAGON = { EMPTY = 3.4, BASE = 17.2, PER_DRY_TON = 4.0, UNLOADING = 18.8 },
+            DRY_MATTER = { GRASS_WINDROW = 0.35, DRYGRASS_WINDROW = 0.86, STRAW = 0.86 },
+            MIXER = { EMPTY = 12.8, PER_TON = 7.5 },
+            SPREADER_PER_KG_MIN = 0.0312,
+            MANURE_SPREADER_PER_TON = 0.2, -- kWh per t
+            SPRAYER_PRESSURE = 3, -- bar
+            SPRAYER_PUMP_EFFICIENCY = 0.86,
+            SEED_FAN = 7.3,
+            STRAW_BLOWER = 37
         },
 
         HEADER_DRIVE = {
@@ -176,6 +229,9 @@ RMS_Config = {
         },
 
         CHASSIS_FACTOR_DATA = {
+            GROSS_TRACTION = { scale = 0.88, mobility = 0.1, slip = 7.5, base = 0.04 },
+            FIELD_MOBILITY = 55,
+            HARD_MOBILITY = 80,
             CHASSIS_IDLING_MULTIPLIER = 0.5,
             VIB_FACTOR_THRESHOLD = 0.03,
             VIB_FACTOR_MAX_SIGNAL = 0.07,
@@ -822,7 +878,6 @@ RMS_Config = {
         ADBLUE_FILTER_SERVICE_INTERVALS = 6,
         SPARK_PLUG_HOURS = 900,
         VISUAL_INSPECTION_DURATION = 5000,
-        LUBRICATION_WARNING_THRESHOLD = 0.80,
         RAYCAST_DISTANCE = 5.0,
         JUMPER_CABLES_MAX_CONNECTION_DISTANCE = 12.0,
     },

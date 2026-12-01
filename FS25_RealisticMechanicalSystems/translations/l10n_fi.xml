@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s tai %s"/>
         <text name="rms_service_month" text="%s kuukausi"/>
         <text name="rms_service_calendar_due" text="Kalenteriraja saavutettu"/>
+        <text name="rms_service_late" text="myöhässä %s"/>
         <text name="rms_service_program_estimated" text="Arvioitu huolto-ohjelma"/>
         <text name="rms_ws_levels_recommended_for" text="Suositeltu tälle koneelle"/>
         <text name="rms_ws_levels_interval" text="%s välein"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Kuluminen"/>
         <text name="rms_fleet_wear_condition" text="Koneen kunto"/>
         <text name="rms_fleet_wear_working" text="Kuluminen työssä"/>
-        <text name="rms_fleet_wear_normal" text="Normaali"/>
         <text name="rms_fleet_wear_after_greasing" text="Voitelun jälkeen"/>
-        <text name="rms_fleet_wear_repair_greases" text="Rasvataan korjauksessa"/>
-        <text name="rms_fleet_wear_repair" text="Korjaus korjaamolla"/>
+        <text name="rms_fleet_wear_normal" text="Normaali kuluminen"/>
+        <text name="rms_fleet_wear_extra" text="kulumista"/>
+        <text name="rms_fleet_wear_repair" text="Korjaus korjaamolla, rasvaus sisältyy"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Ajoneuvon palautus"/>
         <text name="rms_sell_dialog_section_vehicle" text="Ajoneuvo"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Vakuuden palautus"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Realistic Mechanical Systems -modissa koneesi kuluvat ja hajoavat kuten oikeat koneet. Kolme sääntöä riittää, jotta voit pelata ilman jatkuvia vikoja:&#10;&#10;1. Huolla ajallaan. Pelivalikon Koneiden hallintapaneeli näyttää jokaisen koneen seuraavan huollon.&#10;2. Valmistele koneesi joka päivä. Pidä %s painettuna koneen lähellä tarkistaaksesi sen: nestetasot, jäähdytin, ilmasuodatin, rasvaus. Puhdista jäähdytin ja ilmasuodatin paineilmapuhaltimella ja rasvaa koneet rasvaruiskulla. Myös työkoneet ja perävaunut täytyy rasvata: Koneiden hallintapaneeli näyttää, mitkä ovat vuorossa. Paineilmapuhallin, rasvaruisku ja rasvapatruunat löytyvät kaupan Huolto-luokasta.&#10;3. Säästä koneitasi: ylikuormitus, ylikuumeneminen, työskentely kylmällä moottorilla ja pyörien luisto kuluttavat niitä.&#10;&#10;Jos peli tuntuu liian vaikealta, kasvata Ajoneuvon käyttöikä- ja Huoltojen väli -asetuksia Koneiden hallintapaneelin RMS-ASETUKSET-välilehdellä."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-laturi vaunussa, 150 A 12 V:n ja 80 A 24 V:n jännitteellä. Kytke se ajoneuvon lähelle ladataksesi akkua sen vastaanottamalla virralla tai antaaksesi käynnistysapua (START, 200 A 12 V:n jännitteellä). Lataus seuraa pelin ajan nopeutta."/>

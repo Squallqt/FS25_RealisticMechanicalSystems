@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s hoặc %s"/>
         <text name="rms_service_month" text="%s tháng"/>
         <text name="rms_service_calendar_due" text="Đã đến hạn theo lịch"/>
+        <text name="rms_service_late" text="quá hạn %s"/>
         <text name="rms_service_program_estimated" text="Lịch bảo dưỡng ước tính"/>
         <text name="rms_ws_levels_recommended_for" text="Khuyến nghị cho máy này"/>
         <text name="rms_ws_levels_interval" text="Mỗi %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Hao mòn"/>
         <text name="rms_fleet_wear_condition" text="Tình trạng máy"/>
         <text name="rms_fleet_wear_working" text="Hao mòn khi làm việc"/>
-        <text name="rms_fleet_wear_normal" text="Bình thường"/>
         <text name="rms_fleet_wear_after_greasing" text="Sau khi bơm mỡ"/>
-        <text name="rms_fleet_wear_repair_greases" text="Bơm mỡ khi sửa chữa"/>
-        <text name="rms_fleet_wear_repair" text="Sửa chữa tại xưởng"/>
+        <text name="rms_fleet_wear_normal" text="Hao mòn bình thường"/>
+        <text name="rms_fleet_wear_extra" text="hao mòn"/>
+        <text name="rms_fleet_wear_repair" text="Sửa chữa tại xưởng, gồm bơm mỡ"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Trả lại xe"/>
         <text name="rms_sell_dialog_section_vehicle" text="Xe"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Hoàn tiền đặt cọc"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Với Realistic Mechanical Systems, máy móc của bạn hao mòn và hỏng hóc như máy thật. Chỉ cần ba quy tắc để chơi mà không hỏng liên tục:&#10;&#10;1. Bảo dưỡng đúng hạn. Bảng theo dõi máy móc trong menu trò chơi hiển thị lần bảo dưỡng tiếp theo của từng máy.&#10;2. Chuẩn bị máy mỗi ngày. Giữ %s gần một máy để kiểm tra: mức chất lỏng, két tản nhiệt, bộ lọc không khí, bơm mỡ. Hãy vệ sinh két tản nhiệt và bộ lọc không khí bằng máy thổi khí nén, và bơm mỡ cho máy bằng súng bơm mỡ. Nông cụ và rơ-moóc của bạn cũng cần bơm mỡ: Bảng theo dõi máy móc liệt kê những thứ đến hạn. Máy thổi khí nén, súng bơm mỡ và hộp mỡ có trong cửa hàng, mục Bảo dưỡng.&#10;3. Giữ gìn máy móc: quá tải, quá nhiệt, làm việc khi động cơ còn nguội và trượt bánh đều làm máy hao mòn.&#10;&#10;Nếu trò chơi quá khó, hãy tăng Tuổi thọ xe và Khoảng cách bảo dưỡng trong thẻ CÀI ĐẶT RMS của Bảng theo dõi máy móc."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Bộ sạc Telwin trên xe đẩy, 150 A ở 12 V, 80 A ở 24 V. Kết nối gần xe để sạc lại ắc quy với dòng điện mà ắc quy tiếp nhận hoặc hỗ trợ khởi động (START, 200 A ở 12 V). Quá trình sạc tuân theo tốc độ thời gian trong trò chơi."/>

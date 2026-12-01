@@ -67,7 +67,6 @@ local WEAR_CAUSE_TEXTS = {
     hdef = "rms_report_wear_header_starts",
     hdlf = "rms_report_wear_lubrication"
 }
-RMS_ReportFrame.SERVICE_NOTICE_HOURS = 100
 RMS_ReportFrame.POWER_MIN_PERCENT = 90
 RMS_ReportFrame.HYDRAULIC_FLOW_MIN_PERCENT = 85
 RMS_ReportFrame.BATTERY_CAPACITY_MIN_PERCENT = 80
@@ -119,19 +118,6 @@ end
 -- @return string text name of the system
 local function getSystemName(vehicle, systemKey)
     return g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, RMS_Utils.getSystemNameByKey(RealisticMechanicalSystems.SYSTEMS, systemKey)))
-end
-
----Returns the service level at which the shortest hourly clock has its notice hours left
--- @param table vehicle vehicle
--- @return float level service level
-local function getServiceNoticeLevel(vehicle)
-    local hours = math.huge
-    for _, clock in ipairs(vehicle:getServiceClocks()) do
-        hours = math.min(hours, clock.intervalFactor * RMS_Config.SERVICE_REFERENCE_HOURS)
-    end
-    local expired = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    local base = vehicle.spec_RealisticMechanicalSystems.baseServiceLevel
-    return expired + (base - expired) * math.min(RMS_ReportFrame.SERVICE_NOTICE_HOURS / hours, 1)
 end
 
 ---Joins part names in alphabetical order
@@ -204,9 +190,10 @@ function RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, is
 
     local service, condition = conditionData.service, conditionData.condition
     local overhaul = 1 - RMS_ReportFrame.OVERHAUL_HOURS / RMS_Config.CORE.MACHINE_LIFE_HOURS
-    if service <= RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD then
+    local serviceState = RMS_Utils.getServiceState(service)
+    if serviceState == "OVERDUE" then
         advise("rms_report_recommendation_service_urgent")
-    elseif service <= getServiceNoticeLevel(vehicle) then
+    elseif serviceState == "REQUIRED" then
         advise("rms_report_recommendation_service_due")
     end
     if findings.activeCount > 0 then

@@ -163,9 +163,15 @@ end
 -- @param table self vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
-local function readFieldcareState(self, spec, streamId)
+-- @param boolean isUpdate true for updates after joining
+local function readFieldcareState(self, spec, streamId, isUpdate)
     spec.radiatorClogging = streamReadFloat32(streamId)
-    spec.fanReversalTime = streamReadFloat32(streamId)
+    local fanReversalTime = streamReadFloat32(streamId)
+    if isUpdate then
+        RMS_Thermal.setFanReversalTime(self, fanReversalTime)
+    else
+        spec.fanReversalTime = fanReversalTime
+    end
     spec.airFilterClogging = streamReadFloat32(streamId)
     spec.airFilterResidue = streamReadFloat32(streamId)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
@@ -416,7 +422,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.isStarterHot = streamReadBool(streamId)
 
     -- [Group 6] Field care
-    readFieldcareState(self, spec, streamId)
+    readFieldcareState(self, spec, streamId, false)
     spec.fieldInspectionSoundActive = streamReadBool(streamId)
     if spec.fieldInspectionSoundActive then
         self:raiseActive()
@@ -617,7 +623,7 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
 
         -- [6] Field care
         if streamReadBool(streamId) then
-            readFieldcareState(self, spec, streamId)
+            readFieldcareState(self, spec, streamId, true)
             local wasInspected = spec.fieldInspectionSoundActive
             spec.fieldInspectionSoundActive = streamReadBool(streamId)
             if spec.fieldInspectionSoundActive ~= wasInspected then

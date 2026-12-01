@@ -463,13 +463,12 @@ end
 ---Returns the colour of every lamp this frame
 -- @param table vehicle vehicle
 -- @param integer motorState MotorState
--- @param boolean isServiceOverdue true when the service is overdue
 -- @param table? cvtFaultColor rgba color of a gearbox fault
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
 -- @return table lampColors colors by lamp
 -- @return table isRoutine routine lamps by lamp
-function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultColor, lampColors, isRoutine)
+function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
     local isOff = motorState == MotorState.OFF
@@ -512,7 +511,8 @@ function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultCo
     if coolantState ~= nil and (coolantState == "CRITICAL" or lampColors.coolant == colors.DEFAULT) then
         lampColors.coolant = colors[coolantState]
     end
-    if isServiceOverdue then
+    local schedule = vehicle:getServiceSchedule()
+    if schedule ~= nil and schedule.overdue then
         lampColors.service = colors.WARNING
     end
     if RMS_Hud.getIsOilPressureLow(spec) then
@@ -545,12 +545,25 @@ function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultCo
     return lampColors, isRoutine
 end
 
----Updates the figure of the power gauge, its squares and its warning taken from it
+---Returns the engine speed of the peak torque
+-- @param table motor motor
+-- @return float rpm engine speed (rpm)
+local function getPeakTorqueRpm(motor)
+    local rpm, torque = 0, 0
+    for _, keyframe in ipairs(motor:getTorqueCurve().keyframes) do
+        if keyframe[1] > torque then
+            rpm, torque = keyframe.time, keyframe[1]
+        end
+    end
+    return rpm
+end
+
+---Updates the figure of the power gauge, its squares and its warning
 -- @param table vehicle vehicle
 -- @param boolean isRunning engine running
 -- @return integer squares squares lit
 -- @return string figure whole percent
--- @return boolean isWarning true at full load
+-- @return boolean isWarning true while the engine is overloaded
 function RMS_Hud:updatePowerReading(vehicle, isRunning)
     if not isRunning then
         self.powerReading = nil
@@ -570,7 +583,9 @@ function RMS_Hud:updatePowerReading(vehicle, isRunning)
     if (figure == 100) ~= (reading.figure == 100) then
         reading.time, reading.figure = 0, figure
     end
-    return math.floor(reading.figure * RMS_HudLayout.gauges.power.count / 100), string.format("%d", reading.figure), reading.figure == 100
+    local isOverloaded = vehicle.spec_RealisticMechanicalSystems.motorDemand > 1
+        or reading.figure == 100 and RMS_Utils.getMotorRpm(vehicle) < getPeakTorqueRpm(vehicle:getMotor())
+    return math.floor(reading.figure * RMS_HudLayout.gauges.power.count / 100), string.format("%d", reading.figure), isOverloaded
 end
 
 ---Tells whether a machine has a screen
@@ -1942,8 +1957,7 @@ function RMS_Hud:drawDashboard()
             cvtFaultColor = colors.WARNING
         end
     end
-    local isServiceOverdue = vehicle:getServiceLevel() < RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultColor,
+    local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor,
         self.lampColors, self.routineLamps)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)
@@ -2213,7 +2227,7 @@ function RMS_Hud:buildPowerGauge()
         local depth = gauge.thin + (gauge.thick - gauge.thin) * t
         local angle = math.rad(gauge.footAngle + (gauge.topAngle - gauge.footAngle) * t)
         local segment = self:makeGaugeSegment(gauge.pieces[index + 1], angle, gauge.inner + depth * 0.5, depth, FIGURE_COLOR)
-        segment.warning = t >= gauge.zone and colors.WARNING or nil
+        segment.warning = colors.WARNING
         segments[index + 1] = segment
     end
     self.gaugeGeometry.power = { segments = segments }
@@ -2224,7 +2238,7 @@ end
 -- @param float posX x of the dial centre (screen)
 -- @param float posY y of the dial centre (screen)
 -- @param integer squares squares lit
--- @param boolean isWarning true at full load
+-- @param boolean isWarning true while the engine is overloaded
 function RMS_Hud:drawPowerGauge(posX, posY, squares, isWarning)
     local power = self.gaugeGeometry.power or self:buildPowerGauge()
     self:drawGaugeSegments(posX, posY, power.segments, squares, isWarning)
@@ -2914,7 +2928,7 @@ local function addGreasingLine(vehicle, box)
     if greasing.due > 0 then
         box:addLine(g_i18n:getText("rms_inspection_status_grease_due"), tostring(greasing.due), greasing.state == "late")
     else
-        box:addLine(g_i18n:getText("rms_fleet_greasing_next"), greasing.next ~= nil and RMS_Utils.formatGreasingLeft(greasing.next)
+        box:addLine(g_i18n:getText("rms_fleet_greasing_next"), RMS_Greasing.formatNext(greasing)
             or g_i18n:getText("rms_fleet_greasing_period_day"))
     end
 end

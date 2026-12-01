@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s nebo %s"/>
         <text name="rms_service_month" text="%s měs."/>
         <text name="rms_service_calendar_due" text="Kalendářní lhůta dosažena"/>
+        <text name="rms_service_late" text="zpoždění %s"/>
         <text name="rms_service_program_estimated" text="Odhadovaný plán"/>
         <text name="rms_ws_levels_recommended_for" text="Doporučeno pro tento stroj"/>
         <text name="rms_ws_levels_interval" text="Každých %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Opotřebení"/>
         <text name="rms_fleet_wear_condition" text="Stav stroje"/>
         <text name="rms_fleet_wear_working" text="Opotřebení při práci"/>
-        <text name="rms_fleet_wear_normal" text="Běžné opotřebení"/>
         <text name="rms_fleet_wear_after_greasing" text="Po namazání"/>
-        <text name="rms_fleet_wear_repair_greases" text="Promazáno při opravě"/>
-        <text name="rms_fleet_wear_repair" text="Oprava v dílně"/>
+        <text name="rms_fleet_wear_normal" text="Běžné opotřebení"/>
+        <text name="rms_fleet_wear_extra" text="opotřebení navíc"/>
+        <text name="rms_fleet_wear_repair" text="Oprava v dílně včetně mazání"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Vrácení vozidla"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vozidlo"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Vrácená kauce"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="S Realistic Mechanical Systems se tvoje stroje opotřebovávají a porouchávají jako skutečné. Ke hraní bez neustálých poruch stačí tři pravidla:&#10;&#10;1. Prováděj údržbu včas. Mechanický přehled v herním menu ukazuje další údržbu každého stroje.&#10;2. Připravuj své stroje každý den. Podržením %s u stroje ho zkontroluješ: hladiny kapalin, chladič, vzduchový filtr, mazání. Chladič a vzduchový filtr čisti ofukovací pistolí a stroje promaž mazacím lisem. Také tvoje nářadí a přívěsy je třeba mazat: Mechanický přehled ukazuje ty, na které přišla řada. Ofukovací pistoli, mazací lis a kartuše s mazivem najdeš v obchodě v kategorii Údržba.&#10;3. Šetři své stroje: přetížení, přehřátí, práce se studeným motorem a prokluz kol je opotřebovávají.&#10;&#10;Pokud je pro tebe hra příliš těžká, prodluž Životnost vozidla a Rozestupy údržby na kartě NASTAVENÍ RMS v Mechanickém přehledu."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Nabíječka Telwin na vozíku, 150 A při 12 V, 80 A při 24 V. Připoj ji poblíž vozidla pro dobití baterie proudem, který přijímá, nebo pro pomoc při startování (START, 200 A při 12 V). Nabíjení sleduje rychlost času ve hře."/>

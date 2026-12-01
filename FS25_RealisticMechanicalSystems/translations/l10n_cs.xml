@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s或%s"/>
         <text name="rms_service_month" text="%s 个月"/>
         <text name="rms_service_calendar_due" text="已到日历期限"/>
+        <text name="rms_service_late" text="已逾期%s"/>
         <text name="rms_service_program_estimated" text="推算保养计划"/>
         <text name="rms_ws_levels_recommended_for" text="建议用于本机"/>
         <text name="rms_ws_levels_interval" text="每 %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="磨损"/>
         <text name="rms_fleet_wear_condition" text="机器状况"/>
         <text name="rms_fleet_wear_working" text="作业磨损"/>
-        <text name="rms_fleet_wear_normal" text="正常磨损"/>
         <text name="rms_fleet_wear_after_greasing" text="润滑后"/>
-        <text name="rms_fleet_wear_repair_greases" text="修理时打黄油"/>
-        <text name="rms_fleet_wear_repair" text="维修车间修理"/>
+        <text name="rms_fleet_wear_normal" text="正常磨损"/>
+        <text name="rms_fleet_wear_extra" text="额外磨损"/>
+        <text name="rms_fleet_wear_repair" text="维修车间修理，含打黄油"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="返还载具"/>
         <text name="rms_sell_dialog_section_vehicle" text="载具"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="押金退还"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，机器会像真实机器一样磨损和故障。只需遵守三条规则，就能避免故障接连不断：&#10;&#10;1. 按时保养。游戏菜单中的机械仪表板会显示每台机器的下次保养。&#10;2. 每天做好机器准备。在机器附近长按%s，即可检查油液液位、散热器、空气滤清器和打黄油情况。请用压缩空气吹尘器清洁散热器和空气滤清器，并用黄油加注器为机器打黄油。农具和挂车也需要打黄油：机械仪表板会列出需要打黄油的设备。压缩空气吹尘器、黄油加注器和黄油筒可在商店的保养类别中购买。&#10;3. 爱护机器：过载、过热、发动机冷车作业和车轮打滑都会造成磨损。&#10;&#10;如果觉得游戏太难，请在机械仪表板的RMS设置选项卡中延长载具使用期限和保养间隔。"/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="推车式Telwin充电器，12 V时为150 A，24 V时为80 A。在载具附近连接，可按电池能接受的电流充电，或提供启动辅助（START，12 V时为200 A）。充电随游戏时间流速进行。"/>

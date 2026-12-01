@@ -35,7 +35,7 @@ RMS tracks the wear of the parts of each system, the Condition each system draws
 
 Inspection reports give an approximate status (`OPTIMAL`, `REQUIRED`, `OVERDUE`). Exact percentages are shown by a `Complete` inspection or an overhaul report. A `Complete` inspection is slow and expensive, and rarely worth it: following the recommended interval works better than measuring.
 
-A report describes the machine on the day it was written. `Last check` gives its age in hours of work. Once the machine shows a fault the report did not list, or has worked half a service interval since, the report stays on screen greyed out under a `Recheck` mark, in the fleet menu, the workshop, the vehicle list of the game's statistics page and the box shown when you look at the machine. An inspection, a maintenance or an overhaul writes a new one.
+A report describes the machine on the day it was written. `Last check` gives its age in hours of work. Once the machine shows a fault the report did not list, has worked half a service interval since, or half its shortest calendar limit has gone by (6 months for an engine oil changed every 12), the report stays on screen greyed out under a `Recheck` mark, in the fleet menu, the workshop, the vehicle list of the game's statistics page and the box shown when you look at the machine. An inspection, a maintenance or an overhaul writes a new one.
 
 Each report also tells how much faster than normal the machine has worn since RMS follows it, and the three causes that weighed the most, such as an overloaded engine, wheel slip or late servicing. The pace reads green while it stays normal, then yellow, orange and red as it reaches twice the normal wear. Reports written before this version do not have it.
 
@@ -221,8 +221,17 @@ Returning it charges what the lease does not cover: a maintenance left overdue a
 
 Left of the speed dial, RMS shows the dashboard of the machine's age and equipment. Each lamp is there from the year dashboards got it: the battery and coolant lamps from `1950`, the service lamp from `1970`, the brake lamp from `1980`, the engine, gearbox oil and warning lamps from `1990`, a car having no gearbox oil lamp; the oil lamp on every engine, the glow lamp on a diesel, the particulate filter and reversible fan lamps only with them.
 
-- **A machine with an engine controller** (a combustion machine that uses AdBlue or was built from `2000`) **or an electric drive** reads its figures on a screen, lit with the gauges from the ignition on: the hours run since the last service out of its interval, the voltage and the gearbox oil temperature, each figure in the colour of its lamp once lit. The coolant temperature reads in the bulb at the foot of the water gauge, and a power gauge on the right of the dial shows the engine load, what the engine gives to move the machine and turn what it drives against all it can give at its speed, 0 at idle, or the harvest load while harvesting, its segments and its figure together, refreshed four times a second, figure and last segments amber at 100 %; the speedometer widens to the left to make room for it. The power gauge reaches the same height as the water gauge. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. An electric watches the oil of its reducer with a lamp, without a figure.
+- **A machine with an engine controller** (a combustion machine that uses AdBlue or was built from `2000`) **or an electric drive** reads its figures on a screen, lit with the gauges from the ignition on: the hours run since the last service out of its interval, the voltage and the gearbox oil temperature, each figure in the colour of its lamp once lit. The coolant temperature reads in the bulb at the foot of the water gauge, and a power gauge on the right of the dial shows the engine load (see Engine Load), its segments and its figure together, refreshed four times a second, all amber while the engine is overloaded; the speedometer widens to the left to make room for it. The power gauge reaches the same height as the water gauge. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. An electric watches the oil of its reducer with a lamp, without a figure.
 - **An older machine** shows its lamps alone, without a figure, beside its water gauge.
+
+## Engine Load
+
+The engine load is read as an engine controller sends it: what the engine gives, its own friction and accessories included, against all it can give at its speed. It reads about `13%` at idle, `0` when the wheels drive the engine, and `100%` at full load. The power gauge, the cab screens, the fuel, the engine sound, heat and wear follow it.
+
+- **Implements** take the power their work takes. Soil tools pull by their width, depth and speed, faster costing more; seeders, planters and weeders by their width or rows, and their fan takes the power of a seed fan; rotary harrows, mulchers and rollers pull by their roller; rotary harrows and stone pickers turn by their width and speed; mowers, tedders, rakes and mulchers by their width; balers, forage wagons and mixers by what they take in or carry, a square baler at each stroke of its ram; spreaders, manure spreaders and sprayers by what they spread. Hydraulics, bale handlers, wrappers, moving floors and augers, slurry pumps and booms, winches, forestry heads, tree planters, wood chippers and stump grinders keep the game's power. A tractor too small for its implement slows down.
+- **Load limit**: at full load, a CVT tractor lets its engine down `4%` under its rated speed, where the engine gives all its torque, before the machine slows. When a running PTO needs a higher engine speed, the engine keeps the PTO speed and the machine slows at once. Without overload, nothing changes.
+- **Harvesters**: threshing, the header, unloading and rolling each take their share, rolling with the slip of the driven wheels against an obstacle or in a ditch. While harvesting, the load is the power Realistic Harvesting shows plus the engine's friction, or as RMS computes it from the crop taken in; past full load, the engine pulls down.
+- **Overload**: the gauge and its figure turn amber only when the engine is asked more than it gives, or labours at full load under its peak torque speed. Full load alone stays white.
 
 ## Temperatures
 
@@ -361,7 +370,7 @@ An electric machine is tracked like any other, with the parts it really has: an 
 2. In `Equipment fleet`, open a category or `All equipment`, highlight the machine and press `X` (`Exclude from RMS`): RMS stops tracking its wear.
 3. Go back to `Equipment fleet` with the button under the list, open `Untracked equipment` in its place and pick a category: each machine states why it is left out, and `X` (`Include in RMS`) brings a supported machine back in. A machine that was never tracked starts from its resale value, like a used one.
 
-Implements with grease points are listed in `Equipment fleet`, in their category beside the machines. Their row and file show the grease points due and how often they come back. The Wear card shows the implement's current condition and compares its wear when greasing is overdue with normal wear after greasing. Implements without grease points stay in `Untracked equipment`. Implements that require tractor power show it under their category, in both lists.
+Implements with grease points are listed in `Equipment fleet`, in their category beside the machines. Their row and file show the grease points due and how often they come back. The Wear card shows the implement's condition and the price of a workshop repair, which greases it too. When greasing is overdue, two bars compare the current wear rate with normal wear after greasing. At a normal wear rate, the card shows the greasing status on one line. Implements without grease points stay in `Untracked equipment`. Implements that require tractor power show it under their category, in both lists.
 4. On a server, only an admin can make this choice, and a machine under a workshop procedure cannot be excluded until it is done.
 
 ## Debug Window
@@ -400,11 +409,14 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Added a hydraulic oil overheating warning to tractors with a separate hydraulic oil
 - Added a warning when the starter has turned too long
 - Added a warning when the PTO shaft of a towed implement bends too far
-- Added implement condition and wear comparison to the fleet
+- Added implement condition and a wear chart showing the effect of greasing in the fleet
+- Added a load limit to CVT tractors at full load
+- Added a sound when fan reversal starts and stops
 
 #### Changes
 
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
+- Improved the power implements take, by their width, speed and what they take in
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
 - Removed the Warning Messages setting
@@ -413,6 +425,9 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 
 - Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
 - Fixed machines parked in some farm buildings aging as if they were outdoors
+- Fixed incomplete greasing schedules and incorrect next greasing dates
+- Fixed the power of a remap or a return to stock only applying after reloading the savegame
+- Fixed AdBlue and full particulate filter derating not always reducing the engine's power
 
 ### v1.0.0.0-beta.3
 

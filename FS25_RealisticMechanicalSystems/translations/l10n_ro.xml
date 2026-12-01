@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s sau %s"/>
         <text name="rms_service_month" text="%s lună"/>
         <text name="rms_service_calendar_due" text="Termenul calendaristic a fost atins"/>
+        <text name="rms_service_late" text="întârziere de %s"/>
         <text name="rms_service_program_estimated" text="Program estimat"/>
         <text name="rms_ws_levels_recommended_for" text="Recomandat pentru acest utilaj"/>
         <text name="rms_ws_levels_interval" text="La fiecare %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Uzură"/>
         <text name="rms_fleet_wear_condition" text="Starea utilajului"/>
         <text name="rms_fleet_wear_working" text="Uzură în timpul lucrului"/>
-        <text name="rms_fleet_wear_normal" text="Uzură normală"/>
         <text name="rms_fleet_wear_after_greasing" text="După ungere"/>
-        <text name="rms_fleet_wear_repair_greases" text="Gresat la reparație"/>
-        <text name="rms_fleet_wear_repair" text="Reparație la atelier"/>
+        <text name="rms_fleet_wear_normal" text="Uzură normală"/>
+        <text name="rms_fleet_wear_extra" text="uzură"/>
+        <text name="rms_fleet_wear_repair" text="Reparație la atelier, gresare inclusă"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Returnarea vehiculului"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vehicul"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Depozit returnat"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Cu Realistic Mechanical Systems, utilajele tale se uzează și se defectează ca cele reale. Trei reguli sunt de ajuns ca să joci fără defecțiuni repetate:&#10;&#10;1. Fă întreținerea la timp. Pagina Panou mecanic din meniul jocului arată următoarea întreținere a fiecărui utilaj.&#10;2. Pregătește-ți utilajele în fiecare zi. Ține apăsat %s lângă un utilaj ca să-l verifici: niveluri, radiator, filtru de aer, gresare. Curăță radiatorul și filtrul de aer cu suflanta cu aer comprimat și gresează utilajele cu pistolul de gresat. Echipamentele atașate și remorcile tale trebuie și ele gresate: pagina Panou mecanic le arată pe cele scadente. Suflanta, pistolul de gresat și cartușele de vaselină se găsesc în magazin, la categoria Întreținere.&#10;3. Cruță-ți utilajele: suprasarcina, supraîncălzirea, lucrul cu motorul rece și patinarea roților le uzează.&#10;&#10;Dacă jocul ți se pare prea greu, mărește Durata de viață a vehiculului și Distanța dintre întrețineri în fila SETĂRI RMS a paginii Panou mecanic."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Încărcător Telwin pe cărucior, 150 A la 12 V, 80 A la 24 V. Conectează-l lângă vehicul pentru a-i reîncărca bateria la curentul acceptat sau pentru asistență la pornire (START, 200 A la 12 V). Încărcarea urmează viteza timpului din joc."/>

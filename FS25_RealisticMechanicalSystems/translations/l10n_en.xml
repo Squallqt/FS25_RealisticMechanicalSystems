@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s or %s"/>
         <text name="rms_service_month" text="%s month"/>
         <text name="rms_service_calendar_due" text="Calendar limit reached"/>
+        <text name="rms_service_late" text="overdue by %s"/>
         <text name="rms_service_program_estimated" text="Estimated schedule"/>
         <text name="rms_ws_levels_recommended_for" text="Recommended for this machine"/>
         <text name="rms_ws_levels_interval" text="Every %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Wear"/>
         <text name="rms_fleet_wear_condition" text="Machine condition"/>
         <text name="rms_fleet_wear_working" text="Wear during work"/>
-        <text name="rms_fleet_wear_normal" text="Normal wear"/>
         <text name="rms_fleet_wear_after_greasing" text="After greasing"/>
-        <text name="rms_fleet_wear_repair_greases" text="Greased when repaired"/>
-        <text name="rms_fleet_wear_repair" text="Workshop repair"/>
+        <text name="rms_fleet_wear_normal" text="Normal wear"/>
+        <text name="rms_fleet_wear_extra" text="wear"/>
+        <text name="rms_fleet_wear_repair" text="Workshop repair, greasing included"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Vehicle Return"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vehicle"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Deposit Refund"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="With Realistic Mechanical Systems, your machines wear out and break down like real ones. Three rules are enough to play without constant breakdowns:&#10;&#10;1. Service on time. The Mechanical Dashboard, in the game menu, shows the next service of each machine.&#10;2. Prepare your machines every day. Hold %s near a machine to check it: fluid levels, radiator, air filter, greasing. Clean their radiator and air filter with the Air Blower, and grease them with the Grease Gun. Your implements and trailers need greasing too: the Mechanical Dashboard lists the ones due. The Air Blower, the Grease Gun and grease cartridges are in the shop, Maintenance category.&#10;3. Go easy on your machines: overloading, overheating, working with a cold engine and wheel slip wear them out.&#10;&#10;If the game feels too hard, increase the Vehicle Lifespan and the Maintenance spacing in the RMS SETTINGS tab of the Mechanical Dashboard."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin charger on a trolley, 150 A at 12 V, 80 A at 24 V. Connect it near the vehicle to charge its battery at the current it accepts, or for starting aid (START, 200 A at 12 V). Charging follows the game's time speed."/>

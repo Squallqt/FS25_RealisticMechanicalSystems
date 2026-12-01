@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s atau %s"/>
         <text name="rms_service_month" text="%s bulan"/>
         <text name="rms_service_calendar_due" text="Batas kalender tercapai"/>
+        <text name="rms_service_late" text="terlambat %s"/>
         <text name="rms_service_program_estimated" text="Jadwal perkiraan"/>
         <text name="rms_ws_levels_recommended_for" text="Disarankan untuk mesin ini"/>
         <text name="rms_ws_levels_interval" text="Setiap %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Keausan"/>
         <text name="rms_fleet_wear_condition" text="Kondisi alat"/>
         <text name="rms_fleet_wear_working" text="Keausan saat bekerja"/>
-        <text name="rms_fleet_wear_normal" text="Keausan normal"/>
         <text name="rms_fleet_wear_after_greasing" text="Setelah pelumasan"/>
-        <text name="rms_fleet_wear_repair_greases" text="Dilumasi saat perbaikan"/>
-        <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel"/>
+        <text name="rms_fleet_wear_normal" text="Keausan normal"/>
+        <text name="rms_fleet_wear_extra" text="keausan"/>
+        <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel, termasuk pelumasan"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Pengembalian Kendaraan"/>
         <text name="rms_sell_dialog_section_vehicle" text="Kendaraan"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Pengembalian deposit"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Dengan Realistic Mechanical Systems, mesinmu aus dan rusak seperti mesin sungguhan. Tiga aturan sudah cukup untuk bermain tanpa kerusakan terus-menerus:&#10;&#10;1. Lakukan perawatan tepat waktu. Dasbor Mekanis di menu permainan menampilkan perawatan berikutnya untuk setiap mesin.&#10;2. Siapkan mesinmu setiap hari. Tahan %s di dekat mesin untuk memeriksanya: level cairan, radiator, filter udara, pelumasan. Bersihkan radiator dan filter udaranya dengan peniup udara bertekanan, lalu lumasi mesin dengan pistol gemuk. Implemen dan trailermu juga perlu dilumasi: Dasbor Mekanis menampilkan yang sudah waktunya. Peniup udara bertekanan, pistol gemuk, dan kartrid gemuk ada di toko, kategori Perawatan.&#10;3. Rawat mesinmu: kelebihan beban, panas berlebih, bekerja saat mesin masih dingin, dan selip roda membuatnya aus.&#10;&#10;Jika permainan terasa terlalu sulit, tingkatkan Masa Pakai Kendaraan dan Jarak antarperawatan di tab PENGATURAN RMS pada Dasbor Mekanis."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Pengisi daya Telwin beroda, 150 A pada 12 V, 80 A pada 24 V. Hubungkan di dekat kendaraan untuk mengisi ulang akinya dengan arus yang dapat diterima, atau untuk membantu penyalaan (START, 200 A pada 12 V). Pengisian mengikuti kecepatan waktu permainan."/>

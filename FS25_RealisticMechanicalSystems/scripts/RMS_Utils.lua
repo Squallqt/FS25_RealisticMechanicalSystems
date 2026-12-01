@@ -1686,7 +1686,7 @@ RMS_Utils.CONDITION_LEVELS = {0.8, 0.6, 0.4, 0.2}
 
 local CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "NORMAL", "BAD", "TERRIBLE"}
 
-local SERVICE_LEVELS = {0.9, 0.7, 0.6, 0.5}
+local SERVICE_TIER_PROGRESS = {0.2, 0.6, RMS_Config.CORE.DUE_SOON_RATIO, 1}
 
 local SERVICE_STATE_NAMES = {"OPTIMAL", "SERVICE_GOOD", "RECOMMENDED", "REQUIRED", "OVERDUE"}
 
@@ -1735,17 +1735,30 @@ function RMS_Utils.formatService(service, isCompleteInspection)
     if isCompleteInspection == nil then
         return g_i18n:getText(STATES.UNKNOWN)
     elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(service)]])
+        return g_i18n:getText(STATES[RMS_Utils.getServiceState(service)])
     end
     return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(service))
 end
 
 
 ---Returns the tier a service level falls in, 1 being the best
--- @param float? service service level
+-- @param float service service level
 -- @return integer tier tier
 function RMS_Utils.getServiceTier(service)
-    return getLevelTier(SERVICE_LEVELS, tonumber(service) or 0.0)
+    local progress = 1 - RMS_Utils.getServiceIntervalRemainingRatio(service)
+    for tier, limit in ipairs(SERVICE_TIER_PROGRESS) do
+        if progress < limit then
+            return tier
+        end
+    end
+    return #SERVICE_TIER_PROGRESS + 1
+end
+
+---Returns the state a service level reads as
+-- @param float service service level
+-- @return string state key of RealisticMechanicalSystems.STATES, OVERDUE once due
+function RMS_Utils.getServiceState(service)
+    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(service)]
 end
 
 
@@ -1780,7 +1793,8 @@ function RMS_Utils.getServiceRingRatio(service, isCompleteInspection)
     if isCompleteInspection == nil then
         return 0.0
     elseif not isCompleteInspection then
-        service = getTierCeiling(SERVICE_LEVELS, RMS_Utils.getServiceTier(service))
+        local tier = RMS_Utils.getServiceTier(service)
+        return tier > 1 and 1 - SERVICE_TIER_PROGRESS[tier - 1] or 1
     end
     return RMS_Utils.getServiceIntervalRemainingRatio(service)
 end
@@ -1863,18 +1877,25 @@ end
 -- @return string care "careful", "regular" or "neglected"
 function RMS_Utils.getSellerCare(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
+    local R = RealisticMechanicalSystems
     for breakdownId in pairs(spec.activeBreakdowns) do
         if RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault then
             return "neglected"
         end
     end
-    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        if spec[clock.levelKey] < RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD then
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        if vehicle:readServiceClock(clock).overdue then
             return "neglected"
         end
     end
-    local fieldCare = RMS_Config.FIELD_CARE
-    if spec.airFilterClogging > fieldCare.AIR_FILTER_BREAKDOWN_THRESHOLD or spec.lubricationLevel < fieldCare.LUBRICATION_WARNING_THRESHOLD then
+    -- worn nearer a neglected owner's machine of the same hours than a regular one's
+    local hours = spec.realOperatingTime / 3600000
+    local regular = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "regular"))
+    local neglected = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "neglected"))
+    if vehicle:getConditionLevel() < (regular + neglected) / 2 then
+        return "neglected"
+    end
+    if spec.airFilterClogging > RMS_Config.FIELD_CARE.AIR_FILTER_BREAKDOWN_THRESHOLD or RMS_Greasing.getStatus(vehicle) == "late" then
         return "regular"
     end
     return "careful"
@@ -1926,8 +1947,7 @@ end
 -- @param float months months
 -- @return string text months
 function RMS_Utils.formatMonths(months)
-    local count = math.max(months or 0, 0)
-    return string.format(g_i18n:getText(count == 1 and "rms_service_month" or "rms_service_months"), g_i18n:formatNumber(count, 0))
+    return string.format(g_i18n:getText(months == 1 and "rms_service_month" or "rms_service_months"), g_i18n:formatNumber(months, 0))
 end
 
 ---Formats an amount of a greasing interval in its unit
@@ -1967,9 +1987,33 @@ end
 -- @return string text deadline
 function RMS_Utils.formatServiceDeadline(schedule, showInterval)
     if schedule == nil then return "" end
-    local hours = showInterval and schedule.interval or math.max(schedule.interval - schedule.used, 0)
-    local months = showInterval and schedule.months or schedule.remainingMonths
-    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(hours), RMS_Utils.formatMonths(months))
+    if showInterval then
+        return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(schedule.interval), RMS_Utils.formatMonths(schedule.months))
+    elseif schedule.overdue then
+        return RMS_Utils.getIsCalendarLimitMonth(schedule) and g_i18n:getText("rms_service_calendar_due")
+            or string.format(g_i18n:getText("rms_service_late"), RMS_Utils.formatServiceAmount(schedule))
+    end
+    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(schedule.interval - schedule.used),
+        RMS_Utils.formatMonths(schedule.months - schedule.monthsRun))
+end
+
+---Formats what is left of a service, or its delay once overdue, in the limit it reaches first
+-- @param table schedule service schedule
+-- @return string text hours, months, or this month in the month of its calendar limit
+function RMS_Utils.formatServiceAmount(schedule)
+    if RMS_Utils.getIsCalendarLimitMonth(schedule) then
+        return g_i18n:getText("rms_spec_this_month")
+    elseif schedule.isCalendarLeading then
+        return RMS_Utils.formatMonths(math.abs(schedule.months - schedule.monthsRun))
+    end
+    return RMS_Utils.formatHours(math.abs(schedule.interval - schedule.used))
+end
+
+---Tells whether a service falls due this month by its calendar limit, not yet a month late
+-- @param table schedule service schedule
+-- @return boolean isLimitMonth true in the month of its calendar limit
+function RMS_Utils.getIsCalendarLimitMonth(schedule)
+    return schedule.isCalendarLeading and schedule.monthsRun == schedule.months
 end
 
 ---Returns which change the next service is for and when it falls due
@@ -1979,12 +2023,11 @@ end
 -- @return string text service due
 function RMS_Utils.formatServiceDue(vehicle, schedule, compact)
     local reason = RMS_Utils.formatServiceReason(vehicle, schedule, compact)
-    if schedule ~= nil and schedule.calendarDue then
-        return reason .. " · " .. g_i18n:getText("rms_service_calendar_due")
-    end
-    local remaining = schedule ~= nil and schedule.interval - schedule.used or 0
-    if remaining < 0 then
-        return string.format(g_i18n:getText("rms_inspection_service_overdue"), reason, RMS_Utils.formatHours(math.abs(remaining)))
+    if schedule ~= nil and schedule.overdue then
+        if RMS_Utils.getIsCalendarLimitMonth(schedule) then
+            return reason .. " · " .. g_i18n:getText("rms_service_calendar_due")
+        end
+        return string.format(g_i18n:getText("rms_inspection_service_overdue"), reason, RMS_Utils.formatServiceAmount(schedule))
     end
     return string.format(g_i18n:getText("rms_inspection_service_due_in"), reason, RMS_Utils.formatServiceDeadline(schedule))
 end
@@ -3180,6 +3223,25 @@ function RMS_Utils.getWorkingWidth(vehicle)
         width = storeItem.specs.workingWidth.width
     end
     return width
+end
+
+---Returns the value of a curve at x, held at its ends
+-- @param table curve points {x, value}, x rising
+-- @param float x x
+-- @return float value value
+function RMS_Utils.interpolate(curve, x)
+    if x <= curve[1][1] then
+        return curve[1][2]
+    end
+
+    for i = 2, #curve do
+        local low, high = curve[i - 1], curve[i]
+        if x <= high[1] then
+            return low[2] + (high[2] - low[2]) * (x - low[1]) / (high[1] - low[1])
+        end
+    end
+
+    return curve[#curve][2]
 end
 
 ---Returns the engine load, at most full load

@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s o %s"/>
         <text name="rms_service_month" text="%s mese"/>
         <text name="rms_service_calendar_due" text="Scadenza di calendario raggiunta"/>
+        <text name="rms_service_late" text="ritardo di %s"/>
         <text name="rms_service_program_estimated" text="Programma stimato"/>
         <text name="rms_ws_levels_recommended_for" text="Consigliato per questa macchina"/>
         <text name="rms_ws_levels_interval" text="Ogni %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Usura"/>
         <text name="rms_fleet_wear_condition" text="Stato della macchina"/>
         <text name="rms_fleet_wear_working" text="Usura durante il lavoro"/>
-        <text name="rms_fleet_wear_normal" text="Usura normale"/>
         <text name="rms_fleet_wear_after_greasing" text="Dopo l'ingrassaggio"/>
-        <text name="rms_fleet_wear_repair_greases" text="Ingrassato in riparazione"/>
-        <text name="rms_fleet_wear_repair" text="Riparazione in officina"/>
+        <text name="rms_fleet_wear_normal" text="Usura normale"/>
+        <text name="rms_fleet_wear_extra" text="di usura"/>
+        <text name="rms_fleet_wear_repair" text="Riparazione in officina, ingrassaggio incluso"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Restituzione del veicolo"/>
         <text name="rms_sell_dialog_section_vehicle" text="Veicolo"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Deposito restituito"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, le tue macchine si usurano e si guastano come quelle vere. Bastano tre regole per giocare senza guasti continui:&#10;&#10;1. Fai la manutenzione per tempo. Il Cruscotto meccanico, nel menu di gioco, mostra la prossima manutenzione di ogni macchina.&#10;2. Prepara le tue macchine ogni giorno. Tieni premuto %s vicino a una macchina per controllarla: livelli, radiatore, filtro dell'aria, ingrassaggio. Pulisci radiatore e filtro dell'aria con il soffiatore ad aria compressa e ingrassa le macchine con la pistola ingrassatrice. Anche i tuoi attrezzi e rimorchi vanno ingrassati: il Cruscotto meccanico elenca quelli da ingrassare. Soffiatore, pistola ingrassatrice e cartucce di grasso sono nel negozio, categoria Manutenzione.&#10;3. Tratta bene le tue macchine: sovraccarico, surriscaldamento, lavoro a motore freddo e slittamento delle ruote le usurano.&#10;&#10;Se la partita ti sembra troppo difficile, aumenta la Durata utile del veicolo e la Distanza tra manutenzioni nella scheda IMPOSTAZIONI RMS del Cruscotto meccanico."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Caricabatterie Telwin su carrello, 150 A a 12 V, 80 A a 24 V. Collegalo vicino al veicolo per ricaricarne la batteria alla corrente che accetta o per assistere l'avviamento (START, 200 A a 12 V). La ricarica segue la velocità del tempo della partita."/>

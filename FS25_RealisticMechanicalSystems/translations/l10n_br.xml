@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%s ou %s"/>
         <text name="rms_service_month" text="%s mês"/>
         <text name="rms_service_calendar_due" text="Prazo do calendário atingido"/>
+        <text name="rms_service_late" text="atraso de %s"/>
         <text name="rms_service_program_estimated" text="Programa estimado"/>
         <text name="rms_ws_levels_recommended_for" text="Recomendado para esta máquina"/>
         <text name="rms_ws_levels_interval" text="A cada %s"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="Desgaste"/>
         <text name="rms_fleet_wear_condition" text="Estado da máquina"/>
         <text name="rms_fleet_wear_working" text="Desgaste em trabalho"/>
-        <text name="rms_fleet_wear_normal" text="Desgaste normal"/>
         <text name="rms_fleet_wear_after_greasing" text="Após a lubrificação"/>
-        <text name="rms_fleet_wear_repair_greases" text="Lubrificado no reparo"/>
-        <text name="rms_fleet_wear_repair" text="Reparo na oficina"/>
+        <text name="rms_fleet_wear_normal" text="Desgaste normal"/>
+        <text name="rms_fleet_wear_extra" text="de desgaste"/>
+        <text name="rms_fleet_wear_repair" text="Reparo na oficina, lubrificação incluída"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Devolução do veículo"/>
         <text name="rms_sell_dialog_section_vehicle" text="Veículo"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Caução devolvida"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Com o Realistic Mechanical Systems, suas máquinas se desgastam e quebram como as de verdade. Três regras bastam para jogar sem quebras constantes:&#10;&#10;1. Faça a manutenção em dia. O Painel mecânico, no menu do jogo, mostra a próxima manutenção de cada máquina.&#10;2. Prepare suas máquinas todos os dias. Segure %s perto de uma máquina para verificá-la: níveis, radiador, filtro de ar, lubrificação. Limpe o radiador e o filtro de ar com o soprador de ar comprimido e lubrifique as máquinas com a pistola de graxa. Seus implementos e reboques também precisam de graxa: o Painel mecânico lista os que estão pendentes. O soprador, a pistola e os cartuchos de graxa ficam na loja, categoria Manutenção.&#10;3. Poupe suas máquinas: a sobrecarga, o superaquecimento, trabalhar com o motor frio e a patinação das rodas as desgastam.&#10;&#10;Se o jogo parecer difícil demais, aumente a Vida útil do veículo e o Espaçamento das manutenções na aba CONFIGURAÇÕES RMS do Painel mecânico."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Carregador Telwin com carrinho, 150 A em 12 V, 80 A em 24 V. Conecte-o perto do veículo para recarregar a bateria com a corrente que ela aceita ou para auxiliar na partida (START, 200 A em 12 V). A recarga acompanha a velocidade do tempo da partida."/>

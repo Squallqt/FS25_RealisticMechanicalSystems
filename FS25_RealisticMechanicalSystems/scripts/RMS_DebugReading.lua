@@ -337,13 +337,10 @@ local function readService(vehicle, spec, groups)
     local names = {engine = "Engine oil", transmission = "Transmission", hydraulic = "Hydraulic", coolant = "Coolant"}
     local due = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
     for _, clock in ipairs(vehicle:getServiceClocks()) do
-        local used, interval = vehicle:getServiceClockHours(clock)
-        local level = vehicle:getServiceClockLevel(clock)
-        local elapsed = math.max(vehicle.age - (spec.serviceCalendar[clock.key] or vehicle.age), 0)
-        local left = { string.format("%.1f h", interval - used), string.format("%d months", clock.months - elapsed) }
-        local isDue = level <= due
-        table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, level = level, due = due, overdue = isDue,
-            left = isDue and "overdue" or #left > 0 and table.concat(left, " or ") .. " left" or ""})
+        local reading = vehicle:readServiceClock(clock)
+        local left = string.format("%.1f h or %d months", reading.interval - reading.used, reading.months - reading.monthsRun)
+        table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, level = vehicle:getServiceClockLevel(clock), due = due,
+            overdue = reading.overdue, left = reading.overdue and "overdue" or left .. " left"})
     end
     if spec.isVehicleNeedLubricate then
         table.insert(rows, itemsRow("Greasing", {item("points due", tostring(spec.greasingDuePoints or 0)),

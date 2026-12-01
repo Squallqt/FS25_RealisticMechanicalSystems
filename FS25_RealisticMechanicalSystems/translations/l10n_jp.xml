@@ -295,6 +295,7 @@
         <text name="rms_service_either" text="%sまたは%s"/>
         <text name="rms_service_month" text="%s か月"/>
         <text name="rms_service_calendar_due" text="カレンダー上の期限に到達"/>
+        <text name="rms_service_late" text="%s超過"/>
         <text name="rms_service_program_estimated" text="推定整備計画"/>
         <text name="rms_ws_levels_recommended_for" text="この機械に推奨"/>
         <text name="rms_ws_levels_interval" text="%sごと"/>
@@ -955,10 +956,10 @@
         <text name="rms_fleet_wear" text="摩耗"/>
         <text name="rms_fleet_wear_condition" text="機械の状態"/>
         <text name="rms_fleet_wear_working" text="作業時の摩耗"/>
-        <text name="rms_fleet_wear_normal" text="通常の摩耗"/>
         <text name="rms_fleet_wear_after_greasing" text="グリース作業後"/>
-        <text name="rms_fleet_wear_repair_greases" text="修理時にグリース"/>
-        <text name="rms_fleet_wear_repair" text="ワークショップで修理"/>
+        <text name="rms_fleet_wear_normal" text="通常の摩耗"/>
+        <text name="rms_fleet_wear_extra" text="の摩耗"/>
+        <text name="rms_fleet_wear_repair" text="ワークショップで修理（グリース込み）"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="車両返却"/>
         <text name="rms_sell_dialog_section_vehicle" text="車両"/>
@@ -970,7 +971,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="保証金の返還"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Realistic Mechanical Systemsでは、機械は本物と同じように摩耗し、故障します。次の3つのルールを守れば、故障続きにならずにプレイできます。&#10;&#10;1. 整備は時間どおりに行ってください。ゲームメニューの機械ダッシュボードに、各機械の次の整備が表示されます。&#10;2. 毎日、機械を準備してください。機械の近くで%sを長押しすると、液量、ラジエーター、エアフィルター、グリースを点検できます。ラジエーターとエアフィルターはエアブロワーで清掃し、機械にはグリースガンでグリースを注入してください。作業機とトレーラーにもグリースが必要です。機械ダッシュボードに、グリースが必要なものが表示されます。エアブロワー、グリースガン、グリースカートリッジは、ショップのメンテナンスカテゴリーにあります。&#10;3. 機械を大切に扱ってください。過負荷、オーバーヒート、エンジンが冷えたままの作業、ホイールスリップは摩耗の原因になります。&#10;&#10;難しすぎると感じたら、機械ダッシュボードのRMS設定タブで、車両耐用期間と整備の間隔を長くしてください。"/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="台車式Telwin充電器。12 Vで150 A、24 Vで80 A。車両の近くで接続し、バッテリーが受け入れられる電流で充電するか、始動を補助します（START、12 Vで200 A）。充電はゲーム内の時間速度に従います。"/>
