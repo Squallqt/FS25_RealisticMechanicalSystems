@@ -182,7 +182,7 @@ function RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, isExcluded, 
     if connection == nil then
         return g_currentMission:getIsServer() or g_currentMission.isMasterUser == true
     end
-    return g_currentMission.userManager:getUserByConnection(connection):getIsMasterUser()
+    return RMS_Utils.getIsAdminConnection(connection)
 end
 
 RealisticMechanicalSystems.SAMPLE_NAMES = {
@@ -362,6 +362,7 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
             xmlFile:setValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC)
         end
         xmlFile:setValue(key .. "#radiatorClogging", spec.radiatorClogging)
+        xmlFile:setValue(key .. "#fanRunningSinceReversal", spec.fanRunningSinceReversal)
         xmlFile:setValue(key .. "#airFilterClogging", spec.airFilterClogging)
         xmlFile:setValue(key .. "#airFilterResidue", spec.airFilterResidue)
         for _, filter in ipairs(RMS_Consumables.FILTERS) do
@@ -798,6 +799,8 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.batteryIsolated = xmlFile:getValue(key .. "#batteryIsolated", spec.batteryIsolated)
     spec.tractionBatteryTempC = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC), 20)
     spec.radiatorClogging = math.clamp(xmlFile:getValue(key .. "#radiatorClogging", spec.radiatorClogging), 0, 1)
+    spec.fanRunningSinceReversal = math.clamp(xmlFile:getValue(key .. "#fanRunningSinceReversal", spec.fanRunningSinceReversal), 0,
+        RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS)
     spec.airFilterClogging = math.clamp(xmlFile:getValue(key .. "#airFilterClogging", spec.airFilterClogging), 0, 1)
     spec.airFilterResidue = math.clamp(xmlFile:getValue(key .. "#airFilterResidue", spec.airFilterResidue), 0, spec.airFilterClogging)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
@@ -1063,6 +1066,7 @@ function RealisticMechanicalSystems:onDelete()
 
     if self.isClient then
         RMS_Exhaust.reset(self)
+        RMS_Thermal.deleteHoodDust(spec)
     end
 
     if spec.samples then

@@ -243,7 +243,7 @@ Work and weather set the temperatures of the engine, the oils and the traction b
 - **Oil temperature follows the job.** One oil shared by the transmission and the hydraulics has one temperature; separate oils each keep their own. The gearbox oil lamp lights above `105 °C`. A separate hydraulic oil, on Fendt, Valtra and Lindner tractors, lights the warning lamp and shows a message above `82 °C`.
 - **Low fluids weaken cooling.** A clean radiator does not make up for lost coolant or oil: check the levels and top up the circuit that needs it.
 - **The fan turns with the engine.** It gives all its air at the engine's rated speed and less below it: a hot engine lugging at low speed, or left at idle, cools less. Machines from before 1997 have a fan bolted on its pulley, with no clutch to fail; from 1997 a viscous clutch drives it, and from 2013 the engine controller, whose fan speed the diagnostic tool reads.
-- **A fouled radiator cools less.** The Air Blower cleans it. A **reversible fan**, an option of combustion machines built from `2007`, except cars and trucks, in the shop or at the workshop, blows it out from the cab: `Left Alt + 6` reverses the fan for `15` seconds, the radiators getting no cooling air meanwhile. From `2008`, the fan also reverses on its own every `20` minutes of running, the factory setting of a real reversible fan control. It does not clean the air filter.
+- **A fouled radiator cools less.** The Air Blower cleans it. A **reversible fan**, an option of combustion machines built from `2007`, except cars and trucks, in the shop or at the workshop, blows it out from the cab: `Left Alt + 6` reverses the fan for `15` seconds, the radiators getting no cooling air meanwhile. From `2008`, the fan also reverses on its own every `20` minutes of running, the factory setting of a real reversible fan control. It does not clean the air filter. On a tractor, a cloud of dust leaves the front of the hood as the fan reverses, as thick as the radiator was dirty, and thins out until the radiator is clean or the reversal ends. Pressing the key again during a reversal does nothing; stopping the engine ends the reversal and its dust at once.
 - **A stopped machine cools down with the game's time**, sleep included, and its temperatures are kept in the save.
 
 ## Drivetrain and Parking Brake
@@ -399,6 +399,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 | `rms_setPartWear <id> <wear>` | Sets the wear of one part of the vehicle, named by its breakdown ID: `1.0` is a whole machine life, more is allowed. Prints the risk of the part against that of a new one; the next draw starts from the wear set. An unknown ID lists the parts of the vehicle |
 | `rms_setService [0.0-1.0] [engine\|transmission\|hydraulic\|coolant]` | Sets how much of its hours a service clock has left: `1.0` just serviced, `0` used up. Sets the four clocks without a clock name; defaults to `1.0`. The dates of the last services do not change |
 | `rms_setGreasing <0.0-1.0>` | Sets how much of each greasing interval is left on the machine and the implements attached to it: `1.0` just greased, `0` every grease point due at once |
+| `rms_setClogging <0.0-1.0> [radiator\|airFilter]` | Sets the clogging of the radiator and the air filter, or of the one named: `0` clean, `1` fully clogged. A quarter of the air filter's clogging is embedded dust the Air Blower cannot remove, as in play |
 
 ## Changelog
 
@@ -412,6 +413,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Added implement condition and a wear chart showing the effect of greasing in the fleet
 - Added a load limit to CVT tractors at full load
 - Added a sound when fan reversal starts and stops
+- Added a dust cloud from the hood of tractors when the fan reverses
 
 #### Changes
 
@@ -419,6 +421,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Improved the power implements take, by their width, speed and what they take in
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
+- Changed the fan reversal key to no longer restart a reversal already running
 - Removed the Warning Messages setting
 
 #### Fixes

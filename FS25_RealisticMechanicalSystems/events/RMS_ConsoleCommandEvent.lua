@@ -56,7 +56,6 @@ function RMS_ConsoleCommandEvent:readStream(streamId, connection)
         self.vehicle = NetworkUtil.readNodeObject(streamId)
     end
 
-    -- Empty strings represent absent arguments
     if self.argsOne == "" then self.argsOne = nil end
     if self.argsTwo == "" then self.argsTwo = nil end
 
@@ -74,9 +73,7 @@ function RMS_ConsoleCommandEvent:run(connection)
         return
     end
 
-    local userId = g_currentMission.userManager:getUserIdByConnection(connection)
-    local user = g_currentMission.userManager:getUserByUserId(userId)
-    if user == nil or not user:getIsMasterUser() or self.vehicle == nil then
+    if self.vehicle == nil or not RMS_Utils.getIsAdminConnection(connection) then
         return
     end
 
@@ -86,20 +83,10 @@ function RMS_ConsoleCommandEvent:run(connection)
     commands[self.commandName](commands, self.argsOne, self.argsTwo)
     commands._overrideVehicle = nil
     commands._outputConnection = nil
-
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.STATE)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.SERVICE_CONTEXT)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.TELEMETRY)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.THERMAL)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.ELECTRICAL)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.WEAR)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
-    RealisticMechanicalSystems.raiseRMSDirty(self.vehicle, RealisticMechanicalSystems.SYNC_GROUP.SERVICE_PROGRESS)
 end
 
 
----Send the console command from a client to the server
+---Sends a console command from a client to the server
 -- @param string commandName command
 -- @param string? argsOne first argument
 -- @param string? argsTwo second argument

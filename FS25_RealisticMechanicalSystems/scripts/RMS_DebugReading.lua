@@ -709,12 +709,16 @@ local function collectToolNames(vehicle, names)
     return names
 end
 
----Returns the state of the reversible fan
+---Returns the state of the reversible fan and of the dust it blows
 -- @param table spec RMS specialization of the vehicle
 -- @return string text state of the fan
 local function getReversibleFanText(spec)
     local fan = RMS_Config.THERMAL.REVERSIBLE_FAN
     if spec.fanReversalTime > 0 then
+        local dust = spec.hoodDust
+        if dust and dust.isEmitting then
+            return "reversing, dust " .. pct(getEmitCountScale(dust.geometry))
+        end
         return "reversing"
     elseif spec.year < fan.AUTO_MIN_YEAR then
         return "from the cab only"
@@ -1297,10 +1301,10 @@ function RMS_DebugReading.findRow(reading, title, label)
     return nil
 end
 
----Puts the exhaust this computer draws in a reading
+---Puts the exhaust and the radiator dust this computer draws in a reading
 -- @param table vehicle vehicle
 -- @param table reading reading
-function RMS_DebugReading.useLocalExhaust(vehicle, reading)
+function RMS_DebugReading.useLocalEffects(vehicle, reading)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if spec.isElectricVehicle then
         return
@@ -1308,6 +1312,13 @@ function RMS_DebugReading.useLocalExhaust(vehicle, reading)
     for _, row in ipairs({readExhaustRows(spec)}) do
         local _, group, index = RMS_DebugReading.findRow(reading, "Exhaust", row.label)
         group.rows[index] = row
+    end
+    if spec.fanReversalTime > 0 then
+        for _, entry in ipairs(RMS_DebugReading.findRow(reading, "Engine and heat", "Engine").items) do
+            if entry.label == "reversible fan" then
+                entry.value = getReversibleFanText(spec)
+            end
+        end
     end
 end
 

@@ -749,6 +749,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "batteryIsolated", "BOOL", "Battery isolator open", false },
     { "tractionBatteryTempC", "FLOAT", "Traction battery temperature of an electric vehicle" },
     { "radiatorClogging", "FLOAT", "Radiator clogging, 1 fully clogged" },
+    { "fanRunningSinceReversal", "FLOAT", "Engine running time since the last fan reversal, in ms" },
     { "airFilterClogging", "FLOAT", "Air filter clogging level" },
     { "airFilterResidue", "FLOAT", "Air filter clogging a blow out cannot remove" },
     { "engineOilLevel", "FLOAT", "Engine oil level" },

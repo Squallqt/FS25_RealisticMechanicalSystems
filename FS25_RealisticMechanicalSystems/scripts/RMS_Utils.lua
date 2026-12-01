@@ -1003,18 +1003,7 @@ end
 
 local machineHit = {}
 
----Called on a hit of the machine raycast, stopping on a machine RMS manages
--- @param entityId hitActorId actor hit
--- @param float x hit x (world)
--- @param float y hit y (world)
--- @param float z hit z (world)
--- @param float distance distance to the hit (m)
--- @param float nx normal x
--- @param float ny normal y
--- @param float nz normal z
--- @param integer subShapeIndex sub shape hit
--- @param entityId hitShapeId shape hit
--- @return boolean continue true to look past the hit
+---
 function machineHit:onRaycastHit(hitActorId, x, y, z, distance, nx, ny, nz, subShapeIndex, hitShapeId)
     local vehicle = g_currentMission.vehicleSystem:getVehicleByNodeId(hitActorId, hitShapeId)
     if vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems ~= nil then
@@ -1032,8 +1021,16 @@ function RMS_Utils.raycastMachine(node)
     machineHit.vehicle, machineHit.distance = nil, nil
     local x, y, z = getWorldTranslation(node)
     local dirX, dirY, dirZ = localDirectionToWorld(node, 0, 0, -1)
-    raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.FIELD_CARE.RAYCAST_DISTANCE, "onRaycastHit", machineHit, nil, false, true)
+    raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.FIELD_CARE.RAYCAST_DISTANCE, "onRaycastHit", machineHit)
     return machineHit.vehicle, machineHit.distance
+end
+
+---Tells whether the player of a connection is an admin
+-- @param Connection connection connection of the player
+-- @return boolean isAdmin true for an admin
+function RMS_Utils.getIsAdminConnection(connection)
+    local user = g_currentMission.userManager:getUserByConnection(connection)
+    return user ~= nil and user:getIsMasterUser()
 end
 
 ---Returns the gap between segments in px: halved past 30, none past 60

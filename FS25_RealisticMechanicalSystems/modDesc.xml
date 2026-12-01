@@ -43,6 +43,7 @@ DAILY CARE
 - Telwin Doctor Charge 155 Connect on a trolley: connect it near a vehicle to charge its battery at the current it accepts, or for starting aid (START); charging follows the game's time speed and resumes when the save is loaded
 - Hold R near a vehicle for a pre-shift check of fluids, radiator, air filter and greasing
 - Air Blower clears the cooling pack and removes loose dust from the air filter
+- Reversible fan (option): blows the dust out of the radiator on its own or at the press of a key, without the Air Blower; the air filter still needs the Air Blower
 - SKF grease gun, loaded with SKF grease cartridges bought one at a time or up to twelve in a carton. Each machine and implement has its own grease points, to grease every working day, every few working days or every few months: each click greases one, a display shows the grease left in the cartridge and each point greased, and greasing late wears the machine faster. For implements with grease points, the fleet shows their current condition and compares wear while greasing is overdue with normal wear after greasing. The fleet also shows grease points and required tractor power. Standing next to a machine or implement shows the points due or the next greasing
 - An incompatible product contaminates its circuit: wear can triple, heat can rise and hydraulics can slow down; only a complete fluid replacement clears the contamination
 - A fluid under its MIN mark lets its pump draw air on slopes: the oil pressure light flickers, the gearbox and hydraulic pumps whine and the hydraulics slow, and each minute of it damages the crankshaft bearings or the pump; the pre-shift check names a low fluid and says when not to work
@@ -83,10 +84,12 @@ Changelog 1.0.0.0-beta.4:
 - Added implement condition and a wear chart showing the effect of greasing in the fleet
 - Added a load limit to CVT tractors at full load
 - Added a sound when fan reversal starts and stops
+- Added a dust cloud from the hood of tractors when the fan reverses
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
 - Improved the power implements take, by their width, speed and what they take in
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
+- Changed the fan reversal key to no longer restart a reversal already running
 - Removed the Warning Messages setting
 - Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
 - Fixed machines parked in some farm buildings aging as if they were outdoors
@@ -130,6 +133,7 @@ TÄGLICHE PFLEGE
 - Telwin Doctor Charge 155 Connect auf einem Wagen: neben einem Fahrzeug anschließen, um seine Batterie mit dem Strom zu laden, den sie aufnimmt, oder für die Starthilfe (START); das Laden folgt der Zeitgeschwindigkeit im Spiel und wird beim Laden des Spielstands fortgesetzt
 - R in Fahrzeugnähe gedrückt halten für eine Kontrolle von Betriebsflüssigkeiten, Kühler, Luftfilter und Abschmierung vor Schichtbeginn
 - Das Druckluftgebläse reinigt das Kühlerpaket und entfernt losen Staub aus dem Luftfilter
+- Wendelüfter (Option): bläst den Staub selbsttätig oder per Taste aus dem Kühler, ohne Druckluftgebläse; der Luftfilter braucht das Druckluftgebläse weiterhin
 - SKF-Fettpresse, geladen mit SKF-Fettkartuschen, einzeln oder bis zu zwölf im Karton gekauft. Jede Maschine und jedes Anbaugerät hat eigene Schmierstellen, an jedem Arbeitstag, alle paar Arbeitstage oder alle paar Monate abzuschmieren: Jeder Klick schmiert eine, eine Anzeige zeigt das Fett in der Kartusche und jede abgeschmierte Stelle, und verspätetes Abschmieren verschleißt die Maschine schneller. Bei Anbaugeräten mit Schmierstellen zeigt der Fuhrpark ihren aktuellen Zustand und vergleicht den Verschleiß bei überfälliger Schmierung mit dem normalen Verschleiß nach dem Abschmieren. Im Fuhrpark stehen auch die Schmierstellen und die benötigte Traktorleistung. Zu Fuß neben einer Maschine oder einem Anbaugerät erscheinen die fälligen Schmierstellen oder das nächste Abschmieren
 - Ein ungeeignetes Produkt verunreinigt seinen Kreislauf: Der Verschleiß kann sich verdreifachen, die Erwärmung steigen und die Hydraulik langsamer werden; nur ein vollständiger Flüssigkeitswechsel beseitigt die Verunreinigung
 - Unter der MIN-Markierung saugt die Pumpe an Hängen Luft: Die Öldruckleuchte flackert, Getriebe- und Hydraulikpumpe heulen, die Hydraulik wird langsamer, und jede Minute davon schädigt die Kurbelwellenlager oder die Pumpe; die Kontrolle vor Schichtbeginn nennt die niedrige Flüssigkeit und sagt, wann nicht gearbeitet werden darf
@@ -170,10 +174,12 @@ Changelog 1.0.0.0-beta.4:
 - Gerätezustand und ein Diagramm zur Auswirkung der Schmierung im Fuhrpark hinzugefügt
 - Lastgrenzregelung für CVT-Traktoren bei Volllast hinzugefügt
 - Geräusch zu Beginn und am Ende der Lüfterumkehr hinzugefügt
+- Staubwolke aus der Motorhaube von Traktoren bei der Lüfterumkehr hinzugefügt
 - Motorlast von Leistungsanzeige, Kabinenbildschirmen und Motorklang an allen Maschinen verbessert
 - Leistungsbedarf der Geräte nach Arbeitsbreite, Geschwindigkeit und aufgenommener Menge verbessert
 - Lesbarkeit des Diagramms zur Motoroptimierung verbessert
 - Meldungen geändert: Sie zeigen nur noch, was keine Kontrollleuchte, kein Ton und keine Aktion des Spielers schon anzeigt
+- Lüfterumkehrtaste geändert: Sie startet eine laufende Umkehr nicht mehr neu
 - Einstellung Warnmeldungen entfernt
 - Ausfall der Getriebe- oder Hydraulikpumpe durch Ölüberhitzung vor dem Aufleuchten der Ölkontrollleuchte behoben
 - Fehler behoben, durch den in manchen Hofgebäuden abgestellte Maschinen wie im Freien alterten
@@ -217,6 +223,7 @@ ENTRETIEN QUOTIDIEN
 - Telwin Doctor Charge 155 Connect sur chariot : branchez-le près d'un véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START) ; la recharge suit la vitesse du temps de la partie et reprend au chargement de la sauvegarde
 - Maintenir R près d'un véhicule pour un contrôle avant prise de poste : niveaux, radiateur, filtre à air, graissage
 - La soufflette nettoie le bloc de refroidissement et retire la poussière superficielle du filtre à air
+- Ventilateur réversible (option) : chasse la poussière du radiateur tout seul ou à la touche, sans soufflette ; le filtre à air a toujours besoin de la soufflette
 - Pistolet à graisse SKF, chargé de cartouches de graisse SKF achetées à l'unité ou jusqu'à douze dans un carton. Chaque machine et chaque outil attelé a ses propres graisseurs, à graisser chaque jour de travail, tous les quelques jours de travail ou tous les quelques mois : chaque clic en graisse un, un affichage montre la graisse restant dans la cartouche et chaque graisseur fait, et un graissage en retard use la machine plus vite. Pour les outils munis de graisseurs, le parc affiche leur état et compare leur usure en cas de retard et après graissage. Le parc indique aussi les graisseurs et la puissance de tracteur requise. À pied près d'une machine ou d'un outil s'affichent les graisseurs à faire ou le prochain graissage
 - Un produit incompatible contamine son circuit : l'usure peut être multipliée par trois, la chauffe augmenter et l'hydraulique ralentir ; seule une vidange complète supprime la contamination
 - Un fluide sous son repère MIN fait aspirer de l'air à sa pompe dans les pentes : le voyant de pression d'huile clignote, les pompes de boîte et d'hydraulique sifflent et l'hydraulique ralentit, et chaque minute ainsi abîme les coussinets de vilebrequin ou la pompe ; le contrôle avant prise de poste nomme le fluide bas et dit quand ne pas travailler
@@ -257,10 +264,12 @@ Changelog 1.0.0.0-beta.4 :
 - Ajout de l'état des outils et d'un graphique sur l'effet du graissage dans le parc
 - Ajout d'une limite de charge aux tracteurs à variation continue à pleine charge
 - Ajout d'un son au début et à la fin de l'inversion du ventilateur
+- Ajout d'un nuage de poussière sortant du capot des tracteurs à l'inversion du ventilateur
 - Amélioration de la charge du moteur sur la jauge de puissance, les écrans de cabine et le son de toutes les machines
 - Amélioration de la puissance que prennent les outils, selon leur largeur, leur vitesse et ce qu'ils ramassent
 - Amélioration de la lisibilité du graphique de reprogrammation moteur
 - Modification des messages, qui ne montrent plus que ce qu'aucun voyant, son ou geste du joueur ne dit déjà
+- Modification de la touche d'inversion du ventilateur, qui ne relance plus une inversion en cours
 - Suppression du réglage Messages d'avertissement
 - Correction de la surchauffe d'huile qui faisait tomber en panne la pompe de boîte ou hydraulique avant l'allumage du voyant
 - Correction des machines garées dans certains bâtiments de ferme qui vieillissaient comme dehors

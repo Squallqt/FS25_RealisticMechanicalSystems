@@ -647,23 +647,139 @@ function RMS_Thermal.registerReversibleFan()
         end)
 end
 
----Plays the fan sound when reversal switches on or off
+local hoodHit = {}
+
+---
+function hoodHit:onRaycastHit(hitActorId, x, y, z, distance, nx, ny, nz, subShapeIndex, hitShapeId)
+    if g_currentMission.vehicleSystem:getVehicleByNodeId(hitActorId, hitShapeId) ~= self.vehicle then
+        return true
+    end
+    self.node, self.x, self.y, self.z, self.nx, self.ny, self.nz = hitActorId, x, y, z, nx, ny, nz
+    return false
+end
+
+---Returns the radiator dust, attached to the hood front
+-- @param table vehicle vehicle
+-- @return table|false dust dust particles, false when the vehicle blows none
+local function loadHoodDust(vehicle)
+    if not RMS_Drivetrain.getIsInCategories(vehicle, RMS_Config.THERMAL.REVERSIBLE_FAN.DUST_CATEGORIES) then
+        return false
+    end
+
+    local rootNode = vehicle.components[1].node
+    local wheelTop, wheelZ
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        local _, y, z = localToLocal(wheel.driveNode, rootNode, 0, 0, 0)
+        if wheelZ == nil or z > wheelZ then
+            wheelTop, wheelZ = y + wheel.physics.radius, z
+        end
+    end
+    local reversibleFan = RMS_Config.THERMAL.REVERSIBLE_FAN
+    local length = vehicle.size.length
+    local dirX, dirY, dirZ = localDirectionToWorld(rootNode, 0, 0, -1)
+    local face, firstHit
+    local height = wheelTop
+    while face == nil and height <= vehicle.size.height + vehicle.size.heightOffset do
+        local x, y, z = localToWorld(rootNode, 0, height, wheelZ + length)
+        hoodHit.vehicle, hoodHit.node = vehicle, nil
+        raycastAll(x, y, z, dirX, dirY, dirZ, length, "onRaycastHit", hoodHit, CollisionFlag.VEHICLE)
+        if hoodHit.node ~= nil then
+            local hit = { node = hoodHit.node, x = hoodHit.x, y = hoodHit.y, z = hoodHit.z, nx = hoodHit.nx, ny = hoodHit.ny, nz = hoodHit.nz }
+            firstHit = firstHit or hit
+            local _, _, hitZ = worldToLocal(rootNode, hit.x, hit.y, hit.z)
+            local _, _, normalZ = worldDirectionToLocal(rootNode, hit.nx, hit.ny, hit.nz)
+            if hitZ > wheelZ and normalZ >= reversibleFan.DUST_FACE_ALIGNMENT then
+                face = hit
+            end
+        end
+        height = height + reversibleFan.DUST_FACE_STEP
+    end
+    hoodHit.vehicle = nil
+    local hit = face or firstHit
+    if hit == nil then
+        return false
+    end
+
+    local source = g_particleSystemManager:getParticleSystem("wheel_dust")
+    local shape = clone(source.shape, false, false, true)
+    link(hit.node, shape)
+    setTranslation(shape, worldToLocal(hit.node, hit.x, hit.y, hit.z))
+    local nx, ny, nz = worldDirectionToLocal(hit.node, hit.nx, hit.ny, hit.nz)
+    setDirection(shape, 0, -nz, ny, nx, ny, nz)
+    local root = loadI3DFile(RealisticMechanicalSystems.modDirectory .. RMS_Config.EXHAUST.PLUME_EMIT_SHAPE, false, false, false)
+    local emitter = getChildAt(root, 0)
+    link(shape, emitter)
+    delete(root)
+
+    local particles = {}
+    ParticleUtil.loadParticleSystemFromNode(shape, particles, false, false, source.forceFullLifespan)
+    ParticleUtil.setEmitterShape(particles, emitter)
+    ParticleUtil.initEmitterScale(particles, reversibleFan.DUST_EMIT_SCALE)
+    ParticleUtil.setParticleSystemVelocityScale(particles, reversibleFan.DUST_VELOCITY_SCALE)
+    return particles
+end
+
+---Blows the dust of a reversal, thicker and longer the dirtier the radiator, none from a wet machine
+-- @param table vehicle vehicle
+-- @param boolean wasReversing true when the fan reversed before this update
+local function updateHoodDust(vehicle, wasReversing)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not wasReversing and spec.fanReversalTime > 0 then
+        local clogging = spec.radiatorClogging
+        if vehicle.getIsWet ~= nil and vehicle:getIsWet() then
+            clogging = 0
+        end
+        if spec.hoodDust == nil and clogging > 0 then
+            spec.hoodDust = loadHoodDust(vehicle)
+        end
+        if spec.hoodDust then
+            local strength = math.sqrt(clogging)
+            spec.hoodDust.strength = strength
+            spec.hoodDust.duration = strength * RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
+        end
+    end
+
+    local dust = spec.hoodDust
+    if not dust then
+        return
+    end
+    local scale = 0
+    if dust.duration > 0 then
+        local share = math.max(1 - (RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS - spec.fanReversalTime) / dust.duration, 0)
+        scale = dust.strength * share * share
+    end
+    ParticleUtil.setEmitCountScale(dust, scale)
+    ParticleUtil.setEmittingState(dust, scale > 0)
+end
+
+---Releases the radiator dust of a deleted vehicle
+-- @param table spec RMS specialization of the vehicle
+function RMS_Thermal.deleteHoodDust(spec)
+    if spec.hoodDust then
+        ParticleUtil.deleteParticleSystem(spec.hoodDust)
+    end
+end
+
+---Updates the reversal and its sound and dust
 -- @param table vehicle vehicle
 -- @param float time remaining reversal time (ms)
 function RMS_Thermal.setFanReversalTime(vehicle, time)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local wasReversing = spec.fanReversalTime > 0
     spec.fanReversalTime = time
-    if vehicle.isClient and wasReversing ~= (time > 0) then
-        RMS_SoundManager.playSample(spec.samples.fanReversal)
+    if vehicle.isClient then
+        if wasReversing ~= (time > 0) and (time > 0 or vehicle:getIsMotorStarted()) then
+            RMS_SoundManager.playSample(spec.samples.fanReversal)
+        end
+        updateHoodDust(vehicle, wasReversing)
     end
 end
 
----Starts a fan reversal on a running engine
+---Starts a fan reversal on a running engine, none while one runs
 -- @param table vehicle vehicle
 function RMS_Thermal.startFanReversal(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.hasReversibleFan and vehicle:getIsMotorStarted() then
+    if spec.hasReversibleFan and spec.fanReversalTime <= 0 and vehicle:getIsMotorStarted() then
         RMS_Thermal.setFanReversalTime(vehicle, RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS)
         spec.fanRunningSinceReversal = 0
     end

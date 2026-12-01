@@ -67,9 +67,7 @@ end
 -- @param Connection connection connection the event comes from
 function RMS_SettingsSyncEvent:run(connection)
     if not connection:getIsServer() then
-        local userId = g_currentMission.userManager:getUserIdByConnection(connection)
-        local user = g_currentMission.userManager:getUserByUserId(userId)
-        if user == nil or not user:getIsMasterUser() then
+        if not RMS_Utils.getIsAdminConnection(connection) then
             return
         end
 
