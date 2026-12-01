@@ -427,34 +427,23 @@ function RMS_Hud.getIsOilPressureLow(spec)
     return spec.pickupUncovered ~= nil and spec.pickupUncovered.engineOil == true
 end
 
----Returns the coolant lamp colour key for the drive temperature
--- @param table spec RMS specialization of the vehicle
--- @return string? state "CRITICAL" or "WARNING", nil when off
-function RMS_Hud.getCoolantTelltaleState(spec)
-    local telltale = RMS_Thermal.getDriveValues(spec).TELLTALE
-    local temperature = spec.engineTemperature
-
-    if temperature >= telltale.CRITICAL then
-        return "CRITICAL"
-    elseif temperature > telltale.WARNING then
-        return "WARNING"
-    end
-    return nil
-end
-
 ---Returns the colour a lit lamp has
 -- @param string id lamp
 -- @param table color rgba color asked
--- @param table spec RMS specialization of the vehicle
+-- @param table vehicle vehicle
 -- @return table color rgba color
-function RMS_Hud.getLitLampColor(id, color, spec)
+function RMS_Hud.getLitLampColor(id, color, vehicle)
     local colors = RMS_Breakdowns.COLORS
+    local spec = vehicle.spec_RealisticMechanicalSystems
     if color == colors.DEFAULT or color == colors.COOL then
         return color
     elseif id == "fanReversal" then
         return RMS_Hud.COLOR_GAME_GREEN
     elseif id == "transmission" then
         return spec.isTruck and colors.WARNING or colors.CRITICAL
+    elseif id == "coolant" and RMS_Thermal.getCoolantTelltaleState(spec) == nil
+        and RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle) then
+        return colors.WARNING
     end
     local litColor = RMS_Hud.LIT_LAMP_COLOR[id]
     return litColor ~= nil and colors[litColor] or color
@@ -472,8 +461,8 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
     local isOff = motorState == MotorState.OFF
-    -- A routine lamp is a check or a normal operation: no blink, no beep
 
+    -- a routine lamp is a check or a normal operation: no blink, no beep
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
         lampColors[id] = colors.DEFAULT
         isRoutine[id] = nil
@@ -489,7 +478,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
         return lampColors, isRoutine
     end
 
-    -- A gearbox fault lights the warning, its lamp the oil temperature
+    -- a gearbox fault lights the warning, its lamp the oil temperature
     local gearboxFault = lampColors.transmission
     if cvtFaultColor == colors.CRITICAL or gearboxFault == colors.DEFAULT then
         gearboxFault = cvtFaultColor
@@ -507,9 +496,11 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     if spec.fanReversalTime > 0 then
         lampColors.fanReversal, isRoutine.fanReversal = RMS_Hud.COLOR_GAME_GREEN, true
     end
-    local coolantState = RMS_Hud.getCoolantTelltaleState(spec)
+    local coolantState = RMS_Thermal.getCoolantTelltaleState(spec)
     if coolantState ~= nil and (coolantState == "CRITICAL" or lampColors.coolant == colors.DEFAULT) then
         lampColors.coolant = colors[coolantState]
+    elseif lampColors.coolant == colors.DEFAULT and RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle) then
+        lampColors.coolant = colors.WARNING
     end
     local schedule = vehicle:getServiceSchedule()
     if schedule ~= nil and schedule.overdue then
@@ -835,7 +826,7 @@ function RMS_Hud:resolveLampColors(spec, lampColors, isRoutine, shown, isMotorOn
         local blinksWhileLit = light ~= nil and light.blinkWhileActive
         local canBlink = isMotorOn or blinksWhileLit
         self:updateLampAlert(id, severity, isMotorOn, canBlink)
-        color = RMS_Hud.getLitLampColor(id, color, spec)
+        color = RMS_Hud.getLitLampColor(id, color, self.vehicle)
         if not isRoutine[id] then
             local isContinuous = blinksWhileLit
                 or id == "dpf" and color == colors.WARNING and RMS_Hud.getIsParticulateFilterCalling(spec)

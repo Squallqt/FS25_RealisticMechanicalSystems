@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Su pompasında ciddi arıza. Yetersiz dolaşım aşırı ısınma riski yaratır."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Su pompasında kritik arıza. Dolaşım ciddi ölçüde bozulmuştur ve soğutma çok azalmıştır."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Su pompasında hafif arıza. Su pompası keçesinin çevresinde hafif soğutma sıvısı izleri görülür."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Su pompasında orta derecede arıza. Soğutma sıvısı su pompası keçesinden sızar; seviye düşer ve dolaşım zayıflar."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Su pompasında ciddi arıza. Su pompası keçesindeki kaçak pompa çevresinde yoğun izler bırakır; seviye düşer ve azalan dolaşım aşırı ısınma riskini artırır."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Su pompasında orta derecede arıza. Soğutma sıvısı su pompası keçesinden sızar; seviye düşer."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Su pompasında ciddi arıza. Su pompası keçesindeki kaçak pompa çevresinde yoğun izler bırakır; seviye hızla düşer ve motor aşırı ısınma riskiyle karşı karşıya kalır."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Su pompasında kritik arıza. Su pompası keçesi çok fazla sızdırır; devre sıvı kaybeder ve dolaşım artık motoru yeterince soğutamaz."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Su pompasında hafif arıza. Arıza henüz zor fark edilir ve kontrol gerektirir."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Su pompasında orta derecede arıza. Pompa yatağında boşluk artar ve dolaşım azalır."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Su pompasında ciddi arıza. Yetersiz dolaşım aşırı ısınma riski yaratır."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Su pompasında kritik arıza. Dolaşım ciddi ölçüde bozulmuştur ve soğutma çok azalmıştır."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Su pompasında orta derecede arıza. Pompa yatağında boşluk artar ve yatak uğuldar."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Su pompasında ciddi arıza. Pompa yatağı yüksek sesle uğuldar ve soğutma sıvısı tahliye deliğinden sızar."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Su pompasında kritik arıza. Pompa yatağı sıkışmıştır: pompa artık dönmez, kayış kasnağın üzerinde kayar ve motor hızla aşırı ısınır."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Radyatör peteğinde hafif arıza. Kontrolde yüzey hasarı görülür."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Radyatör peteğinde orta derecede arıza. Soğutma sıvısından daha az ısı uzaklaştırır."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Radyatör peteğinde ciddi arıza. Isıyı iyi uzaklaştıramaz ve aşırı ısınma riski artar."/>

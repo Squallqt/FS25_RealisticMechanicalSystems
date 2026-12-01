@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="同標準檢查"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="不讀取故障碼"/>
         <text name="rms_ws_levels_included" text="包含"/>
+        <text name="rms_ws_quote_included" text="包含"/>
         <text name="rms_ws_levels_mechanical" text="機械類"/>
         <text name="rms_ws_levels_every_level" text="每個級別：清潔散熱器並加注黃油。"/>
         <text name="rms_ws_quality_part_wear" text="零件磨損"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="冷卻液通過汽缸蓋墊片流向外部。液體大量流失，冷卻能力受到影響。"/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="冷卻液通過汽缸蓋墊片流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="冷卻液通過水泵密封件流向外部。液位開始下降。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷卻液通過水泵密封件流向外部。液體流失，冷卻能力下降。"/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷卻液通過水泵密封件流向外部。液位下降。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="冷卻液通過水泵密封件流向外部。液體大量流失，冷卻能力受到影響。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="冷卻液通過水泵密封件流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="冷卻液通過受損的散熱器管道流向外部。液位開始下降。"/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="冷卻液通過受損的散熱器管道流向外部。液體流失，冷卻能力下降。"/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="冷卻液通過受損的散熱器管道流向外部。液位下降。"/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="冷卻液通過受損的散熱器管道流向外部。液體大量流失，冷卻能力受到影響。"/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="冷卻液通過受損的散熱器管道流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="動力或接地連接處可見氧化。"/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="正在讀取"/>
         <text name="rms_diagnostic_waiting" text="等待中"/>
         <text name="rms_diagnostic_legend_active" text="目前故障碼"/>
+        <text name="rms_diagnostic_legend_inactive" text="歷史故障碼"/>
+        <text name="rms_diagnostic_legend_system_active" text="有目前故障碼"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="無目前故障碼"/>
+        <text name="rms_diagnostic_clear_button" text="清除故障碼"/>
+        <text name="rms_diagnostic_warning" text="警告"/>
+        <text name="rms_diagnostic_clear_warning" text="將從控制單元的記憶體中清除所有故障碼。"/>
+        <text name="rms_diagnostic_clear_warning_all" text="將從所有控制單元的記憶體中清除所有故障碼。"/>
+        <text name="rms_diagnostic_accept" text="確認"/>
+        <text name="rms_diagnostic_cancel" text="取消"/>
+        <text name="rms_diagnostic_clear_cleared" text="故障碼清除完成。"/>
+        <text name="rms_diagnostic_clear_empty" text="控制單元的記憶體中沒有記錄故障碼。"/>
+        <text name="rms_diagnostic_clear_log_title" text="清除故障碼"/>
+        <text name="rms_diagnostic_clear_log_codes" text="已清除的故障碼"/>
+        <text name="rms_diagnostic_log_inactive" text="%s（歷史）"/>
         <text name="rms_diagnostic_no_scan" text="未掃描"/>
         <text name="rms_diagnostic_scan_start" text="開始掃描"/>
         <text name="rms_diagnostic_scan_again" text="重新掃描"/>
+        <text name="rms_diagnostic_freeze" text="定格資料"/>
+        <text name="rms_diagnostic_freeze_date" text="日期（最近一次發生）"/>
+        <text name="rms_diagnostic_freeze_time" text="時間（最近一次發生）"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="工作小時"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="引擎轉速"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="引擎負載"/>
+        <text name="rms_diagnostic_freeze_speed" text="車速"/>
         <text name="rms_diagnostic_help" text="故障碼說明與相關部件"/>
         <text name="rms_diagnostic_ecu_label" text="控制單元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="燃油供給壓力"/>
         <text name="rms_diagnostic_spn_110" text="冷卻液溫度"/>
         <text name="rms_diagnostic_spn_111" text="冷卻液液位"/>
-        <text name="rms_diagnostic_spn_1639" text="風扇轉速"/>
         <text name="rms_diagnostic_spn_168" text="電池電壓"/>
         <text name="rms_diagnostic_spn_676" text="預熱繼電器"/>
         <text name="rms_diagnostic_spn_167" text="充電電壓"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="機械系統無回應或失調"/>
         <text name="rms_diagnostic_fmi_12" text="設備或部件故障"/>
         <text name="rms_diagnostic_fmi_14" text="特殊指示"/>
+        <text name="rms_diagnostic_fmi_15" text="資料高於正常範圍（最輕等級）"/>
         <text name="rms_diagnostic_fmi_16" text="資料高於正常範圍（中等嚴重等級）"/>
         <text name="rms_diagnostic_fmi_17" text="資料低於正常範圍（最輕等級）"/>
         <text name="rms_diagnostic_fmi_18" text="資料低於正常範圍（中等嚴重等級）"/>
         <text name="rms_diagnostic_fmi_31" text="條件存在"/>
-        <text name="rms_dashboard_code_message" text="%s，%s"/>
-        <text name="rms_dashboard_fmi_0" text="數值過高"/>
-        <text name="rms_dashboard_fmi_1" text="數值過低"/>
-        <text name="rms_dashboard_fmi_2" text="數值不穩定"/>
-        <text name="rms_dashboard_fmi_3" text="電壓過高"/>
-        <text name="rms_dashboard_fmi_4" text="電壓過低"/>
-        <text name="rms_dashboard_fmi_5" text="斷路"/>
-        <text name="rms_dashboard_fmi_7" text="無回應"/>
-        <text name="rms_dashboard_fmi_12" text="部件故障"/>
-        <text name="rms_dashboard_fmi_14" text="需要介入"/>
-        <text name="rms_dashboard_fmi_16" text="數值偏高"/>
-        <text name="rms_dashboard_fmi_17" text="數值略低"/>
-        <text name="rms_dashboard_fmi_18" text="數值偏低"/>
-        <text name="rms_dashboard_fmi_31" text="存在故障"/>
         <text name="rms_diagnostic_log_title" text="讀取故障碼"/>
         <text name="rms_diagnostic_log_codes" text="已讀取的故障碼"/>
         <text name="rms_charger_start" text="連接充電器"/>

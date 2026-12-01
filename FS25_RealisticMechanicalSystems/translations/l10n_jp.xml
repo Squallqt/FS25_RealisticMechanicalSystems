@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="標準点検と同じ"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="故障コードの読み取りなし"/>
         <text name="rms_ws_levels_included" text="含む"/>
+        <text name="rms_ws_quote_included" text="含む"/>
         <text name="rms_ws_levels_mechanical" text="機械系"/>
         <text name="rms_ws_levels_every_level" text="どのレベルでも：ラジエーター清掃とグリース補給。"/>
         <text name="rms_ws_quality_part_wear" text="部品の摩耗"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="冷却液がヘッドガスケットから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="冷却液がヘッドガスケットから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="冷却液がウォーターポンプのシールから外部に流れています。液面が下がり始めています。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液の流出で冷却能力が低下しています。"/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液がウォーターポンプのシールから外部に流れています。液面が下がっています。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="冷却液が損傷したラジエーターの管から外部に流れています。液面が下がり始めています。"/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液の流出で冷却能力が低下しています。"/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液が損傷したラジエーターの管から外部に流れています。液面が下がっています。"/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="電源またはアースの接続部に酸化が見られます。"/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="照会中"/>
         <text name="rms_diagnostic_waiting" text="待機中"/>
         <text name="rms_diagnostic_legend_active" text="現在の故障コード"/>
+        <text name="rms_diagnostic_legend_inactive" text="過去の故障コード"/>
+        <text name="rms_diagnostic_legend_system_active" text="現在の故障コードあり"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="現在の故障コードなし"/>
+        <text name="rms_diagnostic_clear_button" text="コード消去"/>
+        <text name="rms_diagnostic_warning" text="警告"/>
+        <text name="rms_diagnostic_clear_warning" text="制御ユニットのメモリから、故障コードがすべて消去されます。"/>
+        <text name="rms_diagnostic_clear_warning_all" text="全制御ユニットのメモリから、故障コードがすべて消去されます。"/>
+        <text name="rms_diagnostic_accept" text="確定"/>
+        <text name="rms_diagnostic_cancel" text="キャンセル"/>
+        <text name="rms_diagnostic_clear_cleared" text="故障コードの消去が完了しました。"/>
+        <text name="rms_diagnostic_clear_empty" text="制御ユニットのメモリに記録された故障コードはありません。"/>
+        <text name="rms_diagnostic_clear_log_title" text="故障コード消去"/>
+        <text name="rms_diagnostic_clear_log_codes" text="消去したコード"/>
+        <text name="rms_diagnostic_log_inactive" text="%s（過去）"/>
         <text name="rms_diagnostic_no_scan" text="スキャンなし"/>
         <text name="rms_diagnostic_scan_start" text="スキャンを開始"/>
         <text name="rms_diagnostic_scan_again" text="再スキャン"/>
+        <text name="rms_diagnostic_freeze" text="フリーズフレームデータ"/>
+        <text name="rms_diagnostic_freeze_date" text="日付（最終発生）"/>
+        <text name="rms_diagnostic_freeze_time" text="時刻（最終発生）"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="稼働時間"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="エンジン回転数"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="エンジン負荷"/>
+        <text name="rms_diagnostic_freeze_speed" text="車速"/>
         <text name="rms_diagnostic_help" text="コードのヘルプと構成部品"/>
         <text name="rms_diagnostic_ecu_label" text="制御ユニット："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="燃料供給圧"/>
         <text name="rms_diagnostic_spn_110" text="冷却水温"/>
         <text name="rms_diagnostic_spn_111" text="冷却水量"/>
-        <text name="rms_diagnostic_spn_1639" text="ファン回転数"/>
         <text name="rms_diagnostic_spn_168" text="バッテリー電圧"/>
         <text name="rms_diagnostic_spn_676" text="予熱リレー"/>
         <text name="rms_diagnostic_spn_167" text="充電電圧"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="機械系が応答しない、または調整不良"/>
         <text name="rms_diagnostic_fmi_12" text="装置または部品の不良"/>
         <text name="rms_diagnostic_fmi_14" text="特別な指示"/>
+        <text name="rms_diagnostic_fmi_15" text="データが正常範囲を上回る（最も軽度なレベル）"/>
         <text name="rms_diagnostic_fmi_16" text="データが正常範囲を上回る（中程度に重大なレベル）"/>
         <text name="rms_diagnostic_fmi_17" text="データが正常範囲を下回る（最も軽度なレベル）"/>
         <text name="rms_diagnostic_fmi_18" text="データが正常範囲を下回る（中程度に重大なレベル）"/>
         <text name="rms_diagnostic_fmi_31" text="条件が成立"/>
-        <text name="rms_dashboard_code_message" text="%s、%s"/>
-        <text name="rms_dashboard_fmi_0" text="値が著しく高い"/>
-        <text name="rms_dashboard_fmi_1" text="値が著しく低い"/>
-        <text name="rms_dashboard_fmi_2" text="値が不安定"/>
-        <text name="rms_dashboard_fmi_3" text="電圧が高すぎる"/>
-        <text name="rms_dashboard_fmi_4" text="電圧が低すぎる"/>
-        <text name="rms_dashboard_fmi_5" text="回路の断線"/>
-        <text name="rms_dashboard_fmi_7" text="応答なし"/>
-        <text name="rms_dashboard_fmi_12" text="部品の不良"/>
-        <text name="rms_dashboard_fmi_14" text="対処が必要"/>
-        <text name="rms_dashboard_fmi_16" text="値が高い"/>
-        <text name="rms_dashboard_fmi_17" text="値がやや低い"/>
-        <text name="rms_dashboard_fmi_18" text="値が低い"/>
-        <text name="rms_dashboard_fmi_31" text="故障あり"/>
         <text name="rms_diagnostic_log_title" text="コード読み取り"/>
         <text name="rms_diagnostic_log_codes" text="読み取ったコード"/>
         <text name="rms_charger_start" text="充電器を接続"/>

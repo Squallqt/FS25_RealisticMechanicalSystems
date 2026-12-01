@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Wie eine Standardinspektion"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ohne Auslesen der Fehlercodes"/>
         <text name="rms_ws_levels_included" text="Inbegriffen"/>
+        <text name="rms_ws_quote_included" text="Inbegriffen"/>
         <text name="rms_ws_levels_mechanical" text="Mechanisch"/>
         <text name="rms_ws_levels_every_level" text="Bei jeder Stufe: Kühler gereinigt und Maschine abgeschmiert."/>
         <text name="rms_ws_quality_part_wear" text="Teileverschleiß"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kühlmittel tritt durch die Zylinderkopfdichtung nach außen aus. Der Kühlmittelverlust ist erheblich und gefährdet die Kühlung."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kühlmittel tritt durch die Zylinderkopfdichtung nach außen aus. Der Kühlmittelverlust beeinträchtigt die Kühlung stark."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Pegel beginnt zu sinken."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Kühlmittelverlust verringert die Kühlung."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Pegel sinkt."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Kühlmittelverlust ist erheblich und gefährdet die Kühlung."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Kühlmittelverlust beeinträchtigt die Kühlung stark."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Pegel beginnt zu sinken."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Kühlmittelverlust verringert die Kühlung."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Pegel sinkt."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Kühlmittelverlust ist erheblich und gefährdet die Kühlung."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Kühlmittelverlust beeinträchtigt die Kühlung stark."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="An Leistungs- oder Masseverbindungen ist Oxidation sichtbar."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Wird abgefragt"/>
         <text name="rms_diagnostic_waiting" text="Wartet"/>
         <text name="rms_diagnostic_legend_active" text="Aktiver Fehlercode"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktiver Fehlercode"/>
+        <text name="rms_diagnostic_legend_system_active" text="Mit aktiven Codes"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Ohne aktive Codes"/>
+        <text name="rms_diagnostic_clear_button" text="Codes löschen"/>
+        <text name="rms_diagnostic_warning" text="WARNUNG"/>
+        <text name="rms_diagnostic_clear_warning" text="Alle Fehlercodes werden aus dem Speicher des Steuergeräts gelöscht."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alle Fehlercodes werden aus dem Speicher aller Steuergeräte gelöscht."/>
+        <text name="rms_diagnostic_accept" text="AKZEPTIEREN"/>
+        <text name="rms_diagnostic_cancel" text="ABBRECHEN"/>
+        <text name="rms_diagnostic_clear_cleared" text="Das Löschen der Fehlercodes ist abgeschlossen."/>
+        <text name="rms_diagnostic_clear_empty" text="Im Speicher des Steuergeräts sind keine Fehlercodes gespeichert."/>
+        <text name="rms_diagnostic_clear_log_title" text="Löschen der Fehlercodes"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Gelöschte Codes"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Kein Scan"/>
         <text name="rms_diagnostic_scan_start" text="Scan starten"/>
         <text name="rms_diagnostic_scan_again" text="Erneut scannen"/>
+        <text name="rms_diagnostic_freeze" text="Standbilddaten"/>
+        <text name="rms_diagnostic_freeze_date" text="Datum (letztes Auftreten)"/>
+        <text name="rms_diagnostic_freeze_time" text="Uhrzeit (letztes Auftreten)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Betriebsstunden"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motordrehzahl"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorlast"/>
+        <text name="rms_diagnostic_freeze_speed" text="Fahrzeuggeschwindigkeit"/>
         <text name="rms_diagnostic_help" text="Hilfe und Komponenten des Fehlercodes"/>
         <text name="rms_diagnostic_ecu_label" text="Steuergerät:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Kraftstoffniederdruck"/>
         <text name="rms_diagnostic_spn_110" text="Kühlmitteltemperatur"/>
         <text name="rms_diagnostic_spn_111" text="Kühlmittelstand"/>
-        <text name="rms_diagnostic_spn_1639" text="Lüfterdrehzahl"/>
         <text name="rms_diagnostic_spn_168" text="Batteriespannung"/>
         <text name="rms_diagnostic_spn_676" text="Vorglührelais"/>
         <text name="rms_diagnostic_spn_167" text="Ladespannung"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mechanisches System antwortet nicht oder blockiert"/>
         <text name="rms_diagnostic_fmi_12" text="Fehlerhaftes Gerät oder Komponente"/>
         <text name="rms_diagnostic_fmi_14" text="Besondere Anweisungen"/>
+        <text name="rms_diagnostic_fmi_15" text="Physikalischer Grenzwert überschritten (niedriger Schweregrad)"/>
         <text name="rms_diagnostic_fmi_16" text="Physikalischer Grenzwert überschritten (mittlerer Schweregrad)"/>
         <text name="rms_diagnostic_fmi_17" text="Physikalischer Grenzwert unterschritten (niedriger Schweregrad)"/>
         <text name="rms_diagnostic_fmi_18" text="Physikalischer Grenzwert unterschritten (mittlerer Schweregrad)"/>
         <text name="rms_diagnostic_fmi_31" text="Zustand liegt vor"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="sehr hoher Wert"/>
-        <text name="rms_dashboard_fmi_1" text="sehr niedriger Wert"/>
-        <text name="rms_dashboard_fmi_2" text="unregelmäßiger Wert"/>
-        <text name="rms_dashboard_fmi_3" text="zu hohe Spannung"/>
-        <text name="rms_dashboard_fmi_4" text="zu niedrige Spannung"/>
-        <text name="rms_dashboard_fmi_5" text="offener Stromkreis"/>
-        <text name="rms_dashboard_fmi_7" text="keine Antwort"/>
-        <text name="rms_dashboard_fmi_12" text="defekte Komponente"/>
-        <text name="rms_dashboard_fmi_14" text="Eingriff erforderlich"/>
-        <text name="rms_dashboard_fmi_16" text="hoher Wert"/>
-        <text name="rms_dashboard_fmi_17" text="leicht niedriger Wert"/>
-        <text name="rms_dashboard_fmi_18" text="niedriger Wert"/>
-        <text name="rms_dashboard_fmi_31" text="Fehler vorhanden"/>
         <text name="rms_diagnostic_log_title" text="Codeauslesung"/>
         <text name="rms_diagnostic_log_codes" text="Ausgelesene Codes"/>
         <text name="rms_charger_start" text="Ladegerät anschließen"/>

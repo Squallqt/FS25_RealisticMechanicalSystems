@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="水泵發生嚴重故障。循環不足，引擎有溫度過高的風險。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="水泵發生極重度失效。循環嚴重受阻，冷卻能力嚴重下降。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="水泵發生輕微故障。水泵密封件周圍出現少量冷卻液痕跡。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="水泵發生中度故障。冷卻液從水泵密封件流出，液位下降，循環效率降低。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="水泵發生嚴重故障。水泵密封件流出的冷卻液在泵周圍留下大量痕跡，液位下降，循環減弱使溫度過高的風險增加。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="水泵發生中度故障。冷卻液從水泵密封件流出，液位下降。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="水泵發生嚴重故障。水泵密封件流出的冷卻液在泵周圍留下大量痕跡，液位快速下降，引擎有溫度過高的風險。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="水泵發生極重度失效。大量冷卻液從水泵密封件流出，冷卻系統失去液體，循環已無法正常冷卻引擎。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="水泵發生輕微故障。故障尚不明顯，需要檢查。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="水泵發生中度故障。水泵軸承間隙增大，循環減弱。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="水泵發生嚴重故障。循環不足，引擎有溫度過高的風險。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="水泵發生極重度失效。循環嚴重受阻，冷卻能力嚴重下降。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="水泵發生中度故障。水泵軸承間隙增大，發出隆隆聲。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="水泵發生嚴重故障。水泵軸承隆隆聲很大，冷卻液從排水孔流出。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="水泵發生極重度失效。水泵軸承卡死：水泵不再轉動，皮帶在皮帶輪上打滑，引擎溫度迅速過高。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="散熱器管組發生輕微故障。檢查發現表面損傷。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="散熱器管組發生中度故障。散熱能力下降。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="散熱器管組發生嚴重故障。散熱不良，溫度過高的風險增加。"/>

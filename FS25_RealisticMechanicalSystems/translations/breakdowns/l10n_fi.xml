@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Vakava vesipumpun toimintahäiriö. Riittämätön kierto aiheuttaa ylikuumenemisriskin."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kriittinen vesipumpun vika. Kierto on pahasti heikentynyt ja jäähdytysteho hyvin alhainen."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lievä vesipumpun toimintahäiriö. Vesipumpun tiivisteen ympärille ilmaantuu pieniä jäähdytysnestejälkiä."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi; nestetaso laskee ja kierto heikkenee."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Vakava vesipumpun toimintahäiriö. Vuoto vesipumpun tiivisteessä jättää runsaasti jälkiä pumpun ympärille; nestetaso laskee ja heikentynyt kierto lisää ylikuumenemisriskiä."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi; nestetaso laskee."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Vakava vesipumpun toimintahäiriö. Vuoto vesipumpun tiivisteessä jättää runsaasti jälkiä pumpun ympärille; nestetaso laskee nopeasti ja moottori on vaarassa ylikuumentua."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kriittinen vesipumpun vika. Vesipumpun tiiviste vuotaa runsaasti; piiri menettää nestettä eikä kierto enää jäähdytä moottoria kunnolla."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lievä vesipumpun toimintahäiriö. Vika on vielä tuskin havaittava ja vaatii tarkastuksen."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Pumpun laakerivälys kasvaa ja kierto heikkenee."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Vakava vesipumpun toimintahäiriö. Riittämätön kierto aiheuttaa ylikuumenemisriskin."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kriittinen vesipumpun vika. Kierto on pahasti heikentynyt ja jäähdytysteho hyvin alhainen."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Pumpun laakeriin tulee välystä ja se jyrisee."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Vakava vesipumpun toimintahäiriö. Pumpun laakeri jyrisee kovaa ja jäähdytysnestettä tihkuu vuotoreiästä."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kriittinen vesipumpun vika. Pumpun laakeri on leikannut kiinni: pumppu ei enää pyöri, hihna luistaa hihnapyörällä ja moottori ylikuumenee nopeasti."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lievä jäähdyttimen kennon toimintahäiriö. Tarkastus osoittaa pinnan vaurioituneen."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Kohtalainen jäähdyttimen kennon toimintahäiriö. Se poistaa nesteestä vähemmän lämpöä."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Vakava jäähdyttimen kennon toimintahäiriö. Se poistaa lämpöä huonosti ja ylikuumenemisriski kasvaa."/>

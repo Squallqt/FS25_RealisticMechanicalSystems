@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Alvorlig svikt i vannpumpen. Utilstrekkelig sirkulasjon gir fare for overoppheting."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritisk svikt i vannpumpen. Sirkulasjonen er sterkt svekket, og kjølingen er svært redusert."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lett svikt i vannpumpen. Det vises lette spor av kjølevæske rundt vannpumpens tetning."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderat svikt i vannpumpen. Kjølevæske lekker gjennom vannpumpens tetning; nivået synker, og sirkulasjonen blir mindre effektiv."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Alvorlig svikt i vannpumpen. Lekkasjen ved vannpumpens tetning etterlater tydelige spor rundt pumpen; nivået synker, og den svakere sirkulasjonen øker faren for overoppheting."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderat svikt i vannpumpen. Kjølevæske lekker gjennom vannpumpens tetning; nivået synker."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Alvorlig svikt i vannpumpen. Lekkasjen ved vannpumpens tetning etterlater tydelige spor rundt pumpen; nivået synker raskt, og motoren står i fare for overoppheting."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritisk svikt i vannpumpen. Vannpumpens tetning lekker kraftig; kretsen mister væske, og sirkulasjonen kan ikke lenger kjøle motoren ordentlig."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lett svikt i vannpumpen. Feilen er ennå knapt merkbar og krever kontroll."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderat svikt i vannpumpen. Pumpelageret får slark, og sirkulasjonen avtar."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Alvorlig svikt i vannpumpen. Utilstrekkelig sirkulasjon gir fare for overoppheting."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritisk svikt i vannpumpen. Sirkulasjonen er sterkt svekket, og kjølingen er svært redusert."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderat svikt i vannpumpen. Pumpelageret får slark og durer."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Alvorlig svikt i vannpumpen. Pumpelageret durer kraftig, og kjølevæske siver ut av dreneringshullet."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritisk svikt i vannpumpen. Pumpelageret har skåret seg: pumpen går ikke rundt lenger, remmen slurer på remskiven, og motoren blir raskt overopphetet."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lett svikt i radiatorkjernen. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Moderat svikt i radiatorkjernen. Den avgir mindre varme."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Alvorlig svikt i radiatorkjernen. Den avgir varme dårlig, og faren for overoppheting øker."/>

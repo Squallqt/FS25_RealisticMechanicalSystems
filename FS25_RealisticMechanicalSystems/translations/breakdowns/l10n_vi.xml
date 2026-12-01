@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Bơm nước hư hỏng nặng. Tuần hoàn không đủ gây nguy cơ quá nhiệt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Tuần hoàn suy giảm nghiêm trọng và khả năng làm mát giảm nhiều."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Bơm nước hư hỏng nhẹ. Xuất hiện vết nước làm mát nhẹ quanh phớt bơm nước."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Nước làm mát rò qua phớt bơm nước; mức nước giảm và tuần hoàn kém hiệu quả."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Bơm nước hư hỏng nặng. Rò rỉ qua phớt bơm nước để lại nhiều vết quanh bơm; mức nước giảm và tuần hoàn suy yếu làm tăng nguy cơ quá nhiệt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Nước làm mát rò qua phớt bơm nước; mức nước giảm."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Bơm nước hư hỏng nặng. Rò rỉ qua phớt bơm nước để lại nhiều vết quanh bơm; mức nước giảm nhanh và động cơ có nguy cơ quá nhiệt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Phớt bơm nước rò nhiều; mạch mất nước và tuần hoàn không còn làm mát động cơ đúng mức."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Bơm nước hư hỏng nhẹ. Lỗi còn khó nhận biết và cần kiểm tra."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Ổ bi bơm bị rơ và tuần hoàn giảm."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Bơm nước hư hỏng nặng. Tuần hoàn không đủ gây nguy cơ quá nhiệt."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Tuần hoàn suy giảm nghiêm trọng và khả năng làm mát giảm nhiều."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Ổ bi bơm bị rơ và kêu ù ù."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Bơm nước hư hỏng nặng. Ổ bi bơm kêu ù ù rất to và nước làm mát rỉ ra từ lỗ thoát."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Ổ bi bơm bị kẹt cứng: bơm không còn quay, dây đai trượt trên puli và động cơ nhanh chóng quá nhiệt."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lõi két nước hư hỏng nhẹ. Kiểm tra cho thấy bề mặt hư hại."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Lõi két nước hư hỏng ở mức trung bình. Bộ phận này tản ít nhiệt hơn từ nước làm mát."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Lõi két nước hư hỏng nặng. Bộ phận này tản nhiệt kém và nguy cơ quá nhiệt tăng."/>

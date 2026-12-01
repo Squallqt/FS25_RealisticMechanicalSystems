@@ -7,7 +7,7 @@ RMS_DiagnosticTool.SPEC_TABLE_NAME = "spec_" .. RMS_DiagnosticTool.SPEC_NAME
 RMS_DiagnosticTool.CONFIGURATION = "rmsDiagnosticPc"
 RMS_DiagnosticTool.PC_OPTION = 2
 RMS_DiagnosticTool.LICENCE_MONTHS = 12
-RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4 }
+RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5 }
 RMS_DiagnosticTool.SCAN = { NONE = 0, RUNNING = 1, DONE = 2, INTERRUPTED = 3 }
 
 local CONFIGURATION_KEY = "vehicle.rmsDiagnosticTool.rmsDiagnosticPcConfigurations.rmsDiagnosticPcConfiguration"
@@ -197,15 +197,23 @@ function RMS_DiagnosticTool.getTarget(tool)
     return getIsAlive(target) and target or nil
 end
 
----Logs the codes a finished scan read
--- @param table target machine
--- @param table faults fault entries of the scan
-local function addReadingToLog(target, faults)
+---Returns the log text of stored codes, each with its state
+-- @param table entries fault memory entries
+-- @return table readings log texts
+local function getStoredReadings(entries)
     local readings = {}
-    for _, fault in ipairs(faults) do
-        table.insert(readings, fault.breakdownId .. ":" .. (fault.isCritical and "1" or "0"))
+    for _, entry in ipairs(entries) do
+        table.insert(readings, string.format("%s:%d:%d:%s:%d", entry.ecu, entry.spn, entry.fmi, entry.isActive and "A" or "I", entry.count))
     end
-    target:addEntryToMaintenanceLog(RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING, table.concat(readings, ","), "NONE", 0, true)
+    return readings
+end
+
+---Logs an operation of the PC on a machine, shown in its record
+-- @param table target machine
+-- @param string logType RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING or LOG_DIAGNOSTIC_CLEAR
+-- @param table readings log texts of the codes
+local function addDiagnosticToLog(target, logType, readings)
+    target:addEntryToMaintenanceLog(logType, table.concat(readings, ","), "NONE", 0, true)
     local log = target.spec_RealisticMechanicalSystems.maintenanceLog
     local entry = log[#log]
     entry.isVisible = true
@@ -243,7 +251,11 @@ function RMS_DiagnosticTool:onUpdate()
                     self:raiseDirtyFlags(spec.dirtyFlag)
                 elseif g_currentMission.time - spec.scanStartTime >= RMS_Config.DIAGNOSTIC.SCAN_DURATION_MS then
                     spec.scanState = RMS_DiagnosticTool.SCAN.DONE
-                    addReadingToLog(spec.target, spec.scanFaults)
+                    local readings = getStoredReadings(RMS_FaultMemory.getEntries(spec.target))
+                    for _, fault in ipairs(spec.scanFaults) do
+                        table.insert(readings, fault.breakdownId .. ":" .. (fault.isCritical and "1" or "0"))
+                    end
+                    addDiagnosticToLog(spec.target, RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING, readings)
                     self:raiseDirtyFlags(spec.dirtyFlag)
                 end
             end
@@ -271,14 +283,6 @@ function RMS_DiagnosticTool.getSpnName(spn)
     return g_i18n:getText("rms_diagnostic_spn_" .. spn)
 end
 
----Returns the text the dashboard shows for a code
--- @param table entry fault entry of the code
--- @return string text text of the code
-function RMS_DiagnosticTool.getDisplayText(entry)
-    return string.format(g_i18n:getText("rms_dashboard_code_message"), RMS_DiagnosticTool.getSpnName(entry.spn),
-        g_i18n:getText("rms_dashboard_fmi_" .. entry.fmi))
-end
-
 ---Tells whether the battery isolator of a machine is closed
 -- @param table target machine
 -- @return boolean isPowered true when the isolator is closed
@@ -300,9 +304,6 @@ local function getCodeController(target, code, breakdownId)
     end
     local ecu, spn = code.ecu, code.spn
     if ecu == "ENGINE" and isElectric then
-        return nil
-    end
-    if code.fanDrive ~= nil and RMS_Utils.getFanDrive(target) ~= code.fanDrive then
         return nil
     end
     if ecu == "TRANSMISSION" then
@@ -374,7 +375,42 @@ function RMS_DiagnosticTool.getControllers(target)
     return controllers
 end
 
----Returns the codes the active breakdowns of a machine light, nil without power
+---Adds the codes the engine controller sets on the coolant temperature and level it reads
+-- @param table target machine
+-- @param table codes fault entries, filled
+-- @param table stored fault entries by code, filled
+local function addCoolantCodes(target, codes, stored)
+    local spec = target.spec_RealisticMechanicalSystems
+    local protection = target:getActiveBreakdowns().ENGINE_THERMAL_PROTECTION
+    local protectionStage = protection ~= nil and protection.stage or 0
+    local readings = {}
+    -- the code holds while the controller derates
+    if spec.engineTemperature >= RMS_Config.THERMAL.ENGINE_PROTECTION.SEVERE_TEMP or protectionStage == 2 then
+        readings.COOLANT_TEMPERATURE_SEVERE = true
+    elseif protectionStage == 1 then
+        readings.COOLANT_TEMPERATURE = true
+    else
+        local state = RMS_Thermal.getCoolantTelltaleState(spec)
+        if state ~= nil then
+            readings.COOLANT_TEMPERATURE = state == "CRITICAL"
+        end
+    end
+    if RealisticMechanicalSystems.getIsCoolantLevelLow(target) then
+        readings.COOLANT_LEVEL = false
+    end
+    for faultId, isCritical in pairs(readings) do
+        local entry = RMS_DiagnosticTool.getFaultEntry(target, faultId, isCritical)
+        if entry.spn ~= nil then
+            local key = string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi)
+            if stored[key] == nil then
+                stored[key] = entry
+                table.insert(codes, entry)
+            end
+        end
+    end
+end
+
+---Returns the codes the controllers of a machine hold, nil without power
 -- @param table target machine
 -- @return table? codes fault entries, nil without power
 -- @return string? reason "power" without power
@@ -385,6 +421,7 @@ function RMS_DiagnosticTool.readFaultCodes(target)
     local registry = RMS_Breakdowns.BreakdownRegistry
     local critical = RMS_Breakdowns.COLORS.CRITICAL
     local codes, stored = {}, {}
+    addCoolantCodes(target, codes, stored)
     for breakdownId, breakdown in pairs(target:getActiveBreakdowns()) do
         local definition = registry[breakdownId]
         local stage = breakdown.isActive and definition.stages[breakdown.stage] or nil
@@ -414,22 +451,31 @@ function RMS_DiagnosticTool.readFaultCodes(target)
     return codes
 end
 
----Returns a logged reading's codes in the PC's format
+---Returns the codes of a logged reading or clearing in the PC's format
 -- @param table vehicle vehicle
 -- @param table entry log entry of the reading
 -- @return table codes texts of the codes
 function RMS_DiagnosticTool.getReadingCodes(vehicle, entry)
     local codes, written = {}, {}
     for reading in string.gmatch(entry.optionOne, "[^,]+") do
-        local breakdownId, critical = reading:match("^([%w_]+):([01])$")
-        if breakdownId ~= nil then
-            local fault = RMS_DiagnosticTool.getFaultEntry(vehicle, breakdownId, critical == "1")
-            local code = fault.spn ~= nil and string.format("SPN %d FMI %d", fault.spn, fault.fmi)
-                or g_i18n:getText("rms_diagnostic_uncoded_title")
-            if not written[code] then
-                written[code] = true
-                table.insert(codes, code)
+        local code
+        local spn, fmi, state = reading:match("^%u+:(%d+):(%d+):([AI]):%d+$")
+        if spn ~= nil then
+            code = string.format("SPN %d FMI %d", spn, fmi)
+            if state == "I" then
+                code = string.format(g_i18n:getText("rms_diagnostic_log_inactive"), code)
             end
+        else
+            local breakdownId, critical = reading:match("^([%w_]+):([01])$")
+            if breakdownId ~= nil then
+                local fault = RMS_DiagnosticTool.getFaultEntry(vehicle, breakdownId, critical == "1")
+                code = fault.spn ~= nil and string.format("SPN %d FMI %d", fault.spn, fault.fmi)
+                    or g_i18n:getText("rms_diagnostic_uncoded_title")
+            end
+        end
+        if code ~= nil and not written[code] then
+            written[code] = true
+            table.insert(codes, code)
         end
     end
     return codes
@@ -456,12 +502,51 @@ function RMS_DiagnosticTool.startScan(tool)
     if codes == nil then
         return "power"
     end
+    RMS_FaultMemory.update(spec.target)
     spec.scanState = RMS_DiagnosticTool.SCAN.RUNNING
     spec.scanStartTime = g_currentMission.time
-    spec.scanFaults = codes
+    spec.scanFaults = {}
+    -- numbered codes are read from the controllers' memory
+    for _, entry in ipairs(codes) do
+        if entry.spn == nil then
+            table.insert(spec.scanFaults, entry)
+        end
+    end
     tool:raiseDirtyFlags(spec.dirtyFlag)
     tool:raiseActive()
     return "ok"
+end
+
+---Clears the inactive codes of a controller of the plugged machine, or of all, on the server
+-- @param table tool trolley
+-- @param string? ecu controller, nil for all
+-- @return string result "cleared", "empty" when no code is left in memory, or an error code
+function RMS_DiagnosticTool.clearCodes(tool, ecu)
+    local target = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].target
+    if target == nil then
+        return "unplugged"
+    end
+    if not RMS_DiagnosticTool.getIsPowered(target) then
+        return "power"
+    end
+    -- the controllers answer the PC with what they read now, even with the engine off
+    RMS_FaultMemory.update(target)
+    local cleared = {}
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(target)) do
+        if not entry.isActive and (ecu == nil or entry.ecu == ecu) then
+            table.insert(cleared, entry)
+        end
+    end
+    RMS_FaultMemory.clearInactive(target, ecu)
+    if #cleared > 0 then
+        addDiagnosticToLog(target, RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR, getStoredReadings(cleared))
+    end
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(target)) do
+        if ecu == nil or entry.ecu == ecu then
+            return "cleared"
+        end
+    end
+    return "empty"
 end
 
 ---Returns how far a scan has gone, on the server and on a client

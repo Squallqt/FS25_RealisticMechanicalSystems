@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Сильная неисправность водяного насоса. Недостаточная циркуляция создает риск перегрева."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Критический отказ водяного насоса. Циркуляция сильно нарушена, охлаждение значительно снижено."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Лёгкая неисправность водяного насоса. Вокруг уплотнения водяного насоса появляются легкие следы охлаждающей жидкости."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Умеренная неисправность водяного насоса. Охлаждающая жидкость течет через уплотнение водяного насоса; уровень падает, циркуляция становится менее эффективной."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Сильная неисправность водяного насоса. Утечка через уплотнение водяного насоса оставляет обильные следы вокруг насоса; уровень падает, ослабленная циркуляция повышает риск перегрева."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Умеренная неисправность водяного насоса. Охлаждающая жидкость течет через уплотнение водяного насоса; уровень падает."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Сильная неисправность водяного насоса. Утечка через уплотнение водяного насоса оставляет обильные следы вокруг насоса; уровень быстро падает, двигателю грозит перегрев."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Критический отказ водяного насоса. Уплотнение водяного насоса сильно течет; контур теряет жидкость, циркуляция уже не может нормально охлаждать двигатель."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Лёгкая неисправность водяного насоса. Неисправность пока едва заметна и требует проверки."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Умеренная неисправность водяного насоса. В подшипнике насоса растет зазор, циркуляция снижается."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Сильная неисправность водяного насоса. Недостаточная циркуляция создает риск перегрева."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Критический отказ водяного насоса. Циркуляция сильно нарушена, охлаждение значительно снижено."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Умеренная неисправность водяного насоса. В подшипнике насоса растет зазор, он гудит."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Сильная неисправность водяного насоса. Подшипник насоса сильно гудит, из дренажного отверстия сочится охлаждающая жидкость."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Критический отказ водяного насоса. Подшипник насоса заклинило: насос больше не вращается, ремень проскальзывает на шкиве, двигатель быстро перегревается."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Лёгкая неисправность сердцевины радиатора. Проверка выявляет повреждение поверхности."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Умеренная неисправность сердцевины радиатора. Она отводит меньше тепла от жидкости."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Сильная неисправность сердцевины радиатора. Она плохо отводит тепло, риск перегрева растет."/>

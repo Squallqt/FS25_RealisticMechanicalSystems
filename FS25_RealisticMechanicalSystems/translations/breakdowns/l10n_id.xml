@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Kegagalan berat pompa air. Sirkulasi yang kurang menimbulkan risiko panas berlebih."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kegagalan kritis pompa air. Sirkulasi sangat terganggu dan pendinginan sangat berkurang."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Kegagalan ringan pompa air. Bekas tipis cairan pendingin muncul di sekitar seal pompa air."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kegagalan sedang pompa air. Cairan pendingin bocor melalui seal pompa air; permukaan cairan turun dan sirkulasi melemah."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Kegagalan berat pompa air. Kebocoran seal pompa air meninggalkan banyak bekas di sekitar pompa; permukaan cairan turun dan sirkulasi yang melemah meningkatkan risiko panas berlebih."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kegagalan sedang pompa air. Cairan pendingin bocor melalui seal pompa air; permukaan cairan turun."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Kegagalan berat pompa air. Kebocoran seal pompa air meninggalkan banyak bekas di sekitar pompa; permukaan cairan turun cepat dan mesin berisiko panas berlebih."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kegagalan kritis pompa air. Seal pompa air bocor parah; sirkuit kehilangan cairan dan sirkulasi tidak lagi mampu mendinginkan mesin dengan baik."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Kegagalan ringan pompa air. Kerusakan masih sulit dirasakan dan perlu diperiksa."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kegagalan sedang pompa air. Bantalan pompa longgar dan sirkulasi berkurang."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Kegagalan berat pompa air. Sirkulasi yang kurang menimbulkan risiko panas berlebih."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kegagalan kritis pompa air. Sirkulasi sangat terganggu dan pendinginan sangat berkurang."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kegagalan sedang pompa air. Bantalan pompa longgar dan menderu."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Kegagalan berat pompa air. Bantalan pompa menderu keras dan cairan pendingin merembes dari lubang pembuangan."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kegagalan kritis pompa air. Bantalan pompa macet: pompa tidak berputar lagi, sabuk selip pada pulinya dan mesin cepat panas berlebih."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Kegagalan ringan inti radiator. Pemeriksaan menunjukkan kerusakan permukaan."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Kegagalan sedang inti radiator. Komponen ini membuang lebih sedikit panas dari cairan."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Kegagalan berat inti radiator. Komponen ini sulit membuang panas dan risiko panas berlebih meningkat."/>

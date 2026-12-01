@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Ernstige storing van de waterpomp. Onvoldoende circulatie verhoogt het risico op oververhitting."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritieke uitval van de waterpomp. De circulatie is ernstig verstoord en de koeling sterk verminderd."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lichte storing van de waterpomp. Er verschijnen lichte koelvloeistofsporen rond de waterpompafdichting."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Matige storing van de waterpomp. Koelvloeistof lekt door de waterpompafdichting; het peil daalt en de circulatie wordt minder effectief."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Ernstige storing van de waterpomp. De lekkende waterpompafdichting laat duidelijke sporen rond de pomp achter; het peil daalt en de verminderde circulatie vergroot het risico op oververhitting."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Matige storing van de waterpomp. Koelvloeistof lekt door de waterpompafdichting; het peil daalt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Ernstige storing van de waterpomp. De lekkende waterpompafdichting laat duidelijke sporen rond de pomp achter; het peil daalt snel en de motor dreigt oververhit te raken."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritieke uitval van de waterpomp. De waterpompafdichting lekt sterk; het circuit verliest koelvloeistof en de circulatie kan de motor niet meer goed koelen."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lichte storing van de waterpomp. De storing is nog nauwelijks merkbaar en vereist inspectie."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Matige storing van de waterpomp. Het pomplager krijgt speling en de circulatie neemt af."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Ernstige storing van de waterpomp. Onvoldoende circulatie verhoogt het risico op oververhitting."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritieke uitval van de waterpomp. De circulatie is ernstig verstoord en de koeling sterk verminderd."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Matige storing van de waterpomp. Het pomplager krijgt speling en bromt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Ernstige storing van de waterpomp. Het pomplager bromt luid en er sijpelt koelvloeistof uit het lekgat."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritieke uitval van de waterpomp. Het pomplager is vastgelopen: de pomp draait niet meer, de riem slipt op de poelie en de motor raakt snel oververhit."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lichte storing van het radiateurblok. Bij inspectie is oppervlakteschade zichtbaar."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Matige storing van het radiateurblok. Het voert minder warmte af."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Ernstige storing van het radiateurblok. Het voert warmte slecht af en het risico op oververhitting neemt toe."/>

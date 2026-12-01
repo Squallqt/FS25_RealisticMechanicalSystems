@@ -747,6 +747,7 @@ RMS_Config = {
         TAU = 5000,
         PID_TARGET_TEMP = 90,
         TELLTALE = { WARNING = 99, CRITICAL = 110 },
+        COOLANT_RESERVE = 0.11,
         OIL_GAUGE_MAX = 150,
         ENGINE_PROTECTION = {
             START_TEMP = 110,
@@ -1536,13 +1537,12 @@ RMS_Config = {
             OIL_PUMP_MALFUNCTION = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
             PISTONS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
             PISTON_RINGS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
-            CYLINDER_LINERS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16, branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
+            CYLINDER_LINERS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
             INLET_VALVES = { ecu = "ENGINE", spn = 1323, warning = 12, critical = 12, cylinders = 3 },
             EXHAUST_VALVES = { ecu = "ENGINE", spn = 1323, warning = 12, critical = 12, cylinders = 3 },
-            CYLINDER_HEAD = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0,
-                branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 }, [3] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            CYLINDER_HEAD_GASKET = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0,
-                branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 }, [3] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
+            COOLANT_TEMPERATURE = { ecu = "ENGINE", spn = 110, warning = 15, critical = 16 },
+            COOLANT_TEMPERATURE_SEVERE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
+            COOLANT_LEVEL = { ecu = "ENGINE", spn = 111, warning = 17, critical = 17 },
             MAIN_BEARINGS = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
             CONROD_BEARINGS = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
             FUEL_INJECTOR_MALFUNCTION = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
@@ -1561,17 +1561,7 @@ RMS_Config = {
                 [2] = { ecu = "ENGINE", spn = 3251, warning = 0, critical = 0 } } },
             PARTICULATE_FILTER_SOOT_OVERLOAD = { ecu = "ENGINE", spn = 524135, warning = 14, critical = 0 },
             PARTICULATE_FILTER_ASH = { ecu = "ENGINE", spn = 3251, warning = 0, critical = 0 },
-            THERMOSTAT_MALFUNCTION = { branches = { [2] = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 } } },
-            COOLANT_PUMP_FAILURE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
-            THERMAL_WATER_PUMP = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0, branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            RADIATOR_CORE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0, branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            COOLANT_HOSE_FAILURE = { branches = {
-                [1] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 },
-                [2] = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 }
-            } },
-            EXPANSION_TANK_FAILURE = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 },
             ACCESSORY_BELT_FAILURE = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
-            FAN_CLUTCH_FAILURE = { ecu = "ENGINE", spn = 1639, warning = 1, critical = 1, fanDrive = "ELECTRONIC" },
             BATTERY_SULFATION = { ecu = "ENGINE", spn = 168, warning = 1, critical = 1 },
             POWER_CABLE_CONNECTION_FAILURE = { ecu = "ENGINE", spn = 168, warning = 2, critical = 2 },
             PREHEAT_RELAY_FAILURE = { ecu = "ENGINE", spn = 676, warning = 5, critical = 5 },
@@ -1603,7 +1593,7 @@ RMS_Config = {
             HV_INSULATION_LOSS = { ecu = "TRACTION_BATTERY", spn = 8432, warning = 18, critical = 1 },
             TRACTION_BATTERY_CELL_FAULT = { ecu = "TRACTION_BATTERY", spn = 5923, warning = 18, critical = 1 },
             HV_CONTACTOR_FAILURE = { ecu = "TRACTION_BATTERY", spn = 8091, warning = 7, critical = 7 },
-            ENGINE_THERMAL_PROTECTION = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
+            ENGINE_THERMAL_PROTECTION = { ecu = "ENGINE", spn = 110, warning = 16, critical = 0 },
             VOLTAGE_SAG = { ecu = "ENGINE", spn = 168, warning = 1, critical = 1 },
             POWERSHIFT_CLUTCH_FAILURE = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             POWERSHIFT_REVERSER_FAILURE = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
@@ -1733,7 +1723,6 @@ local function logSettingsDebug(text, ...)
     end
 end
 
--- settings the savegame keeps and the server shares
 RMS_Config.SHARED_SETTINGS = {
     { group = "CORE", field = "BASE_SERVICE_WEAR", isFloat = true },
     { group = "CORE", field = "BASE_SYSTEMS_WEAR", isFloat = true },

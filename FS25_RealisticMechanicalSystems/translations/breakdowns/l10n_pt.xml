@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Falha grave da bomba de água. A circulação insuficiente expõe o motor ao sobreaquecimento."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Falha crítica da bomba de água. A circulação está gravemente comprometida e o arrefecimento muito reduzido."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Falha ligeira da bomba de água. Surgem ligeiros vestígios de líquido de arrefecimento em redor do vedante da bomba de água."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Falha moderada da bomba de água. O líquido de arrefecimento foge pelo vedante da bomba de água; o nível baixa e a circulação perde eficácia."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Falha grave da bomba de água. A fuga pelo vedante da bomba de água deixa vestígios importantes em redor da bomba; o nível baixa e a circulação reduzida aumenta o risco de sobreaquecimento."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Falha moderada da bomba de água. O líquido de arrefecimento foge pelo vedante da bomba de água; o nível baixa."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Falha grave da bomba de água. A fuga pelo vedante da bomba de água deixa vestígios importantes em redor da bomba; o nível baixa depressa e o motor corre o risco de sobreaquecer."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Falha crítica da bomba de água. O vedante da bomba de água perde muito líquido; o circuito esvazia-se e a circulação já não arrefece corretamente o motor."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Falha ligeira da bomba de água. A avaria ainda é pouco percetível e exige uma inspeção."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Falha moderada da bomba de água. O rolamento da bomba ganha folga e a circulação diminui."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Falha grave da bomba de água. A circulação insuficiente expõe o motor ao sobreaquecimento."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Falha crítica da bomba de água. A circulação está gravemente comprometida e o arrefecimento muito reduzido."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Falha moderada da bomba de água. O rolamento da bomba ganha folga e ronca."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Falha grave da bomba de água. O rolamento da bomba ronca com força e o líquido de arrefecimento escorre pelo orifício de purga."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Falha crítica da bomba de água. O rolamento da bomba gripou: a bomba já não roda, a correia patina na polia e o motor sobreaquece depressa."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Falha ligeira do núcleo do radiador. A inspeção revela danos na superfície."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Falha moderada do núcleo do radiador. Ele dissipa menos calor do líquido."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Falha grave do núcleo do radiador. Ele dissipa mal o calor e aumenta o risco de sobreaquecimento."/>

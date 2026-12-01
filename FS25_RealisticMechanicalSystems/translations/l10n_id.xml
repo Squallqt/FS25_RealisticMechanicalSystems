@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Seperti inspeksi standar"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Tanpa membaca kode kesalahan"/>
         <text name="rms_ws_levels_included" text="Termasuk"/>
+        <text name="rms_ws_quote_included" text="Termasuk"/>
         <text name="rms_ws_levels_mechanical" text="Mekanis"/>
         <text name="rms_ws_levels_every_level" text="Di setiap tingkat: radiator dibersihkan dan pelumasan."/>
         <text name="rms_ws_quality_part_wear" text="Keausan suku cadang"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Cairan pendingin bocor melalui seal pompa air ke luar. Permukaan cairan mulai turun."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan mengurangi pendinginan."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Cairan pendingin bocor melalui seal pompa air ke luar. Permukaan cairan turun."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Permukaan cairan mulai turun."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan mengurangi pendinginan."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Permukaan cairan turun."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Oksidasi terlihat pada sambungan daya atau massa."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Sedang Ditanyakan"/>
         <text name="rms_diagnostic_waiting" text="Menunggu"/>
         <text name="rms_diagnostic_legend_active" text="Kode Kesalahan Aktif"/>
+        <text name="rms_diagnostic_legend_inactive" text="Kode Kesalahan Nonaktif"/>
+        <text name="rms_diagnostic_legend_system_active" text="Dengan Kode Aktif"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Tanpa Kode Aktif"/>
+        <text name="rms_diagnostic_clear_button" text="Hapus kode"/>
+        <text name="rms_diagnostic_warning" text="PERINGATAN"/>
+        <text name="rms_diagnostic_clear_warning" text="Semua kode kesalahan akan dihapus dari memori unit kontrol."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Semua kode kesalahan akan dihapus dari memori semua unit kontrol."/>
+        <text name="rms_diagnostic_accept" text="TERIMA"/>
+        <text name="rms_diagnostic_cancel" text="BATALKAN"/>
+        <text name="rms_diagnostic_clear_cleared" text="Proses penghapusan kode kesalahan telah selesai."/>
+        <text name="rms_diagnostic_clear_empty" text="Tidak ada kode kesalahan yang tersimpan di memori unit kontrol."/>
+        <text name="rms_diagnostic_clear_log_title" text="Penghapusan Kode Kesalahan"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Kode yang Dihapus"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, tidak aktif"/>
         <text name="rms_diagnostic_no_scan" text="Belum Ada Pemindaian"/>
         <text name="rms_diagnostic_scan_start" text="Mulai pemindaian"/>
         <text name="rms_diagnostic_scan_again" text="Pindai ulang"/>
+        <text name="rms_diagnostic_freeze" text="Data Freeze Frame"/>
+        <text name="rms_diagnostic_freeze_date" text="Tanggal (Kejadian Terakhir)"/>
+        <text name="rms_diagnostic_freeze_time" text="Waktu (Kejadian Terakhir)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Jam Operasi"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Putaran Mesin"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Beban Mesin"/>
+        <text name="rms_diagnostic_freeze_speed" text="Kecepatan Kendaraan"/>
         <text name="rms_diagnostic_help" text="Bantuan dan Komponen Kode"/>
         <text name="rms_diagnostic_ecu_label" text="Unit Kontrol:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Tekanan pasokan bahan bakar"/>
         <text name="rms_diagnostic_spn_110" text="Suhu cairan pendingin"/>
         <text name="rms_diagnostic_spn_111" text="Level cairan pendingin"/>
-        <text name="rms_diagnostic_spn_1639" text="Kecepatan kipas"/>
         <text name="rms_diagnostic_spn_168" text="Tegangan baterai"/>
         <text name="rms_diagnostic_spn_676" text="Relai Pemanas Awal"/>
         <text name="rms_diagnostic_spn_167" text="Tegangan pengisian"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Sistem mekanis tidak merespons atau tidak tersetel"/>
         <text name="rms_diagnostic_fmi_12" text="Perangkat atau komponen rusak"/>
         <text name="rms_diagnostic_fmi_14" text="Petunjuk khusus"/>
+        <text name="rms_diagnostic_fmi_15" text="Data di atas rentang normal (tingkat paling ringan)"/>
         <text name="rms_diagnostic_fmi_16" text="Data di atas rentang normal (tingkat cukup parah)"/>
         <text name="rms_diagnostic_fmi_17" text="Data di bawah rentang normal (tingkat paling ringan)"/>
         <text name="rms_diagnostic_fmi_18" text="Data di bawah rentang normal (tingkat cukup parah)"/>
         <text name="rms_diagnostic_fmi_31" text="Kondisi terjadi"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="nilai sangat tinggi"/>
-        <text name="rms_dashboard_fmi_1" text="nilai sangat rendah"/>
-        <text name="rms_dashboard_fmi_2" text="nilai tidak menentu"/>
-        <text name="rms_dashboard_fmi_3" text="tegangan terlalu tinggi"/>
-        <text name="rms_dashboard_fmi_4" text="tegangan terlalu rendah"/>
-        <text name="rms_dashboard_fmi_5" text="rangkaian terbuka"/>
-        <text name="rms_dashboard_fmi_7" text="tidak merespons"/>
-        <text name="rms_dashboard_fmi_12" text="komponen rusak"/>
-        <text name="rms_dashboard_fmi_14" text="tindakan diperlukan"/>
-        <text name="rms_dashboard_fmi_16" text="nilai tinggi"/>
-        <text name="rms_dashboard_fmi_17" text="nilai agak rendah"/>
-        <text name="rms_dashboard_fmi_18" text="nilai rendah"/>
-        <text name="rms_dashboard_fmi_31" text="ada gangguan"/>
         <text name="rms_diagnostic_log_title" text="Pembacaan Kode"/>
         <text name="rms_diagnostic_log_codes" text="Kode Terbaca"/>
         <text name="rms_charger_start" text="Hubungkan pengisi daya"/>

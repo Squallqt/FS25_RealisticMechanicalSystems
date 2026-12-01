@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. Az elégtelen keringés túlmelegedéssel fenyeget."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritikus hiba a vízszivattyúban. A keringés súlyosan károsodott, és a hűtés erősen csökkent."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Enyhe meghibásodás a vízszivattyúban. A vízszivattyú tömítése körül enyhe hűtőfolyadéknyomok jelennek meg."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A hűtőfolyadék a vízszivattyú tömítésén át szivárog; a szint csökken, és a keringés gyengül."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. A vízszivattyú tömítésének szivárgása erős nyomokat hagy a szivattyú körül; a szint csökken, és a gyengébb keringés növeli a túlmelegedés veszélyét."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A hűtőfolyadék a vízszivattyú tömítésén át szivárog; a szint csökken."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. A vízszivattyú tömítésének szivárgása erős nyomokat hagy a szivattyú körül; a szint gyorsan csökken, és a motort túlmelegedés fenyegeti."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritikus hiba a vízszivattyúban. A vízszivattyú tömítése erősen szivárog; a rendszer folyadékot veszít, és a keringés már nem hűti megfelelően a motort."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Enyhe meghibásodás a vízszivattyúban. A hiba még alig észlelhető, ellenőrzés szükséges."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A szivattyú csapágyhézaga nő, és csökken a keringés."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. Az elégtelen keringés túlmelegedéssel fenyeget."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritikus hiba a vízszivattyúban. A keringés súlyosan károsodott, és a hűtés erősen csökkent."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A szivattyú csapágyhézaga nő, és a csapágy zúg."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. A szivattyú csapágya erősen zúg, és a hűtőfolyadék szivárog a csurgalékfuraton."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritikus hiba a vízszivattyúban. A szivattyú csapágya beszorult: a szivattyú már nem forog, a szíj megcsúszik a szíjtárcsán, és a motor gyorsan túlmelegszik."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Enyhe meghibásodás a hűtőbetétben. Az ellenőrzés felületi sérülést mutat."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Közepes meghibásodás a hűtőbetétben. Kevesebb hőt ad le."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Súlyos meghibásodás a hűtőbetétben. Rosszul adja le a hőt, és nő a túlmelegedés veszélye."/>

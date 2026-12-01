@@ -249,6 +249,21 @@ local function getOpening(profile, temperature, health, stuckPosition)
     return math.clamp((temperature - profile.regulatedMin) / (profile.regulatedMax - profile.regulatedMin), 0, 1) * (health or 1)
 end
 
+---Returns the coolant lamp colour key for the drive temperature
+-- @param table spec RMS specialization of the vehicle
+-- @return string? state "CRITICAL" or "WARNING", nil when off
+function RMS_Thermal.getCoolantTelltaleState(spec)
+    local telltale = RMS_Thermal.getDriveValues(spec).TELLTALE
+    local temperature = spec.engineTemperature
+
+    if temperature >= telltale.CRITICAL then
+        return "CRITICAL"
+    elseif temperature > telltale.WARNING then
+        return "WARNING"
+    end
+    return nil
+end
+
 ---Returns the share of its cooling the radiator gives, dirt, health and fluid level counted
 -- @param table spec RMS specialization of the vehicle
 -- @param string fluidKey field of the level of the cooling fluid
@@ -256,7 +271,11 @@ end
 -- @return float share share, 0 to 1
 local function getExchangeFactor(spec, fluidKey, dirt)
     local radiator = getSystemEnabled(spec, "cooling") and spec.radiatorHealth or 1
-    return (1 - dirt * dirt) * radiator * spec[fluidKey]
+    local level = spec[fluidKey]
+    if fluidKey == "coolantLevel" then
+        level = math.min(level / (1 - RMS_Config.THERMAL.COOLANT_RESERVE), 1)
+    end
+    return (1 - dirt * dirt) * radiator * level
 end
 
 ---Returns the share of its airflow the fan gives, none while it reverses

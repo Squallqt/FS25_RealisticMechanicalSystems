@@ -850,9 +850,16 @@ function RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, works
         RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD) == true
 end
 
--- the first model year whose dashboard carries each telltale
+---Tells whether a repair clears the fault codes the controllers of a machine store
+-- @param table vehicle vehicle
+-- @param string? workshopType workshop
+-- @return boolean clearsCodes true when the workshop reads the codes and the machine stores some
+function RealisticMechanicalSystems.getRepairClearsFaultCodes(vehicle, workshopType)
+    return RMS_FaultMemory.hasEntries(vehicle) and RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
+end
+
 local TELLTALE_YEARS = { engine = 1990, transmission = 1990, brakes = 1980, battery = 1950, coolant = 1950, warning = 1990,
-    service = 1970, oil = 0 }
+    service = 1970, oil = 0, coolantLevel = 1981 }
 
 ---Tells whether the dashboard of a machine carries a telltale
 -- @param table vehicle vehicle
@@ -874,6 +881,14 @@ function RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId)
         return false
     end
     return TELLTALE_YEARS[indicatorId] <= spec.year
+end
+
+---Tells whether the coolant level sensor of a machine reads a low level
+-- @param table vehicle vehicle
+-- @return boolean isLow true once the expansion tank is down to its minimum
+function RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle)
+    return RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "coolantLevel")
+        and vehicle.spec_RealisticMechanicalSystems.coolantLevel <= 1 - RMS_Config.THERMAL.COOLANT_RESERVE
 end
 
 ---Tells whether a machine lights a telltale for an unidentified fault
@@ -982,6 +997,10 @@ function RealisticMechanicalSystems:completeService()
             spec.pendingProgressStepIndex = spec.pendingProgressStepIndex + 1
             local breakdownId = repairQueue[spec.pendingProgressStepIndex]
             processPendingRepairStep(self, spec, breakdownId, optionOne, optionTwo)
+        end
+        if RealisticMechanicalSystems.getRepairClearsFaultCodes(self, spec.workshopType) then
+            RMS_FaultMemory.update(self)
+            RMS_FaultMemory.clearInactive(self, nil)
         end
         local preventive = {}
         for partId in pairs(spec.pendingPreventiveParts) do

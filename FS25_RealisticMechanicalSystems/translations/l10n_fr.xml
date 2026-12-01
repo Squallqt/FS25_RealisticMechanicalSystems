@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Comme une inspection standard"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Sans lecture des codes défaut"/>
         <text name="rms_ws_levels_included" text="Incluse"/>
+        <text name="rms_ws_quote_included" text="Inclus"/>
         <text name="rms_ws_levels_mechanical" text="Mécaniques"/>
         <text name="rms_ws_levels_every_level" text="À chaque niveau : radiateur nettoyé et graissage."/>
         <text name="rms_ws_quality_part_wear" text="Usure de la pièce"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Le liquide de refroidissement passe par le joint de culasse vers l'extérieur. La perte de liquide devient importante et menace le refroidissement."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Le liquide de refroidissement passe par le joint de culasse vers l'extérieur. La perte de liquide compromet gravement le refroidissement."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Le liquide de refroidissement passe par le joint de la pompe à eau vers l'extérieur. Le niveau commence à baisser."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Le liquide de refroidissement passe par le joint de la pompe à eau vers l'extérieur. La perte de liquide réduit le refroidissement."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Le liquide de refroidissement passe par le joint de la pompe à eau vers l'extérieur. Le niveau baisse."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Le liquide de refroidissement passe par le joint de la pompe à eau vers l'extérieur. La perte de liquide devient importante et menace le refroidissement."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Le liquide de refroidissement passe par le joint de la pompe à eau vers l'extérieur. La perte de liquide compromet gravement le refroidissement."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Le liquide de refroidissement passe par les tubes percés du faisceau vers l'extérieur. Le niveau commence à baisser."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Le liquide de refroidissement passe par les tubes percés du faisceau vers l'extérieur. La perte de liquide réduit le refroidissement."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Le liquide de refroidissement passe par les tubes percés du faisceau vers l'extérieur. Le niveau baisse."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Le liquide de refroidissement passe par les tubes percés du faisceau vers l'extérieur. La perte de liquide devient importante et menace le refroidissement."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Le liquide de refroidissement passe par les tubes percés du faisceau vers l'extérieur. La perte de liquide compromet gravement le refroidissement."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Une oxydation est visible sur les connexions de puissance ou de masse."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Interrogation en cours"/>
         <text name="rms_diagnostic_waiting" text="En attente"/>
         <text name="rms_diagnostic_legend_active" text="Code défaut actif"/>
+        <text name="rms_diagnostic_legend_inactive" text="Code défaut inactif"/>
+        <text name="rms_diagnostic_legend_system_active" text="Avec codes défaut actifs"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Sans code défaut actif"/>
+        <text name="rms_diagnostic_clear_button" text="Effacer les codes"/>
+        <text name="rms_diagnostic_warning" text="AVERTISSEMENT"/>
+        <text name="rms_diagnostic_clear_warning" text="Tous les codes défaut seront effacés de la mémoire du calculateur."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Tous les codes défaut seront effacés de la mémoire de tous les calculateurs."/>
+        <text name="rms_diagnostic_accept" text="ACCEPTER"/>
+        <text name="rms_diagnostic_cancel" text="ANNULER"/>
+        <text name="rms_diagnostic_clear_cleared" text="Le processus d'effacement des codes défaut est terminé."/>
+        <text name="rms_diagnostic_clear_empty" text="Le calculateur n'a aucun code défaut en mémoire."/>
+        <text name="rms_diagnostic_clear_log_title" text="Effacement des codes défaut"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Codes effacés"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inactif"/>
         <text name="rms_diagnostic_no_scan" text="Aucun balayage"/>
         <text name="rms_diagnostic_scan_start" text="Lancer le balayage"/>
         <text name="rms_diagnostic_scan_again" text="Relancer le balayage"/>
+        <text name="rms_diagnostic_freeze" text="Données figées"/>
+        <text name="rms_diagnostic_freeze_date" text="Date (dernière apparition)"/>
+        <text name="rms_diagnostic_freeze_time" text="Heure (dernière apparition)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Heures de service"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Régime moteur"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Charge moteur"/>
+        <text name="rms_diagnostic_freeze_speed" text="Vitesse du véhicule"/>
         <text name="rms_diagnostic_help" text="Aide et composants du code"/>
         <text name="rms_diagnostic_ecu_label" text="Calculateur :"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d :"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Pression d'alimentation en carburant"/>
         <text name="rms_diagnostic_spn_110" text="Température du liquide de refroidissement"/>
         <text name="rms_diagnostic_spn_111" text="Niveau du liquide de refroidissement"/>
-        <text name="rms_diagnostic_spn_1639" text="Vitesse du ventilateur"/>
         <text name="rms_diagnostic_spn_168" text="Tension de la batterie"/>
         <text name="rms_diagnostic_spn_676" text="Relais de préchauffage"/>
         <text name="rms_diagnostic_spn_167" text="Tension du circuit de charge"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Système mécanique sans réponse ou déréglé"/>
         <text name="rms_diagnostic_fmi_12" text="Appareil ou composant défectueux"/>
         <text name="rms_diagnostic_fmi_14" text="Instructions spéciales"/>
+        <text name="rms_diagnostic_fmi_15" text="Donnée au-dessus de la plage normale (niveau le moins grave)"/>
         <text name="rms_diagnostic_fmi_16" text="Donnée au-dessus de la plage normale (niveau moyennement grave)"/>
         <text name="rms_diagnostic_fmi_17" text="Donnée au-dessous de la plage normale (niveau le moins grave)"/>
         <text name="rms_diagnostic_fmi_18" text="Donnée au-dessous de la plage normale (niveau moyennement grave)"/>
         <text name="rms_diagnostic_fmi_31" text="Condition présente"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="valeur très haute"/>
-        <text name="rms_dashboard_fmi_1" text="valeur très basse"/>
-        <text name="rms_dashboard_fmi_2" text="valeur erratique"/>
-        <text name="rms_dashboard_fmi_3" text="tension trop haute"/>
-        <text name="rms_dashboard_fmi_4" text="tension trop basse"/>
-        <text name="rms_dashboard_fmi_5" text="circuit ouvert"/>
-        <text name="rms_dashboard_fmi_7" text="pas de réponse"/>
-        <text name="rms_dashboard_fmi_12" text="composant défectueux"/>
-        <text name="rms_dashboard_fmi_14" text="intervention requise"/>
-        <text name="rms_dashboard_fmi_16" text="valeur haute"/>
-        <text name="rms_dashboard_fmi_17" text="valeur légèrement basse"/>
-        <text name="rms_dashboard_fmi_18" text="valeur basse"/>
-        <text name="rms_dashboard_fmi_31" text="défaut présent"/>
         <text name="rms_diagnostic_log_title" text="Lecture des codes"/>
         <text name="rms_diagnostic_log_codes" text="Codes lus"/>
         <text name="rms_charger_start" text="Brancher le chargeur"/>

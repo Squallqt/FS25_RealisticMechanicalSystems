@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Standart muayene gibi"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Arıza kodları okunmadan"/>
         <text name="rms_ws_levels_included" text="Dahil"/>
+        <text name="rms_ws_quote_included" text="Dahil"/>
         <text name="rms_ws_levels_mechanical" text="Mekanik"/>
         <text name="rms_ws_levels_every_level" text="Her seviyede: radyatör temizliği ve gresleme."/>
         <text name="rms_ws_quality_part_wear" text="Parça aşınması"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Soğutma sıvısı silindir kapak contasından dışarıya sızar. Sıvı kaybı fazladır ve soğutmayı tehdit eder."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Soğutma sıvısı silindir kapak contasından dışarıya sızar. Sıvı kaybı soğutmayı ciddi ölçüde bozar."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Soğutma sıvısı su pompası keçesinden dışarıya sızar. Seviye düşmeye başlar."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Soğutma sıvısı su pompası keçesinden dışarıya sızar. Sıvı kaybı soğutmayı azaltır."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Soğutma sıvısı su pompası keçesinden dışarıya sızar. Seviye düşer."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Soğutma sıvısı su pompası keçesinden dışarıya sızar. Sıvı kaybı fazladır ve soğutmayı tehdit eder."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Soğutma sıvısı su pompası keçesinden dışarıya sızar. Sıvı kaybı soğutmayı ciddi ölçüde bozar."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Soğutma sıvısı hasarlı radyatör borularından dışarıya sızar. Seviye düşmeye başlar."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Soğutma sıvısı hasarlı radyatör borularından dışarıya sızar. Sıvı kaybı soğutmayı azaltır."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Soğutma sıvısı hasarlı radyatör borularından dışarıya sızar. Seviye düşer."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Soğutma sıvısı hasarlı radyatör borularından dışarıya sızar. Sıvı kaybı fazladır ve soğutmayı tehdit eder."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Soğutma sıvısı hasarlı radyatör borularından dışarıya sızar. Sıvı kaybı soğutmayı ciddi ölçüde bozar."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Güç veya şase bağlantılarında oksidasyon görülmektedir."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Sorgulanıyor"/>
         <text name="rms_diagnostic_waiting" text="Bekliyor"/>
         <text name="rms_diagnostic_legend_active" text="Etkin Arıza Kodu"/>
+        <text name="rms_diagnostic_legend_inactive" text="Pasif Arıza Kodu"/>
+        <text name="rms_diagnostic_legend_system_active" text="Etkin Arıza Kodu Var"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Etkin Arıza Kodu Yok"/>
+        <text name="rms_diagnostic_clear_button" text="Kodları sil"/>
+        <text name="rms_diagnostic_warning" text="UYARI"/>
+        <text name="rms_diagnostic_clear_warning" text="Tüm arıza kodları, kontrol ünitesinin belleğinden silinecek."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Tüm arıza kodları, tüm kontrol ünitelerinin belleğinden silinecek."/>
+        <text name="rms_diagnostic_accept" text="KABUL ET"/>
+        <text name="rms_diagnostic_cancel" text="İPTAL ET"/>
+        <text name="rms_diagnostic_clear_cleared" text="Arıza kodlarını silme işlemi tamamlandı."/>
+        <text name="rms_diagnostic_clear_empty" text="Kontrol ünitesinin belleğinde kayıtlı arıza kodu yok."/>
+        <text name="rms_diagnostic_clear_log_title" text="Arıza Kodu Silme"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Silinen Kodlar"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, pasif"/>
         <text name="rms_diagnostic_no_scan" text="Tarama Yok"/>
         <text name="rms_diagnostic_scan_start" text="Taramayı başlat"/>
         <text name="rms_diagnostic_scan_again" text="Yeniden tara"/>
+        <text name="rms_diagnostic_freeze" text="Donmuş kare verileri"/>
+        <text name="rms_diagnostic_freeze_date" text="TARİH (SON GÖRÜLME)"/>
+        <text name="rms_diagnostic_freeze_time" text="SAAT (SON GÖRÜLME)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="ÇALIŞMA SAATLERİ"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="MOTOR DEVRİ"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="MOTOR YÜKÜ"/>
+        <text name="rms_diagnostic_freeze_speed" text="ARAÇ HIZI"/>
         <text name="rms_diagnostic_help" text="Kodun Yardımı ve Bileşenleri"/>
         <text name="rms_diagnostic_ecu_label" text="Kontrol Ünitesi:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Yakıt Besleme Basıncı"/>
         <text name="rms_diagnostic_spn_110" text="Soğutma Sıvısı Sıcaklığı"/>
         <text name="rms_diagnostic_spn_111" text="Soğutma Sıvısı Seviyesi"/>
-        <text name="rms_diagnostic_spn_1639" text="Fan Devri"/>
         <text name="rms_diagnostic_spn_168" text="Akü Gerilimi"/>
         <text name="rms_diagnostic_spn_676" text="Kızdırma Rölesi"/>
         <text name="rms_diagnostic_spn_167" text="Şarj Gerilimi"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mekanik sistem yanıt vermiyor veya ayarı bozuk"/>
         <text name="rms_diagnostic_fmi_12" text="Arızalı cihaz veya bileşen"/>
         <text name="rms_diagnostic_fmi_14" text="Özel talimatlar"/>
+        <text name="rms_diagnostic_fmi_15" text="Veri normal aralığın üzerinde (en hafif seviye)"/>
         <text name="rms_diagnostic_fmi_16" text="Veri normal aralığın üzerinde (orta derecede ciddi seviye)"/>
         <text name="rms_diagnostic_fmi_17" text="Veri normal aralığın altında (en hafif seviye)"/>
         <text name="rms_diagnostic_fmi_18" text="Veri normal aralığın altında (orta derecede ciddi seviye)"/>
         <text name="rms_diagnostic_fmi_31" text="Durum mevcut"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="değer çok yüksek"/>
-        <text name="rms_dashboard_fmi_1" text="değer çok düşük"/>
-        <text name="rms_dashboard_fmi_2" text="değer düzensiz"/>
-        <text name="rms_dashboard_fmi_3" text="gerilim çok yüksek"/>
-        <text name="rms_dashboard_fmi_4" text="gerilim çok düşük"/>
-        <text name="rms_dashboard_fmi_5" text="devre açık"/>
-        <text name="rms_dashboard_fmi_7" text="yanıt vermiyor"/>
-        <text name="rms_dashboard_fmi_12" text="arızalı bileşen"/>
-        <text name="rms_dashboard_fmi_14" text="müdahale gerekli"/>
-        <text name="rms_dashboard_fmi_16" text="değer yüksek"/>
-        <text name="rms_dashboard_fmi_17" text="değer biraz düşük"/>
-        <text name="rms_dashboard_fmi_18" text="değer düşük"/>
-        <text name="rms_dashboard_fmi_31" text="arıza mevcut"/>
         <text name="rms_diagnostic_log_title" text="Kod Okuma"/>
         <text name="rms_diagnostic_log_codes" text="Okunan Kodlar"/>
         <text name="rms_charger_start" text="Şarj cihazını bağla"/>

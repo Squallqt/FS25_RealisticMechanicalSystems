@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Defecțiune gravă a pompei de apă. Circulația insuficientă expune motorul la supraîncălzire."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Defecțiune critică a pompei de apă. Circulația este grav afectată și răcirea mult redusă."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Defecțiune ușoară a pompei de apă. Apar urme ușoare de lichid de răcire în jurul etanșării pompei de apă."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Defecțiune moderată a pompei de apă. Lichidul de răcire se scurge prin etanșarea pompei de apă; nivelul scade și circulația devine mai puțin eficientă."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Defecțiune gravă a pompei de apă. Pierderea prin etanșarea pompei de apă lasă urme mari în jurul pompei; nivelul scade și circulația redusă crește riscul de supraîncălzire."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Defecțiune moderată a pompei de apă. Lichidul de răcire se scurge prin etanșarea pompei de apă; nivelul scade."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Defecțiune gravă a pompei de apă. Pierderea prin etanșarea pompei de apă lasă urme mari în jurul pompei; nivelul scade repede și motorul riscă să se supraîncălzească."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Defecțiune critică a pompei de apă. Etanșarea pompei de apă pierde mult lichid; circuitul se golește și circulația nu mai răcește corect motorul."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Defecțiune ușoară a pompei de apă. Defectul este încă greu de observat și necesită control."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Defecțiune moderată a pompei de apă. Rulmentul pompei capătă joc și circulația scade."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Defecțiune gravă a pompei de apă. Circulația insuficientă expune motorul la supraîncălzire."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Defecțiune critică a pompei de apă. Circulația este grav afectată și răcirea mult redusă."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Defecțiune moderată a pompei de apă. Rulmentul pompei capătă joc și huruie."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Defecțiune gravă a pompei de apă. Rulmentul pompei huruie puternic, iar lichidul de răcire se prelinge prin orificiul de scurgere."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Defecțiune critică a pompei de apă. Rulmentul pompei s-a gripat: pompa nu se mai rotește, cureaua patinează pe fulie și motorul se supraîncălzește repede."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Defecțiune ușoară a fagurelui radiatorului. Controlul arată o suprafață deteriorată."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Defecțiune moderată a fagurelui radiatorului. Acesta elimină mai puțină căldură din lichid."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Defecțiune gravă a fagurelui radiatorului. Acesta elimină greu căldura și riscul de supraîncălzire crește."/>

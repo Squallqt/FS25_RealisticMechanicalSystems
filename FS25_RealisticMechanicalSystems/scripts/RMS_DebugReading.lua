@@ -627,11 +627,17 @@ local function readFaults(vehicle, spec, reading)
     if readCodes == nil then
         table.insert(codes, "unreadable, battery cut off")
     end
-    for _, entry in ipairs(readCodes or {}) do
-        local code = entry.spn ~= nil and string.format("SPN %d FMI %d", entry.spn, entry.fmi)
-            or getBreakdownSystem(RMS_Breakdowns.BreakdownRegistry[entry.breakdownId], spec.isElectricVehicle) .. " lamp, no code"
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
         local breakdown = spec.activeBreakdowns[entry.breakdownId]
-        table.insert(codes, code .. ((breakdown == nil or breakdown.isVisible) and "" or " (hidden)"))
+        table.insert(codes, string.format("SPN %d FMI %d, %s x%d%s", entry.spn, entry.fmi, entry.isActive and "active" or "inactive", entry.count,
+            (breakdown == nil or breakdown.isVisible) and "" or " (hidden)"))
+    end
+    for _, entry in ipairs(readCodes or {}) do
+        if entry.spn == nil then
+            local breakdown = spec.activeBreakdowns[entry.breakdownId]
+            table.insert(codes, getBreakdownSystem(RMS_Breakdowns.BreakdownRegistry[entry.breakdownId], spec.isElectricVehicle) .. " lamp, no code"
+                .. ((breakdown == nil or breakdown.isVisible) and "" or " (hidden)"))
+        end
     end
     local effects = {}
     for effectId, effect in pairs(spec.activeEffects) do

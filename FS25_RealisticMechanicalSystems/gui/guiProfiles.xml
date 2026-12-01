@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <GUIProfiles>
+    <Presets>
+        <Preset name="rms_diagColorGreen" value="0.2159 0.4287 0.0000 1"/>
+        <Preset name="rms_diagColorGreenDark" value="0.1559 0.3050 0.0000 1"/>
+        <Preset name="rms_diagColorGreenLight" value="0.7605 0.8632 0.5210 1"/>
+        <Preset name="rms_diagColorGreenPale" value="0.9131 0.9560 0.7682 1"/>
+        <Preset name="rms_diagColorText" value="0.0452 0.0452 0.0452 1"/>
+        <Preset name="rms_diagColorTextGrey" value="0.2346 0.2346 0.1981 1"/>
+        <Preset name="rms_diagColorLine" value="0.7682 0.7682 0.7682 1"/>
+        <Preset name="rms_diagColorDisabled" value="0.5776 0.5520 0.5149 1"/>
+        <Preset name="rms_diagColorOrange" value="0.9131 0.2346 0.0021 1"/>
+        <Preset name="rms_diagColorOrangeDark" value="0.6939 0.1714 0.0012 1"/>
+        <Preset name="rms_diagColorRed" value="0.6308 0.0343 0.0423 1"/>
+    </Presets>
     <Profile name="rms_menuHeaderIcon" extends="fs25_menuHeaderIcon">
         <imageSliceId value="rms_MenuIcon.menuIcon"/>
     </Profile>
@@ -1781,7 +1794,7 @@
     <Profile name="rms_fleetStateFootRule" extends="rms_workshopSectionLine" with="anchorTopLeft"/>
     <Profile name="rms_diagScreenBg" extends="baseReference" with="anchorStretchingYStretchingX">
         <size value="100% 100%"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagPc" extends="emptyPanel" with="anchorBottomCenter">
         <size value="1565.35px 1080px"/>
@@ -1795,21 +1808,21 @@
         <size value="1407.08px 791.48px"/>
     </Profile>
     <Profile name="rms_diagBar" extends="baseReference" with="anchorTopLeft">
-        <imageColor value="0.2159 0.4287 0.0000 1"/>
+        <imageColor value="$preset_rms_diagColorGreen"/>
     </Profile>
     <Profile name="rms_diagLine" extends="baseReference" with="anchorTopLeft">
-        <imageColor value="0.7682 0.7682 0.7682 1"/>
+        <imageColor value="$preset_rms_diagColorLine"/>
     </Profile>
     <Profile name="rms_diagDivider" extends="baseReference" with="anchorTopLeft">
         <position value="861.84px -140.71px"/>
         <size value="2.93px 615.6px"/>
-        <imageColor value="0.7605 0.8632 0.5210 1"/>
+        <imageColor value="$preset_rms_diagColorGreenLight"/>
     </Profile>
     <Profile name="rms_diagLogo" extends="baseReference" with="anchorTopLeft">
         <position value="11.73px -7.33px"/>
         <size value="77.68px 32.25px"/>
         <imageSliceId value="rms_Diagnostic.logo"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagCloseButton" extends="emptyPanel" with="anchorTopLeft">
         <position value="1360.18px 0px"/>
@@ -1818,9 +1831,9 @@
     <Profile name="rms_diagCloseIcon" extends="baseReference" with="anchorMiddleCenter">
         <size value="26.38px 26.38px"/>
         <imageSliceId value="rms_Diagnostic.close"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
-        <imageFocusedColor value="0.7605 0.8632 0.5210 1"/>
-        <imageHighlightedColor value="0.7605 0.8632 0.5210 1"/>
+        <imageColor value="$preset_colorWhite"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenLight"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenLight"/>
     </Profile>
     <Profile name="rms_diagText" extends="baseReference" with="anchorTopLeft">
         <textSize value="12.46px"/>
@@ -1829,7 +1842,7 @@
         <textVerticalAlignment value="middle"/>
         <textMaxNumLines value="1"/>
         <textLayoutMode value="resize"/>
-        <textColor value="0.0452 0.0452 0.0452 1"/>
+        <textColor value="$preset_rms_diagColorText"/>
     </Profile>
     <Profile name="rms_diagPath" extends="rms_diagText">
         <position value="17.59px -46.9px"/>
@@ -1849,38 +1862,38 @@
         <textVerticalAlignment value="middle"/>
         <textOffset value="58.63px 0px"/>
         <textMaxWidth value="136.31px"/>
-        <textColor value="1.0000 1.0000 1.0000 1"/>
-        <textFocusedColor value="1.0000 1.0000 1.0000 1"/>
-        <textHighlightedColor value="1.0000 1.0000 1.0000 1"/>
-        <textDisabledColor value="1.0000 1.0000 1.0000 1"/>
+        <textColor value="$preset_colorWhite"/>
+        <textFocusedColor value="$preset_colorWhite"/>
+        <textHighlightedColor value="$preset_colorWhite"/>
+        <textDisabledColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagConnectButtonBg" extends="baseReference" with="anchorStretchingYStretchingX">
-        <imageColor value="0.9131 0.2346 0.0021 1"/>
-        <imageFocusedColor value="0.6939 0.1714 0.0012 1"/>
-        <imageHighlightedColor value="0.6939 0.1714 0.0012 1"/>
-        <imageDisabledColor value="0.5776 0.5520 0.5149 1"/>
+        <imageColor value="$preset_rms_diagColorOrange"/>
+        <imageFocusedColor value="$preset_rms_diagColorOrangeDark"/>
+        <imageHighlightedColor value="$preset_rms_diagColorOrangeDark"/>
+        <imageDisabledColor value="$preset_rms_diagColorDisabled"/>
     </Profile>
     <Profile name="rms_diagConnectIcon" extends="baseReference" with="anchorMiddleLeft">
         <position value="23.45px 0px"/>
         <size value="26.38px 26.38px"/>
         <imageSliceId value="rms_Diagnostic.connect"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagMenuIcon" extends="baseReference" with="anchorTopLeft">
         <position value="13.19px -105.53px"/>
         <size value="29.31px 29.31px"/>
         <imageSliceId value="rms_Diagnostic.stethoscope"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagMenuTitle" extends="rms_diagText">
         <position value="52.77px -93.81px"/>
         <size value="172.95px 52.77px"/>
         <textSize value="13.92px"/>
         <textBold value="true"/>
-        <textColor value="1.0000 1.0000 1.0000 1"/>
+        <textColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagMenuButton" extends="emptyPanel" with="anchorTopLeft">
-        <size value="231.58px 52.77px"/>
+        <size value="227.18px 52.77px"/>
         <textSize value="13.19px"/>
         <textMinSize value="8.79px"/>
         <textBold value="true"/>
@@ -1890,32 +1903,28 @@
         <textVerticalAlignment value="middle"/>
         <textOffset value="20.52px 0px"/>
         <textMaxWidth value="202.27px"/>
-        <textColor value="0.0452 0.0452 0.0452 1"/>
-        <textFocusedColor value="0.0452 0.0452 0.0452 1"/>
-        <textHighlightedColor value="0.0452 0.0452 0.0452 1"/>
-        <textSelectedColor value="0.0452 0.0452 0.0452 1"/>
-        <textDisabledColor value="0.5776 0.5520 0.5149 1"/>
+        <textColor value="$preset_rms_diagColorText"/>
+        <textFocusedColor value="$preset_rms_diagColorText"/>
+        <textHighlightedColor value="$preset_rms_diagColorText"/>
+        <textSelectedColor value="$preset_colorWhite"/>
+        <textDisabledColor value="$preset_rms_diagColorDisabled"/>
     </Profile>
     <Profile name="rms_diagMenuButtonBg" extends="baseReference" with="anchorStretchingYStretchingX">
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
-        <imageFocusedColor value="0.7605 0.8632 0.5210 1"/>
-        <imageHighlightedColor value="0.7605 0.8632 0.5210 1"/>
-        <imageSelectedColor value="0.7605 0.8632 0.5210 1"/>
-        <imageDisabledColor value="1.0000 1.0000 1.0000 1"/>
-    </Profile>
-    <Profile name="rms_diagMenuButtonMark" extends="baseReference" with="anchorStretchingYLeft">
-        <size value="4.4px 52.77px"/>
-        <imageColor value="0.2159 0.4287 0.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenLight"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenLight"/>
+        <imageSelectedColor value="$preset_rms_diagColorGreen"/>
+        <imageDisabledColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagMenuButtonLine" extends="baseReference" with="anchorBottomStretchingX">
-        <size value="231.58px 1px"/>
-        <imageColor value="0.7682 0.7682 0.7682 1"/>
+        <size value="227.18px 1px"/>
+        <imageColor value="$preset_rms_diagColorLine"/>
     </Profile>
     <Profile name="rms_diagHeaderText" extends="rms_diagText">
         <position value="255.03px -93.81px"/>
         <size value="732.85px 46.9px"/>
         <textSize value="13.19px"/>
-        <textColor value="0.2346 0.2346 0.1981 1"/>
+        <textColor value="$preset_rms_diagColorTextGrey"/>
     </Profile>
     <Profile name="rms_diagHeaderValue" extends="rms_diagText">
         <position value="996.68px -93.81px"/>
@@ -1930,39 +1939,44 @@
     <Profile name="rms_diagList" extends="emptyPanel" with="anchorTopLeft pivotTopLeft">
         <listItemSpacing value="0px"/>
     </Profile>
-    <Profile name="rms_diagSliderBox" extends="fs25_listSliderBox" with="anchorTopLeft"/>
+    <Profile name="rms_diagSliderBox" extends="fs25_listSliderBox" with="anchorTopLeft">
+        <imageColor value="$preset_rms_diagColorLine"/>
+        <startImageColor value="$preset_rms_diagColorLine"/>
+        <endImageColor value="$preset_rms_diagColorLine"/>
+    </Profile>
+    <Profile name="rms_diagSlider" extends="fs25_listSlider">
+        <sliderImageColor value="$preset_rms_diagColorTextGrey"/>
+        <startImageColor value="$preset_rms_diagColorTextGrey"/>
+        <endImageColor value="$preset_rms_diagColorTextGrey"/>
+    </Profile>
     <Profile name="rms_diagRow" extends="baseReference" with="anchorTopStretchingX">
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
-        <imageFocusedColor value="0.7605 0.8632 0.5210 1"/>
-        <imageHighlightedColor value="0.7605 0.8632 0.5210 1"/>
-        <imageSelectedColor value="0.7605 0.8632 0.5210 1"/>
+        <imageColor value="$preset_colorWhite"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenLight"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenLight"/>
+        <imageSelectedColor value="$preset_rms_diagColorGreenLight"/>
         <updateChildrenState value="true"/>
     </Profile>
     <Profile name="rms_diagMachineRow" extends="rms_diagRow" with="alternating">
         <height value="58.63px"/>
-        <alternateBackgroundColor value="0.9131 0.9560 0.7682 1"/>
+        <alternateBackgroundColor value="$preset_rms_diagColorGreenPale"/>
     </Profile>
     <Profile name="rms_diagSystemRow" extends="rms_diagRow">
         <height value="41.04px"/>
-        <imageColor value="0.9131 0.9560 0.7682 1"/>
+        <imageColor value="$preset_rms_diagColorGreenPale"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenPale"/>
+        <imageSelectedColor value="$preset_rms_diagColorGreenPale"/>
     </Profile>
     <Profile name="rms_diagCodeRow" extends="rms_diagRow">
         <height value="46.9px"/>
     </Profile>
-    <Profile name="rms_diagRowMark" extends="baseReference" with="anchorStretchingYLeft">
-        <size value="4.4px 46.9px"/>
-        <imageColor value="0 0 0 0"/>
-        <imageFocusedColor value="0.2159 0.4287 0.0000 1"/>
-        <imageHighlightedColor value="0.2159 0.4287 0.0000 1"/>
-        <imageSelectedColor value="0.2159 0.4287 0.0000 1"/>
-    </Profile>
-    <Profile name="rms_diagRowLine" extends="baseReference" with="anchorBottomStretchingX">
+    <Profile name="rms_diagRowLine" extends="baseReference" with="anchorTopStretchingX">
         <size value="606.8px 1px"/>
-        <imageColor value="0.7682 0.7682 0.7682 1"/>
-        <imageFocusedColor value="0.7682 0.7682 0.7682 1"/>
-        <imageHighlightedColor value="0.7682 0.7682 0.7682 1"/>
-        <imageSelectedColor value="0.7682 0.7682 0.7682 1"/>
+        <imageColor value="$preset_rms_diagColorLine"/>
+        <imageFocusedColor value="$preset_rms_diagColorLine"/>
+        <imageHighlightedColor value="$preset_rms_diagColorLine"/>
+        <imageSelectedColor value="$preset_rms_diagColorLine"/>
     </Profile>
+    <Profile name="rms_diagRowEndLine" extends="rms_diagRowLine" with="anchorBottomStretchingX"/>
     <Profile name="rms_diagMachineName" extends="rms_diagText">
         <position value="20.52px -8.79px"/>
         <size value="454.37px 20.52px"/>
@@ -1996,7 +2010,7 @@
         <position value="536.45px -9.53px"/>
         <size value="21.99px 21.99px"/>
         <imageSliceId value="rms_Diagnostic.warning"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagSystemCount" extends="rms_diagText">
         <position value="564.3px 0px"/>
@@ -2008,16 +2022,16 @@
         <position value="29.31px 0px"/>
         <size value="21.99px 21.99px"/>
         <imageSliceId value="rms_Diagnostic.faultActive"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
-    <Profile name="rms_diagCodeSpn" extends="rms_diagText">
+    <Profile name="rms_diagCodeNumber" extends="rms_diagText">
         <position value="63.03px 0px"/>
-        <size value="70.35px 46.9px"/>
+        <size value="82.07px 46.9px"/>
         <textBold value="true"/>
     </Profile>
-    <Profile name="rms_diagCodeFmi" extends="rms_diagText">
-        <position value="134.85px 0px"/>
-        <size value="46.9px 46.9px"/>
+    <Profile name="rms_diagCodeCount" extends="rms_diagText">
+        <position value="148.17px 0px"/>
+        <size value="32.25px 46.9px"/>
         <textBold value="true"/>
     </Profile>
     <Profile name="rms_diagCodeText" extends="rms_diagText">
@@ -2027,19 +2041,27 @@
         <textMinSize value="8.79px"/>
         <textMaxNumLines value="2"/>
     </Profile>
+    <Profile name="rms_diagLegend" extends="emptyPanel" with="anchorTopLeft">
+        <position value="20.52px -577.49px"/>
+        <size value="606.8px 38.11px"/>
+    </Profile>
     <Profile name="rms_diagLegendIcon" extends="rms_diagCodeIcon" with="anchorTopLeft">
-        <position value="29.31px -585.55px"/>
+        <position value="0px -8.06px"/>
+    </Profile>
+    <Profile name="rms_diagLegendSystemIcon" extends="rms_diagLegendIcon">
+        <imageSliceId value="rms_Diagnostic.warning"/>
     </Profile>
     <Profile name="rms_diagLegendText" extends="rms_diagText">
-        <position value="63.03px -577.49px"/>
-        <size value="513px 38.11px"/>
+        <position value="27.38px 0px"/>
+        <size value="124.61px 38.11px"/>
         <textSize value="11.73px"/>
+        <textMinSize value="7.33px"/>
     </Profile>
     <Profile name="rms_diagEmptyIcon" extends="baseReference" with="anchorTopLeft">
         <position value="284.35px -190.54px"/>
         <size value="58.63px 58.63px"/>
         <imageSliceId value="rms_Diagnostic.stethoscope"/>
-        <imageColor value="0.5776 0.5520 0.5149 1"/>
+        <imageColor value="$preset_rms_diagColorDisabled"/>
     </Profile>
     <Profile name="rms_diagEmptyText" extends="rms_diagText">
         <position value="0px -260.9px"/>
@@ -2047,7 +2069,7 @@
         <textSize value="14.66px"/>
         <textBold value="true"/>
         <textAlignment value="center"/>
-        <textColor value="0.2346 0.2346 0.1981 1"/>
+        <textColor value="$preset_rms_diagColorTextGrey"/>
     </Profile>
     <Profile name="rms_diagDetail" extends="emptyPanel" with="anchorTopLeft">
         <position value="630.25px 0px"/>
@@ -2057,7 +2079,7 @@
         <position value="26.38px -22.72px"/>
         <size value="26.38px 26.38px"/>
         <imageSliceId value="rms_Diagnostic.faultActive"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagDetailCode" extends="rms_diagText">
         <position value="63.03px -20.52px"/>
@@ -2078,22 +2100,39 @@
         <textMaxNumLines value="3"/>
         <textVerticalAlignment value="top"/>
     </Profile>
-    <Profile name="rms_diagHelpBar" extends="baseReference" with="anchorTopLeft">
+    <Profile name="rms_diagTabBar" extends="baseReference" with="anchorTopLeft">
         <position value="0px -131.91px"/>
         <size value="542.31px 38.11px"/>
-        <imageColor value="0.9131 0.9560 0.7682 1"/>
+        <imageColor value="$preset_rms_diagColorGreenPale"/>
     </Profile>
-    <Profile name="rms_diagHelpIcon" extends="baseReference" with="anchorTopLeft">
-        <position value="26.38px -139.24px"/>
+    <Profile name="rms_diagTab" extends="rms_diagMenuButton">
+        <position value="0px -131.91px"/>
+        <size value="271.15px 38.11px"/>
+        <textOffset value="45.43px 0px"/>
+        <textMaxWidth value="217px"/>
+    </Profile>
+    <Profile name="rms_diagTabBg" extends="rms_diagMenuButtonBg">
+        <imageColor value="$preset_colorTransparent"/>
+    </Profile>
+    <Profile name="rms_diagTabIcon" extends="baseReference" with="anchorMiddleLeft">
+        <position value="13.19px 0px"/>
         <size value="23.45px 23.45px"/>
         <imageSliceId value="rms_Diagnostic.help"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_rms_diagColorGreen"/>
+        <imageSelectedColor value="$preset_colorWhite"/>
     </Profile>
-    <Profile name="rms_diagHelpText" extends="rms_diagText">
-        <position value="58.63px -131.91px"/>
-        <size value="457.3px 38.11px"/>
-        <textSize value="13.19px"/>
+    <Profile name="rms_diagFreezeRowBg" extends="rms_diagTabBar" with="anchorStretchingYStretchingX">
+        <position value="0px 0px"/>
+    </Profile>
+    <Profile name="rms_diagFreezeLabel" extends="rms_diagText">
+        <position value="26.38px 0px"/>
+        <size value="263.82px 38.11px"/>
         <textBold value="true"/>
+        <textMaxNumLines value="2"/>
+    </Profile>
+    <Profile name="rms_diagFreezeValue" extends="rms_diagFreezeLabel">
+        <position value="304.85px 0px"/>
+        <size value="211.08px 38.11px"/>
     </Profile>
     <Profile name="rms_diagFieldLabel" extends="rms_diagText">
         <size value="168.56px 17.59px"/>
@@ -2109,7 +2148,7 @@
         <size value="489.55px 52.77px"/>
         <textMaxNumLines value="3"/>
         <textVerticalAlignment value="top"/>
-        <textColor value="0.2346 0.2346 0.1981 1"/>
+        <textColor value="$preset_rms_diagColorTextGrey"/>
     </Profile>
     <Profile name="rms_diagScanButton" extends="emptyPanel" with="anchorTopLeft">
         <position value="656.64px -556.97px"/>
@@ -2123,22 +2162,22 @@
         <textVerticalAlignment value="middle"/>
         <textOffset value="38.11px 0px"/>
         <textMaxWidth value="187.61px"/>
-        <textColor value="1.0000 1.0000 1.0000 1"/>
-        <textFocusedColor value="1.0000 1.0000 1.0000 1"/>
-        <textHighlightedColor value="1.0000 1.0000 1.0000 1"/>
-        <textDisabledColor value="1.0000 1.0000 1.0000 1"/>
+        <textColor value="$preset_colorWhite"/>
+        <textFocusedColor value="$preset_colorWhite"/>
+        <textHighlightedColor value="$preset_colorWhite"/>
+        <textDisabledColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagScanButtonBg" extends="baseReference" with="anchorStretchingYStretchingX">
-        <imageColor value="0.2159 0.4287 0.0000 1"/>
-        <imageFocusedColor value="0.1559 0.3050 0.0000 1"/>
-        <imageHighlightedColor value="0.1559 0.3050 0.0000 1"/>
-        <imageDisabledColor value="0.5776 0.5520 0.5149 1"/>
+        <imageColor value="$preset_rms_diagColorGreen"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenDark"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenDark"/>
+        <imageDisabledColor value="$preset_rms_diagColorDisabled"/>
     </Profile>
     <Profile name="rms_diagScanButtonIcon" extends="baseReference" with="anchorMiddleLeft">
         <position value="8.79px 0px"/>
         <size value="23.45px 23.45px"/>
         <imageSliceId value="rms_Diagnostic.stethoscope"/>
-        <imageColor value="1.0000 1.0000 1.0000 1"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagRenewButton" extends="emptyPanel" with="anchorTopLeft">
         <position value="644.91px -759.24px"/>
@@ -2151,13 +2190,98 @@
         <textAlignment value="center"/>
         <textVerticalAlignment value="middle"/>
         <textMaxWidth value="322.46px"/>
-        <textColor value="1.0000 1.0000 1.0000 1"/>
-        <textFocusedColor value="1.0000 1.0000 1.0000 1"/>
-        <textHighlightedColor value="1.0000 1.0000 1.0000 1"/>
-        <textDisabledColor value="1.0000 1.0000 1.0000 1"/>
+        <textColor value="$preset_colorWhite"/>
+        <textFocusedColor value="$preset_colorWhite"/>
+        <textHighlightedColor value="$preset_colorWhite"/>
+        <textDisabledColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_diagStatusText" extends="rms_diagText">
         <textAlignment value="right"/>
-        <textColor value="1.0000 1.0000 1.0000 1"/>
+        <textColor value="$preset_colorWhite"/>
+    </Profile>
+    <Profile name="rms_diagSystemTrash" extends="emptyPanel" with="anchorTopLeft">
+        <position value="505.04px -9.53px"/>
+        <size value="21.99px 21.99px"/>
+    </Profile>
+    <Profile name="rms_diagTrashIcon" extends="baseReference" with="anchorStretchingYStretchingX">
+        <imageSliceId value="rms_Diagnostic.trash"/>
+        <imageColor value="$preset_rms_diagColorGreen"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenDark"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenDark"/>
+    </Profile>
+    <Profile name="rms_diagClearButton" extends="rms_diagScanButton">
+        <position value="899.08px -556.97px"/>
+        <size value="246.24px 32.25px"/>
+        <textMaxWidth value="199.34px"/>
+    </Profile>
+    <Profile name="rms_diagClearButtonIcon" extends="rms_diagScanButtonIcon">
+        <imageSliceId value="rms_Diagnostic.trash"/>
+    </Profile>
+    <Profile name="rms_diagDialog" extends="emptyPanel" with="anchorTopLeft">
+        <position value="0px 0px"/>
+        <size value="1407.08px 791.48px"/>
+    </Profile>
+    <Profile name="rms_diagDialogShade" extends="emptyPanel" with="anchorStretchingYStretchingX">
+        <size value="1407.08px 791.48px"/>
+    </Profile>
+    <Profile name="rms_diagDialogShadeBg" extends="baseReference" with="anchorStretchingYStretchingX">
+        <imageColor value="$preset_colorBlack50"/>
+    </Profile>
+    <Profile name="rms_diagDialogBox" extends="baseReference" with="anchorTopLeft">
+        <position value="303.54px -295.74px"/>
+        <size value="800px 200px"/>
+        <imageColor value="$preset_colorWhite"/>
+    </Profile>
+    <Profile name="rms_diagDialogIcon" extends="baseReference" with="anchorTopLeft">
+        <position value="384.22px -340.74px"/>
+        <size value="58.63px 58.63px"/>
+        <imageSliceId value="rms_Diagnostic.dialogWarning"/>
+        <imageColor value="$preset_colorWhite"/>
+    </Profile>
+    <Profile name="rms_diagDialogTitle" extends="rms_diagText">
+        <position value="313.54px -409.37px"/>
+        <size value="200px 29.31px"/>
+        <textSize value="13.19px"/>
+        <textBold value="true"/>
+        <textAlignment value="center"/>
+    </Profile>
+    <Profile name="rms_diagDialogText" extends="rms_diagText">
+        <position value="553.54px -325.74px"/>
+        <size value="520px 88px"/>
+        <textSize value="13.92px"/>
+        <textMinSize value="9.53px"/>
+        <textBold value="true"/>
+        <textMaxNumLines value="4"/>
+    </Profile>
+    <Profile name="rms_diagDialogButtons" extends="emptyPanel" with="anchorTopLeft">
+        <position value="818.54px -433.74px"/>
+        <size value="260px 40px"/>
+        <flowDirection value="horizontal"/>
+        <alignmentX value="right"/>
+        <alignmentY value="top"/>
+    </Profile>
+    <Profile name="rms_diagDialogButton" extends="emptyPanel" with="anchorTopLeft">
+        <size value="130px 40px"/>
+        <textSize value="13.19px"/>
+        <textMinSize value="8.79px"/>
+        <textBold value="true"/>
+        <textMaxNumLines value="1"/>
+        <textLayoutMode value="resize"/>
+        <textAlignment value="center"/>
+        <textVerticalAlignment value="middle"/>
+        <textMaxWidth value="118px"/>
+        <textColor value="$preset_rms_diagColorText"/>
+        <textFocusedColor value="$preset_rms_diagColorText"/>
+        <textHighlightedColor value="$preset_rms_diagColorText"/>
+    </Profile>
+    <Profile name="rms_diagDialogButtonFrame" extends="baseReference" with="anchorStretchingYStretchingX">
+        <imageColor value="$preset_rms_diagColorGreen"/>
+    </Profile>
+    <Profile name="rms_diagDialogButtonBg" extends="baseReference" with="anchorTopLeft">
+        <position value="1px -1px"/>
+        <size value="128px 38px"/>
+        <imageColor value="$preset_colorWhite"/>
+        <imageFocusedColor value="$preset_rms_diagColorGreenLight"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenLight"/>
     </Profile>
 </GUIProfiles>

@@ -316,14 +316,11 @@ local function readLogFields(xmlFile, path, holder, fields)
     end
 end
 
----Called on saving
--- @param table xmlFile savegame file
--- @param string key key of the specialization
--- @param table usedModNames mods used
+---
 function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
     local spec = self.spec_RealisticMechanicalSystems
     if not spec.isNewToRMS then
-        -- Catch up only within the current mission clock
+        -- catch up only within the current mission clock
         if self.isServer and not spec.isExcludedVehicle and not self:getIsMotorStarted() then
             self:updateThermalSystems(1, true, true)
         end
@@ -349,6 +346,9 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#condition", spec.conditionLevel)
         xmlFile:setValue(key .. "#realOperatingTime", spec.realOperatingTime)
         xmlFile:setValue(key .. "#breakdowns", RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
+        if spec.faultMemory ~= nil then
+            xmlFile:setValue(key .. "#faultMemory", RMS_FaultMemory.serialize(self))
+        end
         xmlFile:setValue(key .. "#state", spec.currentState)
         xmlFile:setValue(key .. "#maintenanceTimer", spec.maintenanceTimer)
         xmlFile:setValue(key .. "#engineTemperature", RMS_Thermal.getEngineTemperature(self))
@@ -436,8 +436,7 @@ end
 
 local SYSTEM_KEYS = { "engine", "transmission", "hydraulics", "cooling", "electrical", "chassis", "fuel", "pto", "harvest" }
 
----Called on loading
--- @param table? savegame savegame
+---
 function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.isExcludedVehicle = false
     self.spec_RealisticMechanicalSystems.isExcludedByRule = false
@@ -573,7 +572,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     if savegame == nil and self.age == 0 and self.propertyState == VehiclePropertyState.OWNED then
         local plan = self.configurations[RealisticMechanicalSystems.WARRANTY_CONFIGURATION] or 1
         self.spec_RealisticMechanicalSystems.warrantyPlan = plan
-        -- Machine value without the extension
+        -- machine value without the extension
         self.price = self.price / (1 + RealisticMechanicalSystems.WARRANTY_PLANS[plan].rate)
     end
     self.spec_RealisticMechanicalSystems.fanReversalTime = 0
@@ -726,6 +725,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
 
     if self.isServer then
         local spec = self.spec_RealisticMechanicalSystems
+        spec.faultMemoryTimer = 0
         spec.rmsDirtyFlag = self:getNextDirtyFlag()
         spec.rmsPendingByConnection = {}
     end
@@ -783,6 +783,8 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     end
 
     spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(xmlFile:getValue(key .. "#breakdowns", ""))
+    local faultMemory = xmlFile:getValue(key .. "#faultMemory")
+    spec.faultMemory = faultMemory ~= nil and RMS_FaultMemory.deserialize(faultMemory) or nil
     for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
         if self.isServer and breakdown.usedPartHours == nil then
             breakdown.usedPartHours = RealisticMechanicalSystems.drawUsedPartDonorHours(breakdownId)
@@ -845,7 +847,7 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.loadedHeaderStarts = math.floor(math.max(xmlFile:getValue(key .. "#headerStartCount", 0), 0))
     spec.serviceOptionOne = xmlFile:getValue(key .. "#serviceOptionOne", spec.serviceOptionOne)
     spec.serviceOptionTwo = xmlFile:getValue(key .. "#serviceOptionTwo", spec.serviceOptionTwo)
-    -- An empty choice is saved as an empty text
+    -- an empty choice is saved as an empty text
     for _, field in ipairs({ "serviceOptionOne", "serviceOptionTwo" }) do
         if spec[field] == "" then
             spec[field] = nil
@@ -903,7 +905,6 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     while xmlFile:hasProperty(string.format("%s.maintenanceLog.entry(%d)", key, index)) do
         local entryKey = string.format("%s.maintenanceLog.entry(%d)", key, index)
         index = index + 1
-        -- Entries without condition data come from a format no longer read
         local conditionKey = entryKey .. ".conditionData"
         if xmlFile:hasProperty(conditionKey) then
             local entry = { conditionData = {} }

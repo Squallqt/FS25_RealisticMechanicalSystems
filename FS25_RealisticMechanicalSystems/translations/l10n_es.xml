@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Como una inspección estándar"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Sin lectura de códigos de fallo"/>
         <text name="rms_ws_levels_included" text="Incluida"/>
+        <text name="rms_ws_quote_included" text="Incluido"/>
         <text name="rms_ws_levels_mechanical" text="Mecánicas"/>
         <text name="rms_ws_levels_every_level" text="En cada nivel: radiador limpio y engrase."/>
         <text name="rms_ws_quality_part_wear" text="Desgaste de la pieza"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="El refrigerante pasa por la junta de culata hacia el exterior. La pérdida de refrigerante es importante y amenaza la refrigeración."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="El refrigerante pasa por la junta de culata hacia el exterior. La pérdida de refrigerante compromete gravemente la refrigeración."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="El refrigerante pasa por el retén de la bomba de agua hacia el exterior. El nivel empieza a bajar."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="El refrigerante pasa por el retén de la bomba de agua hacia el exterior. La pérdida de refrigerante reduce la refrigeración."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="El refrigerante pasa por el retén de la bomba de agua hacia el exterior. El nivel baja."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="El refrigerante pasa por el retén de la bomba de agua hacia el exterior. La pérdida de refrigerante es importante y amenaza la refrigeración."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="El refrigerante pasa por el retén de la bomba de agua hacia el exterior. La pérdida de refrigerante compromete gravemente la refrigeración."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="El refrigerante pasa por los tubos dañados del radiador hacia el exterior. El nivel empieza a bajar."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="El refrigerante pasa por los tubos dañados del radiador hacia el exterior. La pérdida de refrigerante reduce la refrigeración."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="El refrigerante pasa por los tubos dañados del radiador hacia el exterior. El nivel baja."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="El refrigerante pasa por los tubos dañados del radiador hacia el exterior. La pérdida de refrigerante es importante y amenaza la refrigeración."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="El refrigerante pasa por los tubos dañados del radiador hacia el exterior. La pérdida de refrigerante compromete gravemente la refrigeración."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Hay oxidación visible en las conexiones de potencia o de masa."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Consultando"/>
         <text name="rms_diagnostic_waiting" text="En espera"/>
         <text name="rms_diagnostic_legend_active" text="Código de fallo activo"/>
+        <text name="rms_diagnostic_legend_inactive" text="Código de fallo inactivo"/>
+        <text name="rms_diagnostic_legend_system_active" text="Con códigos activos"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Sin códigos activos"/>
+        <text name="rms_diagnostic_clear_button" text="Borrar códigos"/>
+        <text name="rms_diagnostic_warning" text="ADVERTENCIA"/>
+        <text name="rms_diagnostic_clear_warning" text="Se borrarán de la memoria de la unidad de control todos los códigos de fallo."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Se borrarán de la memoria de todas las unidades de control todos los códigos de fallo."/>
+        <text name="rms_diagnostic_accept" text="ACEPTAR"/>
+        <text name="rms_diagnostic_cancel" text="CANCELAR"/>
+        <text name="rms_diagnostic_clear_cleared" text="Ha finalizado el borrado de los códigos de fallo."/>
+        <text name="rms_diagnostic_clear_empty" text="La unidad de control no tiene códigos de fallo registrados en la memoria."/>
+        <text name="rms_diagnostic_clear_log_title" text="Borrado de códigos de fallo"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Códigos borrados"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inactivo"/>
         <text name="rms_diagnostic_no_scan" text="Ningún escaneo"/>
         <text name="rms_diagnostic_scan_start" text="Iniciar el escaneo"/>
         <text name="rms_diagnostic_scan_again" text="Repetir el escaneo"/>
+        <text name="rms_diagnostic_freeze" text="Datos adicionales"/>
+        <text name="rms_diagnostic_freeze_date" text="Fecha (última ocurrencia)"/>
+        <text name="rms_diagnostic_freeze_time" text="Hora (última ocurrencia)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Horas de funcionamiento"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Régimen del motor"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Carga del motor"/>
+        <text name="rms_diagnostic_freeze_speed" text="Velocidad del vehículo"/>
         <text name="rms_diagnostic_help" text="Ayuda y componentes del código"/>
         <text name="rms_diagnostic_ecu_label" text="Unidad de control:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Presión de alimentación de combustible"/>
         <text name="rms_diagnostic_spn_110" text="Temperatura del refrigerante"/>
         <text name="rms_diagnostic_spn_111" text="Nivel del refrigerante"/>
-        <text name="rms_diagnostic_spn_1639" text="Velocidad del ventilador"/>
         <text name="rms_diagnostic_spn_168" text="Tensión de la batería"/>
         <text name="rms_diagnostic_spn_676" text="Relé de precalentamiento"/>
         <text name="rms_diagnostic_spn_167" text="Tensión del circuito de carga"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Sistema mecánico sin respuesta o desajustado"/>
         <text name="rms_diagnostic_fmi_12" text="Dispositivo o componente defectuoso"/>
         <text name="rms_diagnostic_fmi_14" text="Instrucciones especiales"/>
+        <text name="rms_diagnostic_fmi_15" text="Dato por encima del rango normal (nivel menos grave)"/>
         <text name="rms_diagnostic_fmi_16" text="Dato por encima del rango normal (nivel moderadamente grave)"/>
         <text name="rms_diagnostic_fmi_17" text="Dato por debajo del rango normal (nivel menos grave)"/>
         <text name="rms_diagnostic_fmi_18" text="Dato por debajo del rango normal (nivel moderadamente grave)"/>
         <text name="rms_diagnostic_fmi_31" text="Condición presente"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="valor muy alto"/>
-        <text name="rms_dashboard_fmi_1" text="valor muy bajo"/>
-        <text name="rms_dashboard_fmi_2" text="valor errático"/>
-        <text name="rms_dashboard_fmi_3" text="tensión demasiado alta"/>
-        <text name="rms_dashboard_fmi_4" text="tensión demasiado baja"/>
-        <text name="rms_dashboard_fmi_5" text="circuito abierto"/>
-        <text name="rms_dashboard_fmi_7" text="sin respuesta"/>
-        <text name="rms_dashboard_fmi_12" text="componente defectuoso"/>
-        <text name="rms_dashboard_fmi_14" text="intervención necesaria"/>
-        <text name="rms_dashboard_fmi_16" text="valor alto"/>
-        <text name="rms_dashboard_fmi_17" text="valor ligeramente bajo"/>
-        <text name="rms_dashboard_fmi_18" text="valor bajo"/>
-        <text name="rms_dashboard_fmi_31" text="fallo presente"/>
         <text name="rms_diagnostic_log_title" text="Lectura de códigos"/>
         <text name="rms_diagnostic_log_codes" text="Códigos leídos"/>
         <text name="rms_charger_start" text="Conectar el cargador"/>

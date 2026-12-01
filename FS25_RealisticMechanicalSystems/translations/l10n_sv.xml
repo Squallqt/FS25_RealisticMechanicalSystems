@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Som en standardinspektion"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Utan avläsning av felkoder"/>
         <text name="rms_ws_levels_included" text="Ingår"/>
+        <text name="rms_ws_quote_included" text="Ingår"/>
         <text name="rms_ws_levels_mechanical" text="Mekaniska"/>
         <text name="rms_ws_levels_every_level" text="På varje nivå: kylaren rengörs och smörjning."/>
         <text name="rms_ws_quality_part_wear" text="Delens slitage"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kylvätska läcker genom topplockspackningen ut ur motorn. Kylvätskeförlusten är stor och hotar kylningen."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kylvätska läcker genom topplockspackningen ut ur motorn. Kylvätskeförlusten försämrar kylningen allvarligt."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Nivån börjar sjunka."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Kylvätskeförlusten försämrar kylningen."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Nivån sjunker."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Kylvätskeförlusten är stor och hotar kylningen."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Kylvätskeförlusten försämrar kylningen allvarligt."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Nivån börjar sjunka."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Kylvätskeförlusten försämrar kylningen."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Nivån sjunker."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Kylvätskeförlusten är stor och hotar kylningen."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Kylvätskeförlusten försämrar kylningen allvarligt."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Det finns synlig oxidation på ström- eller jordanslutningar."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Frågar"/>
         <text name="rms_diagnostic_waiting" text="Väntar"/>
         <text name="rms_diagnostic_legend_active" text="Aktiv felkod"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktiv felkod"/>
+        <text name="rms_diagnostic_legend_system_active" text="Med aktiva felkoder"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Utan aktiva felkoder"/>
+        <text name="rms_diagnostic_clear_button" text="Radera koder"/>
+        <text name="rms_diagnostic_warning" text="VARNING"/>
+        <text name="rms_diagnostic_clear_warning" text="Alla felkoder raderas ur minnet i styrenheten."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alla felkoder raderas ur minnet i alla styrenheter."/>
+        <text name="rms_diagnostic_accept" text="GODKÄNN"/>
+        <text name="rms_diagnostic_cancel" text="AVBRYT"/>
+        <text name="rms_diagnostic_clear_cleared" text="Raderingen av felkoder är klar."/>
+        <text name="rms_diagnostic_clear_empty" text="Det finns inga felkoder lagrade i styrenhetens minne."/>
+        <text name="rms_diagnostic_clear_log_title" text="Radering av felkoder"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Raderade koder"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen skanning"/>
         <text name="rms_diagnostic_scan_start" text="Starta skanning"/>
         <text name="rms_diagnostic_scan_again" text="Skanna igen"/>
+        <text name="rms_diagnostic_freeze" text="Frysbildsdata"/>
+        <text name="rms_diagnostic_freeze_date" text="Datum (senaste förekomst)"/>
+        <text name="rms_diagnostic_freeze_time" text="Klockslag (senaste förekomst)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Drifttimmar"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motorvarvtal"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorbelastning"/>
+        <text name="rms_diagnostic_freeze_speed" text="Fordonets hastighet"/>
         <text name="rms_diagnostic_help" text="Hjälp och komponenter för felkoden"/>
         <text name="rms_diagnostic_ecu_label" text="Styrenhet:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Bränsletillförseltryck"/>
         <text name="rms_diagnostic_spn_110" text="Kylvätsketemperatur"/>
         <text name="rms_diagnostic_spn_111" text="Kylvätskenivå"/>
-        <text name="rms_diagnostic_spn_1639" text="Fläkthastighet"/>
         <text name="rms_diagnostic_spn_168" text="Batterispänning"/>
         <text name="rms_diagnostic_spn_676" text="Glödrelä"/>
         <text name="rms_diagnostic_spn_167" text="Laddspänning"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mekaniskt system svarar inte eller är feljusterat"/>
         <text name="rms_diagnostic_fmi_12" text="Defekt enhet eller komponent"/>
         <text name="rms_diagnostic_fmi_14" text="Särskilda anvisningar"/>
+        <text name="rms_diagnostic_fmi_15" text="Data över normalt område (minst allvarliga nivå)"/>
         <text name="rms_diagnostic_fmi_16" text="Data över normalt område (måttligt allvarlig nivå)"/>
         <text name="rms_diagnostic_fmi_17" text="Data under normalt område (minst allvarliga nivå)"/>
         <text name="rms_diagnostic_fmi_18" text="Data under normalt område (måttligt allvarlig nivå)"/>
         <text name="rms_diagnostic_fmi_31" text="Tillstånd föreligger"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="mycket högt värde"/>
-        <text name="rms_dashboard_fmi_1" text="mycket lågt värde"/>
-        <text name="rms_dashboard_fmi_2" text="oregelbundet värde"/>
-        <text name="rms_dashboard_fmi_3" text="för hög spänning"/>
-        <text name="rms_dashboard_fmi_4" text="för låg spänning"/>
-        <text name="rms_dashboard_fmi_5" text="öppen krets"/>
-        <text name="rms_dashboard_fmi_7" text="inget svar"/>
-        <text name="rms_dashboard_fmi_12" text="defekt komponent"/>
-        <text name="rms_dashboard_fmi_14" text="ingrepp krävs"/>
-        <text name="rms_dashboard_fmi_16" text="högt värde"/>
-        <text name="rms_dashboard_fmi_17" text="något lågt värde"/>
-        <text name="rms_dashboard_fmi_18" text="lågt värde"/>
-        <text name="rms_dashboard_fmi_31" text="fel föreligger"/>
         <text name="rms_diagnostic_log_title" text="Kodavläsning"/>
         <text name="rms_diagnostic_log_codes" text="Avlästa koder"/>
         <text name="rms_charger_start" text="Anslut laddaren"/>

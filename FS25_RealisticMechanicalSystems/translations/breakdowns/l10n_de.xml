@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Schwere Fehlfunktion der Wasserpumpe. Die unzureichende Zirkulation birgt Überhitzungsgefahr."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritischer Ausfall der Wasserpumpe. Die Zirkulation ist stark gestört und die Kühlung stark vermindert."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Leichte Fehlfunktion der Wasserpumpe. Leichte Kühlmittelspuren erscheinen um die Wasserpumpendichtung."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Mäßige Fehlfunktion der Wasserpumpe. Kühlmittel tritt durch die Wasserpumpendichtung aus; der Pegel sinkt und die Zirkulation wird schwächer."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Schwere Fehlfunktion der Wasserpumpe. Das Leck der Wasserpumpendichtung hinterlässt starke Spuren um die Pumpe; der Pegel sinkt und die schwächere Zirkulation erhöht die Überhitzungsgefahr."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Mäßige Fehlfunktion der Wasserpumpe. Kühlmittel tritt durch die Wasserpumpendichtung aus; der Pegel sinkt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Schwere Fehlfunktion der Wasserpumpe. Das Leck der Wasserpumpendichtung hinterlässt starke Spuren um die Pumpe; der Pegel sinkt schnell und der Motor droht zu überhitzen."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritischer Ausfall der Wasserpumpe. Die Wasserpumpendichtung verliert viel Kühlmittel; der Kreislauf leert sich und die Zirkulation kann den Motor nicht mehr ausreichend kühlen."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Leichte Fehlfunktion der Wasserpumpe. Der Fehler ist noch kaum spürbar und erfordert eine Prüfung."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Mäßige Fehlfunktion der Wasserpumpe. Das Pumpenlager bekommt Spiel und die Zirkulation nimmt ab."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Schwere Fehlfunktion der Wasserpumpe. Die unzureichende Zirkulation birgt Überhitzungsgefahr."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritischer Ausfall der Wasserpumpe. Die Zirkulation ist stark gestört und die Kühlung stark vermindert."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Mäßige Fehlfunktion der Wasserpumpe. Das Pumpenlager bekommt Spiel und brummt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Schwere Fehlfunktion der Wasserpumpe. Das Pumpenlager brummt laut und Kühlmittel sickert aus der Leckagebohrung."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritischer Ausfall der Wasserpumpe. Das Pumpenlager ist festgefressen: Die Pumpe dreht sich nicht mehr, der Riemen rutscht auf der Riemenscheibe und der Motor überhitzt schnell."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Leichte Fehlfunktion des Kühlernetzes. Die Oberfläche ist bei der Prüfung erkennbar beschädigt."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Mäßige Fehlfunktion des Kühlernetzes. Es gibt weniger Wärme ab."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Schwere Fehlfunktion des Kühlernetzes. Es gibt Wärme schlecht ab und die Überhitzungsgefahr steigt."/>

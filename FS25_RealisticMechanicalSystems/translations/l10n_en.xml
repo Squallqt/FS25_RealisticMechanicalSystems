@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="As a standard inspection"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Without reading fault codes"/>
         <text name="rms_ws_levels_included" text="Included"/>
+        <text name="rms_ws_quote_included" text="Included"/>
         <text name="rms_ws_levels_mechanical" text="Mechanical"/>
         <text name="rms_ws_levels_every_level" text="At every level: radiator cleaned and machine greased."/>
         <text name="rms_ws_quality_part_wear" text="Part wear"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Coolant escapes through the cylinder head gasket to the outside. Coolant loss is substantial and threatens cooling."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Coolant escapes through the cylinder head gasket to the outside. Coolant loss severely impairs cooling."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Coolant escapes through the water pump seal to the outside. The level starts to fall."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Coolant escapes through the water pump seal to the outside. Coolant loss reduces cooling."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Coolant escapes through the water pump seal to the outside. The level falls."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Coolant escapes through the water pump seal to the outside. Coolant loss is substantial and threatens cooling."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Coolant escapes through the water pump seal to the outside. Coolant loss severely impairs cooling."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Coolant escapes through the damaged radiator tubes to the outside. The level starts to fall."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Coolant escapes through the damaged radiator tubes to the outside. Coolant loss reduces cooling."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Coolant escapes through the damaged radiator tubes to the outside. The level falls."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Coolant escapes through the damaged radiator tubes to the outside. Coolant loss is substantial and threatens cooling."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Coolant escapes through the damaged radiator tubes to the outside. Coolant loss severely impairs cooling."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Oxidation is visible on a power or ground connection."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Querying"/>
         <text name="rms_diagnostic_waiting" text="Waiting"/>
         <text name="rms_diagnostic_legend_active" text="Active Fault Code"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inactive fault code"/>
+        <text name="rms_diagnostic_legend_system_active" text="With active fault codes"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Without active fault codes"/>
+        <text name="rms_diagnostic_clear_button" text="Clear codes"/>
+        <text name="rms_diagnostic_warning" text="WARNING"/>
+        <text name="rms_diagnostic_clear_warning" text="All the fault codes will be cleared from the control unit memory."/>
+        <text name="rms_diagnostic_clear_warning_all" text="All the fault codes will be cleared from the memory of every control unit."/>
+        <text name="rms_diagnostic_accept" text="ACCEPT"/>
+        <text name="rms_diagnostic_cancel" text="CANCEL"/>
+        <text name="rms_diagnostic_clear_cleared" text="The fault code clearing process has finished."/>
+        <text name="rms_diagnostic_clear_empty" text="The control unit has no fault codes stored in memory."/>
+        <text name="rms_diagnostic_clear_log_title" text="Fault code clearing"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Codes cleared"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inactive"/>
         <text name="rms_diagnostic_no_scan" text="No Scan"/>
         <text name="rms_diagnostic_scan_start" text="Start scan"/>
         <text name="rms_diagnostic_scan_again" text="Scan again"/>
+        <text name="rms_diagnostic_freeze" text="Freeze Frame Data"/>
+        <text name="rms_diagnostic_freeze_date" text="Date (last occurrence)"/>
+        <text name="rms_diagnostic_freeze_time" text="Hour (last occurrence)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Service hours"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Engine RPM"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Engine percent load"/>
+        <text name="rms_diagnostic_freeze_speed" text="Vehicle speed"/>
         <text name="rms_diagnostic_help" text="Help and Components of the Fault Code"/>
         <text name="rms_diagnostic_ecu_label" text="Controller:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Engine fuel delivery pressure"/>
         <text name="rms_diagnostic_spn_110" text="Engine coolant temperature"/>
         <text name="rms_diagnostic_spn_111" text="Engine coolant level"/>
-        <text name="rms_diagnostic_spn_1639" text="Fan speed"/>
         <text name="rms_diagnostic_spn_168" text="Battery voltage"/>
         <text name="rms_diagnostic_spn_676" text="Preheat relay"/>
         <text name="rms_diagnostic_spn_167" text="Charging system voltage"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mechanical system not responding or out of adjustment"/>
         <text name="rms_diagnostic_fmi_12" text="Bad intelligent device or component"/>
         <text name="rms_diagnostic_fmi_14" text="Special instructions"/>
+        <text name="rms_diagnostic_fmi_15" text="Data above normal operational range (least severe level)"/>
         <text name="rms_diagnostic_fmi_16" text="Data above normal operational range (moderately severe level)"/>
         <text name="rms_diagnostic_fmi_17" text="Data below normal operational range (least severe level)"/>
         <text name="rms_diagnostic_fmi_18" text="Data below normal operational range (moderately severe level)"/>
         <text name="rms_diagnostic_fmi_31" text="Condition exists"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="very high"/>
-        <text name="rms_dashboard_fmi_1" text="very low"/>
-        <text name="rms_dashboard_fmi_2" text="erratic"/>
-        <text name="rms_dashboard_fmi_3" text="voltage too high"/>
-        <text name="rms_dashboard_fmi_4" text="voltage too low"/>
-        <text name="rms_dashboard_fmi_5" text="open circuit"/>
-        <text name="rms_dashboard_fmi_7" text="not responding"/>
-        <text name="rms_dashboard_fmi_12" text="faulty component"/>
-        <text name="rms_dashboard_fmi_14" text="service required"/>
-        <text name="rms_dashboard_fmi_16" text="high"/>
-        <text name="rms_dashboard_fmi_17" text="slightly low"/>
-        <text name="rms_dashboard_fmi_18" text="low"/>
-        <text name="rms_dashboard_fmi_31" text="fault present"/>
         <text name="rms_diagnostic_log_title" text="Code Reading"/>
         <text name="rms_diagnostic_log_codes" text="Codes Read"/>
         <text name="rms_charger_start" text="Connect charger"/>

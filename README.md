@@ -219,7 +219,7 @@ Returning it charges what the lease does not cover: a maintenance left overdue a
 
 ## Dashboard
 
-Left of the speed dial, RMS shows the dashboard of the machine's age and equipment. Each lamp is there from the year dashboards got it: the battery and coolant lamps from `1950`, the service lamp from `1970`, the brake lamp from `1980`, the engine, gearbox oil and warning lamps from `1990`, a car having no gearbox oil lamp; the oil lamp on every engine, the glow lamp on a diesel, the particulate filter and reversible fan lamps only with them.
+Left of the speed dial, RMS shows the dashboard of the machine's age and equipment. Each lamp is there from the year dashboards got it: the battery and coolant lamps from `1950`, the service lamp from `1970`, the brake lamp from `1980`, the engine, gearbox oil and warning lamps from `1990`, a car having no gearbox oil lamp; the oil lamp on every engine, the glow lamp on a diesel, the particulate filter and reversible fan lamps only with them. The coolant lamp lights red for the engine temperature, from `99 °C`, and from `1981` orange when the coolant falls to the minimum of the expansion tank, `11%` of the circuit lost. A leak changes nothing to the cooling until the tank is empty; beyond it the engine runs short of coolant and heats under load.
 
 - **A machine with an engine controller** (a combustion machine that uses AdBlue or was built from `2000`) **or an electric drive** reads its figures on a screen, lit with the gauges from the ignition on: the hours run since the last service out of its interval, the voltage and the gearbox oil temperature, each figure in the colour of its lamp once lit. The coolant temperature reads in the bulb at the foot of the water gauge, and a power gauge on the right of the dial shows the engine load (see Engine Load), its segments and its figure together, refreshed four times a second, all amber while the engine is overloaded; the speedometer widens to the left to make room for it. The power gauge reaches the same height as the water gauge. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. An electric watches the oil of its reducer with a lamp, without a figure.
 - **An older machine** shows its lamps alone, without a figure, beside its water gauge.
@@ -311,7 +311,7 @@ The trolley takes a **Jaltest AGV diagnostic tool** as an option: a rugged lapto
 On foot near a trolley carrying the tool, look at the laptop: the action becomes **Use diagnostic tool** and opens the software full screen, at the mouse or the controller. Around the trolley, the key opens the laptop you look at, puts away the tool in your hand, takes the stored tool you look at with empty hands, and otherwise works the charger. The tool needs no charger. The software has two pages:
 
 - **Connection** lists the machines of your farm within **4 m** of the trolley, each with why the tool can or cannot be plugged into it: the machine stands still, and it carries a controller (a combustion machine that uses AdBlue or was built from 2000, or an electric). Select one and click **Connect**: the scan starts at once, and the screen of the laptop lights while it is plugged in. One tool per machine; the charger of the same trolley can be connected at the same time.
-- **All Systems Scan** reads the controllers of the machine one after the other, in about two minutes. The technician switches the ignition on: the engine may stay stopped, only the battery of the machine must not be disconnected at its switch. Each controller lists the fault codes it stores, as the real standard writes them (SPN and FMI, with their wording): engine, transmission (powershift or variable gearbox), central computer (hydraulics, power take-off, brakes), dashboard, and on an electric its inverter, traction battery, converter and charger. A fault stores its code once it lights its warning light; the failure mode follows the colour of the light. A part no sensor watches stores no code: the dashboard shows its lit light without a code.
+- **All Systems Scan** reads the controllers of the machine one after the other, in about two minutes. The technician switches the ignition on: the engine may stay stopped, only the battery of the machine must not be disconnected at its switch. Each controller lists the fault codes it stores, as the real standard writes them (SPN and FMI, with their wording): engine, transmission (powershift or variable gearbox), central computer (hydraulics, power take-off, brakes), dashboard, and on an electric its inverter, traction battery, converter and charger. A fault stores its code once it lights its warning light; the failure mode follows the colour of the light. The engine controller also stores what it measures: the coolant temperature from `99 °C`, `110 °C` and `115 °C`, and a low coolant level. A part no sensor watches stores no code: the dashboard shows its lit light without a code.
 - The code you select is explained beside the list. For a fault only the tool locates, electronic or high voltage, it names the part, its repair time and where it can be repaired. For any other, it names the system: the code says what the machine measures, an inspection finds the part.
 
 The reading is free and goes to the maintenance log of the machine. With the tool plugged into the machine, the mobile and personal workshops run Standard and Complete inspections on machines with a controller, read the fault codes during a maintenance and repair the electronics; without it they refuse that work and say to connect it. A machine without a controller has nothing for the tool to read: both workshops run every inspection on it and repair its wiring without the tool, and their inspection table says the wiring is checked with a multimeter. A mobile workshop still refuses heavy dismantling, high voltage and overhauls.
@@ -414,6 +414,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Added a load limit to CVT tractors at full load
 - Added a sound when fan reversal starts and stops
 - Added a dust cloud from the hood of tractors when the fan reverses
+- Added a low coolant level warning on the coolant lamp, in orange, on machines from 1981
 
 #### Changes
 
@@ -423,6 +424,8 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Changed messages to show only what no lamp, sound or player action already tells
 - Changed the fan reversal key to no longer restart a reversal already running
 - Changed the Exhaust Smoke setting so each player sets it for their own game
+- Changed water pump failures: a worn bearing rumbles then seizes, a leaking seal only loses coolant
+- Changed the diagnostic tool to read coolant codes from the engine temperature and coolant level
 - Removed the Warning Messages setting
 
 #### Fixes
@@ -432,6 +435,8 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Fixed incomplete greasing schedules and incorrect next greasing dates
 - Fixed the power of a remap or a return to stock only applying after reloading the savegame
 - Fixed AdBlue and full particulate filter derating not always reducing the engine's power
+- Fixed the coolant lamp lighting on a cold engine with a full coolant tank
+- Fixed a coolant leak reducing the engine cooling before the expansion tank was empty
 
 ### v1.0.0.0-beta.3
 

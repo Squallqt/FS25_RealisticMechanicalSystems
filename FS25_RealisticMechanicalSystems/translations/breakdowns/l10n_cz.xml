@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Silná porucha vodního čerpadla. Nedostatečný oběh zvyšuje riziko přehřátí."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritické selhání vodního čerpadla. Oběh je silně narušen a chlazení výrazně omezeno."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lehká porucha vodního čerpadla. Kolem těsnění vodního čerpadla se objevují lehké stopy chladicí kapaliny."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Střední porucha vodního čerpadla. Chladicí kapalina uniká přes těsnění vodního čerpadla; hladina klesá a oběh slábne."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Silná porucha vodního čerpadla. Únik přes těsnění vodního čerpadla zanechává výrazné stopy kolem čerpadla; hladina klesá a slabší oběh zvyšuje riziko přehřátí."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Střední porucha vodního čerpadla. Chladicí kapalina uniká přes těsnění vodního čerpadla; hladina klesá."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Silná porucha vodního čerpadla. Únik přes těsnění vodního čerpadla zanechává výrazné stopy kolem čerpadla; hladina rychle klesá a motoru hrozí přehřátí."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritické selhání vodního čerpadla. Těsnění vodního čerpadla silně propouští; okruh ztrácí kapalinu a oběh již nedokáže správně chladit motor."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lehká porucha vodního čerpadla. Závada je zatím sotva znatelná a vyžaduje kontrolu."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Střední porucha vodního čerpadla. Ložisko čerpadla má vůli a oběh slábne."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Silná porucha vodního čerpadla. Nedostatečný oběh zvyšuje riziko přehřátí."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritické selhání vodního čerpadla. Oběh je silně narušen a chlazení výrazně omezeno."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Střední porucha vodního čerpadla. Ložisko čerpadla má vůli a hučí."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Silná porucha vodního čerpadla. Ložisko čerpadla hlasitě hučí a z odtokového otvoru prosakuje chladicí kapalina."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritické selhání vodního čerpadla. Ložisko čerpadla se zadřelo: čerpadlo se už netočí, řemen prokluzuje na řemenici a motor se rychle přehřívá."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lehká porucha jádra chladiče. Kontrola odhaluje poškozený povrch."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Střední porucha jádra chladiče. Odvádí méně tepla z kapaliny."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Silná porucha jádra chladiče. Špatně odvádí teplo a riziko přehřátí roste."/>

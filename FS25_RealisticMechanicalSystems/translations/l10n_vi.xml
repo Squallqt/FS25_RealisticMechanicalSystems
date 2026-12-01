@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Như kiểm tra tiêu chuẩn"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Không đọc mã lỗi"/>
         <text name="rms_ws_levels_included" text="Đã bao gồm"/>
+        <text name="rms_ws_quote_included" text="Đã bao gồm"/>
         <text name="rms_ws_levels_mechanical" text="Cơ khí"/>
         <text name="rms_ws_levels_every_level" text="Ở mọi cấp: vệ sinh két tản nhiệt và bôi trơn."/>
         <text name="rms_ws_quality_part_wear" text="Độ mòn phụ tùng"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Nước làm mát rò qua gioăng nắp máy ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Nước làm mát rò qua gioăng nắp máy ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mức nước bắt đầu giảm."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mất nước làm mát khiến khả năng làm mát giảm."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mức nước giảm."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mức nước bắt đầu giảm."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mất nước làm mát khiến khả năng làm mát giảm."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mức nước giảm."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Có thể thấy hiện tượng oxy hóa tại các đầu nối nguồn hoặc mát."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Đang truy vấn"/>
         <text name="rms_diagnostic_waiting" text="Đang chờ"/>
         <text name="rms_diagnostic_legend_active" text="Mã lỗi đang hoạt động"/>
+        <text name="rms_diagnostic_legend_inactive" text="Mã lỗi không còn hoạt động"/>
+        <text name="rms_diagnostic_legend_system_active" text="Có mã hoạt động"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Không có mã hoạt động"/>
+        <text name="rms_diagnostic_clear_button" text="Xóa mã"/>
+        <text name="rms_diagnostic_warning" text="CẢNH BÁO"/>
+        <text name="rms_diagnostic_clear_warning" text="Tất cả mã lỗi sẽ được xóa khỏi bộ nhớ của bộ điều khiển."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Tất cả mã lỗi sẽ được xóa khỏi bộ nhớ của mọi bộ điều khiển."/>
+        <text name="rms_diagnostic_accept" text="CHẤP NHẬN"/>
+        <text name="rms_diagnostic_cancel" text="HỦY"/>
+        <text name="rms_diagnostic_clear_cleared" text="Đã hoàn tất việc xóa mã lỗi."/>
+        <text name="rms_diagnostic_clear_empty" text="Không có mã lỗi nào được lưu trong bộ nhớ của bộ điều khiển."/>
+        <text name="rms_diagnostic_clear_log_title" text="Xóa mã lỗi"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Mã đã xóa"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, không còn hoạt động"/>
         <text name="rms_diagnostic_no_scan" text="Chưa quét"/>
         <text name="rms_diagnostic_scan_start" text="Bắt đầu quét"/>
         <text name="rms_diagnostic_scan_again" text="Quét lại"/>
+        <text name="rms_diagnostic_freeze" text="Dữ liệu khung đóng băng"/>
+        <text name="rms_diagnostic_freeze_date" text="Ngày (lần xuất hiện cuối)"/>
+        <text name="rms_diagnostic_freeze_time" text="Giờ (lần xuất hiện cuối)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Giờ hoạt động"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Vòng tua động cơ"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Tải động cơ"/>
+        <text name="rms_diagnostic_freeze_speed" text="Tốc độ xe"/>
         <text name="rms_diagnostic_help" text="Trợ giúp và linh kiện của mã"/>
         <text name="rms_diagnostic_ecu_label" text="Bộ điều khiển:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Áp suất cấp nhiên liệu"/>
         <text name="rms_diagnostic_spn_110" text="Nhiệt độ nước làm mát"/>
         <text name="rms_diagnostic_spn_111" text="Mức nước làm mát"/>
-        <text name="rms_diagnostic_spn_1639" text="Tốc độ quạt"/>
         <text name="rms_diagnostic_spn_168" text="Điện áp ắc quy"/>
         <text name="rms_diagnostic_spn_676" text="Rơ le sấy"/>
         <text name="rms_diagnostic_spn_167" text="Điện áp sạc"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Hệ thống cơ khí không phản hồi hoặc lệch chỉnh"/>
         <text name="rms_diagnostic_fmi_12" text="Thiết bị hoặc linh kiện bị hỏng"/>
         <text name="rms_diagnostic_fmi_14" text="Hướng dẫn đặc biệt"/>
+        <text name="rms_diagnostic_fmi_15" text="Dữ liệu trên phạm vi bình thường (mức nhẹ nhất)"/>
         <text name="rms_diagnostic_fmi_16" text="Dữ liệu trên phạm vi bình thường (mức nghiêm trọng vừa)"/>
         <text name="rms_diagnostic_fmi_17" text="Dữ liệu dưới phạm vi bình thường (mức nhẹ nhất)"/>
         <text name="rms_diagnostic_fmi_18" text="Dữ liệu dưới phạm vi bình thường (mức nghiêm trọng vừa)"/>
         <text name="rms_diagnostic_fmi_31" text="Điều kiện hiện hữu"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="giá trị rất cao"/>
-        <text name="rms_dashboard_fmi_1" text="giá trị rất thấp"/>
-        <text name="rms_dashboard_fmi_2" text="giá trị thất thường"/>
-        <text name="rms_dashboard_fmi_3" text="điện áp quá cao"/>
-        <text name="rms_dashboard_fmi_4" text="điện áp quá thấp"/>
-        <text name="rms_dashboard_fmi_5" text="hở mạch"/>
-        <text name="rms_dashboard_fmi_7" text="không phản hồi"/>
-        <text name="rms_dashboard_fmi_12" text="linh kiện bị hỏng"/>
-        <text name="rms_dashboard_fmi_14" text="cần can thiệp"/>
-        <text name="rms_dashboard_fmi_16" text="giá trị cao"/>
-        <text name="rms_dashboard_fmi_17" text="giá trị hơi thấp"/>
-        <text name="rms_dashboard_fmi_18" text="giá trị thấp"/>
-        <text name="rms_dashboard_fmi_31" text="có lỗi"/>
         <text name="rms_diagnostic_log_title" text="Đọc mã lỗi"/>
         <text name="rms_diagnostic_log_codes" text="Mã đã đọc"/>
         <text name="rms_charger_start" text="Kết nối bộ sạc"/>

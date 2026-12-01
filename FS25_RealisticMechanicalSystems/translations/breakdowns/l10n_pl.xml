@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Poważne uszkodzenie pompy wody. Niewystarczający obieg grozi przegrzaniem."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Krytyczna awaria pompy wody. Obieg jest poważnie zakłócony i chłodzenie znacznie osłabione."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lekkie uszkodzenie pompy wody. Wokół uszczelnienia pompy wody pojawiają się lekkie ślady płynu chłodniczego."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Płyn chłodniczy przecieka przez uszczelnienie pompy wody; poziom spada i obieg słabnie."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Poważne uszkodzenie pompy wody. Wyciek przez uszczelnienie pompy wody pozostawia duże ślady wokół pompy; poziom spada i słabszy obieg zwiększa ryzyko przegrzania."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Płyn chłodniczy przecieka przez uszczelnienie pompy wody; poziom spada."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Poważne uszkodzenie pompy wody. Wyciek przez uszczelnienie pompy wody pozostawia duże ślady wokół pompy; poziom szybko spada i silnikowi grozi przegrzanie."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Krytyczna awaria pompy wody. Uszczelnienie pompy wody mocno przecieka; obieg traci płyn i nie może już prawidłowo chłodzić silnika."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lekkie uszkodzenie pompy wody. Usterka jest jeszcze ledwo zauważalna i wymaga kontroli."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Łożysko pompy ma luz i obieg słabnie."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Poważne uszkodzenie pompy wody. Niewystarczający obieg grozi przegrzaniem."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Krytyczna awaria pompy wody. Obieg jest poważnie zakłócony i chłodzenie znacznie osłabione."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Łożysko pompy ma luz i buczy."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Poważne uszkodzenie pompy wody. Łożysko pompy głośno buczy, a przez otwór kontrolny sączy się płyn chłodniczy."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Krytyczna awaria pompy wody. Łożysko pompy się zatarło: pompa już się nie obraca, pasek ślizga się na kole pasowym, a silnik szybko się przegrzewa."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lekkie uszkodzenie rdzenia chłodnicy. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Umiarkowane uszkodzenie rdzenia chłodnicy. Odprowadza mniej ciepła z płynu."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Poważne uszkodzenie rdzenia chłodnicy. Źle odprowadza ciepło i rośnie ryzyko przegrzania."/>

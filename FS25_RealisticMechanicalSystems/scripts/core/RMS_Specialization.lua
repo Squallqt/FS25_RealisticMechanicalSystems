@@ -14,6 +14,7 @@ RealisticMechanicalSystems = {
     },
 
     LOG_DIAGNOSTIC_READING = 'rms_diagnostic_log_title',
+    LOG_DIAGNOSTIC_CLEAR = 'rms_diagnostic_clear_log_title',
 
     STATES = {
         EXCELLENT = 'rms_spec_state_excellent',
@@ -29,7 +30,6 @@ RealisticMechanicalSystems = {
         OVERDUE = "rms_spec_state_overdue",
     },
 
-    -- network sync groups, one bit each in the dirty mask
     SYNC_GROUP = {
         STATE = 1,
         SERVICE_CONTEXT = 2,
@@ -41,10 +41,10 @@ RealisticMechanicalSystems = {
         BREAKDOWNS = 128,
         SERVICE_PROGRESS = 256,
         DRIVETRAIN = 512,
-        RESALE = 1024
+        RESALE = 1024,
+        FAULT_MEMORY = 2048
     },
 
-    -- a harvester carries the harvest system in place of the PTO
     SYSTEMS = {
         ENGINE = "rms_spec_system_engine",
         TRANSMISSION = "rms_spec_system_transmission",
@@ -348,7 +348,7 @@ local function refreshExclusionState(spec)
 end
 RealisticMechanicalSystems.refreshExclusionState = refreshExclusionState
 
-RealisticMechanicalSystems.SYNC_GROUP_ALL = 2047
+RealisticMechanicalSystems.SYNC_GROUP_ALL = 4095
 
 ---Flags one or more sync groups dirty on the vehicle
 -- @param table? vehicle vehicle
@@ -739,6 +739,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "remapByDealer", "BOOL", "Remap by the dealer, factory software" },
     { "condition", "FLOAT", "Overall condition of the machine" },
     { "breakdowns", "STRING", "Breakdowns on the machine, encoded" },
+    { "faultMemory", "STRING", "Stored controller fault codes" },
     { "state", "STRING", "Service under way, ready when none" },
     { "maintenanceTimer", "FLOAT", "Time left of the running service, in ms" },
     { "realOperatingTime", "FLOAT", "Working time counted by RMS, in ms" },
@@ -1959,6 +1960,15 @@ function RealisticMechanicalSystems:rmsUpdate(dt)
 
     if spec.isElectricVehicle then
         RMS_ElectricDrive.applyBatteryCapacity(self)
+    end
+
+    spec.faultMemoryTimer = spec.faultMemoryTimer - dt
+    if spec.faultMemoryTimer <= 0 then
+        spec.faultMemoryTimer = 1000
+        -- the controllers record codes only while the machine is switched on
+        if self:getMotorState() ~= MotorState.OFF then
+            RMS_FaultMemory.update(self)
+        end
     end
 
     RealisticMechanicalSystems.markSyncGroupsDirty(self, spec)

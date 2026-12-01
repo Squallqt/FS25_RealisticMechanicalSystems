@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Severe water pump failure. Insufficient circulation puts the engine at risk of overheating."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Critical water pump failure. Circulation is severely impaired and cooling is greatly reduced."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Light water pump failure. Light traces of coolant appear around the water pump seal."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderate water pump failure. Coolant leaks through the water pump seal; the level falls and circulation becomes less effective."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Severe water pump failure. The water pump seal leak leaves heavy traces around the pump; the level falls and reduced circulation raises the risk of overheating."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderate water pump failure. Coolant leaks through the water pump seal; the level falls."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Severe water pump failure. The water pump seal leak leaves heavy traces around the pump; the level falls fast and the engine risks overheating."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Critical water pump failure. The water pump seal leaks heavily; the circuit loses coolant and circulation can no longer cool the engine properly."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Light water pump failure. The fault is still barely noticeable and needs inspection."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderate water pump failure. The pump bearing develops play and circulation is reduced."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Severe water pump failure. Insufficient circulation puts the engine at risk of overheating."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Critical water pump failure. Circulation is severely impaired and cooling is greatly reduced."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderate water pump failure. The pump bearing develops play and rumbles."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Severe water pump failure. The pump bearing rumbles loudly and coolant seeps from the weep hole."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Critical water pump failure. The pump bearing has seized: the pump no longer turns, the belt slips on its pulley and the engine overheats quickly."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Light radiator core failure. Inspection reveals a damaged surface."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Moderate radiator core failure. It removes less heat from the coolant."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Severe radiator core failure. It removes heat poorly and the risk of overheating increases."/>

@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Як стандартний огляд"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Без зчитування кодів помилок"/>
         <text name="rms_ws_levels_included" text="Включено"/>
+        <text name="rms_ws_quote_included" text="Включено"/>
         <text name="rms_ws_levels_mechanical" text="Механічні"/>
         <text name="rms_ws_levels_every_level" text="На кожному рівні: очищення радіатора і змащування."/>
         <text name="rms_ws_quality_part_wear" text="Знос деталі"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини велика й загрожує охолодженню."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини сильно порушує охолодження."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Рівень починає падати."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини погіршує охолодження."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Рівень падає."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини велика й загрожує охолодженню."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини сильно порушує охолодження."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Рівень починає падати."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини погіршує охолодження."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Рівень падає."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини велика й загрожує охолодженню."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини сильно порушує охолодження."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="На силових з’єднаннях або з’єднаннях маси видно окиснення."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Триває опитування"/>
         <text name="rms_diagnostic_waiting" text="Очікування"/>
         <text name="rms_diagnostic_legend_active" text="Активний код помилки"/>
+        <text name="rms_diagnostic_legend_inactive" text="Неактивний код помилки"/>
+        <text name="rms_diagnostic_legend_system_active" text="З активними кодами"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Без активних кодів"/>
+        <text name="rms_diagnostic_clear_button" text="Стерти коди"/>
+        <text name="rms_diagnostic_warning" text="ПОПЕРЕДЖЕННЯ"/>
+        <text name="rms_diagnostic_clear_warning" text="Усі коди помилок буде стерто з пам’яті блока керування."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Усі коди помилок буде стерто з пам’яті всіх блоків керування."/>
+        <text name="rms_diagnostic_accept" text="ПРИЙНЯТИ"/>
+        <text name="rms_diagnostic_cancel" text="СКАСУВАТИ"/>
+        <text name="rms_diagnostic_clear_cleared" text="Стирання кодів помилок завершено."/>
+        <text name="rms_diagnostic_clear_empty" text="У пам’яті блока керування немає збережених кодів помилок."/>
+        <text name="rms_diagnostic_clear_log_title" text="Стирання кодів помилок"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Стерті коди"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, неактивний"/>
         <text name="rms_diagnostic_no_scan" text="Немає сканування"/>
         <text name="rms_diagnostic_scan_start" text="Запустити сканування"/>
         <text name="rms_diagnostic_scan_again" text="Повторити сканування"/>
+        <text name="rms_diagnostic_freeze" text="Дані стоп-кадру"/>
+        <text name="rms_diagnostic_freeze_date" text="Дата (остання поява)"/>
+        <text name="rms_diagnostic_freeze_time" text="Час (остання поява)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Мотогодини"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Оберти двигуна"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Навантаження двигуна"/>
+        <text name="rms_diagnostic_freeze_speed" text="Швидкість транспортного засобу"/>
         <text name="rms_diagnostic_help" text="Довідка й компоненти коду"/>
         <text name="rms_diagnostic_ecu_label" text="Блок керування:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Тиск подачі палива"/>
         <text name="rms_diagnostic_spn_110" text="Температура охолоджувальної рідини"/>
         <text name="rms_diagnostic_spn_111" text="Рівень охолоджувальної рідини"/>
-        <text name="rms_diagnostic_spn_1639" text="Частота обертання вентилятора"/>
         <text name="rms_diagnostic_spn_168" text="Напруга акумулятора"/>
         <text name="rms_diagnostic_spn_676" text="Реле свічок розжарювання"/>
         <text name="rms_diagnostic_spn_167" text="Напруга заряджання"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Механічна система не відповідає або розрегульована"/>
         <text name="rms_diagnostic_fmi_12" text="Несправний пристрій або компонент"/>
         <text name="rms_diagnostic_fmi_14" text="Особливі вказівки"/>
+        <text name="rms_diagnostic_fmi_15" text="Дані вище нормального діапазону (найменш серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_16" text="Дані вище нормального діапазону (помірно серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_17" text="Дані нижче нормального діапазону (найменш серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_18" text="Дані нижче нормального діапазону (помірно серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_31" text="Умова присутня"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="дуже високе значення"/>
-        <text name="rms_dashboard_fmi_1" text="дуже низьке значення"/>
-        <text name="rms_dashboard_fmi_2" text="нестабільне значення"/>
-        <text name="rms_dashboard_fmi_3" text="надто висока напруга"/>
-        <text name="rms_dashboard_fmi_4" text="надто низька напруга"/>
-        <text name="rms_dashboard_fmi_5" text="обрив кола"/>
-        <text name="rms_dashboard_fmi_7" text="немає відповіді"/>
-        <text name="rms_dashboard_fmi_12" text="несправний компонент"/>
-        <text name="rms_dashboard_fmi_14" text="потрібне втручання"/>
-        <text name="rms_dashboard_fmi_16" text="високе значення"/>
-        <text name="rms_dashboard_fmi_17" text="трохи низьке значення"/>
-        <text name="rms_dashboard_fmi_18" text="низьке значення"/>
-        <text name="rms_dashboard_fmi_31" text="несправність наявна"/>
         <text name="rms_diagnostic_log_title" text="Зчитування кодів"/>
         <text name="rms_diagnostic_log_codes" text="Зчитані коди"/>
         <text name="rms_charger_start" text="Підключити зарядний пристрій"/>

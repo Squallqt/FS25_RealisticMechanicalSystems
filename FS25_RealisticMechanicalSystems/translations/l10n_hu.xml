@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Mint egy normál átvizsgálás"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Hibakódok kiolvasása nélkül"/>
         <text name="rms_ws_levels_included" text="Tartalmazza"/>
+        <text name="rms_ws_quote_included" text="Tartalmazza"/>
         <text name="rms_ws_levels_mechanical" text="Mechanikai"/>
         <text name="rms_ws_levels_every_level" text="Minden szinten: hűtőtisztítás és kenés."/>
         <text name="rms_ws_quality_part_wear" text="Alkatrész kopása"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="A hűtőfolyadék a hengerfejtömítésen át a szabadba szivárog. A folyadékvesztés nagy, és veszélyezteti a hűtést."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="A hűtőfolyadék a hengerfejtömítésen át a szabadba szivárog. A folyadékvesztés súlyosan rontja a hűtést."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="A hűtőfolyadék a vízszivattyú tömítésén át a szabadba szivárog. A folyadékszint csökkenni kezd."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="A hűtőfolyadék a vízszivattyú tömítésén át a szabadba szivárog. A folyadékvesztés rontja a hűtést."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="A hűtőfolyadék a vízszivattyú tömítésén át a szabadba szivárog. A szint csökken."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="A hűtőfolyadék a vízszivattyú tömítésén át a szabadba szivárog. A folyadékvesztés nagy, és veszélyezteti a hűtést."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="A hűtőfolyadék a vízszivattyú tömítésén át a szabadba szivárog. A folyadékvesztés súlyosan rontja a hűtést."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="A hűtőfolyadék a hűtő sérült csövein át a szabadba szivárog. A folyadékszint csökkenni kezd."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="A hűtőfolyadék a hűtő sérült csövein át a szabadba szivárog. A folyadékvesztés rontja a hűtést."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="A hűtőfolyadék a hűtő sérült csövein át a szabadba szivárog. A szint csökken."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="A hűtőfolyadék a hűtő sérült csövein át a szabadba szivárog. A folyadékvesztés nagy, és veszélyezteti a hűtést."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="A hűtőfolyadék a hűtő sérült csövein át a szabadba szivárog. A folyadékvesztés súlyosan rontja a hűtést."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Oxidáció látható az erősáramú vagy testcsatlakozásokon."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Lekérdezés folyamatban"/>
         <text name="rms_diagnostic_waiting" text="Várakozik"/>
         <text name="rms_diagnostic_legend_active" text="Aktív hibakód"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktív hibakód"/>
+        <text name="rms_diagnostic_legend_system_active" text="Aktív hibakóddal"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Aktív hibakód nélkül"/>
+        <text name="rms_diagnostic_clear_button" text="Kódok törlése"/>
+        <text name="rms_diagnostic_warning" text="FIGYELMEZTETÉS"/>
+        <text name="rms_diagnostic_clear_warning" text="Az összes hibakód törlődik a vezérlőegység memóriájából."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Az összes hibakód törlődik az összes vezérlőegység memóriájából."/>
+        <text name="rms_diagnostic_accept" text="ELFOGADÁS"/>
+        <text name="rms_diagnostic_cancel" text="MÉGSE"/>
+        <text name="rms_diagnostic_clear_cleared" text="A hibakódok törlése befejeződött."/>
+        <text name="rms_diagnostic_clear_empty" text="A vezérlőegység memóriájában nincs tárolt hibakód."/>
+        <text name="rms_diagnostic_clear_log_title" text="Hibakódok törlése"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Törölt kódok"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktív"/>
         <text name="rms_diagnostic_no_scan" text="Nincs átvizsgálás"/>
         <text name="rms_diagnostic_scan_start" text="Átvizsgálás indítása"/>
         <text name="rms_diagnostic_scan_again" text="Újbóli átvizsgálás"/>
+        <text name="rms_diagnostic_freeze" text="Kimerevített képkocka adatai"/>
+        <text name="rms_diagnostic_freeze_date" text="Dátum (utolsó előfordulás)"/>
+        <text name="rms_diagnostic_freeze_time" text="Időpont (utolsó előfordulás)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Üzemórák"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motorfordulatszám"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorterhelés"/>
+        <text name="rms_diagnostic_freeze_speed" text="Járműsebesség"/>
         <text name="rms_diagnostic_help" text="A hibakód súgója és alkatrészei"/>
         <text name="rms_diagnostic_ecu_label" text="Vezérlőegység:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Üzemanyag-szállítási nyomás"/>
         <text name="rms_diagnostic_spn_110" text="Hűtőfolyadék hőmérséklete"/>
         <text name="rms_diagnostic_spn_111" text="Hűtőfolyadék szintje"/>
-        <text name="rms_diagnostic_spn_1639" text="Ventilátor fordulatszáma"/>
         <text name="rms_diagnostic_spn_168" text="Akkumulátorfeszültség"/>
         <text name="rms_diagnostic_spn_676" text="Izzítórelé"/>
         <text name="rms_diagnostic_spn_167" text="Töltőfeszültség"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="A mechanikus rendszer nem reagál vagy elállítódott"/>
         <text name="rms_diagnostic_fmi_12" text="Hibás eszköz vagy alkatrész"/>
         <text name="rms_diagnostic_fmi_14" text="Különleges utasítások"/>
+        <text name="rms_diagnostic_fmi_15" text="Az adat a normál tartomány felett (legkevésbé súlyos szint)"/>
         <text name="rms_diagnostic_fmi_16" text="Az adat a normál tartomány felett (közepesen súlyos szint)"/>
         <text name="rms_diagnostic_fmi_17" text="Az adat a normál tartomány alatt (legkevésbé súlyos szint)"/>
         <text name="rms_diagnostic_fmi_18" text="Az adat a normál tartomány alatt (közepesen súlyos szint)"/>
         <text name="rms_diagnostic_fmi_31" text="Az állapot fennáll"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="nagyon magas érték"/>
-        <text name="rms_dashboard_fmi_1" text="nagyon alacsony érték"/>
-        <text name="rms_dashboard_fmi_2" text="ingadozó érték"/>
-        <text name="rms_dashboard_fmi_3" text="túl magas feszültség"/>
-        <text name="rms_dashboard_fmi_4" text="túl alacsony feszültség"/>
-        <text name="rms_dashboard_fmi_5" text="szakadás"/>
-        <text name="rms_dashboard_fmi_7" text="nem reagál"/>
-        <text name="rms_dashboard_fmi_12" text="hibás alkatrész"/>
-        <text name="rms_dashboard_fmi_14" text="beavatkozás szükséges"/>
-        <text name="rms_dashboard_fmi_16" text="magas érték"/>
-        <text name="rms_dashboard_fmi_17" text="kissé alacsony érték"/>
-        <text name="rms_dashboard_fmi_18" text="alacsony érték"/>
-        <text name="rms_dashboard_fmi_31" text="hiba áll fenn"/>
         <text name="rms_diagnostic_log_title" text="Kódkiolvasás"/>
         <text name="rms_diagnostic_log_codes" text="Kiolvasott kódok"/>
         <text name="rms_charger_start" text="Töltő csatlakoztatása"/>

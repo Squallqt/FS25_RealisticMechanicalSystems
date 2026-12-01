@@ -57,6 +57,7 @@ SIMULATION
 - Exhaust smoke driven by vehicle age, engine wear, load and active faults: black soot, blue oil or white unburnt fuel; a hot engine makes the air shimmer above its pipe, even with no smoke
 - AdBlue on modern diesels, burnt with the diesel and no longer filled by the diesel nozzle; its gauge beside the fuel lights its lamp below 10 %, and Stage IV and V engines lose power below 2.5 % and more once empty, until AdBlue is poured in
 - On machines with an engine controller or an electric drive, the dashboard shows the time since the last service against its interval, the voltage and the gearbox oil temperature where available. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. The power and coolant gauges reach the same height. Older machines show the lamps of their year.
+- From 1981, the coolant lamp lights orange when the coolant falls to the minimum of the expansion tank, and red for the engine temperature
 - Drivetrain management on tractors: 2WD / 4WD modes, AUTO on tractors from 1993, and differential locks; articulated machines in all-wheel drive at all times
 - Parking brake on every machine: recent CVT and powershift machines apply and release it on their own, the others use a hand brake; left released, the machine can roll down a slope
 - Original reliability shown as Average, Fair, Good or Very good; ease of maintenance as Easy, Average or Demanding, by what your farm repairs on its own. Mechanical condition and service deadlines remain separate
@@ -85,18 +86,23 @@ Changelog 1.0.0.0-beta.4:
 - Added a load limit to CVT tractors at full load
 - Added a sound when fan reversal starts and stops
 - Added a dust cloud from the hood of tractors when the fan reverses
+- Added a low coolant level warning on the coolant lamp, in orange, on machines from 1981
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
 - Improved the power implements take, by their width, speed and what they take in
 - Improved the readability of the engine remapping chart
 - Changed messages to show only what no lamp, sound or player action already tells
 - Changed the fan reversal key to no longer restart a reversal already running
 - Changed the Exhaust Smoke setting so each player sets it for their own game
+- Changed water pump failures: a worn bearing rumbles then seizes, a leaking seal only loses coolant
+- Changed the diagnostic tool to read coolant codes from the engine temperature and coolant level
 - Removed the Warning Messages setting
 - Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
 - Fixed machines parked in some farm buildings aging as if they were outdoors
 - Fixed incomplete greasing schedules and incorrect next greasing dates
 - Fixed the power of a remap or a return to stock only applying after reloading the savegame
 - Fixed AdBlue and full particulate filter derating not always reducing the engine's power
+- Fixed the coolant lamp lighting on a cold engine with a full coolant tank
+- Fixed a coolant leak reducing the engine cooling before the expansion tank was empty
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -148,6 +154,7 @@ SIMULATION
 - Abgasrauch nach Fahrzeugalter, Motorverschleiß, Last und aktiven Defekten: schwarzer Ruß, blaues Öl oder weißer unverbrannter Kraftstoff; ein warmer Motor lässt die Luft über dem Auspuff flimmern, auch ohne Rauch
 - AdBlue bei modernen Dieselmotoren, mit dem Diesel verbraucht und nicht mehr von der Dieselzapfpistole gefüllt; seine Anzeige neben dem Kraftstoff schaltet unter 10 % die Kontrollleuchte ein, und Motoren der Stufen IV und V verlieren unter 2,5 % Leistung und leer noch mehr, bis AdBlue nachgefüllt wird
 - Bei Maschinen mit Motorsteuergerät oder Elektroantrieb zeigt das Armaturenbrett die Zeit seit der letzten Wartung im Verhältnis zum Intervall sowie die Spannung und, falls vorhanden, die Getriebeöltemperatur. Die Karte zeigt die Nenndrehzahl der Zapfwelle oder des Vorsatzantriebs. Das Symbol leuchtet grün, sobald der Antrieb läuft. Ein Strich zeigt an, dass die Drehzahl nicht verfügbar ist. Je nach Ausstattung erscheinen auch der Antriebsmodus und der Radschlupf. Leistungs- und Kühlmittelanzeige reichen gleich hoch. Ältere Maschinen zeigen die Kontrollleuchten ihres Baujahrs.
+- Ab 1981 leuchtet die Kühlmittelkontrollleuchte orange, wenn das Kühlmittel auf das Minimum des Ausgleichsbehälters fällt, und rot bei zu hoher Motortemperatur
 - Antriebsstrangverwaltung für Traktoren: Hinterradantrieb / Allrad, AUTO bei Traktoren ab Baujahr 1993, und Differentialsperren; knickgelenkte Maschinen fahren immer mit Allrad
 - Feststellbremse an jeder Maschine: Neuere Maschinen mit CVT- oder Powershift-Getriebe ziehen und lösen sie von selbst, die anderen haben eine Handbremse; ist sie gelöst, kann die Maschine am Hang wegrollen
 - Ursprüngliche Zuverlässigkeit als Durchschnittlich, Ordentlich, Gut oder Sehr gut; Wartbarkeit als Einfach, Durchschnittlich oder Anspruchsvoll, je nachdem, was der eigene Betrieb selbst repariert. Mechanischer Zustand und Wartungsfristen bleiben getrennt
@@ -176,18 +183,23 @@ Changelog 1.0.0.0-beta.4:
 - Lastgrenzregelung für CVT-Traktoren bei Volllast hinzugefügt
 - Geräusch zu Beginn und am Ende der Lüfterumkehr hinzugefügt
 - Staubwolke aus der Motorhaube von Traktoren bei der Lüfterumkehr hinzugefügt
+- Warnung bei niedrigem Kühlmittelstand an der Kühlmittelkontrollleuchte, in Orange, an Maschinen ab 1981 hinzugefügt
 - Motorlast von Leistungsanzeige, Kabinenbildschirmen und Motorklang an allen Maschinen verbessert
 - Leistungsbedarf der Geräte nach Arbeitsbreite, Geschwindigkeit und aufgenommener Menge verbessert
 - Lesbarkeit des Diagramms zur Motoroptimierung verbessert
 - Meldungen geändert: Sie zeigen nur noch, was keine Kontrollleuchte, kein Ton und keine Aktion des Spielers schon anzeigt
 - Lüfterumkehrtaste geändert: Sie startet eine laufende Umkehr nicht mehr neu
 - Einstellung Abgasrauch geändert: Jeder Spieler stellt sie für sein eigenes Spiel ein
+- Wasserpumpenausfälle geändert: Ein verschlissenes Lager brummt und frisst sich dann fest, eine undichte Dichtung verliert nur Kühlmittel
+- Diagnosegerät geändert: Es liest die Kühlmittelcodes aus Motortemperatur und Kühlmittelstand
 - Einstellung Warnmeldungen entfernt
 - Ausfall der Getriebe- oder Hydraulikpumpe durch Ölüberhitzung vor dem Aufleuchten der Ölkontrollleuchte behoben
 - Fehler behoben, durch den in manchen Hofgebäuden abgestellte Maschinen wie im Freien alterten
 - Unvollständige Schmierpläne und falsche Angaben zur nächsten Schmierung korrigiert
 - Fehler behoben, durch den die Leistung einer Motoroptimierung oder der Rückkehr zum Serienstand erst nach dem Neuladen des Spielstands galt
 - Fehler behoben, durch den die Leistungsreduzierung bei AdBlue-Mangel oder vollem Partikelfilter die Motorleistung nicht immer verringerte
+- Fehler behoben, durch den die Kühlmittelkontrollleuchte bei kaltem Motor und vollem Ausgleichsbehälter aufleuchtete
+- Fehler behoben, durch den ein Kühlmittelleck die Motorkühlung verringerte, bevor der Ausgleichsbehälter leer war
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -239,6 +251,7 @@ SIMULATION
 - Fumée d'échappement pilotée par l'âge du véhicule, l'usure moteur, la charge et les pannes actives : suie noire, huile bleue ou carburant imbrûlé blanc ; un moteur chaud fait trembler l'air au-dessus de son pot, même sans fumée
 - AdBlue sur les diesels récents, consommé avec le gazole et que le pistolet à gazole ne remplit plus ; sa jauge à côté du carburant allume son voyant sous 10 %, et les moteurs de phase IV et V perdent de la puissance sous 2,5 % et davantage à vide, jusqu'au plein d'AdBlue
 - Avec un calculateur moteur ou une motorisation électrique, le tableau de bord affiche le temps écoulé depuis le dernier entretien par rapport à son intervalle, la tension et la température d’huile de boîte selon l’équipement. La carte transmission indique le régime nominal de la prise de force ou de l’entraînement de coupe. Le symbole passe au vert quand l’entraînement tourne. Un tiret indique un régime indisponible. La carte affiche aussi le mode de transmission et le patinage selon l’équipement. Les jauges de puissance et de température d’eau montent à la même hauteur. Les machines plus anciennes affichent les voyants de leur époque.
+- À partir de 1981, le voyant d’eau s’allume en orange quand le liquide de refroidissement tombe au minimum du vase d’expansion, et en rouge pour la température moteur
 - Gestion de transmission sur les tracteurs : modes 2RM / 4RM, AUTO sur les tracteurs dès 1993, et blocages de différentiel ; machines articulées en transmission intégrale permanente
 - Frein de parking sur toutes les machines : les machines récentes à transmission CVT ou Powershift le serrent et le desserrent toutes seules, les autres ont un frein à main ; desserré, la machine peut partir dans la pente
 - Fiabilité d’origine affichée comme Moyenne, Correcte, Bonne ou Très bonne ; facilité d’entretien comme Facile, Moyenne ou Exigeante, selon ce que votre ferme répare elle-même. L’état mécanique et les échéances d’entretien restent distincts
@@ -267,18 +280,23 @@ Changelog 1.0.0.0-beta.4 :
 - Ajout d'une limite de charge aux tracteurs à variation continue à pleine charge
 - Ajout d'un son au début et à la fin de l'inversion du ventilateur
 - Ajout d'un nuage de poussière sortant du capot des tracteurs à l'inversion du ventilateur
+- Ajout d'une alerte de niveau bas de liquide de refroidissement sur le voyant d'eau, en orange, sur les machines de 1981 et après
 - Amélioration de la charge du moteur sur la jauge de puissance, les écrans de cabine et le son de toutes les machines
 - Amélioration de la puissance que prennent les outils, selon leur largeur, leur vitesse et ce qu'ils ramassent
 - Amélioration de la lisibilité du graphique de reprogrammation moteur
 - Modification des messages, qui ne montrent plus que ce qu'aucun voyant, son ou geste du joueur ne dit déjà
 - Modification de la touche d'inversion du ventilateur, qui ne relance plus une inversion en cours
 - Modification du réglage Fumée d'échappement, que chaque joueur règle pour son propre jeu
+- Modification des pannes de pompe à eau : un roulement usé gronde puis grippe, un joint qui fuit ne fait que perdre du liquide
+- Modification de la valise, qui lit les codes de refroidissement sur la température moteur et le niveau de liquide
 - Suppression du réglage Messages d'avertissement
 - Correction de la surchauffe d'huile qui faisait tomber en panne la pompe de boîte ou hydraulique avant l'allumage du voyant
 - Correction des machines garées dans certains bâtiments de ferme qui vieillissaient comme dehors
 - Correction des échéances de graissage manquantes et du délai avant le prochain graissage
 - Correction de la puissance d'une reprogrammation ou d'un retour à l'origine appliquée seulement au rechargement de la partie
 - Correction du bridage AdBlue et du filtre à particules plein qui ne réduisait pas toujours la puissance du moteur
+- Correction du voyant d'eau qui s'allumait moteur froid et vase plein
+- Correction d'une fuite de liquide de refroidissement qui réduisait le refroidissement avant que le vase soit vide
 ]]></fr>
 
     </description>

@@ -323,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Som en standardinspeksjon"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Uten avlesing av feilkoder"/>
         <text name="rms_ws_levels_included" text="Inkludert"/>
+        <text name="rms_ws_quote_included" text="Inkludert"/>
         <text name="rms_ws_levels_mechanical" text="Mekaniske"/>
         <text name="rms_ws_levels_every_level" text="På hvert nivå: kjøler renset og smøring."/>
         <text name="rms_ws_quality_part_wear" text="Delens slitasje"/>
@@ -779,11 +780,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kjølevæske lekker gjennom toppakningen ut av motoren. Tapet av kjølevæske er stort og truer kjølingen."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kjølevæske lekker gjennom toppakningen ut av motoren. Tapet av kjølevæske svekker kjølingen alvorlig."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kjølevæske lekker gjennom vannpumpens tetning ut av motoren. Nivået begynner å synke."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kjølevæske lekker gjennom vannpumpens tetning ut av motoren. Tapet av kjølevæske svekker kjølingen."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kjølevæske lekker gjennom vannpumpens tetning ut av motoren. Nivået synker."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kjølevæske lekker gjennom vannpumpens tetning ut av motoren. Tapet av kjølevæske er stort og truer kjølingen."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kjølevæske lekker gjennom vannpumpens tetning ut av motoren. Tapet av kjølevæske svekker kjølingen alvorlig."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Kjølevæske lekker gjennom radiatorens skadde rør ut av motoren. Nivået begynner å synke."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kjølevæske lekker gjennom radiatorens skadde rør ut av motoren. Tapet av kjølevæske svekker kjølingen."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Kjølevæske lekker gjennom radiatorens skadde rør ut av motoren. Nivået synker."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Kjølevæske lekker gjennom radiatorens skadde rør ut av motoren. Tapet av kjølevæske er stort og truer kjølingen."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Kjølevæske lekker gjennom radiatorens skadde rør ut av motoren. Tapet av kjølevæske svekker kjølingen alvorlig."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Det er synlig oksidasjon på strøm- eller jordforbindelser."/>
@@ -1013,9 +1014,30 @@
         <text name="rms_diagnostic_querying" text="Spør"/>
         <text name="rms_diagnostic_waiting" text="Venter"/>
         <text name="rms_diagnostic_legend_active" text="Aktiv feilkode"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktiv feilkode"/>
+        <text name="rms_diagnostic_legend_system_active" text="Med aktive feilkoder"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Uten aktive feilkoder"/>
+        <text name="rms_diagnostic_clear_button" text="Slett koder"/>
+        <text name="rms_diagnostic_warning" text="ADVARSEL"/>
+        <text name="rms_diagnostic_clear_warning" text="Alle feilkoder slettes fra minnet i styreenheten."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alle feilkoder slettes fra minnet i alle styreenhetene."/>
+        <text name="rms_diagnostic_accept" text="GODTA"/>
+        <text name="rms_diagnostic_cancel" text="AVBRYT"/>
+        <text name="rms_diagnostic_clear_cleared" text="Slettingen av feilkoder er fullført."/>
+        <text name="rms_diagnostic_clear_empty" text="Ingen feilkoder er lagret i styreenhetens minne."/>
+        <text name="rms_diagnostic_clear_log_title" text="Sletting av feilkoder"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Slettede koder"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen skanning"/>
         <text name="rms_diagnostic_scan_start" text="Start skanning"/>
         <text name="rms_diagnostic_scan_again" text="Skann på nytt"/>
+        <text name="rms_diagnostic_freeze" text="Fryserammedata"/>
+        <text name="rms_diagnostic_freeze_date" text="Dato (siste forekomst)"/>
+        <text name="rms_diagnostic_freeze_time" text="Klokkeslett (siste forekomst)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Driftstimer"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motorturtall"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorbelastning"/>
+        <text name="rms_diagnostic_freeze_speed" text="Kjøretøyets hastighet"/>
         <text name="rms_diagnostic_help" text="Hjelp og komponenter for feilkoden"/>
         <text name="rms_diagnostic_ecu_label" text="Styreenhet:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1052,7 +1074,6 @@
         <text name="rms_diagnostic_spn_94" text="Drivstofftilførselstrykk"/>
         <text name="rms_diagnostic_spn_110" text="Kjølevæsketemperatur"/>
         <text name="rms_diagnostic_spn_111" text="Kjølevæskenivå"/>
-        <text name="rms_diagnostic_spn_1639" text="Viftehastighet"/>
         <text name="rms_diagnostic_spn_168" text="Batterispenning"/>
         <text name="rms_diagnostic_spn_676" text="Gløderelé"/>
         <text name="rms_diagnostic_spn_167" text="Ladespenning"/>
@@ -1096,24 +1117,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mekanisk system svarer ikke eller er feiljustert"/>
         <text name="rms_diagnostic_fmi_12" text="Defekt enhet eller komponent"/>
         <text name="rms_diagnostic_fmi_14" text="Spesielle instruksjoner"/>
+        <text name="rms_diagnostic_fmi_15" text="Data over normalt område (minst alvorlige nivå)"/>
         <text name="rms_diagnostic_fmi_16" text="Data over normalt område (moderat alvorlig nivå)"/>
         <text name="rms_diagnostic_fmi_17" text="Data under normalt område (minst alvorlige nivå)"/>
         <text name="rms_diagnostic_fmi_18" text="Data under normalt område (moderat alvorlig nivå)"/>
         <text name="rms_diagnostic_fmi_31" text="Tilstand til stede"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="svært høy verdi"/>
-        <text name="rms_dashboard_fmi_1" text="svært lav verdi"/>
-        <text name="rms_dashboard_fmi_2" text="uregelmessig verdi"/>
-        <text name="rms_dashboard_fmi_3" text="for høy spenning"/>
-        <text name="rms_dashboard_fmi_4" text="for lav spenning"/>
-        <text name="rms_dashboard_fmi_5" text="åpen krets"/>
-        <text name="rms_dashboard_fmi_7" text="svarer ikke"/>
-        <text name="rms_dashboard_fmi_12" text="defekt komponent"/>
-        <text name="rms_dashboard_fmi_14" text="inngrep kreves"/>
-        <text name="rms_dashboard_fmi_16" text="høy verdi"/>
-        <text name="rms_dashboard_fmi_17" text="litt lav verdi"/>
-        <text name="rms_dashboard_fmi_18" text="lav verdi"/>
-        <text name="rms_dashboard_fmi_31" text="feil til stede"/>
         <text name="rms_diagnostic_log_title" text="Kodeavlesing"/>
         <text name="rms_diagnostic_log_codes" text="Avleste koder"/>
         <text name="rms_charger_start" text="Koble til laderen"/>

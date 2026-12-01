@@ -20,18 +20,16 @@
                 <Bitmap profile="rms_diagConnectIcon" />
             </Button>
 
-            <Bitmap profile="rms_diagBar" position="231.58px -93.81px" size="2.93px 662.5px" />
+            <Bitmap profile="rms_diagBar" position="227.18px -93.81px" size="7.33px 662.5px" />
             <Bitmap profile="rms_diagBar" position="0px -93.81px" size="231.58px 52.77px" />
             <Bitmap profile="rms_diagMenuIcon" />
             <Text profile="rms_diagMenuTitle" text="$l10n_rms_diagnostic_menu" />
             <Button profile="rms_diagMenuButton" id="menuConnectionButton" position="0px -146.57px" onClick="onClickConnectionPage" text="$l10n_rms_diagnostic_menu_connection">
                 <Bitmap profile="rms_diagMenuButtonBg" />
-                <Bitmap profile="rms_diagMenuButtonMark" id="menuConnectionMark" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
             <Button profile="rms_diagMenuButton" id="menuScanButton" position="0px -199.34px" onClick="onClickScanPage" text="$l10n_rms_diagnostic_menu_scan">
                 <Bitmap profile="rms_diagMenuButtonBg" />
-                <Bitmap profile="rms_diagMenuButtonMark" id="menuScanMark" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
 
@@ -43,15 +41,15 @@
             <GuiElement profile="rms_diagPage" id="connectionPage">
                 <SmoothList profile="rms_diagList" id="machineList" size="606.8px 615.6px" onClick="onClickMachine">
                     <ListItem profile="rms_diagMachineRow" name="machineRow">
-                        <Bitmap profile="rms_diagRowMark" />
-                        <Bitmap profile="rms_diagRowLine" />
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
                         <Text profile="rms_diagMachineName" name="machineName" />
                         <Text profile="rms_diagMachineDistance" name="machineDistance" />
                         <Text profile="rms_diagMachineState" name="machineState" />
                     </ListItem>
                 </SmoothList>
                 <ThreePartBitmap profile="rms_diagSliderBox" position="612.67px -5.86px" size="4.4px 603.87px">
-                    <Slider profile="fs25_listSlider" dataElementId="machineList" />
+                    <Slider profile="rms_diagSlider" dataElementId="machineList" />
                 </ThreePartBitmap>
                 <Text profile="rms_diagEmptyText" id="machineEmptyText" text="$l10n_rms_diagnostic_no_machine" />
 
@@ -70,27 +68,39 @@
             <GuiElement profile="rms_diagPage" id="scanPage">
                 <SmoothList profile="rms_diagList" id="codeList" size="606.8px 577.49px">
                     <ListItem profile="rms_diagSystemRow" name="systemRow">
-                        <Bitmap profile="rms_diagRowLine" />
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
                         <Text profile="rms_diagSystemName" name="systemName" />
                         <Text profile="rms_diagSystemState" name="systemState" />
+                        <Button profile="rms_diagSystemTrash" name="systemTrash">
+                            <Bitmap profile="rms_diagTrashIcon" />
+                        </Button>
                         <Bitmap profile="rms_diagSystemWarning" name="systemWarning" />
                         <Text profile="rms_diagSystemCount" name="systemCount" />
                     </ListItem>
                     <ListItem profile="rms_diagCodeRow" name="codeRow">
-                        <Bitmap profile="rms_diagRowMark" />
-                        <Bitmap profile="rms_diagRowLine" />
-                        <Bitmap profile="rms_diagCodeIcon" />
-                        <Text profile="rms_diagCodeSpn" name="codeSpn" />
-                        <Text profile="rms_diagCodeFmi" name="codeFmi" />
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Bitmap profile="rms_diagCodeIcon" name="codeIcon" />
+                        <Text profile="rms_diagCodeNumber" name="codeNumber" />
+                        <Text profile="rms_diagCodeCount" name="codeCount" />
                         <Text profile="rms_diagCodeText" name="codeText" />
                     </ListItem>
                 </SmoothList>
                 <ThreePartBitmap profile="rms_diagSliderBox" position="612.67px -5.86px" size="4.4px 565.76px">
-                    <Slider profile="fs25_listSlider" dataElementId="codeList" />
+                    <Slider profile="rms_diagSlider" dataElementId="codeList" />
                 </ThreePartBitmap>
                 <Bitmap profile="rms_diagLine" position="0px -577.49px" size="627.32px 1px" id="legendLine" />
-                <Bitmap profile="rms_diagLegendIcon" id="legendIcon" />
-                <Text profile="rms_diagLegendText" id="legendText" text="$l10n_rms_diagnostic_legend_active" />
+                <GuiElement profile="rms_diagLegend" id="legend">
+                    <Bitmap profile="rms_diagLegendSystemIcon" />
+                    <Text profile="rms_diagLegendText" text="$l10n_rms_diagnostic_legend_system_active" />
+                    <Bitmap profile="rms_diagLegendSystemIcon" position="155.33px -8.06px" imageSliceId="rms_Diagnostic.warningInactive" />
+                    <Text profile="rms_diagLegendText" position="182.71px 0px" text="$l10n_rms_diagnostic_legend_system_inactive" />
+                    <Bitmap profile="rms_diagLegendIcon" position="310.66px -8.06px" />
+                    <Text profile="rms_diagLegendText" position="338.04px 0px" text="$l10n_rms_diagnostic_legend_active" />
+                    <Bitmap profile="rms_diagLegendIcon" position="465.99px -8.06px" imageSliceId="rms_Diagnostic.faultInactive" />
+                    <Text profile="rms_diagLegendText" position="493.37px 0px" text="$l10n_rms_diagnostic_legend_inactive" />
+                </GuiElement>
                 <Bitmap profile="rms_diagEmptyIcon" id="emptyIcon" />
                 <Text profile="rms_diagEmptyText" id="emptyText" text="$l10n_rms_diagnostic_no_scan" />
 
@@ -98,10 +108,23 @@
                     <Bitmap profile="rms_diagDetailIcon" id="detailIcon" />
                     <Text profile="rms_diagDetailCode" id="detailCode" />
                     <Text profile="rms_diagDetailText" id="detailText" />
-                    <Bitmap profile="rms_diagHelpBar" />
-                    <Bitmap profile="rms_diagHelpIcon" />
-                    <Text profile="rms_diagHelpText" text="$l10n_rms_diagnostic_help" />
-                    <BoxLayout profile="rms_workshopStack" position="26.38px -184.68px" size="489.55px 255.03px">
+                    <Bitmap profile="rms_diagTabBar" />
+                    <Button profile="rms_diagTab" id="freezeTab" onClick="onClickFreezeTab" text="$l10n_rms_diagnostic_freeze">
+                        <Bitmap profile="rms_diagTabBg" />
+                        <Bitmap profile="rms_diagTabIcon" imageSliceId="rms_Diagnostic.info" />
+                    </Button>
+                    <Button profile="rms_diagTab" id="helpTab" position="271.16px -131.91px" onClick="onClickHelpTab" text="$l10n_rms_diagnostic_help">
+                        <Bitmap profile="rms_diagTabBg" />
+                        <Bitmap profile="rms_diagTabIcon" />
+                    </Button>
+                    <BoxLayout profile="rms_workshopStack" id="freezeLayout" position="0px -170.02px" size="542.31px 266.77px">
+                        <GuiElement profile="rms_workshopBlock" id="freezeRowTemplate" size="542.31px 38.11px">
+                            <Bitmap profile="rms_diagFreezeRowBg" name="background" />
+                            <Text profile="rms_diagFreezeLabel" name="label" />
+                            <Text profile="rms_diagFreezeValue" name="value" />
+                        </GuiElement>
+                    </BoxLayout>
+                    <BoxLayout profile="rms_workshopStack" id="helpLayout" position="26.38px -184.68px" size="489.55px 255.03px">
                         <GuiElement profile="rms_workshopBlock" id="detailFieldTemplate" size="489.55px 42.505px">
                             <Text profile="rms_diagFieldLabel" name="label" position="0px 0px" />
                             <Text profile="rms_diagFieldValue" name="value" position="175.89px 0px" />
@@ -115,6 +138,10 @@
                     <Bitmap profile="rms_diagScanButtonBg" />
                     <Bitmap profile="rms_diagScanButtonIcon" />
                 </Button>
+                <Button profile="rms_diagClearButton" id="clearButton" onClick="onClickClearAll" text="$l10n_rms_diagnostic_clear_button">
+                    <Bitmap profile="rms_diagScanButtonBg" />
+                    <Bitmap profile="rms_diagClearButtonIcon" />
+                </Button>
             </GuiElement>
 
             <Bitmap profile="rms_diagBar" position="0px -756.31px" size="1407.08px 35.18px" />
@@ -123,6 +150,28 @@
             </Button>
             <Text profile="rms_diagStatusText" id="licenceText" position="996.68px -756.31px" size="293.14px 35.18px" />
             <Text profile="rms_diagStatusText" id="timeText" position="1311.81px -756.31px" size="80.61px 35.18px" />
+
+            <GuiElement profile="rms_diagDialog" id="dialogPanel">
+                <GuiElement profile="newLayer" />
+                <Button profile="rms_diagDialogShade" onClick="onClickDialogShade">
+                    <Bitmap profile="rms_diagDialogShadeBg" />
+                </Button>
+                <Bitmap profile="rms_diagDialogBox" />
+                <Bitmap profile="rms_diagDialogIcon" />
+                <Text profile="rms_diagDialogTitle" text="$l10n_rms_diagnostic_warning" />
+                <Bitmap profile="rms_diagBar" position="523.54px -320.74px" size="1px 150px" />
+                <Text profile="rms_diagDialogText" id="dialogText" />
+                <BoxLayout profile="rms_diagDialogButtons" id="dialogButtons">
+                    <Button profile="rms_diagDialogButton" id="dialogAcceptButton" onClick="onClickDialogAccept" text="$l10n_rms_diagnostic_accept">
+                        <Bitmap profile="rms_diagDialogButtonFrame" />
+                        <Bitmap profile="rms_diagDialogButtonBg" />
+                    </Button>
+                    <Button profile="rms_diagDialogButton" id="dialogCancelButton" onClick="onClickDialogCancel" text="$l10n_rms_diagnostic_cancel">
+                        <Bitmap profile="rms_diagDialogButtonFrame" />
+                        <Bitmap profile="rms_diagDialogButtonBg" />
+                    </Button>
+                </BoxLayout>
+            </GuiElement>
         </GuiElement>
     </GuiElement>
 </GUI>

@@ -1484,11 +1484,11 @@ addBreakdown("CYLINDER_LINERS", {
         { "EXHAUST_OIL", 0.5, branch = 1 }, { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.25, branch = 2 }, { "EXHAUST_UNBURNT", 0.3, branch = 2 },
         { "PISTON_SLAP_NOISE_EFFECT", 0.8, branch = 1 },
-        lamps = { { db.ENGINE, color.WARNING, branch = 1 }, { db.COOLANT, color.WARNING, branch = 2 } }, hint = true },
+        lamps = { { db.ENGINE, color.WARNING, branch = 1 } }, hint = true },
     { renews = { "PISTONS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "ENGINE_FAILURE", 1.0, { disableAi = true, starter = true }, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, { "EXHAUST_UNBURNT", 0.5, branch = 2 },
-        lamps = { { db.ENGINE, color.CRITICAL, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 } }, hint = true }
+        lamps = { { db.ENGINE, color.CRITICAL, branch = 1 } }, hint = true }
 })
 
 addBreakdown("INLET_VALVES", {
@@ -1567,14 +1567,10 @@ addBreakdown("CYLINDER_HEAD", {
         { "COOLANT_LEAK_RATE", 0.08, branch = 3 }, hint = true },
     { { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 }, { "ENGINE_HARD_START_MODIFIER", 6, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.25, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
-        { "COOLANT_LEAK_RATE", 0.25, branch = 3 }, { "EXHAUST_UNBURNT", 0.3, branch = 1 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.WARNING, branch = 2 }, { db.COOLANT, color.WARNING, branch = 3 } },
-        hint = true },
+        { "COOLANT_LEAK_RATE", 0.25, branch = 3 }, { "EXHAUST_UNBURNT", 0.3, branch = 1 }, hint = true },
     { { "ENGINE_TORQUE_MODIFIER", -0.22, branch = 1 }, { "ENGINE_HARD_START_MODIFIER", 9, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.8, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
-        { "COOLANT_LEAK_RATE", 0.8, branch = 3 }, { "EXHAUST_UNBURNT", 0.5, branch = 1 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 }, { db.COOLANT, color.CRITICAL, branch = 3 } },
-        hint = true }
+        { "COOLANT_LEAK_RATE", 0.8, branch = 3 }, { "EXHAUST_UNBURNT", 0.5, branch = 1 }, hint = true }
 })
 
 addBreakdown("CYLINDER_HEAD_GASKET", {
@@ -1588,15 +1584,11 @@ addBreakdown("CYLINDER_HEAD_GASKET", {
         { "COOLANT_LEAK_RATE", 0.08, branch = 3 }, hint = true },
     { { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 }, { "ENGINE_HARD_START_MODIFIER", 6, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.25, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
-        { "COOLANT_LEAK_RATE", 0.25, branch = 3 }, { "EXHAUST_UNBURNT", 0.3, branch = 1 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.WARNING, branch = 2 }, { db.COOLANT, color.WARNING, branch = 3 } },
-        hint = true },
+        { "COOLANT_LEAK_RATE", 0.25, branch = 3 }, { "EXHAUST_UNBURNT", 0.3, branch = 1 }, hint = true },
     { renews = { "CYLINDER_HEAD" },
         { "ENGINE_TORQUE_MODIFIER", -0.22, branch = 1 }, { "ENGINE_HARD_START_MODIFIER", 9, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.8, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
-        { "COOLANT_LEAK_RATE", 0.8, branch = 3 }, { "EXHAUST_UNBURNT", 0.5, branch = 1 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 }, { db.COOLANT, color.CRITICAL, branch = 3 } },
-        hint = true }
+        { "COOLANT_LEAK_RATE", 0.8, branch = 3 }, { "EXHAUST_UNBURNT", 0.5, branch = 1 }, hint = true }
 })
 
 addBreakdown("MAIN_BEARINGS", {
@@ -2411,30 +2403,26 @@ addBreakdown("THERMOSTAT_MALFUNCTION", {
     { { "THERMOSTAT_STUCK_EFFECT", -1.0, { stuckPosition = 1.0 }, branch = 1 },
         { "THERMOSTAT_HEALTH_MODIFIER", -0.3, branch = 2 } },
     { { "THERMOSTAT_STUCK_EFFECT", -1.0, { stuckPosition = 1.0 }, branch = 1 },
-        { "THERMOSTAT_HEALTH_MODIFIER", -0.6, branch = 2 }, lamps = { { db.WARNING, color.WARNING, branch = 2 } } },
+        { "THERMOSTAT_HEALTH_MODIFIER", -0.6, branch = 2 } },
     { { "THERMOSTAT_STUCK_EFFECT", -1.0, { stuckPosition = 1.0 }, branch = 1 },
-        { "THERMOSTAT_HEALTH_MODIFIER", -0.8, branch = 2 }, lamps = { { db.COOLANT, color.WARNING, branch = 2 } } },
+        { "THERMOSTAT_HEALTH_MODIFIER", -0.8, branch = 2 } },
     { { "THERMOSTAT_STUCK_EFFECT", -1.0, { stuckPosition = 1.0 }, branch = 1 },
-        { "THERMOSTAT_STUCK_EFFECT", -1.0, { stuckPosition = 0.0 }, branch = 2 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 2 } } }
+        { "THERMOSTAT_STUCK_EFFECT", -1.0, { stuckPosition = 0.0 }, branch = 2 } }
 })
 
 addBreakdown("COOLANT_HOSE_FAILURE", {
     system = systems.COOLING, part = parts.COOLANT_HOSES, isApplicable = always,
         causes = { primary = { "ohf" }, secondary = {} }, component = "HYDRAULIC_GASKET", branches = 2, progress = 0.6,
-        hints = { [1] = "coolant_leak", [2] = "thermal_water_pump" }
+        hints = { [1] = "coolant_leak" }
 }, {
     { { "COOLANT_LEAK_RATE", 0.02, branch = 1 }, { "RADIATOR_HEALTH_MODIFIER", -0.2, branch = 2 },
         { "COOLANT_STEAM_NOISE_EFFECT", 0.3, branch = 1 }, hint = true },
     { { "COOLANT_LEAK_RATE", 0.08, branch = 1 }, { "RADIATOR_HEALTH_MODIFIER", -0.4, branch = 2 },
-        { "COOLANT_STEAM_NOISE_EFFECT", 0.5, branch = 1 }, lamps = { { db.COOLANT, color.WARNING, branch = 2 } },
-        hint = true },
+        { "COOLANT_STEAM_NOISE_EFFECT", 0.5, branch = 1 }, hint = true },
     { { "COOLANT_LEAK_RATE", 0.25, branch = 1 }, { "RADIATOR_HEALTH_MODIFIER", -0.6, branch = 2 },
-        { "COOLANT_STEAM_NOISE_EFFECT", 0.8, branch = 1 },
-        lamps = { { db.COOLANT, color.WARNING, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 } }, hint = true },
+        { "COOLANT_STEAM_NOISE_EFFECT", 0.8, branch = 1 }, hint = true },
     { { "COOLANT_LEAK_RATE", 0.8, branch = 1 }, { "RADIATOR_HEALTH_MODIFIER", -0.85, branch = 2 },
-        { "COOLANT_STEAM_NOISE_EFFECT", 1.0, branch = 1 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 } }, hint = true }
+        { "COOLANT_STEAM_NOISE_EFFECT", 1.0, branch = 1 }, hint = true }
 })
 
 addBreakdown("EXPANSION_TANK_FAILURE", {
@@ -2444,10 +2432,8 @@ addBreakdown("EXPANSION_TANK_FAILURE", {
 }, {
     { { "COOLANT_LEAK_RATE", 0.02, branch = 1 }, { "COOLANT_LEAK_RATE", 0.02, branch = 2 }, hint = true },
     { { "COOLANT_LEAK_RATE", 0.08, branch = 1 }, { "COOLANT_LEAK_RATE", 0.08, branch = 2 }, hint = true },
-    { { "COOLANT_LEAK_RATE", 0.25, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
-        lamps = { { db.COOLANT, color.WARNING, branch = 1 }, { db.COOLANT, color.WARNING, branch = 2 } }, hint = true },
-    { { "COOLANT_LEAK_RATE", 0.8, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 } }, hint = true }
+    { { "COOLANT_LEAK_RATE", 0.25, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 }, hint = true },
+    { { "COOLANT_LEAK_RATE", 0.8, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, hint = true }
 })
 
 addBreakdown("ACCESSORY_BELT_FAILURE", {
@@ -2456,11 +2442,11 @@ addBreakdown("ACCESSORY_BELT_FAILURE", {
 }, {
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.2 }, { "RADIATOR_HEALTH_MODIFIER", -0.2 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.3 } },
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, { "RADIATOR_HEALTH_MODIFIER", -0.4 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.5 },
-        lamps = { { db.BATTERY, color.WARNING }, { db.COOLANT, color.WARNING } } },
+        lamps = { { db.BATTERY, color.WARNING } } },
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 }, { "RADIATOR_HEALTH_MODIFIER", -0.6 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.8 },
-        lamps = { { db.BATTERY, color.CRITICAL }, { db.COOLANT, color.CRITICAL } } },
+        lamps = { { db.BATTERY, color.CRITICAL } } },
     { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 }, { "RADIATOR_HEALTH_MODIFIER", -0.85 },
-        lamps = { { db.BATTERY, color.CRITICAL }, { db.COOLANT, color.CRITICAL } } }
+        lamps = { { db.BATTERY, color.CRITICAL } } }
 })
 
 addBreakdown("FAN_BLADE_FAILURE", {
@@ -2468,10 +2454,9 @@ addBreakdown("FAN_BLADE_FAILURE", {
         causes = { primary = {}, secondary = { "ohf", "sf" } }, component = "IMPELLER", progress = 0.9
 }, {
     { { "FAN_CLUTCH_MODIFIER", -0.1 }, { "FAN_BLADE_NOISE_EFFECT", 0.3 } },
-    { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_BLADE_NOISE_EFFECT", 0.5 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "FAN_CLUTCH_MODIFIER", -0.3 }, { "FAN_BLADE_NOISE_EFFECT", 0.8 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "FAN_CLUTCH_MODIFIER", -0.5 }, { "FAN_BLADE_NOISE_EFFECT", 1.0 }, renews = { "RADIATOR_CORE" },
-        lamps = { { db.COOLANT, color.CRITICAL } } }
+    { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_BLADE_NOISE_EFFECT", 0.5 } },
+    { { "FAN_CLUTCH_MODIFIER", -0.3 }, { "FAN_BLADE_NOISE_EFFECT", 0.8 } },
+    { { "FAN_CLUTCH_MODIFIER", -0.5 }, { "FAN_BLADE_NOISE_EFFECT", 1.0 }, renews = { "RADIATOR_CORE" } }
 })
 
 addBreakdown("ELECTRIC_COOLING_FAN_FAILURE", {
@@ -2479,9 +2464,9 @@ addBreakdown("ELECTRIC_COOLING_FAN_FAILURE", {
         causes = { primary = {}, secondary = { "ohf", "sf" } }, component = "DC_MOTOR", progress = 1.2
 }, {
     { { "FAN_CLUTCH_MODIFIER", -0.1 } },
-    { { "FAN_CLUTCH_MODIFIER", -0.2 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "FAN_CLUTCH_MODIFIER", -0.3 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "FAN_CLUTCH_MODIFIER", -0.5 }, lamps = { { db.COOLANT, color.CRITICAL } } }
+    { { "FAN_CLUTCH_MODIFIER", -0.2 } },
+    { { "FAN_CLUTCH_MODIFIER", -0.3 } },
+    { { "FAN_CLUTCH_MODIFIER", -0.5 } }
 })
 
 addBreakdown("FAN_CLUTCH_FAILURE", {
@@ -2489,9 +2474,9 @@ addBreakdown("FAN_CLUTCH_FAILURE", {
         causes = { primary = { "hcf" }, secondary = { "ohf", "sf" } }, component = "MAGNETIC_CLUTCH", progress = 0.9
 }, {
     { { "FAN_CLUTCH_MODIFIER", -0.1 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.6 } },
-    { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.8 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "FAN_CLUTCH_MODIFIER", -0.3 }, { "FAN_CLUTCH_NOISE_EFFECT", 1.0 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "FAN_CLUTCH_MODIFIER", -0.5 }, lamps = { { db.COOLANT, color.CRITICAL } } }
+    { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.8 } },
+    { { "FAN_CLUTCH_MODIFIER", -0.3 }, { "FAN_CLUTCH_NOISE_EFFECT", 1.0 } },
+    { { "FAN_CLUTCH_MODIFIER", -0.5 } }
 })
 
 addBreakdown("COOLANT_PUMP_FAILURE", {
@@ -2499,9 +2484,9 @@ addBreakdown("COOLANT_PUMP_FAILURE", {
         causes = { primary = {}, secondary = { "ohf", "sf" } }, component = "CENTRIFUGAL_PUMP", progress = 1.2
 }, {
     { { "RADIATOR_HEALTH_MODIFIER", -0.2 } },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.4 }, lamps = { { db.COOLANT, color.WARNING } } },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.6 }, lamps = { { db.COOLANT, color.CRITICAL } } },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.85 }, lamps = { { db.COOLANT, color.CRITICAL } } }
+    { { "RADIATOR_HEALTH_MODIFIER", -0.4 } },
+    { { "RADIATOR_HEALTH_MODIFIER", -0.6 } },
+    { { "RADIATOR_HEALTH_MODIFIER", -0.85 } }
 })
 
 addBreakdown("THERMAL_WATER_PUMP", {
@@ -2509,13 +2494,14 @@ addBreakdown("THERMAL_WATER_PUMP", {
         causes = { primary = { "sf" }, secondary = {} }, component = "ENGINE_WATER_PUMP", branches = 3, progress = 1.2,
         hints = { [2] = "thermal_water_pump" }
 }, {
-    { { "RADIATOR_HEALTH_MODIFIER", -0.2 }, { "COOLANT_LEAK_RATE", 0.02, branch = 2 }, hint = true },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.4 }, { "COOLANT_LEAK_RATE", 0.08, branch = 2 },
-        { "WATER_PUMP_BEARING_NOISE_EFFECT", 0.5, branch = 3 }, lamps = { { db.COOLANT, color.WARNING } }, hint = true },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.6 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
-        { "WATER_PUMP_BEARING_NOISE_EFFECT", 0.8, branch = 3 }, lamps = { { db.COOLANT, color.CRITICAL } }, hint = true },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.85 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
-        { "WATER_PUMP_BEARING_NOISE_EFFECT", 1.0, branch = 3 }, lamps = { { db.COOLANT, color.CRITICAL } }, hint = true }
+    { { "RADIATOR_HEALTH_MODIFIER", -0.2, branch = 1 }, { "COOLANT_LEAK_RATE", 0.02, branch = 2 }, hint = true },
+    { { "RADIATOR_HEALTH_MODIFIER", -0.4, branch = 1 }, { "COOLANT_LEAK_RATE", 0.08, branch = 2 },
+        { "WATER_PUMP_BEARING_NOISE_EFFECT", 0.5, branch = 3 }, hint = true },
+    { { "RADIATOR_HEALTH_MODIFIER", -0.6, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
+        { "WATER_PUMP_BEARING_NOISE_EFFECT", 0.8, branch = 3 }, { "COOLANT_LEAK_RATE", 0.02, branch = 3 }, hint = true },
+    { { "RADIATOR_HEALTH_MODIFIER", -0.85, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
+        { "RADIATOR_HEALTH_MODIFIER", -1.0, branch = 3 }, { "BELT_SQUEAL_NOISE_EFFECT", 1.0, branch = 3 },
+        { "COOLANT_LEAK_RATE", 0.02, branch = 3 }, hint = true }
 })
 
 addBreakdown("RADIATOR_CORE", {
@@ -2525,10 +2511,8 @@ addBreakdown("RADIATOR_CORE", {
 }, {
     { { "RADIATOR_HEALTH_MODIFIER", -0.2, branch = 1 }, { "COOLANT_LEAK_RATE", 0.02, branch = 2 }, hint = true },
     { { "RADIATOR_HEALTH_MODIFIER", -0.4, branch = 1 }, { "COOLANT_LEAK_RATE", 0.08, branch = 2 }, hint = true },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.6, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.WARNING, branch = 2 } }, hint = true },
-    { { "RADIATOR_HEALTH_MODIFIER", -0.85, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
-        lamps = { { db.COOLANT, color.CRITICAL, branch = 1 }, { db.COOLANT, color.CRITICAL, branch = 2 } }, hint = true }
+    { { "RADIATOR_HEALTH_MODIFIER", -0.6, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 }, hint = true },
+    { { "RADIATOR_HEALTH_MODIFIER", -0.85, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, hint = true }
 })
 
 addBreakdown("FUEL_PUMP_MALFUNCTION", {

@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。循環不足で過熱するおそれがあります。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。循環が大きく損なわれ、冷却能力が大きく低下しています。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="ウォーターポンプに軽度の不具合が発生しています。ウォーターポンプのシールの周囲に、少量の冷却液の跡が現れます。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。冷却液がウォーターポンプのシールから流れ出し、液面が下がって循環が弱まります。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。ウォーターポンプのシールから出た冷却液が周囲に目立つ跡を残し、液面が下がって循環が弱まり、過熱のおそれが高まります。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。冷却液がウォーターポンプのシールから流れ出し、液面が下がっています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。ウォーターポンプのシールから出た冷却液が周囲に目立つ跡を残し、液面が急速に下がって過熱のおそれがあります。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。ウォーターポンプのシールから大量の冷却液が流れ、回路が液体を失って循環ではエンジンを十分に冷やせなくなります。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="ウォーターポンプに軽度の不具合が発生しています。不具合はまだ分かりにくく、点検が必要です。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。ポンプの軸受の隙間が増え、循環が減っています。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。循環不足で過熱するおそれがあります。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。循環が大きく損なわれ、冷却能力が大きく低下しています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。ポンプの軸受の隙間が増え、うなり音がしています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。ポンプの軸受が大きくうなり、水抜き穴から冷却液がにじみ出ています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。ポンプの軸受が焼き付いてポンプが回らなくなり、ベルトがプーリーの上で滑って、エンジンが急速に過熱します。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="ラジエーターコアに軽度の不具合が発生しています。点検で表面の損傷が分かります。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="ラジエーターコアに中度の不具合が発生しています。冷却液から取り除く熱が減っています。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="ラジエーターコアに重度の不具合が発生しています。熱を逃がしにくくなり、過熱のおそれが高まります。"/>

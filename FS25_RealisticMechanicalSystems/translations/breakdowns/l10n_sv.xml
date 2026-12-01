@@ -402,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Allvarligt haveri i vattenpumpen. Otillräcklig cirkulation ger risk för överhettning."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritiskt haveri i vattenpumpen. Cirkulationen är kraftigt försämrad och kylningen är mycket nedsatt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lätt haveri i vattenpumpen. Lätta spår av kylvätska syns runt vattenpumpens tätning."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Måttligt haveri i vattenpumpen. Kylvätska läcker genom vattenpumpens tätning; nivån sjunker och cirkulationen blir mindre effektiv."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Allvarligt haveri i vattenpumpen. Läckaget vid vattenpumpens tätning lämnar tydliga spår runt pumpen; nivån sjunker och den svagare cirkulationen ökar risken för överhettning."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Måttligt haveri i vattenpumpen. Kylvätska läcker genom vattenpumpens tätning; nivån sjunker."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Allvarligt haveri i vattenpumpen. Läckaget vid vattenpumpens tätning lämnar tydliga spår runt pumpen; nivån sjunker snabbt och motorn riskerar att överhettas."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritiskt haveri i vattenpumpen. Vattenpumpens tätning läcker kraftigt; kretsen förlorar vätska och cirkulationen kan inte längre kyla motorn ordentligt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lätt haveri i vattenpumpen. Felet märks ännu knappt och kräver kontroll."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Måttligt haveri i vattenpumpen. Pumpens lager får glapp och cirkulationen minskar."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Allvarligt haveri i vattenpumpen. Otillräcklig cirkulation ger risk för överhettning."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritiskt haveri i vattenpumpen. Cirkulationen är kraftigt försämrad och kylningen är mycket nedsatt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Måttligt haveri i vattenpumpen. Pumpens lager får glapp och brummar."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Allvarligt haveri i vattenpumpen. Pumpens lager brummar kraftigt och kylvätska sipprar ut ur dräneringshålet."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritiskt haveri i vattenpumpen. Pumpens lager har skurit: pumpen roterar inte längre, remmen slirar på remskivan och motorn överhettas snabbt."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lätt haveri i kylarpaketet. Kontrollen visar en skadad yta."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Måttligt haveri i kylarpaketet. Det avger mindre värme."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Allvarligt haveri i kylarpaketet. Det avger värme dåligt och risken för överhettning ökar."/>

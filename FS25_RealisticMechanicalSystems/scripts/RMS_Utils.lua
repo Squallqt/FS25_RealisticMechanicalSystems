@@ -2301,6 +2301,8 @@ function RMS_Utils.getLogTypePresentation(entry)
         return g_i18n:getText("rms_spec_state_remap"), RMS_Utils.COLOR.HIGHLIGHT, "gui.storeAttribute_power"
     elseif entryType == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
         return g_i18n:getText("rms_diagnostic_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.stethoscope"
+    elseif entryType == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
+        return g_i18n:getText("rms_diagnostic_clear_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.trash"
     end
 
     return "-", {1, 1, 1, 1}, "gui.icon_ingameMenu_options"
