@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="засорённый фильтр"/>
         <text name="rms_warranty_oil" text="неподходящее моторное масло"/>
         <text name="rms_warranty_header_engagement" text="жатка включена выше холостых оборотов"/>
+        <text name="rms_warranty_oil_pressure" text="слишком низкое давление масла"/>
         <text name="rms_warranty_trailer" text="слишком тяжёлый прицеп"/>
         <text name="rms_warranty_aftermarket_part" text="неоригинальная деталь"/>
         <text name="rms_warranty_used_part" text="подержанная деталь"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Смазано"/>
         <text name="rms_grease_hud_greased" text="Смазано"/>
         <text name="rms_unit_milliliterShort" text="мл"/>
+        <text name="rms_unit_bar" text="бар"/>
         <text name="rms_air_blower_name" text="Воздуходувка"/>
         <text name="rms_air_blower_no_vehicle" text="Нет техники в зоне очистки"/>
         <text name="rms_air_blower_function" text="Используется для очистки радиаторов и воздушных фильтров"/>

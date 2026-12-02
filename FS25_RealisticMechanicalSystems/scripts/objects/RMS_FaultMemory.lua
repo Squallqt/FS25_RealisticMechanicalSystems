@@ -40,7 +40,8 @@ local function captureFreeze(vehicle, spec)
         rpm = math.floor(math.max(0, vehicle:getMotorRpmReal()) + 0.5),
         load = load,
         coolant = spec.engineTemperature,
-        speed = vehicle:getLastSpeed()
+        speed = vehicle:getLastSpeed(),
+        oilPressure = RMS_Fluids.hasCircuit(vehicle, "engineOil") and spec.oilPressure or nil
     }
 end
 
@@ -64,7 +65,8 @@ local function cleanFreeze(freeze)
         and isIntegerInRange(freeze.rpm, 0, 65535)
         and isIntegerInRange(freeze.load, 0, 100)
         and isInRange(freeze.coolant, -273.15, MAX_FLOAT32)
-        and isInRange(freeze.speed, 0, MAX_FLOAT32) then
+        and isInRange(freeze.speed, 0, MAX_FLOAT32)
+        and (freeze.oilPressure == nil or isInRange(freeze.oilPressure, 0, MAX_FLOAT32)) then
         return freeze
     end
     return nil
@@ -73,7 +75,7 @@ end
 ---Records the codes currently reported by the controllers on the server
 -- @param table vehicle machine
 function RMS_FaultMemory.update(vehicle)
-    if not vehicle.isServer then
+    if not vehicle.isServer or not RMS_DiagnosticTool.getHasControllers(vehicle) then
         return
     end
     local codes = RMS_DiagnosticTool.readFaultCodes(vehicle)
@@ -196,6 +198,9 @@ function RMS_FaultMemory.serialize(vehicle)
             row = row .. string.format(" %d %d %d %d %.17g %d %d %.17g %.17g",
                 freeze.year, freeze.period, freeze.day, freeze.minute, freeze.hours,
                 freeze.rpm, freeze.load, freeze.coolant, freeze.speed)
+            if freeze.oilPressure ~= nil then
+                row = row .. string.format(" %.17g", freeze.oilPressure)
+            end
         end
         rows[index] = row
     end
@@ -204,15 +209,15 @@ end
 
 ---
 local function readSavedFreeze(text)
-    local year, period, day, minute, hours, rpm, load, coolant, speed = text:match(
-        "^%s*(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s*$")
+    local year, period, day, minute, hours, rpm, load, coolant, speed, oilPressure = text:match(
+        "^%s*(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s*(%S*)%s*$")
     if year == nil then
         return nil
     end
     return cleanFreeze({
         year = tonumber(year), period = tonumber(period), day = tonumber(day), minute = tonumber(minute),
         hours = tonumber(hours), rpm = tonumber(rpm), load = tonumber(load), coolant = tonumber(coolant),
-        speed = tonumber(speed)
+        speed = tonumber(speed), oilPressure = tonumber(oilPressure)
     })
 end
 
@@ -253,6 +258,9 @@ local function writeFreezeStream(streamId, freeze)
         streamWriteUIntN(streamId, freeze.load, 7)
         streamWriteFloat32(streamId, freeze.coolant)
         streamWriteFloat32(streamId, freeze.speed)
+        if streamWriteBool(streamId, freeze.oilPressure ~= nil) then
+            streamWriteFloat32(streamId, freeze.oilPressure)
+        end
     end
 end
 
@@ -288,7 +296,8 @@ local function readFreezeStream(streamId)
         rpm = streamReadUInt16(streamId),
         load = streamReadUIntN(streamId, 7),
         coolant = streamReadFloat32(streamId),
-        speed = streamReadFloat32(streamId)
+        speed = streamReadFloat32(streamId),
+        oilPressure = streamReadBool(streamId) and streamReadFloat32(streamId) or nil
     })
 end
 

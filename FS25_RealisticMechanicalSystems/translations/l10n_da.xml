@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="tilstoppet filter"/>
         <text name="rms_warranty_oil" text="uegnet motorolie"/>
         <text name="rms_warranty_header_engagement" text="skærebord indkoblet over tomgang"/>
+        <text name="rms_warranty_oil_pressure" text="olietryk for lavt"/>
         <text name="rms_warranty_trailer" text="for tung vogn"/>
         <text name="rms_warranty_aftermarket_part" text="uoriginal del"/>
         <text name="rms_warranty_used_part" text="brugt del"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="I orden"/>
         <text name="rms_grease_hud_greased" text="Smurt"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Trykluftblæser"/>
         <text name="rms_air_blower_no_vehicle" text="Intet køretøj inden for rengøringsafstand"/>
         <text name="rms_air_blower_function" text="Bruges til at rense kølere og luftfiltre"/>

@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="igensatt filter"/>
         <text name="rms_warranty_oil" text="olämplig motorolja"/>
         <text name="rms_warranty_header_engagement" text="skärbord inkopplat över tomgång"/>
+        <text name="rms_warranty_oil_pressure" text="för lågt oljetryck"/>
         <text name="rms_warranty_trailer" text="för tungt släp"/>
         <text name="rms_warranty_aftermarket_part" text="ooriginal del"/>
         <text name="rms_warranty_used_part" text="begagnad del"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Klart"/>
         <text name="rms_grease_hud_greased" text="Smorda"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Tryckluftsblåsare"/>
         <text name="rms_air_blower_no_vehicle" text="Inget fordon inom rengöringsavstånd"/>
         <text name="rms_air_blower_function" text="Används för att rengöra kylare och luftfilter"/>

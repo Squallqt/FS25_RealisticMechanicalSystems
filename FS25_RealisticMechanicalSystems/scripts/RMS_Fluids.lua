@@ -551,6 +551,80 @@ function RMS_Fluids.updatePickups(vehicle, dt)
     end
 end
 
+local KELVIN = 273.15
+
+---Returns the kinematic viscosity of the engine oil
+-- @param float temperature oil temperature (°C)
+-- @return float viscosity kinematic viscosity (mm²/s)
+local function getOilViscosity(temperature)
+    local C = RMS_Config.FLUIDS.OIL_PRESSURE
+    local low = math.log10(math.log10(C.VISCOSITY_40 + 0.7))
+    local high = math.log10(math.log10(C.VISCOSITY_100 + 0.7))
+    local slope = (low - high) / math.log10((100 + KELVIN) / (40 + KELVIN))
+    return 10 ^ 10 ^ (low - slope * math.log10((temperature + KELVIN) / (40 + KELVIN))) - 0.7
+end
+
+---Returns the pressure the oil pump keeps in the engine
+-- @param table vehicle vehicle
+-- @return float pressure oil pressure (kPa), 0 with the engine still or its pump drawing air
+local function getEngineOilPressure(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not vehicle:getIsMotorStarted() or spec.pickupUncovered.engineOil then
+        return 0
+    end
+    local C = RMS_Config.FLUIDS.OIL_PRESSURE
+    local flow = RMS_Utils.getMotorRpm(vehicle) / vehicle:getMotor().minRpm
+    local thickening = getOilViscosity(spec.engineTemperature) / getOilViscosity(C.REFERENCE_TEMP)
+    return math.clamp(C.IDLE_KPA * flow * thickening / (1 + spec.oilPressureLoss), 0, C.RELIEF_KPA)
+end
+
+---Returns the pressure under which the oil lamp of a machine lights at its engine speed
+-- @param table vehicle vehicle
+-- @return float pressure lamp threshold (kPa)
+function RMS_Fluids.getOilPressureLampThreshold(vehicle)
+    local C = RMS_Config.FLUIDS.OIL_PRESSURE
+    if not RMS_Utils.getUsesEngineECUProfile(vehicle) then
+        return C.SWITCH_KPA
+    end
+    local rise = (RMS_Utils.getMotorRpm(vehicle) / vehicle:getMotor().minRpm - 1) / (C.ECU_HIGH_RPM_RATIO - 1)
+    return C.ECU_IDLE_KPA + (C.ECU_HIGH_KPA - C.ECU_IDLE_KPA) * math.clamp(rise, 0, 1)
+end
+
+---Follows the engine oil pressure and the oil lamp, and counts on the server the engine running starved as air drawn
+-- @param table vehicle vehicle
+-- @param float dt ms of the RMS tick
+function RMS_Fluids.updateOilPressure(vehicle, dt)
+    if not RMS_Fluids.hasCircuit(vehicle, "engineOil") then
+        return
+    end
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local C = RMS_Config.FLUIDS.OIL_PRESSURE
+    local isRunning = vehicle:getIsMotorStarted()
+    local hasController = RMS_Utils.getUsesEngineECUProfile(vehicle)
+    local pressure = getEngineOilPressure(vehicle)
+    spec.oilPressure = pressure
+
+    local alert = 0
+    if isRunning and pressure < RMS_Fluids.getOilPressureLampThreshold(vehicle) then
+        alert = hasController and pressure < C.ECU_SEVERE_KPA and 2 or 1
+    end
+    if not isRunning or not hasController or alert == spec.oilPressureAlert then
+        spec.oilPressureAlert, spec.oilPressureAlertTimer = alert, 0
+    else
+        spec.oilPressureAlertTimer = spec.oilPressureAlertTimer + dt
+        if spec.oilPressureAlertTimer >= C.ECU_CONFIRM_MS then
+            spec.oilPressureAlert, spec.oilPressureAlertTimer = alert, 0
+        end
+    end
+
+    -- air drawn by an uncovered pickup is already counted by updatePickups
+    if vehicle.isServer and isRunning and pressure < C.SWITCH_KPA and not spec.pickupUncovered.engineOil
+        and not RealisticMechanicalSystems.isMissionVehicle(vehicle) then
+        local partId = RMS_Fluids.PICKUP_PARTS.engineOil
+        spec.pickupAirTime[partId] = (spec.pickupAirTime[partId] or 0) + dt / 1000
+    end
+end
+
 ---Returns the current circuit quantity in liters
 -- @param table vehicle vehicle
 -- @param string circuit circuit or tank

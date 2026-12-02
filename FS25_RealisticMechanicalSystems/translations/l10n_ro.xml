@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="filtru înfundat"/>
         <text name="rms_warranty_oil" text="ulei de motor nepotrivit"/>
         <text name="rms_warranty_header_engagement" text="heder cuplat peste ralanti"/>
+        <text name="rms_warranty_oil_pressure" text="presiune a uleiului prea scăzută"/>
         <text name="rms_warranty_trailer" text="remorcă prea grea"/>
         <text name="rms_warranty_aftermarket_part" text="piesă compatibilă"/>
         <text name="rms_warranty_used_part" text="piesă folosită"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="La zi"/>
         <text name="rms_grease_hud_greased" text="Gresate"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Suflantă cu aer comprimat"/>
         <text name="rms_air_blower_no_vehicle" text="Niciun vehicul în raza de curățare"/>
         <text name="rms_air_blower_function" text="Folosită pentru curățarea radiatoarelor și a filtrelor de aer"/>

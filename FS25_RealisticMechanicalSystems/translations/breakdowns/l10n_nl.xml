@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="De motor staat in de beveiligingsmodus. Het vermogen blijft begrensd totdat de temperatuur daalt."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Oververhittingsbeveiliging: vermogen verlaagd"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="De oververhittingsbeveiliging grijpt sterker in. De motor levert nog maar de helft van zijn vermogen."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lichte storing van de oliepomp. De oliedruk is verminderd, het motorkoppel daalt licht, de motortemperatuur stijgt en er kunnen mechanische klopgeluiden ontstaan."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Matige storing van de oliepomp. De oliedruk is onvoldoende, het motorkoppel daalt duidelijk, de motortemperatuur stijgt en mechanisch kloppen is goed hoorbaar."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Ernstige storing van de oliepomp. De oliedruk is kritiek laag, het motorkoppel daalt sterk, oververhitting is waarschijnlijk, het mechanische kloppen is ernstig en de motor kan afslaan."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lichte storing van de oliepomp. De oliedruk daalt licht."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Matige storing van de oliepomp. De oliedruk is laag en het oliedruklampje kan stationair oplichten bij een warme motor."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Ernstige storing van de oliepomp. De oliedruk is kritiek laag en het oliedruklampje gaat steeds vaker branden, tot het blijft branden."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritieke uitval van de oliepomp. De oliecirculatie is onvoldoende voor veilig gebruik van de motor en starten of verder gebruik is onmogelijk."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor afgeslagen"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lichte ECU-storing. Het motorvermogen is licht verminderd."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritieke uitval van de cilinderkoppakking. Een groot lek erdoor voert koelvloeistof naar de olie en berooft het circuit van de vloeistof voor de koeling."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lichte storing van de krukaslagers. Bij inspectie is oppervlakteschade zichtbaar."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Matige storing van de krukaslagers. De lagerspeling neemt toe."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Ernstige storing van de krukaslagers. De oliefilm is verstoord, met kloppen en warmte."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Ernstige storing van de krukaslagers. De oliefilm is verstoord, met kloppen en dalende oliedruk."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritieke uitval van de krukaslagers. Een krukaslager is vastgelopen en heeft de motor geblokkeerd."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lichte storing van de krukaslagers. Bij inspectie is oppervlakteschade zichtbaar."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Matige storing van de krukaslagers. De lagerspeling neemt toe."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Ernstige storing van de krukaslagers. De oliefilm is verstoord, met kloppen en warmte."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Ernstige storing van de krukaslagers. De oliefilm is verstoord, met kloppen en dalende oliedruk."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritieke uitval van de krukaslagers. De lagerlaag van een krukaslager is gesmolten en de motor is gestopt."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lichte storing van de drijfstanglagers. Bij inspectie is oppervlakteschade zichtbaar."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Matige storing van de drijfstanglagers. De lagerspeling neemt toe."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Ernstige storing van de drijfstanglagers. De oliefilm is verstoord, met kloppen en warmte."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Ernstige storing van de drijfstanglagers. De oliefilm is verstoord, met kloppen en dalende oliedruk."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritieke uitval van de drijfstanglagers. Een drijfstanglager is vastgelopen en heeft de motor geblokkeerd."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lichte storing van de drijfstanglagers. Bij inspectie is oppervlakteschade zichtbaar."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Matige storing van de drijfstanglagers. De lagerspeling neemt toe."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Ernstige storing van de drijfstanglagers. De oliefilm is verstoord, met kloppen en warmte."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Ernstige storing van de drijfstanglagers. De oliefilm is verstoord, met kloppen en dalende oliedruk."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritieke uitval van de drijfstanglagers. De lagerlaag van een drijfstanglager is gesmolten en de motor is gestopt."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Onvoldoende boordnetspanning"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Beginnende slijtage van de opvoerpomp. Licht verminderd motorvermogen en hoger brandstofverbruik."/>

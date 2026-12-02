@@ -1480,6 +1480,7 @@ local SPEC_VALUES = {
     COOLANT_LEAK_RATE = { "coolantLeakRate", 0 },
     TRANSMISSION_OIL_LEAK_RATE = { "transmissionOilLeakRate", 0 },
     HYDRAULIC_FLUID_LEAK_RATE = { "hydraulicFluidLeakRate", 0 },
+    OIL_PRESSURE_LOSS = { "oilPressureLoss", 0 },
     THERMOSTAT_HEALTH_MODIFIER = { "thermostatHealth", 1 },
     RADIATOR_HEALTH_MODIFIER = { "radiatorHealth", 1 },
     FAN_CLUTCH_MODIFIER = { "fanClutchHealth", 1 },

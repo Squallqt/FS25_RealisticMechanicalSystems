@@ -460,6 +460,9 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.partAbuse = {}
     self.spec_RealisticMechanicalSystems.pickupAirTime = {}
     self.spec_RealisticMechanicalSystems.pickupUncovered = {}
+    self.spec_RealisticMechanicalSystems.oilPressure = 0
+    self.spec_RealisticMechanicalSystems.oilPressureAlert = 0
+    self.spec_RealisticMechanicalSystems.oilPressureAlertTimer = 0
     self.spec_RealisticMechanicalSystems.aerationWhining = {}
     self.spec_RealisticMechanicalSystems.warrantyVoided = false
     self.spec_RealisticMechanicalSystems.remapMotor = 0
@@ -502,6 +505,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.coolantLeakRate = 0
     self.spec_RealisticMechanicalSystems.transmissionOilLeakRate = 0
     self.spec_RealisticMechanicalSystems.hydraulicFluidLeakRate = 0
+    self.spec_RealisticMechanicalSystems.oilPressureLoss = 0
 
     self.spec_RealisticMechanicalSystems.extraEngineHeat = 0
     self.spec_RealisticMechanicalSystems.extraTransmissionHeat = 0

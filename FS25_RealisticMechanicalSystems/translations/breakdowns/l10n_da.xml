@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motoren er gået i beskyttelsestilstand. Effekten er begrænset, indtil temperaturen falder igen."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Overophedningsbeskyttelse: effekt reduceret"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Overophedningsbeskyttelsen griber hårdere ind. Motoren leverer kun halvdelen af sin effekt."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Let fejlfunktion i oliepumpen. Olietrykket er lavere, motormomentet falder en smule, motortemperaturen stiger, og der kan opstå mekaniske bankelyde."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat fejlfunktion i oliepumpen. Olietrykket er utilstrækkeligt, motormomentet falder tydeligt, motortemperaturen stiger, og de mekaniske bankelyde er klart hørbare."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig fejlfunktion i oliepumpen. Olietrykket er kritisk, motormomentet falder kraftigt, overophedning er sandsynlig, bankelydene er voldsomme, og motoren kan gå i stå."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Let fejlfunktion i oliepumpen. Olietrykket falder en smule."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat fejlfunktion i oliepumpen. Olietrykket er lavt, og olielampen kan tænde i tomgang, når motoren er varm."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig fejlfunktion i oliepumpen. Olietrykket er kritisk lavt, og olielampen tænder oftere og oftere, til den lyser konstant."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritisk svigt i oliepumpen. Oliecirkulationen er utilstrækkelig til sikker drift af motoren, og hverken start eller videre drift er mulig."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motoren gik i stå"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Let fejlfunktion i ECU'en. Motoreffekten er en smule reduceret."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritisk svigt i toppakningen. En stor lækage gennem den sender kølervæske ind i olien og fratager kredsløbet den væske, kølingen kræver."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Let svigt i krumtapslejerne. Kontrollen viser en beskadiget overflade."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Moderat svigt i krumtapslejerne. Lejesløret øges."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Alvorligt svigt i krumtapslejerne. Oliefilmen er forringet med banken og varme."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Alvorligt svigt i krumtapslejerne. Oliefilmen er forringet med banken og faldende olietryk."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritisk svigt i krumtapslejerne. Et krumtapsleje er løbet fast og har blokeret motoren."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Let svigt i krumtapslejerne. Kontrollen viser en beskadiget overflade."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Moderat svigt i krumtapslejerne. Lejesløret øges."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Alvorligt svigt i krumtapslejerne. Oliefilmen er forringet med banken og varme."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Alvorligt svigt i krumtapslejerne. Oliefilmen er forringet med banken og faldende olietryk."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritisk svigt i krumtapslejerne. Belægningen på et krumtapsleje er smeltet, og motoren er standset."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Let svigt i plejlstangslejerne. Kontrollen viser en beskadiget overflade."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Moderat svigt i plejlstangslejerne. Lejesløret øges."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Alvorligt svigt i plejlstangslejerne. Oliefilmen er forringet med banken og varme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Alvorligt svigt i plejlstangslejerne. Oliefilmen er forringet med banken og faldende olietryk."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritisk svigt i plejlstangslejerne. Et plejlstangsleje er løbet fast og har blokeret motoren."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Let svigt i plejlstangslejerne. Kontrollen viser en beskadiget overflade."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Moderat svigt i plejlstangslejerne. Lejesløret øges."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Alvorligt svigt i plejlstangslejerne. Oliefilmen er forringet med banken og varme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Alvorligt svigt i plejlstangslejerne. Oliefilmen er forringet med banken og faldende olietryk."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritisk svigt i plejlstangslejerne. Belægningen på et plejlstangsleje er smeltet, og motoren er standset."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Utilstrækkelig spænding i kredsen"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="For tidligt slid på fødepumpen. Let nedsat motoreffekt og øget brændstofforbrug."/>

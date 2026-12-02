@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motor přešel do ochranného režimu. Výkon je omezen, dokud teplota neklesne."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Ochrana proti přehřátí: výkon snížen"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Ochrana proti přehřátí sílí. Motor dodává jen polovinu výkonu."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lehká porucha olejového čerpadla. Tlak oleje je snížený, točivý moment motoru mírně klesá, teplota motoru stoupá a může se objevit mechanické klepání."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Střední porucha olejového čerpadla. Tlak oleje je nedostatečný, točivý moment motoru je znatelně snížen, teplota motoru je zvýšená a mechanické klepání je jasně slyšitelné."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Silná porucha olejového čerpadla. Tlak oleje je kriticky nízký, točivý moment motoru je silně snížen, hrozí přehřátí motoru, mechanické klepání je silné a motor může zhasínat."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lehká porucha olejového čerpadla. Tlak oleje mírně klesá."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Střední porucha olejového čerpadla. Tlak oleje je nízký a kontrolka oleje se může rozsvítit při volnoběhu zahřátého motoru."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Silná porucha olejového čerpadla. Tlak oleje je kriticky nízký a kontrolka oleje se rozsvěcuje stále častěji, až zůstane svítit."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritické selhání olejového čerpadla. Cirkulace oleje nestačí k bezpečnému chodu motoru a jeho spuštění ani další provoz nejsou možné."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor zhasl"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lehká porucha ECU. Výkon motoru je mírně snížen."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritické selhání těsnění hlavy válců. Velký únik přes něj odvádí chladicí kapalinu do oleje a připravuje okruh o kapalinu potřebnou k chlazení."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lehká porucha hlavních ložisek klikového hřídele. Kontrola odhaluje poškozený povrch."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Střední porucha hlavních ložisek klikového hřídele. Vůle ložiska roste."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Silná porucha hlavních ložisek klikového hřídele. Olejový film je narušen, s klepáním a zahříváním."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Silná porucha hlavních ložisek klikového hřídele. Olejový film je narušen, s klepáním a poklesem tlaku oleje."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritické selhání hlavních ložisek klikového hřídele. Hlavní ložisko klikového hřídele se zadřelo a zablokovalo motor."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lehká porucha hlavních ložisek klikového hřídele. Kontrola odhaluje poškozený povrch."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Střední porucha hlavních ložisek klikového hřídele. Vůle ložiska roste."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Silná porucha hlavních ložisek klikového hřídele. Olejový film je narušen, s klepáním a zahříváním."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Silná porucha hlavních ložisek klikového hřídele. Olejový film je narušen, s klepáním a poklesem tlaku oleje."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritické selhání hlavních ložisek klikového hřídele. Výstelka hlavního ložiska klikového hřídele se roztavila a motor se zastavil."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lehká porucha ojničních ložisek. Kontrola odhaluje poškozený povrch."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Střední porucha ojničních ložisek. Vůle ložiska roste."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Silná porucha ojničních ložisek. Olejový film je narušen, s klepáním a zahříváním."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Silná porucha ojničních ložisek. Olejový film je narušen, s klepáním a poklesem tlaku oleje."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritické selhání ojničních ložisek. Ojniční ložisko se zadřelo a zablokovalo motor."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lehká porucha ojničních ložisek. Kontrola odhaluje poškozený povrch."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Střední porucha ojničních ložisek. Vůle ložiska roste."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Silná porucha ojničních ložisek. Olejový film je narušen, s klepáním a zahříváním."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Silná porucha ojničních ložisek. Olejový film je narušen, s klepáním a poklesem tlaku oleje."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritické selhání ojničních ložisek. Výstelka ojničního ložiska se roztavila a motor se zastavil."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Nedostatečné systémové napětí"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Předčasné opotřebení podávacího čerpadla. Mírně snížený výkon motoru a zvýšená spotřeba paliva."/>

@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Il motore è entrato in modalità di protezione. La potenza è limitata finché la temperatura non scende."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protezione anti-surriscaldamento: potenza ridotta"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protezione anti-surriscaldamento si intensifica. Il motore eroga solo metà della sua potenza."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Malfunzionamento lieve della pompa dell'olio. La pressione dell'olio è ridotta, la coppia motore cala leggermente, la temperatura motore aumenta e possono comparire battiti meccanici."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Malfunzionamento moderato della pompa dell'olio. La pressione dell'olio è insufficiente, la coppia motore diminuisce sensibilmente, la temperatura aumenta e i battiti meccanici sono chiaramente udibili."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Grave malfunzionamento della pompa dell'olio. La pressione dell'olio è critica, la coppia motore cala fortemente, il surriscaldamento è probabile, i battiti meccanici sono forti e possono verificarsi stalli."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Malfunzionamento lieve della pompa dell'olio. La pressione dell'olio cala leggermente."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Malfunzionamento moderato della pompa dell'olio. La pressione dell'olio è bassa e la spia dell'olio può accendersi al minimo a motore caldo."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Grave malfunzionamento della pompa dell'olio. La pressione dell'olio è criticamente bassa e la spia dell'olio si accende sempre più spesso, fino a restare accesa."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Guasto critico della pompa dell'olio. La circolazione dell'olio non è sufficiente per il funzionamento in sicurezza e l'avviamento o il proseguimento del lavoro non sono possibili."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motore in stallo"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Malfunzionamento lieve dell'ECU. Potenza del motore leggermente ridotta."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Guasto critico della guarnizione della testata. Una forte perdita attraverso essa porta refrigerante nell'olio e priva il circuito del liquido necessario al raffreddamento."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Malfunzionamento lieve delle bronzine di banco. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Malfunzionamento moderato delle bronzine di banco. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Guasto critico delle bronzine di banco. Una bronzina di banco è grippata e ha bloccato il motore."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Malfunzionamento lieve delle bronzine di banco. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Malfunzionamento moderato delle bronzine di banco. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Guasto critico delle bronzine di banco. Il rivestimento di una bronzina di banco è fuso e il motore si è fermato."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Malfunzionamento lieve delle bronzine di biella. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Malfunzionamento moderato delle bronzine di biella. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Guasto critico delle bronzine di biella. Una bronzina di biella è grippata e ha bloccato il motore."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Malfunzionamento lieve delle bronzine di biella. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Malfunzionamento moderato delle bronzine di biella. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Guasto critico delle bronzine di biella. Il rivestimento di una bronzina di biella è fuso e il motore si è fermato."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Tensione dell'impianto insufficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Usura iniziale della pompa di alimentazione. Potenza del motore leggermente ridotta e consumo di carburante aumentato."/>

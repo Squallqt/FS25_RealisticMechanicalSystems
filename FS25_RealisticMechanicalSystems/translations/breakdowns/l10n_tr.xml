@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motor koruma moduna geçti. Sıcaklık düşene kadar güç sınırlandırılmıştır."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Aşırı ısınma koruması: güç azaltıldı"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Aşırı ısınma koruması güçleniyor. Motor artık gücünün yalnızca yarısını veriyor."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Yağ pompasında hafif arıza. Yağ basıncı düşer, motor torku hafifçe azalır, motor sıcaklığı yükselir ve mekanik vuruntu hissedilebilir."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Orta derecede yağ pompası arızası. Yağ basıncı yetersiz, motor torkunda belirgin bir düşüş var, motor sıcaklığı yükselmiş ve mekanik vuruntu sesi açıkça duyuluyor."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Ciddi yağ pompası arızası. Yağ basıncı kritik derecede düşük, motor torku önemli ölçüde azalmış, motorun aşırı ısınması muhtemel, mekanik vuruntu şiddetli ve motorun durması söz konusu olabilir."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Yağ pompasında hafif arıza. Yağ basıncı biraz düşer."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Orta derecede yağ pompası arızası. Yağ basıncı düşüktür ve motor sıcakken rölantide yağ lambası yanabilir."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Ciddi yağ pompası arızası. Yağ basıncı kritik derecede düşüktür ve yağ lambası giderek daha sık yanar, sonunda sürekli yanar."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritik yağ pompası arızası. Yağ dolaşımı motorun güvenli çalışması için yetersiz; motoru çalıştırmak veya çalıştırmaya devam etmek mümkün değil."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor durdu"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="ECU’da hafif arıza. Motor gücü biraz azaldı."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Silindir kapak contasında kritik arıza. Buradaki büyük kaçak soğutma sıvısını yağa yönlendirir ve devreyi soğutma için gerekli sıvıdan yoksun bırakır."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Ana yataklarda hafif arıza. Kontrolde yüzey hasarı görülür."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Ana yataklarda orta derecede arıza. Yatak boşluğu artar."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Ana yataklarda ciddi arıza. Yağ filmi bozulmuştur; vuruntu ve ısınma oluşur."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Ana yataklarda ciddi arıza. Yağ filmi bozulmuştur; vuruntu oluşur ve yağ basıncı düşer."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Ana yataklarda kritik arıza. Bir ana yatak sıkışarak motoru kilitlemiştir."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Ana yataklarda hafif arıza. Kontrolde yüzey hasarı görülür."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Ana yataklarda orta derecede arıza. Yatak boşluğu artar."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Ana yataklarda ciddi arıza. Yağ filmi bozulmuştur; vuruntu ve ısınma oluşur."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Ana yataklarda ciddi arıza. Yağ filmi bozulmuştur; vuruntu oluşur ve yağ basıncı düşer."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Ana yataklarda kritik arıza. Bir ana yatağın kaplaması erimiştir ve motor durmuştur."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Biyel yataklarında hafif arıza. Kontrolde yüzey hasarı görülür."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Biyel yataklarında orta derecede arıza. Yatak boşluğu artar."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Biyel yataklarında ciddi arıza. Yağ filmi bozulmuştur; vuruntu ve ısınma oluşur."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Biyel yataklarında ciddi arıza. Yağ filmi bozulmuştur; vuruntu oluşur ve yağ basıncı düşer."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Biyel yataklarında kritik arıza. Bir biyel yatağı sıkışarak motoru kilitlemiştir."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Biyel yataklarında hafif arıza. Kontrolde yüzey hasarı görülür."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Biyel yataklarında orta derecede arıza. Yatak boşluğu artar."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Biyel yataklarında ciddi arıza. Yağ filmi bozulmuştur; vuruntu ve ısınma oluşur."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Biyel yataklarında ciddi arıza. Yağ filmi bozulmuştur; vuruntu oluşur ve yağ basıncı düşer."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Biyel yataklarında kritik arıza. Bir biyel yatağının kaplaması erimiştir ve motor durmuştur."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Sistem gerilimi yetersiz"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Besleme pompasının erken aşınması. Motor gücünde hafif bir azalma ve yakıt tüketiminde artış."/>

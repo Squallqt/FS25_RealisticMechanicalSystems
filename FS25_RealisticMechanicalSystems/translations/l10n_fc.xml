@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="filtre colmaté"/>
         <text name="rms_warranty_oil" text="huile moteur non adaptée"/>
         <text name="rms_warranty_header_engagement" text="coupe embrayée au-dessus du ralenti"/>
+        <text name="rms_warranty_oil_pressure" text="pression d'huile trop basse"/>
         <text name="rms_warranty_trailer" text="remorque trop lourde"/>
         <text name="rms_warranty_aftermarket_part" text="pièce adaptable"/>
         <text name="rms_warranty_used_part" text="pièce usagée"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="À jour"/>
         <text name="rms_grease_hud_greased" text="Graissés"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Souffleur d'air comprimé"/>
         <text name="rms_air_blower_no_vehicle" text="Aucun véhicule à portée de nettoyage"/>
         <text name="rms_air_blower_function" text="Utilisé pour nettoyer les radiateurs et les filtres à air"/>

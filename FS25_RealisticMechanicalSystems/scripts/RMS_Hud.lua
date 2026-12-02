@@ -420,13 +420,6 @@ function RMS_Hud.getDialLampSlice(id, isRoadVehicle)
     return id
 end
 
----Tells whether the engine oil pump draws air, lighting the oil lamp
--- @param table spec RMS specialization of the vehicle
--- @return boolean isLow true while it draws air
-function RMS_Hud.getIsOilPressureLow(spec)
-    return spec.pickupUncovered ~= nil and spec.pickupUncovered.engineOil == true
-end
-
 ---Returns the colour a lit lamp has
 -- @param string id lamp
 -- @param table color rgba color asked
@@ -506,7 +499,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     if schedule ~= nil and schedule.overdue then
         lampColors.service = colors.WARNING
     end
-    if RMS_Hud.getIsOilPressureLow(spec) then
+    if spec.oilPressureAlert > 0 then
         lampColors.oil = colors.CRITICAL
     end
     if lampColors.dpf == colors.DEFAULT then
@@ -534,6 +527,23 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
         end
     end
     return lampColors, isRoutine
+end
+
+---Returns the colour of the gearbox fault CVT Addon reports
+-- @param table vehicle vehicle
+-- @return table color rgba color of the fault
+function RMS_Hud.getCvtFaultColor(vehicle)
+    local colors = RMS_Breakdowns.COLORS
+    if not hasCVTAddon(vehicle) then
+        return colors.DEFAULT
+    end
+    local cvtAddonSpec = vehicle.spec_CVTaddon
+    if cvtAddonSpec.forDBL_critdamage == 1 then
+        return colors.CRITICAL
+    elseif cvtAddonSpec.forDBL_warndamage == 1 or cvtAddonSpec.forDBL_highpressure == 1 then
+        return colors.WARNING
+    end
+    return colors.DEFAULT
 end
 
 ---Returns the engine speed of the peak torque
@@ -1939,16 +1949,7 @@ function RMS_Hud:drawDashboard()
     local isMotorOn = motorState == MotorState.ON
     local dashboard = self:getVehicleDashboard(vehicle, spec)
     local content, isRoadVehicle, isMachine = dashboard.content, dashboard.isRoad, dashboard.isMachine
-    local cvtAddonSpec = hasCVTAddon(vehicle) and vehicle.spec_CVTaddon or nil
-    local cvtFaultColor = colors.DEFAULT
-    if cvtAddonSpec ~= nil then
-        if cvtAddonSpec.forDBL_critdamage == 1 then
-            cvtFaultColor = colors.CRITICAL
-        elseif cvtAddonSpec.forDBL_warndamage == 1 or cvtAddonSpec.forDBL_highpressure == 1 then
-            cvtFaultColor = colors.WARNING
-        end
-    end
-    local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor,
+    local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle),
         self.lampColors, self.routineLamps)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)

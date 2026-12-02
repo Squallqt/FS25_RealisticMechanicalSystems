@@ -62,7 +62,7 @@ local COLOR = {
 }
 -- causes of a card in order of their share
 local CAUSE_COLORS = {srgb("4fb4dc"), srgb("b48ae8"), srgb("45c79c"), srgb("e384bd"), srgb("8f9bf2"), srgb("d9b25a"), srgb("6fd0d6")}
-local LAMP_COLORS = {COLOR.red, COLOR.orange, COLOR.blue, COLOR.label}
+local LAMP_COLORS = {COLOR.red, COLOR.orange, COLOR.blue, COLOR.ok}
 
 RMS_DebugWindow.isOpen = false
 RMS_DebugWindow.view = 1 -- index of VIEW_NAMES, the overview first
@@ -820,8 +820,7 @@ local function drawDashboard(reading, x, y, w, h)
     section("LAMPS LIT")
     local lamps = {}
     for _, lamp in ipairs(alerts.lamps) do
-        local color = LAMP_COLORS[lamp.color] or COLOR.label
-        table.insert(lamps, {text = lamp.text, color = color, dot = true})
+        table.insert(lamps, {text = lamp.text, color = LAMP_COLORS[lamp.color], dot = true})
     end
     list(lamps)
     section("CODES", "what the diagnostic tool reads")

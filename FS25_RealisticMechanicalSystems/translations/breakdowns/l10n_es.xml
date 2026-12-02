@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="El motor ha entrado en modo de protección. La potencia está limitada hasta que baje la temperatura."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protección contra sobrecalentamiento: potencia reducida"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protección contra sobrecalentamiento se refuerza. El motor solo entrega la mitad de su potencia."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Mal funcionamiento leve de la bomba de aceite. La presión de aceite se reduce, el par del motor disminuye ligeramente, la temperatura del motor aumenta y puede aparecer golpeteo mecánico."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mal funcionamiento moderado de la bomba de aceite. La presión de aceite es insuficiente, el par del motor se reduce notablemente, la temperatura del motor aumenta y se escucha claramente un golpeteo mecánico."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Mal funcionamiento severo de la bomba de aceite. La presión de aceite es críticamente baja, el par del motor está muy reducido, es probable que el motor se sobrecaliente, el golpeteo mecánico es severo y pueden ocurrir caladas."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Mal funcionamiento leve de la bomba de aceite. La presión de aceite baja ligeramente."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mal funcionamiento moderado de la bomba de aceite. La presión de aceite es baja y el testigo de aceite puede encenderse al ralentí con el motor caliente."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Mal funcionamiento severo de la bomba de aceite. La presión de aceite es críticamente baja y el testigo de aceite se enciende cada vez más a menudo, hasta quedarse encendido."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Fallo crítico de la bomba de aceite. La circulación de aceite es insuficiente para un funcionamiento seguro del motor, y arrancar o seguir trabajando ya no es posible."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor calado"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Mal funcionamiento leve de la ECU. Potencia del motor ligeramente reducida."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Fallo crítico de la junta de culata. Una fuga importante por ella envía refrigerante al aceite y priva al circuito del líquido necesario para refrigerar."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Fallo leve de los cojinetes de cigüeñal. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Fallo moderado de los cojinetes de cigüeñal. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Fallo crítico de los cojinetes de cigüeñal. Un cojinete de cigüeñal se ha gripado y ha bloqueado el motor."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Fallo leve de los cojinetes de cigüeñal. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Fallo moderado de los cojinetes de cigüeñal. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Fallo crítico de los cojinetes de cigüeñal. El revestimiento de un cojinete de cigüeñal se ha fundido y el motor se ha detenido."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Fallo leve de los cojinetes de biela. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Fallo moderado de los cojinetes de biela. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Fallo crítico de los cojinetes de biela. Un cojinete de biela se ha gripado y ha bloqueado el motor."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Fallo leve de los cojinetes de biela. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Fallo moderado de los cojinetes de biela. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Fallo crítico de los cojinetes de biela. El revestimiento de un cojinete de biela se ha fundido y el motor se ha detenido."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Voltaje del sistema insuficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Desgaste temprano de la bomba de alimentación. Potencia del motor ligeramente reducida y mayor consumo de combustible."/>

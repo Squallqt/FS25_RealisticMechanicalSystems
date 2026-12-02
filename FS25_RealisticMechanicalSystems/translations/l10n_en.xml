@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="clogged filter"/>
         <text name="rms_warranty_oil" text="unsuited engine oil"/>
         <text name="rms_warranty_header_engagement" text="header engaged above idle"/>
+        <text name="rms_warranty_oil_pressure" text="oil pressure too low"/>
         <text name="rms_warranty_trailer" text="trailer too heavy"/>
         <text name="rms_warranty_aftermarket_part" text="aftermarket part"/>
         <text name="rms_warranty_used_part" text="used part"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Up to date"/>
         <text name="rms_grease_hud_greased" text="Greased"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Air Blower"/>
         <text name="rms_air_blower_no_vehicle" text="No vehicle in cleaning range"/>
         <text name="rms_air_blower_function" text="Used to clean radiators and air filters"/>

@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motoren har gått i beskyttelsesmodus. Effekten er begrenset til temperaturen faller igjen."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Overopphetingsvern: redusert effekt"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Overopphetingsvernet griper hardere inn. Motoren leverer bare halvparten av effekten sin."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lett feilfunksjon i oljepumpen. Oljetrykket er lavere, motormomentet faller litt, motortemperaturen stiger, og det kan oppstå mekaniske bankelyder."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat feilfunksjon i oljepumpen. Oljetrykket er utilstrekkelig, motormomentet faller tydelig, motortemperaturen stiger, og de mekaniske bankelydene er klart hørbare."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig feilfunksjon i oljepumpen. Oljetrykket er kritisk, motormomentet faller kraftig, overoppheting er sannsynlig, bankelydene er voldsomme, og motoren kan stoppe."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lett feilfunksjon i oljepumpen. Oljetrykket faller litt."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat feilfunksjon i oljepumpen. Oljetrykket er lavt, og oljelampen kan tennes på tomgang når motoren er varm."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig feilfunksjon i oljepumpen. Oljetrykket er kritisk lavt, og oljelampen tennes stadig oftere, til den lyser hele tiden."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritisk svikt i oljepumpen. Oljesirkulasjonen er utilstrekkelig til sikker drift av motoren, og verken start eller videre drift er mulig."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motoren stoppet"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lett feilfunksjon i ECU-en. Motoreffekten er litt redusert."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritisk svikt i toppakningen. En stor lekkasje gjennom den sender kjølevæske inn i oljen og fratar kretsen væsken som trengs til kjøling."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lett svikt i veivaksellagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Moderat svikt i veivaksellagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritisk svikt i veivaksellagrene. Et veivaksellager har kjørt seg fast og blokkert motoren."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lett svikt i veivaksellagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Moderat svikt i veivaksellagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritisk svikt i veivaksellagrene. Belegget på et veivaksellager har smeltet, og motoren har stanset."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lett svikt i rådelagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Moderat svikt i rådelagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritisk svikt i rådelagrene. Et rådelager har kjørt seg fast og blokkert motoren."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lett svikt i rådelagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Moderat svikt i rådelagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritisk svikt i rådelagrene. Belegget på et rådelager har smeltet, og motoren har stanset."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Utilstrekkelig spenning i kretsen"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="For tidlig slitasje på fødepumpen. Lett nedsatt motoreffekt og økt drivstofforbruk."/>

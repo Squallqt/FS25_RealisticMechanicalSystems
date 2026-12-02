@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Двигун перейшов у режим захисту. Потужність обмежена, доки температура не знизиться."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Захист від перегріву: потужність знижена"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Захист від перегріву посилюється. Двигун видає лише половину потужності."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Легка несправність оливного насоса. Тиск оливи знижений, крутний момент двигуна трохи падає, температура двигуна зростає, а також може з’явитися механічний стукіт."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Помірна несправність оливного насоса. Тиск оливи недостатній, крутний момент двигуна помітно знижується, температура двигуна зростає, а механічний стукіт чітко чутно."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Сильна несправність оливного насоса. Тиск оливи критично низький, крутний момент двигуна різко падає, імовірний перегрів, механічний стукіт стає сильним, а двигун може глухнути."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Легка несправність оливного насоса. Тиск оливи трохи знижується."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Помірна несправність оливного насоса. Тиск оливи низький, на холостому ходу з прогрітим двигуном може засвічуватися індикатор тиску оливи."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Сильна несправність оливного насоса. Тиск оливи критично низький, індикатор тиску оливи засвічується дедалі частіше, доки не світитиме постійно."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Критична відмова оливного насоса. Циркуляції оливи недостатньо для безпечної роботи двигуна, тому будь-який запуск або подальша робота неможливі."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Двигун заглох"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Легка несправність ЕБУ. Потужність двигуна трохи знижена."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Критична відмова прокладки головки блока. Значний витік через неї відводить охолоджувальну рідину в оливу й позбавляє контур рідини для охолодження."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Легка несправність корінних вкладишів. Перевірка виявляє пошкодження поверхні."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Помірна несправність корінних вкладишів. Зазор вкладиша збільшується."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Сильна несправність корінних вкладишів. Оливна плівка порушена, чути стукіт, зростає нагрівання."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Сильна несправність корінних вкладишів. Оливна плівка порушена, чути стукіт, тиск оливи падає."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Критична відмова корінних вкладишів. Корінний вкладиш заклинило, двигун заблоковано."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Легка несправність корінних вкладишів. Перевірка виявляє пошкодження поверхні."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Помірна несправність корінних вкладишів. Зазор вкладиша збільшується."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Сильна несправність корінних вкладишів. Оливна плівка порушена, чути стукіт, зростає нагрівання."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Сильна несправність корінних вкладишів. Оливна плівка порушена, чути стукіт, тиск оливи падає."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Критична відмова корінних вкладишів. Покриття корінного вкладиша розплавилося, двигун зупинено."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Легка несправність шатунних вкладишів. Перевірка виявляє пошкодження поверхні."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Помірна несправність шатунних вкладишів. Зазор вкладиша збільшується."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Сильна несправність шатунних вкладишів. Оливна плівка порушена, чути стукіт, зростає нагрівання."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Сильна несправність шатунних вкладишів. Оливна плівка порушена, чути стукіт, тиск оливи падає."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Критична відмова шатунних вкладишів. Шатунний вкладиш заклинило, двигун заблоковано."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Легка несправність шатунних вкладишів. Перевірка виявляє пошкодження поверхні."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Помірна несправність шатунних вкладишів. Зазор вкладиша збільшується."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Сильна несправність шатунних вкладишів. Оливна плівка порушена, чути стукіт, зростає нагрівання."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Сильна несправність шатунних вкладишів. Оливна плівка порушена, чути стукіт, тиск оливи падає."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Критична відмова шатунних вкладишів. Покриття шатунного вкладиша розплавилося, двигун зупинено."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Недостатня напруга в системі"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Початковий знос паливопідкачувального насоса. Злегка знижена потужність двигуна та підвищена витрата палива."/>

@@ -364,7 +364,7 @@ function RealisticMechanicalSystems:processBreakdowns(dt)
                     breakdown.progressTimer = breakdown.progressTimer + dt * (1 + (spec.partStrain[id] or 0))
 
                     local stageDuration = getStageDuration(stageData)
-                    local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * RAMP_STEPS)
+                    local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * (registryEntry.rampSteps or RAMP_STEPS))
                     if rampStep ~= breakdown.rampStep then
                         breakdown.rampStep = rampStep
                         effectsNeedRecalculation = true

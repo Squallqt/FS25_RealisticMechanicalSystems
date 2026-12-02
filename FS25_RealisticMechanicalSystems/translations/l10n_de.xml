@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="Filter verstopft"/>
         <text name="rms_warranty_oil" text="ungeeignetes Motoröl"/>
         <text name="rms_warranty_header_engagement" text="Vorsatz über Leerlauf eingekuppelt"/>
+        <text name="rms_warranty_oil_pressure" text="Öldruck zu niedrig"/>
         <text name="rms_warranty_trailer" text="Anhänger zu schwer"/>
         <text name="rms_warranty_aftermarket_part" text="Nachbauteil"/>
         <text name="rms_warranty_used_part" text="Gebrauchtteil"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Erledigt"/>
         <text name="rms_grease_hud_greased" text="Abgeschmiert"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Druckluftgebläse"/>
         <text name="rms_air_blower_no_vehicle" text="Kein Fahrzeug in Reinigungsreichweite"/>
         <text name="rms_air_blower_function" text="Wird zum Reinigen von Kühlern und Luftfiltern verwendet"/>

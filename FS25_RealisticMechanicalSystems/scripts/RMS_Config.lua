@@ -1125,6 +1125,21 @@ RMS_Config = {
         PICKUP_HYSTERESIS_ANGLE = 3,
         PICKUP_HYDRAULIC_SPEED = 0.5,
         UNSUITED_ENGINE_OIL_INTERVAL = 0.5,
+
+        OIL_PRESSURE = {
+            IDLE_KPA = 210,
+            REFERENCE_TEMP = 100,
+            RELIEF_KPA = 345,
+            VISCOSITY_40 = 105.6,
+            VISCOSITY_100 = 15.6,
+            SWITCH_KPA = 49,
+            ECU_IDLE_KPA = 150,
+            ECU_HIGH_KPA = 250,
+            ECU_HIGH_RPM_RATIO = 2,
+            ECU_SEVERE_KPA = 100,
+            ECU_CONFIRM_MS = 2000,
+            WEAR_STEPS = 100,
+        },
     },
 
     DRIVETRAIN = {
@@ -1534,7 +1549,7 @@ RMS_Config = {
         FAULT_CODES = {
             ECU_MALFUNCTION = { ecu = "ENGINE", spn = 523612, warning = 12, critical = 12 },
             TURBOCHARGER_MALFUNCTION = { ecu = "ENGINE", spn = 102, warning = 1, critical = 1 },
-            OIL_PUMP_MALFUNCTION = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
+            OIL_PRESSURE = { ecu = "ENGINE", spn = 100, warning = 17, critical = 1 },
             PISTONS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
             PISTON_RINGS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
             CYLINDER_LINERS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
@@ -1543,8 +1558,6 @@ RMS_Config = {
             COOLANT_TEMPERATURE = { ecu = "ENGINE", spn = 110, warning = 15, critical = 16 },
             COOLANT_TEMPERATURE_SEVERE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
             COOLANT_LEVEL = { ecu = "ENGINE", spn = 111, warning = 17, critical = 17 },
-            MAIN_BEARINGS = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
-            CONROD_BEARINGS = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
             FUEL_INJECTOR_MALFUNCTION = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
             SPARK_PLUG_WEAR = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
             HIGH_PRESSURE_PUMP_MALFUNCTION = { ecu = "ENGINE", spn = 157, warning = 18, critical = 1 },

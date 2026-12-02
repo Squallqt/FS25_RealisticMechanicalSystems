@@ -11,7 +11,8 @@ local REFRESH_MS = 250
 local DETAIL_FIELDS = 6
 local DETAIL_TAB = { FREEZE = 1, HELP = 2 }
 local FREEZE_LABELS = { "rms_diagnostic_freeze_date", "rms_diagnostic_freeze_time", "rms_diagnostic_freeze_service_hours",
-    "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_freeze_engine_load", "rms_diagnostic_spn_110", "rms_diagnostic_freeze_speed" }
+    "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_freeze_engine_load", "rms_diagnostic_spn_110", "rms_diagnostic_freeze_speed",
+    "rms_diagnostic_spn_100" }
 local MACHINE_STATE_COLORS = { ok = "rms_diagColorGreenDark", plugged = "rms_diagColorGreenDark", moving = "rms_diagColorRed" }
 local shownTexts = setmetatable({}, { __mode = "k" })
 
@@ -194,7 +195,7 @@ end
 
 ---Returns the values a controller froze when a code last became active, in the order of their labels
 -- @param table freeze frozen data of the code
--- @return table values text of each value
+-- @return table values text of each value, the oil pressure missing from a freeze taken without it
 local function getFreezeValues(freeze)
     local date = { day = freeze.day, month = freeze.period, year = freeze.year }
     return {
@@ -204,7 +205,9 @@ local function getFreezeValues(freeze)
         string.format("%s %s", g_i18n:formatNumber(freeze.rpm, 0), g_i18n:getText("unit_rpmShort")),
         string.format("%s %%", g_i18n:formatNumber(freeze.load, 0)),
         g_i18n:formatTemperature(freeze.coolant, 0),
-        string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(freeze.speed), 0), g_i18n:getSpeedMeasuringUnit())
+        string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(freeze.speed), 0), g_i18n:getSpeedMeasuringUnit()),
+        freeze.oilPressure ~= nil and string.format("%s %s", g_i18n:formatNumber(freeze.oilPressure / 100, 2),
+            g_i18n:getText("rms_unit_bar")) or nil
     }
 end
 
@@ -232,8 +235,12 @@ function RMS_DiagnosticScreen:updateDetail()
     self.freezeLayout:setVisible(tab == DETAIL_TAB.FREEZE)
     self.helpLayout:setVisible(tab == DETAIL_TAB.HELP)
     if tab == DETAIL_TAB.FREEZE then
-        for fieldIndex, value in ipairs(getFreezeValues(entry.freeze)) do
-            setText(self.freezeFields[fieldIndex]:getDescendantByName("value"), value)
+        local values = getFreezeValues(entry.freeze)
+        for fieldIndex, fieldRow in ipairs(self.freezeFields) do
+            fieldRow:setVisible(values[fieldIndex] ~= nil)
+            if values[fieldIndex] ~= nil then
+                setText(fieldRow:getDescendantByName("value"), values[fieldIndex])
+            end
         end
         self.detailNoteLine:setVisible(false)
         self.detailNote:setVisible(false)

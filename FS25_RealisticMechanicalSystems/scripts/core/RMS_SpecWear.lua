@@ -1468,16 +1468,18 @@ local DIRECT_FAILURES = {
         getLevels = function(_, spec) return spec.frontPtoShaftLimit, RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
 }
 
----Fails a part one stage for each span of air its pump has drawn
+---Fails a part one stage for each span of air its pump has drawn or of oil pressure its engine has run short of
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 local function failAirDrawingParts(vehicle, spec)
-    for _, partId in pairs(RMS_Fluids.PICKUP_PARTS) do
+    local C = RMS_Config.FLUIDS
+    for circuit, partId in pairs(RMS_Fluids.PICKUP_PARTS) do
         local definition = RMS_Breakdowns.BreakdownRegistry[partId]
-        local stage = math.min(math.floor((spec.pickupAirTime[partId] or 0) / RMS_Config.FLUIDS.PICKUP_STAGE_SECONDS), #definition.stages)
+        local stage = math.min(math.floor((spec.pickupAirTime[partId] or 0) / C.PICKUP_STAGE_SECONDS), #definition.stages)
         local breakdown = spec.activeBreakdowns[partId]
         if stage > (breakdown ~= nil and breakdown.stage or 0) and definition.isApplicable(vehicle) then
-            spec.partAbuse[partId] = RealisticMechanicalSystems.WARRANTY_ABUSE.low_level
+            local isStarved = circuit == "engineOil" and RMS_Fluids.getLevel(vehicle, circuit) >= C.LEVEL_MIN_MARK
+            spec.partAbuse[partId] = RealisticMechanicalSystems.WARRANTY_ABUSE[isStarved and "oil_pressure" or "low_level"]
             if breakdown ~= nil then
                 vehicle:changeBreakdownStage(partId, stage)
             else

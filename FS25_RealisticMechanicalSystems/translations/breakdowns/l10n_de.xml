@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Der Motor ist in den Schutzmodus gegangen. Die Leistung ist begrenzt, bis die Temperatur sinkt."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Überhitzungsschutz: Leistung reduziert"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Der Überhitzungsschutz verstärkt sich. Der Motor liefert nur noch die halbe Leistung."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Leichte Fehlfunktion der Ölpumpe. Der Öldruck ist reduziert, das Motordrehmoment sinkt leicht, die Motortemperatur steigt und mechanisches Klopfen kann auftreten."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mäßige Fehlfunktion der Ölpumpe. Der Öldruck ist unzureichend, das Motordrehmoment deutlich reduziert, die Motortemperatur erhöht und mechanisches Klopfen klar hörbar."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Schwere Fehlfunktion der Ölpumpe. Der Öldruck ist kritisch niedrig, das Motordrehmoment stark reduziert, Motorüberhitzung wahrscheinlich, mechanisches Klopfen stark ausgeprägt und der Motor kann absterben."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Leichte Fehlfunktion der Ölpumpe. Der Öldruck ist leicht reduziert."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mäßige Fehlfunktion der Ölpumpe. Der Öldruck ist niedrig und die Öldruckleuchte kann bei heißem Motor im Leerlauf aufleuchten."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Schwere Fehlfunktion der Ölpumpe. Der Öldruck ist kritisch niedrig und die Öldruckleuchte leuchtet immer häufiger auf, bis sie dauerhaft leuchtet."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritischer Ausfall der Ölpumpe. Die Ölzirkulation reicht für einen sicheren Motorbetrieb nicht mehr aus und ein Start oder weiterer Betrieb ist nicht möglich."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor abgewürgt"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Leichte ECU-Fehlfunktion. Die Motorleistung ist leicht reduziert."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritischer Ausfall der Zylinderkopfdichtung. Ein starkes Leck durch sie führt Kühlmittel ins Öl und entzieht dem Kreislauf die zur Kühlung nötige Flüssigkeit."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Leichte Fehlfunktion der Kurbelwellenlager. Die Oberfläche ist bei der Prüfung erkennbar beschädigt."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Mäßige Fehlfunktion der Kurbelwellenlager. Das Lagerspiel nimmt zu."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Schwere Fehlfunktion der Kurbelwellenlager. Der Ölfilm ist gestört, mit Klopfen und Erwärmung."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Schwere Fehlfunktion der Kurbelwellenlager. Der Ölfilm ist gestört, mit Klopfen und sinkendem Öldruck."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritischer Ausfall der Kurbelwellenlager. Ein Kurbelwellenlager hat sich festgefressen und den Motor blockiert."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Leichte Fehlfunktion der Kurbelwellenlager. Die Oberfläche ist bei der Prüfung erkennbar beschädigt."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Mäßige Fehlfunktion der Kurbelwellenlager. Das Lagerspiel nimmt zu."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Schwere Fehlfunktion der Kurbelwellenlager. Der Ölfilm ist gestört, mit Klopfen und Erwärmung."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Schwere Fehlfunktion der Kurbelwellenlager. Der Ölfilm ist gestört, mit Klopfen und sinkendem Öldruck."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritischer Ausfall der Kurbelwellenlager. Die Lagerschicht eines Kurbelwellenlagers ist geschmolzen und der Motor ist stehen geblieben."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Leichte Fehlfunktion der Pleuellager. Die Oberfläche ist bei der Prüfung erkennbar beschädigt."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Mäßige Fehlfunktion der Pleuellager. Das Lagerspiel nimmt zu."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Schwere Fehlfunktion der Pleuellager. Der Ölfilm ist gestört, mit Klopfen und Erwärmung."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Schwere Fehlfunktion der Pleuellager. Der Ölfilm ist gestört, mit Klopfen und sinkendem Öldruck."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritischer Ausfall der Pleuellager. Ein Pleuellager hat sich festgefressen und den Motor blockiert."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Leichte Fehlfunktion der Pleuellager. Die Oberfläche ist bei der Prüfung erkennbar beschädigt."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Mäßige Fehlfunktion der Pleuellager. Das Lagerspiel nimmt zu."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Schwere Fehlfunktion der Pleuellager. Der Ölfilm ist gestört, mit Klopfen und Erwärmung."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Schwere Fehlfunktion der Pleuellager. Der Ölfilm ist gestört, mit Klopfen und sinkendem Öldruck."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritischer Ausfall der Pleuellager. Die Lagerschicht eines Pleuellagers ist geschmolzen und der Motor ist stehen geblieben."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Unzureichende Spannung im Bordnetz"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Früher Verschleiß der Kraftstoffförderpumpe. Leicht reduzierte Motorleistung und erhöhter Kraftstoffverbrauch."/>

@@ -375,11 +375,11 @@ function RMS_DiagnosticTool.getControllers(target)
     return controllers
 end
 
----Adds the codes the engine controller sets on the coolant temperature and level it reads
+---Adds the codes the engine controller sets on the coolant temperature and level and the oil pressure it reads
 -- @param table target machine
 -- @param table codes fault entries, filled
 -- @param table stored fault entries by code, filled
-local function addCoolantCodes(target, codes, stored)
+local function addMeasuredCodes(target, codes, stored)
     local spec = target.spec_RealisticMechanicalSystems
     local protection = target:getActiveBreakdowns().ENGINE_THERMAL_PROTECTION
     local protectionStage = protection ~= nil and protection.stage or 0
@@ -397,6 +397,9 @@ local function addCoolantCodes(target, codes, stored)
     end
     if RealisticMechanicalSystems.getIsCoolantLevelLow(target) then
         readings.COOLANT_LEVEL = false
+    end
+    if spec.oilPressureAlert > 0 then
+        readings.OIL_PRESSURE = spec.oilPressureAlert == 2
     end
     for faultId, isCritical in pairs(readings) do
         local entry = RMS_DiagnosticTool.getFaultEntry(target, faultId, isCritical)
@@ -421,7 +424,7 @@ function RMS_DiagnosticTool.readFaultCodes(target)
     local registry = RMS_Breakdowns.BreakdownRegistry
     local critical = RMS_Breakdowns.COLORS.CRITICAL
     local codes, stored = {}, {}
-    addCoolantCodes(target, codes, stored)
+    addMeasuredCodes(target, codes, stored)
     for breakdownId, breakdown in pairs(target:getActiveBreakdowns()) do
         local definition = registry[breakdownId]
         local stage = breakdown.isActive and definition.stages[breakdown.stage] or nil

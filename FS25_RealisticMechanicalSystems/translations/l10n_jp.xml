@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="フィルターの目詰まり"/>
         <text name="rms_warranty_oil" text="適合しないエンジンオイル"/>
         <text name="rms_warranty_header_engagement" text="アイドリング超でのヘッダー接続"/>
+        <text name="rms_warranty_oil_pressure" text="油圧不足"/>
         <text name="rms_warranty_trailer" text="トレーラーの過積載"/>
         <text name="rms_warranty_aftermarket_part" text="社外品部品"/>
         <text name="rms_warranty_used_part" text="中古部品"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="完了"/>
         <text name="rms_grease_hud_greased" text="グリース済み"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="エアブロワー"/>
         <text name="rms_air_blower_no_vehicle" text="清掃範囲内に車両がありません"/>
         <text name="rms_air_blower_function" text="ラジエーターとエアフィルターの清掃に使用します"/>

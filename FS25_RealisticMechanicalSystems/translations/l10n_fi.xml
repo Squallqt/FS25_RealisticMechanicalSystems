@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="tukkeutunut suodatin"/>
         <text name="rms_warranty_oil" text="sopimaton moottoriöljy"/>
         <text name="rms_warranty_header_engagement" text="leikkuupöytä kytketty yli joutokäynnin"/>
+        <text name="rms_warranty_oil_pressure" text="liian matala öljynpaine"/>
         <text name="rms_warranty_trailer" text="liian raskas perävaunu"/>
         <text name="rms_warranty_aftermarket_part" text="tarvikeosa"/>
         <text name="rms_warranty_used_part" text="käytetty osa"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Ajan tasalla"/>
         <text name="rms_grease_hud_greased" text="Rasvattu"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Paineilmapuhallin"/>
         <text name="rms_air_blower_no_vehicle" text="Ei ajoneuvoa puhdistusalueella"/>
         <text name="rms_air_blower_function" text="Käytetään jäähdyttimien ja ilmansuodattimien puhdistukseen"/>

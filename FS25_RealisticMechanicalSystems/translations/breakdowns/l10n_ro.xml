@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motorul a intrat în modul de protecție. Puterea este limitată până când temperatura scade."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protecție la supraîncălzire: putere redusă"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Protecția la supraîncălzire se intensifică. Motorul mai furnizează doar jumătate din putere."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Defecțiune ușoară a pompei de ulei. Presiunea uleiului este redusă, cuplul motor scade ușor, temperatura motorului crește și pot apărea bătăi mecanice."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Defecțiune moderată a pompei de ulei. Presiunea uleiului este insuficientă, cuplul motor scade vizibil, temperatura motorului crește, iar bătăile mecanice sunt clar audibile."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Defecțiune gravă a pompei de ulei. Presiunea uleiului este critică, cuplul motor scade puternic, supraîncălzirea este probabilă, bătăile mecanice sunt puternice și motorul se poate opri."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Defecțiune ușoară a pompei de ulei. Presiunea uleiului scade ușor."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Defecțiune moderată a pompei de ulei. Presiunea uleiului este scăzută, iar martorul de ulei se poate aprinde la ralanti cu motorul cald."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Defecțiune gravă a pompei de ulei. Presiunea uleiului este critică, iar martorul de ulei se aprinde tot mai des, până rămâne aprins."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Defecțiune critică a pompei de ulei. Circulația uleiului este insuficientă pentru funcționarea motorului în siguranță, iar pornirea sau continuarea funcționării este imposibilă."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor oprit"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Defecțiune ușoară a ECU. Puterea motorului este ușor redusă."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Defecțiune critică a garniturii de chiulasă. O pierdere mare prin aceasta trimite lichid de răcire în ulei și privează circuitul de lichidul necesar răcirii."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Defecțiune ușoară a cuzineților de palier. Controlul arată o suprafață deteriorată."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Defecțiune moderată a cuzineților de palier. Jocul cuzinetului crește."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Defecțiune gravă a cuzineților de palier. Pelicula de ulei este afectată, cu bătăi și încălzire."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Defecțiune gravă a cuzineților de palier. Pelicula de ulei este afectată, cu bătăi și scăderea presiunii uleiului."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Defecțiune critică a cuzineților de palier. Un cuzinet de palier s-a gripat, blocând motorul."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Defecțiune ușoară a cuzineților de palier. Controlul arată o suprafață deteriorată."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Defecțiune moderată a cuzineților de palier. Jocul cuzinetului crește."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Defecțiune gravă a cuzineților de palier. Pelicula de ulei este afectată, cu bătăi și încălzire."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Defecțiune gravă a cuzineților de palier. Pelicula de ulei este afectată, cu bătăi și scăderea presiunii uleiului."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Defecțiune critică a cuzineților de palier. Stratul de alunecare al unui cuzinet de palier s-a topit și motorul s-a oprit."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Defecțiune ușoară a cuzineților de bielă. Controlul arată o suprafață deteriorată."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Defecțiune moderată a cuzineților de bielă. Jocul cuzinetului crește."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Defecțiune gravă a cuzineților de bielă. Pelicula de ulei este afectată, cu bătăi și încălzire."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Defecțiune gravă a cuzineților de bielă. Pelicula de ulei este afectată, cu bătăi și scăderea presiunii uleiului."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Defecțiune critică a cuzineților de bielă. Un cuzinet de bielă s-a gripat, blocând motorul."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Defecțiune ușoară a cuzineților de bielă. Controlul arată o suprafață deteriorată."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Defecțiune moderată a cuzineților de bielă. Jocul cuzinetului crește."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Defecțiune gravă a cuzineților de bielă. Pelicula de ulei este afectată, cu bătăi și încălzire."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Defecțiune gravă a cuzineților de bielă. Pelicula de ulei este afectată, cu bătăi și scăderea presiunii uleiului."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Defecțiune critică a cuzineților de bielă. Stratul de alunecare al unui cuzinet de bielă s-a topit și motorul s-a oprit."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Tensiune insuficientă în circuit"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Uzură prematură a pompei de alimentare. Puterea motorului scade ușor, iar consumul de combustibil crește."/>

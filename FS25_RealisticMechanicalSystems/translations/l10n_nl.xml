@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="verstopt filter"/>
         <text name="rms_warranty_oil" text="ongeschikte motorolie"/>
         <text name="rms_warranty_header_engagement" text="maaibord boven stationair ingeschakeld"/>
+        <text name="rms_warranty_oil_pressure" text="oliedruk te laag"/>
         <text name="rms_warranty_trailer" text="aanhanger te zwaar"/>
         <text name="rms_warranty_aftermarket_part" text="aftermarket onderdeel"/>
         <text name="rms_warranty_used_part" text="gebruikt onderdeel"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="In orde"/>
         <text name="rms_grease_hud_greased" text="Gesmeerd"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Persluchtblazer"/>
         <text name="rms_air_blower_no_vehicle" text="Geen voertuig binnen reinigingsbereik"/>
         <text name="rms_air_blower_function" text="Voor het reinigen van radiateurs en luchtfilters"/>

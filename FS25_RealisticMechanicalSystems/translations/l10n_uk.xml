@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="забитий фільтр"/>
         <text name="rms_warranty_oil" text="невідповідна моторна олива"/>
         <text name="rms_warranty_header_engagement" text="жатку увімкнено вище холостих обертів"/>
+        <text name="rms_warranty_oil_pressure" text="надто низький тиск оливи"/>
         <text name="rms_warranty_trailer" text="надто важкий причіп"/>
         <text name="rms_warranty_aftermarket_part" text="неоригінальна деталь"/>
         <text name="rms_warranty_used_part" text="вживана деталь"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Змащено"/>
         <text name="rms_grease_hud_greased" text="Змащено"/>
         <text name="rms_unit_milliliterShort" text="мл"/>
+        <text name="rms_unit_bar" text="бар"/>
         <text name="rms_air_blower_name" text="Повітродувка"/>
         <text name="rms_air_blower_no_vehicle" text="У зоні доступу немає техніки для очищення"/>
         <text name="rms_air_blower_function" text="Використовується для чищення радіаторів та повітряних фільтрів"/>

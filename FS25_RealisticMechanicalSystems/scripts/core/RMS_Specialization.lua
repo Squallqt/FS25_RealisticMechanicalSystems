@@ -228,7 +228,8 @@ RealisticMechanicalSystems.FACTOR_STATS_ALIASES = {
 
 -- refused parts: abused, or fitted not new original; index saved
 RealisticMechanicalSystems.WARRANTY_ABUSES = { "impact", "heat", "low_level", "fuel_dry", "park_brake", "pto_engagement",
-    "stones", "starter", "pto_angle", "windup", "filter", "trailer", "aftermarket_part", "used_part", "oil", "header_engagement" }
+    "stones", "starter", "pto_angle", "windup", "filter", "trailer", "aftermarket_part", "used_part", "oil", "header_engagement",
+    "oil_pressure" }
 RealisticMechanicalSystems.WARRANTY_ABUSE = {}
 for code, reason in ipairs(RealisticMechanicalSystems.WARRANTY_ABUSES) do
     RealisticMechanicalSystems.WARRANTY_ABUSE[reason] = code
@@ -796,7 +797,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "partWear", "STRING", "Wear of each part" },
     { "partCauseWear", "STRING", "Wear each cause put on each part since it was fitted" },
     { "partAbuse", "STRING", "Abuse that last wore each part, refusing its warranty" },
-    { "pickupAirTime", "STRING", "Seconds each pump has drawn air since its part was fitted" },
+    { "pickupAirTime", "STRING", "Seconds each pump has drawn air, or the engine has run short of oil pressure, since its part was fitted" },
     { "factorStats", "STRING", "Wear gathered by each cause, system by system" },
     { "pendingOverhaulPartStart", "STRING", "Wear of each part at the start of the running overhaul" },
     { "pendingOverhaulPartTarget", "STRING", "Wear the running overhaul brings each part to" },
@@ -1785,6 +1786,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     if self.isServer then
         RMS_Fluids.updatePickups(self, updateDt)
     end
+    RMS_Fluids.updateOilPressure(self, updateDt)
     if self.isClient then
         RMS_Breakdowns.updateAerationWhines(self)
         RMS_Breakdowns.updateHeaderSlip(self)

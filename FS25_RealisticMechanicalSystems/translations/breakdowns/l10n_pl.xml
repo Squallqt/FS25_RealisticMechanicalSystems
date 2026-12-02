@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Silnik przeszedł w tryb ochronny. Moc jest ograniczona do czasu spadku temperatury."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Ochrona przed przegrzaniem: moc zmniejszona"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Ochrona przed przegrzaniem nasila się. Silnik dostarcza już tylko połowę mocy."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lekkie uszkodzenie pompy oleju. Niższe ciśnienie, niewielki spadek momentu obrotowego silnika, wzrost temperatury i delikatne stuki mechaniczne."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Umiarkowane uszkodzenie pompy oleju. Ciśnienie oleju jest zbyt niskie, moment obrotowy silnika wyraźnie spada, temperatura rośnie, a stuki mechaniczne są dobrze słyszalne."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Poważne uszkodzenie pompy oleju. Ciśnienie oleju jest krytycznie niskie, moment obrotowy silnika mocno spada, przegrzanie jest prawdopodobne, stuki są silne i może dochodzić do gaśnięcia silnika."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lekkie uszkodzenie pompy oleju. Ciśnienie oleju nieznacznie spada."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Umiarkowane uszkodzenie pompy oleju. Ciśnienie oleju jest niskie i kontrolka oleju może się zapalać na biegu jałowym przy rozgrzanym silniku."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Poważne uszkodzenie pompy oleju. Ciśnienie oleju jest krytycznie niskie, a kontrolka oleju zapala się coraz częściej, aż świeci bez przerwy."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Krytyczna awaria pompy oleju. Cyrkulacja oleju jest niewystarczająca do bezpiecznej pracy silnika, a uruchomienie lub dalsza eksploatacja silnika nie jest możliwa."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Silnik zgasł"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lekkie uszkodzenie ECU. Moc silnika jest nieznacznie obniżona."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Krytyczna awaria uszczelki głowicy. Duży wyciek przez nią kieruje płyn chłodniczy do oleju i pozbawia obieg płynu potrzebnego do chłodzenia."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lekkie uszkodzenie panewek wału korbowego. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Umiarkowane uszkodzenie panewek wału korbowego. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Krytyczna awaria panewek wału korbowego. Panewka wału korbowego zatarła się i zablokowała silnik."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lekkie uszkodzenie panewek wału korbowego. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Umiarkowane uszkodzenie panewek wału korbowego. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Krytyczna awaria panewek wału korbowego. Powłoka panewki wału korbowego stopiła się i silnik został zatrzymany."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lekkie uszkodzenie panewek korbowodowych. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Umiarkowane uszkodzenie panewek korbowodowych. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Krytyczna awaria panewek korbowodowych. Panewka korbowodowa zatarła się i zablokowała silnik."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lekkie uszkodzenie panewek korbowodowych. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Umiarkowane uszkodzenie panewek korbowodowych. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Krytyczna awaria panewek korbowodowych. Powłoka panewki korbowodowej stopiła się i silnik został zatrzymany."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Niedobór napięcia w układzie elektrycznym"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Niewielkie zużycie pompy zasilającej. Nieznaczne ograniczenie mocy i wzrost zużycia paliwa."/>

@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="filter tersumbat"/>
         <text name="rms_warranty_oil" text="oli mesin tidak sesuai"/>
         <text name="rms_warranty_header_engagement" text="pemotong diaktifkan di atas putaran langsam"/>
+        <text name="rms_warranty_oil_pressure" text="tekanan oli terlalu rendah"/>
         <text name="rms_warranty_trailer" text="trailer terlalu berat"/>
         <text name="rms_warranty_aftermarket_part" text="suku cadang purnajual"/>
         <text name="rms_warranty_used_part" text="suku cadang bekas"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Selesai"/>
         <text name="rms_grease_hud_greased" text="Dilumasi"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Peniup Udara Bertekanan"/>
         <text name="rms_air_blower_no_vehicle" text="Tidak ada kendaraan dalam jangkauan pembersihan"/>
         <text name="rms_air_blower_function" text="Digunakan untuk membersihkan radiator dan filter udara"/>

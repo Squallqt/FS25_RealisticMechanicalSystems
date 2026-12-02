@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="濾清器堵塞"/>
         <text name="rms_warranty_oil" text="不合適的機油"/>
         <text name="rms_warranty_header_engagement" text="高於空轉轉速接合割台"/>
+        <text name="rms_warranty_oil_pressure" text="機油壓力過低"/>
         <text name="rms_warranty_trailer" text="拖車過重"/>
         <text name="rms_warranty_aftermarket_part" text="副廠零件"/>
         <text name="rms_warranty_used_part" text="二手零件"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="已完成"/>
         <text name="rms_grease_hud_greased" text="已打黃油"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="巴"/>
         <text name="rms_air_blower_name" text="壓縮空氣吹氣器"/>
         <text name="rms_air_blower_no_vehicle" text="清潔範圍內沒有機具"/>
         <text name="rms_air_blower_function" text="用於清潔散熱器和空氣濾清器"/>

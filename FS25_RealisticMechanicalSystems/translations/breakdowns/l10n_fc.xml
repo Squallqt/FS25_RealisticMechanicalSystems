@@ -260,9 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Le moteur est passé en mode de protection. La puissance est bridée le temps que la température redescende."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protection anti-surchauffe : puissance réduite"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protection anti-surchauffe se renforce. Le moteur ne délivre plus que la moitié de sa puissance."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Dysfonctionnement léger de la pompe à huile. La pression d'huile est réduite, le couple moteur baisse légèrement, la température moteur augmente et des cognements mécaniques peuvent apparaître."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Dysfonctionnement modéré de la pompe à huile. La pression d'huile est insuffisante, le couple moteur diminue nettement, la température moteur augmente et les cognements mécaniques sont clairement audibles."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Dysfonctionnement sévère de la pompe à huile. La pression d'huile est critique, le couple moteur chute fortement, une surchauffe est probable, les cognements mécaniques sont sévères et des calages peuvent se produire."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Dysfonctionnement léger de la pompe à huile. La pression d'huile baisse légèrement."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Dysfonctionnement modéré de la pompe à huile. La pression d'huile est basse et le voyant d'huile peut s'allumer au ralenti moteur chaud."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Dysfonctionnement sévère de la pompe à huile. La pression d'huile est critique et le voyant d'huile s'allume de plus en plus souvent, jusqu'à rester allumé."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Défaillance critique de la pompe à huile. La circulation d'huile est insuffisante pour un fonctionnement sûr du moteur et tout démarrage ou fonctionnement supplémentaire est impossible."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Moteur calé"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Dysfonctionnement léger de l'ECU. Puissance moteur légèrement réduite."/>
@@ -499,19 +499,19 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Défaillance critique du joint de culasse. Une fuite importante par le joint de culasse envoie du liquide de refroidissement dans l'huile et prive le circuit du liquide nécessaire au refroidissement."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Défaillance légère des coussinets de vilebrequin. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Défaillance modérée des coussinets de vilebrequin. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Défaillance critique des coussinets de vilebrequin. Un coussinet de vilebrequin a grippé, bloquant le moteur."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Défaillance légère des coussinets de vilebrequin. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Défaillance modérée des coussinets de vilebrequin. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Défaillance critique des coussinets de vilebrequin. Le revêtement d'un coussinet de vilebrequin a fondu et le moteur est arrêté."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Défaillance légère des coussinets de bielle. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Défaillance modérée des coussinets de bielle. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Défaillance critique des coussinets de bielle. Un coussinet de bielle a grippé, bloquant le moteur."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Défaillance légère des coussinets de bielle. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Défaillance modérée des coussinets de bielle. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Défaillance critique des coussinets de bielle. Le revêtement d'un coussinet de bielle a fondu et le moteur est arrêté."/>
         <text name="rms_breakdowns_voltage_sag_message" text="Tension du circuit insuffisante"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Usure prématurée de la pompe d'alimentation. Légère diminution de la puissance du moteur et augmentation de la consommation de carburant."/>

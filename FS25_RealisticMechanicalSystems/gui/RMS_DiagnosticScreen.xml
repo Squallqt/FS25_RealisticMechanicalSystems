@@ -117,7 +117,7 @@
                         <Bitmap profile="rms_diagTabBg" />
                         <Bitmap profile="rms_diagTabIcon" />
                     </Button>
-                    <BoxLayout profile="rms_workshopStack" id="freezeLayout" position="0px -170.02px" size="542.31px 266.77px">
+                    <BoxLayout profile="rms_workshopStack" id="freezeLayout" position="0px -170.02px" size="542.31px 304.88px">
                         <GuiElement profile="rms_workshopBlock" id="freezeRowTemplate" size="542.31px 38.11px">
                             <Bitmap profile="rms_diagFreezeRowBg" name="background" />
                             <Text profile="rms_diagFreezeLabel" name="label" />

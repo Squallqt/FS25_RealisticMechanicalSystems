@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="filtro intasato"/>
         <text name="rms_warranty_oil" text="olio motore non adatto"/>
         <text name="rms_warranty_header_engagement" text="testata innestata sopra il minimo"/>
+        <text name="rms_warranty_oil_pressure" text="pressione dell'olio troppo bassa"/>
         <text name="rms_warranty_trailer" text="rimorchio troppo pesante"/>
         <text name="rms_warranty_aftermarket_part" text="ricambio compatibile"/>
         <text name="rms_warranty_used_part" text="ricambio usato"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="In regola"/>
         <text name="rms_grease_hud_greased" text="Ingrassati"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Soffiatore ad aria compressa"/>
         <text name="rms_air_blower_no_vehicle" text="Nessun veicolo nel raggio di pulizia"/>
         <text name="rms_air_blower_function" text="Utilizzato per pulire radiatori e filtri dell'aria"/>

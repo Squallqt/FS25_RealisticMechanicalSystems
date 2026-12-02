@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="필터 막힘"/>
         <text name="rms_warranty_oil" text="맞지 않는 엔진 오일"/>
         <text name="rms_warranty_header_engagement" text="공회전보다 높은 회전수에서 헤더 연결"/>
+        <text name="rms_warranty_oil_pressure" text="오일 압력 부족"/>
         <text name="rms_warranty_trailer" text="트레일러 과중량"/>
         <text name="rms_warranty_aftermarket_part" text="애프터마켓 부품"/>
         <text name="rms_warranty_used_part" text="중고 부품"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="완료"/>
         <text name="rms_grease_hud_greased" text="주입 완료"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="에어 블로워"/>
         <text name="rms_air_blower_no_vehicle" text="청소 범위 내에 차량이 없습니다"/>
         <text name="rms_air_blower_function" text="라디에이터 및 에어 필터 청소에 사용됩니다"/>

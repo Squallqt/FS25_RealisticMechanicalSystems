@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="zanesený filtr"/>
         <text name="rms_warranty_oil" text="nevhodný motorový olej"/>
         <text name="rms_warranty_header_engagement" text="adaptér zapnutý nad volnoběhem"/>
+        <text name="rms_warranty_oil_pressure" text="příliš nízký tlak oleje"/>
         <text name="rms_warranty_trailer" text="příliš těžký přívěs"/>
         <text name="rms_warranty_aftermarket_part" text="díl z druhovýroby"/>
         <text name="rms_warranty_used_part" text="použitý díl"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Promazáno"/>
         <text name="rms_grease_hud_greased" text="Promazaných"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Ofukovací pistole"/>
         <text name="rms_air_blower_no_vehicle" text="V dosahu čištění není žádné vozidlo"/>
         <text name="rms_air_blower_function" text="Používá se k čištění chladičů a vzduchových filtrů"/>

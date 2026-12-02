@@ -28,7 +28,7 @@ RMS_DebugReading.GROUPS = {
 RMS_DebugReading.ROW = {ITEMS = 1, CHART = 2, GAUGES = 3, CLOCK = 4}
 local ROW = RMS_DebugReading.ROW
 
-RMS_DebugReading.LAMP = {RED = 1, AMBER = 2, BLUE = 3, GREY = 4}
+RMS_DebugReading.LAMP = {RED = 1, AMBER = 2, BLUE = 3, GREEN = 4}
 
 local ACRONYMS = {cvt = "CVT", ecu = "ECU", nox = "NOx", adblue = "AdBlue", hv = "HV", dcdc = "DC/DC", pto = "PTO", ["4wd"] = "4WD"}
 
@@ -550,7 +550,7 @@ local ABUSE_READINGS = {
     fuel_dry = "tank run dry", park_brake = "parking brake on", pto_engagement = "PTO engaged high",
     stones = "stones", starter = "starter held", pto_angle = "PTO shaft angle", windup = "lock or 4WD on hard ground",
     filter = "clogged filter", trailer = "trailer too heavy", aftermarket_part = "aftermarket part fitted", used_part = "used part fitted",
-    oil = "unsuited engine oil", header_engagement = "header started above idle",
+    oil = "unsuited engine oil", header_engagement = "header started above idle", oil_pressure = "oil pressure too low",
 }
 
 ---Reads the faults, lamps, codes and effects
@@ -597,7 +597,7 @@ local function readFaults(vehicle, spec, reading)
                 nextText = "does not progress"
             else
                 local left = (duration - breakdown.progressTimer) / (1 + (spec.partStrain[breakdownId] or 0)) / 3600000
-                nextText = string.format("%s to severity %d, about %.1f h", pct(progress), breakdown.stage + 1, left)
+                nextText = string.format(left < 10 and "%s to severity %d in %.1f h" or "%s to severity %d in %.0f h", pct(progress), breakdown.stage + 1, left)
             end
         end
         table.insert(reading.faults, {
@@ -614,14 +614,15 @@ local function readFaults(vehicle, spec, reading)
     end
     table.sort(reading.faults, function(a, b) return a.name < b.name end)
 
-    local LAMP = RMS_DebugReading.LAMP
-    local colours = {[RMS_Breakdowns.COLORS.CRITICAL] = LAMP.RED, [RMS_Breakdowns.COLORS.WARNING] = LAMP.AMBER,
-        [RMS_Breakdowns.COLORS.COOL] = LAMP.BLUE, [RMS_Breakdowns.COLORS.DEFAULT] = LAMP.GREY}
+    local colors, LAMP = RMS_Breakdowns.COLORS, RMS_DebugReading.LAMP
+    local lampOf = {[colors.CRITICAL] = LAMP.RED, [colors.WARNING] = LAMP.AMBER, [colors.COOL] = LAMP.BLUE, [RMS_Hud.COLOR_GAME_GREEN] = LAMP.GREEN}
+    local lampColors = RMS_Hud.getLampColors(vehicle, vehicle:getMotorState(), RMS_Hud.getCvtFaultColor(vehicle), {}, {})
     local lamps = {}
-    for indicatorId, indicator in pairs(spec.activeIndicators) do
-        table.insert(lamps, {text = (indicatorId:gsub("(%l)(%u)", "%1 %2"):lower()), color = colours[indicator.color]})
+    for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
+        if lampColors[id] ~= colors.DEFAULT and R.getIsTelltaleFitted(vehicle, id) then
+            table.insert(lamps, {text = (id:gsub("(%l)(%u)", "%1 %2"):lower()), color = lampOf[RMS_Hud.getLitLampColor(id, lampColors[id], vehicle)]})
+        end
     end
-    table.sort(lamps, function(a, b) return a.text < b.text end)
     local readCodes = RMS_DiagnosticTool.readFaultCodes(vehicle)
     local codes = {}
     if readCodes == nil then
@@ -647,7 +648,8 @@ local function readFaults(vehicle, spec, reading)
             for word in key:gmatch("[^_]+") do
                 table.insert(words, ACRONYMS[word] or word)
             end
-            table.insert(effects, {label = table.concat(words, " "), value = string.format("%.2f", effect.value)})
+            local rounded = math.floor(effect.value * 100 + 0.5) / 100
+            table.insert(effects, {label = table.concat(words, " "), value = string.format("%.2f", rounded == 0 and 0 or rounded)})
         end
     end
     table.sort(effects, function(a, b) return a.label < b.label end)
@@ -749,10 +751,11 @@ local function flow(name, value)
     return {name = name, value = perMinute(value)}
 end
 
----Reads the engine, gearbox and hydraulic temperatures and heat flows
+---Reads the engine, gearbox and hydraulic temperatures, the engine oil pressure and the heat flows
+-- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table groups groups of the machine view by title
-local function readHeat(spec, groups)
+local function readHeat(vehicle, spec, groups)
     local rows = {}
     local heat = spec.engineHeatBalance
     if spec.isElectricVehicle then
@@ -764,6 +767,16 @@ local function readHeat(spec, groups)
             item("fan", pct(heat.fan or 0))}
         if spec.hasReversibleFan then
             table.insert(engine, item("reversible fan", getReversibleFanText(spec)))
+        end
+        if RMS_Fluids.hasCircuit(vehicle, "engineOil") then
+            table.insert(engine, item("oil pressure", string.format("%.0f kPa", spec.oilPressure)))
+            if vehicle:getIsMotorStarted() then
+                table.insert(engine, item("oil lamp", string.format("lights under %.0f kPa", RMS_Fluids.getOilPressureLampThreshold(vehicle))))
+            end
+            local starved = spec.pickupAirTime[RMS_Fluids.PICKUP_PARTS.engineOil] or 0
+            if starved > 0 then
+                table.insert(engine, item("ran without oil", string.format("%.1f s", starved)))
+            end
         end
         table.insert(rows, itemsRow("Engine", engine))
         table.insert(rows, chartRow("Heat", (heat.totalHeat or 0) - (heat.totalCooling or 0), {flow("engine", heat.totalHeat),
@@ -819,7 +832,8 @@ local function readFluids(vehicle, spec, groups)
             local margin = math.deg(math.atan(math.max(RMS_Fluids.getPickupMargin(RMS_Fluids.getLevel(vehicle, circuit)), 0)))
             table.insert(notes, string.format("covered to %.0f°", margin))
         end
-        if vehicle.isServer and (spec.pickupAirTime[partId] or 0) > 0 then
+        -- the engine counter is read with the oil pressure in readHeat
+        if circuit ~= "engineOil" and (spec.pickupAirTime[partId] or 0) > 0 then
             table.insert(notes, string.format("air %.0f s", spec.pickupAirTime[partId]))
         end
         return notes, isAir
@@ -852,10 +866,8 @@ local function readFluids(vehicle, spec, groups)
         local notes, isAir = pickup("hydraulicFluid")
         table.insert(gauges, gauge("hydraulic", RMS_Fluids.getLevel(vehicle, "hydraulicFluid"), notes, isAir))
     end
-    local rows = {{label = "Levels", kind = ROW.GAUGES, gauges = gauges}}
-    if vehicle.isServer then
-        table.insert(rows, itemsRow("", {item("oil leans", string.format("%.0f°", math.deg(math.atan(RMS_Fluids.getSumpLean(vehicle)))))}))
-    end
+    local rows = {{label = "Levels", kind = ROW.GAUGES, gauges = gauges},
+        itemsRow("", {item("oil leans", string.format("%.0f°", math.deg(math.atan(RMS_Fluids.getSumpLean(vehicle)))))})}
 
     local losses = {}
     if not vehicle:getIsMotorStarted() then
@@ -1254,7 +1266,7 @@ end
 -- @param table reading reading being built
 local function readMachine(vehicle, spec, reading)
     local groups = {}
-    readHeat(spec, groups)
+    readHeat(vehicle, spec, groups)
     readAround(vehicle, spec, groups)
     readService(vehicle, spec, groups)
     readFluids(vehicle, spec, groups)
@@ -1347,8 +1359,7 @@ local SCHEMA = {fields = {
         {"causes", {list = {fields = {{"label", "string"}, {"measure", "string"}, {"rate", "float"}}}}}}}}},
     {"faults", {list = {fields = {{"name", "string"}, {"system", "string"}, {"stage", "byte"}, {"stages", "byte"}, {"progress", "float"},
         {"next", "string"}, {"isSeen", "bool"}, {"flags", STRINGS}, {"notes", STRINGS}}}}},
-    {"alerts", {fields = {{"lamps", {list = {fields = {{"text", "string"}, {"color", "byte"}}}}}, {"display", STRINGS}, {"codes", STRINGS},
-        {"effects", ITEMS}}}},
+    {"alerts", {fields = {{"lamps", {list = {fields = {{"text", "string"}, {"color", "byte"}}}}}, {"codes", STRINGS}, {"effects", ITEMS}}}},
     {"work", {fields = {{"isActive", "bool"}, {"title", "string"}, {"chips", STRINGS}, {"price", "string"}, {"progress", "float"},
         {"progressText", "string"}, {"repairs", STRINGS}, {"inspections", STRINGS},
         {"renewed", {list = {fields = {{"name", "string"}, {"from", "float"}, {"to", "float"}}}}},

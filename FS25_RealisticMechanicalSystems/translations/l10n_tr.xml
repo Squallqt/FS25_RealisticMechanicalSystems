@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="tıkalı filtre"/>
         <text name="rms_warranty_oil" text="uygun olmayan motor yağı"/>
         <text name="rms_warranty_header_engagement" text="tabla rölantinin üstünde devreye alındı"/>
+        <text name="rms_warranty_oil_pressure" text="yağ basıncı çok düşük"/>
         <text name="rms_warranty_trailer" text="römork çok ağır"/>
         <text name="rms_warranty_aftermarket_part" text="yan sanayi parça"/>
         <text name="rms_warranty_used_part" text="kullanılmış parça"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Güncel"/>
         <text name="rms_grease_hud_greased" text="Greslenen"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Hava Üfleyici"/>
         <text name="rms_air_blower_no_vehicle" text="Temizlik alanında hiçbir araç yok"/>
         <text name="rms_air_blower_function" text="Radyatörleri ve hava filtrelerini temizlemek için kullanılır"/>

@@ -975,7 +975,7 @@ for aggregation, effectIds in pairs({
         "WHEEL_SEIZURE_GRIND_NOISE_EFFECT" },
     sum = { "ELECTRICAL_LEAKAGE_EFFECT", "ENGINE_HEAT_MODIFIER", "ENGINE_TORQUE_MODIFIER",
         "FUEL_CONSUMPTION_MODIFIER", "HARVEST_GRAIN_LOSS", "HARVEST_POWER_DEMAND", "HYDRAULIC_HEAT_MODIFIER",
-        "TRACTION_BATTERY_CAPACITY_MODIFIER", "TRANSMISSION_HEAT_MODIFIER" },
+        "OIL_PRESSURE_LOSS", "TRACTION_BATTERY_CAPACITY_MODIFIER", "TRANSMISSION_HEAT_MODIFIER" },
     boolean_or = { "BEACON_LIGHTS_FAILURE", "CHOPPER_FAILURE", "DIFF_LOCK_ENGAGE_FAILURE", "DIFF_LOCK_STUCK_ENGAGED",
         "EMPTY_EFFECT", "ENGINE_FAILURE", "FOUR_WD_ENGAGE_FAILURE", "FOUR_WD_STUCK_ENGAGED", "FRONT_PTO_FAILURE",
         "FRONT_WORK_LIGHTS_FAILURE", "HARVEST_FAILURE", "HIGH_BEAM_FAILURE", "HYDRAULIC_FUNCTION_BLOCKED_EFFECT",
@@ -1121,6 +1121,7 @@ local function addBreakdown(id, def, stages)
         isApplicable = def.system ~= nil and getIsApplicableInSystem(def.system, def.isApplicable) or def.isApplicable,
         isCanProgress = def.isCanProgress,
         isCanRepair = def.isCanRepair,
+        rampSteps = def.rampSteps,
         causes = def.causes,
         component = def.component,
         branches = def.branches,
@@ -1419,16 +1420,13 @@ addBreakdown("TURBOCHARGER_MALFUNCTION", {
 
 addBreakdown("OIL_PUMP_MALFUNCTION", {
     system = systems.ENGINE, part = parts.OIL_PUMP, isApplicable = getHasEngine,
-        causes = { primary = { "sf" }, secondary = {} }, component = "LUBRICATOR_PUMP", progress = 1.3
+        causes = { primary = { "sf" }, secondary = {} }, component = "LUBRICATOR_PUMP", progress = 1.3,
+        rampSteps = RMS_Config.FLUIDS.OIL_PRESSURE.WEAR_STEPS
 }, {
-    { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_KNOCKING_NOISE_EFFECT", 0.3 }, { "ENGINE_HEAT_MODIFIER", 0.05 } },
-    { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "ENGINE_KNOCKING_NOISE_EFFECT", 0.5 }, { "ENGINE_HEAT_MODIFIER", 0.15 },
-        lamps = { { db.ENGINE, color.WARNING } } },
-    { renews = { "MAIN_BEARINGS", "CONROD_BEARINGS" },
-        { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_STALLS_CHANCE", 10.0 }, { "ENGINE_KNOCKING_NOISE_EFFECT", 0.8 },
-        { "ENGINE_HEAT_MODIFIER", 0.35 }, lamps = { { db.ENGINE, color.CRITICAL } } },
-    { renews = { "MAIN_BEARINGS", "CONROD_BEARINGS" },
-        stopEngine({ starter = true }), lamps = { { db.ENGINE, color.CRITICAL } } }
+    { { "OIL_PRESSURE_LOSS", 0.1 } },
+    { { "OIL_PRESSURE_LOSS", 0.4 } },
+    { renews = { "MAIN_BEARINGS", "CONROD_BEARINGS" }, { "OIL_PRESSURE_LOSS", 1.2 } },
+    { renews = { "MAIN_BEARINGS", "CONROD_BEARINGS" }, { "OIL_PRESSURE_LOSS", 15 }, stopEngine({ starter = true }) }
 })
 
 addBreakdown("PISTONS", {
@@ -1594,23 +1592,23 @@ addBreakdown("CYLINDER_HEAD_GASKET", {
 addBreakdown("MAIN_BEARINGS", {
     system = systems.ENGINE, part = parts.MAIN_BEARINGS, isApplicable = getHasEngine,
         causes = { primary = { "hmf" }, secondary = { "sf", "mlf" } }, component = "SLEEVE_BEARING", branches = 2,
-        progress = 1.4
+        progress = 1.4, rampSteps = RMS_Config.FLUIDS.OIL_PRESSURE.WEAR_STEPS
 }, {
-    { },
-    { },
-    { { "ENGINE_KNOCKING_NOISE_EFFECT", 0.8 }, { "ENGINE_HEAT_MODIFIER", 0.35 }, lamps = { { db.OIL, color.CRITICAL } } },
-    { stopEngine({ starter = true }), lamps = { { db.OIL, color.CRITICAL } } }
+    { { "OIL_PRESSURE_LOSS", 0.1 } },
+    { { "OIL_PRESSURE_LOSS", 0.4 } },
+    { { "OIL_PRESSURE_LOSS", 1.2 }, { "ENGINE_KNOCKING_NOISE_EFFECT", 0.8 } },
+    { { "OIL_PRESSURE_LOSS", 15 }, stopEngine({ starter = true }) }
 })
 
 addBreakdown("CONROD_BEARINGS", {
     system = systems.ENGINE, part = parts.CONROD_BEARINGS, isApplicable = getHasEngine,
         causes = { primary = { "hmf" }, secondary = { "sf", "mlf" } }, component = "SLEEVE_BEARING", branches = 2,
-        progress = 1.4
+        progress = 1.4, rampSteps = RMS_Config.FLUIDS.OIL_PRESSURE.WEAR_STEPS
 }, {
-    { },
-    { },
-    { { "ENGINE_KNOCKING_NOISE_EFFECT", 0.8 }, { "ENGINE_HEAT_MODIFIER", 0.35 }, lamps = { { db.OIL, color.CRITICAL } } },
-    { stopEngine({ starter = true }), lamps = { { db.OIL, color.CRITICAL } } }
+    { { "OIL_PRESSURE_LOSS", 0.1 } },
+    { { "OIL_PRESSURE_LOSS", 0.4 } },
+    { { "OIL_PRESSURE_LOSS", 1.2 }, { "ENGINE_KNOCKING_NOISE_EFFECT", 0.8 } },
+    { { "OIL_PRESSURE_LOSS", 15 }, stopEngine({ starter = true }) }
 })
 
 addBreakdown("ELECTRIC_MOTOR_BEARING_WEAR", {

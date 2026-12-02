@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="bộ lọc bị tắc"/>
         <text name="rms_warranty_oil" text="dầu động cơ không phù hợp"/>
         <text name="rms_warranty_header_engagement" text="gài bàn cắt trên vòng tua không tải"/>
+        <text name="rms_warranty_oil_pressure" text="áp suất dầu quá thấp"/>
         <text name="rms_warranty_trailer" text="rơ-moóc quá nặng"/>
         <text name="rms_warranty_aftermarket_part" text="phụ tùng ngoài hãng"/>
         <text name="rms_warranty_used_part" text="phụ tùng đã qua sử dụng"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Đã xong"/>
         <text name="rms_grease_hud_greased" text="Đã bơm mỡ"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Máy thổi khí nén"/>
         <text name="rms_air_blower_no_vehicle" text="Không có xe nào trong tầm vệ sinh"/>
         <text name="rms_air_blower_function" text="Dùng để vệ sinh két tản nhiệt và bộ lọc không khí"/>

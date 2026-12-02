@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="filtro obstruido"/>
         <text name="rms_warranty_oil" text="aceite de motor inadecuado"/>
         <text name="rms_warranty_header_engagement" text="cabezal embragado por encima del ralentí"/>
+        <text name="rms_warranty_oil_pressure" text="presión de aceite demasiado baja"/>
         <text name="rms_warranty_trailer" text="remolque demasiado pesado"/>
         <text name="rms_warranty_aftermarket_part" text="pieza de posventa"/>
         <text name="rms_warranty_used_part" text="pieza usada"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Al día"/>
         <text name="rms_grease_hud_greased" text="Engrasados"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Soplador de aire"/>
         <text name="rms_air_blower_no_vehicle" text="No hay vehículo en el rango de limpieza"/>
         <text name="rms_air_blower_function" text="Se utiliza para limpiar radiadores y filtros de aire"/>

@@ -395,6 +395,7 @@
         <text name="rms_warranty_filter" text="eltömődött szűrő"/>
         <text name="rms_warranty_oil" text="nem megfelelő motorolaj"/>
         <text name="rms_warranty_header_engagement" text="alapjárat felett bekapcsolt vágóasztal"/>
+        <text name="rms_warranty_oil_pressure" text="túl alacsony olajnyomás"/>
         <text name="rms_warranty_trailer" text="túl nehéz pótkocsi"/>
         <text name="rms_warranty_aftermarket_part" text="utángyártott alkatrész"/>
         <text name="rms_warranty_used_part" text="használt alkatrész"/>
@@ -643,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Rendben"/>
         <text name="rms_grease_hud_greased" text="Zsírozva"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Légfúvó"/>
         <text name="rms_air_blower_no_vehicle" text="Nincs jármű tisztítási hatótávban"/>
         <text name="rms_air_blower_function" text="Hűtők és légszűrők tisztítására használható"/>
