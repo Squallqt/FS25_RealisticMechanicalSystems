@@ -386,6 +386,11 @@ function RealisticMechanicalSystems:setRMSUserExcluded(isExcluded)
         end
         RMS_Drivetrain.releaseControl(self)
         spec.isThermalNoticePending = false
+        spec.isDriveRequestHeld = false
+        if spec.appliedTractionShare ~= nil then
+            spec.appliedTractionShare = nil
+            self:updateMotorProperties()
+        end
     end
 
     self:recalculateAndApplyEffects()
@@ -610,7 +615,8 @@ local function getSyncGroups()
             watch("tripFuelLitres", 0.5), watch("tripEngineTime", 60000.0), watch("tripWorkFuelLitres", 0.5),
             watch("tripWorkedHectares", 0.01) } },
         { group = GROUP.THERMAL, prepare = function(vehicle) RMS_Thermal.getEngineTemperature(vehicle) end, watches = {
-            watch("rawHydraulicTemperature", 0.05), watch("tractionBatteryTempC", 0.05), watch("rawEngineTemperature", 0.05),
+            watch("rawHydraulicTemperature", 0.05), watch("tractionBatteryTempC", 0.05), watch("isTractionBatteryCut"),
+            watch("rawEngineTemperature", 0.05),
             watch("rawTransmissionTemperature", 0.05), watch("thermostatState", 0.05), watch("transmissionThermostatState", 0.05) } },
         { group = GROUP.ELECTRICAL, watches = {
             watch("batterySoc", 0.01), watch("batteryIsolated"), watch("systemVoltageV", 0.01), watch("startState"),
@@ -750,6 +756,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "batterySoc", "FLOAT", "Battery charge, 1 full" },
     { "batteryIsolated", "BOOL", "Battery isolator open", false },
     { "tractionBatteryTempC", "FLOAT", "Traction battery temperature of an electric vehicle" },
+    { "isTractionBatteryCut", "BOOL", "Traction cut by a hot traction battery, until it cools", false },
     { "radiatorClogging", "FLOAT", "Radiator clogging, 1 fully clogged" },
     { "fanRunningSinceReversal", "FLOAT", "Engine running time since the last fan reversal, in ms" },
     { "airFilterClogging", "FLOAT", "Air filter clogging level" },
@@ -1798,6 +1805,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
 
     if spec.isElectricVehicle then
         RMS_ElectricDrive.syncColdBattery(self)
+        RMS_ElectricDrive.syncHotDrive(self)
     else
         syncColdEngineEffect(self)
     end

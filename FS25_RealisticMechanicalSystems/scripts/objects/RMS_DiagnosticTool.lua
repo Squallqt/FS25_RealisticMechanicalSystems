@@ -375,7 +375,7 @@ function RMS_DiagnosticTool.getControllers(target)
     return controllers
 end
 
----Adds the codes the engine controller sets on the coolant temperature and level and the oil pressure it reads
+---Adds the codes the controllers set on the temperatures, the coolant level and the oil pressure they read
 -- @param table target machine
 -- @param table codes fault entries, filled
 -- @param table stored fault entries by code, filled
@@ -400,6 +400,22 @@ local function addMeasuredCodes(target, codes, stored)
     end
     if spec.oilPressureAlert > 0 then
         readings.OIL_PRESSURE = spec.oilPressureAlert == 2
+    end
+    if spec.isElectricVehicle then
+        local hot = RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT
+        -- each level crossed keeps its code, the severe one while the battery stays cut
+        if spec.tractionBatteryTempC > hot.WARNING then
+            readings.TRACTION_BATTERY_TEMPERATURE = false
+        end
+        if spec.tractionBatteryTempC > hot.START then
+            readings.TRACTION_BATTERY_TEMPERATURE_LIMIT = false
+        end
+        if spec.isTractionBatteryCut then
+            readings.TRACTION_BATTERY_TEMPERATURE_SEVERE = true
+        end
+        if spec.engineTemperature > RMS_Config.ELECTRIC_DRIVE.THERMAL.TELLTALE.WARNING then
+            readings.DRIVE_OVERHEAT = RMS_ElectricDrive.getHotDriveShare(spec) == 0
+        end
     end
     for faultId, isCritical in pairs(readings) do
         local entry = RMS_DiagnosticTool.getFaultEntry(target, faultId, isCritical)

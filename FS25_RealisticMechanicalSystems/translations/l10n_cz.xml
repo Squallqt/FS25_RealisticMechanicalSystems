@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Výkonový modul střídače trakčního motoru"/>
         <text name="rms_diagnostic_spn_9115" text="Nevyváženost fázových proudů střídače"/>
         <text name="rms_diagnostic_spn_9059" text="Teplota trakčního motoru"/>
+        <text name="rms_diagnostic_spn_9119" text="Teplota vysokonapěťové baterie"/>
+        <text name="rms_diagnostic_spn_5873" text="Indikátor přehřátí hybridního nebo elektrického systému"/>
         <text name="rms_diagnostic_spn_9067" text="Snímače otáček trakčního motoru"/>
         <text name="rms_diagnostic_spn_8585" text="Výstupní napětí měniče napětí"/>
         <text name="rms_diagnostic_spn_4993" text="Výstupní proud palubní nabíječky"/>

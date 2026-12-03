@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="驱动电机逆变器功率模块"/>
         <text name="rms_diagnostic_spn_9115" text="逆变器相电流不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="驱动电机温度"/>
+        <text name="rms_diagnostic_spn_9119" text="高压电池温度"/>
+        <text name="rms_diagnostic_spn_5873" text="混合动力或电动系统过热指示"/>
         <text name="rms_diagnostic_spn_9067" text="驱动电机转速传感器"/>
         <text name="rms_diagnostic_spn_8585" text="电压转换器输出电压"/>
         <text name="rms_diagnostic_spn_4993" text="车载充电机输出电流"/>

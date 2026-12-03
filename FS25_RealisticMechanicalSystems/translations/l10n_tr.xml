@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Çekiş Motoru İnvertörünün Güç Modülü"/>
         <text name="rms_diagnostic_spn_9115" text="İnvertör Faz Akımlarında Dengesizlik"/>
         <text name="rms_diagnostic_spn_9059" text="Çekiş Motoru Sıcaklığı"/>
+        <text name="rms_diagnostic_spn_9119" text="Yüksek Gerilim Bataryası Sıcaklığı"/>
+        <text name="rms_diagnostic_spn_5873" text="Hibrit veya Elektrikli Sistem Aşırı Isınma Göstergesi"/>
         <text name="rms_diagnostic_spn_9067" text="Çekiş Motoru Devir Sensörleri"/>
         <text name="rms_diagnostic_spn_8585" text="Gerilim Dönüştürücünün Çıkış Gerilimi"/>
         <text name="rms_diagnostic_spn_4993" text="Araç Üstü Şarj Cihazının Çıkış Akımı"/>

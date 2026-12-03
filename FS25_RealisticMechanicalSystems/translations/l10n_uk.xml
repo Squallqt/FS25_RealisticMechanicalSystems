@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Силовий модуль інвертора тягового двигуна"/>
         <text name="rms_diagnostic_spn_9115" text="Дисбаланс фазних струмів інвертора"/>
         <text name="rms_diagnostic_spn_9059" text="Температура тягового двигуна"/>
+        <text name="rms_diagnostic_spn_9119" text="Температура високовольтної батареї"/>
+        <text name="rms_diagnostic_spn_5873" text="Індикатор перегріву гібридної або електричної системи"/>
         <text name="rms_diagnostic_spn_9067" text="Датчики частоти обертання тягового двигуна"/>
         <text name="rms_diagnostic_spn_8585" text="Вихідна напруга перетворювача напруги"/>
         <text name="rms_diagnostic_spn_4993" text="Вихідний струм бортового зарядного пристрою"/>

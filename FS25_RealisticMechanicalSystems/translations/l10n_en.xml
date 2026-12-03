@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Propulsion motor inverter power module"/>
         <text name="rms_diagnostic_spn_9115" text="Inverter phase current imbalance"/>
         <text name="rms_diagnostic_spn_9059" text="Propulsion motor temperature"/>
+        <text name="rms_diagnostic_spn_9119" text="High-voltage battery temperature"/>
+        <text name="rms_diagnostic_spn_5873" text="Hybrid or EV system overheat indicator"/>
         <text name="rms_diagnostic_spn_9067" text="Propulsion motor speed sensors"/>
         <text name="rms_diagnostic_spn_8585" text="Voltage converter output voltage"/>
         <text name="rms_diagnostic_spn_4993" text="On-board charger output current"/>

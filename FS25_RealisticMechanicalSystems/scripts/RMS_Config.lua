@@ -1558,6 +1558,10 @@ RMS_Config = {
             COOLANT_TEMPERATURE = { ecu = "ENGINE", spn = 110, warning = 15, critical = 16 },
             COOLANT_TEMPERATURE_SEVERE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
             COOLANT_LEVEL = { ecu = "ENGINE", spn = 111, warning = 17, critical = 17 },
+            DRIVE_OVERHEAT = { ecu = "INVERTER", spn = 5873, warning = 31, critical = 31 },
+            TRACTION_BATTERY_TEMPERATURE = { ecu = "TRACTION_BATTERY", spn = 9119, warning = 15, critical = 15 },
+            TRACTION_BATTERY_TEMPERATURE_LIMIT = { ecu = "TRACTION_BATTERY", spn = 9119, warning = 16, critical = 16 },
+            TRACTION_BATTERY_TEMPERATURE_SEVERE = { ecu = "TRACTION_BATTERY", spn = 9119, warning = 0, critical = 0 },
             FUEL_INJECTOR_MALFUNCTION = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
             SPARK_PLUG_WEAR = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
             HIGH_PRESSURE_PUMP_MALFUNCTION = { ecu = "ENGINE", spn = 157, warning = 18, critical = 1 },
@@ -1640,9 +1644,11 @@ RMS_Config = {
             PID_TARGET_TEMP = 60,
             OVERHEAT_THRESHOLD = 70,
             OVERHEAT_FULL_EFFECT = 100,
-            TELLTALE = { WARNING = 75, CRITICAL = 85 }
+            TELLTALE = { WARNING = 75, CRITICAL = 80 },
+            DERATE = { START = 80, CUT = 100 }
         },
         BATTERY_COLD_STAGES = { 10, 0, -10, -20 },
+        BATTERY_HOT = { WARNING = 45, START = 50, CUT = 55, RESUME = 50 },
 
         BATTERY_CAPACITY_FADE = 0.20,
         CHARGE_ACCEPTANCE_CURVE = { { -10, 0.2 }, { 0, 0.5 }, { 10, 1.0 } },

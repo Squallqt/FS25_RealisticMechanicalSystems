@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Modulul de putere al invertorului motorului de tracțiune"/>
         <text name="rms_diagnostic_spn_9115" text="Dezechilibrul curenților de fază ai invertorului"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatura motorului de tracțiune"/>
+        <text name="rms_diagnostic_spn_9119" text="Temperatura bateriei de înaltă tensiune"/>
+        <text name="rms_diagnostic_spn_5873" text="Indicator de supraîncălzire a sistemului hibrid sau electric"/>
         <text name="rms_diagnostic_spn_9067" text="Senzorii de turație ai motorului de tracțiune"/>
         <text name="rms_diagnostic_spn_8585" text="Tensiunea de ieșire a convertorului de tensiune"/>
         <text name="rms_diagnostic_spn_4993" text="Curentul de ieșire al încărcătorului de bord"/>

@@ -97,7 +97,7 @@ local function readResalePrice(vehicle, streamId)
     end
 end
 
----Writes the hydraulic and traction battery temperatures, each when the machine has one
+---Writes the hydraulic and traction battery temperatures, each when the machine has one, and the cut of a hot battery
 -- @param table vehicle vehicle
 -- @param integer streamId stream id
 local function writeOptionalThermalState(vehicle, streamId)
@@ -108,10 +108,11 @@ local function writeOptionalThermalState(vehicle, streamId)
     end
     if streamWriteBool(streamId, spec.isElectricVehicle) then
         streamWriteFloat32(streamId, spec.tractionBatteryTempC)
+        streamWriteBool(streamId, spec.isTractionBatteryCut)
     end
 end
 
----Reads the hydraulic and traction battery temperatures
+---Reads the hydraulic and traction battery temperatures and the cut of a hot battery
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 -- @param boolean? initializeDisplay true to set the shown temperatures too
@@ -125,8 +126,9 @@ local function readOptionalThermalState(spec, streamId, initializeDisplay)
     end
     if streamReadBool(streamId) then
         spec.tractionBatteryTempC = streamReadFloat32(streamId)
+        spec.isTractionBatteryCut = streamReadBool(streamId)
     else
-        spec.tractionBatteryTempC = nil
+        spec.tractionBatteryTempC, spec.isTractionBatteryCut = nil, nil
     end
 end
 

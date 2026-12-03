@@ -63,6 +63,7 @@ SIMULATION
 - Original reliability shown as Average, Fair, Good or Very good; ease of maintenance as Easy, Average or Demanding, by what your farm repairs on its own. Mechanical condition and service deadlines remain separate
 - Multiplayer and dedicated server, 27 languages
 - Electric vehicles tracked with their own parts: an electric motor, a traction battery that loses capacity with age and range in the cold, power electronics, and maintenance limited to its present fluid circuits
+- A hot electric machine loses power from 80 °C at the motor and 50 °C at the traction battery, and stops driving at 100 °C or 55 °C. To drive off again, let it cool, release the accelerator and press it again. A hot battery also charges slower, and charging stops at 55 °C
 
 COMPATIBILITY
 - Enhanced Vehicle: RMS drives the drivetrain, the parking brake and the odometer, and turns off Enhanced Vehicle's own; its other functions stay
@@ -87,6 +88,9 @@ Changelog 1.0.0.0-beta.4:
 - Added a sound when fan reversal starts and stops
 - Added a dust cloud from the hood of tractors when the fan reverses
 - Added a low coolant level warning on the coolant lamp, in orange, on machines from 1981
+- Added power loss and a traction cut to electric machines whose drive or traction battery overheats
+- Added slower charging of a hot traction battery, stopping when it overheats
+- Added the inverter overheating and traction battery temperature codes to the diagnostic tool
 - Improved the engine load of the power gauge, cab screens and engine sound on every machine
 - Improved the power implements take, by their width, speed and what they take in
 - Improved the readability of the engine remapping chart
@@ -95,14 +99,17 @@ Changelog 1.0.0.0-beta.4:
 - Changed the Exhaust Smoke setting so each player sets it for their own game
 - Changed water pump failures: a worn bearing rumbles then seizes, a leaking seal only loses coolant
 - Changed the diagnostic tool to read coolant codes from the engine temperature and coolant level
+- Changed the coolant lamp of electric machines to sound its alarm as power loss starts
 - Removed the Warning Messages setting
 - Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
 - Fixed machines parked in some farm buildings aging as if they were outdoors
 - Fixed incomplete greasing schedules and incorrect next greasing dates
 - Fixed the power of a remap or a return to stock only applying after reloading the savegame
 - Fixed AdBlue and full particulate filter derating not always reducing the engine's power
+- Fixed derated engines heating, burning fuel, smoking and wearing as if at full power
 - Fixed the coolant lamp lighting on a cold engine with a full coolant tank
 - Fixed a coolant leak reducing the engine cooling before the expansion tank was empty
+- Fixed misfires weakening brakes, and worn brakes or gearbox limp mode mishandling throttle on slopes
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -160,6 +167,7 @@ SIMULATION
 - Ursprüngliche Zuverlässigkeit als Durchschnittlich, Ordentlich, Gut oder Sehr gut; Wartbarkeit als Einfach, Durchschnittlich oder Anspruchsvoll, je nachdem, was der eigene Betrieb selbst repariert. Mechanischer Zustand und Wartungsfristen bleiben getrennt
 - Mehrspieler und Dedicated Server, 27 Sprachen
 - Elektrofahrzeuge mit ihren eigenen Bauteilen: Elektromotor, Traktionsbatterie, die mit dem Alter Kapazität und bei Kälte Reichweite verliert, Leistungselektronik und Wartung nur für vorhandene Flüssigkeitskreisläufe
+- Eine heiße Elektromaschine verliert ab 80 °C am Motor und ab 50 °C an der Traktionsbatterie Leistung und fährt bei 100 °C oder 55 °C nicht mehr. Zum Weiterfahren abkühlen lassen, das Fahrpedal loslassen und erneut drücken. Eine heiße Batterie lädt außerdem langsamer, und das Laden stoppt bei 55 °C
 
 KOMPATIBILITÄT
 - Enhanced Vehicle: RMS steuert Antrieb, Feststellbremse und Kilometerzähler und schaltet die von Enhanced Vehicle ab; seine übrigen Funktionen bleiben
@@ -184,6 +192,9 @@ Changelog 1.0.0.0-beta.4:
 - Geräusch zu Beginn und am Ende der Lüfterumkehr hinzugefügt
 - Staubwolke aus der Motorhaube von Traktoren bei der Lüfterumkehr hinzugefügt
 - Warnung bei niedrigem Kühlmittelstand an der Kühlmittelkontrollleuchte, in Orange, an Maschinen ab 1981 hinzugefügt
+- Leistungsverlust und Abschaltung des Fahrantriebs an Elektromaschinen mit überhitztem Antrieb oder überhitzter Traktionsbatterie hinzugefügt
+- Langsameres Laden einer heißen Traktionsbatterie hinzugefügt, das bei Überhitzung stoppt
+- Codes für Überhitzung des Wechselrichters und Temperatur der Traktionsbatterie zum Diagnosegerät hinzugefügt
 - Motorlast von Leistungsanzeige, Kabinenbildschirmen und Motorklang an allen Maschinen verbessert
 - Leistungsbedarf der Geräte nach Arbeitsbreite, Geschwindigkeit und aufgenommener Menge verbessert
 - Lesbarkeit des Diagramms zur Motoroptimierung verbessert
@@ -192,14 +203,17 @@ Changelog 1.0.0.0-beta.4:
 - Einstellung Abgasrauch geändert: Jeder Spieler stellt sie für sein eigenes Spiel ein
 - Wasserpumpenausfälle geändert: Ein verschlissenes Lager brummt und frisst sich dann fest, eine undichte Dichtung verliert nur Kühlmittel
 - Diagnosegerät geändert: Es liest die Kühlmittelcodes aus Motortemperatur und Kühlmittelstand
+- Kühlmittelkontrollleuchte von Elektromaschinen geändert: Ihr Alarm ertönt, sobald der Leistungsverlust beginnt
 - Einstellung Warnmeldungen entfernt
 - Ausfall der Getriebe- oder Hydraulikpumpe durch Ölüberhitzung vor dem Aufleuchten der Ölkontrollleuchte behoben
 - Fehler behoben, durch den in manchen Hofgebäuden abgestellte Maschinen wie im Freien alterten
 - Unvollständige Schmierpläne und falsche Angaben zur nächsten Schmierung korrigiert
 - Fehler behoben, durch den die Leistung einer Motoroptimierung oder der Rückkehr zum Serienstand erst nach dem Neuladen des Spielstands galt
 - Fehler behoben, durch den die Leistungsreduzierung bei AdBlue-Mangel oder vollem Partikelfilter die Motorleistung nicht immer verringerte
+- Fehler behoben, durch den gedrosselte Motoren wie bei voller Leistung heiß wurden, Kraftstoff verbrauchten, rauchten und verschlissen
 - Fehler behoben, durch den die Kühlmittelkontrollleuchte bei kaltem Motor und vollem Ausgleichsbehälter aufleuchtete
 - Fehler behoben, durch den ein Kühlmittelleck die Motorkühlung verringerte, bevor der Ausgleichsbehälter leer war
+- Fehler behoben, durch den Motoraussetzer die Bremse schwächten und verschlissene Bremsen oder der Notlauf des Getriebes das Gaspedal am Hang falsch behandelten
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -257,6 +271,7 @@ SIMULATION
 - Fiabilité d’origine affichée comme Moyenne, Correcte, Bonne ou Très bonne ; facilité d’entretien comme Facile, Moyenne ou Exigeante, selon ce que votre ferme répare elle-même. L’état mécanique et les échéances d’entretien restent distincts
 - Multijoueur et serveur dédié, 27 langues
 - Véhicules électriques suivis avec leurs propres organes : moteur électrique, batterie de traction qui perd de la capacité en vieillissant et de l'autonomie au froid, électronique de puissance, et des entretiens limités aux circuits présents
+- Une machine électrique qui chauffe perd de la puissance dès 80 °C au moteur et 50 °C à la batterie de traction, et n'avance plus à 100 °C ou 55 °C. Pour repartir, laissez-la refroidir, relâchez l'accélérateur puis réappuyez. Une batterie chaude se recharge aussi plus lentement, et la charge s'arrête à 55 °C
 
 COMPATIBILITÉ
 - Enhanced Vehicle : RMS gère la transmission, le frein de parc et le compteur kilométrique, et coupe ceux d'Enhanced Vehicle ; ses autres fonctions restent
@@ -281,6 +296,9 @@ Changelog 1.0.0.0-beta.4 :
 - Ajout d'un son au début et à la fin de l'inversion du ventilateur
 - Ajout d'un nuage de poussière sortant du capot des tracteurs à l'inversion du ventilateur
 - Ajout d'une alerte de niveau bas de liquide de refroidissement sur le voyant d'eau, en orange, sur les machines de 1981 et après
+- Ajout d'une perte de puissance et d'une coupure de la traction aux machines électriques dont l'entraînement ou la batterie de traction surchauffe
+- Ajout d'une recharge plus lente d'une batterie de traction chaude, qui s'arrête quand elle surchauffe
+- Ajout des codes de surchauffe de l'onduleur et de température de la batterie de traction à la valise
 - Amélioration de la charge du moteur sur la jauge de puissance, les écrans de cabine et le son de toutes les machines
 - Amélioration de la puissance que prennent les outils, selon leur largeur, leur vitesse et ce qu'ils ramassent
 - Amélioration de la lisibilité du graphique de reprogrammation moteur
@@ -289,14 +307,17 @@ Changelog 1.0.0.0-beta.4 :
 - Modification du réglage Fumée d'échappement, que chaque joueur règle pour son propre jeu
 - Modification des pannes de pompe à eau : un roulement usé gronde puis grippe, un joint qui fuit ne fait que perdre du liquide
 - Modification de la valise, qui lit les codes de refroidissement sur la température moteur et le niveau de liquide
+- Modification du voyant d'eau des machines électriques, dont l'alarme sonne dès le début de la perte de puissance
 - Suppression du réglage Messages d'avertissement
 - Correction de la surchauffe d'huile qui faisait tomber en panne la pompe de boîte ou hydraulique avant l'allumage du voyant
 - Correction des machines garées dans certains bâtiments de ferme qui vieillissaient comme dehors
 - Correction des échéances de graissage manquantes et du délai avant le prochain graissage
 - Correction de la puissance d'une reprogrammation ou d'un retour à l'origine appliquée seulement au rechargement de la partie
 - Correction du bridage AdBlue et du filtre à particules plein qui ne réduisait pas toujours la puissance du moteur
+- Correction des moteurs bridés qui chauffaient, consommaient, fumaient et s'usaient comme à pleine puissance
 - Correction du voyant d'eau qui s'allumait moteur froid et vase plein
 - Correction d'une fuite de liquide de refroidissement qui réduisait le refroidissement avant que le vase soit vide
+- Correction des ratés moteur qui affaiblissaient le frein, et des freins usés ou de la boîte en mode dégradé qui géraient mal l'accélérateur en pente
 ]]></fr>
 
     </description>

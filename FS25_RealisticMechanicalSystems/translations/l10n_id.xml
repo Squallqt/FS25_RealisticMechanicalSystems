@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Modul daya inverter motor penggerak"/>
         <text name="rms_diagnostic_spn_9115" text="Ketidakseimbangan arus fase inverter"/>
         <text name="rms_diagnostic_spn_9059" text="Suhu motor penggerak"/>
+        <text name="rms_diagnostic_spn_9119" text="Suhu baterai tegangan tinggi"/>
+        <text name="rms_diagnostic_spn_5873" text="Indikator panas berlebih sistem hibrida atau listrik"/>
         <text name="rms_diagnostic_spn_9067" text="Sensor kecepatan motor penggerak"/>
         <text name="rms_diagnostic_spn_8585" text="Tegangan keluaran konverter tegangan"/>
         <text name="rms_diagnostic_spn_4993" text="Arus keluaran pengisi daya internal"/>

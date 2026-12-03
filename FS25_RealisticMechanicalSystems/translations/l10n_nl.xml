@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Vermogensmodule van de omvormer van de aandrijfmotor"/>
         <text name="rms_diagnostic_spn_9115" text="Onbalans in de fasestromen van de omvormer"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatuur van de aandrijfmotor"/>
+        <text name="rms_diagnostic_spn_9119" text="Temperatuur van de hoogspanningsaccu"/>
+        <text name="rms_diagnostic_spn_5873" text="Oververhittingsindicator van het hybride of elektrische systeem"/>
         <text name="rms_diagnostic_spn_9067" text="Toerentalsensoren van de aandrijfmotor"/>
         <text name="rms_diagnostic_spn_8585" text="Uitgangsspanning van de spanningsomzetter"/>
         <text name="rms_diagnostic_spn_4993" text="Uitgangsstroom van de boordlader"/>

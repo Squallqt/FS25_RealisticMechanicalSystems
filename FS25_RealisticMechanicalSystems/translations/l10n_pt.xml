@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Módulo de potência do inversor do motor de tração"/>
         <text name="rms_diagnostic_spn_9115" text="Desequilíbrio das correntes de fase do inversor"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatura do motor de tração"/>
+        <text name="rms_diagnostic_spn_9119" text="Temperatura da bateria de alta tensão"/>
+        <text name="rms_diagnostic_spn_5873" text="Indicador de sobreaquecimento do sistema híbrido ou elétrico"/>
         <text name="rms_diagnostic_spn_9067" text="Sensores de velocidade do motor de tração"/>
         <text name="rms_diagnostic_spn_8585" text="Tensão de saída do conversor de tensão"/>
         <text name="rms_diagnostic_spn_4993" text="Corrente de saída do carregador de bordo"/>

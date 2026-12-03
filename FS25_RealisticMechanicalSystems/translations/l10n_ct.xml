@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="驅動馬達逆變器功率模組"/>
         <text name="rms_diagnostic_spn_9115" text="逆變器相電流不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="驅動馬達溫度"/>
+        <text name="rms_diagnostic_spn_9119" text="高壓電池溫度"/>
+        <text name="rms_diagnostic_spn_5873" text="混合動力或電動系統過熱指示"/>
         <text name="rms_diagnostic_spn_9067" text="驅動馬達轉速感測器"/>
         <text name="rms_diagnostic_spn_8585" text="電壓轉換器輸出電壓"/>
         <text name="rms_diagnostic_spn_4993" text="車載充電機輸出電流"/>

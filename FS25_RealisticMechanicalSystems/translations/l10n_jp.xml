@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="走行モーター用インバーターのパワーモジュール"/>
         <text name="rms_diagnostic_spn_9115" text="インバーターの相電流の不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="走行モーター温度"/>
+        <text name="rms_diagnostic_spn_9119" text="高電圧バッテリー温度"/>
+        <text name="rms_diagnostic_spn_5873" text="ハイブリッドまたはEVシステム過熱表示"/>
         <text name="rms_diagnostic_spn_9067" text="走行モーターの回転センサー"/>
         <text name="rms_diagnostic_spn_8585" text="電圧コンバーターの出力電圧"/>
         <text name="rms_diagnostic_spn_4993" text="車載充電器の出力電流"/>

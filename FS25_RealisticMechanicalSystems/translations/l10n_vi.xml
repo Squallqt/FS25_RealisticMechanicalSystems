@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Mô-đun công suất của bộ biến tần động cơ kéo"/>
         <text name="rms_diagnostic_spn_9115" text="Mất cân bằng dòng pha của bộ biến tần"/>
         <text name="rms_diagnostic_spn_9059" text="Nhiệt độ động cơ kéo"/>
+        <text name="rms_diagnostic_spn_9119" text="Nhiệt độ pin cao áp"/>
+        <text name="rms_diagnostic_spn_5873" text="Đèn báo quá nhiệt hệ thống hybrid hoặc điện"/>
         <text name="rms_diagnostic_spn_9067" text="Cảm biến tốc độ động cơ kéo"/>
         <text name="rms_diagnostic_spn_8585" text="Điện áp ra của bộ chuyển đổi điện áp"/>
         <text name="rms_diagnostic_spn_4993" text="Dòng ra của bộ sạc trên xe"/>

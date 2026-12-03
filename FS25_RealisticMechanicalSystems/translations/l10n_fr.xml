@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Module de puissance de l'onduleur du moteur de traction"/>
         <text name="rms_diagnostic_spn_9115" text="Déséquilibre des courants de phase de l'onduleur"/>
         <text name="rms_diagnostic_spn_9059" text="Température du moteur de traction"/>
+        <text name="rms_diagnostic_spn_9119" text="Température de la batterie haute tension"/>
+        <text name="rms_diagnostic_spn_5873" text="Indicateur de surchauffe du système hybride ou électrique"/>
         <text name="rms_diagnostic_spn_9067" text="Capteurs de vitesse du moteur de traction"/>
         <text name="rms_diagnostic_spn_8585" text="Tension de sortie du convertisseur de tension"/>
         <text name="rms_diagnostic_spn_4993" text="Courant de sortie du chargeur embarqué"/>

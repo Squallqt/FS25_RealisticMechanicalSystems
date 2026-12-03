@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Ajomoottorin invertterin tehomoduuli"/>
         <text name="rms_diagnostic_spn_9115" text="Invertterin vaihevirtojen epätasapaino"/>
         <text name="rms_diagnostic_spn_9059" text="Ajomoottorin lämpötila"/>
+        <text name="rms_diagnostic_spn_9119" text="Suurjänniteakun lämpötila"/>
+        <text name="rms_diagnostic_spn_5873" text="Hybridi- tai sähköjärjestelmän ylikuumenemisen merkkivalo"/>
         <text name="rms_diagnostic_spn_9067" text="Ajomoottorin nopeusanturit"/>
         <text name="rms_diagnostic_spn_8585" text="Jännitemuuntimen lähtöjännite"/>
         <text name="rms_diagnostic_spn_4993" text="Sisäisen laturin lähtövirta"/>

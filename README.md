@@ -311,7 +311,7 @@ The trolley takes a **Jaltest AGV diagnostic tool** as an option: a rugged lapto
 On foot near a trolley carrying the tool, look at the laptop: the action becomes **Use diagnostic tool** and opens the software full screen, at the mouse or the controller. Around the trolley, the key opens the laptop you look at, puts away the tool in your hand, takes the stored tool you look at with empty hands, and otherwise works the charger. The tool needs no charger. The software has two pages:
 
 - **Connection** lists the machines of your farm within **4 m** of the trolley, each with why the tool can or cannot be plugged into it: the machine stands still, and it carries a controller (a combustion machine that uses AdBlue or was built from 2000, or an electric). Select one and click **Connect**: the scan starts at once, and the screen of the laptop lights while it is plugged in. One tool per machine; the charger of the same trolley can be connected at the same time.
-- **All Systems Scan** reads the controllers of the machine one after the other, in about two minutes. The technician switches the ignition on: the engine may stay stopped, only the battery of the machine must not be disconnected at its switch. Each controller lists the fault codes it stores, as the real standard writes them (SPN and FMI, with their wording): engine, transmission (powershift or variable gearbox), central computer (hydraulics, power take-off, brakes), dashboard, and on an electric its inverter, traction battery, converter and charger. A fault stores its code once it lights its warning light; the failure mode follows the colour of the light. The engine controller also stores what it measures: the coolant temperature from `99 °C`, `110 °C` and `115 °C`, and a low coolant level. A part no sensor watches stores no code: the dashboard shows its lit light without a code.
+- **All Systems Scan** reads the controllers of the machine one after the other, in about two minutes. The technician switches the ignition on: the engine may stay stopped, only the battery of the machine must not be disconnected at its switch. Each controller lists the fault codes it stores, as the real standard writes them (SPN and FMI, with their wording): engine, transmission (powershift or variable gearbox), central computer (hydraulics, power take-off, brakes), dashboard, and on an electric its inverter, traction battery, converter and charger. A fault stores its code once it lights its warning light; the failure mode follows the colour of the light. The engine controller also stores what it measures: the coolant temperature from `99 °C`, `110 °C` and `115 °C`, and a low coolant level. On an electric, the inverter stores the drive overheating above `75 °C`, and the traction battery its temperature above `45 °C` and `50 °C`, and its cut. A part no sensor watches stores no code: the dashboard shows its lit light without a code.
 - The code you select is explained beside the list. For a fault only the tool locates, electronic or high voltage, it names the part, its repair time and where it can be repaired. For any other, it names the system: the code says what the machine measures, an inspection finds the part.
 
 The reading is free and goes to the maintenance log of the machine. With the tool plugged into the machine, the mobile and personal workshops run Standard and Complete inspections on machines with a controller, read the fault codes during a maintenance and repair the electronics; without it they refuse that work and say to connect it. A machine without a controller has nothing for the tool to read: both workshops run every inspection on it and repair its wiring without the tool, and their inspection table says the wiring is checked with a multimeter. A mobile workshop still refuses heavy dismantling, high voltage and overhauls.
@@ -324,12 +324,13 @@ An electric machine is tracked like any other, with the parts it really has: an 
 
 - **The traction battery ages.** It holds less energy as it wears, down to four fifths of its capacity at the end of its life. Deep discharges, a heavy sustained draw and heat age it faster. The gauge, the charging station and the report all read the capacity it has left, in kWh, and the workshop restores it.
 - **Cold costs range, power and charging speed.** Below `10 °C` the pack gives less: a fifth of the range is gone below freezing and half below `-20 °C`, with less power to match. A cold pack also charges slower, at half the station's power at `0 °C` and a fifth at `-10 °C`, and you only pay for the energy received.
-- **Heat follows work and charging.** The drive cooling circuit and traction pack keep separate temperatures. Work warms both; charging heat follows the energy the pack actually receives. Hot operation raises wear and lights the warnings; heat alone never cuts the power or stops the machine.
+- **Heat follows work and charging.** The drive cooling circuit and traction pack keep separate temperatures. Work warms both; charging heat follows the energy the pack actually receives. Hot operation raises wear and lights the warnings.
+- **Heat costs power, then stops the machine.** The motor loses power from `80 °C`, half of it at `90 °C`, and stops driving at `100 °C`. The traction battery loses power from `50 °C`, half of it at `52.5 °C`, and stops the machine at `55 °C` until it is back at `50 °C`. With both hot, the one that leaves the least power counts. To drive off again, let it cool, release the accelerator and press it again; the brake always works, and the cruise control switches off when the machine stops. A hot battery also charges slower, and charging stops at `55 °C`: start it again once the battery is back at `50 °C`. A hot motor does not slow charging.
 - **The auxiliary battery still matters.** A converter charges it while the machine is on or plugged in. Flat, the machine will not wake up even with a full traction battery. Jumper cables and the charger both work; an electric can receive a jump start but never gives one.
 - **Only the fluids it carries.** An electric has no engine-oil service. Its gearbox, hydraulic oil and coolant keep their own deadlines; no visit is added for an absent circuit. Late service wears only the systems supplied by the overdue fluid.
 - **Its own wear and failures.** The motor, traction battery and reducer respond to their own operating limits. Low RPM does not add lugging wear to an electric reducer.
 - **High voltage at the dealer.** Its motor, traction battery, power electronics and high-voltage wiring are repaired, and their systems overhauled, by the dealer only; the farm and mobile workshops refuse that work and still service the rest of the machine.
-- **Its own dashboard lamps.** The engine lamp turns amber then red on a drive fault. A turtle lights when a cold pack limits the machine's power. A battery lamp beside the warning triangle watches the traction battery, blue when the pack is cold, and the auxiliary battery keeps its own lamp. There is no oil lamp and no glow lamp.
+- **Its own dashboard lamps.** The engine lamp turns amber then red on a drive fault. A turtle lights when a cold pack or the heat limits the machine's power. A battery lamp beside the warning triangle watches the traction battery, blue when the pack is cold and orange above `45 °C`, and the auxiliary battery keeps its own lamp. The coolant lamp watches the drive: lit above `75 °C`, it sounds its alarm from `80 °C`. The warning triangle turns red when the heat cuts the traction. There is no oil lamp and no glow lamp.
 
 ## Compatibility with Other Mods
 
@@ -415,6 +416,9 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Added a sound when fan reversal starts and stops
 - Added a dust cloud from the hood of tractors when the fan reverses
 - Added a low coolant level warning on the coolant lamp, in orange, on machines from 1981
+- Added power loss and a traction cut to electric machines whose drive or traction battery overheats
+- Added slower charging of a hot traction battery, stopping when it overheats
+- Added the inverter overheating and traction battery temperature codes to the diagnostic tool
 
 #### Changes
 
@@ -426,6 +430,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Changed the Exhaust Smoke setting so each player sets it for their own game
 - Changed water pump failures: a worn bearing rumbles then seizes, a leaking seal only loses coolant
 - Changed the diagnostic tool to read coolant codes from the engine temperature and coolant level
+- Changed the coolant lamp of electric machines to sound its alarm as power loss starts
 - Removed the Warning Messages setting
 
 #### Fixes
@@ -435,8 +440,10 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Fixed incomplete greasing schedules and incorrect next greasing dates
 - Fixed the power of a remap or a return to stock only applying after reloading the savegame
 - Fixed AdBlue and full particulate filter derating not always reducing the engine's power
+- Fixed derated engines heating, burning fuel, smoking and wearing as if at full power
 - Fixed the coolant lamp lighting on a cold engine with a full coolant tank
 - Fixed a coolant leak reducing the engine cooling before the expansion tank was empty
+- Fixed misfires weakening brakes, and worn brakes or gearbox limp mode mishandling throttle on slopes
 
 ### v1.0.0.0-beta.3
 

@@ -62,7 +62,6 @@ function RMS_Thermal.getNativeThermalInputs(vehicle, isMotorStarted)
     local motor = vehicle:getMotor()
     local work = math.min(spec.workMotorLoad, 1)
     local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, work), 0, 0, 1.5)
-        * RMS_Thermal.getEngineTorqueFactor(vehicle)
     local motorRpm = RMS_Utils.getMotorRpm(vehicle)
     local maxRpm = sanitizeNumber(motor:getMaxRpm(), 0, 0)
     local rpm = maxRpm > 0 and sanitizeNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0

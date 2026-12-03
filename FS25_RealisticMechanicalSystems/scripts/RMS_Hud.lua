@@ -495,6 +495,17 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     elseif lampColors.coolant == colors.DEFAULT and RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle) then
         lampColors.coolant = colors.WARNING
     end
+    if spec.isElectricVehicle then
+        if spec.tractionBatteryTempC > RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT.WARNING or spec.isTractionBatteryCut then
+            lampColors.tractionBattery = colors.WARNING
+        end
+        if RMS_ElectricDrive.getIsTractionLimited(spec) then
+            lampColors.limitedPower = colors.WARNING
+        end
+        if RMS_ElectricDrive.getIsTractionCut(spec) then
+            lampColors.warning = colors.CRITICAL
+        end
+    end
     local schedule = vehicle:getServiceSchedule()
     if schedule ~= nil and schedule.overdue then
         lampColors.service = colors.WARNING

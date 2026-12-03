@@ -12,7 +12,7 @@ local DETAIL_FIELDS = 6
 local DETAIL_TAB = { FREEZE = 1, HELP = 2 }
 local FREEZE_LABELS = { "rms_diagnostic_freeze_date", "rms_diagnostic_freeze_time", "rms_diagnostic_freeze_service_hours",
     "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_freeze_engine_load", "rms_diagnostic_spn_110", "rms_diagnostic_freeze_speed",
-    "rms_diagnostic_spn_100" }
+    "rms_diagnostic_spn_100", "rms_diagnostic_spn_9119" }
 local MACHINE_STATE_COLORS = { ok = "rms_diagColorGreenDark", plugged = "rms_diagColorGreenDark", moving = "rms_diagColorRed" }
 local shownTexts = setmetatable({}, { __mode = "k" })
 
@@ -195,7 +195,7 @@ end
 
 ---Returns the values a controller froze when a code last became active, in the order of their labels
 -- @param table freeze frozen data of the code
--- @return table values text of each value, the oil pressure missing from a freeze taken without it
+-- @return table values text of each value, the oil pressure and the pack temperature missing from a freeze without them
 local function getFreezeValues(freeze)
     local date = { day = freeze.day, month = freeze.period, year = freeze.year }
     return {
@@ -207,7 +207,8 @@ local function getFreezeValues(freeze)
         g_i18n:formatTemperature(freeze.coolant, 0),
         string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(freeze.speed), 0), g_i18n:getSpeedMeasuringUnit()),
         freeze.oilPressure ~= nil and string.format("%s %s", g_i18n:formatNumber(freeze.oilPressure / 100, 2),
-            g_i18n:getText("rms_unit_bar")) or nil
+            g_i18n:getText("rms_unit_bar")) or nil,
+        freeze.battery ~= nil and g_i18n:formatTemperature(freeze.battery, 0) or nil
     }
 end
 
@@ -236,12 +237,16 @@ function RMS_DiagnosticScreen:updateDetail()
     self.helpLayout:setVisible(tab == DETAIL_TAB.HELP)
     if tab == DETAIL_TAB.FREEZE then
         local values = getFreezeValues(entry.freeze)
+        local shown = 0
         for fieldIndex, fieldRow in ipairs(self.freezeFields) do
             fieldRow:setVisible(values[fieldIndex] ~= nil)
             if values[fieldIndex] ~= nil then
+                shown = shown + 1
+                fieldRow:getDescendantByName("background"):setVisible(shown % 2 == 0)
                 setText(fieldRow:getDescendantByName("value"), values[fieldIndex])
             end
         end
+        self.freezeLayout:invalidateLayout()
         self.detailNoteLine:setVisible(false)
         self.detailNote:setVisible(false)
         return
@@ -624,7 +629,6 @@ function RMS_DiagnosticScreen:onCreate()
     self.detailTab = DETAIL_TAB.FREEZE
     self.freezeFields = RMS_Utils.cloneTemplate(self.freezeRowTemplate, #FREEZE_LABELS)
     for index, row in ipairs(self.freezeFields) do
-        row:getDescendantByName("background"):setVisible(index % 2 == 0)
         row:getDescendantByName("label"):setText(utf8ToUpper(g_i18n:getText(FREEZE_LABELS[index])))
     end
 end

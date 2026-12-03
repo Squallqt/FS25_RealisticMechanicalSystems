@@ -751,6 +751,24 @@ local function flow(name, value)
     return {name = name, value = perMinute(value)}
 end
 
+---Returns how the heat limits an electric drive or its traction battery
+-- @param float temperature temperature (deg C)
+-- @param float warning temperature of the warning (deg C)
+-- @param float start temperature the limit starts at (deg C)
+-- @param float share share of power left, 0 to 1
+-- @param boolean isCut true while the heat cuts the traction
+-- @return string text limit
+local function getHeatLimitText(temperature, warning, start, share, isCut)
+    if isCut then
+        return "cut"
+    elseif temperature > start then
+        return pct(share) .. " of power"
+    elseif temperature > warning then
+        return "warning"
+    end
+    return "none"
+end
+
 ---Reads the engine, gearbox and hydraulic temperatures, the engine oil pressure and the heat flows
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
@@ -759,7 +777,12 @@ local function readHeat(vehicle, spec, groups)
     local rows = {}
     local heat = spec.engineHeatBalance
     if spec.isElectricVehicle then
-        table.insert(rows, itemsRow("Motor", {item("temperature", temperature(spec.engineTemperature)), item("fan", pct(heat.fan or 0))}))
+        local drive = RMS_Config.ELECTRIC_DRIVE.THERMAL
+        local driveShare = RMS_ElectricDrive.getHotDriveShare(spec)
+        table.insert(rows, itemsRow("Motor", {item("temperature", temperature(spec.engineTemperature)), item("fan", pct(heat.fan or 0)),
+            item("heat limit", getHeatLimitText(spec.engineTemperature, drive.TELLTALE.WARNING, drive.DERATE.START, driveShare,
+                driveShare == 0)),
+            item("traction", pct(RMS_ElectricDrive.getTractionShare(vehicle)) .. (spec.isDriveRequestHeld and ", waits for the pedal" or ""))}))
         table.insert(rows, chartRow("Heat", (heat.totalHeat or 0) - (heat.totalCooling or 0),
             {flow("motor", heat.totalHeat), flow("cooling", -(heat.totalCooling or 0))}))
     else
@@ -944,14 +967,17 @@ end
 -- @param table groups groups of the machine view by title
 local function readExhaust(vehicle, spec, groups)
     if spec.isElectricVehicle then
-        -- Native electric consumption is kWh/h, equivalent to kW
+        -- native electric consumption is kWh/h, equivalent to kW
         local packIndex = vehicle:getConsumerFillUnitIndex(FillType.ELECTRICCHARGE)
         local energy, capacity = vehicle:getFillUnitFillLevel(packIndex), vehicle:getFillUnitCapacity(packIndex)
+        local hot = RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT
         groups["Traction battery"] = {rows = {
             itemsRow("Pack", {item("charge", pct(energy / capacity)), item("energy", string.format("%.1f of %.1f kWh", energy, capacity)),
                 item("drawing", vehicle:getIsMotorStarted() and string.format("%.0f kW", vehicle.spec_motorized.lastFuelUsage) or "nothing")}),
             itemsRow("Pack health", {item("capacity left", pct(RMS_ElectricDrive.getCapacityFactor(vehicle))),
                 item("temperature", string.format("%.0f °C", spec.tractionBatteryTempC)),
+                item("heat limit", getHeatLimitText(spec.tractionBatteryTempC, hot.WARNING, hot.START,
+                    RMS_ElectricDrive.getHotBatteryShare(spec), spec.isTractionBatteryCut)),
                 item("charging", yesNo(RMS_ElectricDrive.getIsCharging(vehicle)))})}}
         return
     end

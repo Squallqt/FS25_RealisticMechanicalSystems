@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="A hajtómotor inverterének teljesítménymodulja"/>
         <text name="rms_diagnostic_spn_9115" text="Az inverter fázisáramainak kiegyensúlyozatlansága"/>
         <text name="rms_diagnostic_spn_9059" text="A hajtómotor hőmérséklete"/>
+        <text name="rms_diagnostic_spn_9119" text="A nagyfeszültségű akkumulátor hőmérséklete"/>
+        <text name="rms_diagnostic_spn_5873" text="A hibrid vagy elektromos rendszer túlmelegedésjelzője"/>
         <text name="rms_diagnostic_spn_9067" text="A hajtómotor fordulatszám-érzékelői"/>
         <text name="rms_diagnostic_spn_8585" text="A feszültségátalakító kimeneti feszültsége"/>
         <text name="rms_diagnostic_spn_4993" text="A fedélzeti töltő kimeneti árama"/>

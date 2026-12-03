@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Effektmodul i drivmotorns växelriktare"/>
         <text name="rms_diagnostic_spn_9115" text="Obalans i växelriktarens fasströmmar"/>
         <text name="rms_diagnostic_spn_9059" text="Drivmotorns temperatur"/>
+        <text name="rms_diagnostic_spn_9119" text="Högvoltsbatteriets temperatur"/>
+        <text name="rms_diagnostic_spn_5873" text="Överhettningsindikator för hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Drivmotorns varvtalsgivare"/>
         <text name="rms_diagnostic_spn_8585" text="Spänningsomvandlarens utspänning"/>
         <text name="rms_diagnostic_spn_4993" text="Ombordladdarens utström"/>

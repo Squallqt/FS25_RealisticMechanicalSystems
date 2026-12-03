@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="구동 모터 인버터 전력 모듈"/>
         <text name="rms_diagnostic_spn_9115" text="인버터 상전류 불균형"/>
         <text name="rms_diagnostic_spn_9059" text="구동 모터 온도"/>
+        <text name="rms_diagnostic_spn_9119" text="고전압 배터리 온도"/>
+        <text name="rms_diagnostic_spn_5873" text="하이브리드 또는 전기 시스템 과열 표시"/>
         <text name="rms_diagnostic_spn_9067" text="구동 모터 속도 센서"/>
         <text name="rms_diagnostic_spn_8585" text="전압 컨버터 출력 전압"/>
         <text name="rms_diagnostic_spn_4993" text="온보드 충전기 출력 전류"/>

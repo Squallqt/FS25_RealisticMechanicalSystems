@@ -1103,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Effektmodul i trækmotorens vekselretter"/>
         <text name="rms_diagnostic_spn_9115" text="Ubalance i vekselretterens fasestrømme"/>
         <text name="rms_diagnostic_spn_9059" text="Trækmotorens temperatur"/>
+        <text name="rms_diagnostic_spn_9119" text="Højvoltsbatteriets temperatur"/>
+        <text name="rms_diagnostic_spn_5873" text="Overophedningsindikator for hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Trækmotorens hastighedssensorer"/>
         <text name="rms_diagnostic_spn_8585" text="Spændingsomformerens udgangsspænding"/>
         <text name="rms_diagnostic_spn_4993" text="Ombordladerens udgangsstrøm"/>

@@ -360,6 +360,7 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#batteryIsolated", spec.batteryIsolated)
         if spec.isElectricVehicle then
             xmlFile:setValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC)
+            xmlFile:setValue(key .. "#isTractionBatteryCut", spec.isTractionBatteryCut)
         end
         xmlFile:setValue(key .. "#radiatorClogging", spec.radiatorClogging)
         xmlFile:setValue(key .. "#fanRunningSinceReversal", spec.fanRunningSinceReversal)
@@ -558,6 +559,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.circuitResistanceFactor = 0
     self.spec_RealisticMechanicalSystems.circuitLeakageFactor = 0
     self.spec_RealisticMechanicalSystems.tractionBatteryTempC = 20
+    self.spec_RealisticMechanicalSystems.isTractionBatteryCut = false
     self.spec_RealisticMechanicalSystems.rawSystemVoltageV = 12.6
     self.spec_RealisticMechanicalSystems.systemVoltageV = 12.6
     self.spec_RealisticMechanicalSystems.alternatorHealth = 1.0
@@ -804,6 +806,7 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.batterySoc = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#batterySoc", spec.batterySoc), 1.0, 0, 1)
     spec.batteryIsolated = xmlFile:getValue(key .. "#batteryIsolated", spec.batteryIsolated)
     spec.tractionBatteryTempC = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC), 20)
+    spec.isTractionBatteryCut = xmlFile:getValue(key .. "#isTractionBatteryCut", spec.isTractionBatteryCut)
     spec.radiatorClogging = math.clamp(xmlFile:getValue(key .. "#radiatorClogging", spec.radiatorClogging), 0, 1)
     spec.fanRunningSinceReversal = math.clamp(xmlFile:getValue(key .. "#fanRunningSinceReversal", spec.fanRunningSinceReversal), 0,
         RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS)

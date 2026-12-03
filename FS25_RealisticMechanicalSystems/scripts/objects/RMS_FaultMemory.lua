@@ -41,7 +41,8 @@ local function captureFreeze(vehicle, spec)
         load = load,
         coolant = spec.engineTemperature,
         speed = vehicle:getLastSpeed(),
-        oilPressure = RMS_Fluids.hasCircuit(vehicle, "engineOil") and spec.oilPressure or nil
+        oilPressure = RMS_Fluids.hasCircuit(vehicle, "engineOil") and spec.oilPressure or nil,
+        battery = spec.isElectricVehicle and spec.tractionBatteryTempC or nil
     }
 end
 
@@ -66,7 +67,8 @@ local function cleanFreeze(freeze)
         and isIntegerInRange(freeze.load, 0, 100)
         and isInRange(freeze.coolant, -273.15, MAX_FLOAT32)
         and isInRange(freeze.speed, 0, MAX_FLOAT32)
-        and (freeze.oilPressure == nil or isInRange(freeze.oilPressure, 0, MAX_FLOAT32)) then
+        and (freeze.oilPressure == nil or isInRange(freeze.oilPressure, 0, MAX_FLOAT32))
+        and (freeze.battery == nil or isInRange(freeze.battery, -273.15, MAX_FLOAT32)) then
         return freeze
     end
     return nil
@@ -199,7 +201,10 @@ function RMS_FaultMemory.serialize(vehicle)
                 freeze.year, freeze.period, freeze.day, freeze.minute, freeze.hours,
                 freeze.rpm, freeze.load, freeze.coolant, freeze.speed)
             if freeze.oilPressure ~= nil then
-                row = row .. string.format(" %.17g", freeze.oilPressure)
+                row = row .. string.format(" oilPressure=%.17g", freeze.oilPressure)
+            end
+            if freeze.battery ~= nil then
+                row = row .. string.format(" battery=%.17g", freeze.battery)
             end
         end
         rows[index] = row
@@ -209,15 +214,23 @@ end
 
 ---
 local function readSavedFreeze(text)
-    local year, period, day, minute, hours, rpm, load, coolant, speed, oilPressure = text:match(
-        "^%s*(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s*(%S*)%s*$")
+    local year, period, day, minute, hours, rpm, load, coolant, speed, extra = text:match(
+        "^%s*(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)(.*)$")
     if year == nil then
         return nil
+    end
+    local readings = {}
+    for token in extra:gmatch("%S+") do
+        local name, value = token:match("^(%a+)=(%S+)$")
+        if name ~= "oilPressure" and name ~= "battery" or tonumber(value) == nil then
+            return nil
+        end
+        readings[name] = tonumber(value)
     end
     return cleanFreeze({
         year = tonumber(year), period = tonumber(period), day = tonumber(day), minute = tonumber(minute),
         hours = tonumber(hours), rpm = tonumber(rpm), load = tonumber(load), coolant = tonumber(coolant),
-        speed = tonumber(speed), oilPressure = tonumber(oilPressure)
+        speed = tonumber(speed), oilPressure = readings.oilPressure, battery = readings.battery
     })
 end
 
@@ -261,6 +274,9 @@ local function writeFreezeStream(streamId, freeze)
         if streamWriteBool(streamId, freeze.oilPressure ~= nil) then
             streamWriteFloat32(streamId, freeze.oilPressure)
         end
+        if streamWriteBool(streamId, freeze.battery ~= nil) then
+            streamWriteFloat32(streamId, freeze.battery)
+        end
     end
 end
 
@@ -297,7 +313,8 @@ local function readFreezeStream(streamId)
         load = streamReadUIntN(streamId, 7),
         coolant = streamReadFloat32(streamId),
         speed = streamReadFloat32(streamId),
-        oilPressure = streamReadBool(streamId) and streamReadFloat32(streamId) or nil
+        oilPressure = streamReadBool(streamId) and streamReadFloat32(streamId) or nil,
+        battery = streamReadBool(streamId) and streamReadFloat32(streamId) or nil
     })
 end
 
