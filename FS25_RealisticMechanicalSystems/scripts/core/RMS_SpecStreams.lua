@@ -288,6 +288,25 @@ local function writeElectricalState(spec, streamId)
     streamWriteBool(streamId, spec.preheatWasRequired)
     streamWriteUInt8(streamId, spec.preheatColdStartFaultSeverity)
     streamWriteBool(streamId, spec.isStarterHot)
+    streamWriteUIntN(streamId, spec.chargeWarning, 2)
+    streamWriteUIntN(streamId, spec.voltageWarning, 2)
+end
+
+---Reads the electrical state the server sends
+-- @param table spec RMS specialization of the vehicle
+-- @param integer streamId stream
+local function readElectricalState(spec, streamId)
+    spec.batterySoc = streamReadFloat32(streamId)
+    spec.batteryIsolated = streamReadBool(streamId)
+    spec.systemVoltageV = streamReadFloat32(streamId)
+    spec.rawSystemVoltageV = spec.systemVoltageV
+    spec.startState = streamReadUInt8(streamId)
+    spec.preheatLampTestActive = streamReadBool(streamId)
+    spec.preheatWasRequired = streamReadBool(streamId)
+    spec.preheatColdStartFaultSeverity = streamReadUInt8(streamId)
+    spec.isStarterHot = streamReadBool(streamId)
+    spec.chargeWarning = streamReadUIntN(streamId, 2)
+    spec.voltageWarning = streamReadUIntN(streamId, 2)
 end
 
 
@@ -422,16 +441,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.transmissionThermostatState = streamReadFloat32(streamId)
     readOptionalThermalState(spec, streamId, true)
 
-    -- electrical state
-    spec.batterySoc = streamReadFloat32(streamId)
-    spec.batteryIsolated = streamReadBool(streamId)
-    spec.systemVoltageV = streamReadFloat32(streamId)
-    spec.rawSystemVoltageV = spec.systemVoltageV
-    spec.startState = streamReadUInt8(streamId)
-    spec.preheatLampTestActive = streamReadBool(streamId)
-    spec.preheatWasRequired = streamReadBool(streamId)
-    spec.preheatColdStartFaultSeverity = streamReadUInt8(streamId)
-    spec.isStarterHot = streamReadBool(streamId)
+    readElectricalState(spec, streamId)
 
     -- field care
     readFieldcareState(self, spec, streamId, false)
@@ -614,21 +624,12 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             readOptionalThermalState(spec, streamId, false)
         end
 
-        -- electrical state
         if streamReadBool(streamId) then
-            spec.batterySoc = streamReadFloat32(streamId)
             local wasIsolated = spec.batteryIsolated
-            spec.batteryIsolated = streamReadBool(streamId)
+            readElectricalState(spec, streamId)
             if spec.batteryIsolated ~= wasIsolated then
                 RMS_Electrical.playBatteryIsolatorSound(self)
             end
-            spec.systemVoltageV = streamReadFloat32(streamId)
-            spec.rawSystemVoltageV = spec.systemVoltageV
-            spec.startState = streamReadUInt8(streamId)
-            spec.preheatLampTestActive = streamReadBool(streamId)
-            spec.preheatWasRequired = streamReadBool(streamId)
-            spec.preheatColdStartFaultSeverity = streamReadUInt8(streamId)
-            spec.isStarterHot = streamReadBool(streamId)
         end
 
         -- field care

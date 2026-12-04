@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Umiarkowane uszkodzenie panewek korbowodowych. Luz panewki rośnie."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Krytyczna awaria panewek korbowodowych. Powłoka panewki korbowodowej stopiła się i silnik został zatrzymany."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Niedobór napięcia w układzie elektrycznym"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Niewielkie zużycie pompy zasilającej. Nieznaczne ograniczenie mocy i wzrost zużycia paliwa."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Spadek ciśnienia paliwa. Zauważalna utrata mocy, zwiększone zużycie paliwa oraz sporadyczne gaśnięcie silnika."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Krytyczne ciśnienie paliwa. Poważna utrata mocy, bardzo wysokie zużycie paliwa oraz częste gaśnięcie silnika."/>

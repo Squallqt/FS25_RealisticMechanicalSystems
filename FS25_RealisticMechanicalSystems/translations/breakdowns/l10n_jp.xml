@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="コンロッド軸受に中度の不具合が発生しています。軸受の隙間が増えています。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="コンロッド軸受に重度の不具合が発生しています。油膜が損なわれ、打音が発生し、油圧が低下します。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="コンロッド軸受に重大な不具合が発生しています。コンロッド軸受の表面が熱で液体になり、エンジンが停止しました。"/>
-        <text name="rms_breakdowns_voltage_sag_message" text="回路電圧不足"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="フィードポンプの早期摩耗が始まっています。エンジン出力がわずかに低下し、燃料消費量が増加します。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="燃圧が低下しています。明らかな出力低下と燃料消費量の増加が生じ、ときどきエンジンが停止します。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="燃圧に重大な低下が発生しています。出力が大幅に低下し、燃料消費量が非常に増え、エンジンが頻繁に停止します。"/>

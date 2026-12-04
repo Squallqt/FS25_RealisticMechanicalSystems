@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="连杆轴瓦发生中度故障。轴瓦间隙增大。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="连杆轴瓦发生严重故障。油膜受损，产生打击声，机油压力下降。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="连杆轴瓦发生极重度失效。连杆轴瓦表层熔化，发动机已停止。"/>
-        <text name="rms_breakdowns_voltage_sag_message" text="电路电压不足"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="输油泵开始提前磨损。发动机功率略有下降，燃油消耗增加。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="燃油压力下降。功率明显降低，燃油消耗增加，发动机偶尔停止运转。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="燃油压力极重度不足。功率大幅降低，燃油消耗很高，发动机频繁停止运转。"/>

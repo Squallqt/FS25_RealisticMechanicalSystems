@@ -1,16 +1,34 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Draws the chart texture, legend strokes and point markers
+---Draws the remap chart curves, band, legend strokes and markers
 RMS_Chart = {}
 
----Creates the stroke overlays from the loaded atlases
+-- stroke slice texels
+local SLICE_COLUMNS, SLICE_ROWS = 13, 16
+local EDGE_COLUMN = 8
+local FIRST_COLUMN = 0.5 -- centre of the first solid column
+local CLEAR_COLUMNS = 4.5 -- clear columns read past the edge
+local SOLID_COLUMN, SOLID_ROW = 4, 8
+local LAST_SOLID_ROW = 11.5 -- centre of the last solid row
+local FADE_ROW = 2.277 -- row of half coverage on the top fade
+local FADE_ROWS = 3.446 -- top fade rows per screen pixel
+local CLEAR_ROW = -0.5 -- farthest row read past the top fade
+local CURVE_TOLERANCE = 0.05 -- px
+local MAX_TURN = math.rad(15)
+local DASH_GAP = 1.4 -- gap, share of the dash
+-- cap faces at 45 and 0 degrees, share of the half width
+local CAP_SIDE, CAP_TIP = 0.96, 1.08
+local BAND_FADE = 1.6 -- share of the solid half width of the stroke above
+local BAND_TOLERANCE = 0.25 -- px
+
+---Creates the legend and marker overlays from the loaded atlases
 function RMS_Chart.createOverlays()
-    RMS_Chart.line = g_overlayManager:createOverlay("rms_ChartLine.line", 0, 0, 0, 0)
-    RMS_Chart.dashes = g_overlayManager:createOverlay("rms_ChartLine.dashes", 0, 0, 0, 0)
-    RMS_Chart.disc = g_overlayManager:createOverlay("gui.whiteCircleFilled", 0, 0, 0, 0)
+    RMS_Chart.line = g_overlayManager:createOverlay("rms_ChartLine.line")
+    RMS_Chart.dashes = g_overlayManager:createOverlay("rms_ChartLine.dashes")
+    RMS_Chart.disc = g_overlayManager:createOverlay("gui.whiteCircleFilled")
 end
 
----Deletes the stroke overlays
+---Deletes the legend and marker overlays
 function RMS_Chart.deleteOverlays()
     if RMS_Chart.line ~= nil then
         RMS_Chart.line:delete()
@@ -20,7 +38,9 @@ function RMS_Chart.deleteOverlays()
     end
 end
 
----Draws a solid or dashed legend sample centred in its element.
+---Draws a solid or dashed legend sample centred in its element
+-- @param table element swatch element
+-- @param table entry legend entry
 function RMS_Chart.drawLegendSwatch(element, entry)
     local overlay = entry.isDashed and RMS_Chart.dashes or RMS_Chart.line
     local height = element.absSize[2] * (entry.isDashed and 4 or 6) / 20
@@ -45,253 +65,344 @@ function RMS_Chart.drawDisc(x, y, diameter, color)
     overlay:render()
 end
 
--- Each BC3 block stores 16 coverage values and an opaque white color.
-local TRANSPARENT_BLOCK = string.char(255, 0) .. string.rep(string.char(73, 146, 36), 2) .. string.rep(string.char(255), 4) .. string.rep("\0", 4)
-local WHITE_BLOCK = string.char(255, 0) .. string.rep("\0", 6) .. string.rep(string.char(255), 4) .. string.rep("\0", 4)
-local WHITE_COLOR_BLOCK = WHITE_BLOCK:sub(9)
--- With alpha endpoints 255 and 0, BC3 stores the intermediate levels in descending order.
-local ALPHA_INDEX = { [0] = 1, 7, 6, 5, 4, 3, 2, 0 }
-local WEIGHT = { 1, 8, 64, 512, 4096, 32768, 262144, 2097152 }
-
-local function uint32(value)
-    return string.char(value % 256, math.floor(value / 256) % 256, math.floor(value / 65536) % 256, math.floor(value / 16777216))
+---Returns an empty drawing
+-- @return table drawing empty drawing
+function RMS_Chart.newDrawing()
+    return { slice = g_overlayManager:getSliceInfoById("rms_ChartLine.stroke"), ids = {}, xs = {}, ys = {}, widths = {}, heights = {} }
 end
 
-local function textureSize(value)
-    local size = 4
-    while size < value do
-        size = size * 2
+---Adds a rectangle of the stroke slice in a turned frame
+-- @param table drawing drawing
+-- @param float x frame origin x (px)
+-- @param float y frame origin y (px)
+-- @param float angle frame angle (radians)
+-- @param float a0 start along (px)
+-- @param float a1 end along (px)
+-- @param float c0 start across (px)
+-- @param float c1 end across (px)
+-- @param table u column at origin, per px along and across
+-- @param table v row at origin, per px along and across
+-- @param table color rgba color
+local function addCell(drawing, x, y, angle, a0, a1, c0, c1, u, v, color)
+    if a1 <= a0 or c1 <= c0 then
+        return
     end
-    return size
+    local uvs, corners = drawing.slice.uvs, {}
+    for index = 1, 4 do
+        local along = index <= 2 and a0 or a1
+        local across = index % 2 == 1 and c0 or c1
+        local column = u[1] + u[2] * along + u[3] * across
+        local row = v[1] + v[2] * along + v[3] * across
+        corners[2 * index - 1] = uvs[1] + (uvs[5] - uvs[1]) * column / SLICE_COLUMNS
+        corners[2 * index] = uvs[4] + (uvs[2] - uvs[4]) * row / SLICE_ROWS
+    end
+    local id = createImageOverlay(drawing.slice.filename)
+    setOverlayUVs(id, unpack(corners))
+    setOverlayRotation(id, angle, 0, 0)
+    setOverlayColor(id, color[1], color[2], color[3], color[4])
+    local count, cos, sin = #drawing.ids + 1, math.cos(angle), math.sin(angle)
+    drawing.ids[count] = id
+    drawing.xs[count] = (x + cos * a0 - sin * c0) / g_screenWidth
+    drawing.ys[count] = (y + sin * a0 + cos * c0) / g_screenHeight
+    drawing.widths[count] = (a1 - a0) / g_screenWidth
+    drawing.heights[count] = (c1 - c0) / g_screenHeight
 end
 
-local function toCoverage(value)
-    return math.min(7, math.floor(value * 7 + 0.5))
+---Returns how far a side of a stroke runs past a joint
+-- @param float before angle before the joint (radians)
+-- @param float after angle after the joint (radians)
+-- @param integer side 1 left, -1 right
+-- @param float radius half width (px)
+-- @return float reach distance past the joint (px)
+local function getJointReach(before, after, side, radius)
+    local turn = (after - before + math.pi) % (2 * math.pi) - math.pi
+    local half = math.tan(math.abs(turn) / 2)
+    if side * turn > 0 then
+        return -(radius - 0.5) * half
+    end
+    return (radius + 0.5) * half
 end
 
-local function setCoverage(blocks, stride, x, y, coverage)
-    if coverage > 0 then
-        local index = math.floor(y / 4) * stride + math.floor(x / 4)
-        local block = blocks[index]
-        if block == nil then
-            block = {}
-            blocks[index] = block
+---Adds the rounded end of a stroke
+-- @param table drawing drawing
+-- @param float x end x (px)
+-- @param float y end y (px)
+-- @param float angle direction out of the stroke (radians)
+-- @param float radius half width (px)
+-- @param float seam start of the cap past the end (px)
+-- @param table color rgba color
+local function addCap(drawing, x, y, angle, radius, seam, color)
+    local side, tip = CAP_SIDE * radius, CAP_TIP * radius
+    local rows = math.min(FADE_ROWS, (LAST_SOLID_ROW - FADE_ROW) / (tip - seam))
+    local finish = tip + (FADE_ROW - CLEAR_ROW) / rows
+    local diagonal = math.sqrt(0.5)
+    local v = { FADE_ROW + rows * tip, -rows, 0 }
+    addCell(drawing, x, y, angle, seam, finish, 0, radius + 0.5, { EDGE_COLUMN - side, diagonal, diagonal }, v, color)
+    addCell(drawing, x, y, angle, seam, finish, -radius - 0.5, 0, { EDGE_COLUMN - side, diagonal, -diagonal }, v, color)
+end
+
+---Adds a stroke along a polyline, both ends rounded
+-- @param table drawing drawing
+-- @param table points x and y in turn (px)
+-- @param float radius half width (px)
+-- @param table color rgba color
+local function addRun(drawing, points, radius, color)
+    local count = #points / 2
+    local angles, lengths = {}, {}
+    for index = 1, count - 1 do
+        local dx, dy = points[2 * index + 1] - points[2 * index - 1], points[2 * index + 2] - points[2 * index]
+        angles[index], lengths[index] = math.atan2(dy, dx), math.sqrt(dx * dx + dy * dy)
+    end
+    local seam = (math.sqrt(2) * CAP_SIDE - 1) * radius
+    -- each side also covers the solid half of the other side
+    local core = math.min(radius - 0.5, EDGE_COLUMN - FIRST_COLUMN - radius)
+    for index = 1, count - 1 do
+        local angle = angles[index]
+        for side = -1, 1, 2 do
+            local before = index == 1 and seam or getJointReach(angles[index - 1], angle, side, radius)
+            local after = index == count - 1 and seam or getJointReach(angle, angles[index + 1], side, radius)
+            local near, far = -core, radius + 0.5
+            if side < 0 then
+                near, far = -radius - 0.5, core
+            end
+            addCell(drawing, points[2 * index - 1], points[2 * index], angle, -before, lengths[index] + after, near, far,
+                { EDGE_COLUMN - radius, 0, side }, { SOLID_ROW, 0, 0 }, color)
         end
-        local pixel = y % 4 * 4 + x % 4 + 1
-        if coverage > (block[pixel] or 0) then
-            block[pixel] = coverage
+    end
+    addCap(drawing, points[1], points[2], angles[1] + math.pi, radius, seam, color)
+    addCap(drawing, points[2 * count - 1], points[2 * count], angles[count - 1], radius, seam, color)
+end
+
+---Returns the points a curve needs within tolerance
+-- @param table xs x of each point (px)
+-- @param table ys y of each point (px)
+-- @return table points x and y in turn (px)
+local function simplify(xs, ys)
+    local points, anchor = { xs[1], ys[1] }, 1
+    while anchor < #xs do
+        local last = anchor + 1
+        for candidate = anchor + 2, #xs do
+            local dx, dy = xs[candidate] - xs[anchor], ys[candidate] - ys[anchor]
+            local limit = CURVE_TOLERANCE * math.sqrt(dx * dx + dy * dy)
+            for index = anchor + 1, candidate - 1 do
+                if math.abs((xs[index] - xs[anchor]) * dy - (ys[index] - ys[anchor]) * dx) > limit then
+                    limit = nil
+                    break
+                end
+            end
+            if limit == nil then
+                break
+            end
+            last = candidate
+        end
+        points[#points + 1], points[#points + 2] = xs[last], ys[last]
+        anchor = last
+    end
+    return points
+end
+
+---Returns a polyline with its sharp turns rounded
+-- @param table points x and y in turn (px)
+-- @param float radius radius of the arcs (px)
+-- @return table rounded x and y in turn (px)
+local function roundTurns(points, radius)
+    local rounded = { points[1], points[2] }
+    for index = 3, #points - 3, 2 do
+        local px, py = rounded[#rounded - 1], rounded[#rounded]
+        local x, y, nx, ny = points[index], points[index + 1], points[index + 2], points[index + 3]
+        local before, after = math.atan2(y - py, x - px), math.atan2(ny - y, nx - x)
+        local turn = (after - before + math.pi) % (2 * math.pi) - math.pi
+        if math.abs(turn) <= MAX_TURN then
+            rounded[#rounded + 1], rounded[#rounded + 2] = x, y
+        else
+            local half = math.tan(math.abs(turn) / 2)
+            local reach = math.min(radius * half, math.sqrt((x - px) ^ 2 + (y - py) ^ 2) / 2, math.sqrt((nx - x) ^ 2 + (ny - y) ^ 2) / 2)
+            local arc = reach / half * (turn > 0 and 1 or -1)
+            local centreX = x - math.cos(before) * reach - math.sin(before) * arc
+            local centreY = y - math.sin(before) * reach + math.cos(before) * arc
+            local steps = math.ceil(math.abs(turn) / MAX_TURN)
+            for step = 0, steps do
+                local angle = before + turn * step / steps
+                rounded[#rounded + 1], rounded[#rounded + 2] = centreX + math.sin(angle) * arc, centreY - math.cos(angle) * arc
+            end
+        end
+    end
+    rounded[#rounded + 1], rounded[#rounded + 2] = points[#points - 1], points[#points]
+    return rounded
+end
+
+---Adds a point to a polyline unless it repeats the last
+-- @param table points x and y in turn (px)
+-- @param float x x (px)
+-- @param float y y (px)
+local function addPoint(points, x, y)
+    if x ~= points[#points - 1] or y ~= points[#points] then
+        points[#points + 1], points[#points + 2] = x, y
+    end
+end
+
+---Returns the dashes along a polyline
+-- @param table points x and y in turn (px)
+-- @param float dash dash length (px)
+-- @param float gap gap length (px)
+-- @return table dashes points of each dash, x and y in turn (px)
+local function getDashes(points, dash, gap)
+    local dashes, current, left = {}, { points[1], points[2] }, dash
+    for index = 3, #points - 1, 2 do
+        local x0, y0, x1, y1 = points[index - 2], points[index - 1], points[index], points[index + 1]
+        local length = math.sqrt((x1 - x0) ^ 2 + (y1 - y0) ^ 2)
+        local done = 0
+        while length - done > left do
+            done = done + left
+            local x, y = x0 + (x1 - x0) * done / length, y0 + (y1 - y0) * done / length
+            if current ~= nil then
+                addPoint(current, x, y)
+                table.insert(dashes, current)
+                current, left = nil, gap
+            else
+                current, left = { x, y }, dash
+            end
+        end
+        left = left - (length - done)
+        if current ~= nil then
+            addPoint(current, x1, y1)
+        end
+    end
+    if current ~= nil then
+        table.insert(dashes, current)
+    end
+    return dashes
+end
+
+---Adds a solid or dashed stroke along a curve
+-- @param table drawing drawing
+-- @param table xs x of each point (px)
+-- @param table ys y of each point (px)
+-- @param float width stroke width (px)
+-- @param table color rgba color
+-- @param float? dash dash length (px), solid when nil
+function RMS_Chart.addStroke(drawing, xs, ys, width, color, dash)
+    local radius = width / 2
+    local points = roundTurns(simplify(xs, ys), radius)
+    if dash == nil then
+        addRun(drawing, points, radius, color)
+        return
+    end
+    for _, run in ipairs(getDashes(points, dash, dash * DASH_GAP)) do
+        if #run >= 4 then
+            addRun(drawing, run, radius, color)
         end
     end
 end
 
-local function stamp(blocks, stride, width, height, x0, y0, x1, y1, radius)
+---Tells whether a band edge is straight between two points
+-- @param table xs x of each point (px)
+-- @param table ys edge y of each point (px)
+-- @param integer first first point
+-- @param integer last last point
+-- @param float fade fade width (px)
+-- @return boolean isStraight true when straight
+local function isStraightEdge(xs, ys, first, last, fade)
+    local dx, dy = xs[last] - xs[first], ys[last] - ys[first]
+    local length = math.sqrt(dx * dx + dy * dy)
+    if math.abs(dy) * dx > (CLEAR_COLUMNS - 0.5) * fade * length then
+        return false
+    end
+    for index = first + 1, last - 1 do
+        if math.abs((xs[index] - xs[first]) * dy - (ys[index] - ys[first]) * dx) > BAND_TOLERANCE * length then
+            return false
+        end
+    end
+    return true
+end
+
+---Returns the column map fading the band out past an edge
+-- @param float x0 left x (px)
+-- @param float x1 right x (px)
+-- @param float y0 edge y at the left (px)
+-- @param float y1 edge y at the right (px)
+-- @param float fade fade width (px)
+-- @param integer side 1 band below, -1 band above
+-- @return table u column at origin, per px along and across
+local function getEdgeColumns(x0, x1, y0, y1, fade, side)
     local dx, dy = x1 - x0, y1 - y0
-    local den = dx * dx + dy * dy
-    local reach = radius + 0.5
-    local reach2 = reach * reach
-    local minY = math.max(0, math.floor(math.min(y0, y1) - reach))
-    local maxY = math.min(height - 1, math.ceil(math.max(y0, y1) + reach))
-    local minX = math.max(0, math.floor(x0 - reach))
-    local maxX = math.min(width - 1, math.ceil(x1 + reach))
-    for x = minX, maxX do
-        local from, to = minY, maxY
-        if dx > 0 and math.abs(dy) > reach then
-            local u0 = math.max(0, (x + 0.5 - reach - x0) / dx)
-            local u1 = math.min(1, (x + 0.5 + reach - x0) / dx)
-            local a, b = y0 + dy * u0, y0 + dy * u1
-            from = math.max(from, math.floor(math.min(a, b) - reach))
-            to = math.min(to, math.ceil(math.max(a, b) + reach))
+    local scale = side / (math.sqrt(dx * dx + dy * dy) * fade)
+    return { EDGE_COLUMN + (dy * x0 - dx * y0) * scale, -dy * scale, dx * scale }
+end
+
+---Adds a column of the band
+-- @param table drawing drawing
+-- @param float x0 left x (px)
+-- @param float x1 right x (px)
+-- @param float low0 lower edge y at the left (px)
+-- @param float low1 lower edge y at the right (px)
+-- @param float high0 upper edge y at the left (px)
+-- @param float high1 upper edge y at the right (px)
+-- @param float lowFade lower edge fade width (px)
+-- @param float highFade upper edge fade width (px)
+-- @param table color rgba color
+local function addBandColumn(drawing, x0, x1, low0, low1, high0, high1, lowFade, highFade, color)
+    local dx = x1 - x0
+    local lowMargin = 0.5 * lowFade * math.sqrt(dx * dx + (low1 - low0) ^ 2) / dx
+    local highMargin = 0.5 * highFade * math.sqrt(dx * dx + (high1 - high0) ^ 2) / dx
+    local floor, ceiling = math.max(low0, low1) + lowMargin, math.min(high0, high1) - highMargin
+    if ceiling < floor then
+        floor = (floor + ceiling) / 2
+        ceiling = floor
+    end
+    local solid = { SOLID_ROW, 0, 0 }
+    addCell(drawing, 0, 0, 0, x0, x1, math.min(low0, low1) - lowMargin, floor, getEdgeColumns(x0, x1, low0, low1, lowFade, -1), solid, color)
+    addCell(drawing, 0, 0, 0, x0, x1, floor, ceiling, { SOLID_COLUMN, 0, 0 }, solid, color)
+    addCell(drawing, 0, 0, 0, x0, x1, ceiling, math.max(high0, high1) + highMargin, getEdgeColumns(x0, x1, high0, high1, highFade, 1), solid, color)
+end
+
+---Adds the band between a lower and an upper curve
+-- @param table drawing drawing
+-- @param table xs x of each point (px)
+-- @param table lows y of the lower curve (px)
+-- @param table highs y of the upper curve (px)
+-- @param float lowWidth width of the lower stroke (px)
+-- @param float highWidth width of the upper stroke (px)
+-- @param table color rgba color
+function RMS_Chart.addBand(drawing, xs, lows, highs, lowWidth, highWidth, color)
+    local lowFade, highFade = BAND_FADE * (lowWidth / 2 - 0.5), BAND_FADE * (highWidth / 2 - 0.5)
+    local first = 1
+    while first < #xs do
+        local last = first + 1
+        while last < #xs and isStraightEdge(xs, lows, first, last + 1, lowFade) and isStraightEdge(xs, highs, first, last + 1, highFade) do
+            last = last + 1
         end
-        for y = from, to do
-            local vx, vy = x + 0.5 - x0, y + 0.5 - y0
-            local t = den == 0 and 0 or math.max(0, math.min(1, (vx * dx + vy * dy) / den))
-            local ax, ay = vx - t * dx, vy - t * dy
-            local distance2 = ax * ax + ay * ay
-            if distance2 < reach2 then
-                setCoverage(blocks, stride, x, y, toCoverage(reach - math.sqrt(distance2)))
-            end
+        local x0, dx = xs[first], xs[last] - xs[first]
+        local low0, dLow, high0, dHigh = lows[first], lows[last] - lows[first], highs[first], highs[last] - highs[first]
+        -- split a steep step
+        local parts = math.ceil(math.max(1, math.abs(dLow) * dx / ((CLEAR_COLUMNS - 0.5) * lowFade * math.sqrt(dx * dx + dLow * dLow)),
+            math.abs(dHigh) * dx / ((CLEAR_COLUMNS - 0.5) * highFade * math.sqrt(dx * dx + dHigh * dHigh))))
+        for part = 0, parts - 1 do
+            local a, b = part / parts, (part + 1) / parts
+            addBandColumn(drawing, x0 + dx * a, x0 + dx * b, low0 + dLow * a, low0 + dLow * b, high0 + dHigh * a, high0 + dHigh * b,
+                lowFade, highFade, color)
         end
+        first = last
     end
 end
 
-local function stroke(blocks, stride, width, height, xs, ys, thickness, dash)
-    local radius = thickness / 2
-    local remaining, drawn = dash or math.huge, true
-    for index = 2, #xs do
-        local x, y = xs[index - 1], ys[index - 1]
-        local dx, dy = xs[index] - x, ys[index] - y
-        local length = math.sqrt(dx * dx + dy * dy)
-        local start = 0
-        while start < length do
-            local chunk = math.min(length - start, remaining)
-            local stop = chunk == length - start and length or start + chunk
-            if drawn then
-                local a, b = start / length, stop / length
-                stamp(blocks, stride, width, height, x + dx * a, y + dy * a, x + dx * b, y + dy * b, radius)
-            end
-            start = stop
-            remaining = remaining - chunk
-            if remaining == 0 then
-                drawn = not drawn
-                remaining = dash * (drawn and 1 or 1.4)
-            end
-        end
+---Draws a drawing from the bottom left of its area
+-- @param table drawing drawing
+-- @param float x left of the area (screen)
+-- @param float y bottom of the area (screen)
+function RMS_Chart.drawDrawing(drawing, x, y)
+    local ids, xs, ys, widths, heights = drawing.ids, drawing.xs, drawing.ys, drawing.widths, drawing.heights
+    for index = 1, #ids do
+        renderOverlay(ids[index], x + xs[index], y + ys[index], widths[index], heights[index])
     end
 end
 
-local function getBandColumns(width, xs, stock, tuned)
-    local columns = {}
-    local point = 1
-    for x = math.max(0, math.floor(xs[1] + 0.5)), math.min(width - 1, math.floor(xs[#xs] - 0.5)) do
-        local center = x + 0.5
-        while xs[point + 1] <= center and point < #xs - 1 do
-            point = point + 1
+---Deletes the overlays of a drawing
+-- @param table? drawing drawing, nil when none
+function RMS_Chart.deleteDrawing(drawing)
+    if drawing ~= nil then
+        for _, id in ipairs(drawing.ids) do
+            delete(id)
         end
-        local share = (center - xs[point]) / (xs[point + 1] - xs[point])
-        local a = stock[point] + (stock[point + 1] - stock[point]) * share
-        local b = tuned[point] + (tuned[point + 1] - tuned[point]) * share
-        local column = math.floor(x / 4)
-        local range = columns[column]
-        if range == nil then
-            range = { lows = {}, highs = {}, minLow = math.huge, maxHigh = -math.huge,
-                maxLow = -math.huge, minHigh = math.huge, count = 0 }
-            columns[column] = range
-        end
-        local low, high = math.min(a, b), math.max(a, b)
-        local index = x % 4 + 1
-        range.lows[index], range.highs[index] = low, high
-        range.minLow, range.maxHigh = math.min(range.minLow, low), math.max(range.maxHigh, high)
-        range.maxLow, range.minHigh = math.max(range.maxLow, low), math.min(range.minHigh, high)
-        range.count = range.count + 1
-    end
-    return columns
-end
-
-local function encodeBlock(block)
-    if block == nil then
-        return TRANSPARENT_BLOCK
-    end
-    local first, second = 0, 0
-    for index = 1, 8 do
-        first = first + ALPHA_INDEX[block[index] or 0] * WEIGHT[index]
-        second = second + ALPHA_INDEX[block[index + 8] or 0] * WEIGHT[index]
-    end
-    return string.char(255, 0, first % 256, math.floor(first / 256) % 256, math.floor(first / 65536),
-        second % 256, math.floor(second / 256) % 256, math.floor(second / 65536)) .. WHITE_COLOR_BLOCK
-end
-
-local function encodeBandBlock(range, y)
-    if range == nil or y >= range.maxHigh or y + 4 <= range.minLow then
-        return TRANSPARENT_BLOCK
-    end
-    if range.count == 4 and y >= range.maxLow and y + 4 <= range.minHigh then
-        return WHITE_BLOCK
-    end
-    local pixels = {}
-    for x, low in pairs(range.lows) do
-        local high = range.highs[x]
-        for row = 0, 3 do
-            local top = y + row
-            pixels[row * 4 + x] = toCoverage(math.max(0, math.min(high, top + 1) - math.max(low, top)))
-        end
-    end
-    return encodeBlock(pixels)
-end
-
-local function writeChartTexture(path, width, height, xs, stockPower, tunedPower, stockTorque, tunedTorque, pixel)
-    local textureWidth, layerRows = textureSize(width), math.ceil(height / 4)
-    local textureHeight = textureSize(layerRows * 4 * 3)
-    local stride = textureWidth / 4
-    local fill = getBandColumns(width, xs, stockPower, tunedPower)
-    local stock, tuned = {}, {}
-    stroke(stock, stride, width, height, xs, stockPower, 2.4 * pixel)
-    stroke(tuned, stride, width, height, xs, tunedPower, 3 * pixel)
-    stroke(stock, stride, width, height, xs, stockTorque, 2 * pixel, 7 * pixel)
-    stroke(tuned, stride, width, height, xs, tunedTorque, 2.2 * pixel, 7 * pixel)
-
-    -- These native file bindings are used by BitmapUtil and omitted from the SDK annotations.
-    ---@diagnostic disable-next-line: undefined-global
-    local file, fileWrite = createFile(path, FileAccess.WRITE), fileWrite
-    if file == 0 then
-        return nil
-    end
-    -- DDS_HEADER plus a DXT5 pixel format, one level without mipmaps.
-    local header = "DDS "
-    for _, value in ipairs({
-        124, 0x81007, textureHeight, textureWidth, textureWidth * textureHeight, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        32, 4, 0x35545844, 0, 0, 0, 0, 0,
-        0x1000, 0, 0, 0, 0,
-    }) do
-        header = header .. uint32(value)
-    end
-    fileWrite(file, header)
-    local encoded = {}
-    for row = 0, layerRows - 1 do
-        for column = 0, stride - 1 do
-            encoded[column + 1] = encodeBandBlock(fill[column], row * 4)
-        end
-        fileWrite(file, table.concat(encoded))
-    end
-    for _, blocks in ipairs({stock, tuned}) do
-        for row = 0, layerRows - 1 do
-            for column = 0, stride - 1 do
-                encoded[column + 1] = encodeBlock(blocks[row * stride + column])
-            end
-            fileWrite(file, table.concat(encoded))
-        end
-    end
-    local empty = string.rep(TRANSPARENT_BLOCK, stride)
-    for _ = layerRows * 3, textureHeight / 4 - 1 do
-        fileWrite(file, empty)
-    end
-    delete(file)
-    return textureWidth, textureHeight, layerRows * 4
-end
-
----Builds the three coverage masks and owns their temporary DDS file until the chart is released.
-function RMS_Chart.createImage(width, height, xs, stockPower, tunedPower, stockTorque, tunedTorque, pixel)
-    ---@diagnostic disable-next-line: undefined-global
-    local date, tick = getDate("%Y%m%d%H%M%S"), math.floor(getTimeSec() * 1000000)
-    ---@diagnostic disable-next-line: undefined-global
-    local path = string.format("%srmsRemapChart_%s_%d.dds", getUserProfileAppPath(), date, tick)
-    local textureWidth, textureHeight, layerHeight = writeChartTexture(path, width, height, xs, stockPower, tunedPower, stockTorque, tunedTorque, pixel)
-    if textureWidth == nil then
-        Logging.error("RMS: Could not write the remap chart texture")
-        return { overlay = 0 }
-    end
-    local overlay = createImageOverlay(path)
-    if overlay == 0 then
-        ---@diagnostic disable-next-line: undefined-global
-        deleteFile(path)
-        Logging.error("RMS: Could not load the remap chart texture")
-        return { overlay = 0 }
-    end
-    local layers = {}
-    for index = 1, 3 do
-        local top = (index - 1) * layerHeight
-        layers[index] = {1 - (top + height) / textureHeight, 1 - top / textureHeight}
-    end
-    return { overlay = overlay, path = path, right = width / textureWidth, layers = layers }
-end
-
----Draws the shaded band and the stock and tuned traces from one cached texture.
-function RMS_Chart.drawImage(image, x, y, width, height, colors)
-    local overlay = image.overlay
-    if overlay ~= 0 then
-        for index, uv in ipairs(image.layers) do
-            setOverlayUVs(overlay, 0, uv[1], 0, uv[2], image.right, uv[1], image.right, uv[2])
-            setOverlayColor(overlay, unpack(colors[index]))
-            renderOverlay(overlay, x, y, width, height)
-        end
-    end
-end
-
----Releases the cached overlay before removing its backing file.
-function RMS_Chart.deleteImage(image)
-    if image ~= nil and image.overlay ~= 0 then
-        delete(image.overlay)
-        ---@diagnostic disable-next-line: undefined-global
-        deleteFile(image.path)
     end
 end

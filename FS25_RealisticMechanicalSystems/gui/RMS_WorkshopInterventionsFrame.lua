@@ -55,13 +55,12 @@ local CHART_INTERVALS = 6
 local POWER_STEPS = { 10, 20, 25, 50, 100, 200, 250, 500 }
 local TORQUE_STEPS = { 50, 100, 200, 250, 500, 1000, 2000 }
 local RPM_STEPS = { 100, 200, 250, 500, 1000 }
-local CHART_IMAGE_MAX_WIDTH, CHART_IMAGE_MAX_HEIGHT = 1024, 340
-local CHART_STROKE_PADDING = 3
+local POWER_STOCK_WIDTH, POWER_REMAP_WIDTH, TORQUE_STOCK_WIDTH, TORQUE_REMAP_WIDTH = 2.4, 3, 2, 2.2
+local CHART_DASH = 7
 local CHART_GREY = { 0.20156, 0.20156, 0.20156, 1 }
 local CHART_GRID = { 0.89627, 0.92158, 0.81485, 0.07 }
 local CHART_AXIS = { 0.89627, 0.92158, 0.81485, 0.16 }
 local CHART_FILL = { 0.22323, 0.40724, 0.00368, 0.16 }
-local CHART_IMAGE_COLORS = { CHART_FILL, CHART_GREY, RMS_Utils.COLOR.HIGHLIGHT }
 local CHART_PILL_STOCK = { 0.04231, 0.04231, 0.04231, 1 }
 local CHART_PILL_HEIGHT_SCALE = 1.8
 local CHART_BLOCK = { 0.0123, 0.0123, 0.0123, 1 }
@@ -206,9 +205,9 @@ function RMS_WorkshopInterventionsFrame.new()
     return self
 end
 
----Deletes the page and its color row template
+---
 function RMS_WorkshopInterventionsFrame:delete()
-    RMS_Chart.deleteImage(self.remapChartImage)
+    RMS_Chart.deleteDrawing(self.remapDrawing)
     self.colorTemplate:delete()
     RMS_WorkshopInterventionsFrame:superClass().delete(self)
 end
@@ -303,8 +302,8 @@ end
 -- @param table vehicle vehicle
 -- @param string? workshopType workshop, nil for the record alone
 function RMS_WorkshopInterventionsFrame:setVehicle(vehicle, workshopType)
-    RMS_Chart.deleteImage(self.remapChartImage)
-    self.remapChartImage, self.remapCurve = nil, nil
+    RMS_Chart.deleteDrawing(self.remapDrawing)
+    self.remapDrawing, self.remapCurve = nil, nil
     RMS_WorkshopInterventionsFrame:superClass().setVehicle(self, vehicle, workshopType)
     self.serviceType, self.refusedService = nil, nil
     self.stockQuote = nil
@@ -1151,6 +1150,10 @@ function RMS_WorkshopInterventionsFrame:populateCellForItemInSection(_list, _sec
     RMS_FluidWorkshop.populateQuoteCell(cell, self.quoteLines[index], self.quoteUnitX, QUOTE_ROW_WIDTH)
 end
 
+---Tells whether a remap curve has the points of the one shown
+-- @param table? previous curve shown, nil before the first
+-- @param table curve curve of the offer
+-- @return boolean isSame true when the points match
 local function hasSameRemapCurve(previous, curve)
     if previous == nil or previous.peakRpm ~= curve.peakRpm or #previous.rpm ~= #curve.rpm then
         return false
@@ -1294,7 +1297,7 @@ local function drawPill(x, y, text, size, background, textColor)
     renderText(x, y, size, text)
 end
 
----Draws stock and remapped power and torque over the engine speed
+---
 function RMS_WorkshopInterventionsFrame:onDrawRemapChart()
     local curve, offer, area = self.remapCurve, self.remapOffer, self.remapChartArea
     local unitX, unitY = area.absSize[1] / CHART_WIDTH, area.absSize[2] / CHART_HEIGHT
@@ -1324,29 +1327,30 @@ function RMS_WorkshopInterventionsFrame:onDrawRemapChart()
             CHART_GRID[4])
     end
 
-    local imageLeft, imageTop = px(PLOT_LEFT - CHART_STROKE_PADDING), py(PLOT_TOP - CHART_STROKE_PADDING)
-    local imageWidth = (PLOT_RIGHT - PLOT_LEFT + 2 * CHART_STROKE_PADDING) * unitX
-    local imageHeight = (plotHeight + 2 * CHART_STROKE_PADDING) * unitY
-    local screenWidth, screenHeight = imageWidth * g_screenWidth, imageHeight * g_screenHeight
-    local scale = math.min(1, CHART_IMAGE_MAX_WIDTH / screenWidth, CHART_IMAGE_MAX_HEIGHT / screenHeight)
-    local width = math.min(CHART_IMAGE_MAX_WIDTH, math.ceil(screenWidth * scale))
-    local height = math.min(CHART_IMAGE_MAX_HEIGHT, math.ceil(screenHeight * scale))
-    local image = self.remapChartImage
-    if image == nil or image.curve ~= curve or image.width ~= width or image.height ~= height then
-        RMS_Chart.deleteImage(image)
-        local sx, sy = width / imageWidth, height / imageHeight
+    local bottom = area.absPosition[2]
+    local width, height = area.absSize[1] * g_screenWidth, area.absSize[2] * g_screenHeight
+    local drawing = self.remapDrawing
+    if drawing == nil or drawing.curve ~= curve or drawing.width ~= width or drawing.height ~= height then
+        RMS_Chart.deleteDrawing(drawing)
+        -- points in screen pixels from the bottom left of the area
         local xs, stockPower, remapPower, stockTorque, remapTorque = {}, {}, {}, {}, {}
         for index, rpm in ipairs(rpms) do
-            xs[index] = (x(rpm) - imageLeft) * sx
-            stockPower[index], remapPower[index] = (imageTop - yPower(curve.stockHp[index])) * sy, (imageTop - yPower(curve.remapHp[index])) * sy
-            stockTorque[index], remapTorque[index] = (imageTop - yTorque(curve.stockTorque[index])) * sy,
-                (imageTop - yTorque(curve.remapTorque[index])) * sy
+            xs[index] = (x(rpm) - left) * g_screenWidth
+            stockPower[index] = (yPower(curve.stockHp[index]) - bottom) * g_screenHeight
+            remapPower[index] = (yPower(curve.remapHp[index]) - bottom) * g_screenHeight
+            stockTorque[index] = (yTorque(curve.stockTorque[index]) - bottom) * g_screenHeight
+            remapTorque[index] = (yTorque(curve.remapTorque[index]) - bottom) * g_screenHeight
         end
-        image = RMS_Chart.createImage(width, height, xs, stockPower, remapPower, stockTorque, remapTorque, unitY * sy)
-        image.curve, image.width, image.height = curve, width, height
-        self.remapChartImage = image
+        drawing = RMS_Chart.newDrawing()
+        RMS_Chart.addBand(drawing, xs, stockPower, remapPower, POWER_STOCK_WIDTH * pixel, POWER_REMAP_WIDTH * pixel, CHART_FILL)
+        RMS_Chart.addStroke(drawing, xs, stockPower, POWER_STOCK_WIDTH * pixel, CHART_GREY)
+        RMS_Chart.addStroke(drawing, xs, stockTorque, TORQUE_STOCK_WIDTH * pixel, CHART_GREY, CHART_DASH * pixel)
+        RMS_Chart.addStroke(drawing, xs, remapPower, POWER_REMAP_WIDTH * pixel, RMS_Utils.COLOR.HIGHLIGHT)
+        RMS_Chart.addStroke(drawing, xs, remapTorque, TORQUE_REMAP_WIDTH * pixel, RMS_Utils.COLOR.HIGHLIGHT, CHART_DASH * pixel)
+        drawing.curve, drawing.width, drawing.height = curve, width, height
+        self.remapDrawing = drawing
     end
-    RMS_Chart.drawImage(image, imageLeft, imageTop - imageHeight, imageWidth, imageHeight, CHART_IMAGE_COLORS)
+    RMS_Chart.drawDrawing(drawing, left, bottom)
 
     local peakX = x(curve.peakRpm)
     local peakStock, peakRemap = yPower(offer.stockHp), yPower(offer.remapHp)

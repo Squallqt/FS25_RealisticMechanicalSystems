@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Mäßige Fehlfunktion der Pleuellager. Das Lagerspiel nimmt zu."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Schwere Fehlfunktion der Pleuellager. Der Ölfilm ist gestört, mit Klopfen und sinkendem Öldruck."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritischer Ausfall der Pleuellager. Die Lagerschicht eines Pleuellagers ist geschmolzen und der Motor ist stehen geblieben."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Unzureichende Spannung im Bordnetz"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Früher Verschleiß der Kraftstoffförderpumpe. Leicht reduzierte Motorleistung und erhöhter Kraftstoffverbrauch."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Kraftstoffdruck fällt ab. Spürbarer Leistungsverlust, höherer Kraftstoffverbrauch und gelegentliches Abwürgen des Motors."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Kritischer Kraftstoffdruck. Starker Leistungsverlust, sehr hoher Kraftstoffverbrauch und häufiges Abwürgen des Motors."/>

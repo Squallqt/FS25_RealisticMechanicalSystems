@@ -1155,19 +1155,15 @@ addBreakdown("COLD_ENGINE", {
     { { "ENGINE_HARD_START_MODIFIER", 0 }, severity = PERMANENT }
 })
 
-addBreakdown("DEAD_BATTERY", {
-    isPartFault = false, system = systems.ELECTRICAL, part = parts.BATTERY, isApplicable = always, isCanProgress = never
-}, {
-    { stopEngine({ message = "rms_breakdowns_dead_battery_message" }), { "LIGHTS_FAILURE", 1.0 }, severity = PERMANENT,
-        lamps = { { db.BATTERY, color.CRITICAL } } }
-})
+-- way 2: an injection pump stopped by its cable keeps running
+local deadBatteryStop = stopEngine()
+deadBatteryStop.branch = 1
 
-addBreakdown("VOLTAGE_SAG", {
-    isPartFault = false, system = systems.ELECTRICAL, part = parts.VEHICLE, isApplicable = always, isCanProgress = never
+addBreakdown("DEAD_BATTERY", {
+    isPartFault = false, system = systems.ELECTRICAL, part = parts.BATTERY, isApplicable = always, isCanProgress = never,
+        branches = 2
 }, {
-    { { "LIGHTS_FLICKER_CHANCE", 0.1, { duration = 200 } },
-        { "PTO_AUTO_DISENGAGE_CHANCE", 1 }, { "ENGINE_STALLS_CHANCE", 10.0 },
-        { "ENGINE_HARD_START_MODIFIER", 3, { message = "rms_breakdowns_voltage_sag_message" } }, severity = PERMANENT,
+    { deadBatteryStop, { "LIGHTS_FAILURE", 1.0, { message = "rms_breakdowns_dead_battery_message" } }, severity = PERMANENT,
         lamps = { { db.BATTERY, color.CRITICAL } } }
 })
 
@@ -1240,13 +1236,11 @@ addBreakdown("POWER_CABLE_CONNECTION_FAILURE", {
         { "ELECTRICAL_LEAKAGE_EFFECT", 1 } },
     { { "LIGHTS_FLICKER_CHANCE", 0.33, { duration = 300 } },
         { "ENGINE_STALLS_CHANCE", 30.0 }, { "ENGINE_HARD_START_MODIFIER", 5 },
-        { "ELECTRICAL_CONTACT_RESISTANCE_EFFECT", 2 }, { "ELECTRICAL_LEAKAGE_EFFECT", 2 },
-        lamps = { { db.BATTERY, color.WARNING } }, hint = true },
+        { "ELECTRICAL_CONTACT_RESISTANCE_EFFECT", 2 }, { "ELECTRICAL_LEAKAGE_EFFECT", 2 }, hint = true },
     { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "LIGHTS_FAILURE", 1.0 }, { "ENGINE_STALLS_CHANCE", 20.0 },
         { "ENGINE_HARD_START_MODIFIER", 8 }, { "ELECTRICAL_CONTACT_RESISTANCE_EFFECT", 4 },
-        { "ELECTRICAL_LEAKAGE_EFFECT", 4 }, lamps = { { db.BATTERY, color.CRITICAL } }, hint = true },
-    { { "LIGHTS_FAILURE", 1.0 }, { "ELECTRICAL_LEAKAGE_EFFECT", 8 }, stopEngine(),
-        lamps = { { db.BATTERY, color.CRITICAL } }, hint = true }
+        { "ELECTRICAL_LEAKAGE_EFFECT", 4 }, hint = true },
+    { { "LIGHTS_FAILURE", 1.0 }, { "ELECTRICAL_LEAKAGE_EFFECT", 8 }, stopEngine(), hint = true }
 })
 
 addBreakdown("STARTER_RELAY_FAILURE", {
@@ -1316,12 +1310,13 @@ addBreakdown("TURN_LIGHTS_FAILURE", {
 
 addBreakdown("BATTERY_SULFATION", {
     system = systems.ELECTRICAL, part = parts.BATTERY, isApplicable = always,
-        causes = { primary = { "crf" }, secondary = {} }, component = "STARTER_BATTERY", progress = 1.4, electric = true
+        causes = { primary = {}, secondary = {} }, component = "STARTER_BATTERY", wearsByCausesOnly = true,
+        progress = 1.4, electric = true
 }, {
     { { "BATTERY_HEALTH_MODIFIER", -0.2 } },
-    { { "BATTERY_HEALTH_MODIFIER", -0.5 }, { "ENGINE_HARD_START_MODIFIER", 3 }, lamps = { { db.BATTERY, color.WARNING } } },
-    { { "BATTERY_HEALTH_MODIFIER", -0.75 }, { "ENGINE_HARD_START_MODIFIER", 6 }, lamps = { { db.BATTERY, color.CRITICAL } } },
-    { { "BATTERY_HEALTH_MODIFIER", -1.0 }, { "ENGINE_HARD_START_MODIFIER", 9 }, lamps = { { db.BATTERY, color.CRITICAL } } }
+    { { "BATTERY_HEALTH_MODIFIER", -0.5 }, { "ENGINE_HARD_START_MODIFIER", 3 } },
+    { { "BATTERY_HEALTH_MODIFIER", -0.75 }, { "ENGINE_HARD_START_MODIFIER", 6 } },
+    { { "BATTERY_HEALTH_MODIFIER", -1.0 }, { "ENGINE_HARD_START_MODIFIER", 9 } }
 })
 
 addBreakdown("GLOW_PLUG_FAILURE", {
@@ -1343,12 +1338,9 @@ addBreakdown("ALTERNATOR", {
         branches = 2, progress = 1.1, hints = { [1] = "alternator" }
 }, {
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.2 }, { "ELECTRICAL_LEAKAGE_EFFECT", 1, branch = 2 } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, { "ELECTRICAL_LEAKAGE_EFFECT", 2, branch = 2 },
-        lamps = { { db.BATTERY, color.WARNING } } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 }, { "ELECTRICAL_LEAKAGE_EFFECT", 4, branch = 2 },
-        lamps = { { db.BATTERY, color.CRITICAL } }, hint = true },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 }, { "ELECTRICAL_LEAKAGE_EFFECT", 8, branch = 2 },
-        lamps = { { db.BATTERY, color.CRITICAL } }, hint = true }
+    { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, { "ELECTRICAL_LEAKAGE_EFFECT", 2, branch = 2 } },
+    { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 }, { "ELECTRICAL_LEAKAGE_EFFECT", 4, branch = 2 }, hint = true },
+    { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 }, { "ELECTRICAL_LEAKAGE_EFFECT", 8, branch = 2 }, hint = true }
 })
 
 addBreakdown("STARTER_FAILURE", {
@@ -1377,9 +1369,9 @@ addBreakdown("DCDC_CONVERTER_FAILURE", {
         causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "SOLID_STATE_CONTROLLER", progress = 1.1
 }, {
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.2 } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, lamps = { { db.BATTERY, color.WARNING } } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 }, lamps = { { db.BATTERY, color.CRITICAL } } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 }, lamps = { { db.BATTERY, color.CRITICAL } } }
+    { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 } },
+    { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 } },
+    { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 } }
 })
 
 addBreakdown("ONBOARD_CHARGER_FAILURE", {
@@ -2439,12 +2431,9 @@ addBreakdown("ACCESSORY_BELT_FAILURE", {
         causes = { primary = { "ohf", "crf" }, secondary = { "vf" } }, component = "DRIVE_BELT", progress = 1.1
 }, {
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.2 }, { "RADIATOR_HEALTH_MODIFIER", -0.2 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.3 } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, { "RADIATOR_HEALTH_MODIFIER", -0.4 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.5 },
-        lamps = { { db.BATTERY, color.WARNING } } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 }, { "RADIATOR_HEALTH_MODIFIER", -0.6 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.8 },
-        lamps = { { db.BATTERY, color.CRITICAL } } },
-    { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 }, { "RADIATOR_HEALTH_MODIFIER", -0.85 },
-        lamps = { { db.BATTERY, color.CRITICAL } } }
+    { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, { "RADIATOR_HEALTH_MODIFIER", -0.4 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.5 } },
+    { { "ALTERNATOR_HEALTH_MODIFIER", -0.7 }, { "RADIATOR_HEALTH_MODIFIER", -0.6 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.8 } },
+    { { "ALTERNATOR_HEALTH_MODIFIER", -1.0 }, { "RADIATOR_HEALTH_MODIFIER", -0.85 } }
 })
 
 addBreakdown("FAN_BLADE_FAILURE", {

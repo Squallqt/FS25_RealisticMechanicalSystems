@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Malfunzionamento moderato delle bronzine di biella. Il gioco della bronzina aumenta."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Guasto critico delle bronzine di biella. Il rivestimento di una bronzina di biella è fuso e il motore si è fermato."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tensione dell'impianto insufficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Usura iniziale della pompa di alimentazione. Potenza del motore leggermente ridotta e consumo di carburante aumentato."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Calo della pressione del carburante. Perdita di potenza evidente, maggiore consumo e stalli occasionali del motore."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Pressione del carburante critica. Grave perdita di potenza, consumo molto elevato e frequenti stalli del motore."/>

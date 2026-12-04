@@ -357,6 +357,7 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
             xmlFile:setValue(key .. "#hydraulicTemperature", spec.rawHydraulicTemperature)
         end
         xmlFile:setValue(key .. "#batterySoc", spec.batterySoc)
+        xmlFile:setValue(key .. "#batteryFlatDays", spec.batteryFlatDays)
         xmlFile:setValue(key .. "#batteryIsolated", spec.batteryIsolated)
         if spec.isElectricVehicle then
             xmlFile:setValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC)
@@ -554,6 +555,11 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.fieldInspectionActivePlayers = {}
 
     self.spec_RealisticMechanicalSystems.batterySoc = 1.0
+    self.spec_RealisticMechanicalSystems.batteryFlatDays = 0
+    self.spec_RealisticMechanicalSystems.chargeWarning = 0
+    self.spec_RealisticMechanicalSystems.voltageWarning = 0
+    self.spec_RealisticMechanicalSystems.voltageWarningThreshold = 0
+    self.spec_RealisticMechanicalSystems.voltageWarningMs = 0
     self.spec_RealisticMechanicalSystems.batteryHealth = 1.0
     self.spec_RealisticMechanicalSystems.batteryIsolated = false
     self.spec_RealisticMechanicalSystems.circuitResistanceFactor = 0
@@ -804,6 +810,7 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     )
     spec.rawHydraulicTemperature = xmlFile:getValue(key .. "#hydraulicTemperature")
     spec.batterySoc = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#batterySoc", spec.batterySoc), 1.0, 0, 1)
+    spec.batteryFlatDays = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#batteryFlatDays", 0), 0, 0)
     spec.batteryIsolated = xmlFile:getValue(key .. "#batteryIsolated", spec.batteryIsolated)
     spec.tractionBatteryTempC = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC), 20)
     spec.isTractionBatteryCut = xmlFile:getValue(key .. "#isTractionBatteryCut", spec.isTractionBatteryCut)

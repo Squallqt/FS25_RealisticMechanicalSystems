@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Умеренная неисправность шатунных вкладышей. Зазор вкладыша увеличивается."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Сильная неисправность шатунных вкладышей. Масляная пленка нарушена, слышен стук, давление масла падает."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Критический отказ шатунных вкладышей. Покрытие шатунного вкладыша расплавилось, двигатель остановлен."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Недостаточное напряжение в сети"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Начальный износ топливоподкачивающего насоса. Незначительно снижена мощность двигателя и повышен расход топлива."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Падение давления топлива. Заметная потеря мощности, повышенный расход топлива и случайные остановки двигателя."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Критически низкое давление топлива. Серьёзная потеря мощности, очень высокий расход топлива, двигатель часто глохнет."/>

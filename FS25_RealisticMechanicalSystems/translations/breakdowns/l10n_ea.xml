@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Fallo moderado de los cojinetes de biela. Aumenta la holgura del cojinete."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Fallo crítico de los cojinetes de biela. El revestimiento de un cojinete de biela se ha fundido y el motor se ha detenido."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Voltaje del sistema insuficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Desgaste temprano de la bomba de alimentación. Potencia del motor ligeramente reducida y mayor consumo de combustible."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Caída de la presión de combustible. Pérdida notable de potencia, mayor consumo de combustible y caladas ocasionales del motor."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Presión de combustible crítica. Pérdida severa de potencia, consumo de combustible muy alto y caladas frecuentes del motor."/>

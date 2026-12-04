@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Střední porucha ojničních ložisek. Vůle ložiska roste."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Silná porucha ojničních ložisek. Olejový film je narušen, s klepáním a poklesem tlaku oleje."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritické selhání ojničních ložisek. Výstelka ojničního ložiska se roztavila a motor se zastavil."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Nedostatečné systémové napětí"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Předčasné opotřebení podávacího čerpadla. Mírně snížený výkon motoru a zvýšená spotřeba paliva."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Pokles tlaku paliva. Znatelná ztráta výkonu, vyšší spotřeba paliva a občasné zhasínání motoru."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Kritický tlak paliva. Silná ztráta výkonu, velmi vysoká spotřeba paliva a časté zhasínání motoru."/>

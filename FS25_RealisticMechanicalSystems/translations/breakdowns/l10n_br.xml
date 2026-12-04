@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Falha moderada das bronzinas de biela. A folga da bronzina aumenta."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Falha severa das bronzinas de biela. A película de óleo está comprometida, com batidas e queda da pressão do óleo."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Falha crítica das bronzinas de biela. O revestimento de uma bronzina de biela fundiu e o motor parou."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tensão do circuito insuficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Desgaste prematuro da bomba de alimentação. Leve diminuição da potência do motor e aumento do consumo de combustível."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Queda na pressão do combustível. Perda notável de potência, maior consumo de combustível e o motor apaga ocasionalmente."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Pressão crítica do combustível. Perda significativa de potência, consumo de combustível muito alto e o motor apaga com frequência."/>

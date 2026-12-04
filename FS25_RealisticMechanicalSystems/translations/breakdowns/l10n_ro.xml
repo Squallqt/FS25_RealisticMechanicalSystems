@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Defecțiune moderată a cuzineților de bielă. Jocul cuzinetului crește."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Defecțiune gravă a cuzineților de bielă. Pelicula de ulei este afectată, cu bătăi și scăderea presiunii uleiului."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Defecțiune critică a cuzineților de bielă. Stratul de alunecare al unui cuzinet de bielă s-a topit și motorul s-a oprit."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tensiune insuficientă în circuit"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Uzură prematură a pompei de alimentare. Puterea motorului scade ușor, iar consumul de combustibil crește."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Presiunea combustibilului scade. Pierdere vizibilă de putere, consum de combustibil mai mare și opriri ocazionale ale motorului."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Presiune critică a combustibilului. Pierdere mare de putere, consum foarte ridicat de combustibil și opriri frecvente ale motorului."/>

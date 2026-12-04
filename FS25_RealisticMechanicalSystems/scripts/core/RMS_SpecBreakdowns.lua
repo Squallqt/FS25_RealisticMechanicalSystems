@@ -91,20 +91,28 @@ local function getWornPartEffects(vehicle)
     return effects
 end
 
----Draws a breakdown on each part by the wear it took since the last draw
-function RealisticMechanicalSystems:tryTriggerBreakdown()
-    local spec = self.spec_RealisticMechanicalSystems
+---Draws a breakdown from the wear a part took since the last draw
+-- @param table vehicle vehicle
+-- @param string partId part
+function RealisticMechanicalSystems.tryTriggerPartBreakdown(vehicle, partId)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local wear = spec.partWear[partId]
+    local drawnWear = math.min(spec.partDrawnWear[partId] or wear, wear)
+    if wear > drawnWear and not vehicle:hasBreakdown(partId)
+        and math.random() < RMS_Utils.getPartFailureChance(partId, drawnWear, wear) then
+        vehicle:addBreakdown(partId, 1)
+        log_dbg(string.format("Part [%s] failed at wear %.3f", partId, wear))
+    end
+    spec.partDrawnWear[partId] = wear
+end
 
-    for systemKey, parts in pairs(spec.systemParts) do
+---Draws breakdowns from wear while working
+function RealisticMechanicalSystems:tryTriggerBreakdown()
+    for _, parts in pairs(self.spec_RealisticMechanicalSystems.systemParts) do
         for _, partId in ipairs(parts) do
-            local wear = spec.partWear[partId]
-            local drawnWear = math.min(spec.partDrawnWear[partId] or wear, wear)
-            if wear > drawnWear and not self:hasBreakdown(partId)
-                and math.random() < RMS_Utils.getPartFailureChance(partId, drawnWear, wear) then
-                self:addBreakdown(partId, 1)
-                log_dbg(string.format("Part [%s] failed at wear %.3f", partId, wear))
+            if partId ~= "BATTERY_SULFATION" then
+                RealisticMechanicalSystems.tryTriggerPartBreakdown(self, partId)
             end
-            spec.partDrawnWear[partId] = wear
         end
     end
 end
@@ -158,7 +166,8 @@ function RealisticMechanicalSystems:addBreakdown(breakdownId, stageOrOptions)
     end
 
     local registryEntry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-    local isFull = registryEntry.isPartFault and countActiveBreakdowns(spec) >= RMS_Config.CORE.CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE
+    local isFull = registryEntry.isPartFault and not options.ignorePartLimit
+        and countActiveBreakdowns(spec) >= RMS_Config.CORE.CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE
     if isFull or self:hasBreakdown(breakdownId) then
         return
     end
@@ -423,7 +432,6 @@ local function mergeEngineFailure(existing, extraData)
         existing.extraData = extraData
     else
         current.starter = current.starter or extraData.starter
-        current.message = current.message or extraData.message
         current.disableAi = extraData.disableAi or current.disableAi
     end
 end
@@ -462,6 +470,10 @@ local AGGREGATIONS = {
             mergeEngineFailure(effect, RMS_Utils.deepCopy(effectData.extraData))
         elseif not wasSet then
             effect.extraData = RMS_Utils.deepCopy(effectData.extraData)
+        elseif effectData.extraData ~= nil and effectData.extraData.message ~= nil then
+            -- a message folded in still reaches the driver
+            effect.extraData = effect.extraData or {}
+            effect.extraData.message = effect.extraData.message or effectData.extraData.message
         end
     end
 }

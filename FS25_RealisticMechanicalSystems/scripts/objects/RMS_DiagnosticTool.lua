@@ -375,7 +375,7 @@ function RMS_DiagnosticTool.getControllers(target)
     return controllers
 end
 
----Adds the codes the controllers set on the temperatures, the coolant level and the oil pressure they read
+---Adds the codes the controllers set from measured values
 -- @param table target machine
 -- @param table codes fault entries, filled
 -- @param table stored fault entries by code, filled
@@ -416,6 +416,14 @@ local function addMeasuredCodes(target, codes, stored)
         if spec.engineTemperature > RMS_Config.ELECTRIC_DRIVE.THERMAL.TELLTALE.WARNING then
             readings.DRIVE_OVERHEAT = RMS_ElectricDrive.getHotDriveShare(spec) == 0
         end
+    end
+    if spec.chargeWarning > 0 then
+        readings[spec.isElectricVehicle and "DCDC_CONVERTER_FAILURE" or "CHARGING_OUTPUT"] = spec.chargeWarning == 2
+    end
+    if spec.voltageWarning == 2 then
+        readings.LOW_VOLTAGE_HIGH_RPM = false
+    elseif spec.voltageWarning == 1 then
+        readings.LOW_VOLTAGE_IDLE = false
     end
     for faultId, isCritical in pairs(readings) do
         local entry = RMS_DiagnosticTool.getFaultEntry(target, faultId, isCritical)

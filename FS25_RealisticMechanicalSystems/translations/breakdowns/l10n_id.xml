@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Kegagalan sedang bantalan batang piston. Celah bantalan membesar."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Kegagalan berat bantalan batang piston. Lapisan oli terganggu, disertai ketukan dan penurunan tekanan oli."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kegagalan kritis bantalan batang piston. Lapisan sebuah bantalan batang penghubung meleleh dan mesin berhenti."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tegangan sirkuit tidak memadai"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Awal keausan pompa pengumpan bahan bakar. Daya mesin sedikit berkurang dan konsumsi bahan bakar meningkat."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Tekanan bahan bakar menurun. Kehilangan daya terasa jelas, konsumsi bahan bakar meningkat, dan mesin sesekali mati."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Tekanan bahan bakar kritis. Kehilangan daya besar, konsumsi bahan bakar sangat tinggi, dan mesin sering mati."/>

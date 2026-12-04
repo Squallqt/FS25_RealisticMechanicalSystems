@@ -510,6 +510,14 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     if schedule ~= nil and schedule.overdue then
         lampColors.service = colors.WARNING
     end
+    if motorState == MotorState.ON then
+        if spec.chargeWarning > 0 then
+            lampColors.battery = colors.CRITICAL
+        end
+        if spec.voltageWarning > 0 and lampColors.warning == colors.DEFAULT then
+            lampColors.warning = colors.WARNING
+        end
+    end
     if spec.oilPressureAlert > 0 then
         lampColors.oil = colors.CRITICAL
     end

@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Kohtalainen kiertokangen laakerien toimintahäiriö. Laakerivälys kasvaa."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Vakava kiertokangen laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä öljynpaineen laskua."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kriittinen kiertokangen laakerien vika. Kiertokangen laakerin pinnoite on sulanut ja moottori on pysähtynyt."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Järjestelmän jännite riittämätön"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Syöttöpumpun varhainen kuluminen. Moottorin teho on hieman alentunut ja polttoaineen kulutus on lisääntynyt."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Polttoaineen paine laskee. Havaittava tehonlasku, suurempi polttoaineen kulutus ja satunnainen moottorin sammuminen."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Polttoaineen paine on kriittisen alhainen. Teho laskee voimakkaasti, polttoaineen kulutus kasvaa erittäin suureksi ja moottori sammuu usein."/>

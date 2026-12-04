@@ -41,6 +41,7 @@ RMS_Config = {
         AVG_STRESS_CRITICAL_THRESHOLD = 0.097,
 
         HEAT_HALVING_K = 10,
+        DAYS_PER_MONTH = 30.4,
 
         LUGGING_RPM_RANGE_THRESHOLD = 0.25,
 
@@ -204,8 +205,7 @@ RMS_Config = {
             HELD_RPM_MARGIN = 150,
             LINING_WEAR_PER_KWH = 110,
             LINING_WEAR_ALLOWED = 67000,
-            SEIZE_DAYS = 14,
-            DAYS_PER_MONTH = 30.4
+            SEIZE_DAYS = 14
         },
 
         COOLING_FACTOR_DATA = {
@@ -439,7 +439,7 @@ RMS_Config = {
             P21W                   = { shape = 5.0370, scale = 500 * LAMP_LIFE_FACTOR },
             HEAT_EXCHANGER         = { shape = 2, scale = 28252 },
             IMPELLER               = { shape = 2.5, scale = 150000 },
-            STARTER_BATTERY        = { shape = 2, scale = 4175 },
+            STARTER_BATTERY        = { shape = 2, scale = 13541 },
             TRACTION_BATTERY       = { shape = 1.0, scale = 800000 },
             ENGINE_PISTON          = { shape = 2, scale = 38105 },
             CYLINDER_LINER         = { shape = 2, scale = 50306 },
@@ -1483,7 +1483,7 @@ RMS_Config = {
             ALTERNATOR_STEP_A = 5,
             BATTERY_STEP_AH = 10,
             TELEHANDLER_ALTERNATOR_A = 90,
-            SYSTEM_24V_FAMILIES = { FORESTRY = true, ROAD_HEAVY = true },
+            SYSTEM_24V_FAMILIES = { FORESTRY = true, ROAD_HEAVY = true, ROOT_HARVESTER = true },
             WHEEL_LOADER_24V_ABOVE_HP = 110,
             BATTERY_24V_AH = 180,
             ROAD_LIGHT = { alternatorA = 140, batteryCapacityAh = 68, starterKw = 2.0, glowPlugs = 4 }
@@ -1531,14 +1531,24 @@ RMS_Config = {
         GLOW_PLUGS_BY_POWER = { { 130, 4 }, { math.huge, 6 } },
         STANDBY_A = 0.05,
         LEAKAGE_FAULT_A = 0.1,
-        SELF_DISCHARGE_PER_MONTH = 0.05,
-        SELF_DISCHARGE_REFERENCE_TEMP_C = 25,
+        SELF_DISCHARGE_PER_YEAR = 0.25,
+        SELF_DISCHARGE_REFERENCE_TEMP_C = 20,
         SELF_DISCHARGE_DOUBLING_C = 10,
-        MONTH_HOURS = 730.5,
+        BATTERY_LIFE_MONTHS = 66,
+        BATTERY_IN_PLACE_AGE_MONTHS = 42,
+        BATTERY_FLAT_GRACE_DAYS = 3,
+        BATTERY_FLAT_STAGE_DAYS = 7,
+        BATTERY_FLAT_SOC = 0.12,
+        CABLE_STOP_BEFORE_YEAR = 1990,
         CIRCUIT_ADMISSIBLE_DROP_V = 0.7,
         JUMPER_CABLE_RESISTANCE_OHM = 0.00625,
-        VOLTAGE_SAG_V = 12.0,
-        VOLTAGE_SAG_DELAY_MS = 2000,
+        CHARGE_WARNING_SHARE = 0.5,
+        VOLTAGE_WARNING_MIN_RPM = 512,
+        VOLTAGE_WARNING_HIGH_RPM = 1500,
+        VOLTAGE_WARNING_IDLE_V = 11.2,
+        VOLTAGE_WARNING_HIGH_V = 12.5,
+        VOLTAGE_WARNING_24V = 24,
+        VOLTAGE_WARNING_DELAY_MS = 5000,
         SYSTEM_VOLTAGE_TAU_MS = 250
     },
 
@@ -1578,11 +1588,10 @@ RMS_Config = {
                 [2] = { ecu = "ENGINE", spn = 3251, warning = 0, critical = 0 } } },
             PARTICULATE_FILTER_SOOT_OVERLOAD = { ecu = "ENGINE", spn = 524135, warning = 14, critical = 0 },
             PARTICULATE_FILTER_ASH = { ecu = "ENGINE", spn = 3251, warning = 0, critical = 0 },
-            ACCESSORY_BELT_FAILURE = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
-            BATTERY_SULFATION = { ecu = "ENGINE", spn = 168, warning = 1, critical = 1 },
-            POWER_CABLE_CONNECTION_FAILURE = { ecu = "ENGINE", spn = 168, warning = 2, critical = 2 },
+            CHARGING_OUTPUT = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
+            LOW_VOLTAGE_HIGH_RPM = { ecu = "DASHBOARD", spn = 168, warning = 17, critical = 17 },
+            LOW_VOLTAGE_IDLE = { ecu = "DASHBOARD", spn = 168, warning = 18, critical = 18 },
             PREHEAT_RELAY_FAILURE = { ecu = "ENGINE", spn = 676, warning = 5, critical = 5 },
-            ALTERNATOR = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
             TRANSMISSION_PUMP_MALFUNCTION = { ecu = "TRANSMISSION", spn = 127, warning = 18, critical = 1 },
             HYDROSTATIC_UNIT_MALFUNCTION = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             CVT_HYDRAULIC_CONTROL_VALVE_MALFUNCTION = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
@@ -1611,7 +1620,6 @@ RMS_Config = {
             TRACTION_BATTERY_CELL_FAULT = { ecu = "TRACTION_BATTERY", spn = 5923, warning = 18, critical = 1 },
             HV_CONTACTOR_FAILURE = { ecu = "TRACTION_BATTERY", spn = 8091, warning = 7, critical = 7 },
             ENGINE_THERMAL_PROTECTION = { ecu = "ENGINE", spn = 110, warning = 16, critical = 0 },
-            VOLTAGE_SAG = { ecu = "ENGINE", spn = 168, warning = 1, critical = 1 },
             POWERSHIFT_CLUTCH_FAILURE = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             POWERSHIFT_REVERSER_FAILURE = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             TRANSMISSION_CONTROL_FAILURE = { ecu = "TRANSMISSION", spn = 4217, warning = 7, critical = 7 },

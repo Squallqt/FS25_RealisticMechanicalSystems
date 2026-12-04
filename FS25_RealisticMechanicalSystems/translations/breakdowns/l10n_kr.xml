@@ -513,7 +513,6 @@
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="연결봉 베어링이 중간 정도로 오작동합니다. 베어링 간격이 증가합니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="연결봉 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음이 나고 오일 압력이 떨어집니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="연결봉 베어링에 임계 고장이 발생했습니다. 연결봉 베어링 표면이 녹아 엔진이 정지했습니다."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="시스템 전압 부족"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="연료 공급 펌프가 조기에 마모되었습니다. 엔진 출력이 약간 낮아지고 연료 소비가 늘어납니다."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="연료 압력이 낮아집니다. 확연한 출력 손실과 연료 소비 증가, 간헐적인 엔진 정지가 발생합니다."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="연료 압력이 임계 수준입니다. 심각한 출력 손실과 매우 높은 연료 소비, 빈번한 엔진 정지가 발생합니다."/>

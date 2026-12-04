@@ -557,6 +557,7 @@ local ABUSE_READINGS = {
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table reading reading being built
+-- @return table? readCodes codes the controllers report, nil without power
 local function readFaults(vehicle, spec, reading)
     local R = RealisticMechanicalSystems
     local isInWorkshop = spec.currentState ~= R.STATUS.READY
@@ -654,6 +655,7 @@ local function readFaults(vehicle, spec, reading)
     end
     table.sort(effects, function(a, b) return a.label < b.label end)
     reading.alerts = {lamps = lamps, codes = codes, effects = effects}
+    return readCodes
 end
 
 ---Reads the workshop work under way
@@ -1000,29 +1002,59 @@ local function readExhaust(vehicle, spec, groups)
     groups["Exhaust"] = {rows = rows}
 end
 
----Reads the battery, rest, draw, currents and resistance
+---Reads the battery, charging, rest, draw, currents and resistance
 -- @param table spec RMS specialization of the vehicle
 -- @param table groups groups of the machine view by title
-local function readElectrical(spec, groups)
-    local rows = {}
-    local balance = spec.electricalBalance
+-- @param table lamps lamps lit on the dashboard
+-- @param table? readCodes codes the controllers report, nil without power
+local function readElectrical(spec, groups, lamps, readCodes)
     local rating = spec.electricalRating
+    local capacity = rating.batteryCapacityAh * spec.batteryHealth
+    local age = spec.partWear.BATTERY_SULFATION
     local label = spec.isElectricVehicle and "12 V battery" or "Battery"
+    local balance = spec.electricalBalance
+    local battery = {item("voltage", string.format("%.1f V", spec.systemVoltageV)),
+        item("charge", string.format("%s (%.0f Ah)", pct(spec.batterySoc), spec.batterySoc * capacity)),
+        item("health", string.format("%s (%.0f / %.0f Ah)", pct(spec.batteryHealth), capacity, rating.batteryCapacityAh)),
+        item("age", age ~= nil and string.format("%.1f months", age * RMS_Config.ELECTRICAL.BATTERY_LIFE_MONTHS) or "—"),
+        item("flat", string.format("%.2f days", spec.batteryFlatDays))}
+    if balance ~= nil then
+        -- suppress negative zero after rounding
+        local batteryA = math.floor(balance.batteryA * 10 + 0.5) / 10
+        table.insert(battery, item("current", string.format("%+.1f A", batteryA == 0 and 0 or batteryA)))
+    end
+    local rows = {itemsRow(label, battery)}
+    groups["Electrical"] = {rows = rows}
+
+    local codes = {}
+    for _, code in ipairs(readCodes or {}) do
+        if code.spn == 167 or code.spn == 168 or code.spn == 8585 then
+            table.insert(codes, string.format("%d.%02d", code.spn, code.fmi))
+        end
+    end
+    local threshold = spec.voltageWarningThreshold
+    local on = false
+    for _, lamp in ipairs(lamps) do
+        if lamp.text == "battery" then
+            on = true
+            break
+        end
+    end
+    local output = balance ~= nil and string.format("%.1f / %.1f A", balance.generatorA, balance.healthyGeneratorA) or "—"
+    table.insert(rows, itemsRow("Charging", {item("lamp", on and "on" or "off"),
+        item(spec.isElectricVehicle and "converter" or "alternator", output),
+        item("low voltage", spec.voltageWarning > 0 and "on" or "off"),
+        item("threshold", threshold > 0 and string.format("%.1f V", threshold) or "—"),
+        item("timer", string.format("%.2f / %.0f s", spec.voltageWarningMs / 1000, RMS_Config.ELECTRICAL.VOLTAGE_WARNING_DELAY_MS / 1000)),
+        item("code", #codes > 0 and table.concat(codes, ", ") or "—")}))
     if balance == nil then
-        table.insert(rows, itemsRow(label, {item("voltage", string.format("%.1f V", spec.systemVoltageV)), item("charge", pct(spec.batterySoc))}))
-        groups["Electrical"] = {rows = rows}
         return
     end
-    -- Suppress negative zero after rounding
-    local batteryA = math.floor(balance.batteryA * 10 + 0.5) / 10
-    table.insert(rows, itemsRow(label, {item("voltage", string.format("%.1f V", spec.systemVoltageV)),
-        item("charge", string.format("%s (%.0f of %.0f Ah)", pct(spec.batterySoc), spec.batterySoc * balance.capacityAh, balance.capacityAh)),
-        item("current", string.format("%+.1f A", batteryA == 0 and 0 or batteryA))}))
     table.insert(rows, itemsRow("At rest", {item("voltage", string.format("%.2f V", RMS_Electrical.getRestingVoltage(rating, spec.batterySoc))),
         item("ambient", string.format("%.0f °C", balance.ambientC)),
         item("cold holds back", pct(balance.floorSoc) .. (balance.reachSoc < balance.floorSoc and ", given under a starting aid" or ""))}))
     local partner = spec.externalPowerConnection
-    table.insert(rows, itemsRow("Parked draw", {item("draw", string.format("%.0f mA", RMS_Electrical.getRestingDraw(spec) * 1000)),
+    table.insert(rows, itemsRow("Parked draw", {item("draw", string.format("%.0f mA", (spec.batteryIsolated and 0 or RMS_Electrical.getRestingDraw(spec)) * 1000)),
         item("isolator", spec.batteryIsolated and "open" or "closed"), item("cables", partner ~= nil and "to " .. partner:getFullName() or "none"),
         item("charger", balance.chargerOutA > 0 and string.format("%.1f A", balance.chargerOutA) or "none")}))
     local loads = balance.loads
@@ -1038,7 +1070,6 @@ local function readElectrical(spec, groups)
         table.insert(rows, itemsRow("Resistance", {item("battery", string.format("%.1f mOhm", balance.resistanceOhm * 1000)),
             item("circuit", string.format("%.1f mOhm", balance.circuitOhm * 1000))}))
     end
-    groups["Electrical"] = {rows = rows}
 end
 
 ---Reads the last start, the start sequence and the preheat
@@ -1290,7 +1321,8 @@ end
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table reading reading being built
-local function readMachine(vehicle, spec, reading)
+-- @param table? readCodes codes the controllers report, nil without power
+local function readMachine(vehicle, spec, reading, readCodes)
     local groups = {}
     readHeat(vehicle, spec, groups)
     readAround(vehicle, spec, groups)
@@ -1298,7 +1330,7 @@ local function readMachine(vehicle, spec, reading)
     readFluids(vehicle, spec, groups)
     readWarranty(vehicle, spec, groups)
     readExhaust(vehicle, spec, groups)
-    readElectrical(spec, groups)
+    readElectrical(spec, groups, reading.alerts.lamps, readCodes)
     readStarting(vehicle, spec, groups)
     readDrive(vehicle, spec, groups)
     readWorkRows(vehicle, spec, groups)
@@ -1319,9 +1351,9 @@ function RMS_DebugReading.read(vehicle)
     local reading = {}
     readHeader(vehicle, spec, reading)
     readSystems(vehicle, spec, reading)
-    readFaults(vehicle, spec, reading)
+    local readCodes = readFaults(vehicle, spec, reading)
     readWork(spec, reading)
-    readMachine(vehicle, spec, reading)
+    readMachine(vehicle, spec, reading, readCodes)
     return reading
 end
 

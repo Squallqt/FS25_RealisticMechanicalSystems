@@ -620,6 +620,7 @@ local function getSyncGroups()
             watch("rawTransmissionTemperature", 0.05), watch("thermostatState", 0.05), watch("transmissionThermostatState", 0.05) } },
         { group = GROUP.ELECTRICAL, watches = {
             watch("batterySoc", 0.01), watch("batteryIsolated"), watch("systemVoltageV", 0.01), watch("startState"),
+            watch("chargeWarning"), watch("voltageWarning"),
             watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity"), watch("isStarterHot") } },
         { group = GROUP.FIELDCARE, watches = fieldcare },
         { group = GROUP.WEAR, watches = {
@@ -754,6 +755,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "transmissionTemperature", "FLOAT", "Transmission oil temperature, in degrees" },
     { "hydraulicTemperature", "FLOAT", "Separate hydraulic oil temperature, in degrees" },
     { "batterySoc", "FLOAT", "Battery charge, 1 full" },
+    { "batteryFlatDays", "FLOAT", "Consecutive calendar days with an empty battery, a game month lasting a calendar month", 0 },
     { "batteryIsolated", "BOOL", "Battery isolator open", false },
     { "tractionBatteryTempC", "FLOAT", "Traction battery temperature of an electric vehicle" },
     { "isTractionBatteryCut", "BOOL", "Traction cut by a hot traction battery, until it cools", false },
@@ -1012,7 +1014,6 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
      
     SpecializationUtil.registerFunction(vehicleType, "updateBatteryChargingModel", RMS_Electrical.updateBatteryChargingModel)
     SpecializationUtil.registerFunction(vehicleType, "syncDeadBatteryEffect", RMS_Electrical.syncDeadBatteryEffect)
-    SpecializationUtil.registerFunction(vehicleType, "syncVoltageSagEffect", RMS_Electrical.syncVoltageSagEffect)
     SpecializationUtil.registerFunction(vehicleType, "establishExternalPowerConnection", RMS_Electrical.establishExternalPowerConnection)
     SpecializationUtil.registerFunction(vehicleType, "clearExternalPowerConnection", RMS_Electrical.clearExternalPowerConnection)
     
@@ -1200,6 +1201,19 @@ local function drawPartLife(partId)
     return life.scale / C.MACHINE_LIFE_HOURS * (-math.log(1 - math.random())) ^ (1 / life.shape)
 end
 
+---Returns the wear of the battery of a used machine, replaced at each failure
+-- @param table vehicle vehicle
+-- @return float wear wear since its last replacement
+local function getUsedBatteryWear(vehicle)
+    local wear = vehicle.age / RMS_Config.ELECTRICAL.BATTERY_LIFE_MONTHS
+    local life = drawPartLife("BATTERY_SULFATION")
+    while wear > life do
+        wear = wear - life
+        life = drawPartLife("BATTERY_SULFATION")
+    end
+    return wear
+end
+
 ---Returns the wear of a lit part without record
 -- @param table vehicle vehicle
 -- @param string partId part
@@ -1301,7 +1315,7 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
 
     for systemKey, systemParts in pairs(spec.systemParts) do
         for _, partId in ipairs(systemParts) do
-            spec.partWear[partId] = parts[partId].age
+            spec.partWear[partId] = partId == "BATTERY_SULFATION" and getUsedBatteryWear(vehicle) or parts[partId].age
             spec.partAbuse[partId] = nil
             spec.partDrawnWear[partId] = nil
         end
@@ -1348,7 +1362,10 @@ function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, care)
                     end
                 end
             end
-            wear[partId] = rate * (hours - renewedAt)
+            -- a battery is replaced at each failure, its mean age in place levels off
+            local C = RMS_Config.ELECTRICAL
+            wear[partId] = partId == "BATTERY_SULFATION" and math.min(vehicle.age, C.BATTERY_IN_PLACE_AGE_MONTHS) / C.BATTERY_LIFE_MONTHS
+                or rate * (hours - renewedAt)
         end
     end
     return wear
@@ -1811,8 +1828,6 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     end
 
     self:syncDeadBatteryEffect()
-
-    self:syncVoltageSagEffect(updateDt)
 
     syncAirFilterCloggingEffect(self)
 

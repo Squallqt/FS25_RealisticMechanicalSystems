@@ -1500,8 +1500,8 @@ local SPEC_VALUES = {
     THERMOSTAT_HEALTH_MODIFIER = { "thermostatHealth", 1 },
     RADIATOR_HEALTH_MODIFIER = { "radiatorHealth", 1 },
     FAN_CLUTCH_MODIFIER = { "fanClutchHealth", 1 },
-    BATTERY_HEALTH_MODIFIER = { "batteryHealth", 1, 0.0001 },
-    ALTERNATOR_HEALTH_MODIFIER = { "alternatorHealth", 1, 0.0001 },
+    BATTERY_HEALTH_MODIFIER = { "batteryHealth", 1, 0 },
+    ALTERNATOR_HEALTH_MODIFIER = { "alternatorHealth", 1, 0 },
     STARTER_HEALTH_MODIFIER = { "starterHealth", 1 }
 }
 

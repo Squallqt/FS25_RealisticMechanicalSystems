@@ -1729,7 +1729,12 @@ function RealisticMechanicalSystems.markFittedPart(vehicle, partId, partType)
     local R = RealisticMechanicalSystems
     local abuse = partType == R.PART_TYPES.AFTERMARKET and "aftermarket_part" or partType == R.PART_TYPES.USED and "used_part" or nil
     local isFilter = RMS_Consumables.getFilterOfBreakdown(partId) ~= nil
-    vehicle.spec_RealisticMechanicalSystems.partAbuse[partId] = not isFilter and R.WARRANTY_ABUSE[abuse] or nil
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    spec.partAbuse[partId] = not isFilter and R.WARRANTY_ABUSE[abuse] or nil
+    if partId == "BATTERY_SULFATION" then
+        spec.batterySoc, spec.batteryFlatDays = 1, 0
+        spec.batteryAgeStamp = vehicle.age
+    end
 end
 
 ---Draws the donor machine of the used part of a fault, none for a filter or a state

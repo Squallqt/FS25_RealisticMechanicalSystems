@@ -243,7 +243,7 @@ function RMS_FaultMemory.deserialize(text)
         local ecu, spn, fmi, id, severity, state, count, freeze = row:match(
             "^%s*([%w_]+) (%d+)%.(%d+) ([%w_]+) (%a+) (%a+) (%d+) |(.*)$")
         spn, fmi, count = tonumber(spn), tonumber(fmi), tonumber(count)
-        if ecu ~= nil and ECU_ORDER[ecu] ~= nil
+        if ecu ~= nil and ECU_ORDER[ecu] ~= nil and RMS_Config.DIAGNOSTIC.FAULT_CODES[id] ~= nil
             and spn < 2 ^ SPN_BITS and fmi < 2 ^ FMI_BITS and count >= 1 and count <= MAX_COUNT
             and (severity == "critical" or severity == "warning") and (state == "active" or state == "inactive") then
             memory[getKey(ecu, spn, fmi)] = {
