@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Wada"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Układ działa normalnie, ale przegląd wykazał wadliwą część. Część nie zapewnia już żadnego marginesu bezpieczeństwa, dlatego zaleca się jej profilaktyczną wymianę, aby uniknąć nagłej awarii."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akumulator zbyt słaby"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Zimny akumulator trakcyjny: zasięg i moc zmniejszone"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Układ działa normalnie, ale opiera się wyłącznie na naprawie tymczasowej. Aby uniknąć awarii pod obciążeniem, zaleca się jak najszybszą pełną wymianę części."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Zużyte łożyska turbosprężarki. Słychać lekki świst, a przy wysokich obrotach pojawia się niewielka utrata mocy."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Nieszczelne uszczelnienia turbosprężarki. Wyraźna utrata mocy i zwiększone zużycie paliwa."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Silnik przeszedł w tryb ochronny. Moc jest ograniczona do czasu spadku temperatury."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Ochrona przed przegrzaniem: moc zmniejszona"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Ochrona przed przegrzaniem nasila się. Silnik dostarcza już tylko połowę mocy."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Ochrona przed przegrzaniem: moc zmniejszona o połowę"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lekkie uszkodzenie pompy oleju. Niższe ciśnienie, niewielki spadek momentu obrotowego silnika, wzrost temperatury i delikatne stuki mechaniczne."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Umiarkowane uszkodzenie pompy oleju. Ciśnienie oleju jest zbyt niskie, moment obrotowy silnika wyraźnie spada, temperatura rośnie, a stuki mechaniczne są dobrze słyszalne."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Poważne uszkodzenie pompy oleju. Ciśnienie oleju jest krytycznie niskie, moment obrotowy silnika mocno spada, przegrzanie jest prawdopodobne, stuki są silne i może dochodzić do gaśnięcia silnika."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lekkie uszkodzenie pompy oleju. Ciśnienie oleju nieznacznie spada."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Umiarkowane uszkodzenie pompy oleju. Ciśnienie oleju jest niskie i kontrolka oleju może się zapalać na biegu jałowym przy rozgrzanym silniku."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Poważne uszkodzenie pompy oleju. Ciśnienie oleju jest krytycznie niskie, a kontrolka oleju zapala się coraz częściej, aż świeci bez przerwy."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Krytyczna awaria pompy oleju. Cyrkulacja oleju jest niewystarczająca do bezpiecznej pracy silnika, a uruchomienie lub dalsza eksploatacja silnika nie jest możliwa."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Silnik zgasł"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lekkie uszkodzenie ECU. Moc silnika jest nieznacznie obniżona."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Poważne uszkodzenie pompy wody. Niewystarczający obieg grozi przegrzaniem."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Krytyczna awaria pompy wody. Obieg jest poważnie zakłócony i chłodzenie znacznie osłabione."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lekkie uszkodzenie pompy wody. Wokół uszczelnienia pompy wody pojawiają się lekkie ślady płynu chłodniczego."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Płyn chłodniczy przecieka przez uszczelnienie pompy wody; poziom spada i obieg słabnie."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Poważne uszkodzenie pompy wody. Wyciek przez uszczelnienie pompy wody pozostawia duże ślady wokół pompy; poziom spada i słabszy obieg zwiększa ryzyko przegrzania."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Płyn chłodniczy przecieka przez uszczelnienie pompy wody; poziom spada."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Poważne uszkodzenie pompy wody. Wyciek przez uszczelnienie pompy wody pozostawia duże ślady wokół pompy; poziom szybko spada i silnikowi grozi przegrzanie."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Krytyczna awaria pompy wody. Uszczelnienie pompy wody mocno przecieka; obieg traci płyn i nie może już prawidłowo chłodzić silnika."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lekkie uszkodzenie pompy wody. Usterka jest jeszcze ledwo zauważalna i wymaga kontroli."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Łożysko pompy ma luz i obieg słabnie."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Poważne uszkodzenie pompy wody. Niewystarczający obieg grozi przegrzaniem."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Krytyczna awaria pompy wody. Obieg jest poważnie zakłócony i chłodzenie znacznie osłabione."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Umiarkowane uszkodzenie pompy wody. Łożysko pompy ma luz i buczy."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Poważne uszkodzenie pompy wody. Łożysko pompy głośno buczy, a przez otwór kontrolny sączy się płyn chłodniczy."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Krytyczna awaria pompy wody. Łożysko pompy się zatarło: pompa już się nie obraca, pasek ślizga się na kole pasowym, a silnik szybko się przegrzewa."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lekkie uszkodzenie rdzenia chłodnicy. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Umiarkowane uszkodzenie rdzenia chłodnicy. Odprowadza mniej ciepła z płynu."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Poważne uszkodzenie rdzenia chłodnicy. Źle odprowadza ciepło i rośnie ryzyko przegrzania."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Krytyczna awaria uszczelki głowicy. Duży wyciek przez nią kieruje płyn chłodniczy do oleju i pozbawia obieg płynu potrzebnego do chłodzenia."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lekkie uszkodzenie panewek wału korbowego. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Umiarkowane uszkodzenie panewek wału korbowego. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Krytyczna awaria panewek wału korbowego. Panewka wału korbowego zatarła się i zablokowała silnik."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lekkie uszkodzenie panewek wału korbowego. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Umiarkowane uszkodzenie panewek wału korbowego. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek wału korbowego. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Krytyczna awaria panewek wału korbowego. Powłoka panewki wału korbowego stopiła się i silnik został zatrzymany."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lekkie uszkodzenie panewek korbowodowych. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Umiarkowane uszkodzenie panewek korbowodowych. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Krytyczna awaria panewek korbowodowych. Panewka korbowodowa zatarła się i zablokowała silnik."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lekkie uszkodzenie panewek korbowodowych. Kontrola wykazuje uszkodzenie powierzchni."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Umiarkowane uszkodzenie panewek korbowodowych. Luz panewki rośnie."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i nagrzewaniem."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Poważne uszkodzenie panewek korbowodowych. Film olejowy jest naruszony, ze stukaniem i spadkiem ciśnienia oleju."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Krytyczna awaria panewek korbowodowych. Powłoka panewki korbowodowej stopiła się i silnik został zatrzymany."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Niedobór napięcia w układzie elektrycznym"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Niewielkie zużycie pompy zasilającej. Nieznaczne ograniczenie mocy i wzrost zużycia paliwa."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Spadek ciśnienia paliwa. Zauważalna utrata mocy, zwiększone zużycie paliwa oraz sporadyczne gaśnięcie silnika."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Krytyczne ciśnienie paliwa. Poważna utrata mocy, bardzo wysokie zużycie paliwa oraz częste gaśnięcie silnika."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Zbiór niemożliwy: zespół żniwny jest uszkodzony"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Zapchanie: zbiór został zatrzymany"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Rozdrabniacz uszkodzony: słoma spada w pokos"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Rozdrabniacz uszkodzony: słoma spada nierozdrobniona"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Początkowe zużycie pasów napędowych. Lekko ślizgają się pod obciążeniem."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Umiarkowane zużycie pasów napędowych. Zespół zwalnia pod obciążeniem, a alarm obrotów czasem zatrzymuje zbiór."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Poważne zużycie pasów napędowych. Wydajność spada, a postoje wciąż się powtarzają."/>

@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Vika"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Järjestelmä toimii normaalisti, mutta tarkastuksessa havaittiin viallinen osa. Osa ei enää tarjoa turvamarginaalia, joten ennaltaehkäisevää vaihtoa suositellaan äkillisen vian välttämiseksi."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akku liian heikko"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Ajoakku kylmä: toimintamatka ja teho alentuneet"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Järjestelmä toimii normaalisti, mutta on täysin tilapäiskorjauksen varassa. Osat kannattaa vaihtaa kokonaan mahdollisimman pian, jotta vältetään vika kuormituksessa."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Turboahdinlaakerien kuluminen. Kuuluu heikko vinkuna ja pienehkö tehonlasku suurilla kierroksilla."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Turboahtimen tiivisteet vuotavat. Teho laskee selvästi ja polttoaineen kulutus kasvaa."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Moottori on siirtynyt suojaustilaan. Teho on rajoitettu, kunnes lämpötila laskee."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Ylikuumenemissuoja: teho alennettu"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Ylikuumenemissuoja tehostuu. Moottori tuottaa enää puolet tehostaan."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Ylikuumenemissuoja: teho alennettu puoleen"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lievä öljypumpun toimintahäiriö. Öljynpaine on alentunut, moottorin vääntömomentti on hieman alentunut, moottorin lämpötila on kohonnut ja mekaaninen kopina saattaa esiintyä."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Kohtalainen öljypumpun toimintahäiriö. Öljynpaine on riittämätön, moottorin vääntömomentti on havaittavasti alentunut, moottorin lämpötila on noussut ja mekaaninen kopina on selvästi kuultavissa."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Vakava öljypumpun toimintahäiriö. Öljynpaine on kriittisen alhainen, moottorin vääntömomentti on voimakkaasti alentunut, moottorin ylikuumeneminen on todennäköistä, mekaaninen kopina on voimakasta ja moottorin sammuminen on mahdollista."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lievä öljypumpun toimintahäiriö. Öljynpaine on hieman alentunut."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Kohtalainen öljypumpun toimintahäiriö. Öljynpaine on matala, ja öljynpaineen merkkivalo voi syttyä joutokäynnillä, kun moottori on lämmin."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Vakava öljypumpun toimintahäiriö. Öljynpaine on kriittisen alhainen, ja öljynpaineen merkkivalo syttyy yhä useammin, kunnes se palaa jatkuvasti."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Öljypumpussa on kriittinen vika. Öljyn kierto ei riitä moottorin turvalliseen käyttöön, eikä moottoria voi enää käynnistää tai käyttää."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Moottori sammunut"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="ECU:n lievä toimintahäiriö. Moottorin teho on hieman alentunut."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Vakava vesipumpun toimintahäiriö. Riittämätön kierto aiheuttaa ylikuumenemisriskin."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kriittinen vesipumpun vika. Kierto on pahasti heikentynyt ja jäähdytysteho hyvin alhainen."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lievä vesipumpun toimintahäiriö. Vesipumpun tiivisteen ympärille ilmaantuu pieniä jäähdytysnestejälkiä."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi; nestetaso laskee ja kierto heikkenee."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Vakava vesipumpun toimintahäiriö. Vuoto vesipumpun tiivisteessä jättää runsaasti jälkiä pumpun ympärille; nestetaso laskee ja heikentynyt kierto lisää ylikuumenemisriskiä."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi; nestetaso laskee."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Vakava vesipumpun toimintahäiriö. Vuoto vesipumpun tiivisteessä jättää runsaasti jälkiä pumpun ympärille; nestetaso laskee nopeasti ja moottori on vaarassa ylikuumentua."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kriittinen vesipumpun vika. Vesipumpun tiiviste vuotaa runsaasti; piiri menettää nestettä eikä kierto enää jäähdytä moottoria kunnolla."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lievä vesipumpun toimintahäiriö. Vika on vielä tuskin havaittava ja vaatii tarkastuksen."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Pumpun laakerivälys kasvaa ja kierto heikkenee."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Vakava vesipumpun toimintahäiriö. Riittämätön kierto aiheuttaa ylikuumenemisriskin."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kriittinen vesipumpun vika. Kierto on pahasti heikentynyt ja jäähdytysteho hyvin alhainen."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kohtalainen vesipumpun toimintahäiriö. Pumpun laakeriin tulee välystä ja se jyrisee."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Vakava vesipumpun toimintahäiriö. Pumpun laakeri jyrisee kovaa ja jäähdytysnestettä tihkuu vuotoreiästä."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kriittinen vesipumpun vika. Pumpun laakeri on leikannut kiinni: pumppu ei enää pyöri, hihna luistaa hihnapyörällä ja moottori ylikuumenee nopeasti."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lievä jäähdyttimen kennon toimintahäiriö. Tarkastus osoittaa pinnan vaurioituneen."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Kohtalainen jäähdyttimen kennon toimintahäiriö. Se poistaa nesteestä vähemmän lämpöä."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Vakava jäähdyttimen kennon toimintahäiriö. Se poistaa lämpöä huonosti ja ylikuumenemisriski kasvaa."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kriittinen sylinterikannen tiivisteen vika. Suuri vuoto siinä johtaa jäähdytysnestettä öljyyn ja vie piiriltä jäähdytykseen tarvittavan nesteen."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lievä kampiakselin laakerien toimintahäiriö. Tarkastus osoittaa pinnan vaurioituneen."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Kohtalainen kampiakselin laakerien toimintahäiriö. Laakerivälys kasvaa."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Vakava kampiakselin laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä lämpenemistä."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Vakava kampiakselin laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä öljynpaineen laskua."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kriittinen kampiakselin laakerien vika. Kampiakselin laakeri on leikannut kiinni ja jumittanut moottorin."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lievä kampiakselin laakerien toimintahäiriö. Tarkastus osoittaa pinnan vaurioituneen."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Kohtalainen kampiakselin laakerien toimintahäiriö. Laakerivälys kasvaa."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Vakava kampiakselin laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä lämpenemistä."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Vakava kampiakselin laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä öljynpaineen laskua."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kriittinen kampiakselin laakerien vika. Kampiakselin laakerin pinnoite on sulanut ja moottori on pysähtynyt."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lievä kiertokangen laakerien toimintahäiriö. Tarkastus osoittaa pinnan vaurioituneen."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Kohtalainen kiertokangen laakerien toimintahäiriö. Laakerivälys kasvaa."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Vakava kiertokangen laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä lämpenemistä."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Vakava kiertokangen laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä öljynpaineen laskua."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kriittinen kiertokangen laakerien vika. Kiertokangen laakeri on leikannut kiinni ja jumittanut moottorin."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lievä kiertokangen laakerien toimintahäiriö. Tarkastus osoittaa pinnan vaurioituneen."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Kohtalainen kiertokangen laakerien toimintahäiriö. Laakerivälys kasvaa."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Vakava kiertokangen laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä lämpenemistä."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Vakava kiertokangen laakerien toimintahäiriö. Öljykalvo on heikentynyt, ja esiintyy nakutusta sekä öljynpaineen laskua."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kriittinen kiertokangen laakerien vika. Kiertokangen laakerin pinnoite on sulanut ja moottori on pysähtynyt."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Järjestelmän jännite riittämätön"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Syöttöpumpun varhainen kuluminen. Moottorin teho on hieman alentunut ja polttoaineen kulutus on lisääntynyt."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Polttoaineen paine laskee. Havaittava tehonlasku, suurempi polttoaineen kulutus ja satunnainen moottorin sammuminen."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Polttoaineen paine on kriittisen alhainen. Teho laskee voimakkaasti, polttoaineen kulutus kasvaa erittäin suureksi ja moottori sammuu usein."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Korjuu mahdoton: korjuuosa on rikki"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tukos: korjuu on pysähtynyt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Silppuri rikki: oljet putoavat karhoon"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Silppuri rikki: oljet putoavat silppuamatta"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Vetohihnojen alkava kuluminen. Ne luistavat hieman kuormituksessa."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Vetohihnojen kohtalainen kuluminen. Osa hidastuu kuormituksessa, ja kierroslukuhälytys pysäyttää toisinaan korjuun."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Vetohihnojen vakava kuluminen. Kapasiteetti laskee, ja pysähdykset toistuvat yhä uudelleen."/>

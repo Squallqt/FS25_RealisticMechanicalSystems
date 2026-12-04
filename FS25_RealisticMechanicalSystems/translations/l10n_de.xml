@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="U/min"/>
-        <text name="rms_drivetrain_mode_4x2" text="Hinterradantrieb (Vorderachse abgeschaltet)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Allrad (Vorderachse zugeschaltet)"/>
-        <text name="rms_drivetrain_mode_auto" text="Allrad AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Antriebsmodus: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differentialsperre eingelegt"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differentialsperre gelöst"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Antriebsstrang unter Belastung! Allradantrieb vor Kurven auf griffigem Untergrund ausschalten."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Differentialsperre unter Spannung! Sperre lösen oder Lenkwinkel verringern."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Feststellbremse angezogen!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Feststellbremse nicht angezogen!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Motor starten, um die Feststellbremse zu lösen"/>
-        <text name="rms_preheat_ignition_message" text="Zündung ein: Vorglühen läuft"/>
-        <text name="rms_preheat_system_failure_message" text="Vorglühsystem ausgefallen: Kaltstart nicht möglich"/>
-        <text name="rms_preheat_start_failed_message" text="Motor nicht gestartet"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Fahrzeug kontrollieren"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Legt fest, ob das Debugfenster in der gefahrenen Maschine erscheint. Die Taste %s öffnet es ebenfalls; im Mehrspielermodus sehen es nur Administratoren."/>
         <text name="rms_debugLog_label" text="Detailliertes Protokoll"/>
         <text name="rms_debugLog_tooltip" text="Legt fest, ob die Konsole die detaillierten Protokolle von RMS erhält, zum Anhängen an einen Fehlerbericht, ohne das Debugfenster zu öffnen."/>
-        <text name="rms_warningMessages_label" text="Warnmeldungen"/>
-        <text name="rms_warningMessages_tooltip" text="Legt fest, ob Warnungen wie kalter Motor oder Überhitzung angezeigt werden. Meldungen zur thermischen Leistungsbegrenzung werden immer angezeigt."/>
         <text name="rms_serviceInterval_label" text="Wartungsabstände"/>
         <text name="rms_serviceInterval_tooltip" text="Legt die Stunden zwischen zwei Motorölwechseln bei einem ab 2010 eingeführten Modell oder einem Modell unbekannten Jahres fest. Ältere Modelle bekommen den Ölwechsel öfter:&#10;2000 bis 2009: %s&#10;1980 bis 1999: %s&#10;1960 bis 1979: %s&#10;Vor 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Fahrzeuglebensdauer"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Bericht anzeigen"/>
         <text name="rms_log_empty" text="Protokoll ist noch leer"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Überhitzungsschutz: Leistungsbegrenzung aufgehoben"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue-Füllstand niedrig: AdBlue nachfüllen."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue-Füllstand sehr niedrig: AdBlue nachfüllen."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue-Füllstand sehr niedrig: Motorleistung reduziert. AdBlue nachfüllen."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-Tank leer: AdBlue nachfüllen."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-Tank leer: Motorleistung stark reduziert. AdBlue nachfüllen."/>
-        <text name="rms_adblue_restored_message" text="AdBlue nachgefüllt: Motorleistung wiederhergestellt."/>
         <text name="rms_breakdown_at_progress_message" text="läuft"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Warnung! Motor kalt: Er verschleißt, bis er warmgelaufen ist."/>
         <text name="rms_spec_overheat_engine_message" text="Warnung! Motor überhitzt."/>
         <text name="rms_spec_overheat_transmission_message" text="Warnung! Getriebe überhitzt."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Warnung! Hydrauliköl überhitzt."/>
+        <text name="rms_start_overcranked_message" text="Anlasser überlastet: Startvorgang abbrechen und Anlasser abkühlen lassen."/>
+        <text name="rms_pto_shaft_bent_message" text="Gelenkwelle zu stark abgewinkelt: weniger einlenken oder Zapfwelle ausschalten."/>
         <text name="rms_spec_overhaul_partial" text="Teilweise"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Vollständig"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s oder %s"/>
         <text name="rms_service_month" text="%s Monat"/>
         <text name="rms_service_calendar_due" text="Kalenderfrist erreicht"/>
+        <text name="rms_service_late" text="seit %s überfällig"/>
         <text name="rms_service_program_estimated" text="Geschätzter Wartungsplan"/>
         <text name="rms_ws_levels_recommended_for" text="Empfohlen für diese Maschine"/>
         <text name="rms_ws_levels_interval" text="Alle %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Wie eine Standardinspektion"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ohne Auslesen der Fehlercodes"/>
         <text name="rms_ws_levels_included" text="Inbegriffen"/>
+        <text name="rms_ws_quote_included" text="Inbegriffen"/>
         <text name="rms_ws_levels_mechanical" text="Mechanisch"/>
         <text name="rms_ws_levels_every_level" text="Bei jeder Stufe: Kühler gereinigt und Maschine abgeschmiert."/>
         <text name="rms_ws_quality_part_wear" text="Teileverschleiß"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="Filter verstopft"/>
         <text name="rms_warranty_oil" text="ungeeignetes Motoröl"/>
         <text name="rms_warranty_header_engagement" text="Vorsatz über Leerlauf eingekuppelt"/>
+        <text name="rms_warranty_oil_pressure" text="Öldruck zu niedrig"/>
         <text name="rms_warranty_trailer" text="Anhänger zu schwer"/>
         <text name="rms_warranty_aftermarket_part" text="Nachbauteil"/>
         <text name="rms_warranty_used_part" text="Gebrauchtteil"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Erledigt"/>
         <text name="rms_grease_hud_greased" text="Abgeschmiert"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Druckluftgebläse"/>
         <text name="rms_air_blower_no_vehicle" text="Kein Fahrzeug in Reinigungsreichweite"/>
         <text name="rms_air_blower_function" text="Wird zum Reinigen von Kühlern und Luftfiltern verwendet"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kühlmittel tritt durch die Zylinderkopfdichtung nach außen aus. Der Kühlmittelverlust ist erheblich und gefährdet die Kühlung."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kühlmittel tritt durch die Zylinderkopfdichtung nach außen aus. Der Kühlmittelverlust beeinträchtigt die Kühlung stark."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Pegel beginnt zu sinken."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Kühlmittelverlust verringert die Kühlung."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Pegel sinkt."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Kühlmittelverlust ist erheblich und gefährdet die Kühlung."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kühlmittel tritt durch die Wasserpumpendichtung nach außen aus. Der Kühlmittelverlust beeinträchtigt die Kühlung stark."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Pegel beginnt zu sinken."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Kühlmittelverlust verringert die Kühlung."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Pegel sinkt."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Kühlmittelverlust ist erheblich und gefährdet die Kühlung."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Kühlmittel tritt durch die beschädigten Kühlerrohre nach außen aus. Der Kühlmittelverlust beeinträchtigt die Kühlung stark."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="An Leistungs- oder Masseverbindungen ist Oxidation sichtbar."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="%d Monate überfällig"/>
         <text name="rms_fleet_bales_late" text="%d Ballen überfällig"/>
         <text name="rms_fleet_wear" text="Verschleiß"/>
-        <text name="rms_fleet_wear_faster" text="Schneller"/>
-        <text name="rms_fleet_wear_normal" text="Normal"/>
-        <text name="rms_fleet_wear_late" text="Schmierverzug"/>
-        <text name="rms_fleet_wear_repair_greases" text="Bei Reparatur geschmiert"/>
-        <text name="rms_fleet_wear_repair" text="Reparatur in der Werkstatt"/>
-        <text name="rms_fleet_wear_none" text="Keiner"/>
+        <text name="rms_fleet_wear_condition" text="Zustand des Geräts"/>
+        <text name="rms_fleet_wear_working" text="Verschleiß bei der Arbeit"/>
+        <text name="rms_fleet_wear_after_greasing" text="Nach dem Abschmieren"/>
+        <text name="rms_fleet_wear_normal" text="Normaler Verschleiß"/>
+        <text name="rms_fleet_wear_extra" text="Verschleiß"/>
+        <text name="rms_fleet_wear_repair" text="Reparatur in der Werkstatt, inkl. Schmierung"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Fahrzeugrückgabe"/>
         <text name="rms_sell_dialog_section_vehicle" text="Fahrzeug"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Kautionserstattung"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Mit Realistic Mechanical Systems verschleißen deine Maschinen und fallen aus wie echte. Drei Regeln genügen, um ohne ständige Pannen zu spielen:&#10;&#10;1. Halte die Wartung pünktlich ein. Die Technikübersicht im Spielmenü zeigt die nächste Wartung jeder Maschine.&#10;2. Bereite deine Maschinen jeden Tag vor. Halte %s neben einer Maschine gedrückt, um sie zu prüfen: Füllstände, Kühler, Luftfilter, Schmierung. Reinige Kühler und Luftfilter mit dem Druckluftgebläse und schmiere die Maschinen mit der Fettpresse ab. Auch deine Geräte und Anhänger müssen abgeschmiert werden: Die Technikübersicht listet die fälligen auf. Druckluftgebläse, Fettpresse und Fettkartuschen gibt es im Shop in der Kategorie Wartung.&#10;3. Schone deine Maschinen: Überlastung, Überhitzung, Arbeit mit kaltem Motor und Radschlupf verschleißen sie.&#10;&#10;Wenn dir das Spiel zu schwer ist, erhöhe Fahrzeuglebensdauer und Wartungsabstände im Reiter RMS-EINSTELLUNGEN der Technikübersicht."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-Ladegerät auf Fahrgestell, 150 A bei 12 V, 80 A bei 24 V. Schließe es in der Nähe des Fahrzeugs an, um dessen Batterie mit dem zulässigen Ladestrom aufzuladen oder Starthilfe zu geben (START, 200 A bei 12 V). Die Ladung folgt der Zeitgeschwindigkeit des Spiels."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Wird abgefragt"/>
         <text name="rms_diagnostic_waiting" text="Wartet"/>
         <text name="rms_diagnostic_legend_active" text="Aktiver Fehlercode"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktiver Fehlercode"/>
+        <text name="rms_diagnostic_legend_system_active" text="Mit aktiven Codes"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Ohne aktive Codes"/>
+        <text name="rms_diagnostic_clear_button" text="Codes löschen"/>
+        <text name="rms_diagnostic_warning" text="WARNUNG"/>
+        <text name="rms_diagnostic_clear_warning" text="Alle Fehlercodes werden aus dem Speicher des Steuergeräts gelöscht."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alle Fehlercodes werden aus dem Speicher aller Steuergeräte gelöscht."/>
+        <text name="rms_diagnostic_accept" text="AKZEPTIEREN"/>
+        <text name="rms_diagnostic_cancel" text="ABBRECHEN"/>
+        <text name="rms_diagnostic_clear_cleared" text="Das Löschen der Fehlercodes ist abgeschlossen."/>
+        <text name="rms_diagnostic_clear_empty" text="Im Speicher des Steuergeräts sind keine Fehlercodes gespeichert."/>
+        <text name="rms_diagnostic_clear_log_title" text="Löschen der Fehlercodes"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Gelöschte Codes"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Kein Scan"/>
         <text name="rms_diagnostic_scan_start" text="Scan starten"/>
         <text name="rms_diagnostic_scan_again" text="Erneut scannen"/>
+        <text name="rms_diagnostic_freeze" text="Standbilddaten"/>
+        <text name="rms_diagnostic_freeze_date" text="Datum (letztes Auftreten)"/>
+        <text name="rms_diagnostic_freeze_time" text="Uhrzeit (letztes Auftreten)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Betriebsstunden"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motordrehzahl"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorlast"/>
+        <text name="rms_diagnostic_freeze_speed" text="Fahrzeuggeschwindigkeit"/>
         <text name="rms_diagnostic_help" text="Hilfe und Komponenten des Fehlercodes"/>
         <text name="rms_diagnostic_ecu_label" text="Steuergerät:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Kraftstoffniederdruck"/>
         <text name="rms_diagnostic_spn_110" text="Kühlmitteltemperatur"/>
         <text name="rms_diagnostic_spn_111" text="Kühlmittelstand"/>
-        <text name="rms_diagnostic_spn_1639" text="Lüfterdrehzahl"/>
         <text name="rms_diagnostic_spn_168" text="Batteriespannung"/>
         <text name="rms_diagnostic_spn_676" text="Vorglührelais"/>
         <text name="rms_diagnostic_spn_167" text="Ladespannung"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Leistungsmodul des Fahrmotor-Wechselrichters"/>
         <text name="rms_diagnostic_spn_9115" text="Phasenstrom-Ungleichgewicht des Wechselrichters"/>
         <text name="rms_diagnostic_spn_9059" text="Fahrmotortemperatur"/>
+        <text name="rms_diagnostic_spn_9119" text="Temperatur der Hochvoltbatterie"/>
+        <text name="rms_diagnostic_spn_5873" text="Überhitzungsanzeige des Hybrid- oder Elektrosystems"/>
         <text name="rms_diagnostic_spn_9067" text="Drehzahlsensoren des Fahrmotors"/>
         <text name="rms_diagnostic_spn_8585" text="Ausgangsspannung des Spannungswandlers"/>
         <text name="rms_diagnostic_spn_4993" text="Ausgangsstrom des Bordladegeräts"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mechanisches System antwortet nicht oder blockiert"/>
         <text name="rms_diagnostic_fmi_12" text="Fehlerhaftes Gerät oder Komponente"/>
         <text name="rms_diagnostic_fmi_14" text="Besondere Anweisungen"/>
+        <text name="rms_diagnostic_fmi_15" text="Physikalischer Grenzwert überschritten (niedriger Schweregrad)"/>
         <text name="rms_diagnostic_fmi_16" text="Physikalischer Grenzwert überschritten (mittlerer Schweregrad)"/>
         <text name="rms_diagnostic_fmi_17" text="Physikalischer Grenzwert unterschritten (niedriger Schweregrad)"/>
         <text name="rms_diagnostic_fmi_18" text="Physikalischer Grenzwert unterschritten (mittlerer Schweregrad)"/>
         <text name="rms_diagnostic_fmi_31" text="Zustand liegt vor"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="sehr hoher Wert"/>
-        <text name="rms_dashboard_fmi_1" text="sehr niedriger Wert"/>
-        <text name="rms_dashboard_fmi_2" text="unregelmäßiger Wert"/>
-        <text name="rms_dashboard_fmi_3" text="zu hohe Spannung"/>
-        <text name="rms_dashboard_fmi_4" text="zu niedrige Spannung"/>
-        <text name="rms_dashboard_fmi_5" text="offener Stromkreis"/>
-        <text name="rms_dashboard_fmi_7" text="keine Antwort"/>
-        <text name="rms_dashboard_fmi_12" text="defekte Komponente"/>
-        <text name="rms_dashboard_fmi_14" text="Eingriff erforderlich"/>
-        <text name="rms_dashboard_fmi_16" text="hoher Wert"/>
-        <text name="rms_dashboard_fmi_17" text="leicht niedriger Wert"/>
-        <text name="rms_dashboard_fmi_18" text="niedriger Wert"/>
-        <text name="rms_dashboard_fmi_31" text="Fehler vorhanden"/>
         <text name="rms_diagnostic_log_title" text="Codeauslesung"/>
         <text name="rms_diagnostic_log_codes" text="Ausgelesene Codes"/>
         <text name="rms_charger_start" text="Ladegerät anschließen"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Die Starthilfe funktioniert nur bei 12 V."/>
         <text name="rms_charger_error_busy" text="Ein Ladegerät ist bereits angeschlossen."/>
         <text name="rms_charger_error_full" text="Diese Batterie ist bereits geladen."/>
-        <text name="rms_charger_connected" text="Ladegerät angeschlossen. Ladevorgang gestartet."/>
-        <text name="rms_charger_disconnected" text="Ladegerät getrennt."/>
-        <text name="rms_charger_stopped_motor" text="Ladestopp: Motorstart"/>
         <text name="rms_charger_error_player_distance" text="Nähere dich dem Ladegerät zu Fuß."/>
         <text name="rms_charger_mode_start" text="Starthilfe geben"/>
         <text name="rms_charger_start_ready" text="START bereit"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Warten: %d s"/>
         <text name="rms_charger_start_wait" text="Warten Sie die 30 Sekunden zwischen den Starts ab."/>
         <text name="rms_charger_unplug_before_start" text="Ladegerät abklemmen oder vor dem Start START wählen."/>
-        <text name="rms_charger_start_connected" text="Starthilfe (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Batterie aufladen"/>
 
         <!-- Isolator and codes -->

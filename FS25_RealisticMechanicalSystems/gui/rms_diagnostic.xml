@@ -11,6 +11,11 @@
         <slice id="stethoscope" uvs="228px 8px 160px 160px" />
         <slice id="faultActive" uvs="8px 176px 72px 72px" />
         <slice id="warning" uvs="88px 176px 60px 60px" />
+        <slice id="info" uvs="128px 96px 64px 64px" />
         <slice id="help" uvs="156px 176px 64px 64px" />
+        <slice id="faultInactive" uvs="244px 184px 72px 72px" />
+        <slice id="warningInactive" uvs="316px 184px 60px 60px" />
+        <slice id="trash" uvs="376px 184px 64px 64px" />
+        <slice id="dialogWarning" uvs="440px 184px 72px 72px" />
     </slices>
 </texture>

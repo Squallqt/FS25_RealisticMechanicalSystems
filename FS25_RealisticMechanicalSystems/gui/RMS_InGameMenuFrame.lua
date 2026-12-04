@@ -5,7 +5,6 @@ RMS_InGameMenuFrame = {}
 RMS_InGameMenuFrame.MOD_DIR = g_currentModDirectory
 RMS_InGameMenuFrame.PAGE_NAME = "pageRMSFleet"
 RMS_InGameMenuFrame.REFRESH_INTERVAL_MS = 5000
--- fitToBoundary uses 1 as its overview reference
 RMS_InGameMenuFrame.MAP_ZOOM_DEFAULT = 7
 RMS_InGameMenuFrame.MAP_ZOOM_MIN = 1
 RMS_InGameMenuFrame.MAP_ZOOM_MAX = RMS_InGameMenuFrame.MAP_ZOOM_DEFAULT * 4
@@ -27,11 +26,18 @@ RMS_InGameMenuFrame.URGENCY = {
     SOON = 1,
     OVERDUE = 2
 }
-RMS_InGameMenuFrame.DUE_SOON_RATIO = 0.8
+RMS_InGameMenuFrame.DEADLINE = {
+    DAYS = 1,
+    BALES = 2,
+    WORKSHOP = 3,
+    NONE = 4
+}
+RMS_InGameMenuFrame.GREASING_VISIBLE_ROWS = 6
 
 local SUB_CATEGORY = RMS_InGameMenuFrame.SUB_CATEGORY
 local SORT = RMS_InGameMenuFrame.SORT
 local URGENCY = RMS_InGameMenuFrame.URGENCY
+local DEADLINE = RMS_InGameMenuFrame.DEADLINE
 local SORT_TEXT_KEYS = {"rms_fleet_sort_deadline", "rms_fleet_sort_name", "rms_fleet_sort_hours"}
 local TRACKED_SORTS = {SORT.DEADLINE, SORT.NAME, SORT.HOURS}
 local UNTRACKED_SORTS = {SORT.NAME, SORT.HOURS}
@@ -46,7 +52,6 @@ local MENU_BUTTONS = {
     levelUp = { "MENU_BACK", nil, "onClickBack" },
     nextPage = { "MENU_PAGE_NEXT", "ui_ingameMenuNext", "onPageNext" },
     prevPage = { "MENU_PAGE_PREV", "ui_ingameMenuPrev", "onPagePrevious" },
-    -- MENU_ACCEPT already confirms the focused element
     enterVehicle = { "MENU_EXTRA_2", "button_enterVehicle", "onTryEnterVehicle" },
     sellVehicle = { "MENU_CANCEL", "ui_sellItem", "onSellSelectedVehicle" },
     maintenanceLog = { "MENU_ACTIVATE", "rms_ws_label_maintenance_log", "onShowMaintenanceLog" },
@@ -73,7 +78,7 @@ end
 local function formatServiceProgress(schedule)
     return string.format(g_i18n:getText("rms_service_either"),
         g_i18n:formatNumber(schedule.used, 1) .. " / " .. RMS_Utils.formatHours(schedule.interval),
-        g_i18n:formatNumber(schedule.months - schedule.remainingMonths, 0) .. " / " .. RMS_Utils.formatMonths(schedule.months))
+        g_i18n:formatNumber(schedule.monthsRun, 0) .. " / " .. RMS_Utils.formatMonths(schedule.months))
 end
 
 ---Returns what every logged service of the machine cost
@@ -156,11 +161,48 @@ local function formatTierDelay(tier, delay)
     return string.format(g_i18n:getText(count == 1 and "rms_fleet_day_late" or "rms_fleet_days_late"), count)
 end
 
----Formats what is left before a greasing tier falls due
+---Formats the countdown to the next greasing
+-- @param string? amount time until next greasing
+-- @return string text time left or the daily interval
+local function formatGreasingCountdown(amount)
+    return amount ~= nil and string.format(g_i18n:getText("rms_fleet_greasing_in"), amount)
+        or g_i18n:getText("rms_fleet_greasing_period_day")
+end
+
+---Returns an amount of a greasing interval as a deadline, rounded up
 -- @param table tier greasing tier
--- @return string text time left
-local function formatTierLeft(tier)
-    return string.format(g_i18n:getText("rms_fleet_greasing_in"), RMS_Utils.formatGreasingLeft(tier))
+-- @param float amount amount in the unit of the tier
+-- @return integer kind RMS_InGameMenuFrame.DEADLINE
+-- @return integer deadline days, or bales for an interval in bales
+local function getTierDeadline(tier, amount)
+    local count = math.ceil(amount)
+    if tier.unit == "bales" then
+        return DEADLINE.BALES, count
+    elseif tier.unit == "months" then
+        return DEADLINE.DAYS, count * g_currentMission.environment.daysPerPeriod
+    end
+    return DEADLINE.DAYS, count
+end
+
+---Returns when the greasing of a row falls due, below zero once late
+-- @param table greasing greasing reading
+-- @return integer kind RMS_InGameMenuFrame.DEADLINE
+-- @return integer deadline days, or bales when only bales count
+local function getGreasingDeadline(greasing)
+    if greasing.due > 0 then
+        local kind, late = getTierDeadline(greasing.latest, greasing.latest.late)
+        return kind, -late
+    end
+
+    local kind, deadline = DEADLINE.NONE, 0
+    -- an implement greased only daily falls due at its daily interval
+    for _, tier in pairs(next(greasing.nextByUnit) ~= nil and greasing.nextByUnit or { greasing.frequent }) do
+        local tierKind, left = getTierDeadline(tier, math.max(tier.interval - tier.elapsed, 0))
+        if tierKind < kind or tierKind == kind and left < deadline then
+            kind, deadline = tierKind, left
+        end
+    end
+    return kind, deadline
 end
 
 ---Returns the line of the power a tool asks of its tractor, empty without any
@@ -185,25 +227,41 @@ local function getNeededPowerText(storeItem, vehicle)
     return string.format("%s %s", g_i18n:getText("shop_neededPower"), value)
 end
 
----Fills the row of an implement from its greasing
+---Returns the urgency of a greasing
+-- @param table greasing greasing reading
+-- @return integer urgency RMS_InGameMenuFrame.URGENCY
+local function getGreasingUrgency(greasing)
+    if greasing.due > 0 then
+        return greasing.state == "late" and URGENCY.OVERDUE or URGENCY.SOON
+    end
+    return greasing.progress >= RMS_Config.CORE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
+end
+
+---Fills a row from a greasing
 -- @param table row fleet row
--- @param table vehicle implement
-local function buildImplementRow(row, vehicle)
-    local greasing = RMS_Greasing.read(vehicle)
-    row.isImplement, row.greasing = true, greasing
+-- @param table greasing greasing reading
+local function showGreasing(row, greasing)
+    row.urgency = getGreasingUrgency(greasing)
     row.label = g_i18n:getText("rms_grease_hud_title")
     row.condition, row.conditionColor = g_i18n:getText(GREASING_STATE[greasing.state].value), getGreasingColor(greasing.state)
-    if greasing.due > 0 then
-        row.status = string.format(g_i18n:getText("rms_grease_gun_points"), greasing.due)
-        row.remaining = -greasing.latest.late
-        row.urgency = greasing.state == "late" and URGENCY.OVERDUE or URGENCY.SOON
-    elseif greasing.next ~= nil then
-        row.status = formatTierLeft(greasing.next)
-        if greasing.next.elapsed / greasing.next.interval >= RMS_InGameMenuFrame.DUE_SOON_RATIO then
-            row.urgency = URGENCY.SOON
-        end
-    else
-        row.status = g_i18n:getText("rms_fleet_greasing_period_day")
+    row.status = greasing.due > 0 and string.format(g_i18n:getText("rms_grease_gun_points"), greasing.due)
+        or formatGreasingCountdown(RMS_Greasing.formatNext(greasing))
+    row.deadlineKind, row.deadline = getGreasingDeadline(greasing)
+end
+
+---Fills a row from the next service
+-- @param table row fleet row
+-- @param table schedule service schedule
+local function showService(row, schedule)
+    row.urgency = schedule.overdue and URGENCY.OVERDUE
+        or schedule.progress >= RMS_Config.CORE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
+    row.status = formatServiceProgress(schedule)
+    row.deadlineKind = DEADLINE.DAYS
+    row.deadline = math.min((schedule.interval - schedule.used) / RMS_Config.GREASING.DAY_HOURS,
+        (schedule.months - schedule.monthsRun) * g_currentMission.environment.daysPerPeriod)
+    if schedule.overdue then
+        row.label = g_i18n:getText(RealisticMechanicalSystems.STATUS.MAINTENANCE)
+        row.condition, row.conditionColor = g_i18n:getText("rms_fleet_overdue_label"), RMS_Utils.COLOR.ALERT
     end
 end
 
@@ -225,14 +283,18 @@ local function buildRow(vehicle, isTracked)
         categoryImage = category.image,
         categoryOrder = category.orderId,
         hours = RMS_Utils.getHourMeter(vehicle),
-        remaining = math.huge,
-        urgency = URGENCY.NONE
+        label = "",
+        status = "",
+        urgency = URGENCY.NONE,
+        deadlineKind = DEADLINE.NONE,
+        deadline = 0
     }
 
     if not isTracked then
         local implementSpec = vehicle.spec_rmsImplementGreasing
         if implementSpec ~= nil and implementSpec.isVehicleNeedLubricate then
-            buildImplementRow(row, vehicle)
+            row.isImplement, row.greasing = true, RMS_Greasing.read(vehicle)
+            showGreasing(row, row.greasing)
         else
             row.status = g_i18n:getText(RealisticMechanicalSystems.getExclusionReason(vehicle))
         end
@@ -240,36 +302,27 @@ local function buildRow(vehicle, isTracked)
     end
 
     local reading = RMS_Utils.getInspectionReading(vehicle)
-    row.condition, row.conditionColor = reading.conditionText, reading.conditionColor
+    row.label, row.condition, row.conditionColor = g_i18n:getText("rms_fleet_check"), reading.conditionText, reading.conditionColor
     row.isServicing = vehicle:isUnderService()
-    row.used, row.interval = vehicle:getServiceCountdown()
     row.schedule = vehicle:getServiceSchedule()
 
     if row.isServicing then
-        row.status = string.format("%s · %s", RMS_Utils.formatServiceState(vehicle:getCurrentStatus()),
-            RMS_Utils.formatDuration(vehicle:getServiceDuration()))
-    else
-        row.remaining = row.interval - row.used
-        if row.used >= row.interval or (row.schedule ~= nil and row.schedule.calendarDue) then
-            row.urgency = URGENCY.OVERDUE
-        elseif row.schedule ~= nil and row.schedule.progress >= RMS_InGameMenuFrame.DUE_SOON_RATIO then
-            row.urgency = URGENCY.SOON
-        end
-        if row.schedule == nil then
-            row.status = ""
-        elseif row.schedule.calendarDue then
-            row.status = g_i18n:getText("rms_service_calendar_due")
-        else
-            row.status = formatServiceProgress(row.schedule)
-        end
+        local duration = vehicle:getServiceDuration()
+        row.status = string.format("%s · %s", RMS_Utils.formatServiceState(vehicle:getCurrentStatus()), RMS_Utils.formatDuration(duration))
+        row.deadlineKind, row.deadline = DEADLINE.WORKSHOP, duration
+        return row
     end
 
+    if row.schedule ~= nil then
+        showService(row, row.schedule)
+    end
     row.serviceStatus, row.serviceUrgency = row.status, row.urgency
-    local greasingState = RMS_Greasing.getStatus(vehicle)
-    local greasingUrgency = greasingState == "late" and URGENCY.OVERDUE or greasingState == "due" and URGENCY.SOON or URGENCY.NONE
-    if not row.isServicing and greasingUrgency > row.urgency then
-        row.urgency = greasingUrgency
-        row.status = string.format(g_i18n:getText("rms_grease_gun_points"), RMS_Greasing.getDuePoints(vehicle))
+
+    -- grease points to do come before a service only nearing its interval
+    local greasing = RMS_Greasing.read(vehicle)
+    local greasingUrgency = getGreasingUrgency(greasing)
+    if greasingUrgency > row.urgency or greasingUrgency == URGENCY.SOON and row.urgency == URGENCY.SOON and greasing.due > 0 then
+        showGreasing(row, greasing)
     end
 
     return row
@@ -283,8 +336,10 @@ end
 local function isRowBefore(sortMode, a, b)
     if sortMode == SORT.DEADLINE and a.urgency ~= b.urgency then
         return a.urgency > b.urgency
-    elseif sortMode == SORT.DEADLINE and a.remaining ~= b.remaining then
-        return a.remaining < b.remaining
+    elseif sortMode == SORT.DEADLINE and a.deadlineKind ~= b.deadlineKind then
+        return a.deadlineKind < b.deadlineKind
+    elseif sortMode == SORT.DEADLINE and a.deadline ~= b.deadline then
+        return a.deadline < b.deadline
     elseif sortMode == SORT.HOURS and a.hours ~= b.hours then
         return a.hours > b.hours
     end
@@ -340,15 +395,16 @@ function RMS_InGameMenuFrame:initialize()
     self.subCategoryPaging:setState(self.subCategoryState, false)
     self.subCategoryBox:invalidateLayout()
 
-    for _, list in ipairs({self.categoryList, self.machineList}) do
+    self.greasingTiers = {}
+    for _, list in ipairs({self.categoryList, self.machineList, self.greasingList}) do
         list:setDataSource(self)
         list:setDelegate(self)
     end
     self.conditionCard:initialize()
     self.factRows = RMS_Utils.cloneTemplate(self.factRowTemplate, 4)
     self.serviceRows = RMS_Utils.cloneTemplate(self.serviceRowTemplate, 5)
-    self.greasingRows = RMS_Utils.cloneTemplate(self.greasingRowTemplate, 5)
-    self.wearRows = RMS_Utils.cloneTemplate(self.wearRowTemplate, 2)
+    self.wearExtraValue:setTextColor(unpack(RMS_Utils.COLOR.ALERT))
+    self.wearExtraBar.color = RMS_Utils.COLOR.ALERT
 
     self.locationButton.getIsSelected = function()
         return self.showMap
@@ -710,8 +766,8 @@ function RMS_InGameMenuFrame:updateFocusLinks()
         end
     end
     local stateList = self.conditionCard.stateList
-    for _, element in ipairs({self.locationButton, stateList, self.logButton}) do
-        if element:getIsVisible() then
+    for _, element in ipairs({self.locationButton, stateList, self.logButton, self.greasingList}) do
+        if element:getIsVisible() and element:getHandleFocus() then
             table.insert(side, element)
         end
     end
@@ -750,7 +806,7 @@ function RMS_InGameMenuFrame:updateFocusLinks()
     end
 
     local focused = FocusManager:getFocusedElement()
-    if focused == nil or focused == self.subCategoryPaging or not focused:getIsVisible() then
+    if focused == nil or focused == self.subCategoryPaging or not focused:getIsVisible() or not focused:getHandleFocus() then
         self:focusNavigator()
     end
 end
@@ -769,6 +825,8 @@ end
 function RMS_InGameMenuFrame:getNumberOfItemsInSection(list, _section)
     if list == self.categoryList then
         return #self.categories + 1
+    elseif list == self.greasingList then
+        return #self.greasingTiers
     end
     return #self.machineRows
 end
@@ -781,6 +839,8 @@ end
 function RMS_InGameMenuFrame:getCellTypeForItemInSection(list, _section, index)
     if list == self.categoryList then
         return index == 1 and "all" or "category"
+    elseif list == self.greasingList then
+        return "greasing"
     end
     return "machine"
 end
@@ -801,6 +861,17 @@ end
 -- @param integer index row
 -- @param table cell cell to fill
 function RMS_InGameMenuFrame:populateCellForItemInSection(list, _section, index, cell)
+    if list == self.greasingList then
+        local tier = self.greasingTiers[index]
+        local value = tier.unit == "day" and tier.interval == 1 and g_i18n:getText("rms_grease_hud_done")
+            or formatGreasingCountdown(RMS_Utils.formatGreasingLeft(tier))
+        if tier.due > 0 then
+            value = string.format(g_i18n:getText("rms_fleet_greasing_to_do"), tier.due)
+        end
+        RMS_Utils.writeRow(cell, formatTierPeriod(tier), value)
+        cell:getDescendantByName("value"):setTextColor(unpack(getGreasingColor(tier.due == 0 and "done" or tier.late > 0 and "late" or "due")))
+        return
+    end
     if list == self.machineList then
         local row = self.machineRows[index]
         local conditionElement = cell:getAttribute("condition")
@@ -808,7 +879,7 @@ function RMS_InGameMenuFrame:populateCellForItemInSection(list, _section, index,
 
         setCellImage(cell:getAttribute("picture"), row.image)
         cell:getAttribute("title"):setText(row.name)
-        cell:getAttribute("label"):setText(row.label or row.isTracked and g_i18n:getText("rms_fleet_check") or "")
+        cell:getAttribute("label"):setText(row.label)
         conditionElement:setText(row.condition or "")
         conditionElement:setTextColor(unpack(row.conditionColor or RMS_Utils.COLOR.TEXT))
         statusElement:setText(row.status)
@@ -844,7 +915,7 @@ end
 -- @param integer _section section
 -- @param integer index row selected
 function RMS_InGameMenuFrame:onListSelectionChanged(list, _section, index)
-    if self.isRefreshing then
+    if self.isRefreshing or list == self.greasingList then
         return
     end
 
@@ -857,6 +928,7 @@ function RMS_InGameMenuFrame:onListSelectionChanged(list, _section, index)
     end
 
     self:refreshDossier()
+    self:updateFocusLinks()
     self:updateActionButtons()
 end
 
@@ -1051,14 +1123,16 @@ function RMS_InGameMenuFrame:updateImplementDossier(row)
     self.bannerIcons[1]:setVisible(false)
     self.bannerIcons[2]:setVisible(false)
     self.bannerTitle:setText(g_i18n:getText(GREASING_STATE[greasing.state].banner))
-    local detail = g_i18n:getText("rms_fleet_greasing_period_day")
+    local nextAmount = RMS_Greasing.formatNext(greasing)
+    local nextText = formatGreasingCountdown(nextAmount)
+    local detail = nextText
     if greasing.due > 0 then
         detail = string.format(g_i18n:getText("rms_fleet_greasing_to_do"), greasing.due)
         if greasing.latest.late > 0 then
             detail = string.format("%s · %s", detail, formatTierDelay(greasing.latest, greasing.latest.late))
         end
-    elseif greasing.next ~= nil then
-        detail = string.format("%s · %s", g_i18n:getText("rms_fleet_greasing_next"), formatTierLeft(greasing.next))
+    elseif nextAmount ~= nil then
+        detail = string.format("%s · %s", g_i18n:getText("rms_fleet_greasing_next"), nextText)
     end
     self.bannerDetail:setText(detail)
     self.bannerDetail:setTextColor(unpack(color))
@@ -1071,48 +1145,55 @@ function RMS_InGameMenuFrame:updateImplementDossier(row)
     self.greasingValue:setTextColor(unpack(color))
     self.greasingState:setText(g_i18n:getText("rms_grease_hud_greased"))
     self.greasingState:setTextColor(unpack(color))
-    for index, greasingRow in ipairs(self.greasingRows) do
-        local tier = greasing.tiers[index]
-        greasingRow:setVisible(tier ~= nil)
-        if tier ~= nil then
-            local value = tier.unit == "day" and tier.interval == 1 and g_i18n:getText("rms_grease_hud_done") or formatTierLeft(tier)
-            if tier.due > 0 then
-                value = string.format(g_i18n:getText("rms_fleet_greasing_to_do"), tier.due)
-            end
-            RMS_Utils.writeRow(greasingRow, formatTierPeriod(tier), value)
-            greasingRow:getDescendantByName("value"):setTextColor(unpack(tier.due > 0 and color or RMS_Utils.COLOR.HIGHLIGHT))
-        end
+    self.greasingTiers = greasing.tiers
+    self.greasingList:setHandleFocus(#self.greasingTiers > RMS_InGameMenuFrame.GREASING_VISIBLE_ROWS)
+    self.greasingList:reloadData()
+    if self.greasingVehicle ~= vehicle then
+        self.greasingVehicle = vehicle
+        self.greasingList:setSelectedItem(1, 1, false, true)
     end
-    local nextText = greasing.next ~= nil and formatTierLeft(greasing.next) or g_i18n:getText("rms_fleet_greasing_period_day")
     RMS_Utils.fitValuePill(self.greasingFootPill, self.greasingFootValue, "center",
         greasing.due > 0 and g_i18n:getText("rms_fleet_greasing_now") or nextText)
     self.greasingFootValue:setTextColor(unpack(greasing.due > 0 and color or self.pillValueColor))
 
-    local factor, dryFactor = RMS_Greasing.getWearFactor(vehicle), RMS_Config.GREASING.DRY_WEAR_FACTOR
-    local isFaster = factor > 1
-    self.wearRingRatio = (factor - 1) / (dryFactor - 1)
-    self.wearValue:setText("×" .. g_i18n:formatNumber(factor, isFaster and 2 or 0))
-    self.wearValue:setTextColor(unpack(isFaster and RMS_Utils.COLOR.ALERT or RMS_Utils.COLOR.TEXT))
-    self.wearState:setText(g_i18n:getText(isFaster and "rms_fleet_wear_faster" or "rms_fleet_wear_normal"))
-    self.wearState:setTextColor(unpack(isFaster and RMS_Utils.COLOR.ALERT or RMS_Utils.COLOR.HIGHLIGHT))
+    self:updateImplementWear(vehicle, greasing)
+end
 
-    local late = greasing.latest ~= nil and greasing.latest.late > 0
-    local rows = {
-        {"rms_fleet_wear_late", late and RMS_Utils.formatGreasingAmount(greasing.latest, greasing.latest.late) or g_i18n:getText("rms_fleet_wear_none"),
-            late and color or RMS_Utils.COLOR.HIGHLIGHT},
-        {"rms_fleet_wear_repair_greases", g_i18n:getText("ui_yes"), RMS_Utils.COLOR.HIGHLIGHT}
-    }
-    for index, entry in ipairs(rows) do
-        local wearRow = self.wearRows[index]
-        RMS_Utils.writeRow(wearRow, g_i18n:getText(entry[1]), entry[2])
-        wearRow:getDescendantByName("value"):setTextColor(unpack(entry[3]))
+---Shows the implement's condition and the wear added by late greasing
+-- @param table vehicle implement
+-- @param table greasing current greasing reading
+function RMS_InGameMenuFrame:updateImplementWear(vehicle, greasing)
+    self.wearCondition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1)
+    self.wearValue:setText(string.format("%.0f%%", self.wearCondition * 100))
+
+    local factor = RMS_Greasing.getWearFactor(vehicle)
+    local hasExtraWear = factor > 1
+    self.wearNormalReading:setVisible(not hasExtraWear)
+    self.wearExtraReading:setVisible(hasExtraWear)
+    if hasExtraWear then
+        local extra = (factor - 1) * 100
+        local decimals = extra < 0.5 and 3 or 0
+        self.wearExtraValue:setText("+" .. g_i18n:formatNumber(MathUtil.round(extra, decimals), decimals) .. " %")
+        local labelX = self.wearExtraValue.position[1] + self.wearExtraValue:getTextWidth() + GuiUtils.getNormalizedXValue("6px")
+        self.wearExtraLabel:setPosition(labelX)
+        self.wearExtraLabel:setSize(self.wearChart.position[1] + self.wearChart.size[1] - labelX)
+
+        local chartWidth = self.wearChart.size[1]
+        local normalWidth = chartWidth / factor
+        self.wearBaseBar:setSize(normalWidth)
+        self.wearNormalBar:setSize(normalWidth)
+        self.wearExtraBar:setPosition(normalWidth)
+        self.wearExtraBar:setSize(chartWidth - normalWidth)
+        self.wearBarGuide:setPosition(normalWidth - self.wearBarGuide.size[1])
+    else
+        self.wearNormalStatus:setText(g_i18n:getText(GREASING_STATE[greasing.state].banner))
     end
     RMS_Utils.fitValuePill(self.wearFootPill, self.wearFootValue, "center", g_i18n:formatMoney(vehicle:getRepairPrice(), 0, true, false))
 end
 
----Draws the wear of the implement against that of a dry joint
+---Draws the implement's remaining condition
 function RMS_InGameMenuFrame:onDrawWearRing()
-    RMS_ProgressRing.renderInArea(self.wearRingArea, self.wearRingRatio, RMS_Utils.COLOR.ALERT)
+    RMS_ProgressRing.renderInArea(self.wearRingArea, self.wearCondition)
 end
 
 ---Draws the share of the implement's grease points greased
@@ -1170,10 +1251,9 @@ function RMS_InGameMenuFrame:updateService(row)
         self.bannerTitle:setText(RMS_Utils.formatMaintenanceLevel(vehicle, vehicle:getDueMaintenanceType()))
         self.bannerDetail:setText(RMS_Utils.formatServiceReason(vehicle, row.schedule) .. " · " .. row.serviceStatus)
         self.bannerDetail:setTextColor(unpack(color))
-        self.serviceCardTitle:setText(g_i18n:getText("rms_fleet_next_service"))
-        self.serviceValue:setText(row.schedule ~= nil and row.schedule.calendarLeading
-            and RMS_Utils.formatMonths(row.schedule.remainingMonths)
-            or RMS_Utils.formatHours(math.max(row.remaining, 0)))
+        local schedule = row.schedule
+        self.serviceCardTitle:setText(g_i18n:getText(row.serviceUrgency == URGENCY.OVERDUE and "rms_fleet_overdue_label" or "rms_fleet_next_service"))
+        self.serviceValue:setText(schedule ~= nil and RMS_Utils.formatServiceAmount(schedule) or "")
         self.serviceRingRatio = math.clamp(1 - (row.schedule ~= nil and row.schedule.progress or 0), 0, 1)
         self.serviceTrackColor = row.serviceUrgency == URGENCY.OVERDUE and color or nil
         rows = {

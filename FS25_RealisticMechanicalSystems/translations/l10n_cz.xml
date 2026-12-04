@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4x4"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_mode_4x2" text="4x2 (přední náprava odpojena)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4x4 (přední náprava připojena)"/>
-        <text name="rms_drivetrain_mode_auto" text="4x4 AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Režim pohonu: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Uzávěrka diferenciálu zapnuta"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Uzávěrka diferenciálu uvolněna"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Namáhání hnacího ústrojí! Před zatáčením na přilnavém povrchu odpoj přední nápravu."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Uzávěrka diferenciálu je namáhána! Uvolni ji nebo zmenši úhel natočení kol."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Zatažená parkovací brzda!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkovací brzda není zatažená!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Pro uvolnění parkovací brzdy spusť motor"/>
-        <text name="rms_preheat_ignition_message" text="Zapalování zapnuto: probíhá předehřev"/>
-        <text name="rms_preheat_system_failure_message" text="Porucha systému žhavení: studený start není možný"/>
-        <text name="rms_preheat_start_failed_message" text="Motor nenastartoval"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Zkontrolovat vozidlo"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Určuje, zda se v řízeném stroji zobrazuje ladicí okno. Otevírá ho i klávesa %s; ve hře více hráčů ho vidí jen správci."/>
         <text name="rms_debugLog_label" text="Podrobné záznamy"/>
         <text name="rms_debugLog_tooltip" text="Určuje, zda konzole dostává podrobné záznamy RMS k přiložení k hlášení chyby, aniž by se otevřelo ladicí okno."/>
-        <text name="rms_warningMessages_label" text="Varovné zprávy"/>
-        <text name="rms_warningMessages_tooltip" text="Určuje, zda se zobrazují varování jako studený motor nebo přehřátí. Zprávy o tepelném omezení výkonu se zobrazují vždy."/>
         <text name="rms_serviceInterval_label" text="Rozestupy údržby"/>
         <text name="rms_serviceInterval_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010 nebo s neznámým rokem. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Životnost vozidla"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Zobrazit zprávu"/>
         <text name="rms_log_empty" text="Záznam je prázdný"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Tepelná ochrana: omezení výkonu zrušeno"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Nízká hladina AdBlue: doplňte AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Velmi nízká hladina AdBlue: doplňte AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Velmi nízká hladina AdBlue: výkon motoru snížen. Doplňte AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Nádrž AdBlue je prázdná: doplňte AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Nádrž AdBlue je prázdná: výkon motoru výrazně snížen. Doplňte AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue doplněno: výkon motoru obnoven."/>
         <text name="rms_breakdown_at_progress_message" text="probíhá"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Pozor! Studený motor: opotřebovává se, dokud se nezahřeje."/>
         <text name="rms_spec_overheat_engine_message" text="Varování! Přehřívání motoru"/>
         <text name="rms_spec_overheat_transmission_message" text="Varování! Přehřívání převodovky"/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Varování! Přehřívání hydraulického oleje"/>
+        <text name="rms_start_overcranked_message" text="Přetížený startér: přerušte startování a nechte ho vychladnout."/>
+        <text name="rms_pto_shaft_bent_message" text="Příliš velký úhel kloubového hřídele: zatáčejte méně nebo vypněte vývodový hřídel."/>
         <text name="rms_spec_overhaul_partial" text="Částečná"/>
         <text name="rms_spec_overhaul_standard" text="Standardní"/>
         <text name="rms_spec_overhaul_full" text="Kompletní"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s nebo %s"/>
         <text name="rms_service_month" text="%s měs."/>
         <text name="rms_service_calendar_due" text="Kalendářní lhůta dosažena"/>
+        <text name="rms_service_late" text="zpoždění %s"/>
         <text name="rms_service_program_estimated" text="Odhadovaný plán"/>
         <text name="rms_ws_levels_recommended_for" text="Doporučeno pro tento stroj"/>
         <text name="rms_ws_levels_interval" text="Každých %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Jako standardní prohlídka"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Bez načtení chybových kódů"/>
         <text name="rms_ws_levels_included" text="Zahrnuto"/>
+        <text name="rms_ws_quote_included" text="Zahrnuto"/>
         <text name="rms_ws_levels_mechanical" text="Mechanické"/>
         <text name="rms_ws_levels_every_level" text="Na každé úrovni: vyčištěný chladič a mazání."/>
         <text name="rms_ws_quality_part_wear" text="Opotřebení dílu"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="zanesený filtr"/>
         <text name="rms_warranty_oil" text="nevhodný motorový olej"/>
         <text name="rms_warranty_header_engagement" text="adaptér zapnutý nad volnoběhem"/>
+        <text name="rms_warranty_oil_pressure" text="příliš nízký tlak oleje"/>
         <text name="rms_warranty_trailer" text="příliš těžký přívěs"/>
         <text name="rms_warranty_aftermarket_part" text="díl z druhovýroby"/>
         <text name="rms_warranty_used_part" text="použitý díl"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Promazáno"/>
         <text name="rms_grease_hud_greased" text="Promazaných"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Ofukovací pistole"/>
         <text name="rms_air_blower_no_vehicle" text="V dosahu čištění není žádné vozidlo"/>
         <text name="rms_air_blower_function" text="Používá se k čištění chladičů a vzduchových filtrů"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Chladicí kapalina uniká přes těsnění hlavy válců ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Chladicí kapalina uniká přes těsnění hlavy válců ven. Ztráta kapaliny vážně narušuje chlazení."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Hladina začíná klesat."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Ztráta kapaliny zhoršuje chlazení."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Hladina klesá."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Ztráta kapaliny vážně narušuje chlazení."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Hladina začíná klesat."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Ztráta kapaliny zhoršuje chlazení."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Hladina klesá."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Ztráta kapaliny vážně narušuje chlazení."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Na silových nebo kostřicích spojích je viditelná oxidace."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="Zpoždění %d měs."/>
         <text name="rms_fleet_bales_late" text="Zpoždění %d balíků"/>
         <text name="rms_fleet_wear" text="Opotřebení"/>
-        <text name="rms_fleet_wear_faster" text="Rychleji"/>
+        <text name="rms_fleet_wear_condition" text="Stav stroje"/>
+        <text name="rms_fleet_wear_working" text="Opotřebení při práci"/>
+        <text name="rms_fleet_wear_after_greasing" text="Po namazání"/>
         <text name="rms_fleet_wear_normal" text="Běžné opotřebení"/>
-        <text name="rms_fleet_wear_late" text="Zpoždění mazání"/>
-        <text name="rms_fleet_wear_repair_greases" text="Promazáno při opravě"/>
-        <text name="rms_fleet_wear_repair" text="Oprava v dílně"/>
-        <text name="rms_fleet_wear_none" text="Žádné"/>
+        <text name="rms_fleet_wear_extra" text="opotřebení navíc"/>
+        <text name="rms_fleet_wear_repair" text="Oprava v dílně včetně mazání"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Vrácení vozidla"/>
         <text name="rms_sell_dialog_section_vehicle" text="Vozidlo"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Vrácená kauce"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="S Realistic Mechanical Systems se tvoje stroje opotřebovávají a porouchávají jako skutečné. Ke hraní bez neustálých poruch stačí tři pravidla:&#10;&#10;1. Prováděj údržbu včas. Mechanický přehled v herním menu ukazuje další údržbu každého stroje.&#10;2. Připravuj své stroje každý den. Podržením %s u stroje ho zkontroluješ: hladiny kapalin, chladič, vzduchový filtr, mazání. Chladič a vzduchový filtr čisti ofukovací pistolí a stroje promaž mazacím lisem. Také tvoje nářadí a přívěsy je třeba mazat: Mechanický přehled ukazuje ty, na které přišla řada. Ofukovací pistoli, mazací lis a kartuše s mazivem najdeš v obchodě v kategorii Údržba.&#10;3. Šetři své stroje: přetížení, přehřátí, práce se studeným motorem a prokluz kol je opotřebovávají.&#10;&#10;Pokud je pro tebe hra příliš těžká, prodluž Životnost vozidla a Rozestupy údržby na kartě NASTAVENÍ RMS v Mechanickém přehledu."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Nabíječka Telwin na vozíku, 150 A při 12 V, 80 A při 24 V. Připoj ji poblíž vozidla pro dobití baterie proudem, který přijímá, nebo pro pomoc při startování (START, 200 A při 12 V). Nabíjení sleduje rychlost času ve hře."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Probíhá dotaz"/>
         <text name="rms_diagnostic_waiting" text="Čeká"/>
         <text name="rms_diagnostic_legend_active" text="Aktivní chybový kód"/>
+        <text name="rms_diagnostic_legend_inactive" text="Neaktivní chybový kód"/>
+        <text name="rms_diagnostic_legend_system_active" text="S aktivními kódy"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Bez aktivních kódů"/>
+        <text name="rms_diagnostic_clear_button" text="Vymazat kódy"/>
+        <text name="rms_diagnostic_warning" text="UPOZORNĚNÍ"/>
+        <text name="rms_diagnostic_clear_warning" text="Z paměti řídicí jednotky budou vymazány všechny chybové kódy."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Z paměti všech řídicích jednotek budou vymazány všechny chybové kódy."/>
+        <text name="rms_diagnostic_accept" text="POTVRDIT"/>
+        <text name="rms_diagnostic_cancel" text="ZRUŠIT"/>
+        <text name="rms_diagnostic_clear_cleared" text="Vymazání chybových kódů dokončeno."/>
+        <text name="rms_diagnostic_clear_empty" text="V paměti řídicí jednotky není uložen žádný chybový kód."/>
+        <text name="rms_diagnostic_clear_log_title" text="Vymazání chybových kódů"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Vymazané kódy"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, neaktivní"/>
         <text name="rms_diagnostic_no_scan" text="Žádné skenování"/>
         <text name="rms_diagnostic_scan_start" text="Spustit skenování"/>
         <text name="rms_diagnostic_scan_again" text="Skenovat znovu"/>
+        <text name="rms_diagnostic_freeze" text="Zmrazená data"/>
+        <text name="rms_diagnostic_freeze_date" text="Datum (poslední výskyt)"/>
+        <text name="rms_diagnostic_freeze_time" text="Čas (poslední výskyt)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Provozní hodiny"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Otáčky motoru"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Zatížení motoru"/>
+        <text name="rms_diagnostic_freeze_speed" text="Rychlost vozidla"/>
         <text name="rms_diagnostic_help" text="Nápověda a součásti chybového kódu"/>
         <text name="rms_diagnostic_ecu_label" text="Řídicí jednotka:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Dopravní tlak paliva"/>
         <text name="rms_diagnostic_spn_110" text="Teplota chladicí kapaliny"/>
         <text name="rms_diagnostic_spn_111" text="Hladina chladicí kapaliny"/>
-        <text name="rms_diagnostic_spn_1639" text="Otáčky ventilátoru"/>
         <text name="rms_diagnostic_spn_168" text="Napětí baterie"/>
         <text name="rms_diagnostic_spn_676" text="Relé žhavení"/>
         <text name="rms_diagnostic_spn_167" text="Nabíjecí napětí"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Výkonový modul střídače trakčního motoru"/>
         <text name="rms_diagnostic_spn_9115" text="Nevyváženost fázových proudů střídače"/>
         <text name="rms_diagnostic_spn_9059" text="Teplota trakčního motoru"/>
+        <text name="rms_diagnostic_spn_9119" text="Teplota vysokonapěťové baterie"/>
+        <text name="rms_diagnostic_spn_5873" text="Indikátor přehřátí hybridního nebo elektrického systému"/>
         <text name="rms_diagnostic_spn_9067" text="Snímače otáček trakčního motoru"/>
         <text name="rms_diagnostic_spn_8585" text="Výstupní napětí měniče napětí"/>
         <text name="rms_diagnostic_spn_4993" text="Výstupní proud palubní nabíječky"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mechanický systém nereaguje nebo je rozladěný"/>
         <text name="rms_diagnostic_fmi_12" text="Vadné zařízení nebo součást"/>
         <text name="rms_diagnostic_fmi_14" text="Zvláštní pokyny"/>
+        <text name="rms_diagnostic_fmi_15" text="Data nad normálním rozsahem (nejméně závažná úroveň)"/>
         <text name="rms_diagnostic_fmi_16" text="Data nad normálním rozsahem (středně závažná úroveň)"/>
         <text name="rms_diagnostic_fmi_17" text="Data pod normálním rozsahem (nejméně závažná úroveň)"/>
         <text name="rms_diagnostic_fmi_18" text="Data pod normálním rozsahem (středně závažná úroveň)"/>
         <text name="rms_diagnostic_fmi_31" text="Stav nastal"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="velmi vysoká hodnota"/>
-        <text name="rms_dashboard_fmi_1" text="velmi nízká hodnota"/>
-        <text name="rms_dashboard_fmi_2" text="nestálá hodnota"/>
-        <text name="rms_dashboard_fmi_3" text="příliš vysoké napětí"/>
-        <text name="rms_dashboard_fmi_4" text="příliš nízké napětí"/>
-        <text name="rms_dashboard_fmi_5" text="přerušený obvod"/>
-        <text name="rms_dashboard_fmi_7" text="bez odezvy"/>
-        <text name="rms_dashboard_fmi_12" text="vadná součást"/>
-        <text name="rms_dashboard_fmi_14" text="nutný zásah"/>
-        <text name="rms_dashboard_fmi_16" text="vysoká hodnota"/>
-        <text name="rms_dashboard_fmi_17" text="mírně nízká hodnota"/>
-        <text name="rms_dashboard_fmi_18" text="nízká hodnota"/>
-        <text name="rms_dashboard_fmi_31" text="závada přítomna"/>
         <text name="rms_diagnostic_log_title" text="Načtení kódů"/>
         <text name="rms_diagnostic_log_codes" text="Načtené kódy"/>
         <text name="rms_charger_start" text="Připojit nabíječku"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Pomoc při startování funguje jen při 12 V."/>
         <text name="rms_charger_error_busy" text="Nabíječka je již připojena."/>
         <text name="rms_charger_error_full" text="Tato baterie je již nabitá."/>
-        <text name="rms_charger_connected" text="Nabíječka připojena. Nabíjení spuštěno."/>
-        <text name="rms_charger_disconnected" text="Nabíječka odpojena."/>
-        <text name="rms_charger_stopped_motor" text="Nabíjení přerušeno: start"/>
         <text name="rms_charger_error_player_distance" text="Přistup k nabíječce pěšky."/>
         <text name="rms_charger_mode_start" text="Podpořit startování"/>
         <text name="rms_charger_start_ready" text="START připraven"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Čekejte: %d s"/>
         <text name="rms_charger_start_wait" text="Mezi dvěma starty vyčkejte 30 sekund."/>
         <text name="rms_charger_unplug_before_start" text="Před startem odpojte nabíječku nebo vyberte START."/>
-        <text name="rms_charger_start_connected" text="Pomoc při startování (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Dobít baterii"/>
 
         <!-- Isolator and codes -->

@@ -91,6 +91,9 @@ local function getPresentation(vehicle, entry)
         local codes = RMS_DiagnosticTool.getReadingCodes(vehicle, entry)
         return { summary = g_i18n:getText("rms_diagnostic_log_title"), detailLabel = g_i18n:getText("rms_diagnostic_log_codes"),
             detailItems = #codes > 0 and codes or { g_i18n:getText("rms_diagnostic_no_fault") } }
+    elseif entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
+        return { summary = g_i18n:getText("rms_diagnostic_clear_log_title"), detailLabel = g_i18n:getText("rms_diagnostic_clear_log_codes"),
+            detailItems = RMS_DiagnosticTool.getReadingCodes(vehicle, entry) }
     elseif entry.type == STATUS.REPAIR then
         return { summary = g_i18n:getText("rms_log_repair_desc_generic") .. suffix,
             detailLabel = #partNames > 0 and g_i18n:getText("rms_log_total_breakdowns_count_title") or "", detailItems = partNames }
@@ -121,7 +124,7 @@ local function getDescription(vehicle, entry)
     local description = getPresentation(vehicle, entry).summary
     if entry.isCompleted == false then
         description = g_i18n:getText("rms_log_cancelled_desc")
-    elseif entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
+    elseif entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING or entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
         description = RMS_DiagnosticTool.formatReadingCodes(vehicle, entry)
     elseif entry.type == STATUS.REPAIR then
         description = (#partNames > 0 and table.concat(partNames, ", ") or g_i18n:getText("rms_log_repair_desc_generic"))

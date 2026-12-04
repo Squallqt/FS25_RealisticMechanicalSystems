@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defect"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="The system is functioning normally, but the inspection has revealed a defective part. The part no longer offers any safety margin, so preventive replacement is recommended to avoid sudden failure."/>
         <text name="rms_breakdowns_dead_battery_message" text="Battery too weak"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Traction battery cold: range and power reduced"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="The system is functioning normally, but relies entirely on a temporary repair. To avoid a breakdown under load, a full replacement of the parts is recommended as soon as possible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Worn turbocharger bearings. A faint whistling is audible and a slight loss of power appears at high engine speed."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Leaking turbocharger seals. Noticeable power loss and increased fuel consumption."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="The engine has entered protection mode. Power is limited until the temperature drops."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Overheat protection: power reduced"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Overheat protection is tightening. The engine delivers only half its power."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Overheat protection: power halved"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Light oil pump malfunction. Oil pressure is reduced, engine torque drops slightly, engine temperature rises and mechanical knocking may appear."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderate oil pump malfunction. Oil pressure is insufficient, engine torque is noticeably reduced, engine temperature is increased, and mechanical knocking is clearly audible."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Severe oil pump malfunction. Oil pressure is critically low, engine torque is heavily reduced, engine overheating is likely, mechanical knocking is severe, and engine stalls may occur."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Light oil pump malfunction. Oil pressure is slightly reduced."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderate oil pump malfunction. Oil pressure is low and the oil lamp may light at idle when the engine is hot."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Severe oil pump malfunction. Oil pressure is critically low and the oil lamp lights more and more often until it stays on."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Critical oil pump failure. Oil circulation is insufficient for safe engine operation and engine start or further operation is not possible."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Engine stalled"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Light ECU malfunction. Slightly reduced engine power."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Severe water pump failure. Insufficient circulation puts the engine at risk of overheating."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Critical water pump failure. Circulation is severely impaired and cooling is greatly reduced."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Light water pump failure. Light traces of coolant appear around the water pump seal."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderate water pump failure. Coolant leaks through the water pump seal; the level falls and circulation becomes less effective."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Severe water pump failure. The water pump seal leak leaves heavy traces around the pump; the level falls and reduced circulation raises the risk of overheating."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderate water pump failure. Coolant leaks through the water pump seal; the level falls."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Severe water pump failure. The water pump seal leak leaves heavy traces around the pump; the level falls fast and the engine risks overheating."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Critical water pump failure. The water pump seal leaks heavily; the circuit loses coolant and circulation can no longer cool the engine properly."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Light water pump failure. The fault is still barely noticeable and needs inspection."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderate water pump failure. The pump bearing develops play and circulation is reduced."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Severe water pump failure. Insufficient circulation puts the engine at risk of overheating."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Critical water pump failure. Circulation is severely impaired and cooling is greatly reduced."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderate water pump failure. The pump bearing develops play and rumbles."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Severe water pump failure. The pump bearing rumbles loudly and coolant seeps from the weep hole."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Critical water pump failure. The pump bearing has seized: the pump no longer turns, the belt slips on its pulley and the engine overheats quickly."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Light radiator core failure. Inspection reveals a damaged surface."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Moderate radiator core failure. It removes less heat from the coolant."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Severe radiator core failure. It removes heat poorly and the risk of overheating increases."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Critical cylinder head gasket failure. A major leak through it sends coolant into the oil and deprives the circuit of the fluid needed for cooling."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Light failure of the crankshaft bearings. Inspection reveals a damaged surface."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Moderate failure of the crankshaft bearings. Bearing clearance increases."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Severe failure of the crankshaft bearings. The oil film is impaired, causing knocking and heat."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Severe failure of the crankshaft bearings. The oil film is impaired, causing knocking and a drop in oil pressure."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Critical failure of the crankshaft bearings. A crankshaft bearing has seized, locking the engine."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Light failure of the crankshaft bearings. Inspection reveals a damaged surface."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Moderate failure of the crankshaft bearings. Bearing clearance increases."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Severe failure of the crankshaft bearings. The oil film is impaired, causing knocking and heat."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Severe failure of the crankshaft bearings. The oil film is impaired, causing knocking and a drop in oil pressure."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Critical failure of the crankshaft bearings. A crankshaft bearing lining has melted and the engine has stopped."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Light failure of the connecting rod bearings. Inspection reveals a damaged surface."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Moderate failure of the connecting rod bearings. Bearing clearance increases."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Severe failure of the connecting rod bearings. The oil film is impaired, causing knocking and heat."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Severe failure of the connecting rod bearings. The oil film is impaired, causing knocking and a drop in oil pressure."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Critical failure of the connecting rod bearings. A connecting rod bearing has seized, locking the engine."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Light failure of the connecting rod bearings. Inspection reveals a damaged surface."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Moderate failure of the connecting rod bearings. Bearing clearance increases."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Severe failure of the connecting rod bearings. The oil film is impaired, causing knocking and heat."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Severe failure of the connecting rod bearings. The oil film is impaired, causing knocking and a drop in oil pressure."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Critical failure of the connecting rod bearings. A connecting rod bearing lining has melted and the engine has stopped."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Insufficient circuit voltage"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Early fuel feed pump wear. Slightly reduced engine power and increased fuel consumption."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Fuel pressure dropping. Noticeable power loss, higher fuel consumption, and occasional engine stalls."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Critical fuel pressure. Severe power loss, very high fuel consumption, and frequent engine stalls."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Harvesting impossible: a harvesting part is broken"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Blockage: harvesting has stopped"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Chopper broken: the straw drops in a swath"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Chopper broken: the straw falls unchopped"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Early wear of the drive belts. They slip a little under load."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderate wear of the drive belts. A part slows down under load and the speed alarm sometimes stops harvesting."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Severe wear of the drive belts. Throughput drops and the stops come back again and again."/>

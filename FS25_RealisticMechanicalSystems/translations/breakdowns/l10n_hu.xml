@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Hiba"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="A rendszer normálisan működik, de az átvizsgálás hibás alkatrészt talált. Az alkatrésznek már nincs biztonsági tartaléka, ezért a hirtelen meghibásodás elkerülésére megelőző csere ajánlott."/>
         <text name="rms_breakdowns_dead_battery_message" text="Az akkumulátor túl gyenge"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Hideg hajtóakkumulátor: csökkent hatótáv és teljesítmény"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="A rendszer normálisan működik, de teljes mértékben egy ideiglenes javítástól függ. A terhelés alatti meghibásodás elkerülésére mielőbbi teljes alkatrészcsere ajánlott."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="A turbófeltöltő kopott csapágyai miatt halk fütyülés hallható, és magas fordulaton enyhe teljesítményvesztés jelentkezik."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="A turbófeltöltő tömítései szivárognak. Érezhető teljesítményvesztés és megnövekedett üzemanyag-fogyasztás."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="A motor védelmi módba kapcsolt. A teljesítmény korlátozott, amíg a hőmérséklet nem csökken."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Túlmelegedés elleni védelem: teljesítmény csökkentve"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="A túlmelegedés elleni védelem erősödik. A motor már csak a teljesítménye felét adja le."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Túlmelegedés elleni védelem: teljesítmény felére csökkentve"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Enyhe meghibásodás az olajszivattyúban. Az olajnyomás csökkent, a motor nyomatéka enyhén visszaesett, a motor hőmérséklete magasabb, és mechanikus kopogás is hallható lehet."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Közepes meghibásodás az olajszivattyúban. Az olajnyomás elégtelen, a motor nyomatéka érezhetően csökkent, a motor hőmérséklete magasabb, és a mechanikus kopogás jól hallható."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Súlyos meghibásodás az olajszivattyúban. Az olajnyomás kritikusan alacsony, a motor nyomatéka erősen csökkent, túlmelegedés valószínű, a mechanikus kopogás erős, és motorleállás is előfordulhat."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Enyhe meghibásodás az olajszivattyúban. Az olajnyomás kissé csökkent."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Közepes meghibásodás az olajszivattyúban. Az olajnyomás alacsony, és meleg motornál alapjáraton kigyulladhat az olajnyomás-jelző lámpa."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Súlyos meghibásodás az olajszivattyúban. Az olajnyomás kritikusan alacsony, és az olajnyomás-jelző lámpa egyre gyakrabban gyullad ki, végül folyamatosan világít."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritikus hiba az olajszivattyúban. Az olajkeringés nem elegendő a biztonságos motorüzemhez, a motor indítása vagy további működtetése nem lehetséges."/>
         <text name="rms_breakdowns_engine_stalled_message" text="A motor lefulladt"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Enyhe meghibásodás az ECU-ban. A motorteljesítmény enyhén csökkent."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. Az elégtelen keringés túlmelegedéssel fenyeget."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritikus hiba a vízszivattyúban. A keringés súlyosan károsodott, és a hűtés erősen csökkent."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Enyhe meghibásodás a vízszivattyúban. A vízszivattyú tömítése körül enyhe hűtőfolyadéknyomok jelennek meg."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A hűtőfolyadék a vízszivattyú tömítésén át szivárog; a szint csökken, és a keringés gyengül."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. A vízszivattyú tömítésének szivárgása erős nyomokat hagy a szivattyú körül; a szint csökken, és a gyengébb keringés növeli a túlmelegedés veszélyét."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A hűtőfolyadék a vízszivattyú tömítésén át szivárog; a szint csökken."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. A vízszivattyú tömítésének szivárgása erős nyomokat hagy a szivattyú körül; a szint gyorsan csökken, és a motort túlmelegedés fenyegeti."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritikus hiba a vízszivattyúban. A vízszivattyú tömítése erősen szivárog; a rendszer folyadékot veszít, és a keringés már nem hűti megfelelően a motort."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Enyhe meghibásodás a vízszivattyúban. A hiba még alig észlelhető, ellenőrzés szükséges."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A szivattyú csapágyhézaga nő, és csökken a keringés."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. Az elégtelen keringés túlmelegedéssel fenyeget."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritikus hiba a vízszivattyúban. A keringés súlyosan károsodott, és a hűtés erősen csökkent."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Közepes meghibásodás a vízszivattyúban. A szivattyú csapágyhézaga nő, és a csapágy zúg."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Súlyos meghibásodás a vízszivattyúban. A szivattyú csapágya erősen zúg, és a hűtőfolyadék szivárog a csurgalékfuraton."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritikus hiba a vízszivattyúban. A szivattyú csapágya beszorult: a szivattyú már nem forog, a szíj megcsúszik a szíjtárcsán, és a motor gyorsan túlmelegszik."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Enyhe meghibásodás a hűtőbetétben. Az ellenőrzés felületi sérülést mutat."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Közepes meghibásodás a hűtőbetétben. Kevesebb hőt ad le."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Súlyos meghibásodás a hűtőbetétben. Rosszul adja le a hőt, és nő a túlmelegedés veszélye."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritikus hiba a hengerfejtömítésben. Nagy szivárgása hűtőfolyadékot juttat az olajba, megfosztva a rendszert a hűtéshez szükséges folyadéktól."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Enyhe meghibásodás a főtengelycsapágyakban. Az ellenőrzés felületi sérülést mutat."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Közepes meghibásodás a főtengelycsapágyakban. Nő a csapágyhézag."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Súlyos meghibásodás a főtengelycsapágyakban. Az olajfilm sérült, kopogás és melegedés jelentkezik."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Súlyos meghibásodás a főtengelycsapágyakban. Az olajfilm sérült, kopogás és olajnyomás-csökkenés jelentkezik."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritikus hiba a főtengelycsapágyakban. Egy főtengelycsapágy berágódott, és megszorította a motort."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Enyhe meghibásodás a főtengelycsapágyakban. Az ellenőrzés felületi sérülést mutat."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Közepes meghibásodás a főtengelycsapágyakban. Nő a csapágyhézag."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Súlyos meghibásodás a főtengelycsapágyakban. Az olajfilm sérült, kopogás és melegedés jelentkezik."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Súlyos meghibásodás a főtengelycsapágyakban. Az olajfilm sérült, kopogás és olajnyomás-csökkenés jelentkezik."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritikus hiba a főtengelycsapágyakban. Egy főtengelycsapágy bevonata megolvadt, és a motor leállt."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Enyhe meghibásodás a hajtókarcsapágyakban. Az ellenőrzés felületi sérülést mutat."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Közepes meghibásodás a hajtókarcsapágyakban. Nő a csapágyhézag."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Súlyos meghibásodás a hajtókarcsapágyakban. Az olajfilm sérült, kopogás és melegedés jelentkezik."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Súlyos meghibásodás a hajtókarcsapágyakban. Az olajfilm sérült, kopogás és olajnyomás-csökkenés jelentkezik."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritikus hiba a hajtókarcsapágyakban. Egy hajtókarcsapágy berágódott, és megszorította a motort."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Enyhe meghibásodás a hajtókarcsapágyakban. Az ellenőrzés felületi sérülést mutat."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Közepes meghibásodás a hajtókarcsapágyakban. Nő a csapágyhézag."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Súlyos meghibásodás a hajtókarcsapágyakban. Az olajfilm sérült, kopogás és melegedés jelentkezik."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Súlyos meghibásodás a hajtókarcsapágyakban. Az olajfilm sérült, kopogás és olajnyomás-csökkenés jelentkezik."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritikus hiba a hajtókarcsapágyakban. Egy hajtókarcsapágy bevonata megolvadt, és a motor leállt."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Elégtelen rendszerfeszültség"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Kezdődő tápszivattyú kopás. Enyhén csökkent motorteljesítmény és megnövekedett üzemanyag-fogyasztás."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Csökkenő üzemanyagnyomás. Érezhető teljesítményvesztés, magasabb fogyasztás és időnkénti motorleállás."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Kritikus üzemanyagnyomás. Súlyos teljesítményvesztés, nagyon magas fogyasztás és gyakori motorleállás."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Betakarítás lehetetlen: egy betakarító egység eltört"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Dugulás: a betakarítás leállt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Szecskázó elromlott: a szalma rendre hullik"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Szecskázó elromlott: a szalma szecskázatlanul hullik"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="A hajtószíjak kezdődő kopása. Terhelés alatt kissé csúsznak."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="A hajtószíjak közepes kopása. Egy egység terhelés alatt lelassul, és a fordulatszám-riasztás időnként leállítja a betakarítást."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="A hajtószíjak súlyos kopása. A teljesítmény csökken, és a leállások újra meg újra visszatérnek."/>

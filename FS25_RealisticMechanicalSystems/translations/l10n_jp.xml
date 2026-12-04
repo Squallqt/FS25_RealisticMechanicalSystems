@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4駆"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2駆（前輪駆動解除）"/>
-        <text name="rms_drivetrain_mode_4wd" text="4駆（前輪駆動作動）"/>
-        <text name="rms_drivetrain_mode_auto" text="4駆 AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="駆動モード：%s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="デフロック作動"/>
-        <text name="rms_drivetrain_notify_lock_off" text="デフロック解除"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="駆動系に応力がかかっています！グリップの高い路面で旋回する場合は前輪駆動を解除してください。"/>
         <text name="rms_drivetrain_warning_difflock_windup" text="デフロックに応力がかかっています！解除するか、舵角を小さくしてください。"/>
         <text name="rms_drivetrain_warning_parkbrake" text="駐車ブレーキが作動しています！"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="駐車ブレーキが作動していません！"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="駐車ブレーキを解除するにはエンジンを始動してください"/>
-        <text name="rms_preheat_ignition_message" text="イグニッションON：予熱中"/>
-        <text name="rms_preheat_system_failure_message" text="予熱システム故障：冷間始動不可"/>
-        <text name="rms_preheat_start_failed_message" text="エンジンを始動できませんでした"/>
         <text name="rms_hud_vehicle_notification" text="%s：%s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="車両を点検"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="運転中の車両にデバッグ画面を表示するか設定します。%sキーでも開けます。マルチプレイでは管理者だけに表示されます。"/>
         <text name="rms_debugLog_label" text="詳細ログ"/>
         <text name="rms_debugLog_tooltip" text="デバッグ画面を開かずに、RMSの詳細なログをコンソールに出力するか設定します。不具合の報告に添付できます。"/>
-        <text name="rms_warningMessages_label" text="警告メッセージ"/>
-        <text name="rms_warningMessages_tooltip" text="エンジンの冷えや過熱などの警告を表示するか設定します。温度による出力制限のメッセージは常に表示されます。"/>
         <text name="rms_serviceInterval_label" text="整備の間隔"/>
         <text name="rms_serviceInterval_tooltip" text="2010年以降に発売されたモデル、または発売年不明のモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
         <text name="rms_vehicleLifespan_label" text="車両耐用期間"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="報告書を表示"/>
         <text name="rms_log_empty" text="履歴はまだありません"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="過熱保護：出力制限が解除されました"/>
-        <text name="rms_adblue_title" text="尿素水"/>
-        <text name="rms_adblue_low_message" text="尿素水の残量が少なくなっています：尿素水を補給してください。"/>
-        <text name="rms_adblue_very_low_message" text="尿素水の残量がわずかです：尿素水を補給してください。"/>
         <text name="rms_adblue_very_low_derate_message" text="尿素水の残量がわずかです：エンジン出力が低下しています。尿素水を補給してください。"/>
-        <text name="rms_adblue_empty_message" text="尿素水タンクが空です：尿素水を補給してください。"/>
         <text name="rms_adblue_empty_derate_message" text="尿素水タンクが空です：エンジン出力が大きく低下しています。尿素水を補給してください。"/>
-        <text name="rms_adblue_restored_message" text="尿素水を補給しました：エンジン出力が回復しました。"/>
         <text name="rms_breakdown_at_progress_message" text="進行中"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="警告！エンジンが冷えています。温まるまで摩耗が進みます。"/>
         <text name="rms_spec_overheat_engine_message" text="警告！エンジンが過熱しています。"/>
         <text name="rms_spec_overheat_transmission_message" text="警告！ミッションが過熱しています。"/>
+        <text name="rms_spec_overheat_hydraulic_message" text="警告！作動油が過熱しています。"/>
+        <text name="rms_start_overcranked_message" text="スターターの過度な使用：始動を中止し、スターターを冷ましてください。"/>
+        <text name="rms_pto_shaft_bent_message" text="PTOシャフト角度過大：ハンドルを戻すか、PTOを切ってください。"/>
         <text name="rms_spec_overhaul_partial" text="部分"/>
         <text name="rms_spec_overhaul_standard" text="標準"/>
         <text name="rms_spec_overhaul_full" text="完全"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%sまたは%s"/>
         <text name="rms_service_month" text="%s か月"/>
         <text name="rms_service_calendar_due" text="カレンダー上の期限に到達"/>
+        <text name="rms_service_late" text="%s超過"/>
         <text name="rms_service_program_estimated" text="推定整備計画"/>
         <text name="rms_ws_levels_recommended_for" text="この機械に推奨"/>
         <text name="rms_ws_levels_interval" text="%sごと"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="標準点検と同じ"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="故障コードの読み取りなし"/>
         <text name="rms_ws_levels_included" text="含む"/>
+        <text name="rms_ws_quote_included" text="含む"/>
         <text name="rms_ws_levels_mechanical" text="機械系"/>
         <text name="rms_ws_levels_every_level" text="どのレベルでも：ラジエーター清掃とグリース補給。"/>
         <text name="rms_ws_quality_part_wear" text="部品の摩耗"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="フィルターの目詰まり"/>
         <text name="rms_warranty_oil" text="適合しないエンジンオイル"/>
         <text name="rms_warranty_header_engagement" text="アイドリング超でのヘッダー接続"/>
+        <text name="rms_warranty_oil_pressure" text="油圧不足"/>
         <text name="rms_warranty_trailer" text="トレーラーの過積載"/>
         <text name="rms_warranty_aftermarket_part" text="社外品部品"/>
         <text name="rms_warranty_used_part" text="中古部品"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="完了"/>
         <text name="rms_grease_hud_greased" text="グリース済み"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="エアブロワー"/>
         <text name="rms_air_blower_no_vehicle" text="清掃範囲内に車両がありません"/>
         <text name="rms_air_blower_function" text="ラジエーターとエアフィルターの清掃に使用します"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="冷却液がヘッドガスケットから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="冷却液がヘッドガスケットから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="冷却液がウォーターポンプのシールから外部に流れています。液面が下がり始めています。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液の流出で冷却能力が低下しています。"/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液がウォーターポンプのシールから外部に流れています。液面が下がっています。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="冷却液が損傷したラジエーターの管から外部に流れています。液面が下がり始めています。"/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液の流出で冷却能力が低下しています。"/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液が損傷したラジエーターの管から外部に流れています。液面が下がっています。"/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="電源またはアースの接続部に酸化が見られます。"/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="%dか月超過"/>
         <text name="rms_fleet_bales_late" text="%d 個超過"/>
         <text name="rms_fleet_wear" text="摩耗"/>
-        <text name="rms_fleet_wear_faster" text="進行が速い"/>
+        <text name="rms_fleet_wear_condition" text="機械の状態"/>
+        <text name="rms_fleet_wear_working" text="作業時の摩耗"/>
+        <text name="rms_fleet_wear_after_greasing" text="グリース作業後"/>
         <text name="rms_fleet_wear_normal" text="通常の摩耗"/>
-        <text name="rms_fleet_wear_late" text="グリース遅れ"/>
-        <text name="rms_fleet_wear_repair_greases" text="修理時にグリース"/>
-        <text name="rms_fleet_wear_repair" text="ワークショップで修理"/>
-        <text name="rms_fleet_wear_none" text="なし"/>
+        <text name="rms_fleet_wear_extra" text="の摩耗"/>
+        <text name="rms_fleet_wear_repair" text="ワークショップで修理（グリース込み）"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="車両返却"/>
         <text name="rms_sell_dialog_section_vehicle" text="車両"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="保証金の返還"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Realistic Mechanical Systemsでは、機械は本物と同じように摩耗し、故障します。次の3つのルールを守れば、故障続きにならずにプレイできます。&#10;&#10;1. 整備は時間どおりに行ってください。ゲームメニューの機械ダッシュボードに、各機械の次の整備が表示されます。&#10;2. 毎日、機械を準備してください。機械の近くで%sを長押しすると、液量、ラジエーター、エアフィルター、グリースを点検できます。ラジエーターとエアフィルターはエアブロワーで清掃し、機械にはグリースガンでグリースを注入してください。作業機とトレーラーにもグリースが必要です。機械ダッシュボードに、グリースが必要なものが表示されます。エアブロワー、グリースガン、グリースカートリッジは、ショップのメンテナンスカテゴリーにあります。&#10;3. 機械を大切に扱ってください。過負荷、オーバーヒート、エンジンが冷えたままの作業、ホイールスリップは摩耗の原因になります。&#10;&#10;難しすぎると感じたら、機械ダッシュボードのRMS設定タブで、車両耐用期間と整備の間隔を長くしてください。"/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="台車式Telwin充電器。12 Vで150 A、24 Vで80 A。車両の近くで接続し、バッテリーが受け入れられる電流で充電するか、始動を補助します（START、12 Vで200 A）。充電はゲーム内の時間速度に従います。"/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="照会中"/>
         <text name="rms_diagnostic_waiting" text="待機中"/>
         <text name="rms_diagnostic_legend_active" text="現在の故障コード"/>
+        <text name="rms_diagnostic_legend_inactive" text="過去の故障コード"/>
+        <text name="rms_diagnostic_legend_system_active" text="現在の故障コードあり"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="現在の故障コードなし"/>
+        <text name="rms_diagnostic_clear_button" text="コード消去"/>
+        <text name="rms_diagnostic_warning" text="警告"/>
+        <text name="rms_diagnostic_clear_warning" text="制御ユニットのメモリから、故障コードがすべて消去されます。"/>
+        <text name="rms_diagnostic_clear_warning_all" text="全制御ユニットのメモリから、故障コードがすべて消去されます。"/>
+        <text name="rms_diagnostic_accept" text="確定"/>
+        <text name="rms_diagnostic_cancel" text="キャンセル"/>
+        <text name="rms_diagnostic_clear_cleared" text="故障コードの消去が完了しました。"/>
+        <text name="rms_diagnostic_clear_empty" text="制御ユニットのメモリに記録された故障コードはありません。"/>
+        <text name="rms_diagnostic_clear_log_title" text="故障コード消去"/>
+        <text name="rms_diagnostic_clear_log_codes" text="消去したコード"/>
+        <text name="rms_diagnostic_log_inactive" text="%s（過去）"/>
         <text name="rms_diagnostic_no_scan" text="スキャンなし"/>
         <text name="rms_diagnostic_scan_start" text="スキャンを開始"/>
         <text name="rms_diagnostic_scan_again" text="再スキャン"/>
+        <text name="rms_diagnostic_freeze" text="フリーズフレームデータ"/>
+        <text name="rms_diagnostic_freeze_date" text="日付（最終発生）"/>
+        <text name="rms_diagnostic_freeze_time" text="時刻（最終発生）"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="稼働時間"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="エンジン回転数"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="エンジン負荷"/>
+        <text name="rms_diagnostic_freeze_speed" text="車速"/>
         <text name="rms_diagnostic_help" text="コードのヘルプと構成部品"/>
         <text name="rms_diagnostic_ecu_label" text="制御ユニット："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="燃料供給圧"/>
         <text name="rms_diagnostic_spn_110" text="冷却水温"/>
         <text name="rms_diagnostic_spn_111" text="冷却水量"/>
-        <text name="rms_diagnostic_spn_1639" text="ファン回転数"/>
         <text name="rms_diagnostic_spn_168" text="バッテリー電圧"/>
         <text name="rms_diagnostic_spn_676" text="予熱リレー"/>
         <text name="rms_diagnostic_spn_167" text="充電電圧"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="走行モーター用インバーターのパワーモジュール"/>
         <text name="rms_diagnostic_spn_9115" text="インバーターの相電流の不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="走行モーター温度"/>
+        <text name="rms_diagnostic_spn_9119" text="高電圧バッテリー温度"/>
+        <text name="rms_diagnostic_spn_5873" text="ハイブリッドまたはEVシステム過熱表示"/>
         <text name="rms_diagnostic_spn_9067" text="走行モーターの回転センサー"/>
         <text name="rms_diagnostic_spn_8585" text="電圧コンバーターの出力電圧"/>
         <text name="rms_diagnostic_spn_4993" text="車載充電器の出力電流"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="機械系が応答しない、または調整不良"/>
         <text name="rms_diagnostic_fmi_12" text="装置または部品の不良"/>
         <text name="rms_diagnostic_fmi_14" text="特別な指示"/>
+        <text name="rms_diagnostic_fmi_15" text="データが正常範囲を上回る（最も軽度なレベル）"/>
         <text name="rms_diagnostic_fmi_16" text="データが正常範囲を上回る（中程度に重大なレベル）"/>
         <text name="rms_diagnostic_fmi_17" text="データが正常範囲を下回る（最も軽度なレベル）"/>
         <text name="rms_diagnostic_fmi_18" text="データが正常範囲を下回る（中程度に重大なレベル）"/>
         <text name="rms_diagnostic_fmi_31" text="条件が成立"/>
-        <text name="rms_dashboard_code_message" text="%s、%s"/>
-        <text name="rms_dashboard_fmi_0" text="値が著しく高い"/>
-        <text name="rms_dashboard_fmi_1" text="値が著しく低い"/>
-        <text name="rms_dashboard_fmi_2" text="値が不安定"/>
-        <text name="rms_dashboard_fmi_3" text="電圧が高すぎる"/>
-        <text name="rms_dashboard_fmi_4" text="電圧が低すぎる"/>
-        <text name="rms_dashboard_fmi_5" text="回路の断線"/>
-        <text name="rms_dashboard_fmi_7" text="応答なし"/>
-        <text name="rms_dashboard_fmi_12" text="部品の不良"/>
-        <text name="rms_dashboard_fmi_14" text="対処が必要"/>
-        <text name="rms_dashboard_fmi_16" text="値が高い"/>
-        <text name="rms_dashboard_fmi_17" text="値がやや低い"/>
-        <text name="rms_dashboard_fmi_18" text="値が低い"/>
-        <text name="rms_dashboard_fmi_31" text="故障あり"/>
         <text name="rms_diagnostic_log_title" text="コード読み取り"/>
         <text name="rms_diagnostic_log_codes" text="読み取ったコード"/>
         <text name="rms_charger_start" text="充電器を接続"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="エンジン始動補助は12 Vでのみ使用できます。"/>
         <text name="rms_charger_error_busy" text="充電器がすでに接続されています。"/>
         <text name="rms_charger_error_full" text="このバッテリーは充電済みです。"/>
-        <text name="rms_charger_connected" text="充電器を接続しました。充電を開始します。"/>
-        <text name="rms_charger_disconnected" text="充電器を取り外しました。"/>
-        <text name="rms_charger_stopped_motor" text="充電中断：エンジン始動"/>
         <text name="rms_charger_error_player_distance" text="徒歩で充電器に近づいてください。"/>
         <text name="rms_charger_mode_start" text="始動を補助する"/>
         <text name="rms_charger_start_ready" text="START準備完了"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="待機：%d秒"/>
         <text name="rms_charger_start_wait" text="次の始動まで30秒待ってください。"/>
         <text name="rms_charger_unplug_before_start" text="始動前に充電器を外すか、STARTを選択してください。"/>
-        <text name="rms_charger_start_connected" text="エンジン始動補助 (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="バッテリーを充電する"/>
 
         <!-- Isolator and codes -->

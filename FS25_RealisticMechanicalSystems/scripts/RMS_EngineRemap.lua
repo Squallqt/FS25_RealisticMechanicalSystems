@@ -113,12 +113,13 @@ function RMS_EngineRemap.getTorqueFactor(vehicle)
     return 1 + spec.remapGain
 end
 
----Converts the native load share to a share of the stock torque
+---Converts the native load share, taken on the torque left to the engine, to a share of the stock torque
 -- @param table vehicle vehicle
 -- @param float load native load share
 -- @return float stockLoad share of the stock torque
 function RMS_EngineRemap.getStockLoad(vehicle, load)
     return load * RMS_EngineRemap.getTorqueFactor(vehicle)
+        * RMS_Breakdowns.getTorqueLimit(vehicle, vehicle:getMotor():getLastRealMotorRpm())
 end
 
 ---Returns the power of the strongest engine of the store item over the one fitted
@@ -320,6 +321,7 @@ function RMS_EngineRemap.complete(vehicle, option)
     else
         RMS_EngineRemap.reset(vehicle)
     end
+    vehicle:updateMotorProperties()
 end
 
 ---Puts the stock software back

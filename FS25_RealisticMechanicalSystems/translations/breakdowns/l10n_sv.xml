@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defekt"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Systemet fungerar normalt, men inspektionen har avslöjat en defekt del. Delen har ingen säkerhetsmarginal kvar, och ett förebyggande byte rekommenderas för att undvika ett plötsligt haveri."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteriet är för svagt"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Traktionsbatteri kallt: minskad räckvidd och effekt"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Systemet fungerar normalt, men vilar helt på en nödreparation. För att undvika ett haveri under belastning rekommenderas ett fullständigt byte av delarna så snart som möjligt."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Slitna turbolager. Ett svagt vinande hörs, och det finns en lätt effektförlust vid högt varvtal."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Otäta tätningar i turboaggregatet. Märkbar effektförlust och ökad bränsleförbrukning."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motorn har gått i skyddsläge. Effekten är begränsad tills temperaturen sjunker igen."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Överhettningsskydd: minskad effekt"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Överhettningsskyddet griper in hårdare. Motorn levererar bara halva sin effekt."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Överhettningsskydd: halverad effekt"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lätt funktionsfel i oljepumpen. Oljetrycket är lägre, motormomentet sjunker något, motortemperaturen stiger, och mekaniska knackningar kan uppstå."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Måttligt funktionsfel i oljepumpen. Oljetrycket är otillräckligt, motormomentet sjunker tydligt, motortemperaturen stiger, och de mekaniska knackningarna hörs klart."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Allvarligt funktionsfel i oljepumpen. Oljetrycket är kritiskt, motormomentet faller kraftigt, överhettning är sannolik, knackningarna är våldsamma, och motorn kan stanna."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lätt funktionsfel i oljepumpen. Oljetrycket sjunker något."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Måttligt funktionsfel i oljepumpen. Oljetrycket är lågt, och oljelampan kan tändas på tomgång när motorn är varm."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Allvarligt funktionsfel i oljepumpen. Oljetrycket är kritiskt lågt, och oljelampan tänds allt oftare, tills den lyser hela tiden."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritiskt haveri i oljepumpen. Oljecirkulationen räcker inte för säker drift av motorn, och varken start eller fortsatt drift är möjlig."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motorn stannade"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lätt funktionsfel i ECU:n. Motoreffekten är något minskad."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Allvarligt haveri i vattenpumpen. Otillräcklig cirkulation ger risk för överhettning."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritiskt haveri i vattenpumpen. Cirkulationen är kraftigt försämrad och kylningen är mycket nedsatt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lätt haveri i vattenpumpen. Lätta spår av kylvätska syns runt vattenpumpens tätning."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Måttligt haveri i vattenpumpen. Kylvätska läcker genom vattenpumpens tätning; nivån sjunker och cirkulationen blir mindre effektiv."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Allvarligt haveri i vattenpumpen. Läckaget vid vattenpumpens tätning lämnar tydliga spår runt pumpen; nivån sjunker och den svagare cirkulationen ökar risken för överhettning."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Måttligt haveri i vattenpumpen. Kylvätska läcker genom vattenpumpens tätning; nivån sjunker."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Allvarligt haveri i vattenpumpen. Läckaget vid vattenpumpens tätning lämnar tydliga spår runt pumpen; nivån sjunker snabbt och motorn riskerar att överhettas."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritiskt haveri i vattenpumpen. Vattenpumpens tätning läcker kraftigt; kretsen förlorar vätska och cirkulationen kan inte längre kyla motorn ordentligt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lätt haveri i vattenpumpen. Felet märks ännu knappt och kräver kontroll."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Måttligt haveri i vattenpumpen. Pumpens lager får glapp och cirkulationen minskar."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Allvarligt haveri i vattenpumpen. Otillräcklig cirkulation ger risk för överhettning."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritiskt haveri i vattenpumpen. Cirkulationen är kraftigt försämrad och kylningen är mycket nedsatt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Måttligt haveri i vattenpumpen. Pumpens lager får glapp och brummar."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Allvarligt haveri i vattenpumpen. Pumpens lager brummar kraftigt och kylvätska sipprar ut ur dräneringshålet."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritiskt haveri i vattenpumpen. Pumpens lager har skurit: pumpen roterar inte längre, remmen slirar på remskivan och motorn överhettas snabbt."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lätt haveri i kylarpaketet. Kontrollen visar en skadad yta."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Måttligt haveri i kylarpaketet. Det avger mindre värme."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Allvarligt haveri i kylarpaketet. Det avger värme dåligt och risken för överhettning ökar."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritiskt haveri i topplockspackningen. Ett stort läckage genom den leder kylvätska till oljan och berövar kretsen den vätska som behövs för kylningen."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lätt haveri i vevaxellagren. Kontrollen visar en skadad yta."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Måttligt haveri i vevaxellagren. Lagerglappet ökar."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Allvarligt haveri i vevaxellagren. Oljefilmen är försämrad, med knackningar och värme."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Allvarligt haveri i vevaxellagren. Oljefilmen är försämrad, med knackningar och sjunkande oljetryck."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritiskt haveri i vevaxellagren. Ett vevaxellager har skurit och blockerat motorn."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lätt haveri i vevaxellagren. Kontrollen visar en skadad yta."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Måttligt haveri i vevaxellagren. Lagerglappet ökar."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Allvarligt haveri i vevaxellagren. Oljefilmen är försämrad, med knackningar och värme."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Allvarligt haveri i vevaxellagren. Oljefilmen är försämrad, med knackningar och sjunkande oljetryck."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritiskt haveri i vevaxellagren. Beläggningen på ett vevaxellager har smält och motorn har stannat."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lätt haveri i vevstakslagren. Kontrollen visar en skadad yta."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Måttligt haveri i vevstakslagren. Lagerglappet ökar."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Allvarligt haveri i vevstakslagren. Oljefilmen är försämrad, med knackningar och värme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Allvarligt haveri i vevstakslagren. Oljefilmen är försämrad, med knackningar och sjunkande oljetryck."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritiskt haveri i vevstakslagren. Ett vevstakslager har skurit och blockerat motorn."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lätt haveri i vevstakslagren. Kontrollen visar en skadad yta."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Måttligt haveri i vevstakslagren. Lagerglappet ökar."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Allvarligt haveri i vevstakslagren. Oljefilmen är försämrad, med knackningar och värme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Allvarligt haveri i vevstakslagren. Oljefilmen är försämrad, med knackningar och sjunkande oljetryck."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritiskt haveri i vevstakslagren. Beläggningen på ett vevstakslager har smält och motorn har stannat."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Otillräcklig spänning i kretsen"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="För tidigt slitage på matarpumpen. Lätt minskad motoreffekt och ökad bränsleförbrukning."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Sjunkande bränsletryck. Märkbar effektförlust, högre bränsleförbrukning och motorstopp då och då."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Kritiskt bränsletryck. Stor effektförlust, mycket hög bränsleförbrukning och täta motorstopp."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Skörd omöjlig: en skördedel är trasig"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Stopp: skörden har stannat"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmhacken trasig: halmen faller i sträng"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Halmhacken trasig: halmen faller ohackad"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begynnande slitage på drivremmarna. De slirar lite under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Måttligt slitage på drivremmarna. En del tappar varvtal under belastning och varvtalslarmet stoppar ibland skörden."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Allvarligt slitage på drivremmarna. Kapaciteten sjunker och stoppen kommer om och om igen."/>

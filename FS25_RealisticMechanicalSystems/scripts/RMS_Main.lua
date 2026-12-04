@@ -148,6 +148,7 @@ source(g_currentModDirectory .. "scripts/RMS_ProgressRing.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProductionYearData.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProductionYear.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_BatteryChargerAimData.lua")
+source(g_currentModDirectory .. "scripts/objects/RMS_FaultMemory.lua")
 source(g_currentModDirectory .. "scripts/RMS_DebugReading.lua")
 source(g_currentModDirectory .. "scripts/RMS_DebugWindow.lua")
 source(g_currentModDirectory .. "scripts/RMS_Leasing.lua")
@@ -188,6 +189,7 @@ function RMS_Main.initSpec()
     g_specializationManager:addSpecialization("RealisticMechanicalSystems", "RealisticMechanicalSystems", g_currentModDirectory.."scripts/core/RMS_Specialization.lua", "")
     g_specializationManager:addSpecialization("rmsImplementGreasing", "RMS_ImplementGreasing", g_currentModDirectory .. "scripts/RMS_ImplementGreasing.lua", "")
     g_specializationManager:addSpecialization("rmsHarvestLoad", "RMS_HarvestLoad", g_currentModDirectory .. "scripts/RMS_HarvestLoad.lua", "")
+    g_specializationManager:addSpecialization("rmsToolPower", "RMS_ToolPower", g_currentModDirectory .. "scripts/RMS_ToolPower.lua", "")
     TypeManager.finalizeTypes = Utils.appendedFunction(TypeManager.finalizeTypes, RMS_Main.registerSpecializationToVehicles)
 end
 
@@ -256,6 +258,9 @@ function RMS_Main.registerSpecializationToVehicles()
 		end
 		if getIsHarvesterType(vehicleType) then
 			addSpecialization(vehicleType, "rmsHarvestLoad")
+		end
+		if vehicleType.specializationsByName.powerConsumer ~= nil and vehicleType.specializationsByName.rmsToolPower == nil then
+			addSpecialization(vehicleType, "rmsToolPower")
 		end
 	end
 end
@@ -1042,6 +1047,7 @@ function RMS_Main:loadMap()
     RMS_Gui.loadResources()
     RMS_Gui.loadFrames()
     RMS_Config.loadFromXMLFile()
+    RMS_Config.loadPlayerSettings()
     self:registerShopMenuPage()
 
     if g_currentMission:getIsServer() then
@@ -1056,7 +1062,6 @@ function RMS_Main:loadMap()
 
     local soundsXmlFile = loadXMLFile("rmsSounds2D", Utils.getFilename("sounds/rms_sounds.xml", modDirectory))
     self.samples = {
-        notification2D = g_soundManager:loadSample2DFromXML(soundsXmlFile, "sounds", "notification2D", modDirectory, 1, AudioGroup.GUI),
         maintenanceCompleted2D = g_soundManager:loadSample2DFromXML(soundsXmlFile, "sounds", "maintenanceCompleted2D", modDirectory, 1, AudioGroup.GUI)
     }
     delete(soundsXmlFile)

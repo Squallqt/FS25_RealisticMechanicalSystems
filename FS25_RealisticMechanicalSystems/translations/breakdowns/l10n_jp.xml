@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="不良"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="システムは正常に作動していますが、点検で不良部品が見つかりました。この部品には安全上の余裕が残っていないため、突然の故障を避けるには予防交換を推奨します。"/>
         <text name="rms_breakdowns_dead_battery_message" text="バッテリー電力不足"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="駆動用バッテリー低温：航続距離と出力が低下"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="システムは正常に作動していますが、応急修理だけに依存しています。負荷時の故障を避けるため、できるだけ早く部品を完全に交換することを推奨します。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="ターボチャージャーのベアリングが摩耗しています。かすかなヒューという音が聞こえ、高回転時にわずかな出力低下が生じます。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="ターボチャージャーのシールからもれています。明らかな出力低下と燃料消費量の増加が生じます。"/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="エンジンが保護モードに入りました。温度が下がるまで出力が制限されます。"/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="過熱保護：出力低下"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="過熱保護が強化されています。エンジン出力は半分に制限されています。"/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="過熱保護：出力半減"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="オイルポンプに軽度の不具合が発生しています。油圧が低下し、エンジントルクがわずかに減少して、エンジン温度が上昇し、機械的なノッキングが発生することがあります。"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="オイルポンプに中度の不具合が発生しています。油圧が不足し、エンジントルクが明らかに低下して、エンジン温度が上昇し、機械的なノッキングがはっきり聞こえます。"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="オイルポンプに重度の不具合が発生しています。油圧がきけんな水準まで低下し、エンジントルクが大幅に減少して、過熱や激しいノッキング、エンジン停止が発生するおそれがあります。"/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="オイルポンプに軽度の不具合が発生しています。油圧がわずかに低下します。"/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="オイルポンプに中度の不具合が発生しています。油圧が低く、エンジンが温まった状態のアイドリング時に油圧警告灯が点灯することがあります。"/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="オイルポンプに重度の不具合が発生しています。油圧が大きく低下し、油圧警告灯が点灯する頻度が増え、やがて点灯したままになります。"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="オイルポンプに重大な不具合が発生しています。安全なエンジン運転に必要なオイル循環を確保できず、始動も運転継続もできません。"/>
         <text name="rms_breakdowns_engine_stalled_message" text="エンスト"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="ECUに軽度の不具合が発生しています。エンジン出力がわずかに低下します。"/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。循環不足で過熱するおそれがあります。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。循環が大きく損なわれ、冷却能力が大きく低下しています。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="ウォーターポンプに軽度の不具合が発生しています。ウォーターポンプのシールの周囲に、少量の冷却液の跡が現れます。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。冷却液がウォーターポンプのシールから流れ出し、液面が下がって循環が弱まります。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。ウォーターポンプのシールから出た冷却液が周囲に目立つ跡を残し、液面が下がって循環が弱まり、過熱のおそれが高まります。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。冷却液がウォーターポンプのシールから流れ出し、液面が下がっています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。ウォーターポンプのシールから出た冷却液が周囲に目立つ跡を残し、液面が急速に下がって過熱のおそれがあります。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。ウォーターポンプのシールから大量の冷却液が流れ、回路が液体を失って循環ではエンジンを十分に冷やせなくなります。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="ウォーターポンプに軽度の不具合が発生しています。不具合はまだ分かりにくく、点検が必要です。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。ポンプの軸受の隙間が増え、循環が減っています。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。循環不足で過熱するおそれがあります。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。循環が大きく損なわれ、冷却能力が大きく低下しています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="ウォーターポンプに中度の不具合が発生しています。ポンプの軸受の隙間が増え、うなり音がしています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="ウォーターポンプに重度の不具合が発生しています。ポンプの軸受が大きくうなり、水抜き穴から冷却液がにじみ出ています。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="ウォーターポンプに重大な不具合が発生しています。ポンプの軸受が焼き付いてポンプが回らなくなり、ベルトがプーリーの上で滑って、エンジンが急速に過熱します。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="ラジエーターコアに軽度の不具合が発生しています。点検で表面の損傷が分かります。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="ラジエーターコアに中度の不具合が発生しています。冷却液から取り除く熱が減っています。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="ラジエーターコアに重度の不具合が発生しています。熱を逃がしにくくなり、過熱のおそれが高まります。"/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="ヘッドガスケットに重大な不具合が発生しています。ここから大量の冷却液がオイルに流れ、回路の冷却に必要な液体が失われます。"/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="クランクシャフト軸受に軽度の不具合が発生しています。点検で表面の損傷が分かります。"/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="クランクシャフト軸受に中度の不具合が発生しています。軸受の隙間が増えています。"/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="クランクシャフト軸受に重度の不具合が発生しています。油膜が損なわれ、打音と発熱が発生します。"/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="クランクシャフト軸受に重度の不具合が発生しています。油膜が損なわれ、打音が発生し、油圧が低下します。"/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="クランクシャフト軸受に重大な不具合が発生しています。クランクシャフト軸受が焼き付き、エンジンが動かなくなりました。"/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="クランクシャフト軸受に軽度の不具合が発生しています。点検で表面の損傷が分かります。"/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="クランクシャフト軸受に中度の不具合が発生しています。軸受の隙間が増えています。"/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="クランクシャフト軸受に重度の不具合が発生しています。油膜が損なわれ、打音と発熱が発生します。"/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="クランクシャフト軸受に重度の不具合が発生しています。油膜が損なわれ、打音が発生し、油圧が低下します。"/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="クランクシャフト軸受に重大な不具合が発生しています。クランクシャフト軸受の表面が熱で液体になり、エンジンが停止しました。"/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="コンロッド軸受に軽度の不具合が発生しています。点検で表面の損傷が分かります。"/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="コンロッド軸受に中度の不具合が発生しています。軸受の隙間が増えています。"/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="コンロッド軸受に重度の不具合が発生しています。油膜が損なわれ、打音と発熱が発生します。"/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="コンロッド軸受に重度の不具合が発生しています。油膜が損なわれ、打音が発生し、油圧が低下します。"/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="コンロッド軸受に重大な不具合が発生しています。コンロッド軸受が焼き付き、エンジンが動かなくなりました。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="コンロッド軸受に軽度の不具合が発生しています。点検で表面の損傷が分かります。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="コンロッド軸受に中度の不具合が発生しています。軸受の隙間が増えています。"/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="コンロッド軸受に重度の不具合が発生しています。油膜が損なわれ、打音と発熱が発生します。"/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="コンロッド軸受に重度の不具合が発生しています。油膜が損なわれ、打音が発生し、油圧が低下します。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="コンロッド軸受に重大な不具合が発生しています。コンロッド軸受の表面が熱で液体になり、エンジンが停止しました。"/>
-        <text name="rms_breakdowns_voltage_sag_message" text="回路電圧不足"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="フィードポンプの早期摩耗が始まっています。エンジン出力がわずかに低下し、燃料消費量が増加します。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="燃圧が低下しています。明らかな出力低下と燃料消費量の増加が生じ、ときどきエンジンが停止します。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="燃圧に重大な低下が発生しています。出力が大幅に低下し、燃料消費量が非常に増え、エンジンが頻繁に停止します。"/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="収穫不能：収穫部品が壊れています"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="詰まり：収穫が停止しました"/>
         <text name="rms_breakdowns_chopper_failure_message" text="チョッパー故障：わらが列状に落ちます"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="チョッパー故障：わらが細断されずに落ちます"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="駆動ベルトが摩耗し始めています。負荷がかかると少し滑ります。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="駆動ベルトが中度に摩耗しています。負荷で回転が落ちる部品があり、回転数警報でときどき収穫が止まります。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="駆動ベルトが重度に摩耗しています。処理量が落ち、停止が何度も繰り返されます。"/>

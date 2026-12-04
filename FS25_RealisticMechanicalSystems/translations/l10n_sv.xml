@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Bakhjulsdrift (framaxeln urkopplad)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Fyrhjulsdrift (framaxeln inkopplad)"/>
-        <text name="rms_drivetrain_mode_auto" text="Fyrhjulsdrift AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Drivläge: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differentialspärr aktiverad"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differentialspärr avaktiverad"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Drivlinan är belastad! Koppla ur framaxeln innan du svänger på underlag med bra grepp."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Differentialspärren är belastad! Avaktivera den eller sväng mindre."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeringsbromsen är åtdragen!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeringsbromsen är inte åtdragen!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Starta motorn för att släppa parkeringsbromsen"/>
-        <text name="rms_preheat_ignition_message" text="Tändningen är på: förvärmning pågår"/>
-        <text name="rms_preheat_system_failure_message" text="Fel på förvärmningssystemet: kallstart är inte möjlig"/>
-        <text name="rms_preheat_start_failed_message" text="Motorn startade inte"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Kontrollera fordonet"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Avgör huruvida felsökningsfönstret visas i maskinen du kör. Tangenten %s öppnar det också; i flerspelarläge ser bara administratörer det."/>
         <text name="rms_debugLog_label" text="Detaljerad logg"/>
         <text name="rms_debugLog_tooltip" text="Avgör huruvida konsolen får de detaljerade loggarna från RMS att bifoga till en felrapport, utan att felsökningsfönstret öppnas."/>
-        <text name="rms_warningMessages_label" text="Varningsmeddelanden"/>
-        <text name="rms_warningMessages_tooltip" text="Avgör huruvida varningar som kall motor eller överhettning visas. Meddelanden om termisk effektbegränsning visas alltid."/>
         <text name="rms_serviceInterval_label" text="Avstånd mellan service"/>
         <text name="rms_serviceInterval_tooltip" text="Anger timmarna mellan två motoroljebyten på en modell som lanserats från 2010 eller har okänt år. En äldre modell får oljebyte oftare:&#10;2000 till 2009: %s&#10;1980 till 1999: %s&#10;1960 till 1979: %s&#10;Före 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Fordonets livslängd"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Visa rapport"/>
         <text name="rms_log_empty" text="Loggen är fortfarande tom"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Termiskt skydd: effektbegränsningen hävd"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Låg AdBlue-nivå: fyll på AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Mycket låg AdBlue-nivå: fyll på AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Mycket låg AdBlue-nivå: motoreffekten är reducerad. Fyll på AdBlue."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-tanken är tom: fyll på AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tanken är tom: motoreffekten är kraftigt reducerad. Fyll på AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue påfyllt: motoreffekten är återställd."/>
         <text name="rms_breakdown_at_progress_message" text="pågår"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Varning! Motorn är kall: den slits tills den blivit varm."/>
         <text name="rms_spec_overheat_engine_message" text="Varning! Motorn överhettas."/>
         <text name="rms_spec_overheat_transmission_message" text="Varning! Transmissionen överhettas."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Varning! Hydrauloljan överhettas."/>
+        <text name="rms_start_overcranked_message" text="Startmotor överbelastad: avbryt startförsöket och låt den svalna."/>
+        <text name="rms_pto_shaft_bent_message" text="För stor kardanvinkel: styr mindre eller koppla ur kraftuttaget."/>
         <text name="rms_spec_overhaul_partial" text="Delvis"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Fullständig"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s eller %s"/>
         <text name="rms_service_month" text="%s månad"/>
         <text name="rms_service_calendar_due" text="Kalendergräns nådd"/>
+        <text name="rms_service_late" text="%s för sent"/>
         <text name="rms_service_program_estimated" text="Uppskattat serviceschema"/>
         <text name="rms_ws_levels_recommended_for" text="Rekommenderat för den här maskinen"/>
         <text name="rms_ws_levels_interval" text="Var %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Som en standardinspektion"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Utan avläsning av felkoder"/>
         <text name="rms_ws_levels_included" text="Ingår"/>
+        <text name="rms_ws_quote_included" text="Ingår"/>
         <text name="rms_ws_levels_mechanical" text="Mekaniska"/>
         <text name="rms_ws_levels_every_level" text="På varje nivå: kylaren rengörs och smörjning."/>
         <text name="rms_ws_quality_part_wear" text="Delens slitage"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="igensatt filter"/>
         <text name="rms_warranty_oil" text="olämplig motorolja"/>
         <text name="rms_warranty_header_engagement" text="skärbord inkopplat över tomgång"/>
+        <text name="rms_warranty_oil_pressure" text="för lågt oljetryck"/>
         <text name="rms_warranty_trailer" text="för tungt släp"/>
         <text name="rms_warranty_aftermarket_part" text="ooriginal del"/>
         <text name="rms_warranty_used_part" text="begagnad del"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Klart"/>
         <text name="rms_grease_hud_greased" text="Smorda"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Tryckluftsblåsare"/>
         <text name="rms_air_blower_no_vehicle" text="Inget fordon inom rengöringsavstånd"/>
         <text name="rms_air_blower_function" text="Används för att rengöra kylare och luftfilter"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kylvätska läcker genom topplockspackningen ut ur motorn. Kylvätskeförlusten är stor och hotar kylningen."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kylvätska läcker genom topplockspackningen ut ur motorn. Kylvätskeförlusten försämrar kylningen allvarligt."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Nivån börjar sjunka."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Kylvätskeförlusten försämrar kylningen."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Nivån sjunker."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Kylvätskeförlusten är stor och hotar kylningen."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kylvätska läcker genom vattenpumpens tätning ut ur motorn. Kylvätskeförlusten försämrar kylningen allvarligt."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Nivån börjar sjunka."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Kylvätskeförlusten försämrar kylningen."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Nivån sjunker."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Kylvätskeförlusten är stor och hotar kylningen."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Kylvätska läcker genom kylarens skadade rör ut ur motorn. Kylvätskeförlusten försämrar kylningen allvarligt."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Det finns synlig oxidation på ström- eller jordanslutningar."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="%d månader försenat"/>
         <text name="rms_fleet_bales_late" text="%d balar försenat"/>
         <text name="rms_fleet_wear" text="Slitage"/>
-        <text name="rms_fleet_wear_faster" text="Snabbare"/>
+        <text name="rms_fleet_wear_condition" text="Maskinens skick"/>
+        <text name="rms_fleet_wear_working" text="Slitage under arbete"/>
+        <text name="rms_fleet_wear_after_greasing" text="Efter smörjning"/>
         <text name="rms_fleet_wear_normal" text="Normalt slitage"/>
-        <text name="rms_fleet_wear_late" text="Smörjningsförsening"/>
-        <text name="rms_fleet_wear_repair_greases" text="Smörjs vid reparation"/>
-        <text name="rms_fleet_wear_repair" text="Reparation på verkstad"/>
-        <text name="rms_fleet_wear_none" text="Ingen"/>
+        <text name="rms_fleet_wear_extra" text="slitage"/>
+        <text name="rms_fleet_wear_repair" text="Reparation på verkstad, smörjning ingår"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Återlämning av fordonet"/>
         <text name="rms_sell_dialog_section_vehicle" text="Fordon"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Återbetald deposition"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slits dina maskiner och går sönder som riktiga maskiner. Tre regler räcker för att spela utan ständiga haverier:&#10;&#10;1. Gör servicen i tid. Mekanisk översikt i spelmenyn visar nästa service för varje maskin.&#10;2. Förbered dina maskiner varje dag. Håll ned %s vid en maskin för att kontrollera den: vätskenivåer, kylare, luftfilter, smörjning. Rengör kylare och luftfilter med tryckluftsblåsaren och smörj maskinerna med fettsprutan. Dina redskap och släp behöver också smörjas: Mekanisk översikt visar vilka som står på tur. Tryckluftsblåsare, fettspruta och fettpatroner finns i butiken under kategorin Underhåll.&#10;3. Skona dina maskiner: överbelastning, överhettning, arbete med kall motor och hjulspinn sliter på dem.&#10;&#10;Om spelet känns för svårt, höj Fordonets livslängd och Avstånd mellan service under fliken RMS-INSTÄLLNINGAR i Mekanisk översikt."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-laddare på vagn, 150 A vid 12 V, 80 A vid 24 V. Anslut den nära fordonet för att ladda batteriet med den ström det kan ta emot eller för att ge starthjälp (START, 200 A vid 12 V). Laddningen följer spelets tidshastighet."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Frågar"/>
         <text name="rms_diagnostic_waiting" text="Väntar"/>
         <text name="rms_diagnostic_legend_active" text="Aktiv felkod"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktiv felkod"/>
+        <text name="rms_diagnostic_legend_system_active" text="Med aktiva felkoder"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Utan aktiva felkoder"/>
+        <text name="rms_diagnostic_clear_button" text="Radera koder"/>
+        <text name="rms_diagnostic_warning" text="VARNING"/>
+        <text name="rms_diagnostic_clear_warning" text="Alla felkoder raderas ur minnet i styrenheten."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alla felkoder raderas ur minnet i alla styrenheter."/>
+        <text name="rms_diagnostic_accept" text="GODKÄNN"/>
+        <text name="rms_diagnostic_cancel" text="AVBRYT"/>
+        <text name="rms_diagnostic_clear_cleared" text="Raderingen av felkoder är klar."/>
+        <text name="rms_diagnostic_clear_empty" text="Det finns inga felkoder lagrade i styrenhetens minne."/>
+        <text name="rms_diagnostic_clear_log_title" text="Radering av felkoder"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Raderade koder"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen skanning"/>
         <text name="rms_diagnostic_scan_start" text="Starta skanning"/>
         <text name="rms_diagnostic_scan_again" text="Skanna igen"/>
+        <text name="rms_diagnostic_freeze" text="Frysbildsdata"/>
+        <text name="rms_diagnostic_freeze_date" text="Datum (senaste förekomst)"/>
+        <text name="rms_diagnostic_freeze_time" text="Klockslag (senaste förekomst)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Drifttimmar"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motorvarvtal"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorbelastning"/>
+        <text name="rms_diagnostic_freeze_speed" text="Fordonets hastighet"/>
         <text name="rms_diagnostic_help" text="Hjälp och komponenter för felkoden"/>
         <text name="rms_diagnostic_ecu_label" text="Styrenhet:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Bränsletillförseltryck"/>
         <text name="rms_diagnostic_spn_110" text="Kylvätsketemperatur"/>
         <text name="rms_diagnostic_spn_111" text="Kylvätskenivå"/>
-        <text name="rms_diagnostic_spn_1639" text="Fläkthastighet"/>
         <text name="rms_diagnostic_spn_168" text="Batterispänning"/>
         <text name="rms_diagnostic_spn_676" text="Glödrelä"/>
         <text name="rms_diagnostic_spn_167" text="Laddspänning"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Effektmodul i drivmotorns växelriktare"/>
         <text name="rms_diagnostic_spn_9115" text="Obalans i växelriktarens fasströmmar"/>
         <text name="rms_diagnostic_spn_9059" text="Drivmotorns temperatur"/>
+        <text name="rms_diagnostic_spn_9119" text="Högvoltsbatteriets temperatur"/>
+        <text name="rms_diagnostic_spn_5873" text="Överhettningsindikator för hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Drivmotorns varvtalsgivare"/>
         <text name="rms_diagnostic_spn_8585" text="Spänningsomvandlarens utspänning"/>
         <text name="rms_diagnostic_spn_4993" text="Ombordladdarens utström"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mekaniskt system svarar inte eller är feljusterat"/>
         <text name="rms_diagnostic_fmi_12" text="Defekt enhet eller komponent"/>
         <text name="rms_diagnostic_fmi_14" text="Särskilda anvisningar"/>
+        <text name="rms_diagnostic_fmi_15" text="Data över normalt område (minst allvarliga nivå)"/>
         <text name="rms_diagnostic_fmi_16" text="Data över normalt område (måttligt allvarlig nivå)"/>
         <text name="rms_diagnostic_fmi_17" text="Data under normalt område (minst allvarliga nivå)"/>
         <text name="rms_diagnostic_fmi_18" text="Data under normalt område (måttligt allvarlig nivå)"/>
         <text name="rms_diagnostic_fmi_31" text="Tillstånd föreligger"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="mycket högt värde"/>
-        <text name="rms_dashboard_fmi_1" text="mycket lågt värde"/>
-        <text name="rms_dashboard_fmi_2" text="oregelbundet värde"/>
-        <text name="rms_dashboard_fmi_3" text="för hög spänning"/>
-        <text name="rms_dashboard_fmi_4" text="för låg spänning"/>
-        <text name="rms_dashboard_fmi_5" text="öppen krets"/>
-        <text name="rms_dashboard_fmi_7" text="inget svar"/>
-        <text name="rms_dashboard_fmi_12" text="defekt komponent"/>
-        <text name="rms_dashboard_fmi_14" text="ingrepp krävs"/>
-        <text name="rms_dashboard_fmi_16" text="högt värde"/>
-        <text name="rms_dashboard_fmi_17" text="något lågt värde"/>
-        <text name="rms_dashboard_fmi_18" text="lågt värde"/>
-        <text name="rms_dashboard_fmi_31" text="fel föreligger"/>
         <text name="rms_diagnostic_log_title" text="Kodavläsning"/>
         <text name="rms_diagnostic_log_codes" text="Avlästa koder"/>
         <text name="rms_charger_start" text="Anslut laddaren"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Starthjälp fungerar bara vid 12 V."/>
         <text name="rms_charger_error_busy" text="En laddare är redan ansluten."/>
         <text name="rms_charger_error_full" text="Detta batteri är redan laddat."/>
-        <text name="rms_charger_connected" text="Laddare ansluten. Laddning påbörjad."/>
-        <text name="rms_charger_disconnected" text="Laddare frånkopplad."/>
-        <text name="rms_charger_stopped_motor" text="Laddstopp: motorstart"/>
         <text name="rms_charger_error_player_distance" text="Gå fram till laddaren."/>
         <text name="rms_charger_mode_start" text="Ge starthjälp"/>
         <text name="rms_charger_start_ready" text="START redo"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Vänta: %d s"/>
         <text name="rms_charger_start_wait" text="Vänta 30 sekunder mellan två startförsök."/>
         <text name="rms_charger_unplug_before_start" text="Koppla loss laddaren eller välj START före motorstart."/>
-        <text name="rms_charger_start_connected" text="Starthjälp (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Ladda batteriet"/>
 
         <!-- Isolator and codes -->

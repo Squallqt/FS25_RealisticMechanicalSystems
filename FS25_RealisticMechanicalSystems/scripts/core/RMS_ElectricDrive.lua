@@ -95,7 +95,111 @@ function RMS_ElectricDrive.getChargeAcceptance(object, fillUnitIndex)
 
     local chargerFault = spec.activeEffects.CHARGE_ACCEPTANCE_MODIFIER
     local chargerShare = chargerFault ~= nil and 1 + chargerFault.value or 1
-    return getColdChargeAcceptance(spec.tractionBatteryTempC) * chargerShare
+    return getColdChargeAcceptance(spec.tractionBatteryTempC) * RMS_ElectricDrive.getHotBatteryShare(spec) * chargerShare
+end
+
+---Returns the share left above the start of a temperature limit, none from its cut
+-- @param float temperature temperature (deg C)
+-- @param float start temperature the limit starts at (deg C)
+-- @param float cut temperature the limit cuts at (deg C)
+-- @return float share share, 0 to 1
+local function getLimitShare(temperature, start, cut)
+    return math.clamp((cut - temperature) / (cut - start), 0, 1)
+end
+
+---Returns the share of its power a hot traction battery gives and takes
+-- @param table spec RMS specialization of the vehicle
+-- @return float share share, 0 to 1
+function RMS_ElectricDrive.getHotBatteryShare(spec)
+    if spec.isTractionBatteryCut then
+        return 0
+    end
+    local hot = RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT
+    return getLimitShare(spec.tractionBatteryTempC, hot.START, hot.CUT)
+end
+
+---Returns the share of its power a hot motor and inverter give
+-- @param table spec RMS specialization of the vehicle
+-- @return float share share, 0 to 1
+function RMS_ElectricDrive.getHotDriveShare(spec)
+    local derate = RMS_Config.ELECTRIC_DRIVE.THERMAL.DERATE
+    return getLimitShare(spec.engineTemperature, derate.START, derate.CUT)
+end
+
+---Returns the share of its torque the heat leaves an electric drive, by whole percent
+-- @param table vehicle vehicle
+-- @return float share share, 1 apart from an electric drive
+function RMS_ElectricDrive.getTractionShare(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not spec.isElectricVehicle or spec.isExcludedVehicle then
+        return 1
+    end
+    local share = math.min(RMS_ElectricDrive.getHotDriveShare(spec), RMS_ElectricDrive.getHotBatteryShare(spec))
+    return math.floor(share * 100) / 100
+end
+
+---Tells whether the heat cuts the traction of an electric drive
+-- @param table spec RMS specialization of the vehicle
+-- @return boolean isCut true while cut
+function RMS_ElectricDrive.getIsTractionCut(spec)
+    return spec.isTractionBatteryCut or RMS_ElectricDrive.getHotDriveShare(spec) == 0
+end
+
+---Tells whether the heat limits the power of an electric drive
+-- @param table spec RMS specialization of the vehicle
+-- @return boolean isLimited true while limited
+function RMS_ElectricDrive.getIsTractionLimited(spec)
+    return spec.isTractionBatteryCut or spec.tractionBatteryTempC > RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT.START
+        or spec.engineTemperature > RMS_Config.ELECTRIC_DRIVE.THERMAL.DERATE.START
+end
+
+---Keeps the cut of a hot traction battery in step with its temperature
+-- @param table spec RMS specialization of the vehicle
+function RMS_ElectricDrive.syncBatteryCut(spec)
+    local hot = RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT
+    if spec.tractionBatteryTempC >= hot.CUT then
+        spec.isTractionBatteryCut = true
+    elseif spec.tractionBatteryTempC <= hot.RESUME then
+        spec.isTractionBatteryCut = false
+    end
+end
+
+---Gives the physics the torque the heat leaves an electric drive
+-- @param table vehicle vehicle
+function RMS_ElectricDrive.syncHotDrive(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not vehicle.isServer then
+        return
+    end
+    local share = RMS_ElectricDrive.getTractionShare(vehicle)
+    if share ~= spec.appliedTractionShare then
+        spec.appliedTractionShare = share
+        vehicle:updateMotorProperties()
+    end
+end
+
+---Holds the drive request after a cut until the driver lets the pedal go, brakes passing
+-- @param table vehicle vehicle
+-- @param float axisForward drive axis
+-- @param boolean isBraking true when the axis brakes
+-- @return float axisForward drive axis
+function RMS_ElectricDrive.holdDriveRequest(vehicle, axisForward, isBraking)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not spec.isElectricVehicle then
+        return axisForward
+    end
+    if RMS_ElectricDrive.getTractionShare(vehicle) == 0 then
+        if not spec.isDriveRequestHeld then
+            spec.isDriveRequestHeld = true
+            vehicle:setCruiseControlState(Drivable.CRUISECONTROL_STATE_OFF)
+        end
+    elseif spec.isDriveRequestHeld and axisForward == 0 then
+        spec.isDriveRequestHeld = false
+    end
+    if spec.isDriveRequestHeld and not isBraking then
+        return 0
+    end
+    return axisForward
 end
 
 ---Tells whether a value is a finite number
@@ -249,6 +353,7 @@ function RMS_ElectricDrive.updateBatteryTemperature(vehicle, dtOperatingMS, ambi
             fluidKey = "coolantLevel"
         })
     spec.tractionBatteryTempC = nextTemperature
+    RMS_ElectricDrive.syncBatteryCut(spec)
 end
 
 ---Keeps the cold battery state in step with its temperature

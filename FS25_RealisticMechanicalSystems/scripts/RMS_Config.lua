@@ -28,6 +28,7 @@ RMS_Config = {
         BASE_SYSTEMS_WEAR = 0.01,
 
         SERVICE_EXPIRED_THRESHOLD = 0.5,
+        DUE_SOON_RATIO = 0.8,
         SERVICE_EXPIRED_KNEE = { engine = { 1.3, 1.7 }, transmission = { 1.3, 1.7 }, hydraulics = { 1.3, 1.7 },
             cooling = { 1.3, 1.7 } },
         SERVICE_EXPIRED_DOUBLING = 0.4,
@@ -40,6 +41,7 @@ RMS_Config = {
         AVG_STRESS_CRITICAL_THRESHOLD = 0.097,
 
         HEAT_HALVING_K = 10,
+        DAYS_PER_MONTH = 30.4,
 
         LUGGING_RPM_RANGE_THRESHOLD = 0.25,
 
@@ -49,15 +51,22 @@ RMS_Config = {
             SERVICE_EXPIRED_MAX = 6,
             MOTOR_IDLING_THRESHOLD = 0.05,
             MOTOR_OVERLOADED_THRESHOLD = 1.0,
-            IDLE_LOAD_SHARE = 0.05,
             SHOWN_LOAD_TAU = 0.45,
+            FRICTION_TORQUE = { { 850, 0.06 }, { 1000, 0.07 }, { 1200, 0.07 }, { 1300, 0.08 }, { 1500, 0.08 }, { 1600, 0.09 },
+                { 1700, 0.09 }, { 1800, 0.10 }, { 1900, 0.10 }, { 2000, 0.11 }, { 2100, 0.12 } }, -- rpm, share of the peak torque
+            ACCESSORY_TORQUE = 0.07,
+            VARIATOR_DROOP = 0.04,
+            VARIATOR_DROOP_RATE = 2,
+            VARIATOR_DROOP_LOAD = 0.97,
+            VARIATOR_DROOP_RELEASE_TIME = 1,
+            VARIATOR_DROOP_SPEED_MARGIN = 0.3,
+            VARIATOR_DROOP_MIN_SPEED = 2,
             TORQUE_LIFE_EXPONENT = 10 / 3,
             LUGGING_MULTIPLIER = 3.0,
             LUGGING_MOTORLOAD_THRESHOLD = 0.80,
             COLD_MOTOR_TEMP_THRESHOLD = 55,
             COLD_MOTOR_WEAR_SLOPE = 0.032,
             COLD_MOTOR_MEASURED_MIN = 18,
-            COLD_MOTOR_WARNING_EXPOSURE_MS = 2000,
             OVERHEAT_MOTOR_THRESHOLD = 94,
             OVERHEAT_MOTOR_WARNING = 105,
             OVERHEAT_MOTOR_WARNING_LOAD = 0.3,
@@ -99,6 +108,7 @@ RMS_Config = {
             OVERLOAD_FACTOR_FULL_EFFECT = 1.20,
             OVERLOAD_FACTOR_MULTIPLIER = 6.1,
             SHAFT_ANGLE_REFERENCE = 5,
+            SHAFT_CONTINUOUS_ANGLE = 25,
             SHAFT_CROSS_LIFE = { { 3, 422 }, { 5, 300 }, { 7, 221 }, { 10, 150 }, { 12, 121 },
                 { 15, 90 }, { 17, 74 }, { 20, 53 }, { 22, 41 }, { 25, 27 } },
             SHAFT_TORQUE_EXPONENT = 3,
@@ -114,7 +124,10 @@ RMS_Config = {
             ROTARY_SHARE = 0.60,
             CHOPPER_SHARE = 0.20,
             SMALL_GRAIN = { a = 20, c = 3.6 },
-            ENGINE_MOG_ENERGY = 9.6,
+            ENGINE_MOG_ENERGY = 7.8,
+            THRESHING_SHARE = 0.20,
+            THRESHING_HEADER_SHARE = 0.104,
+            UNLOADING_SHARE = 0.18,
             MAIZE = { a = 35, c = 1.6 },
             FORAGE = { a = 6, c = 3.3 },
             WILTED_FORAGE = { a = 6, c = 4.0 },
@@ -133,7 +146,11 @@ RMS_Config = {
             LOAD_TICK_SHARE = 0.05,
             FILL_TIME = 7,
             SHOWN_LOAD_STOP_TAU = 0.2,
-            SHOWN_LOAD_STOP_SPEED = 0.4,
+            FIELD_RESISTANCE = 0.085,
+            ROAD_RESISTANCE = 0.020,
+            FIELD_DRIVE_EFFICIENCY = { { 0.034, 0.33 }, { 0.068, 0.41 }, { 0.108, 0.47 }, { 0.149, 0.50 }, { 0.189, 0.52 } }, -- share of the engine
+            ROAD_DRIVE_EFFICIENCY = { { 0.047, 0.26 }, { 0.068, 0.32 }, { 0.108, 0.37 }, { 0.162, 0.40 }, { 0.230, 0.44 }, { 0.324, 0.47 } },
+            HEADER_POWER = 1.0,
             KINDS = {
                 HARVESTERS = "grain", RICEHARVESTERS = "grain", FORAGEHARVESTERS = "forage",
                 BEETHARVESTERS = "beet", POTATOHARVESTING = "potato", COTTONHARVESTERS = "cotton",
@@ -143,6 +160,44 @@ RMS_Config = {
             }
         },
 
+        TOOL_POWER = {
+            SOIL = {
+                plough = { F = 0.70, A = 652, B = 0, C = 5.1, depth = 20.3, typicalSpeed = 7.0 },
+                subsoiler = { F = 0.70, A = 226, B = 0, C = 1.8, spacing = 0.762, depth = 38.1, typicalSpeed = 7.2 },
+                chisel = { F = 0.85, A = 123, B = 7.3, C = 0, spacing = 0.305, depth = 16.5, typicalSpeed = 8.0 },
+                fieldCultivator = { F = 0.85, A = 32, B = 1.9, C = 0, spacing = 0.152, depth = 10.2, typicalSpeed = 11.0 },
+                disc = { F = 0.88, A = 216, B = 11.2, C = 0, depth = 12.7, typicalSpeed = 10.0 },
+                roller = { F = 1.0, A = 600, B = 0, C = 0, depth = 1 },
+                hoe = { F = 0.85, A = 140, B = 7.0, C = 0, spacing = 0.75, depth = 7.6, typicalSpeed = 8.0 },
+                tineWeeder = { F = 1.0, A = 250, B = 0, C = 0, depth = 1 },
+                pneumaticDrill = { F = 1.0, A = 3700, B = 0, C = 0, depth = 1 },
+                drillNarrow = { F = 1.0, A = 400, B = 0, C = 0, spacing = 0.125, depth = 1 },
+                drillMedium = { F = 1.0, A = 300, B = 0, C = 0, spacing = 0.125, depth = 1 },
+                drillWide = { F = 1.0, A = 200, B = 0, C = 0, spacing = 0.125, depth = 1 },
+                vegetableNarrow = { F = 1.0, A = 400, B = 0, C = 0, spacing = 0.1875, depth = 1 },
+                vegetableMedium = { F = 1.0, A = 300, B = 0, C = 0, spacing = 0.1875, depth = 1 },
+                vegetableWide = { F = 1.0, A = 200, B = 0, C = 0, spacing = 0.1875, depth = 1 },
+                planterMounted = { F = 1.0, A = 500, B = 0, C = 0, spacing = 0.75, depth = 1 },
+                planterDrawn = { F = 1.0, A = 900, B = 0, C = 0, spacing = 0.75, depth = 1 }
+            }, -- draft N per unit and cm, spacing m, depth cm, speed km/h
+            DRILL_WIDTHS = { 2.4, 3.7 }, -- m
+            ENGINE_TO_DRAWBAR = 0.648,
+            ROTOR = { EMPTY = 2.65, PER_SPEED = 2.66 }, -- kW per m, per m and m/s
+            WIDTH_POWER = { mower = 5.0, tedder = 1.5, windrower = 2.0, mulcher = 10 }, -- kW per m
+            SQUARE_BALER = { BASE = 4, PER_TON = 1.3, STRAW_MULTIPLIER = 1.2, PEAK_SHARE = 0.2704, DECAY = 0.277, PERIOD = 1304 },
+            ROUND_BALER = { EMPTY = 5, START = 20, FULL = { GRASS_WINDROW = 45, DRYGRASS_WINDROW = 35, STRAW = 40 } }, -- kW
+            INTAKE_WINDOW = 2000, -- ms
+            FORAGE_WAGON = { EMPTY = 3.4, BASE = 17.2, PER_DRY_TON = 4.0, UNLOADING = 18.8 },
+            DRY_MATTER = { GRASS_WINDROW = 0.35, DRYGRASS_WINDROW = 0.86, STRAW = 0.86 },
+            MIXER = { EMPTY = 12.8, PER_TON = 7.5 },
+            SPREADER_PER_KG_MIN = 0.0312,
+            MANURE_SPREADER_PER_TON = 0.2, -- kWh per t
+            SPRAYER_PRESSURE = 3, -- bar
+            SPRAYER_PUMP_EFFICIENCY = 0.86,
+            SEED_FAN = 7.3,
+            STRAW_BLOWER = 37
+        },
+
         HEADER_DRIVE = {
             SLIP_EFFORT = 2,
             START_INERTIA_RATIO = 9,
@@ -150,8 +205,7 @@ RMS_Config = {
             HELD_RPM_MARGIN = 150,
             LINING_WEAR_PER_KWH = 110,
             LINING_WEAR_ALLOWED = 67000,
-            SEIZE_DAYS = 14,
-            DAYS_PER_MONTH = 30.4
+            SEIZE_DAYS = 14
         },
 
         COOLING_FACTOR_DATA = {
@@ -175,6 +229,9 @@ RMS_Config = {
         },
 
         CHASSIS_FACTOR_DATA = {
+            GROSS_TRACTION = { scale = 0.88, mobility = 0.1, slip = 7.5, base = 0.04 },
+            FIELD_MOBILITY = 55,
+            HARD_MOBILITY = 80,
             CHASSIS_IDLING_MULTIPLIER = 0.5,
             VIB_FACTOR_THRESHOLD = 0.03,
             VIB_FACTOR_MAX_SIGNAL = 0.07,
@@ -226,7 +283,7 @@ RMS_Config = {
 
         DIRECT_FAILURES = {
             ENGINE_HEAT = { limit = 115, release = 105 },
-            TRANSMISSION_HEAT = { limit = 105, release = 95 },
+            TRANSMISSION_HEAT = { limit = 110, release = 95 },
             HYDRAULIC_HEAT = { limit = 104, release = 82 },
             PTO_SHAFT_ANGLE = { limit = 35, release = 25 },
             PTO_SHAFT_ANGLE_TURNING = { limit = 45, release = 25 },
@@ -269,7 +326,6 @@ RMS_Config = {
         },
 
         CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE = 15,
-        ENABLE_WARNING_MESSAGES = true,
 
         AI_WORKER = {
             MIN_SPEED = 5,
@@ -383,7 +439,7 @@ RMS_Config = {
             P21W                   = { shape = 5.0370, scale = 500 * LAMP_LIFE_FACTOR },
             HEAT_EXCHANGER         = { shape = 2, scale = 28252 },
             IMPELLER               = { shape = 2.5, scale = 150000 },
-            STARTER_BATTERY        = { shape = 2, scale = 4175 },
+            STARTER_BATTERY        = { shape = 2, scale = 13541 },
             TRACTION_BATTERY       = { shape = 1.0, scale = 800000 },
             ENGINE_PISTON          = { shape = 2, scale = 38105 },
             CYLINDER_LINER         = { shape = 2, scale = 50306 },
@@ -691,6 +747,7 @@ RMS_Config = {
         TAU = 5000,
         PID_TARGET_TEMP = 90,
         TELLTALE = { WARNING = 99, CRITICAL = 110 },
+        COOLANT_RESERVE = 0.11,
         OIL_GAUGE_MAX = 150,
         ENGINE_PROTECTION = {
             START_TEMP = 110,
@@ -700,7 +757,9 @@ RMS_Config = {
         },
         FAN_AIRFLOW_EXPONENT = 0.39,
         FAN_DRIVE_YEARS = { VISCOUS = 1997, ELECTRONIC = 2013 },
-        REVERSIBLE_FAN = { KIT_PRICE = 2176, REVERSAL_MS = 15000, AUTO_INTERVAL_MS = 1200000, MIN_YEAR = 2007, AUTO_MIN_YEAR = 2008 },
+        REVERSIBLE_FAN = { KIT_PRICE = 2176, REVERSAL_MS = 15000, AUTO_INTERVAL_MS = 1200000, MIN_YEAR = 2007, AUTO_MIN_YEAR = 2008,
+            DUST_CATEGORIES = { TRACTORSS = true, TRACTORSM = true, TRACTORSL = true }, DUST_EMIT_SCALE = 0.2, DUST_VELOCITY_SCALE = 0,
+            DUST_FACE_STEP = 0.05, DUST_FACE_ALIGNMENT = 0.9 },
         PROFILES = {
             diesel = {
                 warmup = {
@@ -822,7 +881,6 @@ RMS_Config = {
         ADBLUE_FILTER_SERVICE_INTERVALS = 6,
         SPARK_PLUG_HOURS = 900,
         VISUAL_INSPECTION_DURATION = 5000,
-        LUBRICATION_WARNING_THRESHOLD = 0.80,
         RAYCAST_DISTANCE = 5.0,
         JUMPER_CABLES_MAX_CONNECTION_DISTANCE = 12.0,
     },
@@ -1067,6 +1125,21 @@ RMS_Config = {
         PICKUP_HYSTERESIS_ANGLE = 3,
         PICKUP_HYDRAULIC_SPEED = 0.5,
         UNSUITED_ENGINE_OIL_INTERVAL = 0.5,
+
+        OIL_PRESSURE = {
+            IDLE_KPA = 210,
+            REFERENCE_TEMP = 100,
+            RELIEF_KPA = 345,
+            VISCOSITY_40 = 105.6,
+            VISCOSITY_100 = 15.6,
+            SWITCH_KPA = 49,
+            ECU_IDLE_KPA = 150,
+            ECU_HIGH_KPA = 250,
+            ECU_HIGH_RPM_RATIO = 2,
+            ECU_SEVERE_KPA = 100,
+            ECU_CONFIRM_MS = 2000,
+            WEAR_STEPS = 100,
+        },
     },
 
     DRIVETRAIN = {
@@ -1410,7 +1483,7 @@ RMS_Config = {
             ALTERNATOR_STEP_A = 5,
             BATTERY_STEP_AH = 10,
             TELEHANDLER_ALTERNATOR_A = 90,
-            SYSTEM_24V_FAMILIES = { FORESTRY = true, ROAD_HEAVY = true },
+            SYSTEM_24V_FAMILIES = { FORESTRY = true, ROAD_HEAVY = true, ROOT_HARVESTER = true },
             WHEEL_LOADER_24V_ABOVE_HP = 110,
             BATTERY_24V_AH = 180,
             ROAD_LIGHT = { alternatorA = 140, batteryCapacityAh = 68, starterKw = 2.0, glowPlugs = 4 }
@@ -1452,19 +1525,30 @@ RMS_Config = {
         STARTER_CURRENT_CURVE = { { -20, 165 }, { 0, 145 } },
         STARTER_HEAT_LIMIT_S = { Car = 10, Tractor4 = 30, Tractor6 = 30, Heavy = 30 },
         STARTER_REST_PER_CRANK = 4,
+        STARTER_GIVE_UP_SHARE = 20 / 30,
         STARTER_PERMISSIBLE_RISE_K = 105,
         GLOW_PLUG_A = 12,
         GLOW_PLUGS_BY_POWER = { { 130, 4 }, { math.huge, 6 } },
         STANDBY_A = 0.05,
         LEAKAGE_FAULT_A = 0.1,
-        SELF_DISCHARGE_PER_MONTH = 0.05,
-        SELF_DISCHARGE_REFERENCE_TEMP_C = 25,
+        SELF_DISCHARGE_PER_YEAR = 0.25,
+        SELF_DISCHARGE_REFERENCE_TEMP_C = 20,
         SELF_DISCHARGE_DOUBLING_C = 10,
-        MONTH_HOURS = 730.5,
+        BATTERY_LIFE_MONTHS = 66,
+        BATTERY_IN_PLACE_AGE_MONTHS = 42,
+        BATTERY_FLAT_GRACE_DAYS = 3,
+        BATTERY_FLAT_STAGE_DAYS = 7,
+        BATTERY_FLAT_SOC = 0.12,
+        CABLE_STOP_BEFORE_YEAR = 1990,
         CIRCUIT_ADMISSIBLE_DROP_V = 0.7,
         JUMPER_CABLE_RESISTANCE_OHM = 0.00625,
-        VOLTAGE_SAG_V = 12.0,
-        VOLTAGE_SAG_DELAY_MS = 2000,
+        CHARGE_WARNING_SHARE = 0.5,
+        VOLTAGE_WARNING_MIN_RPM = 512,
+        VOLTAGE_WARNING_HIGH_RPM = 1500,
+        VOLTAGE_WARNING_IDLE_V = 11.2,
+        VOLTAGE_WARNING_HIGH_V = 12.5,
+        VOLTAGE_WARNING_24V = 24,
+        VOLTAGE_WARNING_DELAY_MS = 5000,
         SYSTEM_VOLTAGE_TAU_MS = 250
     },
 
@@ -1475,18 +1559,19 @@ RMS_Config = {
         FAULT_CODES = {
             ECU_MALFUNCTION = { ecu = "ENGINE", spn = 523612, warning = 12, critical = 12 },
             TURBOCHARGER_MALFUNCTION = { ecu = "ENGINE", spn = 102, warning = 1, critical = 1 },
-            OIL_PUMP_MALFUNCTION = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
+            OIL_PRESSURE = { ecu = "ENGINE", spn = 100, warning = 17, critical = 1 },
             PISTONS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
             PISTON_RINGS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
-            CYLINDER_LINERS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16, branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
+            CYLINDER_LINERS = { ecu = "ENGINE", spn = 101, warning = 16, critical = 16 },
             INLET_VALVES = { ecu = "ENGINE", spn = 1323, warning = 12, critical = 12, cylinders = 3 },
             EXHAUST_VALVES = { ecu = "ENGINE", spn = 1323, warning = 12, critical = 12, cylinders = 3 },
-            CYLINDER_HEAD = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0,
-                branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 }, [3] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            CYLINDER_HEAD_GASKET = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0,
-                branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 }, [3] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            MAIN_BEARINGS = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
-            CONROD_BEARINGS = { ecu = "ENGINE", spn = 100, warning = 1, critical = 1 },
+            COOLANT_TEMPERATURE = { ecu = "ENGINE", spn = 110, warning = 15, critical = 16 },
+            COOLANT_TEMPERATURE_SEVERE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
+            COOLANT_LEVEL = { ecu = "ENGINE", spn = 111, warning = 17, critical = 17 },
+            DRIVE_OVERHEAT = { ecu = "INVERTER", spn = 5873, warning = 31, critical = 31 },
+            TRACTION_BATTERY_TEMPERATURE = { ecu = "TRACTION_BATTERY", spn = 9119, warning = 15, critical = 15 },
+            TRACTION_BATTERY_TEMPERATURE_LIMIT = { ecu = "TRACTION_BATTERY", spn = 9119, warning = 16, critical = 16 },
+            TRACTION_BATTERY_TEMPERATURE_SEVERE = { ecu = "TRACTION_BATTERY", spn = 9119, warning = 0, critical = 0 },
             FUEL_INJECTOR_MALFUNCTION = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
             SPARK_PLUG_WEAR = { ecu = "ENGINE", spn = 1323, cylinders = 3, warning = 12, critical = 12 },
             HIGH_PRESSURE_PUMP_MALFUNCTION = { ecu = "ENGINE", spn = 157, warning = 18, critical = 1 },
@@ -1503,21 +1588,10 @@ RMS_Config = {
                 [2] = { ecu = "ENGINE", spn = 3251, warning = 0, critical = 0 } } },
             PARTICULATE_FILTER_SOOT_OVERLOAD = { ecu = "ENGINE", spn = 524135, warning = 14, critical = 0 },
             PARTICULATE_FILTER_ASH = { ecu = "ENGINE", spn = 3251, warning = 0, critical = 0 },
-            THERMOSTAT_MALFUNCTION = { branches = { [2] = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 } } },
-            COOLANT_PUMP_FAILURE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
-            THERMAL_WATER_PUMP = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0, branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            RADIATOR_CORE = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0, branches = { [2] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 } } },
-            COOLANT_HOSE_FAILURE = { branches = {
-                [1] = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 },
-                [2] = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 }
-            } },
-            EXPANSION_TANK_FAILURE = { ecu = "ENGINE", spn = 111, warning = 1, critical = 1 },
-            ACCESSORY_BELT_FAILURE = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
-            FAN_CLUTCH_FAILURE = { ecu = "ENGINE", spn = 1639, warning = 1, critical = 1, fanDrive = "ELECTRONIC" },
-            BATTERY_SULFATION = { ecu = "ENGINE", spn = 168, warning = 1, critical = 1 },
-            POWER_CABLE_CONNECTION_FAILURE = { ecu = "ENGINE", spn = 168, warning = 2, critical = 2 },
+            CHARGING_OUTPUT = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
+            LOW_VOLTAGE_HIGH_RPM = { ecu = "DASHBOARD", spn = 168, warning = 17, critical = 17 },
+            LOW_VOLTAGE_IDLE = { ecu = "DASHBOARD", spn = 168, warning = 18, critical = 18 },
             PREHEAT_RELAY_FAILURE = { ecu = "ENGINE", spn = 676, warning = 5, critical = 5 },
-            ALTERNATOR = { ecu = "DASHBOARD", spn = 167, warning = 18, critical = 1 },
             TRANSMISSION_PUMP_MALFUNCTION = { ecu = "TRANSMISSION", spn = 127, warning = 18, critical = 1 },
             HYDROSTATIC_UNIT_MALFUNCTION = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             CVT_HYDRAULIC_CONTROL_VALVE_MALFUNCTION = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
@@ -1545,8 +1619,7 @@ RMS_Config = {
             HV_INSULATION_LOSS = { ecu = "TRACTION_BATTERY", spn = 8432, warning = 18, critical = 1 },
             TRACTION_BATTERY_CELL_FAULT = { ecu = "TRACTION_BATTERY", spn = 5923, warning = 18, critical = 1 },
             HV_CONTACTOR_FAILURE = { ecu = "TRACTION_BATTERY", spn = 8091, warning = 7, critical = 7 },
-            ENGINE_THERMAL_PROTECTION = { ecu = "ENGINE", spn = 110, warning = 0, critical = 0 },
-            VOLTAGE_SAG = { ecu = "ENGINE", spn = 168, warning = 1, critical = 1 },
+            ENGINE_THERMAL_PROTECTION = { ecu = "ENGINE", spn = 110, warning = 16, critical = 0 },
             POWERSHIFT_CLUTCH_FAILURE = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             POWERSHIFT_REVERSER_FAILURE = { ecu = "TRANSMISSION", spn = 526, warning = 7, critical = 7 },
             TRANSMISSION_CONTROL_FAILURE = { ecu = "TRANSMISSION", spn = 4217, warning = 7, critical = 7 },
@@ -1579,9 +1652,11 @@ RMS_Config = {
             PID_TARGET_TEMP = 60,
             OVERHEAT_THRESHOLD = 70,
             OVERHEAT_FULL_EFFECT = 100,
-            TELLTALE = { WARNING = 75, CRITICAL = 85 }
+            TELLTALE = { WARNING = 75, CRITICAL = 80 },
+            DERATE = { START = 80, CUT = 100 }
         },
         BATTERY_COLD_STAGES = { 10, 0, -10, -20 },
+        BATTERY_HOT = { WARNING = 45, START = 50, CUT = 55, RESUME = 50 },
 
         BATTERY_CAPACITY_FADE = 0.20,
         CHARGE_ACCEPTANCE_CURVE = { { -10, 0.2 }, { 0, 0.5 }, { 10, 1.0 } },
@@ -1675,11 +1750,9 @@ local function logSettingsDebug(text, ...)
     end
 end
 
--- settings the savegame keeps and the server shares
 RMS_Config.SHARED_SETTINGS = {
     { group = "CORE", field = "BASE_SERVICE_WEAR", isFloat = true },
     { group = "CORE", field = "BASE_SYSTEMS_WEAR", isFloat = true },
-    { group = "CORE", field = "ENABLE_WARNING_MESSAGES" },
     { group = "MAINTENANCE", field = "INSTANT_INSPECTION" },
     { group = "MAINTENANCE", field = "INSTANT_MAINTENANCE_REPAIR" },
     { group = "MAINTENANCE", field = "INSTANT_BODYWORK" },
@@ -1693,15 +1766,54 @@ RMS_Config.SHARED_SETTINGS = {
     { group = "WORKSHOP", field = "CLOSE_HOUR", isFloat = true },
     { group = "DRIVETRAIN", field = "ENABLED", element = "DRIVETRAIN_ENABLED" },
     { group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED", element = "DRIVETRAIN_PARKBRAKE_ENABLED" },
-    { group = "EXHAUST", field = "ENABLED", element = "EXHAUST_SMOKE_ENABLED" },
     { field = "DEBUG", element = "DEBUG_MODE" }
 }
 
+RMS_Config.PLAYER_SETTINGS = {
+    { group = "EXHAUST", field = "ENABLED", element = "EXHAUST_SMOKE_ENABLED" }
+}
+RMS_Config.playerFile = "player.xml"
+
+local modName = g_currentModName
+
 ---Returns the table of the configuration holding a setting
--- @param table setting entry of RMS_Config.SHARED_SETTINGS
+-- @param table setting entry of RMS_Config.SHARED_SETTINGS or RMS_Config.PLAYER_SETTINGS
 -- @return table table table holding the setting
 function RMS_Config.getSettingTable(setting)
     return setting.group ~= nil and RMS_Config[setting.group] or RMS_Config
+end
+
+---Writes settings under the root of a settings file
+-- @param integer xmlFile settings file
+-- @param string root root of the file
+-- @param table settings settings to write
+local function writeSettings(xmlFile, root, settings)
+    for _, setting in ipairs(settings) do
+        local key, value = root .. "." .. (setting.element or setting.field), RMS_Config.getSettingTable(setting)[setting.field]
+        if setting.isFloat then
+            setXMLFloat(xmlFile, key, value)
+        else
+            setXMLBool(xmlFile, key, value)
+        end
+    end
+end
+
+---Reads settings under the root of a settings file, a missing one keeping its value
+-- @param integer xmlFile settings file
+-- @param string root root of the file
+-- @param table settings settings to read
+local function readSettings(xmlFile, root, settings)
+    for _, setting in ipairs(settings) do
+        local key, value = root .. "." .. (setting.element or setting.field), nil
+        if setting.isFloat then
+            value = getXMLFloat(xmlFile, key)
+        else
+            value = getXMLBool(xmlFile, key)
+        end
+        if value ~= nil then
+            RMS_Config.getSettingTable(setting)[setting.field] = value
+        end
+    end
 end
 
 ---Writes the settings file
@@ -1715,16 +1827,7 @@ local function writeConfigFile(xmlFileName)
 
     local root = "realisticMechanicalSystems"
     setXMLInt(xmlFile, root .. "#saveVersion", RMS_Config.CONFIG_VERSION)
-
-    for _, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        local key, value = root .. "." .. (setting.element or setting.field), RMS_Config.getSettingTable(setting)[setting.field]
-        if setting.isFloat then
-            setXMLFloat(xmlFile, key, value)
-        else
-            setXMLBool(xmlFile, key, value)
-        end
-    end
-
+    writeSettings(xmlFile, root, RMS_Config.SHARED_SETTINGS)
     RMS_Welcome.saveToXMLFile(xmlFile, root .. ".welcome")
 
     saveXMLFile(xmlFile)
@@ -1766,23 +1869,50 @@ function RMS_Config.loadFromXMLFile()
     local root = "realisticMechanicalSystems"
     RMS_Config.loadedConfigVersion = getXMLInt(xmlFile, root .. "#saveVersion") or 0
     logSettingsDebug("LOAD VERSION %s CURRENT %s", RMS_Config.loadedConfigVersion, RMS_Config.CONFIG_VERSION)
-    for _, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        local key, value = root .. "." .. (setting.element or setting.field), nil
-        if setting.isFloat then
-            value = getXMLFloat(xmlFile, key)
-        else
-            value = getXMLBool(xmlFile, key)
-        end
-        if value ~= nil then
-            RMS_Config.getSettingTable(setting)[setting.field] = value
-        end
-    end
+    readSettings(xmlFile, root, RMS_Config.SHARED_SETTINGS)
 
     if g_currentMission:getIsServer() then
         RMS_Welcome.loadFromXMLFile(xmlFile, root .. ".welcome")
     end
 
     RMS_Config.applyLoadedVersion()
+    delete(xmlFile)
+end
+
+---Writes the settings of the local player in his profile
+function RMS_Config.savePlayerSettings()
+    local folder = getUserProfileAppPath() .. "modSettings"
+    if not fileExists(folder) then
+        createFolder(folder)
+    end
+    folder = folder .. "/" .. modName
+    if not fileExists(folder) then
+        createFolder(folder)
+    end
+
+    local xmlFile = createXMLFile("realisticMechanicalSystems", folder .. "/" .. RMS_Config.playerFile, "realisticMechanicalSystems")
+    if xmlFile == 0 then
+        logSettingsDebug("SAVE ERROR - createXMLFile failed for the player settings")
+        return
+    end
+    writeSettings(xmlFile, "realisticMechanicalSystems", RMS_Config.PLAYER_SETTINGS)
+    saveXMLFile(xmlFile)
+    delete(xmlFile)
+end
+
+---Reads the settings of the local player from his profile
+function RMS_Config.loadPlayerSettings()
+    local xmlFileName = getUserProfileAppPath() .. "modSettings/" .. modName .. "/" .. RMS_Config.playerFile
+    if not fileExists(xmlFileName) then
+        return
+    end
+
+    local xmlFile = loadXMLFile("realisticMechanicalSystems", xmlFileName)
+    if xmlFile == 0 then
+        logSettingsDebug("LOAD ERROR - loadXMLFile failed for the player settings")
+        return
+    end
+    readSettings(xmlFile, "realisticMechanicalSystems", RMS_Config.PLAYER_SETTINGS)
     delete(xmlFile)
 end
 

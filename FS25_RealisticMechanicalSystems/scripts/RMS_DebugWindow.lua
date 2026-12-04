@@ -62,7 +62,7 @@ local COLOR = {
 }
 -- causes of a card in order of their share
 local CAUSE_COLORS = {srgb("4fb4dc"), srgb("b48ae8"), srgb("45c79c"), srgb("e384bd"), srgb("8f9bf2"), srgb("d9b25a"), srgb("6fd0d6")}
-local LAMP_COLORS = {COLOR.red, COLOR.orange, COLOR.blue, COLOR.label}
+local LAMP_COLORS = {COLOR.red, COLOR.orange, COLOR.blue, COLOR.ok}
 
 RMS_DebugWindow.isOpen = false
 RMS_DebugWindow.view = 1 -- index of VIEW_NAMES, the overview first
@@ -820,18 +820,15 @@ local function drawDashboard(reading, x, y, w, h)
     section("LAMPS LIT")
     local lamps = {}
     for _, lamp in ipairs(alerts.lamps) do
-        local color = LAMP_COLORS[lamp.color] or COLOR.label
-        table.insert(lamps, {text = lamp.text, color = color, dot = true})
+        table.insert(lamps, {text = lamp.text, color = LAMP_COLORS[lamp.color], dot = true})
     end
     list(lamps)
-    for _, entry in ipairs({{"DISPLAY", "codes the dashboard shows", alerts.display}, {"CODES", "what the diagnostic tool reads", alerts.codes}}) do
-        section(entry[1], entry[2])
-        local codes = {}
-        for _, text in ipairs(entry[3]) do
-            table.insert(codes, {text = text, color = text:find("hidden", 1, true) and COLOR.label or COLOR.text, background = COLOR.chip})
-        end
-        list(codes)
+    section("CODES", "what the diagnostic tool reads")
+    local codes = {}
+    for _, text in ipairs(alerts.codes) do
+        table.insert(codes, {text = text, color = text:find("hidden", 1, true) and COLOR.label or COLOR.text, background = COLOR.chip})
     end
+    list(codes)
     section("EFFECTS", "what the faults change")
     local effects = {}
     for _, effect in ipairs(alerts.effects) do

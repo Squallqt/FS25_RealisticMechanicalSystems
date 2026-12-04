@@ -6,6 +6,7 @@ RMS_InspectionDialog = {}
 local RMS_InspectionDialog_mt = Class(RMS_InspectionDialog, MessageDialog)
 
 local OK, NOT_REQUIRED = "rms_inspection_ok", "rms_inspection_status_not_required"
+local LONG_OVERDUE_INTERVALS = 1.5
 
 -- statuses by severity: watch, worse, serious, stop
 local SEVERITY = {}
@@ -164,12 +165,12 @@ end
 
 ---Marks the fluids whose service clock ran past its interval
 function Report:readServiceClocks()
-    local threshold = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
     for _, clock in ipairs(self.vehicle:getServiceClocks()) do
-        local level = self.spec[clock.levelKey]
-        if level < threshold then
+        local reading = self.vehicle:readServiceClock(clock)
+        if reading.overdue then
             for _, circuit in ipairs(clock.circuits) do
-                self:mark(circuit, level < threshold / 2 and "rms_inspection_status_change_long_overdue" or "rms_inspection_status_change_overdue")
+                self:mark(circuit, reading.progress >= LONG_OVERDUE_INTERVALS
+                    and "rms_inspection_status_change_long_overdue" or "rms_inspection_status_change_overdue")
             end
             self:note("rms_inspection_hint_service_" .. clock.key)
         end

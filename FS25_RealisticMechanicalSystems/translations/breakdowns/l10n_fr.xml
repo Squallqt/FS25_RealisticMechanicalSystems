@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Défaut"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Le système fonctionne normalement, mais l'inspection a révélé une pièce défectueuse. La pièce n'offre plus de marge de sécurité, un remplacement préventif est recommandé pour éviter une panne soudaine."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batterie trop faible"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Batterie de traction froide : autonomie et puissance réduites"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Le système fonctionne normalement, mais repose entièrement sur une réparation de fortune. Pour éviter une panne sous charge, un remplacement complet des pièces est recommandé dès que possible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Roulements de turbocompresseur usés. Un léger sifflement est audible et une légère perte de puissance est constatée à haut régime."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Fuites au niveau des joints du turbocompresseur. Perte de puissance notable, augmentation de la consommation de carburant."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Le moteur est passé en mode de protection. La puissance est bridée le temps que la température redescende."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protection anti-surchauffe : puissance réduite"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protection anti-surchauffe se renforce. Le moteur ne délivre plus que la moitié de sa puissance."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Protection anti-surchauffe : puissance réduite de moitié"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Dysfonctionnement léger de la pompe à huile. La pression d'huile est réduite, le couple moteur baisse légèrement, la température moteur augmente et des cognements mécaniques peuvent apparaître."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Dysfonctionnement modéré de la pompe à huile. La pression d'huile est insuffisante, le couple moteur diminue nettement, la température moteur augmente et les cognements mécaniques sont clairement audibles."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Dysfonctionnement sévère de la pompe à huile. La pression d'huile est critique, le couple moteur chute fortement, une surchauffe est probable, les cognements mécaniques sont sévères et des calages peuvent se produire."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Dysfonctionnement léger de la pompe à huile. La pression d'huile baisse légèrement."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Dysfonctionnement modéré de la pompe à huile. La pression d'huile est basse et le voyant d'huile peut s'allumer au ralenti moteur chaud."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Dysfonctionnement sévère de la pompe à huile. La pression d'huile est critique et le voyant d'huile s'allume de plus en plus souvent, jusqu'à rester allumé."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Défaillance critique de la pompe à huile. La circulation d'huile est insuffisante pour un fonctionnement sûr du moteur et tout démarrage ou fonctionnement supplémentaire est impossible."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Moteur calé"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Dysfonctionnement léger de l'ECU. Puissance moteur légèrement réduite."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Défaillance sévère de la pompe à eau. La circulation insuffisante expose le moteur à la surchauffe."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Défaillance critique de la pompe à eau. La circulation est gravement compromise et le refroidissement très réduit."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Défaillance légère de la pompe à eau. De légères traces de liquide de refroidissement apparaissent autour du joint de la pompe à eau."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Défaillance modérée de la pompe à eau. Le liquide de refroidissement fuit par le joint de la pompe à eau ; le niveau baisse et la circulation devient moins efficace."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Défaillance sévère de la pompe à eau. La fuite par le joint de la pompe à eau laisse des traces importantes autour de la pompe ; le niveau baisse et la circulation réduite accentue le risque de surchauffe."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Défaillance modérée de la pompe à eau. Le liquide de refroidissement fuit par le joint de la pompe à eau ; le niveau baisse."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Défaillance sévère de la pompe à eau. La fuite par le joint de la pompe à eau laisse des traces importantes autour de la pompe ; le niveau baisse vite et le moteur risque la surchauffe."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Défaillance critique de la pompe à eau. Le joint de la pompe à eau fuit abondamment ; le circuit perd son liquide et la circulation ne permet plus de refroidir correctement le moteur."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Défaillance légère de la pompe à eau. Le défaut est encore peu perceptible et nécessite un contrôle."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Défaillance modérée de la pompe à eau. Le roulement de la pompe prend du jeu et la circulation diminue."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Défaillance sévère de la pompe à eau. La circulation insuffisante expose le moteur à la surchauffe."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Défaillance critique de la pompe à eau. La circulation est gravement compromise et le refroidissement très réduit."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Défaillance modérée de la pompe à eau. Le roulement de la pompe prend du jeu et gronde."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Défaillance sévère de la pompe à eau. Le roulement de la pompe gronde fort et le liquide de refroidissement suinte par le trou de purge."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Défaillance critique de la pompe à eau. Le roulement de la pompe est grippé : la pompe ne tourne plus, la courroie patine sur sa poulie et le moteur chauffe vite."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Défaillance légère du faisceau du radiateur. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Défaillance modérée du faisceau du radiateur. Le faisceau évacue moins bien la chaleur du liquide."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Défaillance sévère du faisceau du radiateur. Le faisceau évacue mal la chaleur et le risque de surchauffe augmente."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Défaillance critique du joint de culasse. Une fuite importante par le joint de culasse envoie du liquide de refroidissement dans l'huile et prive le circuit du liquide nécessaire au refroidissement."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Défaillance légère des coussinets de vilebrequin. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Défaillance modérée des coussinets de vilebrequin. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Défaillance critique des coussinets de vilebrequin. Un coussinet de vilebrequin a grippé, bloquant le moteur."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Défaillance légère des coussinets de vilebrequin. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Défaillance modérée des coussinets de vilebrequin. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de vilebrequin. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Défaillance critique des coussinets de vilebrequin. Le revêtement d'un coussinet de vilebrequin a fondu et le moteur est arrêté."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Défaillance légère des coussinets de bielle. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Défaillance modérée des coussinets de bielle. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Défaillance critique des coussinets de bielle. Un coussinet de bielle a grippé, bloquant le moteur."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Défaillance légère des coussinets de bielle. La surface présente une altération visible au contrôle."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Défaillance modérée des coussinets de bielle. Le jeu du coussinet augmente."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et échauffement."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Défaillance sévère des coussinets de bielle. Le film d'huile est dégradé, avec cognement et chute de la pression d'huile."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Défaillance critique des coussinets de bielle. Le revêtement d'un coussinet de bielle a fondu et le moteur est arrêté."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tension du circuit insuffisante"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Usure prématurée de la pompe d'alimentation. Légère diminution de la puissance du moteur et augmentation de la consommation de carburant."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Baisse de la pression de carburant. Perte de puissance notable, consommation de carburant plus élevée et calages occasionnels du moteur."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Pression de carburant critique. Perte de puissance importante, consommation de carburant très élevée et calages fréquents du moteur."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Récolte impossible : un organe est cassé"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Bourrage : la récolte s'est arrêtée"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Broyeur cassé : la paille tombe en andain"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Broyeur cassé : la paille tombe sans être broyée"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Usure naissante des courroies des organes. Elles patinent un peu sous la charge."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Usure modérée des courroies des organes. Un organe ralentit sous la charge et l'alarme de régime arrête parfois la récolte."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Usure sévère des courroies des organes. Le débit baisse et les arrêts se répètent."/>

@@ -45,7 +45,7 @@
         </GuiElement>
         <GuiElement profile="rms_cardFoot" size="328px 56px">
             <Text profile="rms_workshopCenteredDetail" position="20px 0px" size="288px 24px" textMaxNumLines="1" text="$l10n_rms_ws_label_last_check" />
-            <RoundCorner profile="rms_workshopValuePillCentered" position="40px -26px" size="248px 30px" />
+            <RoundCorner profile="rms_workshopCenteredPillOnCard" position="40px -26px" size="248px 30px" />
             <Text profile="rms_workshopPillValue" id="lastCheckValue" position="52px -26px" size="224px 30px" />
         </GuiElement>
     </GuiElement>

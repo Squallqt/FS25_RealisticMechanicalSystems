@@ -532,6 +532,9 @@ function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, opti
                 kitParts = repairLine.kitParts, wornParts = repairLine.wornParts, months = repairLine.warrantyReason == "part"
                     and vehicle.spec_RealisticMechanicalSystems.partWarranty[repairLine.breakdownId] - vehicle.age or nil })
         end
+        if RealisticMechanicalSystems.getRepairClearsFaultCodes(vehicle, workshopType) then
+            table.insert(lines, { kind = "clearCodes", key = "", liters = 0, price = 0 })
+        end
     elseif serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE then
         for _, maintenanceLine in ipairs(vehicle:getMaintenancePriceLines(optionOne, optionTwo, workshopType)) do
             table.insert(lines, { kind = maintenanceLine.kind, key = maintenanceLine.key or "", liters = 0, price = maintenanceLine.price })
@@ -795,6 +798,8 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
         elseif line.kind == "service" then
             local labelKey = (serviceType == R.STATUS.BODYWORK or serviceType == R.STATUS.REMAP) and optionOne or "rms_log_invoice_workshop_flat_rate"
             table.insert(groups, { label = g_i18n:getText(labelKey), price = price, lines = {} })
+        elseif line.kind == "clearCodes" then
+            table.insert(groups, { label = g_i18n:getText("rms_diagnostic_clear_log_title"), value = g_i18n:getText("rms_ws_quote_included"), lines = {} })
         end
     end
     -- a flat rate alone repeats the price

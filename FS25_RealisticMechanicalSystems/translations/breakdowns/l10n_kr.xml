@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="결함"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="시스템은 정상 작동 중이지만 점검에서 결함 부품이 발견되었습니다. 이 부품에는 더 이상 안전 여유가 없으므로 갑작스러운 고장을 방지하기 위해 예방적 교체를 권장합니다."/>
         <text name="rms_breakdowns_dead_battery_message" text="배터리 전력 부족"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="구동 배터리 저온: 주행 가능 거리 및 출력 감소"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="시스템은 정상 작동 중이지만 전적으로 임시 수리에 의존하고 있습니다. 부하 시 고장을 방지하려면 가능한 한 빨리 부품을 완전히 교체하는 것이 좋습니다."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="터보차저 베어링이 마모되었습니다. 희미한 휘파람 소리가 들리며 고회전 영역에서 출력이 약간 떨어집니다."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="터보차저 씰에서 누출이 발생합니다. 확연한 출력 손실과 연료 소비 증가가 나타납니다."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="엔진이 보호 모드로 전환되었습니다. 온도가 내려갈 때까지 출력이 제한됩니다."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="과열 보호: 출력 제한"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="과열 보호가 강화됩니다. 엔진 출력이 절반으로 줄었습니다."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="과열 보호: 출력 절반으로 제한"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="오일 펌프가 약간 오작동합니다. 오일 압력이 낮아지고 토크가 약간 감소하며 엔진 온도가 올라가고 노킹이 발생할 수 있습니다."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="오일 펌프가 중간 정도로 오작동합니다. 오일 압력이 부족하고 엔진 토크가 확연히 감소하며 엔진 온도가 상승하고 기계적 노킹음이 명확히 들립니다."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="오일 펌프가 심하게 오작동합니다. 오일 압력이 임계 수준으로 낮고 엔진 토크가 크게 떨어지며 과열 가능성이 높고 심한 기계적 노킹과 엔진 정지가 발생할 수 있습니다."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="오일 펌프가 약간 오작동합니다. 오일 압력이 약간 낮아집니다."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="오일 펌프가 중간 정도로 오작동합니다. 오일 압력이 낮아 엔진이 뜨거울 때 공회전 중 오일 경고등이 켜질 수 있습니다."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="오일 펌프가 심하게 오작동합니다. 오일 압력이 임계 수준으로 낮고 오일 경고등이 점점 더 자주 켜지다가 계속 켜져 있게 됩니다."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="오일 펌프에 임계 고장이 발생했습니다. 엔진을 안전하게 작동하기에는 오일 순환이 부족하여 시동하거나 계속 운행할 수 없습니다."/>
         <text name="rms_breakdowns_engine_stalled_message" text="엔진 정지됨"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="ECU가 약간 오작동합니다. 엔진 출력이 약간 감소합니다."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="워터 펌프가 심하게 오작동합니다. 순환이 부족하여 과열 위험이 있습니다."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="워터 펌프에 임계 고장이 발생했습니다. 순환이 크게 손상되어 열 교환 성능이 크게 저하됩니다."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="워터 펌프가 약간 오작동합니다. 워터 펌프 씰 주변에 적은 양의 열 교환액 흔적이 나타납니다."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="워터 펌프가 중간 정도로 오작동합니다. 열 교환액이 워터 펌프 씰에서 누출되어 액체 수준이 낮아지고 순환 성능이 떨어집니다."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="워터 펌프가 심하게 오작동합니다. 워터 펌프 씰의 누출이 펌프 주변에 많은 흔적을 남기고 액체 수준이 낮아져 순환이 줄고 과열 위험이 증가합니다."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="워터 펌프가 중간 정도로 오작동합니다. 열 교환액이 워터 펌프 씰에서 누출되어 액체 수준이 낮아집니다."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="워터 펌프가 심하게 오작동합니다. 워터 펌프 씰의 누출이 펌프 주변에 많은 흔적을 남기고 액체 수준이 빠르게 낮아져 엔진이 과열될 위험이 있습니다."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="워터 펌프에 임계 고장이 발생했습니다. 워터 펌프 씰에서 많은 액체가 누출되어 회로의 액체가 부족해지고 순환으로 엔진의 열을 충분히 낮출 수 없습니다."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="워터 펌프가 약간 오작동합니다. 고장이 아직 잘 드러나지 않아 점검이 필요합니다."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="워터 펌프가 중간 정도로 오작동합니다. 펌프 베어링 간격이 증가하여 순환이 줄어듭니다."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="워터 펌프가 심하게 오작동합니다. 순환이 부족하여 과열 위험이 있습니다."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="워터 펌프에 임계 고장이 발생했습니다. 순환이 크게 손상되어 열 교환 성능이 크게 저하됩니다."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="워터 펌프가 중간 정도로 오작동합니다. 펌프 베어링에 유격이 생겨 웅웅거리는 소리가 납니다."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="워터 펌프가 심하게 오작동합니다. 펌프 베어링에서 큰 소리가 나고 배수 구멍으로 열 교환액이 스며 나옵니다."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="워터 펌프에 임계 고장이 발생했습니다. 펌프 베어링이 고착되어 펌프가 더 이상 돌지 않고, 벨트가 풀리에서 미끄러지며 엔진이 빠르게 과열됩니다."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="라디에이터 코어가 약간 오작동합니다. 점검으로 표면 손상을 확인할 수 있습니다."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="라디에이터 코어가 중간 정도로 오작동합니다. 액체에서 방출하는 열이 줄어듭니다."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="라디에이터 코어가 심하게 오작동합니다. 코어의 열 방출이 나빠져 과열 위험이 증가합니다."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="헤드 개스킷에 임계 고장이 발생했습니다. 이 부품의 큰 누출이 열 교환액을 오일로 보내 회로에 열 교환에 필요한 액체가 부족해집니다."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="주 베어링이 약간 오작동합니다. 점검으로 표면 손상을 확인할 수 있습니다."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="주 베어링이 중간 정도로 오작동합니다. 베어링 간격이 증가합니다."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="주 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음과 열이 발생합니다."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="주 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음이 나고 오일 압력이 떨어집니다."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="주 베어링에 임계 고장이 발생했습니다. 주 베어링이 고착되어 엔진이 정지했습니다."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="주 베어링이 약간 오작동합니다. 점검으로 표면 손상을 확인할 수 있습니다."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="주 베어링이 중간 정도로 오작동합니다. 베어링 간격이 증가합니다."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="주 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음과 열이 발생합니다."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="주 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음이 나고 오일 압력이 떨어집니다."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="주 베어링에 임계 고장이 발생했습니다. 주 베어링 표면이 녹아 엔진이 정지했습니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="연결봉 베어링이 약간 오작동합니다. 점검으로 표면 손상을 확인할 수 있습니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="연결봉 베어링이 중간 정도로 오작동합니다. 베어링 간격이 증가합니다."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="연결봉 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음과 열이 발생합니다."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="연결봉 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음이 나고 오일 압력이 떨어집니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="연결봉 베어링에 임계 고장이 발생했습니다. 연결봉 베어링이 고착되어 엔진이 정지했습니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="연결봉 베어링이 약간 오작동합니다. 점검으로 표면 손상을 확인할 수 있습니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="연결봉 베어링이 중간 정도로 오작동합니다. 베어링 간격이 증가합니다."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="연결봉 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음과 열이 발생합니다."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="연결봉 베어링이 심하게 오작동합니다. 유막이 손상되어 타격음이 나고 오일 압력이 떨어집니다."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="연결봉 베어링에 임계 고장이 발생했습니다. 연결봉 베어링 표면이 녹아 엔진이 정지했습니다."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="시스템 전압 부족"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="연료 공급 펌프가 조기에 마모되었습니다. 엔진 출력이 약간 낮아지고 연료 소비가 늘어납니다."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="연료 압력이 낮아집니다. 확연한 출력 손실과 연료 소비 증가, 간헐적인 엔진 정지가 발생합니다."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="연료 압력이 임계 수준입니다. 심각한 출력 손실과 매우 높은 연료 소비, 빈번한 엔진 정지가 발생합니다."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="수확 불가: 수확 부품이 고장 났습니다"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="막힘: 수확이 멈췄습니다"/>
         <text name="rms_breakdowns_chopper_failure_message" text="초퍼 고장: 짚이 줄지어 떨어집니다"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="초퍼 고장: 짚이 잘리지 않고 떨어집니다"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="구동 벨트의 초기 마모입니다. 부하가 걸리면 조금 미끄러집니다."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="구동 벨트가 중간 정도로 마모되었습니다. 부하가 걸리면 한 부품의 회전이 떨어지고 회전수 경보로 때때로 수확이 중단됩니다."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="구동 벨트가 심하게 마모되었습니다. 처리량이 떨어지고 정지가 계속 반복됩니다."/>

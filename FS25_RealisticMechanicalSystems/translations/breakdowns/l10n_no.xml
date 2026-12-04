@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defekt"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Systemet virker normalt, men inspeksjonen har avdekket en defekt del. Delen har ingen sikkerhetsmargin igjen, og en forebyggende utskifting anbefales for å unngå en plutselig svikt."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteriet er for svakt"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Traksjonsbatteri kaldt: redusert rekkevidde og effekt"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Systemet virker normalt, men hviler helt på en nødreparasjon. For å unngå en svikt under belastning anbefales en full utskifting av delene så snart som mulig."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Slitte turboladerlagre. En svak hvining kan høres, og det er et lett effekttap ved høyt turtall."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Utette pakninger i turboladeren. Merkbart effekttap og økt drivstofforbruk."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Motoren har gått i beskyttelsesmodus. Effekten er begrenset til temperaturen faller igjen."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Overopphetingsvern: redusert effekt"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Overopphetingsvernet griper hardere inn. Motoren leverer bare halvparten av effekten sin."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Overopphetingsvern: halvert effekt"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lett feilfunksjon i oljepumpen. Oljetrykket er lavere, motormomentet faller litt, motortemperaturen stiger, og det kan oppstå mekaniske bankelyder."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat feilfunksjon i oljepumpen. Oljetrykket er utilstrekkelig, motormomentet faller tydelig, motortemperaturen stiger, og de mekaniske bankelydene er klart hørbare."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig feilfunksjon i oljepumpen. Oljetrykket er kritisk, motormomentet faller kraftig, overoppheting er sannsynlig, bankelydene er voldsomme, og motoren kan stoppe."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Lett feilfunksjon i oljepumpen. Oljetrykket faller litt."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Moderat feilfunksjon i oljepumpen. Oljetrykket er lavt, og oljelampen kan tennes på tomgang når motoren er varm."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Alvorlig feilfunksjon i oljepumpen. Oljetrykket er kritisk lavt, og oljelampen tennes stadig oftere, til den lyser hele tiden."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kritisk svikt i oljepumpen. Oljesirkulasjonen er utilstrekkelig til sikker drift av motoren, og verken start eller videre drift er mulig."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motoren stoppet"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Lett feilfunksjon i ECU-en. Motoreffekten er litt redusert."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Alvorlig svikt i vannpumpen. Utilstrekkelig sirkulasjon gir fare for overoppheting."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kritisk svikt i vannpumpen. Sirkulasjonen er sterkt svekket, og kjølingen er svært redusert."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Lett svikt i vannpumpen. Det vises lette spor av kjølevæske rundt vannpumpens tetning."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderat svikt i vannpumpen. Kjølevæske lekker gjennom vannpumpens tetning; nivået synker, og sirkulasjonen blir mindre effektiv."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Alvorlig svikt i vannpumpen. Lekkasjen ved vannpumpens tetning etterlater tydelige spor rundt pumpen; nivået synker, og den svakere sirkulasjonen øker faren for overoppheting."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Moderat svikt i vannpumpen. Kjølevæske lekker gjennom vannpumpens tetning; nivået synker."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Alvorlig svikt i vannpumpen. Lekkasjen ved vannpumpens tetning etterlater tydelige spor rundt pumpen; nivået synker raskt, og motoren står i fare for overoppheting."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kritisk svikt i vannpumpen. Vannpumpens tetning lekker kraftig; kretsen mister væske, og sirkulasjonen kan ikke lenger kjøle motoren ordentlig."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Lett svikt i vannpumpen. Feilen er ennå knapt merkbar og krever kontroll."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderat svikt i vannpumpen. Pumpelageret får slark, og sirkulasjonen avtar."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Alvorlig svikt i vannpumpen. Utilstrekkelig sirkulasjon gir fare for overoppheting."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritisk svikt i vannpumpen. Sirkulasjonen er sterkt svekket, og kjølingen er svært redusert."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Moderat svikt i vannpumpen. Pumpelageret får slark og durer."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Alvorlig svikt i vannpumpen. Pumpelageret durer kraftig, og kjølevæske siver ut av dreneringshullet."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kritisk svikt i vannpumpen. Pumpelageret har skåret seg: pumpen går ikke rundt lenger, remmen slurer på remskiven, og motoren blir raskt overopphetet."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lett svikt i radiatorkjernen. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Moderat svikt i radiatorkjernen. Den avgir mindre varme."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Alvorlig svikt i radiatorkjernen. Den avgir varme dårlig, og faren for overoppheting øker."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kritisk svikt i toppakningen. En stor lekkasje gjennom den sender kjølevæske inn i oljen og fratar kretsen væsken som trengs til kjøling."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Lett svikt i veivaksellagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Moderat svikt i veivaksellagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kritisk svikt i veivaksellagrene. Et veivaksellager har kjørt seg fast og blokkert motoren."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Lett svikt i veivaksellagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Moderat svikt i veivaksellagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Alvorlig svikt i veivaksellagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kritisk svikt i veivaksellagrene. Belegget på et veivaksellager har smeltet, og motoren har stanset."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Lett svikt i rådelagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Moderat svikt i rådelagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kritisk svikt i rådelagrene. Et rådelager har kjørt seg fast og blokkert motoren."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Lett svikt i rådelagrene. Kontrollen viser en skadet overflate."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Moderat svikt i rådelagrene. Lagerslarken øker."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og varme."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Alvorlig svikt i rådelagrene. Oljefilmen er svekket, med banking og fallende oljetrykk."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kritisk svikt i rådelagrene. Belegget på et rådelager har smeltet, og motoren har stanset."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Utilstrekkelig spenning i kretsen"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="For tidlig slitasje på fødepumpen. Lett nedsatt motoreffekt og økt drivstofforbruk."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Fallende drivstofftrykk. Merkbart effekttap, høyere drivstofforbruk og motorstopp nå og da."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Kritisk drivstofftrykk. Stort effekttap, svært høyt drivstofforbruk og hyppige motorstopp."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Høsting umulig: en høstedel er ødelagt"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tetting: høstingen har stoppet"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmkutter ødelagt: halmen faller i streng"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Halmkutter ødelagt: halmen faller ukuttet"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begynnende slitasje på drivreimene. De slurer litt under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderat slitasje på drivreimene. En del mister turtall under belastning, og turtallsalarmen stopper av og til høstingen."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Alvorlig slitasje på drivreimene. Kapasiteten faller, og stoppene kommer igjen og igjen."/>

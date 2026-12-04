@@ -541,33 +541,33 @@ RMS_Breakdowns.EffectApplicators.ENGINE_HESITATION_CHANCE = {
     end
 }
 
----Tells whether the driver brakes with the drive axis
+---Tells whether the game makes a brake of the drive axis
 -- @param table vehicle vehicle
 -- @param float axisForward drive axis
--- @param boolean isManualDirection true when the driver changes direction by hand
--- @return boolean isBraking true while braking
-local function getIsBraking(vehicle, axisForward, isManualDirection)
-    if isManualDirection then
-        return axisForward < -0.01
+-- @param float dt time of the step (ms)
+-- @return boolean isBraking true when the axis brakes
+local function getIsBraking(vehicle, axisForward, dt)
+    if math.abs(axisForward) < 0.001 then
+        return false
     end
-    return vehicle.movingDirection ~= 0 and axisForward ~= 0 and math.sign(vehicle.movingDirection) ~= math.sign(axisForward)
-end
-
----Returns the throttle held to a limit, in automatic direction on the pedal the machine rolls on
--- @param table vehicle vehicle
--- @param float axisForward drive axis
--- @param float limit highest throttle
--- @param boolean isManualDirection true when the driver changes direction by hand
--- @return float axisForward drive axis
-local function limitThrottle(vehicle, axisForward, limit, isManualDirection)
-    if math.abs(axisForward) <= limit then
-        return axisForward
-    elseif isManualDirection then
-        return math.min(axisForward, limit)
-    elseif math.sign(vehicle.movingDirection) == math.sign(axisForward) then
-        return math.sign(axisForward) * limit
+    local acceleration = axisForward * vehicle.spec_drivable.reverserDirection
+    if vehicle:getIsManualDirectionChangeActive() then
+        if axisForward < 0 then
+            return true
+        end
+        acceleration = axisForward * vehicle.spec_motorized.motor.currentDirection
     end
-    return axisForward
+    local speed = vehicle.lastSpeedReal * vehicle.movingDirection
+    local direction = vehicle.nextMovingDirection or 0
+    if direction * speed < -0.0014 then -- 5 km/h
+        direction = 0
+    end
+    local sign = math.sign(acceleration)
+    local canTurn = speed * sign > -0.0003 and (g_currentMission.missionInfo.stopAndGoBraking or direction == 0) -- 1.08 km/h
+    if sign == direction or canTurn then
+        return (vehicle.nextMovingDirectionTimer or 0) > dt
+    end
+    return true
 end
 
 ---Plays the squeal of worn friction as a hard stop passes through town speed
@@ -605,28 +605,25 @@ local function seizeWheel(vehicle, intensity)
         math.max(physics.rotationDamping * (3 + 4 * intensity), 5))
 end
 
----Applies the pedal effects and the wheel seizure to the physics step
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @param float axisForward forward axis
--- @param float axisSide side axis
--- @param boolean doHandbrake true to apply the handbrake
--- @param float dt time of the step (ms)
--- @return float acceleration what the game's function returns
+---
 function RMS_Breakdowns.updateVehiclePhysics(vehicle, superFunc, axisForward, axisSide, doHandbrake, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local effects = spec.activeEffects
-    local isManualDirection = vehicle:getDirectionChangeMode() == VehicleMotor.DIRECTION_CHANGE_MODE_MANUAL
-    local cough = spec.effectStates.ENGINE_HESITATION_CHANCE
-    if cough ~= nil and cough.status == "CHOKING" then
-        axisForward = axisForward * (1 - effects.ENGINE_HESITATION_CHANCE.extraData.amplitude)
+    local isBraking = getIsBraking(vehicle, axisForward, dt)
+    if not isBraking then
+        local cough = spec.effectStates.ENGINE_HESITATION_CHANCE
+        if cough ~= nil and cough.status == "CHOKING" then
+            axisForward = axisForward * (1 - effects.ENGINE_HESITATION_CHANCE.extraData.amplitude)
+        end
+        local limp = effects.ENGINE_LIMP_EFFECT
+        if limp ~= nil then
+            axisForward = math.clamp(axisForward, -1 - limp.value, 1 + limp.value)
+        end
     end
-    if effects.ENGINE_LIMP_EFFECT ~= nil then
-        axisForward = limitThrottle(vehicle, axisForward, 1 + effects.ENGINE_LIMP_EFFECT.value, isManualDirection)
-    end
+    axisForward = RMS_ElectricDrive.holdDriveRequest(vehicle, axisForward, isBraking)
 
     local brake = effects.BRAKE_FORCE_MODIFIER
-    if brake ~= nil and getIsBraking(vehicle, axisForward, isManualDirection) then
+    if brake ~= nil and isBraking then
         playBrakeSqueal(vehicle, spec, brake, axisForward)
         axisForward = axisForward * math.max(1 + brake.value, 0.01)
     end
@@ -771,10 +768,29 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL then
         rpmCap = math.min(rpmCap or math.huge, config.PARTICULATE_FILTER.DERATE_RPM)
     end
+    local isChanged = spec.engineTorqueCap ~= torqueCap or rpmCap ~= spec.engineRpmCap
     spec.engineRpmCap = rpmCap
     spec.isEngineDerated = rpmCap ~= nil or spec.engineTorqueCap < 1
+    if isChanged then
+        vehicle:updateMotorProperties()
+    end
 end
 
+---Returns the share of its torque the heat protection, the derates and the hot electric drive leave the engine at a speed
+-- @param table vehicle vehicle
+-- @param float rpm engine speed (rpm)
+-- @return float share share, 0 to 1
+function RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local share = RMS_Thermal.getEngineTorqueFactor(vehicle) * spec.engineTorqueCap * RMS_ElectricDrive.getTractionShare(vehicle)
+    local rpmCap = spec.engineRpmCap
+    if rpmCap ~= nil and rpm > rpmCap - 50 then
+        share = share * math.clamp((rpmCap - rpm) / 50, 0, 1)
+    end
+    return share
+end
+
+---
 VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTorqueCurveValue, function(self, superFunc, rpm)
     local torque = superFunc(self, rpm)
     local vehicle = self.vehicle
@@ -784,20 +800,24 @@ VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTor
         if effect ~= nil then
             torque = torque * math.max((1 + effect.value), 0.2)
         end
-        torque = torque * RMS_Thermal.getEngineTorqueFactor(vehicle) * spec.engineTorqueCap
-            * RMS_EngineRemap.getTorqueFactor(vehicle)
-        local rpmCap = spec.engineRpmCap
-        if rpmCap ~= nil and rpm > rpmCap - 50 then
-            torque = torque * math.clamp((rpmCap - rpm) / 50, 0, 1)
-        end
+        torque = torque * RMS_EngineRemap.getTorqueFactor(vehicle) * RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
     end
     return torque
 end)
-                  
+
+---
+VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
+    function(self, superFunc, curGear, ...)
+        if getLoadedSpec(self.vehicle) ~= nil and RMS_ElectricDrive.getTractionShare(self.vehicle) == 0 then
+            return curGear
+        end
+        return superFunc(self, curGear, ...)
+    end)
+
 RMS_Breakdowns.EffectApplicators.FUEL_CONSUMPTION_MODIFIER = {
 }
 
----Burns the fuel a breakdown wastes, a remapped engine at stock load
+---Burns the fuel a breakdown wastes, a remapped or limited engine at stock load
 -- @param table vehicle vehicle
 -- @param function superFunc original function
 -- @param float dt time of the step (ms)
@@ -806,7 +826,7 @@ RMS_Breakdowns.EffectApplicators.FUEL_CONSUMPTION_MODIFIER = {
 function RMS_Breakdowns.updateConsumersOverwrite(vehicle, superFunc, dt, accInput)
     local waste = vehicle.spec_RealisticMechanicalSystems.activeEffects.FUEL_CONSUMPTION_MODIFIER
     local adBlue, diesel = RMS_AdBlue.getConsumers(vehicle)
-    if adBlue == nil and waste == nil and not RMS_EngineRemap.getIsRemapped(vehicle) then
+    if adBlue == nil and waste == nil and RMS_EngineRemap.getStockLoad(vehicle, 1) == 1 then
         return superFunc(vehicle, dt, accInput)
     end
 
@@ -920,6 +940,35 @@ local function getVariatorSlip(motor, spec, slip, minRatio, maxRatio)
         acceleration >= 0.98 and speedFactor < 0.8
 end
 
+---Returns the ratios a variator takes at full load, letting the engine down under its held speed
+-- @param table motor motor
+-- @param table spec RMS specialization of the vehicle
+-- @param float minRatio lowest gear ratio
+-- @param float maxRatio highest gear ratio
+-- @return float minRatio lowest gear ratio
+-- @return float maxRatio highest gear ratio
+local function getDroopRatio(motor, spec, minRatio, maxRatio)
+    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local vehicle = motor.vehicle
+    local seconds = getSlipSeconds(spec, "droopLastUpdateMs")
+    local isFullLoad = motor.lastMotorAppliedTorque >= C.VARIATOR_DROOP_LOAD * motor.lastMotorAvailableTorque
+    spec.droopReleaseTime = isFullLoad and 0 or (spec.droopReleaseTime or 0) + seconds
+    local maxSpeed = maxRatio > 0 and motor:getMaximumForwardSpeed() or motor:getMaximumBackwardSpeed()
+    local isHeldBack = spec.drivenWheelSpeed * 3.6 < math.min(motor:getSpeedLimit(), maxSpeed * 3.6) - C.VARIATOR_DROOP_SPEED_MARGIN
+    local targetRpm = motor.peakMotorPowerRotSpeed * 30 / math.pi * (1 - C.VARIATOR_DROOP)
+    if maxRatio == 0 or not isHeldBack or motor.lastAcceleratorPedal == 0 or getIsSleeping(vehicle.rootNode)
+        or vehicle:getLastSpeed() < C.VARIATOR_DROOP_MIN_SPEED or spec.droopRatio == nil and not isFullLoad
+        or spec.droopReleaseTime > C.VARIATOR_DROOP_RELEASE_TIME or targetRpm < motor:getRequiredMotorRpmRange() then
+        spec.droopRatio = nil
+        return minRatio, maxRatio
+    end
+    local lowest, highest = math.min(math.abs(minRatio), math.abs(maxRatio)), math.max(math.abs(minRatio), math.abs(maxRatio))
+    local ratio = spec.droopRatio or math.abs(motor.gearRatio)
+    ratio = ratio * math.exp(C.VARIATOR_DROOP_RATE * (targetRpm - motor:getLastRealMotorRpm()) / targetRpm * seconds)
+    spec.droopRatio = math.clamp(ratio, lowest, highest)
+    return minRatio, spec.droopRatio * math.sign(maxRatio)
+end
+
 -- a ratio a hundred times longer leaves the wheels no drive at all
 VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinMaxGearRatio, function(self, superFunc)
     local minRatio, maxRatio = superFunc(self)
@@ -956,6 +1005,10 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
     local pressureDrop = spec.effectStates.CVT_PRESSURE_DROP_CHANCE
     if pressureDrop ~= nil and pressureDrop.timer > 0 then
         minRatio = minRatio * 1.5
+    end
+
+    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(self.vehicle) then
+        return getDroopRatio(self, spec, minRatio, maxRatio)
     end
     return minRatio, maxRatio
 end)
@@ -1443,11 +1496,12 @@ local SPEC_VALUES = {
     COOLANT_LEAK_RATE = { "coolantLeakRate", 0 },
     TRANSMISSION_OIL_LEAK_RATE = { "transmissionOilLeakRate", 0 },
     HYDRAULIC_FLUID_LEAK_RATE = { "hydraulicFluidLeakRate", 0 },
+    OIL_PRESSURE_LOSS = { "oilPressureLoss", 0 },
     THERMOSTAT_HEALTH_MODIFIER = { "thermostatHealth", 1 },
     RADIATOR_HEALTH_MODIFIER = { "radiatorHealth", 1 },
     FAN_CLUTCH_MODIFIER = { "fanClutchHealth", 1 },
-    BATTERY_HEALTH_MODIFIER = { "batteryHealth", 1, 0.0001 },
-    ALTERNATOR_HEALTH_MODIFIER = { "alternatorHealth", 1, 0.0001 },
+    BATTERY_HEALTH_MODIFIER = { "batteryHealth", 1, 0 },
+    ALTERNATOR_HEALTH_MODIFIER = { "alternatorHealth", 1, 0 },
     STARTER_HEALTH_MODIFIER = { "starterHealth", 1 }
 }
 
@@ -2164,8 +2218,7 @@ local function updateChopperFailure(vehicle)
     if state.status == "IDLE" then
         state.status = "ALARMED"
         RMS_Breakdowns.soundShaftAlarm(vehicle)
-        RMS_EffectSyncEvent.send(vehicle, "CHOPPER_FAILURE", isSwath and "SWATH" or "UNCHOPPED")
-        showWarning(vehicle, isSwath and "rms_breakdowns_chopper_failure_message" or "rms_breakdowns_chopper_failure_unchopped_message", 4000)
+        RMS_EffectSyncEvent.send(vehicle, "CHOPPER_FAILURE", "BROKEN")
     end
 end
 

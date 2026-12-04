@@ -849,9 +849,9 @@ local function addJointStrain(shaft, data, bend, isWide, isUnderPower, torqueSha
     if bend / limit > shaft.angle / shaft.limit then
         shaft.angle, shaft.limit = bend, limit
     end
-    -- a cross lasts its rated life up to its rating angle
-    local cross = math.max(bend / (isWide and 2 or 1), C.SHAFT_ANGLE_REFERENCE)
-    local lifeLoss = getCrossLife(C.SHAFT_ANGLE_REFERENCE) / getCrossLife(cross) - 1
+    local cross = bend / (isWide and 2 or 1)
+    shaft.crossAngle = math.max(shaft.crossAngle, cross)
+    local lifeLoss = getCrossLife(C.SHAFT_ANGLE_REFERENCE) / getCrossLife(math.max(cross, C.SHAFT_ANGLE_REFERENCE)) - 1
     data.shaftWear = math.max(data.shaftWear, lifeLoss * torqueShare ^ C.SHAFT_TORQUE_EXPONENT)
 end
 
@@ -962,8 +962,8 @@ function RMS_Utils.getConnectedPtoData(vehicle, side)
         connectedVehicles = {},
         activeLinks = {},
         engagementTorques = {},
-        rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit },
-        frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit },
+        rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
+        frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         shaftWear = 0
     }
     local visited = {}
@@ -1003,18 +1003,7 @@ end
 
 local machineHit = {}
 
----Called on a hit of the machine raycast, stopping on a machine RMS manages
--- @param entityId hitActorId actor hit
--- @param float x hit x (world)
--- @param float y hit y (world)
--- @param float z hit z (world)
--- @param float distance distance to the hit (m)
--- @param float nx normal x
--- @param float ny normal y
--- @param float nz normal z
--- @param integer subShapeIndex sub shape hit
--- @param entityId hitShapeId shape hit
--- @return boolean continue true to look past the hit
+---
 function machineHit:onRaycastHit(hitActorId, x, y, z, distance, nx, ny, nz, subShapeIndex, hitShapeId)
     local vehicle = g_currentMission.vehicleSystem:getVehicleByNodeId(hitActorId, hitShapeId)
     if vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems ~= nil then
@@ -1032,8 +1021,16 @@ function RMS_Utils.raycastMachine(node)
     machineHit.vehicle, machineHit.distance = nil, nil
     local x, y, z = getWorldTranslation(node)
     local dirX, dirY, dirZ = localDirectionToWorld(node, 0, 0, -1)
-    raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.FIELD_CARE.RAYCAST_DISTANCE, "onRaycastHit", machineHit, nil, false, true)
+    raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.FIELD_CARE.RAYCAST_DISTANCE, "onRaycastHit", machineHit)
     return machineHit.vehicle, machineHit.distance
+end
+
+---Tells whether the player of a connection is an admin
+-- @param Connection connection connection of the player
+-- @return boolean isAdmin true for an admin
+function RMS_Utils.getIsAdminConnection(connection)
+    local user = g_currentMission.userManager:getUserByConnection(connection)
+    return user ~= nil and user:getIsMasterUser()
 end
 
 ---Returns the gap between segments in px: halved past 30, none past 60
@@ -1686,7 +1683,7 @@ RMS_Utils.CONDITION_LEVELS = {0.8, 0.6, 0.4, 0.2}
 
 local CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "NORMAL", "BAD", "TERRIBLE"}
 
-local SERVICE_LEVELS = {0.9, 0.7, 0.6, 0.5}
+local SERVICE_TIER_PROGRESS = {0.2, 0.6, RMS_Config.CORE.DUE_SOON_RATIO, 1}
 
 local SERVICE_STATE_NAMES = {"OPTIMAL", "SERVICE_GOOD", "RECOMMENDED", "REQUIRED", "OVERDUE"}
 
@@ -1735,17 +1732,30 @@ function RMS_Utils.formatService(service, isCompleteInspection)
     if isCompleteInspection == nil then
         return g_i18n:getText(STATES.UNKNOWN)
     elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(service)]])
+        return g_i18n:getText(STATES[RMS_Utils.getServiceState(service)])
     end
     return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(service))
 end
 
 
 ---Returns the tier a service level falls in, 1 being the best
--- @param float? service service level
+-- @param float service service level
 -- @return integer tier tier
 function RMS_Utils.getServiceTier(service)
-    return getLevelTier(SERVICE_LEVELS, tonumber(service) or 0.0)
+    local progress = 1 - RMS_Utils.getServiceIntervalRemainingRatio(service)
+    for tier, limit in ipairs(SERVICE_TIER_PROGRESS) do
+        if progress < limit then
+            return tier
+        end
+    end
+    return #SERVICE_TIER_PROGRESS + 1
+end
+
+---Returns the state a service level reads as
+-- @param float service service level
+-- @return string state key of RealisticMechanicalSystems.STATES, OVERDUE once due
+function RMS_Utils.getServiceState(service)
+    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(service)]
 end
 
 
@@ -1780,7 +1790,8 @@ function RMS_Utils.getServiceRingRatio(service, isCompleteInspection)
     if isCompleteInspection == nil then
         return 0.0
     elseif not isCompleteInspection then
-        service = getTierCeiling(SERVICE_LEVELS, RMS_Utils.getServiceTier(service))
+        local tier = RMS_Utils.getServiceTier(service)
+        return tier > 1 and 1 - SERVICE_TIER_PROGRESS[tier - 1] or 1
     end
     return RMS_Utils.getServiceIntervalRemainingRatio(service)
 end
@@ -1863,18 +1874,25 @@ end
 -- @return string care "careful", "regular" or "neglected"
 function RMS_Utils.getSellerCare(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
+    local R = RealisticMechanicalSystems
     for breakdownId in pairs(spec.activeBreakdowns) do
         if RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault then
             return "neglected"
         end
     end
-    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        if spec[clock.levelKey] < RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD then
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        if vehicle:readServiceClock(clock).overdue then
             return "neglected"
         end
     end
-    local fieldCare = RMS_Config.FIELD_CARE
-    if spec.airFilterClogging > fieldCare.AIR_FILTER_BREAKDOWN_THRESHOLD or spec.lubricationLevel < fieldCare.LUBRICATION_WARNING_THRESHOLD then
+    -- worn nearer a neglected owner's machine of the same hours than a regular one's
+    local hours = spec.realOperatingTime / 3600000
+    local regular = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "regular"))
+    local neglected = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "neglected"))
+    if vehicle:getConditionLevel() < (regular + neglected) / 2 then
+        return "neglected"
+    end
+    if spec.airFilterClogging > RMS_Config.FIELD_CARE.AIR_FILTER_BREAKDOWN_THRESHOLD or RMS_Greasing.getStatus(vehicle) == "late" then
         return "regular"
     end
     return "careful"
@@ -1926,8 +1944,7 @@ end
 -- @param float months months
 -- @return string text months
 function RMS_Utils.formatMonths(months)
-    local count = math.max(months or 0, 0)
-    return string.format(g_i18n:getText(count == 1 and "rms_service_month" or "rms_service_months"), g_i18n:formatNumber(count, 0))
+    return string.format(g_i18n:getText(months == 1 and "rms_service_month" or "rms_service_months"), g_i18n:formatNumber(months, 0))
 end
 
 ---Formats an amount of a greasing interval in its unit
@@ -1967,9 +1984,33 @@ end
 -- @return string text deadline
 function RMS_Utils.formatServiceDeadline(schedule, showInterval)
     if schedule == nil then return "" end
-    local hours = showInterval and schedule.interval or math.max(schedule.interval - schedule.used, 0)
-    local months = showInterval and schedule.months or schedule.remainingMonths
-    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(hours), RMS_Utils.formatMonths(months))
+    if showInterval then
+        return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(schedule.interval), RMS_Utils.formatMonths(schedule.months))
+    elseif schedule.overdue then
+        return RMS_Utils.getIsCalendarLimitMonth(schedule) and g_i18n:getText("rms_service_calendar_due")
+            or string.format(g_i18n:getText("rms_service_late"), RMS_Utils.formatServiceAmount(schedule))
+    end
+    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(schedule.interval - schedule.used),
+        RMS_Utils.formatMonths(schedule.months - schedule.monthsRun))
+end
+
+---Formats what is left of a service, or its delay once overdue, in the limit it reaches first
+-- @param table schedule service schedule
+-- @return string text hours, months, or this month in the month of its calendar limit
+function RMS_Utils.formatServiceAmount(schedule)
+    if RMS_Utils.getIsCalendarLimitMonth(schedule) then
+        return g_i18n:getText("rms_spec_this_month")
+    elseif schedule.isCalendarLeading then
+        return RMS_Utils.formatMonths(math.abs(schedule.months - schedule.monthsRun))
+    end
+    return RMS_Utils.formatHours(math.abs(schedule.interval - schedule.used))
+end
+
+---Tells whether a service falls due this month by its calendar limit, not yet a month late
+-- @param table schedule service schedule
+-- @return boolean isLimitMonth true in the month of its calendar limit
+function RMS_Utils.getIsCalendarLimitMonth(schedule)
+    return schedule.isCalendarLeading and schedule.monthsRun == schedule.months
 end
 
 ---Returns which change the next service is for and when it falls due
@@ -1979,12 +2020,11 @@ end
 -- @return string text service due
 function RMS_Utils.formatServiceDue(vehicle, schedule, compact)
     local reason = RMS_Utils.formatServiceReason(vehicle, schedule, compact)
-    if schedule ~= nil and schedule.calendarDue then
-        return reason .. " · " .. g_i18n:getText("rms_service_calendar_due")
-    end
-    local remaining = schedule ~= nil and schedule.interval - schedule.used or 0
-    if remaining < 0 then
-        return string.format(g_i18n:getText("rms_inspection_service_overdue"), reason, RMS_Utils.formatHours(math.abs(remaining)))
+    if schedule ~= nil and schedule.overdue then
+        if RMS_Utils.getIsCalendarLimitMonth(schedule) then
+            return reason .. " · " .. g_i18n:getText("rms_service_calendar_due")
+        end
+        return string.format(g_i18n:getText("rms_inspection_service_overdue"), reason, RMS_Utils.formatServiceAmount(schedule))
     end
     return string.format(g_i18n:getText("rms_inspection_service_due_in"), reason, RMS_Utils.formatServiceDeadline(schedule))
 end
@@ -2261,6 +2301,8 @@ function RMS_Utils.getLogTypePresentation(entry)
         return g_i18n:getText("rms_spec_state_remap"), RMS_Utils.COLOR.HIGHLIGHT, "gui.storeAttribute_power"
     elseif entryType == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
         return g_i18n:getText("rms_diagnostic_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.stethoscope"
+    elseif entryType == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
+        return g_i18n:getText("rms_diagnostic_clear_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.trash"
     end
 
     return "-", {1, 1, 1, 1}, "gui.icon_ingameMenu_options"
@@ -3182,7 +3224,26 @@ function RMS_Utils.getWorkingWidth(vehicle)
     return width
 end
 
----Returns the engine load, the harvest load while a harvest loads the engine, else the torque it gives against the torque it has
+---Returns the value of a curve at x, held at its ends
+-- @param table curve points {x, value}, x rising
+-- @param float x x
+-- @return float value value
+function RMS_Utils.interpolate(curve, x)
+    if x <= curve[1][1] then
+        return curve[1][2]
+    end
+
+    for i = 2, #curve do
+        local low, high = curve[i - 1], curve[i]
+        if x <= high[1] then
+            return low[2] + (high[2] - low[2]) * (x - low[1]) / (high[1] - low[1])
+        end
+    end
+
+    return curve[#curve][2]
+end
+
+---Returns the engine load, at most full load
 -- @param table vehicle vehicle
 -- @return float load engine load
 function RMS_Utils.getMotorLoad(vehicle)
@@ -3208,20 +3269,6 @@ end
 function RMS_Utils.getIsHarvestModArcade()
     local modEnv = _G.FS25_RealisticHarvesting
     return modEnv.g_realisticHarvestManager.settings.difficultyMotor == modEnv.RHMSettings.DIFFICULTY_ARCADE
-end
-
----Returns the load the screen of the harvesting mod shows for a machine, in the frame it refreshes its figures
--- @param table vehicle vehicle
--- @return boolean isShown true while its screen shows a harvester of this machine
--- @return float? load load shown (%), nil between its refreshes
-function RMS_Utils.getHarvestModScreenLoad(vehicle)
-    local modEnv = _G.FS25_RealisticHarvesting
-    local manager = modEnv ~= nil and modEnv.g_realisticHarvestManager or nil
-    local screen = manager ~= nil and manager.hud or nil
-    if screen == nil or screen.vehicle == nil or screen.vehicle.rootVehicle ~= vehicle then
-        return false, nil
-    end
-    return true, screen.displayTimer == 0 and screen.displayData.load or nil
 end
 
 ---Returns the share of the engine in the power the harvesting mod reads

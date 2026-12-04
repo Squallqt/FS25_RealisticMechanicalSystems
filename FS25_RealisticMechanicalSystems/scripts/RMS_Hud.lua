@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Vehicle dashboard and notifications
+---Vehicle dashboard
 RMS_Hud = {}
 local RMS_Hud_mt = Class(RMS_Hud, HUDDisplay)
 
@@ -10,8 +10,7 @@ RMS_Hud.INSPECTION_PERCENT_SHARE = 0.22
 RMS_Hud.INSPECTION_SHADE_ALPHA = 0.55
 RMS_Hud.INSPECTION_LABEL_SIZE = 17
 RMS_Hud.POWER_REFRESH_MS = 250
-RMS_Hud.GEARBOX_OIL_ALERT_TEMP = { DEFAULT = 105, TRUCK = 121 }
-RMS_Hud.NOTIFICATION_DURATION_MS = 3000
+RMS_Hud.GEARBOX_OIL_ALERT_TEMP = 105
 RMS_Hud.LAMP_BLINK = { PHASE_MS = 500, SHORT_PHASES = 8 }
 RMS_Hud.LIT_LAMP_COLOR = { oil = "CRITICAL", battery = "CRITICAL", coolant = "CRITICAL", engine = "WARNING",
     preheat = "WARNING", dpf = "WARNING", service = "WARNING", tractionBattery = "WARNING", limitedPower = "WARNING" }
@@ -252,7 +251,6 @@ function RMS_Hud:draw()
     end
 
     local vehicle = self.vehicle
-    self:drawNotification()
     self:drawInspectionProgress()
     RMS_DebugWindow.draw(vehicle)
     if vehicle ~= nil then
@@ -262,15 +260,6 @@ function RMS_Hud:draw()
 
     setTextStyle(RenderText.ALIGN_LEFT, RenderText.VERTICAL_ALIGN_BASELINE, false)
     setTextColor(1, 1, 1, 1)
-end
-
----Shows a notification on the shared HUD instance, with its sound
--- @param string text text
--- @param string title title
-function RMS_Hud.showNotification(text, title)
-    if RMS_Main.hud ~= nil then
-        RMS_Main.hud:setNotification(text, title)
-    end
 end
 
 ---Sets the inspection progress on the shared HUD instance
@@ -288,14 +277,6 @@ function RMS_Hud.showInspectionMessage(text, durationMs)
     if RMS_Main.hud ~= nil then
         RMS_Main.hud:setInspectionMessage(text, durationMs)
     end
-end
-
----Shows a notification in place of the one on screen, with its sound
--- @param string text text
--- @param string title title
-function RMS_Hud:setNotification(text, title)
-    self.notification = { text = text, title = utf8ToUpper(title), endTime = g_time + RMS_Hud.NOTIFICATION_DURATION_MS }
-    RMS_SoundManager.playSample(RMS_Main.samples.notification2D)
 end
 
 ---Stores the progress the inspection ring draws, absent to hide it
@@ -348,80 +329,6 @@ function RMS_Hud:drawInspectionProgress()
     local percentSize = ringHeight * RMS_Hud.INSPECTION_PERCENT_SHARE
     renderText(centerX, centerY - percentSize * 0.4, percentSize, string.format("%d%%", math.floor(ratio * 100 + 1e-6)))
     renderText(centerX, centerY + ringHeight * 0.5 + labelSize * 0.6, labelSize, g_i18n:getText("rms_field_inspection_progress"))
-end
-
----Tells whether a notification is on screen
--- @return boolean isShown true while one shows
-function RMS_Hud:getIsNotificationShown()
-    local notification = self.notification
-    return notification ~= nil and g_time < notification.endTime
-end
-
----Returns the widest notification
--- @return float width width (screen)
-function RMS_Hud:getNotificationMaxWidth()
-    local speedMeter = g_currentMission.hud.speedMeter
-    local meterX = speedMeter.speedBg.x + speedMeter.speedGaugeCenterOffsetX
-    local left = meterX + self:scalePixelToScreenWidth(RMS_HudLayout.left)
-    return (left - 0.5 - self.messagePaddingX) * 2
-end
-
----Returns the bottom of a notification, above the cards and action band
--- @return float bottom bottom (screen)
-function RMS_Hud:getNotificationBottom()
-    local hud = g_currentMission.hud
-    local band = hud.contextActionDisplay
-    local bottom = g_hudAnchorBottom + RMS_Hud.getSpeedMeterLift(self.vehicle)
-    if not band:getVisible() or band.controls == nil or hud.ingameMessage:getVisible() then
-        return bottom
-    end
-    -- the band as its draw lays it out
-    setTextWrapWidth(band.textMaxWidth)
-    local height = getTextHeight(band.textSize, band.text) + band.titleTextOffsetY + band.titleTextSize
-    setTextWrapWidth(0)
-    height = math.max(height, band.iconOverlay.height, band.buttonHeight)
-    local _, bandY = band:getPosition()
-    return math.max(bottom, bandY + height + self.messagePaddingY)
-end
-
----Draws the notification: title, line, text and line
-function RMS_Hud:drawNotification()
-    if not self:getIsNotificationShown() then
-        return
-    end
-
-    local notification = self.notification
-    local title = notification.title
-    local paddingX, paddingY = self.messagePaddingX, self.messagePaddingY
-    setTextStyle(RenderText.ALIGN_CENTER, RenderText.VERTICAL_ALIGN_TOP, false)
-    local posY = self:getNotificationBottom()
-    local width = getTextWidth(self.messageTextSize, notification.text) + 2 * paddingX
-    width = math.max(math.min(width, self:getNotificationMaxWidth()), self.messageWidth)
-    setTextWrapWidth(width - 2 * paddingX)
-    local textHeight = getTextHeight(self.messageTextSize, notification.text)
-    setTextBold(true)
-    local titleHeight = getTextHeight(self.messageTitleSize, title)
-    local height = textHeight + 2 * paddingY + titleHeight + 2 * self.messageTitleGap + self.messageBottomGap + 2 * g_pixelSizeY
-
-    local posX = 0.5 - width * 0.5
-    local background = HUD.COLOR.BACKGROUND_DARK
-    drawFilledRectRound(posX, posY, width, height, 0.25, background[1], background[2], background[3], background[4])
-
-    local green = RMS_Hud.COLOR_GAME_GREEN
-    local lineStart, lineEnd = posX + paddingX, posX + width - paddingX
-    local textY = posY + height - paddingY
-    setTextColor(green[1], green[2], green[3], green[4])
-    renderText(0.5, textY, self.messageTitleSize, title)
-    textY = textY - titleHeight - self.messageTitleGap - g_pixelSizeY * 0.5
-    drawRule(lineStart, textY - g_pixelSizeY * 0.5, lineEnd - lineStart, g_pixelSizeY, green)
-    textY = textY - g_pixelSizeY * 0.5 - self.messageTitleGap
-    local lineY = textY - textHeight - self.messageBottomGap - g_pixelSizeY * 0.5
-    drawRule(lineStart, lineY - g_pixelSizeY * 0.5, lineEnd - lineStart, g_pixelSizeY, green)
-
-    setTextBold(false)
-    setTextColor(1, 1, 1, 1)
-    renderText(0.5, textY, self.messageTextSize, notification.text)
-    setTextWrapWidth(0)
 end
 
 ---Sizes the icon of a card, in a square of px reference pixels
@@ -478,12 +385,6 @@ function RMS_Hud:storeScaledValues()
     self:storeCardIcon(self.fuelConsumptionHud, fuelIcon.SIZE)
     self:storeCardIcon(self.loadMassHud, weightSize)
 
-    self.messageWidth = self:scalePixelToScreenWidth(640)
-    self.messagePaddingX, self.messagePaddingY = self:scalePixelValuesToScreenVector(20, 20)
-    self.messageTitleSize = self:scalePixelToScreenHeight(19)
-    self.messageTextSize = self:scalePixelToScreenHeight(17)
-    self.messageTitleGap = self:scalePixelToScreenHeight(10)
-    self.messageBottomGap = self:scalePixelToScreenHeight(15)
 end
 
 ---Tells whether a full particulate filter waits for its regeneration
@@ -519,41 +420,23 @@ function RMS_Hud.getDialLampSlice(id, isRoadVehicle)
     return id
 end
 
----Tells whether the engine oil pump draws air, lighting the oil lamp
--- @param table spec RMS specialization of the vehicle
--- @return boolean isLow true while it draws air
-function RMS_Hud.getIsOilPressureLow(spec)
-    return spec.pickupUncovered ~= nil and spec.pickupUncovered.engineOil == true
-end
-
----Returns the coolant lamp colour key for the drive temperature
--- @param table spec RMS specialization of the vehicle
--- @return string? state "CRITICAL" or "WARNING", nil when off
-function RMS_Hud.getCoolantTelltaleState(spec)
-    local telltale = RMS_Thermal.getDriveValues(spec).TELLTALE
-    local temperature = spec.engineTemperature
-
-    if temperature >= telltale.CRITICAL then
-        return "CRITICAL"
-    elseif temperature > telltale.WARNING then
-        return "WARNING"
-    end
-    return nil
-end
-
 ---Returns the colour a lit lamp has
 -- @param string id lamp
 -- @param table color rgba color asked
--- @param table spec RMS specialization of the vehicle
+-- @param table vehicle vehicle
 -- @return table color rgba color
-function RMS_Hud.getLitLampColor(id, color, spec)
+function RMS_Hud.getLitLampColor(id, color, vehicle)
     local colors = RMS_Breakdowns.COLORS
+    local spec = vehicle.spec_RealisticMechanicalSystems
     if color == colors.DEFAULT or color == colors.COOL then
         return color
     elseif id == "fanReversal" then
         return RMS_Hud.COLOR_GAME_GREEN
     elseif id == "transmission" then
         return spec.isTruck and colors.WARNING or colors.CRITICAL
+    elseif id == "coolant" and RMS_Thermal.getCoolantTelltaleState(spec) == nil
+        and RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle) then
+        return colors.WARNING
     end
     local litColor = RMS_Hud.LIT_LAMP_COLOR[id]
     return litColor ~= nil and colors[litColor] or color
@@ -562,18 +445,17 @@ end
 ---Returns the colour of every lamp this frame
 -- @param table vehicle vehicle
 -- @param integer motorState MotorState
--- @param boolean isServiceOverdue true when the service is overdue
 -- @param table? cvtFaultColor rgba color of a gearbox fault
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
 -- @return table lampColors colors by lamp
 -- @return table isRoutine routine lamps by lamp
-function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultColor, lampColors, isRoutine)
+function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
     local isOff = motorState == MotorState.OFF
-    -- A routine lamp is a check or a normal operation: no blink, no beep
 
+    -- a routine lamp is a check or a normal operation: no blink, no beep
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
         lampColors[id] = colors.DEFAULT
         isRoutine[id] = nil
@@ -589,7 +471,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultCo
         return lampColors, isRoutine
     end
 
-    -- A gearbox fault lights the warning, its lamp the oil temperature
+    -- a gearbox fault lights the warning, its lamp the oil temperature
     local gearboxFault = lampColors.transmission
     if cvtFaultColor == colors.CRITICAL or gearboxFault == colors.DEFAULT then
         gearboxFault = cvtFaultColor
@@ -597,20 +479,46 @@ function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultCo
     if gearboxFault ~= colors.DEFAULT and (lampColors.warning == colors.DEFAULT or gearboxFault == colors.CRITICAL) then
         lampColors.warning = gearboxFault
     end
-    local oilAlertTemp = RMS_Hud.GEARBOX_OIL_ALERT_TEMP[spec.isTruck and "TRUCK" or "DEFAULT"]
-    lampColors.transmission = spec.transmissionTemperature > oilAlertTemp and colors.WARNING or colors.DEFAULT
+    lampColors.transmission = spec.transmissionTemperature > RMS_Hud.GEARBOX_OIL_ALERT_TEMP and colors.WARNING or colors.DEFAULT
+    -- a separate hydraulic oil has no lamp of its own
+    local hydraulic = spec.hydraulicTemperature
+    if hydraulic ~= nil and hydraulic > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD and lampColors.warning == colors.DEFAULT then
+        lampColors.warning = colors.WARNING
+    end
 
     if spec.fanReversalTime > 0 then
         lampColors.fanReversal, isRoutine.fanReversal = RMS_Hud.COLOR_GAME_GREEN, true
     end
-    local coolantState = RMS_Hud.getCoolantTelltaleState(spec)
+    local coolantState = RMS_Thermal.getCoolantTelltaleState(spec)
     if coolantState ~= nil and (coolantState == "CRITICAL" or lampColors.coolant == colors.DEFAULT) then
         lampColors.coolant = colors[coolantState]
+    elseif lampColors.coolant == colors.DEFAULT and RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle) then
+        lampColors.coolant = colors.WARNING
     end
-    if isServiceOverdue then
+    if spec.isElectricVehicle then
+        if spec.tractionBatteryTempC > RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT.WARNING or spec.isTractionBatteryCut then
+            lampColors.tractionBattery = colors.WARNING
+        end
+        if RMS_ElectricDrive.getIsTractionLimited(spec) then
+            lampColors.limitedPower = colors.WARNING
+        end
+        if RMS_ElectricDrive.getIsTractionCut(spec) then
+            lampColors.warning = colors.CRITICAL
+        end
+    end
+    local schedule = vehicle:getServiceSchedule()
+    if schedule ~= nil and schedule.overdue then
         lampColors.service = colors.WARNING
     end
-    if RMS_Hud.getIsOilPressureLow(spec) then
+    if motorState == MotorState.ON then
+        if spec.chargeWarning > 0 then
+            lampColors.battery = colors.CRITICAL
+        end
+        if spec.voltageWarning > 0 and lampColors.warning == colors.DEFAULT then
+            lampColors.warning = colors.WARNING
+        end
+    end
+    if spec.oilPressureAlert > 0 then
         lampColors.oil = colors.CRITICAL
     end
     if lampColors.dpf == colors.DEFAULT then
@@ -640,12 +548,42 @@ function RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultCo
     return lampColors, isRoutine
 end
 
----Updates the figure of the power gauge, its squares and its warning taken from it
+---Returns the colour of the gearbox fault CVT Addon reports
+-- @param table vehicle vehicle
+-- @return table color rgba color of the fault
+function RMS_Hud.getCvtFaultColor(vehicle)
+    local colors = RMS_Breakdowns.COLORS
+    if not hasCVTAddon(vehicle) then
+        return colors.DEFAULT
+    end
+    local cvtAddonSpec = vehicle.spec_CVTaddon
+    if cvtAddonSpec.forDBL_critdamage == 1 then
+        return colors.CRITICAL
+    elseif cvtAddonSpec.forDBL_warndamage == 1 or cvtAddonSpec.forDBL_highpressure == 1 then
+        return colors.WARNING
+    end
+    return colors.DEFAULT
+end
+
+---Returns the engine speed of the peak torque
+-- @param table motor motor
+-- @return float rpm engine speed (rpm)
+local function getPeakTorqueRpm(motor)
+    local rpm, torque = 0, 0
+    for _, keyframe in ipairs(motor:getTorqueCurve().keyframes) do
+        if keyframe[1] > torque then
+            rpm, torque = keyframe.time, keyframe[1]
+        end
+    end
+    return rpm
+end
+
+---Updates the figure of the power gauge, its squares and its warning
 -- @param table vehicle vehicle
 -- @param boolean isRunning engine running
 -- @return integer squares squares lit
 -- @return string figure whole percent
--- @return boolean isWarning true at full load
+-- @return boolean isWarning true while the engine is overloaded
 function RMS_Hud:updatePowerReading(vehicle, isRunning)
     if not isRunning then
         self.powerReading = nil
@@ -658,17 +596,16 @@ function RMS_Hud:updatePowerReading(vehicle, isRunning)
         self.powerReading = reading
     end
     reading.time = reading.time + g_currentDt
-    local isShown, screenLoad = RMS_Utils.getHarvestModScreenLoad(vehicle)
-    if screenLoad ~= nil then
-        reading.time, reading.figure = 0, math.min(math.floor(screenLoad + 0.5), 100)
-    elseif not isShown and reading.time > RMS_Hud.POWER_REFRESH_MS then
+    if reading.time > RMS_Hud.POWER_REFRESH_MS then
         reading.time, reading.figure = 0, figure
     end
     -- full load is shown at once, before the engine lugs
     if (figure == 100) ~= (reading.figure == 100) then
         reading.time, reading.figure = 0, figure
     end
-    return math.floor(reading.figure * RMS_HudLayout.gauges.power.count / 100), string.format("%d", reading.figure), reading.figure == 100
+    local isOverloaded = vehicle.spec_RealisticMechanicalSystems.motorDemand > 1
+        or reading.figure == 100 and RMS_Utils.getMotorRpm(vehicle) < getPeakTorqueRpm(vehicle:getMotor())
+    return math.floor(reading.figure * RMS_HudLayout.gauges.power.count / 100), string.format("%d", reading.figure), isOverloaded
 end
 
 ---Tells whether a machine has a screen
@@ -918,7 +855,7 @@ function RMS_Hud:resolveLampColors(spec, lampColors, isRoutine, shown, isMotorOn
         local blinksWhileLit = light ~= nil and light.blinkWhileActive
         local canBlink = isMotorOn or blinksWhileLit
         self:updateLampAlert(id, severity, isMotorOn, canBlink)
-        color = RMS_Hud.getLitLampColor(id, color, spec)
+        color = RMS_Hud.getLitLampColor(id, color, self.vehicle)
         if not isRoutine[id] then
             local isContinuous = blinksWhileLit
                 or id == "dpf" and color == colors.WARNING and RMS_Hud.getIsParticulateFilterCalling(spec)
@@ -2031,17 +1968,7 @@ function RMS_Hud:drawDashboard()
     local isMotorOn = motorState == MotorState.ON
     local dashboard = self:getVehicleDashboard(vehicle, spec)
     local content, isRoadVehicle, isMachine = dashboard.content, dashboard.isRoad, dashboard.isMachine
-    local cvtAddonSpec = hasCVTAddon(vehicle) and vehicle.spec_CVTaddon or nil
-    local cvtFaultColor = colors.DEFAULT
-    if cvtAddonSpec ~= nil then
-        if cvtAddonSpec.forDBL_critdamage == 1 then
-            cvtFaultColor = colors.CRITICAL
-        elseif cvtAddonSpec.forDBL_warndamage == 1 or cvtAddonSpec.forDBL_highpressure == 1 then
-            cvtFaultColor = colors.WARNING
-        end
-    end
-    local isServiceOverdue = vehicle:getServiceLevel() < RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, isServiceOverdue, cvtFaultColor,
+    local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle),
         self.lampColors, self.routineLamps)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)
@@ -2311,7 +2238,7 @@ function RMS_Hud:buildPowerGauge()
         local depth = gauge.thin + (gauge.thick - gauge.thin) * t
         local angle = math.rad(gauge.footAngle + (gauge.topAngle - gauge.footAngle) * t)
         local segment = self:makeGaugeSegment(gauge.pieces[index + 1], angle, gauge.inner + depth * 0.5, depth, FIGURE_COLOR)
-        segment.warning = t >= gauge.zone and colors.WARNING or nil
+        segment.warning = colors.WARNING
         segments[index + 1] = segment
     end
     self.gaugeGeometry.power = { segments = segments }
@@ -2322,7 +2249,7 @@ end
 -- @param float posX x of the dial centre (screen)
 -- @param float posY y of the dial centre (screen)
 -- @param integer squares squares lit
--- @param boolean isWarning true at full load
+-- @param boolean isWarning true while the engine is overloaded
 function RMS_Hud:drawPowerGauge(posX, posY, squares, isWarning)
     local power = self.gaugeGeometry.power or self:buildPowerGauge()
     self:drawGaugeSegments(posX, posY, power.segments, squares, isWarning)
@@ -3012,7 +2939,7 @@ local function addGreasingLine(vehicle, box)
     if greasing.due > 0 then
         box:addLine(g_i18n:getText("rms_inspection_status_grease_due"), tostring(greasing.due), greasing.state == "late")
     else
-        box:addLine(g_i18n:getText("rms_fleet_greasing_next"), greasing.next ~= nil and RMS_Utils.formatGreasingLeft(greasing.next)
+        box:addLine(g_i18n:getText("rms_fleet_greasing_next"), RMS_Greasing.formatNext(greasing)
             or g_i18n:getText("rms_fleet_greasing_period_day"))
     end
 end
@@ -3071,17 +2998,6 @@ function RMS_Hud:showInfoVehicle(box)
     end
 end
 
----Hides the machine name while an RMS message shows
--- @param table hud HUD of the game
--- @param function superFunc original function
-function RMS_Hud.drawVehicleName(hud, superFunc)
-    if RMS_Main.hud ~= nil and RMS_Main.hud:getIsNotificationShown() then
-        return
-    end
-    superFunc(hud)
-end
-
 Vehicle.showInfo = Utils.appendedFunction(Vehicle.showInfo, RMS_Hud.showInfoVehicle)
 SpeedMeterDisplay.draw = Utils.overwrittenFunction(SpeedMeterDisplay.draw, RMS_Hud.drawSpeedMeter)
 FillLevelsDisplay.draw = Utils.overwrittenFunction(FillLevelsDisplay.draw, RMS_Hud.drawFillLevels)
-HUD.drawVehicleName = Utils.overwrittenFunction(HUD.drawVehicleName, RMS_Hud.drawVehicleName)

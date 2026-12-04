@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Difetto"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Il sistema funziona normalmente, ma l'ispezione ha rilevato un componente difettoso. Il componente non offre più alcun margine di sicurezza; si consiglia una sostituzione preventiva per evitare un guasto improvviso."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteria troppo debole"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Batteria di trazione fredda: autonomia e potenza ridotte"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Il sistema funziona normalmente, ma dipende interamente da una riparazione provvisoria. Per evitare un guasto sotto carico, si consiglia una sostituzione completa dei componenti il prima possibile."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Cuscinetti del turbocompressore usurati. Si percepisce un leggero fischio e c'è una lieve perdita di potenza ad alto regime."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Tenute del turbocompressore che perdono. Perdita di potenza evidente e aumento del consumo di carburante."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Il motore è entrato in modalità di protezione. La potenza è limitata finché la temperatura non scende."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protezione anti-surriscaldamento: potenza ridotta"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protezione anti-surriscaldamento si intensifica. Il motore eroga solo metà della sua potenza."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Protezione anti-surriscaldamento: potenza dimezzata"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Malfunzionamento lieve della pompa dell'olio. La pressione dell'olio è ridotta, la coppia motore cala leggermente, la temperatura motore aumenta e possono comparire battiti meccanici."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Malfunzionamento moderato della pompa dell'olio. La pressione dell'olio è insufficiente, la coppia motore diminuisce sensibilmente, la temperatura aumenta e i battiti meccanici sono chiaramente udibili."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Grave malfunzionamento della pompa dell'olio. La pressione dell'olio è critica, la coppia motore cala fortemente, il surriscaldamento è probabile, i battiti meccanici sono forti e possono verificarsi stalli."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Malfunzionamento lieve della pompa dell'olio. La pressione dell'olio cala leggermente."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Malfunzionamento moderato della pompa dell'olio. La pressione dell'olio è bassa e la spia dell'olio può accendersi al minimo a motore caldo."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Grave malfunzionamento della pompa dell'olio. La pressione dell'olio è criticamente bassa e la spia dell'olio si accende sempre più spesso, fino a restare accesa."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Guasto critico della pompa dell'olio. La circolazione dell'olio non è sufficiente per il funzionamento in sicurezza e l'avviamento o il proseguimento del lavoro non sono possibili."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motore in stallo"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Malfunzionamento lieve dell'ECU. Potenza del motore leggermente ridotta."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Grave malfunzionamento della pompa dell'acqua. La circolazione insufficiente espone il motore al surriscaldamento."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Guasto critico della pompa dell'acqua. La circolazione è gravemente compromessa e il raffreddamento molto ridotto."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Malfunzionamento lieve della pompa dell'acqua. Compaiono lievi tracce di refrigerante intorno alla tenuta della pompa dell'acqua."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Malfunzionamento moderato della pompa dell'acqua. Il refrigerante perde dalla tenuta della pompa dell'acqua; il livello scende e la circolazione diventa meno efficace."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Grave malfunzionamento della pompa dell'acqua. La perdita dalla tenuta della pompa dell'acqua lascia forti tracce intorno alla pompa; il livello scende e la circolazione ridotta aumenta il rischio di surriscaldamento."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Malfunzionamento moderato della pompa dell'acqua. Il refrigerante perde dalla tenuta della pompa dell'acqua; il livello scende."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Grave malfunzionamento della pompa dell'acqua. La perdita dalla tenuta della pompa dell'acqua lascia forti tracce intorno alla pompa; il livello scende rapidamente e il motore rischia il surriscaldamento."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Guasto critico della pompa dell'acqua. La tenuta della pompa dell'acqua perde molto; il circuito perde liquido e la circolazione non raffredda più correttamente il motore."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Malfunzionamento lieve della pompa dell'acqua. Il difetto è ancora poco percepibile e richiede un controllo."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Malfunzionamento moderato della pompa dell'acqua. Il cuscinetto della pompa prende gioco e la circolazione diminuisce."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Grave malfunzionamento della pompa dell'acqua. La circolazione insufficiente espone il motore al surriscaldamento."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Guasto critico della pompa dell'acqua. La circolazione è gravemente compromessa e il raffreddamento molto ridotto."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Malfunzionamento moderato della pompa dell'acqua. Il cuscinetto della pompa prende gioco e rumoreggia."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Grave malfunzionamento della pompa dell'acqua. Il cuscinetto della pompa rumoreggia forte e il refrigerante trasuda dal foro di drenaggio."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Guasto critico della pompa dell'acqua. Il cuscinetto della pompa è grippato: la pompa non gira più, la cinghia slitta sulla puleggia e il motore si surriscalda rapidamente."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Malfunzionamento lieve della massa radiante. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Malfunzionamento moderato della massa radiante. Disperde meno calore dal refrigerante."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Grave malfunzionamento della massa radiante. Disperde male il calore e aumenta il rischio di surriscaldamento."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Guasto critico della guarnizione della testata. Una forte perdita attraverso essa porta refrigerante nell'olio e priva il circuito del liquido necessario al raffreddamento."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Malfunzionamento lieve delle bronzine di banco. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Malfunzionamento moderato delle bronzine di banco. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Guasto critico delle bronzine di banco. Una bronzina di banco è grippata e ha bloccato il motore."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Malfunzionamento lieve delle bronzine di banco. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Malfunzionamento moderato delle bronzine di banco. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di banco. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Guasto critico delle bronzine di banco. Il rivestimento di una bronzina di banco è fuso e il motore si è fermato."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Malfunzionamento lieve delle bronzine di biella. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Malfunzionamento moderato delle bronzine di biella. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Guasto critico delle bronzine di biella. Una bronzina di biella è grippata e ha bloccato il motore."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Malfunzionamento lieve delle bronzine di biella. Il controllo rivela danni alla superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Malfunzionamento moderato delle bronzine di biella. Il gioco della bronzina aumenta."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calore."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Grave malfunzionamento delle bronzine di biella. Il film d'olio è compromesso, con battito e calo della pressione dell'olio."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Guasto critico delle bronzine di biella. Il rivestimento di una bronzina di biella è fuso e il motore si è fermato."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tensione dell'impianto insufficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Usura iniziale della pompa di alimentazione. Potenza del motore leggermente ridotta e consumo di carburante aumentato."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Calo della pressione del carburante. Perdita di potenza evidente, maggiore consumo e stalli occasionali del motore."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Pressione del carburante critica. Grave perdita di potenza, consumo molto elevato e frequenti stalli del motore."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Raccolta impossibile: un organo di raccolta è rotto"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Intasamento: la raccolta si è fermata"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Trinciapaglia rotto: la paglia cade in andana"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Trinciapaglia rotto: la paglia cade senza essere trinciata"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Usura iniziale delle cinghie degli organi. Slittano un po' sotto carico."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Usura moderata delle cinghie degli organi. Un organo rallenta sotto carico e l'allarme di regime a volte ferma la raccolta."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Usura grave delle cinghie degli organi. La resa cala e le fermate si ripetono."/>

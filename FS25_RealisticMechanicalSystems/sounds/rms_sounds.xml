@@ -163,6 +163,12 @@
         <lowpassGain indoor="1.00" outdoor="0.50" />
         <pitch indoor="1.00" outdoor="1.00" />
     </fanReversalSwitch>
+    <fanReversal file="sounds/fanReversal.ogg" linkNode="0>" innerRadius="1.0" outerRadius="50" >
+        <volume indoor="0.30" outdoor="1.00" />
+        <lowpassGain indoor="0.4" outdoor="1.00" />
+        <lowpassCutoffFrequency indoor="100" outdoor="15000" />
+        <lowpassResonance indoor="0" outdoor="0" />
+    </fanReversal>
     <!-- Truck park brake -->
     <parkBrakeTruckApply file="$data/sounds/vehicles/brake/vehTruckBrakeAirRelease_BgMN01.ogg" linkNode="0>" innerRadius="5.0" outerRadius="40.0" >
         <volume indoor="0.25" outdoor="1.00" />
@@ -419,6 +425,5 @@
         <lowpassGain indoor="0.50" outdoor="1.00" />
         <randomization minVolume="0.0" maxVolume="0.1" isInside="true" isOutside="true" />
     </inspection>
-    <notification2D file="$data/sounds/ui/uiNotification.ogg" volume="1.0" pitch="1.0" />
     <maintenanceCompleted2D file="$data/sounds/ui/uiConfigWrench.ogg" volume="1.0" pitch="1.0" />
 </sounds>

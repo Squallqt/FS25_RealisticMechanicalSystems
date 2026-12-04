@@ -850,9 +850,16 @@ function RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, works
         RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD) == true
 end
 
--- the first model year whose dashboard carries each telltale
+---Tells whether a repair clears the fault codes the controllers of a machine store
+-- @param table vehicle vehicle
+-- @param string? workshopType workshop
+-- @return boolean clearsCodes true when the workshop reads the codes and the machine stores some
+function RealisticMechanicalSystems.getRepairClearsFaultCodes(vehicle, workshopType)
+    return RMS_FaultMemory.hasEntries(vehicle) and RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
+end
+
 local TELLTALE_YEARS = { engine = 1990, transmission = 1990, brakes = 1980, battery = 1950, coolant = 1950, warning = 1990,
-    service = 1970, oil = 0 }
+    service = 1970, oil = 0, coolantLevel = 1981 }
 
 ---Tells whether the dashboard of a machine carries a telltale
 -- @param table vehicle vehicle
@@ -874,6 +881,14 @@ function RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId)
         return false
     end
     return TELLTALE_YEARS[indicatorId] <= spec.year
+end
+
+---Tells whether the coolant level sensor of a machine reads a low level
+-- @param table vehicle vehicle
+-- @return boolean isLow true once the expansion tank is down to its minimum
+function RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle)
+    return RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "coolantLevel")
+        and vehicle.spec_RealisticMechanicalSystems.coolantLevel <= 1 - RMS_Config.THERMAL.COOLANT_RESERVE
 end
 
 ---Tells whether a machine lights a telltale for an unidentified fault
@@ -982,6 +997,10 @@ function RealisticMechanicalSystems:completeService()
             spec.pendingProgressStepIndex = spec.pendingProgressStepIndex + 1
             local breakdownId = repairQueue[spec.pendingProgressStepIndex]
             processPendingRepairStep(self, spec, breakdownId, optionOne, optionTwo)
+        end
+        if RealisticMechanicalSystems.getRepairClearsFaultCodes(self, spec.workshopType) then
+            RMS_FaultMemory.update(self)
+            RMS_FaultMemory.clearInactive(self, nil)
         end
         local preventive = {}
         for partId in pairs(spec.pendingPreventiveParts) do
@@ -1251,9 +1270,15 @@ local REPORT_VALIDITY_SHARE = 0.5
 -- @return float hours work hours since the report
 -- @return boolean isOutdated true when it no longer holds
 local function getReportAge(vehicle, report)
-    local hours = math.max(getRealOperatingHours(vehicle) - report.conditionData.operatingHours, 0)
+    local data = report.conditionData
+    local hours = math.max(getRealOperatingHours(vehicle) - data.operatingHours, 0)
+    local months = math.huge
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        months = math.min(months, clock.months)
+    end
     local isOutdated = hours >= vehicle:getServiceReferenceInterval() * REPORT_VALIDITY_SHARE
-    local reported = report.conditionData.activeBreakdowns
+        or vehicle.age - data.age >= months * REPORT_VALIDITY_SHARE
+    local reported = data.activeBreakdowns
     for id, breakdown in pairs(vehicle:getActiveBreakdowns()) do
         isOutdated = isOutdated or (breakdown.isVisible and not (reported[id] ~= nil and reported[id].isVisible))
     end
@@ -1339,12 +1364,12 @@ function RealisticMechanicalSystems:getInspectionReportAge()
     return nil, false
 end
 
----Returns the date of the newest maintenance or overhaul
+---Returns the date of the newest maintenance or overhaul carried out
 -- @return table? date day, month and year, nil without one
 function RealisticMechanicalSystems:getLastMaintenanceDate()
     local STATUS, log = RealisticMechanicalSystems.STATUS, self.spec_RealisticMechanicalSystems.maintenanceLog
     for index = #log, 1, -1 do
-        if log[index].type == STATUS.MAINTENANCE or log[index].type == STATUS.OVERHAUL then
+        if (log[index].type == STATUS.MAINTENANCE or log[index].type == STATUS.OVERHAUL) and log[index].isCompleted then
             return log[index].date
         end
     end
@@ -1425,68 +1450,73 @@ function RealisticMechanicalSystems:getServiceClockHours(clock)
     return share * interval, interval
 end
 
+---Reads where a clock stands, the furthest of its hours and its months
+-- @param table clock service clock
+-- @return table reading clock, hours run and interval, months run and limit, progress, overdue, months leading
+function RealisticMechanicalSystems:readServiceClock(clock)
+    local used, interval = self:getServiceClockHours(clock)
+    local monthsRun = math.max(self.age - self.spec_RealisticMechanicalSystems.serviceCalendar[clock.key], 0)
+    local hourlyShare, calendarShare = used / interval, monthsRun / clock.months
+    local progress = math.max(hourlyShare, calendarShare)
+    return {clock = clock, used = used, interval = interval, monthsRun = monthsRun, months = clock.months,
+        progress = progress, overdue = progress >= 1, isCalendarLeading = calendarShare > hourlyShare}
+end
+
 ---Returns the level of a clock, the worse of its hours and its calendar
 -- @param table clock service clock
 -- @return float level service level
 function RealisticMechanicalSystems:getServiceClockLevel(clock)
     local spec = self.spec_RealisticMechanicalSystems
-    local startAge = spec.serviceCalendar[clock.key] or self.age
-    local elapsed = math.max(self.age - startAge, 0)
-    local level = math.min(spec[clock.levelKey], spec.baseServiceLevel - elapsed / clock.months
-        * (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD))
-    return math.max(level, 0)
+    local progress = self:readServiceClock(clock).progress
+    return math.max(spec.baseServiceLevel - progress * (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD), 0)
 end
 
----Returns the next service to recommend, overdue work first
--- @return table? schedule clock, hours, months, progress and maintenance level, nil without a clock
+---Tells whether another clock falls due first, sooner in hours or months and not later in the other
+-- @param table reading clock reading
+-- @param table other other clock reading
+-- @return boolean isDueAfter true when the other falls due first
+local function getIsDueAfter(reading, other)
+    local hoursLeft, otherHoursLeft = reading.interval - reading.used, other.interval - other.used
+    local monthsLeft, otherMonthsLeft = reading.months - reading.monthsRun, other.months - other.monthsRun
+    return otherHoursLeft <= hoursLeft and otherMonthsLeft <= monthsLeft
+        and (otherHoursLeft < hoursLeft or otherMonthsLeft < monthsLeft)
+end
+
+---Returns the next service to recommend: the clock falling due first, the furthest along when hours and months disagree
+-- @return table? schedule clock reading and maintenance level, nil without a clock
 function RealisticMechanicalSystems:getServiceSchedule()
-    local spec = self.spec_RealisticMechanicalSystems
-    local clocks = self:getServiceClocks()
-    local candidates, result, requiredRank = {}, nil, 0
+    local readings, result = {}, nil
     local ranks = {STANDARD = 1, EXTENDED = 2, PREVENTIVE = 3}
-    for _, clock in ipairs(clocks) do
-        local used, interval = self:getServiceClockHours(clock)
-        local elapsed = math.max(self.age - (spec.serviceCalendar[clock.key] or self.age), 0)
-        local calendarShare = elapsed / clock.months
-        local hourlyShare = used / interval
-        local progress = math.max(hourlyShare, calendarShare)
-        local rank = ranks[clock.maintenanceType]
-        local candidate = {clock = clock, used = used, interval = interval, months = clock.months,
-            remainingMonths = clock.months - elapsed,
-            calendarDue = calendarShare >= 1, calendarLeading = calendarShare > hourlyShare,
-            progress = progress, rank = rank, overdue = progress >= 1}
-        table.insert(candidates, candidate)
-        if candidate.overdue then requiredRank = math.max(requiredRank, rank) end
-        local choose = result == nil
-        if result ~= nil then
-            if candidate.overdue ~= result.overdue then
-                choose = candidate.overdue
-            elseif candidate.overdue then
-                choose = progress > result.progress + 0.000001
-                    or (math.abs(progress - result.progress) <= 0.000001 and rank > result.rank)
-            else
-                local remaining, previous = interval - used, result.interval - result.used
-                choose = remaining < previous - 0.000001
-                    or (math.abs(remaining - previous) <= 0.000001 and rank > result.rank)
-            end
+    for _, clock in ipairs(self:getServiceClocks()) do
+        local reading = self:readServiceClock(clock)
+        reading.rank = ranks[clock.maintenanceType]
+        table.insert(readings, reading)
+    end
+    for _, reading in ipairs(readings) do
+        local isBeaten = false
+        for _, other in ipairs(readings) do
+            isBeaten = isBeaten or getIsDueAfter(reading, other)
         end
-        if choose then result = candidate end
+        if not isBeaten and (result == nil or reading.progress > result.progress + 0.000001
+            or (math.abs(reading.progress - result.progress) <= 0.000001 and reading.rank > result.rank)) then
+            result = reading
+        end
     end
     if result == nil then return nil end
-    -- an oil due nearer this service than the next one is changed with it
-    local lightest = math.huge
-    for _, candidate in ipairs(candidates) do
-        lightest = math.min(lightest, candidate.interval)
+    -- an oil due nearer this service than the next one, in hours or in months, is changed with it
+    local lightestHours, lightestMonths = math.huge, math.huge
+    for _, reading in ipairs(readings) do
+        lightestHours, lightestMonths = math.min(lightestHours, reading.interval), math.min(lightestMonths, reading.months)
     end
-    local threshold = math.max(result.interval - result.used, 0) + lightest / 2 + 0.000001
-    for _, candidate in ipairs(candidates) do
-        if candidate.interval - candidate.used <= threshold then
-            requiredRank = math.max(requiredRank, candidate.rank)
+    local hoursLimit = math.max(result.interval - result.used, 0) + lightestHours / 2 + 0.000001
+    local monthsLimit = math.max(result.months - result.monthsRun, 0) + lightestMonths / 2
+    local requiredRank = result.rank
+    for _, reading in ipairs(readings) do
+        if reading.interval - reading.used <= hoursLimit or reading.months - reading.monthsRun <= monthsLimit then
+            requiredRank = math.max(requiredRank, reading.rank)
         end
     end
-    result.maintenanceType = RealisticMechanicalSystems.MAINTENANCE_TYPES[
-        ({"STANDARD", "EXTENDED", "PREVENTIVE"})[math.max(requiredRank, result.rank)]]
-    result.level = self:getServiceClockLevel(result.clock)
+    result.maintenanceType = RealisticMechanicalSystems.MAINTENANCE_TYPES[({"STANDARD", "EXTENDED", "PREVENTIVE"})[requiredRank]]
     return result
 end
 
@@ -1622,12 +1652,8 @@ function RealisticMechanicalSystems:getIsWarrantyServiceOverdue(breakdownId)
     end
     local system = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, entry.system)
     for _, clock in ipairs(self:getServiceClocks()) do
-        if table.hasElement(clock.systems, system) then
-            local used, interval = self:getServiceClockHours(clock)
-            local startAge = self.spec_RealisticMechanicalSystems.serviceCalendar[clock.key]
-            if used >= interval or self.age - startAge >= clock.months then
-                return true
-            end
+        if table.hasElement(clock.systems, system) and self:readServiceClock(clock).overdue then
+            return true
         end
     end
     return false
@@ -1703,7 +1729,12 @@ function RealisticMechanicalSystems.markFittedPart(vehicle, partId, partType)
     local R = RealisticMechanicalSystems
     local abuse = partType == R.PART_TYPES.AFTERMARKET and "aftermarket_part" or partType == R.PART_TYPES.USED and "used_part" or nil
     local isFilter = RMS_Consumables.getFilterOfBreakdown(partId) ~= nil
-    vehicle.spec_RealisticMechanicalSystems.partAbuse[partId] = not isFilter and R.WARRANTY_ABUSE[abuse] or nil
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    spec.partAbuse[partId] = not isFilter and R.WARRANTY_ABUSE[abuse] or nil
+    if partId == "BATTERY_SULFATION" then
+        spec.batterySoc, spec.batteryFlatDays = 1, 0
+        spec.batteryAgeStamp = vehicle.age
+    end
 end
 
 ---Draws the donor machine of the used part of a fault, none for a filter or a state

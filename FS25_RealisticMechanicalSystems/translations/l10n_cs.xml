@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="四驱"/>
         <text name="rms_hud_drive_auto" text="自动"/>
         <text name="rms_hud_pto_rpm_unit" text="转/分"/>
-        <text name="rms_drivetrain_mode_4x2" text="两轮驱动（前桥分离）"/>
-        <text name="rms_drivetrain_mode_4wd" text="四轮驱动（前桥接合）"/>
-        <text name="rms_drivetrain_mode_auto" text="四轮驱动（自动）"/>
-        <text name="rms_drivetrain_notify_mode" text="驱动模式：%s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="差速锁已锁定"/>
-        <text name="rms_drivetrain_notify_lock_off" text="差速锁已解除"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="传动系统承受应力！在高附着力地面转弯时请分离前桥。"/>
         <text name="rms_drivetrain_warning_difflock_windup" text="差速锁承受应力！请解除差速锁或减小转向角度。"/>
         <text name="rms_drivetrain_warning_parkbrake" text="停车制动已启用！"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="停车制动未启用！"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="请启动发动机以解除停车制动"/>
-        <text name="rms_preheat_ignition_message" text="点火开关已打开：正在预热"/>
-        <text name="rms_preheat_system_failure_message" text="预热系统故障：无法冷启动"/>
-        <text name="rms_preheat_start_failed_message" text="发动机未启动"/>
         <text name="rms_hud_vehicle_notification" text="%s：%s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="进行作业前检查"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="设置是否在驾驶的机器中显示调试窗口。%s键也可打开窗口；多人游戏中仅管理员可见。"/>
         <text name="rms_debugLog_label" text="详细日志"/>
         <text name="rms_debugLog_tooltip" text="设置是否向控制台输出RMS的详细日志，可附在错误报告中，无需打开调试窗口。"/>
-        <text name="rms_warningMessages_label" text="警告消息"/>
-        <text name="rms_warningMessages_tooltip" text="设置是否显示发动机低温或过热等警告。因温度限制动力的消息始终显示。"/>
         <text name="rms_serviceInterval_label" text="保养间隔"/>
         <text name="rms_serviceInterval_tooltip" text="设置2010年及以后推出或年份不明的车型两次更换发动机机油之间的小时数。较旧的车型换油更频繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
         <text name="rms_vehicleLifespan_label" text="载具使用期限"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="显示报告"/>
         <text name="rms_log_empty" text="记录仍为空"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="过热保护：功率限制已解除"/>
-        <text name="rms_adblue_title" text="车用尿素"/>
-        <text name="rms_adblue_low_message" text="车用尿素液位低：请加注车用尿素。"/>
-        <text name="rms_adblue_very_low_message" text="车用尿素液位过低：请加注车用尿素。"/>
         <text name="rms_adblue_very_low_derate_message" text="车用尿素液位过低：发动机功率已降低。请加注车用尿素。"/>
-        <text name="rms_adblue_empty_message" text="车用尿素罐已空：请加注车用尿素。"/>
         <text name="rms_adblue_empty_derate_message" text="车用尿素罐已空：发动机功率大幅降低。请加注车用尿素。"/>
-        <text name="rms_adblue_restored_message" text="车用尿素已加注：发动机功率已恢复。"/>
         <text name="rms_breakdown_at_progress_message" text="进行中"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="警告！发动机温度低，升温前会持续磨损。"/>
         <text name="rms_spec_overheat_engine_message" text="警告！发动机过热。"/>
         <text name="rms_spec_overheat_transmission_message" text="警告！变速箱过热。"/>
+        <text name="rms_spec_overheat_hydraulic_message" text="警告！液压油过热。"/>
+        <text name="rms_start_overcranked_message" text="起动机过度使用：请停止启动并让其冷却。"/>
+        <text name="rms_pto_shaft_bent_message" text="传动轴角度过大：请减小转向或断开动力输出轴。"/>
         <text name="rms_spec_overhaul_partial" text="部分"/>
         <text name="rms_spec_overhaul_standard" text="标准"/>
         <text name="rms_spec_overhaul_full" text="全面"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s或%s"/>
         <text name="rms_service_month" text="%s 个月"/>
         <text name="rms_service_calendar_due" text="已到日历期限"/>
+        <text name="rms_service_late" text="已逾期%s"/>
         <text name="rms_service_program_estimated" text="推算保养计划"/>
         <text name="rms_ws_levels_recommended_for" text="建议用于本机"/>
         <text name="rms_ws_levels_interval" text="每 %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="同标准检查"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="不读取故障码"/>
         <text name="rms_ws_levels_included" text="包含"/>
+        <text name="rms_ws_quote_included" text="包含"/>
         <text name="rms_ws_levels_mechanical" text="机械类"/>
         <text name="rms_ws_levels_every_level" text="每个级别：清洁散热器并润滑。"/>
         <text name="rms_ws_quality_part_wear" text="零件磨损"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="滤清器堵塞"/>
         <text name="rms_warranty_oil" text="不合适的机油"/>
         <text name="rms_warranty_header_engagement" text="高于空转转速接合割台"/>
+        <text name="rms_warranty_oil_pressure" text="机油压力过低"/>
         <text name="rms_warranty_trailer" text="挂车过重"/>
         <text name="rms_warranty_aftermarket_part" text="副厂配件"/>
         <text name="rms_warranty_used_part" text="二手配件"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="已完成"/>
         <text name="rms_grease_hud_greased" text="已打黄油"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="巴"/>
         <text name="rms_air_blower_name" text="压缩空气吹尘器"/>
         <text name="rms_air_blower_no_vehicle" text="清洁范围内没有载具"/>
         <text name="rms_air_blower_function" text="用于清洁散热器和空气滤清器"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="冷却液通过气缸盖垫片流向外部。液体大量流失，冷却能力受到影响。"/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="冷却液通过气缸盖垫片流向外部。液体严重流失，冷却能力严重下降。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="冷却液通过水泵密封件流向外部。液位开始下降。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液通过水泵密封件流向外部。液体流失，冷却能力下降。"/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液通过水泵密封件流向外部。液位下降。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="冷却液通过水泵密封件流向外部。液体大量流失，冷却能力受到影响。"/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="冷却液通过水泵密封件流向外部。液体严重流失，冷却能力严重下降。"/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="冷却液通过受损的散热器管道流向外部。液位开始下降。"/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液通过受损的散热器管道流向外部。液体流失，冷却能力下降。"/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液通过受损的散热器管道流向外部。液位下降。"/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="冷却液通过受损的散热器管道流向外部。液体大量流失，冷却能力受到影响。"/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="冷却液通过受损的散热器管道流向外部。液体严重流失，冷却能力严重下降。"/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="动力或搭铁连接处可见氧化。"/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="逾期 %d 个月"/>
         <text name="rms_fleet_bales_late" text="逾期 %d 捆"/>
         <text name="rms_fleet_wear" text="磨损"/>
-        <text name="rms_fleet_wear_faster" text="磨损加快"/>
+        <text name="rms_fleet_wear_condition" text="机器状况"/>
+        <text name="rms_fleet_wear_working" text="作业磨损"/>
+        <text name="rms_fleet_wear_after_greasing" text="润滑后"/>
         <text name="rms_fleet_wear_normal" text="正常磨损"/>
-        <text name="rms_fleet_wear_late" text="打黄油逾期"/>
-        <text name="rms_fleet_wear_repair_greases" text="修理时打黄油"/>
-        <text name="rms_fleet_wear_repair" text="维修车间修理"/>
-        <text name="rms_fleet_wear_none" text="无"/>
+        <text name="rms_fleet_wear_extra" text="额外磨损"/>
+        <text name="rms_fleet_wear_repair" text="维修车间修理，含打黄油"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="返还载具"/>
         <text name="rms_sell_dialog_section_vehicle" text="载具"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="押金退还"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，机器会像真实机器一样磨损和故障。只需遵守三条规则，就能避免故障接连不断：&#10;&#10;1. 按时保养。游戏菜单中的机械仪表板会显示每台机器的下次保养。&#10;2. 每天做好机器准备。在机器附近长按%s，即可检查油液液位、散热器、空气滤清器和打黄油情况。请用压缩空气吹尘器清洁散热器和空气滤清器，并用黄油加注器为机器打黄油。农具和挂车也需要打黄油：机械仪表板会列出需要打黄油的设备。压缩空气吹尘器、黄油加注器和黄油筒可在商店的保养类别中购买。&#10;3. 爱护机器：过载、过热、发动机冷车作业和车轮打滑都会造成磨损。&#10;&#10;如果觉得游戏太难，请在机械仪表板的RMS设置选项卡中延长载具使用期限和保养间隔。"/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="推车式Telwin充电器，12 V时为150 A，24 V时为80 A。在载具附近连接，可按电池能接受的电流充电，或提供启动辅助（START，12 V时为200 A）。充电随游戏时间流速进行。"/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="正在读取"/>
         <text name="rms_diagnostic_waiting" text="等待中"/>
         <text name="rms_diagnostic_legend_active" text="当前故障码"/>
+        <text name="rms_diagnostic_legend_inactive" text="历史故障码"/>
+        <text name="rms_diagnostic_legend_system_active" text="有当前故障码"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="无当前故障码"/>
+        <text name="rms_diagnostic_clear_button" text="清除故障码"/>
+        <text name="rms_diagnostic_warning" text="警告"/>
+        <text name="rms_diagnostic_clear_warning" text="将从控制单元的存储器中清除所有故障码。"/>
+        <text name="rms_diagnostic_clear_warning_all" text="将从所有控制单元的存储器中清除所有故障码。"/>
+        <text name="rms_diagnostic_accept" text="确认"/>
+        <text name="rms_diagnostic_cancel" text="取消"/>
+        <text name="rms_diagnostic_clear_cleared" text="故障码清除完成。"/>
+        <text name="rms_diagnostic_clear_empty" text="控制单元的存储器中没有记录故障码。"/>
+        <text name="rms_diagnostic_clear_log_title" text="清除故障码"/>
+        <text name="rms_diagnostic_clear_log_codes" text="已清除的故障码"/>
+        <text name="rms_diagnostic_log_inactive" text="%s（历史）"/>
         <text name="rms_diagnostic_no_scan" text="未扫描"/>
         <text name="rms_diagnostic_scan_start" text="开始扫描"/>
         <text name="rms_diagnostic_scan_again" text="重新扫描"/>
+        <text name="rms_diagnostic_freeze" text="故障快照"/>
+        <text name="rms_diagnostic_freeze_date" text="日期（最近一次发生）"/>
+        <text name="rms_diagnostic_freeze_time" text="时间（最近一次发生）"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="工作小时"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="发动机转速"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="发动机负荷"/>
+        <text name="rms_diagnostic_freeze_speed" text="车速"/>
         <text name="rms_diagnostic_help" text="故障码帮助与相关部件"/>
         <text name="rms_diagnostic_ecu_label" text="控制单元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="燃油供给压力"/>
         <text name="rms_diagnostic_spn_110" text="冷却液温度"/>
         <text name="rms_diagnostic_spn_111" text="冷却液液位"/>
-        <text name="rms_diagnostic_spn_1639" text="风扇转速"/>
         <text name="rms_diagnostic_spn_168" text="电池电压"/>
         <text name="rms_diagnostic_spn_676" text="预热继电器"/>
         <text name="rms_diagnostic_spn_167" text="充电电压"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="驱动电机逆变器功率模块"/>
         <text name="rms_diagnostic_spn_9115" text="逆变器相电流不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="驱动电机温度"/>
+        <text name="rms_diagnostic_spn_9119" text="高压电池温度"/>
+        <text name="rms_diagnostic_spn_5873" text="混合动力或电动系统过热指示"/>
         <text name="rms_diagnostic_spn_9067" text="驱动电机转速传感器"/>
         <text name="rms_diagnostic_spn_8585" text="电压转换器输出电压"/>
         <text name="rms_diagnostic_spn_4993" text="车载充电机输出电流"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="机械系统无响应或失调"/>
         <text name="rms_diagnostic_fmi_12" text="设备或部件故障"/>
         <text name="rms_diagnostic_fmi_14" text="特殊说明"/>
+        <text name="rms_diagnostic_fmi_15" text="数据高于正常范围（最轻级别）"/>
         <text name="rms_diagnostic_fmi_16" text="数据高于正常范围（中等严重级别）"/>
         <text name="rms_diagnostic_fmi_17" text="数据低于正常范围（最轻级别）"/>
         <text name="rms_diagnostic_fmi_18" text="数据低于正常范围（中等严重级别）"/>
         <text name="rms_diagnostic_fmi_31" text="条件存在"/>
-        <text name="rms_dashboard_code_message" text="%s，%s"/>
-        <text name="rms_dashboard_fmi_0" text="数值过高"/>
-        <text name="rms_dashboard_fmi_1" text="数值过低"/>
-        <text name="rms_dashboard_fmi_2" text="数值不稳定"/>
-        <text name="rms_dashboard_fmi_3" text="电压过高"/>
-        <text name="rms_dashboard_fmi_4" text="电压过低"/>
-        <text name="rms_dashboard_fmi_5" text="断路"/>
-        <text name="rms_dashboard_fmi_7" text="无响应"/>
-        <text name="rms_dashboard_fmi_12" text="部件故障"/>
-        <text name="rms_dashboard_fmi_14" text="需要干预"/>
-        <text name="rms_dashboard_fmi_16" text="数值偏高"/>
-        <text name="rms_dashboard_fmi_17" text="数值略低"/>
-        <text name="rms_dashboard_fmi_18" text="数值偏低"/>
-        <text name="rms_dashboard_fmi_31" text="存在故障"/>
         <text name="rms_diagnostic_log_title" text="读取故障码"/>
         <text name="rms_diagnostic_log_codes" text="已读取的故障码"/>
         <text name="rms_charger_start" text="连接充电器"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="启动辅助仅适用于12 V。"/>
         <text name="rms_charger_error_busy" text="已有充电器连接。"/>
         <text name="rms_charger_error_full" text="这块电池已充满。"/>
-        <text name="rms_charger_connected" text="充电器已连接。充电已开始。"/>
-        <text name="rms_charger_disconnected" text="充电器已断开。"/>
-        <text name="rms_charger_stopped_motor" text="充电停止：发动机启动"/>
         <text name="rms_charger_error_player_distance" text="下车并走近充电器。"/>
         <text name="rms_charger_mode_start" text="辅助启动"/>
         <text name="rms_charger_start_ready" text="START已就绪"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="等待：%d秒"/>
         <text name="rms_charger_start_wait" text="两次启动之间请等待30秒。"/>
         <text name="rms_charger_unplug_before_start" text="启动前请断开充电器或选择START。"/>
-        <text name="rms_charger_start_connected" text="启动辅助 (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="为电池充电"/>
 
         <!-- Isolator and codes -->

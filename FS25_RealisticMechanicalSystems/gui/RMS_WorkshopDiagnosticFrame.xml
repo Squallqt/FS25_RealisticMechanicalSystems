@@ -14,7 +14,7 @@
                     <Text profile="rms_workshopVehicleBrand" id="diagnosticVehicleBrand" position="20px -16px" size="272px 22px" />
                     <Text profile="rms_workshopVehicleModel" id="diagnosticVehicleName" position="20px -38px" size="272px 62px" />
                     <Text profile="rms_workshopCenteredDetail" position="20px -366px" size="272px 26px" text="$l10n_rms_ws_label_last_check" />
-                    <RoundCorner profile="rms_workshopValuePillCentered" position="38px -396px" size="236px 30px" />
+                    <RoundCorner profile="rms_workshopCenteredPillOnCard" position="38px -396px" size="236px 30px" />
                     <Text profile="rms_workshopPillValue" id="diagnosticLastInspection" position="50px -396px" size="212px 30px" />
 
                     <BoxLayout profile="rms_workshopStack" position="20px -450px" size="272px 96px" elementSpacing="8px">

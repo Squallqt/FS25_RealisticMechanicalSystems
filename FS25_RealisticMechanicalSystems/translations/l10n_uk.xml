@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="АВТО"/>
         <text name="rms_hud_pto_rpm_unit" text="об/хв"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (передній міст вимкнено)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (передній міст увімкнено)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD АВТО"/>
-        <text name="rms_drivetrain_notify_mode" text="Режим приводу: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Блокування диференціала увімкнено"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Блокування диференціала вимкнено"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Трансмісія під напруженням! Вимкніть передній міст перед поворотом на поверхні з добрим зчепленням."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Блокування диференціала під напруженням! Вимкніть його або зменште кут повороту."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Затягнуто стоянкове гальмо!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Стоянкове гальмо не затягнуто!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Запустіть двигун, щоб відпустити стоянкове гальмо"/>
-        <text name="rms_preheat_ignition_message" text="Запалювання ввімкнено: триває передпусковий підігрів"/>
-        <text name="rms_preheat_system_failure_message" text="Несправність системи передпускового підігріву: холодний запуск неможливий"/>
-        <text name="rms_preheat_start_failed_message" text="Двигун не запустився"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Перевірити техніку"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Визначає, чи показується вікно налагодження в керованій машині. Клавіша %s теж відкриває його; у багатокористувацькій грі його бачать лише адміністратори."/>
         <text name="rms_debugLog_label" text="Докладний журнал"/>
         <text name="rms_debugLog_tooltip" text="Визначає, чи отримує консоль докладні журнали RMS для звіту про помилку, без відкриття вікна налагодження."/>
-        <text name="rms_warningMessages_label" text="Попереджувальні повідомлення"/>
-        <text name="rms_warningMessages_tooltip" text="Визначає, чи показуються попередження, наприклад про холодний двигун або перегрів. Повідомлення про обмеження потужності через температуру показуються завжди."/>
         <text name="rms_serviceInterval_label" text="Періодичність обслуговування"/>
         <text name="rms_serviceInterval_tooltip" text="Задає години між двома замінами моторної оливи в моделі, представленої з 2010 року, або з невідомим роком. Старішій моделі заміна потрібна частіше:&#10;З 2000 по 2009 рік: %s&#10;З 1980 по 1999 рік: %s&#10;З 1960 по 1979 рік: %s&#10;До 1960 року: %s"/>
         <text name="rms_vehicleLifespan_label" text="Термін служби техніки"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Показати звіт"/>
         <text name="rms_log_empty" text="Журнал порожній"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Тепловий захист: обмеження потужності знято"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Низький рівень AdBlue: заправте AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Дуже низький рівень AdBlue: заправте AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Дуже низький рівень AdBlue: потужність двигуна знижено. Заправте AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Бак AdBlue порожній: заправте AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Бак AdBlue порожній: потужність двигуна значно знижено. Заправте AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue заправлено: потужність двигуна відновлено."/>
         <text name="rms_breakdown_at_progress_message" text="триває"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Увага! Холодний двигун: він зношується, доки не прогріється."/>
         <text name="rms_spec_overheat_engine_message" text="Увага! Перегрів двигуна."/>
         <text name="rms_spec_overheat_transmission_message" text="Увага! Перегрів трансмісії."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Увага! Перегрів гідравлічної оливи."/>
+        <text name="rms_start_overcranked_message" text="Перевантаження стартера: припиніть пуск і дайте йому охолонути."/>
+        <text name="rms_pto_shaft_bent_message" text="Надто великий кут карданного вала: зменште поворот або вимкніть ВВП."/>
         <text name="rms_spec_overhaul_partial" text="Частковий"/>
         <text name="rms_spec_overhaul_standard" text="Стандартний"/>
         <text name="rms_spec_overhaul_full" text="Повний"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s або %s"/>
         <text name="rms_service_month" text="%s міс."/>
         <text name="rms_service_calendar_due" text="Календарний строк досягнуто"/>
+        <text name="rms_service_late" text="затримка %s"/>
         <text name="rms_service_program_estimated" text="Орієнтовний графік"/>
         <text name="rms_ws_levels_recommended_for" text="Рекомендовано для цієї техніки"/>
         <text name="rms_ws_levels_interval" text="Кожні %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Як стандартний огляд"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Без зчитування кодів помилок"/>
         <text name="rms_ws_levels_included" text="Включено"/>
+        <text name="rms_ws_quote_included" text="Включено"/>
         <text name="rms_ws_levels_mechanical" text="Механічні"/>
         <text name="rms_ws_levels_every_level" text="На кожному рівні: очищення радіатора і змащування."/>
         <text name="rms_ws_quality_part_wear" text="Знос деталі"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="забитий фільтр"/>
         <text name="rms_warranty_oil" text="невідповідна моторна олива"/>
         <text name="rms_warranty_header_engagement" text="жатку увімкнено вище холостих обертів"/>
+        <text name="rms_warranty_oil_pressure" text="надто низький тиск оливи"/>
         <text name="rms_warranty_trailer" text="надто важкий причіп"/>
         <text name="rms_warranty_aftermarket_part" text="неоригінальна деталь"/>
         <text name="rms_warranty_used_part" text="вживана деталь"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Змащено"/>
         <text name="rms_grease_hud_greased" text="Змащено"/>
         <text name="rms_unit_milliliterShort" text="мл"/>
+        <text name="rms_unit_bar" text="бар"/>
         <text name="rms_air_blower_name" text="Повітродувка"/>
         <text name="rms_air_blower_no_vehicle" text="У зоні доступу немає техніки для очищення"/>
         <text name="rms_air_blower_function" text="Використовується для чищення радіаторів та повітряних фільтрів"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини велика й загрожує охолодженню."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини сильно порушує охолодження."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Рівень починає падати."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини погіршує охолодження."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Рівень падає."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини велика й загрожує охолодженню."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини сильно порушує охолодження."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Рівень починає падати."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини погіршує охолодження."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Рівень падає."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини велика й загрожує охолодженню."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини сильно порушує охолодження."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="На силових з’єднаннях або з’єднаннях маси видно окиснення."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="Прострочено на %d міс."/>
         <text name="rms_fleet_bales_late" text="Прострочено на %d тюків"/>
         <text name="rms_fleet_wear" text="Знос"/>
-        <text name="rms_fleet_wear_faster" text="Швидше"/>
-        <text name="rms_fleet_wear_normal" text="Звичайний знос"/>
-        <text name="rms_fleet_wear_late" text="Прострочка змащування"/>
-        <text name="rms_fleet_wear_repair_greases" text="Змащування під час ремонту"/>
-        <text name="rms_fleet_wear_repair" text="Ремонт у майстерні"/>
-        <text name="rms_fleet_wear_none" text="Немає"/>
+        <text name="rms_fleet_wear_condition" text="Стан машини"/>
+        <text name="rms_fleet_wear_working" text="Знос під час роботи"/>
+        <text name="rms_fleet_wear_after_greasing" text="Після змащування"/>
+        <text name="rms_fleet_wear_normal" text="Нормальне зношення"/>
+        <text name="rms_fleet_wear_extra" text="до зношення"/>
+        <text name="rms_fleet_wear_repair" text="Ремонт у майстерні, змащування включено"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Повернення техніки"/>
         <text name="rms_sell_dialog_section_vehicle" text="Техніка"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Повернення застави"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="З Realistic Mechanical Systems ваша техніка зношується і ламається, як справжня. Щоб грати без постійних поломок, достатньо трьох правил:&#10;&#10;1. Проводьте обслуговування вчасно. Панель стану техніки в меню гри показує наступне обслуговування кожної машини.&#10;2. Готуйте техніку щодня. Утримуйте %s біля машини, щоб перевірити її: рівні рідин, радіатор, повітряний фільтр, змащування. Очищайте радіатор і повітряний фільтр повітродувкою та змащуйте машини шприцом для змащування. Знаряддя та причепи теж потрібно змащувати: Панель стану техніки показує ті, яким настав час. Повітродувка, шприц для змащування та картриджі з мастилом продаються в магазині, у категорії Обслуговування.&#10;3. Бережіть техніку: перевантаження, перегрів, робота на холодному двигуні та буксування коліс її зношують.&#10;&#10;Якщо гра здається надто складною, збільште Термін служби техніки та Періодичність обслуговування на вкладці НАЛАШТУВАННЯ RMS Панелі стану техніки."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Зарядний пристрій Telwin на візку, 150 А за 12 В, 80 А за 24 В. Під’єднайте його біля машини, щоб зарядити акумулятор прийнятним для нього струмом або допомогти із запуском (START, 200 А за 12 В). Заряджання відбувається відповідно до швидкості ігрового часу."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Триває опитування"/>
         <text name="rms_diagnostic_waiting" text="Очікування"/>
         <text name="rms_diagnostic_legend_active" text="Активний код помилки"/>
+        <text name="rms_diagnostic_legend_inactive" text="Неактивний код помилки"/>
+        <text name="rms_diagnostic_legend_system_active" text="З активними кодами"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Без активних кодів"/>
+        <text name="rms_diagnostic_clear_button" text="Стерти коди"/>
+        <text name="rms_diagnostic_warning" text="ПОПЕРЕДЖЕННЯ"/>
+        <text name="rms_diagnostic_clear_warning" text="Усі коди помилок буде стерто з пам’яті блока керування."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Усі коди помилок буде стерто з пам’яті всіх блоків керування."/>
+        <text name="rms_diagnostic_accept" text="ПРИЙНЯТИ"/>
+        <text name="rms_diagnostic_cancel" text="СКАСУВАТИ"/>
+        <text name="rms_diagnostic_clear_cleared" text="Стирання кодів помилок завершено."/>
+        <text name="rms_diagnostic_clear_empty" text="У пам’яті блока керування немає збережених кодів помилок."/>
+        <text name="rms_diagnostic_clear_log_title" text="Стирання кодів помилок"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Стерті коди"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, неактивний"/>
         <text name="rms_diagnostic_no_scan" text="Немає сканування"/>
         <text name="rms_diagnostic_scan_start" text="Запустити сканування"/>
         <text name="rms_diagnostic_scan_again" text="Повторити сканування"/>
+        <text name="rms_diagnostic_freeze" text="Дані стоп-кадру"/>
+        <text name="rms_diagnostic_freeze_date" text="Дата (остання поява)"/>
+        <text name="rms_diagnostic_freeze_time" text="Час (остання поява)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Мотогодини"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Оберти двигуна"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Навантаження двигуна"/>
+        <text name="rms_diagnostic_freeze_speed" text="Швидкість транспортного засобу"/>
         <text name="rms_diagnostic_help" text="Довідка й компоненти коду"/>
         <text name="rms_diagnostic_ecu_label" text="Блок керування:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Тиск подачі палива"/>
         <text name="rms_diagnostic_spn_110" text="Температура охолоджувальної рідини"/>
         <text name="rms_diagnostic_spn_111" text="Рівень охолоджувальної рідини"/>
-        <text name="rms_diagnostic_spn_1639" text="Частота обертання вентилятора"/>
         <text name="rms_diagnostic_spn_168" text="Напруга акумулятора"/>
         <text name="rms_diagnostic_spn_676" text="Реле свічок розжарювання"/>
         <text name="rms_diagnostic_spn_167" text="Напруга заряджання"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Силовий модуль інвертора тягового двигуна"/>
         <text name="rms_diagnostic_spn_9115" text="Дисбаланс фазних струмів інвертора"/>
         <text name="rms_diagnostic_spn_9059" text="Температура тягового двигуна"/>
+        <text name="rms_diagnostic_spn_9119" text="Температура високовольтної батареї"/>
+        <text name="rms_diagnostic_spn_5873" text="Індикатор перегріву гібридної або електричної системи"/>
         <text name="rms_diagnostic_spn_9067" text="Датчики частоти обертання тягового двигуна"/>
         <text name="rms_diagnostic_spn_8585" text="Вихідна напруга перетворювача напруги"/>
         <text name="rms_diagnostic_spn_4993" text="Вихідний струм бортового зарядного пристрою"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Механічна система не відповідає або розрегульована"/>
         <text name="rms_diagnostic_fmi_12" text="Несправний пристрій або компонент"/>
         <text name="rms_diagnostic_fmi_14" text="Особливі вказівки"/>
+        <text name="rms_diagnostic_fmi_15" text="Дані вище нормального діапазону (найменш серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_16" text="Дані вище нормального діапазону (помірно серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_17" text="Дані нижче нормального діапазону (найменш серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_18" text="Дані нижче нормального діапазону (помірно серйозний рівень)"/>
         <text name="rms_diagnostic_fmi_31" text="Умова присутня"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="дуже високе значення"/>
-        <text name="rms_dashboard_fmi_1" text="дуже низьке значення"/>
-        <text name="rms_dashboard_fmi_2" text="нестабільне значення"/>
-        <text name="rms_dashboard_fmi_3" text="надто висока напруга"/>
-        <text name="rms_dashboard_fmi_4" text="надто низька напруга"/>
-        <text name="rms_dashboard_fmi_5" text="обрив кола"/>
-        <text name="rms_dashboard_fmi_7" text="немає відповіді"/>
-        <text name="rms_dashboard_fmi_12" text="несправний компонент"/>
-        <text name="rms_dashboard_fmi_14" text="потрібне втручання"/>
-        <text name="rms_dashboard_fmi_16" text="високе значення"/>
-        <text name="rms_dashboard_fmi_17" text="трохи низьке значення"/>
-        <text name="rms_dashboard_fmi_18" text="низьке значення"/>
-        <text name="rms_dashboard_fmi_31" text="несправність наявна"/>
         <text name="rms_diagnostic_log_title" text="Зчитування кодів"/>
         <text name="rms_diagnostic_log_codes" text="Зчитані коди"/>
         <text name="rms_charger_start" text="Підключити зарядний пристрій"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Допомога під час запуску працює лише за 12 В."/>
         <text name="rms_charger_error_busy" text="Зарядний пристрій уже під’єднаний."/>
         <text name="rms_charger_error_full" text="Цей акумулятор уже заряджено."/>
-        <text name="rms_charger_connected" text="Зарядний пристрій під’єднано. Заряджання почалося."/>
-        <text name="rms_charger_disconnected" text="Зарядний пристрій від’єднано."/>
-        <text name="rms_charger_stopped_motor" text="Заряджання зупинено: запуск"/>
         <text name="rms_charger_error_player_distance" text="Підійдіть до зарядного пристрою пішки."/>
         <text name="rms_charger_mode_start" text="Допомогти із запуском"/>
         <text name="rms_charger_start_ready" text="START готовий"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Очікування: %d с"/>
         <text name="rms_charger_start_wait" text="Зачекайте 30 секунд між спробами запуску."/>
         <text name="rms_charger_unplug_before_start" text="Відключіть зарядний пристрій або виберіть START перед запуском."/>
-        <text name="rms_charger_start_connected" text="Допомога під час запуску (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Зарядити акумулятор"/>
 
         <!-- Isolator and codes -->

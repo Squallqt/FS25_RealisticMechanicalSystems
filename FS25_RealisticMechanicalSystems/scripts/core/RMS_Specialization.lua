@@ -14,6 +14,7 @@ RealisticMechanicalSystems = {
     },
 
     LOG_DIAGNOSTIC_READING = 'rms_diagnostic_log_title',
+    LOG_DIAGNOSTIC_CLEAR = 'rms_diagnostic_clear_log_title',
 
     STATES = {
         EXCELLENT = 'rms_spec_state_excellent',
@@ -29,7 +30,6 @@ RealisticMechanicalSystems = {
         OVERDUE = "rms_spec_state_overdue",
     },
 
-    -- network sync groups, one bit each in the dirty mask
     SYNC_GROUP = {
         STATE = 1,
         SERVICE_CONTEXT = 2,
@@ -41,10 +41,10 @@ RealisticMechanicalSystems = {
         BREAKDOWNS = 128,
         SERVICE_PROGRESS = 256,
         DRIVETRAIN = 512,
-        RESALE = 1024
+        RESALE = 1024,
+        FAULT_MEMORY = 2048
     },
 
-    -- a harvester carries the harvest system in place of the PTO
     SYSTEMS = {
         ENGINE = "rms_spec_system_engine",
         TRANSMISSION = "rms_spec_system_transmission",
@@ -228,7 +228,8 @@ RealisticMechanicalSystems.FACTOR_STATS_ALIASES = {
 
 -- refused parts: abused, or fitted not new original; index saved
 RealisticMechanicalSystems.WARRANTY_ABUSES = { "impact", "heat", "low_level", "fuel_dry", "park_brake", "pto_engagement",
-    "stones", "starter", "pto_angle", "windup", "filter", "trailer", "aftermarket_part", "used_part", "oil", "header_engagement" }
+    "stones", "starter", "pto_angle", "windup", "filter", "trailer", "aftermarket_part", "used_part", "oil", "header_engagement",
+    "oil_pressure" }
 RealisticMechanicalSystems.WARRANTY_ABUSE = {}
 for code, reason in ipairs(RealisticMechanicalSystems.WARRANTY_ABUSES) do
     RealisticMechanicalSystems.WARRANTY_ABUSE[reason] = code
@@ -348,7 +349,7 @@ local function refreshExclusionState(spec)
 end
 RealisticMechanicalSystems.refreshExclusionState = refreshExclusionState
 
-RealisticMechanicalSystems.SYNC_GROUP_ALL = 2047
+RealisticMechanicalSystems.SYNC_GROUP_ALL = 4095
 
 ---Flags one or more sync groups dirty on the vehicle
 -- @param table? vehicle vehicle
@@ -384,7 +385,12 @@ function RealisticMechanicalSystems:setRMSUserExcluded(isExcluded)
             RMS_Exhaust.reset(self)
         end
         RMS_Drivetrain.releaseControl(self)
-        spec.pendingSideNotifications = {}
+        spec.isThermalNoticePending = false
+        spec.isDriveRequestHeld = false
+        if spec.appliedTractionShare ~= nil then
+            spec.appliedTractionShare = nil
+            self:updateMotorProperties()
+        end
     end
 
     self:recalculateAndApplyEffects()
@@ -604,23 +610,24 @@ local function getSyncGroups()
             watch(function(_, spec) return RMS_Utils.serializeInvoice(spec.pendingServiceInvoice) end) } },
         { group = GROUP.TELEMETRY, watches = {
             watch(getSyncOperatingTime, 60000.0), watch("realOperatingTime", 60000.0), watch("_fuelUsageRaw", 0.3),
-            watch("dynamicMotorLoad", 0.01), watch("isHarvestLoad"), watch("motorDemand", 0.01),
+            watch("dynamicMotorLoad", 0.01), watch("motorDemand", 0.01),
             watch("wheelSlipIntensity", 0.01), watch("liftedMass", 10.0),
             watch("tripFuelLitres", 0.5), watch("tripEngineTime", 60000.0), watch("tripWorkFuelLitres", 0.5),
             watch("tripWorkedHectares", 0.01) } },
-        -- The engine temperature is brought up to date before it is compared
         { group = GROUP.THERMAL, prepare = function(vehicle) RMS_Thermal.getEngineTemperature(vehicle) end, watches = {
-            watch("rawHydraulicTemperature", 0.05), watch("tractionBatteryTempC", 0.05), watch("rawEngineTemperature", 0.05),
+            watch("rawHydraulicTemperature", 0.05), watch("tractionBatteryTempC", 0.05), watch("isTractionBatteryCut"),
+            watch("rawEngineTemperature", 0.05),
             watch("rawTransmissionTemperature", 0.05), watch("thermostatState", 0.05), watch("transmissionThermostatState", 0.05) } },
         { group = GROUP.ELECTRICAL, watches = {
             watch("batterySoc", 0.01), watch("batteryIsolated"), watch("systemVoltageV", 0.01), watch("startState"),
-            watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity") } },
+            watch("chargeWarning"), watch("voltageWarning"),
+            watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity"), watch("isStarterHot") } },
         { group = GROUP.FIELDCARE, watches = fieldcare },
         { group = GROUP.WEAR, watches = {
             watch("serviceLevel", 0.001), watch("transmissionServiceLevel", 0.001), watch("coolantServiceLevel", 0.001),
             watch("hydraulicServiceLevel", 0.001), mapText("serviceCalendar"), mapText("partWarranty"), mapText("usedPartWarranty"),
             watch("warrantyPlan"), watch("warrantyVoided"), watch("remapMotor"), watch("remapAge"), watch("remapByDealer"), watch("conditionLevel", 0.001),
-            watch("isHeaderSlipping"),
+            watch("isHeaderSlipping"), watch("isPtoShaftBent"),
             { read = readSystemsSync, hasMoved = haveSystemsMoved } } },
         { group = GROUP.BREAKDOWNS, watches = {
             watch(function(_, spec) return serializeBreakdownsForDirtyCheck(spec.activeBreakdowns) end), mapText("preventiveParts") } },
@@ -740,6 +747,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "remapByDealer", "BOOL", "Remap by the dealer, factory software" },
     { "condition", "FLOAT", "Overall condition of the machine" },
     { "breakdowns", "STRING", "Breakdowns on the machine, encoded" },
+    { "faultMemory", "STRING", "Stored controller fault codes" },
     { "state", "STRING", "Service under way, ready when none" },
     { "maintenanceTimer", "FLOAT", "Time left of the running service, in ms" },
     { "realOperatingTime", "FLOAT", "Working time counted by RMS, in ms" },
@@ -747,9 +755,12 @@ local SAVEGAME_ATTRIBUTES = {
     { "transmissionTemperature", "FLOAT", "Transmission oil temperature, in degrees" },
     { "hydraulicTemperature", "FLOAT", "Separate hydraulic oil temperature, in degrees" },
     { "batterySoc", "FLOAT", "Battery charge, 1 full" },
+    { "batteryFlatDays", "FLOAT", "Consecutive calendar days with an empty battery, a game month lasting a calendar month", 0 },
     { "batteryIsolated", "BOOL", "Battery isolator open", false },
     { "tractionBatteryTempC", "FLOAT", "Traction battery temperature of an electric vehicle" },
+    { "isTractionBatteryCut", "BOOL", "Traction cut by a hot traction battery, until it cools", false },
     { "radiatorClogging", "FLOAT", "Radiator clogging, 1 fully clogged" },
+    { "fanRunningSinceReversal", "FLOAT", "Engine running time since the last fan reversal, in ms" },
     { "airFilterClogging", "FLOAT", "Air filter clogging level" },
     { "airFilterResidue", "FLOAT", "Air filter clogging a blow out cannot remove" },
     { "engineOilLevel", "FLOAT", "Engine oil level" },
@@ -795,7 +806,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "partWear", "STRING", "Wear of each part" },
     { "partCauseWear", "STRING", "Wear each cause put on each part since it was fitted" },
     { "partAbuse", "STRING", "Abuse that last wore each part, refusing its warranty" },
-    { "pickupAirTime", "STRING", "Seconds each pump has drawn air since its part was fitted" },
+    { "pickupAirTime", "STRING", "Seconds each pump has drawn air, or the engine has run short of oil pressure, since its part was fitted" },
     { "factorStats", "STRING", "Wear gathered by each cause, system by system" },
     { "pendingOverhaulPartStart", "STRING", "Wear of each part at the start of the running overhaul" },
     { "pendingOverhaulPartTarget", "STRING", "Wear the running overhaul brings each part to" },
@@ -1003,7 +1014,6 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
      
     SpecializationUtil.registerFunction(vehicleType, "updateBatteryChargingModel", RMS_Electrical.updateBatteryChargingModel)
     SpecializationUtil.registerFunction(vehicleType, "syncDeadBatteryEffect", RMS_Electrical.syncDeadBatteryEffect)
-    SpecializationUtil.registerFunction(vehicleType, "syncVoltageSagEffect", RMS_Electrical.syncVoltageSagEffect)
     SpecializationUtil.registerFunction(vehicleType, "establishExternalPowerConnection", RMS_Electrical.establishExternalPowerConnection)
     SpecializationUtil.registerFunction(vehicleType, "clearExternalPowerConnection", RMS_Electrical.clearExternalPowerConnection)
     
@@ -1042,6 +1052,7 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getServiceReferenceInterval", RealisticMechanicalSystems.getServiceReferenceInterval)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClocks", RealisticMechanicalSystems.getServiceClocks)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClockHours", RealisticMechanicalSystems.getServiceClockHours)
+    SpecializationUtil.registerFunction(vehicleType, "readServiceClock", RealisticMechanicalSystems.readServiceClock)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClockLevel", RealisticMechanicalSystems.getServiceClockLevel)
     SpecializationUtil.registerFunction(vehicleType, "getServiceSchedule", RealisticMechanicalSystems.getServiceSchedule)
     SpecializationUtil.registerFunction(vehicleType, "getNextServiceClock", RealisticMechanicalSystems.getNextServiceClock)
@@ -1190,6 +1201,19 @@ local function drawPartLife(partId)
     return life.scale / C.MACHINE_LIFE_HOURS * (-math.log(1 - math.random())) ^ (1 / life.shape)
 end
 
+---Returns the wear of the battery of a used machine, replaced at each failure
+-- @param table vehicle vehicle
+-- @return float wear wear since its last replacement
+local function getUsedBatteryWear(vehicle)
+    local wear = vehicle.age / RMS_Config.ELECTRICAL.BATTERY_LIFE_MONTHS
+    local life = drawPartLife("BATTERY_SULFATION")
+    while wear > life do
+        wear = wear - life
+        life = drawPartLife("BATTERY_SULFATION")
+    end
+    return wear
+end
+
 ---Returns the wear of a lit part without record
 -- @param table vehicle vehicle
 -- @param string partId part
@@ -1291,7 +1315,7 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
 
     for systemKey, systemParts in pairs(spec.systemParts) do
         for _, partId in ipairs(systemParts) do
-            spec.partWear[partId] = parts[partId].age
+            spec.partWear[partId] = partId == "BATTERY_SULFATION" and getUsedBatteryWear(vehicle) or parts[partId].age
             spec.partAbuse[partId] = nil
             spec.partDrawnWear[partId] = nil
         end
@@ -1312,23 +1336,24 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
     end
 end
 
----Returns the wear of each part of an average machine at its hours
+---Returns the wear of each part of a machine at its hours under an owner of a care
 -- @param table vehicle vehicle
 -- @param float hours operating hours
+-- @param string care care of the owner
 -- @return table wear wear by part id
-function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours)
+function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, care)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local preventivePeriod = math.huge
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         if clock.maintenanceType == "PREVENTIVE" then
-            preventivePeriod = getOwnerServicePeriod(clock, "regular")
+            preventivePeriod = getOwnerServicePeriod(clock, care)
         end
     end
 
     local wear = {}
     for systemKey, systemParts in pairs(spec.systemParts) do
         for index, partId in ipairs(systemParts) do
-            local rate = getHistoryWearRate(spec, systemKey, index, partId, "regular")
+            local rate = getHistoryWearRate(spec, systemKey, index, partId, care)
             local renewedAt = 0
             if table.hasElement(RealisticMechanicalSystems.MAJOR_SERVICE_CHECKS, partId) then
                 for due = preventivePeriod, hours, preventivePeriod do
@@ -1337,7 +1362,10 @@ function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours)
                     end
                 end
             end
-            wear[partId] = rate * (hours - renewedAt)
+            -- a battery is replaced at each failure, its mean age in place levels off
+            local C = RMS_Config.ELECTRICAL
+            wear[partId] = partId == "BATTERY_SULFATION" and math.min(vehicle.age, C.BATTERY_IN_PLACE_AGE_MONTHS) / C.BATTERY_LIFE_MONTHS
+                or rate * (hours - renewedAt)
         end
     end
     return wear
@@ -1349,7 +1377,7 @@ end
 -- @return float price price
 function RealisticMechanicalSystems.getCatchUpPrice(vehicle, hours)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local average = RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours)
+    local average = RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, "regular")
     local price = 0
     for partId, averageWear in pairs(average) do
         local ahead = spec.partWear[partId] - averageWear
@@ -1537,11 +1565,9 @@ local function syncDisableAiWorkers(vehicle)
     end
 end
 
-local COLD_ENGINE_WARNING_MESSAGE = 'rms_spec_cold_engine_message'
-
----Returns the wear a cold engine at work adds
+---Returns the wear a cold engine adds, at any load
 -- @param table vehicle vehicle
--- @return float stress extra wear, 0 when warm or idle
+-- @return float stress extra wear, 0 when warm, stopped or driven by a helper
 local function getColdEngineStress(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
@@ -1560,38 +1586,28 @@ RealisticMechanicalSystems.getColdEngineStress = getColdEngineStress
 -- delay before the same blinking warning shows again, in ms
 local BLINKING_WARNING_REPEAT_MS = 180000
 
----Returns the thermal warning, a cold engine or past an alert temperature, and whether the engine is cold
+---Returns the overheating warning of the engine, the gearbox or a separate hydraulic oil
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
--- @param float dt time of the step (ms)
 -- @return string? message l10n key, nil without a warning
--- @return boolean isCold true while the engine is cold
-local function getThermalWarning(vehicle, spec, dt)
+local function getThermalWarning(vehicle, spec)
     local ENGINE = RMS_Config.CORE.ENGINE_FACTOR_DATA
-    local message, isCold = nil, false
-    -- -90 and below: no temperature read yet
-    if spec.engineTemperature > -90 then
-        isCold = spec.engineTemperature < ENGINE.COLD_MOTOR_TEMP_THRESHOLD
-        if isCold then
-            spec.coldEngineExposureMs = spec.coldEngineExposureMs + dt
-            if spec.coldEngineExposureMs >= ENGINE.COLD_MOTOR_WARNING_EXPOSURE_MS and not spec.coldEngineWarningShown then
-                message = COLD_ENGINE_WARNING_MESSAGE
-            end
-        end
-        if message == nil and spec.engineTemperature >= ENGINE.OVERHEAT_MOTOR_WARNING
-            and RMS_Utils.getMotorLoad(vehicle) > ENGINE.OVERHEAT_MOTOR_WARNING_LOAD then
-            message = "rms_spec_overheat_engine_message"
-        end
+    if spec.engineTemperature >= ENGINE.OVERHEAT_MOTOR_WARNING and RMS_Utils.getMotorLoad(vehicle) > ENGINE.OVERHEAT_MOTOR_WARNING_LOAD then
+        return "rms_spec_overheat_engine_message"
     end
-
-    local transmissionLimit = RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING
-    if message == nil and spec.transmissionTemperature > -90 and spec.transmissionTemperature >= transmissionLimit then
-        message = "rms_spec_overheat_transmission_message"
+    -- the first gearbox alert, before its oil lamp
+    if spec.transmissionTemperature >= RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING then
+        return "rms_spec_overheat_transmission_message"
     end
-    return message, isCold
+    -- only a separate hydraulic oil has its own temperature
+    local hydraulic = spec.hydraulicTemperature
+    if hydraulic ~= nil and hydraulic > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD then
+        return "rms_spec_overheat_hydraulic_message"
+    end
+    return nil
 end
 
----Blinks a thermal or breakdown warning, again after a delay
+---Blinks an overheating warning, or a battery warning no lamp gives, again after a delay
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function syncBlinkingWarning(vehicle, dt)
@@ -1599,33 +1615,17 @@ local function syncBlinkingWarning(vehicle, dt)
     if not vehicle.isClient then
         return
     end
-    if spec.engineTemperature >= RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD then
-        spec.coldEngineExposureMs, spec.coldEngineWarningShown = 0, false
-    end
-    local effects = spec.activeEffects
-    -- Warnings off, the thermal power limit still warns
-    if not RMS_Config.CORE.ENABLE_WARNING_MESSAGES and effects.ENGINE_THERMAL_TORQUE_LIMIT == nil then
-        return
-    end
     spec.blinkingWarningTimer = math.max(spec.blinkingWarningTimer - dt, 0)
 
     local isDriven = vehicle:getIsActiveForInput(true)
     local isAiActive = vehicle:getIsAIActive()
     local isUnderService = vehicle:isUnderService()
-    local message, isCold = nil, false
+    local message = nil
     if vehicle:getIsMotorStarted() and isDriven and not isAiActive and not spec.isElectricVehicle then
-        message, isCold = getThermalWarning(vehicle, spec, dt)
+        message = getThermalWarning(vehicle, spec)
     end
-    if not isCold then
-        spec.coldEngineExposureMs = math.max(spec.coldEngineExposureMs - dt, 0)
-    end
-
-    local limit = effects.ENGINE_THERMAL_TORQUE_LIMIT
-    if limit ~= nil and not isUnderService then
-        message = limit.extraData.message
-    end
-    if message == nil and isDriven and not isUnderService then
-        for _, effect in pairs(effects) do
+    if message == nil and isDriven and not isUnderService and not RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "battery") then
+        for _, effect in pairs(spec.activeEffects) do
             if effect.extraData ~= nil and effect.extraData.message ~= nil then
                 message = effect.extraData.message
                 break
@@ -1638,67 +1638,28 @@ local function syncBlinkingWarning(vehicle, dt)
         g_currentMission:showBlinkingWarning(g_i18n:getText(message), 3600)
         spec.lastBlinkingWarningMessage = message
         spec.blinkingWarningTimer = BLINKING_WARNING_REPEAT_MS
-        if message == COLD_ENGINE_WARNING_MESSAGE then
-            spec.coldEngineWarningShown = true
-        end
     end
 end
 
----Shows the fault code messages on display, waiting for the driver
+---Tells the owner once that a machine nobody sits in loses power to overheating
 -- @param table vehicle vehicle
-local function syncFaultCodeMessages(vehicle)
+local function syncThermalNotice(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local pending = spec.pendingFaultCodeMessages
-    if pending == nil or pending[1] == nil then
+    if not spec.isThermalNoticePending then
         return
     end
-    local warningsEnabled = RMS_Config.CORE.ENABLE_WARNING_MESSAGES
-    local driverReads = vehicle:getIsActiveForInput(true) and not vehicle:getIsAIActive() and not vehicle:isUnderService()
-    local waiting = {}
-    for _, message in ipairs(pending) do
-        if warningsEnabled and spec.displayedFaultCodes[message.key] then
-            if not message.toDriver then
-                g_currentMission.hud:addSideNotification(message.isCritical and RMS_Breakdowns.COLORS.CRITICAL
-                    or RMS_Breakdowns.COLORS.WARNING, string.format(g_i18n:getText("rms_hud_vehicle_notification"),
-                    vehicle:getFullName(), message.text))
-            elseif driverReads then
-                g_currentMission:showBlinkingWarning(message.text, 3600)
-            else
-                table.insert(waiting, message)
-            end
-        end
+    spec.isThermalNoticePending = false
+    if spec.activeEffects.ENGINE_THERMAL_TORQUE_LIMIT ~= nil and vehicle:getOwnerFarmId() == g_currentMission:getFarmId() then
+        g_currentMission.hud:addSideNotification(RMS_Breakdowns.COLORS.WARNING, string.format(g_i18n:getText("rms_hud_vehicle_notification"),
+            vehicle:getFullName(), g_i18n:getText("rms_breakdowns_overheat_protection_stage1_message")))
     end
-    spec.pendingFaultCodeMessages = waiting
 end
 
----Shows the side notifications the effects left, once each
+---Tells the driver while the PTO shaft of a towed implement bends past its continuous angle
 -- @param table vehicle vehicle
-local function syncSideNotifications(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if not vehicle.isClient then
-        return
-    end
-
-    -- Pending warnings are runtime state, not join history
-    local pending = spec.pendingSideNotifications
-    spec.pendingSideNotifications = {}
-    if next(pending) == nil or vehicle:getOwnerFarmId() ~= g_currentMission:getFarmId() then
-        return
-    end
-
-    local warningsEnabled = RMS_Config.CORE.ENABLE_WARNING_MESSAGES
-    local shownMessages = {}
-    for effectId, messageKey in pairs(pending) do
-        local effect = spec.activeEffects[effectId]
-        local thermalRecovery = effectId == "ENGINE_THERMAL_TORQUE_LIMIT"
-            and messageKey == "rms_thermal_power_restored_message" and effect == nil
-        if (warningsEnabled or effectId == "ENGINE_THERMAL_TORQUE_LIMIT")
-                and (thermalRecovery or (effect ~= nil and effect.extraData ~= nil and effect.extraData.message == messageKey))
-                and not shownMessages[messageKey] then
-            g_currentMission.hud:addSideNotification(RMS_Breakdowns.COLORS.WARNING, string.format(
-                g_i18n:getText("rms_hud_vehicle_notification"), vehicle:getFullName(), g_i18n:getText(messageKey)))
-            shownMessages[messageKey] = true
-        end
+local function syncShaftWarning(vehicle)
+    if vehicle.isClient and vehicle.spec_RealisticMechanicalSystems.isPtoShaftBent then
+        RMS_Breakdowns.showWarning(vehicle, "rms_pto_shaft_bent_message", 500)
     end
 end
 
@@ -1849,6 +1810,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     if self.isServer then
         RMS_Fluids.updatePickups(self, updateDt)
     end
+    RMS_Fluids.updateOilPressure(self, updateDt)
     if self.isClient then
         RMS_Breakdowns.updateAerationWhines(self)
         RMS_Breakdowns.updateHeaderSlip(self)
@@ -1860,13 +1822,12 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
 
     if spec.isElectricVehicle then
         RMS_ElectricDrive.syncColdBattery(self)
+        RMS_ElectricDrive.syncHotDrive(self)
     else
         syncColdEngineEffect(self)
     end
 
     self:syncDeadBatteryEffect()
-
-    self:syncVoltageSagEffect(updateDt)
 
     syncAirFilterCloggingEffect(self)
 
@@ -1877,10 +1838,9 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     syncCVTaddonBreakdown(self)
     
     syncBlinkingWarning(self, updateDt)
+    syncShaftWarning(self)
 
-    syncSideNotifications(self)
-
-    syncFaultCodeMessages(self)
+    syncThermalNotice(self)
 
     RMS_AdBlue.updateMessages(self)
 
@@ -2027,6 +1987,15 @@ function RealisticMechanicalSystems:rmsUpdate(dt)
         RMS_ElectricDrive.applyBatteryCapacity(self)
     end
 
+    spec.faultMemoryTimer = spec.faultMemoryTimer - dt
+    if spec.faultMemoryTimer <= 0 then
+        spec.faultMemoryTimer = 1000
+        -- the controllers record codes only while the machine is switched on
+        if self:getMotorState() ~= MotorState.OFF then
+            RMS_FaultMemory.update(self)
+        end
+    end
+
     RealisticMechanicalSystems.markSyncGroupsDirty(self, spec)
     RealisticMechanicalSystems.updateResalePrice(self)
 end
@@ -2130,16 +2099,19 @@ function RealisticMechanicalSystems:isUnderRoofRaycastCallback()
     self.spec_RealisticMechanicalSystems.roofRaycastHit = true
 end
 
----Tells whether the vehicle is indoors, or under a roof once parked
+---Tells whether the vehicle is indoors as the map paints it, or under a roof once parked
 -- @return boolean isUnderRoof true indoors or under a roof
 function RealisticMechanicalSystems:isUnderRoof()
     local spec = self.spec_RealisticMechanicalSystems
     local x, y, z = getWorldTranslation(self.rootNode)
     local mission = g_currentMission
 
+    if mission.indoorMask:getIsIndoorAtWorldPosition(x, z) then
+        return true
+    end
     if self.rootVehicle:getLastSpeed(true) > RMS_Config.ROOF_STATIONARY_SPEED_LIMIT then
         spec.roofWasStationary, spec.roofLastRaycastTime, spec.roofRaycastResult = false, nil, nil
-        return mission.indoorMask:getIsIndoorAtWorldPosition(x, z)
+        return false
     end
 
     local now = mission.time

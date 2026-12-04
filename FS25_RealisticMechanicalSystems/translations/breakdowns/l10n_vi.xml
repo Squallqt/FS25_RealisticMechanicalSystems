@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Lỗi"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Hệ thống hoạt động bình thường, nhưng đã phát hiện một linh kiện bị lỗi trong quá trình kiểm tra. Linh kiện này không còn biên độ an toàn, vì vậy nên thay thế phòng ngừa để tránh hỏng hóc đột ngột."/>
         <text name="rms_breakdowns_dead_battery_message" text="Ắc quy quá yếu"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Pin cao áp lạnh: tầm hoạt động và công suất giảm"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Hệ thống hoạt động bình thường nhưng phụ thuộc hoàn toàn vào một sửa chữa tạm thời. Để tránh hỏng hóc khi có tải, nên thay thế toàn bộ linh kiện càng sớm càng tốt."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Vòng bi bộ tăng áp bị mòn. Có thể nghe thấy tiếng rít nhẹ và công suất giảm nhẹ ở vòng tua động cơ cao."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Phớt bộ tăng áp bị rò rỉ. Công suất giảm rõ rệt và mức tiêu thụ nhiên liệu tăng."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Động cơ đã chuyển sang chế độ bảo vệ. Công suất bị giới hạn cho đến khi nhiệt độ giảm."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Bảo vệ quá nhiệt: công suất giảm"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Mức bảo vệ quá nhiệt tăng lên. Động cơ chỉ còn cung cấp một nửa công suất."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Bảo vệ quá nhiệt: công suất giảm một nửa"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Bơm dầu gặp trục trặc nhẹ. Áp suất dầu giảm, mô-men xoắn động cơ giảm nhẹ, nhiệt độ động cơ tăng và có thể xuất hiện tiếng gõ cơ khí."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Bơm dầu gặp trục trặc ở mức trung bình. Áp suất dầu không đủ, mô-men xoắn động cơ giảm rõ rệt, nhiệt độ động cơ tăng và có thể nghe rõ tiếng gõ cơ khí."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Bơm dầu gặp trục trặc nặng. Áp suất dầu thấp nghiêm trọng, mô-men xoắn động cơ giảm mạnh, động cơ có thể quá nhiệt, tiếng gõ cơ khí rất lớn và có thể chết máy."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Bơm dầu gặp trục trặc nhẹ. Áp suất dầu giảm nhẹ."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Bơm dầu gặp trục trặc ở mức trung bình. Áp suất dầu thấp và đèn dầu có thể sáng khi chạy không tải lúc động cơ nóng."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Bơm dầu gặp trục trặc nặng. Áp suất dầu thấp nghiêm trọng và đèn dầu sáng ngày càng thường xuyên, cho đến khi sáng liên tục."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Bơm dầu hư hỏng nghiêm trọng. Dầu không đủ lưu thông để động cơ hoạt động an toàn, nên không thể khởi động hoặc tiếp tục vận hành."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Động cơ chết máy"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="ECU gặp trục trặc nhẹ. Công suất động cơ giảm nhẹ."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Bơm nước hư hỏng nặng. Tuần hoàn không đủ gây nguy cơ quá nhiệt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Tuần hoàn suy giảm nghiêm trọng và khả năng làm mát giảm nhiều."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Bơm nước hư hỏng nhẹ. Xuất hiện vết nước làm mát nhẹ quanh phớt bơm nước."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Nước làm mát rò qua phớt bơm nước; mức nước giảm và tuần hoàn kém hiệu quả."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Bơm nước hư hỏng nặng. Rò rỉ qua phớt bơm nước để lại nhiều vết quanh bơm; mức nước giảm và tuần hoàn suy yếu làm tăng nguy cơ quá nhiệt."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Nước làm mát rò qua phớt bơm nước; mức nước giảm."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Bơm nước hư hỏng nặng. Rò rỉ qua phớt bơm nước để lại nhiều vết quanh bơm; mức nước giảm nhanh và động cơ có nguy cơ quá nhiệt."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Phớt bơm nước rò nhiều; mạch mất nước và tuần hoàn không còn làm mát động cơ đúng mức."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Bơm nước hư hỏng nhẹ. Lỗi còn khó nhận biết và cần kiểm tra."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Ổ bi bơm bị rơ và tuần hoàn giảm."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Bơm nước hư hỏng nặng. Tuần hoàn không đủ gây nguy cơ quá nhiệt."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Tuần hoàn suy giảm nghiêm trọng và khả năng làm mát giảm nhiều."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Bơm nước hư hỏng ở mức trung bình. Ổ bi bơm bị rơ và kêu ù ù."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Bơm nước hư hỏng nặng. Ổ bi bơm kêu ù ù rất to và nước làm mát rỉ ra từ lỗ thoát."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Bơm nước hư hỏng nghiêm trọng. Ổ bi bơm bị kẹt cứng: bơm không còn quay, dây đai trượt trên puli và động cơ nhanh chóng quá nhiệt."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Lõi két nước hư hỏng nhẹ. Kiểm tra cho thấy bề mặt hư hại."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Lõi két nước hư hỏng ở mức trung bình. Bộ phận này tản ít nhiệt hơn từ nước làm mát."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Lõi két nước hư hỏng nặng. Bộ phận này tản nhiệt kém và nguy cơ quá nhiệt tăng."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Gioăng nắp máy hư hỏng nghiêm trọng. Rò rỉ lớn qua bộ phận này đưa nước làm mát vào dầu và khiến mạch thiếu nước cần thiết để làm mát."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Bạc trục khuỷu hư hỏng nhẹ. Kiểm tra cho thấy bề mặt hư hại."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Bạc trục khuỷu hư hỏng ở mức trung bình. Khe hở bạc tăng lên."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Bạc trục khuỷu hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và nóng lên."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Bạc trục khuỷu hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và áp suất dầu giảm."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Bạc trục khuỷu hư hỏng nghiêm trọng. Một bạc trục khuỷu bị bó kẹt, làm động cơ kẹt cứng."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Bạc trục khuỷu hư hỏng nhẹ. Kiểm tra cho thấy bề mặt hư hại."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Bạc trục khuỷu hư hỏng ở mức trung bình. Khe hở bạc tăng lên."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Bạc trục khuỷu hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và nóng lên."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Bạc trục khuỷu hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và áp suất dầu giảm."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Bạc trục khuỷu hư hỏng nghiêm trọng. Lớp bề mặt của một bạc trục khuỷu nóng chảy và động cơ đã dừng."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Bạc thanh truyền hư hỏng nhẹ. Kiểm tra cho thấy bề mặt hư hại."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Bạc thanh truyền hư hỏng ở mức trung bình. Khe hở bạc tăng lên."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Bạc thanh truyền hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và nóng lên."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Bạc thanh truyền hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và áp suất dầu giảm."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Bạc thanh truyền hư hỏng nghiêm trọng. Một bạc thanh truyền bị bó kẹt, làm động cơ kẹt cứng."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Bạc thanh truyền hư hỏng nhẹ. Kiểm tra cho thấy bề mặt hư hại."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Bạc thanh truyền hư hỏng ở mức trung bình. Khe hở bạc tăng lên."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Bạc thanh truyền hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và nóng lên."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Bạc thanh truyền hư hỏng nặng. Màng dầu suy giảm, có tiếng gõ và áp suất dầu giảm."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Bạc thanh truyền hư hỏng nghiêm trọng. Lớp bề mặt của một bạc thanh truyền nóng chảy và động cơ đã dừng."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Điện áp mạch không đủ"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Bơm cấp nhiên liệu bắt đầu mòn. Công suất động cơ giảm nhẹ và mức tiêu thụ nhiên liệu tăng."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Áp suất nhiên liệu giảm. Công suất giảm rõ rệt, mức tiêu thụ nhiên liệu tăng và động cơ đôi khi chết máy."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Áp suất nhiên liệu xuống mức nghiêm trọng. Công suất giảm nhiều, mức tiêu thụ nhiên liệu rất cao và động cơ thường xuyên chết máy."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Không thể thu hoạch: một bộ phận thu hoạch bị hỏng"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tắc nghẽn: việc thu hoạch đã dừng"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Máy băm rơm hỏng: rơm rơi thành hàng"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Máy băm rơm hỏng: rơm rơi xuống mà không được băm"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Dây đai truyền động bắt đầu mòn. Dây đai hơi trượt khi chịu tải."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Dây đai truyền động bị mòn ở mức trung bình. Một bộ phận chậm lại khi chịu tải và cảnh báo vòng quay đôi khi dừng việc thu hoạch."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Dây đai truyền động bị mòn nặng. Năng suất giảm và các lần dừng cứ lặp lại."/>

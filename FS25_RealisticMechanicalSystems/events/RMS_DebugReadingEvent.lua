@@ -53,15 +53,13 @@ function RMS_DebugReadingEvent:run(connection)
     end
 
     if not connection:getIsServer() then
-        local userId = g_currentMission.userManager:getUserIdByConnection(connection)
-        local user = g_currentMission.userManager:getUserByUserId(userId)
-        if user ~= nil and user:getIsMasterUser() then
+        if RMS_Utils.getIsAdminConnection(connection) then
             connection:sendEvent(RMS_DebugReadingEvent.new(vehicle, RMS_DebugReading.read(vehicle)))
         end
         return
     end
 
-    RMS_DebugReading.useLocalExhaust(vehicle, self.reading)
+    RMS_DebugReading.useLocalEffects(vehicle, self.reading)
     RMS_DebugReading.serverReading = { vehicle = vehicle, reading = self.reading, time = g_time }
 end
 

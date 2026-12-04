@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="2WD (gandar depan dinonaktifkan)"/>
-        <text name="rms_drivetrain_mode_4wd" text="4WD (gandar depan diaktifkan)"/>
-        <text name="rms_drivetrain_mode_auto" text="4WD OTOMATIS"/>
-        <text name="rms_drivetrain_notify_mode" text="Mode penggerak: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Pengunci diferensial diaktifkan"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Pengunci diferensial dinonaktifkan"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Sistem penggerak mengalami tegangan! Nonaktifkan gandar depan untuk berbelok di permukaan dengan daya cengkeram tinggi."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Pengunci diferensial mengalami tegangan! Nonaktifkan atau kurangi sudut kemudi."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Rem parkir diaktifkan!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Rem parkir belum diaktifkan!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Nyalakan mesin untuk melepaskan rem parkir"/>
-        <text name="rms_preheat_ignition_message" text="Kontak dinyalakan: pemanasan awal berlangsung"/>
-        <text name="rms_preheat_system_failure_message" text="Kegagalan sistem pemanasan awal: mesin tidak dapat dinyalakan dalam kondisi dingin"/>
-        <text name="rms_preheat_start_failed_message" text="Mesin tidak menyala"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Periksa kendaraan"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Mengatur apakah jendela debug muncul di mesin yang kamu kemudikan. Tombol %s juga membukanya; dalam multipemain, hanya administrator yang melihatnya."/>
         <text name="rms_debugLog_label" text="Log Terperinci"/>
         <text name="rms_debugLog_tooltip" text="Mengatur apakah konsol menerima log terperinci RMS untuk dilampirkan pada laporan bug, tanpa membuka jendela debug."/>
-        <text name="rms_warningMessages_label" text="Pesan Peringatan"/>
-        <text name="rms_warningMessages_tooltip" text="Mengatur apakah peringatan seperti mesin dingin atau terlalu panas ditampilkan. Pesan pembatasan tenaga akibat suhu selalu ditampilkan."/>
         <text name="rms_serviceInterval_label" text="Jarak antarperawatan"/>
         <text name="rms_serviceInterval_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010 atau yang tahunnya tidak diketahui. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Masa Pakai Kendaraan"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Tampilkan laporan"/>
         <text name="rms_log_empty" text="Log masih kosong"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Perlindungan termal: pembatasan daya dinonaktifkan"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Level AdBlue rendah: isi ulang AdBlue."/>
-        <text name="rms_adblue_very_low_message" text="Level AdBlue sangat rendah: isi ulang AdBlue."/>
         <text name="rms_adblue_very_low_derate_message" text="Level AdBlue sangat rendah: daya mesin dikurangi. Isi ulang AdBlue."/>
-        <text name="rms_adblue_empty_message" text="Tangki AdBlue kosong: isi ulang AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Tangki AdBlue kosong: daya mesin sangat dikurangi. Isi ulang AdBlue."/>
-        <text name="rms_adblue_restored_message" text="AdBlue telah diisi: daya mesin pulih."/>
         <text name="rms_breakdown_at_progress_message" text="berlangsung"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Peringatan! Mesin dingin: akan aus sampai mesin panas."/>
         <text name="rms_spec_overheat_engine_message" text="Peringatan! Mesin mengalami panas berlebih."/>
         <text name="rms_spec_overheat_transmission_message" text="Peringatan! Transmisi mengalami panas berlebih."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Peringatan! Oli hidraulis mengalami panas berlebih."/>
+        <text name="rms_start_overcranked_message" text="Starter dipaksa terlalu lama: hentikan penyalaan dan biarkan starter mendingin."/>
+        <text name="rms_pto_shaft_bent_message" text="Sudut poros PTO terlalu besar: kurangi belokan atau lepaskan PTO."/>
         <text name="rms_spec_overhaul_partial" text="Parsial"/>
         <text name="rms_spec_overhaul_standard" text="Standar"/>
         <text name="rms_spec_overhaul_full" text="Lengkap"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s atau %s"/>
         <text name="rms_service_month" text="%s bulan"/>
         <text name="rms_service_calendar_due" text="Batas kalender tercapai"/>
+        <text name="rms_service_late" text="terlambat %s"/>
         <text name="rms_service_program_estimated" text="Jadwal perkiraan"/>
         <text name="rms_ws_levels_recommended_for" text="Disarankan untuk mesin ini"/>
         <text name="rms_ws_levels_interval" text="Setiap %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Seperti inspeksi standar"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Tanpa membaca kode kesalahan"/>
         <text name="rms_ws_levels_included" text="Termasuk"/>
+        <text name="rms_ws_quote_included" text="Termasuk"/>
         <text name="rms_ws_levels_mechanical" text="Mekanis"/>
         <text name="rms_ws_levels_every_level" text="Di setiap tingkat: radiator dibersihkan dan pelumasan."/>
         <text name="rms_ws_quality_part_wear" text="Keausan suku cadang"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="filter tersumbat"/>
         <text name="rms_warranty_oil" text="oli mesin tidak sesuai"/>
         <text name="rms_warranty_header_engagement" text="pemotong diaktifkan di atas putaran langsam"/>
+        <text name="rms_warranty_oil_pressure" text="tekanan oli terlalu rendah"/>
         <text name="rms_warranty_trailer" text="trailer terlalu berat"/>
         <text name="rms_warranty_aftermarket_part" text="suku cadang purnajual"/>
         <text name="rms_warranty_used_part" text="suku cadang bekas"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Selesai"/>
         <text name="rms_grease_hud_greased" text="Dilumasi"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Peniup Udara Bertekanan"/>
         <text name="rms_air_blower_no_vehicle" text="Tidak ada kendaraan dalam jangkauan pembersihan"/>
         <text name="rms_air_blower_function" text="Digunakan untuk membersihkan radiator dan filter udara"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Cairan pendingin bocor melalui seal pompa air ke luar. Permukaan cairan mulai turun."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan mengurangi pendinginan."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Cairan pendingin bocor melalui seal pompa air ke luar. Permukaan cairan turun."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Permukaan cairan mulai turun."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan mengurangi pendinginan."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Permukaan cairan turun."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Oksidasi terlihat pada sambungan daya atau massa."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="Terlambat %d bulan"/>
         <text name="rms_fleet_bales_late" text="Terlambat %d bal"/>
         <text name="rms_fleet_wear" text="Keausan"/>
-        <text name="rms_fleet_wear_faster" text="Lebih cepat"/>
+        <text name="rms_fleet_wear_condition" text="Kondisi alat"/>
+        <text name="rms_fleet_wear_working" text="Keausan saat bekerja"/>
+        <text name="rms_fleet_wear_after_greasing" text="Setelah pelumasan"/>
         <text name="rms_fleet_wear_normal" text="Keausan normal"/>
-        <text name="rms_fleet_wear_late" text="Keterlambatan pelumasan"/>
-        <text name="rms_fleet_wear_repair_greases" text="Dilumasi saat perbaikan"/>
-        <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel"/>
-        <text name="rms_fleet_wear_none" text="Tidak ada"/>
+        <text name="rms_fleet_wear_extra" text="keausan"/>
+        <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel, termasuk pelumasan"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Pengembalian Kendaraan"/>
         <text name="rms_sell_dialog_section_vehicle" text="Kendaraan"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Pengembalian deposit"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Dengan Realistic Mechanical Systems, mesinmu aus dan rusak seperti mesin sungguhan. Tiga aturan sudah cukup untuk bermain tanpa kerusakan terus-menerus:&#10;&#10;1. Lakukan perawatan tepat waktu. Dasbor Mekanis di menu permainan menampilkan perawatan berikutnya untuk setiap mesin.&#10;2. Siapkan mesinmu setiap hari. Tahan %s di dekat mesin untuk memeriksanya: level cairan, radiator, filter udara, pelumasan. Bersihkan radiator dan filter udaranya dengan peniup udara bertekanan, lalu lumasi mesin dengan pistol gemuk. Implemen dan trailermu juga perlu dilumasi: Dasbor Mekanis menampilkan yang sudah waktunya. Peniup udara bertekanan, pistol gemuk, dan kartrid gemuk ada di toko, kategori Perawatan.&#10;3. Rawat mesinmu: kelebihan beban, panas berlebih, bekerja saat mesin masih dingin, dan selip roda membuatnya aus.&#10;&#10;Jika permainan terasa terlalu sulit, tingkatkan Masa Pakai Kendaraan dan Jarak antarperawatan di tab PENGATURAN RMS pada Dasbor Mekanis."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Pengisi daya Telwin beroda, 150 A pada 12 V, 80 A pada 24 V. Hubungkan di dekat kendaraan untuk mengisi ulang akinya dengan arus yang dapat diterima, atau untuk membantu penyalaan (START, 200 A pada 12 V). Pengisian mengikuti kecepatan waktu permainan."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Sedang Ditanyakan"/>
         <text name="rms_diagnostic_waiting" text="Menunggu"/>
         <text name="rms_diagnostic_legend_active" text="Kode Kesalahan Aktif"/>
+        <text name="rms_diagnostic_legend_inactive" text="Kode Kesalahan Nonaktif"/>
+        <text name="rms_diagnostic_legend_system_active" text="Dengan Kode Aktif"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Tanpa Kode Aktif"/>
+        <text name="rms_diagnostic_clear_button" text="Hapus kode"/>
+        <text name="rms_diagnostic_warning" text="PERINGATAN"/>
+        <text name="rms_diagnostic_clear_warning" text="Semua kode kesalahan akan dihapus dari memori unit kontrol."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Semua kode kesalahan akan dihapus dari memori semua unit kontrol."/>
+        <text name="rms_diagnostic_accept" text="TERIMA"/>
+        <text name="rms_diagnostic_cancel" text="BATALKAN"/>
+        <text name="rms_diagnostic_clear_cleared" text="Proses penghapusan kode kesalahan telah selesai."/>
+        <text name="rms_diagnostic_clear_empty" text="Tidak ada kode kesalahan yang tersimpan di memori unit kontrol."/>
+        <text name="rms_diagnostic_clear_log_title" text="Penghapusan Kode Kesalahan"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Kode yang Dihapus"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, tidak aktif"/>
         <text name="rms_diagnostic_no_scan" text="Belum Ada Pemindaian"/>
         <text name="rms_diagnostic_scan_start" text="Mulai pemindaian"/>
         <text name="rms_diagnostic_scan_again" text="Pindai ulang"/>
+        <text name="rms_diagnostic_freeze" text="Data Freeze Frame"/>
+        <text name="rms_diagnostic_freeze_date" text="Tanggal (Kejadian Terakhir)"/>
+        <text name="rms_diagnostic_freeze_time" text="Waktu (Kejadian Terakhir)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Jam Operasi"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Putaran Mesin"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Beban Mesin"/>
+        <text name="rms_diagnostic_freeze_speed" text="Kecepatan Kendaraan"/>
         <text name="rms_diagnostic_help" text="Bantuan dan Komponen Kode"/>
         <text name="rms_diagnostic_ecu_label" text="Unit Kontrol:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Tekanan pasokan bahan bakar"/>
         <text name="rms_diagnostic_spn_110" text="Suhu cairan pendingin"/>
         <text name="rms_diagnostic_spn_111" text="Level cairan pendingin"/>
-        <text name="rms_diagnostic_spn_1639" text="Kecepatan kipas"/>
         <text name="rms_diagnostic_spn_168" text="Tegangan baterai"/>
         <text name="rms_diagnostic_spn_676" text="Relai Pemanas Awal"/>
         <text name="rms_diagnostic_spn_167" text="Tegangan pengisian"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Modul daya inverter motor penggerak"/>
         <text name="rms_diagnostic_spn_9115" text="Ketidakseimbangan arus fase inverter"/>
         <text name="rms_diagnostic_spn_9059" text="Suhu motor penggerak"/>
+        <text name="rms_diagnostic_spn_9119" text="Suhu baterai tegangan tinggi"/>
+        <text name="rms_diagnostic_spn_5873" text="Indikator panas berlebih sistem hibrida atau listrik"/>
         <text name="rms_diagnostic_spn_9067" text="Sensor kecepatan motor penggerak"/>
         <text name="rms_diagnostic_spn_8585" text="Tegangan keluaran konverter tegangan"/>
         <text name="rms_diagnostic_spn_4993" text="Arus keluaran pengisi daya internal"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Sistem mekanis tidak merespons atau tidak tersetel"/>
         <text name="rms_diagnostic_fmi_12" text="Perangkat atau komponen rusak"/>
         <text name="rms_diagnostic_fmi_14" text="Petunjuk khusus"/>
+        <text name="rms_diagnostic_fmi_15" text="Data di atas rentang normal (tingkat paling ringan)"/>
         <text name="rms_diagnostic_fmi_16" text="Data di atas rentang normal (tingkat cukup parah)"/>
         <text name="rms_diagnostic_fmi_17" text="Data di bawah rentang normal (tingkat paling ringan)"/>
         <text name="rms_diagnostic_fmi_18" text="Data di bawah rentang normal (tingkat cukup parah)"/>
         <text name="rms_diagnostic_fmi_31" text="Kondisi terjadi"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="nilai sangat tinggi"/>
-        <text name="rms_dashboard_fmi_1" text="nilai sangat rendah"/>
-        <text name="rms_dashboard_fmi_2" text="nilai tidak menentu"/>
-        <text name="rms_dashboard_fmi_3" text="tegangan terlalu tinggi"/>
-        <text name="rms_dashboard_fmi_4" text="tegangan terlalu rendah"/>
-        <text name="rms_dashboard_fmi_5" text="rangkaian terbuka"/>
-        <text name="rms_dashboard_fmi_7" text="tidak merespons"/>
-        <text name="rms_dashboard_fmi_12" text="komponen rusak"/>
-        <text name="rms_dashboard_fmi_14" text="tindakan diperlukan"/>
-        <text name="rms_dashboard_fmi_16" text="nilai tinggi"/>
-        <text name="rms_dashboard_fmi_17" text="nilai agak rendah"/>
-        <text name="rms_dashboard_fmi_18" text="nilai rendah"/>
-        <text name="rms_dashboard_fmi_31" text="ada gangguan"/>
         <text name="rms_diagnostic_log_title" text="Pembacaan Kode"/>
         <text name="rms_diagnostic_log_codes" text="Kode Terbaca"/>
         <text name="rms_charger_start" text="Hubungkan pengisi daya"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Bantuan starter hanya berfungsi pada 12 V."/>
         <text name="rms_charger_error_busy" text="Pengisi sudah terhubung."/>
         <text name="rms_charger_error_full" text="Baterai ini sudah terisi."/>
-        <text name="rms_charger_connected" text="Pengisi terhubung. Pengisian dimulai."/>
-        <text name="rms_charger_disconnected" text="Pengisi dilepaskan."/>
-        <text name="rms_charger_stopped_motor" text="Pengisian berhenti: mesin hidup"/>
         <text name="rms_charger_error_player_distance" text="Dekati pengisi dengan berjalan kaki."/>
         <text name="rms_charger_mode_start" text="Bantu penyalaan"/>
         <text name="rms_charger_start_ready" text="START siap"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Tunggu: %d dtk"/>
         <text name="rms_charger_start_wait" text="Tunggu 30 detik di antara dua kali menyalakan mesin."/>
         <text name="rms_charger_unplug_before_start" text="Lepaskan pengisi daya atau pilih START sebelum menyalakan mesin."/>
-        <text name="rms_charger_start_connected" text="Bantuan starter (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Isi ulang aki"/>
 
         <!-- Isolator and codes -->

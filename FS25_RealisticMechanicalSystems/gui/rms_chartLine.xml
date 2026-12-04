@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<texture><meta><filename>rms_chartLine.dds</filename><size width="4" height="16"/></meta><slices><slice id="line" uvs="0px 0px 4px 16px"/></slices></texture>
+<texture>
+    <meta><filename>rms_chartLine.dds</filename><size width="128" height="16"/></meta>
+    <slices>
+        <slice id="line" uvs="0px 0px 4px 16px"/>
+        <slice id="dashes" uvs="12px 0px 104px 16px"/>
+        <!-- solid columns to 8px, clear after -->
+        <slice id="stroke" uvs="0px 0px 13px 16px"/>
+    </slices>
+</texture>

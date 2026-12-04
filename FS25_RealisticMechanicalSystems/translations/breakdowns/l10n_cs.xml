@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="质量问题"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="系统运行正常，但检查发现了一个有质量问题的部件。该部件已没有安全余量，建议预防性更换，以避免突然失效。"/>
         <text name="rms_breakdowns_dead_battery_message" text="电池电力不足"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="动力电池低温：续航和功率降低"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="系统运行正常，但完全依赖临时修理。为避免负载下发生故障，建议尽快彻底更换相关部件。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="涡轮增压器轴承磨损。可听到轻微尖鸣声，高转速时功率略有下降。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="涡轮增压器密封处有油液外流。功率明显下降，燃油消耗增加。"/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="发动机已进入保护模式。温度下降前，功率会受到限制。"/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="过热保护：功率降低"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="过热保护进一步加强。发动机只能输出一半功率。"/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="过热保护：功率减半"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="机油泵发生轻微故障。机油压力降低，发动机扭矩略有下降，发动机温度升高，并可能出现机械撞击声。"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="机油泵发生中度故障。机油压力不足，发动机扭矩明显下降，发动机温度升高，并能清楚听到机械撞击声。"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="机油泵发生严重故障。机油压力降至不安全水平，发动机扭矩大幅下降，很可能过热，机械撞击严重，并可能停止运转。"/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="机油泵发生轻微故障。机油压力略有降低。"/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="机油泵发生中度故障。机油压力偏低，发动机热机空转时机油指示灯可能亮起。"/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="机油泵发生严重故障。机油压力严重不足，机油指示灯亮起越来越频繁，直至常亮。"/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="机油泵发生极重度失效。机油循环不足以保证发动机安全运行，无法启动或继续运行。"/>
         <text name="rms_breakdowns_engine_stalled_message" text="发动机停止运转"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="ECU发生轻微故障。发动机功率略有降低。"/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="水泵发生严重故障。循环不足，发动机有温度过高的风险。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="水泵发生极重度失效。循环严重受阻，冷却能力严重下降。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="水泵发生轻微故障。水泵密封件周围出现少量冷却液痕迹。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="水泵发生中度故障。冷却液从水泵密封件流出，液位下降，循环效率降低。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="水泵发生严重故障。水泵密封件流出的冷却液在泵周围留下大量痕迹，液位下降，循环减弱使温度过高的风险增加。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="水泵发生中度故障。冷却液从水泵密封件流出，液位下降。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="水泵发生严重故障。水泵密封件流出的冷却液在泵周围留下大量痕迹，液位快速下降，发动机有温度过高的风险。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="水泵发生极重度失效。大量冷却液从水泵密封件流出，冷却系统失去液体，循环已无法正常冷却发动机。"/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="水泵发生轻微故障。故障尚不明显，需要检查。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="水泵发生中度故障。水泵轴承间隙增大，循环减弱。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="水泵发生严重故障。循环不足，发动机有温度过高的风险。"/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="水泵发生极重度失效。循环严重受阻，冷却能力严重下降。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="水泵发生中度故障。水泵轴承间隙增大，发出隆隆声。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="水泵发生严重故障。水泵轴承隆隆声很大，冷却液从排水孔流出。"/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="水泵发生极重度失效。水泵轴承卡死：水泵不再转动，皮带在皮带轮上打滑，发动机温度迅速过高。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="散热器管组发生轻微故障。检查发现表面损伤。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="散热器管组发生中度故障。散热能力下降。"/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="散热器管组发生严重故障。散热不良，温度过高的风险增加。"/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="气缸盖垫片发生极重度失效。大量冷却液通过此处流向机油，冷却系统缺少必要的液体。"/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="曲轴轴瓦发生轻微故障。检查发现表面损伤。"/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="曲轴轴瓦发生中度故障。轴瓦间隙增大。"/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="曲轴轴瓦发生严重故障。油膜受损，产生打击声和热量。"/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="曲轴轴瓦发生严重故障。油膜受损，产生打击声，机油压力下降。"/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="曲轴轴瓦发生极重度失效。曲轴轴瓦卡死，发动机已停止。"/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="曲轴轴瓦发生轻微故障。检查发现表面损伤。"/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="曲轴轴瓦发生中度故障。轴瓦间隙增大。"/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="曲轴轴瓦发生严重故障。油膜受损，产生打击声和热量。"/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="曲轴轴瓦发生严重故障。油膜受损，产生打击声，机油压力下降。"/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="曲轴轴瓦发生极重度失效。曲轴轴瓦表层熔化，发动机已停止。"/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="连杆轴瓦发生轻微故障。检查发现表面损伤。"/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="连杆轴瓦发生中度故障。轴瓦间隙增大。"/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="连杆轴瓦发生严重故障。油膜受损，产生打击声和热量。"/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="连杆轴瓦发生严重故障。油膜受损，产生打击声，机油压力下降。"/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="连杆轴瓦发生极重度失效。连杆轴瓦卡死，发动机已停止。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="连杆轴瓦发生轻微故障。检查发现表面损伤。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="连杆轴瓦发生中度故障。轴瓦间隙增大。"/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="连杆轴瓦发生严重故障。油膜受损，产生打击声和热量。"/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="连杆轴瓦发生严重故障。油膜受损，产生打击声，机油压力下降。"/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="连杆轴瓦发生极重度失效。连杆轴瓦表层熔化，发动机已停止。"/>
-        <text name="rms_breakdowns_voltage_sag_message" text="电路电压不足"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="输油泵开始提前磨损。发动机功率略有下降，燃油消耗增加。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="燃油压力下降。功率明显降低，燃油消耗增加，发动机偶尔停止运转。"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="燃油压力极重度不足。功率大幅降低，燃油消耗很高，发动机频繁停止运转。"/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="无法收获：一个收获部件已损坏"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="堵塞：收获已停止"/>
         <text name="rms_breakdowns_chopper_failure_message" text="切碎器损坏：秸秆落成草条"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="切碎器损坏：秸秆未经切碎直接落下"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="部件传动带开始磨损。负载时略有打滑。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="部件传动带中度磨损。某个部件负载时转速下降，转速报警有时会停止收获。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="部件传动带严重磨损。通过量下降，停机反复发生。"/>

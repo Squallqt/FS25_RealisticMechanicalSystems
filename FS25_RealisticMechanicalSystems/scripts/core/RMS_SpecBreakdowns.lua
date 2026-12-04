@@ -91,20 +91,28 @@ local function getWornPartEffects(vehicle)
     return effects
 end
 
----Draws a breakdown on each part by the wear it took since the last draw
-function RealisticMechanicalSystems:tryTriggerBreakdown()
-    local spec = self.spec_RealisticMechanicalSystems
+---Draws a breakdown from the wear a part took since the last draw
+-- @param table vehicle vehicle
+-- @param string partId part
+function RealisticMechanicalSystems.tryTriggerPartBreakdown(vehicle, partId)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local wear = spec.partWear[partId]
+    local drawnWear = math.min(spec.partDrawnWear[partId] or wear, wear)
+    if wear > drawnWear and not vehicle:hasBreakdown(partId)
+        and math.random() < RMS_Utils.getPartFailureChance(partId, drawnWear, wear) then
+        vehicle:addBreakdown(partId, 1)
+        log_dbg(string.format("Part [%s] failed at wear %.3f", partId, wear))
+    end
+    spec.partDrawnWear[partId] = wear
+end
 
-    for systemKey, parts in pairs(spec.systemParts) do
+---Draws breakdowns from wear while working
+function RealisticMechanicalSystems:tryTriggerBreakdown()
+    for _, parts in pairs(self.spec_RealisticMechanicalSystems.systemParts) do
         for _, partId in ipairs(parts) do
-            local wear = spec.partWear[partId]
-            local drawnWear = math.min(spec.partDrawnWear[partId] or wear, wear)
-            if wear > drawnWear and not self:hasBreakdown(partId)
-                and math.random() < RMS_Utils.getPartFailureChance(partId, drawnWear, wear) then
-                self:addBreakdown(partId, 1)
-                log_dbg(string.format("Part [%s] failed at wear %.3f", partId, wear))
+            if partId ~= "BATTERY_SULFATION" then
+                RealisticMechanicalSystems.tryTriggerPartBreakdown(self, partId)
             end
-            spec.partDrawnWear[partId] = wear
         end
     end
 end
@@ -158,7 +166,8 @@ function RealisticMechanicalSystems:addBreakdown(breakdownId, stageOrOptions)
     end
 
     local registryEntry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-    local isFull = registryEntry.isPartFault and countActiveBreakdowns(spec) >= RMS_Config.CORE.CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE
+    local isFull = registryEntry.isPartFault and not options.ignorePartLimit
+        and countActiveBreakdowns(spec) >= RMS_Config.CORE.CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE
     if isFull or self:hasBreakdown(breakdownId) then
         return
     end
@@ -364,7 +373,7 @@ function RealisticMechanicalSystems:processBreakdowns(dt)
                     breakdown.progressTimer = breakdown.progressTimer + dt * (1 + (spec.partStrain[id] or 0))
 
                     local stageDuration = getStageDuration(stageData)
-                    local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * RAMP_STEPS)
+                    local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * (registryEntry.rampSteps or RAMP_STEPS))
                     if rampStep ~= breakdown.rampStep then
                         breakdown.rampStep = rampStep
                         effectsNeedRecalculation = true
@@ -423,7 +432,6 @@ local function mergeEngineFailure(existing, extraData)
         existing.extraData = extraData
     else
         current.starter = current.starter or extraData.starter
-        current.message = current.message or extraData.message
         current.disableAi = extraData.disableAi or current.disableAi
     end
 end
@@ -462,6 +470,10 @@ local AGGREGATIONS = {
             mergeEngineFailure(effect, RMS_Utils.deepCopy(effectData.extraData))
         elseif not wasSet then
             effect.extraData = RMS_Utils.deepCopy(effectData.extraData)
+        elseif effectData.extraData ~= nil and effectData.extraData.message ~= nil then
+            -- a message folded in still reaches the driver
+            effect.extraData = effect.extraData or {}
+            effect.extraData.message = effect.extraData.message or effectData.extraData.message
         end
     end
 }
@@ -478,37 +490,6 @@ local function aggregateEffect(effects, effectData, value)
         effects[effectData.id] = effect
     else
         AGGREGATIONS[effectData.aggregation](effect, value, effectData)
-    end
-end
-
----Notes the codes on display and queues the messages of new ones
--- @param table vehicle vehicle
--- @param boolean? noSideNotifications true to queue no message
-local function queueFaultCodeMessages(vehicle, noSideNotifications)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local shown = spec.displayedFaultCodes or {}
-    local codes, entries = {}, {}
-    if RMS_DiagnosticTool.getHasControllers(vehicle) then
-        for _, entry in ipairs(RMS_DiagnosticTool.readFaultCodes(vehicle) or {}) do
-            -- the AdBlue gauge tells a low tank in words
-            if entry.spn ~= nil and entry.breakdownId ~= RMS_AdBlue.FAULT_ID then
-                local key = string.format("%d %d", entry.spn, entry.fmi)
-                codes[key] = true
-                table.insert(entries, { key = key, entry = entry })
-            end
-        end
-    end
-    spec.displayedFaultCodes = codes
-    if noSideNotifications or not vehicle.isClient or vehicle:getOwnerFarmId() ~= g_currentMission:getFarmId() then
-        return
-    end
-    local toDriver = hasEnteredPlayerInVehicleChain(vehicle.rootVehicle)
-    for _, item in ipairs(entries) do
-        if not shown[item.key] then
-            spec.pendingFaultCodeMessages = spec.pendingFaultCodeMessages or {}
-            table.insert(spec.pendingFaultCodeMessages, { key = item.key, text = RMS_DiagnosticTool.getDisplayText(item.entry),
-                isCritical = item.entry.isCritical, toDriver = toDriver })
-        end
     end
 end
 
@@ -546,7 +527,7 @@ end
 function RealisticMechanicalSystems:recalculateAndApplyEffects(noSideNotifications)
     local spec = self.spec_RealisticMechanicalSystems
     if noSideNotifications then
-        spec.pendingSideNotifications = {}
+        spec.isThermalNoticePending = false
     end
 
     if spec.isExcludedVehicle then
@@ -583,54 +564,25 @@ function RealisticMechanicalSystems:recalculateAndApplyEffects(noSideNotificatio
         aggregateEffect(aggregatedEffects, effectData, effectData.value)
     end
 
-    if spec.isElectricVehicle then
-        for _, effect in pairs(aggregatedEffects) do
-            if effect.extraData ~= nil and effect.extraData.electricMessage ~= nil then
-                effect.extraData.message = effect.extraData.electricMessage
-            end
-        end
-    end
-
     spec.activeEffects = aggregatedEffects
 
     for effectId, applicator in pairs(RMS_Breakdowns.EffectApplicators) do
-        local isCurrentlyActive = spec.activeEffects[effectId] ~= nil
-        local wasPreviouslyActive = previouslyActiveEffects[effectId] ~= nil
-
-        if isCurrentlyActive then
+        if spec.activeEffects[effectId] ~= nil then
             if applicator.apply then
                 applicator.apply(self, spec.activeEffects[effectId], applicator, noSideNotifications)
             end
-
-            local thermalMessageChanged = effectId == "ENGINE_THERMAL_TORQUE_LIMIT" and wasPreviouslyActive
-                and previouslyActiveEffects[effectId].extraData.message ~= spec.activeEffects[effectId].extraData.message
-            if self.isClient and not noSideNotifications and (not wasPreviouslyActive or thermalMessageChanged)
-                    and (RMS_Config.CORE.ENABLE_WARNING_MESSAGES or effectId == "ENGINE_THERMAL_TORQUE_LIMIT")
-                    and self:getOwnerFarmId() == g_currentMission:getFarmId() then
-                local currentEffect = spec.activeEffects[effectId]
-                local hasEnteredPlayer = hasEnteredPlayerInVehicleChain(self.rootVehicle)
-
-                if currentEffect.extraData ~= nil
-                        and currentEffect.extraData.message ~= nil
-                        and not hasEnteredPlayer then
-                    spec.pendingSideNotifications[effectId] = currentEffect.extraData.message
-                end
-            end
-        elseif wasPreviouslyActive then
+        elseif previouslyActiveEffects[effectId] ~= nil then
             if applicator.remove then
                 applicator.remove(self, applicator)
             end
         end
     end
-    
-    if self.isClient and not noSideNotifications
-            and previouslyActiveEffects.ENGINE_THERMAL_TORQUE_LIMIT ~= nil
-            and spec.activeEffects.ENGINE_THERMAL_TORQUE_LIMIT == nil
-            and self:getOwnerFarmId() == g_currentMission:getFarmId() then
-        spec.pendingSideNotifications.ENGINE_THERMAL_TORQUE_LIMIT = "rms_thermal_power_restored_message"
+
+    if self.isClient and not noSideNotifications and spec.activeEffects.ENGINE_THERMAL_TORQUE_LIMIT ~= nil
+            and previouslyActiveEffects.ENGINE_THERMAL_TORQUE_LIMIT == nil and not hasEnteredPlayerInVehicleChain(self.rootVehicle) then
+        spec.isThermalNoticePending = true
     end
     self:recalculateAndApplyIndicators()
-    queueFaultCodeMessages(self, noSideNotifications)
 end
 
 ---Rebuilds the dashboard indicators from the active breakdowns

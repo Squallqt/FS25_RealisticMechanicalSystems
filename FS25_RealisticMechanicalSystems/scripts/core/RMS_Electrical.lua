@@ -10,24 +10,7 @@ local MIN_CAPACITY_AH = 0.01
 local PAIR_STEP_MS = 30000
 local PAIR_MAX_STEPS = 120
 
----Returns the value of a curve at x, held at its ends
--- @param table curve points {x, value}
--- @param float x x
--- @return float value value
-local function interpolate(curve, x)
-    if x <= curve[1][1] then
-        return curve[1][2]
-    end
-
-    for i = 2, #curve do
-        local low, high = curve[i - 1], curve[i]
-        if x <= high[1] then
-            return low[2] + (high[2] - low[2]) * (x - low[1]) / (high[1] - low[1])
-        end
-    end
-
-    return curve[#curve][2]
-end
+local interpolate = RMS_Utils.interpolate
 
 ---Returns the value of the first step reaching x
 -- @param table steps steps {up to x, value}
@@ -200,21 +183,13 @@ function RMS_Electrical.initializeVehicle(vehicle)
     spec.systemVoltageV = restingV
 end
 
----Returns the capacity the battery still holds, sulfation taken off
--- @param table vehicle vehicle
--- @return float capacity capacity (Ah)
-function RMS_Electrical.getBatteryCapacityAh(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    return math.max(spec.electricalRating.batteryCapacityAh * spec.batteryHealth, MIN_CAPACITY_AH)
-end
-
----Returns the current of the alternator, or of the converter of an electric machine
+---Returns the healthy charging output at the current speed
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param boolean isRunning true while the engine runs
 -- @return float current current (A)
-local function getGeneratorOutput(vehicle, spec, isRunning)
-    local ratedA = spec.electricalRating.alternatorA * spec.alternatorHealth
+local function getHealthyGeneratorOutput(vehicle, spec, isRunning)
+    local ratedA = spec.electricalRating.alternatorA
 
     if spec.isElectricVehicle then
         return (isRunning or RMS_ElectricDrive.getIsCharging(vehicle)) and ratedA or 0
@@ -297,7 +272,7 @@ local function buildNode(vehicle, isStarting)
     local ambientC = RMS_Utils.getAmbientTemperature()
     local isRunning = vehicle:getIsMotorStarted()
     local isCranking = not spec.isElectricVehicle and (isStarting or RMS_Electrical.getIsStarting(vehicle))
-    local capacityAh = RMS_Electrical.getBatteryCapacityAh(vehicle)
+    local capacityAh = math.max(rating.batteryCapacityAh * spec.batteryHealth, MIN_CAPACITY_AH)
 
     local node = {
         rating = rating,
@@ -305,12 +280,14 @@ local function buildNode(vehicle, isStarting)
         isRunning = isRunning,
         isCranking = isCranking,
         capacityAh = capacityAh,
-        soc = spec.batterySoc,
+        soc = spec.batteryHealth > 0 and spec.batterySoc or 0,
+        hasBattery = spec.batteryHealth > 0,
         floorSoc = interpolate(C.INACCESSIBLE_CHARGE_CURVE, ambientC),
         resistanceOhm = interpolate(C.INTERNAL_RESISTANCE_CURVE, ambientC) / capacityAh * rating.seriesBatteries
             * (1 + (C.EMPTY_RESISTANCE_FACTOR - 1) * (1 - spec.batterySoc)),
         circuitOhm = spec.circuitResistanceFactor * C.CIRCUIT_ADMISSIBLE_DROP_V * rating.seriesBatteries / rating.starterRatedA,
         generatorA = 0,
+        healthyGeneratorA = 0,
         chargerA = 0,
         chargerOutA = 0,
         loads = { base = 0, cab = 0, lights = 0, starter = 0, preheat = 0, total = 0 }
@@ -318,7 +295,8 @@ local function buildNode(vehicle, isStarting)
 
     if not spec.batteryIsolated then
         node.loads = getLoads(vehicle, spec, isRunning, isCranking, ambientC)
-        node.generatorA = getGeneratorOutput(vehicle, spec, isRunning)
+        node.healthyGeneratorA = getHealthyGeneratorOutput(vehicle, spec, isRunning)
+        node.generatorA = node.healthyGeneratorA * spec.alternatorHealth
         if isStarting and spec.isElectricVehicle and not isRunning then
             node.loads.total = node.loads.total + rating.baseLoadA
         end
@@ -327,7 +305,7 @@ local function buildNode(vehicle, isStarting)
     if vehicle.isServer and spec.batteryCharger ~= nil then
         node.chargerA = RMS_BatteryCharger.getAvailableCurrent(vehicle, isCranking)
     end
-    -- held up by a charger, the cold keeps no charge of the battery back
+    -- an external supply can recharge below the cold limit
     node.reachSoc = node.chargerA > 0 and 0 or node.floorSoc
 
     return node
@@ -338,7 +316,7 @@ end
 -- @return float current current (A)
 local function getAcceptance(node)
     local C = RMS_Config.ELECTRICAL
-    if node.soc >= 1 then
+    if not node.hasBattery or node.soc >= 1 then
         return 0
     end
 
@@ -355,7 +333,8 @@ local function solveNode(node)
     if shortfallA <= 0 then
         node.batteryA = math.min(-shortfallA, getAcceptance(node))
         local isFed = node.generatorA + node.chargerA > 0
-        node.voltageV = isFed and RMS_Config.ELECTRICAL.REGULATED_VOLTAGE_V * node.rating.seriesBatteries or restingV
+        node.voltageV = isFed and RMS_Config.ELECTRICAL.REGULATED_VOLTAGE_V * node.rating.seriesBatteries
+            or (node.hasBattery and restingV or 0)
         node.chargerOutA = math.max(node.loads.total + node.batteryA - node.generatorA, 0)
     elseif node.soc > node.reachSoc then
         node.batteryA = -shortfallA
@@ -412,7 +391,7 @@ local function solvePair(a, b)
         node.acceptA = getAcceptance(node)
         demandA[index] = node.loads.total - node.generatorA
     end
-    -- held up by the other machine, the cold keeps no charge back
+    -- a live partner can recharge below the cold limit
     local isLive = { a.soc > a.floorSoc or a.generatorA > 0, b.soc > b.floorSoc or b.generatorA > 0 }
     a.reachSoc = isLive[2] and 0 or a.floorSoc
     b.reachSoc = isLive[1] and 0 or b.floorSoc
@@ -428,7 +407,7 @@ local function solvePair(a, b)
         return
     end
 
-    local conductance = { 1 / a.resistanceOhm, 1 / b.resistanceOhm }
+    local conductance = { a.hasBattery and 1 / a.resistanceOhm or 0, b.hasBattery and 1 / b.resistanceOhm or 0 }
     local cable = 1 / C.JUMPER_CABLE_RESISTANCE_OHM
     local fixedA = { 0, 0 }
     local voltageV = { 0, 0 }
@@ -489,20 +468,21 @@ local function advancePair(a, b, elapsedMs)
     solvePair(a, b)
 end
 
----Returns the time elapsed for the circuit and the world time elapsed
+---Returns the time elapsed for the circuit and the calendar days elapsed
 -- @param table spec RMS specialization of the vehicle
 -- @param float dt time of the step (ms)
 -- @param boolean isWorking true while the circuit works
 -- @return float elapsedMs time elapsed for the circuit (ms)
--- @return float worldElapsedMs world time elapsed (ms)
+-- @return float days calendar days elapsed, a game month lasting a calendar month
 local function getElapsed(spec, dt, isWorking)
     local worldTime = RMS_Thermal.getWorldTimeMS()
     local previousTime = spec._electricalWorldTime
     spec._electricalWorldTime = worldTime
 
     local worldElapsedMs = previousTime ~= nil and math.max(worldTime - previousTime, 0) or 0
+    local days = worldElapsedMs / DAY_MS * RMS_Config.CORE.DAYS_PER_MONTH / g_currentMission.environment.daysPerPeriod
 
-    return isWorking and dt or worldElapsedMs, worldElapsedMs
+    return isWorking and dt or worldElapsedMs, days
 end
 
 ---Returns the current drawn with the engine off
@@ -518,31 +498,126 @@ RMS_Electrical.getRestingDraw = getRestingDraw
 ---Takes the self discharge and the resting draw off the charge
 -- @param table node circuit
 -- @param table spec RMS specialization of the vehicle
--- @param float worldElapsedMs world time elapsed (ms)
-local function applyCalendarLosses(node, spec, worldElapsedMs)
-    local C = RMS_Config.ELECTRICAL
-    local months = worldElapsedMs / DAY_MS / g_currentMission.environment.daysPerPeriod
+-- @param float days calendar days elapsed
+local function applyCalendarLosses(node, spec, days)
+    if not node.hasBattery then
+        return
+    end
 
+    local C = RMS_Config.ELECTRICAL
     local warmth = (node.ambientC - C.SELF_DISCHARGE_REFERENCE_TEMP_C) / C.SELF_DISCHARGE_DOUBLING_C
-    node.soc = math.max(node.soc - C.SELF_DISCHARGE_PER_MONTH * 2 ^ warmth * months / spec.batteryHealth, 0)
+    local yearShare = days / (12 * RMS_Config.CORE.DAYS_PER_MONTH)
+    node.soc = math.max(node.soc - C.SELF_DISCHARGE_PER_YEAR * 2 ^ warmth * yearShare / spec.batteryHealth, 0)
 
     if not node.isRunning and not spec.batteryIsolated and node.soc > node.floorSoc then
-        local drawn = getRestingDraw(spec) * C.MONTH_HOURS * months / node.capacityAh
+        local drawn = getRestingDraw(spec) * days * 24 / node.capacityAh
         node.soc = math.max(node.soc - drawn, node.floorSoc)
     end
 end
 
----Stores the charge and eases the voltmeter
+---Ages the battery by the game months gone since the last step
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+local function updateBatteryAge(vehicle, spec)
+    local age = vehicle.age
+    local previousAge = spec.batteryAgeStamp
+    spec.batteryAgeStamp = age
+    local id = "BATTERY_SULFATION"
+    local wear = spec.partWear[id]
+    if previousAge == nil or age <= previousAge or wear == nil or RealisticMechanicalSystems.isMissionVehicle(vehicle) then
+        return
+    end
+
+    local addedWear = (age - previousAge) / RMS_Config.ELECTRICAL.BATTERY_LIFE_MONTHS
+    local causes = spec.partCauseWear[id]
+    if causes ~= nil then
+        causes.base = (causes.base or 0) + addedWear
+    end
+    spec.partDrawnWear[id] = wear
+    spec.partWear[id] = wear + addedWear
+    RealisticMechanicalSystems.tryTriggerPartBreakdown(vehicle, id)
+    RealisticMechanicalSystems.refreshSystemCondition(spec, "electrical")
+end
+
+---Counts the days the battery stays flat and sulfates it past its grace
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @param table node circuit
+-- @param float days calendar days elapsed
+local function updateSulfation(vehicle, spec, node, days)
+    local C = RMS_Config.ELECTRICAL
+    -- a charge the cold holds back is not spent
+    if not node.hasBattery or node.soc > math.min(node.floorSoc, C.BATTERY_FLAT_SOC) or node.batteryA > 0 then
+        spec.batteryFlatDays = 0
+        return
+    end
+    local lastStage = #RMS_Breakdowns.BreakdownRegistry.BATTERY_SULFATION.stages
+    spec.batteryFlatDays = spec.batteryFlatDays + days
+    if spec.batteryFlatDays <= C.BATTERY_FLAT_GRACE_DAYS or spec.partWear.BATTERY_SULFATION == nil then
+        return
+    end
+
+    local id = "BATTERY_SULFATION"
+    local wholeStages = math.floor((spec.batteryFlatDays - C.BATTERY_FLAT_GRACE_DAYS) / C.BATTERY_FLAT_STAGE_DAYS)
+    local stage = math.min(1 + wholeStages, lastStage)
+    local breakdown = spec.activeBreakdowns[id]
+    if breakdown == nil then
+        vehicle:addBreakdown(id, { stage = stage, ignorePartLimit = true })
+    elseif stage > breakdown.stage then
+        breakdown.progressTimer, breakdown.rampStep = 0, 0
+        vehicle:changeBreakdownStage(id, stage)
+    end
+end
+
+---Checks the charging output and confirms a sustained low circuit voltage
+-- @param table vehicle vehicle
+-- @param table node circuit
+-- @param float dt time of the step (ms)
+function RMS_Electrical.updateWarnings(vehicle, node, dt)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local C = RMS_Config.ELECTRICAL
+    local hasRunningSupply = node.isRunning and not spec.batteryIsolated
+    spec.chargeWarning = 0
+    if hasRunningSupply and node.generatorA <= node.healthyGeneratorA * C.CHARGE_WARNING_SHARE then
+        spec.chargeWarning = node.generatorA == 0 and 2 or 1
+    end
+
+    local threshold, warning = 0, 0
+    if hasRunningSupply and node.rating.hasCalculators then
+        local rpm = RMS_Utils.getMotorRpm(vehicle)
+        if rpm > C.VOLTAGE_WARNING_MIN_RPM then
+            local isHigh = rpm > C.VOLTAGE_WARNING_HIGH_RPM
+            warning = isHigh and 2 or 1
+            threshold = node.rating.seriesBatteries == 2 and C.VOLTAGE_WARNING_24V
+                or (isHigh and C.VOLTAGE_WARNING_HIGH_V or C.VOLTAGE_WARNING_IDLE_V)
+        end
+    end
+
+    spec.voltageWarningThreshold = threshold
+    if threshold == 0 or node.voltageV >= threshold then
+        spec.voltageWarning, spec.voltageWarningMs = 0, 0
+    else
+        local elapsed = math.min(spec.voltageWarningMs + dt, C.VOLTAGE_WARNING_DELAY_MS)
+        spec.voltageWarningMs = elapsed
+        spec.voltageWarning = elapsed >= C.VOLTAGE_WARNING_DELAY_MS and warning or 0
+    end
+end
+
+---Stores the charge, eases the voltmeter and updates the battery state and warnings
+-- @param table vehicle vehicle
 -- @param table node circuit
 -- @param table spec RMS specialization of the vehicle
 -- @param float dt time of the step (ms)
-local function commitNode(node, spec, dt)
-    spec.batterySoc = node.soc
+-- @param float days calendar days elapsed
+local function commitNode(vehicle, node, spec, dt, days)
+    updateSulfation(vehicle, spec, node, days)
+    spec.batterySoc = spec.batteryHealth > 0 and node.soc or 0
     spec.rawSystemVoltageV = node.voltageV
 
     local alpha = dt / (RMS_Config.ELECTRICAL.SYSTEM_VOLTAGE_TAU_MS + dt)
     spec.systemVoltageV = spec.systemVoltageV + alpha * (node.voltageV - spec.systemVoltageV)
     spec.electricalBalance = node
+    RMS_Electrical.updateWarnings(vehicle, node, dt)
 end
 
 ---Returns the machine linked by cables, unlinked once one of them moves
@@ -562,7 +637,7 @@ local function getCablePartner(vehicle)
     return partner
 end
 
----Runs one step of a circuit, and of the one linked to it by cables
+---Runs a step of this circuit and of its cable partner
 -- @param float dt time of the step (ms)
 function RMS_Electrical:updateBatteryChargingModel(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -571,23 +646,25 @@ function RMS_Electrical:updateBatteryChargingModel(dt)
         return
     end
 
+    updateBatteryAge(self, spec)
     local node = buildNode(self)
     local partner = getCablePartner(self)
     if partner ~= nil then
         local partnerSpec = partner.spec_RealisticMechanicalSystems
+        updateBatteryAge(partner, partnerSpec)
         local partnerNode = buildNode(partner)
         local isWorking = node.isRunning or node.isCranking or node.loads.preheat > 0
             or partnerNode.isRunning or partnerNode.isCranking or partnerNode.loads.preheat > 0
-        -- each machine steps the pair in its own frame
         local lastSolve = math.max(spec._electricalSolveStamp or -math.huge, partnerSpec._electricalSolveStamp or -math.huge)
-        local elapsedMs, worldElapsedMs = getElapsed(spec, math.min(solveStamp - lastSolve, dt), isWorking)
-        getElapsed(partnerSpec, dt, isWorking)
+        local stepDt = math.min(solveStamp - lastSolve, dt)
+        local elapsedMs, days = getElapsed(spec, stepDt, isWorking)
+        local _, partnerDays = getElapsed(partnerSpec, stepDt, isWorking)
 
-        applyCalendarLosses(node, spec, worldElapsedMs)
-        applyCalendarLosses(partnerNode, partnerSpec, worldElapsedMs)
+        applyCalendarLosses(node, spec, days)
+        applyCalendarLosses(partnerNode, partnerSpec, partnerDays)
         advancePair(node, partnerNode, elapsedMs)
-        commitNode(node, spec, dt)
-        commitNode(partnerNode, partnerSpec, dt)
+        commitNode(self, node, spec, stepDt, days)
+        commitNode(partner, partnerNode, partnerSpec, stepDt, partnerDays)
 
         spec._electricalSolveStamp = solveStamp
         partnerSpec._electricalSolveStamp = solveStamp
@@ -595,10 +672,10 @@ function RMS_Electrical:updateBatteryChargingModel(dt)
     end
 
     local isWorking = node.isRunning or node.isCranking or node.loads.preheat > 0
-    local elapsedMs, worldElapsedMs = getElapsed(spec, dt, isWorking)
-    applyCalendarLosses(node, spec, worldElapsedMs)
+    local elapsedMs, days = getElapsed(spec, dt, isWorking)
+    applyCalendarLosses(node, spec, days)
     advanceNode(node, elapsedMs / HOUR_MS)
-    commitNode(node, spec, dt)
+    commitNode(self, node, spec, dt, days)
 
     if spec.batteryCharger ~= nil then
         RMS_BatteryCharger.onBatteryUpdated(self, node.chargerOutA, node.batteryA)
@@ -674,22 +751,23 @@ local function getStarterHeatTimes(vehicle)
     return limitS, limitS * C.STARTER_REST_PER_CRANK / math.log(C.STARTER_PERMISSIBLE_RISE_K / RMS_Config.CORE.HEAT_HALVING_K)
 end
 
----Heats the starter while it turns and cools it at rest
+---Heats the starter while it turns, cools it at rest, and tells when its manual gives up the start
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 -- @param boolean isTurning true while the starter turns
 function RMS_Electrical.updateStarterHeat(vehicle, dt, isTurning)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local C = RMS_Config.ELECTRICAL
-    local riseK = C.STARTER_PERMISSIBLE_RISE_K
     local limitS, coolingS = getStarterHeatTimes(vehicle)
+    local referenceK = C.STARTER_PERMISSIBLE_RISE_K / (1 - math.exp(-limitS / coolingS))
     local targetK = 0
     if isTurning then
         local curve = C.STARTER_CURRENT_CURVE
         local currentRatio = interpolate(curve, RMS_Utils.getAmbientTemperature()) / curve[#curve][2]
-        targetK = riseK / (1 - math.exp(-limitS / coolingS)) * currentRatio ^ 2
+        targetK = referenceK * currentRatio ^ 2
     end
     spec.starterHeatK = targetK + (spec.starterHeatK - targetK) * math.exp(-dt / 1000 / coolingS)
+    spec.isStarterHot = spec.starterHeatK >= referenceK * (1 - math.exp(-limitS * C.STARTER_GIVE_UP_SHARE / coolingS))
 end
 
 ---Tells whether the starter is hotter than cranks and rests as its manual asks ever make it
@@ -790,20 +868,6 @@ function RMS_Electrical.playBatteryIsolatorSound(vehicle)
     end
 end
 
----Adds or removes a breakdown
--- @param table vehicle vehicle
--- @param string breakdownId breakdown
--- @param boolean isActive true to add it
-local function setBreakdownActive(vehicle, breakdownId, isActive)
-    if vehicle:hasBreakdown(breakdownId) ~= isActive then
-        if isActive then
-            vehicle:addBreakdown(breakdownId)
-        else
-            vehicle:removeBreakdown(breakdownId)
-        end
-    end
-end
-
 ---Adds or removes the dead battery breakdown
 function RMS_Electrical:syncDeadBatteryEffect()
     local spec = self.spec_RealisticMechanicalSystems
@@ -820,33 +884,14 @@ function RMS_Electrical:syncDeadBatteryEffect()
     else
         isDead = not RMS_Electrical.getCanStart(self)
     end
-    setBreakdownActive(self, "DEAD_BATTERY", isDead)
-end
-
----Adds or removes the voltage sag breakdown
--- @param float dt time of the step (ms)
-function RMS_Electrical:syncVoltageSagEffect(dt)
-    local spec = self.spec_RealisticMechanicalSystems
-    if not self.isServer then
+    if self:hasBreakdown("DEAD_BATTERY") == isDead then
         return
     end
-
-    local C = RMS_Config.ELECTRICAL
-    if self:hasBreakdown("DEAD_BATTERY") or spec.batteryIsolated then
-        spec.voltageSagMs = 0
-        setBreakdownActive(self, "VOLTAGE_SAG", false)
-    elseif not spec.isCranking then
-        local isLow = spec.rawSystemVoltageV < C.VOLTAGE_SAG_V * spec.electricalRating.seriesBatteries
-        if not isLow or self:hasBreakdown("VOLTAGE_SAG") then
-            spec.voltageSagMs = 0
-            setBreakdownActive(self, "VOLTAGE_SAG", isLow)
-        else
-            spec.voltageSagMs = (spec.voltageSagMs or 0) + dt
-            if spec.voltageSagMs >= C.VOLTAGE_SAG_DELAY_MS then
-                spec.voltageSagMs = 0
-                self:addBreakdown("VOLTAGE_SAG")
-            end
-        end
+    if isDead then
+        local stopsByCable = not spec.electricalRating.hasCalculators and spec.year < RMS_Config.ELECTRICAL.CABLE_STOP_BEFORE_YEAR
+        self:addBreakdown("DEAD_BATTERY", { branch = stopsByCable and 2 or 1 })
+    else
+        self:removeBreakdown("DEAD_BATTERY")
     end
 end
 

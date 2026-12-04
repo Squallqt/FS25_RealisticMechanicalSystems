@@ -53,23 +53,23 @@ function RMS_Thermal.getHasSeparateHydraulicCircuit(spec)
     return not spec.hasCommonSump and getSystemEnabled(spec, "hydraulics") and spec.fluidCapacities.hydraulicFluid > 0
 end
 
----Reads native load, real rpm and applied power against the native peak
+---Reads the load and speed of the engine and the power it gives against its peak
 -- @param table vehicle vehicle
 -- @param boolean isMotorStarted true while the engine runs
 -- @return table inputs load, rpm, power and fan of the engine
 function RMS_Thermal.getNativeThermalInputs(vehicle, isMotorStarted)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motor = vehicle:getMotor()
-    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, RMS_Utils.getMotorLoad(vehicle)), 0, 0, 1.5)
-        * RMS_Thermal.getEngineTorqueFactor(vehicle)
+    local work = math.min(spec.workMotorLoad, 1)
+    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, work), 0, 0, 1.5)
+    local motorRpm = RMS_Utils.getMotorRpm(vehicle)
     local maxRpm = sanitizeNumber(motor:getMaxRpm(), 0, 0)
-    local rpm = maxRpm > 0 and sanitizeNumber(RMS_Utils.getMotorRpm(vehicle) / maxRpm, 0, 0, 1.5) or 0
+    local rpm = maxRpm > 0 and sanitizeNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0
     local ratedRpm = sanitizeNumber(motor.peakMotorPowerRotSpeed, 0, 0) * 30 / math.pi
-    local fanSpeed = ratedRpm > 0 and sanitizeNumber(RMS_Utils.getMotorRpm(vehicle) / ratedRpm, 0, 0, 1) or 0
+    local fanSpeed = ratedRpm > 0 and sanitizeNumber(motorRpm / ratedRpm, 0, 0, 1) or 0
     local applied = sanitizeNumber(motor:getMotorAppliedTorque(), 0, 0)
     local peakPower = sanitizeNumber(motor.peakMotorPower, 0, 0)
-    local rotation = sanitizeNumber(motor:getMotorRotSpeed(), 0, 0)
-    local power = peakPower > 0 and applied * rotation / peakPower or nil
+    local power = peakPower > 0 and work * motor:getTorqueCurveValue(motorRpm) * motorRpm * math.pi / 30 / peakPower or nil
     local external = sanitizeNumber(motor:getMotorExternalTorque(), 0, 0)
     local externalShare = applied > 0 and math.clamp(external / math.max(applied, external), 0, 1) or 0
     local externalLoad = load * externalShare
@@ -248,6 +248,21 @@ local function getOpening(profile, temperature, health, stuckPosition)
     return math.clamp((temperature - profile.regulatedMin) / (profile.regulatedMax - profile.regulatedMin), 0, 1) * (health or 1)
 end
 
+---Returns the coolant lamp colour key for the drive temperature
+-- @param table spec RMS specialization of the vehicle
+-- @return string? state "CRITICAL" or "WARNING", nil when off
+function RMS_Thermal.getCoolantTelltaleState(spec)
+    local telltale = RMS_Thermal.getDriveValues(spec).TELLTALE
+    local temperature = spec.engineTemperature
+
+    if temperature >= telltale.CRITICAL then
+        return "CRITICAL"
+    elseif temperature > telltale.WARNING then
+        return "WARNING"
+    end
+    return nil
+end
+
 ---Returns the share of its cooling the radiator gives, dirt, health and fluid level counted
 -- @param table spec RMS specialization of the vehicle
 -- @param string fluidKey field of the level of the cooling fluid
@@ -255,7 +270,11 @@ end
 -- @return float share share, 0 to 1
 local function getExchangeFactor(spec, fluidKey, dirt)
     local radiator = getSystemEnabled(spec, "cooling") and spec.radiatorHealth or 1
-    return (1 - dirt * dirt) * radiator * spec[fluidKey]
+    local level = spec[fluidKey]
+    if fluidKey == "coolantLevel" then
+        level = math.min(level / (1 - RMS_Config.THERMAL.COOLANT_RESERVE), 1)
+    end
+    return (1 - dirt * dirt) * radiator * level
 end
 
 ---Returns the share of its airflow the fan gives, none while it reverses
@@ -646,12 +665,140 @@ function RMS_Thermal.registerReversibleFan()
         end)
 end
 
----Starts a fan reversal on a running engine
+local hoodHit = {}
+
+---
+function hoodHit:onRaycastHit(hitActorId, x, y, z, distance, nx, ny, nz, subShapeIndex, hitShapeId)
+    if g_currentMission.vehicleSystem:getVehicleByNodeId(hitActorId, hitShapeId) ~= self.vehicle then
+        return true
+    end
+    self.node, self.x, self.y, self.z, self.nx, self.ny, self.nz = hitActorId, x, y, z, nx, ny, nz
+    return false
+end
+
+---Returns the radiator dust, attached to the hood front
+-- @param table vehicle vehicle
+-- @return table|false dust dust particles, false when the vehicle blows none
+local function loadHoodDust(vehicle)
+    if not RMS_Drivetrain.getIsInCategories(vehicle, RMS_Config.THERMAL.REVERSIBLE_FAN.DUST_CATEGORIES) then
+        return false
+    end
+
+    local rootNode = vehicle.components[1].node
+    local wheelTop, wheelZ
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        local _, y, z = localToLocal(wheel.driveNode, rootNode, 0, 0, 0)
+        if wheelZ == nil or z > wheelZ then
+            wheelTop, wheelZ = y + wheel.physics.radius, z
+        end
+    end
+    local reversibleFan = RMS_Config.THERMAL.REVERSIBLE_FAN
+    local length = vehicle.size.length
+    local dirX, dirY, dirZ = localDirectionToWorld(rootNode, 0, 0, -1)
+    local face, firstHit
+    local height = wheelTop
+    while face == nil and height <= vehicle.size.height + vehicle.size.heightOffset do
+        local x, y, z = localToWorld(rootNode, 0, height, wheelZ + length)
+        hoodHit.vehicle, hoodHit.node = vehicle, nil
+        raycastAll(x, y, z, dirX, dirY, dirZ, length, "onRaycastHit", hoodHit, CollisionFlag.VEHICLE)
+        if hoodHit.node ~= nil then
+            local hit = { node = hoodHit.node, x = hoodHit.x, y = hoodHit.y, z = hoodHit.z, nx = hoodHit.nx, ny = hoodHit.ny, nz = hoodHit.nz }
+            firstHit = firstHit or hit
+            local _, _, hitZ = worldToLocal(rootNode, hit.x, hit.y, hit.z)
+            local _, _, normalZ = worldDirectionToLocal(rootNode, hit.nx, hit.ny, hit.nz)
+            if hitZ > wheelZ and normalZ >= reversibleFan.DUST_FACE_ALIGNMENT then
+                face = hit
+            end
+        end
+        height = height + reversibleFan.DUST_FACE_STEP
+    end
+    hoodHit.vehicle = nil
+    local hit = face or firstHit
+    if hit == nil then
+        return false
+    end
+
+    local source = g_particleSystemManager:getParticleSystem("wheel_dust")
+    local shape = clone(source.shape, false, false, true)
+    link(hit.node, shape)
+    setTranslation(shape, worldToLocal(hit.node, hit.x, hit.y, hit.z))
+    local nx, ny, nz = worldDirectionToLocal(hit.node, hit.nx, hit.ny, hit.nz)
+    setDirection(shape, 0, -nz, ny, nx, ny, nz)
+    local root = loadI3DFile(RealisticMechanicalSystems.modDirectory .. RMS_Config.EXHAUST.PLUME_EMIT_SHAPE, false, false, false)
+    local emitter = getChildAt(root, 0)
+    link(shape, emitter)
+    delete(root)
+
+    local particles = {}
+    ParticleUtil.loadParticleSystemFromNode(shape, particles, false, false, source.forceFullLifespan)
+    ParticleUtil.setEmitterShape(particles, emitter)
+    ParticleUtil.initEmitterScale(particles, reversibleFan.DUST_EMIT_SCALE)
+    ParticleUtil.setParticleSystemVelocityScale(particles, reversibleFan.DUST_VELOCITY_SCALE)
+    return particles
+end
+
+---Blows the dust of a reversal, thicker and longer the dirtier the radiator, none from a wet machine
+-- @param table vehicle vehicle
+-- @param boolean wasReversing true when the fan reversed before this update
+local function updateHoodDust(vehicle, wasReversing)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not wasReversing and spec.fanReversalTime > 0 then
+        local clogging = spec.radiatorClogging
+        if vehicle.getIsWet ~= nil and vehicle:getIsWet() then
+            clogging = 0
+        end
+        if spec.hoodDust == nil and clogging > 0 then
+            spec.hoodDust = loadHoodDust(vehicle)
+        end
+        if spec.hoodDust then
+            local strength = math.sqrt(clogging)
+            spec.hoodDust.strength = strength
+            spec.hoodDust.duration = strength * RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
+        end
+    end
+
+    local dust = spec.hoodDust
+    if not dust then
+        return
+    end
+    local scale = 0
+    if dust.duration > 0 then
+        local share = math.max(1 - (RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS - spec.fanReversalTime) / dust.duration, 0)
+        scale = dust.strength * share * share
+    end
+    ParticleUtil.setEmitCountScale(dust, scale)
+    ParticleUtil.setEmittingState(dust, scale > 0)
+end
+
+---Releases the radiator dust of a deleted vehicle
+-- @param table spec RMS specialization of the vehicle
+function RMS_Thermal.deleteHoodDust(spec)
+    if spec.hoodDust then
+        ParticleUtil.deleteParticleSystem(spec.hoodDust)
+    end
+end
+
+---Updates the reversal and its sound and dust
+-- @param table vehicle vehicle
+-- @param float time remaining reversal time (ms)
+function RMS_Thermal.setFanReversalTime(vehicle, time)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local wasReversing = spec.fanReversalTime > 0
+    spec.fanReversalTime = time
+    if vehicle.isClient then
+        if wasReversing ~= (time > 0) and (time > 0 or vehicle:getIsMotorStarted()) then
+            RMS_SoundManager.playSample(spec.samples.fanReversal)
+        end
+        updateHoodDust(vehicle, wasReversing)
+    end
+end
+
+---Starts a fan reversal on a running engine, none while one runs
 -- @param table vehicle vehicle
 function RMS_Thermal.startFanReversal(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.hasReversibleFan and vehicle:getIsMotorStarted() then
-        spec.fanReversalTime = RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
+    if spec.hasReversibleFan and spec.fanReversalTime <= 0 and vehicle:getIsMotorStarted() then
+        RMS_Thermal.setFanReversalTime(vehicle, RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS)
         spec.fanRunningSinceReversal = 0
     end
 end
@@ -662,7 +809,7 @@ function RMS_Thermal:updateFanReversal(dt)
     local spec = self.spec_RealisticMechanicalSystems
     if not spec.hasReversibleFan or not self:getIsMotorStarted() then
         if spec.fanReversalTime > 0 then
-            spec.fanReversalTime = 0
+            RMS_Thermal.setFanReversalTime(self, 0)
             RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
         end
         return
@@ -676,7 +823,7 @@ function RMS_Thermal:updateFanReversal(dt)
         end
         return
     end
-    spec.fanReversalTime = math.max(spec.fanReversalTime - dt, 0)
+    RMS_Thermal.setFanReversalTime(self, math.max(spec.fanReversalTime - dt, 0))
     spec.radiatorClogging = math.max(spec.radiatorClogging - RMS_Config.FIELD_CARE.CLEANING_SPEED / 1000 * dt, 0)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end

@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Cacat"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Sistem berfungsi normal, tetapi inspeksi mengungkap suku cadang yang cacat. Suku cadang tersebut tidak lagi memiliki margin keselamatan, sehingga penggantian pencegahan disarankan untuk menghindari kegagalan mendadak."/>
         <text name="rms_breakdowns_dead_battery_message" text="Baterai terlalu lemah"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Baterai traksi dingin: jarak tempuh dan daya berkurang"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Sistem berfungsi normal, tetapi sepenuhnya bergantung pada perbaikan sementara. Untuk menghindari kerusakan saat dibebani, penggantian lengkap suku cadang disarankan sesegera mungkin."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Bantalan turbocharger aus. Terdengar siulan halus dan terjadi sedikit kehilangan daya pada putaran mesin tinggi."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Seal turbocharger bocor. Kehilangan daya terasa jelas dan konsumsi bahan bakar meningkat."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="Mesin memasuki mode perlindungan. Daya dibatasi hingga suhu turun."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Perlindungan panas berlebih: daya dikurangi"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="Perlindungan panas berlebih diperketat. Mesin hanya menghasilkan separuh dayanya."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Perlindungan panas berlebih: daya dikurangi separuh"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Gangguan ringan pada pompa oli. Tekanan oli berkurang, torsi mesin sedikit menurun, suhu mesin meningkat, dan ketukan mekanis dapat muncul."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Gangguan sedang pada pompa oli. Tekanan oli tidak memadai, torsi mesin jelas menurun, suhu mesin meningkat, dan ketukan mekanis terdengar jelas."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Gangguan berat pada pompa oli. Tekanan oli sangat rendah, torsi mesin turun drastis, panas berlebih mungkin terjadi, ketukan mekanis sangat kuat, dan mesin dapat mati."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Gangguan ringan pada pompa oli. Tekanan oli sedikit menurun."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Gangguan sedang pada pompa oli. Tekanan oli rendah dan lampu oli dapat menyala saat langsam ketika mesin panas."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Gangguan berat pada pompa oli. Tekanan oli sangat rendah dan lampu oli makin sering menyala hingga menyala terus."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Kegagalan kritis pompa oli. Sirkulasi oli tidak memadai untuk mengoperasikan mesin dengan aman sehingga mesin tidak dapat dinyalakan atau dioperasikan lebih lanjut."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Mesin mati"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Gangguan ringan pada ECU. Daya mesin sedikit berkurang."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Kegagalan berat pompa air. Sirkulasi yang kurang menimbulkan risiko panas berlebih."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Kegagalan kritis pompa air. Sirkulasi sangat terganggu dan pendinginan sangat berkurang."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Kegagalan ringan pompa air. Bekas tipis cairan pendingin muncul di sekitar seal pompa air."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kegagalan sedang pompa air. Cairan pendingin bocor melalui seal pompa air; permukaan cairan turun dan sirkulasi melemah."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Kegagalan berat pompa air. Kebocoran seal pompa air meninggalkan banyak bekas di sekitar pompa; permukaan cairan turun dan sirkulasi yang melemah meningkatkan risiko panas berlebih."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Kegagalan sedang pompa air. Cairan pendingin bocor melalui seal pompa air; permukaan cairan turun."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Kegagalan berat pompa air. Kebocoran seal pompa air meninggalkan banyak bekas di sekitar pompa; permukaan cairan turun cepat dan mesin berisiko panas berlebih."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Kegagalan kritis pompa air. Seal pompa air bocor parah; sirkuit kehilangan cairan dan sirkulasi tidak lagi mampu mendinginkan mesin dengan baik."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Kegagalan ringan pompa air. Kerusakan masih sulit dirasakan dan perlu diperiksa."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kegagalan sedang pompa air. Bantalan pompa longgar dan sirkulasi berkurang."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Kegagalan berat pompa air. Sirkulasi yang kurang menimbulkan risiko panas berlebih."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kegagalan kritis pompa air. Sirkulasi sangat terganggu dan pendinginan sangat berkurang."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Kegagalan sedang pompa air. Bantalan pompa longgar dan menderu."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Kegagalan berat pompa air. Bantalan pompa menderu keras dan cairan pendingin merembes dari lubang pembuangan."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Kegagalan kritis pompa air. Bantalan pompa macet: pompa tidak berputar lagi, sabuk selip pada pulinya dan mesin cepat panas berlebih."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Kegagalan ringan inti radiator. Pemeriksaan menunjukkan kerusakan permukaan."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Kegagalan sedang inti radiator. Komponen ini membuang lebih sedikit panas dari cairan."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Kegagalan berat inti radiator. Komponen ini sulit membuang panas dan risiko panas berlebih meningkat."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Kegagalan kritis gasket kepala silinder. Kebocoran besar melalui komponen ini mengalirkan cairan pendingin ke oli dan mengurangi cairan yang diperlukan sirkuit untuk mendinginkan mesin."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Kegagalan ringan bantalan poros engkol. Pemeriksaan menunjukkan kerusakan permukaan."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Kegagalan sedang bantalan poros engkol. Celah bantalan membesar."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Kegagalan berat bantalan poros engkol. Lapisan oli terganggu, disertai ketukan dan panas."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Kegagalan berat bantalan poros engkol. Lapisan oli terganggu, disertai ketukan dan penurunan tekanan oli."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Kegagalan kritis bantalan poros engkol. Sebuah bantalan utama poros engkol macet dan mengunci mesin."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Kegagalan ringan bantalan poros engkol. Pemeriksaan menunjukkan kerusakan permukaan."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Kegagalan sedang bantalan poros engkol. Celah bantalan membesar."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Kegagalan berat bantalan poros engkol. Lapisan oli terganggu, disertai ketukan dan panas."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Kegagalan berat bantalan poros engkol. Lapisan oli terganggu, disertai ketukan dan penurunan tekanan oli."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Kegagalan kritis bantalan poros engkol. Lapisan sebuah bantalan utama poros engkol meleleh dan mesin berhenti."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Kegagalan ringan bantalan batang piston. Pemeriksaan menunjukkan kerusakan permukaan."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Kegagalan sedang bantalan batang piston. Celah bantalan membesar."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Kegagalan berat bantalan batang piston. Lapisan oli terganggu, disertai ketukan dan panas."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Kegagalan berat bantalan batang piston. Lapisan oli terganggu, disertai ketukan dan penurunan tekanan oli."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Kegagalan kritis bantalan batang piston. Sebuah bantalan batang penghubung macet dan mengunci mesin."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Kegagalan ringan bantalan batang piston. Pemeriksaan menunjukkan kerusakan permukaan."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Kegagalan sedang bantalan batang piston. Celah bantalan membesar."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Kegagalan berat bantalan batang piston. Lapisan oli terganggu, disertai ketukan dan panas."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Kegagalan berat bantalan batang piston. Lapisan oli terganggu, disertai ketukan dan penurunan tekanan oli."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Kegagalan kritis bantalan batang piston. Lapisan sebuah bantalan batang penghubung meleleh dan mesin berhenti."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Tegangan sirkuit tidak memadai"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Awal keausan pompa pengumpan bahan bakar. Daya mesin sedikit berkurang dan konsumsi bahan bakar meningkat."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Tekanan bahan bakar menurun. Kehilangan daya terasa jelas, konsumsi bahan bakar meningkat, dan mesin sesekali mati."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Tekanan bahan bakar kritis. Kehilangan daya besar, konsumsi bahan bakar sangat tinggi, dan mesin sering mati."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Panen tidak mungkin: satu bagian panen rusak"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Penyumbatan: panen terhenti"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Pencacah rusak: jerami jatuh membentuk barisan"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Pencacah rusak: jerami jatuh tanpa dicacah"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Awal keausan sabuk penggerak. Sabuk sedikit selip saat terbebani."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Keausan sedang pada sabuk penggerak. Satu bagian melambat saat terbebani dan alarm putaran sesekali menghentikan panen."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Keausan berat pada sabuk penggerak. Kapasitas turun dan penghentian terjadi berulang kali."/>

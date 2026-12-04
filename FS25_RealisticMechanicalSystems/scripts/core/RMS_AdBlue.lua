@@ -142,33 +142,25 @@ Motorized.onFillUnitFillLevelChanged = Utils.overwrittenFunction(Motorized.onFil
         return superFunc(self, fillUnitIndex, fillLevelDelta, fillType, ...)
     end)
 
-local MESSAGES = {
-    [STAGE.LOW] = { "rms_adblue_low_message", "rms_adblue_low_message" },
-    [STAGE.VERY_LOW] = { "rms_adblue_very_low_message", "rms_adblue_very_low_derate_message" },
-    [STAGE.EMPTY] = { "rms_adblue_empty_message", "rms_adblue_empty_derate_message" }
+local DERATE_MESSAGES = {
+    [STAGE.VERY_LOW] = "rms_adblue_very_low_derate_message",
+    [STAGE.EMPTY] = "rms_adblue_empty_derate_message"
 }
 
----Tells the driver what the tank calls for, then as it worsens
+---Tells the driver once that the tank derates the engine, and once more empty
 -- @param table vehicle vehicle
 function RMS_AdBlue.updateMessages(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local stage = RMS_AdBlue.getStage(RMS_AdBlue.getLevel(vehicle))
-    if stage == nil or not vehicle.isClient or not vehicle:getIsActiveForInput(true) then
+    if stage == nil or not vehicle.isClient or not vehicle:getIsActiveForInput(true) or not RMS_AdBlue.getHasInducement(vehicle) then
         spec.adBlueShownStage = nil
         return
     end
     local shown = spec.adBlueShownStage
-    local hasInducement = RMS_AdBlue.getHasInducement(vehicle)
-    local key = nil
-    if shown == nil or stage > shown then
-        key = MESSAGES[stage] ~= nil and MESSAGES[stage][hasInducement and 2 or 1] or nil
-    elseif hasInducement and shown >= STAGE.VERY_LOW and stage < STAGE.VERY_LOW then
-        key = "rms_adblue_restored_message"
+    if DERATE_MESSAGES[stage] ~= nil and (shown == nil or stage > shown) then
+        g_currentMission:showBlinkingWarning(g_i18n:getText(DERATE_MESSAGES[stage]), 4000)
     end
     spec.adBlueShownStage = stage
-    if key ~= nil then
-        RMS_Hud.showNotification(g_i18n:getText(key), g_i18n:getText("rms_adblue_title"))
-    end
 end
 
 ---Returns the colour of the AdBlue lamp this frame, nil while unlit

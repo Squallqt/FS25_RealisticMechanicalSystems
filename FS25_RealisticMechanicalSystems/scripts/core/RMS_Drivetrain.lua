@@ -9,12 +9,6 @@ RMS_Drivetrain.MODE = {
     AUTO    = 2
 }
 
-RMS_Drivetrain.MODE_L10N = {
-    [0] = "rms_drivetrain_mode_4x2",
-    [1] = "rms_drivetrain_mode_4wd",
-    [2] = "rms_drivetrain_mode_auto"
-}
-
 RMS_Drivetrain.PARK_KIND = {
     LEVER     = 0,
     AUTOMATIC = 1,
@@ -375,8 +369,6 @@ function RMS_Drivetrain.initSpec(vehicle)
         _lockedTorqueRatios = {},
         _wasAddedToPhysics = false,
         _autoConditionTimer = 0,
-        _lastNotifiedMode = nil,
-        _lastNotifiedLock = nil,
         _windupWarningCooldown = 0,
         _parkWarningCooldown = 0,
         _parkStandstillMs = 0,
@@ -1381,34 +1373,13 @@ local function updateWindupModel(vehicle, state, spec, dt)
 
 end
 
----Notifies the driver of the mode, lock, park brake and windup
+---Warns the driver of the park brake and windup
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
 -- @param float dt time of the step (ms)
 local function updateLocalNotifications(vehicle, state, dt)
-    if g_dedicatedServerInfo ~= nil then return end
-    local isControlled = vehicle:getIsActiveForInput(true)
-        and not vehicle:getIsAIActive()
-    if not isControlled then
-        state._lastNotifiedMode = state.driveMode
-        state._lastNotifiedLock = state.diffLockEngaged
+    if g_dedicatedServerInfo ~= nil or not vehicle:getIsActiveForInput(true) or vehicle:getIsAIActive() then
         return
-    end
-
-    if state._lastNotifiedMode ~= state.driveMode then
-        if state._lastNotifiedMode ~= nil then
-            local modeText = g_i18n:getText(RMS_Drivetrain.MODE_L10N[state.driveMode])
-            g_currentMission.hud:addSideNotification({1, 1, 1, 1}, string.format(g_i18n:getText("rms_drivetrain_notify_mode"), modeText))
-        end
-        state._lastNotifiedMode = state.driveMode
-    end
-
-    if state._lastNotifiedLock ~= state.diffLockEngaged then
-        if state._lastNotifiedLock ~= nil then
-            local key = state.diffLockEngaged and "rms_drivetrain_notify_lock_on" or "rms_drivetrain_notify_lock_off"
-            g_currentMission.hud:addSideNotification({1, 1, 1, 1}, g_i18n:getText(key))
-        end
-        state._lastNotifiedLock = state.diffLockEngaged
     end
 
     state._parkWarningCooldown = math.max(state._parkWarningCooldown - dt, 0)

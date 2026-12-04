@@ -240,7 +240,7 @@ local function updateCranking(vehicle, dt)
     end
 end
 
----Plays the relay and shows the start messages on a state change
+---Plays the relay when the preheat starts
 -- @param table vehicle vehicle
 local function updateClientUx(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
@@ -250,23 +250,8 @@ local function updateClientUx(vehicle)
     end
 
     spec.lastStartUxState = state
-    local isPreheating = state == RMS_Start.STATE.PREHEATING and spec.preheatWasRequired
-    if isPreheating then
+    if state == RMS_Start.STATE.PREHEATING and spec.preheatWasRequired then
         RMS_SoundManager.playSample(spec.samples.preheatRelay)
-    end
-    if not vehicle:getIsActiveForInput(true) or not RMS_Config.CORE.ENABLE_WARNING_MESSAGES then
-        return
-    end
-
-    if isPreheating then
-        g_currentMission:showBlinkingWarning(g_i18n:getText("rms_preheat_ignition_message"), 2000)
-    elseif state == RMS_Start.STATE.FAILED then
-        local messageKey = spec.preheatWasRequired
-            and RMS_Preheat.isColdStartAssistanceRequired(vehicle)
-            and RMS_Preheat.getGlowPlugFailureSeverity(vehicle) >= 4
-            and "rms_preheat_system_failure_message"
-            or "rms_preheat_start_failed_message"
-        g_currentMission:showBlinkingWarning(g_i18n:getText(messageKey), 4000)
     end
 end
 
@@ -277,6 +262,9 @@ function RMS_Start.update(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if vehicle.isClient then
         updateClientUx(vehicle)
+        if spec.isStarterHot and RMS_Start.getIsCranking(vehicle) then
+            RMS_Breakdowns.showWarning(vehicle, "rms_start_overcranked_message", 500)
+        end
     end
     if not vehicle.isServer then
         return

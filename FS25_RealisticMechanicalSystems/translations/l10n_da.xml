@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_mode_4x2" text="Baghjulstræk (foraksel frakoblet)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Firehjulstræk (foraksel tilkoblet)"/>
-        <text name="rms_drivetrain_mode_auto" text="Firehjulstræk AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Trækmodus: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differentialespærre aktiveret"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differentialespærre deaktiveret"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Drivlinjen er belastet! Frakobl forakslen, før du drejer på underlag med godt greb."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Differentialespærren er belastet! Deaktivér den, eller reducér styreudslaget."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeringsbremsen er trukket!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeringsbremsen er ikke trukket!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start motoren for at udløse parkeringsbremsen"/>
-        <text name="rms_preheat_ignition_message" text="Tænding slået til: forglødning i gang"/>
-        <text name="rms_preheat_system_failure_message" text="Svigt i forglødningssystemet: koldstart ikke mulig"/>
-        <text name="rms_preheat_start_failed_message" text="Motoren startede ikke"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Kontrollér køretøjet"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Afgør, om debugvinduet vises i den maskine, du kører. Tasten %s åbner det også; i multiplayer ser kun administratorer det."/>
         <text name="rms_debugLog_label" text="Detaljeret log"/>
         <text name="rms_debugLog_tooltip" text="Afgør, om konsollen får RMS' detaljerede logfiler, som kan vedlægges en fejlrapport, uden at åbne debugvinduet."/>
-        <text name="rms_warningMessages_label" text="Advarselsbeskeder"/>
-        <text name="rms_warningMessages_tooltip" text="Afgør, om advarsler som kold motor eller overophedning vises. Beskeder om termisk effektbegrænsning vises altid."/>
         <text name="rms_serviceInterval_label" text="Afstand mellem service"/>
         <text name="rms_serviceInterval_tooltip" text="Fastsætter timerne mellem to motorolieskift på en model lanceret fra 2010 eller med ukendt år. En ældre model får olieskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Køretøjets levetid"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Vis rapport"/>
         <text name="rms_log_empty" text="Loggen er stadig tom"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Termisk beskyttelse: effektbegrænsning ophævet"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="Lavt AdBlue-niveau: fyld AdBlue på."/>
-        <text name="rms_adblue_very_low_message" text="Meget lavt AdBlue-niveau: fyld AdBlue på."/>
         <text name="rms_adblue_very_low_derate_message" text="Meget lavt AdBlue-niveau: motoreffekten er reduceret. Fyld AdBlue på."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-tanken er tom: fyld AdBlue på."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tanken er tom: motoreffekten er kraftigt reduceret. Fyld AdBlue på."/>
-        <text name="rms_adblue_restored_message" text="AdBlue påfyldt: motoreffekten er genoprettet."/>
         <text name="rms_breakdown_at_progress_message" text="i gang"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Advarsel! Motoren er kold: den slides, indtil den er varm."/>
         <text name="rms_spec_overheat_engine_message" text="Advarsel! Motoren overopheder."/>
         <text name="rms_spec_overheat_transmission_message" text="Advarsel! Transmissionen overopheder."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Advarsel! Hydraulikolien overopheder."/>
+        <text name="rms_start_overcranked_message" text="Starter overbelastet: afbryd startforsøget, og lad den køle af."/>
+        <text name="rms_pto_shaft_bent_message" text="For stor vinkel på kardanaksel: drej mindre, eller kobl kraftudtaget fra."/>
         <text name="rms_spec_overhaul_partial" text="Delvis"/>
         <text name="rms_spec_overhaul_standard" text="Standard"/>
         <text name="rms_spec_overhaul_full" text="Fuldstændig"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s eller %s"/>
         <text name="rms_service_month" text="%s måned"/>
         <text name="rms_service_calendar_due" text="Kalenderfrist nået"/>
+        <text name="rms_service_late" text="overskredet med %s"/>
         <text name="rms_service_program_estimated" text="Estimeret serviceplan"/>
         <text name="rms_ws_levels_recommended_for" text="Anbefalet til denne maskine"/>
         <text name="rms_ws_levels_interval" text="Hver %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Som en standardinspektion"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Uden aflæsning af fejlkoder"/>
         <text name="rms_ws_levels_included" text="Inkluderet"/>
+        <text name="rms_ws_quote_included" text="Inkluderet"/>
         <text name="rms_ws_levels_mechanical" text="Mekaniske"/>
         <text name="rms_ws_levels_every_level" text="Ved hvert niveau: køler renset og smøring."/>
         <text name="rms_ws_quality_part_wear" text="Delens slid"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="tilstoppet filter"/>
         <text name="rms_warranty_oil" text="uegnet motorolie"/>
         <text name="rms_warranty_header_engagement" text="skærebord indkoblet over tomgang"/>
+        <text name="rms_warranty_oil_pressure" text="olietryk for lavt"/>
         <text name="rms_warranty_trailer" text="for tung vogn"/>
         <text name="rms_warranty_aftermarket_part" text="uoriginal del"/>
         <text name="rms_warranty_used_part" text="brugt del"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="I orden"/>
         <text name="rms_grease_hud_greased" text="Smurt"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Trykluftblæser"/>
         <text name="rms_air_blower_no_vehicle" text="Intet køretøj inden for rengøringsafstand"/>
         <text name="rms_air_blower_function" text="Bruges til at rense kølere og luftfiltre"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kølervæske lækker gennem toppakningen ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kølervæske lækker gennem toppakningen ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Niveauet begynder at falde."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Tabet af kølervæske forringer kølingen."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Niveauet falder."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Niveauet begynder at falde."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Tabet af kølervæske forringer kølingen."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Niveauet falder."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Der er synlig irring på strøm- eller stelforbindelser."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="%d måneder forsinket"/>
         <text name="rms_fleet_bales_late" text="%d baller forsinket"/>
         <text name="rms_fleet_wear" text="Slid"/>
-        <text name="rms_fleet_wear_faster" text="Hurtigere"/>
+        <text name="rms_fleet_wear_condition" text="Maskinens tilstand"/>
+        <text name="rms_fleet_wear_working" text="Slid under arbejde"/>
+        <text name="rms_fleet_wear_after_greasing" text="Efter smøring"/>
         <text name="rms_fleet_wear_normal" text="Normalt slid"/>
-        <text name="rms_fleet_wear_late" text="Smøringsforsinkelse"/>
-        <text name="rms_fleet_wear_repair_greases" text="Smøres ved reparation"/>
-        <text name="rms_fleet_wear_repair" text="Reparation på værksted"/>
-        <text name="rms_fleet_wear_none" text="Ingen"/>
+        <text name="rms_fleet_wear_extra" text="slid"/>
+        <text name="rms_fleet_wear_repair" text="Reparation på værksted, smøring inkluderet"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Aflevering af køretøjet"/>
         <text name="rms_sell_dialog_section_vehicle" text="Køretøj"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Tilbagebetalt depositum"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slides dine maskiner og bryder sammen som rigtige maskiner. Tre regler er nok til at spille uden konstante nedbrud:&#10;&#10;1. Udfør service til tiden. Mekanisk oversigt i spilmenuen viser den næste service for hver maskine.&#10;2. Gør dine maskiner klar hver dag. Hold %s nede ved en maskine for at kontrollere den: væskestande, køler, luftfilter, smøring. Rens køler og luftfilter med trykluftblæseren, og smør maskinerne med fedtpistolen. Dine redskaber og påhæng skal også smøres: Mekanisk oversigt viser dem, der står for tur. Trykluftblæser, fedtpistol og fedtpatroner findes i butikken under kategorien Vedligeholdelse.&#10;3. Skån dine maskiner: overbelastning, overophedning, arbejde med kold motor og hjulspin slider på dem.&#10;&#10;Hvis spillet føles for svært, så hæv Køretøjets levetid og Afstand mellem service under fanen RMS-INDSTILLINGER i Mekanisk oversigt."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-lader på vogn, 150 A ved 12 V, 80 A ved 24 V. Tilslut den nær køretøjet for at oplade batteriet med den strøm, det kan modtage, eller for at give starthjælp (START, 200 A ved 12 V). Opladningen følger spillets tidshastighed."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Forespørger"/>
         <text name="rms_diagnostic_waiting" text="Venter"/>
         <text name="rms_diagnostic_legend_active" text="Aktiv fejlkode"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inaktiv fejlkode"/>
+        <text name="rms_diagnostic_legend_system_active" text="Med aktive fejlkoder"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Uden aktive fejlkoder"/>
+        <text name="rms_diagnostic_clear_button" text="Slet koder"/>
+        <text name="rms_diagnostic_warning" text="ADVARSEL"/>
+        <text name="rms_diagnostic_clear_warning" text="Alle fejlkoder slettes fra hukommelsen i styreenheden."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alle fejlkoder slettes fra hukommelsen i alle styreenheder."/>
+        <text name="rms_diagnostic_accept" text="ACCEPTÉR"/>
+        <text name="rms_diagnostic_cancel" text="ANNULLÉR"/>
+        <text name="rms_diagnostic_clear_cleared" text="Sletningen af fejlkoder er fuldført."/>
+        <text name="rms_diagnostic_clear_empty" text="Der er ingen fejlkoder gemt i styreenhedens hukommelse."/>
+        <text name="rms_diagnostic_clear_log_title" text="Sletning af fejlkoder"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Slettede koder"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen scanning"/>
         <text name="rms_diagnostic_scan_start" text="Start scanning"/>
         <text name="rms_diagnostic_scan_again" text="Scan igen"/>
+        <text name="rms_diagnostic_freeze" text="Fryserammedata"/>
+        <text name="rms_diagnostic_freeze_date" text="Dato (seneste forekomst)"/>
+        <text name="rms_diagnostic_freeze_time" text="Klokkeslæt (seneste forekomst)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Driftstimer"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motoromdrejningstal"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorbelastning"/>
+        <text name="rms_diagnostic_freeze_speed" text="Køretøjets hastighed"/>
         <text name="rms_diagnostic_help" text="Hjælp og komponenter til fejlkoden"/>
         <text name="rms_diagnostic_ecu_label" text="Styreenhed:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Brændstoftilførselstryk"/>
         <text name="rms_diagnostic_spn_110" text="Kølevæsketemperatur"/>
         <text name="rms_diagnostic_spn_111" text="Kølevæskeniveau"/>
-        <text name="rms_diagnostic_spn_1639" text="Blæserhastighed"/>
         <text name="rms_diagnostic_spn_168" text="Batterispænding"/>
         <text name="rms_diagnostic_spn_676" text="Gløderelæ"/>
         <text name="rms_diagnostic_spn_167" text="Ladespænding"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Effektmodul i trækmotorens vekselretter"/>
         <text name="rms_diagnostic_spn_9115" text="Ubalance i vekselretterens fasestrømme"/>
         <text name="rms_diagnostic_spn_9059" text="Trækmotorens temperatur"/>
+        <text name="rms_diagnostic_spn_9119" text="Højvoltsbatteriets temperatur"/>
+        <text name="rms_diagnostic_spn_5873" text="Overophedningsindikator for hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Trækmotorens hastighedssensorer"/>
         <text name="rms_diagnostic_spn_8585" text="Spændingsomformerens udgangsspænding"/>
         <text name="rms_diagnostic_spn_4993" text="Ombordladerens udgangsstrøm"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mekanisk system svarer ikke eller er fejljusteret"/>
         <text name="rms_diagnostic_fmi_12" text="Defekt enhed eller komponent"/>
         <text name="rms_diagnostic_fmi_14" text="Særlige instruktioner"/>
+        <text name="rms_diagnostic_fmi_15" text="Data over normalt område (mindst alvorligt niveau)"/>
         <text name="rms_diagnostic_fmi_16" text="Data over normalt område (moderat alvorligt niveau)"/>
         <text name="rms_diagnostic_fmi_17" text="Data under normalt område (mindst alvorligt niveau)"/>
         <text name="rms_diagnostic_fmi_18" text="Data under normalt område (moderat alvorligt niveau)"/>
         <text name="rms_diagnostic_fmi_31" text="Tilstand til stede"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="meget høj værdi"/>
-        <text name="rms_dashboard_fmi_1" text="meget lav værdi"/>
-        <text name="rms_dashboard_fmi_2" text="uregelmæssig værdi"/>
-        <text name="rms_dashboard_fmi_3" text="for høj spænding"/>
-        <text name="rms_dashboard_fmi_4" text="for lav spænding"/>
-        <text name="rms_dashboard_fmi_5" text="åbent kredsløb"/>
-        <text name="rms_dashboard_fmi_7" text="intet svar"/>
-        <text name="rms_dashboard_fmi_12" text="defekt komponent"/>
-        <text name="rms_dashboard_fmi_14" text="indgreb kræves"/>
-        <text name="rms_dashboard_fmi_16" text="høj værdi"/>
-        <text name="rms_dashboard_fmi_17" text="let lav værdi"/>
-        <text name="rms_dashboard_fmi_18" text="lav værdi"/>
-        <text name="rms_dashboard_fmi_31" text="fejl til stede"/>
         <text name="rms_diagnostic_log_title" text="Kodeaflæsning"/>
         <text name="rms_diagnostic_log_codes" text="Aflæste koder"/>
         <text name="rms_charger_start" text="Tilslut laderen"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Starthjælp virker kun ved 12 V."/>
         <text name="rms_charger_error_busy" text="En oplader er allerede tilsluttet."/>
         <text name="rms_charger_error_full" text="Dette batteri er allerede opladet."/>
-        <text name="rms_charger_connected" text="Oplader tilsluttet. Opladning startet."/>
-        <text name="rms_charger_disconnected" text="Oplader frakoblet."/>
-        <text name="rms_charger_stopped_motor" text="Ladestop: motorstart"/>
         <text name="rms_charger_error_player_distance" text="Gå hen til opladeren."/>
         <text name="rms_charger_mode_start" text="Giv starthjælp"/>
         <text name="rms_charger_start_ready" text="START klar"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Vent: %d s"/>
         <text name="rms_charger_start_wait" text="Vent de 30 sekunder mellem to starter."/>
         <text name="rms_charger_unplug_before_start" text="Frakobl laderen eller vælg START før motorstart."/>
-        <text name="rms_charger_start_connected" text="Starthjælp (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Oplad batteriet"/>
 
         <!-- Isolator and codes -->

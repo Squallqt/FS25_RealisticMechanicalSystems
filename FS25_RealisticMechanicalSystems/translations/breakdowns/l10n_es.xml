@@ -228,7 +228,6 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defecto"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="El sistema funciona con normalidad, pero la inspección ha revelado una pieza defectuosa. La pieza ya no ofrece margen de seguridad, por lo que se recomienda una sustitución preventiva para evitar una avería repentina."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batería demasiado débil"/>
-        <text name="rms_breakdowns_cold_traction_battery_message" text="Batería de tracción fría: autonomía y potencia reducidas"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="El sistema funciona con normalidad, pero depende por completo de una reparación provisional. Para evitar una avería bajo carga, se recomienda una sustitución completa de las piezas lo antes posible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Cojinetes del turbocompresor desgastados. Se oye un ligero silbido y hay una leve pérdida de potencia a alto régimen."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Fugas en las juntas del turbocompresor. Pérdida notable de potencia y mayor consumo de combustible."/>
@@ -261,10 +260,9 @@
         <text name="rms_breakdowns_overheat_protection_stage1_description" text="El motor ha entrado en modo de protección. La potencia está limitada hasta que baje la temperatura."/>
         <text name="rms_breakdowns_overheat_protection_stage1_message" text="Protección contra sobrecalentamiento: potencia reducida"/>
         <text name="rms_breakdowns_overheat_protection_stage2_description" text="La protección contra sobrecalentamiento se refuerza. El motor solo entrega la mitad de su potencia."/>
-        <text name="rms_breakdowns_overheat_protection_stage2_message" text="Protección contra sobrecalentamiento: potencia reducida a la mitad"/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Mal funcionamiento leve de la bomba de aceite. La presión de aceite se reduce, el par del motor disminuye ligeramente, la temperatura del motor aumenta y puede aparecer golpeteo mecánico."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mal funcionamiento moderado de la bomba de aceite. La presión de aceite es insuficiente, el par del motor se reduce notablemente, la temperatura del motor aumenta y se escucha claramente un golpeteo mecánico."/>
-        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Mal funcionamiento severo de la bomba de aceite. La presión de aceite es críticamente baja, el par del motor está muy reducido, es probable que el motor se sobrecaliente, el golpeteo mecánico es severo y pueden ocurrir caladas."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage1_description" text="Mal funcionamiento leve de la bomba de aceite. La presión de aceite baja ligeramente."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage2_description" text="Mal funcionamiento moderado de la bomba de aceite. La presión de aceite es baja y el testigo de aceite puede encenderse al ralentí con el motor caliente."/>
+        <text name="rms_breakdowns_oil_pump_malfunction_stage3_description" text="Mal funcionamiento severo de la bomba de aceite. La presión de aceite es críticamente baja y el testigo de aceite se enciende cada vez más a menudo, hasta quedarse encendido."/>
         <text name="rms_breakdowns_oil_pump_malfunction_stage4_description" text="Fallo crítico de la bomba de aceite. La circulación de aceite es insuficiente para un funcionamiento seguro del motor, y arrancar o seguir trabajando ya no es posible."/>
         <text name="rms_breakdowns_engine_stalled_message" text="Motor calado"/>
         <text name="rms_breakdowns_ecu_malfunction_stage1_description" text="Mal funcionamiento leve de la ECU. Potencia del motor ligeramente reducida."/>
@@ -404,13 +402,13 @@
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage3_description" text="Fallo severo de la bomba de agua. La circulación insuficiente expone el motor al sobrecalentamiento."/>
         <text name="rms_breakdowns_thermal_water_pump_branch1_stage4_description" text="Fallo crítico de la bomba de agua. La circulación está muy afectada y la refrigeración se reduce mucho."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage1_description" text="Fallo leve de la bomba de agua. Aparecen leves rastros de refrigerante alrededor del retén de la bomba de agua."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Fallo moderado de la bomba de agua. El refrigerante se filtra por el retén de la bomba de agua; el nivel baja y la circulación pierde eficacia."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Fallo severo de la bomba de agua. La fuga por el retén de la bomba de agua deja rastros importantes alrededor de la bomba; el nivel baja y la circulación reducida aumenta el riesgo de sobrecalentamiento."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage2_description" text="Fallo moderado de la bomba de agua. El refrigerante se filtra por el retén de la bomba de agua; el nivel baja."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch2_stage3_description" text="Fallo severo de la bomba de agua. La fuga por el retén de la bomba de agua deja rastros importantes alrededor de la bomba; el nivel baja rápido y el motor corre riesgo de sobrecalentamiento."/>
         <text name="rms_breakdowns_thermal_water_pump_branch2_stage4_description" text="Fallo crítico de la bomba de agua. El retén de la bomba de agua pierde mucho líquido; el circuito se vacía y la circulación ya no refrigera bien el motor."/>
         <text name="rms_breakdowns_thermal_water_pump_branch3_stage1_description" text="Fallo leve de la bomba de agua. El fallo aún es poco perceptible y requiere una inspección."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Fallo moderado de la bomba de agua. El rodamiento de la bomba tiene holgura y la circulación disminuye."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Fallo severo de la bomba de agua. La circulación insuficiente expone el motor al sobrecalentamiento."/>
-        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Fallo crítico de la bomba de agua. La circulación está muy afectada y la refrigeración se reduce mucho."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage2_description" text="Fallo moderado de la bomba de agua. El rodamiento de la bomba tiene holgura y retumba."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage3_description" text="Fallo severo de la bomba de agua. El rodamiento de la bomba retumba con fuerza y el refrigerante rezuma por el orificio de drenaje."/>
+        <text name="rms_breakdowns_thermal_water_pump_branch3_stage4_description" text="Fallo crítico de la bomba de agua. El rodamiento de la bomba se ha agarrotado: la bomba ya no gira, la correa patina en su polea y el motor se sobrecalienta rápido."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage1_description" text="Fallo leve del núcleo del radiador. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage2_description" text="Fallo moderado del núcleo del radiador. Disipa menos calor del refrigerante."/>
         <text name="rms_breakdowns_radiator_core_branch1_stage3_description" text="Fallo severo del núcleo del radiador. Disipa mal el calor y aumenta el riesgo de sobrecalentamiento."/>
@@ -501,21 +499,20 @@
         <text name="rms_breakdowns_cylinder_head_gasket_branch3_stage4_description" text="Fallo crítico de la junta de culata. Una fuga importante por ella envía refrigerante al aceite y priva al circuito del líquido necesario para refrigerar."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage1_description" text="Fallo leve de los cojinetes de cigüeñal. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage2_description" text="Fallo moderado de los cojinetes de cigüeñal. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_main_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_main_bearings_branch1_stage4_description" text="Fallo crítico de los cojinetes de cigüeñal. Un cojinete de cigüeñal se ha gripado y ha bloqueado el motor."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage1_description" text="Fallo leve de los cojinetes de cigüeñal. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage2_description" text="Fallo moderado de los cojinetes de cigüeñal. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_main_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de cigüeñal. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_main_bearings_branch2_stage4_description" text="Fallo crítico de los cojinetes de cigüeñal. El revestimiento de un cojinete de cigüeñal se ha fundido y el motor se ha detenido."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage1_description" text="Fallo leve de los cojinetes de biela. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage2_description" text="Fallo moderado de los cojinetes de biela. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_conrod_bearings_branch1_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_conrod_bearings_branch1_stage4_description" text="Fallo crítico de los cojinetes de biela. Un cojinete de biela se ha gripado y ha bloqueado el motor."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage1_description" text="Fallo leve de los cojinetes de biela. La inspección revela daños en la superficie."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage2_description" text="Fallo moderado de los cojinetes de biela. Aumenta la holgura del cojinete."/>
-        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y calor."/>
+        <text name="rms_breakdowns_conrod_bearings_branch2_stage3_description" text="Fallo severo de los cojinetes de biela. La película de aceite está deteriorada, con golpeteo y caída de la presión de aceite."/>
         <text name="rms_breakdowns_conrod_bearings_branch2_stage4_description" text="Fallo crítico de los cojinetes de biela. El revestimiento de un cojinete de biela se ha fundido y el motor se ha detenido."/>
-        <text name="rms_breakdowns_voltage_sag_message" text="Voltaje del sistema insuficiente"/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage1_description" text="Desgaste temprano de la bomba de alimentación. Potencia del motor ligeramente reducida y mayor consumo de combustible."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage2_description" text="Caída de la presión de combustible. Pérdida notable de potencia, mayor consumo de combustible y caladas ocasionales del motor."/>
         <text name="rms_breakdowns_fuel_pump_malfunction_stage3_description" text="Presión de combustible crítica. Pérdida severa de potencia, consumo de combustible muy alto y caladas frecuentes del motor."/>
@@ -825,7 +822,6 @@
         <text name="rms_breakdowns_harvest_failure_message" text="Cosecha imposible: un órgano de cosecha está roto"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Atasco: la cosecha se ha detenido"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Picador roto: la paja cae en hilera"/>
-        <text name="rms_breakdowns_chopper_failure_unchopped_message" text="Picador roto: la paja cae sin picar"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Desgaste inicial de las correas de los órganos. Patinan un poco con carga."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Desgaste moderado de las correas de los órganos. Un órgano se ralentiza con carga y la alarma de régimen a veces detiene la cosecha."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage3_description" text="Desgaste severo de las correas de los órganos. El rendimiento baja y las paradas se repiten."/>

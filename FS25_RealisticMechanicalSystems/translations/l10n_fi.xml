@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Takaveto (etuakseli irtikytketty)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Neliveto (etuakseli kytketty)"/>
-        <text name="rms_drivetrain_mode_auto" text="Neliveto AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Vetotila: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Tasauspyörästön lukko kytketty"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Tasauspyörästön lukko vapautettu"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Voimansiirto kuormittuu! Kytke etuakseli pois ennen kääntymistä pitävällä alustalla."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Tasauspyörästön lukko kuormittuu! Vapauta lukko tai vähennä ohjauskulmaa."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Seisontajarru kytketty!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Seisontajarru ei ole kytketty!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Käynnistä moottori vapauttaaksesi seisontajarrun"/>
-        <text name="rms_preheat_ignition_message" text="Virta kytketty: hehkutus käynnissä"/>
-        <text name="rms_preheat_system_failure_message" text="Hehkutusjärjestelmän vika: kylmäkäynnistys ei ole mahdollista"/>
-        <text name="rms_preheat_start_failed_message" text="Moottori ei käynnistynyt"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Tarkista ajoneuvo"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Määrittää, näkyykö virheenkorjausikkuna ajettavassa koneessa. Näppäin %s avaa sen myös; moninpelissä sen näkevät vain ylläpitäjät."/>
         <text name="rms_debugLog_label" text="Tarkka loki"/>
         <text name="rms_debugLog_tooltip" text="Määrittää, saako konsoli RMS:n tarkat lokitiedot virheraporttiin liitettäviksi avaamatta virheenkorjausikkunaa."/>
-        <text name="rms_warningMessages_label" text="Varoitusviestit"/>
-        <text name="rms_warningMessages_tooltip" text="Määrittää, näytetäänkö varoitukset kuten kylmä moottori tai ylikuumeneminen. Lämpötilasta johtuvan tehonrajoituksen viestit näytetään aina."/>
         <text name="rms_serviceInterval_label" text="Huoltojen väli"/>
         <text name="rms_serviceInterval_tooltip" text="Määrittää tunnit kahden moottoriöljynvaihdon välillä vuonna 2010 tai myöhemmin julkaistussa mallissa tai mallissa, jonka vuosi on tuntematon. Vanhempi malli tarvitsee öljynvaihdon useammin:&#10;2000–2009: %s&#10;1980–1999: %s&#10;1960–1979: %s&#10;Ennen vuotta 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Ajoneuvon käyttöikä"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Näytä raportti"/>
         <text name="rms_log_empty" text="Loki on tyhjä"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Lämpösuojaus: tehonrajoitus poistettu"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue-taso matala: tankkaa AdBlueta."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue-taso erittäin matala: tankkaa AdBlueta."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue-taso erittäin matala: moottorin tehoa on rajoitettu. Tankkaa AdBlueta."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-säiliö on tyhjä: tankkaa AdBlueta."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-säiliö on tyhjä: moottorin tehoa on rajoitettu voimakkaasti. Tankkaa AdBlueta."/>
-        <text name="rms_adblue_restored_message" text="AdBlue tankattu: moottorin teho palautettu."/>
         <text name="rms_breakdown_at_progress_message" text="käynnissä"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Varoitus! Moottori on kylmä: se kuluu, kunnes se lämpenee."/>
         <text name="rms_spec_overheat_engine_message" text="Varoitus! Moottori ylikuumenee."/>
         <text name="rms_spec_overheat_transmission_message" text="Varoitus! Vaihteisto ylikuumenee."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Varoitus! Hydrauliöljy ylikuumenee."/>
+        <text name="rms_start_overcranked_message" text="Käynnistin ylikuormitettu: keskeytä käynnistys ja anna sen jäähtyä."/>
+        <text name="rms_pto_shaft_bent_message" text="Nivelakselin kulma liian suuri: käännä vähemmän tai kytke voimanotto pois."/>
         <text name="rms_spec_overhaul_partial" text="Osittainen"/>
         <text name="rms_spec_overhaul_standard" text="Standardi"/>
         <text name="rms_spec_overhaul_full" text="Täydellinen"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s tai %s"/>
         <text name="rms_service_month" text="%s kuukausi"/>
         <text name="rms_service_calendar_due" text="Kalenteriraja saavutettu"/>
+        <text name="rms_service_late" text="myöhässä %s"/>
         <text name="rms_service_program_estimated" text="Arvioitu huolto-ohjelma"/>
         <text name="rms_ws_levels_recommended_for" text="Suositeltu tälle koneelle"/>
         <text name="rms_ws_levels_interval" text="%s välein"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Kuten vakiotarkastus"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ilman vikakoodien lukua"/>
         <text name="rms_ws_levels_included" text="Sisältyy"/>
+        <text name="rms_ws_quote_included" text="Sisältyy"/>
         <text name="rms_ws_levels_mechanical" text="Mekaaniset"/>
         <text name="rms_ws_levels_every_level" text="Joka tasolla: jäähdyttimen puhdistus ja voitelu."/>
         <text name="rms_ws_quality_part_wear" text="Osan kuluminen"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="tukkeutunut suodatin"/>
         <text name="rms_warranty_oil" text="sopimaton moottoriöljy"/>
         <text name="rms_warranty_header_engagement" text="leikkuupöytä kytketty yli joutokäynnin"/>
+        <text name="rms_warranty_oil_pressure" text="liian matala öljynpaine"/>
         <text name="rms_warranty_trailer" text="liian raskas perävaunu"/>
         <text name="rms_warranty_aftermarket_part" text="tarvikeosa"/>
         <text name="rms_warranty_used_part" text="käytetty osa"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="Ajan tasalla"/>
         <text name="rms_grease_hud_greased" text="Rasvattu"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Paineilmapuhallin"/>
         <text name="rms_air_blower_no_vehicle" text="Ei ajoneuvoa puhdistusalueella"/>
         <text name="rms_air_blower_function" text="Käytetään jäähdyttimien ja ilmansuodattimien puhdistukseen"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Jäähdytysnestettä vuotaa sylinterikannen tiivisteen läpi ulos. Nestehukka on suuri ja vaarantaa jäähdytyksen."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Jäähdytysnestettä vuotaa sylinterikannen tiivisteen läpi ulos. Nestehukka heikentää jäähdytystä vakavasti."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi ulos. Nestetaso alkaa laskea."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi ulos. Nestehukka heikentää jäähdytystä."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi ulos. Nestetaso laskee."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi ulos. Nestehukka on suuri ja vaarantaa jäähdytyksen."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Jäähdytysnestettä vuotaa vesipumpun tiivisteen läpi ulos. Nestehukka heikentää jäähdytystä vakavasti."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Jäähdytysnestettä vuotaa jäähdyttimen vaurioituneiden putkien läpi ulos. Nestetaso alkaa laskea."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Jäähdytysnestettä vuotaa jäähdyttimen vaurioituneiden putkien läpi ulos. Nestehukka heikentää jäähdytystä."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Jäähdytysnestettä vuotaa jäähdyttimen vaurioituneiden putkien läpi ulos. Nestetaso laskee."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Jäähdytysnestettä vuotaa jäähdyttimen vaurioituneiden putkien läpi ulos. Nestehukka on suuri ja vaarantaa jäähdytyksen."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Jäähdytysnestettä vuotaa jäähdyttimen vaurioituneiden putkien läpi ulos. Nestehukka heikentää jäähdytystä vakavasti."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Virta- tai maadoitusliitoksissa näkyy hapettumista."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="%d kk myöhässä"/>
         <text name="rms_fleet_bales_late" text="%d paalia myöhässä"/>
         <text name="rms_fleet_wear" text="Kuluminen"/>
-        <text name="rms_fleet_wear_faster" text="Nopeammin"/>
-        <text name="rms_fleet_wear_normal" text="Normaali"/>
-        <text name="rms_fleet_wear_late" text="Rasvauksen viive"/>
-        <text name="rms_fleet_wear_repair_greases" text="Rasvataan korjauksessa"/>
-        <text name="rms_fleet_wear_repair" text="Korjaus korjaamolla"/>
-        <text name="rms_fleet_wear_none" text="Ei ole"/>
+        <text name="rms_fleet_wear_condition" text="Koneen kunto"/>
+        <text name="rms_fleet_wear_working" text="Kuluminen työssä"/>
+        <text name="rms_fleet_wear_after_greasing" text="Voitelun jälkeen"/>
+        <text name="rms_fleet_wear_normal" text="Normaali kuluminen"/>
+        <text name="rms_fleet_wear_extra" text="kulumista"/>
+        <text name="rms_fleet_wear_repair" text="Korjaus korjaamolla, rasvaus sisältyy"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Ajoneuvon palautus"/>
         <text name="rms_sell_dialog_section_vehicle" text="Ajoneuvo"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Vakuuden palautus"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Realistic Mechanical Systems -modissa koneesi kuluvat ja hajoavat kuten oikeat koneet. Kolme sääntöä riittää, jotta voit pelata ilman jatkuvia vikoja:&#10;&#10;1. Huolla ajallaan. Pelivalikon Koneiden hallintapaneeli näyttää jokaisen koneen seuraavan huollon.&#10;2. Valmistele koneesi joka päivä. Pidä %s painettuna koneen lähellä tarkistaaksesi sen: nestetasot, jäähdytin, ilmasuodatin, rasvaus. Puhdista jäähdytin ja ilmasuodatin paineilmapuhaltimella ja rasvaa koneet rasvaruiskulla. Myös työkoneet ja perävaunut täytyy rasvata: Koneiden hallintapaneeli näyttää, mitkä ovat vuorossa. Paineilmapuhallin, rasvaruisku ja rasvapatruunat löytyvät kaupan Huolto-luokasta.&#10;3. Säästä koneitasi: ylikuormitus, ylikuumeneminen, työskentely kylmällä moottorilla ja pyörien luisto kuluttavat niitä.&#10;&#10;Jos peli tuntuu liian vaikealta, kasvata Ajoneuvon käyttöikä- ja Huoltojen väli -asetuksia Koneiden hallintapaneelin RMS-ASETUKSET-välilehdellä."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-laturi vaunussa, 150 A 12 V:n ja 80 A 24 V:n jännitteellä. Kytke se ajoneuvon lähelle ladataksesi akkua sen vastaanottamalla virralla tai antaaksesi käynnistysapua (START, 200 A 12 V:n jännitteellä). Lataus seuraa pelin ajan nopeutta."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Kysely käynnissä"/>
         <text name="rms_diagnostic_waiting" text="Odottaa"/>
         <text name="rms_diagnostic_legend_active" text="Aktiivinen vikakoodi"/>
+        <text name="rms_diagnostic_legend_inactive" text="Ei-aktiivinen vikakoodi"/>
+        <text name="rms_diagnostic_legend_system_active" text="Aktiivisia vikakoodeja"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Ei aktiivisia vikakoodeja"/>
+        <text name="rms_diagnostic_clear_button" text="Poista koodit"/>
+        <text name="rms_diagnostic_warning" text="VAROITUS"/>
+        <text name="rms_diagnostic_clear_warning" text="Kaikki vikakoodit poistetaan ohjausyksikön muistista."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Kaikki vikakoodit poistetaan kaikkien ohjausyksiköiden muistista."/>
+        <text name="rms_diagnostic_accept" text="HYVÄKSY"/>
+        <text name="rms_diagnostic_cancel" text="PERUUTA"/>
+        <text name="rms_diagnostic_clear_cleared" text="Vikakoodien poisto on valmis."/>
+        <text name="rms_diagnostic_clear_empty" text="Ohjausyksikön muistissa ei ole tallennettuja vikakoodeja."/>
+        <text name="rms_diagnostic_clear_log_title" text="Vikakoodien poisto"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Poistetut koodit"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, ei-aktiivinen"/>
         <text name="rms_diagnostic_no_scan" text="Ei skannausta"/>
         <text name="rms_diagnostic_scan_start" text="Aloita skannaus"/>
         <text name="rms_diagnostic_scan_again" text="Skannaa uudelleen"/>
+        <text name="rms_diagnostic_freeze" text="Pysäytyskuvatiedot"/>
+        <text name="rms_diagnostic_freeze_date" text="Päivämäärä (viimeisin esiintyminen)"/>
+        <text name="rms_diagnostic_freeze_time" text="Kellonaika (viimeisin esiintyminen)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Käyttötunnit"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Moottorin kierrosluku"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Moottorin kuormitus"/>
+        <text name="rms_diagnostic_freeze_speed" text="Ajoneuvon nopeus"/>
         <text name="rms_diagnostic_help" text="Vikakoodin ohje ja osat"/>
         <text name="rms_diagnostic_ecu_label" text="Ohjausyksikkö:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Polttoaineen syöttöpaine"/>
         <text name="rms_diagnostic_spn_110" text="Jäähdytysnesteen lämpötila"/>
         <text name="rms_diagnostic_spn_111" text="Jäähdytysnesteen määrä"/>
-        <text name="rms_diagnostic_spn_1639" text="Puhaltimen nopeus"/>
         <text name="rms_diagnostic_spn_168" text="Akkujännite"/>
         <text name="rms_diagnostic_spn_676" text="Hehkurele"/>
         <text name="rms_diagnostic_spn_167" text="Latausjännite"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Ajomoottorin invertterin tehomoduuli"/>
         <text name="rms_diagnostic_spn_9115" text="Invertterin vaihevirtojen epätasapaino"/>
         <text name="rms_diagnostic_spn_9059" text="Ajomoottorin lämpötila"/>
+        <text name="rms_diagnostic_spn_9119" text="Suurjänniteakun lämpötila"/>
+        <text name="rms_diagnostic_spn_5873" text="Hybridi- tai sähköjärjestelmän ylikuumenemisen merkkivalo"/>
         <text name="rms_diagnostic_spn_9067" text="Ajomoottorin nopeusanturit"/>
         <text name="rms_diagnostic_spn_8585" text="Jännitemuuntimen lähtöjännite"/>
         <text name="rms_diagnostic_spn_4993" text="Sisäisen laturin lähtövirta"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mekaaninen järjestelmä ei vastaa tai on säätämättä"/>
         <text name="rms_diagnostic_fmi_12" text="Viallinen laite tai komponentti"/>
         <text name="rms_diagnostic_fmi_14" text="Erityisohjeet"/>
+        <text name="rms_diagnostic_fmi_15" text="Tieto normaalin alueen yläpuolella (lievin taso)"/>
         <text name="rms_diagnostic_fmi_16" text="Tieto normaalin alueen yläpuolella (kohtalaisen vakava taso)"/>
         <text name="rms_diagnostic_fmi_17" text="Tieto normaalin alueen alapuolella (lievin taso)"/>
         <text name="rms_diagnostic_fmi_18" text="Tieto normaalin alueen alapuolella (kohtalaisen vakava taso)"/>
         <text name="rms_diagnostic_fmi_31" text="Tila on voimassa"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="hyvin korkea arvo"/>
-        <text name="rms_dashboard_fmi_1" text="hyvin matala arvo"/>
-        <text name="rms_dashboard_fmi_2" text="epävakaa arvo"/>
-        <text name="rms_dashboard_fmi_3" text="liian korkea jännite"/>
-        <text name="rms_dashboard_fmi_4" text="liian matala jännite"/>
-        <text name="rms_dashboard_fmi_5" text="avoin piiri"/>
-        <text name="rms_dashboard_fmi_7" text="ei vastaa"/>
-        <text name="rms_dashboard_fmi_12" text="viallinen komponentti"/>
-        <text name="rms_dashboard_fmi_14" text="toimenpide tarpeen"/>
-        <text name="rms_dashboard_fmi_16" text="korkea arvo"/>
-        <text name="rms_dashboard_fmi_17" text="hieman matala arvo"/>
-        <text name="rms_dashboard_fmi_18" text="matala arvo"/>
-        <text name="rms_dashboard_fmi_31" text="vika aktiivinen"/>
         <text name="rms_diagnostic_log_title" text="Koodien luku"/>
         <text name="rms_diagnostic_log_codes" text="Luetut koodit"/>
         <text name="rms_charger_start" text="Kytke laturi"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Käynnistysapu toimii vain 12 V:n jännitteellä."/>
         <text name="rms_charger_error_busy" text="Laturi on jo kytketty."/>
         <text name="rms_charger_error_full" text="Tämä akku on jo ladattu."/>
-        <text name="rms_charger_connected" text="Laturi kytketty. Lataus aloitettu."/>
-        <text name="rms_charger_disconnected" text="Laturi irrotettu."/>
-        <text name="rms_charger_stopped_motor" text="Lataus pysähtyi: käynnistys"/>
         <text name="rms_charger_error_player_distance" text="Siirry laturin luo jalan."/>
         <text name="rms_charger_mode_start" text="Anna käynnistysapua"/>
         <text name="rms_charger_start_ready" text="START valmis"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Odota: %d s"/>
         <text name="rms_charger_start_wait" text="Odota 30 sekuntia käynnistysyritysten välillä."/>
         <text name="rms_charger_unplug_before_start" text="Irrota laturi tai valitse START ennen käynnistystä."/>
-        <text name="rms_charger_start_connected" text="Käynnistysapu (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Lataa akku"/>
 
         <!-- Isolator and codes -->

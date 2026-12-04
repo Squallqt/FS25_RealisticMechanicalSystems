@@ -1,7 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
 ---Console commands of the mod, acting on the vehicle the player sits in
-
 RealisticMechanicalSystems.ConsoleCommands = {}
 
 local consolePrint = print
@@ -40,7 +39,7 @@ function RealisticMechanicalSystems.ConsoleCommands:getTargetVehicle()
     return vehicle
 end
 
----Returns the target vehicle on the server, a client sending the command there instead
+---Returns the target vehicle on the server, its RMS state then shared with the players; a client sends the command there instead
 -- @param string command command
 -- @param string? argOne first argument
 -- @param string? argTwo second argument
@@ -51,6 +50,7 @@ function RealisticMechanicalSystems.ConsoleCommands:getServerVehicle(command, ar
         RMS_ConsoleCommandEvent.sendToServer(command, argOne, argTwo, vehicle)
         return nil
     end
+    RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP_ALL)
     return vehicle
 end
 
@@ -131,10 +131,12 @@ function RealisticMechanicalSystems.ConsoleCommands:addBreakdown(rawArgs, rawArg
 
     if args[1] == nil then
         local id = vehicle:getRandomBreakdown()
-        if id ~= nil then
-            vehicle:addBreakdown(id, 1)
-            print(string.format("RMS: Added random breakdown '%s' to '%s'.", id, vehicle:getFullName()))
+        if id == nil then
+            print(string.format("RMS Error: Every part of '%s' already has a breakdown.", vehicle:getFullName()))
+            return
         end
+        vehicle:addBreakdown(id, 1)
+        print(string.format("RMS: Added random breakdown '%s' to '%s'.", id, vehicle:getFullName()))
         return
     end
 
@@ -147,7 +149,7 @@ function RealisticMechanicalSystems.ConsoleCommands:addBreakdown(rawArgs, rawArg
         self:listBreakdowns()
         return
     end
-    
+
     local maxStages = #registryEntry.stages
     if stage == nil or stage ~= math.floor(stage) or stage < 1 or stage > maxStages then
         print(string.format("RMS Error: Invalid integer stage '%s' for breakdown '%s'. Valid stages are 1 to %d.", tostring(args[2]), breakdownId, maxStages))
@@ -166,7 +168,7 @@ function RealisticMechanicalSystems.ConsoleCommands:addBreakdown(rawArgs, rawArg
             registryEntry.branches ~= nil and string.format("Valid ways are 1 to %d.", registryEntry.branches) or "It fails in a single way."))
         return
     end
-    
+
     local present = vehicle:getActiveBreakdowns()[breakdownId]
     if present ~= nil then
         local presentWay = registryEntry.branches ~= nil and string.format(", way %d", present.branch) or ""
@@ -198,15 +200,20 @@ function RealisticMechanicalSystems.ConsoleCommands:removeBreakdown(rawArgs)
     if id == nil then
         RMS_Consumables.renewFilters(vehicle)
         vehicle:removeBreakdown()
+        print(string.format("RMS: Removed every breakdown from '%s'.", vehicle:getFullName()))
         return
     end
 
     id = string.upper(id)
-    if RMS_Consumables.getFilterOfBreakdown(id) == nil then
+    if RMS_Consumables.getFilterOfBreakdown(id) ~= nil then
+        RMS_Consumables.renewFilters(vehicle, id)
+    elseif vehicle:getActiveBreakdowns()[id] ~= nil then
         vehicle:removeBreakdown(id)
     else
-        RMS_Consumables.renewFilters(vehicle, id)
+        print(string.format("RMS Error: Active breakdown with ID '%s' not found on this vehicle.", id))
+        return
     end
+    print(string.format("RMS: Removed breakdown '%s' from '%s'.", id, vehicle:getFullName()))
 end
 
 ---Changes a breakdown stage, usage rms_advanceBreakdown [id] [stage|reverse]
@@ -436,6 +443,46 @@ function RealisticMechanicalSystems.ConsoleCommands:setGreasing(rawArgs)
     end
 end
 
+---Sets the clogging of the radiator and the air filter, usage rms_setClogging <0-1> [radiator|airFilter]
+-- @param string? rawArgs clogging
+-- @param string? rawArgTwo radiator or airFilter
+function RealisticMechanicalSystems.ConsoleCommands:setClogging(rawArgs, rawArgTwo)
+    local vehicle = self:getServerVehicle("setClogging", rawArgs, rawArgTwo)
+    if vehicle == nil then
+        return
+    end
+
+    local args = parseArguments(rawArgs, rawArgTwo)
+    local value = tonumber(args[1])
+    if value == nil or value < 0 or value > 1 then
+        print("RMS Error: Invalid value. Usage: rms_setClogging <0.0-1.0> [radiator|airFilter]")
+        return
+    end
+    local part = args[2]
+    if part ~= nil and part ~= "radiator" and part ~= "airFilter" then
+        print("RMS Error: Unknown part. Use radiator or airFilter.")
+        return
+    end
+
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local names = {}
+    if spec.isVehicleNeedBlowOut and part ~= "airFilter" then
+        spec.radiatorClogging = value
+        table.insert(names, "radiator")
+    end
+    if spec.isVehicleNeedBlowOut and not spec.isElectricVehicle and part ~= "radiator" then
+        spec.airFilterClogging = value
+        spec.airFilterResidue = value * RMS_Config.FIELD_CARE.AIR_FILTER_BLOWOUT_RESIDUE_SHARE
+        table.insert(names, "air filter")
+    end
+    if #names == 0 then
+        print(string.format("RMS Error: Vehicle '%s' has no %s that clogs.", vehicle:getFullName(), part == "airFilter" and "air filter" or "radiator"))
+        return
+    end
+
+    print(string.format("RMS: Set clogging of %s for '%s' to %.2f.", table.concat(names, " and "), vehicle:getFullName(), value))
+end
+
 addConsoleCommand("rms_listBreakdowns", "Lists all available breakdown IDs.", "listBreakdowns", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_addBreakdown", "Adds a breakdown. Usage: rms_addBreakdown [id] [stage] [way]", "addBreakdown", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_removeBreakdown", "Removes a breakdown. Usage: rms_removeBreakdown [id]", "removeBreakdown", RealisticMechanicalSystems.ConsoleCommands)
@@ -446,4 +493,6 @@ addConsoleCommand("rms_setPartWear", "Sets the wear of one part, 1.0 being the l
 addConsoleCommand("rms_setService", "Sets vehicle service clocks. Usage: rms_setService [0.0-1.0] [engine|transmission|hydraulic|coolant]",
     "setService", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_setGreasing", "Sets the greasing interval left of the vehicle and its implements, 0 making every grease point due. Usage: rms_setGreasing [0.0-1.0]", "setGreasing",
+    RealisticMechanicalSystems.ConsoleCommands)
+addConsoleCommand("rms_setClogging", "Sets the clogging of the radiator and the air filter. Usage: rms_setClogging [0.0-1.0] [radiator|airFilter]", "setClogging",
     RealisticMechanicalSystems.ConsoleCommands)

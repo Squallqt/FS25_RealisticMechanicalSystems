@@ -9,13 +9,11 @@ local PAGE = RMS_DiagnosticScreen.PAGE
 
 local REFRESH_MS = 250
 local DETAIL_FIELDS = 6
-local COLOR = {
-    TEXT = { 0.0452, 0.0452, 0.0452, 1 },
-    GREY = { 0.2346, 0.2346, 0.1981, 1 },
-    OK = { 0.1144, 0.2747, 0, 1 },
-    RED = { 0.6308, 0.0343, 0.0423, 1 }
-}
-local MACHINE_STATE_COLORS = { ok = COLOR.OK, plugged = COLOR.OK, moving = COLOR.RED }
+local DETAIL_TAB = { FREEZE = 1, HELP = 2 }
+local FREEZE_LABELS = { "rms_diagnostic_freeze_date", "rms_diagnostic_freeze_time", "rms_diagnostic_freeze_service_hours",
+    "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_freeze_engine_load", "rms_diagnostic_spn_110", "rms_diagnostic_freeze_speed",
+    "rms_diagnostic_spn_100", "rms_diagnostic_spn_9119" }
+local MACHINE_STATE_COLORS = { ok = "rms_diagColorGreenDark", plugged = "rms_diagColorGreenDark", moving = "rms_diagColorRed" }
 local shownTexts = setmetatable({}, { __mode = "k" })
 
 ---Sets a text only when it changes; every setText lays it out again
@@ -26,6 +24,13 @@ local function setText(element, text)
         shownTexts[element] = text
         element:setText(text)
     end
+end
+
+---Returns a colour of the PC's palette, declared in its GUI profiles
+-- @param string name name of the colour preset
+-- @return table color red, green, blue and alpha
+local function getPaletteColor(name)
+    return GuiUtils.getColorArray(g_gui.presets[name])
 end
 
 ---Create instance of RMS_DiagnosticScreen
@@ -110,8 +115,13 @@ local function getScanRows(tool, target, controllers)
         return rows, 0, 0
     end
     local entries = {}
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(target)) do
+        entries[entry.ecu] = entries[entry.ecu] or {}
+        table.insert(entries[entry.ecu], entry)
+    end
     for _, fault in ipairs(spec.scanFaults) do
         local entry = RMS_DiagnosticTool.getFaultEntry(target, fault.breakdownId, fault.isCritical)
+        entry.isActive = true
         local ecu = entry.ecu or "DASHBOARD"
         entries[ecu] = entries[ecu] or {}
         table.insert(entries[ecu], entry)
@@ -120,8 +130,11 @@ local function getScanRows(tool, target, controllers)
         or math.floor(RMS_DiagnosticTool.getScanProgress(tool) * #controllers)
     for index, ecu in ipairs(controllers) do
         local codes = index <= answered and entries[ecu] or {}
-        table.insert(rows, { ecu = ecu, codes = codes, isAnswered = index <= answered, isQuerying = index == answered + 1 })
+        local row = { ecu = ecu, codes = codes, isAnswered = index <= answered, isQuerying = index == answered + 1 }
+        table.insert(rows, row)
         for _, entry in ipairs(codes) do
+            row.hasActive = row.hasActive or entry.isActive
+            row.hasStored = row.hasStored or entry.count ~= nil
             table.insert(rows, { entry = entry })
         end
     end
@@ -134,7 +147,7 @@ end
 local function getRowsSignature(rows)
     local parts = {}
     for _, row in ipairs(rows) do
-        table.insert(parts, row.entry ~= nil and (row.entry.breakdownId .. tostring(row.entry.fmi))
+        table.insert(parts, row.entry ~= nil and (row.entry.breakdownId .. tostring(row.entry.fmi) .. tostring(row.entry.isActive) .. tostring(row.entry.count))
             or string.format("%s%d%s%s", row.ecu or row.vehicle and row.vehicle.id or "", row.codes and #row.codes or 0,
                 tostring(row.isAnswered or row.reason), tostring(row.isQuerying or row.distanceText)))
     end
@@ -150,9 +163,8 @@ end
 local function getDetailFields(target, entry, isLicenceValid)
     local fields = {}
     local definition = RMS_Breakdowns.BreakdownRegistry[entry.breakdownId]
-    local systemName = g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system))
     if entry.spn == nil then
-        table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), systemName })
+        table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system)) })
         return fields, g_i18n:getText("rms_diagnostic_note_uncoded")
     end
     table.insert(fields, { g_i18n:getText("rms_diagnostic_ecu_label"), g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(entry.ecu)) })
@@ -164,6 +176,10 @@ local function getDetailFields(target, entry, isLicenceValid)
     if not isLicenceValid then
         return fields, g_i18n:getText("rms_diagnostic_note_no_licence")
     end
+    if definition == nil then
+        return fields, g_i18n:getText("rms_diagnostic_note_inspection")
+    end
+    local systemName = g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system))
     if not RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
         table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), systemName })
         return fields, g_i18n:getText("rms_diagnostic_note_inspection")
@@ -177,7 +193,26 @@ local function getDetailFields(target, entry, isLicenceValid)
     return fields, nil
 end
 
----Shows the help of the selected code beside the list
+---Returns the values a controller froze when a code last became active, in the order of their labels
+-- @param table freeze frozen data of the code
+-- @return table values text of each value, the oil pressure and the pack temperature missing from a freeze without them
+local function getFreezeValues(freeze)
+    local date = { day = freeze.day, month = freeze.period, year = freeze.year }
+    return {
+        RMS_Utils.formatMaintenanceLogDate({ date = date }),
+        string.format("%02d:%02d", math.floor(freeze.minute / 60), freeze.minute % 60),
+        RMS_Utils.formatHours(freeze.hours),
+        string.format("%s %s", g_i18n:formatNumber(freeze.rpm, 0), g_i18n:getText("unit_rpmShort")),
+        string.format("%s %%", g_i18n:formatNumber(freeze.load, 0)),
+        g_i18n:formatTemperature(freeze.coolant, 0),
+        string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(freeze.speed), 0), g_i18n:getSpeedMeasuringUnit()),
+        freeze.oilPressure ~= nil and string.format("%s %s", g_i18n:formatNumber(freeze.oilPressure / 100, 2),
+            g_i18n:getText("rms_unit_bar")) or nil,
+        freeze.battery ~= nil and g_i18n:formatTemperature(freeze.battery, 0) or nil
+    }
+end
+
+---Shows the frozen data or the help of the selected code beside the list
 function RMS_DiagnosticScreen:updateDetail()
     local index = self.codeList.selectedIndex
     local row = self.rows[index]
@@ -190,16 +225,39 @@ function RMS_DiagnosticScreen:updateDetail()
     if entry == nil or target == nil then
         return
     end
+    self.detailIcon:setImageSlice(nil, entry.isActive and "rms_Diagnostic.faultActive" or "rms_Diagnostic.faultInactive")
     setText(self.detailCode, entry.spn ~= nil and string.format("SPN %d    FMI %d", entry.spn, entry.fmi)
         or g_i18n:getText("rms_diagnostic_uncoded_title"))
     setText(self.detailText, getCodeText(entry))
+    local tab = entry.freeze ~= nil and self.detailTab or DETAIL_TAB.HELP
+    self.freezeTab:setVisible(entry.freeze ~= nil)
+    self.freezeTab:setSelected(tab == DETAIL_TAB.FREEZE)
+    self.helpTab:setSelected(tab == DETAIL_TAB.HELP)
+    self.freezeLayout:setVisible(tab == DETAIL_TAB.FREEZE)
+    self.helpLayout:setVisible(tab == DETAIL_TAB.HELP)
+    if tab == DETAIL_TAB.FREEZE then
+        local values = getFreezeValues(entry.freeze)
+        local shown = 0
+        for fieldIndex, fieldRow in ipairs(self.freezeFields) do
+            fieldRow:setVisible(values[fieldIndex] ~= nil)
+            if values[fieldIndex] ~= nil then
+                shown = shown + 1
+                fieldRow:getDescendantByName("background"):setVisible(shown % 2 == 0)
+                setText(fieldRow:getDescendantByName("value"), values[fieldIndex])
+            end
+        end
+        self.freezeLayout:invalidateLayout()
+        self.detailNoteLine:setVisible(false)
+        self.detailNote:setVisible(false)
+        return
+    end
     local fields, note = getDetailFields(target, entry, RMS_DiagnosticTool.getIsLicenceValid(self.tool))
-    for fieldIndex, row in ipairs(self.detailFields) do
+    for fieldIndex, fieldRow in ipairs(self.detailFields) do
         local field = fields[fieldIndex]
-        row:setVisible(field ~= nil)
+        fieldRow:setVisible(field ~= nil)
         if field ~= nil then
-            setText(row:getDescendantByName("label"), field[1])
-            setText(row:getDescendantByName("value"), field[2])
+            setText(fieldRow:getDescendantByName("label"), field[1])
+            setText(fieldRow:getDescendantByName("value"), field[2])
         end
     end
     self.detailNoteLine:setVisible(note ~= nil)
@@ -242,11 +300,12 @@ function RMS_DiagnosticScreen:refreshScanPage(target)
     self.emptyIcon:setVisible(not hasRows)
     self.emptyText:setVisible(not hasRows)
     self.legendLine:setVisible(hasRows)
-    self.legendIcon:setVisible(hasRows)
-    self.legendText:setVisible(hasRows)
+    self.legend:setVisible(hasRows)
     setText(self.scanButton, g_i18n:getText(spec.scanState == SCAN.NONE and "rms_diagnostic_scan_start" or "rms_diagnostic_scan_again"))
     self.scanButton:setVisible(spec.scanState ~= SCAN.RUNNING)
     self.scanButton:setDisabled(not isPowered)
+    self.clearButton:setVisible(spec.scanState == SCAN.DONE and RMS_FaultMemory.hasEntries(target))
+    self.clearButton:setDisabled(not isPowered)
     self:updateDetail()
 end
 
@@ -283,8 +342,6 @@ function RMS_DiagnosticScreen:refresh()
     end
     self.connectionPage:setVisible(self.page == PAGE.CONNECTION)
     self.scanPage:setVisible(self.page == PAGE.SCAN)
-    self.menuConnectionMark:setVisible(self.page == PAGE.CONNECTION)
-    self.menuScanMark:setVisible(self.page == PAGE.SCAN)
     self.menuConnectionButton:setSelected(self.page == PAGE.CONNECTION)
     self.menuScanButton:setSelected(self.page == PAGE.SCAN)
     self.menuScanButton:setDisabled(target == nil)
@@ -313,7 +370,8 @@ function RMS_DiagnosticScreen:refresh()
         g_i18n:formatMoney(RMS_DiagnosticTool.getLicencePrice(), 0, true, true)))
     local environment = g_currentMission.environment
     setText(self.timeText, string.format("%02d:%02d", environment.currentHour, environment.currentMinute))
-    local focusKey = self.page .. tostring(isLicenceValid)
+    local focusKey = self.page .. tostring(isLicenceValid) .. tostring(self.codeList:getIsVisible()) .. tostring(self.helpTab:getIsVisible())
+        .. tostring(self.freezeTab:getIsVisible())
     if focusKey ~= self.focusKey then
         self.focusKey = focusKey
         self:updateFocusLinks()
@@ -322,17 +380,23 @@ end
 
 ---Links the focus over the menu, the page and the buttons
 function RMS_DiagnosticScreen:updateFocusLinks()
+    if self.dialogPanel:getIsVisible() then
+        FocusManager:linkElements(self.dialogAcceptButton, FocusManager.RIGHT, self.dialogCancelButton)
+        FocusManager:linkElements(self.dialogCancelButton, FocusManager.LEFT, self.dialogAcceptButton)
+        return
+    end
     local columns = { { { self.menuConnectionButton }, { self.menuScanButton } } }
     if self.page == PAGE.CONNECTION then
         table.insert(columns, { { self.machineList } })
     else
         table.insert(columns, { { self.codeList } })
-        table.insert(columns, { { self.scanButton } })
+        table.insert(columns, { { self.freezeTab, self.helpTab }, { self.scanButton, self.clearButton } })
     end
     if self.renewButton:getIsVisible() then
         table.insert(columns, { { self.renewButton } })
     end
-    self.focusEntry = RMS_Utils.linkFocusColumns(self.connectButton, columns)
+    local list = self.page == PAGE.CONNECTION and self.machineList or self.codeList
+    self.focusEntry = RMS_Utils.linkFocusColumns(self.connectButton, columns, list:getIsVisible() and list or self.scanButton)
     FocusManager:linkElements(self.connectButton, FocusManager.BOTTOM, self.focusEntry)
     RMS_Utils.keepFocusShown(self.focusEntry)
 end
@@ -373,26 +437,27 @@ function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
     return row ~= nil and row.entry ~= nil and "codeRow" or "systemRow"
 end
 
----Fills one row of a list
--- @param table list machine list or code list
--- @param integer section section
--- @param integer index row
--- @param table cell cell to fill
+---
 function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index, cell)
+    -- a row covers the bottom edge of the row above, so each row draws its line at the top
+    cell:getAttribute("rowLine"):setVisible(index > 1)
+    cell:getAttribute("rowEndLine"):setVisible(index == self:getNumberOfItemsInSection(list, section))
     if list == self.machineList then
         local machine = self.machines[index]
         cell:getAttribute("machineName"):setText(machine.vehicle:getFullName())
         cell:getAttribute("machineDistance"):setText(machine.distanceText)
         local state = cell:getAttribute("machineState")
         state:setText(g_i18n:getText("rms_diagnostic_state_" .. machine.reason))
-        state:setTextColor(unpack(MACHINE_STATE_COLORS[machine.reason] or COLOR.GREY))
+        state:setTextColor(unpack(getPaletteColor(MACHINE_STATE_COLORS[machine.reason] or "rms_diagColorTextGrey")))
         return
     end
     local row = self.rows[index]
-    if row.entry ~= nil then
-        cell:getAttribute("codeSpn"):setText(row.entry.spn ~= nil and string.format("SPN %d", row.entry.spn) or "")
-        cell:getAttribute("codeFmi"):setText(row.entry.spn ~= nil and string.format("FMI %d", row.entry.fmi) or "")
-        cell:getAttribute("codeText"):setText(getCodeText(row.entry))
+    local entry = row.entry
+    if entry ~= nil then
+        cell:getAttribute("codeIcon"):setImageSlice(nil, entry.isActive and "rms_Diagnostic.faultActive" or "rms_Diagnostic.faultInactive")
+        cell:getAttribute("codeNumber"):setText(entry.spn ~= nil and string.format("%d.%02d", entry.spn, entry.fmi) or "")
+        cell:getAttribute("codeCount"):setText(entry.count ~= nil and "x" .. entry.count or "")
+        cell:getAttribute("codeText"):setText(getCodeText(entry))
         return
     end
     cell:getAttribute("systemName"):setText(g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(row.ecu)))
@@ -401,10 +466,17 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
     state:setVisible(not hasCodes)
     state:setText(g_i18n:getText(row.isAnswered and "rms_diagnostic_no_fault"
         or row.isQuerying and "rms_diagnostic_querying" or "rms_diagnostic_waiting"))
-    state:setTextColor(unpack(row.isAnswered and COLOR.OK or COLOR.GREY))
-    cell:getAttribute("systemWarning"):setVisible(hasCodes)
+    state:setTextColor(unpack(getPaletteColor(row.isAnswered and "rms_diagColorGreenDark" or "rms_diagColorTextGrey")))
+    local warning = cell:getAttribute("systemWarning")
+    warning:setVisible(hasCodes)
+    warning:setImageSlice(nil, row.hasActive and "rms_Diagnostic.warning" or "rms_Diagnostic.warningInactive")
     cell:getAttribute("systemCount"):setVisible(hasCodes)
     cell:getAttribute("systemCount"):setText("x" .. #row.codes)
+    local trash = cell:getAttribute("systemTrash")
+    trash:setVisible(row.hasStored == true)
+    trash.onClickCallback = function()
+        self:askClear(row.ecu)
+    end
 end
 
 ---Shows the detail of the selected code, or refreshes the machine list
@@ -452,6 +524,71 @@ function RMS_DiagnosticScreen:onClickScan()
     RMS_DiagnosticRequestEvent.send(self.tool, nil, RMS_DiagnosticTool.ACTION.SCAN)
 end
 
+---
+function RMS_DiagnosticScreen:onClickFreezeTab()
+    self.detailTab = DETAIL_TAB.FREEZE
+    self:updateDetail()
+end
+
+---
+function RMS_DiagnosticScreen:onClickHelpTab()
+    self.detailTab = DETAIL_TAB.HELP
+    self:updateDetail()
+end
+
+---Shows the warning of the PC over the screen, with its answer buttons
+-- @param string text text of the warning
+-- @param string? ecu controller whose codes the warning clears, "" for all, nil for a plain message
+function RMS_DiagnosticScreen:showDialog(text, ecu)
+    self.dialogEcu = ecu
+    setText(self.dialogText, text)
+    self.dialogCancelButton:setVisible(ecu ~= nil)
+    self.dialogButtons:invalidateLayout()
+    self.dialogPanel:setVisible(true)
+    self.focusKey = nil
+    self:updateFocusLinks()
+    FocusManager:setFocus(self.dialogAcceptButton)
+end
+
+---Asks before clearing the inactive codes of a controller, or of all
+-- @param string? ecu controller, nil for all
+function RMS_DiagnosticScreen:askClear(ecu)
+    self:showDialog(g_i18n:getText(ecu ~= nil and "rms_diagnostic_clear_warning" or "rms_diagnostic_clear_warning_all"), ecu or "")
+end
+
+---Shows a reply of the PC in its warning
+-- @param string text text of the reply
+function RMS_DiagnosticScreen:showMessage(text)
+    self:showDialog(text, nil)
+end
+
+---
+function RMS_DiagnosticScreen:onClickClearAll()
+    self:askClear(nil)
+end
+
+---
+function RMS_DiagnosticScreen:onClickDialogAccept()
+    if self.dialogEcu ~= nil then
+        RMS_DiagnosticRequestEvent.send(self.tool, nil, RMS_DiagnosticTool.ACTION.CLEAR, self.dialogEcu ~= "" and self.dialogEcu or nil)
+    end
+    self:onClickDialogCancel()
+end
+
+---
+function RMS_DiagnosticScreen:onClickDialogShade()
+    -- a button without a click callback lets the clicks through to the screen under the warning
+end
+
+---
+function RMS_DiagnosticScreen:onClickDialogCancel()
+    self.dialogEcu = nil
+    self.dialogPanel:setVisible(false)
+    self.focusKey = nil
+    self:updateFocusLinks()
+    FocusManager:setFocus(self.focusEntry)
+end
+
 ---Shows the connection page
 function RMS_DiagnosticScreen:onClickConnectionPage()
     self.page = PAGE.CONNECTION
@@ -469,34 +606,41 @@ function RMS_DiagnosticScreen:onClickBack()
     self:close()
 end
 
----Closes the PC on back
--- @param string action input action
--- @param float value input value
--- @param boolean eventUsed true when the event was used already
--- @return boolean eventUsed true when the event is used
+---
 function RMS_DiagnosticScreen:inputEvent(action, value, eventUsed)
     if action == InputAction.MENU_BACK then
-        self:close()
+        if self.dialogPanel:getIsVisible() then
+            self:onClickDialogCancel()
+        else
+            self:close()
+        end
         return true
     end
     return RMS_DiagnosticScreen:superClass().inputEvent(self, action, value, eventUsed)
 end
 
----Wires the lists to the screen
+---
 function RMS_DiagnosticScreen:onCreate()
     self.machineList:setDataSource(self)
     self.machineList:setDelegate(self)
     self.codeList:setDataSource(self)
     self.codeList:setDelegate(self)
     self.detailFields = RMS_Utils.cloneTemplate(self.detailFieldTemplate, DETAIL_FIELDS)
+    self.detailTab = DETAIL_TAB.FREEZE
+    self.freezeFields = RMS_Utils.cloneTemplate(self.freezeRowTemplate, #FREEZE_LABELS)
+    for index, row in ipairs(self.freezeFields) do
+        row:getDescendantByName("label"):setText(utf8ToUpper(g_i18n:getText(FREEZE_LABELS[index])))
+    end
 end
 
----Fills the screen from the trolley and focuses its first control
+---
 function RMS_DiagnosticScreen:onOpen()
     RMS_DiagnosticScreen:superClass().onOpen(self)
     self.machines, self.rows = {}, {}
     self.machinesSignature, self.rowsSignature = nil, nil
     self.controllersTarget, self.focusKey = nil, nil
+    self.dialogEcu = nil
+    self.dialogPanel:setVisible(false)
     self.refreshTimer = REFRESH_MS
     self:refresh()
     FocusManager:setFocus(self.focusEntry)

@@ -182,14 +182,14 @@ function RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, isExcluded, 
     if connection == nil then
         return g_currentMission:getIsServer() or g_currentMission.isMasterUser == true
     end
-    return g_currentMission.userManager:getUserByConnection(connection):getIsMasterUser()
+    return RMS_Utils.getIsAdminConnection(connection)
 end
 
 RealisticMechanicalSystems.SAMPLE_NAMES = {
     "starterRelayClick", "batteryClicking", "preheatRelay",
     "hvContactor", "alarm", "warning", "transmissionShiftFailed", "gearDisengage", "powershiftClunk", "brakes",
     "parkBrakeLeverApply", "parkBrakeLeverRelease", "parkBrakeAutoApply", "parkBrakeAutoRelease", "parkBrakeSwitchOn",
-    "parkBrakeSwitchOff", "fanReversalSwitch", "parkBrakeTruckApply", "parkBrakeTruckRelease",
+    "parkBrakeSwitchOff", "fanReversalSwitch", "fanReversal", "parkBrakeTruckApply", "parkBrakeTruckRelease",
     "engineKnocking", "pistonSlap", "valveTrainNoise", "injectorKnock", "highPressurePump", "turboWhistle", "fanNoice", "fanBladeImbalance",
     "accessoryBelt", "headerBelt", "headerSlipClutch", "headerShaftBreak", "waterPumpBearing", "gearWhineNoise", "gearboxBearingNoise", "transmissionPump", "hydrostaticWhine",
     "hydraulicPump", "coolantSteam", "gasLeak", "parkBrakeDrag", "steeringLinkage", "steeringKnuckle", "steeringOrbitrol",
@@ -316,14 +316,11 @@ local function readLogFields(xmlFile, path, holder, fields)
     end
 end
 
----Called on saving
--- @param table xmlFile savegame file
--- @param string key key of the specialization
--- @param table usedModNames mods used
+---
 function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
     local spec = self.spec_RealisticMechanicalSystems
     if not spec.isNewToRMS then
-        -- Catch up only within the current mission clock
+        -- catch up only within the current mission clock
         if self.isServer and not spec.isExcludedVehicle and not self:getIsMotorStarted() then
             self:updateThermalSystems(1, true, true)
         end
@@ -349,6 +346,9 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#condition", spec.conditionLevel)
         xmlFile:setValue(key .. "#realOperatingTime", spec.realOperatingTime)
         xmlFile:setValue(key .. "#breakdowns", RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
+        if spec.faultMemory ~= nil then
+            xmlFile:setValue(key .. "#faultMemory", RMS_FaultMemory.serialize(self))
+        end
         xmlFile:setValue(key .. "#state", spec.currentState)
         xmlFile:setValue(key .. "#maintenanceTimer", spec.maintenanceTimer)
         xmlFile:setValue(key .. "#engineTemperature", RMS_Thermal.getEngineTemperature(self))
@@ -357,11 +357,14 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
             xmlFile:setValue(key .. "#hydraulicTemperature", spec.rawHydraulicTemperature)
         end
         xmlFile:setValue(key .. "#batterySoc", spec.batterySoc)
+        xmlFile:setValue(key .. "#batteryFlatDays", spec.batteryFlatDays)
         xmlFile:setValue(key .. "#batteryIsolated", spec.batteryIsolated)
         if spec.isElectricVehicle then
             xmlFile:setValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC)
+            xmlFile:setValue(key .. "#isTractionBatteryCut", spec.isTractionBatteryCut)
         end
         xmlFile:setValue(key .. "#radiatorClogging", spec.radiatorClogging)
+        xmlFile:setValue(key .. "#fanRunningSinceReversal", spec.fanRunningSinceReversal)
         xmlFile:setValue(key .. "#airFilterClogging", spec.airFilterClogging)
         xmlFile:setValue(key .. "#airFilterResidue", spec.airFilterResidue)
         for _, filter in ipairs(RMS_Consumables.FILTERS) do
@@ -435,8 +438,7 @@ end
 
 local SYSTEM_KEYS = { "engine", "transmission", "hydraulics", "cooling", "electrical", "chassis", "fuel", "pto", "harvest" }
 
----Called on loading
--- @param table? savegame savegame
+---
 function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.isExcludedVehicle = false
     self.spec_RealisticMechanicalSystems.isExcludedByRule = false
@@ -460,6 +462,9 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.partAbuse = {}
     self.spec_RealisticMechanicalSystems.pickupAirTime = {}
     self.spec_RealisticMechanicalSystems.pickupUncovered = {}
+    self.spec_RealisticMechanicalSystems.oilPressure = 0
+    self.spec_RealisticMechanicalSystems.oilPressureAlert = 0
+    self.spec_RealisticMechanicalSystems.oilPressureAlertTimer = 0
     self.spec_RealisticMechanicalSystems.aerationWhining = {}
     self.spec_RealisticMechanicalSystems.warrantyVoided = false
     self.spec_RealisticMechanicalSystems.remapMotor = 0
@@ -502,6 +507,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.coolantLeakRate = 0
     self.spec_RealisticMechanicalSystems.transmissionOilLeakRate = 0
     self.spec_RealisticMechanicalSystems.hydraulicFluidLeakRate = 0
+    self.spec_RealisticMechanicalSystems.oilPressureLoss = 0
 
     self.spec_RealisticMechanicalSystems.extraEngineHeat = 0
     self.spec_RealisticMechanicalSystems.extraTransmissionHeat = 0
@@ -527,9 +533,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems._fuelUsageRaw  = 0
     self.spec_RealisticMechanicalSystems.lastBlinkingWarningMessage = ""
     self.spec_RealisticMechanicalSystems.blinkingWarningTimer = 0
-    self.spec_RealisticMechanicalSystems.coldEngineExposureMs = 0
-    self.spec_RealisticMechanicalSystems.coldEngineWarningShown = false
-    self.spec_RealisticMechanicalSystems.pendingSideNotifications = {}
+    self.spec_RealisticMechanicalSystems.isThermalNoticePending = false
 
     RMS_Start.initSpec(self)
     RMS_Exhaust.initSpec(self)
@@ -551,16 +555,23 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.fieldInspectionActivePlayers = {}
 
     self.spec_RealisticMechanicalSystems.batterySoc = 1.0
+    self.spec_RealisticMechanicalSystems.batteryFlatDays = 0
+    self.spec_RealisticMechanicalSystems.chargeWarning = 0
+    self.spec_RealisticMechanicalSystems.voltageWarning = 0
+    self.spec_RealisticMechanicalSystems.voltageWarningThreshold = 0
+    self.spec_RealisticMechanicalSystems.voltageWarningMs = 0
     self.spec_RealisticMechanicalSystems.batteryHealth = 1.0
     self.spec_RealisticMechanicalSystems.batteryIsolated = false
     self.spec_RealisticMechanicalSystems.circuitResistanceFactor = 0
     self.spec_RealisticMechanicalSystems.circuitLeakageFactor = 0
     self.spec_RealisticMechanicalSystems.tractionBatteryTempC = 20
+    self.spec_RealisticMechanicalSystems.isTractionBatteryCut = false
     self.spec_RealisticMechanicalSystems.rawSystemVoltageV = 12.6
     self.spec_RealisticMechanicalSystems.systemVoltageV = 12.6
     self.spec_RealisticMechanicalSystems.alternatorHealth = 1.0
     self.spec_RealisticMechanicalSystems.starterHealth = 1.0
     self.spec_RealisticMechanicalSystems.starterHeatK = 0
+    self.spec_RealisticMechanicalSystems.isStarterHot = false
     self.spec_RealisticMechanicalSystems.parkBrakeDrag = 0
     self.spec_RealisticMechanicalSystems.externalPowerConnection = nil
 
@@ -573,7 +584,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     if savegame == nil and self.age == 0 and self.propertyState == VehiclePropertyState.OWNED then
         local plan = self.configurations[RealisticMechanicalSystems.WARRANTY_CONFIGURATION] or 1
         self.spec_RealisticMechanicalSystems.warrantyPlan = plan
-        -- Machine value without the extension
+        -- machine value without the extension
         self.price = self.price / (1 + RealisticMechanicalSystems.WARRANTY_PLANS[plan].rate)
     end
     self.spec_RealisticMechanicalSystems.fanReversalTime = 0
@@ -613,14 +624,14 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.roofLastRaycastTime = nil
     self.spec_RealisticMechanicalSystems.roofWasStationary = false
     self.spec_RealisticMechanicalSystems.dynamicMotorLoad = 0
-    self.spec_RealisticMechanicalSystems.shownMotorLoad = 0
-    self.spec_RealisticMechanicalSystems.isHarvestLoad = false
+    self.spec_RealisticMechanicalSystems.workMotorLoad = 0
     self.spec_RealisticMechanicalSystems.motorDemand = 0
     self.spec_RealisticMechanicalSystems.rpmDrop = 0
     self.spec_RealisticMechanicalSystems.activeDraftMaxForce = 0
     self.spec_RealisticMechanicalSystems.activeDraftEffectiveForceCap = 0
     self.spec_RealisticMechanicalSystems.isCranking = false
     self.spec_RealisticMechanicalSystems.wheelSlipIntensity = 0
+    self.spec_RealisticMechanicalSystems.drivenWheelSpeed = 0
     self.spec_RealisticMechanicalSystems._wheelSlipPreviousSample = 0
     self.spec_RealisticMechanicalSystems._wheelSlipOlderSample = 0
     self.spec_RealisticMechanicalSystems.avgTireGroundFrictionCoeff = 0
@@ -651,6 +662,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.frontPtoShaftLimit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit
     self.spec_RealisticMechanicalSystems.ptoShaftWear = 0
     self.spec_RealisticMechanicalSystems.isHeaderSlipping = false
+    self.spec_RealisticMechanicalSystems.isPtoShaftBent = false
     self.spec_RealisticMechanicalSystems.ptoPreviousActiveLinks = {}
     self.spec_RealisticMechanicalSystems.chassisVibState = {
         prevSuspension = {},
@@ -725,6 +737,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
 
     if self.isServer then
         local spec = self.spec_RealisticMechanicalSystems
+        spec.faultMemoryTimer = 0
         spec.rmsDirtyFlag = self:getNextDirtyFlag()
         spec.rmsPendingByConnection = {}
     end
@@ -782,6 +795,8 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     end
 
     spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(xmlFile:getValue(key .. "#breakdowns", ""))
+    local faultMemory = xmlFile:getValue(key .. "#faultMemory")
+    spec.faultMemory = faultMemory ~= nil and RMS_FaultMemory.deserialize(faultMemory) or nil
     for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
         if self.isServer and breakdown.usedPartHours == nil then
             breakdown.usedPartHours = RealisticMechanicalSystems.drawUsedPartDonorHours(breakdownId)
@@ -795,9 +810,13 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     )
     spec.rawHydraulicTemperature = xmlFile:getValue(key .. "#hydraulicTemperature")
     spec.batterySoc = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#batterySoc", spec.batterySoc), 1.0, 0, 1)
+    spec.batteryFlatDays = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#batteryFlatDays", 0), 0, 0)
     spec.batteryIsolated = xmlFile:getValue(key .. "#batteryIsolated", spec.batteryIsolated)
     spec.tractionBatteryTempC = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#tractionBatteryTempC", spec.tractionBatteryTempC), 20)
+    spec.isTractionBatteryCut = xmlFile:getValue(key .. "#isTractionBatteryCut", spec.isTractionBatteryCut)
     spec.radiatorClogging = math.clamp(xmlFile:getValue(key .. "#radiatorClogging", spec.radiatorClogging), 0, 1)
+    spec.fanRunningSinceReversal = math.clamp(xmlFile:getValue(key .. "#fanRunningSinceReversal", spec.fanRunningSinceReversal), 0,
+        RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS)
     spec.airFilterClogging = math.clamp(xmlFile:getValue(key .. "#airFilterClogging", spec.airFilterClogging), 0, 1)
     spec.airFilterResidue = math.clamp(xmlFile:getValue(key .. "#airFilterResidue", spec.airFilterResidue), 0, spec.airFilterClogging)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
@@ -842,7 +861,7 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.loadedHeaderStarts = math.floor(math.max(xmlFile:getValue(key .. "#headerStartCount", 0), 0))
     spec.serviceOptionOne = xmlFile:getValue(key .. "#serviceOptionOne", spec.serviceOptionOne)
     spec.serviceOptionTwo = xmlFile:getValue(key .. "#serviceOptionTwo", spec.serviceOptionTwo)
-    -- An empty choice is saved as an empty text
+    -- an empty choice is saved as an empty text
     for _, field in ipairs({ "serviceOptionOne", "serviceOptionTwo" }) do
         if spec[field] == "" then
             spec[field] = nil
@@ -900,7 +919,6 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     while xmlFile:hasProperty(string.format("%s.maintenanceLog.entry(%d)", key, index)) do
         local entryKey = string.format("%s.maintenanceLog.entry(%d)", key, index)
         index = index + 1
-        -- Entries without condition data come from a format no longer read
         local conditionKey = entryKey .. ".conditionData"
         if xmlFile:hasProperty(conditionKey) then
             local entry = { conditionData = {} }
@@ -1063,6 +1081,7 @@ function RealisticMechanicalSystems:onDelete()
 
     if self.isClient then
         RMS_Exhaust.reset(self)
+        RMS_Thermal.deleteHoodDust(spec)
     end
 
     if spec.samples then

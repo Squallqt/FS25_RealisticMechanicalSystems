@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>Squallqt</author>
-    <version>1.0.0.0-beta.3</version>
+    <version>1.0.0.0-beta.4</version>
     <title>
         <en>Realistic Mechanical Systems</en>
         <de>Realistische Mechaniksysteme</de>
@@ -15,15 +15,16 @@ Each vehicle is built from up to 8 individual systems: engine, transmission, hyd
 WEAR
 - Condition falls about 1% per operating hour under normal use, far faster under abuse, and each system has its own wear factors
 - Each part wears faster under what strains it: driving against the parking brake wears the parking brake, an engine pushed cold its valve train
-- About fourteen breakdowns over the life of a machine in normal use, few when new and more as it ages, more on the parts you strain
+- About eleven breakdowns over the life of a machine in normal use, few when new and more as it ages, more on the parts you strain
 - Overdue service accelerates wear in the systems covered by the overdue fluid
+- The PTO shaft of a towed implement wears faster the more it bends in a turn and breaks past the limit of its joint; bent past the angle it takes in continuous work, a message tells the driver to steer less or disengage the PTO
 - On a combine or a forage harvester, the header drive wears too: its belt and its driveline U-joints while the header turns, and its slip clutch when the header is engaged with the engine revved up, heard slipping until the header is up to speed; engaged at idle, or with the threshing already running, it does not slip. A header left standing two weeks (half a game month) seizes its slip clutch until it is greased, and a blockage meanwhile breaks its driveline with a bang
-- On a self-propelled harvester, the engine load is the power the harvest takes, as Realistic Harvesting shows it when installed, except on its Arcade setting, and otherwise as RMS computes it on combines, forage harvesters and beet, potato and cotton harvesters: the power gauge shows it up to 100 %, its squares and its figure together, and the cab screens, the fuel, the engine sound, heat and wear follow it; the gauge turns amber only at 100 %, and past it the engine pulls down, heard and on the rev counter, coming back up as the harvest eases and wearing as overloaded the further it pulls down. Whatever the setting, the harvesting parts never get more than the engine gives
+- The engine load reads as on an engine controller, about 13 % at idle and 100 % at full load: each implement takes the power of its work, and a harvester the harvest power from Realistic Harvesting or RMS. The power gauge, cab screens, fuel, sound and wear follow it, the gauge turns amber only when the engine is overloaded, and a CVT tractor at full load lets its engine down 4 % before slowing, unless a running PTO holds it higher
 
 BREAKDOWNS
 - 165 breakdowns spread across the systems, most in four stages from Minor to Critical
 - The part that fails is the one your use has worn: frequent braking with a heavy trailer wears out the brakes first
-- Early faults show through RPM fluctuations, coloured exhaust smoke, knocking and whistling; dashboard warnings usually appear from stage 2, though some faults can warn from stage 1
+- Early faults show through RPM fluctuations, coloured exhaust smoke, knocking and whistling; dashboard warnings usually appear from stage 2, though some faults can warn from stage 1; the coolant, oil and charge lamps follow what the machine measures
 - Old machines also degrade permanently, losing engine power, transmission bite, battery performance, and cooling efficiency
 
 WORKSHOP
@@ -40,26 +41,32 @@ WORKSHOP
 
 DAILY CARE
 - Telwin Doctor Charge 155 Connect on a trolley: connect it near a vehicle to charge its battery at the current it accepts, or for starting aid (START); charging follows the game's time speed and resumes when the save is loaded
+- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them
 - Hold R near a vehicle for a pre-shift check of fluids, radiator, air filter and greasing
 - Air Blower clears the cooling pack and removes loose dust from the air filter
-- SKF grease gun, loaded with SKF grease cartridges bought one at a time or up to twelve in a carton. Each machine and implement has its own grease points, to grease every working day, every few working days or every few months: each click greases one, a display shows the grease left in the cartridge and each point greased, and greasing late wears the machine faster. The fleet page lists every implement with its grease points and shows the tractor power it requires, and standing next to a machine or implement shows the points due or the next greasing
+- Reversible fan (option): blows the dust out of the radiator on its own or at the press of a key, without the Air Blower; the air filter still needs the Air Blower
+- SKF grease gun, loaded with SKF grease cartridges bought one at a time or up to twelve in a carton. Each machine and implement has its own grease points, to grease every working day, every few working days or every few months: each click greases one, a display shows the grease left in the cartridge and each point greased, and greasing late wears the machine faster. For implements with grease points, the fleet shows their current condition and compares wear while greasing is overdue with normal wear after greasing. The fleet also shows grease points and required tractor power. Standing next to a machine or implement shows the points due or the next greasing
 - An incompatible product contaminates its circuit: wear can triple, heat can rise and hydraulics can slow down; only a complete fluid replacement clears the contamination
 - A fluid under its MIN mark lets its pump draw air on slopes: the oil pressure light flickers, the gearbox and hydraulic pumps whine and the hydraulics slow, and each minute of it damages the crankshaft bearings or the pump; the pre-shift check names a low fluid and says when not to work
 - Oils, coolants, grease cartridges and hand tools are all in the shop's Maintenance category, among the Objects
 - Each engine oil says in the shop which machines it serves: an engine on AdBlue or with a particulate filter given another oil changes it up to twice as early, and its particulate filter fills with ash half again as fast
 
 SIMULATION
-- Engine and oil temperatures driven by work, weather and radiator fouling; traction batteries warm during work and charging
-- Battery, alternator and starter sized for each machine by its power and age, in 12 or 24 V: charge kept out of reach by the cold, a starter that slows as the voltage drops, a battery disconnect switch for long storage, and jumper cables between vehicles
+- Engine and oil temperatures driven by work, weather and radiator fouling; traction batteries warm during work and charging; a separate hydraulic oil too hot lights the warning lamp and shows a message
+- Battery, alternator and starter sized for each machine by its power and age, in 12 or 24 V: charge kept out of reach by the cold, a starter that slows as the voltage drops and tells the driver to let it cool once it has turned too long, a battery disconnect switch for long storage, and jumper cables between vehicles
+- A battery that ages with the calendar, a few years on average, and sulfates when left flat; the charge lamp lights when the alternator fails, and machines with a controller warn of a low voltage
+- Engine oil pressure that drops at a hot idle and as the crankshaft bearings or the oil pump wear, lighting the oil lamp
 - Diesel preheating that takes longer as it gets colder, and its own glow-plug breakdown
 - Exhaust smoke driven by vehicle age, engine wear, load and active faults: black soot, blue oil or white unburnt fuel; a hot engine makes the air shimmer above its pipe, even with no smoke
 - AdBlue on modern diesels, burnt with the diesel and no longer filled by the diesel nozzle; its gauge beside the fuel lights its lamp below 10 %, and Stage IV and V engines lose power below 2.5 % and more once empty, until AdBlue is poured in
 - On machines with an engine controller or an electric drive, the dashboard shows the time since the last service against its interval, the voltage and the gearbox oil temperature where available. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. The power and coolant gauges reach the same height. Older machines show the lamps of their year.
+- From 1981, the coolant lamp lights orange when the coolant falls to the minimum of the expansion tank, and red for the engine temperature
 - Drivetrain management on tractors: 2WD / 4WD modes, AUTO on tractors from 1993, and differential locks; articulated machines in all-wheel drive at all times
 - Parking brake on every machine: recent CVT and powershift machines apply and release it on their own, the others use a hand brake; left released, the machine can roll down a slope
 - Original reliability shown as Average, Fair, Good or Very good; ease of maintenance as Easy, Average or Demanding, by what your farm repairs on its own. Mechanical condition and service deadlines remain separate
 - Multiplayer and dedicated server, 27 languages
 - Electric vehicles tracked with their own parts: an electric motor, a traction battery that loses capacity with age and range in the cold, power electronics, and maintenance limited to its present fluid circuits
+- A hot electric machine loses power from 80 °C at the motor and 50 °C at the traction battery, and stops driving at 100 °C or 55 °C. To drive off again, let it cool, release the accelerator and press it again. A hot battery also charges slower, and charging stops at 55 °C
 
 COMPATIBILITY
 - Enhanced Vehicle: RMS drives the drivetrain, the parking brake and the odometer, and turns off Enhanced Vehicle's own; its other functions stay
@@ -67,7 +74,7 @@ COMPATIBILITY
 - Extended Leasing: the wash is billed once, and the deposit refund shows in the return window
 - AutoDrive and Courseplay: their drivers slow down on an overload like the game's helpers, and a breakdown that stops the machine stops them too; a Courseplay driver pushing against an obstacle without moving stops like the game's helpers, AutoDrive keeps its own way out
 - Mobile Workshop: its workshop screen works as the RMS mobile workshop, with the same limits
-- Realistic Harvesting (1.6.5.0 or higher): losses, throughput and stops follow the wear of the RMS harvesting parts, and the engine load is the figure it shows, on a self-propelled harvester as on a tractor pulling one, except with its Engine Power Limit set to Arcade, where the engine keeps the game's own load; its speed limit stays its own
+- Realistic Harvesting (1.6.5.0 or higher): losses, throughput and stops follow the wear of the RMS harvesting parts, and the engine load is the figure it shows plus the engine's friction whenever it counts, on a self-propelled harvester as on a tractor pulling one; with its Engine Power Limit set to Arcade, RMS computes the load as without it; its speed limit stays its own
 - Red Tape: machines lent by a scheme are handled like contract machines, without wear
 - Mods giving canola, maize or other crops straw to bale: the straw chopper wears on that straw too, and once broken it leaves that straw in a swath
 
@@ -75,76 +82,49 @@ Mod for Farming Simulator
 
 Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog 1.0.0.0-beta.3:
-- Added heat shimmer above the exhaust pipe of hot engines
-- Added the AdBlue gauge and warning lamp to the HUD
-- Added warning messages when AdBlue runs low or empty
-- Added power loss on Stage IV and V engines when AdBlue runs low
-- Added AdBlue drums and tanks to the drum pump
-- Added the AdBlue tank level and preheat relay fault codes to the diagnostic tool
-- Added wear and breakdowns to the header drive of combines and forage harvesters
-- Added warranty refusal for header drive faults after late greasing or a seized slip clutch
-- Added the sounds of the header belt squealing, slip clutch slipping and driveline breaking
-- Added wear and greasing to the driveshafts of self-propelled mowers
-- Added the average fuel consumption per hour and per hectare to the HUD
-- Added the hours since the last service, gearbox oil temperature and rated PTO speed to the dashboard
-- Added TotalEnergies AdBlue 10 L can, 208 L drum, alone or two to a pallet, and 1,000 L tank
-- Changed AdBlue consumption to follow the diesel burnt, by brand
-- Changed AdBlue so that filling up with diesel no longer fills it
-- Changed the AUTO drive mode to tractors from 1993 only
-- Changed the front axle in AUTO to follow speed, steering and braking
-- Changed the differential lock of tractors from 1993 to release with speed, steering and braking
-- Changed the differential lock of tractors from 1993 to engage the front axle with it
-- Changed articulated machines to drive all their wheels at all times
-- Removed the Allow AUTO Drive Mode setting
-- Removed the tutorial tips, their settings and their close key
-- Changed the welcome window to the three rules for playing without constant breakdowns
-- Improved the power gauge, dashboard driveline display, fleet page deadline and ease of maintenance
-- Changed workshop jobs to take their own time, whatever the gearbox
-- Changed the high-voltage repairs and overhauls of electric vehicles to the dealer only
-- Changed jerricans to 20 L instead of 25 L
-- Changed drums to 200 L (Motorex), 205 L (FUCHS) and 208 L (Motul)
-- Added drums sold two to a pallet
-- Improved the look of cans and drums, the fill display, the container info box and HUD weight card
-- Adjusted the grease points of implements to follow how each one is built
-- Debug window: three views browsed with the mouse, and a setting of its own for the detailed log
-- Removed the development console commands except those for breakdowns, wear, services and greasing
-- Adjusted the volume, range and cabin muffling of the RMS sounds
-- Improved texts and translations of the engine oil message and workshop messages
-- Improved the performance of workshop menus, exhaust effects and resale price updates
-- Removed PTO shaft wear on mounted implements raised with the PTO turning
-- Added the production years of the Tony 10900 TTR and Faresin Leader PF 2.26
-- Changed failing glow plugs to no longer light the preheat lamp
-- Changed a failed preheat relay to flash the preheat lamp for a minute after ignition
-- Removed the engine lamp and fault code of a failed starter relay
-- Changed the starter to wear out when overheated instead of stopping and breaking at 30 s
-- Changed harvester engine load to follow the harvest power, the engine pulling down past full load
-- Changed harvesting part wear to count all the material each crop sends through
-- Fixed the engine temperature set with Easy Development Controls being discarded at once
-- Fixed faults and worn parts ticked in Diagnostic and Estimate on multiplayer servers
-- Fixed the estimate of a running procedure on multiplayer servers
-- Fixed workshop orders overlooking fluids already in the workshop area
-- Fixed empty fluid containers staying behind when emptied by another mod or the console
-- Fixed the Condition card showing replaced parts as failed or worn
-- Fixed the recommended maintenance leaving the transmission oil due after an engine oil change
-- Fixed grain headers asking for the daily greasing of a PTO shaft
-- Fixed mobile and personal workshops refusing Complete inspections of machines without a controller
-- Fixed mobile and personal workshops refusing electrical repairs on machines without a controller
-- Fixed the work in progress at the workshop hidden by a disconnected battery or a broken engine
-- Fixed a machine at the workshop able to crank with a broken-down engine
-- Fixed the trolley charger stopping its charge while the machine is in the workshop
-- Fixed tools put away on the trolley returning to Hand Tools after a dedicated server restart
-- Fixed the trolley charger and diagnostic tool not reaching long machines
-- Fixed sold or returned machines staying on the fleet page for a few seconds
-- Fixed the workshop not refilling the fluid lost by a leaking radiator, head gasket, pump or cylinder
-- Fixed inspections sometimes missing failing glow plugs
-- Fixed preheating drawing battery current with a failed relay or dead glow plugs
-- Fixed a refused engine remap showing a general message instead of its reason
-- Fixed metallic and matte paints shown as glossy in the workshop colour picker
-- Fixed a full particulate filter that no repair or overhaul could clear, even by replacing it
-- Fixed temporary repairs with a warranty fault not yet showing being wrongly refused or accepted
-- Fixed an error on the Technical Record page with repairs logged by older versions
-- Fixed a second PTO turned on after the first counting as engaged at high revs
+Changelog 1.0.0.0-beta.4:
+- Added a hydraulic oil overheating warning to tractors with a separate hydraulic oil
+- Added a warning when the starter has turned too long
+- Added a warning when the PTO shaft of a towed implement bends too far
+- Added implement condition and a wear chart showing the effect of greasing in the fleet
+- Added a load limit to CVT tractors at full load
+- Added a sound when fan reversal starts and stops
+- Added a dust cloud from the hood of tractors when the fan reverses
+- Added a low coolant level warning on the coolant lamp, in orange, on machines from 1981
+- Added power loss and a traction cut to electric machines whose drive or traction battery overheats
+- Added slower charging of a hot traction battery, stopping when it overheats
+- Added the inverter overheating and traction battery temperature codes to the diagnostic tool
+- Added a fault code memory to the diagnostic tool, with freeze frame data and clearing
+- Added a low voltage warning and its codes to machines with a controller
+- Added a console command to clog or clean the radiator and air filter
+- Improved the engine load of the power gauge, cab screens and engine sound on every machine
+- Improved the power implements take, by their width, speed and what they take in
+- Improved the readability of the engine remapping chart
+- Changed messages to show only what no lamp, sound or player action already tells
+- Changed the fan reversal key to no longer restart a reversal already running
+- Changed the Exhaust Smoke setting so each player sets it for their own game
+- Changed water pump failures: a worn bearing rumbles then seizes, a leaking seal only loses coolant
+- Changed the diagnostic tool to read coolant, oil pressure and charging codes from measurements
+- Changed the coolant lamp of electric machines to sound its alarm as power loss starts
+- Changed the oil lamp to follow the oil pressure, which drops at a hot idle and as bearings wear
+- Changed the charge lamp to light only when the alternator stops or loses half its output
+- Changed batteries to age with the calendar instead of engine hours and to sulfate when left flat
+- Changed self-propelled beet and potato harvesters and beet loaders to a 24 V electrical system
+- Changed machines without a controller built before 1990 to keep running on a dead battery
+- Reduced the self-discharge of batteries
+- Debug window: added the oil pressure, the charging and the battery health and age
+- Removed the Warning Messages setting
+- Removed the voltage sag breakdown
+- Fixed oil overheating breaking the gearbox or hydraulic pump before the oil lamp lit
+- Fixed machines parked in some farm buildings aging as if they were outdoors
+- Fixed incomplete greasing schedules and incorrect next greasing dates
+- Fixed the power of a remap or a return to stock only applying after reloading the savegame
+- Fixed AdBlue and full particulate filter derating not always reducing the engine's power
+- Fixed derated engines heating, burning fuel, smoking and wearing as if at full power
+- Fixed the coolant lamp lighting on a cold engine with a full coolant tank
+- Fixed a coolant leak reducing the engine cooling before the expansion tank was empty
+- Fixed a battery replaced at the workshop keeping the charge of the old one
+- Fixed misfires weakening brakes, and worn brakes or gearbox limp mode mishandling throttle on slopes
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -154,15 +134,16 @@ Jedes Fahrzeug besteht aus bis zu 8 einzelnen Systemen: Motor, Getriebe, Hydraul
 VERSCHLEISS
 - Der Zustand sinkt im Normalbetrieb um etwa 1 % je Betriebsstunde, bei Missbrauch deutlich schneller, und jedes System hat eigene Verschleißfaktoren
 - Jedes Teil verschleißt schneller unter dem, was es beansprucht: Fahren gegen die angezogene Feststellbremse verschleißt die Feststellbremse, ein kalt geforderter Motor seinen Ventiltrieb
-- Etwa vierzehn Defekte im Leben einer normal genutzten Maschine, wenige im Neuzustand und mehr mit dem Alter, mehr an den Teilen, die Sie überlasten
+- Etwa elf Defekte im Leben einer normal genutzten Maschine, wenige im Neuzustand und mehr mit dem Alter, mehr an den Teilen, die Sie überlasten
 - Überfällige Wartung beschleunigt den Verschleiß der vom überfälligen Flüssigkeitswechsel betroffenen Systeme
+- Die Gelenkwelle eines gezogenen Geräts verschleißt umso schneller, je stärker sie in der Kurve abgewinkelt ist, und bricht über der Grenze ihres Gelenks; über dem Winkel, den sie im Dauerbetrieb verträgt, fordert eine Meldung auf, weniger einzulenken oder die Zapfwelle auszuschalten
 - An Mähdrescher und Feldhäcksler verschleißt auch der Vorsatzantrieb: Riemen und Kreuzgelenke der Gelenkwelle, solange der Vorsatz läuft, und die Rutschkupplung, wenn der Vorsatz bei hochgedrehtem Motor eingekuppelt wird, hörbar rutschend, bis der Vorsatz auf Drehzahl ist; im Leerlauf oder bei bereits laufendem Dreschwerk eingekuppelt, rutscht sie nicht. An einem zwei Wochen (einen halben Spielmonat) abgestellten Vorsatz rostet die Rutschkupplung fest, bis er abgeschmiert wird, und eine Verstopfung bricht in dieser Zeit seine Gelenkwelle mit einem Knall
-- An einer selbstfahrenden Erntemaschine ist die Motorlast die Leistung, die die Ernte verlangt, wie Realistic Harvesting sie anzeigt, wenn es installiert ist, außer auf seiner Einstellung „Arkade“, und sonst wie RMS sie an Mähdreschern, Feldhäckslern sowie Rüben-, Kartoffel- und Baumwollerntemaschinen berechnet: Die Leistungsanzeige zeigt sie bis 100 %, Segmente und Zahl immer gleich, und Kabinenbildschirme, Kraftstoffverbrauch, Motorklang, Erwärmung und Verschleiß folgen ihr; die Anzeige färbt sich erst bei 100 % gelb, und darüber wird der Motor gedrückt, hörbar und am Drehzahlmesser, dreht wieder hoch, sobald die Ernte nachlässt, und verschleißt umso mehr als überlastet, je tiefer er gedrückt wird. In jeder Einstellung erhalten die Ernteorgane nie mehr, als der Motor hergibt
+- Die Motorlast wird wie an einem Motorsteuergerät gelesen, etwa 13 % im Leerlauf und 100 % bei Volllast: Jedes Gerät nimmt die Leistung seiner Arbeit, eine Erntemaschine die Ernteleistung von Realistic Harvesting oder RMS. Leistungsanzeige, Kabinenbildschirme, Kraftstoffverbrauch, Klang und Verschleiß folgen ihr, die Anzeige färbt sich nur gelb, wenn der Motor überlastet ist, und ein CVT-Traktor lässt seinen Motor bei Volllast um 4 % drücken, bevor er langsamer wird, außer eine laufende Zapfwelle hält ihn höher
 
 DEFEKTE
 - 165 Defekte, verteilt auf die Systeme, meist in vier Stufen von geringfügig bis kritisch
 - Es fällt das Teil aus, das Ihre Nutzung verschlissen hat: Häufiges Bremsen mit schwerem Anhänger verschleißt zuerst die Bremsen
-- Frühe Defekte zeigen sich durch schwankende Drehzahl, farbigen Abgasrauch, Klopfen und Pfeifen; Warnanzeigen leuchten meist ab Stufe 2, bei manchen Defekten schon ab Stufe 1
+- Frühe Defekte zeigen sich durch schwankende Drehzahl, farbigen Abgasrauch, Klopfen und Pfeifen; Warnanzeigen leuchten meist ab Stufe 2, bei manchen Defekten schon ab Stufe 1; Kühlmittel-, Öl- und Ladekontrollleuchte folgen den Messwerten der Maschine
 - Alte Maschinen bauen zudem dauerhaft ab und verlieren Motorleistung, Kraftübertragung, Batterieleistung und Kühlwirkung
 
 WERKSTATT
@@ -179,26 +160,32 @@ WERKSTATT
 
 TÄGLICHE PFLEGE
 - Telwin Doctor Charge 155 Connect auf einem Wagen: neben einem Fahrzeug anschließen, um seine Batterie mit dem Strom zu laden, den sie aufnimmt, oder für die Starthilfe (START); das Laden folgt der Zeitgeschwindigkeit im Spiel und wird beim Laden des Spielstands fortgesetzt
+- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie
 - R in Fahrzeugnähe gedrückt halten für eine Kontrolle von Betriebsflüssigkeiten, Kühler, Luftfilter und Abschmierung vor Schichtbeginn
 - Das Druckluftgebläse reinigt das Kühlerpaket und entfernt losen Staub aus dem Luftfilter
-- SKF-Fettpresse, geladen mit SKF-Fettkartuschen, einzeln oder bis zu zwölf im Karton gekauft. Jede Maschine und jedes Anbaugerät hat eigene Schmierstellen, an jedem Arbeitstag, alle paar Arbeitstage oder alle paar Monate abzuschmieren: Jeder Klick schmiert eine, eine Anzeige zeigt das Fett in der Kartusche und jede abgeschmierte Stelle, und verspätetes Abschmieren verschleißt die Maschine schneller. Die Fuhrpark-Seite listet jedes Anbaugerät mit seinen Schmierstellen und zeigt die benötigte Traktorleistung, und zu Fuß neben einer Maschine oder einem Anbaugerät erscheinen die fälligen Schmierstellen oder das nächste Abschmieren
+- Wendelüfter (Option): bläst den Staub selbsttätig oder per Taste aus dem Kühler, ohne Druckluftgebläse; der Luftfilter braucht das Druckluftgebläse weiterhin
+- SKF-Fettpresse, geladen mit SKF-Fettkartuschen, einzeln oder bis zu zwölf im Karton gekauft. Jede Maschine und jedes Anbaugerät hat eigene Schmierstellen, an jedem Arbeitstag, alle paar Arbeitstage oder alle paar Monate abzuschmieren: Jeder Klick schmiert eine, eine Anzeige zeigt das Fett in der Kartusche und jede abgeschmierte Stelle, und verspätetes Abschmieren verschleißt die Maschine schneller. Bei Anbaugeräten mit Schmierstellen zeigt der Fuhrpark ihren aktuellen Zustand und vergleicht den Verschleiß bei überfälliger Schmierung mit dem normalen Verschleiß nach dem Abschmieren. Im Fuhrpark stehen auch die Schmierstellen und die benötigte Traktorleistung. Zu Fuß neben einer Maschine oder einem Anbaugerät erscheinen die fälligen Schmierstellen oder das nächste Abschmieren
 - Ein ungeeignetes Produkt verunreinigt seinen Kreislauf: Der Verschleiß kann sich verdreifachen, die Erwärmung steigen und die Hydraulik langsamer werden; nur ein vollständiger Flüssigkeitswechsel beseitigt die Verunreinigung
 - Unter der MIN-Markierung saugt die Pumpe an Hängen Luft: Die Öldruckleuchte flackert, Getriebe- und Hydraulikpumpe heulen, die Hydraulik wird langsamer, und jede Minute davon schädigt die Kurbelwellenlager oder die Pumpe; die Kontrolle vor Schichtbeginn nennt die niedrige Flüssigkeit und sagt, wann nicht gearbeitet werden darf
 - Öle, Kühlmittel, Fettkartuschen und Handwerkzeuge stehen alle im Shop in der Kategorie Wartung, bei den Objekten
 - Jedes Motoröl sagt im Shop, für welche Maschinen es ist: Ein Motor mit AdBlue oder Partikelfilter braucht mit einem anderen Öl seinen Ölwechsel bis zu doppelt so früh, und sein Partikelfilter füllt sich 1,5-mal so schnell mit Asche
 
 SIMULATION
-- Motor- und Öltemperaturen nach Arbeit, Wetter und Kühlerverschmutzung; Traktionsbatterien erwärmen sich beim Arbeiten und Laden
-- Batterie, Lichtmaschine und Anlasser jeder Maschine nach Leistung und Baujahr ausgelegt, in 12 oder 24 V: Kälte hält einen Teil der Ladung zurück, der Anlasser dreht bei sinkender Spannung langsamer, ein Batterietrennschalter für lange Standzeiten und Starthilfekabel zwischen Fahrzeugen
+- Motor- und Öltemperaturen nach Arbeit, Wetter und Kühlerverschmutzung; Traktionsbatterien erwärmen sich beim Arbeiten und Laden; ein zu heißes getrenntes Hydrauliköl lässt die Warnleuchte aufleuchten und zeigt eine Meldung
+- Batterie, Lichtmaschine und Anlasser jeder Maschine nach Leistung und Baujahr ausgelegt, in 12 oder 24 V: Kälte hält einen Teil der Ladung zurück, der Anlasser dreht bei sinkender Spannung langsamer und meldet, wenn er zu lange gedreht hat und abkühlen muss, ein Batterietrennschalter für lange Standzeiten und Starthilfekabel zwischen Fahrzeugen
+- Eine Batterie, die nach dem Kalender altert, im Schnitt einige Jahre, und sulfatiert, wenn sie leer stehen bleibt; die Ladekontrollleuchte leuchtet, wenn die Lichtmaschine ausfällt, und Maschinen mit Steuergerät warnen vor Unterspannung
+- Motoröldruck, der im heißen Leerlauf und mit verschlissenen Kurbelwellenlagern oder Ölpumpe sinkt und die Ölkontrollleuchte aufleuchten lässt
 - Diesel-Vorglühen, das bei Kälte länger dauert, mit eigener Glühkerzenstörung
 - Abgasrauch nach Fahrzeugalter, Motorverschleiß, Last und aktiven Defekten: schwarzer Ruß, blaues Öl oder weißer unverbrannter Kraftstoff; ein warmer Motor lässt die Luft über dem Auspuff flimmern, auch ohne Rauch
 - AdBlue bei modernen Dieselmotoren, mit dem Diesel verbraucht und nicht mehr von der Dieselzapfpistole gefüllt; seine Anzeige neben dem Kraftstoff schaltet unter 10 % die Kontrollleuchte ein, und Motoren der Stufen IV und V verlieren unter 2,5 % Leistung und leer noch mehr, bis AdBlue nachgefüllt wird
 - Bei Maschinen mit Motorsteuergerät oder Elektroantrieb zeigt das Armaturenbrett die Zeit seit der letzten Wartung im Verhältnis zum Intervall sowie die Spannung und, falls vorhanden, die Getriebeöltemperatur. Die Karte zeigt die Nenndrehzahl der Zapfwelle oder des Vorsatzantriebs. Das Symbol leuchtet grün, sobald der Antrieb läuft. Ein Strich zeigt an, dass die Drehzahl nicht verfügbar ist. Je nach Ausstattung erscheinen auch der Antriebsmodus und der Radschlupf. Leistungs- und Kühlmittelanzeige reichen gleich hoch. Ältere Maschinen zeigen die Kontrollleuchten ihres Baujahrs.
+- Ab 1981 leuchtet die Kühlmittelkontrollleuchte orange, wenn das Kühlmittel auf das Minimum des Ausgleichsbehälters fällt, und rot bei zu hoher Motortemperatur
 - Antriebsstrangverwaltung für Traktoren: Hinterradantrieb / Allrad, AUTO bei Traktoren ab Baujahr 1993, und Differentialsperren; knickgelenkte Maschinen fahren immer mit Allrad
 - Feststellbremse an jeder Maschine: Neuere Maschinen mit CVT- oder Powershift-Getriebe ziehen und lösen sie von selbst, die anderen haben eine Handbremse; ist sie gelöst, kann die Maschine am Hang wegrollen
 - Ursprüngliche Zuverlässigkeit als Durchschnittlich, Ordentlich, Gut oder Sehr gut; Wartbarkeit als Einfach, Durchschnittlich oder Anspruchsvoll, je nachdem, was der eigene Betrieb selbst repariert. Mechanischer Zustand und Wartungsfristen bleiben getrennt
 - Mehrspieler und Dedicated Server, 27 Sprachen
 - Elektrofahrzeuge mit ihren eigenen Bauteilen: Elektromotor, Traktionsbatterie, die mit dem Alter Kapazität und bei Kälte Reichweite verliert, Leistungselektronik und Wartung nur für vorhandene Flüssigkeitskreisläufe
+- Eine heiße Elektromaschine verliert ab 80 °C am Motor und ab 50 °C an der Traktionsbatterie Leistung und fährt bei 100 °C oder 55 °C nicht mehr. Zum Weiterfahren abkühlen lassen, das Fahrpedal loslassen und erneut drücken. Eine heiße Batterie lädt außerdem langsamer, und das Laden stoppt bei 55 °C
 
 KOMPATIBILITÄT
 - Enhanced Vehicle: RMS steuert Antrieb, Feststellbremse und Kilometerzähler und schaltet die von Enhanced Vehicle ab; seine übrigen Funktionen bleiben
@@ -206,7 +193,7 @@ KOMPATIBILITÄT
 - Extended Leasing: Die Wäsche wird nur einmal berechnet, und die Rückzahlung der Kaution erscheint im Rückgabefenster
 - AutoDrive und Courseplay: Ihre Fahrer werden bei Überlastung langsamer wie die Helfer des Spiels, und ein Defekt, der die Maschine stoppt, stoppt auch sie; ein Courseplay-Fahrer, der gegen ein Hindernis drückt, ohne voranzukommen, hält an wie die Helfer des Spiels, AutoDrive behält seinen eigenen Ausweg
 - Mobile Workshop: Sein Werkstattbildschirm dient als mobile Werkstatt von RMS, mit denselben Grenzen
-- Realistic Harvesting (1.6.5.0 oder höher): Verluste, Durchsatz und Stopps folgen dem Verschleiß der RMS-Ernteorgane, und die Motorlast ist die Zahl, die es anzeigt, an der selbstfahrenden Erntemaschine wie am Traktor, der eine zieht, außer mit seiner „Motorleistung“ auf „Arkade“, wo der Motor die Last des Spiels behält; seine Geschwindigkeitsbegrenzung bleibt seine eigene
+- Realistic Harvesting (1.6.5.0 oder höher): Verluste, Durchsatz und Stopps folgen dem Verschleiß der RMS-Ernteorgane, und die Motorlast ist die Zahl, die es anzeigt, plus die Reibung des Motors, sobald es rechnet, an der selbstfahrenden Erntemaschine wie am Traktor, der eine zieht; mit seiner „Motorleistung“ auf „Arkade“ berechnet RMS die Last wie ohne es; seine Geschwindigkeitsbegrenzung bleibt seine eigene
 - Red Tape: Von einem Programm verliehene Maschinen werden wie Auftragsmaschinen behandelt, ohne Verschleiß
 - Mods, die Raps, Mais oder anderen Kulturen pressbares Stroh geben: Der Strohhäcksler verschleißt auch an diesem Stroh und legt es defekt im Schwad ab
 
@@ -214,76 +201,49 @@ Mod for Farming Simulator
 
 Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog 1.0.0.0-beta.3:
-- Hitzeflimmern über dem Auspuff warmer Motoren hinzugefügt
-- AdBlue-Anzeige und Kontrollleuchte im HUD hinzugefügt
-- Warnmeldungen bei knappem oder leerem AdBlue hinzugefügt
-- Leistungsverlust bei Motoren der Stufen IV und V bei knappem AdBlue hinzugefügt
-- AdBlue-Fässer und -Tanks für die Fasspumpe hinzugefügt
-- Fehlercodes für den AdBlue-Tankfüllstand und das Vorglührelais im Diagnosegerät hinzugefügt
-- Verschleiß und Störungen des Vorsatzantriebs von Mähdreschern und Feldhäckslern hinzugefügt
-- Garantieablehnung für Störungen des Vorsatzantriebs nach verspäteter Schmierung oder festgerostener Rutschkupplung hinzugefügt
-- Geräusche des quietschenden Riemens, der rutschenden Rutschkupplung und der brechenden Gelenkwelle des Vorsatzes hinzugefügt
-- Verschleiß und Schmierung der Gelenkwellen selbstfahrender Mäher hinzugefügt
-- Durchschnittsverbrauch je Stunde und je Hektar im HUD hinzugefügt
-- Stunden seit der letzten Wartung, Getriebeöltemperatur und Zapfwellen-Nenndrehzahl im Armaturenbrett hinzugefügt
-- TotalEnergies AdBlue 10-L-Kanister, 208-L-Fass, einzeln oder zu zweit auf einer Palette, und 1.000-L-Tank hinzugefügt
-- AdBlue-Verbrauch geändert: Er folgt dem verbrannten Diesel, je nach Marke
-- AdBlue geändert: Das Tanken von Diesel füllt es nicht mehr nach
-- AUTO-Antriebsmodus geändert: nur noch bei Traktoren ab Baujahr 1993
-- Vorderachse in AUTO geändert: Sie folgt Geschwindigkeit, Lenkeinschlag und Bremsen
-- Differentialsperre von Traktoren ab Baujahr 1993 geändert: Sie löst sich je nach Geschwindigkeit, Lenkeinschlag und Bremsen
-- Differentialsperre von Traktoren ab Baujahr 1993 geändert: Sie schaltet die Vorderachse mit zu
-- Knickgelenkte Maschinen geändert: Sie fahren immer mit Allrad
-- Einstellung „AUTO-Antriebsmodus erlauben“ entfernt
-- Tutorial-Tipps, ihre Einstellungen und ihre Schließen-Taste entfernt
-- Begrüßungsfenster geändert: die drei Regeln für ein Spiel ohne ständige Pannen
-- Leistungsanzeige, Antriebsanzeige im Armaturenbrett, Wartungsfrist der Fuhrpark-Seite und Wartbarkeit verbessert
-- Werkstattarbeiten geändert: Jede dauert ihre eigene Zeit, unabhängig vom Getriebe
-- Reparatur von Elektrofahrzeugen geändert: Hochvolt-Arbeiten, Überholungen eingeschlossen, nur noch beim Händler
-- Kanister geändert: 20 L statt 25 L
-- Fässer geändert: 200 L (Motorex), 205 L (FUCHS) und 208 L (Motul)
-- Fässer, die zu zweit auf einer Palette verkauft werden, hinzugefügt
-- Aussehen der Kanister und Fässer, der Füllstandsanzeige, der Infobox der Behälter und der Gewichtskarte im HUD verbessert
-- Schmierstellen der Anbaugeräte nach ihrem Aufbau angepasst
-- Debug-Fenster: drei Ansichten, mit der Maus durchblättert, und eine eigene Einstellung für das detaillierte Protokoll
-- Entwickler-Konsolenbefehle entfernt, außer denen für Pannen, Verschleiß, Wartungen und Abschmieren
-- Lautstärke, Reichweite und Dämpfung in der Kabine der RMS-Sounds angepasst
-- Texte und Übersetzungen der Motorölmeldung und der Werkstattmeldungen verbessert
-- Performance der Werkstattmenüs, der Abgaseffekte und der Aktualisierung von Verkaufspreisen verbessert
-- Verschleiß der Gelenkwelle von Anbaugeräten entfernt, die mit laufender Zapfwelle angehoben werden
-- Baujahre von Tony 10900 TTR und Faresin Leader PF 2.26 hinzugefügt
-- Defekte Glühkerzen geändert: Sie lassen die Vorglühleuchte nicht mehr aufleuchten
-- Defektes Vorglührelais geändert: Die Vorglühleuchte blinkt nach dem Einschalten der Zündung eine Minute lang
-- Motorkontrollleuchte und Fehlercode eines defekten Starterrelais entfernt
-- Anlasser geändert: Er verschleißt bei Überhitzung, statt nach 30 s abzuschalten und kaputtzugehen
-- Motorlast der Erntemaschinen geändert: Sie folgt der Ernteleistung, über Volllast wird der Motor gedrückt
-- Verschleiß der Ernteorgane geändert: Er zählt das gesamte Gut, das jede Frucht durchschickt
-- Mit Easy Development Controls gesetzte Motortemperatur behoben, die sofort verworfen wurde
-- In Diagnose und Kostenvoranschlag angehakte Schäden und verschlissene Teile auf Multiplayer-Servern behoben
-- Kostenvoranschlag des laufenden Vorgangs auf Multiplayer-Servern behoben
-- Fehler behoben, durch den Werkstattaufträge vorhandene Betriebsflüssigkeiten im Arbeitsbereich übersahen
-- Leere Flüssigkeitsbehälter behoben, die liegen blieben, wenn ein anderer Mod oder die Konsole sie leerte
-- Zustandskarte behoben, die ersetzte Teile als ausgefallen oder verschlissen zeigte
-- Empfohlene Wartung behoben, die den Getriebeölwechsel kurz nach dem Motorölwechsel fällig ließ
-- Getreideschneidwerke behoben, die das tägliche Abschmieren einer Gelenkwelle verlangten
-- Mobile und eigene Werkstatt behoben, die die vollständige Inspektion von Maschinen ohne Steuergerät verweigerten
-- Mobile und eigene Werkstatt behoben, die elektrische Reparaturen an Maschinen ohne Steuergerät verweigerten
-- Laufende Arbeit in der Werkstatt behoben, die bei getrennter Batterie oder Motorschaden nicht angezeigt wurde
-- Maschine in der Werkstatt behoben, die bei Motorschaden den Anlasser drehen lassen konnte
-- Ladegerät des Batteriewagens behoben, das die Ladung beendete, solange die Maschine in der Werkstatt stand
-- Auf dem Wagen abgelegte Werkzeuge behoben, die nach einem Neustart des dedizierten Servers ins Menü Werkzeuge zurückkehrten
-- Ladegerät und Diagnosegerät des Batteriewagens behoben, die lange Maschinen nicht erreichten
-- Verkaufte oder zurückgegebene Maschinen behoben, die noch einige Sekunden auf der Fuhrpark-Seite blieben
-- Werkstatt behoben, die die Flüssigkeit eines undichten Kühlers, einer Zylinderkopfdichtung, einer Pumpe oder eines Zylinders nicht nachfüllte
-- Inspektionen behoben, die defekte Glühkerzen manchmal übersahen
-- Vorglühen behoben, das bei defektem Relais oder ausgefallenen Glühkerzen Batteriestrom zog
-- Abgelehnte Motoroptimierung behoben, die eine allgemeine Meldung statt ihres Grundes zeigte
-- Metallic- und Mattlacke behoben, die in der Farbauswahl der Werkstatt glänzend angezeigt wurden
-- Voller Partikelfilter behoben, den weder Reparatur noch Überholung leeren konnte, selbst durch Austausch
-- Behelfsreparaturen mit einem noch nicht aufgetretenen Garantiefall behoben, die zu Unrecht abgelehnt oder angenommen wurden
-- Fehler der Seite Technische Akte bei Reparaturen aus älteren Versionen behoben
-- Nach der ersten eingeschaltete zweite Zapfwelle behoben, die als bei hoher Drehzahl eingeschaltet galt
+Changelog 1.0.0.0-beta.4:
+- Überhitzungswarnung für getrenntes Hydrauliköl an Traktoren hinzugefügt
+- Warnung bei zu lange betätigtem Anlasser hinzugefügt
+- Warnung bei zu stark abgewinkelter Gelenkwelle eines gezogenen Geräts hinzugefügt
+- Gerätezustand und ein Diagramm zur Auswirkung der Schmierung im Fuhrpark hinzugefügt
+- Lastgrenzregelung für CVT-Traktoren bei Volllast hinzugefügt
+- Geräusch zu Beginn und am Ende der Lüfterumkehr hinzugefügt
+- Staubwolke aus der Motorhaube von Traktoren bei der Lüfterumkehr hinzugefügt
+- Warnung bei niedrigem Kühlmittelstand an der Kühlmittelkontrollleuchte, in Orange, an Maschinen ab 1981 hinzugefügt
+- Leistungsverlust und Abschaltung des Fahrantriebs an Elektromaschinen mit überhitztem Antrieb oder überhitzter Traktionsbatterie hinzugefügt
+- Langsameres Laden einer heißen Traktionsbatterie hinzugefügt, das bei Überhitzung stoppt
+- Codes für Überhitzung des Wechselrichters und Temperatur der Traktionsbatterie zum Diagnosegerät hinzugefügt
+- Fehlercodespeicher mit Standbilddaten und Löschen zum Diagnosegerät hinzugefügt
+- Unterspannungswarnung mit ihren Codes an Maschinen mit Steuergerät hinzugefügt
+- Konsolenbefehl zum Verschmutzen oder Reinigen von Kühler und Luftfilter hinzugefügt
+- Motorlast von Leistungsanzeige, Kabinenbildschirmen und Motorklang an allen Maschinen verbessert
+- Leistungsbedarf der Geräte nach Arbeitsbreite, Geschwindigkeit und aufgenommener Menge verbessert
+- Lesbarkeit des Diagramms zur Motoroptimierung verbessert
+- Meldungen geändert: Sie zeigen nur noch, was keine Kontrollleuchte, kein Ton und keine Aktion des Spielers schon anzeigt
+- Lüfterumkehrtaste geändert: Sie startet eine laufende Umkehr nicht mehr neu
+- Einstellung Abgasrauch geändert: Jeder Spieler stellt sie für sein eigenes Spiel ein
+- Wasserpumpenausfälle geändert: Ein verschlissenes Lager brummt und frisst sich dann fest, eine undichte Dichtung verliert nur Kühlmittel
+- Diagnosegerät geändert: Es liest die Codes für Kühlmittel, Öldruck und Ladestrom aus Messwerten
+- Kühlmittelkontrollleuchte von Elektromaschinen geändert: Ihr Alarm ertönt, sobald der Leistungsverlust beginnt
+- Ölkontrollleuchte geändert: Sie folgt dem Öldruck, der im heißen Leerlauf und mit verschlissenen Lagern sinkt
+- Ladekontrollleuchte geändert: Sie leuchtet nur noch, wenn die Lichtmaschine ausfällt oder die Hälfte ihrer Leistung verliert
+- Batterien geändert: Sie altern nach dem Kalender statt nach Betriebsstunden und sulfatieren, wenn sie leer stehen
+- Selbstfahrende Rüben- und Kartoffelroder und Rübenreinigungslader geändert: Sie haben eine 24-V-Bordelektrik
+- Maschinen ohne Steuergerät vor Baujahr 1990 geändert: Sie laufen mit leerer Batterie weiter
+- Selbstentladung der Batterien verringert
+- Debug-Fenster: Öldruck, Ladung sowie Zustand und Alter der Batterie hinzugefügt
+- Einstellung Warnmeldungen entfernt
+- Panne Spannungseinbruch entfernt
+- Ausfall der Getriebe- oder Hydraulikpumpe durch Ölüberhitzung vor dem Aufleuchten der Ölkontrollleuchte behoben
+- Fehler behoben, durch den in manchen Hofgebäuden abgestellte Maschinen wie im Freien alterten
+- Unvollständige Schmierpläne und falsche Angaben zur nächsten Schmierung korrigiert
+- Fehler behoben, durch den die Leistung einer Motoroptimierung oder der Rückkehr zum Serienstand erst nach dem Neuladen des Spielstands galt
+- Fehler behoben, durch den die Leistungsreduzierung bei AdBlue-Mangel oder vollem Partikelfilter die Motorleistung nicht immer verringerte
+- Fehler behoben, durch den gedrosselte Motoren wie bei voller Leistung heiß wurden, Kraftstoff verbrauchten, rauchten und verschlissen
+- Fehler behoben, durch den die Kühlmittelkontrollleuchte bei kaltem Motor und vollem Ausgleichsbehälter aufleuchtete
+- Fehler behoben, durch den ein Kühlmittelleck die Motorkühlung verringerte, bevor der Ausgleichsbehälter leer war
+- Fehler behoben, durch den eine in der Werkstatt ersetzte Batterie den Ladestand der alten behielt
+- Fehler behoben, durch den Motoraussetzer die Bremse schwächten und verschlissene Bremsen oder der Notlauf des Getriebes das Gaspedal am Hang falsch behandelten
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -293,15 +253,16 @@ Chaque véhicule est composé de 8 systèmes distincts au maximum : moteur, tran
 USURE
 - L'état baisse d'environ 1 % par heure de fonctionnement en usage normal, bien plus vite en cas d'abus, et chaque système a ses propres facteurs d'usure
 - Chaque pièce s'use plus vite sous ce qui la sollicite : rouler frein de parking serré use le frein de parking, un moteur poussé à froid ses soupapes
-- Environ quatorze pannes sur la vie d'une machine menée normalement, peu quand elle est neuve et davantage en vieillissant, davantage sur les pièces que vous malmenez
+- Environ onze pannes sur la vie d'une machine menée normalement, peu quand elle est neuve et davantage en vieillissant, davantage sur les pièces que vous malmenez
 - Un entretien en retard accélère l'usure des systèmes couverts par le fluide à remplacer
+- Le cardan d'un outil traîné s'use d'autant plus vite qu'il plie en virage et casse au-delà de la limite de son joint ; plié au-delà de l'angle qu'il tient en continu, un message demande de braquer moins ou de débrayer la prise de force
 - Sur une moissonneuse ou une ensileuse, l'entraînement de la coupe s'use aussi : sa courroie et les croisillons de son arbre quand la coupe tourne, et son limiteur de couple quand la coupe est embrayée moteur monté dans les tours, qu'on entend glisser jusqu'à ce que la coupe ait pris son régime ; embrayée au ralenti, ou batteuse déjà en marche, il ne glisse pas. Une coupe remisée deux semaines (un demi-mois du jeu) grippe son limiteur jusqu'à ce qu'on la graisse, et un bourrage entre-temps casse son arbre dans un claquement
-- Sur une machine de récolte automotrice, la charge du moteur est la puissance que demande la récolte, telle que l'affiche Realistic Harvesting quand il est installé, sauf sur son réglage « Arcade », et sinon telle que la calcule RMS sur les moissonneuses, les ensileuses, les arracheuses de betteraves et de pommes de terre et les récolteuses de coton : la jauge de puissance l'affiche jusqu'à 100 %, ses points et son chiffre toujours ensemble, et les écrans de la cabine, le gazole, le son, la chauffe et l'usure du moteur la suivent ; la jauge ne passe à l'orange qu'à 100 %, et au-delà le moteur perd des tours, à l'oreille comme au compte-tours, les reprend quand la récolte s'allège, et s'use en surcharge d'autant plus qu'il en perd. Quel que soit le réglage, les organes de récolte ne reçoivent jamais plus que ce que donne le moteur
+- La charge du moteur se lit comme sur un calculateur, environ 13 % au ralenti et 100 % à pleine charge : chaque outil prend la puissance de son travail, une machine de récolte la puissance de la récolte selon Realistic Harvesting ou RMS. La jauge de puissance, les écrans de cabine, le gazole, le son et l'usure la suivent, la jauge ne passe à l'orange que quand le moteur est en surcharge, et un tracteur à variation continue à pleine charge laisse son moteur descendre de 4 % avant de ralentir, sauf si une prise de force en marche le tient plus haut
 
 PANNES
 - 165 pannes réparties sur les systèmes, la plupart en quatre stades, de mineur à critique
 - La pièce qui lâche est celle que votre usage a usée : freiner souvent avec une lourde remorque use d'abord les freins
-- Les premiers stades se manifestent par un régime instable, une fumée colorée, des cognements ou des sifflements ; les témoins apparaissent généralement au stade 2, mais certaines pannes peuvent en afficher dès le stade 1
+- Les premiers stades se manifestent par un régime instable, une fumée colorée, des cognements ou des sifflements ; les témoins apparaissent généralement au stade 2, mais certaines pannes peuvent en afficher dès le stade 1 ; les voyants d'eau, d'huile et de charge suivent ce que mesure la machine
 - Les machines âgées se dégradent aussi durablement et perdent puissance moteur, transmission, performance de batterie et efficacité de refroidissement
 
 ATELIER
@@ -318,26 +279,32 @@ ATELIER
 
 ENTRETIEN QUOTIDIEN
 - Telwin Doctor Charge 155 Connect sur chariot : branchez-le près d'un véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START) ; la recharge suit la vitesse du temps de la partie et reprend au chargement de la sauvegarde
+- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface
 - Maintenir R près d'un véhicule pour un contrôle avant prise de poste : niveaux, radiateur, filtre à air, graissage
 - La soufflette nettoie le bloc de refroidissement et retire la poussière superficielle du filtre à air
-- Pistolet à graisse SKF, chargé de cartouches de graisse SKF achetées à l'unité ou jusqu'à douze dans un carton. Chaque machine et chaque outil attelé a ses propres graisseurs, à graisser chaque jour de travail, tous les quelques jours de travail ou tous les quelques mois : chaque clic en graisse un, un affichage montre la graisse restant dans la cartouche et chaque graisseur fait, et un graissage en retard use la machine plus vite. Le parc de matériel liste chaque outil avec ses graisseurs et affiche la puissance de tracteur requise, et à pied près d'une machine ou d'un outil s'affichent les graisseurs à faire ou le prochain graissage
+- Ventilateur réversible (option) : chasse la poussière du radiateur tout seul ou à la touche, sans soufflette ; le filtre à air a toujours besoin de la soufflette
+- Pistolet à graisse SKF, chargé de cartouches de graisse SKF achetées à l'unité ou jusqu'à douze dans un carton. Chaque machine et chaque outil attelé a ses propres graisseurs, à graisser chaque jour de travail, tous les quelques jours de travail ou tous les quelques mois : chaque clic en graisse un, un affichage montre la graisse restant dans la cartouche et chaque graisseur fait, et un graissage en retard use la machine plus vite. Pour les outils munis de graisseurs, le parc affiche leur état et compare leur usure en cas de retard et après graissage. Le parc indique aussi les graisseurs et la puissance de tracteur requise. À pied près d'une machine ou d'un outil s'affichent les graisseurs à faire ou le prochain graissage
 - Un produit incompatible contamine son circuit : l'usure peut être multipliée par trois, la chauffe augmenter et l'hydraulique ralentir ; seule une vidange complète supprime la contamination
 - Un fluide sous son repère MIN fait aspirer de l'air à sa pompe dans les pentes : le voyant de pression d'huile clignote, les pompes de boîte et d'hydraulique sifflent et l'hydraulique ralentit, et chaque minute ainsi abîme les coussinets de vilebrequin ou la pompe ; le contrôle avant prise de poste nomme le fluide bas et dit quand ne pas travailler
 - Huiles, liquides de refroidissement, cartouches de graisse et outils à main sont tous au magasin dans la catégorie Entretien, parmi les Objets
 - Chaque huile moteur dit au magasin à quelles machines elle convient : un moteur à AdBlue ou à filtre à particules qui reçoit une autre huile se vidange jusqu'à deux fois plus tôt, et son filtre à particules se remplit de cendres 1,5 fois plus vite
 
 SIMULATION
-- Températures du moteur et des huiles selon le travail, la météo et l'encrassement du radiateur ; les batteries de traction chauffent au travail et en recharge
-- Batterie, alternateur et démarreur de chaque machine selon sa puissance et son époque, en 12 ou 24 V : une part de la charge retenue par le froid, un démarreur qui ralentit quand la tension baisse, un coupe-batterie pour les longs arrêts et des câbles de démarrage entre véhicules
+- Températures du moteur et des huiles selon le travail, la météo et l'encrassement du radiateur ; les batteries de traction chauffent au travail et en recharge ; une huile hydraulique séparée trop chaude allume le voyant d'alerte et affiche un message
+- Batterie, alternateur et démarreur de chaque machine selon sa puissance et son époque, en 12 ou 24 V : une part de la charge retenue par le froid, un démarreur qui ralentit quand la tension baisse et prévient quand il a trop tourné et doit refroidir, un coupe-batterie pour les longs arrêts et des câbles de démarrage entre véhicules
+- Une batterie qui vieillit au calendrier, quelques années en moyenne, et se sulfate laissée à plat ; le voyant de charge s'allume quand l'alternateur lâche, et les machines à calculateur préviennent d'une tension basse
+- Pression d'huile moteur qui baisse au ralenti à chaud et avec l'usure des coussinets de vilebrequin ou de la pompe à huile, et allume le voyant d'huile
 - Préchauffage diesel d'autant plus long qu'il fait froid, et sa propre panne de bougies
 - Fumée d'échappement pilotée par l'âge du véhicule, l'usure moteur, la charge et les pannes actives : suie noire, huile bleue ou carburant imbrûlé blanc ; un moteur chaud fait trembler l'air au-dessus de son pot, même sans fumée
 - AdBlue sur les diesels récents, consommé avec le gazole et que le pistolet à gazole ne remplit plus ; sa jauge à côté du carburant allume son voyant sous 10 %, et les moteurs de phase IV et V perdent de la puissance sous 2,5 % et davantage à vide, jusqu'au plein d'AdBlue
 - Avec un calculateur moteur ou une motorisation électrique, le tableau de bord affiche le temps écoulé depuis le dernier entretien par rapport à son intervalle, la tension et la température d’huile de boîte selon l’équipement. La carte transmission indique le régime nominal de la prise de force ou de l’entraînement de coupe. Le symbole passe au vert quand l’entraînement tourne. Un tiret indique un régime indisponible. La carte affiche aussi le mode de transmission et le patinage selon l’équipement. Les jauges de puissance et de température d’eau montent à la même hauteur. Les machines plus anciennes affichent les voyants de leur époque.
+- À partir de 1981, le voyant d’eau s’allume en orange quand le liquide de refroidissement tombe au minimum du vase d’expansion, et en rouge pour la température moteur
 - Gestion de transmission sur les tracteurs : modes 2RM / 4RM, AUTO sur les tracteurs dès 1993, et blocages de différentiel ; machines articulées en transmission intégrale permanente
 - Frein de parking sur toutes les machines : les machines récentes à transmission CVT ou Powershift le serrent et le desserrent toutes seules, les autres ont un frein à main ; desserré, la machine peut partir dans la pente
 - Fiabilité d’origine affichée comme Moyenne, Correcte, Bonne ou Très bonne ; facilité d’entretien comme Facile, Moyenne ou Exigeante, selon ce que votre ferme répare elle-même. L’état mécanique et les échéances d’entretien restent distincts
 - Multijoueur et serveur dédié, 27 langues
 - Véhicules électriques suivis avec leurs propres organes : moteur électrique, batterie de traction qui perd de la capacité en vieillissant et de l'autonomie au froid, électronique de puissance, et des entretiens limités aux circuits présents
+- Une machine électrique qui chauffe perd de la puissance dès 80 °C au moteur et 50 °C à la batterie de traction, et n'avance plus à 100 °C ou 55 °C. Pour repartir, laissez-la refroidir, relâchez l'accélérateur puis réappuyez. Une batterie chaude se recharge aussi plus lentement, et la charge s'arrête à 55 °C
 
 COMPATIBILITÉ
 - Enhanced Vehicle : RMS gère la transmission, le frein de parc et le compteur kilométrique, et coupe ceux d'Enhanced Vehicle ; ses autres fonctions restent
@@ -345,7 +312,7 @@ COMPATIBILITÉ
 - Extended Leasing : le lavage n'est facturé qu'une fois, et le remboursement de la caution apparaît dans la fenêtre de retour
 - AutoDrive et Courseplay : leurs conducteurs ralentissent sur une surcharge comme les ouvriers du jeu, et une panne qui arrête la machine les arrête aussi ; un conducteur de Courseplay qui force contre un obstacle sans avancer s'arrête comme les ouvriers du jeu, AutoDrive garde sa propre façon de se dégager
 - Mobile Workshop : son écran d'atelier sert d'atelier mobile RMS, avec les mêmes limites
-- Realistic Harvesting (1.6.5.0 ou plus) : les pertes, le débit et les arrêts suivent l'usure des organes de récolte RMS, et la charge du moteur est le chiffre qu'il affiche, sur une machine de récolte automotrice comme sur le tracteur qui en tire une, sauf avec sa « Puissance moteur » sur « Arcade », où le moteur garde la charge du jeu ; sa limite de vitesse reste la sienne
+- Realistic Harvesting (1.6.5.0 ou plus) : les pertes, le débit et les arrêts suivent l'usure des organes de récolte RMS, et la charge du moteur est le chiffre qu'il affiche plus le frottement du moteur dès qu'il compte, sur une machine de récolte automotrice comme sur le tracteur qui en tire une ; avec sa « Puissance moteur » sur « Arcade », RMS calcule la charge comme sans lui ; sa limite de vitesse reste la sienne
 - Red Tape : les machines prêtées par un programme sont traitées comme des machines de contrat, sans usure
 - Mods qui donnent de la paille à presser au colza, au maïs ou à d'autres cultures : le broyeur s'use aussi sur cette paille, et une fois cassé, il la laisse en andain
 
@@ -353,76 +320,49 @@ Mod for Farming Simulator
 
 Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog 1.0.0.0-beta.3 :
-- Ajout du scintillement de la chaleur au-dessus du pot d'échappement des moteurs chauds
-- Ajout de la jauge et du voyant d'AdBlue au HUD
-- Ajout des messages d'alerte quand l'AdBlue vient à manquer ou est vide
-- Ajout de la perte de puissance des moteurs de phase IV et V quand l'AdBlue vient à manquer
-- Ajout des fûts et des cuves d'AdBlue à la pompe de fût
-- Ajout des codes du niveau du réservoir d'AdBlue et du relais de préchauffage à la valise de diagnostic
-- Ajout de l'usure et des pannes de l'entraînement de la coupe des moissonneuses et des ensileuses
-- Ajout du refus de garantie des pannes de l'entraînement de la coupe après un graissage en retard ou un limiteur grippé
-- Ajout des sons de la courroie de la coupe qui crisse, du limiteur de couple qui glisse et de l'arbre qui casse
-- Ajout de l'usure et du graissage des cardans des faucheuses automotrices
-- Ajout de la consommation moyenne par heure et par hectare au HUD
-- Ajout des heures depuis le dernier entretien, de la température d'huile de boîte et du régime nominal de prise de force au tableau de bord
-- Ajout du bidon de 10 L, du fût de 208 L, seul ou par deux sur une palette, et de la cuve de 1 000 L d'AdBlue TotalEnergies
-- Modification de la consommation d'AdBlue : elle suit le gazole brûlé, selon la marque
-- Modification de l'AdBlue : le plein de gazole ne le remplit plus
-- Modification de la position AUTO : tracteurs de 1993 et après seulement
-- Modification du pont avant en AUTO : il suit la vitesse, le braquage et le freinage
-- Modification du blocage de différentiel des tracteurs de 1993 et après : il se relâche selon la vitesse, le braquage et le freinage
-- Modification du blocage de différentiel des tracteurs de 1993 et après : il embraye le pont avant avec lui
-- Modification des machines articulées : elles entraînent toutes leurs roues en permanence
-- Suppression du réglage « Autoriser le mode AUTO »
-- Suppression des conseils du tutoriel, de leurs réglages et de leur touche de fermeture
-- Modification de la fenêtre d'accueil : les trois règles pour jouer sans pannes à répétition
-- Amélioration de la jauge de puissance, de l'affichage de la transmission au tableau de bord, de l'échéance de la page du parc et de la facilité d'entretien
-- Modification des travaux d'atelier : chacun prend son propre temps, quelle que soit la boîte
-- Modification de la réparation des machines électriques : la haute tension, révisions comprises, revient au seul concessionnaire
-- Modification des jerricans : 20 L au lieu de 25 L
-- Modification des fûts : 200 L (Motorex), 205 L (FUCHS) et 208 L (Motul)
-- Ajout des fûts vendus par deux sur une palette
-- Amélioration de l'aspect des bidons et fûts, de l'affichage du remplissage, de l'infobulle des contenants et de la carte de poids du HUD
-- Ajustement des graisseurs des outils selon leur construction
-- Fenêtre de débogage : trois vues parcourues à la souris, et un réglage propre pour le journal détaillé
-- Suppression des commandes console de développement, sauf celles des pannes, de l'usure, des entretiens et du graissage
-- Ajustement du volume, de la portée et de l'atténuation en cabine des sons de RMS
-- Amélioration des textes et des traductions du message d'huile moteur et des messages d'atelier
-- Amélioration des performances des menus d'atelier, des effets d'échappement et de l'actualisation des prix de revente
-- Suppression de l'usure du cardan des outils portés relevés, prise de force tournante
-- Ajout des années de production du Tony 10900 TTR et du Faresin Leader PF 2.26
-- Modification des bougies de préchauffage défaillantes : elles n'allument plus le voyant de préchauffage
-- Modification du relais de préchauffage en panne : le voyant de préchauffage clignote une minute après la mise du contact
-- Suppression du voyant moteur et du code défaut d'un relais de démarreur en panne
-- Modification du démarreur : il s'use quand il surchauffe, au lieu de se couper et de casser à 30 s
-- Modification de la charge moteur des machines de récolte : elle suit la puissance de récolte, le moteur perdant des tours au-delà de la pleine charge
-- Modification de l'usure des organes de récolte : elle compte toute la matière que chaque culture fait passer
-- Correction de la température moteur réglée avec Easy Development Controls, qui était aussitôt annulée
-- Correction des pannes et pièces usées cochées dans Diagnostic et devis sur les serveurs multijoueurs
-- Correction du devis de l'intervention en cours sur les serveurs multijoueurs
-- Correction des interventions qui ignoraient les fluides déjà présents dans la zone d’atelier
-- Correction des contenants de fluide vides qui restaient sur place quand un autre mod ou la console les vidait
-- Correction de la carte d'état qui montrait des pièces remplacées comme en panne ou usées
-- Correction de l'entretien recommandé qui laissait la vidange de boîte due juste après celle du moteur
-- Correction des coupes à grains qui demandaient le graissage quotidien d'un cardan de prise de force
-- Correction des ateliers mobile et personnel qui refusaient l'inspection complète d'une machine sans calculateur
-- Correction des ateliers mobile et personnel qui refusaient les réparations électriques d'une machine sans calculateur
-- Correction du travail en cours à l'atelier caché par une batterie coupée ou un moteur en panne
-- Correction d'une machine à l'atelier dont le démarreur pouvait tourner moteur en panne
-- Correction du chargeur du chariot qui arrêtait la charge pendant que la machine était à l'atelier
-- Correction des outils rangés sur le chariot qui revenaient dans les Outils manuels après un redémarrage du serveur dédié
-- Correction du chargeur et de la valise de diagnostic du chariot qui n'atteignaient pas les longues machines
-- Correction des machines vendues ou rendues qui restaient quelques secondes sur la page du parc
-- Correction de l'atelier qui ne remettait pas le liquide perdu par un radiateur, un joint de culasse, une pompe ou un vérin qui fuyait
-- Correction des inspections qui passaient parfois à côté de bougies de préchauffage défaillantes
-- Correction du préchauffage qui tirait sur la batterie avec un relais en panne ou des bougies hors service
-- Correction d'une reprogrammation moteur refusée qui affichait un message général au lieu de sa raison
-- Correction des peintures métallisées et mates affichées brillantes dans le choix des couleurs de l'atelier
-- Correction d'un filtre à particules plein qu'aucune réparation ni révision ne pouvait vider, même en le remplaçant
-- Correction des réparations de fortune avec une panne sous garantie pas encore apparue, refusées ou acceptées à tort
-- Correction d'une erreur de la page Dossier technique sur les réparations enregistrées par une ancienne version
-- Correction d'une seconde prise de force, mise en marche après la première, comptée comme enclenchée à haut régime
+Changelog 1.0.0.0-beta.4 :
+- Ajout d'une alerte de surchauffe de l'huile hydraulique sur les tracteurs à huile hydraulique séparée
+- Ajout d'une alerte quand le démarreur a trop tourné
+- Ajout d'une alerte quand le cardan d'un outil traîné est trop plié
+- Ajout de l'état des outils et d'un graphique sur l'effet du graissage dans le parc
+- Ajout d'une limite de charge aux tracteurs à variation continue à pleine charge
+- Ajout d'un son au début et à la fin de l'inversion du ventilateur
+- Ajout d'un nuage de poussière sortant du capot des tracteurs à l'inversion du ventilateur
+- Ajout d'une alerte de niveau bas de liquide de refroidissement sur le voyant d'eau, en orange, sur les machines de 1981 et après
+- Ajout d'une perte de puissance et d'une coupure de la traction aux machines électriques dont l'entraînement ou la batterie de traction surchauffe
+- Ajout d'une recharge plus lente d'une batterie de traction chaude, qui s'arrête quand elle surchauffe
+- Ajout des codes de surchauffe de l'onduleur et de température de la batterie de traction à la valise
+- Ajout d'une mémoire des codes défaut à la valise, avec données figées et effacement
+- Ajout d'une alerte de tension basse et de ses codes aux machines à calculateur
+- Ajout d'une commande console pour encrasser ou nettoyer le radiateur et le filtre à air
+- Amélioration de la charge du moteur sur la jauge de puissance, les écrans de cabine et le son de toutes les machines
+- Amélioration de la puissance que prennent les outils, selon leur largeur, leur vitesse et ce qu'ils ramassent
+- Amélioration de la lisibilité du graphique de reprogrammation moteur
+- Modification des messages, qui ne montrent plus que ce qu'aucun voyant, son ou geste du joueur ne dit déjà
+- Modification de la touche d'inversion du ventilateur, qui ne relance plus une inversion en cours
+- Modification du réglage Fumée d'échappement, que chaque joueur règle pour son propre jeu
+- Modification des pannes de pompe à eau : un roulement usé gronde puis grippe, un joint qui fuit ne fait que perdre du liquide
+- Modification de la valise, qui lit les codes de refroidissement, de pression d'huile et de charge sur les mesures
+- Modification du voyant d'eau des machines électriques, dont l'alarme sonne dès le début de la perte de puissance
+- Modification du voyant d'huile, qui suit la pression d'huile, plus basse au ralenti à chaud et avec des coussinets usés
+- Modification du voyant de charge, qui ne s'allume plus que quand l'alternateur ne débite plus ou a perdu la moitié de son débit
+- Modification des batteries, qui vieillissent au calendrier et non plus aux heures moteur, et se sulfatent laissées à plat
+- Modification des arracheuses automotrices de betteraves et de pommes de terre et des chargeurs de betteraves, passés en 24 V
+- Modification des machines sans calculateur d'avant 1990, qui continuent de tourner batterie morte
+- Réduction de l'autodécharge des batteries
+- Fenêtre de débogage : ajout de la pression d'huile, de la charge, de la santé et de l'âge de la batterie
+- Suppression du réglage Messages d'avertissement
+- Suppression de la panne de chute de tension
+- Correction de la surchauffe d'huile qui faisait tomber en panne la pompe de boîte ou hydraulique avant l'allumage du voyant
+- Correction des machines garées dans certains bâtiments de ferme qui vieillissaient comme dehors
+- Correction des échéances de graissage manquantes et du délai avant le prochain graissage
+- Correction de la puissance d'une reprogrammation ou d'un retour à l'origine appliquée seulement au rechargement de la partie
+- Correction du bridage AdBlue et du filtre à particules plein qui ne réduisait pas toujours la puissance du moteur
+- Correction des moteurs bridés qui chauffaient, consommaient, fumaient et s'usaient comme à pleine puissance
+- Correction du voyant d'eau qui s'allumait moteur froid et vase plein
+- Correction d'une fuite de liquide de refroidissement qui réduisait le refroidissement avant que le vase soit vide
+- Correction d'une batterie remplacée à l'atelier qui gardait la charge de l'ancienne
+- Correction des ratés moteur qui affaiblissaient le frein, et des freins usés ou de la boîte en mode dégradé qui géraient mal l'accélérateur en pente
 ]]></fr>
 
     </description>

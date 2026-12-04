@@ -477,6 +477,14 @@ local function getPeakPowerKw(vehicle)
     return getNumber(vehicle:getMotor().peakMotorPower, 0, 0)
 end
 
+---Returns the service level of the engine oil, the worse of its hours and its months
+-- @param table vehicle vehicle
+-- @return float level service level
+local function getEngineOilServiceLevel(vehicle)
+    -- a combustion engine's first clock is its engine oil's
+    return vehicle:getServiceClockLevel(vehicle:getServiceClocks()[1])
+end
+
 ---Tells whether a Stage V diesel carries a particulate filter
 -- @param table vehicle vehicle
 -- @return boolean hasFilter true for such a diesel
@@ -2277,7 +2285,7 @@ function RMS_Exhaust.update(vehicle)
         hasTurbo = state.hasTurbo,
         boost = getBoost(vehicle, state),
         airFilterClogging = spec.airFilterClogging,
-        serviceLevel = spec.serviceLevel,
+        serviceLevel = getEngineOilServiceLevel(vehicle),
         engineTemperature = engineTemperature,
         isStarting = motorState == MotorState.STARTING,
         preheatSeverity = preheatSeverity,

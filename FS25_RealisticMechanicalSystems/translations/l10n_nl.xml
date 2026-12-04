@@ -12,20 +12,11 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_mode_4x2" text="Achterwielaandrijving (vooras uitgeschakeld)"/>
-        <text name="rms_drivetrain_mode_4wd" text="Vierwielaandrijving (vooras ingeschakeld)"/>
-        <text name="rms_drivetrain_mode_auto" text="Vierwielaandrijving AUTO"/>
-        <text name="rms_drivetrain_notify_mode" text="Aandrijfmodus: %s"/>
-        <text name="rms_drivetrain_notify_lock_on" text="Differentieelslot ingeschakeld"/>
-        <text name="rms_drivetrain_notify_lock_off" text="Differentieelslot uitgeschakeld"/>
         <text name="rms_drivetrain_warning_4wd_windup" text="Aandrijflijn onder spanning! Schakel de vooras uit voordat je op een ondergrond met veel grip stuurt."/>
         <text name="rms_drivetrain_warning_difflock_windup" text="Differentieelslot onder spanning! Schakel het uit of verklein de stuurhoek."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeerrem aangetrokken!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeerrem niet aangetrokken!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start de motor om de parkeerrem los te zetten"/>
-        <text name="rms_preheat_ignition_message" text="Contact aan: voorverwarmen wordt uitgevoerd"/>
-        <text name="rms_preheat_system_failure_message" text="Storing voorverwarmingssysteem: koude start niet mogelijk"/>
-        <text name="rms_preheat_start_failed_message" text="Motor niet gestart"/>
         <text name="rms_hud_vehicle_notification" text="%s: %s"/>
         <!-- Inputs -->
         <text name="input_RMS_FIELD_INSPECTION" text="Voertuig controleren"/>
@@ -69,8 +60,6 @@
         <text name="rms_debugWindow_tooltip" text="Bepaalt of het debugvenster in de bestuurde machine verschijnt. De toets %s opent het ook; in multiplayer zien alleen beheerders het."/>
         <text name="rms_debugLog_label" text="Gedetailleerd logboek"/>
         <text name="rms_debugLog_tooltip" text="Bepaalt of de console de gedetailleerde logboeken van RMS ontvangt, om bij een foutmelding te voegen, zonder het debugvenster te openen."/>
-        <text name="rms_warningMessages_label" text="Waarschuwingsberichten"/>
-        <text name="rms_warningMessages_tooltip" text="Bepaalt of waarschuwingen zoals een koude motor of oververhitting worden getoond. Meldingen over thermische vermogensbegrenzing blijven altijd zichtbaar."/>
         <text name="rms_serviceInterval_label" text="Onderhoudsafstand"/>
         <text name="rms_serviceInterval_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht of waarvan het jaar onbekend is. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
         <text name="rms_vehicleLifespan_label" text="Levensduur voertuig"/>
@@ -202,19 +191,15 @@
         <text name="rms_log_button_show_report" text="Rapport weergeven"/>
         <text name="rms_log_empty" text="Logboek is nog leeg"/>
         <!-- Engine and AdBlue -->
-        <text name="rms_thermal_power_restored_message" text="Thermische beveiliging: vermogensbegrenzing opgeheven"/>
-        <text name="rms_adblue_title" text="AdBlue"/>
-        <text name="rms_adblue_low_message" text="AdBlue-niveau laag: vul AdBlue bij."/>
-        <text name="rms_adblue_very_low_message" text="AdBlue-niveau zeer laag: vul AdBlue bij."/>
         <text name="rms_adblue_very_low_derate_message" text="AdBlue-niveau zeer laag: motorvermogen verlaagd. Vul AdBlue bij."/>
-        <text name="rms_adblue_empty_message" text="AdBlue-tank leeg: vul AdBlue bij."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tank leeg: motorvermogen sterk verlaagd. Vul AdBlue bij."/>
-        <text name="rms_adblue_restored_message" text="AdBlue bijgevuld: motorvermogen hersteld."/>
         <text name="rms_breakdown_at_progress_message" text="loopt"/>
         <!-- Machine messages -->
-        <text name="rms_spec_cold_engine_message" text="Waarschuwing! Motor koud: hij slijt tot hij warmgedraaid is."/>
         <text name="rms_spec_overheat_engine_message" text="Waarschuwing! Motor oververhit."/>
         <text name="rms_spec_overheat_transmission_message" text="Waarschuwing! Transmissie oververhit."/>
+        <text name="rms_spec_overheat_hydraulic_message" text="Waarschuwing! Hydrauliekolie oververhit."/>
+        <text name="rms_start_overcranked_message" text="Startmotor overbelast: stop met starten en laat hem afkoelen."/>
+        <text name="rms_pto_shaft_bent_message" text="Hoek aftakas te groot: stuur minder of schakel de aftakas uit."/>
         <text name="rms_spec_overhaul_partial" text="Gedeeltelijk"/>
         <text name="rms_spec_overhaul_standard" text="Standaard"/>
         <text name="rms_spec_overhaul_full" text="Volledig"/>
@@ -310,6 +295,7 @@
         <text name="rms_service_either" text="%s of %s"/>
         <text name="rms_service_month" text="%s maand"/>
         <text name="rms_service_calendar_due" text="Kalendertermijn bereikt"/>
+        <text name="rms_service_late" text="%s achterstallig"/>
         <text name="rms_service_program_estimated" text="Geschat onderhoudsschema"/>
         <text name="rms_ws_levels_recommended_for" text="Aanbevolen voor deze machine"/>
         <text name="rms_ws_levels_interval" text="Elke %s"/>
@@ -337,6 +323,7 @@
         <text name="rms_ws_levels_fault_search_detail" text="Zoals een standaardinspectie"/>
         <text name="rms_ws_levels_fault_search_no_tool_detail" text="Zonder uitlezen van foutcodes"/>
         <text name="rms_ws_levels_included" text="Inbegrepen"/>
+        <text name="rms_ws_quote_included" text="Inbegrepen"/>
         <text name="rms_ws_levels_mechanical" text="Mechanisch"/>
         <text name="rms_ws_levels_every_level" text="Bij elk niveau: radiateur gereinigd en smeren."/>
         <text name="rms_ws_quality_part_wear" text="Slijtage van het onderdeel"/>
@@ -408,6 +395,7 @@
         <text name="rms_warranty_filter" text="verstopt filter"/>
         <text name="rms_warranty_oil" text="ongeschikte motorolie"/>
         <text name="rms_warranty_header_engagement" text="maaibord boven stationair ingeschakeld"/>
+        <text name="rms_warranty_oil_pressure" text="oliedruk te laag"/>
         <text name="rms_warranty_trailer" text="aanhanger te zwaar"/>
         <text name="rms_warranty_aftermarket_part" text="aftermarket onderdeel"/>
         <text name="rms_warranty_used_part" text="gebruikt onderdeel"/>
@@ -656,6 +644,7 @@
         <text name="rms_grease_hud_done" text="In orde"/>
         <text name="rms_grease_hud_greased" text="Gesmeerd"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
+        <text name="rms_unit_bar" text="bar"/>
         <text name="rms_air_blower_name" text="Persluchtblazer"/>
         <text name="rms_air_blower_no_vehicle" text="Geen voertuig binnen reinigingsbereik"/>
         <text name="rms_air_blower_function" text="Voor het reinigen van radiateurs en luchtfilters"/>
@@ -793,11 +782,11 @@
         <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Koelvloeistof lekt via de cilinderkoppakking naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
         <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Koelvloeistof lekt via de cilinderkoppakking naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het peil begint te dalen."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het koelvloeistofverlies vermindert de koeling."/>
+        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het peil daalt."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
         <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
         <text name="rms_inspection_hint_radiator_core_stage1" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het peil begint te dalen."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het koelvloeistofverlies vermindert de koeling."/>
+        <text name="rms_inspection_hint_radiator_core_stage2" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het peil daalt."/>
         <text name="rms_inspection_hint_radiator_core_stage3" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
         <text name="rms_inspection_hint_radiator_core_stage4" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
         <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Er is oxidatie zichtbaar op stroom- of massaverbindingen."/>
@@ -968,12 +957,12 @@
         <text name="rms_fleet_months_late" text="%d maanden te laat"/>
         <text name="rms_fleet_bales_late" text="%d balen te laat"/>
         <text name="rms_fleet_wear" text="Slijtage"/>
-        <text name="rms_fleet_wear_faster" text="Sneller"/>
+        <text name="rms_fleet_wear_condition" text="Staat van de machine"/>
+        <text name="rms_fleet_wear_working" text="Slijtage tijdens gebruik"/>
+        <text name="rms_fleet_wear_after_greasing" text="Na het smeren"/>
         <text name="rms_fleet_wear_normal" text="Normale slijtage"/>
-        <text name="rms_fleet_wear_late" text="Smeerachterstand"/>
-        <text name="rms_fleet_wear_repair_greases" text="Gesmeerd bij reparatie"/>
-        <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats"/>
-        <text name="rms_fleet_wear_none" text="Geen"/>
+        <text name="rms_fleet_wear_extra" text="slijtage"/>
+        <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats, smeren inbegrepen"/>
         <!-- Sell Dialog -->
         <text name="rms_sell_dialog_title" text="Voertuig inleveren"/>
         <text name="rms_sell_dialog_section_vehicle" text="Voertuig"/>
@@ -985,7 +974,6 @@
         <text name="rms_sell_dialog_deposit_refund" text="Terugbetaalde borg"/>
         <!-- Welcome -->
         <text name="rms_welcome_message" text="Met Realistic Mechanical Systems slijten je machines en gaan ze kapot zoals echte. Drie regels zijn genoeg om te spelen zonder voortdurende storingen:&#10;&#10;1. Doe het onderhoud op tijd. Het Mechanisch dashboard in het spelmenu toont het volgende onderhoud van elke machine.&#10;2. Bereid je machines elke dag voor. Houd %s ingedrukt bij een machine om hem te controleren: vloeistofniveaus, radiateur, luchtfilter, smeren. Reinig de radiateur en het luchtfilter met de persluchtblazer en smeer de machines met de vetspuit. Ook je werktuigen en aanhangers moeten gesmeerd worden: het Mechanisch dashboard toont welke aan de beurt zijn. Persluchtblazer, vetspuit en vetpatronen vind je in de winkel, categorie Onderhoud.&#10;3. Spaar je machines: overbelasting, oververhitting, werken met een koude motor en wielslip verslijten ze.&#10;&#10;Vind je het spel te moeilijk, verhoog dan de Levensduur voertuig en de Onderhoudsafstand op het tabblad RMS-INSTELLINGEN van het Mechanisch dashboard."/>
-
         <!-- Charger and diagnostic -->
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
         <text name="rms_charger_function" text="Telwin-lader op een wagen, 150 A bij 12 V, 80 A bij 24 V. Sluit hem bij het voertuig aan om de accu op te laden met de stroom die deze aankan of om starthulp te geven (START, 200 A bij 12 V). Het opladen volgt de tijdsnelheid van het spel."/>
@@ -1028,9 +1016,30 @@
         <text name="rms_diagnostic_querying" text="Wordt opgevraagd"/>
         <text name="rms_diagnostic_waiting" text="Wachten"/>
         <text name="rms_diagnostic_legend_active" text="Actieve foutcode"/>
+        <text name="rms_diagnostic_legend_inactive" text="Inactieve foutcode"/>
+        <text name="rms_diagnostic_legend_system_active" text="Met actieve codes"/>
+        <text name="rms_diagnostic_legend_system_inactive" text="Zonder actieve codes"/>
+        <text name="rms_diagnostic_clear_button" text="Codes wissen"/>
+        <text name="rms_diagnostic_warning" text="WAARSCHUWING"/>
+        <text name="rms_diagnostic_clear_warning" text="Alle foutcodes worden uit het geheugen van de regeleenheid gewist."/>
+        <text name="rms_diagnostic_clear_warning_all" text="Alle foutcodes worden uit het geheugen van alle regeleenheden gewist."/>
+        <text name="rms_diagnostic_accept" text="ACCEPTEREN"/>
+        <text name="rms_diagnostic_cancel" text="ANNULEREN"/>
+        <text name="rms_diagnostic_clear_cleared" text="Het wissen van de foutcodes is voltooid."/>
+        <text name="rms_diagnostic_clear_empty" text="In het geheugen van de regeleenheid zijn geen foutcodes opgeslagen."/>
+        <text name="rms_diagnostic_clear_log_title" text="Foutcodes wissen"/>
+        <text name="rms_diagnostic_clear_log_codes" text="Gewiste codes"/>
+        <text name="rms_diagnostic_log_inactive" text="%s, inactief"/>
         <text name="rms_diagnostic_no_scan" text="Geen scan"/>
         <text name="rms_diagnostic_scan_start" text="Scan starten"/>
         <text name="rms_diagnostic_scan_again" text="Opnieuw scannen"/>
+        <text name="rms_diagnostic_freeze" text="Freeze Frame-gegevens"/>
+        <text name="rms_diagnostic_freeze_date" text="Datum (laatste optreden)"/>
+        <text name="rms_diagnostic_freeze_time" text="Tijdstip (laatste optreden)"/>
+        <text name="rms_diagnostic_freeze_service_hours" text="Bedrijfsuren"/>
+        <text name="rms_diagnostic_freeze_engine_speed" text="Motortoerental"/>
+        <text name="rms_diagnostic_freeze_engine_load" text="Motorbelasting"/>
+        <text name="rms_diagnostic_freeze_speed" text="Voertuigsnelheid"/>
         <text name="rms_diagnostic_help" text="Hulp en onderdelen van de foutcode"/>
         <text name="rms_diagnostic_ecu_label" text="Regeleenheid:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
@@ -1067,7 +1076,6 @@
         <text name="rms_diagnostic_spn_94" text="Brandstoftoevoerdruk"/>
         <text name="rms_diagnostic_spn_110" text="Koelvloeistoftemperatuur"/>
         <text name="rms_diagnostic_spn_111" text="Koelvloeistofniveau"/>
-        <text name="rms_diagnostic_spn_1639" text="Ventilatortoerental"/>
         <text name="rms_diagnostic_spn_168" text="Accuspanning"/>
         <text name="rms_diagnostic_spn_676" text="Gloeirelais"/>
         <text name="rms_diagnostic_spn_167" text="Laadspanning"/>
@@ -1095,6 +1103,8 @@
         <text name="rms_diagnostic_spn_9109" text="Vermogensmodule van de omvormer van de aandrijfmotor"/>
         <text name="rms_diagnostic_spn_9115" text="Onbalans in de fasestromen van de omvormer"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatuur van de aandrijfmotor"/>
+        <text name="rms_diagnostic_spn_9119" text="Temperatuur van de hoogspanningsaccu"/>
+        <text name="rms_diagnostic_spn_5873" text="Oververhittingsindicator van het hybride of elektrische systeem"/>
         <text name="rms_diagnostic_spn_9067" text="Toerentalsensoren van de aandrijfmotor"/>
         <text name="rms_diagnostic_spn_8585" text="Uitgangsspanning van de spanningsomzetter"/>
         <text name="rms_diagnostic_spn_4993" text="Uitgangsstroom van de boordlader"/>
@@ -1111,24 +1121,11 @@
         <text name="rms_diagnostic_fmi_7" text="Mechanisch systeem reageert niet of is ontregeld"/>
         <text name="rms_diagnostic_fmi_12" text="Defect apparaat of onderdeel"/>
         <text name="rms_diagnostic_fmi_14" text="Bijzondere instructies"/>
+        <text name="rms_diagnostic_fmi_15" text="Gegevens boven het normale bereik (minst ernstige niveau)"/>
         <text name="rms_diagnostic_fmi_16" text="Gegevens boven het normale bereik (matig ernstig niveau)"/>
         <text name="rms_diagnostic_fmi_17" text="Gegevens onder het normale bereik (minst ernstige niveau)"/>
         <text name="rms_diagnostic_fmi_18" text="Gegevens onder het normale bereik (matig ernstig niveau)"/>
         <text name="rms_diagnostic_fmi_31" text="Toestand aanwezig"/>
-        <text name="rms_dashboard_code_message" text="%s, %s"/>
-        <text name="rms_dashboard_fmi_0" text="zeer hoge waarde"/>
-        <text name="rms_dashboard_fmi_1" text="zeer lage waarde"/>
-        <text name="rms_dashboard_fmi_2" text="onregelmatige waarde"/>
-        <text name="rms_dashboard_fmi_3" text="te hoge spanning"/>
-        <text name="rms_dashboard_fmi_4" text="te lage spanning"/>
-        <text name="rms_dashboard_fmi_5" text="open circuit"/>
-        <text name="rms_dashboard_fmi_7" text="geen reactie"/>
-        <text name="rms_dashboard_fmi_12" text="defect onderdeel"/>
-        <text name="rms_dashboard_fmi_14" text="ingreep vereist"/>
-        <text name="rms_dashboard_fmi_16" text="hoge waarde"/>
-        <text name="rms_dashboard_fmi_17" text="licht lage waarde"/>
-        <text name="rms_dashboard_fmi_18" text="lage waarde"/>
-        <text name="rms_dashboard_fmi_31" text="storing aanwezig"/>
         <text name="rms_diagnostic_log_title" text="Codes uitlezen"/>
         <text name="rms_diagnostic_log_codes" text="Uitgelezen codes"/>
         <text name="rms_charger_start" text="Lader aansluiten"/>
@@ -1155,9 +1152,6 @@
         <text name="rms_charger_error_voltage" text="Starthulp werkt alleen bij 12 V."/>
         <text name="rms_charger_error_busy" text="Er is al een lader aangesloten."/>
         <text name="rms_charger_error_full" text="Deze accu is al opgeladen."/>
-        <text name="rms_charger_connected" text="Lader aangesloten. Opladen gestart."/>
-        <text name="rms_charger_disconnected" text="Lader losgekoppeld."/>
-        <text name="rms_charger_stopped_motor" text="Laden gestopt: motorstart"/>
         <text name="rms_charger_error_player_distance" text="Loop naar de lader toe."/>
         <text name="rms_charger_mode_start" text="Starthulp geven"/>
         <text name="rms_charger_start_ready" text="START gereed"/>
@@ -1166,7 +1160,6 @@
         <text name="rms_charger_start_countdown" text="Wachten: %d s"/>
         <text name="rms_charger_start_wait" text="Wacht 30 seconden tussen twee startpogingen."/>
         <text name="rms_charger_unplug_before_start" text="Koppel de lader los of kies START voordat je start."/>
-        <text name="rms_charger_start_connected" text="Starthulp (START, 200 A)."/>
         <text name="rms_charger_mode_charge" text="Accu opladen"/>
 
         <!-- Isolator and codes -->
