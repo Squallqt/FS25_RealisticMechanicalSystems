@@ -543,6 +543,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
 
     self.spec_RealisticMechanicalSystems.odometerActionEvents = {}
     self.spec_RealisticMechanicalSystems.fanActionEvents = {}
+    self.spec_RealisticMechanicalSystems.towBarActionEvents = {}
     self.spec_RealisticMechanicalSystems.tripStartKilometers = 0
     RMS_TripFuel.reset(self.spec_RealisticMechanicalSystems)
     self.spec_RealisticMechanicalSystems.odometerShowsTrip = false

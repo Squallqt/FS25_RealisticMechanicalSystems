@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s no requiere limpieza"/>
         <text name="rms_jumper_cables_name" text="Cables de arranque"/>
         <text name="rms_jumper_cables_function" text="Se utilizan para unir dos baterías y arrancar un vehículo con la batería descargada"/>
+        <text name="rms_tow_bar_name" text="Barra de remolque"/>
+        <text name="rms_tow_bar_function" text="La barra de remolque permite remolcar un vehículo descompuesto."/>
         <text name="rms_jumper_cables_action" text="Cables de arranque"/>
         <text name="rms_jumper_cables_connect" text="Conectar los cables"/>
         <text name="rms_jumper_cables_disconnect" text="Desconectar los cables"/>

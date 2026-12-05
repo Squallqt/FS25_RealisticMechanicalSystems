@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s hoeft niet te worden gereinigd"/>
         <text name="rms_jumper_cables_name" text="Startkabels"/>
         <text name="rms_jumper_cables_function" text="Voor het verbinden van twee accu's en het starten van een voertuig met een lege accu"/>
+        <text name="rms_tow_bar_name" text="Sleepstang"/>
+        <text name="rms_tow_bar_function" text="Met een sleepstang kan een defect voertuig worden gesleept."/>
         <text name="rms_jumper_cables_action" text="Startkabels"/>
         <text name="rms_jumper_cables_connect" text="Kabels aansluiten"/>
         <text name="rms_jumper_cables_disconnect" text="Kabels loskoppelen"/>

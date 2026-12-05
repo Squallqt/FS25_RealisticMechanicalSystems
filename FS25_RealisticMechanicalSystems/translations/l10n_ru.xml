@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s не требует очистки"/>
         <text name="rms_jumper_cables_name" text="Пусковые провода"/>
         <text name="rms_jumper_cables_function" text="Используются для соединения аккумуляторов техники и пуска двигателя при разряженной батарее"/>
+        <text name="rms_tow_bar_name" text="Буксировочная штанга"/>
+        <text name="rms_tow_bar_function" text="Буксировочная штанга позволяет буксировать неисправное транспортное средство."/>
         <text name="rms_jumper_cables_action" text="Пусковые провода"/>
         <text name="rms_jumper_cables_connect" text="Подключить провода"/>
         <text name="rms_jumper_cables_disconnect" text="Отключить провода"/>

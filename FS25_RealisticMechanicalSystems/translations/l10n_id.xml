@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s tidak memerlukan pembersihan"/>
         <text name="rms_jumper_cables_name" text="Kabel Starter"/>
         <text name="rms_jumper_cables_function" text="Digunakan untuk menghubungkan dua baterai dan menyalakan kendaraan yang baterainya habis"/>
+        <text name="rms_tow_bar_name" text="Batang derek"/>
+        <text name="rms_tow_bar_function" text="Batang derek digunakan untuk menderek kendaraan yang mogok."/>
         <text name="rms_jumper_cables_action" text="Kabel starter"/>
         <text name="rms_jumper_cables_connect" text="Hubungkan kabel"/>
         <text name="rms_jumper_cables_disconnect" text="Lepas kabel"/>

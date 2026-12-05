@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s nem igényel tisztítást"/>
         <text name="rms_jumper_cables_name" text="Indítókábel"/>
         <text name="rms_jumper_cables_function" text="Járműakkumulátorok összekötésére és lemerült akkumulátorú járművek indítására használható"/>
+        <text name="rms_tow_bar_name" text="Vontatórúd"/>
+        <text name="rms_tow_bar_function" text="A vontatórúddal lerobbant jármű vontatható."/>
         <text name="rms_jumper_cables_action" text="Indítókábel"/>
         <text name="rms_jumper_cables_connect" text="Kábel csatlakoztatása"/>
         <text name="rms_jumper_cables_disconnect" text="Kábel leválasztása"/>

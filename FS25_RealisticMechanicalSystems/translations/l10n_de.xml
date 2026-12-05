@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s benötigt keine Reinigung"/>
         <text name="rms_jumper_cables_name" text="Starthilfekabel"/>
         <text name="rms_jumper_cables_function" text="Werden verwendet, um zwei Batterien zu verbinden und ein Fahrzeug mit entladener Batterie zu starten"/>
+        <text name="rms_tow_bar_name" text="Abschleppstange"/>
+        <text name="rms_tow_bar_function" text="Mit einer Abschleppstange lässt sich ein liegengebliebenes Fahrzeug abschleppen."/>
         <text name="rms_jumper_cables_action" text="Starthilfekabel"/>
         <text name="rms_jumper_cables_connect" text="Kabel anschließen"/>
         <text name="rms_jumper_cables_disconnect" text="Kabel abklemmen"/>

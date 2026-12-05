@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<vehicle type="rmsTowBar">
+    <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
+    <storeData>
+        <name>$l10n_rms_tow_bar_name</name>
+        <functions>
+            <function>$l10n_rms_tow_bar_function</function>
+        </functions>
+        <image>objects/towBar/store_towBar.png</image>
+        <price>138</price>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <category>rmsMaintenance</category>
+        <storeIconRendering><settings cameraXRot="-24" cameraYRot="52"/></storeIconRendering>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_rms_tow_bar_name</typeDesc>
+        <filename>objects/towBar/towBar.i3d</filename>
+        <size width="0.1" length="2.35" height="0.07"/>
+        <components>
+            <component centerOfMass="0 0.0315 0" mass="18"/>
+        </components>
+        <supportsPickUp>true</supportsPickUp>
+        <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT"/>
+        <mapHotspot type="TOOL"/>
+    </base>
+
+    <attachable>
+        <inputAttacherJoints>
+            <inputAttacherJoint node="eye1" jointType="trailer" allowsLowering="false" needsLowering="false" allowAttachFromInside="true"/>
+            <inputAttacherJoint node="eye2" jointType="trailer" allowsLowering="false" needsLowering="false" allowAttachFromInside="true"/>
+        </inputAttacherJoints>
+    </attachable>
+
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2" showOnHud="false"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="2" fieldMultiplier="2"/>
+
+    <tensionBeltObject>
+        <meshNodes>
+            <meshNode node="tubeCollision"/>
+        </meshNodes>
+    </tensionBeltObject>
+
+    <ai>
+        <agentAttachment width="0.1" height="0.07" length="2.35" lengthOffset="0"/>
+    </ai>
+
+    <i3dMappings>
+        <i3dMapping id="towBar_component1" node="0>"/>
+        <i3dMapping id="eye1" node="0>0"/>
+        <i3dMapping id="eye2" node="0>1"/>
+        <i3dMapping id="tubeCollision" node="0>3"/>
+    </i3dMappings>
+</vehicle>

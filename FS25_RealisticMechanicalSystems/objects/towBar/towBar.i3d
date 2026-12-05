@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="source" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="4" filename="towBar_vmask.png"/>
+    <File fileId="5" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="8" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_diffuse.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_normal.png"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_specular.png"/>
+    <File fileId="3" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="2" filename="$data/shared/white_diffuse.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="collision_mat" materialId="1" diffuseColor="0.501961 0.501961 0.501961 1">
+    </Material>
+    <Material name="towBar_black_mat" materialId="2" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.03 0.03 0.031"/>
+      <CustomParameter name="smoothnessScale" value="0.8"/>
+      <CustomParameter name="clearCoatIntensity" value="0.1"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.2"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="towBar.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="towBar_component1" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" linearDamping="0.1" angularDamping="0.1" clipDistance="300" nodeId="9" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
+      <TransformGroup name="eye1" translation="0 0.0315 1.125" rotation="0 90 0" nodeId="10"/>
+      <TransformGroup name="eye2" translation="0 0.0315 -1.125" rotation="0 -90 0" nodeId="11"/>
+      <Shape name="towBar_vis" shapeId="2" clipDistance="150" nodeId="12" castsShadows="true" receiveShadows="true" materialIds="2"/>
+      <Shape name="tubeCollision" shapeId="3" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" nodeId="13" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="eyeCollision1" shapeId="4" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" nodeId="14" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="eyeCollision2" shapeId="5" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" nodeId="15" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+    </Shape>
+  </Scene>
+
+</i3D>

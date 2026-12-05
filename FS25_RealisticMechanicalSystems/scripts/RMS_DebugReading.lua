@@ -1112,7 +1112,7 @@ local function getGear(motor)
     return string.format("%s%s, %s", motor:getGearToDisplay(false), hasGroups and " in range " .. group or "", shifting)
 end
 
----Reads the motor, load, drive train, axles, traction, chassis and overload
+---Reads the motor, load, drive train, tow bar, axles, traction, chassis and overload
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table groups groups of the machine view by title
@@ -1142,8 +1142,20 @@ local function readDrive(vehicle, spec, groups)
     end
     local kinds = {[RMS_Drivetrain.PARK_KIND.LEVER] = "lever", [RMS_Drivetrain.PARK_KIND.AUTOMATIC] = "automatic",
         [RMS_Drivetrain.PARK_KIND.AIR_VALVE] = "air"}
+    local parkBrake = not drive.parkBrake and "off" or RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and "on" or "released by the bar"
     table.insert(rows, itemsRow("Park brake", RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
-        and {item("brake", drive.parkBrake and "on" or "off"), item("kind", kinds[drive.parkKind])} or {item("", "left to the game, option off")}))
+        and {item("brake", parkBrake), item("kind", kinds[drive.parkKind])} or {item("", "left to the game, option off")}))
+    local bar = RMS_TowBar.getLinkingBar(vehicle)
+    if bar ~= nil then
+        local barSpec = bar[RMS_TowBar.SPEC_TABLE_NAME]
+        local other = bar:getRootVehicle()
+        if other == vehicle then
+            other = barSpec.link.vehicle:getRootVehicle()
+        end
+        table.insert(rows, itemsRow("Tow bar", {item("other end", other:getFullName()),
+            item("towed", barSpec.towedVehicle ~= nil and barSpec.towedVehicle:getFullName() or "nobody"),
+            item("bar", string.format("%.0f kg", getMass(bar.rootNode) * 1000))}))
+    end
     local axles = {}
     for _, axle in ipairs(RMS_Drivetrain.getAxleRatios(vehicle)) do
         table.insert(axles, item(axle.label, string.format("%s, up to %.2f", axle.ratio ~= nil and string.format("%.2f to 1", axle.ratio) or "standing",

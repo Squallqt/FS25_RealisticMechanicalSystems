@@ -467,6 +467,22 @@ local function getIsDriverBraking(vehicle)
     return RMS_Drivetrain.getState(vehicle).isDriverBraking
 end
 
+---Returns the brake pedal the driver of a towed machine presses, read as the game reads it with the engine off
+-- @param table vehicle towed vehicle
+-- @return float pedal brake pedal, 0 to 1
+local function getTowedDriverBrakePedal(vehicle)
+    if not vehicle:getIsControlled() then
+        return 0
+    end
+    local axisForward = vehicle.spec_drivable.axisForward
+    if vehicle:getIsManualDirectionChangeActive() then
+        return math.max(-axisForward, 0)
+    elseif vehicle.movingDirection ~= 0 and math.sign(axisForward) ~= vehicle.movingDirection then
+        return math.abs(axisForward)
+    end
+    return 0
+end
+
 ---Returns the steering angle of the machine
 -- @param table vehicle vehicle
 -- @return float angle steering angle (rad)
@@ -890,9 +906,9 @@ end
 
 ---Tells whether the vehicle is towed
 -- @param table vehicle vehicle
--- @return boolean isTowed true when attached
+-- @return boolean isTowed true when attached or towed by a tow bar
 local function getIsTowed(vehicle)
-    return vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() ~= nil
+    return vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() ~= nil or RMS_TowBar.getTowingBar(vehicle) ~= nil
 end
 
 ---Tells whether RMS runs the park brake of this vehicle
@@ -966,6 +982,9 @@ end
 -- @param float brakePedal brake pedal the game asks for
 -- @return float pedal brake pedal
 function RMS_Drivetrain.getParkBrakePedal(vehicle, brakePedal)
+    if RMS_TowBar.getTowingBar(vehicle) ~= nil then
+        return math.max(getTowedDriverBrakePedal(vehicle), getConfig().PARKBRAKE_ROLLING_RESISTANCE)
+    end
     local state = getActingParkState(vehicle)
     if state == nil then
         return brakePedal
@@ -1715,9 +1734,10 @@ function RMS_Drivetrain.registerActionEvents(vehicle, isActiveForInputIgnoreSele
     end
 end
 
----Tells whether the park brake is engaged
+---Tells whether the park brake is engaged, a tow bar releasing that of the machine it tows
 -- @param table vehicle vehicle
 -- @return boolean isEngaged true when engaged
 function RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
     return RMS_Drivetrain.getIsParkBrakeManaged(vehicle) and RMS_Drivetrain.getState(vehicle).parkBrake
+        and RMS_TowBar.getTowingBar(vehicle) == nil
 end

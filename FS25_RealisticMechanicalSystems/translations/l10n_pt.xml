@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s não requer limpeza"/>
         <text name="rms_jumper_cables_name" text="Cabos de arranque"/>
         <text name="rms_jumper_cables_function" text="Utilizados para ligar as baterias dos veículos e auxiliar o arranque de motores com a bateria descarregada"/>
+        <text name="rms_tow_bar_name" text="Barra de reboque"/>
+        <text name="rms_tow_bar_function" text="A barra de reboque permite rebocar um veículo avariado."/>
         <text name="rms_jumper_cables_action" text="Cabos de arranque"/>
         <text name="rms_jumper_cables_connect" text="Ligar os cabos"/>
         <text name="rms_jumper_cables_disconnect" text="Desligar os cabos"/>

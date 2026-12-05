@@ -176,6 +176,7 @@ source(g_currentModDirectory .. "events/RMS_StartEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FieldInspectionEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BatteryIsolatorEvent.lua")
 source(g_currentModDirectory .. "events/RMS_AirBlowerEvent.lua")
+source(g_currentModDirectory .. "events/RMS_TowBarEvent.lua")
 source(g_currentModDirectory .. "events/RMS_JumperCablesEvent.lua")
 source(g_currentModDirectory .. "events/RMS_DrivetrainEvent.lua")
 source(g_currentModDirectory .. "events/RMS_TripResetEvent.lua")
@@ -502,7 +503,7 @@ end
 -- @param table storeItem store item
 -- @param table? vehicle owned machine, nil in the shop
 function RMS_Main.updateShopConfigPaintPrices(screen, storeItem, vehicle)
-    if vehicle ~= nil then
+    if vehicle ~= nil or storeItem.configurations == nil then
         return
     end
     for index, option in ipairs(screen.colorPickers) do
@@ -845,6 +846,28 @@ BuyVehicleData.readStream = Utils.overwrittenFunction(BuyVehicleData.readStream,
 VehicleSaleSystem.onVehicleWillSell = Utils.overwrittenFunction(VehicleSaleSystem.onVehicleWillSell, RMS_Main.onVehicleWillSell)
 VehicleSaleSystem.saveToXMLFile = Utils.overwrittenFunction(VehicleSaleSystem.saveToXMLFile, RMS_Main.saveVehicleSales)
 VehicleSaleSystem.loadFromXMLFile = Utils.overwrittenFunction(VehicleSaleSystem.loadFromXMLFile, RMS_Main.loadVehicleSales)
+AttacherJoints.attachImplementFromInfo = Utils.overwrittenFunction(AttacherJoints.attachImplementFromInfo, function(vehicle, superFunc, info)
+    return RMS_TowBar.attachImplementFromInfo(vehicle, superFunc, info)
+end)
+AttacherJoints.addToPhysics = Utils.overwrittenFunction(AttacherJoints.addToPhysics, function(vehicle, nativeFunc, superFunc)
+    return RMS_TowBar.addHolderToPhysics(vehicle, nativeFunc, superFunc)
+end)
+AttacherJoints.removeFromPhysics = Utils.overwrittenFunction(AttacherJoints.removeFromPhysics, function(vehicle, nativeFunc, superFunc)
+    return RMS_TowBar.removeHolderFromPhysics(vehicle, nativeFunc, superFunc)
+end)
+AttacherJoints.onPreDelete = Utils.prependedFunction(AttacherJoints.onPreDelete, function(vehicle)
+    RMS_TowBar.onHolderPreDelete(vehicle)
+end)
+AttacherJoints.getTotalMass = Utils.overwrittenFunction(AttacherJoints.getTotalMass, function(vehicle, nativeFunc, superFunc, onlyGivenVehicle)
+    local mass = nativeFunc(vehicle, superFunc, onlyGivenVehicle)
+    if not onlyGivenVehicle then
+        mass = mass + RMS_TowBar.getHolderTowedMass(vehicle)
+    end
+    return mass
+end)
+Attachable.isDetachAllowed = Utils.overwrittenFunction(Attachable.isDetachAllowed, function(vehicle, superFunc)
+    return RMS_TowBar.isDetachAllowed(vehicle, superFunc)
+end)
 
 
 RMS_Main.initSpec()

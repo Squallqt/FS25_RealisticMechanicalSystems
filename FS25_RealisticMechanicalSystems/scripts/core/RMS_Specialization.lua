@@ -896,8 +896,7 @@ function RealisticMechanicalSystems.initSpecialization()
     RealisticMechanicalSystems.registerWarrantyConfiguration()
 end
 
----Registers the event listeners of the specialization
--- @param table vehicleType vehicle type
+---
 function RealisticMechanicalSystems.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onPostLoad", RealisticMechanicalSystems)
@@ -915,11 +914,11 @@ function RealisticMechanicalSystems.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onWriteUpdateStream", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onReadUpdateStream", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "saveToXMLFile", RealisticMechanicalSystems)
+    SpecializationUtil.registerEventListener(vehicleType, "onPreRegisterActionEvents", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onRegisterActionEvents", RealisticMechanicalSystems)
 end
 
----Registers the overwritten functions of the specialization
--- @param table vehicleType vehicle type
+---
 function RealisticMechanicalSystems.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getIsTabbable", RealisticMechanicalSystems.getIsTabbable)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "repaintVehicle", RMS_Bodywork.repaintVehicle)
@@ -937,6 +936,7 @@ function RealisticMechanicalSystems.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getCruiseControlSpeed", RealisticMechanicalSystems.getCruiseControlSpeed)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateVehiclePhysics", RMS_Breakdowns.updateVehiclePhysics)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateVehiclePhysics", RMS_Drivetrain.updateVehiclePhysics)
+    SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateVehiclePhysics", RMS_TowBar.updateVehiclePhysics)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateConsumers", RMS_Breakdowns.updateConsumersOverwrite)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateConsumers", RMS_TripFuel.updateConsumers)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getSellPrice", RealisticMechanicalSystems.getSellPrice)
@@ -944,6 +944,7 @@ function RealisticMechanicalSystems.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "onPlayerEnterVehicle", RealisticMechanicalSystems.onPlayerEnterVehicle)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "addToPhysics", RMS_Drivetrain.addToPhysics)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "brake", RMS_Drivetrain.brake)
+    SpecializationUtil.registerOverwrittenFunction(vehicleType, "getIsActive", RMS_TowBar.getIsActive)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "addCutterArea", RealisticMechanicalSystems.addCutterArea)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "processCombineChopperArea", RMS_Breakdowns.processCombineChopperArea)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "setIsSwathActive", RMS_Breakdowns.setIsSwathActive)
@@ -1080,9 +1081,17 @@ function RealisticMechanicalSystems:onDeactivate()
     RMS_Drivetrain.restoreFreeRolling(self)
 end
 
----Registers the specialization action events
--- @param boolean isActiveForInput true when the vehicle takes input
--- @param boolean isActiveForInputIgnoreSelection true when the vehicle takes input, selected or not
+---
+function RealisticMechanicalSystems:onPreRegisterActionEvents(isActiveForInput, isActiveForInputIgnoreSelection)
+    if self.isClient then
+        self:clearActionEventsTable(self.spec_RealisticMechanicalSystems.towBarActionEvents)
+        if isActiveForInputIgnoreSelection then
+            RMS_TowBar.registerActionEvents(self)
+        end
+    end
+end
+
+---
 function RealisticMechanicalSystems:onRegisterActionEvents(isActiveForInput, isActiveForInputIgnoreSelection)
     if not self.isClient then
         return
@@ -1766,12 +1775,13 @@ local function getSmoothedMotorLoad(vehicle, dt)
     spec._smoothedMotorLoad = previous + math.min(dt / (300 + dt), 1) * (load - previous)
 end
 
----Updates the specialization every rendered frame
--- @param float dt time since the last frame (ms)
--- @param any ... further arguments of the event
+---
 function RealisticMechanicalSystems:onUpdate(dt, ...)
     local spec = self.spec_RealisticMechanicalSystems
     self:updateFieldInspectionSound()
+    if self.isClient then
+        RMS_TowBar.updateActionEvents(self)
+    end
     if spec.isExcludedVehicle then return end
 
     RMS_Thermal.shareEngineTemperature(self)

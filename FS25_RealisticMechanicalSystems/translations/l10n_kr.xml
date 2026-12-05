@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s은(는) 청소가 필요하지 않습니다"/>
         <text name="rms_jumper_cables_name" text="점프 케이블"/>
         <text name="rms_jumper_cables_function" text="두 배터리를 연결하여 배터리가 방전된 차량을 시동하는 데 사용됩니다"/>
+        <text name="rms_tow_bar_name" text="견인 바"/>
+        <text name="rms_tow_bar_function" text="견인 바는 고장 난 차량을 견인하는 데 사용됩니다."/>
         <text name="rms_jumper_cables_action" text="점프 케이블"/>
         <text name="rms_jumper_cables_connect" text="케이블 연결"/>
         <text name="rms_jumper_cables_disconnect" text="케이블 분리"/>

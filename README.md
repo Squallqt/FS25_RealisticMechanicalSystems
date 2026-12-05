@@ -5,7 +5,7 @@
 
 In-depth vehicle wear, failure, diagnostics, maintenance, and repair system for Farming Simulator 25.
 
-[![Version](https://img.shields.io/badge/version-1.0.0.0--beta.4-blue.svg)](#)
+[![Version](https://img.shields.io/badge/version-1.0.0.0--beta.5-blue.svg)](#)
 [![FS25](https://img.shields.io/badge/FS25-compatible-green.svg)](https://farming-simulator.com/)
 ![Multiplayer](https://img.shields.io/badge/multiplayer-supported-success.svg)
 ![Languages](https://img.shields.io/badge/languages-27-blue.svg)
@@ -294,6 +294,14 @@ Left connected, what a parked machine loses depends on its electrics. The durati
 - **On an electric machine, worn wiring leaks too**, a little more as it wears, up to the leak of a first stage.
 - **A worn or sulfated battery empties faster on its own**, even disconnected: in six months a sound battery loses about 6 % of its charge, one with half its capacity left about 12 %, one with a quarter 25 %.
 
+### Tow bar
+
+The **tow bar** costs **138 €** in **Objects > Maintenance**. It weighs 18 kg: carry it by hand to where you need it, or strap it onto a trailer. Once a machine holds one of its eyes, it no longer comes off by hand. It gets dirty and wears like any machine, its eyes first.
+
+Hitch the ends in either order: one to the tractor that pulls, the other to the trailer hitch of the broken-down tractor or of its front weight. Each tractor hitches its own end: bring the free eye in front of its hitch and press its attach key.
+
+With both eyes held, the tractor you drive with its engine running tows the other one: it rolls freely whatever its parking brake, its parking brake light off, steers into your tracks and does not brake: your tractor stops both, and its weight counts in what your tractor tows. A player sitting in the towed tractor cannot steer it with the engine off, the bar steers it; it brakes only when that player brakes. When both tractors are driven with their engines running, or none is, neither is towed and each keeps its own brakes. When the towing stops, its parking brake holds again. Each tractor unhitches its own end with its attach key, and can hitch it again at once. A weight holding the bar cannot be detached.
+
 ### Jumper cables and charger
 
 If a battery is too weak to start, jumper cables link both batteries into one circuit: the donor supports the starter and refills the weak battery while they stay connected. The weak battery stays in the circuit and shares the starter with the donor, giving even the charge the cold kept out of reach: a large tractor can start from a smaller machine. If it holds nothing at all, leave the cables on for about a minute first. With the cables in hand, the action names what it does to the machine you aim at: **Connect jumper cables**, or **Disconnect jumper cables** on a machine already connected; moving either machine disconnects them.
@@ -409,6 +417,16 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 | `rms_setClogging <0.0-1.0> [radiator\|airFilter]` | Sets the clogging of the radiator and the air filter, or of the one named: `0` clean, `1` fully clogged. A quarter of the air filter's clogging is embedded dust the Air Blower cannot remove, as in play |
 
 ## Changelog
+
+### v1.0.0.0-beta.5
+
+#### New Shop Items
+
+- Added a tow bar
+
+#### Fixes
+
+- Fixed an error when opening shop items without options
 
 ### v1.0.0.0-beta.4
 

@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="Bu %s temizlik gerektirmiyor"/>
         <text name="rms_jumper_cables_name" text="Akü Takviye Kabloları"/>
         <text name="rms_jumper_cables_function" text="İki aküyü bağlayıp aküsü boş bir aracı çalıştırmak için kullanılır"/>
+        <text name="rms_tow_bar_name" text="Çeki demiri"/>
+        <text name="rms_tow_bar_function" text="Çeki demiri, arızalı bir aracı çekmek için kullanılır."/>
         <text name="rms_jumper_cables_action" text="Akü takviye kabloları"/>
         <text name="rms_jumper_cables_connect" text="Kabloları bağla"/>
         <text name="rms_jumper_cables_disconnect" text="Kabloları çıkar"/>

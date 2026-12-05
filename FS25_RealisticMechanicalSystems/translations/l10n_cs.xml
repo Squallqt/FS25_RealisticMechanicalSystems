@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s不需要清洁"/>
         <text name="rms_jumper_cables_name" text="跨接电缆"/>
         <text name="rms_jumper_cables_function" text="用于连接两块电池，并启动电池电量耗尽的载具"/>
+        <text name="rms_tow_bar_name" text="牵引杆"/>
+        <text name="rms_tow_bar_function" text="牵引杆用于拖走故障车辆。"/>
         <text name="rms_jumper_cables_action" text="跨接电缆"/>
         <text name="rms_jumper_cables_connect" text="连接电缆"/>
         <text name="rms_jumper_cables_disconnect" text="断开电缆"/>

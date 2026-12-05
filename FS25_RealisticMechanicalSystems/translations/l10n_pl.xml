@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s nie potrzebuje czyszczenia"/>
         <text name="rms_jumper_cables_name" text="Przewody rozruchowe"/>
         <text name="rms_jumper_cables_function" text="Służą do połączenia dwóch akumulatorów i uruchomienia pojazdu z rozładowanym akumulatorem"/>
+        <text name="rms_tow_bar_name" text="Drąg holowniczy"/>
+        <text name="rms_tow_bar_function" text="Drąg holowniczy służy do holowania zepsutego pojazdu."/>
         <text name="rms_jumper_cables_action" text="Kable rozruchowe"/>
         <text name="rms_jumper_cables_connect" text="Podłącz kable"/>
         <text name="rms_jumper_cables_disconnect" text="Odłącz kable"/>

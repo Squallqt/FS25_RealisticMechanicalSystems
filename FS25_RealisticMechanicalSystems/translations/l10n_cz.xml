@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s nevyžaduje čištění"/>
         <text name="rms_jumper_cables_name" text="Startovací kabely"/>
         <text name="rms_jumper_cables_function" text="Používají se k propojení baterií vozidel a nastartování vybitých motorů"/>
+        <text name="rms_tow_bar_name" text="Tažná tyč"/>
+        <text name="rms_tow_bar_function" text="Tažná tyč slouží k odtažení porouchaného vozidla."/>
         <text name="rms_jumper_cables_action" text="Startovací kabely"/>
         <text name="rms_jumper_cables_connect" text="Připojit kabely"/>
         <text name="rms_jumper_cables_disconnect" text="Odpojit kabely"/>

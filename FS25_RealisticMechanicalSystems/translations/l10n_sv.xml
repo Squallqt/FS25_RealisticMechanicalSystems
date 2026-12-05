@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s behöver ingen rengöring"/>
         <text name="rms_jumper_cables_name" text="Startkablar"/>
         <text name="rms_jumper_cables_function" text="Används för att koppla ihop två batterier och starta ett fordon med urladdat batteri"/>
+        <text name="rms_tow_bar_name" text="Bogserstång"/>
+        <text name="rms_tow_bar_function" text="En bogserstång används för att bogsera ett fordon som gått sönder."/>
         <text name="rms_jumper_cables_action" text="Startkablar"/>
         <text name="rms_jumper_cables_connect" text="Anslut kablarna"/>
         <text name="rms_jumper_cables_disconnect" text="Koppla ur kablarna"/>

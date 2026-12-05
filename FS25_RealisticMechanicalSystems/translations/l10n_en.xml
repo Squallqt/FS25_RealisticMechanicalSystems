@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s does not require cleaning"/>
         <text name="rms_jumper_cables_name" text="Jumper Cables"/>
         <text name="rms_jumper_cables_function" text="Used to connect two batteries and start a vehicle whose battery is discharged"/>
+        <text name="rms_tow_bar_name" text="Tow bar"/>
+        <text name="rms_tow_bar_function" text="A tow bar is used to tow a broken-down vehicle."/>
         <text name="rms_jumper_cables_action" text="Jumper cables"/>
         <text name="rms_jumper_cables_connect" text="Connect jumper cables"/>
         <text name="rms_jumper_cables_disconnect" text="Disconnect jumper cables"/>

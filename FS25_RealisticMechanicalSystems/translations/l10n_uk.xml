@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s не потребує очищення"/>
         <text name="rms_jumper_cables_name" text="Пускові дроти"/>
         <text name="rms_jumper_cables_function" text="Використовуються, щоб з’єднати два акумулятори й запустити машину з розрядженим акумулятором"/>
+        <text name="rms_tow_bar_name" text="Буксирувальна штанга"/>
+        <text name="rms_tow_bar_function" text="Буксирувальна штанга дозволяє буксирувати несправний транспортний засіб."/>
         <text name="rms_jumper_cables_action" text="Пускові дроти"/>
         <text name="rms_jumper_cables_connect" text="Підключити дроти"/>
         <text name="rms_jumper_cables_disconnect" text="Від’єднати дроти"/>

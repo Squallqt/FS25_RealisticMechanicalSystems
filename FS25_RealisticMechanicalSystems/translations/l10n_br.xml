@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s não requer limpeza"/>
         <text name="rms_jumper_cables_name" text="Cabos auxiliares de partida"/>
         <text name="rms_jumper_cables_function" text="Usados para conectar as baterias dos veículos e dar partida em motores com a bateria descarregada"/>
+        <text name="rms_tow_bar_name" text="Barra de reboque"/>
+        <text name="rms_tow_bar_function" text="A barra de reboque permite rebocar um veículo quebrado."/>
         <text name="rms_jumper_cables_action" text="Cabos auxiliares"/>
         <text name="rms_jumper_cables_connect" text="Conectar os cabos"/>
         <text name="rms_jumper_cables_disconnect" text="Desconectar os cabos"/>

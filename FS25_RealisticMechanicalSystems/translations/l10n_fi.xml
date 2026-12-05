@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s ei tarvitse puhdistusta"/>
         <text name="rms_jumper_cables_name" text="Käynnistyskaapelit"/>
         <text name="rms_jumper_cables_function" text="Käytetään kahden akun yhdistämiseen ja ajoneuvon käynnistämiseen tyhjällä akulla"/>
+        <text name="rms_tow_bar_name" text="Hinaustanko"/>
+        <text name="rms_tow_bar_function" text="Hinaustangolla voidaan hinata rikkoutunut ajoneuvo."/>
         <text name="rms_jumper_cables_action" text="Käynnistyskaapelit"/>
         <text name="rms_jumper_cables_connect" text="Kytke kaapelit"/>
         <text name="rms_jumper_cables_disconnect" text="Irrota kaapelit"/>

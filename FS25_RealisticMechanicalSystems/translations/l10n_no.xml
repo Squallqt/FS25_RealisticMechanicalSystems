@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s trenger ikke rengjøring"/>
         <text name="rms_jumper_cables_name" text="Startkabler"/>
         <text name="rms_jumper_cables_function" text="Brukes til å koble sammen to batterier og starte et kjøretøy med utladet batteri"/>
+        <text name="rms_tow_bar_name" text="Slepestang"/>
+        <text name="rms_tow_bar_function" text="En slepestang brukes til å slepe et kjøretøy som har stoppet."/>
         <text name="rms_jumper_cables_action" text="Startkabler"/>
         <text name="rms_jumper_cables_connect" text="Koble til kablene"/>
         <text name="rms_jumper_cables_disconnect" text="Koble fra kablene"/>

@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s：清掃は不要です"/>
         <text name="rms_jumper_cables_name" text="ブースターケーブル"/>
         <text name="rms_jumper_cables_function" text="二台のバッテリーを接続し、バッテリーが上がった車両を始動するために使用します"/>
+        <text name="rms_tow_bar_name" text="牽引バー"/>
+        <text name="rms_tow_bar_function" text="牽引バーは故障した車両の牽引に使用します。"/>
         <text name="rms_jumper_cables_action" text="ブースターケーブル"/>
         <text name="rms_jumper_cables_connect" text="ケーブルを接続"/>
         <text name="rms_jumper_cables_disconnect" text="ケーブルを外す"/>

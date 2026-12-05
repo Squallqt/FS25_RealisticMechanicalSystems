@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s nu necesită curățare"/>
         <text name="rms_jumper_cables_name" text="Cabluri de pornire"/>
         <text name="rms_jumper_cables_function" text="Folosite pentru conectarea a două baterii și pornirea unui vehicul cu bateria descărcată"/>
+        <text name="rms_tow_bar_name" text="Bară de remorcare"/>
+        <text name="rms_tow_bar_function" text="Bara de remorcare permite remorcarea unui vehicul defect."/>
         <text name="rms_jumper_cables_action" text="Cabluri de pornire"/>
         <text name="rms_jumper_cables_connect" text="Conectează cablurile"/>
         <text name="rms_jumper_cables_disconnect" text="Deconectează cablurile"/>

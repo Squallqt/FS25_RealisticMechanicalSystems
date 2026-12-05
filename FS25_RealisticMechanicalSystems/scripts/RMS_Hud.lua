@@ -1976,7 +1976,7 @@ function RMS_Hud:drawDashboard()
     posX, posY = posX + speedMeter.speedGaugeCenterOffsetX, posY + speedMeter.speedGaugeCenterOffsetY
     local lamp = self:resolveLampColors(spec, lampColors, isRoutine, dashboard.shown, isMotorOn)
     if content.hasParkBrake then
-        lamp.parkBrake = RMS_Drivetrain.getState(vehicle).parkBrake and colors.CRITICAL or colors.DEFAULT
+        lamp.parkBrake = RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and colors.CRITICAL or colors.DEFAULT
     end
 
     local white = FIGURE_COLOR

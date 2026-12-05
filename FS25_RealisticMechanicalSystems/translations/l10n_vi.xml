@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s không cần vệ sinh"/>
         <text name="rms_jumper_cables_name" text="Cáp kích bình"/>
         <text name="rms_jumper_cables_function" text="Dùng để nối hai ắc quy và khởi động xe có ắc quy đã cạn"/>
+        <text name="rms_tow_bar_name" text="Thanh kéo"/>
+        <text name="rms_tow_bar_function" text="Thanh kéo dùng để kéo xe bị hỏng."/>
         <text name="rms_jumper_cables_action" text="Cáp kích bình"/>
         <text name="rms_jumper_cables_connect" text="Nối cáp"/>
         <text name="rms_jumper_cables_disconnect" text="Ngắt cáp"/>

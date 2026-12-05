@@ -657,6 +657,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s non richiede pulizia"/>
         <text name="rms_jumper_cables_name" text="Cavi di avviamento"/>
         <text name="rms_jumper_cables_function" text="Utilizzati per collegare due batterie e avviare un veicolo con la batteria scarica"/>
+        <text name="rms_tow_bar_name" text="Barra di traino"/>
+        <text name="rms_tow_bar_function" text="La barra di traino permette di trainare un veicolo in panne."/>
         <text name="rms_jumper_cables_action" text="Cavi di avviamento"/>
         <text name="rms_jumper_cables_connect" text="Collegare i cavi"/>
         <text name="rms_jumper_cables_disconnect" text="Scollegare i cavi"/>
