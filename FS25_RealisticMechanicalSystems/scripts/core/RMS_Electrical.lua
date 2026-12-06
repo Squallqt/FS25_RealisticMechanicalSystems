@@ -131,7 +131,7 @@ function RMS_Electrical.resolveRating(vehicle)
         rating.starterKw = size(law.STARTER_KW)
     end
 
-    rating.hasCalculators = spec.isElectricVehicle or RMS_Utils.getUsesEngineECUProfile(vehicle)
+    rating.hasCalculators = RMS_DiagnosticTool.getHasControllers(vehicle)
     rating.baseLoadA = (rating.hasCalculators and C.BASE_LOAD_ECU_A or C.BASE_LOAD_A) / series
 
     local workLamps

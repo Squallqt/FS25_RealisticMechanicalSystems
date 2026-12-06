@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Fedélzeti töltő"/>
         <text name="rms_diagnostic_ecu_transmission" text="Váltó"/>
         <text name="rms_diagnostic_ecu_tractor" text="Központi számítógép"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Emelőmű-vezérlés"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hidraulikus vezérlőszelepek"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Műszerfal"/>
         <text name="rms_diagnostic_spn_523612" text="Motor ECU"/>
         <text name="rms_diagnostic_spn_102" text="Töltőnyomás"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Hátsó differenciálzár állapota"/>
         <text name="rms_diagnostic_spn_4084" text="Szeleptolattyú"/>
         <text name="rms_diagnostic_spn_1873" text="Hátsó emelőmű helyzete"/>
+        <text name="rms_diagnostic_spn_1639" text="Ventilátor fordulatszáma"/>
+        <text name="rms_diagnostic_spn_1894" text="A hátsó teljesítményleadó tengely bekapcsolási parancsa"/>
+        <text name="rms_diagnostic_spn_4334" text="AdBlue-adagoló nyomása"/>
+        <text name="rms_diagnostic_spn_1390" text="Üzemanyagszelep bemeneti nyomása"/>
+        <text name="rms_diagnostic_spn_632" text="Üzemanyag-elzáró szelep"/>
     </texts>
 </l10n>

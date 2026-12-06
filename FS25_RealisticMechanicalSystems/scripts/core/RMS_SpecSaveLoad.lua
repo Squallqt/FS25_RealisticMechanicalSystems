@@ -258,25 +258,7 @@ local LOG_CONDITION_XML = {
         read = function(value) return keepKnownIds(RMS_Utils.parseCsvList(value)) end },
     { name = "activeEffects", default = "",
         write = function(data) return data.activeEffects and RMS_Utils.serializeEffectSnapshot(data.activeEffects) or nil end,
-        read = function(value) return RMS_Utils.deserializeEffectSnapshot(value) end },
-    { name = "activeIndicators", default = "",
-        write = function(data)
-            if data.activeIndicators == nil then
-                return nil
-            end
-            local ids = {}
-            for id in pairs(data.activeIndicators) do
-                table.insert(ids, tostring(id))
-            end
-            return table.concat(ids, ",")
-        end,
-        read = function(value)
-            local indicators = {}
-            for _, id in ipairs(RMS_Utils.parseCsvList(value)) do
-                indicators[id] = true
-            end
-            return indicators
-        end }
+        read = function(value) return RMS_Utils.deserializeEffectSnapshot(value) end }
 }
 
 ---Writes the attributes of a log entry or of its condition data
@@ -525,6 +507,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.activeBreakdowns = {}
     self.spec_RealisticMechanicalSystems.activeEffects = {}
     self.spec_RealisticMechanicalSystems.activeIndicators = {}
+    self.spec_RealisticMechanicalSystems.seenBreakdowns = {}
     self.spec_RealisticMechanicalSystems.activeFunctions = {}
     self.spec_RealisticMechanicalSystems.effectStates = {}
 

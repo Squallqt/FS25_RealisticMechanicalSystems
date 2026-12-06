@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="온보드 충전기"/>
         <text name="rms_diagnostic_ecu_transmission" text="변속기"/>
         <text name="rms_diagnostic_ecu_tractor" text="중앙 컴퓨터"/>
+        <text name="rms_diagnostic_ecu_hitch" text="리프트 제어"/>
+        <text name="rms_diagnostic_ecu_valves" text="유압 밸브"/>
         <text name="rms_diagnostic_ecu_dashboard" text="계기판"/>
         <text name="rms_diagnostic_spn_523612" text="엔진 ECU"/>
         <text name="rms_diagnostic_spn_102" text="과급 압력"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="후방 차동 잠금 상태"/>
         <text name="rms_diagnostic_spn_4084" text="밸브 스풀"/>
         <text name="rms_diagnostic_spn_1873" text="후방 리프트 위치"/>
+        <text name="rms_diagnostic_spn_1639" text="팬 속도"/>
+        <text name="rms_diagnostic_spn_1894" text="후방 PTO 연결 명령"/>
+        <text name="rms_diagnostic_spn_4334" text="요소수 정량 분사 장치 압력"/>
+        <text name="rms_diagnostic_spn_1390" text="연료 밸브 입구 압력"/>
+        <text name="rms_diagnostic_spn_632" text="연료 차단 밸브"/>
     </texts>
 </l10n>

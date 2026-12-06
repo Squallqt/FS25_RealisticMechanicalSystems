@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Boordlader"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmissie"/>
         <text name="rms_diagnostic_ecu_tractor" text="Centrale computer"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Hefinrichtingsregeling"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hydraulische ventielen"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Dashboard"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Laaddruk"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Sperstatus van het achterasdifferentieel"/>
         <text name="rms_diagnostic_spn_4084" text="Klepschuif"/>
         <text name="rms_diagnostic_spn_1873" text="Positie van de achterhefinrichting"/>
+        <text name="rms_diagnostic_spn_1639" text="Ventilatortoerental"/>
+        <text name="rms_diagnostic_spn_1894" text="Inschakelcommando van de achterste aftakas"/>
+        <text name="rms_diagnostic_spn_4334" text="Druk van de AdBlue-doseerunit"/>
+        <text name="rms_diagnostic_spn_1390" text="Inlaatdruk van de brandstofklep"/>
+        <text name="rms_diagnostic_spn_632" text="Brandstofafsluitklep"/>
     </texts>
 </l10n>

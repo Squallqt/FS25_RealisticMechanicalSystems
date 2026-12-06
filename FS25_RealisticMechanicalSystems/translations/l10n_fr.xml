@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Chargeur embarqué"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmission"/>
         <text name="rms_diagnostic_ecu_tractor" text="Calculateur central"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Commande du relevage"/>
+        <text name="rms_diagnostic_ecu_valves" text="Distributeurs"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Tableau de bord"/>
         <text name="rms_diagnostic_spn_523612" text="ECU du moteur"/>
         <text name="rms_diagnostic_spn_102" text="Pression de suralimentation"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="État du blocage de différentiel arrière"/>
         <text name="rms_diagnostic_spn_4084" text="Tiroir de valve"/>
         <text name="rms_diagnostic_spn_1873" text="Position du relevage arrière"/>
+        <text name="rms_diagnostic_spn_1639" text="Vitesse du ventilateur"/>
+        <text name="rms_diagnostic_spn_1894" text="Commande d'engagement de la prise de force arrière"/>
+        <text name="rms_diagnostic_spn_4334" text="Pression du doseur d'AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Pression d'entrée de la valve de carburant"/>
+        <text name="rms_diagnostic_spn_632" text="Électrovanne d'arrêt de carburant"/>
     </texts>
 </l10n>

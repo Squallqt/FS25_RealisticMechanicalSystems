@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Bordladegerät"/>
         <text name="rms_diagnostic_ecu_transmission" text="Getriebe"/>
         <text name="rms_diagnostic_ecu_tractor" text="Zentralrechner"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Hubwerksregelung"/>
+        <text name="rms_diagnostic_ecu_valves" text="Steuergeräte"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Armaturenbrett"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladeluftdruck"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Sperrenzustand des Hinterachsdifferenzials"/>
         <text name="rms_diagnostic_spn_4084" text="Ventilschieber"/>
         <text name="rms_diagnostic_spn_1873" text="Position des Heckhubwerks"/>
+        <text name="rms_diagnostic_spn_1639" text="Lüfterdrehzahl"/>
+        <text name="rms_diagnostic_spn_1894" text="Einschaltbefehl der Heckzapfwelle"/>
+        <text name="rms_diagnostic_spn_4334" text="AdBlue-Dosierdruck"/>
+        <text name="rms_diagnostic_spn_1390" text="Eingangsdruck des Kraftstoffventils"/>
+        <text name="rms_diagnostic_spn_632" text="Kraftstoffabsperrventil"/>
     </texts>
 </l10n>

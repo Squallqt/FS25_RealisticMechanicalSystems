@@ -60,7 +60,8 @@ SIMULATION
 - Diesel preheating that takes longer as it gets colder, and its own glow-plug breakdown
 - Exhaust smoke driven by vehicle age, engine wear, load and active faults: black soot, blue oil or white unburnt fuel; a hot engine makes the air shimmer above its pipe, even with no smoke
 - AdBlue on modern diesels, burnt with the diesel and no longer filled by the diesel nozzle; its gauge beside the fuel lights its lamp below 10 %, and Stage IV and V engines lose power below 2.5 % and more once empty, until AdBlue is poured in
-- On machines with an engine controller or an electric drive, the dashboard shows the time since the last service against its interval, the voltage and the gearbox oil temperature where available. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. The power and coolant gauges reach the same height. Older machines show the lamps of their year.
+- On machines with controllers, the dashboard shows the time since the last service against its interval, the voltage and the gearbox oil temperature where available. The drivetrain card shows the rated speed of the PTO or header drive. The symbol turns green when the drive runs. A dash means the speed is unavailable. The card also shows the drive mode and wheel slip where fitted. The power and coolant gauges reach the same height. Older machines show the lamps of their year.
+- Controllers light a lamp for the faults they detect: a gearbox, PTO, front-wheel drive or diff lock fault shows on its own symbol, and the warning triangle flashes as it appears
 - From 1981, the coolant lamp lights orange when the coolant falls to the minimum of the expansion tank, and red for the engine temperature
 - Drivetrain management on tractors: 2WD / 4WD modes, AUTO on tractors from 1993, and differential locks; articulated machines in all-wheel drive at all times
 - Parking brake on every machine: recent CVT and powershift machines apply and release it on their own, the others use a hand brake; left released, the machine can roll down a slope
@@ -84,8 +85,18 @@ Mod for Farming Simulator
 Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog 1.0.0.0-beta.5:
+- Added dashboard fault symbols for the gearbox, PTO, front-wheel drive and diff lock
+- Added a dashboard screen and fault codes to CVT tractors built from 1996 to 1999
+- Added hitch control, remote valves and missing fault codes to the diagnostic tool
+- Added an engine lamp warning for a worn fan clutch on machines from 2006
 - Added a tow bar
+- Changed PTO dropouts, gearbox slip and stuck remote valves to light their lamp as they happen
+- Changed the warning triangle to flash when a controller detects a fault
+- Removed lamps for faults only a controller detects from machines without one
 - Fixed an error when opening shop items without options
+- Fixed fault codes showing as active while their lamp was off
+- Fixed the workshop announcing a fault to identify before any lamp lit
+- Fixed missing gearbox fault codes on semi-powershift tractors
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -140,7 +151,8 @@ SIMULATION
 - Diesel-Vorglühen, das bei Kälte länger dauert, mit eigener Glühkerzenstörung
 - Abgasrauch nach Fahrzeugalter, Motorverschleiß, Last und aktiven Defekten: schwarzer Ruß, blaues Öl oder weißer unverbrannter Kraftstoff; ein warmer Motor lässt die Luft über dem Auspuff flimmern, auch ohne Rauch
 - AdBlue bei modernen Dieselmotoren, mit dem Diesel verbraucht und nicht mehr von der Dieselzapfpistole gefüllt; seine Anzeige neben dem Kraftstoff schaltet unter 10 % die Kontrollleuchte ein, und Motoren der Stufen IV und V verlieren unter 2,5 % Leistung und leer noch mehr, bis AdBlue nachgefüllt wird
-- Bei Maschinen mit Motorsteuergerät oder Elektroantrieb zeigt das Armaturenbrett die Zeit seit der letzten Wartung im Verhältnis zum Intervall sowie die Spannung und, falls vorhanden, die Getriebeöltemperatur. Die Karte zeigt die Nenndrehzahl der Zapfwelle oder des Vorsatzantriebs. Das Symbol leuchtet grün, sobald der Antrieb läuft. Ein Strich zeigt an, dass die Drehzahl nicht verfügbar ist. Je nach Ausstattung erscheinen auch der Antriebsmodus und der Radschlupf. Leistungs- und Kühlmittelanzeige reichen gleich hoch. Ältere Maschinen zeigen die Kontrollleuchten ihres Baujahrs.
+- Bei Maschinen mit Steuergeräten zeigt das Armaturenbrett die Zeit seit der letzten Wartung im Verhältnis zum Intervall sowie die Spannung und, falls vorhanden, die Getriebeöltemperatur. Die Karte zeigt die Nenndrehzahl der Zapfwelle oder des Vorsatzantriebs. Das Symbol leuchtet grün, sobald der Antrieb läuft. Ein Strich zeigt an, dass die Drehzahl nicht verfügbar ist. Je nach Ausstattung erscheinen auch der Antriebsmodus und der Radschlupf. Leistungs- und Kühlmittelanzeige reichen gleich hoch. Ältere Maschinen zeigen die Kontrollleuchten ihres Baujahrs.
+- Steuergeräte melden erkannte Fehler mit einer Kontrollleuchte: Ein Fehler an Getriebe, Zapfwelle, Allradantrieb oder Differenzialsperre erscheint auf dem eigenen Symbol, und das Warndreieck blinkt, sobald er auftritt
 - Ab 1981 leuchtet die Kühlmittelkontrollleuchte orange, wenn das Kühlmittel auf das Minimum des Ausgleichsbehälters fällt, und rot bei zu hoher Motortemperatur
 - Antriebsstrangverwaltung für Traktoren: Hinterradantrieb / Allrad, AUTO bei Traktoren ab Baujahr 1993, und Differentialsperren; knickgelenkte Maschinen fahren immer mit Allrad
 - Feststellbremse an jeder Maschine: Neuere Maschinen mit CVT- oder Powershift-Getriebe ziehen und lösen sie von selbst, die anderen haben eine Handbremse; ist sie gelöst, kann die Maschine am Hang wegrollen
@@ -164,8 +176,18 @@ Mod for Farming Simulator
 Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog 1.0.0.0-beta.5:
+- Fehlersymbole für Getriebe, Zapfwelle, Allradantrieb und Differenzialsperre im Armaturenbrett hinzugefügt
+- Armaturenbrett mit Bildschirm und Fehlercodes für stufenlose Traktoren der Baujahre 1996 bis 1999 hinzugefügt
+- Hubwerksregelung, hydraulische Steuergeräte und fehlende Fehlercodes im Diagnosegerät hinzugefügt
+- Motorkontrollleuchte für eine verschlissene Lüfterkupplung an Maschinen ab 2006 hinzugefügt
 - Abschleppstange hinzugefügt
+- Zapfwellenausfälle, Getriebeschlupf und klemmende hydraulische Steuergeräte geändert: Ihre Kontrollleuchte leuchtet, sobald sie auftreten
+- Warndreieck geändert: Es blinkt, wenn ein Steuergerät einen Fehler erkennt
+- Kontrollleuchten für nur vom Steuergerät erkannte Fehler an Maschinen ohne Steuergerät entfernt
 - Fehler beim Öffnen von Shop-Artikeln ohne Optionen behoben
+- Fehler behoben, durch den Fehlercodes bei ausgeschalteter Kontrollleuchte als aktiv galten
+- Fehler behoben, durch den die Werkstatt einen unbekannten Defekt meldete, bevor eine Kontrollleuchte leuchtete
+- Fehlende Getriebefehlercodes bei Traktoren mit Teillastschaltgetriebe behoben
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -220,7 +242,8 @@ SIMULATION
 - Préchauffage diesel d'autant plus long qu'il fait froid, et sa propre panne de bougies
 - Fumée d'échappement pilotée par l'âge du véhicule, l'usure moteur, la charge et les pannes actives : suie noire, huile bleue ou carburant imbrûlé blanc ; un moteur chaud fait trembler l'air au-dessus de son pot, même sans fumée
 - AdBlue sur les diesels récents, consommé avec le gazole et que le pistolet à gazole ne remplit plus ; sa jauge à côté du carburant allume son voyant sous 10 %, et les moteurs de phase IV et V perdent de la puissance sous 2,5 % et davantage à vide, jusqu'au plein d'AdBlue
-- Avec un calculateur moteur ou une motorisation électrique, le tableau de bord affiche le temps écoulé depuis le dernier entretien par rapport à son intervalle, la tension et la température d’huile de boîte selon l’équipement. La carte transmission indique le régime nominal de la prise de force ou de l’entraînement de coupe. Le symbole passe au vert quand l’entraînement tourne. Un tiret indique un régime indisponible. La carte affiche aussi le mode de transmission et le patinage selon l’équipement. Les jauges de puissance et de température d’eau montent à la même hauteur. Les machines plus anciennes affichent les voyants de leur époque.
+- Sur les machines à calculateurs, le tableau de bord affiche le temps écoulé depuis le dernier entretien par rapport à son intervalle, la tension et la température d’huile de boîte selon l’équipement. La carte transmission indique le régime nominal de la prise de force ou de l’entraînement de coupe. Le symbole passe au vert quand l’entraînement tourne. Un tiret indique un régime indisponible. La carte affiche aussi le mode de transmission et le patinage selon l’équipement. Les jauges de puissance et de température d’eau montent à la même hauteur. Les machines plus anciennes affichent les voyants de leur époque.
+- Les calculateurs allument un voyant pour les défauts qu'ils détectent : un défaut de boîte, de prise de force, de pont avant ou de blocage s'affiche sur son propre symbole, et le triangle clignote quand il apparaît
 - À partir de 1981, le voyant d’eau s’allume en orange quand le liquide de refroidissement tombe au minimum du vase d’expansion, et en rouge pour la température moteur
 - Gestion de transmission sur les tracteurs : modes 2RM / 4RM, AUTO sur les tracteurs dès 1993, et blocages de différentiel ; machines articulées en transmission intégrale permanente
 - Frein de parking sur toutes les machines : les machines récentes à transmission CVT ou Powershift le serrent et le desserrent toutes seules, les autres ont un frein à main ; desserré, la machine peut partir dans la pente
@@ -244,8 +267,18 @@ Mod for Farming Simulator
 Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog 1.0.0.0-beta.5 :
+- Ajout de symboles de défaut au tableau de bord pour la boîte, la prise de force, le pont avant et le blocage
+- Ajout d'un tableau de bord à écran et de codes défaut aux tracteurs à variation continue de 1996 à 1999
+- Ajout de la commande du relevage, des distributeurs et des codes défaut manquants à la valise de diagnostic
+- Ajout du voyant moteur pour un embrayage de ventilateur usé sur les machines à partir de 2006
 - Ajout d'une barre de remorquage
+- Modification de la prise de force qui décroche, de la boîte qui patine et du distributeur bloqué : leur voyant s'allume quand cela se produit
+- Modification du triangle d'alerte : il clignote quand un calculateur détecte un défaut
+- Suppression des voyants de défauts que seul un calculateur détecte sur les machines qui n'en ont pas
 - Correction d'une erreur à l'ouverture des articles du magasin sans option
+- Correction de codes défaut actifs alors que leur voyant était éteint
+- Correction de l'atelier annonçant une panne à identifier avant qu'un voyant ne s'allume
+- Correction des codes défaut de boîte manquants sur les tracteurs semi-powershift
 ]]></fr>
 
     </description>

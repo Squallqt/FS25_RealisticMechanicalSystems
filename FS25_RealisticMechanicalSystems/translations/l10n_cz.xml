@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Palubní nabíječka"/>
         <text name="rms_diagnostic_ecu_transmission" text="Převodovka"/>
         <text name="rms_diagnostic_ecu_tractor" text="Centrální počítač"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Řízení závěsu"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hydraulické rozvaděče"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Palubní deska"/>
         <text name="rms_diagnostic_spn_523612" text="ECU motoru"/>
         <text name="rms_diagnostic_spn_102" text="Plnicí tlak"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Stav uzávěrky zadního diferenciálu"/>
         <text name="rms_diagnostic_spn_4084" text="Šoupátko ventilu"/>
         <text name="rms_diagnostic_spn_1873" text="Poloha zadního závěsu"/>
+        <text name="rms_diagnostic_spn_1639" text="Otáčky ventilátoru"/>
+        <text name="rms_diagnostic_spn_1894" text="Povel k zapnutí zadního vývodového hřídele"/>
+        <text name="rms_diagnostic_spn_4334" text="Tlak dávkovače AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Vstupní tlak palivového ventilu"/>
+        <text name="rms_diagnostic_spn_632" text="Uzavírací ventil paliva"/>
     </texts>
 </l10n>

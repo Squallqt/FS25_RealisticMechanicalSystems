@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Event playing on the clients what a breakdown effect did on the server
+---Event of what a breakdown effect did: played on the clients, or told to the server by the player it happened to
 RMS_EffectSyncEvent = {}
 local RMS_EffectSyncEvent_mt = Class(RMS_EffectSyncEvent, Event)
 
@@ -115,11 +115,15 @@ local CLIENT_EVENTS = {
 
 
 
----Plays the event on a client, or warns its driver of the stop
+---Marks the fault as seen on the server; plays the event on a client, or warns its driver of the stop
 -- @param Connection connection connection the event comes from
 function RMS_EffectSyncEvent:run(connection)
     local vehicle = self.vehicle
     if vehicle == nil or not vehicle:getIsSynchronized() or vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle then
+        return
+    end
+    if not connection:getIsServer() then
+        RMS_Breakdowns.setEffectSeen(vehicle, self.effectId)
         return
     end
     if RMS_Breakdowns.SHAFT_ALARMS[self.effectId] then
@@ -141,4 +145,16 @@ end
 -- @param float? value the lights mask of a flicker, the length in ms of a grind
 function RMS_EffectSyncEvent.send(vehicle, effectId, status, value)
     g_server:broadcastEvent(RMS_EffectSyncEvent.new(vehicle, effectId, status, value), nil, nil, vehicle)
+end
+
+
+---Marks as seen the fault of an effect that happened to the local player, on the server or through it
+-- @param table vehicle root vehicle
+-- @param string effectId effect
+function RMS_EffectSyncEvent.sendSeen(vehicle, effectId)
+    if vehicle.isServer then
+        RMS_Breakdowns.setEffectSeen(vehicle, effectId)
+    else
+        g_client:getServerConnection():sendEvent(RMS_EffectSyncEvent.new(vehicle, effectId, "SEEN"))
+    end
 end

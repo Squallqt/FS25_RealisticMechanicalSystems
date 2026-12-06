@@ -553,6 +553,28 @@ local ABUSE_READINGS = {
     oil = "unsuited engine oil", header_engagement = "header started above idle", oil_pressure = "oil pressure too low",
 }
 
+---Returns what the controllers make of a breakdown they see
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @param string breakdownId breakdown
+-- @param table breakdown state of the breakdown
+-- @param table definition definition of the breakdown
+-- @return string text reading
+local function getControllerReading(vehicle, spec, breakdownId, breakdown, definition)
+    if not RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
+        return "no controller sees it on this machine: no lamp, no code"
+    end
+    local isEvent = definition.seenBy == "event"
+    if spec.seenBreakdowns[breakdownId] then
+        return isEvent and "its controller saw it happen: lamp and code until the engine stops"
+            or "its controller sees it: lamp and code"
+    end
+    if #RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown) == 0 then
+        return "its controller does not see it at this severity"
+    end
+    return isEvent and "its controller waits to see it happen" or "its controller does not see it now"
+end
+
 ---Reads the faults, lamps, codes and effects
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
@@ -582,6 +604,9 @@ local function readFaults(vehicle, spec, reading)
         end
         table.insert(flags, breakdown.isVisible and "seen" or "hidden")
         table.insert(flags, SOURCES[breakdown.source])
+        if definition.seenBy ~= nil then
+            table.insert(notes, getControllerReading(vehicle, spec, breakdownId, breakdown, definition))
+        end
         table.insert(flags, breakdown.isSelectedForRepair and "selected for repair" or "not selected")
 
         local progress = R.getStageProgress(definition, breakdown)

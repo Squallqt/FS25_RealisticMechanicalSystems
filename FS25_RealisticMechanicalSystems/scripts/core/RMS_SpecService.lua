@@ -875,12 +875,32 @@ function RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId)
         return spec.isElectricVehicle
     elseif indicatorId == "fanReversal" then
         return spec.hasReversibleFan
+    elseif indicatorId == "gearbox" then
+        return RMS_Utils.getHasDashboardScreen(vehicle) and RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "transmission")
+    elseif indicatorId == "pto" then
+        return RMS_Utils.getHasDashboardScreen(vehicle) and RMS_Utils.getHasPtoDisplay(vehicle)
+    elseif indicatorId == "diffLock" or indicatorId == "frontDrive" then
+        return RMS_Utils.getHasDashboardScreen(vehicle) and RMS_Drivetrain.getIsAvailable(vehicle)
+            and (indicatorId == "diffLock" or RMS_Drivetrain.getHasCenterDifferential(vehicle))
     elseif indicatorId == "oil" and RMS_Fluids.getCapacity(vehicle, "engineOil") <= 0 then
         return false
     elseif indicatorId == "transmission" and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not spec.isTruck then
         return false
     end
     return TELLTALE_YEARS[indicatorId] <= spec.year
+end
+
+---Returns the telltale a fault lights, the warning when the dashboard has no other for it
+-- @param table vehicle vehicle
+-- @param string indicatorId telltale the fault declares
+-- @return string indicatorId telltale it lights
+function RealisticMechanicalSystems.getFaultTelltale(vehicle, indicatorId)
+    -- the transmission telltale shows its oil temperature alone
+    if indicatorId == "transmission"
+        or RMS_Breakdowns.FAULT_SYMBOLS[indicatorId] and not RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId) then
+        return "warning"
+    end
+    return indicatorId
 end
 
 ---Tells whether the coolant level sensor of a machine reads a low level
@@ -891,16 +911,33 @@ function RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle)
         and vehicle.spec_RealisticMechanicalSystems.coolantLevel <= 1 - RMS_Config.THERMAL.COOLANT_RESERVE
 end
 
+---Tells whether the controllers saw a breakdown: seeing it now, or its code kept in their memory
+-- @param table vehicle vehicle
+-- @param string breakdownId breakdown
+-- @return boolean isSeen true when they saw it
+local function getIsSeenByControllers(vehicle, breakdownId)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if spec.seenBreakdowns[breakdownId] then
+        return true
+    end
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
+        if entry.breakdownId == breakdownId then
+            return true
+        end
+    end
+    return false
+end
+
 ---Tells whether a machine lights a telltale for an unidentified fault
 -- @param table vehicle vehicle
 -- @return boolean hasWarning true when it lights one
 function RealisticMechanicalSystems.getHasUnidentifiedWarning(vehicle)
     for breakdownId, breakdown in pairs(vehicle:getActiveBreakdowns()) do
         local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        if definition.isPartFault and breakdown.isActive and not breakdown.isVisible then
+        if definition.isPartFault and breakdown.isActive and not breakdown.isVisible
+            and (definition.seenBy == nil or getIsSeenByControllers(vehicle, breakdownId)) then
             for _, indicator in ipairs(RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown)) do
-                -- A gearbox fault lights the warning, not the oil temperature lamp
-                local lampId = indicator.id == "transmission" and "warning" or indicator.id
+                local lampId = RealisticMechanicalSystems.getFaultTelltale(vehicle, indicator.id)
                 if RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, lampId) then
                     return true
                 end
@@ -1232,7 +1269,6 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
             activeBreakdowns = RMS_Utils.deepCopy(self:getActiveBreakdowns()),
             selectedBreakdowns = selectedBreakdowns,
             activeEffects = RMS_Utils.shallowCopy(spec.activeEffects),
-            activeIndicators = RMS_Utils.shallowCopy(spec.activeIndicators),
             reliability = spec.reliability,
             wearExcess = wearExcess,
             wearCauses = wearCauses

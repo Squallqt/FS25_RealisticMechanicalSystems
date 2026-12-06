@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Carregador de bordo"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmissão"/>
         <text name="rms_diagnostic_ecu_tractor" text="Computador central"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Controlo do elevador"/>
+        <text name="rms_diagnostic_ecu_valves" text="Distribuidores"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Painel de instrumentos"/>
         <text name="rms_diagnostic_spn_523612" text="ECU do motor"/>
         <text name="rms_diagnostic_spn_102" text="Pressão de sobrealimentação"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Estado do bloqueio do diferencial traseiro"/>
         <text name="rms_diagnostic_spn_4084" text="Corrediça da válvula"/>
         <text name="rms_diagnostic_spn_1873" text="Posição do elevador traseiro"/>
+        <text name="rms_diagnostic_spn_1639" text="Velocidade do ventilador"/>
+        <text name="rms_diagnostic_spn_1894" text="Comando de engate da tomada de força traseira"/>
+        <text name="rms_diagnostic_spn_4334" text="Pressão do doseador de AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Pressão de entrada da válvula de combustível"/>
+        <text name="rms_diagnostic_spn_632" text="Válvula de corte de combustível"/>
     </texts>
 </l10n>

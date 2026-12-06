@@ -26,15 +26,16 @@
       <slice id="picto_particulateFilter" uvs="148px 468px 40px 40px" />
       <slice id="picto_pto" uvs="360px 388px 46px 46px" />
       <slice id="picto_serviceBook" uvs="196px 468px 40px 40px" />
-      <slice id="picto_transmissionTemperature" uvs="244px 468px 40px 40px" />
+      <slice id="picto_transmissionFault" uvs="244px 468px 40px 40px" />
+      <slice id="picto_transmissionTemperature" uvs="292px 468px 40px 40px" />
       <slice id="picto_wheelSlip" uvs="416px 388px 48px 48px" />
-      <slice id="picto_wrench" uvs="292px 468px 40px 40px" />
+      <slice id="picto_wrench" uvs="340px 468px 40px 40px" />
       <slice id="preheat" uvs="472px 388px 48px 48px" />
       <slice id="reliability" uvs="84px 388px 72px 72px" />
       <slice id="stroke" uvs="4px 356px 1px 3px" />
       <slice id="tile_fwd" uvs="4px 244px 134px 48px" />
       <slice id="tractionBattery" uvs="528px 388px 43px 43px" />
-      <slice id="warning" uvs="340px 468px 38px 38px" />
+      <slice id="warning" uvs="388px 468px 38px 38px" />
       <slice id="window" uvs="4px 300px 48px 48px" />
    </slices>
 </texture>

@@ -322,8 +322,7 @@ local function getTransmissionType(vehicle)
     end
 
     local hasGears = motor.forwardGears ~= nil or motor.backwardGears ~= nil
-    local POWERSHIFT = VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
-    if motor.gearType == POWERSHIFT or motor.groupType == POWERSHIFT then
+    if RMS_Utils.getIsPowershift(motor) then
         return hasGears and TYPES.MANUAL_POWERSHIFT or TYPES.POWERSHIFT
     elseif motor.minForwardGearRatio ~= nil then
         return TYPES.VARIABLE
@@ -630,7 +629,8 @@ local function getSyncGroups()
             watch("isHeaderSlipping"), watch("isPtoShaftBent"),
             { read = readSystemsSync, hasMoved = haveSystemsMoved } } },
         { group = GROUP.BREAKDOWNS, watches = {
-            watch(function(_, spec) return serializeBreakdownsForDirtyCheck(spec.activeBreakdowns) end), mapText("preventiveParts") } },
+            watch(function(_, spec) return serializeBreakdownsForDirtyCheck(spec.activeBreakdowns) end), mapText("preventiveParts"),
+            watch(function(_, spec) return RealisticMechanicalSystems.getSeenBreakdownsText(spec) end) } },
         { group = GROUP.SERVICE_PROGRESS, watches = {
             watch("pendingProgressElapsedTime", 500.0), watch("pendingProgressStepIndex"), watch("pendingProgressTotalTime", 500.0) } }
     }
@@ -846,7 +846,6 @@ local LOG_CONDITION_ATTRIBUTES = {
     { "activeBreakdowns", "STRING", "Breakdowns on the machine, encoded" },
     { "selectedBreakdowns", "STRING", "Breakdowns chosen for repair" },
     { "activeEffects", "STRING", "Effects the breakdowns had" },
-    { "activeIndicators", "STRING", "Warning lights lit" },
     { "reliability", "FLOAT", "Reliability of the make" },
     { "systems", "STRING", "Condition and switch of each system" },
     { "partWear", "STRING", "Wear of each part" },
@@ -2000,6 +1999,7 @@ function RealisticMechanicalSystems:rmsUpdate(dt)
     spec.faultMemoryTimer = spec.faultMemoryTimer - dt
     if spec.faultMemoryTimer <= 0 then
         spec.faultMemoryTimer = 1000
+        RealisticMechanicalSystems.updateSeenBreakdowns(self)
         -- the controllers record codes only while the machine is switched on
         if self:getMotorState() ~= MotorState.OFF then
             RMS_FaultMemory.update(self)

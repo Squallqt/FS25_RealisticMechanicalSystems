@@ -148,7 +148,7 @@ local function conditionEncoded(key, serialize, deserialize)
     }
 end
 
--- fields of a maintenance log entry, in their saved order
+-- fields of a maintenance log entry, in their sent order
 local LOG_ENTRY_FIELDS = {
     entryNumber("id", 0),
     {
@@ -171,8 +171,6 @@ local LOG_ENTRY_FIELDS = {
     conditionNumber("condition", 1),
     conditionNumber("service", 1),
     conditionNumber("reliability", 1),
-    -- Kept empty, older saves wrote here
-    { write = function() return "" end },
     conditionEncoded("systems",
         function(systems) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(systems)) end,
         function(text) return RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(text)) end),
@@ -186,22 +184,6 @@ local LOG_ENTRY_FIELDS = {
     conditionEncoded("selectedBreakdowns",
         function(ids) return table.concat(ids, ",") end,
         function(text) return RMS_Utils.parseCsvList(text) end),
-    conditionEncoded("activeIndicators",
-        function(indicators)
-            local ids = {}
-            for id in pairs(indicators) do
-                table.insert(ids, tostring(id))
-            end
-            table.sort(ids)
-            return table.concat(ids, ",")
-        end,
-        function(text)
-            local indicators = {}
-            for _, id in ipairs(RMS_Utils.parseCsvList(text)) do
-                indicators[id] = true
-            end
-            return indicators
-        end),
     {
         write = function(entry) return RMS_Utils.encodeDelimitedString(RMS_Utils.serializeInvoice(entry.invoice)) end,
         read = function(entry, _, raw) entry.invoice = RMS_Utils.deserializeInvoice(RMS_Utils.decodeDelimitedString(raw)) end
@@ -319,7 +301,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean hasScreen true with a screen
 function RMS_Utils.getHasDashboardScreen(vehicle)
-    return vehicle.spec_RealisticMechanicalSystems.isElectricVehicle or RMS_Utils.getUsesEngineECUProfile(vehicle)
+    return RMS_DiagnosticTool.getHasControllers(vehicle)
 end
 
 ---Returns the attached combine module that drives a header
@@ -2133,6 +2115,32 @@ local function getStoreConsumerFillTypes(storeItem, configurations)
     return fillTypes
 end
 
+local storeVariators = {}
+
+---Tells whether a shop configuration is a tractor with a continuously variable transmission, read as the game loads its motor
+-- @param table storeItem store item
+-- @param table? configurations configurations picked
+-- @return boolean isCVTTractor true for one
+local function getIsStoreCVTTractor(storeItem, configurations)
+    if not RMS_Drivetrain.getIsStoreItemInCategories(storeItem, RMS_Fluids.TRACTOR_CATEGORIES) then
+        return false
+    end
+    local motor = configurations ~= nil and configurations.motor or nil
+    local cacheKey = storeItem.xmlFilename .. "|" .. tostring(motor)
+    if storeVariators[cacheKey] == nil then
+        local xmlFile = XMLFile.load("RMS_StoreTransmission", storeItem.xmlFilename)
+        local key = ConfigurationUtil.getXMLConfigurationKey(xmlFile, motor, "vehicle.motorized.motorConfigurations.motorConfiguration",
+            "vehicle.motorized", "motor") .. ".transmission"
+        if not xmlFile:hasProperty(key) then
+            key = "vehicle.motorized.motorConfigurations.motorConfiguration(0).transmission"
+        end
+        storeVariators[cacheKey] = xmlFile:getString(key .. "#minForwardGearRatio") ~= nil
+            and xmlFile:getString(key .. "#maxForwardGearRatio") ~= nil
+        xmlFile:delete()
+    end
+    return storeVariators[cacheKey]
+end
+
 ---Returns the ease of service class of an owned machine or of a shop configuration
 -- @param table? vehicle owned machine
 -- @param table? storeItem store item
@@ -2147,8 +2155,8 @@ function RMS_Utils.getServiceAccessKey(vehicle, storeItem, configurations)
         local fillTypes = getStoreConsumerFillTypes(storeItem, configurations)
         local year, source = RMS_ProductionYear.getYear(storeItem)
         isElectric = fillTypes.ELECTRICCHARGE == true and fillTypes.DIESEL == nil and fillTypes.METHANE == nil
-        hasControllers = isElectric
-            or RMS_Utils.getHasEngineECU(fillTypes.DEF == true, year, source ~= RMS_ProductionYear.SOURCE.UNKNOWN)
+        hasControllers = RMS_Utils.getHasControllers(isElectric, fillTypes.DEF == true, year,
+            source ~= RMS_ProductionYear.SOURCE.UNKNOWN, getIsStoreCVTTractor, storeItem, configurations)
     end
     return isElectric and "COMPLEX" or hasControllers and "STANDARD" or "SIMPLE"
 end
@@ -3290,6 +3298,14 @@ function RMS_Utils.hasCVTAddon(vehicle)
     return config ~= 0 and config ~= 8
 end
 
+---Tells whether a motor shifts its gears or ranges under load
+-- @param table motor motor
+-- @return boolean isPowershift true under load
+function RMS_Utils.getIsPowershift(motor)
+    local POWERSHIFT = VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+    return motor.gearType == POWERSHIFT or motor.groupType == POWERSHIFT
+end
+
 ---Tells whether the vehicle runs a continuously variable transmission
 -- @param table vehicle vehicle
 -- @return boolean hasCVT true with one
@@ -3324,6 +3340,19 @@ end
 -- @return boolean hasECU true with an ECU
 function RMS_Utils.getHasEngineECU(usesDef, year, isYearKnown)
     return usesDef or isYearKnown and (tonumber(year) or 0) >= 2000
+end
+
+---Tells whether a machine carries controllers, by its drive, its AdBlue and its year
+-- @param boolean isElectric true for an electric machine
+-- @param boolean usesDef true when it burns AdBlue
+-- @param integer year production year
+-- @param boolean isYearKnown true when the year is known
+-- @param function getIsCVTTractor tells whether it is a tractor with a continuously variable transmission
+-- @param any ... arguments of that function
+-- @return boolean hasControllers true with controllers
+function RMS_Utils.getHasControllers(isElectric, usesDef, year, isYearKnown, getIsCVTTractor, ...)
+    return isElectric or RMS_Utils.getHasEngineECU(usesDef, year, isYearKnown)
+        or isYearKnown and year >= RMS_Config.DIAGNOSTIC.CVT_CONTROLLERS_YEAR and getIsCVTTractor(...)
 end
 
 ---Tells whether an engine uses the shared ECU profile

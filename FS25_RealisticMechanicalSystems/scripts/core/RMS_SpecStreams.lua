@@ -370,6 +370,7 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     -- breakdowns
     streamWriteString(streamId, RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
     streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.preventiveParts))
+    streamWriteString(streamId, RealisticMechanicalSystems.getSeenBreakdownsText(spec))
 
     -- service progress
     streamWriteInt32(streamId, spec.pendingProgressStepIndex)
@@ -458,6 +459,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     -- breakdowns
     spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(streamReadString(streamId))
     spec.preventiveParts = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+    spec.seenBreakdowns = RealisticMechanicalSystems.readSeenBreakdowns(streamReadString(streamId))
 
     -- service progress
     spec.pendingProgressStepIndex = streamReadInt32(streamId)
@@ -557,6 +559,7 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS) ~= 0) then
             streamWriteString(streamId, RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
             streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.preventiveParts))
+            streamWriteString(streamId, RealisticMechanicalSystems.getSeenBreakdownsText(spec))
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.SERVICE_PROGRESS) ~= 0) then
@@ -653,6 +656,7 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
         if streamReadBool(streamId) then
             spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(streamReadString(streamId))
             spec.preventiveParts = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+            spec.seenBreakdowns = RealisticMechanicalSystems.readSeenBreakdowns(streamReadString(streamId))
             self:recalculateAndApplyEffects()
             self:recalculateAndApplyIndicators()
         end

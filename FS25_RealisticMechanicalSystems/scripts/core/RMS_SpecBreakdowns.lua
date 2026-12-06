@@ -585,90 +585,108 @@ function RealisticMechanicalSystems:recalculateAndApplyEffects(noSideNotificatio
     self:recalculateAndApplyIndicators()
 end
 
+---Returns whether a lamp condition holds
+-- @param any condition boolean, or function of the vehicle
+-- @param table vehicle vehicle
+-- @return boolean holds true when it holds
+local function getConditionHolds(condition, vehicle)
+    if type(condition) == "function" then
+        return condition(vehicle)
+    end
+    return condition
+end
+
+---Returns a test that holds when one of its conditions holds
+-- @param table conditions conditions
+-- @return function test tells it for a vehicle
+local function getAnyHolds(conditions)
+    return function(vehicle)
+        for _, condition in ipairs(conditions) do
+            if getConditionHolds(condition, vehicle) then
+                return true
+            end
+        end
+        return false
+    end
+end
+
 ---Rebuilds the dashboard indicators from the active breakdowns
 function RealisticMechanicalSystems:recalculateAndApplyIndicators()
     local spec = self.spec_RealisticMechanicalSystems
-
-    spec.activeIndicators = {} 
-    if spec.isExcludedVehicle then return end
-
-    local aggregatedIndicatorData = {} 
-
-    for id, breakdown in pairs(self:getActiveBreakdowns()) do
-        local stageData = RMS_Breakdowns.BreakdownRegistry[id].stages[breakdown.stage]
-
-        if stageData.indicators then
-            for _, indicatorDef in ipairs(RMS_Utils.getBranchItems(stageData.indicators, breakdown)) do
-                local id = indicatorDef.id
-                
-                if aggregatedIndicatorData[id] == nil then
-                    aggregatedIndicatorData[id] = {
-                        color = indicatorDef.color,
-                        switchOnConditions = {},
-                        switchOffConditions = {},
-                        blinkWhileActive = false
-                    }
-                end
-
-                local currentData = aggregatedIndicatorData[id]
-
-                local newPriority = RMS_Breakdowns.COLOR_PRIORITY[indicatorDef.color]
-                local existingPriority = RMS_Breakdowns.COLOR_PRIORITY[currentData.color]
-                
-                if newPriority > existingPriority then
-                    currentData.color = indicatorDef.color
-                end
-
-                if indicatorDef.switchOn then
-                    table.insert(currentData.switchOnConditions, indicatorDef.switchOn)
-                end
-                if indicatorDef.switchOff then
-                    table.insert(currentData.switchOffConditions, indicatorDef.switchOff)
-                end
-                currentData.blinkWhileActive = currentData.blinkWhileActive or indicatorDef.blinkWhileActive == true
-            end
-        end
+    spec.activeIndicators = {}
+    if spec.isExcludedVehicle then
+        return
     end
 
-    for id, data in pairs(aggregatedIndicatorData) do
-        local finalIndicator = {
-            color = data.color,
-            isActive = false,
-            blinkWhileActive = data.blinkWhileActive,
-        }
-
-        finalIndicator.switchOn = function(vehicle)
-            for _, condition in ipairs(data.switchOnConditions) do
-                local result = false
-                if type(condition) == 'function' then
-                    result = condition(vehicle)
-                elseif type(condition) == 'boolean' then
-                    result = condition
-                end
-                
-                if result then
-                    return true
-                end
+    local priority = RMS_Breakdowns.COLOR_PRIORITY
+    for breakdownId, breakdown in pairs(self:getActiveBreakdowns()) do
+        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+        for _, lamp in ipairs(RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown)) do
+            local indicator = spec.activeIndicators[lamp.id]
+            if indicator == nil then
+                local switchOnConditions, switchOffConditions = {}, {}
+                indicator = { color = RMS_Breakdowns.COLORS.DEFAULT, isActive = false, blinkWhileActive = false,
+                    switchOnConditions = switchOnConditions, switchOffConditions = switchOffConditions, seenColors = {},
+                    switchOn = getAnyHolds(switchOnConditions), switchOff = getAnyHolds(switchOffConditions) }
+                spec.activeIndicators[lamp.id] = indicator
             end
-            return false
-        end
-
-        finalIndicator.switchOff = function(vehicle)
-            for _, condition in ipairs(data.switchOffConditions) do
-                local result = false
-                if type(condition) == 'function' then
-                    result = condition(vehicle)
-                elseif type(condition) == 'boolean' then
-                    result = condition
+            -- a lamp a controller lights follows what it sees
+            if definition.seenBy ~= nil then
+                indicator.seenColors[breakdownId] = lamp.color
+            else
+                if priority[lamp.color] > priority[indicator.color] then
+                    indicator.color = lamp.color
                 end
-                
-                if result then
-                    return true
-                end
+                table.insert(indicator.switchOnConditions, lamp.switchOn)
+                table.insert(indicator.switchOffConditions, lamp.switchOff)
             end
-            return false
+            indicator.blinkWhileActive = indicator.blinkWhileActive or lamp.blinkWhileActive == true
         end
-
-        spec.activeIndicators[id] = finalIndicator
     end
+end
+
+---Updates the breakdowns the controllers see, on the server
+-- @param table vehicle vehicle
+function RealisticMechanicalSystems.updateSeenBreakdowns(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local isSwitchedOn = vehicle:getMotorState() ~= MotorState.OFF
+    local seen = {}
+    for breakdownId, breakdown in pairs(vehicle:getActiveBreakdowns()) do
+        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+        if definition.seenBy ~= nil and breakdown.isActive
+            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
+            local lamps = RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown)
+            -- switched off, the controllers forget what they saw happen
+            local isSeen, isOut = isSwitchedOn and spec.seenBreakdowns[breakdownId] == true, false
+            for _, lamp in ipairs(lamps) do
+                isSeen = isSeen or definition.seenBy == "measure" and getConditionHolds(lamp.switchOn, vehicle)
+                isOut = isOut or getConditionHolds(lamp.switchOff, vehicle)
+            end
+            seen[breakdownId] = #lamps > 0 and isSeen and not isOut or nil
+        end
+    end
+    spec.seenBreakdowns = seen
+end
+
+---Returns the breakdowns the controllers see, as one sorted text
+-- @param table spec RMS specialization of the vehicle
+-- @return string text breakdowns separated by commas
+function RealisticMechanicalSystems.getSeenBreakdownsText(spec)
+    local ids = {}
+    for breakdownId in pairs(spec.seenBreakdowns) do
+        table.insert(ids, breakdownId)
+    end
+    table.sort(ids)
+    return table.concat(ids, ",")
+end
+
+---Returns the breakdowns the controllers see, read from their text
+-- @param string text breakdowns separated by commas
+-- @return table seen true by breakdown
+function RealisticMechanicalSystems.readSeenBreakdowns(text)
+    local seen = {}
+    for _, breakdownId in ipairs(RMS_Utils.parseCsvList(text)) do
+        seen[breakdownId] = true
+    end
+    return seen
 end

@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Ombordlader"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmisjon"/>
         <text name="rms_diagnostic_ecu_tractor" text="Sentraldatamaskin"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Løftestyring"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hydraulikkventiler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Instrumentpanel"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladetrykk"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Status for bakakselens differensialsperre"/>
         <text name="rms_diagnostic_spn_4084" text="Ventilsleide"/>
         <text name="rms_diagnostic_spn_1873" text="Bakløftets posisjon"/>
+        <text name="rms_diagnostic_spn_1639" text="Viftehastighet"/>
+        <text name="rms_diagnostic_spn_1894" text="Innkoblingskommando for bakre kraftuttak"/>
+        <text name="rms_diagnostic_spn_4334" text="Trykk i AdBlue-doseringsenheten"/>
+        <text name="rms_diagnostic_spn_1390" text="Inngangstrykk ved drivstoffventilen"/>
+        <text name="rms_diagnostic_spn_632" text="Drivstoffstengeventil"/>
     </texts>
 </l10n>

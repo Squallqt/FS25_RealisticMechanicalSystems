@@ -972,18 +972,27 @@ end
 -- a ratio a hundred times longer leaves the wheels no drive at all
 VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinMaxGearRatio, function(self, superFunc)
     local minRatio, maxRatio = superFunc(self)
-    local spec = getLoadedSpec(self.vehicle)
+    local vehicle = self.vehicle
+    local spec = getLoadedSpec(vehicle)
     if spec == nil then
         return minRatio, maxRatio
     end
     local effects = spec.activeEffects
 
+    local isDriven = vehicle.isServer and self.lastAcceleratorPedal ~= 0
     local clutchSlip = effects.TRANSMISSION_SLIP_EFFECT
     if clutchSlip ~= nil then
         if clutchSlip.value >= 1 then
+            if isDriven then
+                RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_EFFECT")
+            end
             return minRatio * 100, maxRatio * 100
         end
         local slip = getClutchSlip(self, spec, clutchSlip.value, minRatio)
+        -- the ratio the wheels get against the one asked, below its limit
+        if isDriven and 1 / (1 + slip) < RMS_Config.DIAGNOSTIC.SLIP_LIMIT_RATIO then
+            RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_EFFECT")
+        end
         minRatio, maxRatio = minRatio * (1 + slip), maxRatio * (1 + slip)
     end
 
@@ -991,13 +1000,19 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
     local variatorSlip = effects.CVT_SLIP_EFFECT
     if variatorSlip ~= nil and self.minForwardGearRatio ~= nil then
         if variatorSlip.value >= 1 then
+            if isDriven then
+                RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_EFFECT")
+            end
             return minRatio * 100, maxRatio * 100
         end
         minRatio, isVariatorSlipping = getVariatorSlip(self, spec, variatorSlip.value, minRatio, maxRatio)
+        if isVariatorSlipping and isDriven then
+            RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_EFFECT")
+        end
     end
 
     local longRatio = effects.CVT_MAX_RATIO_MODIFIER
-    local speedFactor = math.min(self.vehicle:getLastSpeed() / (self:getMaximumForwardSpeed() * 3.6 / 2), 1)
+    local speedFactor = math.min(vehicle:getLastSpeed() / (self:getMaximumForwardSpeed() * 3.6 / 2), 1)
     if longRatio ~= nil and self.minForwardGearRatio ~= nil and not isVariatorSlipping and speedFactor > 0.5 then
         minRatio = minRatio + minRatio * longRatio.value * speedFactor
     end
@@ -1007,7 +1022,7 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
         minRatio = minRatio * 1.5
     end
 
-    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(self.vehicle) then
+    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(vehicle) then
         return getDroopRatio(self, spec, minRatio, maxRatio)
     end
     return minRatio, maxRatio
@@ -1048,7 +1063,11 @@ VehicleMotor.applyTargetGear = Utils.overwrittenFunction(VehicleMotor.applyTarge
     local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
     if engagement.status == "ENGAGING" then
         return superFunc(self)
-    elseif effect.value >= 1 then
+    end
+    if vehicle.isServer then
+        RMS_Breakdowns.setEffectSeen(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
+    end
+    if effect.value >= 1 then
         self.targetGear = self.previousGear
         return superFunc(self)
     end
@@ -1110,6 +1129,29 @@ function RMS_Breakdowns.getBreakdownCarryingEffect(spec, effectId)
         end
     end
     return nil
+end
+
+---Marks the breakdowns carrying an effect as seen by their controller, from the stage their lamp lights, on the server
+-- @param table vehicle root vehicle
+-- @param string effectId effect that happened
+function RMS_Breakdowns.setEffectSeen(vehicle, effectId)
+    if vehicle:getMotorState() == MotorState.OFF then
+        return
+    end
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
+        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+        local stage = definition.stages[breakdown.stage]
+        if definition.seenBy == "event" and breakdown.isActive and not spec.seenBreakdowns[breakdownId]
+            and #RMS_Utils.getBranchItems(stage.indicators, breakdown) > 0
+            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
+            for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
+                if effect.id == effectId then
+                    spec.seenBreakdowns[breakdownId] = true
+                end
+            end
+        end
+    end
 end
 
 ---Finds the function a valve fault hits, drawn once and found again on a new chain
@@ -1291,6 +1333,16 @@ local function getErraticShare(effect)
     return isFlowing and 1 + effect.value or 0
 end
 
+---Marks the valve fault of a function as seen when the function is worked, on the server
+-- @param table rootVehicle root vehicle
+-- @param boolean isWorked true while the function hit is worked
+-- @param string effectId effect of the valve fault
+local function setHydraulicTargetSeen(rootVehicle, isWorked, effectId)
+    if isWorked and rootVehicle.isServer then
+        RMS_Breakdowns.setEffectSeen(rootVehicle, effectId)
+    end
+end
+
 ---Returns the share of its speed a lift joint moves at under the faults
 -- @param table joint attacher joint
 -- @param table faults hydraulic faults of the machine
@@ -1355,6 +1407,26 @@ function RMS_Breakdowns.applyHydraulicDamageToAttacher(self, superFunc, dt, ...)
     return result
 end
 
+---Marks the valve fault of a lift as seen when the driver works the lift
+-- @param table self vehicle
+-- @param function superFunc original function
+-- @param integer jointDescIndex attacher joint
+-- @param boolean moveDown true to lower it
+-- @param any ... further arguments of the game's function
+-- @return boolean success what the game's function returns
+function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDown, ...)
+    local rootVehicle = self:getRootVehicle()
+    local spec = getLoadedSpec(rootVehicle)
+    local joint = self.spec_attacherJoints.attacherJoints[jointDescIndex]
+    if spec ~= nil and joint ~= nil then
+        local isWorked = joint.allowsLowering and joint.moveDown ~= moveDown
+        for _, effectId in ipairs({ "HYDRAULIC_FUNCTION_ERRATIC_EFFECT", "HYDRAULIC_FUNCTION_BLOCKED_EFFECT" }) do
+            setHydraulicTargetSeen(rootVehicle, isWorked and joint == getHydraulicTarget(spec, effectId), effectId)
+        end
+    end
+    return superFunc(self, jointDescIndex, moveDown, ...)
+end
+
 ---Slows or stops the hydraulic cylinders by the faults of the machine
 -- @param table self vehicle
 -- @param function superFunc original function
@@ -1379,9 +1451,11 @@ function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ..
             local share = speed
             if tool == erratic then
                 share = share * getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT)
+                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
             end
             if tool == blocked then
                 share = 0
+                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
             end
             if loader ~= nil and RMS_Utils.getIsLoaderMovingTool(tool) then
                 share = share * (1 + loader.value)
@@ -1449,6 +1523,7 @@ function RMS_Breakdowns.applyHydraulicDamageToHammer(self, superFunc, ...)
 end
 
 AttacherJoints.onUpdateTick = Utils.overwrittenFunction(AttacherJoints.onUpdateTick, RMS_Breakdowns.applyHydraulicDamageToAttacher)
+AttacherJoints.setJointMoveDown = Utils.overwrittenFunction(AttacherJoints.setJointMoveDown, RMS_Breakdowns.setJointMoveDown)
 Cylindered.onUpdate = Utils.overwrittenFunction(Cylindered.onUpdate, RMS_Breakdowns.applyHydraulicDamageToCylindered)
 AttacherJointControl.onUpdate = Utils.overwrittenFunction(AttacherJointControl.onUpdate,
     RMS_Breakdowns.applyHydraulicDamageToAttacherJointControl)
@@ -2011,6 +2086,7 @@ local function updatePressureDrop(vehicle, dt)
         drop.timer = math.max(drop.timer - dt, 0)
     elseif vehicle.isServer and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value) then
         drop.timer = math.max(effect.extraData.duration - dt, 0)
+        RMS_Breakdowns.setEffectSeen(vehicle, "CVT_PRESSURE_DROP_CHANCE")
     end
 end
 
@@ -2074,6 +2150,7 @@ local function createPtoDropApplicator(effectName, side)
         if vehicle.isServer and spec.year >= PTO_DROP_FIRST_YEAR and RMS_Utils.getConnectedPtoData(vehicle, side).isActive
             and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value / 60) then
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
+            RMS_Breakdowns.setEffectSeen(vehicle, effectName)
             showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectName], 4000)
             RMS_EffectSyncEvent.send(vehicle, effectName, "DISENGAGED")
         end
@@ -2093,6 +2170,10 @@ local function createPtoFailureApplicator(effectName, side)
     -- @param table vehicle vehicle
     local function update(vehicle)
         if vehicle.isServer then
+            -- the shaft asked to turn stays still
+            if RMS_Utils.getConnectedPtoData(vehicle, side).isActive then
+                RMS_Breakdowns.setEffectSeen(vehicle, effectName)
+            end
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
         end
     end
@@ -2290,6 +2371,9 @@ local function getTurnOnRefusal(vehicle, rootVehicle, spec)
     end
     if attempt.isRefused == nil then
         attempt.isRefused = math.random() < engagement.value
+        if attempt.isRefused then
+            RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_ENGAGEMENT_BLOCKED_CHANCE")
+        end
     end
     return attempt.isRefused and "rms_breakdowns_pto_engagement_blocked_message" or nil
 end
@@ -2366,6 +2450,7 @@ function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSen
     local stuck = spec ~= nil and spec.activeEffects.PTO_STUCK_ENGAGED_CHANCE or nil
     if stuck ~= nil and not isTurnedOn and not noEventSend and vehicle:getIsTurnedOn() and rootVehicle:getIsMotorStarted()
         and RMS_Utils.getConnectedPtoData(rootVehicle, "rear").connectedVehicles[vehicle] and math.random() < stuck.value then
+        RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_STUCK_ENGAGED_CHANCE")
         showWarning(rootVehicle, "rms_breakdowns_pto_stuck_engaged_message", 4000)
         return
     end
@@ -2443,6 +2528,7 @@ end
 -- @param float duration duration sent to the clients (ms)
 local function startShiftGrind(vehicle, grind, duration)
     grind.status, grind.timer = "FAILED", 0
+    RMS_Breakdowns.setEffectSeen(vehicle, "GEAR_SHIFT_FAILURE_CHANCE")
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.transmissionShiftFailed)
     RMS_EffectSyncEvent.send(vehicle, "GEAR_SHIFT_FAILURE_CHANCE", "FAILED", duration)
 end

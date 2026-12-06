@@ -16,8 +16,8 @@ RMS_Hud.LIT_LAMP_COLOR = { oil = "CRITICAL", battery = "CRITICAL", coolant = "CR
     preheat = "WARNING", dpf = "WARNING", service = "WARNING", tractionBattery = "WARNING", limitedPower = "WARNING" }
 RMS_Hud.LAMP_BEEP_PAUSE_MS = { DEFAULT = 1800, warning = 1400, service = 2500 }
 RMS_Hud.CONDITION_BAR = { FILL_MIN = 0.1, FILL_BY_TIER = { 1, 0.75, 0.5, 0.25, 0.1 } }
-RMS_Hud.INDICATOR_ORDER = { "transmission", "engine", "brakes", "battery", "coolant", "dpf", "fanReversal", "preheat",
-    "oil", "service", "tractionBattery", "limitedPower", "warning" }
+RMS_Hud.INDICATOR_ORDER = { "transmission", "gearbox", "pto", "frontDrive", "diffLock", "engine", "brakes", "battery", "coolant",
+    "dpf", "fanReversal", "preheat", "oil", "service", "tractionBattery", "limitedPower", "warning" }
 RMS_Hud.LAMP_INK = {
     preheat = { 58, 35, 19 }, warning = { 60, 53, 10 }, oilPressure = { 68, 54, 9 }, oilCan = { 60, 22, 25 },
     limitedPower = { 60, 31, 21 }, tractionBattery = { 58, 43, 15 }, adBlue = { 60, 57, 7 }
@@ -445,7 +445,7 @@ end
 ---Returns the colour of every lamp this frame
 -- @param table vehicle vehicle
 -- @param integer motorState MotorState
--- @param table? cvtFaultColor rgba color of a gearbox fault
+-- @param table cvtFaultColor rgba color of the gearbox fault CVT Addon reports
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
 -- @return table lampColors colors by lamp
@@ -453,6 +453,7 @@ end
 function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
+    local priority = RMS_Breakdowns.COLOR_PRIORITY
     local isOff = motorState == MotorState.OFF
 
     -- a routine lamp is a check or a normal operation: no blink, no beep
@@ -465,19 +466,27 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
             if light.isActive then
                 lampColors[id] = light.color
             end
+            for breakdownId, color in pairs(light.seenColors) do
+                if not isOff and spec.seenBreakdowns[breakdownId] and priority[color] > priority[lampColors[id]] then
+                    lampColors[id] = color
+                end
+            end
         end
     end
     if isOff then
         return lampColors, isRoutine
     end
 
-    -- a gearbox fault lights the warning, its lamp the oil temperature
-    local gearboxFault = lampColors.transmission
-    if cvtFaultColor == colors.CRITICAL or gearboxFault == colors.DEFAULT then
-        gearboxFault = cvtFaultColor
+    if priority[cvtFaultColor] > priority[lampColors.gearbox] then
+        lampColors.gearbox = cvtFaultColor
     end
-    if gearboxFault ~= colors.DEFAULT and (lampColors.warning == colors.DEFAULT or gearboxFault == colors.CRITICAL) then
-        lampColors.warning = gearboxFault
+    for id, color in pairs(lampColors) do
+        if color ~= colors.DEFAULT and RealisticMechanicalSystems.getFaultTelltale(vehicle, id) ~= id then
+            lampColors[id] = colors.DEFAULT
+            if priority[color] > priority[lampColors.warning] then
+                lampColors.warning = color
+            end
+        end
     end
     lampColors.transmission = spec.transmissionTemperature > RMS_Hud.GEARBOX_OIL_ALERT_TEMP and colors.WARNING or colors.DEFAULT
     -- a separate hydraulic oil has no lamp of its own
@@ -531,7 +540,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
 
     if RMS_Preheat.isLampTestActive(vehicle) then
         for id in pairs(lampColors) do
-            lampColors[id], isRoutine[id] = colors.WARNING, true
+            lampColors[id], isRoutine[id] = RMS_Breakdowns.FAULT_SYMBOLS[id] and colors.DEFAULT or colors.WARNING, true
         end
         return lampColors, isRoutine
     end
@@ -630,6 +639,21 @@ function RMS_Hud.getDashboardPicto(id, spec, isRoadVehicle, isMachine)
         return "wrench"
     end
     return RMS_Hud.DASHBOARD.PICTO[id]
+end
+
+---Returns the picture and the colour of a lamp, the gearbox showing its fault before its oil temperature
+-- @param string id lamp
+-- @param table lamp colors by lamp
+-- @param table spec RMS specialization of the vehicle
+-- @param boolean isRoadVehicle true for a road vehicle
+-- @param boolean isMachine true for a working machine
+-- @return string picto picture
+-- @return table color rgba color
+function RMS_Hud:getDashboardLamp(id, lamp, spec, isRoadVehicle, isMachine)
+    if id == "transmission" and self.lampColors.gearbox ~= RMS_Breakdowns.COLORS.DEFAULT then
+        return "transmissionFault", lamp.gearbox
+    end
+    return RMS_Hud.getDashboardPicto(id, spec, isRoadVehicle, isMachine), lamp[id]
 end
 
 local DRIVE_LAMPS = { P = "park", B = "brakes", D = "diff" }
@@ -831,7 +855,22 @@ function RMS_Hud.getDriveModeText(state)
     return g_i18n:getText("rms_hud_drive_2wd")
 end
 
----Returns the colour of every lamp this frame
+---Tells whether a controller lights a lamp for a fault it sees
+-- @param table spec RMS specialization of the vehicle
+-- @param table? light indicator of the breakdowns
+-- @return boolean isLit true when it does
+local function getIsLitByController(spec, light)
+    if light ~= nil then
+        for breakdownId in pairs(light.seenColors) do
+            if spec.seenBreakdowns[breakdownId] then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+---Returns the colour of every lamp this frame, the warning flashing with a fault a controller has just seen
 -- @param table spec RMS specialization of the vehicle
 -- @param table lampColors colors by lamp
 -- @param table isRoutine routine lamps by lamp
@@ -841,6 +880,8 @@ end
 function RMS_Hud:resolveLampColors(spec, lampColors, isRoutine, shown, isMotorOn)
     local colors = RMS_Breakdowns.COLORS
     local resolved = self.resolvedLamps
+    local flashColor = nil
+    local flashTime = RMS_Hud.LAMP_BLINK.PHASE_MS * RMS_Hud.LAMP_BLINK.SHORT_PHASES
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
         local color = lampColors[id]
         local severity = 0
@@ -860,8 +901,15 @@ function RMS_Hud:resolveLampColors(spec, lampColors, isRoutine, shown, isMotorOn
             local isContinuous = blinksWhileLit
                 or id == "dpf" and color == colors.WARNING and RMS_Hud.getIsParticulateFilterCalling(spec)
             color = self:getLampBlinkColor(id, color, isContinuous, canBlink)
+            local blinkTime = self.lampStates[id].blinkTime
+            if flashColor == nil and blinkTime ~= nil and blinkTime < flashTime and getIsLitByController(spec, light) then
+                flashColor = color
+            end
         end
         resolved[id] = color
+    end
+    if flashColor ~= nil and lampColors.warning == colors.DEFAULT then
+        resolved.warning = flashColor
     end
     return resolved
 end
@@ -1924,6 +1972,9 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
                 shown[id] = true
             end
         end
+        for id in pairs(RMS_Breakdowns.FAULT_SYMBOLS) do
+            shown[id] = isFitted(vehicle, id)
+        end
         shown.coolant = content.pod ~= nil
         shown.brakes = shown.brakes or content.drive ~= nil and content.drive.brakes ~= nil
 
@@ -2288,20 +2339,30 @@ function RMS_Hud:drawEngineBlock(posX, posY, content, lamp, vehicle, spec, isRoa
                 self:drawBodyOutline(RMS_HudLayout.bodies.window, windowBox,
                     self:drawDashboardPiece(self.dashboard.piece, window, windowBox, x, y, FIGURE_COLOR, true))
             end
-            addLamp(lamps, RMS_Hud.getDashboardPicto(id, spec, isRoadVehicle, isMachine), x, y, lamp[id])
+            local picto, color = self:getDashboardLamp(id, lamp, spec, isRoadVehicle, isMachine)
+            addLamp(lamps, picto, x, y, color)
         end
     end
 
     for row, id in ipairs(content.readings) do
-        local picto = RMS_Hud.getDashboardPicto(id, spec, isRoadVehicle, isMachine)
+        local picto, color = self:getDashboardLamp(id, lamp, spec, isRoadVehicle, isMachine)
         local value, unit = RMS_Hud.getReading(vehicle, spec, id)
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(engine.rowStarts[row]), posY + self:scalePixelToScreenHeight(engine.rows[row]),
-            picto, lamp[id], value, unit, getFigureColor(lamp[id]), isPowered, lamps, true)
+            picto, color, value, unit, getFigureColor(lamp[id]), isPowered, lamps, true)
     end
 
     if isPowered and #content.readings > 1 then
         self:drawReadingRules(posX, posY, engine.hairlines)
     end
+end
+
+---Returns the colour of a drivetrain symbol, its fault first
+-- @param string id lamp of the fault
+-- @param table lamp colors by lamp
+-- @param table color rgba color without a fault
+-- @return table color rgba color
+function RMS_Hud:getSymbolColor(id, lamp, color)
+    return self.lampColors[id] ~= RMS_Breakdowns.COLORS.DEFAULT and lamp[id] or color
 end
 
 ---Returns the front-wheel drive symbol's colour
@@ -2361,7 +2422,7 @@ function RMS_Hud:drawDriveBlock(posX, posY, content, lamp, vehicle, spec, isPowe
         local ink = layout.inks[window.picto]
         local color = lamp[window.picto]
         if window.picto == "diffLock" then
-            color = isPowered and RMS_Hud.getDiffLockColor(state, g_time) or colors.DEFAULT
+            color = self:getSymbolColor("diffLock", lamp, isPowered and RMS_Hud.getDiffLockColor(state, g_time) or colors.DEFAULT)
         end
         addLamp(lamps, window.picto, x - self:scalePixelToScreenWidth((ink[1] + ink[2]) * 0.5),
             y - self:scalePixelToScreenHeight((ink[3] + ink[4]) * 0.5), color, true)
@@ -2377,11 +2438,10 @@ function RMS_Hud:drawDriveBlock(posX, posY, content, lamp, vehicle, spec, isPowe
         local value = showRpm and (rpm ~= nil and string.format("%.0f", rpm) or "-") or ""
         local unit = isPowered and rpm ~= nil and g_i18n:getText("rms_hud_pto_rpm_unit") or ""
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(drive.pto[1]), posY + self:scalePixelToScreenHeight(drive.pto[2]),
-            "pto", color, value, unit,
-            FIGURE_COLOR, showRpm, lamps, true)
+            "pto", self:getSymbolColor("pto", lamp, color), value, unit, FIGURE_COLOR, showRpm, lamps, true)
     end
     if drive.fwd ~= nil then
-        local color = getFrontWheelDriveSymbolColor(state, vehicle, isPowered)
+        local color = self:getSymbolColor("frontDrive", lamp, getFrontWheelDriveSymbolColor(state, vehicle, isPowered))
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(drive.fwd[1]), posY + self:scalePixelToScreenHeight(drive.fwd[2]),
             "frontWheelDrive", color, RMS_Hud.getDriveModeText(state), "", getFigureColor(color), isPowered, lamps, true)
     end

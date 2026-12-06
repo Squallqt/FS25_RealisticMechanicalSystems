@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Ładowarka pokładowa"/>
         <text name="rms_diagnostic_ecu_transmission" text="Skrzynia biegów"/>
         <text name="rms_diagnostic_ecu_tractor" text="Komputer centralny"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Sterowanie podnośnikiem"/>
+        <text name="rms_diagnostic_ecu_valves" text="Rozdzielacze"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Deska rozdzielcza"/>
         <text name="rms_diagnostic_spn_523612" text="ECU silnika"/>
         <text name="rms_diagnostic_spn_102" text="Ciśnienie doładowania"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Stan blokady tylnego mechanizmu różnicowego"/>
         <text name="rms_diagnostic_spn_4084" text="Suwak zaworu"/>
         <text name="rms_diagnostic_spn_1873" text="Położenie tylnego podnośnika"/>
+        <text name="rms_diagnostic_spn_1639" text="Prędkość obrotowa wentylatora"/>
+        <text name="rms_diagnostic_spn_1894" text="Polecenie załączenia tylnego WOM"/>
+        <text name="rms_diagnostic_spn_4334" text="Ciśnienie dozownika AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Ciśnienie na wlocie zaworu paliwa"/>
+        <text name="rms_diagnostic_spn_632" text="Zawór odcinający paliwo"/>
     </texts>
 </l10n>

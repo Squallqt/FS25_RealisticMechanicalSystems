@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Бортовое зарядное устройство"/>
         <text name="rms_diagnostic_ecu_transmission" text="Трансмиссия"/>
         <text name="rms_diagnostic_ecu_tractor" text="Центральный компьютер"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Управление навеской"/>
+        <text name="rms_diagnostic_ecu_valves" text="Гидрораспределители"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Приборная панель"/>
         <text name="rms_diagnostic_spn_523612" text="ЭБУ двигателя"/>
         <text name="rms_diagnostic_spn_102" text="Давление наддува"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Состояние блокировки заднего дифференциала"/>
         <text name="rms_diagnostic_spn_4084" text="Золотник клапана"/>
         <text name="rms_diagnostic_spn_1873" text="Положение задней навески"/>
+        <text name="rms_diagnostic_spn_1639" text="Частота вращения вентилятора"/>
+        <text name="rms_diagnostic_spn_1894" text="Команда включения заднего вала отбора мощности"/>
+        <text name="rms_diagnostic_spn_4334" text="Давление дозатора AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Давление на входе топливного клапана"/>
+        <text name="rms_diagnostic_spn_632" text="Топливный отсечной клапан"/>
     </texts>
 </l10n>

@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Pengisi Daya Internal"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmisi"/>
         <text name="rms_diagnostic_ecu_tractor" text="Komputer Pusat"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Kontrol Pengangkat"/>
+        <text name="rms_diagnostic_ecu_valves" text="Katup Hidraulik"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Dasbor"/>
         <text name="rms_diagnostic_spn_523612" text="ECU mesin"/>
         <text name="rms_diagnostic_spn_102" text="Tekanan turbo"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Status Pengunci Diferensial Belakang"/>
         <text name="rms_diagnostic_spn_4084" text="Spul Katup"/>
         <text name="rms_diagnostic_spn_1873" text="Posisi Pengangkat Belakang"/>
+        <text name="rms_diagnostic_spn_1639" text="Kecepatan kipas"/>
+        <text name="rms_diagnostic_spn_1894" text="Perintah pengaktifan PTO belakang"/>
+        <text name="rms_diagnostic_spn_4334" text="Tekanan dosis AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Tekanan masuk katup bahan bakar"/>
+        <text name="rms_diagnostic_spn_632" text="Katup penutup bahan bakar"/>
     </texts>
 </l10n>

@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Araç Üstü Şarj Cihazı"/>
         <text name="rms_diagnostic_ecu_transmission" text="Şanzıman"/>
         <text name="rms_diagnostic_ecu_tractor" text="Merkezi Bilgisayar"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Kaldırıcı Kontrolü"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hidrolik Valfler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Gösterge Paneli"/>
         <text name="rms_diagnostic_spn_523612" text="Motor ECU’su"/>
         <text name="rms_diagnostic_spn_102" text="Turbo Basıncı"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Arka Diferansiyel Kilit Durumu"/>
         <text name="rms_diagnostic_spn_4084" text="Valf Sürgüsü"/>
         <text name="rms_diagnostic_spn_1873" text="Arka Kaldırıcı Konumu"/>
+        <text name="rms_diagnostic_spn_1639" text="Fan Hızı"/>
+        <text name="rms_diagnostic_spn_1894" text="Arka Kuyruk Mili Devreye Alma Komutu"/>
+        <text name="rms_diagnostic_spn_4334" text="AdBlue Dozaj Basıncı"/>
+        <text name="rms_diagnostic_spn_1390" text="Yakıt Valfi Giriş Basıncı"/>
+        <text name="rms_diagnostic_spn_632" text="Yakıt Kesme Valfi"/>
     </texts>
 </l10n>

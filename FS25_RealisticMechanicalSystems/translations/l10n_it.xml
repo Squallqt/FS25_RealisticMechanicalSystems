@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Caricatore di bordo"/>
         <text name="rms_diagnostic_ecu_transmission" text="Trasmissione"/>
         <text name="rms_diagnostic_ecu_tractor" text="Computer centrale"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Controllo sollevatore"/>
+        <text name="rms_diagnostic_ecu_valves" text="Distributori"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Cruscotto"/>
         <text name="rms_diagnostic_spn_523612" text="ECU del motore"/>
         <text name="rms_diagnostic_spn_102" text="Pressione di sovralimentazione"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Stato bloccaggio differenziale posteriore"/>
         <text name="rms_diagnostic_spn_4084" text="Cursore della valvola"/>
         <text name="rms_diagnostic_spn_1873" text="Posizione sollevatore posteriore"/>
+        <text name="rms_diagnostic_spn_1639" text="Velocità della ventola"/>
+        <text name="rms_diagnostic_spn_1894" text="Comando di innesto della presa di forza posteriore"/>
+        <text name="rms_diagnostic_spn_4334" text="Pressione del dosatore AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Pressione in ingresso della valvola del carburante"/>
+        <text name="rms_diagnostic_spn_632" text="Valvola di intercettazione del carburante"/>
     </texts>
 </l10n>

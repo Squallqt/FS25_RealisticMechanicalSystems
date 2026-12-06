@@ -59,6 +59,19 @@ function RMS_Drivetrain.claimFromOtherMod()
     end
 end
 
+---Tells whether a store item sits in one of the store categories
+-- @param table storeItem store item
+-- @param table categories true by upper case category name
+-- @return boolean isInCategories true in one of them
+function RMS_Drivetrain.getIsStoreItemInCategories(storeItem, categories)
+    for _, categoryName in ipairs(storeItem.categoryNames) do
+        if categories[categoryName] then
+            return true
+        end
+    end
+    return false
+end
+
 ---Returns the store categories of a vehicle
 -- @param table vehicle vehicle
 -- @return table? names category names, nil without a store item
@@ -72,18 +85,8 @@ end
 -- @param table categories true by upper case category name
 -- @return boolean isInCategories true in one of them
 function RMS_Drivetrain.getIsInCategories(vehicle, categories)
-    local categoryNames = getStoreCategoryNames(vehicle)
-    if categoryNames == nil then
-        return false
-    end
-
-    for _, categoryName in ipairs(categoryNames) do
-        if categories[categoryName] then
-            return true
-        end
-    end
-
-    return false
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    return storeItem ~= nil and RMS_Drivetrain.getIsStoreItemInCategories(storeItem, categories)
 end
 
 ---Tells whether the vehicle sits in one of the excluded road categories

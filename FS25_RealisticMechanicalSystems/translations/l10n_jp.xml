@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="車載充電器"/>
         <text name="rms_diagnostic_ecu_transmission" text="ミッション"/>
         <text name="rms_diagnostic_ecu_tractor" text="中央コンピューター"/>
+        <text name="rms_diagnostic_ecu_hitch" text="リフト制御"/>
+        <text name="rms_diagnostic_ecu_valves" text="油圧バルブ"/>
         <text name="rms_diagnostic_ecu_dashboard" text="ダッシュボード"/>
         <text name="rms_diagnostic_spn_523612" text="エンジンECU"/>
         <text name="rms_diagnostic_spn_102" text="過給圧"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="後車軸デフロック状態"/>
         <text name="rms_diagnostic_spn_4084" text="バルブスプール"/>
         <text name="rms_diagnostic_spn_1873" text="後部リフト位置"/>
+        <text name="rms_diagnostic_spn_1639" text="ファン回転数"/>
+        <text name="rms_diagnostic_spn_1894" text="リアPTO接続指令"/>
+        <text name="rms_diagnostic_spn_4334" text="尿素水定量噴射装置の圧力"/>
+        <text name="rms_diagnostic_spn_1390" text="燃料バルブ入口圧"/>
+        <text name="rms_diagnostic_spn_632" text="燃料遮断バルブ"/>
     </texts>
 </l10n>

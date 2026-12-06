@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Bộ sạc trên xe"/>
         <text name="rms_diagnostic_ecu_transmission" text="Hộp số"/>
         <text name="rms_diagnostic_ecu_tractor" text="Máy tính trung tâm"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Điều khiển cơ cấu nâng"/>
+        <text name="rms_diagnostic_ecu_valves" text="Van thủy lực"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Bảng đồng hồ"/>
         <text name="rms_diagnostic_spn_523612" text="ECU động cơ"/>
         <text name="rms_diagnostic_spn_102" text="Áp suất tăng áp"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Trạng thái khóa vi sai cầu sau"/>
         <text name="rms_diagnostic_spn_4084" text="Con trượt van"/>
         <text name="rms_diagnostic_spn_1873" text="Vị trí cơ cấu nâng sau"/>
+        <text name="rms_diagnostic_spn_1639" text="Tốc độ quạt"/>
+        <text name="rms_diagnostic_spn_1894" text="Lệnh gài PTO sau"/>
+        <text name="rms_diagnostic_spn_4334" text="Áp suất bộ định lượng AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Áp suất đầu vào van nhiên liệu"/>
+        <text name="rms_diagnostic_spn_632" text="Van ngắt nhiên liệu"/>
     </texts>
 </l10n>

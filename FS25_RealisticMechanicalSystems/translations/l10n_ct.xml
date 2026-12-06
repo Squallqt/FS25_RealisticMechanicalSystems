@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="車載充電機"/>
         <text name="rms_diagnostic_ecu_transmission" text="變速箱"/>
         <text name="rms_diagnostic_ecu_tractor" text="中央電腦"/>
+        <text name="rms_diagnostic_ecu_hitch" text="提升機構控制"/>
+        <text name="rms_diagnostic_ecu_valves" text="液壓輸出閥"/>
         <text name="rms_diagnostic_ecu_dashboard" text="儀表板"/>
         <text name="rms_diagnostic_spn_523612" text="發動機ECU"/>
         <text name="rms_diagnostic_spn_102" text="增壓壓力"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="後橋差速鎖狀態"/>
         <text name="rms_diagnostic_spn_4084" text="分配器滑動件"/>
         <text name="rms_diagnostic_spn_1873" text="後提升機構位置"/>
+        <text name="rms_diagnostic_spn_1639" text="風扇轉速"/>
+        <text name="rms_diagnostic_spn_1894" text="後動力輸出軸接合指令"/>
+        <text name="rms_diagnostic_spn_4334" text="車用尿素計量器壓力"/>
+        <text name="rms_diagnostic_spn_1390" text="燃料閥進口壓力"/>
+        <text name="rms_diagnostic_spn_632" text="燃料切斷閥"/>
     </texts>
 </l10n>

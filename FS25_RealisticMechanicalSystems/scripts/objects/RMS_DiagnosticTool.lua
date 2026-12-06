@@ -264,11 +264,20 @@ function RMS_DiagnosticTool:onUpdate()
     end
 end
 
+---Tells whether a machine is a tractor with a continuously variable transmission
+-- @param table target machine
+-- @return boolean isCVTTractor true for one
+local function getIsCVTTractor(target)
+    return RMS_Utils.hasCVTTransmission(target) and RMS_Drivetrain.getIsInCategories(target, RMS_Fluids.TRACTOR_CATEGORIES)
+end
+
 ---Tells whether a machine carries controllers the PC can read
 -- @param table target machine
 -- @return boolean hasControllers true when the PC can read it
 function RMS_DiagnosticTool.getHasControllers(target)
-    return target.spec_RealisticMechanicalSystems.isElectricVehicle or RMS_Utils.getUsesEngineECUProfile(target)
+    local spec = target.spec_RealisticMechanicalSystems
+    return RMS_Utils.getHasControllers(spec.isElectricVehicle, target.spec_motorized.consumersByFillTypeName.DEF ~= nil,
+        spec.year, spec.yearIsKnown, getIsCVTTractor, target)
 end
 
 local FIRST_CYLINDER_SPN, LAST_CYLINDER_SPN = 1323, 1325
@@ -290,6 +299,27 @@ function RMS_DiagnosticTool.getIsPowered(target)
     return not target.spec_RealisticMechanicalSystems.batteryIsolated
 end
 
+---Returns the controller of a code on a machine, nil when the machine does not carry it
+-- @param table target machine
+-- @param table code fault code of the breakdown
+-- @return string? ecu controller
+local function getCarriedController(target, code)
+    local ecu = code.ecu
+    local isElectric = target.spec_RealisticMechanicalSystems.isElectricVehicle
+    local hasEngineEcu = RMS_Utils.getUsesEngineECUProfile(target)
+    if ecu == "ENGINE" and not hasEngineEcu or ecu == "VALVES" and not hasEngineEcu and not isElectric then
+        return nil
+    end
+    if ecu == "TRANSMISSION" then
+        local motor = target:getMotor()
+        if isElectric or not RMS_Utils.hasCVTAddon(target) and motor.minForwardGearRatio == nil
+            and not RMS_Utils.getIsPowershift(motor) then
+            return nil
+        end
+    end
+    return ecu
+end
+
 ---Returns the controller and parameter of a code on a machine, nil when none reports it
 -- @param table target machine
 -- @param table code fault code of the breakdown
@@ -297,23 +327,28 @@ end
 -- @return string? ecu controller
 -- @return integer? spn suspect parameter number
 local function getCodeController(target, code, breakdownId)
-    local isElectric = target.spec_RealisticMechanicalSystems.isElectricVehicle
     if code.uncodedVariant ~= nil
         and RMS_Utils.getBreakdownNameVariant(target, RMS_Breakdowns.BreakdownRegistry[breakdownId]) == code.uncodedVariant then
         return nil
     end
-    local ecu, spn = code.ecu, code.spn
-    if ecu == "ENGINE" and isElectric then
-        return nil
+    local ecu = getCarriedController(target, code)
+    return ecu, ecu ~= nil and code.spn or nil
+end
+
+---Tells whether a breakdown is seen by a controller the machine carries, true for one seen without a controller
+-- @param table target machine
+-- @param string breakdownId breakdown
+-- @param table breakdown state of the breakdown
+-- @return boolean isCarried true when a controller sees it or none is needed
+function RMS_DiagnosticTool.getIsFaultControllerCarried(target, breakdownId, breakdown)
+    if RMS_Breakdowns.BreakdownRegistry[breakdownId].seenBy == nil then
+        return true
     end
-    if ecu == "TRANSMISSION" then
-        local motor = target:getMotor()
-        if isElectric or not RMS_Utils.hasCVTAddon(target) and motor.minForwardGearRatio == nil
-            and motor.gearType ~= VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT then
-            return nil
-        end
+    local code = RMS_Config.DIAGNOSTIC.FAULT_CODES[breakdownId]
+    if code.branches ~= nil and code.branches[breakdown.branch] ~= nil then
+        code = code.branches[breakdown.branch]
     end
-    return ecu, spn
+    return RMS_DiagnosticTool.getHasControllers(target) and getCarriedController(target, code) ~= nil
 end
 
 ---Returns the code a breakdown reports on a machine, or its system without a code
@@ -447,13 +482,15 @@ function RMS_DiagnosticTool.readFaultCodes(target)
     end
     local registry = RMS_Breakdowns.BreakdownRegistry
     local critical = RMS_Breakdowns.COLORS.CRITICAL
+    local seen = target.spec_RealisticMechanicalSystems.seenBreakdowns
     local codes, stored = {}, {}
     addMeasuredCodes(target, codes, stored)
     for breakdownId, breakdown in pairs(target:getActiveBreakdowns()) do
         local definition = registry[breakdownId]
         local stage = breakdown.isActive and definition.stages[breakdown.stage] or nil
         local indicators = stage ~= nil and RMS_Utils.getBranchItems(stage.indicators, breakdown) or {}
-        if #indicators > 0 and definition.system ~= nil then
+        -- a controller holds the code of what it sees
+        if #indicators > 0 and definition.system ~= nil and (definition.seenBy == nil or seen[breakdownId]) then
             local isCritical = false
             for _, indicator in ipairs(indicators) do
                 isCritical = isCritical or indicator.color == critical

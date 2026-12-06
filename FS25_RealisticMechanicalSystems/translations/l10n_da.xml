@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Ombordlader"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmission"/>
         <text name="rms_diagnostic_ecu_tractor" text="Centralcomputer"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Liftstyring"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hydraulikventiler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Instrumentbræt"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladetryk"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Status for bagakslens differentialespærre"/>
         <text name="rms_diagnostic_spn_4084" text="Ventilspole"/>
         <text name="rms_diagnostic_spn_1873" text="Bagliftens position"/>
+        <text name="rms_diagnostic_spn_1639" text="Ventilatorhastighed"/>
+        <text name="rms_diagnostic_spn_1894" text="Tilkoblingskommando for bageste kraftudtag"/>
+        <text name="rms_diagnostic_spn_4334" text="Tryk i AdBlue-doseringsenheden"/>
+        <text name="rms_diagnostic_spn_1390" text="Indgangstryk ved brændstofventilen"/>
+        <text name="rms_diagnostic_spn_632" text="Brændstofstopventil"/>
     </texts>
 </l10n>

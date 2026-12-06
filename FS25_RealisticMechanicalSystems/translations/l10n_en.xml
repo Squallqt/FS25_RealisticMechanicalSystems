@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="On-board Charger"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmission"/>
         <text name="rms_diagnostic_ecu_tractor" text="Central Computer"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Hitch Control"/>
+        <text name="rms_diagnostic_ecu_valves" text="Remote Valves"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Dashboard"/>
         <text name="rms_diagnostic_spn_523612" text="Engine ECU"/>
         <text name="rms_diagnostic_spn_102" text="Engine intake manifold pressure"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Rear Axle Differential Lock State"/>
         <text name="rms_diagnostic_spn_4084" text="Valve Spool"/>
         <text name="rms_diagnostic_spn_1873" text="Rear Hitch Position"/>
+        <text name="rms_diagnostic_spn_1639" text="Fan speed"/>
+        <text name="rms_diagnostic_spn_1894" text="Rear PTO engagement command"/>
+        <text name="rms_diagnostic_spn_4334" text="AdBlue doser pressure"/>
+        <text name="rms_diagnostic_spn_1390" text="Engine fuel valve inlet pressure"/>
+        <text name="rms_diagnostic_spn_632" text="Engine fuel shutoff valve"/>
     </texts>
 </l10n>

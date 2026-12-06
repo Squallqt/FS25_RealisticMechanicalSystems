@@ -1069,6 +1069,8 @@
         <text name="rms_diagnostic_ecu_charger" text="Бортовий зарядний пристрій"/>
         <text name="rms_diagnostic_ecu_transmission" text="Трансмісія"/>
         <text name="rms_diagnostic_ecu_tractor" text="Центральний комп’ютер"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Керування навіскою"/>
+        <text name="rms_diagnostic_ecu_valves" text="Гідророзподільники"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Панель приладів"/>
         <text name="rms_diagnostic_spn_523612" text="ЕБУ двигуна"/>
         <text name="rms_diagnostic_spn_102" text="Тиск наддуву"/>
@@ -1175,5 +1177,10 @@
         <text name="rms_diagnostic_spn_569" text="Стан блокування заднього диференціала"/>
         <text name="rms_diagnostic_spn_4084" text="Золотник клапана"/>
         <text name="rms_diagnostic_spn_1873" text="Положення задньої навіски"/>
+        <text name="rms_diagnostic_spn_1639" text="Частота обертання вентилятора"/>
+        <text name="rms_diagnostic_spn_1894" text="Команда вмикання заднього вала відбору потужності"/>
+        <text name="rms_diagnostic_spn_4334" text="Тиск дозатора AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Тиск на вході паливного клапана"/>
+        <text name="rms_diagnostic_spn_632" text="Паливний відсічний клапан"/>
     </texts>
 </l10n>
