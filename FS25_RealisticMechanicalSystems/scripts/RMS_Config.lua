@@ -121,7 +121,6 @@ RMS_Config = {
 
         HARVEST_FACTOR_DATA = {
             BASE_RATE = 1 / 0.65,
-            ROTARY_SHARE = 0.60,
             CHOPPER_SHARE = 0.20,
             SMALL_GRAIN = { a = 20, c = 3.6 },
             ENGINE_MOG_ENERGY = 7.8,

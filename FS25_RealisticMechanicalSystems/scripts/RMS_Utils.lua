@@ -3279,12 +3279,6 @@ function RMS_Utils.getIsHarvestModArcade()
     return modEnv.g_realisticHarvestManager.settings.difficultyMotor == modEnv.RHMSettings.DIFFICULTY_ARCADE
 end
 
----Returns the share of the engine in the power the harvesting mod reads
--- @return float share engine power over the power it reads
-function RMS_Utils.getHarvestModEngineShare()
-    return 1 / (1 + 0.01 * _G.FS25_RealisticHarvesting.g_realisticHarvestManager.settings:getPowerBoost())
-end
-
 ---Tells whether the CVT addon mod drives the transmission of this vehicle
 -- @param table? vehicle vehicle
 -- @return boolean hasAddon true when it does

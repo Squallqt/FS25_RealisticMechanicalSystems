@@ -831,14 +831,25 @@ local function getHarvestWidth(vehicle)
     return width
 end
 
----Returns a flow against the flow of full work, a model being a + c * t/h
--- @param float flow flow (t/h)
--- @param table model a (kW) and c (kWh/t) of the organ
--- @param float engineKw engine power (kW)
--- @return float share share of full work
-local function getFullWorkShare(flow, model, engineKw)
-    local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
-    return flow * model.c / math.max(C.ROTARY_SHARE * engineKw - model.a, 1)
+---Returns the work of harvesting parts against their full work, reached when the harvest takes all the engine power
+-- @param table vehicle harvester
+-- @param float parts power of the parts (kW)
+-- @param float harvest power of the whole harvest, the parts included (kW)
+-- @param float engine engine power (kW)
+-- @return float effort share of full work, above 1 under the torque of a lugged engine, 0 while the engine gives no torque
+local function getHarvestEffort(vehicle, parts, harvest, engine)
+    local motor = vehicle:getMotor()
+    local rpm = motor:getLastRealMotorRpm()
+    if parts <= 0 or engine <= 0 or motor:getTorqueCurveValue(rpm) <= 0 then
+        return 0
+    end
+    if harvest <= engine then
+        return parts / (engine - harvest + parts)
+    end
+    -- getTorqueCurveValue falls to zero at the speed limit of a derate
+    local curve = motor:getTorqueCurve()
+    local heldTorque = curve:get(rpm)
+    return heldTorque > 0 and curve:get(rpm - vehicle.spec_RealisticMechanicalSystems.rpmDrop) / heldTorque or 0
 end
 
 ---Measures the work of the crop taken in, each batch over the time since the one before, at most what the engine gives
@@ -849,7 +860,13 @@ end
 local function measureHarvestWork(vehicle, state, input, now)
     local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
     local spec_combine = vehicle.spec_combine
-    local engineKw = math.max(vehicle:getMotor().peakMotorPower, 1)
+    local motor, peak = vehicle:getMotor(), 0
+    local engineKw = math.max(motor.peakMotorPower, 1)
+    for rpm = motor.minRpm, motor.maxRpm, 50 do
+        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
+    end
+    local curveKw = peak * math.pi / 30
+    state.enginePowerHp = curveKw * RMS_Fluids.KW_TO_HP
     local delivered = input.liters
     input.liters = 0
     if delivered > 0 then
@@ -887,14 +904,14 @@ local function measureHarvestWork(vehicle, state, input, now)
         local baseKw = C.THRESHING_SHARE * engineKw
         powerKw = (baseKw + (mogPerGrain ~= nil and C.ENGINE_MOG_ENERGY or model.c) * flow) * demand
         state.emptyKw, state.isWholeMachine = baseKw * (1 - C.THRESHING_HEADER_SHARE) * demand, mogPerGrain ~= nil
-        state.grain = getFullWorkShare(flow, model, engineKw)
+        state.grain = getHarvestEffort(vehicle, model.c * flow, powerKw, curveKw)
         chopperKw = isChopping and mogPerGrain ~= nil and C.CHOPPER_ENERGY * grainTph or 0
     elseif state.kind == "forage" then
         local model = isPickup and C.WILTED_FORAGE or C.FORAGE
         local flow = grainTph * C.FORAGE_DRY_MATTER
         rotaryKw = (model.a + model.c * flow) * demand
         state.emptyKw = model.a * demand
-        state.grain = getFullWorkShare(flow, model, engineKw)
+        state.grain = getHarvestEffort(vehicle, model.c * flow, rotaryKw, curveKw)
     elseif C.WIDTH_POWER[state.kind] ~= nil then
         local model = C.WIDTH_POWER[state.kind]
         local width = getHarvestWidth(vehicle)
@@ -903,7 +920,8 @@ local function measureHarvestWork(vehicle, state, input, now)
     end
     state.powerKw = powerKw or rotaryKw
 
-    local effort = rotaryKw ~= nil and rotaryKw / (C.ROTARY_SHARE * engineKw) or spec_combine.numAttachedCutters > 0 and vehicle:getCombineLoadPercentage() or 0
+    local effort = rotaryKw ~= nil and getHarvestEffort(vehicle, rotaryKw, state.powerKw, curveKw)
+        or spec_combine.numAttachedCutters > 0 and vehicle:getCombineLoadPercentage() or 0
     local chopper = chopperKw / (C.CHOPPER_SHARE * engineKw)
     state.source, state.isWet = "rms", vehicle:getIsThreshingDuringRain()
 
@@ -911,29 +929,23 @@ local function measureHarvestWork(vehicle, state, input, now)
     if api ~= nil and api.isActivelyHarvesting(vehicle) and not RMS_Utils.getIsHarvestModArcade() then
         local power = api.getPowerBreakdown(vehicle)
         local processHp = power.pProcess + power.pChopper + power.pSoil
-        if power.effectiveHp > 0 and processHp > 0 and api.getEngineLoad(vehicle) > 0 then
-            local engineShare = RMS_Utils.getHarvestModEngineShare()
-            local ratedHp = engineKw * RMS_Fluids.KW_TO_HP
-            effort = processHp * engineShare / (C.ROTARY_SHARE * ratedHp)
-            chopper = power.pChopper * engineShare / (C.CHOPPER_SHARE * ratedHp)
-            rotaryKw, chopperKw = processHp * engineShare / RMS_Fluids.KW_TO_HP, power.pChopper * engineShare / RMS_Fluids.KW_TO_HP
+        local load = api.getEngineLoad(vehicle) / 100
+        if power.effectiveHp > 0 and processHp > 0 and load > 0 then
+            local kwPerHp = engineKw / power.effectiveHp
+            rotaryKw, chopperKw = processHp * kwPerHp, power.pChopper * kwPerHp
+            effort = getHarvestEffort(vehicle, load * curveKw * processHp / power.pTotal, load * curveKw, curveKw)
+            chopper = chopperKw / (C.CHOPPER_SHARE * engineKw)
             state.source, state.isWet = "rh", api.isMoistureExceeded(vehicle)
         end
     end
 
     if rotaryKw ~= nil then
         local harvestLoad = vehicle.spec_rmsHarvestLoad
-        local asked = state.source == "rh" and harvestLoad ~= nil and harvestLoad.askedLoad or rotaryKw / engineKw
+        local asked = state.source == "rh" and harvestLoad ~= nil and harvestLoad.cropLoad or rotaryKw / engineKw
         local engineGiven = 1 / math.max(asked, 1)
-        effort, chopper, state.grain = effort * engineGiven, chopper * engineGiven, state.grain * engineGiven
+        chopper = chopper * engineGiven
         rotaryKw, chopperKw = rotaryKw * engineGiven, chopperKw * engineGiven
     end
-
-    local motor, peak = vehicle:getMotor(), 0
-    for rpm = motor.minRpm, motor.maxRpm, 50 do
-        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
-    end
-    state.enginePowerHp = peak * math.pi / 30 * RMS_Fluids.KW_TO_HP
 
     state.effort, state.chopper = effort, chopper
     state.tonPerHour, state.rotaryKw, state.chopperKw = grainTph, rotaryKw or 0, chopperKw

@@ -63,25 +63,33 @@ local function updateActiveDraftStats(vehicle)
     spec.activeDraftEffectiveForceCap = result.effectiveForceCap
 end
 
+---Returns the engine speed the harvest power turns into torque at, never under the speed its parts are made for
+-- @param table motor motor
+-- @param float rotSpeed engine speed (rad/s)
+-- @return float rotSpeed engine speed of the harvesting parts (rad/s)
+local function getHarvestRotSpeed(motor, rotSpeed)
+    local heldRpm = motor:getRequiredMotorRpmRange()
+    local workRotSpeed = heldRpm > motor.minRpm and heldRpm * math.pi / 30 or motor.peakMotorPowerRotSpeed
+    return math.max(rotSpeed, workRotSpeed)
+end
+
 ---Returns the torque the engine turns besides its friction
 -- @param table vehicle vehicle
 -- @param table motor motor
 -- @param float rotSpeed engine speed (rad/s)
+-- @param float? organTorque torque of the harvesting parts out of the crop (kNm), nil on a machine RMS has no measure for
 -- @return float torque torque (kNm)
--- @return boolean isHarvester true on a harvester RMS measures
--- @return boolean hasAccessories true when the torque holds the engine's accessories
 -- @return float motionTorque torque of moving a harvester (kNm), 0 on other machines
-local function getWorkTorque(vehicle, motor, rotSpeed)
-    local organPower, hasAccessories = RMS_HarvestLoad.getOrganPower(vehicle)
+local function getWorkTorque(vehicle, motor, rotSpeed, organTorque)
     local skipped = {}
     local torque, motionTorque = 0, 0
-    if organPower ~= nil then
+    if organTorque ~= nil then
         skipped[vehicle] = true
         for cutter in pairs(vehicle.spec_combine.attachedCutters) do
             skipped[cutter] = true
         end
         motionTorque = RMS_HarvestLoad.getPropulsionPower(vehicle) / rotSpeed
-        torque = organPower / rotSpeed + motionTorque
+        torque = organTorque + motionTorque
     elseif not getIsSleeping(vehicle.rootNode) then
         local pedal = math.abs(motor.lastAcceleratorPedal)
         local damping = (motor:getDampingRateFullThrottle() * pedal + motor:getDampingRateZeroThrottleClutchEngaged() * (1 - pedal))
@@ -95,7 +103,7 @@ local function getWorkTorque(vehicle, motor, rotSpeed)
             ptoTorque = ptoTorque + childTorque * multiplier
         end
     end
-    return torque + ptoTorque / motor:getPtoMotorRpmRatio(), organPower ~= nil, hasAccessories, motionTorque
+    return torque + ptoTorque / motor:getPtoMotorRpmRatio(), motionTorque
 end
 
 ---Stores the engine load with its friction and accessories, the work of the engine and the load at stock power
@@ -111,23 +119,31 @@ local function updateDynamicMotorLoad(vehicle, dt)
         local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
         local rotSpeed = rpm * math.pi / 30
         local curve = motor:getTorqueCurveValue(rpm)
-        local torque, isHarvester, hasAccessories, motionTorque = getWorkTorque(vehicle, motor, rotSpeed)
-        local harvestLoad, harvestHoldsAccessories, harvestHoldsMotion = RMS_HarvestLoad.getEngineLoad(vehicle)
-        local harvestTorque = harvestLoad ~= nil and harvestLoad * motor.peakMotorPower / rotSpeed + (harvestHoldsMotion and 0 or motionTorque) or 0
-        local work = math.max(torque, harvestTorque)
+        local organPower, hasAccessories = RMS_HarvestLoad.getOrganPower(vehicle)
+        local harvestPower, harvestHoldsAccessories, harvestHoldsMotion = RMS_HarvestLoad.getEnginePower(vehicle)
+        local isHarvester = organPower ~= nil
+        local harvestRotSpeed = (isHarvester or harvestPower ~= nil) and getHarvestRotSpeed(motor, rotSpeed) or nil
+        local torque, motionTorque = getWorkTorque(vehicle, motor, rotSpeed, isHarvester and organPower / harvestRotSpeed or nil)
+        local harvestTorque = harvestPower ~= nil and harvestPower / harvestRotSpeed or 0
+        local harvestMotion = harvestPower ~= nil and not harvestHoldsMotion and motionTorque or 0
+        local work = math.max(torque, harvestTorque + harvestMotion)
         spec.workMotorLoad = curve > 0 and work / curve or 0
         if motor.rawLoadPercentage == -1 and (not isHarvester or work <= 0) then
             load = 0
         elseif spec.isElectricVehicle then
-            load = curve > 0 and work / curve or (work > 0 and 1 or 0)
+            -- the ground drive of a harvester takes at most what the engine has left, only the crop pulls it down
+            local driven = isHarvester and math.max(math.min(work, curve), torque - motionTorque, harvestTorque) or work
+            load = curve > 0 and driven / curve or (work > 0 and 1 or 0)
         else
             local friction = RMS_Utils.interpolate(C.FRICTION_TORQUE, rpm) * motor:getPeakTorque()
             local accessoryTorque = C.ACCESSORY_TORQUE * motor:getPeakTorque()
             local accessories = hasAccessories and 0 or accessoryTorque
             local harvestAccessories = harvestHoldsAccessories and 0 or accessoryTorque
             local machineLoad = (torque + accessories + friction) / (curve + friction)
-            load = math.max(isHarvester and machineLoad or math.min(machineLoad, 1),
-                (harvestTorque + harvestAccessories + friction) / (curve + friction))
+            local harvestLoad = (harvestTorque + harvestMotion + harvestAccessories + friction) / (curve + friction)
+            -- the ground drive takes at most what the engine has left, only the crop pulls it down
+            local cropTorque = math.max(isHarvester and torque - motionTorque + accessories or 0, harvestTorque + harvestAccessories)
+            load = math.max(math.min(math.max(machineLoad, harvestLoad), 1), (cropTorque + friction) / (curve + friction))
         end
     end
     local tau = load == 0 and RMS_Config.CORE.HARVEST_FACTOR_DATA.SHOWN_LOAD_STOP_TAU or RMS_Config.CORE.ENGINE_FACTOR_DATA.SHOWN_LOAD_TAU
@@ -239,23 +255,25 @@ local function updateWheelSlip(vehicle)
         - math.max(longitudinalSlipIntensity, previousSlip, olderSlip)
 end
 
----Returns the power the driven tyres spend slipping
+---Returns the ground speed of the driven wheels and the power their tyres spend slipping
 -- @param table vehicle vehicle
--- @return float power power (kW)
-function RealisticMechanicalSystems.getDrivenWheelSlipPower(vehicle)
+-- @return float speed mean ground speed of the driven wheels (m/s)
+-- @return float slipPower power (kW)
+function RealisticMechanicalSystems.getDrivenWheelMotion(vehicle)
     local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
     local T = C.GROSS_TRACTION
     local mobility = C.FIELD_MOBILITY + (C.HARD_MOBILITY - C.FIELD_MOBILITY) * vehicle.spec_RealisticMechanicalSystems.avgGroundSurfaceFactor
     local groundSpeed = math.abs(vehicle.lastSpeedReal * 1000)
-    local power = 0
+    local speedSum, wheelCount, slipPower = 0, 0, 0
     forEachDrivenWheel(vehicle, function(physicsWheel, speed)
+        speedSum, wheelCount = speedSum + speed, wheelCount + 1
         local slipSpeed = speed - groundSpeed
         if slipSpeed > 0 then
             local traction = T.scale * (1 - math.exp(-T.mobility * mobility)) * (1 - math.exp(-T.slip * slipSpeed / speed)) + T.base
-            power = power + traction * physicsWheel:getTireLoad() * 9.81 * slipSpeed
+            slipPower = slipPower + traction * physicsWheel:getTireLoad() * 9.81 * slipSpeed
         end
     end)
-    return power
+    return wheelCount > 0 and speedSum / wheelCount or 0, slipPower
 end
 
 ---Stores the tyre friction and the share of hard ground under the wheels

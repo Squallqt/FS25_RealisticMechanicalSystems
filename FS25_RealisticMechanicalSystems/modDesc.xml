@@ -93,6 +93,14 @@ Changelog 1.0.0.0-beta.5:
 - Changed PTO dropouts, gearbox slip and stuck remote valves to light their lamp as they happen
 - Changed the warning triangle to flash when a controller detects a fault
 - Removed lamps for faults only a controller detects from machines without one
+- Increased harvesting part wear at full engine load without Realistic Harvesting
+- Fixed the engine load rising when a harvester runs at idle without its header
+- Fixed the engine load jumping on a parked harvester when its header is raised or lowered
+- Fixed the harvest engine load reading low on remapped harvesters
+- Fixed the straw chopper wearing too little with Realistic Harvesting on its Normal engine setting
+- Fixed harvesting parts reaching overload before the engine, as on forage harvesters
+- Fixed harvesters pulling their engine down when accelerating on the road or pushing an obstacle
+- Fixed the harvest engine load of electric harvesters staying wrong after an overheating cut
 - Fixed an error when opening shop items without options
 - Fixed fault codes showing as active while their lamp was off
 - Fixed the workshop announcing a fault to identify before any lamp lit
@@ -184,6 +192,14 @@ Changelog 1.0.0.0-beta.5:
 - Zapfwellenausfälle, Getriebeschlupf und klemmende hydraulische Steuergeräte geändert: Ihre Kontrollleuchte leuchtet, sobald sie auftreten
 - Warndreieck geändert: Es blinkt, wenn ein Steuergerät einen Fehler erkennt
 - Kontrollleuchten für nur vom Steuergerät erkannte Fehler an Maschinen ohne Steuergerät entfernt
+- Höherer Verschleiß der Erntetechnik bei voller Motorlast ohne Realistic Harvesting
+- Steigende Motorlast behoben, wenn eine Erntemaschine ohne Vorsatz im Leerlauf läuft
+- Springende Motorlast einer stehenden Erntemaschine beim Heben oder Senken des Vorsatzes behoben
+- Zu niedrige Motorlast beim Ernten mit Motoroptimierung behoben
+- Zu geringer Verschleiß des Strohhäckslers mit Realistic Harvesting in der Motoreinstellung Normal behoben
+- Überlastung der Erntetechnik vor dem Motor behoben, etwa bei Feldhäckslern
+- Einbrechender Motor von Erntemaschinen beim Beschleunigen auf der Straße oder an einem Hindernis behoben
+- Nach einer Überhitzungsabschaltung falsch bleibende Erntemotorlast elektrischer Erntemaschinen behoben
 - Fehler beim Öffnen von Shop-Artikeln ohne Optionen behoben
 - Fehler behoben, durch den Fehlercodes bei ausgeschalteter Kontrollleuchte als aktiv galten
 - Fehler behoben, durch den die Werkstatt einen unbekannten Defekt meldete, bevor eine Kontrollleuchte leuchtete
@@ -275,6 +291,14 @@ Changelog 1.0.0.0-beta.5 :
 - Modification de la prise de force qui décroche, de la boîte qui patine et du distributeur bloqué : leur voyant s'allume quand cela se produit
 - Modification du triangle d'alerte : il clignote quand un calculateur détecte un défaut
 - Suppression des voyants de défauts que seul un calculateur détecte sur les machines qui n'en ont pas
+- Usure des organes de récolte accrue à pleine charge du moteur sans Realistic Harvesting
+- Correction de la charge du moteur qui montait au ralenti quand une machine de récolte tourne sans sa coupe
+- Correction de la charge du moteur qui sautait sur une machine de récolte à l'arrêt quand on lève ou baisse sa coupe
+- Correction de la charge du moteur trop basse en récolte sur une machine reprogrammée
+- Correction de l'usure trop faible du broyeur à paille avec Realistic Harvesting sur son réglage moteur Normal
+- Correction des organes de récolte en surcharge avant le moteur, comme sur les ensileuses
+- Correction du moteur des machines de récolte qui s'écroulait en accélérant sur la route ou contre un obstacle
+- Correction de la charge moteur de récolte des machines électriques restant fausse après une coupure par surchauffe
 - Correction d'une erreur à l'ouverture des articles du magasin sans option
 - Correction de codes défaut actifs alors que leur voyant était éteint
 - Correction de l'atelier annonçant une panne à identifier avant qu'un voyant ne s'allume

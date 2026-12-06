@@ -1222,7 +1222,10 @@ local function readWorkRows(vehicle, spec, groups)
         local effect = spec.activeEffects.HARVEST_GRAIN_LOSS
         local loss = math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.CORE.HARVEST_FACTOR_DATA.MAX_GRAIN_LOSS)
         local harvestLoad = vehicle.spec_rmsHarvestLoad
-        local load = harvestLoad ~= nil and harvestLoad.askedLoad or nil
+        local load = harvestLoad ~= nil and harvestLoad.cropLoad or nil
+        if load ~= nil and harvestLoad.isMotionApart then
+            load = load + RMS_HarvestLoad.getPropulsionPower(vehicle) * RMS_Fluids.KW_TO_HP / state.enginePowerHp
+        end
         local items = {item("kind", state.kind or RMS_Drivetrain.getHarvestKind(vehicle)),
             item("measured by", state.source == "rh" and "Realistic Harvesting" or "RMS"),
             item("engine carries", load ~= nil and pct(load) or "no harvest")}
