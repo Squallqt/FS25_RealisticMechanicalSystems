@@ -71,9 +71,9 @@
   <Shapes externalShapesFile="greaseCarton.i3d.shapes">
   </Shapes>
   <Scene>
-    <Shape name="greasePackage" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" linearDamping="0.1" angularDamping="0.8" nodeId="44" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1,2">
-      <Shape name="cartonBody" shapeId="2" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" nodeId="45" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1,2" />
-      <Shape name="singleCartridgeBody" shapeId="3" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" nodeId="46" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="4" />
+    <Shape name="greasePackage" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="0.8" dynamicFriction="0.6" linearDamping="0.1" angularDamping="0.8" nodeId="44" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1,2">
+      <Shape name="cartonBody" shapeId="2" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="0.8" dynamicFriction="0.6" nodeId="45" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1,2" />
+      <Shape name="singleCartridgeBody" shapeId="3" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="0.8" dynamicFriction="0.6" nodeId="46" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="4" />
       <TransformGroup name="cartonVariant" nodeId="47">
         <TransformGroup name="graphics" nodeId="48">
           <TransformGroup name="cartonShell" lodDistance="0 0.75 2.5" nodeId="49">

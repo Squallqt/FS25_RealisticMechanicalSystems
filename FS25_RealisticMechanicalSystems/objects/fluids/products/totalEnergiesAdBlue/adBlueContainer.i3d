@@ -20,8 +20,8 @@
   </Shapes>
 
   <Scene>
-    <Shape name="adBlueContainer" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" linearDamping="0.1" angularDamping="0.95" clipDistance="300" nodeId="10" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
-      <Shape name="canCollision" shapeId="2" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ff983" staticFriction="0.8" dynamicFriction="0.6" nodeId="11" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+    <Shape name="adBlueContainer" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="0.8" dynamicFriction="0.6" linearDamping="0.1" angularDamping="0.95" clipDistance="300" nodeId="10" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
+      <Shape name="canCollision" shapeId="2" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="0.8" dynamicFriction="0.6" nodeId="11" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
       <Shape name="drumPalletCollision" shapeId="3" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="1" dynamicFriction="1" density="0.001" nodeId="12" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
       <Shape name="drumPalletFloorCollision01" shapeId="4" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" staticFriction="1" dynamicFriction="1" density="0.001" nodeId="13" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
       <Shape name="drumPalletFloorCollision02" shapeId="5" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" staticFriction="1" dynamicFriction="1" density="0.001" nodeId="14" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>

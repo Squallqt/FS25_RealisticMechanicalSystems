@@ -8,6 +8,7 @@ RMS_FluidContainer.DRUM_I3D_FILENAME = "data/maps/textures/shared/props/motorex/
 RMS_FluidContainer.ADBLUE_CAN_I3D_FILENAME = "data/maps/mapAS/textures/props/canister.i3d"
 RMS_FluidContainer.ADBLUE_DRUM_I3D_FILENAME = "data/placeables/brandless/decoration/garbageContainers/barrel02.i3d"
 RMS_FluidContainer.CARRIED_CAPACITY = 20
+RMS_FluidContainer.HEAP_SEARCH_HEIGHT = 25
 RMS_FluidContainer.PUMP_I3D_FILENAME = "objects/drumPump/drumPumpMounted.i3d"
 RMS_FluidContainer.PUMP_TRANSLATION = { 0, 0.898252845, 0.1980392635 }
 RMS_FluidContainer.ADBLUE_DRUM_PUMP = { translation = { 0.2171, 0.9421, 0 }, rotationY = 90 }
@@ -948,8 +949,7 @@ function RMS_FluidContainer:getHandsJointBreakForceFactor()
     return math.max(HandToolHands.MAXIMUM_PICKUP_MASS / self:getTotalMass(), 1)
 end
 
----Sets a new can on the ground under it once loaded
--- @param table vehicle vehicle just loaded
+---
 function RMS_FluidContainer:onNewCanLoaded(vehicle)
     if vehicle ~= self then
         return
@@ -957,7 +957,10 @@ function RMS_FluidContainer:onNewCanLoaded(vehicle)
     g_messageCenter:unsubscribe(MessageType.VEHICLE_LOADED, self)
     local x, y, z = getWorldTranslation(self.rootNode)
     local _, rotY, _ = getWorldRotation(self.rootNode)
-    local groundY = getTerrainHeightAtWorldPos(g_terrainNode, x, y, z)
+    local terrainY = getTerrainHeightAtWorldPos(g_terrainNode, x, y, z)
+    local searchY = y + RMS_FluidContainer.HEAP_SEARCH_HEIGHT
+    local heapId, _, heapY, _ = RaycastUtil.raycastClosest(x, searchY, z, 0, -1, 0, searchY - terrainY, CollisionFlag.TERRAIN_DELTA)
+    local groundY = heapId ~= nil and heapY or terrainY
     local _, _, hitY, _ = RaycastUtil.raycastClosest(x, y, z, 0, -1, 0, math.max(y - groundY, 0) + 0.1, RMS_FluidHandTool.CARRY_MASK)
     self:removeFromPhysics()
     self:setAbsolutePosition(x, math.max(groundY, hitY or groundY), z, 0, rotY, 0)

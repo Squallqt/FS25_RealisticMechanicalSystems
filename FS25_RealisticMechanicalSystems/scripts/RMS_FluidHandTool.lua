@@ -19,8 +19,8 @@ RMS_FluidHandTool.CARRY_DISTANCE = 1.2
 RMS_FluidHandTool.CARRY_MIN_DISTANCE = 0.3
 RMS_FluidHandTool.CARRY_CLEARANCE = 0.35
 RMS_FluidHandTool.CARRY_DROP = 0.15
-RMS_FluidHandTool.CARRY_MASK = CollisionFlag.TERRAIN + CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING + CollisionFlag.ROAD
-    + CollisionFlag.VEHICLE + CollisionFlag.DYNAMIC_OBJECT
+RMS_FluidHandTool.CARRY_MASK = CollisionFlag.TERRAIN + CollisionFlag.TERRAIN_DELTA + CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING
+    + CollisionFlag.ROAD + CollisionFlag.VEHICLE + CollisionFlag.DYNAMIC_OBJECT
 RMS_FluidHandTool.POUR_TILT = math.rad(80)
 RMS_FluidHandTool.TILT_DURATION = 350
 RMS_FluidHandTool.LEVEL_TOLERANCE = 0.01
