@@ -93,6 +93,7 @@ Changelog 1.0.0.0-beta.5:
 - Changed PTO dropouts, gearbox slip and stuck remote valves to light their lamp as they happen
 - Changed the warning triangle to flash when a controller detects a fault
 - Removed lamps for faults only a controller detects from machines without one
+- Changed the fan of machines from 1992 to 1996 to run on a viscous clutch that can wear
 - Increased harvesting part wear at full engine load without Realistic Harvesting
 - Fixed the engine load rising when a harvester runs at idle without its header
 - Fixed the engine load jumping on a parked harvester when its header is raised or lowered
@@ -192,6 +193,7 @@ Changelog 1.0.0.0-beta.5:
 - Zapfwellenausfälle, Getriebeschlupf und klemmende hydraulische Steuergeräte geändert: Ihre Kontrollleuchte leuchtet, sobald sie auftreten
 - Warndreieck geändert: Es blinkt, wenn ein Steuergerät einen Fehler erkennt
 - Kontrollleuchten für nur vom Steuergerät erkannte Fehler an Maschinen ohne Steuergerät entfernt
+- Lüfter von Maschinen der Baujahre 1992 bis 1996 geändert: Er läuft über eine Viskokupplung, die verschleißen kann
 - Höherer Verschleiß der Erntetechnik bei voller Motorlast ohne Realistic Harvesting
 - Steigende Motorlast behoben, wenn eine Erntemaschine ohne Vorsatz im Leerlauf läuft
 - Springende Motorlast einer stehenden Erntemaschine beim Heben oder Senken des Vorsatzes behoben
@@ -291,6 +293,7 @@ Changelog 1.0.0.0-beta.5 :
 - Modification de la prise de force qui décroche, de la boîte qui patine et du distributeur bloqué : leur voyant s'allume quand cela se produit
 - Modification du triangle d'alerte : il clignote quand un calculateur détecte un défaut
 - Suppression des voyants de défauts que seul un calculateur détecte sur les machines qui n'en ont pas
+- Modification du ventilateur des machines de 1992 à 1996 : il passe par un embrayage visqueux qui peut s'user
 - Usure des organes de récolte accrue à pleine charge du moteur sans Realistic Harvesting
 - Correction de la charge du moteur qui montait au ralenti quand une machine de récolte tourne sans sa coupe
 - Correction de la charge du moteur qui sautait sur une machine de récolte à l'arrêt quand on lève ou baisse sa coupe

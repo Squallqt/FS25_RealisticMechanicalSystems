@@ -127,7 +127,7 @@ Leaving a diesel idling also leaves its mark. Past a long idle under `30%` load,
 | Track Tensioner Malfunction | Tracked | Running gear can seize |
 | Thermostat Malfunction | All non-electric | Thermostat stuck at its current opening; engine may overheat or warm up poorly |
 | Coolant Leak | All | Safe engine temperature unreachable |
-| Fan Clutch Failure | All non-electric | Cooling airflow insufficient |
+| Fan Clutch Failure | `1992+` non-electric, except motorbikes | Cooling airflow insufficient |
 | Fuel Pump Malfunction | All non-electric | No fuel delivered to the engine |
 | Fuel Injector Malfunction | All non-electric | Engine will not run correctly, may not start |
 | Fuel Filter Clogging | All non-electric | Fuel flow insufficient to run |
@@ -243,7 +243,7 @@ Work and weather set the temperatures of the engine, the oils and the traction b
 - **Warm-up still matters.** Combustion engines and oils warm up sooner with work, but oil generally takes longer. An engine under `55C` wears faster the colder it is, transmission oil under `10C` too, whatever the work, and revving a cold engine past three quarters of its top speed shocks its cooling; AI workers are spared. High load at suitable engine speed does not by itself count as overload; forcing the engine at very low RPM adds wear progressively.
 - **Oil temperature follows the job.** One oil shared by the transmission and the hydraulics has one temperature; separate oils each keep their own. The gearbox oil lamp lights above `105 °C`. A separate hydraulic oil, on Fendt, Valtra and Lindner tractors, lights the warning lamp and shows a message above `82 °C`.
 - **Low fluids weaken cooling.** A clean radiator does not make up for lost coolant or oil: check the levels and top up the circuit that needs it.
-- **The fan turns with the engine.** It gives all its air at the engine's rated speed and less below it: a hot engine lugging at low speed, or left at idle, cools less. Machines from before 1997 have a fan bolted on its pulley, with no clutch to fail; from 1997 a viscous clutch drives it, and from 2006 the engine controller, which lights the engine lamp and stores a code once the clutch wears.
+- **The fan turns with the engine.** It gives all its air at the engine's rated speed and less below it: a hot engine lugging at low speed, or left at idle, cools less. Combustion machines from before 1992 have a fan bolted on its pulley, with no clutch to fail; from 1992 a viscous clutch drives it, except on motorbikes, and from 2006 the engine controller, which lights the engine lamp and stores a code once the clutch wears.
 - **A fouled radiator cools less.** The Air Blower cleans it. A **reversible fan**, an option of combustion machines built from `2007`, except cars and trucks, in the shop or at the workshop, blows it out from the cab: `Left Alt + 6` reverses the fan for `15` seconds, the radiators getting no cooling air meanwhile. From `2008`, the fan also reverses on its own every `20` minutes of running, the factory setting of a real reversible fan control. It does not clean the air filter. On a tractor, a cloud of dust leaves the front of the hood as the fan reverses, as thick as the radiator was dirty, and thins out until the radiator is clean or the reversal ends. Pressing the key again during a reversal does nothing; stopping the engine ends the reversal and its dust at once.
 - **A stopped machine cools down with the game's time**, sleep included, and its temperatures are kept in the save.
 
@@ -437,6 +437,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Changed PTO dropouts, gearbox slip and stuck remote valves to light their lamp as they happen
 - Changed the warning triangle to flash when a controller detects a fault
 - Removed lamps for faults only a controller detects from machines without one
+- Changed the fan of machines from 1992 to 1996 to run on a viscous clutch that can wear
 - Increased harvesting part wear at full engine load without Realistic Harvesting
 
 #### Fixes
