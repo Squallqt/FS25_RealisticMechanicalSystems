@@ -165,12 +165,10 @@ local LOG_ENTRY_FIELDS = {
     entryText("optionTwo", "NONE"),
     entryFlag("isVisible", true),
     entryFlag("isCompleted", true),
-    conditionNumber("year", 0),
     conditionNumber("operatingHours", 0),
     conditionNumber("age", 0),
     conditionNumber("condition", 1),
     conditionNumber("service", 1),
-    conditionNumber("reliability", 1),
     conditionEncoded("systems",
         function(systems) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(systems)) end,
         function(text) return RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(text)) end),
@@ -668,43 +666,29 @@ function RMS_Utils.getMotorRpmShareAboveIdle(vehicle)
     return math.clamp((motor:getLastModulatedMotorRpm() - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0, 1)
 end
 
----Returns the condition new PTO engagements take
--- @param table vehicle vehicle
--- @param table engagementTorques torque of each link
--- @param table previousActiveLinks links active at the previous frame
--- @param float rpmShare engine speed above the speed held for what already turns, 0 to 1 of the range above idle
--- @return float damage condition taken
--- @return boolean isShock true for an engagement at speed
-function RMS_Utils.getPtoEngagementDamage(vehicle, engagementTorques, previousActiveLinks, rpmShare)
-    local config = RMS_Config.CORE.PTO_FACTOR_DATA
-    local rpmFactor = RMS_Utils.calculateQuadraticMultiplier(math.clamp(tonumber(rpmShare) or 0, 0, 1),
-        config.ENGAGEMENT_SHOCK_RPM_THRESHOLD, false)
-    local damage = 0
-    local isShock = false
-
-    for consumer, ratedTorque in pairs(engagementTorques or {}) do
-        if previousActiveLinks == nil or previousActiveLinks[consumer] ~= true then
-            local size = math.clamp(RMS_Utils.getPtoNativeCapacityData(vehicle, ratedTorque), config.ENGAGEMENT_SHOCK_MIN_SIZE, 1)
-            damage = damage + config.ENGAGEMENT_CLUTCH_DAMAGE + config.ENGAGEMENT_SHOCK_DAMAGE * rpmFactor * size
-            isShock = isShock or rpmFactor > 0
-        end
-    end
-
-    return damage, isShock
+---Returns the wear of an engagement on a clutch, as the energy it absorbs
+-- @param string clutchId part
+-- @param float speedShare engine speed as a share of the maximum
+-- @param float size share of the clutch capacity put in motion
+-- @return float wear wear of the part
+function RMS_Utils.getClutchEngagementWear(clutchId, speedShare, size)
+    return RMS_Utils.getPartB10Wear(clutchId) / RMS_Config.CORE.CLUTCH_B10_ENGAGEMENTS * speedShare ^ 2 * size
 end
 
----Counts the PTO links that became active since the previous frame
--- @param table activeLinks links active now
--- @param table previousActiveLinks links active at the previous frame
--- @return integer count links that became active
-function RMS_Utils.getPtoEngagementTransitionCount(activeLinks, previousActiveLinks)
-    local count = 0
-    for consumer, _ in pairs(activeLinks or {}) do
-        if previousActiveLinks == nil or previousActiveLinks[consumer] ~= true then
-            count = count + 1
-        end
-    end
-    return count
+---Returns the wear of a PTO engagement on the clutch of its side
+-- @param table vehicle vehicle
+-- @param string side "front" or "rear"
+-- @param float ratedTorque torque the implements it starts are built for
+-- @param float rpmShare engine speed above the speed held for what already turns, 0 to 1 of the range above idle
+-- @return float wear wear of the clutch
+-- @return boolean isShock true for an engagement at speed
+function RMS_Utils.getPtoEngagementWear(vehicle, side, ratedTorque, rpmShare)
+    local config = RMS_Config.CORE.PTO_FACTOR_DATA
+    local motor = vehicle:getMotor()
+    local speedShare = (motor.minRpm + rpmShare * (motor.maxRpm - motor.minRpm)) / motor.maxRpm
+    local size = math.clamp(RMS_Utils.getPtoNativeCapacityData(vehicle, ratedTorque), config.ENGAGEMENT_MIN_SIZE, 1)
+    return RMS_Utils.getClutchEngagementWear(RealisticMechanicalSystems.PTO_CLUTCHES[side], speedShare, size),
+        rpmShare > config.ENGAGEMENT_SHOCK_RPM_THRESHOLD
 end
 
 ---Tells whether a moving tool is a front loader arm or tool
@@ -916,12 +900,14 @@ local function collectConnectedPtoData(vehicleObj, data, visited, isOutputCounte
                 local ratedTorque = configuredRpm > 0 and neededMaxPower / (configuredRpm * math.pi / 30) or 0
                 local torqueShare = ratedTorque > 0 and math.clamp(torque / ratedTorque, 0, 1) or 0
                 if isEngaged then
-                    data.activeLinks[consumer] = true
                     if vehicleObj.spec_combine == nil then
                         addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, data)
                     end
+                    local side = data.sides[shaft == data.frontShaft and "front" or "rear"]
+                    side.isTurning = true
                     if consumer.spec_sprayer == nil then
-                        data.engagementTorques[consumer] = ratedTorque
+                        side.wearsClutch = true
+                        side.torque = side.torque + ratedTorque
                     end
                 end
             end
@@ -934,7 +920,7 @@ end
 ---Returns what the PTO drives, on one side or both
 -- @param table vehicle vehicle
 -- @param string? side "front", "rear", or nil for all outputs
--- @return table data PTO torque, rpm, power, active state and links
+-- @return table data PTO torque, rpm, power, active state and what each side drives
 function RMS_Utils.getConnectedPtoData(vehicle, side)
     local data = {
         isActive = false,
@@ -942,8 +928,7 @@ function RMS_Utils.getConnectedPtoData(vehicle, side)
         rpm = 0,
         power = 0,
         connectedVehicles = {},
-        activeLinks = {},
-        engagementTorques = {},
+        sides = { rear = { isTurning = false, wearsClutch = false, torque = 0 }, front = { isTurning = false, wearsClutch = false, torque = 0 } },
         rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         shaftWear = 0

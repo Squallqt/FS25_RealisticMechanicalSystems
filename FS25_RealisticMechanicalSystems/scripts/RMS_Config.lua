@@ -113,10 +113,8 @@ RMS_Config = {
                 { 15, 90 }, { 17, 74 }, { 20, 53 }, { 22, 41 }, { 25, 27 } },
             SHAFT_TORQUE_EXPONENT = 3,
             SHAFT_WIDE_BOTH_ENDS = { walterscheidWWZ = true, walterscheidW_SC25 = true },
-            ENGAGEMENT_CLUTCH_DAMAGE = 0.0002,
             ENGAGEMENT_SHOCK_RPM_THRESHOLD = 0.25,
-            ENGAGEMENT_SHOCK_DAMAGE = 0.005,
-            ENGAGEMENT_SHOCK_MIN_SIZE = 0.25
+            ENGAGEMENT_MIN_SIZE = 0.25
         },
 
         HARVEST_FACTOR_DATA = {
@@ -201,8 +199,6 @@ RMS_Config = {
             START_INERTIA_RATIO = 9,
             ENGAGEMENT_TIME_S = 0.2,
             HELD_RPM_MARGIN = 150,
-            LINING_WEAR_PER_KWH = 110,
-            LINING_WEAR_ALLOWED = 67000,
             SEIZE_DAYS = 14
         },
 
@@ -255,8 +251,8 @@ RMS_Config = {
             STEER_FREE_FLUTTER_SPEED_MAX = 25.0,
             STEER_FREE_ARTICULATION_PLAY = 6.0,
             TERRAIN_IMPACT_MIN_SPEED_LOSS = 10.0,
-            TERRAIN_IMPACT_DAMAGE_PER_KMH = 0.001,
-            TERRAIN_IMPACT_MAX_DAMAGE = 0.05,
+            TERRAIN_IMPACT_DAMAGE_PER_KMH = 1 / 120000,
+            TERRAIN_IMPACT_MAX_DAMAGE = 1 / 2400,
             BRAKE_MASS_FACTOR_MULTIPLIER = 4.5,
             BRAKE_MASS_SPEED_THRESHOLD = 2.0,
             BRAKE_PEDAL_THRESHOLD = 0.15,
@@ -393,6 +389,7 @@ RMS_Config = {
         SECONDARY_CAUSE_SHARE = 0.35,
 
         MACHINE_LIFE_HOURS = 12000,
+        CLUTCH_B10_ENGAGEMENTS = 25000,
         COMPONENT_LIVES = {
             BALL_BEARING           = { shape = 2, scale = 26245 },
             ROLLER_BEARING         = { shape = 2, scale = 30342 },
@@ -1166,7 +1163,7 @@ RMS_Config = {
         WINDUP_ACCUMULATION_RATE = 0.09,
         WINDUP_RELEASE_RATE = 0.25,
         WINDUP_GEAR_EXPONENT = 4,
-        WINDUP_INSTANT_DAMAGE = 0.03,
+        WINDUP_INSTANT_DAMAGE = 1 / 4000,
         WINDUP_4WD_WARNING_THRESHOLD = 0.05,
         WINDUP_WARNING_THRESHOLD = 0.22,
         WINDUP_CRITICAL_THRESHOLD = 0.44,

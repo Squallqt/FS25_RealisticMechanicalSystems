@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Trillingen"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Verstopt hydrauliekfilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Verstopt transmissiefilter"/>
-        <text name="rms_report_wear_lights" text="Verlichting aan"/>
         <text name="rms_report_wear_braking" text="Remmen onder zware last"/>
         <text name="rms_report_wear_terrain_impact" text="Terreinschokken"/>
         <text name="rms_report_wear_cold_fuel" text="Koude brandstof"/>
         <text name="rms_report_wear_full_injection" text="Inspuiting bij vollast"/>
         <text name="rms_report_wear_deep_discharge" text="Accu diep ontladen"/>
-        <text name="rms_report_wear_high_draw" text="Accu zwaar belast"/>
         <text name="rms_report_wear_battery_heat" text="Accu oververhit"/>
         <text name="rms_report_wear_lubrication" text="Smering achterstallig"/>
         <text name="rms_report_wear_pto_overload" text="Aftakas overbelast"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Onderhoudsinterval overschreden"/>
         <text name="rms_report_wear_engine_overload" text="Motoroverbelasting"/>
         <text name="rms_report_wear_cold_engine" text="Koude motor"/>
-        <text name="rms_report_wear_fluid_level" text="Laag vloeistofniveau"/>
         <text name="rms_report_wear_engine_overheat" text="Motor oververhit"/>
         <text name="rms_report_wear_lugging" text="Motor op te laag toerental"/>
         <text name="rms_report_wear_wheel_slip" text="Wielslip"/>

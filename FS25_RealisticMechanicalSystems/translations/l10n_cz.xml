@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Vibrace"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Zanesený hydraulický filtr"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Ucpaný filtr převodovky"/>
-        <text name="rms_report_wear_lights" text="Zapnuté osvětlení"/>
         <text name="rms_report_wear_braking" text="Brzdění pod velkou zátěží"/>
         <text name="rms_report_wear_terrain_impact" text="Nárazy terénu"/>
         <text name="rms_report_wear_cold_fuel" text="Studené palivo"/>
         <text name="rms_report_wear_full_injection" text="Vstřikování při plném zatížení"/>
         <text name="rms_report_wear_deep_discharge" text="Hluboce vybitá baterie"/>
-        <text name="rms_report_wear_high_draw" text="Silně zatížená baterie"/>
         <text name="rms_report_wear_battery_heat" text="Přehřívání baterie"/>
         <text name="rms_report_wear_lubrication" text="Opožděné mazání"/>
         <text name="rms_report_wear_pto_overload" text="Přetížení vývodového hřídele"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Interval údržby překročen"/>
         <text name="rms_report_wear_engine_overload" text="Přetížení motoru"/>
         <text name="rms_report_wear_cold_engine" text="Studený motor"/>
-        <text name="rms_report_wear_fluid_level" text="Nízká hladina kapaliny"/>
         <text name="rms_report_wear_engine_overheat" text="Přehřívání motoru"/>
         <text name="rms_report_wear_lugging" text="Podtáčení motoru"/>
         <text name="rms_report_wear_wheel_slip" text="Prokluz kol"/>

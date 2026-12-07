@@ -316,9 +316,8 @@ function RealisticMechanicalSystems.ConsoleCommands:setCondition(rawArgs)
     for systemKey, systemData in pairs(spec.systems) do
         if systemData.enabled then
             for _, partId in ipairs(spec.systemParts[systemKey]) do
-                spec.partWear[partId] = 1 - targetCondition
+                RealisticMechanicalSystems.setFittedPartWear(spec, partId, 1 - targetCondition)
                 spec.partAbuse[partId] = nil
-                spec.partDrawnWear[partId] = nil
             end
             RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
             changedSystems = changedSystems + 1
@@ -373,9 +372,8 @@ function RealisticMechanicalSystems.ConsoleCommands:setPartWear(rawArgs, rawArgT
         return
     end
 
-    spec.partWear[partId] = value
+    RealisticMechanicalSystems.setFittedPartWear(spec, partId, value)
     spec.partAbuse[partId] = nil
-    spec.partDrawnWear[partId] = nil
     RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
     vehicle:updateConditionLevel()
     print(string.format("RMS: Set wear of part '%s' on '%s' to %.2f, risk x%.2f that of a new part.", partId, vehicle:getFullName(),

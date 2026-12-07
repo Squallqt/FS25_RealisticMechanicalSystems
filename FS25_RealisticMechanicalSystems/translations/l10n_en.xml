@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Vibrations"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Clogged Hydraulic Filter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Clogged Transmission Filter"/>
-        <text name="rms_report_wear_lights" text="Lights On"/>
         <text name="rms_report_wear_braking" text="Heavy-Load Braking"/>
         <text name="rms_report_wear_terrain_impact" text="Terrain Impacts"/>
         <text name="rms_report_wear_cold_fuel" text="Cold Fuel"/>
         <text name="rms_report_wear_full_injection" text="Full-Load Injection"/>
         <text name="rms_report_wear_deep_discharge" text="Deep Battery Discharge"/>
-        <text name="rms_report_wear_high_draw" text="High Battery Draw"/>
         <text name="rms_report_wear_battery_heat" text="Battery Overheating"/>
         <text name="rms_report_wear_lubrication" text="Overdue Lubrication"/>
         <text name="rms_report_wear_pto_overload" text="PTO Overload"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Maintenance Interval Expired"/>
         <text name="rms_report_wear_engine_overload" text="Engine Overload"/>
         <text name="rms_report_wear_cold_engine" text="Cold Engine"/>
-        <text name="rms_report_wear_fluid_level" text="Low Fluid Level"/>
         <text name="rms_report_wear_engine_overheat" text="Engine Overheating"/>
         <text name="rms_report_wear_lugging" text="Engine Lugging"/>
         <text name="rms_report_wear_wheel_slip" text="Wheel Slip"/>

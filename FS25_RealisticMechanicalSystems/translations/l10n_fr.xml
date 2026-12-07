@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Vibrations"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtre hydraulique colmaté"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtre de transmission colmaté"/>
-        <text name="rms_report_wear_lights" text="Éclairage allumé"/>
         <text name="rms_report_wear_braking" text="Freinage sous forte charge"/>
         <text name="rms_report_wear_terrain_impact" text="Chocs du terrain"/>
         <text name="rms_report_wear_cold_fuel" text="Carburant froid"/>
         <text name="rms_report_wear_full_injection" text="Injection à pleine charge"/>
         <text name="rms_report_wear_deep_discharge" text="Batterie déchargée à fond"/>
-        <text name="rms_report_wear_high_draw" text="Batterie très sollicitée"/>
         <text name="rms_report_wear_battery_heat" text="Batterie en surchauffe"/>
         <text name="rms_report_wear_lubrication" text="Graissage en retard"/>
         <text name="rms_report_wear_pto_overload" text="PDF en surcharge"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Intervalle d'entretien dépassé"/>
         <text name="rms_report_wear_engine_overload" text="Surcharge moteur"/>
         <text name="rms_report_wear_cold_engine" text="Moteur froid"/>
-        <text name="rms_report_wear_fluid_level" text="Niveau de fluide bas"/>
         <text name="rms_report_wear_engine_overheat" text="Surchauffe moteur"/>
         <text name="rms_report_wear_lugging" text="Moteur en sous-régime"/>
         <text name="rms_report_wear_wheel_slip" text="Patinage des roues"/>

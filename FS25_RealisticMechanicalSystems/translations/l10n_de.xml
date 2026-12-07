@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Vibrationen"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Verstopfter Hydraulikfilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Verstopfter Getriebefilter"/>
-        <text name="rms_report_wear_lights" text="Beleuchtung eingeschaltet"/>
         <text name="rms_report_wear_braking" text="Bremsen unter hoher Last"/>
         <text name="rms_report_wear_terrain_impact" text="Geländestöße"/>
         <text name="rms_report_wear_cold_fuel" text="Kalter Kraftstoff"/>
         <text name="rms_report_wear_full_injection" text="Einspritzung unter Volllast"/>
         <text name="rms_report_wear_deep_discharge" text="Batterie tiefentladen"/>
-        <text name="rms_report_wear_high_draw" text="Batterie stark belastet"/>
         <text name="rms_report_wear_battery_heat" text="Batterie überhitzt"/>
         <text name="rms_report_wear_lubrication" text="Schmierung überfällig"/>
         <text name="rms_report_wear_pto_overload" text="Zapfwelle überlastet"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Wartungsintervall überschritten"/>
         <text name="rms_report_wear_engine_overload" text="Motorüberlastung"/>
         <text name="rms_report_wear_cold_engine" text="Kalter Motor"/>
-        <text name="rms_report_wear_fluid_level" text="Niedriger Flüssigkeitsstand"/>
         <text name="rms_report_wear_engine_overheat" text="Motor überhitzt"/>
         <text name="rms_report_wear_lugging" text="Untertouriger Betrieb"/>
         <text name="rms_report_wear_wheel_slip" text="Radschlupf"/>

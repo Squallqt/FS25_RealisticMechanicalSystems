@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Vibrații"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtru hidraulic înfundat"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtrul transmisiei înfundat"/>
-        <text name="rms_report_wear_lights" text="Lumini aprinse"/>
         <text name="rms_report_wear_braking" text="Frânare sub sarcină mare"/>
         <text name="rms_report_wear_terrain_impact" text="Șocuri de teren"/>
         <text name="rms_report_wear_cold_fuel" text="Combustibil rece"/>
         <text name="rms_report_wear_full_injection" text="Injecție la sarcină maximă"/>
         <text name="rms_report_wear_deep_discharge" text="Baterie descărcată complet"/>
-        <text name="rms_report_wear_high_draw" text="Baterie foarte solicitată"/>
         <text name="rms_report_wear_battery_heat" text="Supraîncălzirea bateriei"/>
         <text name="rms_report_wear_lubrication" text="Lubrifiere întârziată"/>
         <text name="rms_report_wear_pto_overload" text="Suprasolicitarea prizei de putere"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Interval de întreținere depășit"/>
         <text name="rms_report_wear_engine_overload" text="Suprasolicitarea motorului"/>
         <text name="rms_report_wear_cold_engine" text="Motor rece"/>
-        <text name="rms_report_wear_fluid_level" text="Nivel scăzut al fluidului"/>
         <text name="rms_report_wear_engine_overheat" text="Supraîncălzirea motorului"/>
         <text name="rms_report_wear_lugging" text="Motor subturat"/>
         <text name="rms_report_wear_wheel_slip" text="Patinarea roților"/>

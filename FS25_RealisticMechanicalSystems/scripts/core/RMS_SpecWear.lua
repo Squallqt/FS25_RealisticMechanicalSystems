@@ -52,18 +52,34 @@ function RealisticMechanicalSystems.getWeightedCondition(spec, partWear)
     return totalWeight > 0 and math.clamp(weighted / totalWeight, 0.001, 1.0) or 1.0
 end
 
+---Returns the mean wear of the recorded parts of a list
+-- @param table parts part ids
+-- @param table recordedWear wear by part id
+-- @return float wear mean wear, 0 without a recorded part
+local function getMeanRecordedWear(parts, recordedWear)
+    local total, count = 0, 0
+    for _, partId in ipairs(parts) do
+        local wear = recordedWear[partId]
+        if wear ~= nil then
+            total, count = total + math.min(wear, 1), count + 1
+        end
+    end
+    return count > 0 and total / count or 0
+end
+
 ---Builds the parts of each system and the share of each cause on them
 -- @param table vehicle vehicle
-function RealisticMechanicalSystems.buildSystemParts(vehicle)
+-- @param boolean? isLoading true to keep the recorded wear of the parts the machine does not show yet
+function RealisticMechanicalSystems.buildSystemParts(vehicle, isLoading)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local recordedWear = spec.partWear or {}
-    spec.partWear = {}
+    spec.partWear = isLoading and RMS_Utils.shallowCopy(recordedWear) or {}
     spec.partStrain = {}
     spec.partDrawnWear = {}
     spec.partCauseWear = spec.partCauseWear or {}
     spec.systemParts, spec.partCauseShares = {}, {}
 
-    for systemKey, systemData in pairs(spec.systems) do
+    for systemKey in pairs(spec.systems) do
         local parts = {}
         for partId, definition in pairs(RMS_Breakdowns.BreakdownRegistry) do
             if definition.causes ~= nil and RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, definition.system) == systemKey
@@ -73,6 +89,7 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle)
         end
         table.sort(parts)
 
+        local meanWear = getMeanRecordedWear(parts, recordedWear)
         local weights = {}
         for index, partId in ipairs(parts) do
             local causes = RMS_Breakdowns.BreakdownRegistry[partId].causes
@@ -89,7 +106,7 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle)
                 if RMS_Breakdowns.BreakdownRegistry[partId].wearsWhile ~= nil then
                     spec.partWear[partId] = RealisticMechanicalSystems.getUnrecordedLitPartWear(vehicle, partId)
                 else
-                    spec.partWear[partId] = 1 - systemData.condition
+                    spec.partWear[partId] = meanWear
                 end
             end
         end
@@ -108,7 +125,10 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle)
 
         spec.systemParts[systemKey] = parts
         spec.partCauseShares[systemKey] = shares
-        refreshSystemCondition(spec, systemKey)
+        -- a client shows the condition the server sends
+        if vehicle.isServer then
+            refreshSystemCondition(spec, systemKey)
+        end
     end
 end
 
@@ -262,7 +282,7 @@ local function seedPartCauseWear(spec, systemKey, index, partId, wear)
     return record
 end
 
----Returns the wear each cause put on a part, the part left as it is
+---Returns the wear each cause put on a part, worked out once for a part never recorded
 -- @param table spec RMS specialization of the vehicle
 -- @param string systemKey key of the system
 -- @param integer index part of the system
@@ -272,7 +292,9 @@ function RealisticMechanicalSystems.getPartCauseWear(spec, systemKey, index, par
     local wear = spec.partWear[partId]
     local recorded = spec.partCauseWear[partId]
     if recorded == nil then
-        return seedPartCauseWear(spec, systemKey, index, partId, wear)
+        recorded = seedPartCauseWear(spec, systemKey, index, partId, wear)
+        spec.partCauseWear[partId] = recorded
+        return recorded
     end
     local tracked = 0
     for _, value in pairs(recorded) do
@@ -281,7 +303,7 @@ function RealisticMechanicalSystems.getPartCauseWear(spec, systemKey, index, par
     if math.abs(wear - tracked) <= 1e-6 then
         return recorded
     end
-    -- the wear was set since (repair, console): keep the proportions
+    -- an overhaul took wear off: keep the proportions
     local record = {}
     if tracked > 0 then
         for key, value in pairs(recorded) do
@@ -293,6 +315,24 @@ function RealisticMechanicalSystems.getPartCauseWear(spec, systemKey, index, par
     return record
 end
 local getPartCauseWear = RealisticMechanicalSystems.getPartCauseWear
+
+---Sets the wear of a part put on the machine, its causes and its failure draws starting from there
+-- @param table spec RMS specialization of the vehicle
+-- @param string partId part
+-- @param float wear wear it comes with
+function RealisticMechanicalSystems.setFittedPartWear(spec, partId, wear)
+    spec.partWear[partId] = wear
+    spec.partDrawnWear[partId] = wear
+    spec.partCauseWear[partId] = { base = wear }
+    for side, clutchId in pairs(RealisticMechanicalSystems.PTO_CLUTCHES) do
+        if clutchId == partId then
+            spec.ptoSides[side].engagementCount = 0
+        end
+    end
+    if partId == "HEADER_SLIP_CLUTCH_WEAR" then
+        spec.headerDrive.starts = 0
+    end
+end
 
 ---Wears the parts of a system at a rate, each cause on the parts it reaches
 -- @param float dt time of the step (ms)
@@ -365,12 +405,13 @@ function RealisticMechanicalSystems:updateSystemWear(dt, systemKey, wearRate, fa
     spec.systemWearRateNow[systemKey] = wearRate / reliability
 end
 
----Wears the parts of a system at once, the cause on the parts it reaches
+---Wears the parts of a system at once, the cause on the parts it reaches, sped up like their wear by the hour
 -- @param string system system name
--- @param float damageAmount wear added
+-- @param float damageAmount wear of the real machine
 -- @param string factorName cause
 -- @param string? abuse one of WARRANTY_ABUSES, marking the parts it wears
-function RealisticMechanicalSystems:applyInstantDamageToSystem(system, damageAmount, factorName, abuse)
+-- @param function? getIsReached tells whether a part is reached, nil for all
+function RealisticMechanicalSystems:applyInstantDamageToSystem(system, damageAmount, factorName, abuse, getIsReached)
     if isMissionVehicle(self) then
         return
     end
@@ -379,10 +420,15 @@ function RealisticMechanicalSystems:applyInstantDamageToSystem(system, damageAmo
     local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, system)
     local alias = RealisticMechanicalSystems.FACTOR_STATS_ALIASES[factorName]
     local shares = spec.partCauseShares[systemKey][alias]
+    local damage = damageAmount * RMS_Config.CORE.BASE_SYSTEMS_WEAR * RMS_Config.CORE.MACHINE_LIFE_HOURS
 
-    for index, partId in ipairs(spec.systemParts[systemKey]) do
-        local baseShare = RMS_Breakdowns.BreakdownRegistry[partId].wearsByCausesOnly and 0 or 1
-        local partDamage = damageAmount * (shares ~= nil and shares[index] or baseShare)
+    local parts, totalDamage = spec.systemParts[systemKey], 0
+    for index, partId in ipairs(parts) do
+        local partDamage = 0
+        if getIsReached == nil or getIsReached(partId) then
+            local baseShare = RMS_Breakdowns.BreakdownRegistry[partId].wearsByCausesOnly and 0 or 1
+            partDamage = damage * (shares ~= nil and shares[index] or baseShare)
+        end
         if partDamage > 0 then
             local record = getPartCauseWear(spec, systemKey, index, partId)
             spec.partCauseWear[partId] = record
@@ -390,16 +436,18 @@ function RealisticMechanicalSystems:applyInstantDamageToSystem(system, damageAmo
             record[key] = (record[key] or 0) + partDamage
         end
         spec.partWear[partId] = spec.partWear[partId] + partDamage
+        totalDamage = totalDamage + partDamage
         if abuse ~= nil and partDamage > 0 then
             spec.partAbuse[partId] = RealisticMechanicalSystems.WARRANTY_ABUSE[abuse]
         end
     end
     refreshSystemCondition(spec, systemKey)
 
+    local meanDamage = totalDamage / #parts
     local systemStats = spec.factorStats[systemKey]
-    systemStats.total = systemStats.total + damageAmount
+    systemStats.total = systemStats.total + meanDamage
     if alias ~= nil then
-        systemStats[alias] = (systemStats[alias] or 0) + damageAmount
+        systemStats[alias] = (systemStats[alias] or 0) + meanDamage
     end
 end
 
@@ -721,6 +769,28 @@ function RealisticMechanicalSystems:updateHydraulicsSystem(dt)
         vibSignal = vibSignal })
 end
 
+---Returns the share of a cause on a part
+-- @param table spec RMS specialization of the vehicle
+-- @param string systemKey key of the system
+-- @param string partId part
+-- @param string alias cause
+-- @return float? share share of the cause on the part, nil when it has none
+local function getPartCauseShare(spec, systemKey, partId, alias)
+    for index, id in ipairs(spec.systemParts[systemKey]) do
+        if id == partId then
+            local shares = spec.partCauseShares[systemKey][alias]
+            return shares ~= nil and shares[index] or nil
+        end
+    end
+    return nil
+end
+
+-- the parts an engagement of each PTO side reaches
+local PTO_SIDE_REACHES = {
+    rear = function(partId) return partId ~= RealisticMechanicalSystems.PTO_CLUTCHES.front end,
+    front = function(partId) return partId == RealisticMechanicalSystems.PTO_CLUTCHES.front end
+}
+
 ---Wears the PTO on load, a raised implement and each engagement
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updatePtoSystem(dt)
@@ -732,9 +802,6 @@ function RealisticMechanicalSystems:updatePtoSystem(dt)
 
     local C = RMS_Config.CORE.PTO_FACTOR_DATA
     local wear = startWear(0, { "expiredServiceFactor", "ptoLoadFactor", "ptoRaisedFactor" })
-    local engagementDamage = spec.ptoEngagementDamage
-    local isShock = spec.isPtoEngagementShock
-    spec.ptoEngagementDamage, spec.isPtoEngagementShock = 0, false
 
     if self:getIsMotorStarted() and spec.isPtoActive then
         wear.rate = 1
@@ -748,13 +815,17 @@ function RealisticMechanicalSystems:updatePtoSystem(dt)
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "pto", C))
     end
 
-    if engagementDamage > 0 then
-        self:applyInstantDamageToSystem(system.name, engagementDamage, "ptoEngagementFactor", isShock and "pto_engagement" or nil)
+    for name, side in pairs(spec.ptoSides) do
+        if side.engagementWear > 0 then
+            local clutchShare = getPartCauseShare(spec, "pto", RealisticMechanicalSystems.PTO_CLUTCHES[name], "pef")
+            self:applyInstantDamageToSystem(system.name, side.engagementWear / clutchShare, "ptoEngagementFactor",
+                side.isShock and "pto_engagement" or nil, PTO_SIDE_REACHES[name])
+            side.engagementWear, side.isShock = 0, false
+        end
     end
 
     finishWear(self, dt, RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, system.name), wear, {
-        isPtoActive = spec.isPtoActive, ptoEngagementDamage = engagementDamage, ptoRpm = spec.ptoRpm, ptoPower = spec.ptoPower,
-        ptoUtilization = spec.ptoUtilization, ptoEngagementCount = spec.ptoEngagementCount })
+        isPtoActive = spec.isPtoActive, ptoRpm = spec.ptoRpm, ptoPower = spec.ptoPower, ptoUtilization = spec.ptoUtilization })
 end
 
 ---Returns the stone multiplier and whether a pickup is attached
@@ -952,26 +1023,6 @@ local function measureHarvestWork(vehicle, state, input, now)
     state.tons = (state.tons or 0) + (fillType ~= nil and delivered * fillType.massPerLiter or 0)
 end
 
----Returns the gamma function of a value
--- @param float x value
--- @return float gamma gamma of the value
-local function gamma(x)
-    local shift = 1
-    while x < 7 do
-        shift, x = shift * x, x + 1
-    end
-    return math.sqrt(2 * math.pi / x) * (x / math.exp(1)) ^ x * (1 + 1 / (12 * x) + 1 / (288 * x * x)) / shift
-end
-
----Returns the mean life of a component
--- @param string component part
--- @return float wear mean life (part wear)
-local function getMeanLifeWear(component)
-    local C = RMS_Config.CORE
-    local life = C.COMPONENT_LIVES[component]
-    return life.scale * gamma(1 + 1 / life.shape) / C.MACHINE_LIFE_HOURS
-end
-
 ---Returns the header drive of a machine as it loads
 -- @param integer? starts header starts saved
 -- @return table drive header drive
@@ -1021,22 +1072,6 @@ function RealisticMechanicalSystems.onHeaderBlocked(vehicle)
     end
 end
 
----Returns the share of a cause on a part
--- @param table spec RMS specialization of the vehicle
--- @param string systemKey key of the system
--- @param string partId part
--- @param string alias cause
--- @return float? share share of the cause on the part, nil when it has none
-local function getPartCauseShare(spec, systemKey, partId, alias)
-    for index, id in ipairs(spec.systemParts[systemKey]) do
-        if id == partId then
-            local shares = spec.partCauseShares[systemKey][alias]
-            return shares ~= nil and shares[index] or nil
-        end
-    end
-    return nil
-end
-
 ---Counts a header start, its clutch slipping twice the kinetic energy of the header when the engine runs above the speed
 -- held for the drives already turning
 -- @param table vehicle vehicle
@@ -1060,9 +1095,8 @@ local function startHeader(vehicle, spec, drive, systemKey)
     local energy = C.START_INERTIA_RATIO * drive.powerW * C.ENGAGEMENT_TIME_S * speedShare ^ 2 -- J
     drive.lastStartJ = energy
     drive.startSlipMs = energy / (C.SLIP_EFFORT * drive.powerW * speedShare / 2) * 1000
-    local lining = energy / 3600000 * C.LINING_WEAR_PER_KWH / C.LINING_WEAR_ALLOWED
-    vehicle:applyInstantDamageToSystem(spec.systems[systemKey].name, lining * getMeanLifeWear("FRICTION_CLUTCH") / share,
-        "headerEngagementFactor", "header_engagement")
+    vehicle:applyInstantDamageToSystem(spec.systems[systemKey].name,
+        RMS_Utils.getClutchEngagementWear("HEADER_SLIP_CLUTCH_WEAR", speedShare, 1) / share, "headerEngagementFactor", "header_engagement")
 end
 
 ---Follows the header the machine drives: starts, slipping, greasing

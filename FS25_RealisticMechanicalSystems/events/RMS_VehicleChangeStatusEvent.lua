@@ -28,7 +28,6 @@ function RMS_VehicleChangeStatusEvent.new(vehicle, notificationText, logEntry)
 
     local spec = vehicle.spec_RealisticMechanicalSystems
     self.currentState = spec.currentState
-    self.maintenanceTimer = spec.maintenanceTimer
     self.progressStepIndex = spec.pendingProgressStepIndex
     self.progressTotalTime = spec.pendingProgressTotalTime
     self.progressElapsedTime = spec.pendingProgressElapsedTime
@@ -43,7 +42,6 @@ function RMS_VehicleChangeStatusEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteString(streamId, self.notificationText)
     streamWriteString(streamId, self.currentState)
-    streamWriteFloat32(streamId, self.maintenanceTimer)
     streamWriteInt32(streamId, math.floor(RealisticMechanicalSystems.sanitizeNumber(self.progressStepIndex, 0, 0)))
     streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(self.progressTotalTime, 0, 0))
     streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(self.progressElapsedTime, 0, 0))
@@ -58,7 +56,6 @@ function RMS_VehicleChangeStatusEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.notificationText = streamReadString(streamId)
     self.currentState = streamReadString(streamId)
-    self.maintenanceTimer = streamReadFloat32(streamId)
     self.progressStepIndex = streamReadInt32(streamId)
     self.progressTotalTime = streamReadFloat32(streamId)
     self.progressElapsedTime = streamReadFloat32(streamId)
@@ -73,8 +70,7 @@ function RMS_VehicleChangeStatusEvent:run(connection)
     if self.vehicle ~= nil and self.vehicle:getIsSynchronized() then
         local spec = self.vehicle.spec_RealisticMechanicalSystems
         spec.currentState = self.currentState
-        spec.maintenanceTimer = self.maintenanceTimer
-        spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
+        spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
         spec.pendingProgressStepIndex = self.progressStepIndex
         spec.pendingProgressTotalTime = self.progressTotalTime
         spec.pendingProgressElapsedTime = self.progressElapsedTime

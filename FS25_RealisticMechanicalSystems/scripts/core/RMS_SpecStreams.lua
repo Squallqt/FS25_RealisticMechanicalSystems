@@ -2,8 +2,6 @@
 
 ---Vehicle network streams
 
-local getSyncOperatingTime = RealisticMechanicalSystems.getSyncOperatingTime
-
 -- [connection][packet number][vehicle] = sync groups the packet carried
 local unacknowledgedGroups = setmetatable({}, { __mode = "k" })
 
@@ -142,7 +140,9 @@ local function writeFieldcareState(self, spec, streamId)
     streamWriteFloat32(streamId, spec.airFilterClogging)
     streamWriteFloat32(streamId, spec.airFilterResidue)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
-        streamWriteFloat32(streamId, spec[filter.stateKey])
+        if streamWriteBool(streamId, RMS_Consumables.getHasFilter(self, filter)) then
+            streamWriteFloat32(streamId, spec[filter.stateKey])
+        end
     end
     streamWriteString(streamId, RMS_Greasing.serialize(self))
     streamWriteFloat32(streamId, spec.engineOilLevel)
@@ -150,7 +150,6 @@ local function writeFieldcareState(self, spec, streamId)
     streamWriteFloat32(streamId, spec.transmissionOilLevel)
     streamWriteFloat32(streamId, spec.hydraulicFluidLevel)
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
-        streamWriteFloat32(streamId, spec.fluidCapacities[circuit])
         streamWriteFloat32(streamId, spec.fluidCompatibility[circuit])
     end
     streamWriteFloat32(streamId, spec.engineOilSuitedShare)
@@ -177,7 +176,9 @@ local function readFieldcareState(self, spec, streamId, isUpdate)
     spec.airFilterClogging = streamReadFloat32(streamId)
     spec.airFilterResidue = streamReadFloat32(streamId)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
-        spec[filter.stateKey] = streamReadFloat32(streamId)
+        if streamReadBool(streamId) then
+            spec[filter.stateKey] = streamReadFloat32(streamId)
+        end
     end
     RMS_Greasing.deserialize(self, streamReadString(streamId))
     spec.engineOilLevel = streamReadFloat32(streamId)
@@ -185,7 +186,6 @@ local function readFieldcareState(self, spec, streamId, isUpdate)
     spec.transmissionOilLevel = streamReadFloat32(streamId)
     spec.hydraulicFluidLevel = streamReadFloat32(streamId)
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
-        spec.fluidCapacities[circuit] = streamReadFloat32(streamId)
         spec.fluidCompatibility[circuit] = streamReadFloat32(streamId)
     end
     spec.engineOilSuitedShare = streamReadFloat32(streamId)
@@ -193,8 +193,55 @@ local function readFieldcareState(self, spec, streamId, isUpdate)
     for _, circuit in ipairs(RMS_Fluids.PICKUP_CIRCUITS) do
         spec.pickupUncovered[circuit] = streamReadBool(streamId)
     end
-    spec.fluidCapacityVersion = RMS_Fluids.CAPACITY_VERSION
     RMS_Fluids.updateEffects(self)
+end
+
+local partIds, partIndices
+
+---Returns every part the mod knows, in the same order for each player
+-- @return table ids part ids
+-- @return table indices position by part id
+local function getPartOrder()
+    if partIds == nil then
+        partIds, partIndices = {}, {}
+        for partId in pairs(RMS_Breakdowns.BreakdownRegistry) do
+            table.insert(partIds, partId)
+        end
+        table.sort(partIds)
+        for index, partId in ipairs(partIds) do
+            partIndices[partId] = index
+        end
+    end
+    return partIds, partIndices
+end
+
+---Writes the wear of each part
+-- @param integer streamId stream id
+-- @param table partWear wear by part id
+local function writePartWear(streamId, partWear)
+    local _, indices = getPartOrder()
+    local count = 0
+    for _ in pairs(partWear) do
+        count = count + 1
+    end
+    streamWriteUInt16(streamId, count)
+    for partId, wear in pairs(partWear) do
+        streamWriteUInt16(streamId, indices[partId])
+        streamWriteFloat32(streamId, wear)
+    end
+end
+
+---Reads the wear of each part
+-- @param integer streamId stream id
+-- @return table partWear wear by part id
+local function readPartWear(streamId)
+    local ids = getPartOrder()
+    local partWear = {}
+    for _ = 1, streamReadUInt16(streamId) do
+        local partId = ids[streamReadUInt16(streamId)]
+        partWear[partId] = streamReadFloat32(streamId)
+    end
+    return partWear
 end
 
 ---Writes the service levels, warranty, remap, condition and part wear
@@ -215,7 +262,7 @@ local function writeWearState(spec, streamId)
     streamWriteBool(streamId, spec.remapByDealer)
     streamWriteFloat32(streamId, spec.conditionLevel)
     streamWriteString(streamId, RMS_Utils.serializeSystemsState(spec.systems))
-    streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.partWear))
+    writePartWear(streamId, spec.partWear)
 end
 
 ---Reads the service levels, warranty, remap, condition and part wear
@@ -241,18 +288,16 @@ local function readWearState(spec, streamId)
         spec.systems[sysKey].condition = sysData.condition
         spec.systems[sysKey].enabled = sysData.enabled
     end
-    spec.partWear = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+    spec.partWear = readPartWear(streamId)
 end
 
----Writes the engine and oil temperatures and the thermostats
+---Writes the engine, oil and traction battery temperatures
 -- @param table self vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function writeThermalState(self, spec, streamId)
     streamWriteFloat32(streamId, RMS_Thermal.getEngineTemperature(self))
     streamWriteFloat32(streamId, spec.rawTransmissionTemperature)
-    streamWriteFloat32(streamId, spec.thermostatState)
-    streamWriteFloat32(streamId, spec.transmissionThermostatState)
     writeOptionalThermalState(self, streamId)
 end
 
@@ -340,13 +385,11 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
 
     -- state
     streamWriteString(streamId, spec.currentState)
-    streamWriteFloat32(streamId, spec.maintenanceTimer)
 
     -- service context
     writeServiceContext(spec, streamId)
 
     -- telemetry
-    streamWriteFloat32(streamId, getSyncOperatingTime(self))
     streamWriteFloat32(streamId, spec.realOperatingTime)
     streamWriteFloat32(streamId, spec._fuelUsageRaw)
     streamWriteFloat32(streamId, spec.dynamicMotorLoad)
@@ -393,7 +436,6 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     streamWriteFloat32(streamId, spec.fuelState.particulateFilterLevel)
     streamWriteFloat32(streamId, spec.fuelState.particulateFilterAsh)
     streamWriteBool(streamId, spec.fuelState.isParticulateFilterRegenerating)
-    streamWriteBool(streamId, spec.isEngineDerated)
 
     -- resale price
     writeResalePrice(streamId, RMS_Utils.getMarketValue(self))
@@ -417,14 +459,11 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
 
     -- state
     spec.currentState = streamReadString(streamId)
-    spec.maintenanceTimer = streamReadFloat32(streamId)
-    spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
 
     -- service context
     readServiceContext(spec, streamId)
 
     -- telemetry
-    self:setOperatingTime(streamReadFloat32(streamId), true)
     spec.realOperatingTime = streamReadFloat32(streamId)
     local syncFuelRaw = streamReadFloat32(streamId)
     spec._fuelUsageRaw = syncFuelRaw
@@ -438,8 +477,6 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     RMS_Thermal.setEngineTemperature(self, syncRawEngTemp)
     spec.rawTransmissionTemperature = syncRawTransTemp
     spec.transmissionTemperature = syncRawTransTemp
-    spec.thermostatState = streamReadFloat32(streamId)
-    spec.transmissionThermostatState = streamReadFloat32(streamId)
     readOptionalThermalState(spec, streamId, true)
 
     readElectricalState(spec, streamId)
@@ -465,6 +502,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.pendingProgressStepIndex = streamReadInt32(streamId)
     spec.pendingProgressTotalTime = streamReadFloat32(streamId)
     spec.pendingProgressElapsedTime = streamReadFloat32(streamId)
+    spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
 
     -- maintenance log
     local logCount = streamReadUInt16(streamId)
@@ -481,7 +519,6 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.fuelState.particulateFilterLevel = streamReadFloat32(streamId)
     spec.fuelState.particulateFilterAsh = streamReadFloat32(streamId)
     spec.fuelState.isParticulateFilterRegenerating = streamReadBool(streamId)
-    spec.isEngineDerated = streamReadBool(streamId)
 
     -- resale price
     readResalePrice(self, streamId)
@@ -513,7 +550,6 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.STATE) ~= 0) then
             streamWriteString(streamId, spec.currentState)
-            streamWriteFloat32(streamId, spec.maintenanceTimer)
             VehiclePropertyState.writeStream(streamId, self.propertyState)
         end
 
@@ -522,7 +558,6 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.TELEMETRY) ~= 0) then
-            streamWriteFloat32(streamId, getSyncOperatingTime(self))
             streamWriteFloat32(streamId, spec.realOperatingTime)
             streamWriteFloat32(streamId, spec._fuelUsageRaw)
             streamWriteFloat32(streamId, spec.dynamicMotorLoad)
@@ -532,8 +567,6 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
             streamWriteFloat32(streamId, spec.fuelState.particulateFilterLevel)
             streamWriteFloat32(streamId, spec.fuelState.particulateFilterAsh)
             streamWriteBool(streamId, spec.fuelState.isParticulateFilterRegenerating)
-            streamWriteBool(streamId, spec.isEngineDerated)
-            streamWriteFloat32(streamId, spec.liftedMass)
             writeTripFuel(spec, streamId)
         end
 
@@ -590,8 +623,6 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
         -- state
         if streamReadBool(streamId) then
             spec.currentState = streamReadString(streamId)
-            spec.maintenanceTimer = streamReadFloat32(streamId)
-            spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
             self.propertyState = VehiclePropertyState.readStream(streamId)
         end
 
@@ -603,7 +634,6 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
 
         -- telemetry
         if streamReadBool(streamId) then
-            self:setOperatingTime(streamReadFloat32(streamId), true)
             spec.realOperatingTime = streamReadFloat32(streamId)
             spec._fuelUsageRaw = streamReadFloat32(streamId)
             spec.dynamicMotorLoad = streamReadFloat32(streamId)
@@ -613,8 +643,6 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec.fuelState.particulateFilterLevel = streamReadFloat32(streamId)
             spec.fuelState.particulateFilterAsh = streamReadFloat32(streamId)
             spec.fuelState.isParticulateFilterRegenerating = streamReadBool(streamId)
-            spec.isEngineDerated = streamReadBool(streamId)
-            spec.liftedMass = streamReadFloat32(streamId)
             readTripFuel(spec, streamId)
         end
 
@@ -622,8 +650,6 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
         if streamReadBool(streamId) then
             RMS_Thermal.setEngineTemperature(self, streamReadFloat32(streamId))
             spec.rawTransmissionTemperature = streamReadFloat32(streamId)
-            spec.thermostatState = streamReadFloat32(streamId)
-            spec.transmissionThermostatState = streamReadFloat32(streamId)
             readOptionalThermalState(spec, streamId, false)
         end
 
@@ -666,6 +692,7 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec.pendingProgressStepIndex = streamReadInt32(streamId)
             spec.pendingProgressTotalTime = streamReadFloat32(streamId)
             spec.pendingProgressElapsedTime = streamReadFloat32(streamId)
+            spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
         end
 
         -- drivetrain

@@ -183,7 +183,6 @@ function RMS_BatteryCharger.initSpecialization()
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, saveKey .. "#targetUniqueId", "Persistent target vehicle id")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, saveKey .. "#reason", "Last interruption reason")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#soc", "Last measured state of charge", 0)
-    Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#voltage", "Last measured circuit voltage", 0)
 end
 
 ---Registers the overwritten functions of the charger
@@ -256,11 +255,10 @@ function RMS_BatteryCharger:onLoad(savegame)
         spec.targetUniqueId = savegame.xmlFile:getValue(key .. "#targetUniqueId", "")
         spec.reason = savegame.xmlFile:getValue(key .. "#reason", "")
         spec.soc = math.clamp(savegame.xmlFile:getValue(key .. "#soc", 0), 0, 1)
-        spec.voltage = savegame.xmlFile:getValue(key .. "#voltage", 0)
         spec.pendingResume = spec.state == RMS_BatteryCharger.STATE.CHARGING
         spec.pendingTarget = spec.state == RMS_BatteryCharger.STATE.FULL and spec.targetUniqueId ~= ""
         if spec.state == RMS_BatteryCharger.STATE.INTERRUPTED then
-            spec.targetUniqueId, spec.soc, spec.voltage = "", 0, 0
+            spec.targetUniqueId, spec.soc = "", 0
         end
     end
     if self.isClient then
@@ -589,7 +587,6 @@ function RMS_BatteryCharger:saveToXMLFile(xmlFile, key)
     xmlFile:setValue(key .. "#targetUniqueId", spec.targetUniqueId)
     xmlFile:setValue(key .. "#reason", spec.reason)
     xmlFile:setValue(key .. "#soc", spec.soc)
-    xmlFile:setValue(key .. "#voltage", spec.voltage)
 end
 
 ---Writes the state of the charger

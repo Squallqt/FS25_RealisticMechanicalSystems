@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Rung động"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Bộ lọc thủy lực bị tắc"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Bộ lọc truyền động bị tắc"/>
-        <text name="rms_report_wear_lights" text="Đèn đang bật"/>
         <text name="rms_report_wear_braking" text="Phanh khi chở nặng"/>
         <text name="rms_report_wear_terrain_impact" text="Va đập địa hình"/>
         <text name="rms_report_wear_cold_fuel" text="Nhiên liệu lạnh"/>
         <text name="rms_report_wear_full_injection" text="Phun nhiên liệu khi đầy tải"/>
         <text name="rms_report_wear_deep_discharge" text="Ắc quy xả cạn"/>
-        <text name="rms_report_wear_high_draw" text="Ắc quy chịu tải nặng"/>
         <text name="rms_report_wear_battery_heat" text="Ắc quy quá nhiệt"/>
         <text name="rms_report_wear_lubrication" text="Bôi trơn chậm trễ"/>
         <text name="rms_report_wear_pto_overload" text="PTO quá tải"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Đã quá chu kỳ bảo dưỡng"/>
         <text name="rms_report_wear_engine_overload" text="Động cơ quá tải"/>
         <text name="rms_report_wear_cold_engine" text="Động cơ nguội"/>
-        <text name="rms_report_wear_fluid_level" text="Mức chất lỏng thấp"/>
         <text name="rms_report_wear_engine_overheat" text="Động cơ quá nhiệt"/>
         <text name="rms_report_wear_lugging" text="Động cơ ì ở vòng tua thấp"/>
         <text name="rms_report_wear_wheel_slip" text="Trượt bánh"/>

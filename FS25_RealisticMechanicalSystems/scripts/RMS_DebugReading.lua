@@ -138,6 +138,17 @@ local function getHydraulicOilTemperature(spec)
     return spec.rawTransmissionTemperature
 end
 
+---Returns the engagements each PTO clutch took since it was fitted
+-- @param table spec RMS specialization of the vehicle
+-- @return string text engagements
+local function getPtoEngagements(spec)
+    local text = string.format("%d rear", spec.ptoSides.rear.engagementCount)
+    if spec.partWear[RealisticMechanicalSystems.PTO_CLUTCHES.front] ~= nil then
+        text = string.format("%s, %d front", text, spec.ptoSides.front.engagementCount)
+    end
+    return text .. " since fitted"
+end
+
 -- alias={name, short name, measure(factors, spec, vehicle, system)}
 local CAUSES = {
     sf = {"Service overdue", "service", function(_, _, vehicle, systemKey) return "service " .. pct(getServiceLevel(vehicle, systemKey)) end},
@@ -175,7 +186,7 @@ local CAUSES = {
     ddf = {"Deep discharge", "discharge", function(f) return pct(f.fuelLevel) .. " charge" end},
     bhf = {"Pack heat", "pack heat", function(_, spec) return string.format("%.0f °C pack", spec.tractionBatteryTempC) end},
     plf = {"PTO load", "PTO load", function(_, spec) return pct(spec.ptoUtilization) .. " of its power" end},
-    pef = {"PTO engagements", "engagements", function(_, spec) return string.format("%d engagements", spec.ptoEngagementCount) end},
+    pef = {"PTO engagements", "engagements", function(_, spec) return getPtoEngagements(spec) end},
     prf = {"PTO shaft angle", "shaft angle", function(_, spec)
         local warning = spec.isPtoShaftBent and ", too bent" or ""
         if spec.frontPtoShaftAngle / spec.frontPtoShaftLimit > spec.ptoShaftAngle / spec.ptoShaftLimit then
@@ -1241,7 +1252,7 @@ local function readWorkRows(vehicle, spec, groups)
         if header ~= nil then
             table.insert(items, item("driven", drive.isTurning and string.format("%.0f kW", drive.powerW / 1000) or "stopped"))
         end
-        table.insert(items, item("starts", tostring(drive.starts)))
+        table.insert(items, item("starts", string.format("%d since the slip clutch was fitted", drive.starts)))
         if drive.starts > 0 then
             table.insert(items, item("last start", string.format("%s speed, %.0f kJ", pct(drive.lastStartShare), drive.lastStartJ / 1000)))
         end
@@ -1256,7 +1267,7 @@ local function readWorkRows(vehicle, spec, groups)
         if spec.systems.pto.enabled then
             table.insert(items, item("power", string.format("%.0f kW", spec.ptoPower)))
             table.insert(items, item("used", pct(spec.ptoUtilization)))
-            table.insert(items, item("engagements", tostring(spec.ptoEngagementCount)))
+            table.insert(items, item("engagements", getPtoEngagements(spec)))
         end
         table.insert(rows, itemsRow("PTO", items))
     end

@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Getaran"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filter Hidraulis Tersumbat"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filter Transmisi Tersumbat"/>
-        <text name="rms_report_wear_lights" text="Lampu Menyala"/>
         <text name="rms_report_wear_braking" text="Pengereman dengan Beban Berat"/>
         <text name="rms_report_wear_terrain_impact" text="Benturan Medan"/>
         <text name="rms_report_wear_cold_fuel" text="Bahan Bakar Dingin"/>
         <text name="rms_report_wear_full_injection" text="Injeksi Beban Penuh"/>
         <text name="rms_report_wear_deep_discharge" text="Baterai Terkuras Habis"/>
-        <text name="rms_report_wear_high_draw" text="Baterai Dibebani Berat"/>
         <text name="rms_report_wear_battery_heat" text="Panas Berlebih pada Baterai"/>
         <text name="rms_report_wear_lubrication" text="Pelumasan Terlambat"/>
         <text name="rms_report_wear_pto_overload" text="Beban Berlebih pada PTO"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Interval Perawatan Terlampaui"/>
         <text name="rms_report_wear_engine_overload" text="Beban Berlebih pada Mesin"/>
         <text name="rms_report_wear_cold_engine" text="Mesin Dingin"/>
-        <text name="rms_report_wear_fluid_level" text="Ketinggian Fluida Rendah"/>
         <text name="rms_report_wear_engine_overheat" text="Panas Berlebih pada Mesin"/>
         <text name="rms_report_wear_lugging" text="Mesin Terbebani pada Putaran Rendah"/>
         <text name="rms_report_wear_wheel_slip" text="Roda Selip"/>

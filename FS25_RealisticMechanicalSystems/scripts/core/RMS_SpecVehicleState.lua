@@ -873,8 +873,8 @@ local function updatePtoState(vehicle)
         spec.frontPtoShaftLimit = spec.ptoShaftLimit
         spec.ptoShaftWear = 0
         spec.isPtoShaftBent = false
-        if next(spec.ptoPreviousActiveLinks) ~= nil then
-            spec.ptoPreviousActiveLinks = {}
+        for _, side in pairs(spec.ptoSides) do
+            side.isTurning = false
         end
         return
     end
@@ -887,19 +887,18 @@ local function updatePtoState(vehicle)
     spec.ptoPower = math.max(ptoData.power, 0)
     spec.ptoUtilization = RMS_Utils.getPtoNativeCapacityData(vehicle, spec.ptoTorque)
 
-    local previousActiveLinks = spec.ptoPreviousActiveLinks
-    local newEngagementCount = RMS_Utils.getPtoEngagementTransitionCount(ptoData.activeLinks, previousActiveLinks)
-    if newEngagementCount > 0 then
-        spec.ptoEngagementCount = spec.ptoEngagementCount + newEngagementCount
-        local rpmShare = vehicle:getIsAIActive() and 0 or spec.ptoLastRpmShare
-        local damage, isShock = RMS_Utils.getPtoEngagementDamage(vehicle, ptoData.engagementTorques, previousActiveLinks, rpmShare)
-        spec.ptoEngagementDamage = spec.ptoEngagementDamage + damage
-        if isShock then
-            spec.isPtoEngagementShock = true
-        end
-    end
-    spec.ptoPreviousActiveLinks = ptoData.activeLinks
     local isAIActive = vehicle:getIsAIActive()
+    for name, driven in pairs(ptoData.sides) do
+        local side = spec.ptoSides[name]
+        -- an implement started on a PTO already turning engages no clutch
+        if driven.wearsClutch and not side.isTurning then
+            local wear, isShock = RMS_Utils.getPtoEngagementWear(vehicle, name, driven.torque, isAIActive and 0 or spec.ptoLastRpmShare)
+            side.engagementCount = side.engagementCount + 1
+            side.engagementWear = side.engagementWear + wear
+            side.isShock = side.isShock or isShock
+        end
+        side.isTurning = driven.isTurning
+    end
     spec.ptoShaftAngle = isAIActive and 0 or ptoData.rearShaft.angle
     spec.ptoShaftLimit = ptoData.rearShaft.limit
     spec.frontPtoShaftAngle = isAIActive and 0 or ptoData.frontShaft.angle

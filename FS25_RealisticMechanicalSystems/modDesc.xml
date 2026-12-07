@@ -103,6 +103,9 @@ Changelog 1.0.0.0-beta.5:
 - Changed a dead metal detector to stop the forage harvester instead of letting stones through
 - Changed the fan of machines from 1992 to 1996 to run on a viscous clutch that can wear
 - Increased harvesting part wear at full engine load without Realistic Harvesting
+- Reduced savegame size and multiplayer traffic
+- Changed PTO and header clutch wear to follow the engine speed at engagement
+- Changed impact, windup and clutch engagement wear to follow the Vehicle Lifespan setting
 - Fixed the engine load rising when a harvester runs at idle without its header
 - Fixed the engine load jumping on a parked harvester when its header is raised or lowered
 - Fixed the harvest engine load reading low on remapped harvesters
@@ -114,6 +117,10 @@ Changelog 1.0.0.0-beta.5:
 - Fixed fault codes showing as active while their lamp was off
 - Fixed the workshop announcing a fault to identify before any lamp lit
 - Fixed missing gearbox fault codes on semi-powershift tractors
+- Fixed some parts losing their saved wear when loading a savegame
+- Fixed a PTO engagement wearing both the front and rear clutches
+- Fixed a second implement on the same PTO counting as another engagement
+- Fixed replaced parts keeping the old part's wear causes in the debug window
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -211,6 +218,9 @@ Changelog 1.0.0.0-beta.5:
 - Ausgefallener Metalldetektor geändert: Er stoppt den Feldhäcksler, statt Steine durchzulassen
 - Lüfter von Maschinen der Baujahre 1992 bis 1996 geändert: Er läuft über eine Viskokupplung, die verschleißen kann
 - Höherer Verschleiß der Erntetechnik bei voller Motorlast ohne Realistic Harvesting
+- Spielstandgröße und Datenverkehr im Mehrspielermodus verringert
+- Verschleiß der Zapfwellen- und Vorsatzkupplungen geändert: Er folgt der Motordrehzahl beim Einkuppeln
+- Verschleiß durch Aufpralle, Antriebsverspannung und Einkuppeln geändert: Er folgt der Fahrzeuglebensdauer
 - Steigende Motorlast behoben, wenn eine Erntemaschine ohne Vorsatz im Leerlauf läuft
 - Springende Motorlast einer stehenden Erntemaschine beim Heben oder Senken des Vorsatzes behoben
 - Zu niedrige Motorlast beim Ernten mit Motoroptimierung behoben
@@ -222,6 +232,10 @@ Changelog 1.0.0.0-beta.5:
 - Fehler behoben, durch den Fehlercodes bei ausgeschalteter Kontrollleuchte als aktiv galten
 - Fehler behoben, durch den die Werkstatt einen unbekannten Defekt meldete, bevor eine Kontrollleuchte leuchtete
 - Fehlende Getriebefehlercodes bei Traktoren mit Teillastschaltgetriebe behoben
+- Verlust des gespeicherten Verschleißes mancher Teile beim Laden eines Spielstands behoben
+- Verschleiß der vorderen und hinteren Kupplung beim Einschalten nur einer Zapfwelle behoben
+- Zweites Gerät an derselben Zapfwelle zählt nicht mehr als weiteres Einkuppeln
+- Fehler behoben, durch den ersetzte Teile im Debugfenster die Verschleißursachen des alten Teils behielten
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -319,6 +333,9 @@ Changelog 1.0.0.0-beta.5 :
 - Modification du détecteur de métaux mort : il arrête l'ensileuse au lieu de laisser passer les pierres
 - Modification du ventilateur des machines de 1992 à 1996 : il passe par un embrayage visqueux qui peut s'user
 - Usure des organes de récolte accrue à pleine charge du moteur sans Realistic Harvesting
+- Réduction de la taille des sauvegardes et des échanges en multijoueur
+- Modification de l'usure des embrayages de prise de force et de coupe : elle suit le régime d'engagement
+- Modification de l'usure des chocs, de la transmission contrainte et des engagements : elle suit la durée de vie du véhicule
 - Correction de la charge du moteur qui montait au ralenti quand une machine de récolte tourne sans sa coupe
 - Correction de la charge du moteur qui sautait sur une machine de récolte à l'arrêt quand on lève ou baisse sa coupe
 - Correction de la charge du moteur trop basse en récolte sur une machine reprogrammée
@@ -330,6 +347,10 @@ Changelog 1.0.0.0-beta.5 :
 - Correction de codes défaut actifs alors que leur voyant était éteint
 - Correction de l'atelier annonçant une panne à identifier avant qu'un voyant ne s'allume
 - Correction des codes défaut de boîte manquants sur les tracteurs semi-powershift
+- Correction de pièces qui perdaient leur usure au chargement d'une partie
+- Correction de la mise en route d'une prise de force qui usait les embrayages avant et arrière
+- Correction d'un second outil sur la même prise de force compté comme un engagement de plus
+- Correction des pièces remplacées qui gardaient les causes d'usure de l'ancienne dans la fenêtre de debug
 ]]></fr>
 
     </description>

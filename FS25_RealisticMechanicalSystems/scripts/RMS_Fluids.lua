@@ -3,7 +3,6 @@
 ---Fluid catalogue, capacities and mixtures
 RMS_Fluids = {}
 
-RMS_Fluids.CAPACITY_VERSION = 3
 RMS_Fluids.EPSILON = 0.0001
 
 RMS_Fluids.CIRCUIT_ORDER = {
@@ -391,12 +390,11 @@ function RMS_Fluids.resolveCapacities(vehicle)
     return capacities
 end
 
----Initializes or restores a vehicle's physical fluid data
+---Sets the fluid capacities of a vehicle, 0 for a circuit it lacks
 -- @param table vehicle vehicle
 function RMS_Fluids.initializeVehicle(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local resolved = RMS_Fluids.resolveCapacities(vehicle)
-    local hasCurrentSavedCapacities = spec.fluidCapacityVersion == RMS_Fluids.CAPACITY_VERSION
     spec.hasCommonSump = RMS_Fluids.getHasCommonSump(vehicle)
     if spec.hasCommonSump then
         if spec.systems.hydraulics.enabled then
@@ -404,21 +402,13 @@ function RMS_Fluids.initializeVehicle(vehicle)
         end
         resolved.hydraulicFluid = 0
     end
+    -- a new table: the service clocks are rebuilt on it
+    spec.fluidCapacities = {}
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
-        local definition = RMS_Fluids.CIRCUITS[circuit]
-        local enabled = spec.systems[definition.systemKey].enabled
-        local oldCapacity = spec.fluidCapacities[circuit] or 0
-        local newCapacity = enabled and resolved[circuit] or 0
-
-        -- Capacity zero marks an absent circuit; preserve its saved level
-        if not hasCurrentSavedCapacities or oldCapacity <= 0 then
-            spec.fluidCapacities[circuit] = newCapacity
-        elseif not enabled then
-            spec.fluidCapacities[circuit] = 0
-        end
+        local isPresent = spec.systems[RMS_Fluids.CIRCUITS[circuit].systemKey].enabled
+        spec.fluidCapacities[circuit] = isPresent and resolved[circuit] or 0
     end
 
-    spec.fluidCapacityVersion = RMS_Fluids.CAPACITY_VERSION
     RMS_Fluids.updateEffects(vehicle)
 end
 

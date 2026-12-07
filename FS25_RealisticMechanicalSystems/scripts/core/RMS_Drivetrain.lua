@@ -437,6 +437,12 @@ local function ensureLayout(vehicle, state)
     return state.layout ~= nil
 end
 
+---Builds the drivetrain layout of a vehicle the physics did not build it for
+-- @param table vehicle vehicle
+function RMS_Drivetrain.analyzeLayout(vehicle)
+    ensureLayout(vehicle, RMS_Drivetrain.getState(vehicle))
+end
+
 ---Tells whether electronics run the front axle and diff lock
 -- @param table vehicle vehicle
 -- @return boolean hasDriveManagement true with electronics

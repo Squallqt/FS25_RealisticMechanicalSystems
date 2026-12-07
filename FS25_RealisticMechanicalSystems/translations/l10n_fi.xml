@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Tärinä"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tukkeutunut hydraulisuodatin"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tukkeutunut vaihteistosuodatin"/>
-        <text name="rms_report_wear_lights" text="Valot päällä"/>
         <text name="rms_report_wear_braking" text="Jarrutus raskaalla kuormalla"/>
         <text name="rms_report_wear_terrain_impact" text="Maaston iskut"/>
         <text name="rms_report_wear_cold_fuel" text="Kylmä polttoaine"/>
         <text name="rms_report_wear_full_injection" text="Ruiskutus täydellä kuormalla"/>
         <text name="rms_report_wear_deep_discharge" text="Syväpurkautunut akku"/>
-        <text name="rms_report_wear_high_draw" text="Akku kovalla kuormituksella"/>
         <text name="rms_report_wear_battery_heat" text="Akku ylikuumenee"/>
         <text name="rms_report_wear_lubrication" text="Voitelu myöhässä"/>
         <text name="rms_report_wear_pto_overload" text="Voimanoton ylikuormitus"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Huoltoväli ylitetty"/>
         <text name="rms_report_wear_engine_overload" text="Moottorin ylikuormitus"/>
         <text name="rms_report_wear_cold_engine" text="Kylmä moottori"/>
-        <text name="rms_report_wear_fluid_level" text="Nestetaso alhaalla"/>
         <text name="rms_report_wear_engine_overheat" text="Moottorin ylikuumeneminen"/>
         <text name="rms_report_wear_lugging" text="Moottorin alikierrosrasitus"/>
         <text name="rms_report_wear_wheel_slip" text="Pyörän luistaminen"/>

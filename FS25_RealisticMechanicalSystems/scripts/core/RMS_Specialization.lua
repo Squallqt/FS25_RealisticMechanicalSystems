@@ -226,6 +226,9 @@ RealisticMechanicalSystems.FACTOR_STATS_ALIASES = {
     harvestRiceFactor = "hrf", harvestWetFactor = "hwf", headerEngagementFactor = "hdef", headerLubricationFactor = "hdlf"
 }
 
+-- the clutch of each PTO side
+RealisticMechanicalSystems.PTO_CLUTCHES = { rear = "PTO_CLUTCH_WEAR", front = "FRONT_PTO_CLUTCH_FAILURE" }
+
 -- refused parts: abused, or fitted not new original; index saved
 RealisticMechanicalSystems.WARRANTY_ABUSES = { "impact", "heat", "low_level", "fuel_dry", "park_brake", "pto_engagement",
     "stones", "starter", "pto_angle", "windup", "filter", "trailer", "aftermarket_part", "used_part", "oil", "header_engagement",
@@ -244,10 +247,6 @@ end
 
 RealisticMechanicalSystems.FACTOR_STATS_KEYS = {}
 for _, alias in pairs(RealisticMechanicalSystems.FACTOR_STATS_ALIASES) do
-    RealisticMechanicalSystems.FACTOR_STATS_KEYS[alias] = true
-end
--- causes only a saved game holds
-for _, alias in ipairs({ "flf", "ltf", "hdf", "htf" }) do
     RealisticMechanicalSystems.FACTOR_STATS_KEYS[alias] = true
 end
 
@@ -407,14 +406,6 @@ local OVERLOAD_FACTOR_ALIASES_BY_SYSTEM = {
     harvest = { "hef" }
 }
 
----Returns the operating time the network sends
--- @param table vehicle vehicle
--- @return float time operating time (ms)
-local function getSyncOperatingTime(vehicle)
-    return vehicle:getOperatingTime()
-end
-RealisticMechanicalSystems.getSyncOperatingTime = getSyncOperatingTime
-
 ---Returns the breakdown fields the clients show, as one comparable string
 -- @param table breakdowns breakdowns by id
 -- @return string text fields of every breakdown
@@ -514,25 +505,24 @@ local function getSyncGroups()
         table.insert(fieldcare, watch(filter.stateKey, 0.005))
     end
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
-        table.insert(fieldcare, watch(function(vehicle) return RMS_Fluids.getCapacity(vehicle, circuit) end, 0.001))
         table.insert(fieldcare, watch(function(vehicle) return RMS_Fluids.getCompatibility(vehicle, circuit) end, 0.0001))
     end
 
     syncGroups = {
-        { group = GROUP.STATE, watches = { watch("currentState"), watch("maintenanceTimer", 1.0) } },
+        { group = GROUP.STATE, watches = { watch("currentState") } },
         { group = GROUP.SERVICE_CONTEXT, watches = {
             watch("serviceOptionOne"), watch("serviceOptionTwo"), watch("workshopType"),
             watch(function(_, spec) return RMS_Utils.serializeInvoice(spec.pendingServiceInvoice) end) } },
         { group = GROUP.TELEMETRY, watches = {
-            watch(getSyncOperatingTime, 60000.0), watch("realOperatingTime", 60000.0), watch("_fuelUsageRaw", 0.3),
+            watch("realOperatingTime", 60000.0), watch("_fuelUsageRaw", 0.3),
             watch("dynamicMotorLoad", 0.01), watch("motorDemand", 0.01),
-            watch("wheelSlipIntensity", 0.01), watch("liftedMass", 10.0),
+            watch("wheelSlipIntensity", 0.01),
             watch("tripFuelLitres", 0.5), watch("tripEngineTime", 60000.0), watch("tripWorkFuelLitres", 0.5),
             watch("tripWorkedHectares", 0.01) } },
         { group = GROUP.THERMAL, prepare = function(vehicle) RMS_Thermal.getEngineTemperature(vehicle) end, watches = {
             watch("rawHydraulicTemperature", 0.05), watch("tractionBatteryTempC", 0.05), watch("isTractionBatteryCut"),
             watch("rawEngineTemperature", 0.05),
-            watch("rawTransmissionTemperature", 0.05), watch("thermostatState", 0.05), watch("transmissionThermostatState", 0.05) } },
+            watch("rawTransmissionTemperature", 0.05) } },
         { group = GROUP.ELECTRICAL, watches = {
             watch("batterySoc", 0.01), watch("batteryIsolated"), watch("systemVoltageV", 0.01), watch("startState"),
             watch("chargeWarning"), watch("voltageWarning"),
@@ -661,11 +651,9 @@ local SAVEGAME_ATTRIBUTES = {
     { "remapMotor", "INT", "Engine configuration remapped, 0 on stock software" },
     { "remapAge", "INT", "Machine age in months at the remap" },
     { "remapByDealer", "BOOL", "Remap by the dealer, factory software" },
-    { "condition", "FLOAT", "Overall condition of the machine" },
     { "breakdowns", "STRING", "Breakdowns on the machine, encoded" },
     { "faultMemory", "STRING", "Stored controller fault codes" },
     { "state", "STRING", "Service under way, ready when none" },
-    { "maintenanceTimer", "FLOAT", "Time left of the running service, in ms" },
     { "realOperatingTime", "FLOAT", "Working time counted by RMS, in ms" },
     { "engineTemperature", "FLOAT", "Engine coolant temperature, in degrees" },
     { "transmissionTemperature", "FLOAT", "Transmission oil temperature, in degrees" },
@@ -683,11 +671,6 @@ local SAVEGAME_ATTRIBUTES = {
     { "coolantLevel", "FLOAT", "Coolant level" },
     { "transmissionOilLevel", "FLOAT", "Transmission oil level" },
     { "hydraulicFluidLevel", "FLOAT", "Hydraulic fluid level" },
-    { "fluidCapacityVersion", "INT", "Fluid capacity model version" },
-    { "engineOilCapacity", "FLOAT", "Engine oil capacity in liters" },
-    { "coolantCapacity", "FLOAT", "Coolant capacity in liters" },
-    { "transmissionOilCapacity", "FLOAT", "Transmission oil capacity in liters" },
-    { "hydraulicFluidCapacity", "FLOAT", "Hydraulic fluid capacity in liters" },
     { "engineOilCompatibility", "FLOAT", "Engine oil mixture compatibility" },
     { "coolantCompatibility", "FLOAT", "Coolant mixture compatibility" },
     { "transmissionOilCompatibility", "FLOAT", "Transmission oil mixture compatibility" },
@@ -702,8 +685,6 @@ local SAVEGAME_ATTRIBUTES = {
     { "scrInducementHours", "FLOAT", "Engine hours since an AdBlue fault was confirmed" },
     { "particulateFilterOverloaded", "BOOL", "Whether the particulate filter overload is shown as a breakdown" },
     { "greasing", "STRING", "Grease points due, hours elapsed and hours late per interval, then the worked day" },
-    { "thermostatState", "FLOAT", "Opening of the engine thermostat, 0 to 1" },
-    { "transmissionThermostatState", "FLOAT", "Opening of the transmission oil thermostat, 0 to 1" },
     { "serviceOptionOne", "STRING", "First choice of the running service" },
     { "serviceOptionTwo", "STRING", "Second choice of the running service" },
     { "workshopType", "STRING", "Workshop doing the running service" },
@@ -718,9 +699,8 @@ local SAVEGAME_ATTRIBUTES = {
     { "pendingProgressElapsedTime", "FLOAT", "Time the running service has run, in ms" },
     { "pendingServiceClockStart", "STRING", "Service clock levels at the start of the running service" },
     { "pendingServiceClockTarget", "STRING", "Service clock levels the running service restores" },
-    { "systemsState", "STRING", "Condition and switch of each system" },
     { "partWear", "STRING", "Wear of each part" },
-    { "partCauseWear", "STRING", "Wear each cause put on each part since it was fitted" },
+    { "partCauses", "STRING", "Wear each cause put on each part since it was fitted" },
     { "partAbuse", "STRING", "Abuse that last wore each part, refusing its warranty" },
     { "pickupAirTime", "STRING", "Seconds each pump has drawn air, or the engine has run short of oil pressure, since its part was fitted" },
     { "factorStats", "STRING", "Wear gathered by each cause, system by system" },
@@ -733,8 +713,9 @@ local SAVEGAME_ATTRIBUTES = {
     { "tripEngineTime", "FLOAT", "Engine running time since the trip meter reset (ms)" },
     { "tripWorkFuelLitres", "FLOAT", "Fuel burnt with an implement at work since the reset (l)" },
     { "tripWorkedHectares", "FLOAT", "Ground worked since the trip meter reset (ha)" },
-    { "ptoEngagementCount", "INT", "PTO engagement count" },
-    { "headerStartCount", "INT", "Header starts" }
+    { "rearPtoEngagementCount", "INT", "Engagements of the rear PTO clutch since it was fitted" },
+    { "frontPtoEngagementCount", "INT", "Engagements of the front PTO clutch since it was fitted" },
+    { "headerStartCount", "INT", "Header starts since its slip clutch was fitted" }
 }
 
 -- savegame attributes of a maintenance log entry
@@ -753,7 +734,6 @@ local LOG_ENTRY_ATTRIBUTES = {
 
 -- savegame attributes of the machine as a log entry found it
 local LOG_CONDITION_ATTRIBUTES = {
-    { "year", "INT", "Model year of the machine" },
     { "operatingHours", "FLOAT", "Hours on the meter" },
     { "odometerKilometers", "FLOAT", "Odometer Reading (km)" },
     { "age", "FLOAT", "Age of the machine in months" },
@@ -762,7 +742,6 @@ local LOG_CONDITION_ATTRIBUTES = {
     { "activeBreakdowns", "STRING", "Breakdowns on the machine, encoded" },
     { "selectedBreakdowns", "STRING", "Breakdowns chosen for repair" },
     { "activeEffects", "STRING", "Effects the breakdowns had" },
-    { "reliability", "FLOAT", "Reliability of the make" },
     { "systems", "STRING", "Condition and switch of each system" },
     { "partWear", "STRING", "Wear of each part" },
     { "batterySoc", "FLOAT", "Battery charge, 1 full" },
@@ -774,11 +753,11 @@ local LOG_CONDITION_ATTRIBUTES = {
 -- @param table vehicle vehicle
 function RealisticMechanicalSystems.forceFinishService(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    vehicle:processService(math.ceil(spec.maintenanceTimer / getSafeMissionTimeScale()) + 1, true)
+    local timeLeft = RealisticMechanicalSystems.getServiceTimeLeft(spec)
+    vehicle:processService(math.ceil(timeLeft / getSafeMissionTimeScale()) + 1, true)
 
     if spec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
         spec.pendingProgressElapsedTime = spec.pendingProgressTotalTime
-        spec.maintenanceTimer = 0
         vehicle:completeService()
     end
 end
@@ -1239,9 +1218,9 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
 
     for systemKey, systemParts in pairs(spec.systemParts) do
         for _, partId in ipairs(systemParts) do
-            spec.partWear[partId] = partId == "BATTERY_SULFATION" and getUsedBatteryWear(vehicle) or parts[partId].age
+            RealisticMechanicalSystems.setFittedPartWear(spec, partId,
+                partId == "BATTERY_SULFATION" and getUsedBatteryWear(vehicle) or parts[partId].age)
             spec.partAbuse[partId] = nil
-            spec.partDrawnWear[partId] = nil
         end
         RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
     end
@@ -1419,9 +1398,13 @@ local function registerVehicle(vehicle)
         spec.electricalRating = RMS_Electrical.resolveRating(vehicle)
     end
     spec.hasParticulateFilter = RMS_Exhaust.getHasParticulateFilter(vehicle)
+    if vehicle.isServer then
+        RMS_Drivetrain.analyzeLayout(vehicle)
+    end
     RealisticMechanicalSystems.buildSystemParts(vehicle)
 
     if vehicle.isServer then
+        vehicle:updateConditionLevel()
         removeInapplicableBreakdowns(vehicle, spec)
         if spec.isNewToRMS then
             initializeNewToRMS(vehicle, spec)

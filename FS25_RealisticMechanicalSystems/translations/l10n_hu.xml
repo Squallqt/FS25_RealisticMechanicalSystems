@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Rezgések"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Eltömődött hidraulikaszűrő"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Eltömődött sebességváltószűrő"/>
-        <text name="rms_report_wear_lights" text="Bekapcsolt világítás"/>
         <text name="rms_report_wear_braking" text="Fékezés nagy teherrel"/>
         <text name="rms_report_wear_terrain_impact" text="Terepi ütések"/>
         <text name="rms_report_wear_cold_fuel" text="Hideg üzemanyag"/>
         <text name="rms_report_wear_full_injection" text="Befecskendezés teljes terhelésen"/>
         <text name="rms_report_wear_deep_discharge" text="Mélykisütött akkumulátor"/>
-        <text name="rms_report_wear_high_draw" text="Erősen terhelt akkumulátor"/>
         <text name="rms_report_wear_battery_heat" text="Akkumulátor túlmelegedése"/>
         <text name="rms_report_wear_lubrication" text="Elmaradt kenés"/>
         <text name="rms_report_wear_pto_overload" text="TLT túlterhelése"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Lejárt karbantartási intervallum"/>
         <text name="rms_report_wear_engine_overload" text="Motor túlterhelése"/>
         <text name="rms_report_wear_cold_engine" text="Hideg motor"/>
-        <text name="rms_report_wear_fluid_level" text="Alacsony folyadékszint"/>
         <text name="rms_report_wear_engine_overheat" text="Motor túlmelegedése"/>
         <text name="rms_report_wear_lugging" text="Motor erőltetése alacsony fordulaton"/>
         <text name="rms_report_wear_wheel_slip" text="Kerékcsúszás"/>

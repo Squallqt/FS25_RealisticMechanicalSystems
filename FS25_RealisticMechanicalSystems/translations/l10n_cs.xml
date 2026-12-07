@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="震动"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="液压滤清器堵塞"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="变速箱滤清器堵塞"/>
-        <text name="rms_report_wear_lights" text="灯光开启"/>
         <text name="rms_report_wear_braking" text="重载制动"/>
         <text name="rms_report_wear_terrain_impact" text="地面冲击"/>
         <text name="rms_report_wear_cold_fuel" text="燃油温度低"/>
         <text name="rms_report_wear_full_injection" text="满负荷喷油"/>
         <text name="rms_report_wear_deep_discharge" text="电池深度放电"/>
-        <text name="rms_report_wear_high_draw" text="电池高负荷"/>
         <text name="rms_report_wear_battery_heat" text="电池过热"/>
         <text name="rms_report_wear_lubrication" text="润滑逾期"/>
         <text name="rms_report_wear_pto_overload" text="动力输出轴过载"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="保养间隔已超期"/>
         <text name="rms_report_wear_engine_overload" text="发动机过载"/>
         <text name="rms_report_wear_cold_engine" text="发动机温度低"/>
-        <text name="rms_report_wear_fluid_level" text="油液液位过低"/>
         <text name="rms_report_wear_engine_overheat" text="发动机过热"/>
         <text name="rms_report_wear_lugging" text="发动机低转速重负荷"/>
         <text name="rms_report_wear_wheel_slip" text="车轮打滑"/>

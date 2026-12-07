@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Drgania"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Zapchany filtr hydrauliczny"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Zatkany filtr przekładni"/>
-        <text name="rms_report_wear_lights" text="Włączone oświetlenie"/>
         <text name="rms_report_wear_braking" text="Hamowanie pod dużym obciążeniem"/>
         <text name="rms_report_wear_terrain_impact" text="Uderzenia o teren"/>
         <text name="rms_report_wear_cold_fuel" text="Zimne paliwo"/>
         <text name="rms_report_wear_full_injection" text="Wtrysk przy pełnym obciążeniu"/>
         <text name="rms_report_wear_deep_discharge" text="Głęboko rozładowany akumulator"/>
-        <text name="rms_report_wear_high_draw" text="Mocno obciążony akumulator"/>
         <text name="rms_report_wear_battery_heat" text="Przegrzewanie akumulatora"/>
         <text name="rms_report_wear_lubrication" text="Zaległe smarowanie"/>
         <text name="rms_report_wear_pto_overload" text="Przeciążenie WOM"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Przekroczony okres międzyobsługowy"/>
         <text name="rms_report_wear_engine_overload" text="Przeciążenie silnika"/>
         <text name="rms_report_wear_cold_engine" text="Zimny silnik"/>
-        <text name="rms_report_wear_fluid_level" text="Niski poziom płynu"/>
         <text name="rms_report_wear_engine_overheat" text="Przegrzewanie silnika"/>
         <text name="rms_report_wear_lugging" text="Dławienie silnika na niskich obrotach"/>
         <text name="rms_report_wear_wheel_slip" text="Poślizg kół"/>

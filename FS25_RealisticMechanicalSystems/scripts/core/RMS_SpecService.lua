@@ -392,6 +392,14 @@ local function resetPendingServiceProgress(spec)
     spec.pendingProgressStepIndex, spec.pendingProgressTotalTime, spec.pendingProgressElapsedTime = 0, 0, 0
 end
 
+---Returns the time the running service still takes
+-- @param table spec RMS specialization of the vehicle
+-- @return float timeLeft time left (ms)
+local function getServiceTimeLeft(spec)
+    return spec.pendingProgressTotalTime - spec.pendingProgressElapsedTime
+end
+RealisticMechanicalSystems.getServiceTimeLeft = getServiceTimeLeft
+
 ---Returns the sumps a service clock covers
 -- @param table vehicle vehicle
 -- @param table clock service clock
@@ -503,7 +511,7 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
     local C = RMS_Config.MAINTENANCE
     local repairPrice = nil
 
-    if vehicleState ~= states.READY or spec.maintenanceTimer ~= 0 then
+    if vehicleState ~= states.READY then
         return false
     end
 
@@ -616,15 +624,13 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
     spec.pendingServicePrice = repairPrice
 
     if totalTimeMs > 0 then
-        spec.maintenanceTimer = totalTimeMs
-        spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
+        spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
         spec.pendingProgressTotalTime, spec.pendingProgressElapsedTime, spec.pendingProgressStepIndex = totalTimeMs, 0, 0
         log_dbg(string.format(
-            '%s initiated for %s, will take %.2f seconds (%.2f seconds booked)',
+            '%s initiated for %s, will take %.2f seconds',
             spec.currentState,
             self:getFullName(),
-            totalTimeMs / 1000,
-            spec.maintenanceTimer / 1000
+            totalTimeMs / 1000
         ))
     else
         spec.currentState = states.READY
@@ -637,7 +643,7 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
     if type == states.BODYWORK then
         RMS_Bodywork.syncPreview(self)
     end
-    return spec.currentState == type and spec.maintenanceTimer > 0
+    return spec.currentState == type
 end
 
 ---Repairs one fault of the queue: fits its parts, or puts a state back to new by removing its fault
@@ -683,8 +689,7 @@ local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, o
             RealisticMechanicalSystems.recordPartWarranty(vehicle, partId, optionTwo, isPaid, donorHours)
             RealisticMechanicalSystems.markFittedPart(vehicle, partId, optionTwo)
             if spec.partWear[partId] ~= nil then
-                -- its failures draw from its own wear, not across the old part's
-                spec.partWear[partId], spec.partDrawnWear[partId] = wear, wear
+                RealisticMechanicalSystems.setFittedPartWear(spec, partId, wear)
             end
         end
         RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
@@ -714,7 +719,7 @@ local function fitPreventivePart(vehicle, spec, partId, partType, donorHours)
     R.recordPartWarranty(vehicle, partId, partType, true, donor)
     R.markFittedPart(vehicle, partId, partType)
     if spec.partWear[partId] ~= nil then
-        spec.partWear[partId], spec.partDrawnWear[partId] = wear, wear
+        R.setFittedPartWear(spec, partId, wear)
     end
     R.refreshSystemCondition(spec, RMS_Utils.getSystemKey(R.SYSTEMS, RMS_Breakdowns.BreakdownRegistry[partId].system))
     if RMS_Consumables.getFilterOfBreakdown(partId) ~= nil then
@@ -737,15 +742,8 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
         return
     end
 
-    local timeScale = getSafeMissionTimeScale()
-    local prevTimer = spec.maintenanceTimer
-    spec.maintenanceTimer = spec.maintenanceTimer - dt * timeScale
-    spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
-    local progressed = prevTimer - math.max(spec.maintenanceTimer, 0)
-
-    if spec.pendingProgressTotalTime > 0 then
-        spec.pendingProgressElapsedTime = math.min(spec.pendingProgressElapsedTime + progressed, spec.pendingProgressTotalTime)
-    end
+    spec.pendingProgressElapsedTime = math.min(spec.pendingProgressElapsedTime + dt * getSafeMissionTimeScale(), spec.pendingProgressTotalTime)
+    spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
 
     local serviceType = spec.currentState
     local optionOne = spec.serviceOptionOne
@@ -808,8 +806,7 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
         self:updateConditionLevel()
     end
 
-    if spec.maintenanceTimer <= 0 then
-        spec.maintenanceTimer = 0
+    if getServiceTimeLeft(spec) <= 0 then
         self:completeService()
     end
 end
@@ -1014,7 +1011,7 @@ function RealisticMechanicalSystems:completeService()
             for _, partId in ipairs(RealisticMechanicalSystems.MAJOR_SERVICE_CHECKS) do
                 local definition = RMS_Breakdowns.BreakdownRegistry[partId]
                 if definition.isApplicable(self) and RMS_Utils.getIsPartWorn(partId, spec.partWear[partId]) then
-                    spec.partWear[partId] = 0
+                    RealisticMechanicalSystems.setFittedPartWear(spec, partId, 0)
                     RealisticMechanicalSystems.markFittedPart(self, partId, optionTwo == RealisticMechanicalSystems.PART_TYPES.OEM
                         and optionTwo or RealisticMechanicalSystems.PART_TYPES.AFTERMARKET)
                     RealisticMechanicalSystems.recordPartWarranty(self, partId, optionTwo,
@@ -1159,7 +1156,6 @@ function RealisticMechanicalSystems:completeService()
     end
 
 
-    spec.maintenanceTimer = 0
     resetPendingServiceProgress(spec)
     spec.serviceOptionOne = nil
     spec.serviceOptionTwo = nil
@@ -1210,7 +1206,6 @@ function RealisticMechanicalSystems:cancelService()
 
     RMS_LogEntrySyncEvent.sendToClients(self, lastEntry)
 
-    spec.maintenanceTimer = 0
     spec.currentState = states.READY
     resetPendingServiceProgress(spec)
     spec.serviceOptionOne = nil
@@ -1296,7 +1291,6 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
         invoice = RMS_Utils.deepCopy(invoice),
 
         conditionData = {
-            year = spec.year,
             operatingHours = realHours,
             odometerKilometers = RMS_Utils.getOdometerKilometers(self),
             age = self.age,
@@ -1308,7 +1302,6 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
             activeBreakdowns = RMS_Utils.deepCopy(self:getActiveBreakdowns()),
             selectedBreakdowns = selectedBreakdowns,
             activeEffects = RMS_Utils.shallowCopy(spec.activeEffects),
-            reliability = spec.reliability,
             wearExcess = wearExcess,
             wearCauses = wearCauses
         }
@@ -1477,8 +1470,7 @@ end
 function RealisticMechanicalSystems:getServiceClocks()
     local spec = self.spec_RealisticMechanicalSystems
     local engineHours = RealisticMechanicalSystems.getServiceProgramHours(self, "engine")
-    if spec.fluidCapacityVersion ~= nil and spec.serviceClocks ~= nil and spec.serviceClocksCapacityVersion == spec.fluidCapacityVersion
-        and spec.serviceClocksCapacities == spec.fluidCapacities and spec.serviceClocksEngineHours == engineHours
+    if spec.serviceClocks ~= nil and spec.serviceClocksCapacities == spec.fluidCapacities and spec.serviceClocksEngineHours == engineHours
         and spec.serviceClocksFilename == self.configFileName then return spec.serviceClocks end
     local referenceHours = RMS_Config.SERVICE_REFERENCE_HOURS
     local clocks, bySump = {}, {}
@@ -1506,7 +1498,7 @@ function RealisticMechanicalSystems:getServiceClocks()
         -- A missing calendar date must not reset hourly progress
         if spec.serviceCalendar[clock.key] == nil then spec.serviceCalendar[clock.key] = self.age end
     end
-    spec.serviceClocks, spec.serviceClocksCapacityVersion = clocks, spec.fluidCapacityVersion
+    spec.serviceClocks = clocks
     spec.serviceClocksFilename = self.configFileName
     spec.serviceClocksCapacities = spec.fluidCapacities
     spec.serviceClocksEngineHours = engineHours
@@ -2316,12 +2308,12 @@ function RealisticMechanicalSystems:getPartReplacementPrice(partId)
         RealisticMechanicalSystems.WORKSHOP.DEALER)
 end
 
----Returns the time a service duration counts from, the last step of a running timer
+---Returns the time a service duration counts from, the last step of a running service
 -- @param table spec RMS specialization of the vehicle
 -- @return float time world time (ms)
 local function getServiceCountStart(spec)
     if spec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
-        return spec.maintenanceTimerTime
+        return spec.serviceStepTime
     end
     return RMS_Thermal.getWorldTimeMS()
 end
@@ -2345,7 +2337,7 @@ function RealisticMechanicalSystems:getServiceDuration(maintenanceType, optionOn
     local workDurationHours = 0
 
     if spec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
-        workDurationHours = spec.maintenanceTimer / 3600000
+        workDurationHours = getServiceTimeLeft(spec) / 3600000
     else
         local totalDurationMs = getServiceWorkDurationMs(self, maintenanceType, optionOne, optionTwo, workshopType)
         workDurationHours = totalDurationMs / 3600000

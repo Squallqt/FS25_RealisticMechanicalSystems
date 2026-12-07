@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Titreşimler"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tıkalı Hidrolik Filtre"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tıkalı Şanzıman Filtresi"/>
-        <text name="rms_report_wear_lights" text="Açık Işıklar"/>
         <text name="rms_report_wear_braking" text="Ağır Yükle Frenleme"/>
         <text name="rms_report_wear_terrain_impact" text="Arazi Darbeleri"/>
         <text name="rms_report_wear_cold_fuel" text="Soğuk Yakıt"/>
         <text name="rms_report_wear_full_injection" text="Tam Yükte Enjeksiyon"/>
         <text name="rms_report_wear_deep_discharge" text="Akünün Derin Deşarjı"/>
-        <text name="rms_report_wear_high_draw" text="Akünün Yoğun Kullanımı"/>
         <text name="rms_report_wear_battery_heat" text="Akünün Aşırı Isınması"/>
         <text name="rms_report_wear_lubrication" text="Geciken Gresleme"/>
         <text name="rms_report_wear_pto_overload" text="Kuyruk Milinin Aşırı Yüklenmesi"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Bakım Aralığı Aşıldı"/>
         <text name="rms_report_wear_engine_overload" text="Motorun Aşırı Yüklenmesi"/>
         <text name="rms_report_wear_cold_engine" text="Soğuk Motor"/>
-        <text name="rms_report_wear_fluid_level" text="Sıvı Seviyesi Düşük"/>
         <text name="rms_report_wear_engine_overheat" text="Motorun Aşırı Isınması"/>
         <text name="rms_report_wear_lugging" text="Düşük Devirde Zorlanma"/>
         <text name="rms_report_wear_wheel_slip" text="Tekerlek Patinajı"/>

@@ -910,8 +910,7 @@ end
 -- @return string result RMS_FluidWorkshop.RESULT
 function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, workshopType, optionOne, optionTwo, requestingFarmId)
     if RealisticMechanicalSystems.isMissionVehicle(vehicle)
-        or vehicle:getCurrentStatus() ~= RealisticMechanicalSystems.STATUS.READY
-        or vehicle.spec_RealisticMechanicalSystems.maintenanceTimer ~= 0 then
+        or vehicle:getCurrentStatus() ~= RealisticMechanicalSystems.STATUS.READY then
         return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
     end
 

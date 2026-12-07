@@ -157,7 +157,6 @@ source(g_currentModDirectory .. "scripts/RMS_HudLayout.lua")
 source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
 source(g_currentModDirectory .. "scripts/RMS_PlayerInput.lua")
 source(g_currentModDirectory .. "events/RMS_VehicleChangeStatusEvent.lua")
-source(g_currentModDirectory .. "events/RMS_WorkshopChangeStatusEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceRequestEvent.lua")
 source(g_currentModDirectory .. "events/RMS_RepairPickEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BodyworkColorEvent.lua")
@@ -898,6 +897,7 @@ RMS_Main.numVehicles = 0
 RMS_Main.updateAlphaTimer = 0
 RMS_Main.workshopCheckTimer = 0
 RMS_Main.isWorkshopOpen = true
+MessageType.RMS_WORKSHOP_CHANGE_STATUS = nextMessageTypeId()
 RMS_Main.currentWeather = WeatherType.SUN
 
 ---Tells whether the time of day falls within the opening hours
@@ -935,17 +935,14 @@ function RMS_Main:isWorkshopTypeOpen(workshopType)
 end
 
 
----Recomputes the workshop state at once and replicates it
--- @param boolean? forceNotify true to send the state even unchanged
+---Recomputes the workshop state at once and tells the windows
+-- @param boolean? forceNotify true to tell them even unchanged
 function RMS_Main:forceWorkshopUpdate(forceNotify)
     local isOpen = self:evaluateWorkshopState()
     if isOpen == self.isWorkshopOpen and not forceNotify then
         return
     end
     self.isWorkshopOpen = isOpen
-    if g_currentMission:getIsServer() then
-        RMS_WorkshopChangeStatusEvent.send(isOpen)
-    end
     g_messageCenter:publish(MessageType.RMS_WORKSHOP_CHANGE_STATUS, isOpen)
 end
 

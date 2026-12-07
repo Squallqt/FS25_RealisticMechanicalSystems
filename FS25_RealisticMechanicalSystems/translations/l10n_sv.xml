@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Vibrationer"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Igensatt hydraulfilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Igensatt transmissionsfilter"/>
-        <text name="rms_report_wear_lights" text="Belysning tänd"/>
         <text name="rms_report_wear_braking" text="Inbromsning med tung last"/>
         <text name="rms_report_wear_terrain_impact" text="Stötar från terrängen"/>
         <text name="rms_report_wear_cold_fuel" text="Kallt bränsle"/>
         <text name="rms_report_wear_full_injection" text="Insprutning vid full last"/>
         <text name="rms_report_wear_deep_discharge" text="Djupurladdat batteri"/>
-        <text name="rms_report_wear_high_draw" text="Hårt belastat batteri"/>
         <text name="rms_report_wear_battery_heat" text="Batteriet överhettas"/>
         <text name="rms_report_wear_lubrication" text="Försenad smörjning"/>
         <text name="rms_report_wear_pto_overload" text="Kraftuttag överbelastat"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Underhållsintervall överskridet"/>
         <text name="rms_report_wear_engine_overload" text="Motorn är överbelastad"/>
         <text name="rms_report_wear_cold_engine" text="Kall motor"/>
-        <text name="rms_report_wear_fluid_level" text="Låg vätskenivå"/>
         <text name="rms_report_wear_engine_overheat" text="Motorn överhettas"/>
         <text name="rms_report_wear_lugging" text="Motor på för lågt varvtal"/>
         <text name="rms_report_wear_wheel_slip" text="Hjulspinn"/>

@@ -74,6 +74,19 @@ local function createEmptyFactorStats(systems)
     return stats
 end
 
+---Keeps the causes of wear the mod counts
+-- @param table causes values by cause alias
+-- @return table known values by known cause alias
+local function keepKnownCauses(causes)
+    local known = {}
+    for alias, value in pairs(causes) do
+        if alias == "base" or RealisticMechanicalSystems.FACTOR_STATS_KEYS[alias] then
+            known[alias] = value
+        end
+    end
+    return known
+end
+
 ---Returns the wear statistics as one map keyed system.cause, numbers only
 -- @param table? factorStats wear statistics by system
 -- @return table flat numbers by system.cause
@@ -100,19 +113,36 @@ local function applyFlattenedFactorStats(spec, flattenedMap)
     end
 end
 
----Puts the saved cause wear back under each part, keeping the causes the mod counts
--- @param table flattenedMap numbers by part.cause
--- @return table map wear by cause alias, base for no cause, by part
-local function unflattenPartCauseWear(flattenedMap)
-    local map = {}
-    for flatKey, value in pairs(flattenedMap) do
-        local partId, cause = string.match(flatKey, "([^%.]+)%.(.+)")
-        if cause == "base" or RealisticMechanicalSystems.FACTOR_STATS_KEYS[cause] then
-            map[partId] = map[partId] or {}
-            map[partId][cause] = value
+---Returns the wear each cause put on each part, as text
+-- @param table partCauseWear wear by cause alias, base for no cause, by part
+-- @return string text wear of each part
+local function serializePartCauses(partCauseWear)
+    local entries = {}
+    for partId, causes in pairs(partCauseWear) do
+        local values = {}
+        for alias, wear in pairs(causes) do
+            table.insert(values, string.format("%s:%.6f", alias, wear))
         end
+        table.sort(values)
+        table.insert(entries, partId .. "|" .. table.concat(values, ","))
     end
-    return map
+    table.sort(entries)
+    return table.concat(entries, ";")
+end
+
+---Reads the wear serializePartCauses wrote, keeping the causes the mod counts
+-- @param string text wear of each part
+-- @return table partCauseWear wear by cause alias, base for no cause, by part
+local function deserializePartCauses(text)
+    local partCauseWear = {}
+    for partId, values in string.gmatch(text, "([^|;]+)|([^;]*)") do
+        local causes = {}
+        for alias, wear in string.gmatch(values, "(%w+):([^,]+)") do
+            causes[alias] = tonumber(wear)
+        end
+        partCauseWear[partId] = keepKnownCauses(causes)
+    end
+    return partCauseWear
 end
 
 ---Tells whether a machine is left out of the switch between vehicles
@@ -226,13 +256,11 @@ local LOG_ENTRY_XML = {
 
 -- attributes of the machine as a log entry found it, in saved order
 local LOG_CONDITION_XML = {
-    { name = "year", default = 0 },
     { name = "operatingHours", default = 0 },
     { name = "odometerKilometers" },
     { name = "age", default = 0 },
     { name = "condition", default = 1 },
     { name = "service", default = 1 },
-    { name = "reliability", default = 1 },
     { name = "systems", default = "",
         write = function(data) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(data.systems)) end,
         read = function(value) return keepKnownSystems(RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(value))) end },
@@ -295,6 +323,31 @@ local function readLogFields(xmlFile, path, holder, fields)
     end
 end
 
+---Writes the service under way
+-- @param table spec RMS specialization of the vehicle
+-- @param table xmlFile savegame file
+-- @param string key key of the specialization
+local function saveRunningService(spec, xmlFile, key)
+    xmlFile:setValue(key .. "#state", spec.currentState)
+    xmlFile:setValue(key .. "#serviceOptionOne", spec.serviceOptionOne or "")
+    xmlFile:setValue(key .. "#serviceOptionTwo", spec.serviceOptionTwo or "")
+    xmlFile:setValue(key .. "#workshopType", spec.workshopType)
+    xmlFile:setValue(key .. "#pendingSelectedBreakdowns", table.concat(spec.pendingSelectedBreakdowns, ","))
+    xmlFile:setValue(key .. "#pendingServicePrice", RMS_Utils.encodeOptionalFloat(spec.pendingServicePrice))
+    xmlFile:setValue(key .. "#pendingServiceInvoice", RMS_Utils.serializeInvoice(spec.pendingServiceInvoice))
+    xmlFile:setValue(key .. "#pendingInspectionQueue", table.concat(spec.pendingInspectionQueue, ","))
+    xmlFile:setValue(key .. "#pendingRepairQueue", table.concat(spec.pendingRepairQueue, ","))
+    xmlFile:setValue(key .. "#pendingPreventiveParts", RMS_Utils.serializeNumericMap(spec.pendingPreventiveParts))
+    xmlFile:setValue(key .. "#pendingFluidRequirements", RMS_Fluids.serializeServiceRequirements(spec.pendingFluidRequirements))
+    xmlFile:setValue(key .. "#pendingProgressStepIndex", spec.pendingProgressStepIndex)
+    xmlFile:setValue(key .. "#pendingProgressTotalTime", spec.pendingProgressTotalTime)
+    xmlFile:setValue(key .. "#pendingProgressElapsedTime", spec.pendingProgressElapsedTime)
+    xmlFile:setValue(key .. "#pendingServiceClockStart", RMS_Utils.serializeNumericMap(spec.pendingServiceClockStart))
+    xmlFile:setValue(key .. "#pendingServiceClockTarget", RMS_Utils.serializeNumericMap(spec.pendingServiceClockTarget))
+    xmlFile:setValue(key .. "#pendingOverhaulPartStart", RMS_Utils.serializeNumericMap(spec.pendingOverhaulPartStart))
+    xmlFile:setValue(key .. "#pendingOverhaulPartTarget", RMS_Utils.serializeNumericMap(spec.pendingOverhaulPartTarget))
+end
+
 ---
 function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
     local spec = self.spec_RealisticMechanicalSystems
@@ -322,14 +375,11 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#remapMotor", spec.remapMotor)
         xmlFile:setValue(key .. "#remapAge", spec.remapAge)
         xmlFile:setValue(key .. "#remapByDealer", spec.remapByDealer)
-        xmlFile:setValue(key .. "#condition", spec.conditionLevel)
         xmlFile:setValue(key .. "#realOperatingTime", spec.realOperatingTime)
         xmlFile:setValue(key .. "#breakdowns", RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
         if spec.faultMemory ~= nil then
             xmlFile:setValue(key .. "#faultMemory", RMS_FaultMemory.serialize(self))
         end
-        xmlFile:setValue(key .. "#state", spec.currentState)
-        xmlFile:setValue(key .. "#maintenanceTimer", spec.maintenanceTimer)
         xmlFile:setValue(key .. "#engineTemperature", RMS_Thermal.getEngineTemperature(self))
         xmlFile:setValue(key .. "#transmissionTemperature", spec.rawTransmissionTemperature)
         if RMS_Thermal.getHasSeparateHydraulicCircuit(spec) then
@@ -347,17 +397,14 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#airFilterClogging", spec.airFilterClogging)
         xmlFile:setValue(key .. "#airFilterResidue", spec.airFilterResidue)
         for _, filter in ipairs(RMS_Consumables.FILTERS) do
-            xmlFile:setValue(key .. "#" .. filter.stateKey, spec[filter.stateKey])
+            if RMS_Consumables.getHasFilter(self, filter) then
+                xmlFile:setValue(key .. "#" .. filter.stateKey, spec[filter.stateKey])
+            end
         end
         xmlFile:setValue(key .. "#engineOilLevel", spec.engineOilLevel)
         xmlFile:setValue(key .. "#coolantLevel", spec.coolantLevel)
         xmlFile:setValue(key .. "#transmissionOilLevel", spec.transmissionOilLevel)
         xmlFile:setValue(key .. "#hydraulicFluidLevel", spec.hydraulicFluidLevel)
-        xmlFile:setValue(key .. "#fluidCapacityVersion", spec.fluidCapacityVersion)
-        xmlFile:setValue(key .. "#engineOilCapacity", spec.fluidCapacities.engineOil)
-        xmlFile:setValue(key .. "#coolantCapacity", spec.fluidCapacities.coolant)
-        xmlFile:setValue(key .. "#transmissionOilCapacity", spec.fluidCapacities.transmissionOil)
-        xmlFile:setValue(key .. "#hydraulicFluidCapacity", spec.fluidCapacities.hydraulicFluid)
         xmlFile:setValue(key .. "#engineOilCompatibility", spec.fluidCompatibility.engineOil)
         xmlFile:setValue(key .. "#coolantCompatibility", spec.fluidCompatibility.coolant)
         xmlFile:setValue(key .. "#transmissionOilCompatibility", spec.fluidCompatibility.transmissionOil)
@@ -371,35 +418,22 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#scrInducementHours", spec.scrInducementHours)
         xmlFile:setValue(key .. "#particulateFilterOverloaded", spec.fuelState.isParticulateFilterOverloaded)
         xmlFile:setValue(key .. "#greasing", RMS_Greasing.serialize(self))
-        xmlFile:setValue(key .. "#thermostatState", spec.thermostatState)
-        xmlFile:setValue(key .. "#transmissionThermostatState", spec.transmissionThermostatState)
-        xmlFile:setValue(key .. "#serviceOptionOne", spec.serviceOptionOne or "")
-        xmlFile:setValue(key .. "#serviceOptionTwo", spec.serviceOptionTwo or "")
-        xmlFile:setValue(key .. "#workshopType", spec.workshopType)
-        xmlFile:setValue(key .. "#pendingSelectedBreakdowns", table.concat(spec.pendingSelectedBreakdowns, ","))
-        xmlFile:setValue(key .. "#pendingServicePrice", RMS_Utils.encodeOptionalFloat(spec.pendingServicePrice))
-        xmlFile:setValue(key .. "#pendingServiceInvoice", RMS_Utils.serializeInvoice(spec.pendingServiceInvoice))
-        xmlFile:setValue(key .. "#pendingInspectionQueue", table.concat(spec.pendingInspectionQueue, ","))
-        xmlFile:setValue(key .. "#pendingRepairQueue", table.concat(spec.pendingRepairQueue, ","))
-        xmlFile:setValue(key .. "#pendingPreventiveParts", RMS_Utils.serializeNumericMap(spec.pendingPreventiveParts))
-        xmlFile:setValue(key .. "#pendingFluidRequirements", RMS_Fluids.serializeServiceRequirements(spec.pendingFluidRequirements))
-        xmlFile:setValue(key .. "#pendingProgressStepIndex", spec.pendingProgressStepIndex)
-        xmlFile:setValue(key .. "#pendingProgressTotalTime", spec.pendingProgressTotalTime)
-        xmlFile:setValue(key .. "#pendingProgressElapsedTime", spec.pendingProgressElapsedTime)
-        xmlFile:setValue(key .. "#pendingServiceClockStart", RMS_Utils.serializeNumericMap(spec.pendingServiceClockStart))
-        xmlFile:setValue(key .. "#pendingServiceClockTarget", RMS_Utils.serializeNumericMap(spec.pendingServiceClockTarget))
-        xmlFile:setValue(key .. "#systemsState", RMS_Utils.serializeSystemsState(spec.systems))
         xmlFile:setValue(key .. "#partWear", RMS_Utils.serializeNumericMap(spec.partWear))
-        xmlFile:setValue(key .. "#partCauseWear", RMS_Utils.serializeNumericMap(flattenFactorStats(spec.partCauseWear)))
+        xmlFile:setValue(key .. "#partCauses", serializePartCauses(spec.partCauseWear))
         xmlFile:setValue(key .. "#partAbuse", RMS_Utils.serializeNumericMap(spec.partAbuse))
         xmlFile:setValue(key .. "#pickupAirTime", RMS_Utils.serializeNumericMap(spec.pickupAirTime))
         xmlFile:setValue(key .. "#factorStats", RMS_Utils.serializeNumericMap(flattenFactorStats(spec.factorStats)))
-        xmlFile:setValue(key .. "#ptoEngagementCount", spec.ptoEngagementCount)
+        for side, clutchId in pairs(RealisticMechanicalSystems.PTO_CLUTCHES) do
+            if spec.partWear[clutchId] ~= nil then
+                xmlFile:setValue(key .. "#" .. side .. "PtoEngagementCount", spec.ptoSides[side].engagementCount)
+            end
+        end
         if spec.headerDrive ~= nil then
             xmlFile:setValue(key .. "#headerStartCount", spec.headerDrive.starts)
         end
-        xmlFile:setValue(key .. "#pendingOverhaulPartStart", RMS_Utils.serializeNumericMap(spec.pendingOverhaulPartStart))
-        xmlFile:setValue(key .. "#pendingOverhaulPartTarget", RMS_Utils.serializeNumericMap(spec.pendingOverhaulPartTarget))
+        if spec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
+            saveRunningService(spec, xmlFile, key)
+        end
 
         RMS_Drivetrain.saveToXMLFile(self, xmlFile, key)
         xmlFile:setValue(key .. "#tripStartKilometers", spec.tripStartKilometers)
@@ -481,7 +515,6 @@ function RealisticMechanicalSystems:onLoad(savegame)
     }
     self.spec_RealisticMechanicalSystems.engineOilSuitedShare = 1
     self.spec_RealisticMechanicalSystems.fluidLeakLossDebt = {}
-    self.spec_RealisticMechanicalSystems.fluidCapacityVersion = nil
     self.spec_RealisticMechanicalSystems.pendingFluidRequirements = {}
     self.spec_RealisticMechanicalSystems.coolantLeakRate = 0
     self.spec_RealisticMechanicalSystems.transmissionOilLeakRate = 0
@@ -634,9 +667,10 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.ptoRpm = 0
     self.spec_RealisticMechanicalSystems.ptoPower = 0
     self.spec_RealisticMechanicalSystems.ptoUtilization = 0
-    self.spec_RealisticMechanicalSystems.ptoEngagementCount = 0
-    self.spec_RealisticMechanicalSystems.ptoEngagementDamage = 0
-    self.spec_RealisticMechanicalSystems.isPtoEngagementShock = false
+    self.spec_RealisticMechanicalSystems.ptoSides = {}
+    for side in pairs(RealisticMechanicalSystems.PTO_CLUTCHES) do
+        self.spec_RealisticMechanicalSystems.ptoSides[side] = { isTurning = false, engagementCount = 0, engagementWear = 0, isShock = false }
+    end
     self.spec_RealisticMechanicalSystems.ptoLastRpmShare = 0
     self.spec_RealisticMechanicalSystems.ptoShaftAngle = 0
     self.spec_RealisticMechanicalSystems.ptoShaftLimit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit
@@ -645,7 +679,6 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.ptoShaftWear = 0
     self.spec_RealisticMechanicalSystems.isHeaderSlipping = false
     self.spec_RealisticMechanicalSystems.isPtoShaftBent = false
-    self.spec_RealisticMechanicalSystems.ptoPreviousActiveLinks = {}
     self.spec_RealisticMechanicalSystems.chassisVibState = {
         prevSuspension = {},
         smoothed = 0,
@@ -697,7 +730,6 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.updateVehicleStateTimerTwo = RMS_Config.UPDATE_VEHICLE_STATE_DELAY_TWO
     self.spec_RealisticMechanicalSystems.updateVehicleStateTimerThree = RMS_Config.UPDATE_VEHICLE_STATE_DELAY_THREE
     self.spec_RealisticMechanicalSystems.metaUpdateTimer = math.random() * RMS_Config.META_UPDATE_DELAY
-    self.spec_RealisticMechanicalSystems.maintenanceTimer = 0
     self.spec_RealisticMechanicalSystems.currentState = RealisticMechanicalSystems.STATUS.READY
     self.spec_RealisticMechanicalSystems.workshopType = RealisticMechanicalSystems.WORKSHOP.DEALER
     self.spec_RealisticMechanicalSystems.serviceOptionOne = nil
@@ -722,6 +754,25 @@ function RealisticMechanicalSystems:onLoad(savegame)
         spec.faultMemoryTimer = 0
         spec.rmsDirtyFlag = self:getNextDirtyFlag()
         spec.rmsPendingByConnection = {}
+    end
+end
+
+---Counts the causes of wear the mod does not know as normal wear
+-- @param table data condition data of a log entry
+local function countUnknownCausesAsNormal(data)
+    local causes = keepKnownCauses(data.wearCauses)
+    local unknownShare = 0
+    for alias, share in pairs(data.wearCauses) do
+        if causes[alias] == nil then
+            unknownShare = unknownShare + share
+        end
+    end
+    if unknownShare > 0 then
+        for alias, share in pairs(causes) do
+            causes[alias] = share / (1 + unknownShare)
+        end
+        data.wearExcess = (data.wearExcess - unknownShare) / (1 + unknownShare)
+        data.wearCauses = causes
     end
 end
 
@@ -761,13 +812,11 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
             spec.serviceCalendar[clock.key] = savedAge
         end
     end
-    spec.conditionLevel = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#condition", spec.conditionLevel), spec.conditionLevel, 0.001, 1.0)
     spec.currentState = xmlFile:getValue(key .. "#state", spec.currentState)
     if RMS_Utils.getKeyByValue(RealisticMechanicalSystems.STATUS, spec.currentState) == nil then
         spec.currentState = RealisticMechanicalSystems.STATUS.READY
     end
-    spec.maintenanceTimer = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#maintenanceTimer", spec.maintenanceTimer), spec.maintenanceTimer, 0)
-    spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
+    spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
     
     local loadedRealOperatingTime = xmlFile:getValue(key .. "#realOperatingTime")
     if loadedRealOperatingTime ~= nil then
@@ -808,13 +857,6 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.coolantLevel = math.clamp(xmlFile:getValue(key .. "#coolantLevel", spec.coolantLevel), 0.0, 1.0)
     spec.transmissionOilLevel = math.clamp(xmlFile:getValue(key .. "#transmissionOilLevel", spec.transmissionOilLevel), 0.0, 1.0)
     spec.hydraulicFluidLevel = math.clamp(xmlFile:getValue(key .. "#hydraulicFluidLevel", spec.hydraulicFluidLevel), 0.0, 1.0)
-    spec.fluidCapacityVersion = xmlFile:getValue(key .. "#fluidCapacityVersion")
-    spec.fluidCapacities = {
-        engineOil = math.max(xmlFile:getValue(key .. "#engineOilCapacity", 0), 0),
-        coolant = math.max(xmlFile:getValue(key .. "#coolantCapacity", 0), 0),
-        transmissionOil = math.max(xmlFile:getValue(key .. "#transmissionOilCapacity", 0), 0),
-        hydraulicFluid = math.max(xmlFile:getValue(key .. "#hydraulicFluidCapacity", 0), 0)
-    }
     spec.fluidCompatibility = {
         engineOil = math.clamp(xmlFile:getValue(key .. "#engineOilCompatibility", 1), 0, 1),
         coolant = math.clamp(xmlFile:getValue(key .. "#coolantCompatibility", 1), 0, 1),
@@ -832,15 +874,10 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.scrInducementHours = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#scrInducementHours", 0), 0, 0)
     spec.fuelState.isParticulateFilterOverloaded = xmlFile:getValue(key .. "#particulateFilterOverloaded", false)
     RMS_Greasing.deserialize(self, xmlFile:getValue(key .. "#greasing"))
-    spec.thermostatState = RealisticMechanicalSystems.sanitizeNumber(xmlFile:getValue(key .. "#thermostatState", spec.thermostatState), spec.thermostatState, 0.0, 1.0)
-    spec.transmissionThermostatState = RealisticMechanicalSystems.sanitizeNumber(
-        xmlFile:getValue(key .. "#transmissionThermostatState", spec.transmissionThermostatState),
-        spec.transmissionThermostatState,
-        0.0,
-        1.0
-    )
-    spec.ptoEngagementCount = math.floor(math.max(xmlFile:getValue(key .. "#ptoEngagementCount", spec.ptoEngagementCount), 0))
-    spec.loadedHeaderStarts = math.floor(math.max(xmlFile:getValue(key .. "#headerStartCount", 0), 0))
+    for side in pairs(RealisticMechanicalSystems.PTO_CLUTCHES) do
+        spec.ptoSides[side].engagementCount = xmlFile:getValue(key .. "#" .. side .. "PtoEngagementCount", 0)
+    end
+    spec.loadedHeaderStarts = xmlFile:getValue(key .. "#headerStartCount", 0)
     spec.serviceOptionOne = xmlFile:getValue(key .. "#serviceOptionOne", spec.serviceOptionOne)
     spec.serviceOptionTwo = xmlFile:getValue(key .. "#serviceOptionTwo", spec.serviceOptionTwo)
     -- an empty choice is saved as an empty text
@@ -854,10 +891,7 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     for _, name in ipairs({ "tripFuelLitres", "tripEngineTime", "tripWorkFuelLitres", "tripWorkedHectares" }) do
         spec[name] = xmlFile:getValue(key .. "#" .. name, spec[name])
     end
-    local loadedWorkshopType = xmlFile:getValue(key .. "#workshopType", "")
-    if loadedWorkshopType ~= "" then
-        spec.workshopType = loadedWorkshopType
-    end
+    spec.workshopType = xmlFile:getValue(key .. "#workshopType", spec.workshopType)
     spec.pendingServicePrice = RMS_Utils.decodeOptionalFloat(xmlFile:getValue(key .. "#pendingServicePrice", spec.pendingServicePrice))
     spec.pendingServiceInvoice = RMS_Utils.deserializeInvoice(xmlFile:getValue(key .. "#pendingServiceInvoice"))
     spec.pendingSelectedBreakdowns = splitSavedIds(xmlFile:getValue(key .. "#pendingSelectedBreakdowns", ""))
@@ -873,28 +907,10 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     spec.pendingOverhaulPartStart = keepKnownKeys(RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#pendingOverhaulPartStart", "")))
     spec.pendingOverhaulPartTarget = keepKnownKeys(RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#pendingOverhaulPartTarget", "")))
     spec.partWear = keepKnownKeys(RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#partWear", "")))
-    spec.partCauseWear = keepKnownKeys(unflattenPartCauseWear(RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#partCauseWear", ""))))
+    spec.partCauseWear = keepKnownKeys(deserializePartCauses(xmlFile:getValue(key .. "#partCauses", "")))
     spec.partAbuse = keepKnownKeys(RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#partAbuse", "")))
     spec.pickupAirTime = keepKnownKeys(RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#pickupAirTime", "")))
-    local loadedFactorStatsFlat = RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#factorStats", ""))
-
-    local loadedSystemsStateRaw = RMS_Utils.deserializeSystemsState(xmlFile:getValue(key .. "#systemsState", ""))
-    local loadedSystemsState = {}
-    for loadedKey, loadedData in pairs(loadedSystemsStateRaw) do
-        loadedSystemsState[string.lower(loadedKey)] = loadedData
-    end
-    local hasSerializedSystemsState = next(loadedSystemsState) ~= nil
-
-    for systemKey, systemData in pairs(spec.systems) do
-        local loadedData = loadedSystemsState[systemKey]
-        if loadedData ~= nil then
-            systemData.condition = math.clamp(loadedData.condition, 0.001, 1.0)
-            systemData.enabled = loadedData.enabled
-        elseif not hasSerializedSystemsState then
-            systemData.condition = spec.conditionLevel
-        end
-    end
-    applyFlattenedFactorStats(spec, loadedFactorStatsFlat)
+    applyFlattenedFactorStats(spec, RMS_Utils.deserializeNumericMap(xmlFile:getValue(key .. "#factorStats", "")))
 
     spec.maintenanceLog = {}
     local index = 0
@@ -906,11 +922,10 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
             local entry = { conditionData = {} }
             readLogFields(xmlFile, entryKey, entry, LOG_ENTRY_XML)
             readLogFields(xmlFile, conditionKey, entry.conditionData, LOG_CONDITION_XML)
+            countUnknownCausesAsNormal(entry.conditionData)
             table.insert(spec.maintenanceLog, entry)
         end
     end
-
-    self:updateConditionLevel()
 end
 
 ---Called after loading
@@ -996,8 +1011,9 @@ function RealisticMechanicalSystems:onPostLoad(savegame)
     spec.systems.hydraulics.enabled = RMS_Utils.hasHydraulicCapability(self) and capacities.hydraulicFluid > 0
     spec.systems.pto.enabled = RMS_Utils.getHasWearablePto(self)
     spec.systems.harvest.enabled = isHarvester or RMS_Utils.getIsSelfPropelledMower(self)
-    RealisticMechanicalSystems.buildSystemParts(self)
-    if spec.partWear.HEADER_DRIVE_BELT_WEAR ~= nil then
+    RealisticMechanicalSystems.buildSystemParts(self, true)
+    self:updateConditionLevel()
+    if RMS_Breakdowns.BreakdownRegistry.HEADER_DRIVE_BELT_WEAR.isApplicable(self) then
         spec.headerDrive = RealisticMechanicalSystems.newHeaderDrive(spec.loadedHeaderStarts)
     end
     RMS_Fluids.initializeVehicle(self)
@@ -1052,6 +1068,11 @@ function RealisticMechanicalSystems:onSaleItemSet(saleItem)
     refreshExclusionState(spec)
     loadSavedState(self, xmlFile, key, SALE_STATE_KEY, saleItem.operatingTime)
     xmlFile:delete()
+    RealisticMechanicalSystems.buildSystemParts(self, true)
+    self:updateConditionLevel()
+    if spec.headerDrive ~= nil then
+        spec.headerDrive.starts = spec.loadedHeaderStarts
+    end
     spec.isNewToRMS = false
     self:recalculateAndApplyEffects()
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP_ALL)

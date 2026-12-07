@@ -573,13 +573,11 @@
         <text name="rms_report_wear_vibration" text="Вібрації"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Забитий гідравлічний фільтр"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Забитий фільтр трансмісії"/>
-        <text name="rms_report_wear_lights" text="Увімкнене освітлення"/>
         <text name="rms_report_wear_braking" text="Гальмування з важким вантажем"/>
         <text name="rms_report_wear_terrain_impact" text="Удари об нерівності"/>
         <text name="rms_report_wear_cold_fuel" text="Холодне пальне"/>
         <text name="rms_report_wear_full_injection" text="Вприскування на повну потужність"/>
         <text name="rms_report_wear_deep_discharge" text="Глибокий розряд акумулятора"/>
-        <text name="rms_report_wear_high_draw" text="Високе навантаження на акумулятор"/>
         <text name="rms_report_wear_battery_heat" text="Перегрів акумулятора"/>
         <text name="rms_report_wear_lubrication" text="Прострочене змащування"/>
         <text name="rms_report_wear_pto_overload" text="Перевантаження ВВП"/>
@@ -594,7 +592,6 @@
         <text name="rms_report_wear_service_overdue" text="Інтервал обслуговування перевищено"/>
         <text name="rms_report_wear_engine_overload" text="Перевантаження двигуна"/>
         <text name="rms_report_wear_cold_engine" text="Холодний двигун"/>
-        <text name="rms_report_wear_fluid_level" text="Низький рівень рідини"/>
         <text name="rms_report_wear_engine_overheat" text="Перегрів двигуна"/>
         <text name="rms_report_wear_lugging" text="Двигун на низьких обертах"/>
         <text name="rms_report_wear_wheel_slip" text="Пробуксовування"/>
