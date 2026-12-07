@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Gresate"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Suflantă cu aer comprimat"/>
         <text name="rms_air_blower_no_vehicle" text="Niciun vehicul în raza de curățare"/>
         <text name="rms_air_blower_function" text="Folosită pentru curățarea radiatoarelor și a filtrelor de aer"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Meniu de diagnoză"/>
         <text name="rms_diagnostic_menu_connection" text="Conectare"/>
         <text name="rms_diagnostic_menu_scan" text="Scanarea tuturor sistemelor"/>
+        <text name="rms_diagnostic_menu_measurements" text="Măsurători"/>
+        <text name="rms_diagnostic_measurements_hint" text="Alege o unitate de comandă din listă pentru a-i citi măsurătorile în timp real"/>
         <text name="rms_diagnostic_connect" text="Conectează"/>
         <text name="rms_diagnostic_disconnect" text="Deconectează"/>
         <text name="rms_diagnostic_licence_end" text="Sfârșitul licenței: %s, anul %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Dezechilibrul curenților de fază ai invertorului"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatura motorului de tracțiune"/>
         <text name="rms_diagnostic_spn_9119" text="Temperatura bateriei de înaltă tensiune"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Starea de încărcare a bateriei de înaltă tensiune"/>
         <text name="rms_diagnostic_spn_5873" text="Indicator de supraîncălzire a sistemului hibrid sau electric"/>
         <text name="rms_diagnostic_spn_9067" text="Senzorii de turație ai motorului de tracțiune"/>
         <text name="rms_diagnostic_spn_8585" text="Tensiunea de ieșire a convertorului de tensiune"/>

@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="已打黃油"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="巴"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="壓縮空氣吹氣器"/>
         <text name="rms_air_blower_no_vehicle" text="清潔範圍內沒有機具"/>
         <text name="rms_air_blower_function" text="用於清潔散熱器和空氣濾清器"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="檢測選單"/>
         <text name="rms_diagnostic_menu_connection" text="連接"/>
         <text name="rms_diagnostic_menu_scan" text="全系統掃描"/>
+        <text name="rms_diagnostic_menu_measurements" text="測量值"/>
+        <text name="rms_diagnostic_measurements_hint" text="從清單中選擇一個控制單元，讀取其即時測量值"/>
         <text name="rms_diagnostic_connect" text="連接"/>
         <text name="rms_diagnostic_disconnect" text="中斷連接"/>
         <text name="rms_diagnostic_licence_end" text="授權到期：%s，第%d年"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="逆變器相電流不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="驅動馬達溫度"/>
         <text name="rms_diagnostic_spn_9119" text="高壓電池溫度"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="高壓電池荷電狀態"/>
         <text name="rms_diagnostic_spn_5873" text="混合動力或電動系統過熱指示"/>
         <text name="rms_diagnostic_spn_9067" text="驅動馬達轉速感測器"/>
         <text name="rms_diagnostic_spn_8585" text="電壓轉換器輸出電壓"/>

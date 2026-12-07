@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="已打黄油"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="巴"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="压缩空气吹尘器"/>
         <text name="rms_air_blower_no_vehicle" text="清洁范围内没有载具"/>
         <text name="rms_air_blower_function" text="用于清洁散热器和空气滤清器"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="检测菜单"/>
         <text name="rms_diagnostic_menu_connection" text="连接"/>
         <text name="rms_diagnostic_menu_scan" text="全系统扫描"/>
+        <text name="rms_diagnostic_menu_measurements" text="测量值"/>
+        <text name="rms_diagnostic_measurements_hint" text="从列表中选择一个控制单元，读取其实时测量值"/>
         <text name="rms_diagnostic_connect" text="连接"/>
         <text name="rms_diagnostic_disconnect" text="断开"/>
         <text name="rms_diagnostic_licence_end" text="许可证到期：%s，第%d年"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="逆变器相电流不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="驱动电机温度"/>
         <text name="rms_diagnostic_spn_9119" text="高压电池温度"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="高压电池荷电状态"/>
         <text name="rms_diagnostic_spn_5873" text="混合动力或电动系统过热指示"/>
         <text name="rms_diagnostic_spn_9067" text="驱动电机转速传感器"/>
         <text name="rms_diagnostic_spn_8585" text="电压转换器输出电压"/>

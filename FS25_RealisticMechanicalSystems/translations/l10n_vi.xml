@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Đã bơm mỡ"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Máy thổi khí nén"/>
         <text name="rms_air_blower_no_vehicle" text="Không có xe nào trong tầm vệ sinh"/>
         <text name="rms_air_blower_function" text="Dùng để vệ sinh két tản nhiệt và bộ lọc không khí"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Menu chẩn đoán"/>
         <text name="rms_diagnostic_menu_connection" text="Kết nối"/>
         <text name="rms_diagnostic_menu_scan" text="Quét toàn bộ hệ thống"/>
+        <text name="rms_diagnostic_menu_measurements" text="Giá trị đo"/>
+        <text name="rms_diagnostic_measurements_hint" text="Chọn một bộ điều khiển trong danh sách để đọc các giá trị đo trực tiếp"/>
         <text name="rms_diagnostic_connect" text="Kết nối"/>
         <text name="rms_diagnostic_disconnect" text="Ngắt kết nối"/>
         <text name="rms_diagnostic_licence_end" text="Hết hạn giấy phép: %s, năm %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Mất cân bằng dòng pha của bộ biến tần"/>
         <text name="rms_diagnostic_spn_9059" text="Nhiệt độ động cơ kéo"/>
         <text name="rms_diagnostic_spn_9119" text="Nhiệt độ pin cao áp"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Mức sạc pin cao áp"/>
         <text name="rms_diagnostic_spn_5873" text="Đèn báo quá nhiệt hệ thống hybrid hoặc điện"/>
         <text name="rms_diagnostic_spn_9067" text="Cảm biến tốc độ động cơ kéo"/>
         <text name="rms_diagnostic_spn_8585" text="Điện áp ra của bộ chuyển đổi điện áp"/>

@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Abgeschmiert"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Druckluftgebläse"/>
         <text name="rms_air_blower_no_vehicle" text="Kein Fahrzeug in Reinigungsreichweite"/>
         <text name="rms_air_blower_function" text="Wird zum Reinigen von Kühlern und Luftfiltern verwendet"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnosemenü"/>
         <text name="rms_diagnostic_menu_connection" text="Anschluss"/>
         <text name="rms_diagnostic_menu_scan" text="Scan aller Systeme"/>
+        <text name="rms_diagnostic_menu_measurements" text="Messwerte"/>
+        <text name="rms_diagnostic_measurements_hint" text="Wähle ein Steuergerät aus der Liste, um seine Messwerte live abzulesen"/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Trennen"/>
         <text name="rms_diagnostic_licence_end" text="Lizenzende: %s, Jahr %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Phasenstrom-Ungleichgewicht des Wechselrichters"/>
         <text name="rms_diagnostic_spn_9059" text="Fahrmotortemperatur"/>
         <text name="rms_diagnostic_spn_9119" text="Temperatur der Hochvoltbatterie"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Ladezustand der Hochvoltbatterie"/>
         <text name="rms_diagnostic_spn_5873" text="Überhitzungsanzeige des Hybrid- oder Elektrosystems"/>
         <text name="rms_diagnostic_spn_9067" text="Drehzahlsensoren des Fahrmotors"/>
         <text name="rms_diagnostic_spn_8585" text="Ausgangsspannung des Spannungswandlers"/>

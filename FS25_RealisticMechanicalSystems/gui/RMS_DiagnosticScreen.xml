@@ -32,6 +32,10 @@
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
+            <Button profile="rms_diagMenuButton" id="menuMeasurementButton" position="0px -252.11px" onClick="onClickMeasurementPage" text="$l10n_rms_diagnostic_menu_measurements">
+                <Bitmap profile="rms_diagMenuButtonBg" />
+                <Bitmap profile="rms_diagMenuButtonLine" />
+            </Button>
 
             <Text profile="rms_diagHeaderText" id="headerText" />
             <Text profile="rms_diagHeaderValue" id="headerValue" />
@@ -142,6 +146,30 @@
                     <Bitmap profile="rms_diagScanButtonBg" />
                     <Bitmap profile="rms_diagClearButtonIcon" />
                 </Button>
+            </GuiElement>
+
+            <GuiElement profile="rms_diagPage" id="measurementPage">
+                <SmoothList profile="rms_diagList" id="controllerList" size="606.8px 615.6px">
+                    <ListItem profile="rms_diagControllerRow" name="controllerRow">
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Text profile="rms_diagSystemName" name="controllerName" />
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="rms_diagSliderBox" id="controllerSlider" position="612.67px -5.86px" size="4.4px 603.87px">
+                    <Slider profile="rms_diagSlider" dataElementId="controllerList" />
+                </ThreePartBitmap>
+
+                <GuiElement profile="rms_diagDetail" id="measurementPanel">
+                    <Text profile="rms_diagDetailTitle" id="measurementTitle" position="26.38px -20.52px" size="489.55px 26.38px" />
+                    <BoxLayout profile="rms_workshopStack" id="measurementLayout" position="0px -64.49px" size="542.31px 304.88px">
+                        <GuiElement profile="rms_workshopBlock" id="measurementRowTemplate" size="542.31px 38.11px">
+                            <Bitmap profile="rms_diagFreezeRowBg" name="background" />
+                            <Text profile="rms_diagFreezeLabel" name="label" />
+                            <Text profile="rms_diagFreezeValue" name="value" />
+                        </GuiElement>
+                    </BoxLayout>
+                </GuiElement>
             </GuiElement>
 
             <Bitmap profile="rms_diagBar" position="0px -756.31px" size="1407.08px 35.18px" />

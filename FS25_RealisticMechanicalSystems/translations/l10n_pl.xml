@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Nasmarowane"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Dmuchawa sprężonego powietrza"/>
         <text name="rms_air_blower_no_vehicle" text="Nie wykryto pojazdu w strefie czyszczenia"/>
         <text name="rms_air_blower_function" text="Służy do oczyszczania chłodnic i filtrów powietrza"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Menu diagnostyki"/>
         <text name="rms_diagnostic_menu_connection" text="Podłączenie"/>
         <text name="rms_diagnostic_menu_scan" text="Skanowanie wszystkich systemów"/>
+        <text name="rms_diagnostic_menu_measurements" text="Pomiary"/>
+        <text name="rms_diagnostic_measurements_hint" text="Wybierz sterownik z listy, aby odczytać jego pomiary na żywo"/>
         <text name="rms_diagnostic_connect" text="Połącz"/>
         <text name="rms_diagnostic_disconnect" text="Rozłącz"/>
         <text name="rms_diagnostic_licence_end" text="Koniec licencji: %s, rok %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Niezrównoważenie prądów fazowych falownika"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatura silnika trakcyjnego"/>
         <text name="rms_diagnostic_spn_9119" text="Temperatura akumulatora wysokiego napięcia"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Stan naładowania akumulatora wysokiego napięcia"/>
         <text name="rms_diagnostic_spn_5873" text="Wskaźnik przegrzania układu hybrydowego lub elektrycznego"/>
         <text name="rms_diagnostic_spn_9067" text="Czujniki prędkości silnika trakcyjnego"/>
         <text name="rms_diagnostic_spn_8585" text="Napięcie wyjściowe przetwornicy napięcia"/>

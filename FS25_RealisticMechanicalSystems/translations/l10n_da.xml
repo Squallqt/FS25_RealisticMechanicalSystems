@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Smurt"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Trykluftblæser"/>
         <text name="rms_air_blower_no_vehicle" text="Intet køretøj inden for rengøringsafstand"/>
         <text name="rms_air_blower_function" text="Bruges til at rense kølere og luftfiltre"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnosemenu"/>
         <text name="rms_diagnostic_menu_connection" text="Tilslutning"/>
         <text name="rms_diagnostic_menu_scan" text="Scanning af alle systemer"/>
+        <text name="rms_diagnostic_menu_measurements" text="Målinger"/>
+        <text name="rms_diagnostic_measurements_hint" text="Vælg en styreenhed på listen for at aflæse dens målinger live"/>
         <text name="rms_diagnostic_connect" text="Tilslut"/>
         <text name="rms_diagnostic_disconnect" text="Afbryd"/>
         <text name="rms_diagnostic_licence_end" text="Licensen udløber: %s, år %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Ubalance i vekselretterens fasestrømme"/>
         <text name="rms_diagnostic_spn_9059" text="Trækmotorens temperatur"/>
         <text name="rms_diagnostic_spn_9119" text="Højvoltsbatteriets temperatur"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Højvoltsbatteriets opladningstilstand"/>
         <text name="rms_diagnostic_spn_5873" text="Overophedningsindikator for hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Trækmotorens hastighedssensorer"/>
         <text name="rms_diagnostic_spn_8585" text="Spændingsomformerens udgangsspænding"/>

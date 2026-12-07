@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Smorda"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Tryckluftsblåsare"/>
         <text name="rms_air_blower_no_vehicle" text="Inget fordon inom rengöringsavstånd"/>
         <text name="rms_air_blower_function" text="Används för att rengöra kylare och luftfilter"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnosmeny"/>
         <text name="rms_diagnostic_menu_connection" text="Anslutning"/>
         <text name="rms_diagnostic_menu_scan" text="Skanning av alla system"/>
+        <text name="rms_diagnostic_menu_measurements" text="Mätvärden"/>
+        <text name="rms_diagnostic_measurements_hint" text="Välj en styrenhet i listan för att läsa av dess mätvärden i realtid"/>
         <text name="rms_diagnostic_connect" text="Anslut"/>
         <text name="rms_diagnostic_disconnect" text="Koppla från"/>
         <text name="rms_diagnostic_licence_end" text="Licensen löper ut: %s, år %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Obalans i växelriktarens fasströmmar"/>
         <text name="rms_diagnostic_spn_9059" text="Drivmotorns temperatur"/>
         <text name="rms_diagnostic_spn_9119" text="Högvoltsbatteriets temperatur"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Högvoltsbatteriets laddningsnivå"/>
         <text name="rms_diagnostic_spn_5873" text="Överhettningsindikator för hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Drivmotorns varvtalsgivare"/>
         <text name="rms_diagnostic_spn_8585" text="Spänningsomvandlarens utspänning"/>

@@ -1960,6 +1960,9 @@
         <height value="58.63px"/>
         <alternateBackgroundColor value="$preset_rms_diagColorGreenPale"/>
     </Profile>
+    <Profile name="rms_diagControllerRow" extends="rms_diagMachineRow">
+        <height value="41.04px"/>
+    </Profile>
     <Profile name="rms_diagSystemRow" extends="rms_diagRow">
         <height value="41.04px"/>
         <imageColor value="$preset_rms_diagColorGreenPale"/>

@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Smurt"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Trykkluftblåser"/>
         <text name="rms_air_blower_no_vehicle" text="Ingen kjøretøy innen rengjøringsavstand"/>
         <text name="rms_air_blower_function" text="Brukes til å rense kjølere og luftfiltre"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnosemeny"/>
         <text name="rms_diagnostic_menu_connection" text="Tilkobling"/>
         <text name="rms_diagnostic_menu_scan" text="Skanning av alle systemer"/>
+        <text name="rms_diagnostic_menu_measurements" text="Målinger"/>
+        <text name="rms_diagnostic_measurements_hint" text="Velg en styreenhet i listen for å lese målingene i sanntid"/>
         <text name="rms_diagnostic_connect" text="Koble til"/>
         <text name="rms_diagnostic_disconnect" text="Koble fra"/>
         <text name="rms_diagnostic_licence_end" text="Lisensen utløper: %s, år %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Ubalanse i vekselretterens fasestrømmer"/>
         <text name="rms_diagnostic_spn_9059" text="Drivmotorens temperatur"/>
         <text name="rms_diagnostic_spn_9119" text="Høyspenningsbatteriets temperatur"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Høyspenningsbatteriets ladetilstand"/>
         <text name="rms_diagnostic_spn_5873" text="Overopphetingsindikator for hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Drivmotorens hastighetssensorer"/>
         <text name="rms_diagnostic_spn_8585" text="Spenningsomformerens utgangsspenning"/>

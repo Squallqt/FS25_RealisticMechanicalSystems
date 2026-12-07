@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Dilumasi"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Peniup Udara Bertekanan"/>
         <text name="rms_air_blower_no_vehicle" text="Tidak ada kendaraan dalam jangkauan pembersihan"/>
         <text name="rms_air_blower_function" text="Digunakan untuk membersihkan radiator dan filter udara"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Menu Diagnostik"/>
         <text name="rms_diagnostic_menu_connection" text="Sambungan"/>
         <text name="rms_diagnostic_menu_scan" text="Pindai Semua Sistem"/>
+        <text name="rms_diagnostic_menu_measurements" text="Pengukuran"/>
+        <text name="rms_diagnostic_measurements_hint" text="Pilih unit kontrol dari daftar untuk membaca pengukuran langsungnya"/>
         <text name="rms_diagnostic_connect" text="Hubungkan"/>
         <text name="rms_diagnostic_disconnect" text="Putuskan"/>
         <text name="rms_diagnostic_licence_end" text="Lisensi berakhir: %s, tahun %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Ketidakseimbangan arus fase inverter"/>
         <text name="rms_diagnostic_spn_9059" text="Suhu motor penggerak"/>
         <text name="rms_diagnostic_spn_9119" text="Suhu baterai tegangan tinggi"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Status pengisian baterai tegangan tinggi"/>
         <text name="rms_diagnostic_spn_5873" text="Indikator panas berlebih sistem hibrida atau listrik"/>
         <text name="rms_diagnostic_spn_9067" text="Sensor kecepatan motor penggerak"/>
         <text name="rms_diagnostic_spn_8585" text="Tegangan keluaran konverter tegangan"/>

@@ -741,6 +741,17 @@ function RMS_Electrical.getCrankingSpeed(vehicle)
         * spec.starterHealth
 end
 
+---Returns the engine speed a starter turning at a cranking speed gives a combustion engine
+-- @param table vehicle vehicle
+-- @param float crankSpeed cranking speed, share of the reference speed
+-- @return float rpm engine speed (rpm), 0 on an electric
+function RMS_Electrical.getCrankingRpm(vehicle, crankSpeed)
+    if vehicle.spec_RealisticMechanicalSystems.isElectricVehicle then
+        return 0
+    end
+    return crankSpeed * RMS_Config.ELECTRICAL.CRANKING_RPM
+end
+
 ---Returns how long the starter may crank from rest and how fast it cools
 -- @param table vehicle vehicle
 -- @return float limitS cranking that brings it to its permissible rise (s)

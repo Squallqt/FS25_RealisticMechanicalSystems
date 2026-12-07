@@ -1908,12 +1908,8 @@ local function createEngineNoiseEffectApplicator(effectName, sampleName, gateNam
             return
         end
 
-        local crankRpm = 0
-        if not spec.isElectricVehicle then
-            crankRpm = crankSpeed * RMS_Config.ELECTRICAL.CRANKING_RPM
-        end
         local motor = vehicle:getMotor()
-        local reading = readNoiseCause(vehicle, motor, gateName, crankRpm, dt)
+        local reading = readNoiseCause(vehicle, motor, gateName, RMS_Electrical.getCrankingRpm(vehicle, crankSpeed), dt)
         local volume = math.clamp(spec.activeEffects[effectName].value, 0, 2)
         local gate = 1
         if gateName ~= nil then

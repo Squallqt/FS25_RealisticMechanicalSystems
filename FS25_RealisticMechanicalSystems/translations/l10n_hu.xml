@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Zsírozva"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Légfúvó"/>
         <text name="rms_air_blower_no_vehicle" text="Nincs jármű tisztítási hatótávban"/>
         <text name="rms_air_blower_function" text="Hűtők és légszűrők tisztítására használható"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnosztikai menü"/>
         <text name="rms_diagnostic_menu_connection" text="Csatlakoztatás"/>
         <text name="rms_diagnostic_menu_scan" text="Minden rendszer átvizsgálása"/>
+        <text name="rms_diagnostic_menu_measurements" text="Mérések"/>
+        <text name="rms_diagnostic_measurements_hint" text="Válassz egy vezérlőegységet a listából, és olvasd le az élő mérési értékeit"/>
         <text name="rms_diagnostic_connect" text="Csatlakoztatás"/>
         <text name="rms_diagnostic_disconnect" text="Leválasztás"/>
         <text name="rms_diagnostic_licence_end" text="Licenc vége: %s, %d. év"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Az inverter fázisáramainak kiegyensúlyozatlansága"/>
         <text name="rms_diagnostic_spn_9059" text="A hajtómotor hőmérséklete"/>
         <text name="rms_diagnostic_spn_9119" text="A nagyfeszültségű akkumulátor hőmérséklete"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="A nagyfeszültségű akkumulátor töltöttségi szintje"/>
         <text name="rms_diagnostic_spn_5873" text="A hibrid vagy elektromos rendszer túlmelegedésjelzője"/>
         <text name="rms_diagnostic_spn_9067" text="A hajtómotor fordulatszám-érzékelői"/>
         <text name="rms_diagnostic_spn_8585" text="A feszültségátalakító kimeneti feszültsége"/>

@@ -27,21 +27,17 @@ end
 ---
 local function captureFreeze(vehicle, spec)
     local env = g_currentMission.environment
-    local load = 0
-    if vehicle:getMotorState() == MotorState.ON then
-        load = math.floor(math.clamp(RMS_Utils.getMotorLoad(vehicle), 0, 1) * 100 + 0.5)
-    end
     return {
         year = env.currentYear,
         period = env.currentPeriod,
         day = env.currentDayInPeriod,
         minute = env.currentHour * 60 + env.currentMinute,
         hours = RMS_Utils.getHourMeter(vehicle),
-        rpm = math.floor(math.max(0, vehicle:getMotorRpmReal()) + 0.5),
-        load = load,
+        rpm = math.floor(RMS_DiagnosticTool.getEngineSpeed(vehicle) + 0.5),
+        load = math.floor(RMS_DiagnosticTool.getEngineLoad(vehicle) * 100 + 0.5),
         coolant = spec.engineTemperature,
         speed = vehicle:getLastSpeed(),
-        oilPressure = RMS_Fluids.hasCircuit(vehicle, "engineOil") and spec.oilPressure or nil,
+        oilPressure = RMS_DiagnosticTool.getOilPressure(vehicle),
         battery = spec.isElectricVehicle and spec.tractionBatteryTempC or nil
     }
 end

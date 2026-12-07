@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Lubrificados"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Soprador de ar comprimido"/>
         <text name="rms_air_blower_no_vehicle" text="Nenhum veículo ao alcance da limpeza"/>
         <text name="rms_air_blower_function" text="Usado para limpar radiadores e filtros de ar"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Menu de diagnóstico"/>
         <text name="rms_diagnostic_menu_connection" text="Ligação"/>
         <text name="rms_diagnostic_menu_scan" text="Leitura de todos os sistemas"/>
+        <text name="rms_diagnostic_menu_measurements" text="Medições"/>
+        <text name="rms_diagnostic_measurements_hint" text="Escolhe uma unidade de controlo na lista para ler as suas medições em tempo real"/>
         <text name="rms_diagnostic_connect" text="Ligar"/>
         <text name="rms_diagnostic_disconnect" text="Desligar"/>
         <text name="rms_diagnostic_licence_end" text="Fim da licença: %s, ano %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Desequilíbrio das correntes de fase do inversor"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatura do motor de tração"/>
         <text name="rms_diagnostic_spn_9119" text="Temperatura da bateria de alta tensão"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Estado de carga da bateria de alta tensão"/>
         <text name="rms_diagnostic_spn_5873" text="Indicador de sobreaquecimento do sistema híbrido ou elétrico"/>
         <text name="rms_diagnostic_spn_9067" text="Sensores de velocidade do motor de tração"/>
         <text name="rms_diagnostic_spn_8585" text="Tensão de saída do conversor de tensão"/>

@@ -299,6 +299,36 @@ function RMS_DiagnosticTool.getIsPowered(target)
     return not target.spec_RealisticMechanicalSystems.batteryIsolated
 end
 
+---Returns the engine speed the controllers read: running, turned by the starter, or still
+-- @param table vehicle machine
+-- @return float rpm engine speed (rpm)
+function RMS_DiagnosticTool.getEngineSpeed(vehicle)
+    if vehicle:getMotorState() == MotorState.ON then
+        return math.max(0, vehicle:getMotorRpmReal())
+    end
+    if RMS_Start.getIsCranking(vehicle) then
+        return RMS_Electrical.getCrankingRpm(vehicle, RMS_Electrical.getCrankingSpeed(vehicle))
+    end
+    return 0
+end
+
+---Returns the engine load the controllers read, none unless the engine runs
+-- @param table vehicle machine
+-- @return float load load, 0 to 1
+function RMS_DiagnosticTool.getEngineLoad(vehicle)
+    if vehicle:getMotorState() ~= MotorState.ON then
+        return 0
+    end
+    return math.clamp(RMS_Utils.getMotorLoad(vehicle), 0, 1)
+end
+
+---Returns the engine oil pressure the controllers read, nil on a machine without engine oil
+-- @param table vehicle machine
+-- @return float? pressure oil pressure (kPa)
+function RMS_DiagnosticTool.getOilPressure(vehicle)
+    return RMS_Fluids.hasCircuit(vehicle, "engineOil") and vehicle.spec_RealisticMechanicalSystems.oilPressure or nil
+end
+
 ---Returns the controller of a code on a machine, nil when the machine does not carry it
 -- @param table target machine
 -- @param table code fault code of the breakdown
@@ -408,6 +438,92 @@ function RMS_DiagnosticTool.getControllers(target)
         end
     end
     return controllers
+end
+
+---Returns the level a float switch reads, nil without the switch
+-- @param boolean isFitted true when the machine carries the switch
+-- @param function getIsLow tells whether the level is low
+-- @param table vehicle machine
+-- @return boolean? isLow true under the switch, nil without it
+local function readLevelSwitch(isFitted, getIsLow, vehicle)
+    if not isFitted then
+        return nil
+    end
+    return getIsLow(vehicle)
+end
+
+---Measurements the controllers read live, in the order of the page; one with a code takes its controller and name from it
+local MEASUREMENTS = {
+    { ecu = "ENGINE", label = "rms_diagnostic_freeze_engine_speed", unit = "rpm",
+        read = function(vehicle) return RMS_DiagnosticTool.getEngineSpeed(vehicle) end },
+    { ecu = "ENGINE", label = "rms_diagnostic_freeze_engine_load", unit = "percent",
+        read = function(vehicle) return RMS_DiagnosticTool.getEngineLoad(vehicle) * 100 end },
+    { code = "COOLANT_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.engineTemperature end },
+    { code = "COOLANT_LEVEL", unit = "level", read = function(vehicle)
+        return readLevelSwitch(RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "coolantLevel"),
+            RealisticMechanicalSystems.getIsCoolantLevelLow, vehicle)
+    end },
+    { code = "OIL_PRESSURE", unit = "pressure", read = function(vehicle) return RMS_DiagnosticTool.getOilPressure(vehicle) end },
+    { code = "ADBLUE_TANK_LEVEL", unit = "percent", read = function(vehicle)
+        local level = RMS_AdBlue.getLevel(vehicle)
+        return level ~= nil and level * 100 or nil
+    end },
+    { code = "PARTICULATE_FILTER_SOOT_OVERLOAD", unit = "percent", read = function(_, spec)
+        return spec.hasParticulateFilter and spec.fuelState.particulateFilterLevel * 100 or nil
+    end },
+    { ecu = "ENGINE", label = "rms_diagnostic_freeze_service_hours", unit = "hours",
+        read = function(vehicle) return RMS_Utils.getHourMeter(vehicle) end },
+    { code = "TRANSMISSION_OIL_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.transmissionTemperature end },
+    { code = "HYDRAULIC_OIL_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.hydraulicTemperature end },
+    { code = "HYDRAULIC_OIL_LEVEL", unit = "level", read = function(vehicle, spec)
+        return readLevelSwitch(spec.systems.hydraulics.enabled, RealisticMechanicalSystems.getIsHydraulicOilLow, vehicle)
+    end },
+    { code = "ELECTRIC_MOTOR_BEARING_WEAR", unit = "temperature", read = function(_, spec) return spec.engineTemperature end },
+    { code = "TRACTION_BATTERY_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.tractionBatteryTempC end },
+    { ecu = "TRACTION_BATTERY", label = "rms_diagnostic_traction_battery_charge", unit = "percent", read = function(vehicle)
+        local fillUnitIndex = vehicle:getConsumerFillUnitIndex(FillType.ELECTRICCHARGE)
+        return fillUnitIndex ~= nil and vehicle:getFillUnitFillLevelPercentage(fillUnitIndex) * 100 or nil
+    end },
+    { code = "LOW_VOLTAGE_IDLE", unit = "voltage", read = function(_, spec) return spec.systemVoltageV end },
+    { ecu = "DASHBOARD", label = "rms_diagnostic_freeze_speed", unit = "speed", read = function(vehicle) return vehicle:getLastSpeed() end }
+}
+
+---Returns how many measurements a controller shows at most, the rows of the page
+-- @return integer count measurements of the controller that has the most
+function RMS_DiagnosticTool.getMaxMeasurements()
+    local counts, most = {}, 0
+    for _, measurement in ipairs(MEASUREMENTS) do
+        local ecu = measurement.ecu or RMS_Config.DIAGNOSTIC.FAULT_CODES[measurement.code].ecu
+        counts[ecu] = (counts[ecu] or 0) + 1
+        most = math.max(most, counts[ecu])
+    end
+    return most
+end
+
+---Returns what a controller of a machine measures live, in the order of the page
+-- @param table target machine
+-- @param string ecu controller
+-- @return table measurements name, unit and value of each measurement the machine has
+function RMS_DiagnosticTool.getMeasurements(target, ecu)
+    local spec = target.spec_RealisticMechanicalSystems
+    local measurements = {}
+    for _, measurement in ipairs(MEASUREMENTS) do
+        local carried, name
+        if measurement.code ~= nil then
+            local spn
+            carried, spn = getCodeController(target, RMS_Config.DIAGNOSTIC.FAULT_CODES[measurement.code], measurement.code)
+            name = spn ~= nil and RMS_DiagnosticTool.getSpnName(spn) or nil
+        else
+            carried, name = getCarriedController(target, measurement), g_i18n:getText(measurement.label)
+        end
+        if carried == ecu then
+            local value = measurement.read(target, spec)
+            if value ~= nil then
+                table.insert(measurements, { name = name, unit = measurement.unit, value = value })
+            end
+        end
+    end
+    return measurements
 end
 
 ---Adds the codes the controllers set from measured values

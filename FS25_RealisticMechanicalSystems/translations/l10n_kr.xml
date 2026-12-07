@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="주입 완료"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="에어 블로워"/>
         <text name="rms_air_blower_no_vehicle" text="청소 범위 내에 차량이 없습니다"/>
         <text name="rms_air_blower_function" text="라디에이터 및 에어 필터 청소에 사용됩니다"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="진단 메뉴"/>
         <text name="rms_diagnostic_menu_connection" text="연결"/>
         <text name="rms_diagnostic_menu_scan" text="전체 시스템 스캔"/>
+        <text name="rms_diagnostic_menu_measurements" text="측정값"/>
+        <text name="rms_diagnostic_measurements_hint" text="목록에서 제어 장치를 선택하여 실시간 측정값을 판독하십시오"/>
         <text name="rms_diagnostic_connect" text="연결"/>
         <text name="rms_diagnostic_disconnect" text="연결 해제"/>
         <text name="rms_diagnostic_licence_end" text="라이선스 만료: %s, %d년차"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="인버터 상전류 불균형"/>
         <text name="rms_diagnostic_spn_9059" text="구동 모터 온도"/>
         <text name="rms_diagnostic_spn_9119" text="고전압 배터리 온도"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="고전압 배터리 충전 상태"/>
         <text name="rms_diagnostic_spn_5873" text="하이브리드 또는 전기 시스템 과열 표시"/>
         <text name="rms_diagnostic_spn_9067" text="구동 모터 속도 센서"/>
         <text name="rms_diagnostic_spn_8585" text="전압 컨버터 출력 전압"/>

@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Gesmeerd"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Persluchtblazer"/>
         <text name="rms_air_blower_no_vehicle" text="Geen voertuig binnen reinigingsbereik"/>
         <text name="rms_air_blower_function" text="Voor het reinigen van radiateurs en luchtfilters"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnosemenu"/>
         <text name="rms_diagnostic_menu_connection" text="Aansluiting"/>
         <text name="rms_diagnostic_menu_scan" text="Scan van alle systemen"/>
+        <text name="rms_diagnostic_menu_measurements" text="Metingen"/>
+        <text name="rms_diagnostic_measurements_hint" text="Kies een regeleenheid uit de lijst om de metingen live uit te lezen"/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Loskoppelen"/>
         <text name="rms_diagnostic_licence_end" text="Einde licentie: %s, jaar %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Onbalans in de fasestromen van de omvormer"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatuur van de aandrijfmotor"/>
         <text name="rms_diagnostic_spn_9119" text="Temperatuur van de hoogspanningsaccu"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Laadtoestand van de hoogspanningsaccu"/>
         <text name="rms_diagnostic_spn_5873" text="Oververhittingsindicator van het hybride of elektrische systeem"/>
         <text name="rms_diagnostic_spn_9067" text="Toerentalsensoren van de aandrijfmotor"/>
         <text name="rms_diagnostic_spn_8585" text="Uitgangsspanning van de spanningsomzetter"/>

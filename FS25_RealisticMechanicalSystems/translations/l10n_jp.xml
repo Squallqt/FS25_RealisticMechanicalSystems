@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="グリース済み"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="エアブロワー"/>
         <text name="rms_air_blower_no_vehicle" text="清掃範囲内に車両がありません"/>
         <text name="rms_air_blower_function" text="ラジエーターとエアフィルターの清掃に使用します"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="故障判定メニュー"/>
         <text name="rms_diagnostic_menu_connection" text="接続"/>
         <text name="rms_diagnostic_menu_scan" text="全システムスキャン"/>
+        <text name="rms_diagnostic_menu_measurements" text="測定値"/>
+        <text name="rms_diagnostic_measurements_hint" text="リストから制御ユニットを選び、リアルタイムの測定値を読み取ってください"/>
         <text name="rms_diagnostic_connect" text="接続"/>
         <text name="rms_diagnostic_disconnect" text="切断"/>
         <text name="rms_diagnostic_licence_end" text="ライセンス期限：%s（%d年目）"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="インバーターの相電流の不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="走行モーター温度"/>
         <text name="rms_diagnostic_spn_9119" text="高電圧バッテリー温度"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="高電圧バッテリー充電状態"/>
         <text name="rms_diagnostic_spn_5873" text="ハイブリッドまたはEVシステム過熱表示"/>
         <text name="rms_diagnostic_spn_9067" text="走行モーターの回転センサー"/>
         <text name="rms_diagnostic_spn_8585" text="電圧コンバーターの出力電圧"/>

@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Graissés"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Souffleur d'air comprimé"/>
         <text name="rms_air_blower_no_vehicle" text="Aucun véhicule à portée de nettoyage"/>
         <text name="rms_air_blower_function" text="Utilisé pour nettoyer les radiateurs et les filtres à air"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Menu de diagnostic"/>
         <text name="rms_diagnostic_menu_connection" text="Branchement"/>
         <text name="rms_diagnostic_menu_scan" text="Balayage de tous les systèmes"/>
+        <text name="rms_diagnostic_menu_measurements" text="Mesures"/>
+        <text name="rms_diagnostic_measurements_hint" text="Choisissez un calculateur dans la liste pour lire ses mesures en direct"/>
         <text name="rms_diagnostic_connect" text="Connecter"/>
         <text name="rms_diagnostic_disconnect" text="Déconnecter"/>
         <text name="rms_diagnostic_licence_end" text="Fin de licence : %s, année %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Déséquilibre des courants de phase de l'onduleur"/>
         <text name="rms_diagnostic_spn_9059" text="Température du moteur de traction"/>
         <text name="rms_diagnostic_spn_9119" text="Température de la batterie haute tension"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="État de charge de la batterie haute tension"/>
         <text name="rms_diagnostic_spn_5873" text="Indicateur de surchauffe du système hybride ou électrique"/>
         <text name="rms_diagnostic_spn_9067" text="Capteurs de vitesse du moteur de traction"/>
         <text name="rms_diagnostic_spn_8585" text="Tension de sortie du convertisseur de tension"/>

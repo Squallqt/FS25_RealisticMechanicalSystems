@@ -1,8 +1,8 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Screen of the diagnostic PC: connection page and scan page
+---Screen of the diagnostic PC: connection, scan and measurement pages
 RMS_DiagnosticScreen = {}
-RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2 }
+RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3 }
 
 local RMS_DiagnosticScreen_mt = Class(RMS_DiagnosticScreen, MessageDialog)
 local PAGE = RMS_DiagnosticScreen.PAGE
@@ -25,6 +25,18 @@ local function setText(element, text)
         element:setText(text)
     end
 end
+
+---Writes the values the controllers read, each in its unit
+local FORMATS = {
+    rpm = function(rpm) return string.format("%s %s", g_i18n:formatNumber(rpm, 0), g_i18n:getText("unit_rpmShort")) end,
+    percent = function(percent) return string.format("%s %%", g_i18n:formatNumber(percent, 0)) end,
+    temperature = function(temperature) return g_i18n:formatTemperature(temperature, 0) end,
+    pressure = function(pressure) return string.format("%s %s", g_i18n:formatNumber(pressure / 100, 2), g_i18n:getText("rms_unit_bar")) end,
+    speed = function(speed) return string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(speed), 0), g_i18n:getSpeedMeasuringUnit()) end,
+    hours = function(hours) return RMS_Utils.formatHours(hours) end,
+    voltage = function(voltage) return string.format("%s %s", g_i18n:formatNumber(voltage, 1), g_i18n:getText("rms_unit_volt")) end,
+    level = function(isLow) return g_i18n:getText(isLow and "rms_inspection_status_low" or "rms_inspection_ok") end
+}
 
 ---Returns a colour of the PC's palette, declared in its GUI profiles
 -- @param string name name of the colour preset
@@ -201,14 +213,13 @@ local function getFreezeValues(freeze)
     return {
         RMS_Utils.formatMaintenanceLogDate({ date = date }),
         string.format("%02d:%02d", math.floor(freeze.minute / 60), freeze.minute % 60),
-        RMS_Utils.formatHours(freeze.hours),
-        string.format("%s %s", g_i18n:formatNumber(freeze.rpm, 0), g_i18n:getText("unit_rpmShort")),
-        string.format("%s %%", g_i18n:formatNumber(freeze.load, 0)),
-        g_i18n:formatTemperature(freeze.coolant, 0),
-        string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(freeze.speed), 0), g_i18n:getSpeedMeasuringUnit()),
-        freeze.oilPressure ~= nil and string.format("%s %s", g_i18n:formatNumber(freeze.oilPressure / 100, 2),
-            g_i18n:getText("rms_unit_bar")) or nil,
-        freeze.battery ~= nil and g_i18n:formatTemperature(freeze.battery, 0) or nil
+        FORMATS.hours(freeze.hours),
+        FORMATS.rpm(freeze.rpm),
+        FORMATS.percent(freeze.load),
+        FORMATS.temperature(freeze.coolant),
+        FORMATS.speed(freeze.speed),
+        freeze.oilPressure ~= nil and FORMATS.pressure(freeze.oilPressure) or nil,
+        freeze.battery ~= nil and FORMATS.temperature(freeze.battery) or nil
     }
 end
 
@@ -265,6 +276,13 @@ function RMS_DiagnosticScreen:updateDetail()
     setText(self.detailNote, note or "")
 end
 
+---Returns the voltage of a machine as the header of the PC writes it
+-- @param table target machine plugged into
+-- @return string text voltage
+local function getVoltageText(target)
+    return string.format(g_i18n:getText("rms_diagnostic_voltage"), g_i18n:formatNumber(target.spec_RealisticMechanicalSystems.systemVoltageV, 1))
+end
+
 ---Writes the scan page: state, voltage, codes and buttons
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshScanPage(target)
@@ -275,8 +293,7 @@ function RMS_DiagnosticScreen:refreshScanPage(target)
     end
     local rows, answered, total = getScanRows(self.tool, target, self.controllers)
     local isPowered = RMS_DiagnosticTool.getIsPowered(target)
-    local voltage = string.format(g_i18n:getText("rms_diagnostic_voltage"),
-        g_i18n:formatNumber(target.spec_RealisticMechanicalSystems.systemVoltageV, 1))
+    local voltage = getVoltageText(target)
     if spec.scanState == SCAN.RUNNING then
         setText(self.headerText, string.format(g_i18n:getText("rms_diagnostic_scan_running"), answered, total))
         setText(self.headerValue, voltage)
@@ -309,6 +326,54 @@ function RMS_DiagnosticScreen:refreshScanPage(target)
     self:updateDetail()
 end
 
+---Returns the controllers of a machine that measure something live, in scan order
+-- @param table target machine plugged into
+-- @return table controllers controllers
+local function getMeasuredControllers(target)
+    local controllers = {}
+    for _, ecu in ipairs(RMS_DiagnosticTool.getControllers(target)) do
+        if #RMS_DiagnosticTool.getMeasurements(target, ecu) > 0 then
+            table.insert(controllers, ecu)
+        end
+    end
+    return controllers
+end
+
+---Writes the measurement page: the controllers and the live values of the selected one
+-- @param table target machine plugged into
+function RMS_DiagnosticScreen:refreshMeasurementPage(target)
+    local isPowered = RMS_DiagnosticTool.getIsPowered(target)
+    setText(self.headerText, g_i18n:getText(isPowered and "rms_diagnostic_measurements_hint" or "rms_battery_isolator_open"))
+    setText(self.headerValue, getVoltageText(target))
+    self.controllerList:setVisible(isPowered)
+    self.controllerSlider:setVisible(isPowered)
+    -- a hidden list keeps its selection, even past its last row
+    if isPowered and self.measuredTarget ~= target then
+        self.measuredTarget, self.measuredControllers = target, getMeasuredControllers(target)
+        self.controllerList:reloadData()
+    end
+    local ecu = self.measuredControllers[self.controllerList.selectedIndex]
+    self.measurementPanel:setVisible(isPowered and ecu ~= nil)
+    if not isPowered or ecu == nil then
+        return
+    end
+    setText(self.measurementTitle, g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(ecu)))
+    local measurements = RMS_DiagnosticTool.getMeasurements(target, ecu)
+    for index, row in ipairs(self.measurementRows) do
+        local measurement = measurements[index]
+        row:setVisible(measurement ~= nil)
+        if measurement ~= nil then
+            row:getDescendantByName("background"):setVisible(index % 2 == 0)
+            setText(row:getDescendantByName("label"), utf8ToUpper(measurement.name))
+            setText(row:getDescendantByName("value"), FORMATS[measurement.unit](measurement.value))
+        end
+    end
+    if #measurements ~= self.measurementCount then
+        self.measurementCount = #measurements
+        self.measurementLayout:invalidateLayout()
+    end
+end
+
 ---Writes the connection page: machines in reach and the reach
 function RMS_DiagnosticScreen:refreshConnectionPage()
     local machines = getMachines(self.tool)
@@ -337,19 +402,24 @@ end
 ---Refreshes the whole screen from the trolley
 function RMS_DiagnosticScreen:refresh()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
-    if target == nil and self.page == PAGE.SCAN then
+    if target == nil then
         self.page = PAGE.CONNECTION
     end
     self.connectionPage:setVisible(self.page == PAGE.CONNECTION)
     self.scanPage:setVisible(self.page == PAGE.SCAN)
+    self.measurementPage:setVisible(self.page == PAGE.MEASUREMENTS)
     self.menuConnectionButton:setSelected(self.page == PAGE.CONNECTION)
     self.menuScanButton:setSelected(self.page == PAGE.SCAN)
     self.menuScanButton:setDisabled(target == nil)
+    self.menuMeasurementButton:setSelected(self.page == PAGE.MEASUREMENTS)
+    self.menuMeasurementButton:setDisabled(target == nil)
 
-    if self.page == PAGE.CONNECTION then
+    if target == nil or self.page == PAGE.CONNECTION then
         self:refreshConnectionPage()
-    else
+    elseif self.page == PAGE.SCAN then
         self:refreshScanPage(target)
+    else
+        self:refreshMeasurementPage(target)
     end
 
     local selected = self.machines[self.machineList.selectedIndex]
@@ -371,7 +441,7 @@ function RMS_DiagnosticScreen:refresh()
     local environment = g_currentMission.environment
     setText(self.timeText, string.format("%02d:%02d", environment.currentHour, environment.currentMinute))
     local focusKey = self.page .. tostring(isLicenceValid) .. tostring(self.codeList:getIsVisible()) .. tostring(self.helpTab:getIsVisible())
-        .. tostring(self.freezeTab:getIsVisible())
+        .. tostring(self.freezeTab:getIsVisible()) .. tostring(self.controllerList:getIsVisible())
     if focusKey ~= self.focusKey then
         self.focusKey = focusKey
         self:updateFocusLinks()
@@ -385,18 +455,22 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         FocusManager:linkElements(self.dialogCancelButton, FocusManager.LEFT, self.dialogAcceptButton)
         return
     end
-    local columns = { { { self.menuConnectionButton }, { self.menuScanButton } } }
+    local columns = { { { self.menuConnectionButton }, { self.menuScanButton }, { self.menuMeasurementButton } } }
+    local list, fallback = self.machineList, self.menuConnectionButton
     if self.page == PAGE.CONNECTION then
         table.insert(columns, { { self.machineList } })
-    else
+    elseif self.page == PAGE.SCAN then
         table.insert(columns, { { self.codeList } })
         table.insert(columns, { { self.freezeTab, self.helpTab }, { self.scanButton, self.clearButton } })
+        list, fallback = self.codeList, self.scanButton
+    else
+        table.insert(columns, { { self.controllerList } })
+        list, fallback = self.controllerList, self.menuMeasurementButton
     end
     if self.renewButton:getIsVisible() then
         table.insert(columns, { { self.renewButton } })
     end
-    local list = self.page == PAGE.CONNECTION and self.machineList or self.codeList
-    self.focusEntry = RMS_Utils.linkFocusColumns(self.connectButton, columns, list:getIsVisible() and list or self.scanButton)
+    self.focusEntry = RMS_Utils.linkFocusColumns(self.connectButton, columns, list:getIsVisible() and list or fallback)
     FocusManager:linkElements(self.connectButton, FocusManager.BOTTOM, self.focusEntry)
     RMS_Utils.keepFocusShown(self.focusEntry)
 end
@@ -417,21 +491,26 @@ function RMS_DiagnosticScreen:update(dt)
 end
 
 ---Returns the number of rows of a list
--- @param table list machine list or code list
+-- @param table list machine, code or controller list
 -- @param integer section section
 -- @return integer count number of rows
 function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
-    return list == self.machineList and #self.machines or #self.rows
+    if list == self.machineList then
+        return #self.machines
+    end
+    return list == self.controllerList and #self.measuredControllers or #self.rows
 end
 
 ---Template of a row of a list
--- @param table list machine list or code list
+-- @param table list machine, code or controller list
 -- @param integer section section
 -- @param integer index row
 -- @return string cellType name of the template
 function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
     if list == self.machineList then
         return "machineRow"
+    elseif list == self.controllerList then
+        return "controllerRow"
     end
     local row = self.rows[index]
     return row ~= nil and row.entry ~= nil and "codeRow" or "systemRow"
@@ -449,6 +528,10 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
         local state = cell:getAttribute("machineState")
         state:setText(g_i18n:getText("rms_diagnostic_state_" .. machine.reason))
         state:setTextColor(unpack(getPaletteColor(MACHINE_STATE_COLORS[machine.reason] or "rms_diagColorTextGrey")))
+        return
+    end
+    if list == self.controllerList then
+        cell:getAttribute("controllerName"):setText(g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(self.measuredControllers[index])))
         return
     end
     local row = self.rows[index]
@@ -479,7 +562,7 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
     end
 end
 
----Shows the detail of the selected code, or refreshes the machine list
+---Shows the detail of the selected code, or refreshes the page of the other lists
 -- @param table list list whose selection changed
 -- @param integer section section
 -- @param integer index row selected
@@ -601,6 +684,12 @@ function RMS_DiagnosticScreen:onClickScanPage()
     self.refreshTimer = 0
 end
 
+---Shows the measurement page
+function RMS_DiagnosticScreen:onClickMeasurementPage()
+    self.page = PAGE.MEASUREMENTS
+    self.refreshTimer = 0
+end
+
 ---Closes the PC
 function RMS_DiagnosticScreen:onClickBack()
     self:close()
@@ -625,6 +714,9 @@ function RMS_DiagnosticScreen:onCreate()
     self.machineList:setDelegate(self)
     self.codeList:setDataSource(self)
     self.codeList:setDelegate(self)
+    self.controllerList:setDataSource(self)
+    self.controllerList:setDelegate(self)
+    self.measurementRows = RMS_Utils.cloneTemplate(self.measurementRowTemplate, RMS_DiagnosticTool.getMaxMeasurements())
     self.detailFields = RMS_Utils.cloneTemplate(self.detailFieldTemplate, DETAIL_FIELDS)
     self.detailTab = DETAIL_TAB.FREEZE
     self.freezeFields = RMS_Utils.cloneTemplate(self.freezeRowTemplate, #FREEZE_LABELS)
@@ -636,9 +728,9 @@ end
 ---
 function RMS_DiagnosticScreen:onOpen()
     RMS_DiagnosticScreen:superClass().onOpen(self)
-    self.machines, self.rows = {}, {}
+    self.machines, self.rows, self.measuredControllers = {}, {}, {}
     self.machinesSignature, self.rowsSignature = nil, nil
-    self.controllersTarget, self.focusKey = nil, nil
+    self.controllersTarget, self.measuredTarget, self.measurementCount, self.focusKey = nil, nil, nil, nil
     self.dialogEcu = nil
     self.dialogPanel:setVisible(false)
     self.refreshTimer = REFRESH_MS

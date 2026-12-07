@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Смазано"/>
         <text name="rms_unit_milliliterShort" text="мл"/>
         <text name="rms_unit_bar" text="бар"/>
+        <text name="rms_unit_volt" text="В"/>
         <text name="rms_air_blower_name" text="Воздуходувка"/>
         <text name="rms_air_blower_no_vehicle" text="Нет техники в зоне очистки"/>
         <text name="rms_air_blower_function" text="Используется для очистки радиаторов и воздушных фильтров"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Меню диагностики"/>
         <text name="rms_diagnostic_menu_connection" text="Подключение"/>
         <text name="rms_diagnostic_menu_scan" text="Сканирование всех систем"/>
+        <text name="rms_diagnostic_menu_measurements" text="Измерения"/>
+        <text name="rms_diagnostic_measurements_hint" text="Выберите блок управления в списке, чтобы считать его измерения в реальном времени"/>
         <text name="rms_diagnostic_connect" text="Подключить"/>
         <text name="rms_diagnostic_disconnect" text="Отключить"/>
         <text name="rms_diagnostic_licence_end" text="Окончание лицензии: %s, год %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Дисбаланс фазных токов инвертора"/>
         <text name="rms_diagnostic_spn_9059" text="Температура тягового двигателя"/>
         <text name="rms_diagnostic_spn_9119" text="Температура высоковольтной батареи"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Уровень заряда высоковольтной батареи"/>
         <text name="rms_diagnostic_spn_5873" text="Индикатор перегрева гибридной или электрической системы"/>
         <text name="rms_diagnostic_spn_9067" text="Датчики частоты вращения тягового двигателя"/>
         <text name="rms_diagnostic_spn_8585" text="Выходное напряжение преобразователя напряжения"/>

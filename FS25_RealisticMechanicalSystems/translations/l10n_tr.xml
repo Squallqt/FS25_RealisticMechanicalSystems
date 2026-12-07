@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Greslenen"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Hava Üfleyici"/>
         <text name="rms_air_blower_no_vehicle" text="Temizlik alanında hiçbir araç yok"/>
         <text name="rms_air_blower_function" text="Radyatörleri ve hava filtrelerini temizlemek için kullanılır"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Teşhis Menüsü"/>
         <text name="rms_diagnostic_menu_connection" text="Bağlantı"/>
         <text name="rms_diagnostic_menu_scan" text="Tüm Sistemlerin Taranması"/>
+        <text name="rms_diagnostic_menu_measurements" text="Ölçümler"/>
+        <text name="rms_diagnostic_measurements_hint" text="Canlı ölçümlerini okumak için listeden bir kontrol ünitesi seç"/>
         <text name="rms_diagnostic_connect" text="Bağla"/>
         <text name="rms_diagnostic_disconnect" text="Bağlantıyı Kes"/>
         <text name="rms_diagnostic_licence_end" text="Lisans bitişi: %s, %d. yıl"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="İnvertör Faz Akımlarında Dengesizlik"/>
         <text name="rms_diagnostic_spn_9059" text="Çekiş Motoru Sıcaklığı"/>
         <text name="rms_diagnostic_spn_9119" text="Yüksek Gerilim Bataryası Sıcaklığı"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Yüksek Gerilim Bataryası Şarj Durumu"/>
         <text name="rms_diagnostic_spn_5873" text="Hibrit veya Elektrikli Sistem Aşırı Isınma Göstergesi"/>
         <text name="rms_diagnostic_spn_9067" text="Çekiş Motoru Devir Sensörleri"/>
         <text name="rms_diagnostic_spn_8585" text="Gerilim Dönüştürücünün Çıkış Gerilimi"/>

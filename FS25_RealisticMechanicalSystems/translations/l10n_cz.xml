@@ -642,6 +642,7 @@
         <text name="rms_grease_hud_greased" text="Promazaných"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Ofukovací pistole"/>
         <text name="rms_air_blower_no_vehicle" text="V dosahu čištění není žádné vozidlo"/>
         <text name="rms_air_blower_function" text="Používá se k čištění chladičů a vzduchových filtrů"/>
@@ -982,6 +983,8 @@
         <text name="rms_diagnostic_menu" text="Diagnostická nabídka"/>
         <text name="rms_diagnostic_menu_connection" text="Připojení"/>
         <text name="rms_diagnostic_menu_scan" text="Skenování všech systémů"/>
+        <text name="rms_diagnostic_menu_measurements" text="Měření"/>
+        <text name="rms_diagnostic_measurements_hint" text="Vyber ze seznamu řídicí jednotku a sleduj její měření v reálném čase"/>
         <text name="rms_diagnostic_connect" text="Připojit"/>
         <text name="rms_diagnostic_disconnect" text="Odpojit"/>
         <text name="rms_diagnostic_licence_end" text="Konec licence: %s, rok %d"/>
@@ -1104,6 +1107,7 @@
         <text name="rms_diagnostic_spn_9115" text="Nevyváženost fázových proudů střídače"/>
         <text name="rms_diagnostic_spn_9059" text="Teplota trakčního motoru"/>
         <text name="rms_diagnostic_spn_9119" text="Teplota vysokonapěťové baterie"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Stav nabití vysokonapěťové baterie"/>
         <text name="rms_diagnostic_spn_5873" text="Indikátor přehřátí hybridního nebo elektrického systému"/>
         <text name="rms_diagnostic_spn_9067" text="Snímače otáček trakčního motoru"/>
         <text name="rms_diagnostic_spn_8585" text="Výstupní napětí měniče napětí"/>
