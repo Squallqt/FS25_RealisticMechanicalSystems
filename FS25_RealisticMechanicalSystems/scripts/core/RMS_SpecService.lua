@@ -860,6 +860,17 @@ end
 
 local TELLTALE_YEARS = { engine = 1990, transmission = 1990, brakes = 1980, battery = 1950, coolant = 1950, warning = 1990,
     service = 1970, oil = 0, coolantLevel = 1981 }
+local POWERSHIFT_OIL_LAMP_YEAR = 1969
+
+---Tells whether every gear and range of a machine shifts under load, a truck's robotised gearbox left out
+-- @param table vehicle vehicle
+-- @return boolean isFullPowershift true for such a gearbox
+local function getIsFullPowershift(vehicle)
+    local POWERSHIFT = VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+    local motor = vehicle:getMotor()
+    return motor.gearType == POWERSHIFT and (motor.gearGroups == nil or motor.groupType == POWERSHIFT)
+        and not vehicle.spec_RealisticMechanicalSystems.isTruck
+end
 
 ---Tells whether the dashboard of a machine carries a telltale
 -- @param table vehicle vehicle
@@ -884,8 +895,12 @@ function RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId)
             and (indicatorId == "diffLock" or RMS_Drivetrain.getHasCenterDifferential(vehicle))
     elseif indicatorId == "oil" and RMS_Fluids.getCapacity(vehicle, "engineOil") <= 0 then
         return false
-    elseif indicatorId == "transmission" and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not spec.isTruck then
-        return false
+    elseif indicatorId == "transmission" then
+        if RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not spec.isTruck then
+            return false
+        elseif spec.year >= POWERSHIFT_OIL_LAMP_YEAR and getIsFullPowershift(vehicle) then
+            return true
+        end
     end
     return TELLTALE_YEARS[indicatorId] <= spec.year
 end
@@ -909,6 +924,30 @@ end
 function RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle)
     return RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "coolantLevel")
         and vehicle.spec_RealisticMechanicalSystems.coolantLevel <= 1 - RMS_Config.THERMAL.COOLANT_RESERVE
+end
+
+---Tells whether the gearbox oil is hot enough to light its lamp
+-- @param table vehicle vehicle
+-- @return boolean isHot true when it is
+function RealisticMechanicalSystems.getIsGearboxOilHot(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.transmissionTemperature > RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OIL_LAMP_TEMP
+end
+
+---Tells whether a hydraulic oil apart from the gearbox's is hot enough to warn the driver
+-- @param table vehicle vehicle
+-- @return boolean isHot true when it is
+function RealisticMechanicalSystems.getIsHydraulicOilHot(vehicle)
+    local temperature = vehicle.spec_RealisticMechanicalSystems.hydraulicTemperature
+    return temperature ~= nil and temperature > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD
+end
+
+---Tells whether the controllers of a machine read a low hydraulic oil level
+-- @param table vehicle vehicle
+-- @return boolean isLow true under the minimum mark
+function RealisticMechanicalSystems.getIsHydraulicOilLow(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.systems.hydraulics.enabled
+        and RMS_Fluids.getLevel(vehicle, "hydraulicFluid") < RMS_Config.FLUIDS.LEVEL_MIN_MARK
+        and RMS_DiagnosticTool.getHasControllers(vehicle)
 end
 
 ---Tells whether the controllers saw a breakdown: seeing it now, or its code kept in their memory

@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevadores e transportadores"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Colheita impossível: um órgão de colheita está quebrado"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Embuchamento: a colheita parou"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Detector de metais acionado: a colheita parou"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Picador quebrado: a palha cai em leira"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Desgaste inicial das correias dos órgãos. Patinam um pouco sob carga."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Desgaste moderado das correias dos órgãos. Um órgão perde rotação sob carga e o alarme de rotação às vezes para a colheita."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Falha crítica dos rolos alimentadores. Nada mais entra na máquina: a colheita é impossível."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Defeito inicial do detector de metais e pedras. Alarmes falsos às vezes param a alimentação."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Defeito moderado do detector de metais e pedras. As paradas desnecessárias se repetem."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Pane do detector de metais e pedras. Ele não detecta mais nada: as pedras chegam às facas e as desgastam muito mais rápido."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Pane do detector de metais e pedras. Ele fica acionado e bloqueia a alimentação: a máquina não colhe mais."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Desgaste inicial do cilindro picador. Ele vibra levemente e consome um pouco mais de potência."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Desgaste moderado do cilindro picador. O rotor está desbalanceado e consome mais potência."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Desgaste severo do cilindro picador. Um suporte de faca está trincado: mais potência consumida e embuchamentos."/>

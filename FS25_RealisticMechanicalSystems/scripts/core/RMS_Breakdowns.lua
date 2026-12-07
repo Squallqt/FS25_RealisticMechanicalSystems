@@ -2124,13 +2124,15 @@ RMS_Breakdowns.WORK_STOP_MESSAGES = {
     PTO_AUTO_DISENGAGE_CHANCE = "rms_breakdowns_pto_auto_disengage_message",
     FRONT_PTO_AUTO_DISENGAGE_CHANCE = "rms_breakdowns_front_pto_auto_disengage_message",
     HARVEST_BLOCKAGE_CHANCE = "rms_breakdowns_harvest_blockage_message",
+    METAL_DETECTOR_TRIP_CHANCE = "rms_breakdowns_metal_detector_trip_message",
     HARVEST_FAILURE = "rms_breakdowns_harvest_failure_message"
 }
 
--- the shaft monitor of a harvester sounds as an organ stops or slows
-RMS_Breakdowns.SHAFT_ALARMS = { HARVEST_BLOCKAGE_CHANCE = true, HARVEST_FAILURE = true, CHOPPER_FAILURE = true }
+-- a harvester sounds as an organ stops or slows
+RMS_Breakdowns.SHAFT_ALARMS = { HARVEST_BLOCKAGE_CHANCE = true, METAL_DETECTOR_TRIP_CHANCE = true, HARVEST_FAILURE = true,
+    CHOPPER_FAILURE = true }
 
----Sounds the shaft speed alarm in the cab of a harvester
+---Sounds the alarm in the cab of a harvester
 -- @param table vehicle vehicle
 function RMS_Breakdowns.soundShaftAlarm(vehicle)
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.alarm)
@@ -2210,26 +2212,36 @@ RMS_Breakdowns.EffectApplicators.HARVEST_GRAIN_LOSS = {
     remove = function(vehicle) setThreshingLoss(vehicle, 0) end
 }
 
----Blocks the harvest by chance while crop feeds the machine, the effect value a mean time in minutes
--- @param table vehicle vehicle
--- @param float dt time of the step (ms)
-local function updateHarvestBlockage(vehicle, dt)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local state = spec.harvestState
-    if vehicle.isServer and vehicle:getIsTurnedOn() and state ~= nil and (state.tonPerHour or 0) > 0
-        and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, spec.activeEffects.HARVEST_BLOCKAGE_CHANCE.value) then
-        vehicle:setIsTurnedOn(false)
-        RealisticMechanicalSystems.onHeaderBlocked(vehicle)
-        RMS_Breakdowns.soundShaftAlarm(vehicle)
-        showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES.HARVEST_BLOCKAGE_CHANCE, 4000)
-        RMS_EffectSyncEvent.send(vehicle, "HARVEST_BLOCKAGE_CHANCE", "BLOCKED")
+---Creates the applicator stopping the harvest by chance while crop feeds the machine, the effect value a mean time in minutes
+-- @param string effectName effect
+-- @param boolean isBlockage true when the crop blocks the machine
+-- @return table applicator apply and remove
+local function createHarvestStopApplicator(effectName, isBlockage)
+    ---Stops the harvest by chance
+    -- @param table vehicle vehicle
+    -- @param float dt time of the step (ms)
+    local function update(vehicle, dt)
+        local spec = vehicle.spec_RealisticMechanicalSystems
+        local state = spec.harvestState
+        if vehicle.isServer and vehicle:getIsTurnedOn() and state ~= nil and (state.tonPerHour or 0) > 0
+            and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, spec.activeEffects[effectName].value) then
+            vehicle:setIsTurnedOn(false)
+            if isBlockage then
+                RealisticMechanicalSystems.onHeaderBlocked(vehicle)
+            end
+            RMS_Breakdowns.soundShaftAlarm(vehicle)
+            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectName], 4000)
+            RMS_EffectSyncEvent.send(vehicle, effectName, "STOPPED")
+        end
     end
+    return {
+        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+    }
 end
 
-RMS_Breakdowns.EffectApplicators.HARVEST_BLOCKAGE_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "HARVEST_BLOCKAGE_CHANCE", updateHarvestBlockage) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "HARVEST_BLOCKAGE_CHANCE") end
-}
+RMS_Breakdowns.EffectApplicators.HARVEST_BLOCKAGE_CHANCE = createHarvestStopApplicator("HARVEST_BLOCKAGE_CHANCE", true)
+RMS_Breakdowns.EffectApplicators.METAL_DETECTOR_TRIP_CHANCE = createHarvestStopApplicator("METAL_DETECTOR_TRIP_CHANCE", false)
 
 ---Stops the harvest on the alarm as the organ breaks
 -- @param table vehicle vehicle
@@ -2657,8 +2669,6 @@ RMS_Breakdowns.EffectApplicators.LIGHTS_FLICKER_CHANCE = {
     apply = function(vehicle) startFrameUpdate(vehicle, "LIGHTS_FLICKER_CHANCE", updateLightsFlicker) end,
     remove = function(vehicle) stopFrameUpdate(vehicle, "LIGHTS_FLICKER_CHANCE") end
 }
-
-RMS_Breakdowns.EffectApplicators.EMPTY_EFFECT = {}
 
 ---Returns the text refusing a start
 -- @param table vehicle vehicle

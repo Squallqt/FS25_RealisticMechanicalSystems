@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Denne kode fortæller, hvad maskinen måler, ikke hvilken del der er defekt: en inspektion finder den."/>
         <text name="rms_diagnostic_note_adblue" text="Denne kode melder lavt niveau i AdBlue-tanken: påfyldning af AdBlue sletter den."/>
         <text name="rms_diagnostic_note_uncoded" text="En inspektion af maskinen finder den berørte del."/>
-        <text name="rms_diagnostic_uncoded" text="Advarselslampe tændt uden gemt kode. Ingen sensor overvåger den berørte del."/>
+        <text name="rms_diagnostic_uncoded" text="Advarselslampe tændt uden gemt kode."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampe uden kode"/>
         <text name="rms_diagnostic_error_distance" text="Flyt vognen inden for 4 m af maskinen."/>
         <text name="rms_diagnostic_error_electronics" text="Denne maskine har ingen styreenhed at aflæse."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladetryk"/>
         <text name="rms_diagnostic_spn_100" text="Motorolietryk"/>
-        <text name="rms_diagnostic_spn_101" text="Tryk i krumtaphuset"/>
+        <text name="rms_diagnostic_spn_107" text="Differenstryk over motorens luftfilter"/>
         <text name="rms_diagnostic_spn_cylinder" text="Fejltænding i cylinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Brændstoftilførselstryk"/>
         <text name="rms_diagnostic_spn_110" text="Kølevæsketemperatur"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Transmissionsudgangsakslens omdrejningstal"/>
         <text name="rms_diagnostic_spn_526" text="Faktisk gearudveksling"/>
         <text name="rms_diagnostic_spn_177" text="Transmissionsolietemperatur"/>
-        <text name="rms_diagnostic_spn_124" text="Transmissionsolieniveau"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulisk tryk"/>
         <text name="rms_diagnostic_spn_2602" text="Hydraulikolieniveau"/>
         <text name="rms_diagnostic_spn_1638" text="Hydraulikolietemperatur"/>

@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatori e trasportatori"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Raccolta impossibile: un organo di raccolta è rotto"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Intasamento: la raccolta si è fermata"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Rilevatore di metalli scattato: la raccolta si è fermata"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Trinciapaglia rotto: la paglia cade in andana"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Usura iniziale delle cinghie degli organi. Slittano un po' sotto carico."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Usura moderata delle cinghie degli organi. Un organo rallenta sotto carico e l'allarme di regime a volte ferma la raccolta."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Guasto critico dei rulli di alimentazione. Non entra più nulla nella macchina: la raccolta è impossibile."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Guasto iniziale del rilevatore di metalli e sassi. Falsi allarmi a volte fermano l'alimentazione."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Guasto moderato del rilevatore di metalli e sassi. Le fermate inutili si ripetono."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Guasto del rilevatore di metalli e sassi. Non rileva più nulla: i sassi raggiungono i coltelli e li consumano molto più in fretta."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Guasto del rilevatore di metalli e sassi. Resta scattato e blocca l'alimentazione: la macchina non raccoglie più."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Usura iniziale del tamburo trinciante. Vibra leggermente e assorbe un po' più di potenza."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Usura moderata del tamburo trinciante. Il rotore è sbilanciato e assorbe più potenza."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Usura grave del tamburo trinciante. Un supporto dei coltelli è incrinato: più potenza assorbita e intasamenti."/>

@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="此故障碼說明機器測得的內容，而不是哪個部件故障：檢查才能找到它。"/>
         <text name="rms_diagnostic_note_adblue" text="此故障碼表示車用尿素罐液位低：加注車用尿素後即清除。"/>
         <text name="rms_diagnostic_note_uncoded" text="檢查機器即可找到相關部件。"/>
-        <text name="rms_diagnostic_uncoded" text="警告燈亮起但未記錄故障碼。沒有感測器檢測相關部件。"/>
+        <text name="rms_diagnostic_uncoded" text="警告燈亮起但未記錄故障碼。"/>
         <text name="rms_diagnostic_uncoded_title" text="無故障碼的警告燈"/>
         <text name="rms_diagnostic_error_distance" text="將推車移至機器4 m範圍內。"/>
         <text name="rms_diagnostic_error_electronics" text="這台機器沒有可讀取的控制單元。"/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="發動機ECU"/>
         <text name="rms_diagnostic_spn_102" text="增壓壓力"/>
         <text name="rms_diagnostic_spn_100" text="機油壓力"/>
-        <text name="rms_diagnostic_spn_101" text="引擎曲軸箱壓力"/>
+        <text name="rms_diagnostic_spn_107" text="引擎空氣濾清器壓差"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d缸失火"/>
         <text name="rms_diagnostic_spn_94" text="燃油供給壓力"/>
         <text name="rms_diagnostic_spn_110" text="冷卻液溫度"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="變速箱輸出軸速度"/>
         <text name="rms_diagnostic_spn_526" text="實際傳動比"/>
         <text name="rms_diagnostic_spn_177" text="變速箱油溫"/>
-        <text name="rms_diagnostic_spn_124" text="變速箱油位"/>
         <text name="rms_diagnostic_spn_1762" text="液壓壓力"/>
         <text name="rms_diagnostic_spn_2602" text="液壓油油位"/>
         <text name="rms_diagnostic_spn_1638" text="液壓油溫度"/>

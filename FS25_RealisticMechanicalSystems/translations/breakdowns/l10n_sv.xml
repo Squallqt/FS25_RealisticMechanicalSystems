@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatorer och transportörer"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Skörd omöjlig: en skördedel är trasig"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Stopp: skörden har stannat"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metalldetektorn har löst ut: skörden har stannat"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmhacken trasig: halmen faller i sträng"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begynnande slitage på drivremmarna. De slirar lite under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Måttligt slitage på drivremmarna. En del tappar varvtal under belastning och varvtalslarmet stoppar ibland skörden."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritiskt haveri i inmatningsvalsarna. Ingenting kommer längre in i maskinen: skörd är omöjlig."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Begynnande fel i metall- och stendetektorn. Falsklarm stoppar ibland inmatningen."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Måttligt fel i metall- och stendetektorn. De onödiga stoppen fortsätter."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Haveri i metall- och stendetektorn. Den upptäcker inte längre något: stenar når knivarna och sliter dem mycket snabbare."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Haveri i metall- och stendetektorn. Den förblir utlöst och låser inmatningen: maskinen skördar inte längre."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Begynnande slitage på hacktrumman. Den vibrerar lätt och kräver lite mer effekt."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Måttligt slitage på hacktrumman. Rotorn är i obalans och kräver mer effekt."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Allvarligt slitage på hacktrumman. En knivhållare har spruckit: mer effekt och stopp."/>

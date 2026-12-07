@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatoren und Förderbänder"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Ernte unmöglich: ein Ernteorgan ist defekt"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Verstopfung: die Ernte ist stehen geblieben"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metalldetektor hat ausgelöst: die Ernte ist stehen geblieben"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Häcksler defekt: das Stroh fällt in den Schwad"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Beginnender Verschleiß der Antriebsriemen. Sie rutschen unter Last etwas durch."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Mäßiger Verschleiß der Antriebsriemen. Ein Organ wird unter Last langsamer und der Drehzahlalarm stoppt die Ernte gelegentlich."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritischer Ausfall der Einzugswalzen. Nichts gelangt mehr in die Maschine: die Ernte ist unmöglich."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Beginnender Fehler des Metall- und Steindetektors. Fehlalarme stoppen gelegentlich den Einzug."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Mäßiger Fehler des Metall- und Steindetektors. Die unnötigen Stopps häufen sich."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Ausfall des Metall- und Steindetektors. Er erkennt nichts mehr: Steine erreichen die Messer und verschleißen sie viel schneller."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Ausfall des Metall- und Steindetektors. Er bleibt ausgelöst und sperrt den Einzug: die Maschine erntet nicht mehr."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Beginnender Verschleiß der Häckseltrommel. Sie vibriert leicht und braucht etwas mehr Leistung."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Mäßiger Verschleiß der Häckseltrommel. Die Trommel ist unwuchtig und braucht mehr Leistung."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Schwerer Verschleiß der Häckseltrommel. Ein Messerhalter ist gerissen: mehr Leistung und Verstopfungen."/>

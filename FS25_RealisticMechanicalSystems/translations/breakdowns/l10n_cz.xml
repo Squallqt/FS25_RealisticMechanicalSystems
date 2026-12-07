@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevátory a dopravníky"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Sklizeň nemožná: sklízecí ústrojí je rozbité"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Ucpání: sklizeň se zastavila"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Detektor kovů zareagoval: sklizeň se zastavila"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Drtič rozbitý: sláma padá do řádku"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Počínající opotřebení hnacích řemenů. Pod zatížením mírně prokluzují."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Střední opotřebení hnacích řemenů. Ústrojí pod zatížením zpomaluje a alarm otáček občas zastaví sklizeň."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritické selhání vkládacích válců. Do stroje už nic nevstupuje: sklizeň je nemožná."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Počínající porucha detektoru kovů a kamenů. Falešné poplachy občas zastaví podávání."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Střední porucha detektoru kovů a kamenů. Zbytečná zastavení se stále opakují."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Selhání detektoru kovů a kamenů. Už nic nezjistí: kameny se dostávají k nožům a opotřebovávají je mnohem rychleji."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Selhání detektoru kovů a kamenů. Zůstává sepnutý a blokuje podávání: stroj už nesklízí."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Počínající opotřebení řezacího bubnu. Mírně vibruje a bere o něco více výkonu."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Střední opotřebení řezacího bubnu. Rotor je nevyvážený a bere více výkonu."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Silné opotřebení řezacího bubnu. Držák nože je prasklý: vyšší odběr výkonu a ucpávky."/>

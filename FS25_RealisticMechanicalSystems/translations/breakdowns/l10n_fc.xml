@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Élévateurs et convoyeurs"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Récolte impossible : un organe est cassé"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Bourrage : la récolte s'est arrêtée"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Détecteur de métaux déclenché : la récolte s'est arrêtée"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Broyeur cassé : la paille tombe en andain"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Usure naissante des courroies des organes. Elles patinent un peu sous la charge."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Usure modérée des courroies des organes. Un organe ralentit sous la charge et l'alarme de régime arrête parfois la récolte."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Défaillance critique des rouleaux d'alimentation. Plus rien n'entre dans la machine : la récolte est impossible."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Défaut naissant du détecteur de métaux et de pierres. De fausses alertes arrêtent parfois l'alimentation."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Défaut modéré du détecteur de métaux et de pierres. Les arrêts intempestifs se répètent."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Défaillance du détecteur de métaux et de pierres. Il ne détecte plus rien : les pierres atteignent les couteaux et les usent bien plus vite."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Défaillance du détecteur de métaux et de pierres. Il reste déclenché et bloque l'alimentation : la machine ne récolte plus."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Usure naissante du rotor hacheur. Il vibre légèrement et demande un peu plus de puissance."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Usure modérée du rotor hacheur. Le rotor est déséquilibré et demande plus de puissance."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Usure sévère du rotor hacheur. Un support de couteau est fissuré : puissance en plus et bourrages."/>

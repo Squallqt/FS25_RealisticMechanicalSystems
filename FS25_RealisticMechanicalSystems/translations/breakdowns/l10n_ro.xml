@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatoare și transportoare"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Recoltare imposibilă: un organ de recoltare este rupt"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Înfundare: recoltarea s-a oprit"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Detectorul de metale s-a declanșat: recoltarea s-a oprit"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Tocător defect: paiele cad în brazdă"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Uzură incipientă a curelelor de transmisie. Patinează puțin sub sarcină."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Uzură moderată a curelelor de transmisie. Un organ încetinește sub sarcină, iar alarma de turație oprește uneori recoltarea."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Defecțiune critică a valțurilor de alimentare. Nu mai intră nimic în mașină: recoltarea este imposibilă."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Defect incipient al detectorului de metale și pietre. Alarmele false opresc uneori alimentarea."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Defect moderat al detectorului de metale și pietre. Opririle inutile revin mereu."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Defecțiune a detectorului de metale și pietre. Nu mai detectează nimic: pietrele ajung la cuțite și le uzează mult mai repede."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Defecțiune a detectorului de metale și pietre. Rămâne declanșat și blochează alimentarea: mașina nu mai recoltează."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Uzură incipientă a tamburului tocător. Vibrează ușor și cere puțin mai multă putere."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Uzură moderată a tamburului tocător. Rotorul este dezechilibrat și cere mai multă putere."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Uzură gravă a tamburului tocător. Un suport de cuțit este fisurat: putere mai mare și înfundări."/>

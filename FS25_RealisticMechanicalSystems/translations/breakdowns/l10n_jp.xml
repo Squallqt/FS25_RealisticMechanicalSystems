@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="エレベーターとコンベヤー"/>
         <text name="rms_breakdowns_harvest_failure_message" text="収穫不能：収穫部品が壊れています"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="詰まり：収穫が停止しました"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="金属探知機が作動：収穫が停止しました"/>
         <text name="rms_breakdowns_chopper_failure_message" text="チョッパー故障：わらが列状に落ちます"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="駆動ベルトが摩耗し始めています。負荷がかかると少し滑ります。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="駆動ベルトが中度に摩耗しています。負荷で回転が落ちる部品があり、回転数警報でときどき収穫が止まります。"/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="フィードロールに重大な不具合が発生しています。機械に何も入りません：収穫できません。"/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="金属・石探知機に初期の不具合があります。誤警報でときどき送り込みが止まります。"/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="金属・石探知機に中度の不具合があります。不要な停止が続きます。"/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="金属・石探知機が故障しています。何も検知しなくなり、石がナイフに届いて摩耗がはるかに速くなります。"/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="金属・石探知機が故障しています。作動したままになり送り込みを固定するため、収穫できません。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="カッターヘッドが摩耗し始めています。わずかに揺れ、必要動力が少し増えます。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="カッターヘッドが中度に摩耗しています。ローターのバランスが崩れ、必要動力が増えます。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="カッターヘッドが重度に摩耗しています。ナイフ取付部にひびがあります：必要動力の増加と詰まり。"/>

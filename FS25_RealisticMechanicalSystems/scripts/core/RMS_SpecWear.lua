@@ -1132,12 +1132,11 @@ function RealisticMechanicalSystems:updateHarvestSystem(dt)
     if spec.isHarvestRunning then
         local work = C.BASE_RATE * state.effort
         local cropWork = state.tonPerHour > 0 and work or 0
-        local stone = state.stone * (spec.activeEffects.METAL_DETECTOR_OFF ~= nil and C.DETECTOR_OFF_STONE_MULTIPLIER or 1)
         local rates = {
             harvestEffortFactor = C.BASE_RATE * math.max(state.effort - 1, 0),
             harvestGrainFactor = C.BASE_RATE * math.max(state.grain - 1, 0),
             harvestStrawFactor = C.BASE_RATE * math.max(state.chopper - 1, 0),
-            harvestStoneFactor = cropWork * stone,
+            harvestStoneFactor = cropWork * state.stone,
             harvestRiceFactor = state.isRice and cropWork * C.RICE_MULTIPLIER or 0,
             harvestWetFactor = state.isWet and cropWork * C.WET_MULTIPLIER or 0,
             lubricationFactor = work * (RMS_Greasing.getWearFactor(self) - 1),
@@ -1158,7 +1157,7 @@ function RealisticMechanicalSystems:updateHarvestSystem(dt)
         if greasing ~= nil then
             factors.headerGreasingLate = 1 - (greasing.lubricationLevel or 1)
         end
-        factors.harvestStone = cropWork > 0 and stone or 0
+        factors.harvestStone = cropWork > 0 and state.stone or 0
         factors.harvestSource = state.source
     end
 

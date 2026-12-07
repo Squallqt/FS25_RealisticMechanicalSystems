@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatorer og transportører"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Høst umulig: en høstdel er i stykker"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tilstopning: høsten er stoppet"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metaldetektoren er udløst: høsten er stoppet"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Snitter i stykker: halmen falder i skår"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begyndende slid på drivremmene. De glider lidt under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderat slid på drivremmene. En del sakker under belastning, og omdrejningsalarmen stopper af og til høsten."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritisk svigt i indføringsvalserne. Intet kommer længere ind i maskinen: høst er umulig."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Begyndende fejl i metal- og stendetektoren. Falske alarmer stopper af og til indføringen."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Moderat fejl i metal- og stendetektoren. De unødvendige stop bliver ved."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Svigt i metal- og stendetektoren. Den registrerer ikke længere noget: sten når knivene og slider dem meget hurtigere."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Svigt i metal- og stendetektoren. Den forbliver udløst og blokerer indføringen: maskinen høster ikke længere."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Begyndende slid på snittromlen. Den vibrerer let og kræver lidt mere effekt."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Moderat slid på snittromlen. Rotoren er i ubalance og kræver mere effekt."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Alvorligt slid på snittromlen. En knivholder er revnet: mere effekt og tilstopninger."/>

@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="이 코드는 기계가 측정한 내용을 알려 줄 뿐 고장 난 부품은 알려 주지 않습니다: 점검으로 찾습니다."/>
         <text name="rms_diagnostic_note_adblue" text="이 코드는 요소수 탱크 수위가 낮음을 알립니다: 요소수를 보충하면 지워집니다."/>
         <text name="rms_diagnostic_note_uncoded" text="기계를 점검하면 해당 부품을 찾습니다."/>
-        <text name="rms_diagnostic_uncoded" text="저장된 코드 없이 경고등이 켜져 있습니다. 해당 부품을 감시하는 센서가 없습니다."/>
+        <text name="rms_diagnostic_uncoded" text="저장된 코드 없이 경고등이 켜져 있습니다."/>
         <text name="rms_diagnostic_uncoded_title" text="코드 없는 경고등"/>
         <text name="rms_diagnostic_error_distance" text="카트를 기계에서 4 m 이내로 옮기십시오."/>
         <text name="rms_diagnostic_error_electronics" text="이 기계에는 판독할 제어 장치가 없습니다."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="엔진 ECU"/>
         <text name="rms_diagnostic_spn_102" text="과급 압력"/>
         <text name="rms_diagnostic_spn_100" text="엔진 오일 압력"/>
-        <text name="rms_diagnostic_spn_101" text="엔진 케이스 내부 압력"/>
+        <text name="rms_diagnostic_spn_107" text="엔진 에어 필터 차압"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d번 실린더 실화"/>
         <text name="rms_diagnostic_spn_94" text="연료 공급 압력"/>
         <text name="rms_diagnostic_spn_110" text="열 교환액 온도"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="변속기 출력축 속도"/>
         <text name="rms_diagnostic_spn_526" text="실제 변속비"/>
         <text name="rms_diagnostic_spn_177" text="변속기 오일 온도"/>
-        <text name="rms_diagnostic_spn_124" text="변속기 오일 수위"/>
         <text name="rms_diagnostic_spn_1762" text="유압"/>
         <text name="rms_diagnostic_spn_2602" text="유압 오일 수위"/>
         <text name="rms_diagnostic_spn_1638" text="유압 오일 온도"/>

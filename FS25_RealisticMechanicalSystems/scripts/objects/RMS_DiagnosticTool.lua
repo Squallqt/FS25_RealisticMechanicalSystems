@@ -436,6 +436,15 @@ local function addMeasuredCodes(target, codes, stored)
     if spec.oilPressureAlert > 0 then
         readings.OIL_PRESSURE = spec.oilPressureAlert == 2
     end
+    if RealisticMechanicalSystems.getIsGearboxOilHot(target) then
+        readings.TRANSMISSION_OIL_TEMPERATURE = false
+    end
+    if RealisticMechanicalSystems.getIsHydraulicOilHot(target) then
+        readings.HYDRAULIC_OIL_TEMPERATURE = false
+    end
+    if RealisticMechanicalSystems.getIsHydraulicOilLow(target) then
+        readings.HYDRAULIC_OIL_LEVEL = false
+    end
     if spec.isElectricVehicle then
         local hot = RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT
         -- each level crossed keeps its code, the severe one while the battery stays cut

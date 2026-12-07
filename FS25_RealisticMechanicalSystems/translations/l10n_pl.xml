@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Ten kod mówi, co mierzy maszyna, a nie która część jest uszkodzona: znajdzie ją przegląd."/>
         <text name="rms_diagnostic_note_adblue" text="Ten kod zgłasza niski poziom w zbiorniku AdBlue: uzupełnienie AdBlue go kasuje."/>
         <text name="rms_diagnostic_note_uncoded" text="Przegląd maszyny znajdzie uszkodzoną część."/>
-        <text name="rms_diagnostic_uncoded" text="Kontrolka świeci bez zapisanego kodu. Żaden czujnik nie nadzoruje uszkodzonej części."/>
+        <text name="rms_diagnostic_uncoded" text="Kontrolka świeci bez zapisanego kodu."/>
         <text name="rms_diagnostic_uncoded_title" text="Kontrolka bez kodu"/>
         <text name="rms_diagnostic_error_distance" text="Przesuń wózek na odległość poniżej 4 m od maszyny."/>
         <text name="rms_diagnostic_error_electronics" text="Ta maszyna nie ma sterownika do odczytu."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU silnika"/>
         <text name="rms_diagnostic_spn_102" text="Ciśnienie doładowania"/>
         <text name="rms_diagnostic_spn_100" text="Ciśnienie oleju silnikowego"/>
-        <text name="rms_diagnostic_spn_101" text="Ciśnienie w skrzyni korbowej silnika"/>
+        <text name="rms_diagnostic_spn_107" text="Różnica ciśnień na filtrze powietrza silnika"/>
         <text name="rms_diagnostic_spn_cylinder" text="Wypadanie zapłonu w cylindrze %d"/>
         <text name="rms_diagnostic_spn_94" text="Ciśnienie zasilania paliwem"/>
         <text name="rms_diagnostic_spn_110" text="Temperatura płynu chłodzącego"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Prędkość obrotowa wału wyjściowego przekładni"/>
         <text name="rms_diagnostic_spn_526" text="Rzeczywiste przełożenie skrzyni"/>
         <text name="rms_diagnostic_spn_177" text="Temperatura oleju przekładniowego"/>
-        <text name="rms_diagnostic_spn_124" text="Poziom oleju przekładniowego"/>
         <text name="rms_diagnostic_spn_1762" text="Ciśnienie hydrauliczne"/>
         <text name="rms_diagnostic_spn_2602" text="Poziom oleju hydraulicznego"/>
         <text name="rms_diagnostic_spn_1638" text="Temperatura oleju hydraulicznego"/>

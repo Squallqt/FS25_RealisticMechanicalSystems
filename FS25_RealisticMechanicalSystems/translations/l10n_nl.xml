@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Deze code zegt wat de machine meet, niet welk onderdeel defect is: een inspectie vindt het."/>
         <text name="rms_diagnostic_note_adblue" text="Deze code meldt een lage AdBlue-tank: AdBlue bijvullen wist hem."/>
         <text name="rms_diagnostic_note_uncoded" text="Een inspectie van de machine vindt het betrokken onderdeel."/>
-        <text name="rms_diagnostic_uncoded" text="Waarschuwingslampje aan zonder opgeslagen code. Geen sensor bewaakt het betrokken onderdeel."/>
+        <text name="rms_diagnostic_uncoded" text="Waarschuwingslampje aan zonder opgeslagen code."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampje zonder code"/>
         <text name="rms_diagnostic_error_distance" text="Zet de kar binnen 4 m van de machine."/>
         <text name="rms_diagnostic_error_electronics" text="Deze machine heeft geen regeleenheid om uit te lezen."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Laaddruk"/>
         <text name="rms_diagnostic_spn_100" text="Motoroliedruk"/>
-        <text name="rms_diagnostic_spn_101" text="Carterdruk"/>
+        <text name="rms_diagnostic_spn_107" text="Drukverschil van het motorluchtfilter"/>
         <text name="rms_diagnostic_spn_cylinder" text="Ontstekingsfout cilinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Brandstoftoevoerdruk"/>
         <text name="rms_diagnostic_spn_110" text="Koelvloeistoftemperatuur"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Toerental van de uitgaande transmissieas"/>
         <text name="rms_diagnostic_spn_526" text="Werkelijke overbrengingsverhouding"/>
         <text name="rms_diagnostic_spn_177" text="Transmissieolietemperatuur"/>
-        <text name="rms_diagnostic_spn_124" text="Transmissieolieniveau"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulische druk"/>
         <text name="rms_diagnostic_spn_2602" text="Hydrauliekolieniveau"/>
         <text name="rms_diagnostic_spn_1638" text="Hydrauliekolietemperatuur"/>

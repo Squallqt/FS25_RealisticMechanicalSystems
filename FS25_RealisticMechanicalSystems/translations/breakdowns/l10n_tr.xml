@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatörler ve Taşıyıcılar"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Hasat imkânsız: bir hasat organı bozuldu"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tıkanma: hasat durdu"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metal dedektörü devreye girdi: hasat durdu"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Saman parçalayıcı bozuk: saman namlu halinde düşüyor"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Tahrik kayışlarında başlangıç aşınması. Yük altında biraz kayarlar."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Tahrik kayışlarında orta derecede aşınma. Bir organ yük altında yavaşlar ve devir alarmı zaman zaman hasadı durdurur."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Besleme merdanelerinde kritik arıza. Makineye artık hiçbir şey girmiyor: hasat imkânsız."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Metal ve taş dedektöründe başlangıç arızası. Yanlış alarmlar zaman zaman beslemeyi durdurur."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Metal ve taş dedektöründe orta derecede arıza. Gereksiz duruşlar sürer."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Metal ve taş dedektörü arızalı. Artık hiçbir şey algılamıyor: taşlar bıçaklara ulaşır ve onları çok daha hızlı aşındırır."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Metal ve taş dedektörü arızalı. Sürekli devrede kalır ve beslemeyi kilitler: makine artık hasat yapmaz."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Kesici tamburda başlangıç aşınması. Hafifçe titrer ve biraz daha fazla güç çeker."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Kesici tamburda orta derecede aşınma. Rotor balanssız ve daha fazla güç çeker."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Kesici tamburda ciddi aşınma. Bir bıçak tutucusu çatlak: daha fazla güç ve tıkanmalar."/>

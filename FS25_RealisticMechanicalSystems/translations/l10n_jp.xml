@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="このコードは車両が測定した内容を示し、故障部品は示しません：点検で特定します。"/>
         <text name="rms_diagnostic_note_adblue" text="このコードは尿素水タンクの残量低下を示します：尿素水を補給すると消えます。"/>
         <text name="rms_diagnostic_note_uncoded" text="車両の点検で対象部品を特定します。"/>
-        <text name="rms_diagnostic_uncoded" text="警告灯が点灯、コード記録なし。対象部品の状態を確認するセンサーはありません。"/>
+        <text name="rms_diagnostic_uncoded" text="警告灯が点灯、コード記録なし。"/>
         <text name="rms_diagnostic_uncoded_title" text="コードなしの警告灯"/>
         <text name="rms_diagnostic_error_distance" text="カートを車両から4 m以内に近づけてください。"/>
         <text name="rms_diagnostic_error_electronics" text="この車両には読み取る制御ユニットがありません。"/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="エンジンECU"/>
         <text name="rms_diagnostic_spn_102" text="過給圧"/>
         <text name="rms_diagnostic_spn_100" text="エンジンオイル圧"/>
-        <text name="rms_diagnostic_spn_101" text="クランクケース内圧力"/>
+        <text name="rms_diagnostic_spn_107" text="エンジンエアフィルター差圧"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d番気筒の失火"/>
         <text name="rms_diagnostic_spn_94" text="燃料供給圧"/>
         <text name="rms_diagnostic_spn_110" text="冷却水温"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="変速機出力軸の速度"/>
         <text name="rms_diagnostic_spn_526" text="実際の変速比"/>
         <text name="rms_diagnostic_spn_177" text="ミッションオイル温度"/>
-        <text name="rms_diagnostic_spn_124" text="ミッションオイル量"/>
         <text name="rms_diagnostic_spn_1762" text="油圧"/>
         <text name="rms_diagnostic_spn_2602" text="作動油量"/>
         <text name="rms_diagnostic_spn_1638" text="作動油温度"/>

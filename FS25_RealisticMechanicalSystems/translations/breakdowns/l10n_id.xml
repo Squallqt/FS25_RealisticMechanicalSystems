@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevator dan Konveyor"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Panen tidak mungkin: satu bagian panen rusak"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Penyumbatan: panen terhenti"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Detektor logam aktif: panen terhenti"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Pencacah rusak: jerami jatuh membentuk barisan"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Awal keausan sabuk penggerak. Sabuk sedikit selip saat terbebani."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Keausan sedang pada sabuk penggerak. Satu bagian melambat saat terbebani dan alarm putaran sesekali menghentikan panen."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kegagalan kritis pada rol pengumpan. Tidak ada lagi yang masuk ke mesin: panen tidak mungkin."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Awal gangguan detektor logam dan batu. Alarm palsu sesekali menghentikan pengumpanan."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Gangguan sedang pada detektor logam dan batu. Penghentian yang tidak perlu terus terjadi."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Detektor logam dan batu rusak. Detektor tidak lagi mendeteksi apa pun: batu mencapai pisau dan mengausnya jauh lebih cepat."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Detektor logam dan batu rusak. Detektor terus aktif dan mengunci pengumpanan: mesin tidak lagi memanen."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Awal keausan drum pemotong. Drum sedikit bergetar dan butuh sedikit lebih banyak daya."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Keausan sedang pada drum pemotong. Rotor tidak seimbang dan butuh lebih banyak daya."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Keausan berat pada drum pemotong. Dudukan pisau retak: daya lebih besar dan penyumbatan."/>

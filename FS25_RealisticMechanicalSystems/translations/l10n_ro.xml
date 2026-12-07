@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Acest cod arată ce măsoară utilajul, nu piesa în cauză: o inspecție o găsește."/>
         <text name="rms_diagnostic_note_adblue" text="Acest cod semnalează un rezervor de AdBlue scăzut: alimentarea cu AdBlue îl șterge."/>
         <text name="rms_diagnostic_note_uncoded" text="O inspecție a utilajului găsește piesa în cauză."/>
-        <text name="rms_diagnostic_uncoded" text="Martor aprins fără cod înregistrat. Niciun senzor nu supraveghează piesa în cauză."/>
+        <text name="rms_diagnostic_uncoded" text="Martor aprins fără cod înregistrat."/>
         <text name="rms_diagnostic_uncoded_title" text="Martor fără cod"/>
         <text name="rms_diagnostic_error_distance" text="Apropie căruciorul la mai puțin de 4 m de utilaj."/>
         <text name="rms_diagnostic_error_electronics" text="Acest utilaj nu are unitate de comandă de citit."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU a motorului"/>
         <text name="rms_diagnostic_spn_102" text="Presiune de supraalimentare"/>
         <text name="rms_diagnostic_spn_100" text="Presiunea uleiului de motor"/>
-        <text name="rms_diagnostic_spn_101" text="Presiunea carterului motorului"/>
+        <text name="rms_diagnostic_spn_107" text="Presiunea diferențială a filtrului de aer al motorului"/>
         <text name="rms_diagnostic_spn_cylinder" text="Rateu la cilindrul %d"/>
         <text name="rms_diagnostic_spn_94" text="Presiunea de alimentare cu combustibil"/>
         <text name="rms_diagnostic_spn_110" text="Temperatura lichidului de răcire"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Turația arborelui de ieșire al transmisiei"/>
         <text name="rms_diagnostic_spn_526" text="Raportul de transmisie real"/>
         <text name="rms_diagnostic_spn_177" text="Temperatura uleiului de transmisie"/>
-        <text name="rms_diagnostic_spn_124" text="Nivelul uleiului de transmisie"/>
         <text name="rms_diagnostic_spn_1762" text="Presiune hidraulică"/>
         <text name="rms_diagnostic_spn_2602" text="Nivelul uleiului hidraulic"/>
         <text name="rms_diagnostic_spn_1638" text="Temperatura uleiului hidraulic"/>

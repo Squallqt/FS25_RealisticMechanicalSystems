@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Mã này cho biết máy đo được gì, không cho biết bộ phận nào hỏng: kiểm tra sẽ tìm ra bộ phận đó."/>
         <text name="rms_diagnostic_note_adblue" text="Mã này báo bình AdBlue thấp: châm AdBlue sẽ xóa mã."/>
         <text name="rms_diagnostic_note_uncoded" text="Kiểm tra máy sẽ tìm ra bộ phận liên quan."/>
-        <text name="rms_diagnostic_uncoded" text="Đèn cảnh báo sáng mà không có mã lưu. Không cảm biến nào giám sát bộ phận liên quan."/>
+        <text name="rms_diagnostic_uncoded" text="Đèn cảnh báo sáng mà không có mã lưu."/>
         <text name="rms_diagnostic_uncoded_title" text="Đèn không có mã"/>
         <text name="rms_diagnostic_error_distance" text="Đưa xe đẩy đến gần máy trong phạm vi 4 m."/>
         <text name="rms_diagnostic_error_electronics" text="Máy này không có bộ điều khiển để đọc."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU động cơ"/>
         <text name="rms_diagnostic_spn_102" text="Áp suất tăng áp"/>
         <text name="rms_diagnostic_spn_100" text="Áp suất dầu động cơ"/>
-        <text name="rms_diagnostic_spn_101" text="Áp suất cácte động cơ"/>
+        <text name="rms_diagnostic_spn_107" text="Chênh lệch áp suất bộ lọc không khí động cơ"/>
         <text name="rms_diagnostic_spn_cylinder" text="Bỏ máy ở xi lanh %d"/>
         <text name="rms_diagnostic_spn_94" text="Áp suất cấp nhiên liệu"/>
         <text name="rms_diagnostic_spn_110" text="Nhiệt độ nước làm mát"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Tốc độ trục đầu ra hệ thống truyền động"/>
         <text name="rms_diagnostic_spn_526" text="Tỷ số truyền thực tế"/>
         <text name="rms_diagnostic_spn_177" text="Nhiệt độ dầu hộp số"/>
-        <text name="rms_diagnostic_spn_124" text="Mức dầu hộp số"/>
         <text name="rms_diagnostic_spn_1762" text="Áp suất thủy lực"/>
         <text name="rms_diagnostic_spn_2602" text="Mức dầu thủy lực"/>
         <text name="rms_diagnostic_spn_1638" text="Nhiệt độ dầu thủy lực"/>

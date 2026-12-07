@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="엘리베이터와 컨베이어"/>
         <text name="rms_breakdowns_harvest_failure_message" text="수확 불가: 수확 부품이 고장 났습니다"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="막힘: 수확이 멈췄습니다"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="금속 감지기 작동: 수확이 멈췄습니다"/>
         <text name="rms_breakdowns_chopper_failure_message" text="초퍼 고장: 짚이 줄지어 떨어집니다"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="구동 벨트의 초기 마모입니다. 부하가 걸리면 조금 미끄러집니다."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="구동 벨트가 중간 정도로 마모되었습니다. 부하가 걸리면 한 부품의 회전이 떨어지고 회전수 경보로 때때로 수확이 중단됩니다."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="공급 롤에 임계 고장이 발생했습니다. 기계에 아무것도 들어가지 않습니다: 수확할 수 없습니다."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="금속·돌 감지기에 초기 결함이 있습니다. 오경보로 때때로 공급이 중단됩니다."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="금속·돌 감지기에 중간 정도의 결함이 있습니다. 불필요한 정지가 계속됩니다."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="금속·돌 감지기가 고장 났습니다. 더 이상 아무것도 감지하지 못해 돌이 칼날에 닿아 훨씬 빨리 마모시킵니다."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="금속·돌 감지기가 고장 났습니다. 작동 상태로 남아 공급을 잠가 더 이상 수확할 수 없습니다."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="커터헤드의 초기 마모입니다. 약간 진동하고 동력을 조금 더 소모합니다."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="커터헤드가 중간 정도로 마모되었습니다. 로터의 균형이 깨져 동력을 더 소모합니다."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="커터헤드가 심하게 마모되었습니다. 칼날 홀더에 균열이 생겼습니다: 동력 증가와 막힘."/>

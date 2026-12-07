@@ -408,88 +408,11 @@ end
 RealisticMechanicalSystems.getSafeMissionTimeScale = getSafeMissionTimeScale
 
 local SYSTEM_SYNC_EPSILON = 0.001
-local OVERLOAD_AVERAGE_PERIOD_MS = 60000
-local OVERLOAD_WINDOW_COMPACT_THRESHOLD = 256
 local OVERLOAD_FACTOR_ALIASES_BY_SYSTEM = {
     engine = { "mlf", "hmf", "lf" },
     transmission = { "pof", "lf", "wsf", "hotf" },
     harvest = { "hef" }
 }
-
----Clears the overload average of a system
--- @param table systemData wear statistics of the system
-local function resetOverloadAverage(systemData)
-    systemData._avgStress = 0
-    systemData._avgStressWindow = nil
-end
-
----Drops the samples, or part of the oldest, past the averaging period
--- @param table window samples of the average
-local function trimOverloadWindow(window)
-    while window.head <= window.tail and window.totalDurationMs > OVERLOAD_AVERAGE_PERIOD_MS do
-        local oldest = window.samples[window.head]
-        local length = oldest.durationMs
-        local rate = oldest.ratePerHour
-        local excess = window.totalDurationMs - OVERLOAD_AVERAGE_PERIOD_MS
-        local cut = math.min(length, excess)
-        window.totalDurationMs = window.totalDurationMs - cut
-        window.weightedSum = window.weightedSum - rate * cut
-        if length <= excess then
-            window.samples[window.head] = nil
-            window.head = window.head + 1
-            if rate > 0 then
-                window.positiveSampleCount = window.positiveSampleCount - 1
-            end
-        else
-            oldest.durationMs = length - excess
-        end
-    end
-end
-
----Returns the overload rate averaged over the last period, with one more sample
--- @param table systemData wear statistics of the system
--- @param float sampleDurationMs duration of the sample (ms)
--- @param float sampleRatePerHour rate of the sample, per hour
--- @return float average average rate
-local function updateOverloadAverage(systemData, sampleDurationMs, sampleRatePerHour)
-    local window = systemData._avgStressWindow
-    if window == nil then
-        if sampleRatePerHour <= 0 then
-            resetOverloadAverage(systemData)
-            return 0
-        end
-        window = { samples = {}, head = 1, tail = 0, totalDurationMs = 0, weightedSum = 0, positiveSampleCount = 0 }
-        systemData._avgStressWindow = window
-    end
-
-    -- A zero rate counts only while older samples are still weighed
-    if sampleRatePerHour > 0 or window.head <= window.tail then
-        window.tail = window.tail + 1
-        window.samples[window.tail] = { durationMs = sampleDurationMs, ratePerHour = sampleRatePerHour }
-        window.totalDurationMs = window.totalDurationMs + sampleDurationMs
-        window.weightedSum = window.weightedSum + sampleRatePerHour * sampleDurationMs
-        if sampleRatePerHour > 0 then
-            window.positiveSampleCount = window.positiveSampleCount + 1
-        end
-    end
-    trimOverloadWindow(window)
-
-    if window.positiveSampleCount <= 0 or window.weightedSum <= 0 or window.totalDurationMs <= 0 then
-        resetOverloadAverage(systemData)
-        return 0
-    end
-    if window.head > OVERLOAD_WINDOW_COMPACT_THRESHOLD and window.head > window.tail / 2 then
-        local kept = {}
-        for index = window.head, window.tail do
-            kept[#kept + 1] = window.samples[index]
-        end
-        window.samples, window.head, window.tail = kept, 1, #kept
-    end
-
-    local average = math.max(window.weightedSum / OVERLOAD_AVERAGE_PERIOD_MS, 0)
-    systemData._avgStress = average
-    return average
-end
 
 ---Returns the operating time the network sends
 -- @param table vehicle vehicle
@@ -1607,12 +1530,7 @@ local function getThermalWarning(vehicle, spec)
     if spec.transmissionTemperature >= RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING then
         return "rms_spec_overheat_transmission_message"
     end
-    -- only a separate hydraulic oil has its own temperature
-    local hydraulic = spec.hydraulicTemperature
-    if hydraulic ~= nil and hydraulic > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD then
-        return "rms_spec_overheat_hydraulic_message"
-    end
-    return nil
+    return RealisticMechanicalSystems.getIsHydraulicOilHot(vehicle) and "rms_spec_overheat_hydraulic_message" or nil
 end
 
 ---Blinks an overheating warning, or a battery warning no lamp gives, again after a delay
@@ -1703,61 +1621,28 @@ local function syncCVTaddonBreakdown(vehicle)
     setBreakdownStage(vehicle, "CVT_ADDON_MALFUNCTION", stage)
 end
 
----Stages the overload breakdown from the averaged wear rate of the drive
+---Refreshes how far the drive is overloaded, by the rate it wears at
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
-local function syncOverloadWarning(vehicle, dt)
+local function updateOverloadLevel(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local CORE = RMS_Config.CORE
-    local wearScale = CORE.BASE_SYSTEMS_WEAR / CORE.REFERENCE_SYSTEMS_WEAR
-    local warning, critical = CORE.AVG_STRESS_WARNING_THRESHOLD * wearScale, CORE.AVG_STRESS_CRITICAL_THRESHOLD * wearScale
     local isRunning = vehicle:getIsMotorStarted()
 
-    local stage, highestAverage, highestRate = 0, 0, 0
-    for systemName, stats in pairs(spec.factorStats) do
-        local aliases = OVERLOAD_FACTOR_ALIASES_BY_SYSTEM[systemName]
+    local highestRate = 0
+    for systemName, aliases in pairs(OVERLOAD_FACTOR_ALIASES_BY_SYSTEM) do
+        local stats = spec.factorStats[systemName]
         local stress = 0
-        if aliases ~= nil then
-            for _, alias in ipairs(aliases) do
-                stress = stress + (stats[alias] or 0)
-            end
-            stress = stress * 10.0
+        for _, alias in ipairs(aliases) do
+            stress = stress + (stats[alias] or 0)
         end
-        local previous = stats._prevStress
+        stress = stress * 10.0
+        if isRunning then
+            highestRate = math.max(highestRate, (stress - stats._prevStress) * 3600000 / dt)
+        end
         stats._prevStress = stress
-
-        if not isRunning then
-            resetOverloadAverage(stats)
-        else
-            local rate = math.max(stress - previous, 0) * 3600000 / dt
-            stats._avgStress = updateOverloadAverage(stats, dt, rate)
-            highestAverage = math.max(highestAverage, stats._avgStress)
-            if aliases ~= nil then
-                highestRate = math.max(highestRate, rate)
-                if stats._avgStress > critical then
-                    stage = 2
-                elseif stats._avgStress > warning and stage == 0 then
-                    stage = 1
-                end
-            end
-        end
     end
-    spec.overloadLevel = highestRate / warning
-
-    if RealisticMechanicalSystems.isMissionVehicle(vehicle) then
-        return
-    end
-    local current = spec.activeBreakdowns.STRESS_OVERLOAD
-    if stage > 0 then
-        if current == nil then
-            vehicle:addBreakdown("STRESS_OVERLOAD", stage)
-        elseif current.stage < stage then
-            vehicle:changeBreakdownStage("STRESS_OVERLOAD", stage)
-        end
-    -- Cleared once the worst average falls under half the warning
-    elseif current ~= nil and highestAverage < warning * 0.5 then
-        vehicle:removeBreakdown("STRESS_OVERLOAD")
-    end
+    spec.overloadLevel = highestRate / (CORE.OVERLOAD_WEAR_RATE * CORE.BASE_SYSTEMS_WEAR / CORE.REFERENCE_SYSTEMS_WEAR)
 end
 
 ---Smooths the engine load over about 300 ms
@@ -1989,7 +1874,7 @@ function RealisticMechanicalSystems:rmsUpdate(dt)
             self:updateFluidLevels(operatingDt)
             self:updateFilterClogging(operatingDt)
         end
-        syncOverloadWarning(self, dt)
+        updateOverloadLevel(self, dt)
     end
 
     if spec.isElectricVehicle then

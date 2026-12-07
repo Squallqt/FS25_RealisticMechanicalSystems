@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Tento kód říká, co stroj měří, ne který díl je vadný: prohlídka ho najde."/>
         <text name="rms_diagnostic_note_adblue" text="Tento kód hlásí nízkou hladinu v nádrži AdBlue: doplnění AdBlue ho vymaže."/>
         <text name="rms_diagnostic_note_uncoded" text="Prohlídka stroje najde dotčený díl."/>
-        <text name="rms_diagnostic_uncoded" text="Kontrolka svítí bez uloženého kódu. Žádný snímač dotčený díl nehlídá."/>
+        <text name="rms_diagnostic_uncoded" text="Kontrolka svítí bez uloženého kódu."/>
         <text name="rms_diagnostic_uncoded_title" text="Kontrolka bez kódu"/>
         <text name="rms_diagnostic_error_distance" text="Přisuň vozík do vzdálenosti 4 m od stroje."/>
         <text name="rms_diagnostic_error_electronics" text="Tento stroj nemá řídicí jednotku, kterou by šlo načíst."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU motoru"/>
         <text name="rms_diagnostic_spn_102" text="Plnicí tlak"/>
         <text name="rms_diagnostic_spn_100" text="Tlak motorového oleje"/>
-        <text name="rms_diagnostic_spn_101" text="Tlak v klikové skříni motoru"/>
+        <text name="rms_diagnostic_spn_107" text="Diferenční tlak vzduchového filtru motoru"/>
         <text name="rms_diagnostic_spn_cylinder" text="Vynechávání zapalování ve válci %d"/>
         <text name="rms_diagnostic_spn_94" text="Dopravní tlak paliva"/>
         <text name="rms_diagnostic_spn_110" text="Teplota chladicí kapaliny"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Otáčky výstupního hřídele převodového ústrojí"/>
         <text name="rms_diagnostic_spn_526" text="Skutečný převodový poměr"/>
         <text name="rms_diagnostic_spn_177" text="Teplota převodového oleje"/>
-        <text name="rms_diagnostic_spn_124" text="Hladina převodového oleje"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulický tlak"/>
         <text name="rms_diagnostic_spn_2602" text="Hladina hydraulického oleje"/>
         <text name="rms_diagnostic_spn_1638" text="Teplota hydraulického oleje"/>

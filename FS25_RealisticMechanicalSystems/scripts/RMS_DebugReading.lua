@@ -1198,16 +1198,8 @@ local function readDrive(vehicle, spec, groups)
         or string.format("%d, last -%.1f km/h", impacts, spec.terrainImpacts.lastSpeedLoss)),
         item("steering play", string.format("%.1f°", chassis.steerPlay or 0)), item("pull", string.format("%.1f°", chassis.steerPull or 0))}))
 
-    local wearScale = RMS_Config.CORE.BASE_SYSTEMS_WEAR / RMS_Config.CORE.REFERENCE_SYSTEMS_WEAR
-    local warning = RMS_Config.CORE.AVG_STRESS_WARNING_THRESHOLD * wearScale
-    local overloads = {}
-    for _, system in ipairs(SYSTEMS) do
-        local stats = spec.factorStats[system.key]
-        if stats ~= nil and stats._avgStress ~= nil and stats._avgStress > 0 then
-            table.insert(overloads, item(getSystemName(system, spec.isElectricVehicle):lower(), pct(stats._avgStress / warning) .. " of the warning"))
-        end
-    end
-    table.insert(rows, itemsRow("Overload", #overloads > 0 and overloads or {item("", "none")}))
+    table.insert(rows, itemsRow("Overload", {item("", spec.overloadLevel > 0
+        and pct(spec.overloadLevel / RMS_Config.CORE.AI_WORKER.SLOW_DOWN_LEVEL) .. " of what slows a helper" or "none")}))
     groups["Drive"] = {rows = rows}
 end
 

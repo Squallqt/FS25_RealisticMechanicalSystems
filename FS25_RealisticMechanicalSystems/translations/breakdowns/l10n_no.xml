@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatorer og transportører"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Høsting umulig: en høstedel er ødelagt"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tetting: høstingen har stoppet"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metalldetektoren har løst ut: høstingen har stoppet"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmkutter ødelagt: halmen faller i streng"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Begynnende slitasje på drivreimene. De slurer litt under belastning."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderat slitasje på drivreimene. En del mister turtall under belastning, og turtallsalarmen stopper av og til høstingen."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritisk svikt i innmatingsvalsene. Ingenting kommer lenger inn i maskinen: høsting er umulig."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Begynnende feil i metall- og steindetektoren. Falske alarmer stopper av og til innmatingen."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Moderat feil i metall- og steindetektoren. De unødvendige stoppene fortsetter."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Svikt i metall- og steindetektoren. Den oppdager ikke lenger noe: stein når knivene og sliter dem mye raskere."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Svikt i metall- og steindetektoren. Den forblir utløst og låser innmatingen: maskinen høster ikke lenger."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Begynnende slitasje på kuttetrommelen. Den vibrerer lett og krever litt mer effekt."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Moderat slitasje på kuttetrommelen. Rotoren er i ubalanse og krever mer effekt."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Alvorlig slitasje på kuttetrommelen. En knivholder er sprukket: mer effekt og tettinger."/>

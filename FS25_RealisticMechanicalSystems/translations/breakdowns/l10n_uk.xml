@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Елеватори та транспортери"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Збирання неможливе: збиральний вузол зламано"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Забивання: збирання зупинилося"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Спрацював детектор металу: збирання зупинилося"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Подрібнювач зламано: солома падає у валок"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Початковий знос привідних пасів. Під навантаженням вони трохи прослизають."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Помірний знос привідних пасів. Вузол сповільнюється під навантаженням, і сигнал обертів іноді зупиняє збирання."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Критична відмова живильних вальців. До машини більше нічого не надходить: збирання неможливе."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Початкова несправність детектора металу та каміння. Хибні спрацювання іноді зупиняють подачу."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Помірна несправність детектора металу та каміння. Зайві зупинки не припиняються."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Відмова детектора металу та каміння. Він більше нічого не виявляє: каміння доходить до ножів і зношує їх набагато швидше."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Відмова детектора металу та каміння. Він залишається спрацьованим і блокує подачу: машина більше не збирає врожай."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Початковий знос подрібнювального барабана. Він злегка вібрує і бере трохи більше потужності."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Помірний знос подрібнювального барабана. Ротор розбалансований і бере більше потужності."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Сильний знос подрібнювального барабана. Ножетримач тріснув: більше потужності та забивання."/>

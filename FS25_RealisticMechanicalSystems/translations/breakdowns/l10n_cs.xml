@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="升运器和输送器"/>
         <text name="rms_breakdowns_harvest_failure_message" text="无法收获：一个收获部件已损坏"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="堵塞：收获已停止"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="金属探测器触发：收获已停止"/>
         <text name="rms_breakdowns_chopper_failure_message" text="切碎器损坏：秸秆落成草条"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="部件传动带开始磨损。负载时略有打滑。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="部件传动带中度磨损。某个部件负载时转速下降，转速报警有时会停止收获。"/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="喂入辊发生极重度失效。机器无法再喂入任何作物：无法收获。"/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="金属和石块探测器出现初期故障。误报有时会停止喂入。"/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="金属和石块探测器出现中度故障。不必要的停机反复发生。"/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="金属和石块探测器失效。它不再探测任何东西：石块到达动刀，使其磨损快得多。"/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="金属和石块探测器失效。它一直处于触发状态并锁止喂入：机器无法再收获。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="切碎滚筒开始磨损。轻微震动，多消耗一些功率。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="切碎滚筒中度磨损。转子失衡，消耗更多功率。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="切碎滚筒严重磨损。一个刀座开裂：功率消耗增加并出现堵塞。"/>

@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Этот код говорит, что измеряет машина, а не какая деталь неисправна: её найдёт осмотр."/>
         <text name="rms_diagnostic_note_adblue" text="Этот код сообщает о низком уровне в баке AdBlue: заправка AdBlue его стирает."/>
         <text name="rms_diagnostic_note_uncoded" text="Осмотр машины найдёт неисправную деталь."/>
-        <text name="rms_diagnostic_uncoded" text="Индикатор горит без сохранённого кода. Ни один датчик не контролирует неисправную деталь."/>
+        <text name="rms_diagnostic_uncoded" text="Индикатор горит без сохранённого кода."/>
         <text name="rms_diagnostic_uncoded_title" text="Индикатор без кода"/>
         <text name="rms_diagnostic_error_distance" text="Подвиньте тележку ближе к машине, в радиус 4 м."/>
         <text name="rms_diagnostic_error_electronics" text="У этой машины нет блока управления для считывания."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ЭБУ двигателя"/>
         <text name="rms_diagnostic_spn_102" text="Давление наддува"/>
         <text name="rms_diagnostic_spn_100" text="Давление моторного масла"/>
-        <text name="rms_diagnostic_spn_101" text="Давление в картере двигателя"/>
+        <text name="rms_diagnostic_spn_107" text="Перепад давления на воздушном фильтре двигателя"/>
         <text name="rms_diagnostic_spn_cylinder" text="Пропуск воспламенения в цилиндре %d"/>
         <text name="rms_diagnostic_spn_94" text="Давление подачи топлива"/>
         <text name="rms_diagnostic_spn_110" text="Температура охлаждающей жидкости"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Частота вращения выходного вала трансмиссии"/>
         <text name="rms_diagnostic_spn_526" text="Фактическое передаточное число"/>
         <text name="rms_diagnostic_spn_177" text="Температура трансмиссионного масла"/>
-        <text name="rms_diagnostic_spn_124" text="Уровень трансмиссионного масла"/>
         <text name="rms_diagnostic_spn_1762" text="Гидравлическое давление"/>
         <text name="rms_diagnostic_spn_2602" text="Уровень гидравлического масла"/>
         <text name="rms_diagnostic_spn_1638" text="Температура гидравлического масла"/>

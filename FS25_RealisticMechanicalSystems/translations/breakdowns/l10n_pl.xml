@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elewatory i przenośniki"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Zbiór niemożliwy: zespół żniwny jest uszkodzony"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Zapchanie: zbiór został zatrzymany"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Zadziałał detektor metali: zbiór został zatrzymany"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Rozdrabniacz uszkodzony: słoma spada w pokos"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Początkowe zużycie pasów napędowych. Lekko ślizgają się pod obciążeniem."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Umiarkowane zużycie pasów napędowych. Zespół zwalnia pod obciążeniem, a alarm obrotów czasem zatrzymuje zbiór."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Krytyczna awaria walców podających. Nic już nie wchodzi do maszyny: zbiór jest niemożliwy."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Początkowa usterka detektora metali i kamieni. Fałszywe alarmy czasem zatrzymują podawanie."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Umiarkowana usterka detektora metali i kamieni. Zbędne postoje wciąż się powtarzają."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Awaria detektora metali i kamieni. Nic już nie wykrywa: kamienie docierają do noży i zużywają je znacznie szybciej."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Awaria detektora metali i kamieni. Pozostaje zadziałany i blokuje podawanie: maszyna już nie zbiera."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Początkowe zużycie bębna tnącego. Lekko drga i pobiera trochę więcej mocy."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Umiarkowane zużycie bębna tnącego. Wirnik jest niewyważony i pobiera więcej mocy."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Poważne zużycie bębna tnącego. Uchwyt noża jest pęknięty: większy pobór mocy i zapchania."/>

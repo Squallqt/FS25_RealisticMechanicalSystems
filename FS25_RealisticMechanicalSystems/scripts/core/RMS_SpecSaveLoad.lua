@@ -69,7 +69,7 @@ end
 local function createEmptyFactorStats(systems)
     local stats = {}
     for systemKey in pairs(systems) do
-        stats[systemKey] = { total = 0, _prevStress = 0, _avgStress = 0, operatingHours = -1 }
+        stats[systemKey] = { total = 0, _prevStress = 0, operatingHours = -1 }
     end
     return stats
 end
@@ -80,11 +80,8 @@ end
 local function flattenFactorStats(factorStats)
     local flat = {}
     for systemKey, stats in pairs(type(factorStats) == "table" and factorStats or {}) do
-        -- the overload window is a table among the numbers
         for statKey, value in pairs(stats) do
-            if type(value) == "number" then
-                flat[systemKey .. "." .. statKey] = value
-            end
+            flat[systemKey .. "." .. statKey] = value
         end
     end
     return flat

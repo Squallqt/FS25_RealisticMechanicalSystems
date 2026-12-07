@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Este código indica o que a máquina mede, não a peça afetada: uma inspeção a encontra."/>
         <text name="rms_diagnostic_note_adblue" text="Este código indica depósito de AdBlue baixo: abastecer AdBlue apaga-o."/>
         <text name="rms_diagnostic_note_uncoded" text="Uma inspeção da máquina encontra a peça afetada."/>
-        <text name="rms_diagnostic_uncoded" text="Luz de aviso acesa sem código registado. Nenhum sensor vigia a peça afetada."/>
+        <text name="rms_diagnostic_uncoded" text="Luz de aviso acesa sem código registado."/>
         <text name="rms_diagnostic_uncoded_title" text="Luz sem código"/>
         <text name="rms_diagnostic_error_distance" text="Aproxima o carrinho a menos de 4 m da máquina."/>
         <text name="rms_diagnostic_error_electronics" text="Esta máquina não tem unidade de controlo para ler."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU do motor"/>
         <text name="rms_diagnostic_spn_102" text="Pressão de sobrealimentação"/>
         <text name="rms_diagnostic_spn_100" text="Pressão do óleo do motor"/>
-        <text name="rms_diagnostic_spn_101" text="Pressão do cárter do motor"/>
+        <text name="rms_diagnostic_spn_107" text="Pressão diferencial do filtro de ar do motor"/>
         <text name="rms_diagnostic_spn_cylinder" text="Falha de ignição do cilindro %d"/>
         <text name="rms_diagnostic_spn_94" text="Pressão de alimentação de combustível"/>
         <text name="rms_diagnostic_spn_110" text="Temperatura do líquido de arrefecimento"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Velocidade do veio de saída da transmissão"/>
         <text name="rms_diagnostic_spn_526" text="Relação de transmissão real"/>
         <text name="rms_diagnostic_spn_177" text="Temperatura do óleo da transmissão"/>
-        <text name="rms_diagnostic_spn_124" text="Nível do óleo da transmissão"/>
         <text name="rms_diagnostic_spn_1762" text="Pressão hidráulica"/>
         <text name="rms_diagnostic_spn_2602" text="Nível do óleo hidráulico"/>
         <text name="rms_diagnostic_spn_1638" text="Temperatura do óleo hidráulico"/>

@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Băng tải và gầu tải"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Không thể thu hoạch: một bộ phận thu hoạch bị hỏng"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tắc nghẽn: việc thu hoạch đã dừng"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Bộ dò kim loại đã kích hoạt: việc thu hoạch đã dừng"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Máy băm rơm hỏng: rơm rơi thành hàng"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Dây đai truyền động bắt đầu mòn. Dây đai hơi trượt khi chịu tải."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Dây đai truyền động bị mòn ở mức trung bình. Một bộ phận chậm lại khi chịu tải và cảnh báo vòng quay đôi khi dừng việc thu hoạch."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Trục cuốn tiếp liệu hư hỏng nghiêm trọng. Không còn gì vào được máy: không thể thu hoạch."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Bộ dò kim loại và đá bắt đầu trục trặc. Báo động giả đôi khi dừng việc cấp liệu."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Bộ dò kim loại và đá trục trặc ở mức trung bình. Các lần dừng không cần thiết cứ lặp lại."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Bộ dò kim loại và đá bị hỏng. Nó không còn phát hiện gì: đá lọt tới dao và làm dao mòn nhanh hơn nhiều."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Bộ dò kim loại và đá bị hỏng. Nó luôn ở trạng thái kích hoạt và khóa việc cấp liệu: máy không còn thu hoạch."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Trống cắt bắt đầu mòn. Trống rung nhẹ và tốn thêm chút công suất."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Trống cắt bị mòn ở mức trung bình. Rôto mất cân bằng và tốn nhiều công suất hơn."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Trống cắt bị mòn nặng. Một giá dao bị nứt: tốn thêm công suất và tắc nghẽn."/>

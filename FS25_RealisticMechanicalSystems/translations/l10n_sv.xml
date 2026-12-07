@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Den här koden anger vad maskinen mäter, inte vilken del som är defekt: en inspektion hittar den."/>
         <text name="rms_diagnostic_note_adblue" text="Den här koden anger låg nivå i AdBlue-tanken: påfyllning av AdBlue raderar den."/>
         <text name="rms_diagnostic_note_uncoded" text="En inspektion av maskinen hittar den berörda delen."/>
-        <text name="rms_diagnostic_uncoded" text="Varningslampa tänd utan sparad kod. Ingen givare övervakar den berörda delen."/>
+        <text name="rms_diagnostic_uncoded" text="Varningslampa tänd utan sparad kod."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampa utan kod"/>
         <text name="rms_diagnostic_error_distance" text="Flytta vagnen inom 4 m från maskinen."/>
         <text name="rms_diagnostic_error_electronics" text="Den här maskinen har ingen styrenhet att läsa av."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Laddtryck"/>
         <text name="rms_diagnostic_spn_100" text="Motoroljetryck"/>
-        <text name="rms_diagnostic_spn_101" text="Vevhustryck"/>
+        <text name="rms_diagnostic_spn_107" text="Differenstryck över motorns luftfilter"/>
         <text name="rms_diagnostic_spn_cylinder" text="Feltändning i cylinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Bränsletillförseltryck"/>
         <text name="rms_diagnostic_spn_110" text="Kylvätsketemperatur"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Transmissionsutgångsaxelns varvtal"/>
         <text name="rms_diagnostic_spn_526" text="Faktisk utväxling"/>
         <text name="rms_diagnostic_spn_177" text="Transmissionsoljetemperatur"/>
-        <text name="rms_diagnostic_spn_124" text="Transmissionsoljenivå"/>
         <text name="rms_diagnostic_spn_1762" text="Hydrauliskt tryck"/>
         <text name="rms_diagnostic_spn_2602" text="Hydrauloljenivå"/>
         <text name="rms_diagnostic_spn_1638" text="Hydrauloljetemperatur"/>

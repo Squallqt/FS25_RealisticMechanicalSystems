@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="This code tells what the machine measures, not which part is at fault: an inspection finds it."/>
         <text name="rms_diagnostic_note_adblue" text="This code tells the AdBlue tank is low: refilling AdBlue clears it."/>
         <text name="rms_diagnostic_note_uncoded" text="An inspection of the machine finds the part at fault."/>
-        <text name="rms_diagnostic_uncoded" text="Warning light on with no stored code. No sensor monitors the part at fault."/>
+        <text name="rms_diagnostic_uncoded" text="Warning light on with no stored code."/>
         <text name="rms_diagnostic_uncoded_title" text="Light Without Code"/>
         <text name="rms_diagnostic_error_distance" text="Move the trolley within 4 m of the machine."/>
         <text name="rms_diagnostic_error_electronics" text="This machine has no controller to read."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Engine ECU"/>
         <text name="rms_diagnostic_spn_102" text="Engine intake manifold pressure"/>
         <text name="rms_diagnostic_spn_100" text="Engine oil pressure"/>
-        <text name="rms_diagnostic_spn_101" text="Engine crankcase pressure"/>
+        <text name="rms_diagnostic_spn_107" text="Engine air filter differential pressure"/>
         <text name="rms_diagnostic_spn_cylinder" text="Engine misfire cylinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Engine fuel delivery pressure"/>
         <text name="rms_diagnostic_spn_110" text="Engine coolant temperature"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Transmission output shaft speed"/>
         <text name="rms_diagnostic_spn_526" text="Transmission actual gear ratio"/>
         <text name="rms_diagnostic_spn_177" text="Transmission oil temperature"/>
-        <text name="rms_diagnostic_spn_124" text="Transmission oil level"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulic pressure"/>
         <text name="rms_diagnostic_spn_2602" text="Hydraulic oil level"/>
         <text name="rms_diagnostic_spn_1638" text="Hydraulic oil temperature"/>

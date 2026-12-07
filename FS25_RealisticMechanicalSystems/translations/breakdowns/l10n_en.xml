@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevators and Conveyors"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Harvesting impossible: a harvesting part is broken"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Blockage: harvesting has stopped"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metal detector tripped: harvesting has stopped"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Chopper broken: the straw drops in a swath"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Early wear of the drive belts. They slip a little under load."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Moderate wear of the drive belts. A part slows down under load and the speed alarm sometimes stops harvesting."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Critical feed roll failure. Nothing enters the machine any more: harvesting is impossible."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Early fault of the metal and stone detector. False alarms sometimes stop the feed."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Moderate fault of the metal and stone detector. The needless stops keep coming."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Metal and stone detector failure. It no longer detects anything: stones reach the knives and wear them much faster."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Metal and stone detector failure. It stays tripped and locks the feed: the machine no longer harvests."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Early wear of the cutterhead. It vibrates slightly and takes a little more power."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Moderate wear of the cutterhead. The rotor is out of balance and takes more power."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Severe wear of the cutterhead. A knife mount is cracked: more power taken and blockages."/>

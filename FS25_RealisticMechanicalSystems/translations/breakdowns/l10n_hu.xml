@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Felhordók és szállítók"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Betakarítás lehetetlen: egy betakarító egység eltört"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Dugulás: a betakarítás leállt"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="A fémérzékelő jelzett: a betakarítás leállt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Szecskázó elromlott: a szalma rendre hullik"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="A hajtószíjak kezdődő kopása. Terhelés alatt kissé csúsznak."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="A hajtószíjak közepes kopása. Egy egység terhelés alatt lelassul, és a fordulatszám-riasztás időnként leállítja a betakarítást."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritikus hiba a behúzóhengerekben. Semmi sem jut már be a gépbe: a betakarítás lehetetlen."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="A fém- és kőérzékelő kezdődő hibája. Téves riasztások időnként leállítják az adagolást."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="A fém- és kőérzékelő közepes hibája. A felesleges leállások visszatérnek."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="A fém- és kőérzékelő meghibásodott. Már semmit sem érzékel: a kövek eljutnak a késekig, és sokkal gyorsabban koptatják őket."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="A fém- és kőérzékelő meghibásodott. Folyamatosan jelez, és reteszeli az adagolást: a gép már nem takarít be."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="A szecskázódob kezdődő kopása. Enyhén rezeg, és kicsit több teljesítményt vesz fel."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="A szecskázódob közepes kopása. A rotor kiegyensúlyozatlan, és több teljesítményt vesz fel."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="A szecskázódob súlyos kopása. Egy késtartó megrepedt: nagyobb teljesítményigény és dugulások."/>

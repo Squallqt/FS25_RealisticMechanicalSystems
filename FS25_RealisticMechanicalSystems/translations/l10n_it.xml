@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Questo codice dice cosa misura la macchina, non quale componente è guasto: un'ispezione lo trova."/>
         <text name="rms_diagnostic_note_adblue" text="Questo codice segnala il serbatoio AdBlue basso: il rifornimento di AdBlue lo cancella."/>
         <text name="rms_diagnostic_note_uncoded" text="Un'ispezione della macchina trova il componente coinvolto."/>
-        <text name="rms_diagnostic_uncoded" text="Spia accesa senza codice registrato. Nessun sensore controlla il componente coinvolto."/>
+        <text name="rms_diagnostic_uncoded" text="Spia accesa senza codice registrato."/>
         <text name="rms_diagnostic_uncoded_title" text="Spia senza codice"/>
         <text name="rms_diagnostic_error_distance" text="Avvicina il carrello entro 4 m dalla macchina."/>
         <text name="rms_diagnostic_error_electronics" text="Questa macchina non ha una centralina da leggere."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU del motore"/>
         <text name="rms_diagnostic_spn_102" text="Pressione di sovralimentazione"/>
         <text name="rms_diagnostic_spn_100" text="Pressione dell'olio motore"/>
-        <text name="rms_diagnostic_spn_101" text="Pressione del basamento motore"/>
+        <text name="rms_diagnostic_spn_107" text="Pressione differenziale del filtro aria motore"/>
         <text name="rms_diagnostic_spn_cylinder" text="Mancata accensione del cilindro %d"/>
         <text name="rms_diagnostic_spn_94" text="Pressione di alimentazione del carburante"/>
         <text name="rms_diagnostic_spn_110" text="Temperatura del liquido di raffreddamento"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Velocità dell'albero di uscita della trasmissione"/>
         <text name="rms_diagnostic_spn_526" text="Rapporto di trasmissione reale"/>
         <text name="rms_diagnostic_spn_177" text="Temperatura dell'olio della trasmissione"/>
-        <text name="rms_diagnostic_spn_124" text="Livello dell'olio della trasmissione"/>
         <text name="rms_diagnostic_spn_1762" text="Pressione idraulica"/>
         <text name="rms_diagnostic_spn_2602" text="Livello dell'olio idraulico"/>
         <text name="rms_diagnostic_spn_1638" text="Temperatura dell'olio idraulico"/>

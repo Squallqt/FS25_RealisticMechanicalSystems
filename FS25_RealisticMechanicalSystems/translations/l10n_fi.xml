@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Tämä koodi kertoo, mitä kone mittaa, ei sitä, mikä osa on viallinen: tarkastus löytää sen."/>
         <text name="rms_diagnostic_note_adblue" text="Tämä koodi ilmoittaa AdBlue-säiliön matalasta pinnasta: AdBlue-tankkaus poistaa sen."/>
         <text name="rms_diagnostic_note_uncoded" text="Koneen tarkastus löytää vikaantuneen osan."/>
-        <text name="rms_diagnostic_uncoded" text="Varoitusvalo palaa ilman tallennettua koodia. Mikään anturi ei valvo vikaantunutta osaa."/>
+        <text name="rms_diagnostic_uncoded" text="Varoitusvalo palaa ilman tallennettua koodia."/>
         <text name="rms_diagnostic_uncoded_title" text="Valo ilman koodia"/>
         <text name="rms_diagnostic_error_distance" text="Siirrä kärry alle 4 m:n päähän koneesta."/>
         <text name="rms_diagnostic_error_electronics" text="Tässä koneessa ei ole luettavaa ohjausyksikköä."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Moottorin ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ahtopaine"/>
         <text name="rms_diagnostic_spn_100" text="Moottoriöljyn paine"/>
-        <text name="rms_diagnostic_spn_101" text="Moottorin kampikammion paine"/>
+        <text name="rms_diagnostic_spn_107" text="Moottorin ilmasuodattimen paine-ero"/>
         <text name="rms_diagnostic_spn_cylinder" text="Sytytyskatko sylinterissä %d"/>
         <text name="rms_diagnostic_spn_94" text="Polttoaineen syöttöpaine"/>
         <text name="rms_diagnostic_spn_110" text="Jäähdytysnesteen lämpötila"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Voimansiirron ulostuloakselin pyörimisnopeus"/>
         <text name="rms_diagnostic_spn_526" text="Todellinen välityssuhde"/>
         <text name="rms_diagnostic_spn_177" text="Vaihteistoöljyn lämpötila"/>
-        <text name="rms_diagnostic_spn_124" text="Vaihteistoöljyn määrä"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulipaine"/>
         <text name="rms_diagnostic_spn_2602" text="Hydrauliöljyn määrä"/>
         <text name="rms_diagnostic_spn_1638" text="Hydrauliöljyn lämpötila"/>

@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Цей код говорить, що вимірює машина, а не яка деталь несправна: її знайде огляд."/>
         <text name="rms_diagnostic_note_adblue" text="Цей код повідомляє про низький рівень у баку AdBlue: заправка AdBlue його стирає."/>
         <text name="rms_diagnostic_note_uncoded" text="Огляд машини знайде несправну деталь."/>
-        <text name="rms_diagnostic_uncoded" text="Індикатор світиться без збереженого коду. Жоден датчик не контролює несправну деталь."/>
+        <text name="rms_diagnostic_uncoded" text="Індикатор світиться без збереженого коду."/>
         <text name="rms_diagnostic_uncoded_title" text="Індикатор без коду"/>
         <text name="rms_diagnostic_error_distance" text="Підсуньте візок ближче до машини, у радіус 4 м."/>
         <text name="rms_diagnostic_error_electronics" text="Ця машина не має блока керування для зчитування."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ЕБУ двигуна"/>
         <text name="rms_diagnostic_spn_102" text="Тиск наддуву"/>
         <text name="rms_diagnostic_spn_100" text="Тиск моторної оливи"/>
-        <text name="rms_diagnostic_spn_101" text="Тиск у картері двигуна"/>
+        <text name="rms_diagnostic_spn_107" text="Перепад тиску на повітряному фільтрі двигуна"/>
         <text name="rms_diagnostic_spn_cylinder" text="Пропуск запалювання в циліндрі %d"/>
         <text name="rms_diagnostic_spn_94" text="Тиск подачі палива"/>
         <text name="rms_diagnostic_spn_110" text="Температура охолоджувальної рідини"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Частота обертання вихідного вала трансмісії"/>
         <text name="rms_diagnostic_spn_526" text="Фактичне передавальне число"/>
         <text name="rms_diagnostic_spn_177" text="Температура трансмісійної оливи"/>
-        <text name="rms_diagnostic_spn_124" text="Рівень трансмісійної оливи"/>
         <text name="rms_diagnostic_spn_1762" text="Гідравлічний тиск"/>
         <text name="rms_diagnostic_spn_2602" text="Рівень гідравлічної оливи"/>
         <text name="rms_diagnostic_spn_1638" text="Температура гідравлічної оливи"/>

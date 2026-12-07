@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Ez a kód azt mondja meg, mit mér a gép, nem azt, melyik alkatrész hibás: egy átvizsgálás megtalálja."/>
         <text name="rms_diagnostic_note_adblue" text="Ez a kód alacsony AdBlue-szintet jelez: az AdBlue utántöltése törli."/>
         <text name="rms_diagnostic_note_uncoded" text="A gép átvizsgálása megtalálja az érintett alkatrészt."/>
-        <text name="rms_diagnostic_uncoded" text="Figyelmeztető lámpa világít tárolt kód nélkül. Egyetlen érzékelő sem figyeli az érintett alkatrészt."/>
+        <text name="rms_diagnostic_uncoded" text="Figyelmeztető lámpa világít tárolt kód nélkül."/>
         <text name="rms_diagnostic_uncoded_title" text="Lámpa kód nélkül"/>
         <text name="rms_diagnostic_error_distance" text="Vidd a kocsit 4 m-en belülre a géptől."/>
         <text name="rms_diagnostic_error_electronics" text="Ennek a gépnek nincs kiolvasható vezérlőegysége."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Motor ECU"/>
         <text name="rms_diagnostic_spn_102" text="Töltőnyomás"/>
         <text name="rms_diagnostic_spn_100" text="Motorolajnyomás"/>
-        <text name="rms_diagnostic_spn_101" text="A motor forgattyúsházának nyomása"/>
+        <text name="rms_diagnostic_spn_107" text="Motor légszűrő nyomáskülönbsége"/>
         <text name="rms_diagnostic_spn_cylinder" text="Gyújtáskimaradás a(z) %d. hengerben"/>
         <text name="rms_diagnostic_spn_94" text="Üzemanyag-szállítási nyomás"/>
         <text name="rms_diagnostic_spn_110" text="Hűtőfolyadék hőmérséklete"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="A hajtómű kimenőtengelyének fordulatszáma"/>
         <text name="rms_diagnostic_spn_526" text="Tényleges áttétel"/>
         <text name="rms_diagnostic_spn_177" text="Váltóolaj hőmérséklete"/>
-        <text name="rms_diagnostic_spn_124" text="Váltóolaj szintje"/>
         <text name="rms_diagnostic_spn_1762" text="Hidraulikus nyomás"/>
         <text name="rms_diagnostic_spn_2602" text="Hidraulikaolaj szintje"/>
         <text name="rms_diagnostic_spn_1638" text="Hidraulikaolaj hőmérséklete"/>

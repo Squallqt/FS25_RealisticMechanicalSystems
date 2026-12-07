@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Dieser Code sagt, was die Maschine misst, nicht welches Teil betroffen ist: Eine Inspektion findet es."/>
         <text name="rms_diagnostic_note_adblue" text="Dieser Code meldet einen niedrigen AdBlue-Tank: Nachfüllen von AdBlue löscht ihn."/>
         <text name="rms_diagnostic_note_uncoded" text="Eine Inspektion der Maschine findet das betroffene Teil."/>
-        <text name="rms_diagnostic_uncoded" text="Warnleuchte an, ohne gespeicherten Code. Kein Sensor überwacht das betroffene Teil."/>
+        <text name="rms_diagnostic_uncoded" text="Warnleuchte an, ohne gespeicherten Code."/>
         <text name="rms_diagnostic_uncoded_title" text="Leuchte ohne Code"/>
         <text name="rms_diagnostic_error_distance" text="Stelle den Wagen höchstens 4 m von der Maschine entfernt auf."/>
         <text name="rms_diagnostic_error_electronics" text="Diese Maschine hat kein Steuergerät zum Auslesen."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladeluftdruck"/>
         <text name="rms_diagnostic_spn_100" text="Motoröldruck"/>
-        <text name="rms_diagnostic_spn_101" text="Kurbelgehäusedruck"/>
+        <text name="rms_diagnostic_spn_107" text="Differenzdruck des Motorluftfilters"/>
         <text name="rms_diagnostic_spn_cylinder" text="Fehlzündung Zylinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Kraftstoffniederdruck"/>
         <text name="rms_diagnostic_spn_110" text="Kühlmitteltemperatur"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Drehzahl der Getriebeabtriebswelle"/>
         <text name="rms_diagnostic_spn_526" text="Tatsächliche Getriebeübersetzung"/>
         <text name="rms_diagnostic_spn_177" text="Getriebeöltemperatur"/>
-        <text name="rms_diagnostic_spn_124" text="Getriebeölstand"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulikdruck"/>
         <text name="rms_diagnostic_spn_2602" text="Hydraulikölstand"/>
         <text name="rms_diagnostic_spn_1638" text="Hydrauliköltemperatur"/>

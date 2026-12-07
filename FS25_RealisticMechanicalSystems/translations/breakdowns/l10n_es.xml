@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevadores y transportadores"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Cosecha imposible: un órgano de cosecha está roto"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Atasco: la cosecha se ha detenido"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Detector de metales activado: la cosecha se ha detenido"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Picador roto: la paja cae en hilera"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Desgaste inicial de las correas de los órganos. Patinan un poco con carga."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Desgaste moderado de las correas de los órganos. Un órgano se ralentiza con carga y la alarma de régimen a veces detiene la cosecha."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Fallo crítico de los rodillos de alimentación. Ya no entra nada en la máquina: la cosecha es imposible."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Fallo inicial del detector de metales y piedras. Falsas alarmas detienen a veces la alimentación."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Fallo moderado del detector de metales y piedras. Las paradas innecesarias se repiten."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Fallo del detector de metales y piedras. Ya no detecta nada: las piedras llegan a las cuchillas y las desgastan mucho más rápido."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Fallo del detector de metales y piedras. Se queda activado y bloquea la alimentación: la máquina ya no cosecha."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Desgaste inicial del tambor picador. Vibra ligeramente y pide algo más de potencia."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Desgaste moderado del tambor picador. El tambor está desequilibrado y pide más potencia."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Desgaste severo del tambor picador. Un soporte de cuchilla está agrietado: más potencia y atascos."/>

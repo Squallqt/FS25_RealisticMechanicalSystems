@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Kode ini menunjukkan apa yang diukur mesin, bukan komponen yang rusak: inspeksi akan menemukannya."/>
         <text name="rms_diagnostic_note_adblue" text="Kode ini menandakan tangki AdBlue rendah: mengisi ulang AdBlue menghapusnya."/>
         <text name="rms_diagnostic_note_uncoded" text="Inspeksi mesin akan menemukan komponen yang bermasalah."/>
-        <text name="rms_diagnostic_uncoded" text="Lampu peringatan menyala tanpa kode tersimpan. Tidak ada sensor yang memantau komponen yang bermasalah."/>
+        <text name="rms_diagnostic_uncoded" text="Lampu peringatan menyala tanpa kode tersimpan."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampu Tanpa Kode"/>
         <text name="rms_diagnostic_error_distance" text="Dekatkan troli hingga kurang dari 4 m dari mesin."/>
         <text name="rms_diagnostic_error_electronics" text="Mesin ini tidak memiliki unit kontrol untuk dibaca."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="ECU mesin"/>
         <text name="rms_diagnostic_spn_102" text="Tekanan turbo"/>
         <text name="rms_diagnostic_spn_100" text="Tekanan oli mesin"/>
-        <text name="rms_diagnostic_spn_101" text="Tekanan Bak Mesin"/>
+        <text name="rms_diagnostic_spn_107" text="Tekanan diferensial filter udara mesin"/>
         <text name="rms_diagnostic_spn_cylinder" text="Salah pengapian silinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Tekanan pasokan bahan bakar"/>
         <text name="rms_diagnostic_spn_110" text="Suhu cairan pendingin"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Kecepatan Poros Keluaran Transmisi"/>
         <text name="rms_diagnostic_spn_526" text="Rasio gigi aktual"/>
         <text name="rms_diagnostic_spn_177" text="Suhu oli transmisi"/>
-        <text name="rms_diagnostic_spn_124" text="Level oli transmisi"/>
         <text name="rms_diagnostic_spn_1762" text="Tekanan hidraulis"/>
         <text name="rms_diagnostic_spn_2602" text="Level oli hidraulis"/>
         <text name="rms_diagnostic_spn_1638" text="Suhu oli hidraulis"/>

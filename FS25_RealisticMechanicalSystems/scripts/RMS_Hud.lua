@@ -10,7 +10,6 @@ RMS_Hud.INSPECTION_PERCENT_SHARE = 0.22
 RMS_Hud.INSPECTION_SHADE_ALPHA = 0.55
 RMS_Hud.INSPECTION_LABEL_SIZE = 17
 RMS_Hud.POWER_REFRESH_MS = 250
-RMS_Hud.GEARBOX_OIL_ALERT_TEMP = 105
 RMS_Hud.LAMP_BLINK = { PHASE_MS = 500, SHORT_PHASES = 8 }
 RMS_Hud.LIT_LAMP_COLOR = { oil = "CRITICAL", battery = "CRITICAL", coolant = "CRITICAL", engine = "WARNING",
     preheat = "WARNING", dpf = "WARNING", service = "WARNING", tractionBattery = "WARNING", limitedPower = "WARNING" }
@@ -488,10 +487,10 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
             end
         end
     end
-    lampColors.transmission = spec.transmissionTemperature > RMS_Hud.GEARBOX_OIL_ALERT_TEMP and colors.WARNING or colors.DEFAULT
-    -- a separate hydraulic oil has no lamp of its own
-    local hydraulic = spec.hydraulicTemperature
-    if hydraulic ~= nil and hydraulic > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD and lampColors.warning == colors.DEFAULT then
+    lampColors.transmission = RealisticMechanicalSystems.getIsGearboxOilHot(vehicle) and colors.WARNING or colors.DEFAULT
+    -- the hydraulic oil has no lamp of its own
+    if lampColors.warning == colors.DEFAULT
+        and (RealisticMechanicalSystems.getIsHydraulicOilHot(vehicle) or RealisticMechanicalSystems.getIsHydraulicOilLow(vehicle)) then
         lampColors.warning = colors.WARNING
     end
 

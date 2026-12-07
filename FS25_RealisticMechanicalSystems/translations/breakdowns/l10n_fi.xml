@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevaattorit ja kuljettimet"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Korjuu mahdoton: korjuuosa on rikki"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tukos: korjuu on pysähtynyt"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metallitunnistin laukesi: korjuu on pysähtynyt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Silppuri rikki: oljet putoavat karhoon"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Vetohihnojen alkava kuluminen. Ne luistavat hieman kuormituksessa."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Vetohihnojen kohtalainen kuluminen. Osa hidastuu kuormituksessa, ja kierroslukuhälytys pysäyttää toisinaan korjuun."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Syöttöteloissa on kriittinen vika. Koneeseen ei mene enää mitään: korjuu on mahdotonta."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Metalli- ja kivitunnistimen alkava vika. Väärät hälytykset pysäyttävät toisinaan syötön."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Metalli- ja kivitunnistimen kohtalainen vika. Turhat pysähdykset jatkuvat."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Metalli- ja kivitunnistin on vioittunut. Se ei enää havaitse mitään: kivet päätyvät terille ja kuluttavat niitä paljon nopeammin."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Metalli- ja kivitunnistin on vioittunut. Se jää lauenneeksi ja lukitsee syötön: kone ei enää korjaa satoa."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Silppurirummun alkava kuluminen. Se tärisee hieman ja vie hieman enemmän tehoa."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Silppurirummun kohtalainen kuluminen. Roottori on epätasapainossa ja vie enemmän tehoa."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Silppurirummun vakava kuluminen. Teräpidike on haljennut: enemmän tehoa ja tukoksia."/>

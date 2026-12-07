@@ -821,6 +821,7 @@
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatoren en transporteurs"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Oogsten onmogelijk: een oogstonderdeel is kapot"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Verstopping: het oogsten is gestopt"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Metaaldetector geactiveerd: het oogsten is gestopt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Hakselaar kapot: het stro valt in een zwad"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Beginnende slijtage van de aandrijfriemen. Ze slippen een beetje onder belasting."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Matige slijtage van de aandrijfriemen. Een onderdeel loopt terug onder belasting en het toerentalalarm stopt soms het oogsten."/>
@@ -880,7 +881,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Kritieke uitval van de invoerrollen. Er komt niets meer de machine in: oogsten is onmogelijk."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Beginnende storing van de metaal- en steendetector. Valse alarmen stoppen soms de invoer."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Matige storing van de metaal- en steendetector. De onnodige stops blijven komen."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Uitval van de metaal- en steendetector. Hij detecteert niets meer: stenen bereiken de messen en slijten ze veel sneller."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Uitval van de metaal- en steendetector. Hij blijft geactiveerd en blokkeert de invoer: de machine oogst niet meer."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Beginnende slijtage van de hakseltrommel. Hij trilt licht en vraagt iets meer vermogen."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Matige slijtage van de hakseltrommel. De rotor is uit balans en vraagt meer vermogen."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Ernstige slijtage van de hakseltrommel. Een meshouder is gescheurd: meer vermogen nodig en verstoppingen."/>

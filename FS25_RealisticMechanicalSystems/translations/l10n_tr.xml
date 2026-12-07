@@ -1055,7 +1055,7 @@
         <text name="rms_diagnostic_note_inspection" text="Bu kod, makinenin neyi ölçtüğünü söyler, hangi parçanın arızalı olduğunu değil: bir muayene onu bulur."/>
         <text name="rms_diagnostic_note_adblue" text="Bu kod, AdBlue tankının düşük olduğunu bildirir: AdBlue doldurmak onu siler."/>
         <text name="rms_diagnostic_note_uncoded" text="Makinenin muayenesi etkilenen parçayı bulur."/>
-        <text name="rms_diagnostic_uncoded" text="Uyarı lambası kayıtlı kod olmadan yanıyor. Hiçbir sensör etkilenen parçayı izlemiyor."/>
+        <text name="rms_diagnostic_uncoded" text="Uyarı lambası kayıtlı kod olmadan yanıyor."/>
         <text name="rms_diagnostic_uncoded_title" text="Kodsuz Lamba"/>
         <text name="rms_diagnostic_error_distance" text="Arabayı makineye 4 m’den daha yakına getir."/>
         <text name="rms_diagnostic_error_electronics" text="Bu makinede okunacak kontrol ünitesi yok."/>
@@ -1075,7 +1075,7 @@
         <text name="rms_diagnostic_spn_523612" text="Motor ECU’su"/>
         <text name="rms_diagnostic_spn_102" text="Turbo Basıncı"/>
         <text name="rms_diagnostic_spn_100" text="Motor Yağı Basıncı"/>
-        <text name="rms_diagnostic_spn_101" text="Motor Karter Basıncı"/>
+        <text name="rms_diagnostic_spn_107" text="Motor hava filtresi fark basıncı"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d. Silindirde Ateşleme Kaçırma"/>
         <text name="rms_diagnostic_spn_94" text="Yakıt Besleme Basıncı"/>
         <text name="rms_diagnostic_spn_110" text="Soğutma Sıvısı Sıcaklığı"/>
@@ -1094,7 +1094,6 @@
         <text name="rms_diagnostic_spn_191" text="Güç Aktarma Çıkış Milinin Hızı"/>
         <text name="rms_diagnostic_spn_526" text="Gerçek Dişli Oranı"/>
         <text name="rms_diagnostic_spn_177" text="Şanzıman Yağı Sıcaklığı"/>
-        <text name="rms_diagnostic_spn_124" text="Şanzıman Yağı Seviyesi"/>
         <text name="rms_diagnostic_spn_1762" text="Hidrolik Basınç"/>
         <text name="rms_diagnostic_spn_2602" text="Hidrolik Yağı Seviyesi"/>
         <text name="rms_diagnostic_spn_1638" text="Hidrolik Yağı Sıcaklığı"/>
