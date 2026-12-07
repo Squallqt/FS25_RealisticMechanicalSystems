@@ -284,7 +284,7 @@ end
 -- @return string text remap state
 local function getRemapText(vehicle, spec)
     if not RMS_EngineRemap.getIsEligible(vehicle) and not RMS_EngineRemap.getIsRemapped(vehicle) then
-        return "not offered (no engine control unit, not owned)"
+        return RMS_Utils.getUsesEngineECUProfile(vehicle) and "not offered (not owned)" or "not offered (no engine control unit)"
     end
     local stockHp = RMS_EngineRemap.getStockPeaks(vehicle)
     local gain = RMS_EngineRemap.getGain(vehicle)

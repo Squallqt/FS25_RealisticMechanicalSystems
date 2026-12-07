@@ -246,7 +246,7 @@ RealisticMechanicalSystems.FACTOR_STATS_KEYS = {}
 for _, alias in pairs(RealisticMechanicalSystems.FACTOR_STATS_ALIASES) do
     RealisticMechanicalSystems.FACTOR_STATS_KEYS[alias] = true
 end
--- no longer measured: a saved game still holds what they wore
+-- causes only a saved game holds
 for _, alias in ipairs({ "flf", "ltf", "hdf", "htf" }) do
     RealisticMechanicalSystems.FACTOR_STATS_KEYS[alias] = true
 end
@@ -262,13 +262,6 @@ local function nameContains(name, ...)
         end
     end
     return false
-end
-
----Returns the operating hours of a vehicle
--- @param table vehicle vehicle
--- @return float hours operating hours
-local function getVehicleOperatingHours(vehicle)
-    return vehicle:getOperatingTime() / 3600000
 end
 
 ---Returns the transmission name of the motor configuration, XML first, then shop
@@ -1435,14 +1428,6 @@ local function registerVehicle(vehicle)
         end
         RMS_Drivetrain.resolveParkBrakeKind(vehicle)
     end
-
-    local hours = getVehicleOperatingHours(vehicle)
-    -- -1 until the hours are first recorded
-    for _, stats in pairs(spec.factorStats) do
-        if stats.operatingHours < 0 then
-            stats.operatingHours = hours
-        end
-    end
 end
 RealisticMechanicalSystems.registerVehicle = registerVehicle
 
@@ -1628,6 +1613,7 @@ local function updateOverloadLevel(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local CORE = RMS_Config.CORE
     local isRunning = vehicle:getIsMotorStarted()
+    local lastStress = spec.lastOverloadStress
 
     local highestRate = 0
     for systemName, aliases in pairs(OVERLOAD_FACTOR_ALIASES_BY_SYSTEM) do
@@ -1637,10 +1623,10 @@ local function updateOverloadLevel(vehicle, dt)
             stress = stress + (stats[alias] or 0)
         end
         stress = stress * 10.0
-        if isRunning then
-            highestRate = math.max(highestRate, (stress - stats._prevStress) * 3600000 / dt)
+        if isRunning and lastStress[systemName] ~= nil then
+            highestRate = math.max(highestRate, (stress - lastStress[systemName]) * 3600000 / dt)
         end
-        stats._prevStress = stress
+        lastStress[systemName] = stress
     end
     spec.overloadLevel = highestRate / (CORE.OVERLOAD_WEAR_RATE * CORE.BASE_SYSTEMS_WEAR / CORE.REFERENCE_SYSTEMS_WEAR)
 end

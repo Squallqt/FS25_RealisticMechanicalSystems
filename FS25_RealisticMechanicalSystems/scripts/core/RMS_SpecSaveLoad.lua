@@ -63,13 +63,13 @@ local function keepKnownSystems(systems)
     return known
 end
 
----Returns empty wear statistics of the systems, their hours unrecorded
+---Returns empty wear statistics of the systems
 -- @param table systems system names by enum key
 -- @return table stats wear statistics by system
 local function createEmptyFactorStats(systems)
     local stats = {}
     for systemKey in pairs(systems) do
-        stats[systemKey] = { total = 0, _prevStress = 0, operatingHours = -1 }
+        stats[systemKey] = { total = 0 }
     end
     return stats
 end
@@ -586,6 +586,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems._thermalBatteryAmbient = nil
     self.spec_RealisticMechanicalSystems.transmissionThermostatState = 0.0
     self.spec_RealisticMechanicalSystems.overloadLevel = 0
+    self.spec_RealisticMechanicalSystems.lastOverloadStress = {}
     self.spec_RealisticMechanicalSystems.aiWorkerOverload = 0
     self.spec_RealisticMechanicalSystems.aiWorkerSpeedLimit = nil
     self.spec_RealisticMechanicalSystems.aiWorkerBlockedMs = 0
