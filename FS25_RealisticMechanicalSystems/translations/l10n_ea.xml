@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Escaneo de todos los sistemas"/>
         <text name="rms_diagnostic_menu_measurements" text="Mediciones"/>
         <text name="rms_diagnostic_measurements_hint" text="Elige una unidad de control de la lista para leer sus mediciones en tiempo real"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Datos de mantenimiento"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Con AdBlue o filtro de partículas, hace falta aceite de motor %s."/>
         <text name="rms_diagnostic_connect" text="Conectar"/>
         <text name="rms_diagnostic_disconnect" text="Desconectar"/>
         <text name="rms_diagnostic_licence_end" text="Fin de licencia: %s, año %d"/>

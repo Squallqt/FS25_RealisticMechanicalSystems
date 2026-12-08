@@ -36,6 +36,10 @@
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
+            <Button profile="rms_diagMenuButton" id="menuMaintenanceButton" position="0px -304.88px" onClick="onClickMaintenancePage" text="$l10n_rms_diagnostic_menu_maintenance">
+                <Bitmap profile="rms_diagMenuButtonBg" />
+                <Bitmap profile="rms_diagMenuButtonLine" />
+            </Button>
 
             <Text profile="rms_diagHeaderText" id="headerText" />
             <Text profile="rms_diagHeaderValue" id="headerValue" />
@@ -169,6 +173,34 @@
                             <Text profile="rms_diagFreezeValue" name="value" />
                         </GuiElement>
                     </BoxLayout>
+                </GuiElement>
+            </GuiElement>
+
+            <GuiElement profile="rms_diagPage" id="maintenancePage">
+                <SmoothList profile="rms_diagList" id="maintenanceList" size="606.8px 615.6px">
+                    <ListItem profile="rms_diagMachineRow" name="maintenanceRow">
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Text profile="rms_diagMachineName" name="maintenanceName" />
+                        <Text profile="rms_diagMachineDistance" name="maintenanceBadge" text="$l10n_rms_spec_state_recommended" />
+                        <Text profile="rms_diagMachineState" name="maintenanceDeadline" />
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="rms_diagSliderBox" id="maintenanceSlider" position="612.67px -5.86px" size="4.4px 603.87px">
+                    <Slider profile="rms_diagSlider" dataElementId="maintenanceList" />
+                </ThreePartBitmap>
+
+                <GuiElement profile="rms_diagDetail" id="maintenancePanel">
+                    <Text profile="rms_diagDetailTitle" id="maintenanceTitle" position="26.38px -20.52px" size="489.55px 26.38px" />
+                    <BoxLayout profile="rms_workshopStack" id="maintenanceLayout" position="0px -64.49px" size="542.31px 304.88px">
+                        <GuiElement profile="rms_workshopBlock" id="maintenanceFieldTemplate" size="542.31px 38.11px">
+                            <Bitmap profile="rms_diagFreezeRowBg" name="background" />
+                            <Text profile="rms_diagFreezeLabel" name="label" size="205.16px 38.11px" />
+                            <Text profile="rms_diagFreezeValue" name="value" position="243.6px 0px" size="272.33px 38.11px" />
+                        </GuiElement>
+                    </BoxLayout>
+                    <Bitmap profile="rms_diagLine" position="26.38px -383.97px" size="489.55px 1px" />
+                    <Text profile="rms_diagNote" id="maintenanceNote" position="26.38px -398.63px" size="489.55px 70.36px" textMaxNumLines="4" />
                 </GuiElement>
             </GuiElement>
 

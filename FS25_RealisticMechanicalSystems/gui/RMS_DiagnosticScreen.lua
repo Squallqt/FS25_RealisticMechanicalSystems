@@ -1,8 +1,8 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Screen of the diagnostic PC: connection, scan and measurement pages
+---Screen of the diagnostic PC: connection, scan, measurement and maintenance data pages
 RMS_DiagnosticScreen = {}
-RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3 }
+RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3, MAINTENANCE = 4 }
 
 local RMS_DiagnosticScreen_mt = Class(RMS_DiagnosticScreen, MessageDialog)
 local PAGE = RMS_DiagnosticScreen.PAGE
@@ -374,6 +374,121 @@ function RMS_DiagnosticScreen:refreshMeasurementPage(target)
     end
 end
 
+---Returns the maintenance levels of a machine, each with what is left to the oils it is the first to change
+-- @param table target machine plugged into
+-- @param boolean isPowered true when the battery isolator is closed
+-- @param table? schedule next service, nil without power
+-- @return table rows level, name, deadline, overdue and recommended of each level
+local function getMaintenanceRows(target, isPowered, schedule)
+    local rows = {}
+    for _, level in ipairs(target:getMaintenanceTypes()) do
+        local reading = target:readMaintenanceLevel(level)
+        local row = { level = level, name = RMS_Utils.formatMaintenanceLevel(target, level),
+            isRecommended = schedule ~= nil and schedule.maintenanceType == level, isOverdue = false }
+        if reading == nil then
+            row.deadline = string.format(g_i18n:getText("rms_ws_levels_interval"), RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level)))
+        elseif isPowered then
+            row.deadline, row.isOverdue = RMS_Utils.formatServiceDeadline(reading), reading.overdue
+        else
+            row.deadline = string.format(g_i18n:getText("rms_ws_levels_interval"), RMS_Utils.formatServiceDeadline(reading, true))
+        end
+        table.insert(rows, row)
+    end
+    return rows
+end
+
+---Returns the label and value of each thing a maintenance level does to a machine
+-- @param table target machine plugged into
+-- @param string level maintenance level
+-- @return table fields label and value of each field
+local function getMaintenanceFields(target, level)
+    local reading = target:readMaintenanceLevel(level)
+    local interval = reading ~= nil and RMS_Utils.formatServiceDeadline(reading, true)
+        or RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level))
+    local fields = { { g_i18n:getText("rms_ingame_menu_header_interval"), interval } }
+    for _, row in ipairs(RMS_WorkshopOrders.getMaintenanceRows(target)) do
+        local value, kind = row.getCell(level)
+        if row.circuit ~= nil and RMS_Fluids.getMaintenanceMode(level, row.circuit) == "replace" then
+            value = string.format("%s · %s %s", value, RMS_FluidWorkshop.formatLiters(RMS_Fluids.getCapacity(target, row.circuit)),
+                g_i18n:getText("unit_literShort"))
+            if row.circuit == "engineOil" then
+                value = string.format("%s · %s", value, table.concat(RMS_Fluids.getEngineOilGrades(target), " / "))
+            end
+        elseif row.detail ~= nil and kind > 0 then
+            value = string.format("%s · %s", value, g_i18n:getText(row.detail))
+        end
+        table.insert(fields, { row.text or g_i18n:getText(row.name), value })
+    end
+    return fields
+end
+
+---Writes the maintenance data page: the levels of the machine and what the selected one does
+-- @param table target machine plugged into
+function RMS_DiagnosticScreen:refreshMaintenancePage(target)
+    local isPowered = RMS_DiagnosticTool.getIsPowered(target)
+    local isLicenceValid = RMS_DiagnosticTool.getIsLicenceValid(self.tool)
+    local schedule = isPowered and target:getServiceSchedule() or nil
+    if not isLicenceValid then
+        setText(self.headerText, g_i18n:getText("rms_diagnostic_licence_expired"))
+    elseif schedule ~= nil then
+        setText(self.headerText, g_i18n:getText("rms_ws_levels_recommended_for"))
+    else
+        setText(self.headerText, g_i18n:getText(isPowered and "rms_diagnostic_menu_maintenance" or "rms_battery_isolator_open"))
+    end
+    local voltage = getVoltageText(target)
+    setText(self.headerValue, isLicenceValid and schedule ~= nil and string.format("%s · %s      %s",
+        RMS_Utils.formatMaintenanceLevel(target, schedule.maintenanceType), RMS_Utils.formatServiceDeadline(schedule), voltage) or voltage)
+    self.maintenanceList:setVisible(isLicenceValid)
+    self.maintenanceSlider:setVisible(isLicenceValid)
+    if not isLicenceValid then
+        self.maintenancePanel:setVisible(false)
+        return
+    end
+
+    local rows = getMaintenanceRows(target, isPowered, schedule)
+    local parts = {}
+    for _, row in ipairs(rows) do
+        table.insert(parts, string.format("%s%s%s%s", row.level, row.deadline, tostring(row.isOverdue), tostring(row.isRecommended)))
+    end
+    local signature = table.concat(parts, "|")
+    local isNewTarget = self.maintenanceTarget ~= target
+    if isNewTarget or signature ~= self.maintenanceSignature then
+        self.maintenanceTarget, self.maintenanceSignature, self.maintenanceRows = target, signature, rows
+        self.maintenanceList:reloadData()
+        for index, row in ipairs(rows) do
+            if isNewTarget and row.isRecommended then
+                self.maintenanceList:setSelectedItem(1, index, false, true)
+            end
+        end
+    end
+    local selected = self.maintenanceRows[self.maintenanceList.selectedIndex]
+    self.maintenancePanel:setVisible(selected ~= nil)
+    if selected == nil then
+        return
+    end
+    setText(self.maintenanceTitle, selected.name)
+    local fields = getMaintenanceFields(target, selected.level)
+    for index, fieldRow in ipairs(self.maintenanceFields) do
+        local field = fields[index]
+        fieldRow:setVisible(field ~= nil)
+        if field ~= nil then
+            fieldRow:getDescendantByName("background"):setVisible(index % 2 == 0)
+            setText(fieldRow:getDescendantByName("label"), utf8ToUpper(field[1]))
+            setText(fieldRow:getDescendantByName("value"), field[2])
+        end
+    end
+    if #fields ~= self.maintenanceFieldCount then
+        self.maintenanceFieldCount = #fields
+        self.maintenanceLayout:invalidateLayout()
+    end
+    local note = g_i18n:getText("rms_ws_levels_every_level")
+    if RMS_Fluids.getNeedsLowAshOil(target) then
+        note = note .. "\n" .. string.format(g_i18n:getText("rms_diagnostic_maintenance_oil_grade"),
+            table.concat(RMS_Fluids.getEngineOilGrades(target), " / "))
+    end
+    setText(self.maintenanceNote, note)
+end
+
 ---Writes the connection page: machines in reach and the reach
 function RMS_DiagnosticScreen:refreshConnectionPage()
     local machines = getMachines(self.tool)
@@ -408,18 +523,23 @@ function RMS_DiagnosticScreen:refresh()
     self.connectionPage:setVisible(self.page == PAGE.CONNECTION)
     self.scanPage:setVisible(self.page == PAGE.SCAN)
     self.measurementPage:setVisible(self.page == PAGE.MEASUREMENTS)
+    self.maintenancePage:setVisible(self.page == PAGE.MAINTENANCE)
     self.menuConnectionButton:setSelected(self.page == PAGE.CONNECTION)
     self.menuScanButton:setSelected(self.page == PAGE.SCAN)
     self.menuScanButton:setDisabled(target == nil)
     self.menuMeasurementButton:setSelected(self.page == PAGE.MEASUREMENTS)
     self.menuMeasurementButton:setDisabled(target == nil)
+    self.menuMaintenanceButton:setSelected(self.page == PAGE.MAINTENANCE)
+    self.menuMaintenanceButton:setDisabled(target == nil)
 
     if target == nil or self.page == PAGE.CONNECTION then
         self:refreshConnectionPage()
     elseif self.page == PAGE.SCAN then
         self:refreshScanPage(target)
-    else
+    elseif self.page == PAGE.MEASUREMENTS then
         self:refreshMeasurementPage(target)
+    else
+        self:refreshMaintenancePage(target)
     end
 
     local selected = self.machines[self.machineList.selectedIndex]
@@ -441,7 +561,7 @@ function RMS_DiagnosticScreen:refresh()
     local environment = g_currentMission.environment
     setText(self.timeText, string.format("%02d:%02d", environment.currentHour, environment.currentMinute))
     local focusKey = self.page .. tostring(isLicenceValid) .. tostring(self.codeList:getIsVisible()) .. tostring(self.helpTab:getIsVisible())
-        .. tostring(self.freezeTab:getIsVisible()) .. tostring(self.controllerList:getIsVisible())
+        .. tostring(self.freezeTab:getIsVisible()) .. tostring(self.controllerList:getIsVisible()) .. tostring(self.maintenanceList:getIsVisible())
     if focusKey ~= self.focusKey then
         self.focusKey = focusKey
         self:updateFocusLinks()
@@ -455,7 +575,7 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         FocusManager:linkElements(self.dialogCancelButton, FocusManager.LEFT, self.dialogAcceptButton)
         return
     end
-    local columns = { { { self.menuConnectionButton }, { self.menuScanButton }, { self.menuMeasurementButton } } }
+    local columns = { { { self.menuConnectionButton }, { self.menuScanButton }, { self.menuMeasurementButton }, { self.menuMaintenanceButton } } }
     local list, fallback = self.machineList, self.menuConnectionButton
     if self.page == PAGE.CONNECTION then
         table.insert(columns, { { self.machineList } })
@@ -463,9 +583,12 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         table.insert(columns, { { self.codeList } })
         table.insert(columns, { { self.freezeTab, self.helpTab }, { self.scanButton, self.clearButton } })
         list, fallback = self.codeList, self.scanButton
-    else
+    elseif self.page == PAGE.MEASUREMENTS then
         table.insert(columns, { { self.controllerList } })
         list, fallback = self.controllerList, self.menuMeasurementButton
+    else
+        table.insert(columns, { { self.maintenanceList } })
+        list, fallback = self.maintenanceList, self.menuMaintenanceButton
     end
     if self.renewButton:getIsVisible() then
         table.insert(columns, { { self.renewButton } })
@@ -491,18 +614,20 @@ function RMS_DiagnosticScreen:update(dt)
 end
 
 ---Returns the number of rows of a list
--- @param table list machine, code or controller list
+-- @param table list machine, code, controller or maintenance list
 -- @param integer section section
 -- @return integer count number of rows
 function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
     if list == self.machineList then
         return #self.machines
+    elseif list == self.maintenanceList then
+        return #self.maintenanceRows
     end
     return list == self.controllerList and #self.measuredControllers or #self.rows
 end
 
 ---Template of a row of a list
--- @param table list machine, code or controller list
+-- @param table list machine, code, controller or maintenance list
 -- @param integer section section
 -- @param integer index row
 -- @return string cellType name of the template
@@ -511,6 +636,8 @@ function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
         return "machineRow"
     elseif list == self.controllerList then
         return "controllerRow"
+    elseif list == self.maintenanceList then
+        return "maintenanceRow"
     end
     local row = self.rows[index]
     return row ~= nil and row.entry ~= nil and "codeRow" or "systemRow"
@@ -532,6 +659,17 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
     end
     if list == self.controllerList then
         cell:getAttribute("controllerName"):setText(g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(self.measuredControllers[index])))
+        return
+    end
+    if list == self.maintenanceList then
+        local row = self.maintenanceRows[index]
+        cell:getAttribute("maintenanceName"):setText(row.name)
+        local badge = cell:getAttribute("maintenanceBadge")
+        badge:setVisible(row.isRecommended)
+        badge:setTextColor(unpack(getPaletteColor("rms_diagColorGreenDark")))
+        local deadline = cell:getAttribute("maintenanceDeadline")
+        deadline:setText(row.deadline)
+        deadline:setTextColor(unpack(getPaletteColor(row.isOverdue and "rms_diagColorRed" or "rms_diagColorTextGrey")))
         return
     end
     local row = self.rows[index]
@@ -690,6 +828,12 @@ function RMS_DiagnosticScreen:onClickMeasurementPage()
     self.refreshTimer = 0
 end
 
+---Shows the maintenance data page
+function RMS_DiagnosticScreen:onClickMaintenancePage()
+    self.page = PAGE.MAINTENANCE
+    self.refreshTimer = 0
+end
+
 ---Closes the PC
 function RMS_DiagnosticScreen:onClickBack()
     self:close()
@@ -716,6 +860,9 @@ function RMS_DiagnosticScreen:onCreate()
     self.codeList:setDelegate(self)
     self.controllerList:setDataSource(self)
     self.controllerList:setDelegate(self)
+    self.maintenanceList:setDataSource(self)
+    self.maintenanceList:setDelegate(self)
+    self.maintenanceFields = RMS_Utils.cloneTemplate(self.maintenanceFieldTemplate, RMS_WorkshopOrders.getMaxMaintenanceRows() + 1)
     self.measurementRows = RMS_Utils.cloneTemplate(self.measurementRowTemplate, RMS_DiagnosticTool.getMaxMeasurements())
     self.detailFields = RMS_Utils.cloneTemplate(self.detailFieldTemplate, DETAIL_FIELDS)
     self.detailTab = DETAIL_TAB.FREEZE
@@ -728,9 +875,10 @@ end
 ---
 function RMS_DiagnosticScreen:onOpen()
     RMS_DiagnosticScreen:superClass().onOpen(self)
-    self.machines, self.rows, self.measuredControllers = {}, {}, {}
-    self.machinesSignature, self.rowsSignature = nil, nil
+    self.machines, self.rows, self.measuredControllers, self.maintenanceRows = {}, {}, {}, {}
+    self.machinesSignature, self.rowsSignature, self.maintenanceSignature = nil, nil, nil
     self.controllersTarget, self.measuredTarget, self.measurementCount, self.focusKey = nil, nil, nil, nil
+    self.maintenanceTarget, self.maintenanceFieldCount = nil, nil
     self.dialogEcu = nil
     self.dialogPanel:setVisible(false)
     self.refreshTimer = REFRESH_MS

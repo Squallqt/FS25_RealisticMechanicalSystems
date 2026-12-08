@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Balayage de tous les systèmes"/>
         <text name="rms_diagnostic_menu_measurements" text="Mesures"/>
         <text name="rms_diagnostic_measurements_hint" text="Choisissez un calculateur dans la liste pour lire ses mesures en direct"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Données d'entretien"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Avec l'AdBlue ou un filtre à particules, il faut de l'huile moteur %s."/>
         <text name="rms_diagnostic_connect" text="Connecter"/>
         <text name="rms_diagnostic_disconnect" text="Déconnecter"/>
         <text name="rms_diagnostic_licence_end" text="Fin de licence : %s, année %d"/>

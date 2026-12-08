@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="전체 시스템 스캔"/>
         <text name="rms_diagnostic_menu_measurements" text="측정값"/>
         <text name="rms_diagnostic_measurements_hint" text="목록에서 제어 장치를 선택하여 실시간 측정값을 판독하십시오"/>
+        <text name="rms_diagnostic_menu_maintenance" text="정비 데이터"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue나 매연저감 필터가 있는 엔진에는 %s 엔진 오일이 필요합니다."/>
         <text name="rms_diagnostic_connect" text="연결"/>
         <text name="rms_diagnostic_disconnect" text="연결 해제"/>
         <text name="rms_diagnostic_licence_end" text="라이선스 만료: %s, %d년차"/>

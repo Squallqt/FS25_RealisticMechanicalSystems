@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Quét toàn bộ hệ thống"/>
         <text name="rms_diagnostic_menu_measurements" text="Giá trị đo"/>
         <text name="rms_diagnostic_measurements_hint" text="Chọn một bộ điều khiển trong danh sách để đọc các giá trị đo trực tiếp"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Dữ liệu bảo dưỡng"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Với AdBlue hoặc bộ lọc hạt, cần dầu động cơ %s."/>
         <text name="rms_diagnostic_connect" text="Kết nối"/>
         <text name="rms_diagnostic_disconnect" text="Ngắt kết nối"/>
         <text name="rms_diagnostic_licence_end" text="Hết hạn giấy phép: %s, năm %d"/>

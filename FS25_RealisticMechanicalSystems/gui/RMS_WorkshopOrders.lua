@@ -182,18 +182,23 @@ local function getInspectionRows(vehicle)
     }
 end
 
----Returns the table rows of the maintenance order
+---Returns how many rows a maintenance can do to a machine at most
+-- @return integer count rows
+function RMS_WorkshopOrders.getMaxMaintenanceRows()
+    return #LEVEL_FLUIDS + 3
+end
+
+---Returns the rows of what each maintenance level does to the machine
 -- @param table vehicle vehicle
--- @param string workshopType workshop
--- @return table rows rows of the order table
-local function getLevelRows(vehicle, workshopType)
+-- @return table rows rows of the order table, a fluid row with its circuit
+function RMS_WorkshopOrders.getMaintenanceRows(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local R = RealisticMechanicalSystems
     local rows = {}
     for _, fluid in ipairs(LEVEL_FLUIDS) do
         if RMS_Fluids.hasCircuit(vehicle, fluid.circuit) then
             table.insert(rows, { text = getOilName(vehicle, fluid.circuit), detailText = getIntervalText(vehicle, fluid.circuit),
-                icon = RMS_Fluids.CIRCUITS[fluid.circuit].icon,
+                icon = RMS_Fluids.CIRCUITS[fluid.circuit].icon, circuit = fluid.circuit,
                 getCell = function(level)
                     if RMS_Fluids.getMaintenanceMode(level, fluid.circuit) == "replace" then
                         return g_i18n:getText("rms_ws_levels_drain"), 2
@@ -228,7 +233,16 @@ local function getLevelRows(vehicle, workshopType)
                 return "-", 0
             end })
     end
-    local readsFaultCodes = R.getMaintenanceReadsFaultCodes(vehicle, workshopType)
+    return rows
+end
+
+---Returns the table rows of the maintenance order
+-- @param table vehicle vehicle
+-- @param string workshopType workshop
+-- @return table rows rows of the order table
+local function getLevelRows(vehicle, workshopType)
+    local rows = RMS_WorkshopOrders.getMaintenanceRows(vehicle)
+    local readsFaultCodes = RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
     table.insert(rows, { name = "rms_ws_levels_fault_search", icon = "rms_workshopLevelIconFaultSearch",
         detail = readsFaultCodes and "rms_ws_levels_fault_search_detail" or "rms_ws_levels_fault_search_no_tool_detail",
         getCell = function()

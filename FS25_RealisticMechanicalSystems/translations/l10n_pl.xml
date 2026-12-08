@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Skanowanie wszystkich systemów"/>
         <text name="rms_diagnostic_menu_measurements" text="Pomiary"/>
         <text name="rms_diagnostic_measurements_hint" text="Wybierz sterownik z listy, aby odczytać jego pomiary na żywo"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Dane obsługowe"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Przy AdBlue lub filtrze cząstek stałych potrzebny jest olej silnikowy %s."/>
         <text name="rms_diagnostic_connect" text="Połącz"/>
         <text name="rms_diagnostic_disconnect" text="Rozłącz"/>
         <text name="rms_diagnostic_licence_end" text="Koniec licencji: %s, rok %d"/>

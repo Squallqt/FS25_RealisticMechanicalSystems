@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Skenování všech systémů"/>
         <text name="rms_diagnostic_menu_measurements" text="Měření"/>
         <text name="rms_diagnostic_measurements_hint" text="Vyber ze seznamu řídicí jednotku a sleduj její měření v reálném čase"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Údaje o údržbě"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="S AdBlue nebo filtrem pevných částic je nutný motorový olej %s."/>
         <text name="rms_diagnostic_connect" text="Připojit"/>
         <text name="rms_diagnostic_disconnect" text="Odpojit"/>
         <text name="rms_diagnostic_licence_end" text="Konec licence: %s, rok %d"/>

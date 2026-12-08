@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Сканування всіх систем"/>
         <text name="rms_diagnostic_menu_measurements" text="Вимірювання"/>
         <text name="rms_diagnostic_measurements_hint" text="Виберіть блок керування в списку, щоб зчитати його вимірювання в реальному часі"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Дані обслуговування"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="З AdBlue або сажовим фільтром потрібна моторна олива %s."/>
         <text name="rms_diagnostic_connect" text="Під’єднати"/>
         <text name="rms_diagnostic_disconnect" text="Від’єднати"/>
         <text name="rms_diagnostic_licence_end" text="Кінець ліцензії: %s, рік %d"/>

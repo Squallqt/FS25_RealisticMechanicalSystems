@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Scansione di tutti i sistemi"/>
         <text name="rms_diagnostic_menu_measurements" text="Misurazioni"/>
         <text name="rms_diagnostic_measurements_hint" text="Scegli una centralina dall'elenco per leggerne le misurazioni in tempo reale"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Dati di manutenzione"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Con AdBlue o filtro antiparticolato serve olio motore %s."/>
         <text name="rms_diagnostic_connect" text="Collega"/>
         <text name="rms_diagnostic_disconnect" text="Scollega"/>
         <text name="rms_diagnostic_licence_end" text="Fine licenza: %s, anno %d"/>

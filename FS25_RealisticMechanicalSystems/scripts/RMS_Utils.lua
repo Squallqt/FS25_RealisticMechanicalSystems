@@ -168,7 +168,7 @@ local LOG_ENTRY_FIELDS = {
     conditionNumber("operatingHours", 0),
     conditionNumber("age", 0),
     conditionNumber("condition", 1),
-    conditionNumber("service", 1),
+    conditionNumber("serviceProgress", 0),
     conditionEncoded("systems",
         function(systems) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(systems)) end,
         function(text) return RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(text)) end),
@@ -1682,34 +1682,31 @@ function RMS_Utils.formatCondition(condition, isCompleteInspection)
 end
 
 ---Returns the share of the service interval still to run
--- @param float? service service level
+-- @param float progress intervals run
 -- @return float share share, 0 to 1
-function RMS_Utils.getServiceIntervalRemainingRatio(service)
-    local threshold = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    local left = ((tonumber(service) or 0.0) - threshold) / (1.0 - threshold)
-    return math.clamp(left, 0.0, 1.0)
+function RMS_Utils.getServiceIntervalRemainingRatio(progress)
+    return math.clamp(1 - progress, 0, 1)
 end
 
----Formats a service level, exact after a complete inspection
--- @param float? service service level
--- @param boolean isCompleteInspection true after a complete inspection
--- @return string text service level
-function RMS_Utils.formatService(service, isCompleteInspection)
+---Formats how far the services have run, exact after a complete inspection
+-- @param float? progress intervals run, nil without a report
+-- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
+-- @return string text service state
+function RMS_Utils.formatService(progress, isCompleteInspection)
     local STATES = RealisticMechanicalSystems.STATES
-    if isCompleteInspection == nil then
+    if progress == nil then
         return g_i18n:getText(STATES.UNKNOWN)
     elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[RMS_Utils.getServiceState(service)])
+        return g_i18n:getText(STATES[RMS_Utils.getServiceState(progress)])
     end
-    return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(service))
+    return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(progress))
 end
 
 
----Returns the tier a service level falls in, 1 being the best
--- @param float service service level
+---Returns the tier a service progress falls in, 1 being the best
+-- @param float progress intervals run
 -- @return integer tier tier
-function RMS_Utils.getServiceTier(service)
-    local progress = 1 - RMS_Utils.getServiceIntervalRemainingRatio(service)
+function RMS_Utils.getServiceTier(progress)
     for tier, limit in ipairs(SERVICE_TIER_PROGRESS) do
         if progress < limit then
             return tier
@@ -1718,11 +1715,11 @@ function RMS_Utils.getServiceTier(service)
     return #SERVICE_TIER_PROGRESS + 1
 end
 
----Returns the state a service level reads as
--- @param float service service level
+---Returns the state a service progress reads as
+-- @param float progress intervals run
 -- @return string state key of RealisticMechanicalSystems.STATES, OVERDUE once due
-function RMS_Utils.getServiceState(service)
-    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(service)]
+function RMS_Utils.getServiceState(progress)
+    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(progress)]
 end
 
 
@@ -1750,17 +1747,17 @@ end
 
 
 ---Returns the service ring ratio, exact after a complete inspection
--- @param float? service service level
--- @param boolean isCompleteInspection true after a complete inspection
+-- @param float? progress intervals run, nil without a report
+-- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
 -- @return float ratio ratio, 0 to 1
-function RMS_Utils.getServiceRingRatio(service, isCompleteInspection)
-    if isCompleteInspection == nil then
+function RMS_Utils.getServiceRingRatio(progress, isCompleteInspection)
+    if progress == nil then
         return 0.0
     elseif not isCompleteInspection then
-        local tier = RMS_Utils.getServiceTier(service)
+        local tier = RMS_Utils.getServiceTier(progress)
         return tier > 1 and 1 - SERVICE_TIER_PROGRESS[tier - 1] or 1
     end
-    return RMS_Utils.getServiceIntervalRemainingRatio(service)
+    return RMS_Utils.getServiceIntervalRemainingRatio(progress)
 end
 
 
@@ -2646,20 +2643,20 @@ function RMS_Utils.reloadListTemplates(list)
     list:reloadData()
 end
 
----Returns the colour of a service level, grey while the inspection is incomplete
--- @param float? service service level
--- @param boolean isCompleteInspection true after a complete inspection
+---Returns the colour of a service progress, grey without a report
+-- @param float? progress intervals run, nil without a report
+-- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
 -- @return float r red
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getServiceColor(service, isCompleteInspection)
-    if isCompleteInspection == nil then
+function RMS_Utils.getServiceColor(progress, isCompleteInspection)
+    if progress == nil then
         return unpack(RMS_Utils.COLOR.TEXT_DIM)
     end
 
     local ideal, high, mid, low = unpack(SERVICE_COLOR_LEVELS)
-    return RMS_Utils.getValueColor(RMS_Utils.getServiceIntervalRemainingRatio(service), ideal, high, mid, low, isCompleteInspection)
+    return RMS_Utils.getValueColor(RMS_Utils.getServiceIntervalRemainingRatio(progress), ideal, high, mid, low, isCompleteInspection)
 end
 
 ---Returns the colour of a value against four ascending thresholds
@@ -3739,14 +3736,14 @@ end
 -- @return table reading texts, colours and ratios of the reading
 function RMS_Utils.getInspectionReading(vehicle)
     local reportHours, isOutdated = vehicle:getInspectionReportAge()
-    local service, isServiceComplete = vehicle:getLastInspectedService()
+    local serviceProgress, isServiceComplete = vehicle:getLastInspectedService()
     local condition, isConditionComplete = vehicle:getLastInspectedCondition()
     return {
         isOutdated = isOutdated,
         ageText = RMS_Utils.formatReportAge(reportHours),
-        serviceText = RMS_Utils.formatService(service, isServiceComplete),
-        serviceColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getServiceColor(service, isServiceComplete) },
-        serviceRatio = RMS_Utils.getServiceRingRatio(service, isServiceComplete),
+        serviceText = RMS_Utils.formatService(serviceProgress, isServiceComplete),
+        serviceColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getServiceColor(serviceProgress, isServiceComplete) },
+        serviceRatio = RMS_Utils.getServiceRingRatio(serviceProgress, isServiceComplete),
         conditionText = RMS_Utils.formatCondition(condition, isConditionComplete),
         conditionColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getConditionColor(condition, isConditionComplete) },
         conditionRatio = RMS_Utils.getConditionRingRatio(condition, isConditionComplete)

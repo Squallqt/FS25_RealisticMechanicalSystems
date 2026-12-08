@@ -184,9 +184,9 @@ function RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, is
         table.insert(advice, text)
     end
 
-    local service, condition = conditionData.service, conditionData.condition
+    local condition = conditionData.condition
     local overhaul = 1 - RMS_ReportFrame.OVERHAUL_HOURS / RMS_Config.CORE.MACHINE_LIFE_HOURS
-    local serviceState = RMS_Utils.getServiceState(service)
+    local serviceState = RMS_Utils.getServiceState(conditionData.serviceProgress)
     if serviceState == "OVERDUE" then
         advise("rms_report_recommendation_service_urgent")
     elseif serviceState == "REQUIRED" then
@@ -421,8 +421,8 @@ function RMS_ReportFrame:updateScreen()
     local figures = self.summaryFigures
     figures.condition:setText(RMS_Utils.formatCondition(conditionData.condition, self.isCompleteInspection))
     figures.condition:setTextColor(RMS_Utils.getConditionColor(conditionData.condition, self.isCompleteInspection))
-    figures.service:setText(RMS_Utils.formatService(conditionData.service, self.isCompleteInspection))
-    figures.service:setTextColor(RMS_Utils.getServiceColor(conditionData.service, self.isCompleteInspection))
+    figures.service:setText(RMS_Utils.formatService(conditionData.serviceProgress, self.isCompleteInspection))
+    figures.service:setTextColor(RMS_Utils.getServiceColor(conditionData.serviceProgress, self.isCompleteInspection))
 
     local riskTier
     for systemKey in pairs(conditionData.systems) do

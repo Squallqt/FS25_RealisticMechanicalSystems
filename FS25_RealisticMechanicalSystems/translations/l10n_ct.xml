@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="全系統掃描"/>
         <text name="rms_diagnostic_menu_measurements" text="測量值"/>
         <text name="rms_diagnostic_measurements_hint" text="從清單中選擇一個控制單元，讀取其即時測量值"/>
+        <text name="rms_diagnostic_menu_maintenance" text="保養數據"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="使用 AdBlue 或裝有微粒過濾器的發動機必須使用 %s 機油。"/>
         <text name="rms_diagnostic_connect" text="連接"/>
         <text name="rms_diagnostic_disconnect" text="中斷連接"/>
         <text name="rms_diagnostic_licence_end" text="授權到期：%s，第%d年"/>

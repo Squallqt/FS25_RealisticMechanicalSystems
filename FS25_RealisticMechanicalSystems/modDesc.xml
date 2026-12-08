@@ -31,7 +31,7 @@ WORKSHOP
 - Inspection, Maintenance, Repair, and Overhaul each offer options that change price, duration, and quality
 - Fluid top-ups refill what is missing; Repainting repairs minor paint damage or renews the finish using the vehicle's available colour choices. The colours of a machine you own change only through a full repaint, and buying one in another colour than the one already selected costs a full repaint
 - Part quality from Used to Original: each repair card shows the wear of the part, the machine a used part was taken from, its warranty and whether the factory warranty is kept. Cheaper parts are more often defective and bring the same fault back, a used part keeps the wear of its machine, and a defective filter fitted at maintenance wears its circuit until it is changed. The quote lists every part a repair replaces
-- A fault under warranty is repaired by the dealer as a Standard repair with original parts, free with its fluids, for 24 months or the hour limit, whichever comes first. Extensions are available with a new machine. Dealer-fitted parts are covered for 12 months. The mobile workshop charges its extra labor cost; overdue service or greasing, or a part worn by misuse (a hard impact, overheating past the warning, low oil, a tank run dry, the parking brake on, a harsh PTO engagement, a header engaged with the engine revved up, stones, the starter held too long, a PTO shaft at too sharp an angle, diff lock or 4WD on hard ground, a clogged filter, an overweight trailer), or a part fitted aftermarket or used, excludes only the affected fault.
+- A fault under warranty is repaired by the dealer as a Standard repair with original parts, free with its fluids, for 24 months or the hour limit, whichever comes first. Extensions are available with a new machine. Dealer-fitted parts are covered for 12 months. The mobile workshop charges its extra labor cost; a service more than 30% past its interval, overdue greasing, or a part worn by misuse (a hard impact, overheating past the warning, low oil, a tank run dry, the parking brake on, a harsh PTO engagement, a header engaged with the engine revved up, stones, the starter held too long, a PTO shaft at too sharp an angle, diff lock or 4WD on hard ground, a clogged filter, an overweight trailer), or a part fitted aftermarket or used, excludes only the affected fault.
 - Engine remapping by the dealer, with the manufacturer's software up to the strongest engine of the range, or by a tuner at the farm or mobile workshop: 10 to 20% more power depending on the engine's place in its range, its curves before and after on a bench sheet, more fuel and heat for the extra power, wear at full load past the strongest engine of the range, and the warranty lost for good. Each puts its stock software back, the tuner free for 12 months
 - By default, work takes in-game time and pauses overnight at the dealer; farm and mobile workshops remain open. Separate settings can make inspections, maintenance and repair, repainting, overhauls or engine remapping instant
 - A fault is identified before it is repaired: an inspection or any maintenance identifies it, a warning light only shows that one is there
@@ -42,7 +42,7 @@ WORKSHOP
 DAILY CARE
 - Tow bar for a broken-down tractor, carried by hand or strapped onto a trailer: each tractor hitches one end, in either order, on its trailer hitch or on that of a front weight; the tractor you drive with its engine running tows the other one: it rolls freely, steers into your tracks and leaves the braking to you
 - Telwin Doctor Charge 155 Connect on a trolley: connect it near a vehicle to charge its battery at the current it accepts, or for starting aid (START); charging follows the game's time speed and resumes when the save is loaded
-- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them; shows what each controller measures live
+- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them; shows what each controller measures live, and the maintenance plan of the machine with what is left to each service
 - Hold R near a vehicle for a pre-shift check of fluids, radiator, air filter and greasing
 - Air Blower clears the cooling pack and removes loose dust from the air filter
 - Reversible fan (option): blows the dust out of the radiator on its own or at the press of a key, without the Air Blower; the air filter still needs the Air Blower
@@ -90,6 +90,7 @@ Changelog 1.0.0.0-beta.5:
 - Added a dashboard screen and fault codes to CVT tractors built from 1996 to 1999
 - Added hitch control, remote valves and missing fault codes to the diagnostic tool
 - Added a Measurements page to the diagnostic tool with the live readings of each controller
+- Added a Maintenance Data page to the diagnostic tool with the deadline and content of each service
 - Added an engine lamp warning for a worn fan clutch on machines from 2006
 - Added an engine lamp warning for a clogged air filter
 - Added a low hydraulic oil warning on machines with controllers
@@ -123,6 +124,7 @@ Changelog 1.0.0.0-beta.5:
 - Fixed a PTO engagement wearing both the front and rear clutches
 - Fixed a second implement on the same PTO counting as another engagement
 - Fixed replaced parts keeping the old part's wear causes in the debug window
+- Fixed a barely overdue service refusing the warranty
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -148,7 +150,7 @@ WERKSTATT
 - Inspektion, Wartung, Reparatur und Grundüberholung bieten jeweils Optionen für Preis, Dauer und Qualität
 - Flüssigkeiten können nachgefüllt werden; die Neulackierung bessert kleine Lackschäden aus oder erneuert den Lack mit den verfügbaren Farben des Fahrzeugs. Die Farben einer eigenen Maschine ändern sich nur durch eine komplette Neulackierung, und wer eine Maschine in einer anderen als der bereits gewählten Farbe kauft, zahlt eine komplette Neulackierung
 - Teilequalität von Gebraucht bis Original: Jede Karte einer Reparatur zeigt den Verschleiß des Teils, die Maschine, aus der ein Gebrauchtteil ausgebaut wurde, seine Garantie und ob die Werksgarantie bleibt. Billigere Teile sind häufiger defekt und holen denselben Fehler zurück, ein Gebrauchtteil behält den Verschleiß seiner Maschine, und ein bei der Wartung eingebauter defekter Filter verschleißt seinen Kreislauf bis zum Wechsel. Der Kostenvoranschlag listet jedes Teil, das eine Reparatur ersetzt
-- Ein Schaden unter Garantie wird vom Händler als Standard-Reparatur mit Originalteilen behoben, mit den benötigten Flüssigkeiten kostenlos, für 24 Monate oder bis zur Stundengrenze. Verlängerungen sind beim Neukauf erhältlich. Vom Händler eingebaute Teile sind 12 Monate abgedeckt. Die mobile Werkstatt berechnet den Arbeitskostenzuschlag; überfällige Wartung oder Abschmierung oder ein durch Fehlbedienung verschlissenes Teil (Aufprall, Überhitzung nach der Warnung, zu wenig Öl, leergefahrener Tank, angezogene Feststellbremse, Zapfwelle bei hoher Drehzahl eingeschaltet, Vorsatz bei hochgedrehtem Motor eingekuppelt, Steine, zu lange betätigter Anlasser, zu stark abgewinkelte Gelenkwelle, Sperre oder 4WD auf festem Boden, verstopfter Filter, zu schwerer Anhänger) oder ein eingebautes Nachbau- oder Gebrauchtteil schließt nur den betroffenen Schaden aus.
+- Ein Schaden unter Garantie wird vom Händler als Standard-Reparatur mit Originalteilen behoben, mit den benötigten Flüssigkeiten kostenlos, für 24 Monate oder bis zur Stundengrenze. Verlängerungen sind beim Neukauf erhältlich. Vom Händler eingebaute Teile sind 12 Monate abgedeckt. Die mobile Werkstatt berechnet den Arbeitskostenzuschlag; eine um mehr als 30 % ihres Intervalls überfällige Wartung, überfälliges Abschmieren oder ein durch Fehlbedienung verschlissenes Teil (Aufprall, Überhitzung nach der Warnung, zu wenig Öl, leergefahrener Tank, angezogene Feststellbremse, Zapfwelle bei hoher Drehzahl eingeschaltet, Vorsatz bei hochgedrehtem Motor eingekuppelt, Steine, zu lange betätigter Anlasser, zu stark abgewinkelte Gelenkwelle, Sperre oder 4WD auf festem Boden, verstopfter Filter, zu schwerer Anhänger) oder ein eingebautes Nachbau- oder Gebrauchtteil schließt nur den betroffenen Schaden aus.
 - Motoroptimierung beim Händler, mit der Herstellersoftware bis zum stärksten Motor der Baureihe, oder durch einen Tuner in der Hofwerkstatt oder der mobilen Werkstatt: 10 bis 20 % mehr Leistung je nach Stellung des Motors in seiner Baureihe, seine Kurven vorher und nachher auf einem Prüfstandsblatt, mehr Kraftstoff und Wärme für die zusätzliche Leistung, Verschleiß unter Volllast über dem stärksten Motor der Baureihe, und die Garantie erlischt endgültig. Jeder spielt seine Serien-Software zurück, der Tuner 12 Monate kostenlos
 - Standardmäßig richtet sich die Arbeitsdauer nach der Spielzeit und pausiert beim Händler über Nacht; eigene und mobile Werkstätten bleiben geöffnet. Getrennte Einstellungen ermöglichen sofortige Inspektion, Wartung und Reparatur, Neulackierung, Überholung oder Motoroptimierung
 - Ein Schaden wird vor der Reparatur festgestellt: Eine Inspektion oder jede Wartung stellt ihn fest, eine Warnleuchte zeigt nur, dass es einen gibt
@@ -159,7 +161,7 @@ WERKSTATT
 TÄGLICHE PFLEGE
 - Abschleppstange für einen liegengebliebenen Traktor, von Hand getragen oder auf einem Anhänger festgezurrt: Jeder Traktor kuppelt ein Ende an, in beliebiger Reihenfolge, an seiner Anhängerkupplung oder an der eines Frontgewichts; der Traktor, den Sie mit laufendem Motor fahren, schleppt den anderen: Er rollt frei, lenkt in Ihre Spur und überlässt Ihnen das Bremsen
 - Telwin Doctor Charge 155 Connect auf einem Wagen: neben einem Fahrzeug anschließen, um seine Batterie mit dem Strom zu laden, den sie aufnimmt, oder für die Starthilfe (START); das Laden folgt der Zeitgeschwindigkeit im Spiel und wird beim Laden des Spielstands fortgesetzt
-- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie; zeigt die Live-Messwerte jedes Steuergeräts
+- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie; zeigt die Live-Messwerte jedes Steuergeräts sowie den Wartungsplan der Maschine mit der Restzeit jeder Wartung
 - R in Fahrzeugnähe gedrückt halten für eine Kontrolle von Betriebsflüssigkeiten, Kühler, Luftfilter und Abschmierung vor Schichtbeginn
 - Das Druckluftgebläse reinigt das Kühlerpaket und entfernt losen Staub aus dem Luftfilter
 - Wendelüfter (Option): bläst den Staub selbsttätig oder per Taste aus dem Kühler, ohne Druckluftgebläse; der Luftfilter braucht das Druckluftgebläse weiterhin
@@ -207,6 +209,7 @@ Changelog 1.0.0.0-beta.5:
 - Armaturenbrett mit Bildschirm und Fehlercodes für stufenlose Traktoren der Baujahre 1996 bis 1999 hinzugefügt
 - Hubwerksregelung, hydraulische Steuergeräte und fehlende Fehlercodes im Diagnosegerät hinzugefügt
 - Seite Messwerte mit den Live-Werten jedes Steuergeräts im Diagnosegerät hinzugefügt
+- Seite Wartungsdaten mit Fälligkeit und Inhalt jeder Wartung im Diagnosegerät hinzugefügt
 - Motorkontrollleuchte für eine verschlissene Lüfterkupplung an Maschinen ab 2006 hinzugefügt
 - Motorkontrollleuchte für einen verstopften Luftfilter hinzugefügt
 - Warnung bei niedrigem Hydraulikölstand an Maschinen mit Steuergeräten hinzugefügt
@@ -240,6 +243,7 @@ Changelog 1.0.0.0-beta.5:
 - Verschleiß der vorderen und hinteren Kupplung beim Einschalten nur einer Zapfwelle behoben
 - Zweites Gerät an derselben Zapfwelle zählt nicht mehr als weiteres Einkuppeln
 - Fehler behoben, durch den ersetzte Teile im Debugfenster die Verschleißursachen des alten Teils behielten
+- Knapp überfällige Wartung, die die Garantie verweigerte, behoben
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -265,7 +269,7 @@ ATELIER
 - L'inspection, l'entretien, la réparation et la révision proposent chacune des options qui changent le prix, la durée et la qualité
 - L'appoint remplit les fluides manquants ; la peinture retouche les petits dégâts ou se refait en entier avec les couleurs proposées par le véhicule. Les couleurs d'une machine possédée ne changent que par une peinture complète, et acheter une machine dans une autre couleur que celle déjà sélectionnée coûte une peinture complète
 - Qualité des pièces de l'occasion à l'origine : chaque carte d'une réparation montre l'usure de la pièce, la machine d'où une pièce d'occasion est démontée, sa garantie et si la garantie usine est gardée. Les pièces moins chères sont plus souvent défectueuses et ramènent la même panne, une pièce d'occasion garde l'usure de sa machine, et un filtre défectueux posé à l'entretien use son circuit jusqu'à son changement. Le devis liste chaque pièce que la réparation remplace
-- Une panne sous garantie est réparée par le concessionnaire en Standard, pièces d'origine, gratuitement avec ses fluides, pendant 24 mois ou jusqu'à la limite d'heures, au premier terme atteint. Des extensions sont proposées à l'achat neuf. Les pièces posées par le concessionnaire sont couvertes 12 mois. L'atelier mobile facture son supplément de main-d'œuvre ; un entretien ou un graissage en retard, ou une pièce usée par un mauvais usage (choc, surchauffe passé l'alerte, huile trop basse, réservoir vidé, frein de parking serré, prise de force enclenchée à haut régime, coupe embrayée moteur monté dans les tours, pierres, démarreur trop sollicité, angle de cardan excessif, blocage ou 4RM sur sol dur, filtre colmaté, remorque trop lourde), ou une pièce posée adaptable ou d'occasion, exclut seulement la panne concernée.
+- Une panne sous garantie est réparée par le concessionnaire en Standard, pièces d'origine, gratuitement avec ses fluides, pendant 24 mois ou jusqu'à la limite d'heures, au premier terme atteint. Des extensions sont proposées à l'achat neuf. Les pièces posées par le concessionnaire sont couvertes 12 mois. L'atelier mobile facture son supplément de main-d'œuvre ; un entretien dépassé de plus de 30 % de son intervalle, un graissage en retard, ou une pièce usée par un mauvais usage (choc, surchauffe passé l'alerte, huile trop basse, réservoir vidé, frein de parking serré, prise de force enclenchée à haut régime, coupe embrayée moteur monté dans les tours, pierres, démarreur trop sollicité, angle de cardan excessif, blocage ou 4RM sur sol dur, filtre colmaté, remorque trop lourde), ou une pièce posée adaptable ou d'occasion, exclut seulement la panne concernée.
 - Reprogrammation moteur chez le concessionnaire, avec le logiciel du constructeur jusqu'au plus gros moteur de la gamme, ou par un préparateur à l'atelier de la ferme ou à l'atelier mobile : 10 à 20 % de puissance en plus selon la place du moteur dans sa gamme, ses courbes avant et après sur une fiche de banc, plus de gazole et de chaleur pour la puissance en plus, de l'usure à pleine charge au-delà du plus gros moteur de la gamme, et la garantie perdue pour toujours. Chacun remet son logiciel d'origine, le préparateur gratuitement pendant 12 mois
 - Par défaut, la durée des travaux suit le temps de la partie et les travaux s'interrompent la nuit chez le concessionnaire ; les ateliers personnels et mobiles restent ouverts. Des réglages distincts permettent de terminer instantanément les inspections, l'entretien et les réparations, la peinture, les révisions ou la reprogrammation moteur
 - Une panne s'identifie avant de se réparer : une inspection ou n'importe quel entretien l'identifie, un voyant montre seulement qu'il y en a une
@@ -276,7 +280,7 @@ ATELIER
 ENTRETIEN QUOTIDIEN
 - Barre de remorquage pour un tracteur en panne, portée à la main ou sanglée sur une remorque : chaque tracteur accroche un bout, dans n'importe quel ordre, à sa chape de remorque ou à celle d'une masse avant ; le tracteur que vous conduisez moteur en marche remorque l'autre : il roule librement, braque dans vos traces et vous laisse le freinage
 - Telwin Doctor Charge 155 Connect sur chariot : branchez-le près d'un véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START) ; la recharge suit la vitesse du temps de la partie et reprend au chargement de la sauvegarde
-- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface ; montre en direct ce que mesure chaque calculateur
+- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface ; montre en direct ce que mesure chaque calculateur, et le plan d'entretien de la machine avec ce qui reste à chaque entretien
 - Maintenir R près d'un véhicule pour un contrôle avant prise de poste : niveaux, radiateur, filtre à air, graissage
 - La soufflette nettoie le bloc de refroidissement et retire la poussière superficielle du filtre à air
 - Ventilateur réversible (option) : chasse la poussière du radiateur tout seul ou à la touche, sans soufflette ; le filtre à air a toujours besoin de la soufflette
@@ -324,6 +328,7 @@ Changelog 1.0.0.0-beta.5 :
 - Ajout d'un tableau de bord à écran et de codes défaut aux tracteurs à variation continue de 1996 à 1999
 - Ajout de la commande du relevage, des distributeurs et des codes défaut manquants à la valise de diagnostic
 - Ajout d'une page Mesures à la valise de diagnostic, avec les valeurs en direct de chaque calculateur
+- Ajout d'une page Données d'entretien à la valise de diagnostic, avec l'échéance et le contenu de chaque entretien
 - Ajout du voyant moteur pour un embrayage de ventilateur usé sur les machines à partir de 2006
 - Ajout du voyant moteur pour un filtre à air colmaté
 - Ajout d'une alerte d'huile hydraulique basse sur les machines à calculateurs
@@ -357,6 +362,7 @@ Changelog 1.0.0.0-beta.5 :
 - Correction de la mise en route d'une prise de force qui usait les embrayages avant et arrière
 - Correction d'un second outil sur la même prise de force compté comme un engagement de plus
 - Correction des pièces remplacées qui gardaient les causes d'usure de l'ancienne dans la fenêtre de debug
+- Correction d'un entretien à peine dépassé qui refusait la garantie
 ]]></fr>
 
     </description>

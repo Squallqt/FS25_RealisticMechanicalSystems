@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="全システムスキャン"/>
         <text name="rms_diagnostic_menu_measurements" text="測定値"/>
         <text name="rms_diagnostic_measurements_hint" text="リストから制御ユニットを選び、リアルタイムの測定値を読み取ってください"/>
+        <text name="rms_diagnostic_menu_maintenance" text="メンテナンスデータ"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlueまたは粒子状物質フィルター付きのエンジンには、%sのエンジンオイルが必要です。"/>
         <text name="rms_diagnostic_connect" text="接続"/>
         <text name="rms_diagnostic_disconnect" text="切断"/>
         <text name="rms_diagnostic_licence_end" text="ライセンス期限：%s（%d年目）"/>

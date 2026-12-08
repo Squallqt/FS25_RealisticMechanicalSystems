@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Skanning av alle systemer"/>
         <text name="rms_diagnostic_menu_measurements" text="Målinger"/>
         <text name="rms_diagnostic_measurements_hint" text="Velg en styreenhet i listen for å lese målingene i sanntid"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Vedlikeholdsdata"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Med AdBlue eller partikkelfilter kreves motorolje %s."/>
         <text name="rms_diagnostic_connect" text="Koble til"/>
         <text name="rms_diagnostic_disconnect" text="Koble fra"/>
         <text name="rms_diagnostic_licence_end" text="Lisensen utløper: %s, år %d"/>

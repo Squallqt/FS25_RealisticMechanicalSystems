@@ -738,7 +738,8 @@ local LOG_CONDITION_ATTRIBUTES = {
     { "odometerKilometers", "FLOAT", "Odometer Reading (km)" },
     { "age", "FLOAT", "Age of the machine in months" },
     { "condition", "FLOAT", "Overall condition" },
-    { "service", "FLOAT", "Engine oil service clock" },
+    { "service", "FLOAT", "Service level of a log without serviceProgress, read once" },
+    { "serviceProgress", "FLOAT", "Intervals the most advanced service clock had run" },
     { "activeBreakdowns", "STRING", "Breakdowns on the machine, encoded" },
     { "selectedBreakdowns", "STRING", "Breakdowns chosen for repair" },
     { "activeEffects", "STRING", "Effects the breakdowns had" },
@@ -878,7 +879,6 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "completeService", RealisticMechanicalSystems.completeService)
     SpecializationUtil.registerFunction(vehicleType, "cancelService", RealisticMechanicalSystems.cancelService)
 
-    SpecializationUtil.registerFunction(vehicleType, "getServiceLevel", RealisticMechanicalSystems.getServiceLevel)
     SpecializationUtil.registerFunction(vehicleType, "getConditionLevel", RealisticMechanicalSystems.getConditionLevel)
     SpecializationUtil.registerFunction(vehicleType, "updateServiceLevel", RealisticMechanicalSystems.updateServiceLevel)
     SpecializationUtil.registerFunction(vehicleType, "updateConditionLevel", RealisticMechanicalSystems.updateConditionLevel)
@@ -948,13 +948,14 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClocks", RealisticMechanicalSystems.getServiceClocks)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClockHours", RealisticMechanicalSystems.getServiceClockHours)
     SpecializationUtil.registerFunction(vehicleType, "readServiceClock", RealisticMechanicalSystems.readServiceClock)
-    SpecializationUtil.registerFunction(vehicleType, "getServiceClockLevel", RealisticMechanicalSystems.getServiceClockLevel)
+    SpecializationUtil.registerFunction(vehicleType, "getServiceProgress", RealisticMechanicalSystems.getServiceProgress)
     SpecializationUtil.registerFunction(vehicleType, "getServiceSchedule", RealisticMechanicalSystems.getServiceSchedule)
     SpecializationUtil.registerFunction(vehicleType, "getNextServiceClock", RealisticMechanicalSystems.getNextServiceClock)
     SpecializationUtil.registerFunction(vehicleType, "getServiceCountdown", RealisticMechanicalSystems.getServiceCountdown)
     SpecializationUtil.registerFunction(vehicleType, "getDueMaintenanceType", RealisticMechanicalSystems.getDueMaintenanceType)
     SpecializationUtil.registerFunction(vehicleType, "getMaintenanceTypes", RealisticMechanicalSystems.getMaintenanceTypes)
     SpecializationUtil.registerFunction(vehicleType, "getMaintenanceLevelInterval", RealisticMechanicalSystems.getMaintenanceLevelInterval)
+    SpecializationUtil.registerFunction(vehicleType, "readMaintenanceLevel", RealisticMechanicalSystems.readMaintenanceLevel)
     SpecializationUtil.registerFunction(vehicleType, "getLastServiceOptions", RealisticMechanicalSystems.getLastServiceOptions)
     SpecializationUtil.registerFunction(vehicleType, "getPerformedServiceCount", RealisticMechanicalSystems.getPerformedServiceCount)
     
@@ -1938,18 +1939,6 @@ function RealisticMechanicalSystems.onPlayerEnterVehicle(self, superFunc, ...)
     local temperature = RMS_Thermal.getEngineTemperature(self)
     superFunc(self, ...)
     RMS_Thermal.setEngineTemperature(self, temperature)
-end
-
----Returns the level of the lowest service clock
--- @return float level service level
-function RealisticMechanicalSystems:getServiceLevel()
-    local spec = self.spec_RealisticMechanicalSystems
-    local serviceLevel = spec.baseServiceLevel
-    for _, clock in ipairs(self:getServiceClocks()) do
-        serviceLevel = math.min(serviceLevel, self:getServiceClockLevel(clock))
-    end
-
-    return serviceLevel
 end
 
 ---Returns the overall condition level

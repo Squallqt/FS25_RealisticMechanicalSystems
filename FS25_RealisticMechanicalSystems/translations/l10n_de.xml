@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Scan aller Systeme"/>
         <text name="rms_diagnostic_menu_measurements" text="Messwerte"/>
         <text name="rms_diagnostic_measurements_hint" text="Wähle ein Steuergerät aus der Liste, um seine Messwerte live abzulesen"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Wartungsdaten"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Mit AdBlue oder Partikelfilter ist Motoröl %s nötig."/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Trennen"/>
         <text name="rms_diagnostic_licence_end" text="Lizenzende: %s, Jahr %d"/>

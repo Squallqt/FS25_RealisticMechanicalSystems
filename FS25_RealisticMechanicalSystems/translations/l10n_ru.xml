@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Сканирование всех систем"/>
         <text name="rms_diagnostic_menu_measurements" text="Измерения"/>
         <text name="rms_diagnostic_measurements_hint" text="Выберите блок управления в списке, чтобы считать его измерения в реальном времени"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Данные техобслуживания"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="При AdBlue или сажевом фильтре нужно моторное масло %s."/>
         <text name="rms_diagnostic_connect" text="Подключить"/>
         <text name="rms_diagnostic_disconnect" text="Отключить"/>
         <text name="rms_diagnostic_licence_end" text="Окончание лицензии: %s, год %d"/>

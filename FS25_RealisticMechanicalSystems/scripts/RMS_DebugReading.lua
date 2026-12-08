@@ -107,19 +107,19 @@ local function itemsRow(label, items)
     return {label = label, kind = ROW.ITEMS, items = items}
 end
 
----Returns the level of the service clock covering a system
+---Returns how far the service clock covering a system has run
 -- @param table vehicle vehicle
 -- @param string systemKey key of the system
--- @return float level service level, 1 without a clock
-local function getServiceLevel(vehicle, systemKey)
+-- @return float progress intervals run, 0 without a clock
+local function getServiceProgress(vehicle, systemKey)
     for _, clock in ipairs(vehicle:getServiceClocks()) do
         for _, covered in ipairs(clock.systems) do
             if covered == systemKey then
-                return vehicle:getServiceClockLevel(clock)
+                return vehicle:readServiceClock(clock).progress
             end
         end
     end
-    return 1
+    return 0
 end
 
 ---Returns the name of the current weather
@@ -151,7 +151,7 @@ end
 
 -- alias={name, short name, measure(factors, spec, vehicle, system)}
 local CAUSES = {
-    sf = {"Service overdue", "service", function(_, _, vehicle, systemKey) return "service " .. pct(getServiceLevel(vehicle, systemKey)) end},
+    sf = {"Service overdue", "service", function(_, _, vehicle, systemKey) return string.format("service %.2f intervals", getServiceProgress(vehicle, systemKey)) end},
     mlf = {"Engine load", "load", function(f) return pct(f.dynamicMotorLoad) .. " load" end},
     aicf = {"Air filter", "air filter", function(_, spec) return pct(spec.airFilterClogging) .. " clogged" end},
     cmf = {"Cold engine worked", "cold", function(f) return string.format("%.0f °C engine", f.engineTemperature) end},
@@ -346,12 +346,14 @@ local function readService(vehicle, spec, groups)
     local R = RealisticMechanicalSystems
     local rows = {}
     local names = {engine = "Engine oil", transmission = "Transmission", hydraulic = "Hydraulic", coolant = "Coolant"}
-    local due = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
     for _, clock in ipairs(vehicle:getServiceClocks()) do
         local reading = vehicle:readServiceClock(clock)
-        local left = string.format("%.1f h or %d months", reading.interval - reading.used, reading.months - reading.monthsRun)
-        table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, level = vehicle:getServiceClockLevel(clock), due = due,
-            overdue = reading.overdue, left = reading.overdue and "overdue" or left .. " left"})
+        local left = string.format("%.1f h or %d months left", reading.interval - reading.used, reading.months - reading.monthsRun)
+        if reading.overdue then
+            left = string.format("overdue by %.2f intervals%s", reading.progress - 1, reading.isNeglected and ", neglected" or "")
+        end
+        table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, remaining = RMS_Utils.getServiceIntervalRemainingRatio(reading.progress),
+            overdue = reading.overdue, left = left})
     end
     if spec.isVehicleNeedLubricate then
         table.insert(rows, itemsRow("Greasing", {item("points due", tostring(spec.greasingDuePoints or 0)),
@@ -389,7 +391,7 @@ local function readService(vehicle, spec, groups)
     else
         table.insert(rows, itemsRow("Report", {item("", "none")}))
     end
-    groups["Service"] = {rows = rows, note = string.format("white mark: due at %s", pct(due))}
+    groups["Service"] = {rows = rows}
 end
 
 ---Returns the shares of normal wear and of each cause in a system
@@ -1381,7 +1383,7 @@ local function readMachine(vehicle, spec, reading, readCodes)
     for _, group in ipairs(RMS_DebugReading.GROUPS) do
         local read = groups[group.title]
         if read ~= nil then
-            table.insert(reading.machine, {title = group.title, column = group.column, note = read.note or "", rows = read.rows})
+            table.insert(reading.machine, {title = group.title, column = group.column, rows = read.rows})
         end
     end
 end
@@ -1465,11 +1467,11 @@ local SCHEMA = {fields = {
         {"progressText", "string"}, {"repairs", STRINGS}, {"inspections", STRINGS},
         {"renewed", {list = {fields = {{"name", "string"}, {"from", "float"}, {"to", "float"}}}}},
         {"serviceTo", {list = {fields = {{"name", "string"}, {"from", "float"}, {"to", "float"}}}}}}}},
-    {"machine", {list = {fields = {{"title", "string"}, {"column", "byte"}, {"note", "string"},
+    {"machine", {list = {fields = {{"title", "string"}, {"column", "byte"},
         {"rows", {list = {fields = {{"label", "string"}, {"kind", "byte"}, {"items", ITEMS}, {"net", "float"}, {"unit", "string"},
         {"flows", {list = {fields = {{"name", "string"}, {"value", "float"}}}}},
         {"gauges", {list = {fields = {{"label", "string"}, {"share", "float"}, {"value", "string"}, {"note", "string"}, {"alert", "bool"}}}}},
-        {"caption", "string"}, {"level", "float"}, {"due", "float"}, {"left", "string"}, {"overdue", "bool"}}}}}}}}}
+        {"caption", "string"}, {"remaining", "float"}, {"left", "string"}, {"overdue", "bool"}}}}}}}}}
 }}
 
 local EMPTY = {string = "", float = 0, byte = 0}

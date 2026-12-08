@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Scanning af alle systemer"/>
         <text name="rms_diagnostic_menu_measurements" text="Målinger"/>
         <text name="rms_diagnostic_measurements_hint" text="Vælg en styreenhed på listen for at aflæse dens målinger live"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Vedligeholdelsesdata"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Med AdBlue eller partikelfilter skal der bruges motorolie %s."/>
         <text name="rms_diagnostic_connect" text="Tilslut"/>
         <text name="rms_diagnostic_disconnect" text="Afbryd"/>
         <text name="rms_diagnostic_licence_end" text="Licensen udløber: %s, år %d"/>

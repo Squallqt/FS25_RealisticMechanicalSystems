@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Kaikkien järjestelmien skannaus"/>
         <text name="rms_diagnostic_menu_measurements" text="Mittaukset"/>
         <text name="rms_diagnostic_measurements_hint" text="Valitse ohjausyksikkö luettelosta nähdäksesi sen mittaukset reaaliajassa"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Huoltotiedot"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBluen tai hiukkassuodattimen kanssa tarvitaan %s-moottoriöljyä."/>
         <text name="rms_diagnostic_connect" text="Yhdistä"/>
         <text name="rms_diagnostic_disconnect" text="Katkaise"/>
         <text name="rms_diagnostic_licence_end" text="Lisenssi päättyy: %s, vuosi %d"/>

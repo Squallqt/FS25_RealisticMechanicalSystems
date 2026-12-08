@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Scanarea tuturor sistemelor"/>
         <text name="rms_diagnostic_menu_measurements" text="Măsurători"/>
         <text name="rms_diagnostic_measurements_hint" text="Alege o unitate de comandă din listă pentru a-i citi măsurătorile în timp real"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Date de întreținere"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Cu AdBlue sau filtru de particule, este nevoie de ulei de motor %s."/>
         <text name="rms_diagnostic_connect" text="Conectează"/>
         <text name="rms_diagnostic_disconnect" text="Deconectează"/>
         <text name="rms_diagnostic_licence_end" text="Sfârșitul licenței: %s, anul %d"/>

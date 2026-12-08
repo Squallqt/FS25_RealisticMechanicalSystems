@@ -439,7 +439,7 @@ local function collectServiceClockTargets(vehicle, requirements)
 
         if isChanged then
             startLevels[clock.key] = spec[clock.levelKey]
-            targetLevels[clock.key] = spec.baseServiceLevel
+            targetLevels[clock.key] = 1 -- fresh oil
         end
     end
 
@@ -1295,7 +1295,7 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
             odometerKilometers = RMS_Utils.getOdometerKilometers(self),
             age = self.age,
             condition = self:getConditionLevel(),
-            service = self:getServiceLevel(),
+            serviceProgress = self:getServiceProgress(),
             systems = systemsSnapshot,
             partWear = RMS_Utils.shallowCopy(spec.partWear),
             batterySoc = spec.batterySoc,
@@ -1404,19 +1404,15 @@ function RealisticMechanicalSystems:getLastInspectedCondition()
     return 1.0
 end
 
----Returns the service level the reference report recorded
--- @return float service service level, 0 without a log, 1 without a report
--- @return boolean? isComplete true from a complete report
+---Returns how far the services had run when the reference report was made
+-- @return float? progress intervals the most advanced service clock had run, nil without a report
+-- @return boolean? isComplete true from a complete report, nil without a report
 function RealisticMechanicalSystems:getLastInspectedService()
-    if #self.spec_RealisticMechanicalSystems.maintenanceLog == 0 then
-        return 0
-    end
-
     local report = RealisticMechanicalSystems.getReferenceReport(self, true)
     if report ~= nil then
-        return report.conditionData.service, RealisticMechanicalSystems.getIsCompleteReport(report)
+        return report.conditionData.serviceProgress, RealisticMechanicalSystems.getIsCompleteReport(report)
     end
-    return 1.0
+    return nil, nil
 end
 
 ---Tells how old the newest inspection report is, and whether it still holds
@@ -1447,8 +1443,7 @@ end
 ---Returns the service reference interval the player selected
 -- @return float hours interval in hour meter units
 function RealisticMechanicalSystems:getServiceReferenceInterval()
-    local spec = self.spec_RealisticMechanicalSystems
-    return (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD) / RMS_Config.CORE.BASE_SERVICE_WEAR
+    return (1 - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD) / RMS_Config.CORE.BASE_SERVICE_WEAR
 end
 
 ---Returns the programmed hours of a clock, engine oil by its year
@@ -1463,6 +1458,20 @@ function RealisticMechanicalSystems.getServiceProgramHours(vehicle, key)
         end
     end
     return RMS_Config.SERVICE_PROGRAM[key].hours
+end
+
+---Returns the progress past which an overdue clock starts wearing a system it serves
+-- @param table clock service clock
+-- @return float progress intervals run, the lowest start of wear among its systems
+local function getNeglectedProgress(clock)
+    local progress = math.huge
+    for _, systemKey in ipairs(clock.systems) do
+        local knee = RMS_Config.CORE.SERVICE_EXPIRED_KNEE[systemKey]
+        if knee ~= nil then
+            progress = math.min(progress, knee[1])
+        end
+    end
+    return progress
 end
 
 ---Returns the service clocks of the circuits present, a common sump once
@@ -1495,7 +1504,8 @@ function RealisticMechanicalSystems:getServiceClocks()
         end
     end
     for _, clock in ipairs(clocks) do
-        -- A missing calendar date must not reset hourly progress
+        clock.neglectedProgress = getNeglectedProgress(clock)
+        -- a missing calendar date must not reset hourly progress
         if spec.serviceCalendar[clock.key] == nil then spec.serviceCalendar[clock.key] = self.age end
     end
     spec.serviceClocks = clocks
@@ -1512,30 +1522,31 @@ end
 function RealisticMechanicalSystems:getServiceClockHours(clock)
     local spec = self.spec_RealisticMechanicalSystems
     local interval = self:getServiceReferenceInterval() * clock.intervalFactor
-    local share = (spec.baseServiceLevel - spec[clock.levelKey])
-        / (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD)
+    local share = (1 - spec[clock.levelKey]) / (1 - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD)
     return share * interval, interval
 end
 
 ---Reads where a clock stands, the furthest of its hours and its months
 -- @param table clock service clock
--- @return table reading clock, hours run and interval, months run and limit, progress, overdue, months leading
+-- @return table reading clock, hours run and interval, months run and limit, progress, overdue, neglected past the wear, months leading
 function RealisticMechanicalSystems:readServiceClock(clock)
     local used, interval = self:getServiceClockHours(clock)
     local monthsRun = math.max(self.age - self.spec_RealisticMechanicalSystems.serviceCalendar[clock.key], 0)
     local hourlyShare, calendarShare = used / interval, monthsRun / clock.months
     local progress = math.max(hourlyShare, calendarShare)
     return {clock = clock, used = used, interval = interval, monthsRun = monthsRun, months = clock.months,
-        progress = progress, overdue = progress >= 1, isCalendarLeading = calendarShare > hourlyShare}
+        progress = progress, overdue = progress >= 1, isNeglected = progress > clock.neglectedProgress,
+        isCalendarLeading = calendarShare > hourlyShare}
 end
 
----Returns the level of a clock, the worse of its hours and its calendar
--- @param table clock service clock
--- @return float level service level
-function RealisticMechanicalSystems:getServiceClockLevel(clock)
-    local spec = self.spec_RealisticMechanicalSystems
-    local progress = self:readServiceClock(clock).progress
-    return math.max(spec.baseServiceLevel - progress * (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD), 0)
+---Returns how far the most advanced service clock has run
+-- @return float progress intervals run, 1 at the due date, 0 without a clock
+function RealisticMechanicalSystems:getServiceProgress()
+    local progress = 0
+    for _, clock in ipairs(self:getServiceClocks()) do
+        progress = math.max(progress, self:readServiceClock(clock).progress)
+    end
+    return progress
 end
 
 ---Tells whether another clock falls due first, sooner in hours or months and not later in the other
@@ -1643,6 +1654,22 @@ function RealisticMechanicalSystems:getMaintenanceLevelInterval(maintenanceType)
         / RMS_Config.SERVICE_REFERENCE_HOURS
 end
 
+---Reads the clock a maintenance level is the first to change, the furthest along of them
+-- @param string maintenanceType RealisticMechanicalSystems.MAINTENANCE_TYPES
+-- @return table? reading clock reading, nil without a clock of this level
+function RealisticMechanicalSystems:readMaintenanceLevel(maintenanceType)
+    local result = nil
+    for _, clock in ipairs(self:getServiceClocks()) do
+        if RealisticMechanicalSystems.MAINTENANCE_TYPES[clock.maintenanceType] == maintenanceType then
+            local reading = self:readServiceClock(clock)
+            if result == nil or reading.progress > result.progress then
+                result = reading
+            end
+        end
+    end
+    return result
+end
+
 ---Returns the options of the newest service
 -- @return string? optionOne first option of the service
 -- @return string? optionTwo second option of the service
@@ -1701,9 +1728,9 @@ function RealisticMechanicalSystems.getIsWithinWarrantyLimits(vehicle)
     return vehicle.age < months and RealisticMechanicalSystems.getRealOperatingHours(vehicle) < hours
 end
 
----Tells whether the service or the greasing of a fault's part is overdue
+---Tells whether the greasing of a fault's part is late or its service neglected, overdue past the wear it starts
 -- @param string breakdownId breakdown
--- @return boolean isOverdue true when overdue
+-- @return boolean isOverdue true when late or neglected
 function RealisticMechanicalSystems:getIsWarrantyServiceOverdue(breakdownId)
     local entry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
     local causes = entry.causes
@@ -1719,7 +1746,7 @@ function RealisticMechanicalSystems:getIsWarrantyServiceOverdue(breakdownId)
     end
     local system = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, entry.system)
     for _, clock in ipairs(self:getServiceClocks()) do
-        if table.hasElement(clock.systems, system) and self:readServiceClock(clock).overdue then
+        if table.hasElement(clock.systems, system) and self:readServiceClock(clock).isNeglected then
             return true
         end
     end

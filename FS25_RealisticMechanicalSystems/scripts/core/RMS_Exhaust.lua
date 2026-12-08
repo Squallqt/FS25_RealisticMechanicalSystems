@@ -316,9 +316,8 @@ function RMS_Exhaust.calculateTargets(input)
     end
     sootContinuous = sootContinuous + math.min(cloggingCurve, 1) * sootConfig.AIR_FILTER_MAX * fuelDelivery
 
-    local serviceLoss = 1 - input.serviceLevel
     sootContinuous = sootContinuous
-        + getRamp(serviceLoss, sootConfig.SERVICE_THRESHOLD, 1) * sootConfig.SERVICE_MAX * fuelDelivery
+        + getRamp(input.serviceProgress, sootConfig.SERVICE_THRESHOLD, sootConfig.SERVICE_FULL) * sootConfig.SERVICE_MAX * fuelDelivery
 
     local breakdownFactor = math.max(eraFactor, config.ERA_BREAKDOWN_FLOOR)
     local sootBreakdown = input.sootEffect * sootConfig.BREAKDOWN_MAX
@@ -477,12 +476,12 @@ local function getPeakPowerKw(vehicle)
     return getNumber(vehicle:getMotor().peakMotorPower, 0, 0)
 end
 
----Returns the service level of the engine oil, the worse of its hours and its months
+---Returns how far the engine oil has run, the furthest of its hours and its months
 -- @param table vehicle vehicle
--- @return float level service level
-local function getEngineOilServiceLevel(vehicle)
+-- @return float progress intervals run
+local function getEngineOilServiceProgress(vehicle)
     -- a combustion engine's first clock is its engine oil's
-    return vehicle:getServiceClockLevel(vehicle:getServiceClocks()[1])
+    return vehicle:readServiceClock(vehicle:getServiceClocks()[1]).progress
 end
 
 ---Tells whether a Stage V diesel carries a particulate filter
@@ -2285,7 +2284,7 @@ function RMS_Exhaust.update(vehicle)
         hasTurbo = state.hasTurbo,
         boost = getBoost(vehicle, state),
         airFilterClogging = spec.airFilterClogging,
-        serviceLevel = getEngineOilServiceLevel(vehicle),
+        serviceProgress = getEngineOilServiceProgress(vehicle),
         engineTemperature = engineTemperature,
         isStarting = motorState == MotorState.STARTING,
         preheatSeverity = preheatSeverity,

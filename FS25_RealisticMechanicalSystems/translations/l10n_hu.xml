@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Minden rendszer átvizsgálása"/>
         <text name="rms_diagnostic_menu_measurements" text="Mérések"/>
         <text name="rms_diagnostic_measurements_hint" text="Válassz egy vezérlőegységet a listából, és olvasd le az élő mérési értékeit"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Karbantartási adatok"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue vagy részecskeszűrő esetén %s motorolaj szükséges."/>
         <text name="rms_diagnostic_connect" text="Csatlakoztatás"/>
         <text name="rms_diagnostic_disconnect" text="Leválasztás"/>
         <text name="rms_diagnostic_licence_end" text="Licenc vége: %s, %d. év"/>

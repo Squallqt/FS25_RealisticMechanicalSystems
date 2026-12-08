@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="全系统扫描"/>
         <text name="rms_diagnostic_menu_measurements" text="测量值"/>
         <text name="rms_diagnostic_measurements_hint" text="从列表中选择一个控制单元，读取其实时测量值"/>
+        <text name="rms_diagnostic_menu_maintenance" text="保养数据"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="使用 AdBlue 或装有颗粒捕集器的发动机必须使用 %s 机油。"/>
         <text name="rms_diagnostic_connect" text="连接"/>
         <text name="rms_diagnostic_disconnect" text="断开"/>
         <text name="rms_diagnostic_licence_end" text="许可证到期：%s，第%d年"/>

@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Varredura de todos os sistemas"/>
         <text name="rms_diagnostic_menu_measurements" text="Medições"/>
         <text name="rms_diagnostic_measurements_hint" text="Escolha uma unidade de controle na lista para ler suas medições em tempo real"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Dados de manutenção"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Com AdBlue ou filtro de partículas, use óleo de motor %s."/>
         <text name="rms_diagnostic_connect" text="Conectar"/>
         <text name="rms_diagnostic_disconnect" text="Desconectar"/>
         <text name="rms_diagnostic_licence_end" text="Fim da licença: %s, ano %d"/>

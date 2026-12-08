@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="All Systems Scan"/>
         <text name="rms_diagnostic_menu_measurements" text="Measurements"/>
         <text name="rms_diagnostic_measurements_hint" text="Select a controller from the list to read its live measurements"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Maintenance Data"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="With AdBlue or a particulate filter, the engine needs %s oil."/>
         <text name="rms_diagnostic_connect" text="Connect"/>
         <text name="rms_diagnostic_disconnect" text="Disconnect"/>
         <text name="rms_diagnostic_licence_end" text="License ends: %s, year %d"/>

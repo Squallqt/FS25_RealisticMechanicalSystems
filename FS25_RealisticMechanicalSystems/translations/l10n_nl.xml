@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Scan van alle systemen"/>
         <text name="rms_diagnostic_menu_measurements" text="Metingen"/>
         <text name="rms_diagnostic_measurements_hint" text="Kies een regeleenheid uit de lijst om de metingen live uit te lezen"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Onderhoudsgegevens"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Met AdBlue of een roetfilter is motorolie %s nodig."/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Loskoppelen"/>
         <text name="rms_diagnostic_licence_end" text="Einde licentie: %s, jaar %d"/>

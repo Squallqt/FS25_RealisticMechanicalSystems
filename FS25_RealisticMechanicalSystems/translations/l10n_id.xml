@@ -985,6 +985,8 @@
         <text name="rms_diagnostic_menu_scan" text="Pindai Semua Sistem"/>
         <text name="rms_diagnostic_menu_measurements" text="Pengukuran"/>
         <text name="rms_diagnostic_measurements_hint" text="Pilih unit kontrol dari daftar untuk membaca pengukuran langsungnya"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Data Perawatan"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Dengan AdBlue atau filter partikulat, gunakan oli mesin %s."/>
         <text name="rms_diagnostic_connect" text="Hubungkan"/>
         <text name="rms_diagnostic_disconnect" text="Putuskan"/>
         <text name="rms_diagnostic_licence_end" text="Lisensi berakhir: %s, tahun %d"/>

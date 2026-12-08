@@ -117,13 +117,13 @@ RMS_Fluids.COMMON_SUMP_TEXT_KEY = "rms_fluid_circuit_transmissionHydraulic"
 
 RMS_Fluids.PRODUCTS = {
     MOTOREX_FARMER_PRO_10W40 = {
-        brand = "MOTOREX", name = "Farmer Pro SAE 10W/40",
+        brand = "MOTOREX", name = "Farmer Pro SAE 10W/40", grade = "10W-40",
         storePrices = { [5] = 47, [20] = 123, [200] = 1076 },
         isLowAsh = true,
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_FARMER_UNI_15W40 = {
-        brand = "MOTOREX", name = "Farmer UNI SAE 15W/40",
+        brand = "MOTOREX", name = "Farmer UNI SAE 15W/40", grade = "15W-40",
         storePrices = { [5] = 37, [20] = 96, [200] = 836 },
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 200 }
     },
@@ -138,12 +138,12 @@ RMS_Fluids.PRODUCTS = {
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 200 }
     },
     MOTUL_AGRI_TEKNO_15W40 = {
-        brand = "MOTUL", name = "AGRI TEKNO 15W-40",
+        brand = "MOTUL", name = "AGRI TEKNO 15W-40", grade = "15W-40",
         storePrices = { [5] = 29, [20] = 91, [208] = 827 },
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_AGRI_TEKNO_LA_10W40 = {
-        brand = "MOTUL", name = "AGRI TEKNO LA 10W-40",
+        brand = "MOTUL", name = "AGRI TEKNO LA 10W-40", grade = "10W-40",
         storePrices = { [5] = 43, [20] = 134, [208] = 1217 },
         isLowAsh = true,
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 208 }
@@ -159,13 +159,13 @@ RMS_Fluids.PRODUCTS = {
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 208 }
     },
     FUCHS_AGRIFARM_MOT_XLA_10W40 = {
-        brand = "FUCHS", name = "Agrifarm MOT X-LA 10W40",
+        brand = "FUCHS", name = "Agrifarm MOT X-LA 10W40", grade = "10W-40",
         storePrices = { [5] = 35, [20] = 109, [205] = 973 },
         isLowAsh = true,
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_AGRIFARM_MOT_15W40 = {
-        brand = "FUCHS", name = "Agrifarm MOT 15W-40",
+        brand = "FUCHS", name = "Agrifarm MOT 15W-40", grade = "15W-40",
         storePrices = { [5] = 25, [20] = 95, [205] = 834 },
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 205 }
     },
@@ -669,6 +669,21 @@ end
 -- @return boolean isSuited true when it suits
 function RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit)
     return circuit ~= "engineOil" or RMS_Fluids.PRODUCTS[productKey].isLowAsh == true or not RMS_Fluids.getNeedsLowAshOil(vehicle)
+end
+
+---Returns the grades of the engine oils that suit a machine
+-- @param table vehicle vehicle
+-- @return table grades grades, in order
+function RMS_Fluids.getEngineOilGrades(vehicle)
+    local grades = {}
+    for productKey, product in pairs(RMS_Fluids.PRODUCTS) do
+        if product.grade ~= nil and RMS_Fluids.getIsProductSuited(vehicle, productKey, "engineOil")
+            and not table.hasElement(grades, product.grade) then
+            table.insert(grades, product.grade)
+        end
+    end
+    table.sort(grades)
+    return grades
 end
 
 ---Returns the share of its oil interval the oil in an engine keeps

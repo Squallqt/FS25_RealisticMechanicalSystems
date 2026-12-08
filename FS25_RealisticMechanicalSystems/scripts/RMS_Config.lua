@@ -1431,7 +1431,8 @@ RMS_Config = {
             TRANSIENT_MAX = 0.50,
             AIR_FILTER_KNEE = 0.50,
             AIR_FILTER_MAX = 0.30,
-            SERVICE_THRESHOLD = 0.50,
+            SERVICE_THRESHOLD = 1.0,
+            SERVICE_FULL = 2.0,
             SERVICE_MAX = 0.10,
             BREAKDOWN_MAX = 1.00
         },

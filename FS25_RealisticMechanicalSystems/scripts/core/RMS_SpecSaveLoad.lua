@@ -260,7 +260,7 @@ local LOG_CONDITION_XML = {
     { name = "odometerKilometers" },
     { name = "age", default = 0 },
     { name = "condition", default = 1 },
-    { name = "service", default = 1 },
+    { name = "serviceProgress" },
     { name = "systems", default = "",
         write = function(data) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(data.systems)) end,
         read = function(value) return keepKnownSystems(RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(value))) end },
@@ -461,12 +461,11 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.isVehicleNeedLubricate = false
     self.spec_RealisticMechanicalSystems.isVehicleNeedBlowOut = false
 
-    self.spec_RealisticMechanicalSystems.baseServiceLevel = 1.0
     self.spec_RealisticMechanicalSystems.baseConditionLevel = 1.0
-    self.spec_RealisticMechanicalSystems.serviceLevel = self.spec_RealisticMechanicalSystems.baseServiceLevel
-    self.spec_RealisticMechanicalSystems.transmissionServiceLevel = self.spec_RealisticMechanicalSystems.baseServiceLevel
-    self.spec_RealisticMechanicalSystems.coolantServiceLevel = self.spec_RealisticMechanicalSystems.baseServiceLevel
-    self.spec_RealisticMechanicalSystems.hydraulicServiceLevel = self.spec_RealisticMechanicalSystems.baseServiceLevel
+    self.spec_RealisticMechanicalSystems.serviceLevel = 1.0
+    self.spec_RealisticMechanicalSystems.transmissionServiceLevel = 1.0
+    self.spec_RealisticMechanicalSystems.coolantServiceLevel = 1.0
+    self.spec_RealisticMechanicalSystems.hydraulicServiceLevel = 1.0
     self.spec_RealisticMechanicalSystems.serviceCalendar = {}
     self.spec_RealisticMechanicalSystems.warrantyPlan = 1
     self.spec_RealisticMechanicalSystems.partWarranty = {}
@@ -922,6 +921,11 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
             local entry = { conditionData = {} }
             readLogFields(xmlFile, entryKey, entry, LOG_ENTRY_XML)
             readLogFields(xmlFile, conditionKey, entry.conditionData, LOG_CONDITION_XML)
+            -- a log without the progress holds a service level, 1 fresh and the threshold at the due date
+            if entry.conditionData.serviceProgress == nil then
+                local level = xmlFile:getValue(conditionKey .. "#service", 1)
+                entry.conditionData.serviceProgress = (1 - level) / (1 - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD)
+            end
             countUnknownCausesAsNormal(entry.conditionData)
             table.insert(spec.maintenanceLog, entry)
         end
