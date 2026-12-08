@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Ore de funcționare"/>
         <text name="rms_odometer_label" text="Kilometraj"/>
         <text name="rms_odometer_not_recorded" text="Neînregistrat"/>
-        <text name="rms_ws_label_service" text="Nivel de întreținere"/>
+        <text name="rms_ws_label_service" text="Întreținere"/>
         <text name="rms_ws_label_condition" text="Stare"/>
         <text name="rms_ws_label_reliability" text="Fiabilitate"/>
         <text name="rms_reliability_average" text="Medie"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="An de lansare necunoscut"/>
         <text name="rms_shop_category_maintenance" text="Întreținere"/>
         <text name="rms_owner_care_careful" text="Întreținere atentă"/>
-        <text name="rms_owner_care_regular" text="Întreținere regulată"/>
+        <text name="rms_owner_care_irregular" text="Întreținere neregulată"/>
         <text name="rms_owner_care_neglected" text="Întreținere neglijată"/>
         <text name="rms_ws_label_maintenance_count" text="Întrețineri efectuate"/>
         <text name="rms_ws_label_overhaul_count" text="Recondiționări efectuate"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Reparație"/>
         <text name="rms_spec_state_refill" text="Completare"/>
         <text name="rms_spec_state_recommended" text="Recomandat"/>
-        <text name="rms_spec_state_required" text="Necesar"/>
+        <text name="rms_spec_state_due_soon" text="În curând"/>
         <text name="rms_spec_state_inspection" text="Inspecție"/>
         <text name="rms_spec_state_maintenance" text="Întreținere"/>
         <text name="rms_spec_state_overhaul" text="Recondiționare"/>
         <text name="rms_spec_state_bodywork" text="Vopsire"/>
         <text name="rms_spec_state_remap" text="Resoftare motor"/>
-        <text name="rms_spec_state_overdue" text="Restant"/>
-        <text name="rms_spec_state_optimal" text="Optim"/>
+        <text name="rms_spec_state_overdue" text="Restantă"/>
+        <text name="rms_spec_state_up_to_date" text="La zi"/>
         <text name="rms_spec_state_bad" text="Slabă"/>
         <text name="rms_spec_state_excellent" text="Excelentă"/>
         <text name="rms_spec_state_good" text="Bună"/>
-        <text name="rms_spec_state_service_good" text="Bun"/>
-        <text name="rms_spec_state_normal" text="Normală"/>
+        <text name="rms_spec_state_fair" text="Medie"/>
         <text name="rms_spec_state_terrible" text="Foarte slabă"/>
         <text name="rms_spec_state_unknown" text="Necunoscut"/>
         <text name="rms_spec_part_types_used" text="Folosită"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Reglaj: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Înlocuire preventivă în atelier"/>
         <text name="rms_report_overall_assessment_title" text="Evaluarea generală a stării"/>
-        <text name="rms_report_overall_assessment_condition" text="Nivelul stării"/>
         <text name="rms_report_recommendations_title" text="Concluzie și recomandări"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Au fost detectate avarii active. Se recomandă repararea standard a tuturor acestor avarii."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Au fost detectate consumabile defecte. Repetă întreținerea pentru a le înlocui."/>
         <text name="rms_report_recommendation_defective_parts" text="Au fost detectate piese de schimb defecte: %s. Se recomandă înlocuirea preventivă pentru a evita o avarie bruscă."/>
         <text name="rms_report_recommendation_quick_fix" text="Au fost detectate reparații provizorii: %s. Se recomandă o înlocuire standard cât mai curând posibil."/>
-        <text name="rms_report_recommendation_service_due" text="Pragul intervalului de întreținere a fost atins. Efectuează întreținerea."/>
+        <text name="rms_report_recommendation_service_due" text="Se apropie întreținerea. Planific-o."/>
         <text name="rms_report_recommendation_service_urgent" text="Intervalul de întreținere a fost depășit. Efectuează fără întârziere întreținerea."/>
         <text name="rms_report_recommendation_system_overhaul" text="A fost detectată o degradare critică la acest sistem: %s. Efectuează o recondiționare parțială."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Risc crescut de avarie la acest sistem: %s. Revizia %s îi reface reglajele și reduce riscul."/>
         <text name="rms_report_recommendation_overhaul" text="A fost detectată degradarea componentelor principale. Efectuează o recondiționare."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Au fost detectate semne ale unei utilizări prea intense. Îmbunătățește condițiile de exploatare."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Utilajul s-a uzat mai repede decât normal. Vezi cauzele în acest raport."/>
         <text name="rms_report_recommendation_all_ok" text="Nicio recomandare specială. Vehiculul este în stare de funcționare."/>
-        <text name="rms_report_state_optimal" text="Optimă"/>
-        <text name="rms_report_state_normal" text="Normală"/>
         <text name="rms_report_state_not_available" text="Indisponibil"/>
-        <text name="rms_report_state_degraded" text="Degradată"/>
-        <text name="rms_report_state_impaired" text="Afectată"/>
-        <text name="rms_report_state_critical" text="Critică"/>
         <text name="rms_report_risk_low" text="Scăzută"/>
         <text name="rms_report_risk_moderate" text="Moderată"/>
         <text name="rms_report_risk_high" text="Ridicată"/>

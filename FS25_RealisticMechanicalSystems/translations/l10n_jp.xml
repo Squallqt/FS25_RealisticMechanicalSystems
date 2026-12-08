@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="稼働時間"/>
         <text name="rms_odometer_label" text="走行距離"/>
         <text name="rms_odometer_not_recorded" text="記録なし"/>
-        <text name="rms_ws_label_service" text="メンテナンスレベル"/>
+        <text name="rms_ws_label_service" text="メンテナンス"/>
         <text name="rms_ws_label_condition" text="状態"/>
         <text name="rms_ws_label_reliability" text="信頼性"/>
         <text name="rms_reliability_average" text="平均的"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="発売年不明"/>
         <text name="rms_shop_category_maintenance" text="メンテナンス"/>
         <text name="rms_owner_care_careful" text="入念なメンテナンス"/>
-        <text name="rms_owner_care_regular" text="定期的なメンテナンス"/>
+        <text name="rms_owner_care_irregular" text="不定期なメンテナンス"/>
         <text name="rms_owner_care_neglected" text="不十分なメンテナンス"/>
         <text name="rms_ws_label_maintenance_count" text="メンテナンス回数"/>
         <text name="rms_ws_label_overhaul_count" text="オーバーホール回数"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="修理"/>
         <text name="rms_spec_state_refill" text="補給"/>
         <text name="rms_spec_state_recommended" text="推奨"/>
-        <text name="rms_spec_state_required" text="必要"/>
+        <text name="rms_spec_state_due_soon" text="期限間近"/>
         <text name="rms_spec_state_inspection" text="点検"/>
         <text name="rms_spec_state_maintenance" text="メンテナンス"/>
         <text name="rms_spec_state_overhaul" text="オーバーホール"/>
         <text name="rms_spec_state_bodywork" text="塗装"/>
         <text name="rms_spec_state_remap" text="エンジン書き換え"/>
         <text name="rms_spec_state_overdue" text="期限超過"/>
-        <text name="rms_spec_state_optimal" text="最適"/>
+        <text name="rms_spec_state_up_to_date" text="実施済み"/>
         <text name="rms_spec_state_bad" text="不良"/>
         <text name="rms_spec_state_excellent" text="非常に良好"/>
         <text name="rms_spec_state_good" text="良好"/>
-        <text name="rms_spec_state_service_good" text="良好"/>
-        <text name="rms_spec_state_normal" text="普通"/>
+        <text name="rms_spec_state_fair" text="普通"/>
         <text name="rms_spec_state_terrible" text="非常に不良"/>
         <text name="rms_spec_state_unknown" text="不明"/>
         <text name="rms_spec_part_types_used" text="中古"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · 調整：%s"/>
         <text name="rms_report_worn_part_replace" text="%s · 整備工場で予防交換"/>
         <text name="rms_report_overall_assessment_title" text="総合状態評価"/>
-        <text name="rms_report_overall_assessment_condition" text="状態レベル"/>
         <text name="rms_report_recommendations_title" text="結論と推奨事項"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="発生中の故障が検出されました。すべての故障に対する標準修理を推奨します。"/>
         <text name="rms_report_recommendation_repeat_maintenance" text="不良な消耗品が検出されました。交換するためにメンテナンスをやり直してください。"/>
         <text name="rms_report_recommendation_defective_parts" text="不良な交換部品が検出されました：%s。突然の故障を避けるため、予防交換を推奨します。"/>
         <text name="rms_report_recommendation_quick_fix" text="応急修理が検出されました：%s。できるだけ早く標準交換を行うことを推奨します。"/>
-        <text name="rms_report_recommendation_service_due" text="メンテナンス間隔のしきい値に達しました。メンテナンスを実施してください。"/>
+        <text name="rms_report_recommendation_service_due" text="メンテナンスの時期が近づいています。メンテナンスを計画してください。"/>
         <text name="rms_report_recommendation_service_urgent" text="メンテナンス間隔を超過しています。直ちにメンテナンスを実施してください。"/>
         <text name="rms_report_recommendation_system_overhaul" text="重大な劣化が検出されたシステム：%s。部分オーバーホールを実施してください。"/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="故障リスクが上昇しているシステム：%s。%s整備で再調整され、リスクが下がります。"/>
         <text name="rms_report_recommendation_overhaul" text="主要部品の劣化が検出されました。オーバーホールを実施してください。"/>
-        <text name="rms_report_recommendation_operating_conditions" text="過度に厳しい使用のきざしが検出されました。運転条件を改善してください。"/>
+        <text name="rms_report_recommendation_operating_conditions" text="機械の摩耗が通常より早く進んでいます。この報告書で原因を確認してください。"/>
         <text name="rms_report_recommendation_all_ok" text="特別な推奨事項はありません。車両は正常に作動します。"/>
-        <text name="rms_report_state_optimal" text="最適"/>
-        <text name="rms_report_state_normal" text="正常"/>
         <text name="rms_report_state_not_available" text="該当なし"/>
-        <text name="rms_report_state_degraded" text="劣化"/>
-        <text name="rms_report_state_impaired" text="損傷"/>
-        <text name="rms_report_state_critical" text="重大"/>
         <text name="rms_report_risk_low" text="低"/>
         <text name="rms_report_risk_moderate" text="中"/>
         <text name="rms_report_risk_high" text="高い"/>

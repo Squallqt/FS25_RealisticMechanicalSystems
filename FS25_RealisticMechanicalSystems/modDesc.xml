@@ -108,6 +108,9 @@ Changelog 1.0.0.0-beta.5:
 - Reduced savegame size and multiplayer traffic
 - Changed PTO and header clutch wear to follow the engine speed at engagement
 - Changed impact, windup and clutch engagement wear to follow the Vehicle Lifespan setting
+- Reduced the wear and faults of used machines sold with neglected maintenance
+- Changed reports on used machines to show what wore them under their previous owner
+- Improved the words rating condition, service and used machine maintenance
 - Fixed the engine load rising when a harvester runs at idle without its header
 - Fixed the engine load jumping on a parked harvester when its header is raised or lowered
 - Fixed the harvest engine load reading low on remapped harvesters
@@ -125,6 +128,8 @@ Changelog 1.0.0.0-beta.5:
 - Fixed a second implement on the same PTO counting as another engagement
 - Fixed replaced parts keeping the old part's wear causes in the debug window
 - Fixed a barely overdue service refusing the warranty
+- Fixed resold machines showing neglected maintenance despite good care
+- Fixed a wrong fluid or idling skewing the extra wear and its causes shown in reports
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -227,6 +232,9 @@ Changelog 1.0.0.0-beta.5:
 - Spielstandgröße und Datenverkehr im Mehrspielermodus verringert
 - Verschleiß der Zapfwellen- und Vorsatzkupplungen geändert: Er folgt der Motordrehzahl beim Einkuppeln
 - Verschleiß durch Aufpralle, Antriebsverspannung und Einkuppeln geändert: Er folgt der Fahrzeuglebensdauer
+- Verschleiß und Schäden gebrauchter Maschinen mit vernachlässigter Wartung verringert
+- Berichte gebrauchter Maschinen geändert: Sie zeigen, was sie beim Vorbesitzer verschlissen hat
+- Bezeichnungen für Zustand, Wartung und Pflege gebrauchter Maschinen verbessert
 - Steigende Motorlast behoben, wenn eine Erntemaschine ohne Vorsatz im Leerlauf läuft
 - Springende Motorlast einer stehenden Erntemaschine beim Heben oder Senken des Vorsatzes behoben
 - Zu niedrige Motorlast beim Ernten mit Motoroptimierung behoben
@@ -244,6 +252,8 @@ Changelog 1.0.0.0-beta.5:
 - Zweites Gerät an derselben Zapfwelle zählt nicht mehr als weiteres Einkuppeln
 - Fehler behoben, durch den ersetzte Teile im Debugfenster die Verschleißursachen des alten Teils behielten
 - Knapp überfällige Wartung, die die Garantie verweigerte, behoben
+- Fehler behoben, durch den gut gewartete Maschinen beim Weiterverkauf als vernachlässigt galten
+- Fehler behoben, durch den eine falsche Flüssigkeit oder der Leerlauf den Mehrverschleiß und seine Ursachen in Berichten verfälschte
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -346,6 +356,9 @@ Changelog 1.0.0.0-beta.5 :
 - Réduction de la taille des sauvegardes et des échanges en multijoueur
 - Modification de l'usure des embrayages de prise de force et de coupe : elle suit le régime d'engagement
 - Modification de l'usure des chocs, de la transmission contrainte et des engagements : elle suit la durée de vie du véhicule
+- Réduction de l'usure et des pannes des occasions à l'entretien négligé
+- Modification du rapport d'une occasion : il montre ce qui l'a usée chez l'ancien propriétaire
+- Amélioration des mots d'état, d'entretien et d'étiquette des occasions
 - Correction de la charge du moteur qui montait au ralenti quand une machine de récolte tourne sans sa coupe
 - Correction de la charge du moteur qui sautait sur une machine de récolte à l'arrêt quand on lève ou baisse sa coupe
 - Correction de la charge du moteur trop basse en récolte sur une machine reprogrammée
@@ -363,6 +376,8 @@ Changelog 1.0.0.0-beta.5 :
 - Correction d'un second outil sur la même prise de force compté comme un engagement de plus
 - Correction des pièces remplacées qui gardaient les causes d'usure de l'ancienne dans la fenêtre de debug
 - Correction d'un entretien à peine dépassé qui refusait la garantie
+- Correction des machines revendues avec un entretien négligé malgré un bon suivi
+- Correction d'un mauvais fluide ou du ralenti qui faussait l'usure en trop et ses causes dans les rapports
 ]]></fr>
 
     </description>

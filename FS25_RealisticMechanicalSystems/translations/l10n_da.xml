@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Driftstimer"/>
         <text name="rms_odometer_label" text="Kilometerstand"/>
         <text name="rms_odometer_not_recorded" text="Ikke registreret"/>
-        <text name="rms_ws_label_service" text="Vedligeholdelsesniveau"/>
+        <text name="rms_ws_label_service" text="Vedligeholdelse"/>
         <text name="rms_ws_label_condition" text="Tilstand"/>
         <text name="rms_ws_label_reliability" text="Pålidelighed"/>
         <text name="rms_reliability_average" text="Middel"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Lanceringsår ukendt"/>
         <text name="rms_shop_category_maintenance" text="Vedligeholdelse"/>
         <text name="rms_owner_care_careful" text="Omhyggelig vedligeholdelse"/>
-        <text name="rms_owner_care_regular" text="Regelmæssig vedligeholdelse"/>
+        <text name="rms_owner_care_irregular" text="Uregelmæssig vedligeholdelse"/>
         <text name="rms_owner_care_neglected" text="Forsømt vedligeholdelse"/>
         <text name="rms_ws_label_maintenance_count" text="Udførte vedligeholdelser"/>
         <text name="rms_ws_label_overhaul_count" text="Udførte renoveringer"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Reparation"/>
         <text name="rms_spec_state_refill" text="Påfyldning"/>
         <text name="rms_spec_state_recommended" text="Anbefalet"/>
-        <text name="rms_spec_state_required" text="Påkrævet"/>
+        <text name="rms_spec_state_due_soon" text="Snart"/>
         <text name="rms_spec_state_inspection" text="Inspektion"/>
         <text name="rms_spec_state_maintenance" text="Vedligeholdelse"/>
         <text name="rms_spec_state_overhaul" text="Renovering"/>
         <text name="rms_spec_state_bodywork" text="Lakarbejde"/>
         <text name="rms_spec_state_remap" text="Motoroptimering"/>
         <text name="rms_spec_state_overdue" text="Overskredet"/>
-        <text name="rms_spec_state_optimal" text="Optimal"/>
+        <text name="rms_spec_state_up_to_date" text="I orden"/>
         <text name="rms_spec_state_bad" text="Dårlig"/>
         <text name="rms_spec_state_excellent" text="Fremragende"/>
         <text name="rms_spec_state_good" text="God"/>
-        <text name="rms_spec_state_service_good" text="God"/>
-        <text name="rms_spec_state_normal" text="Normal"/>
+        <text name="rms_spec_state_fair" text="Middel"/>
         <text name="rms_spec_state_terrible" text="Meget dårlig"/>
         <text name="rms_spec_state_unknown" text="Ukendt"/>
         <text name="rms_spec_part_types_used" text="Brugt"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Justering: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Forebyggende udskiftning på værkstedet"/>
         <text name="rms_report_overall_assessment_title" text="Samlet vurdering af tilstanden"/>
-        <text name="rms_report_overall_assessment_condition" text="Tilstandsniveau"/>
         <text name="rms_report_recommendations_title" text="Konklusion og anbefalinger"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Der er fundet aktive fejl. En standardreparation af dem alle anbefales."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Der er fundet defekte forbrugsmaterialer. Gentag vedligeholdelsen for at udskifte dem."/>
         <text name="rms_report_recommendation_defective_parts" text="Der er fundet defekte reservedele: %s. En forebyggende udskiftning anbefales for at undgå et pludseligt svigt."/>
         <text name="rms_report_recommendation_quick_fix" text="Der er fundet nødreparationer: %s. En standardreparation anbefales hurtigst muligt."/>
-        <text name="rms_report_recommendation_service_due" text="Grænsen for vedligeholdelsesintervallet er nået. Udfør vedligeholdelsen."/>
+        <text name="rms_report_recommendation_service_due" text="Vedligeholdelsen nærmer sig. Planlæg den."/>
         <text name="rms_report_recommendation_service_urgent" text="Vedligeholdelsesintervallet er ikke overholdt. Udfør vedligeholdelsen uden tøven."/>
         <text name="rms_report_recommendation_system_overhaul" text="Der er fundet kritisk forringelse i dette system: %s. Udfør en delvis renovering."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Forhøjet risiko for fejl i dette system: %s. Service %s justerer det på ny og sænker risikoen."/>
         <text name="rms_report_recommendation_overhaul" text="Der er fundet forringelse af hovedkomponenterne. Udfør en renovering."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Der er fundet tegn på for hård brug. Forbedr driftsforholdene."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Maskinen er slidt hurtigere end normalt. Se årsagerne i denne rapport."/>
         <text name="rms_report_recommendation_all_ok" text="Ingen særlige anbefalinger. Køretøjet er i driftsklar stand."/>
-        <text name="rms_report_state_optimal" text="Optimal"/>
-        <text name="rms_report_state_normal" text="Normal"/>
         <text name="rms_report_state_not_available" text="Ikke tilgængelig"/>
-        <text name="rms_report_state_degraded" text="Forringet"/>
-        <text name="rms_report_state_impaired" text="Svækket"/>
-        <text name="rms_report_state_critical" text="Kritisk"/>
         <text name="rms_report_risk_low" text="Lav"/>
         <text name="rms_report_risk_moderate" text="Moderat"/>
         <text name="rms_report_risk_high" text="Høj"/>

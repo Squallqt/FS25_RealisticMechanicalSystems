@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Bedrijfsuren"/>
         <text name="rms_odometer_label" text="Kilometerstand"/>
         <text name="rms_odometer_not_recorded" text="Niet vastgelegd"/>
-        <text name="rms_ws_label_service" text="Onderhoudsniveau"/>
+        <text name="rms_ws_label_service" text="Onderhoud"/>
         <text name="rms_ws_label_condition" text="Conditie"/>
         <text name="rms_ws_label_reliability" text="Betrouwbaarheid"/>
         <text name="rms_reliability_average" text="Gemiddeld"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Introductiejaar onbekend"/>
         <text name="rms_shop_category_maintenance" text="Onderhoud"/>
         <text name="rms_owner_care_careful" text="Zorgvuldig onderhoud"/>
-        <text name="rms_owner_care_regular" text="Regelmatig onderhoud"/>
+        <text name="rms_owner_care_irregular" text="Onregelmatig onderhoud"/>
         <text name="rms_owner_care_neglected" text="Verwaarloosd onderhoud"/>
         <text name="rms_ws_label_maintenance_count" text="Uitgevoerde onderhoudsbeurten"/>
         <text name="rms_ws_label_overhaul_count" text="Uitgevoerde revisies"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Reparatie"/>
         <text name="rms_spec_state_refill" text="Bijvullen"/>
         <text name="rms_spec_state_recommended" text="Aanbevolen"/>
-        <text name="rms_spec_state_required" text="Vereist"/>
+        <text name="rms_spec_state_due_soon" text="Binnenkort"/>
         <text name="rms_spec_state_inspection" text="Inspectie"/>
         <text name="rms_spec_state_maintenance" text="Onderhoud"/>
         <text name="rms_spec_state_overhaul" text="Revisie"/>
         <text name="rms_spec_state_bodywork" text="Spuitwerk"/>
         <text name="rms_spec_state_remap" text="Motortuning"/>
         <text name="rms_spec_state_overdue" text="Achterstallig"/>
-        <text name="rms_spec_state_optimal" text="Optimaal"/>
+        <text name="rms_spec_state_up_to_date" text="In orde"/>
         <text name="rms_spec_state_bad" text="Slecht"/>
         <text name="rms_spec_state_excellent" text="Uitstekend"/>
         <text name="rms_spec_state_good" text="Goed"/>
-        <text name="rms_spec_state_service_good" text="Goed"/>
-        <text name="rms_spec_state_normal" text="Normaal"/>
+        <text name="rms_spec_state_fair" text="Matig"/>
         <text name="rms_spec_state_terrible" text="Zeer slecht"/>
         <text name="rms_spec_state_unknown" text="Onbekend"/>
         <text name="rms_spec_part_types_used" text="Gebruikt"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Afstelling: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Preventieve vervanging in de werkplaats"/>
         <text name="rms_report_overall_assessment_title" text="Algemene conditiebeoordeling"/>
-        <text name="rms_report_overall_assessment_condition" text="Algemene conditie"/>
         <text name="rms_report_recommendations_title" text="Conclusie en aanbevelingen"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Actieve storingen gedetecteerd. Een standaardreparatie van al deze storingen wordt aanbevolen."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Defecte verbruiksmaterialen gedetecteerd. Herhaal het onderhoud om ze te vervangen."/>
         <text name="rms_report_recommendation_defective_parts" text="Defecte reserveonderdelen gedetecteerd: %s. Preventieve vervanging wordt aanbevolen om een plotselinge storing te voorkomen."/>
         <text name="rms_report_recommendation_quick_fix" text="Noodreparaties gedetecteerd: %s. Een standaardreparatie wordt zo snel mogelijk aanbevolen."/>
-        <text name="rms_report_recommendation_service_due" text="Onderhoudsinterval bereikt. Voer onderhoud uit."/>
+        <text name="rms_report_recommendation_service_due" text="Het onderhoud komt eraan. Plan het in."/>
         <text name="rms_report_recommendation_service_urgent" text="Het onderhoudsinterval is overschreden. Voer onmiddellijk onderhoud uit."/>
         <text name="rms_report_recommendation_system_overhaul" text="Kritieke verslechtering van dit systeem gedetecteerd: %s. Voer een gedeeltelijke revisie uit."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Verhoogd storingsrisico op dit systeem: %s. Het onderhoud %s stelt het opnieuw af en verlaagt het risico."/>
         <text name="rms_report_recommendation_overhaul" text="Verslechtering van belangrijke componenten gedetecteerd. Voer een revisie uit."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Tekenen van overmatig intensief gebruik gedetecteerd. Verbeter de bedrijfsomstandigheden."/>
+        <text name="rms_report_recommendation_operating_conditions" text="De machine is sneller dan normaal versleten. Bekijk de oorzaken in dit rapport."/>
         <text name="rms_report_recommendation_all_ok" text="Geen bijzondere aanbevelingen. Het voertuig is gebruiksklaar."/>
-        <text name="rms_report_state_optimal" text="Optimaal"/>
-        <text name="rms_report_state_normal" text="Normaal"/>
         <text name="rms_report_state_not_available" text="Niet beschikbaar"/>
-        <text name="rms_report_state_degraded" text="Verslechterd"/>
-        <text name="rms_report_state_impaired" text="Verminderd"/>
-        <text name="rms_report_state_critical" text="Kritiek"/>
         <text name="rms_report_risk_low" text="Laag"/>
         <text name="rms_report_risk_moderate" text="Matig"/>
         <text name="rms_report_risk_high" text="Hoog"/>

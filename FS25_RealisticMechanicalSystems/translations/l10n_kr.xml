@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="가동 시간"/>
         <text name="rms_odometer_label" text="주행 거리"/>
         <text name="rms_odometer_not_recorded" text="기록 없음"/>
-        <text name="rms_ws_label_service" text="정비 수준"/>
+        <text name="rms_ws_label_service" text="정비"/>
         <text name="rms_ws_label_condition" text="상태"/>
         <text name="rms_ws_label_reliability" text="작동 안정성"/>
         <text name="rms_reliability_average" text="보통"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="출시 연도 알 수 없음"/>
         <text name="rms_shop_category_maintenance" text="정비"/>
         <text name="rms_owner_care_careful" text="세심한 정비"/>
-        <text name="rms_owner_care_regular" text="정기적인 정비"/>
+        <text name="rms_owner_care_irregular" text="불규칙한 정비"/>
         <text name="rms_owner_care_neglected" text="소홀한 정비"/>
         <text name="rms_ws_label_maintenance_count" text="완료된 정비"/>
         <text name="rms_ws_label_overhaul_count" text="완료된 오버홀"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="수리"/>
         <text name="rms_spec_state_refill" text="보충"/>
         <text name="rms_spec_state_recommended" text="권장됨"/>
-        <text name="rms_spec_state_required" text="필요함"/>
+        <text name="rms_spec_state_due_soon" text="기한 임박"/>
         <text name="rms_spec_state_inspection" text="점검"/>
         <text name="rms_spec_state_maintenance" text="정비"/>
         <text name="rms_spec_state_overhaul" text="오버홀"/>
         <text name="rms_spec_state_bodywork" text="도장"/>
         <text name="rms_spec_state_remap" text="엔진 맵핑"/>
         <text name="rms_spec_state_overdue" text="기한 지남"/>
-        <text name="rms_spec_state_optimal" text="최적"/>
+        <text name="rms_spec_state_up_to_date" text="완료"/>
         <text name="rms_spec_state_bad" text="나쁨"/>
         <text name="rms_spec_state_excellent" text="최상"/>
         <text name="rms_spec_state_good" text="양호"/>
-        <text name="rms_spec_state_service_good" text="양호"/>
-        <text name="rms_spec_state_normal" text="정상"/>
+        <text name="rms_spec_state_fair" text="보통"/>
         <text name="rms_spec_state_terrible" text="최악"/>
         <text name="rms_spec_state_unknown" text="알 수 없음"/>
         <text name="rms_spec_part_types_used" text="중고"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · 조정: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · 정비소에서 예방 교체"/>
         <text name="rms_report_overall_assessment_title" text="전반적인 상태 평가"/>
-        <text name="rms_report_overall_assessment_condition" text="상태 수준"/>
         <text name="rms_report_recommendations_title" text="결론 및 권장 사항"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="발생 중인 고장이 감지되었습니다. 모든 고장에 대한 표준 수리를 권장합니다."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="결함 있는 소모품이 발견되었습니다. 소모품을 교체하려면 정비를 다시 수행하십시오."/>
         <text name="rms_report_recommendation_defective_parts" text="결함 있는 교체 부품이 발견됨: %s. 갑작스러운 고장을 방지하기 위해 예방적 교체를 권장합니다."/>
         <text name="rms_report_recommendation_quick_fix" text="임시 수리가 감지되었습니다: %s. 가능한 한 빨리 표준 부품으로 교체하는 것이 좋습니다."/>
-        <text name="rms_report_recommendation_service_due" text="정비 주기 임계값에 도달했습니다. 정비를 수행하십시오."/>
+        <text name="rms_report_recommendation_service_due" text="정비 시기가 다가오고 있습니다. 정비를 준비하십시오."/>
         <text name="rms_report_recommendation_service_urgent" text="정비 주기가 지났습니다. 지체 없이 정비를 수행하십시오."/>
         <text name="rms_report_recommendation_system_overhaul" text="이 시스템에서 심각한 열화가 감지되었습니다: %s. 부분 오버홀을 수행하십시오."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="이 시스템의 고장 위험이 증가했습니다: %s. %s 정비에서 다시 조정하여 위험을 줄입니다."/>
         <text name="rms_report_recommendation_overhaul" text="주요 구성품의 열화가 감지되었습니다. 오버홀을 수행하십시오."/>
-        <text name="rms_report_recommendation_operating_conditions" text="지나치게 가혹하게 사용한 징후가 감지되었습니다. 운행 조건을 개선하십시오."/>
+        <text name="rms_report_recommendation_operating_conditions" text="기계가 정상보다 빨리 마모되었습니다. 이 보고서에서 원인을 확인하십시오."/>
         <text name="rms_report_recommendation_all_ok" text="특별한 권장 사항이 없습니다. 차량이 정상 운행 가능한 상태입니다."/>
-        <text name="rms_report_state_optimal" text="최적"/>
-        <text name="rms_report_state_normal" text="정상"/>
         <text name="rms_report_state_not_available" text="해당 없음"/>
-        <text name="rms_report_state_degraded" text="심각한 저하"/>
-        <text name="rms_report_state_impaired" text="기능 저하"/>
-        <text name="rms_report_state_critical" text="치명적"/>
         <text name="rms_report_risk_low" text="낮음"/>
         <text name="rms_report_risk_moderate" text="보통"/>
         <text name="rms_report_risk_high" text="높음"/>

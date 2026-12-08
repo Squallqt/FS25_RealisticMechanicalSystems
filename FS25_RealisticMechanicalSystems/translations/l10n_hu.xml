@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Üzemórák"/>
         <text name="rms_odometer_label" text="Kilométeróra állása"/>
         <text name="rms_odometer_not_recorded" text="Nincs rögzítve"/>
-        <text name="rms_ws_label_service" text="Karbantartási szint"/>
+        <text name="rms_ws_label_service" text="Karbantartás"/>
         <text name="rms_ws_label_condition" text="Állapot"/>
         <text name="rms_ws_label_reliability" text="Megbízhatóság"/>
         <text name="rms_reliability_average" text="Átlagos"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Bevezetés éve ismeretlen"/>
         <text name="rms_shop_category_maintenance" text="Karbantartás"/>
         <text name="rms_owner_care_careful" text="Gondos karbantartás"/>
-        <text name="rms_owner_care_regular" text="Rendszeres karbantartás"/>
+        <text name="rms_owner_care_irregular" text="Rendszertelen karbantartás"/>
         <text name="rms_owner_care_neglected" text="Elhanyagolt karbantartás"/>
         <text name="rms_ws_label_maintenance_count" text="Elvégzett karbantartások"/>
         <text name="rms_ws_label_overhaul_count" text="Elvégzett nagyjavítások"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Javítás"/>
         <text name="rms_spec_state_refill" text="Utántöltés"/>
         <text name="rms_spec_state_recommended" text="Ajánlott"/>
-        <text name="rms_spec_state_required" text="Szükséges"/>
+        <text name="rms_spec_state_due_soon" text="Hamarosan"/>
         <text name="rms_spec_state_inspection" text="Átvizsgálás"/>
         <text name="rms_spec_state_maintenance" text="Karbantartás"/>
         <text name="rms_spec_state_overhaul" text="Nagyjavítás"/>
         <text name="rms_spec_state_bodywork" text="Fényezés"/>
         <text name="rms_spec_state_remap" text="Motoroptimalizálás"/>
         <text name="rms_spec_state_overdue" text="Lejárt"/>
-        <text name="rms_spec_state_optimal" text="Optimális"/>
+        <text name="rms_spec_state_up_to_date" text="Rendben"/>
         <text name="rms_spec_state_bad" text="Rossz"/>
         <text name="rms_spec_state_excellent" text="Kiváló"/>
         <text name="rms_spec_state_good" text="Jó"/>
-        <text name="rms_spec_state_service_good" text="Jó"/>
-        <text name="rms_spec_state_normal" text="Normál"/>
+        <text name="rms_spec_state_fair" text="Közepes"/>
         <text name="rms_spec_state_terrible" text="Nagyon rossz"/>
         <text name="rms_spec_state_unknown" text="Ismeretlen"/>
         <text name="rms_spec_part_types_used" text="Használt"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Beállítás: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Megelőző csere a műhelyben"/>
         <text name="rms_report_overall_assessment_title" text="Általános állapotértékelés"/>
-        <text name="rms_report_overall_assessment_condition" text="Állapotszint"/>
         <text name="rms_report_recommendations_title" text="Következtetés és ajánlások"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Aktív meghibásodások észlelve. Az összes aktív meghibásodás normál javítása ajánlott."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Hibás fogyóanyagok észlelve. Ismételd meg a karbantartást a hibás elemek cseréjéhez."/>
         <text name="rms_report_recommendation_defective_parts" text="Hibás cserealkatrészek észlelve: %s. A hirtelen meghibásodás elkerüléséhez megelőző csere ajánlott."/>
         <text name="rms_report_recommendation_quick_fix" text="Ideiglenes javítások észlelve: %s. Mielőbbi normál csere ajánlott."/>
-        <text name="rms_report_recommendation_service_due" text="A karbantartási intervallum elérte a határt. Végezz karbantartást."/>
+        <text name="rms_report_recommendation_service_due" text="Közeledik a karbantartás. Tervezd be."/>
         <text name="rms_report_recommendation_service_urgent" text="A karbantartási intervallum lejárt. Sürgősen végezz karbantartást!"/>
         <text name="rms_report_recommendation_system_overhaul" text="Kritikus állapotromlás észlelve ebben a rendszerben: %s. Végezz részleges nagyjavítást ezen a rendszeren."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Emelkedett meghibásodási kockázat észlelve ebben a rendszerben: %s. A(z) %s karbantartás újra beállítja, és csökkenti a kockázatot."/>
         <text name="rms_report_recommendation_overhaul" text="Az alapvető alkatrészek romlása észlelve. Végezz nagyjavítást."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Intenzív túlhasználat jelei észlelve. Javíts az üzemeltetési körülményeken."/>
+        <text name="rms_report_recommendation_operating_conditions" text="A gép a normálisnál gyorsabban kopott. Az okokat ebben a jelentésben találod."/>
         <text name="rms_report_recommendation_all_ok" text="Nincs különösebb ajánlás. A jármű üzemképes állapotban van."/>
-        <text name="rms_report_state_optimal" text="Optimális"/>
-        <text name="rms_report_state_normal" text="Normál"/>
         <text name="rms_report_state_not_available" text="Nem érhető el"/>
-        <text name="rms_report_state_degraded" text="Leromlott"/>
-        <text name="rms_report_state_impaired" text="Korlátozott"/>
-        <text name="rms_report_state_critical" text="Kritikus"/>
         <text name="rms_report_risk_low" text="Alacsony"/>
         <text name="rms_report_risk_moderate" text="Közepes"/>
         <text name="rms_report_risk_high" text="Magas"/>

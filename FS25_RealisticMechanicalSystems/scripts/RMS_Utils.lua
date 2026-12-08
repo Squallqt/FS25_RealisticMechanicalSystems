@@ -1648,11 +1648,11 @@ end
 
 RMS_Utils.CONDITION_LEVELS = {0.8, 0.6, 0.4, 0.2}
 
-local CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "NORMAL", "BAD", "TERRIBLE"}
+RMS_Utils.CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "FAIR", "BAD", "TERRIBLE"}
 
-local SERVICE_TIER_PROGRESS = {0.2, 0.6, RMS_Config.CORE.DUE_SOON_RATIO, 1}
+local SERVICE_TIER_PROGRESS = {RMS_Config.CORE.DUE_SOON_RATIO, 1}
 
-local SERVICE_STATE_NAMES = {"OPTIMAL", "SERVICE_GOOD", "RECOMMENDED", "REQUIRED", "OVERDUE"}
+local SERVICE_STATE_NAMES = {"UP_TO_DATE", "DUE_SOON", "OVERDUE"}
 
 ---Returns the tier a condition falls in, 1 being the best
 -- @param float condition condition, 0 to 1
@@ -1676,7 +1676,7 @@ function RMS_Utils.formatCondition(condition, isCompleteInspection)
     if isCompleteInspection == nil then
         return g_i18n:getText(STATES.UNKNOWN)
     elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[CONDITION_STATE_NAMES[RMS_Utils.getConditionTier(condition)]])
+        return g_i18n:getText(STATES[RMS_Utils.CONDITION_STATE_NAMES[RMS_Utils.getConditionTier(condition)]])
     end
     return formatPercent(condition)
 end
@@ -1717,7 +1717,7 @@ end
 
 ---Returns the state a service progress reads as
 -- @param float progress intervals run
--- @return string state key of RealisticMechanicalSystems.STATES, OVERDUE once due
+-- @return string state key of RealisticMechanicalSystems.STATES
 function RMS_Utils.getServiceState(progress)
     return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(progress)]
 end
@@ -1812,57 +1812,58 @@ end
 
 ---Returns the care of an owner by the damage of a used offer
 -- @param float damage damage of the offer
--- @return string care "careful", "regular" or "neglected"
+-- @return string care "careful", "irregular" or "neglected"
 function RMS_Utils.getOwnerCare(damage)
     local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
     local share = (damage - history.DAMAGE_MIN) / (history.DAMAGE_MAX - history.DAMAGE_MIN)
     if share < 1 / 3 then
         return "careful"
     elseif share < 2 / 3 then
-        return "regular"
+        return "irregular"
     end
     return "neglected"
 end
 
 ---Returns the damage a used offer shows for a care
--- @param string care "careful", "regular" or "neglected"
+-- @param string care "careful", "irregular" or "neglected"
 -- @return float damage damage
 function RMS_Utils.getOwnerCareDamage(care)
     local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
-    local third = ({ careful = 0, regular = 1, neglected = 2 })[care]
+    local third = ({ careful = 0, irregular = 1, neglected = 2 })[care]
     return history.DAMAGE_MIN + (third + 0.5) / 3 * (history.DAMAGE_MAX - history.DAMAGE_MIN)
 end
 
----Returns the care a machine was sold in
--- @param table vehicle vehicle
--- @return string care "careful", "regular" or "neglected"
-function RMS_Utils.getSellerCare(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local R = RealisticMechanicalSystems
-    for breakdownId in pairs(spec.activeBreakdowns) do
-        if RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault then
-            return "neglected"
-        end
+-- overdue service, clogged air filter, late greasing of the machine and of its header
+local NEGLECT_CAUSES = { "sf", "aicf", "lubf", "hdlf" }
+
+---Returns the wear a lack of maintenance adds to the normal wear
+-- @param table factorStats wear statistics by system
+-- @return float share share of the normal wear
+local function getNeglectShare(factorStats)
+    local _, causes = RealisticMechanicalSystems.getWearExcess(factorStats)
+    local share = 0
+    for _, alias in ipairs(NEGLECT_CAUSES) do
+        share = share + (causes[alias] or 0)
     end
-    for _, clock in ipairs(vehicle:getServiceClocks()) do
-        if vehicle:readServiceClock(clock).overdue then
-            return "neglected"
-        end
-    end
-    -- worn nearer a neglected owner's machine of the same hours than a regular one's
-    local hours = spec.realOperatingTime / 3600000
-    local regular = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "regular"))
-    local neglected = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "neglected"))
-    if vehicle:getConditionLevel() < (regular + neglected) / 2 then
-        return "neglected"
-    end
-    if spec.airFilterClogging > RMS_Config.FIELD_CARE.AIR_FILTER_BREAKDOWN_THRESHOLD or RMS_Greasing.getStatus(vehicle) == "late" then
-        return "regular"
-    end
-    return "careful"
+    return share
 end
 
-local OWNER_CARE_LABELS = { careful = "rms_owner_care_careful", regular = "rms_owner_care_regular", neglected = "rms_owner_care_neglected" }
+---Returns the care of the owner whose machine wears the nearest to one sold, the best one when even
+-- @param table vehicle vehicle
+-- @return string care "careful", "irregular" or "neglected"
+function RMS_Utils.getSellerCare(vehicle)
+    local share = getNeglectShare(vehicle.spec_RealisticMechanicalSystems.factorStats)
+    local sellerCare, smallestGap = "careful", math.huge
+    for _, care in ipairs({ "careful", "irregular", "neglected" }) do
+        local gap = math.abs(getNeglectShare(RealisticMechanicalSystems.getHistoryStats(vehicle, care, 1)) - share)
+        if gap < smallestGap then
+            sellerCare, smallestGap = care, gap
+        end
+    end
+    return sellerCare
+end
+
+local OWNER_CARE_LABELS = { careful = "rms_owner_care_careful", irregular = "rms_owner_care_irregular", neglected = "rms_owner_care_neglected" }
 
 ---Formats how the previous owner of a used offer looked after it
 -- @param float damage damage of the offer
@@ -2338,7 +2339,10 @@ end
 local SCALE_BEST = {0.12, 0.88, 0.0, 1.0}
 local SCALE_GOOD = {0.3, 0.7, 0.0, 1.0}
 
+-- share of the interval left at each colour, by its figure and by its word
 local SERVICE_COLOR_LEVELS = {0.9, 0.5, 0.2, 0.001}
+local DUE_SOON_SHARE = 1 - RMS_Config.CORE.DUE_SOON_RATIO
+local SERVICE_STATE_COLOR_LEVELS = {DUE_SOON_SHARE, DUE_SOON_SHARE, DUE_SOON_SHARE, 0.001}
 
 -- colours of a value scale, best band first
 local TEXT_SCALE = { SCALE_BEST, SCALE_GOOD, RMS_Utils.COLOR.STAGE[2], RMS_Utils.COLOR.STAGE[3], RMS_Utils.COLOR.STAGE[4] }
@@ -2655,7 +2659,7 @@ function RMS_Utils.getServiceColor(progress, isCompleteInspection)
         return unpack(RMS_Utils.COLOR.TEXT_DIM)
     end
 
-    local ideal, high, mid, low = unpack(SERVICE_COLOR_LEVELS)
+    local ideal, high, mid, low = unpack(isCompleteInspection and SERVICE_COLOR_LEVELS or SERVICE_STATE_COLOR_LEVELS)
     return RMS_Utils.getValueColor(RMS_Utils.getServiceIntervalRemainingRatio(progress), ideal, high, mid, low, isCompleteInspection)
 end
 

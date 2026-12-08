@@ -11,7 +11,7 @@ local WEAR_CAUSES_SHOWN = 3
 local ASSESSMENT_ROWS = 3
 local SPEC_ROWS = 9
 local SUMMARY_FIGURES = {
-    { label = "rms_report_overall_assessment_condition", figure = "condition" },
+    { label = "rms_ws_label_condition", figure = "condition" },
     { label = "rms_ws_label_service", figure = "service" },
     { label = "rms_report_detected_breakdowns_title", figure = "breakdowns" }
 }
@@ -162,7 +162,7 @@ local function readGearbox(activeEffects)
     if value ~= nil then
         return value <= 0.1 and failed or "rms_report_transmission_cvt_pressure_instability", value / 2
     end
-    return "rms_report_state_optimal", 1
+    return RealisticMechanicalSystems.STATES.EXCELLENT, 1
 end
 
 ---Writes the advice of a report, in the order the player acts on it
@@ -189,7 +189,7 @@ function RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, is
     local serviceState = RMS_Utils.getServiceState(conditionData.serviceProgress)
     if serviceState == "OVERDUE" then
         advise("rms_report_recommendation_service_urgent")
-    elseif serviceState == "REQUIRED" then
+    elseif serviceState == "DUE_SOON" then
         advise("rms_report_recommendation_service_due")
     end
     if findings.activeCount > 0 then
@@ -624,9 +624,8 @@ end
 function RMS_ReportFrame:renderSpecRows()
     local isComplete = self.isCompleteInspection
     local stateTexts = {}
-    for index, key in ipairs({ "rms_report_state_optimal", "rms_report_state_normal", "rms_report_state_degraded",
-            "rms_report_state_impaired", "rms_report_state_critical" }) do
-        stateTexts[index] = g_i18n:getText(key)
+    for tier, name in ipairs(RMS_Utils.CONDITION_STATE_NAMES) do
+        stateTexts[tier] = g_i18n:getText(RealisticMechanicalSystems.STATES[name])
     end
 
     for index, row in ipairs(self.specRows) do

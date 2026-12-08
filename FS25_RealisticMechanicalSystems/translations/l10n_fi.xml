@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Käyttötunnit"/>
         <text name="rms_odometer_label" text="Matkamittarilukema"/>
         <text name="rms_odometer_not_recorded" text="Ei kirjattu"/>
-        <text name="rms_ws_label_service" text="Huoltotaso"/>
+        <text name="rms_ws_label_service" text="Huolto"/>
         <text name="rms_ws_label_condition" text="Kunto"/>
         <text name="rms_ws_label_reliability" text="Luotettavuus"/>
         <text name="rms_reliability_average" text="Keskitasoinen"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Lanseerausvuosi tuntematon"/>
         <text name="rms_shop_category_maintenance" text="Huolto"/>
         <text name="rms_owner_care_careful" text="Huolellinen huolto"/>
-        <text name="rms_owner_care_regular" text="Säännöllinen huolto"/>
+        <text name="rms_owner_care_irregular" text="Epäsäännöllinen huolto"/>
         <text name="rms_owner_care_neglected" text="Laiminlyöty huolto"/>
         <text name="rms_ws_label_maintenance_count" text="Tehdyt huollot"/>
         <text name="rms_ws_label_overhaul_count" text="Tehdyt peruskorjaukset"/>
@@ -253,20 +253,19 @@
         <text name="rms_spec_state_repair" text="Korjaus"/>
         <text name="rms_spec_state_refill" text="Täydennys"/>
         <text name="rms_spec_state_recommended" text="Suositeltu"/>
-        <text name="rms_spec_state_required" text="Vaadittu"/>
+        <text name="rms_spec_state_due_soon" text="Pian"/>
         <text name="rms_spec_state_inspection" text="Tarkastus"/>
         <text name="rms_spec_state_maintenance" text="Huolto"/>
         <text name="rms_spec_state_overhaul" text="Peruskorjaus"/>
         <text name="rms_spec_state_bodywork" text="Maalaus"/>
         <text name="rms_spec_state_remap" text="Moottoriohjelmointi"/>
         <text name="rms_spec_state_overdue" text="Myöhässä"/>
-        <text name="rms_spec_state_optimal" text="Optimaalinen"/>
+        <text name="rms_spec_state_up_to_date" text="Ajan tasalla"/>
         <text name="rms_spec_state_bad" text="Huono"/>
         <text name="rms_spec_state_excellent" text="Erinomainen"/>
         <text name="rms_spec_state_good" text="Hyvä"/>
-        <text name="rms_spec_state_service_good" text="Hyvä"/>
-        <text name="rms_spec_state_normal" text="Normaali"/>
-        <text name="rms_spec_state_terrible" text="Surkea"/>
+        <text name="rms_spec_state_fair" text="Kohtalainen"/>
+        <text name="rms_spec_state_terrible" text="Erittäin huono"/>
         <text name="rms_spec_state_unknown" text="Tuntematon"/>
         <text name="rms_spec_part_types_used" text="Käytetty"/>
         <text name="rms_spec_part_types_aftermarket" text="Tarvike"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Säätö: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Ennakoiva vaihto korjaamolla"/>
         <text name="rms_report_overall_assessment_title" text="Kokonaiskunnon arviointi"/>
-        <text name="rms_report_overall_assessment_condition" text="Kuntotaso"/>
         <text name="rms_report_recommendations_title" text="Johtopäätökset ja suositukset"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Aktiiviset viat havaittu. Kaikkien aktiivisten vikojen standardikorjaus on suositeltavaa."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Viallisia kulutustarvikkeita havaittu. Toista huolto niiden vaihtamiseksi."/>
         <text name="rms_report_recommendation_defective_parts" text="Viallisia vaihto-osia havaittu: %s. Ennaltaehkäisevä vaihto on suositeltavaa äkillisen vian välttämiseksi."/>
         <text name="rms_report_recommendation_quick_fix" text="Tilapäiskorjauksia havaittu: %s. Vakiovaihto suositellaan tekemään mahdollisimman pian."/>
-        <text name="rms_report_recommendation_service_due" text="Huoltovälin raja saavutettu. Suorita huolto."/>
+        <text name="rms_report_recommendation_service_due" text="Huolto lähestyy. Varaudu siihen."/>
         <text name="rms_report_recommendation_service_urgent" text="Huoltoväli on ylitetty. Suorita huolto kiireellisesti!"/>
         <text name="rms_report_recommendation_system_overhaul" text="Järjestelmä %s: kriittistä heikkenemistä havaittu. Suorita osittainen peruskorjaus."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Järjestelmä %s: vikaantumisriski on kohonnut. %s huolto säätää sen uudelleen ja pienentää riskiä."/>
         <text name="rms_report_recommendation_overhaul" text="Pääkomponenttien heikkenemistä havaittu. Suorita peruskorjaus."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Liian kuormittavan käytön merkkejä havaittu. Paranna käyttöolosuhteita."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Kone on kulunut tavallista nopeammin. Syyt ovat tässä raportissa."/>
         <text name="rms_report_recommendation_all_ok" text="Ei erityisiä suosituksia. Ajoneuvo on käyttökunnossa."/>
-        <text name="rms_report_state_optimal" text="Optimaalinen"/>
-        <text name="rms_report_state_normal" text="Normaali"/>
         <text name="rms_report_state_not_available" text="Ei saatavilla"/>
-        <text name="rms_report_state_degraded" text="Heikentynyt"/>
-        <text name="rms_report_state_impaired" text="Vahingoittunut"/>
-        <text name="rms_report_state_critical" text="Kriittinen"/>
         <text name="rms_report_risk_low" text="Alhainen"/>
         <text name="rms_report_risk_moderate" text="Kohtalainen"/>
         <text name="rms_report_risk_high" text="Korkea"/>

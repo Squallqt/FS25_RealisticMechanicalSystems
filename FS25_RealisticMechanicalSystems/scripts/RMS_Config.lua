@@ -291,11 +291,10 @@ RMS_Config = {
             LIT_SHARE = 0.5,
             BASE_RATES = { engine = 1, transmission = 1, hydraulics = 0.5, cooling = 1, electrical = 1, chassis = 1, fuel = 1, pto = 1, harvest = 1 },
             WORK_CAUSES = { hydraulics = { of = 0.5 }, pto = { plf = 0.24 } },
-            CARE_CAUSES = {
-                careful = {},
-                regular = { engine = { aicf = 0.064 }, chassis = { lubf = 0.14 } },
-                neglected = { engine = { aicf = 0.419, sf = 1.5 }, transmission = { sf = 0.8 }, hydraulics = { sf = 0.6 },
-                    cooling = { sf = 0.8 }, chassis = { lubf = 1.333 }, fuel = { sf = 0.5 }, pto = { sf = 0.8 } },
+            OWNERS = {
+                careful = { serviceIntervals = 1, airFilterWear = 0, greasingWear = 0 },
+                irregular = { serviceIntervals = 1, airFilterWear = 0.064, greasingWear = 0.14 },
+                neglected = { serviceIntervals = 2, airFilterWear = 0.419, greasingWear = 1.333 },
             },
         },
         RESALE = {

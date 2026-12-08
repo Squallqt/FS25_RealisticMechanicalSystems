@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Jam Operasi"/>
         <text name="rms_odometer_label" text="Jarak tempuh"/>
         <text name="rms_odometer_not_recorded" text="Tidak tercatat"/>
-        <text name="rms_ws_label_service" text="Tingkat Perawatan"/>
+        <text name="rms_ws_label_service" text="Perawatan"/>
         <text name="rms_ws_label_condition" text="Kondisi"/>
         <text name="rms_ws_label_reliability" text="Keandalan"/>
         <text name="rms_reliability_average" text="Sedang"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Tahun peluncuran tidak diketahui"/>
         <text name="rms_shop_category_maintenance" text="Perawatan"/>
         <text name="rms_owner_care_careful" text="Perawatan cermat"/>
-        <text name="rms_owner_care_regular" text="Perawatan rutin"/>
+        <text name="rms_owner_care_irregular" text="Perawatan tidak rutin"/>
         <text name="rms_owner_care_neglected" text="Perawatan terabaikan"/>
         <text name="rms_ws_label_maintenance_count" text="Perawatan yang Dilakukan"/>
         <text name="rms_ws_label_overhaul_count" text="Rekondisi yang Dilakukan"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Perbaikan"/>
         <text name="rms_spec_state_refill" text="Penambahan"/>
         <text name="rms_spec_state_recommended" text="Disarankan"/>
-        <text name="rms_spec_state_required" text="Diperlukan"/>
+        <text name="rms_spec_state_due_soon" text="Segera"/>
         <text name="rms_spec_state_inspection" text="Inspeksi"/>
         <text name="rms_spec_state_maintenance" text="Perawatan"/>
         <text name="rms_spec_state_overhaul" text="Rekondisi"/>
         <text name="rms_spec_state_bodywork" text="Pengecatan"/>
         <text name="rms_spec_state_remap" text="Remap Mesin"/>
         <text name="rms_spec_state_overdue" text="Terlambat"/>
-        <text name="rms_spec_state_optimal" text="Optimal"/>
+        <text name="rms_spec_state_up_to_date" text="Sesuai jadwal"/>
         <text name="rms_spec_state_bad" text="Buruk"/>
         <text name="rms_spec_state_excellent" text="Sangat Baik"/>
         <text name="rms_spec_state_good" text="Baik"/>
-        <text name="rms_spec_state_service_good" text="Baik"/>
-        <text name="rms_spec_state_normal" text="Normal"/>
+        <text name="rms_spec_state_fair" text="Sedang"/>
         <text name="rms_spec_state_terrible" text="Sangat Buruk"/>
         <text name="rms_spec_state_unknown" text="Tidak Diketahui"/>
         <text name="rms_spec_part_types_used" text="Bekas"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Penyetelan: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Penggantian preventif di bengkel"/>
         <text name="rms_report_overall_assessment_title" text="Penilaian Kondisi Keseluruhan"/>
-        <text name="rms_report_overall_assessment_condition" text="Tingkat Kondisi"/>
         <text name="rms_report_recommendations_title" text="Kesimpulan dan Rekomendasi"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Kerusakan aktif terdeteksi. Perbaikan standar untuk semua kerusakan tersebut disarankan."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Bahan habis pakai yang cacat terdeteksi. Ulangi perawatan untuk menggantinya."/>
         <text name="rms_report_recommendation_defective_parts" text="Suku cadang pengganti yang cacat terdeteksi: %s. Penggantian pencegahan disarankan untuk menghindari kegagalan mendadak."/>
         <text name="rms_report_recommendation_quick_fix" text="Perbaikan sementara terdeteksi: %s. Penggantian standar disarankan sesegera mungkin."/>
-        <text name="rms_report_recommendation_service_due" text="Batas interval perawatan tercapai. Lakukan perawatan."/>
+        <text name="rms_report_recommendation_service_due" text="Jadwal perawatan sudah dekat. Rencanakan perawatan."/>
         <text name="rms_report_recommendation_service_urgent" text="Interval perawatan telah terlampaui. Segera lakukan perawatan."/>
         <text name="rms_report_recommendation_system_overhaul" text="Penurunan kondisi kritis terdeteksi pada sistem ini: %s. Lakukan rekondisi parsial."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Risiko kerusakan meningkat pada sistem ini: %s. Servis %s menyetelnya kembali dan mengurangi risikonya."/>
         <text name="rms_report_recommendation_overhaul" text="Penurunan kondisi komponen utama terdeteksi. Lakukan rekondisi."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Tanda penggunaan yang terlalu intensif terdeteksi. Perbaiki kondisi pengoperasian."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Mesin aus lebih cepat dari normal. Lihat penyebabnya dalam laporan ini."/>
         <text name="rms_report_recommendation_all_ok" text="Tidak ada rekomendasi khusus. Kendaraan dalam kondisi siap digunakan."/>
-        <text name="rms_report_state_optimal" text="Optimal"/>
-        <text name="rms_report_state_normal" text="Normal"/>
         <text name="rms_report_state_not_available" text="Tidak Tersedia"/>
-        <text name="rms_report_state_degraded" text="Menurun"/>
-        <text name="rms_report_state_impaired" text="Terganggu"/>
-        <text name="rms_report_state_critical" text="Kritis"/>
         <text name="rms_report_risk_low" text="Rendah"/>
         <text name="rms_report_risk_moderate" text="Sedang"/>
         <text name="rms_report_risk_high" text="Tinggi"/>

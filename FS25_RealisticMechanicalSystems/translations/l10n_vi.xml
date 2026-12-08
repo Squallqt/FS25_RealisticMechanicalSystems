@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Giờ hoạt động"/>
         <text name="rms_odometer_label" text="Quãng đường đã đi"/>
         <text name="rms_odometer_not_recorded" text="Chưa ghi nhận"/>
-        <text name="rms_ws_label_service" text="Mức bảo dưỡng"/>
+        <text name="rms_ws_label_service" text="Bảo dưỡng"/>
         <text name="rms_ws_label_condition" text="Tình trạng"/>
         <text name="rms_ws_label_reliability" text="Độ tin cậy"/>
         <text name="rms_reliability_average" text="Trung bình"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Chưa rõ năm ra mắt"/>
         <text name="rms_shop_category_maintenance" text="Bảo dưỡng"/>
         <text name="rms_owner_care_careful" text="Bảo dưỡng chu đáo"/>
-        <text name="rms_owner_care_regular" text="Bảo dưỡng định kỳ"/>
+        <text name="rms_owner_care_irregular" text="Bảo dưỡng không định kỳ"/>
         <text name="rms_owner_care_neglected" text="Bảo dưỡng bị bỏ bê"/>
         <text name="rms_ws_label_maintenance_count" text="Số lần bảo dưỡng"/>
         <text name="rms_ws_label_overhaul_count" text="Số lần đại tu"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Sửa chữa"/>
         <text name="rms_spec_state_refill" text="Bổ sung"/>
         <text name="rms_spec_state_recommended" text="Khuyến nghị"/>
-        <text name="rms_spec_state_required" text="Cần thiết"/>
+        <text name="rms_spec_state_due_soon" text="Sắp đến hạn"/>
         <text name="rms_spec_state_inspection" text="Kiểm tra"/>
         <text name="rms_spec_state_maintenance" text="Bảo dưỡng"/>
         <text name="rms_spec_state_overhaul" text="Đại tu"/>
         <text name="rms_spec_state_bodywork" text="Sơn xe"/>
         <text name="rms_spec_state_remap" text="Tinh chỉnh động cơ"/>
         <text name="rms_spec_state_overdue" text="Quá hạn"/>
-        <text name="rms_spec_state_optimal" text="Tối ưu"/>
+        <text name="rms_spec_state_up_to_date" text="Đúng hạn"/>
         <text name="rms_spec_state_bad" text="Kém"/>
         <text name="rms_spec_state_excellent" text="Xuất sắc"/>
         <text name="rms_spec_state_good" text="Tốt"/>
-        <text name="rms_spec_state_service_good" text="Tốt"/>
-        <text name="rms_spec_state_normal" text="Bình thường"/>
+        <text name="rms_spec_state_fair" text="Trung bình"/>
         <text name="rms_spec_state_terrible" text="Rất kém"/>
         <text name="rms_spec_state_unknown" text="Không xác định"/>
         <text name="rms_spec_part_types_used" text="Đã qua sử dụng"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Điều chỉnh: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Thay thế phòng ngừa tại xưởng"/>
         <text name="rms_report_overall_assessment_title" text="Đánh giá tình trạng tổng thể"/>
-        <text name="rms_report_overall_assessment_condition" text="Mức tình trạng"/>
         <text name="rms_report_recommendations_title" text="Kết luận và khuyến nghị"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Đã phát hiện hỏng hóc đang tồn tại. Khuyến nghị sửa chữa tiêu chuẩn tất cả các hỏng hóc này."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Đã phát hiện vật tư tiêu hao bị lỗi. Hãy thực hiện lại bảo dưỡng để thay chúng."/>
         <text name="rms_report_recommendation_defective_parts" text="Đã phát hiện linh kiện thay thế bị lỗi: %s. Khuyến nghị thay thế phòng ngừa để tránh hỏng hóc đột ngột."/>
         <text name="rms_report_recommendation_quick_fix" text="Đã phát hiện sửa chữa tạm thời: %s. Khuyến nghị thay thế tiêu chuẩn sớm nhất có thể."/>
-        <text name="rms_report_recommendation_service_due" text="Đã đến ngưỡng chu kỳ bảo dưỡng. Hãy thực hiện bảo dưỡng."/>
+        <text name="rms_report_recommendation_service_due" text="Sắp đến hạn bảo dưỡng. Hãy lên kế hoạch bảo dưỡng."/>
         <text name="rms_report_recommendation_service_urgent" text="Đã vượt quá chu kỳ bảo dưỡng. Hãy thực hiện bảo dưỡng ngay."/>
         <text name="rms_report_recommendation_system_overhaul" text="Đã phát hiện hệ thống này xuống cấp nghiêm trọng: %s. Hãy thực hiện đại tu một phần."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Nguy cơ hỏng hóc tăng cao trên hệ thống này: %s. Bảo dưỡng %s chỉnh lại hệ thống và giảm nguy cơ."/>
         <text name="rms_report_recommendation_overhaul" text="Đã phát hiện các bộ phận chính xuống cấp. Hãy thực hiện đại tu."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Đã phát hiện dấu hiệu sử dụng quá mức. Hãy cải thiện điều kiện vận hành."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Máy đã mòn nhanh hơn bình thường. Hãy xem nguyên nhân trong báo cáo này."/>
         <text name="rms_report_recommendation_all_ok" text="Không có khuyến nghị đặc biệt. Xe đang trong tình trạng hoạt động tốt."/>
-        <text name="rms_report_state_optimal" text="Tối ưu"/>
-        <text name="rms_report_state_normal" text="Bình thường"/>
         <text name="rms_report_state_not_available" text="Không có sẵn"/>
-        <text name="rms_report_state_degraded" text="Xuống cấp"/>
-        <text name="rms_report_state_impaired" text="Suy giảm"/>
-        <text name="rms_report_state_critical" text="Nghiêm trọng"/>
         <text name="rms_report_risk_low" text="Thấp"/>
         <text name="rms_report_risk_moderate" text="Trung bình"/>
         <text name="rms_report_risk_high" text="Cao"/>

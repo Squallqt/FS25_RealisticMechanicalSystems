@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Çalışma Saatleri"/>
         <text name="rms_odometer_label" text="Kilometre sayacı"/>
         <text name="rms_odometer_not_recorded" text="Kaydedilmedi"/>
-        <text name="rms_ws_label_service" text="Bakım Seviyesi"/>
+        <text name="rms_ws_label_service" text="Bakım"/>
         <text name="rms_ws_label_condition" text="Durum"/>
         <text name="rms_ws_label_reliability" text="Güvenilirlik"/>
         <text name="rms_reliability_average" text="Ortalama"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Piyasaya Çıkış Yılı Bilinmiyor"/>
         <text name="rms_shop_category_maintenance" text="Bakım"/>
         <text name="rms_owner_care_careful" text="Özenli bakım"/>
-        <text name="rms_owner_care_regular" text="Düzenli bakım"/>
+        <text name="rms_owner_care_irregular" text="Düzensiz bakım"/>
         <text name="rms_owner_care_neglected" text="İhmal edilmiş bakım"/>
         <text name="rms_ws_label_maintenance_count" text="Yapılan Bakımlar"/>
         <text name="rms_ws_label_overhaul_count" text="Yapılan Revizyonlar"/>
@@ -253,20 +253,19 @@
         <text name="rms_spec_state_repair" text="Onarım"/>
         <text name="rms_spec_state_refill" text="Tamamlama"/>
         <text name="rms_spec_state_recommended" text="Önerilen"/>
-        <text name="rms_spec_state_required" text="Zorunlu"/>
+        <text name="rms_spec_state_due_soon" text="Yaklaşıyor"/>
         <text name="rms_spec_state_inspection" text="Muayene"/>
         <text name="rms_spec_state_maintenance" text="Bakım"/>
         <text name="rms_spec_state_overhaul" text="Revizyon"/>
         <text name="rms_spec_state_bodywork" text="Boyama"/>
         <text name="rms_spec_state_remap" text="Motor Yazılımı"/>
         <text name="rms_spec_state_overdue" text="Vadesi Geçmiş"/>
-        <text name="rms_spec_state_optimal" text="Optimal"/>
+        <text name="rms_spec_state_up_to_date" text="Güncel"/>
         <text name="rms_spec_state_bad" text="Kötü"/>
         <text name="rms_spec_state_excellent" text="Mükemmel"/>
         <text name="rms_spec_state_good" text="İyi"/>
-        <text name="rms_spec_state_service_good" text="İyi"/>
-        <text name="rms_spec_state_normal" text="Normal"/>
-        <text name="rms_spec_state_terrible" text="Korkunç"/>
+        <text name="rms_spec_state_fair" text="Orta"/>
+        <text name="rms_spec_state_terrible" text="Çok Kötü"/>
         <text name="rms_spec_state_unknown" text="Bilinmiyor"/>
         <text name="rms_spec_part_types_used" text="Kullanılmış"/>
         <text name="rms_spec_part_types_aftermarket" text="Yan Sanayi"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Ayar: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Atölyede önleyici değişim"/>
         <text name="rms_report_overall_assessment_title" text="Genel Durum Değerlendirmesi"/>
-        <text name="rms_report_overall_assessment_condition" text="Durum Seviyesi"/>
         <text name="rms_report_recommendations_title" text="Sonuç ve Öneriler"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Etkin arızalar tespit edildi. Tümünün standart biçimde onarılması önerilir."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Kusurlu sarf malzemeleri tespit edildi. Bunları değiştirmek için bakımı tekrarla."/>
         <text name="rms_report_recommendation_defective_parts" text="Kusurlu yedek parçalar tespit edildi: %s. Ani arızayı önlemek için önleyici değişim önerilir."/>
         <text name="rms_report_recommendation_quick_fix" text="Geçici onarımlar tespit edildi: %s. En kısa sürede standart değişim önerilir."/>
-        <text name="rms_report_recommendation_service_due" text="Bakım aralığı eşiğine ulaşıldı. Bakımı yap."/>
+        <text name="rms_report_recommendation_service_due" text="Bakım zamanı yaklaşıyor. Bakımı planla."/>
         <text name="rms_report_recommendation_service_urgent" text="Bakım aralığına uyulmadı. Bakımı gecikmeden yap."/>
         <text name="rms_report_recommendation_system_overhaul" text="%s: Bu sistemde kritik bozulma tespit edildi. Kısmi revizyon yap."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="%s: Bu sistemde arıza riski arttı. %s bakımı ayarlarını yeniden yapar ve riski azaltır."/>
         <text name="rms_report_recommendation_overhaul" text="Ana bileşenlerde bozulma tespit edildi. Revizyon yap."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Aşırı yoğun kullanım belirtileri tespit edildi. Çalışma koşullarını iyileştir."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Makine normalden hızlı aşındı. Nedenleri bu raporda gör."/>
         <text name="rms_report_recommendation_all_ok" text="Özel bir öneri bulunmamaktadır. Araç, kullanıma uygun durumdadır."/>
-        <text name="rms_report_state_optimal" text="Optimal"/>
-        <text name="rms_report_state_normal" text="Normal"/>
         <text name="rms_report_state_not_available" text="Yok"/>
-        <text name="rms_report_state_degraded" text="Aşınmış"/>
-        <text name="rms_report_state_impaired" text="Bozuk"/>
-        <text name="rms_report_state_critical" text="Kritik"/>
         <text name="rms_report_risk_low" text="Düşük"/>
         <text name="rms_report_risk_moderate" text="Orta"/>
         <text name="rms_report_risk_high" text="Yüksek"/>

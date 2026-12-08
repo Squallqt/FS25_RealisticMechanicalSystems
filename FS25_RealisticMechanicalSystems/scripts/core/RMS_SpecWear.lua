@@ -11,13 +11,12 @@ local sanitizeNumber = RealisticMechanicalSystems.sanitizeNumber
 ---Returns the condition of a system with its parts at a wear
 -- @param table spec RMS specialization of the vehicle
 -- @param string systemKey key of the system
--- @param table partWear wear by part id
 -- @return float condition condition
-local function getSystemCondition(spec, systemKey, partWear)
+local function getSystemCondition(spec, systemKey)
     local parts = spec.systemParts[systemKey]
     local totalWear = 0
     for _, partId in ipairs(parts) do
-        totalWear = totalWear + math.min(partWear[partId], 1)
+        totalWear = totalWear + math.min(spec.partWear[partId], 1)
     end
     return math.clamp(1 - totalWear / #parts, 0.001, 1.0)
 end
@@ -27,25 +26,20 @@ end
 -- @param string systemKey key of the system
 local function refreshSystemCondition(spec, systemKey)
     if #spec.systemParts[systemKey] > 0 then
-        spec.systems[systemKey].condition = getSystemCondition(spec, systemKey, spec.partWear)
+        spec.systems[systemKey].condition = getSystemCondition(spec, systemKey)
     end
 end
 RealisticMechanicalSystems.refreshSystemCondition = refreshSystemCondition
 
 ---Returns the condition of the machine, each system weighed by its share
 -- @param table spec RMS specialization of the vehicle
--- @param table? partWear wear by part id to weigh, the systems' own condition without it
 -- @return float condition condition
-function RealisticMechanicalSystems.getWeightedCondition(spec, partWear)
+function RealisticMechanicalSystems.getWeightedCondition(spec)
     local weights = RMS_Config.CORE.SYSTEM_WEIGHTS
     local weighted, totalWeight = 0, 0
     for systemKey, system in pairs(spec.systems) do
         if system.enabled then
-            local condition = system.condition
-            if partWear ~= nil and #spec.systemParts[systemKey] > 0 then
-                condition = getSystemCondition(spec, systemKey, partWear)
-            end
-            weighted = weighted + condition * weights[systemKey]
+            weighted = weighted + system.condition * weights[systemKey]
             totalWeight = totalWeight + weights[systemKey]
         end
     end
@@ -132,6 +126,24 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle, isLoading)
     end
 end
 
+---Returns the wear a service adds to a system by the intervals it has run
+-- @param string systemKey key of the system
+-- @param float intervals intervals run
+-- @param table C wear configuration
+-- @return float factor extra wear, 0 until it is overdue
+local function getServiceWear(systemKey, intervals, C)
+    if intervals <= 1 then
+        return 0
+    end
+    local knee = RMS_Config.CORE.SERVICE_EXPIRED_KNEE[systemKey]
+    if knee == nil then
+        return math.min((intervals - 1) * C.SERVICE_EXPIRED_MULTIPLIER, C.SERVICE_EXPIRED_MAX)
+    end
+    local severity = math.clamp((intervals - knee[1]) / (knee[2] - knee[1]), 0, 1)
+    local doublings = math.max(intervals - knee[2], 0) / RMS_Config.CORE.SERVICE_EXPIRED_DOUBLING
+    return math.min(severity * C.SERVICE_EXPIRED_MULTIPLIER * 2 ^ doublings, C.SERVICE_EXPIRED_MAX)
+end
+
 ---Returns the wear an overdue service adds to a system
 -- @param table vehicle vehicle
 -- @param string systemKey key of the system
@@ -145,16 +157,25 @@ local function getExpiredServiceFactor(vehicle, systemKey, C)
             intervals = vehicle:readServiceClock(clock).progress
         end
     end
-    if intervals <= 1 then
+    return getServiceWear(systemKey, intervals, C)
+end
+
+local MEAN_SERVICE_STEPS = 100
+
+---Returns the mean wear of a system whose service is always done after the same intervals
+-- @param string systemKey key of the system
+-- @param float intervals intervals run at each service
+-- @return float factor extra wear, 0 for a system its service does not wear
+function RealisticMechanicalSystems.getMeanServiceWear(systemKey, intervals)
+    local C = RMS_Config.CORE[string.upper(systemKey) .. "_FACTOR_DATA"]
+    if C.SERVICE_EXPIRED_MULTIPLIER == nil then
         return 0
     end
-    local knee = RMS_Config.CORE.SERVICE_EXPIRED_KNEE[systemKey]
-    if knee == nil then
-        return math.min((intervals - 1) * C.SERVICE_EXPIRED_MULTIPLIER, C.SERVICE_EXPIRED_MAX)
+    local total = 0
+    for step = 1, MEAN_SERVICE_STEPS do
+        total = total + getServiceWear(systemKey, (step - 0.5) / MEAN_SERVICE_STEPS * intervals, C)
     end
-    local severity = math.clamp((intervals - knee[1]) / (knee[2] - knee[1]), 0, 1)
-    local doublings = math.max(intervals - knee[2], 0) / RMS_Config.CORE.SERVICE_EXPIRED_DOUBLING
-    return math.min(severity * C.SERVICE_EXPIRED_MULTIPLIER * 2 ^ doublings, C.SERVICE_EXPIRED_MAX)
+    return total / MEAN_SERVICE_STEPS
 end
 
 ---Tells whether a filter is clogged past its bypass
@@ -395,10 +416,11 @@ function RealisticMechanicalSystems:updateSystemWear(dt, systemKey, wearRate, fa
     end
     refreshSystemCondition(spec, systemKey)
 
-    local systemStats = spec.factorStats[systemKey]
-    systemStats.total = systemStats.total + (isLent and causeTotal / reliability * dtMultiplier or wearRate * scale)
+    -- without the wear of a wrong fluid, on the total as on its causes
+    local systemStats, statScale = spec.factorStats[systemKey], dtMultiplier / reliability
+    systemStats.total = systemStats.total + (isLent and causeTotal or wearRate) * statScale
     for alias, value in pairs(causeRates) do
-        systemStats[alias] = (systemStats[alias] or 0) + value / reliability * dtMultiplier
+        systemStats[alias] = (systemStats[alias] or 0) + value * statScale
     end
 
     spec.systemWearNow[systemKey] = factors
@@ -470,6 +492,16 @@ end
 local function addCause(wear, name, value)
     wear.factors[name] = value
     wear.rate = wear.rate + value
+end
+
+---Scales the wear of a system this update, the causes added so far with it
+-- @param table wear wear of the update
+-- @param float multiplier multiplier
+local function scaleWear(wear, multiplier)
+    wear.rate = wear.rate * multiplier
+    for name, value in pairs(wear.factors) do
+        wear.factors[name] = value * multiplier
+    end
 end
 
 ---Applies the wear of a system with its readings
@@ -570,7 +602,7 @@ local function updateElectricMotorSystem(vehicle, dt, systemKey)
         local overload = math.max(torque - 1, 0) / C.OVERLOAD_HEATING_SHARE * C.OVERLOAD_HEATING_K
         addCause(wear, "hotMotorFactor", RMS_Utils.getHeatWearFactor(temperature + overload, getNormalTop(spec)))
         if getIsIdling(vehicle) then
-            wear.rate = wear.rate * C.MOTOR_STANDSTILL_MULTIPLIER
+            scaleWear(wear, C.MOTOR_STANDSTILL_MULTIPLIER)
         end
     else
         wearStopped(wear, vehicle)
@@ -611,7 +643,7 @@ function RealisticMechanicalSystems:updateEngineSystem(dt)
         addCause(wear, "hotMotorFactor", RMS_Utils.getHeatWearFactor(temperature, C.OVERHEAT_MOTOR_THRESHOLD))
 
         if getIsIdling(self) then
-            wear.rate = wear.rate * C.MOTOR_IDLING_MULTIPLIER
+            scaleWear(wear, C.MOTOR_IDLING_MULTIPLIER)
         end
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "engine", C))
     else
@@ -652,7 +684,7 @@ local function addTransmissionWork(vehicle, wear, driveLoad, transTemp)
     addCause(wear, "hotTransFactor", RMS_Utils.getHeatWearFactor(transTemp, C.OVERHEAT_TRANSMISSION_THRESHOLD))
 
     if getIsIdling(vehicle) then
-        wear.rate = wear.rate * C.TRANSMISSION_IDLING_MULTIPLIER
+        scaleWear(wear, C.TRANSMISSION_IDLING_MULTIPLIER)
     end
     addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(vehicle, "transmission", C))
 end
@@ -684,7 +716,7 @@ function RealisticMechanicalSystems:updateTransmissionSystem(dt)
     -- the transmission addon owns the wear of its gearbox
     if hasCVTAddon(self) and isRunning then
         if getIsIdling(self) then
-            wear.rate = wear.rate * C.TRANSMISSION_IDLING_MULTIPLIER
+            scaleWear(wear, C.TRANSMISSION_IDLING_MULTIPLIER)
         end
     elseif isRunning then
         addTransmissionWork(self, wear, driveLoad, transTemp)
@@ -1272,7 +1304,7 @@ function RealisticMechanicalSystems:updateCoolingSystem(dt)
         end
 
         if spec.thermostatState == 0 and wear.factors.overheatFactor == 0 and wear.factors.coldShockFactor == 0 then
-            wear.rate = wear.rate * C.COOLING_IDLING_MULTIPLIER
+            scaleWear(wear, C.COOLING_IDLING_MULTIPLIER)
         end
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "cooling", C))
     else
@@ -1382,7 +1414,7 @@ function RealisticMechanicalSystems:updateChassisSystem(dt)
             end
             addCause(wear, "parkBrakeDragFactor", RMS_Drivetrain.getParkBrakeDragFactor(self))
         else
-            wear.rate = wear.rate * C.CHASSIS_IDLING_MULTIPLIER
+            scaleWear(wear, C.CHASSIS_IDLING_MULTIPLIER)
         end
 
         if steerState.groundContact > 0 and not self:getIsAIActive() then

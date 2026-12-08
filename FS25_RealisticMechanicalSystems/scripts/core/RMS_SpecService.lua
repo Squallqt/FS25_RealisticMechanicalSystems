@@ -1231,13 +1231,13 @@ end
 RealisticMechanicalSystems.getRealOperatingHours = getRealOperatingHours
 
 ---Returns the wear beyond the normal rate and its share by cause
--- @param table spec RMS specialization of the vehicle
+-- @param table factorStats wear statistics by system
 -- @return float? excess wear beyond the normal rate, nil without normal wear
 -- @return table causes share by cause alias
-local function getWearExcess(spec)
+local function getWearExcess(factorStats)
     local normal, causes = 0, {}
     for systemKey, weight in pairs(RMS_Config.CORE.SYSTEM_WEIGHTS) do
-        local stats = spec.factorStats[systemKey]
+        local stats = factorStats[systemKey]
         normal = normal + weight * stats.total
         for alias in pairs(RealisticMechanicalSystems.FACTOR_STATS_KEYS) do
             local wear = weight * (stats[alias] or 0)
@@ -1256,6 +1256,7 @@ local function getWearExcess(spec)
     end
     return excess, causes
 end
+RealisticMechanicalSystems.getWearExcess = getWearExcess
 
 ---Appends a log entry: options, price and condition snapshot
 -- @param string maintenanceType RealisticMechanicalSystems.STATUS of the service
@@ -1271,7 +1272,7 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
     local selectedBreakdowns = RMS_Utils.shallowCopy(spec.pendingSelectedBreakdowns)
     local systemsSnapshot = RMS_Utils.createSystemsSnapshot(spec.systems)
     local realHours = getRealOperatingHours(self)
-    local wearExcess, wearCauses = getWearExcess(spec)
+    local wearExcess, wearCauses = getWearExcess(spec.factorStats)
 
     local entry = {
         id = entryId,                     

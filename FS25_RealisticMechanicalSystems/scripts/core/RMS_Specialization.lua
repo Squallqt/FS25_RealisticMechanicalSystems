@@ -19,14 +19,12 @@ RealisticMechanicalSystems = {
     STATES = {
         EXCELLENT = 'rms_spec_state_excellent',
         GOOD = 'rms_spec_state_good',
-        SERVICE_GOOD = 'rms_spec_state_service_good',
-        NORMAL = 'rms_spec_state_normal',
+        FAIR = 'rms_spec_state_fair',
         BAD = 'rms_spec_state_bad',
         TERRIBLE = 'rms_spec_state_terrible',
         UNKNOWN = 'rms_spec_state_unknown',
-        OPTIMAL = "rms_spec_state_optimal",
-        RECOMMENDED = "rms_spec_state_recommended",
-        REQUIRED = "rms_spec_state_required",
+        UP_TO_DATE = "rms_spec_state_up_to_date",
+        DUE_SOON = "rms_spec_state_due_soon",
         OVERDUE = "rms_spec_state_overdue",
     },
 
@@ -1065,19 +1063,72 @@ end
 -- @return float period hours between services
 -- @return float drop drop of the clock per hour
 local function getOwnerServicePeriod(clock, care)
-    local drop = RMS_Config.CORE.BASE_SERVICE_WEAR / clock.intervalFactor
-    local threshold = care == "neglected" and 0 or RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    return (1 - threshold) / drop, drop
+    local C = RMS_Config.CORE
+    local drop = C.BASE_SERVICE_WEAR / clock.intervalFactor
+    return C.USED_VEHICLE_HISTORY.OWNERS[care].serviceIntervals * (1 - C.SERVICE_EXPIRED_THRESHOLD) / drop, drop
 end
 
----Returns the wear rate of a part under an owner of a care
+---Returns the causes that wear a machine beyond the normal rate under an owner of a care
+-- @param table vehicle vehicle
+-- @param string care care of the owner
+-- @return table causes wear rate by cause alias, by system
+local function getHistoryCauses(vehicle, care)
+    local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
+    local owner = history.OWNERS[care]
+    local causes = {}
+    for systemKey in pairs(history.BASE_RATES) do
+        causes[systemKey] = {}
+        for alias, value in pairs(history.WORK_CAUSES[systemKey] or {}) do
+            causes[systemKey][alias] = value
+        end
+    end
+    if RMS_Breakdowns.BreakdownRegistry.AIRFILTER_CLOGGING.isApplicable(vehicle) then
+        causes.engine.aicf = owner.airFilterWear
+    end
+    if vehicle.spec_RealisticMechanicalSystems.isVehicleNeedLubricate then
+        causes.chassis.lubf = owner.greasingWear
+    end
+    if owner.serviceIntervals > 1 then
+        for _, clock in ipairs(vehicle:getServiceClocks()) do
+            for _, systemKey in ipairs(clock.systems) do
+                causes[systemKey].sf = RealisticMechanicalSystems.getMeanServiceWear(systemKey, owner.serviceIntervals)
+            end
+        end
+    end
+    return causes
+end
+
+---Returns the wear statistics of a machine after hours under an owner of a care
+-- @param table vehicle vehicle
+-- @param string care care of the owner
+-- @param float hours operating hours
+-- @return table factorStats wear statistics by system
+function RealisticMechanicalSystems.getHistoryStats(vehicle, care, hours)
+    local C, spec = RMS_Config.CORE, vehicle.spec_RealisticMechanicalSystems
+    local scale = hours * C.BASE_SYSTEMS_WEAR / spec.reliability
+    local factorStats = {}
+    for systemKey, causes in pairs(getHistoryCauses(vehicle, care)) do
+        local stats = { total = 0 }
+        if spec.systems[systemKey].enabled then
+            stats.total = C.USED_VEHICLE_HISTORY.BASE_RATES[systemKey] * scale
+            for alias, value in pairs(causes) do
+                stats[alias] = value * scale
+                stats.total = stats.total + stats[alias]
+            end
+        end
+        factorStats[systemKey] = stats
+    end
+    return factorStats
+end
+
+---Returns the wear rate of a part of a used machine
 -- @param table spec RMS specialization of the vehicle
+-- @param table causes wear rate by cause alias, by system
 -- @param string systemKey key of the system
 -- @param integer index part of the system
 -- @param string partId part
--- @param string care care of the owner
 -- @return float rate wear per hour
-local function getHistoryWearRate(spec, systemKey, index, partId, care)
+local function getHistoryWearRate(spec, causes, systemKey, index, partId)
     local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
     local entry = RMS_Breakdowns.BreakdownRegistry[partId]
     local baseShare = 1
@@ -1086,12 +1137,10 @@ local function getHistoryWearRate(spec, systemKey, index, partId, care)
     elseif entry.wearsWhile ~= nil then
         baseShare = history.LIT_SHARE
     end
-    local rate = (history.BASE_RATES[systemKey] or 1) * baseShare
+    local rate = history.BASE_RATES[systemKey] * baseShare
     local shares = spec.partCauseShares[systemKey]
-    for _, causes in ipairs({ history.WORK_CAUSES[systemKey] or {}, history.CARE_CAUSES[care][systemKey] or {} }) do
-        for alias, value in pairs(causes) do
-            rate = rate + value * (shares[alias] ~= nil and shares[alias][index] or baseShare)
-        end
+    for alias, value in pairs(causes[systemKey]) do
+        rate = rate + value * (shares[alias] ~= nil and shares[alias][index] or baseShare)
     end
     return rate * RMS_Config.CORE.BASE_SYSTEMS_WEAR / spec.reliability
 end
@@ -1173,10 +1222,10 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
         end
     end
 
-    local parts = {}
+    local parts, causes = {}, getHistoryCauses(vehicle, care)
     for systemKey, systemParts in pairs(spec.systemParts) do
         for index, partId in ipairs(systemParts) do
-            parts[partId] = { rate = getHistoryWearRate(spec, systemKey, index, partId, care), age = 0, life = drawPartLife(partId),
+            parts[partId] = { rate = getHistoryWearRate(spec, causes, systemKey, index, partId), age = 0, life = drawPartLife(partId),
                 renewal = { partId } }
             for _, group in ipairs(C.RENEWAL_GROUPS) do
                 if table.hasElement(group.parts, partId) then
@@ -1225,6 +1274,7 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
         end
         RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
     end
+    spec.factorStats = RealisticMechanicalSystems.getHistoryStats(vehicle, care, hours)
     vehicle:updateConditionLevel()
     vehicle:setDamageAmount(0.0, true)
 
@@ -1245,7 +1295,7 @@ end
 -- @param float hours operating hours
 -- @param string care care of the owner
 -- @return table wear wear by part id
-function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, care)
+local function getAverageMachineWear(vehicle, hours, care)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local preventivePeriod = math.huge
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
@@ -1254,10 +1304,10 @@ function RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, care)
         end
     end
 
-    local wear = {}
+    local wear, causes = {}, getHistoryCauses(vehicle, care)
     for systemKey, systemParts in pairs(spec.systemParts) do
         for index, partId in ipairs(systemParts) do
-            local rate = getHistoryWearRate(spec, systemKey, index, partId, care)
+            local rate = getHistoryWearRate(spec, causes, systemKey, index, partId)
             local renewedAt = 0
             if table.hasElement(RealisticMechanicalSystems.MAJOR_SERVICE_CHECKS, partId) then
                 for due = preventivePeriod, hours, preventivePeriod do
@@ -1281,7 +1331,7 @@ end
 -- @return float price price
 function RealisticMechanicalSystems.getCatchUpPrice(vehicle, hours)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local average = RealisticMechanicalSystems.getAverageMachineWear(vehicle, hours, "regular")
+    local average = getAverageMachineWear(vehicle, hours, "irregular")
     local price = 0
     for partId, averageWear in pairs(average) do
         local ahead = spec.partWear[partId] - averageWear

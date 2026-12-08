@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Моточасы"/>
         <text name="rms_odometer_label" text="Пробег"/>
         <text name="rms_odometer_not_recorded" text="Не зафиксирован"/>
-        <text name="rms_ws_label_service" text="Уровень ТО"/>
+        <text name="rms_ws_label_service" text="Техобслуживание"/>
         <text name="rms_ws_label_condition" text="Состояние"/>
         <text name="rms_ws_label_reliability" text="Надёжность"/>
         <text name="rms_reliability_average" text="Средняя"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Год выхода на рынок неизвестен"/>
         <text name="rms_shop_category_maintenance" text="Техобслуживание"/>
         <text name="rms_owner_care_careful" text="Тщательное техобслуживание"/>
-        <text name="rms_owner_care_regular" text="Регулярное техобслуживание"/>
+        <text name="rms_owner_care_irregular" text="Нерегулярное техобслуживание"/>
         <text name="rms_owner_care_neglected" text="Запущенное техобслуживание"/>
         <text name="rms_ws_label_maintenance_count" text="Выполнено техобслуживаний"/>
         <text name="rms_ws_label_overhaul_count" text="Выполнено капремонтов"/>
@@ -253,20 +253,19 @@
         <text name="rms_spec_state_repair" text="Ремонт"/>
         <text name="rms_spec_state_refill" text="Долив"/>
         <text name="rms_spec_state_recommended" text="Рекомендуется"/>
-        <text name="rms_spec_state_required" text="Требуется"/>
+        <text name="rms_spec_state_due_soon" text="Скоро"/>
         <text name="rms_spec_state_inspection" text="Осмотр"/>
         <text name="rms_spec_state_maintenance" text="Техобслуживание"/>
         <text name="rms_spec_state_overhaul" text="Капитальный ремонт"/>
         <text name="rms_spec_state_bodywork" text="Покраска"/>
         <text name="rms_spec_state_remap" text="Чип-тюнинг двигателя"/>
         <text name="rms_spec_state_overdue" text="Просрочено"/>
-        <text name="rms_spec_state_optimal" text="Оптимальное"/>
+        <text name="rms_spec_state_up_to_date" text="Выполнено"/>
         <text name="rms_spec_state_bad" text="Плохое"/>
         <text name="rms_spec_state_excellent" text="Отличное"/>
         <text name="rms_spec_state_good" text="Хорошее"/>
-        <text name="rms_spec_state_service_good" text="Хорошее"/>
-        <text name="rms_spec_state_normal" text="Нормальное"/>
-        <text name="rms_spec_state_terrible" text="Ужасное"/>
+        <text name="rms_spec_state_fair" text="Среднее"/>
+        <text name="rms_spec_state_terrible" text="Очень плохое"/>
         <text name="rms_spec_state_unknown" text="Неизвестно"/>
         <text name="rms_spec_part_types_used" text="Подержанные"/>
         <text name="rms_spec_part_types_aftermarket" text="Аналоги"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Регулировка: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Профилактическая замена в мастерской"/>
         <text name="rms_report_overall_assessment_title" text="Общая оценка состояния"/>
-        <text name="rms_report_overall_assessment_condition" text="Уровень состояния"/>
         <text name="rms_report_recommendations_title" text="Выводы и рекомендации"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Обнаружены действующие неисправности. Рекомендуется стандартный ремонт каждой из них."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Обнаружены дефектные расходные материалы. Повторите техобслуживание, чтобы заменить их."/>
         <text name="rms_report_recommendation_defective_parts" text="Обнаружены дефектные запчасти: %s. Рекомендуется профилактическая замена, чтобы избежать внезапной неисправности."/>
         <text name="rms_report_recommendation_quick_fix" text="Обнаружены временные ремонты: %s. При первой возможности выполните стандартную замену."/>
-        <text name="rms_report_recommendation_service_due" text="Достигнут интервал техобслуживания. Выполните техобслуживание."/>
+        <text name="rms_report_recommendation_service_due" text="Приближается срок техобслуживания. Запланируйте его."/>
         <text name="rms_report_recommendation_service_urgent" text="Интервал техобслуживания просрочен. Без промедления выполните техобслуживание."/>
         <text name="rms_report_recommendation_system_overhaul" text="Обнаружен критический износ системы: %s. Выполните частичный капитальный ремонт."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Повышен риск неисправности системы: %s. ТО %s заново регулирует её и снижает риск."/>
         <text name="rms_report_recommendation_overhaul" text="Обнаружен износ основных компонентов. Выполните капитальный ремонт."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Обнаружены признаки тяжелых условий эксплуатации. Рекомендуется скорректировать режим работы техники."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Машина изнашивалась быстрее обычного. Причины указаны в этом отчёте."/>
         <text name="rms_report_recommendation_all_ok" text="Особых рекомендаций нет. Техника находится в работоспособном состоянии."/>
-        <text name="rms_report_state_optimal" text="Оптимальное"/>
-        <text name="rms_report_state_normal" text="Нормальное"/>
         <text name="rms_report_state_not_available" text="Н/Д"/>
-        <text name="rms_report_state_degraded" text="Ухудшенное"/>
-        <text name="rms_report_state_impaired" text="Сниженное"/>
-        <text name="rms_report_state_critical" text="Критическое"/>
         <text name="rms_report_risk_low" text="Низкий"/>
         <text name="rms_report_risk_moderate" text="Умеренный"/>
         <text name="rms_report_risk_high" text="Высокий"/>

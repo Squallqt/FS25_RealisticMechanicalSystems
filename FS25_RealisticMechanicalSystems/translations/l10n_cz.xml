@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Provozní hodiny"/>
         <text name="rms_odometer_label" text="Ujetá vzdálenost"/>
         <text name="rms_odometer_not_recorded" text="Nezaznamenáno"/>
-        <text name="rms_ws_label_service" text="Úroveň údržby"/>
+        <text name="rms_ws_label_service" text="Údržba"/>
         <text name="rms_ws_label_condition" text="Stav"/>
         <text name="rms_ws_label_reliability" text="Spolehlivost"/>
         <text name="rms_reliability_average" text="Průměrná"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Rok uvedení na trh neznámý"/>
         <text name="rms_shop_category_maintenance" text="Údržba"/>
         <text name="rms_owner_care_careful" text="Pečlivá údržba"/>
-        <text name="rms_owner_care_regular" text="Pravidelná údržba"/>
+        <text name="rms_owner_care_irregular" text="Nepravidelná údržba"/>
         <text name="rms_owner_care_neglected" text="Zanedbaná údržba"/>
         <text name="rms_ws_label_maintenance_count" text="Provedené údržby"/>
         <text name="rms_ws_label_overhaul_count" text="Provedené generální opravy"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Oprava"/>
         <text name="rms_spec_state_refill" text="Doplnění"/>
         <text name="rms_spec_state_recommended" text="Doporučeno"/>
-        <text name="rms_spec_state_required" text="Vyžadováno"/>
+        <text name="rms_spec_state_due_soon" text="Brzy"/>
         <text name="rms_spec_state_inspection" text="Prohlídka"/>
         <text name="rms_spec_state_maintenance" text="Údržba"/>
         <text name="rms_spec_state_overhaul" text="Generální oprava"/>
         <text name="rms_spec_state_bodywork" text="Lakování"/>
         <text name="rms_spec_state_remap" text="Chiptuning motoru"/>
         <text name="rms_spec_state_overdue" text="Po termínu"/>
-        <text name="rms_spec_state_optimal" text="Optimální"/>
+        <text name="rms_spec_state_up_to_date" text="V pořádku"/>
         <text name="rms_spec_state_bad" text="Špatný"/>
         <text name="rms_spec_state_excellent" text="Vynikající"/>
         <text name="rms_spec_state_good" text="Dobrý"/>
-        <text name="rms_spec_state_service_good" text="Dobrý"/>
-        <text name="rms_spec_state_normal" text="Normální"/>
+        <text name="rms_spec_state_fair" text="Průměrný"/>
         <text name="rms_spec_state_terrible" text="Velmi špatný"/>
         <text name="rms_spec_state_unknown" text="Neznámý"/>
         <text name="rms_spec_part_types_used" text="Použité"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Seřízení: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Preventivní výměna v dílně"/>
         <text name="rms_report_overall_assessment_title" text="Celkové posouzení stavu"/>
-        <text name="rms_report_overall_assessment_condition" text="Úroveň stavu"/>
         <text name="rms_report_recommendations_title" text="Závěr a doporučení"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Zjištěny aktivní poruchy. Doporučuje se standardní oprava všech poruch."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Zjištěny vadné spotřební materiály. Zopakuj údržbu a nahraď je."/>
         <text name="rms_report_recommendation_defective_parts" text="Zjištěny vadné náhradní díly: %s. Doporučuje se preventivní výměna, aby se předešlo náhlé poruše."/>
         <text name="rms_report_recommendation_quick_fix" text="Zjištěny provizorní opravy: %s. Standardní výměna se doporučuje při nejbližší příležitosti."/>
-        <text name="rms_report_recommendation_service_due" text="Dosažen práh intervalu údržby. Proveď údržbu."/>
+        <text name="rms_report_recommendation_service_due" text="Blíží se termín údržby. Naplánuj ji."/>
         <text name="rms_report_recommendation_service_urgent" text="Interval údržby byl překročen. Neprodleně proveď údržbu."/>
         <text name="rms_report_recommendation_system_overhaul" text="Zjištěno kritické zhoršení systému: %s. Proveď částečnou generální opravu."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Zjištěno zvýšené riziko poruchy v systému %s. Údržba %s jej znovu seřídí a riziko sníží."/>
         <text name="rms_report_recommendation_overhaul" text="Zjištěno zhoršení hlavních součástí. Proveď generální opravu."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Zjištěny známky příliš intenzivního používání. Zlepši provozní podmínky."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Stroj se opotřeboval rychleji, než je běžné. Příčiny najdeš v této zprávě."/>
         <text name="rms_report_recommendation_all_ok" text="Žádné zvláštní doporučení. Vozidlo je v provozuschopném stavu."/>
-        <text name="rms_report_state_optimal" text="Optimální"/>
-        <text name="rms_report_state_normal" text="Normální"/>
         <text name="rms_report_state_not_available" text="Není k dispozici"/>
-        <text name="rms_report_state_degraded" text="Zhoršený"/>
-        <text name="rms_report_state_impaired" text="Poškozený"/>
-        <text name="rms_report_state_critical" text="Kritický"/>
         <text name="rms_report_risk_low" text="Nízké"/>
         <text name="rms_report_risk_moderate" text="Střední"/>
         <text name="rms_report_risk_high" text="Vysoké"/>

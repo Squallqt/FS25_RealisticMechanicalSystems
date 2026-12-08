@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="工作小時"/>
         <text name="rms_odometer_label" text="行駛里程"/>
         <text name="rms_odometer_not_recorded" text="未記錄"/>
-        <text name="rms_ws_label_service" text="保養水準"/>
+        <text name="rms_ws_label_service" text="保養"/>
         <text name="rms_ws_label_condition" text="狀況"/>
         <text name="rms_ws_label_reliability" text="可靠性"/>
         <text name="rms_reliability_average" text="一般"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="上市年份不詳"/>
         <text name="rms_shop_category_maintenance" text="保養"/>
         <text name="rms_owner_care_careful" text="精心保養"/>
-        <text name="rms_owner_care_regular" text="定期保養"/>
+        <text name="rms_owner_care_irregular" text="不定期保養"/>
         <text name="rms_owner_care_neglected" text="疏於保養"/>
         <text name="rms_ws_label_maintenance_count" text="保養次數"/>
         <text name="rms_ws_label_overhaul_count" text="大修次數"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="修理"/>
         <text name="rms_spec_state_refill" text="補充"/>
         <text name="rms_spec_state_recommended" text="建議"/>
-        <text name="rms_spec_state_required" text="需要"/>
+        <text name="rms_spec_state_due_soon" text="即將到期"/>
         <text name="rms_spec_state_inspection" text="檢查"/>
         <text name="rms_spec_state_maintenance" text="保養"/>
         <text name="rms_spec_state_overhaul" text="大修"/>
         <text name="rms_spec_state_bodywork" text="噴漆"/>
         <text name="rms_spec_state_remap" text="發動機電腦調校"/>
         <text name="rms_spec_state_overdue" text="逾期"/>
-        <text name="rms_spec_state_optimal" text="最佳"/>
+        <text name="rms_spec_state_up_to_date" text="未到期"/>
         <text name="rms_spec_state_bad" text="差"/>
         <text name="rms_spec_state_excellent" text="極佳"/>
         <text name="rms_spec_state_good" text="良好"/>
-        <text name="rms_spec_state_service_good" text="良好"/>
-        <text name="rms_spec_state_normal" text="正常"/>
+        <text name="rms_spec_state_fair" text="一般"/>
         <text name="rms_spec_state_terrible" text="極差"/>
         <text name="rms_spec_state_unknown" text="未知"/>
         <text name="rms_spec_part_types_used" text="二手"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · 調整：%s"/>
         <text name="rms_report_worn_part_replace" text="%s · 在維修廠預防性更換"/>
         <text name="rms_report_overall_assessment_title" text="總體狀況評定"/>
-        <text name="rms_report_overall_assessment_condition" text="狀況水準"/>
         <text name="rms_report_recommendations_title" text="結論與建議"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="檢測到現有故障。建議對所有這些故障進行標準修理。"/>
         <text name="rms_report_recommendation_repeat_maintenance" text="檢測到有品質問題的耗材。請重新進行保養以更換這些耗材。"/>
         <text name="rms_report_recommendation_defective_parts" text="檢測到有品質問題的替換零件：%s。建議預防性更換，以避免突然失效。"/>
         <text name="rms_report_recommendation_quick_fix" text="檢測到臨時修理：%s。建議盡快進行標準更換。"/>
-        <text name="rms_report_recommendation_service_due" text="已達到保養間隔限值。請進行保養。"/>
+        <text name="rms_report_recommendation_service_due" text="保養即將到期。請提前安排保養。"/>
         <text name="rms_report_recommendation_service_urgent" text="保養間隔已超期。請立即進行保養。"/>
         <text name="rms_report_recommendation_system_overhaul" text="檢測到嚴重退化的系統：%s。請進行部分大修。"/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="故障風險升高的系統：%s。%s保養會重新調整該系統並降低風險。"/>
         <text name="rms_report_recommendation_overhaul" text="檢測到主要零組件退化。請進行大修。"/>
-        <text name="rms_report_recommendation_operating_conditions" text="檢測到使用強度過大的跡象。請改善運作條件。"/>
+        <text name="rms_report_recommendation_operating_conditions" text="機具磨損快於正常水準。請查看本報告中的原因。"/>
         <text name="rms_report_recommendation_all_ok" text="沒有特別建議。機具處於正常工作狀態。"/>
-        <text name="rms_report_state_optimal" text="最佳"/>
-        <text name="rms_report_state_normal" text="正常"/>
         <text name="rms_report_state_not_available" text="不適用"/>
-        <text name="rms_report_state_degraded" text="退化"/>
-        <text name="rms_report_state_impaired" text="受損"/>
-        <text name="rms_report_state_critical" text="極重度"/>
         <text name="rms_report_risk_low" text="低"/>
         <text name="rms_report_risk_moderate" text="中等"/>
         <text name="rms_report_risk_high" text="高"/>

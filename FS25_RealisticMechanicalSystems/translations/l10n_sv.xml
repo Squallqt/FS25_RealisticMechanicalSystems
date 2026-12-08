@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Drifttimmar"/>
         <text name="rms_odometer_label" text="Mätarställning"/>
         <text name="rms_odometer_not_recorded" text="Inte registrerat"/>
-        <text name="rms_ws_label_service" text="Underhållsnivå"/>
+        <text name="rms_ws_label_service" text="Underhåll"/>
         <text name="rms_ws_label_condition" text="Skick"/>
         <text name="rms_ws_label_reliability" text="Tillförlitlighet"/>
         <text name="rms_reliability_average" text="Medelgod"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Lanseringsår okänt"/>
         <text name="rms_shop_category_maintenance" text="Underhåll"/>
         <text name="rms_owner_care_careful" text="Noggrant underhåll"/>
-        <text name="rms_owner_care_regular" text="Regelbundet underhåll"/>
+        <text name="rms_owner_care_irregular" text="Oregelbundet underhåll"/>
         <text name="rms_owner_care_neglected" text="Försummat underhåll"/>
         <text name="rms_ws_label_maintenance_count" text="Utförda underhåll"/>
         <text name="rms_ws_label_overhaul_count" text="Utförda renoveringar"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Reparation"/>
         <text name="rms_spec_state_refill" text="Påfyllning"/>
         <text name="rms_spec_state_recommended" text="Rekommenderat"/>
-        <text name="rms_spec_state_required" text="Nödvändigt"/>
+        <text name="rms_spec_state_due_soon" text="Snart dags"/>
         <text name="rms_spec_state_inspection" text="Inspektion"/>
         <text name="rms_spec_state_maintenance" text="Underhåll"/>
         <text name="rms_spec_state_overhaul" text="Renovering"/>
         <text name="rms_spec_state_bodywork" text="Lackering"/>
         <text name="rms_spec_state_remap" text="Motoroptimering"/>
         <text name="rms_spec_state_overdue" text="Överskridet"/>
-        <text name="rms_spec_state_optimal" text="Optimalt"/>
+        <text name="rms_spec_state_up_to_date" text="I ordning"/>
         <text name="rms_spec_state_bad" text="Dåligt"/>
         <text name="rms_spec_state_excellent" text="Utmärkt"/>
         <text name="rms_spec_state_good" text="Bra"/>
-        <text name="rms_spec_state_service_good" text="Bra"/>
-        <text name="rms_spec_state_normal" text="Normalt"/>
+        <text name="rms_spec_state_fair" text="Medel"/>
         <text name="rms_spec_state_terrible" text="Mycket dåligt"/>
         <text name="rms_spec_state_unknown" text="Okänt"/>
         <text name="rms_spec_part_types_used" text="Begagnad"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Justering: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Förebyggande byte på verkstaden"/>
         <text name="rms_report_overall_assessment_title" text="Samlad bedömning av skicket"/>
-        <text name="rms_report_overall_assessment_condition" text="Skicknivå"/>
         <text name="rms_report_recommendations_title" text="Slutsats och rekommendationer"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Aktiva fel har hittats. En standardreparation av dem alla rekommenderas."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Defekt förbrukningsmaterial har hittats. Upprepa underhållet för att byta det."/>
         <text name="rms_report_recommendation_defective_parts" text="Defekta reservdelar har hittats: %s. Ett förebyggande byte rekommenderas för att undvika ett plötsligt haveri."/>
         <text name="rms_report_recommendation_quick_fix" text="Nödreparationer har hittats: %s. En standardreparation rekommenderas så snart som möjligt."/>
-        <text name="rms_report_recommendation_service_due" text="Gränsen för underhållsintervallet är nådd. Utför underhållet."/>
+        <text name="rms_report_recommendation_service_due" text="Underhållet närmar sig. Planera det."/>
         <text name="rms_report_recommendation_service_urgent" text="Underhållsintervallet har inte hållits. Utför underhållet utan dröjsmål."/>
         <text name="rms_report_recommendation_system_overhaul" text="Kritisk försämring har hittats i detta system: %s. Utför en delvis renovering."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Ökad risk för fel i detta system: %s. Service %s justerar det på nytt och sänker risken."/>
         <text name="rms_report_recommendation_overhaul" text="Försämring av huvudkomponenterna har hittats. Utför en renovering."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Tecken på för hård användning har hittats. Förbättra driftförhållandena."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Maskinen har slitits snabbare än normalt. Se orsakerna i denna rapport."/>
         <text name="rms_report_recommendation_all_ok" text="Inga särskilda rekommendationer. Fordonet är i driftdugligt skick."/>
-        <text name="rms_report_state_optimal" text="Optimalt"/>
-        <text name="rms_report_state_normal" text="Normalt"/>
         <text name="rms_report_state_not_available" text="Ej tillgängligt"/>
-        <text name="rms_report_state_degraded" text="Försämrat"/>
-        <text name="rms_report_state_impaired" text="Försvagat"/>
-        <text name="rms_report_state_critical" text="Kritiskt"/>
         <text name="rms_report_risk_low" text="Låg"/>
         <text name="rms_report_risk_moderate" text="Måttlig"/>
         <text name="rms_report_risk_high" text="Hög"/>

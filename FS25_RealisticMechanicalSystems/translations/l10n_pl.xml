@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Godziny pracy"/>
         <text name="rms_odometer_label" text="Przebieg"/>
         <text name="rms_odometer_not_recorded" text="Nie odnotowano"/>
-        <text name="rms_ws_label_service" text="Poziom obsługi"/>
+        <text name="rms_ws_label_service" text="Obsługa techniczna"/>
         <text name="rms_ws_label_condition" text="Stan"/>
         <text name="rms_ws_label_reliability" text="Niezawodność"/>
         <text name="rms_reliability_average" text="Przeciętna"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Rok wprowadzenia na rynek nieznany"/>
         <text name="rms_shop_category_maintenance" text="Obsługa techniczna"/>
         <text name="rms_owner_care_careful" text="Staranna obsługa techniczna"/>
-        <text name="rms_owner_care_regular" text="Regularna obsługa techniczna"/>
+        <text name="rms_owner_care_irregular" text="Nieregularna obsługa techniczna"/>
         <text name="rms_owner_care_neglected" text="Zaniedbana obsługa techniczna"/>
         <text name="rms_ws_label_maintenance_count" text="Wykonane obsługi techniczne"/>
         <text name="rms_ws_label_overhaul_count" text="Wykonane remonty"/>
@@ -253,19 +253,18 @@
         <text name="rms_spec_state_repair" text="Naprawa"/>
         <text name="rms_spec_state_refill" text="Uzupełnienie"/>
         <text name="rms_spec_state_recommended" text="Zalecany"/>
-        <text name="rms_spec_state_required" text="Konieczny"/>
+        <text name="rms_spec_state_due_soon" text="Wkrótce"/>
         <text name="rms_spec_state_inspection" text="Przegląd"/>
         <text name="rms_spec_state_maintenance" text="Obsługa techniczna"/>
         <text name="rms_spec_state_overhaul" text="Remont kapitalny"/>
         <text name="rms_spec_state_bodywork" text="Lakierowanie"/>
         <text name="rms_spec_state_remap" text="Chiptuning silnika"/>
-        <text name="rms_spec_state_overdue" text="Zaległy"/>
-        <text name="rms_spec_state_optimal" text="Optymalny"/>
+        <text name="rms_spec_state_overdue" text="Zaległa"/>
+        <text name="rms_spec_state_up_to_date" text="Aktualna"/>
         <text name="rms_spec_state_bad" text="Zły"/>
         <text name="rms_spec_state_excellent" text="Doskonały"/>
         <text name="rms_spec_state_good" text="Dobry"/>
-        <text name="rms_spec_state_service_good" text="Dobry"/>
-        <text name="rms_spec_state_normal" text="Normalny"/>
+        <text name="rms_spec_state_fair" text="Średni"/>
         <text name="rms_spec_state_terrible" text="Bardzo zły"/>
         <text name="rms_spec_state_unknown" text="Nieustalony"/>
         <text name="rms_spec_part_types_used" text="Używane"/>
@@ -536,25 +535,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Regulacja: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Wymiana zapobiegawcza w warsztacie"/>
         <text name="rms_report_overall_assessment_title" text="Ogólna ocena techniczna"/>
-        <text name="rms_report_overall_assessment_condition" text="Stan ogólny"/>
         <text name="rms_report_recommendations_title" text="Podsumowanie i zalecenia"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Wykryto aktywne awarie. Zaleca się standardową naprawę wszystkich aktywnych awarii."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Wykryto wadliwe materiały eksploatacyjne. Powtórz obsługę techniczną, aby je wymienić."/>
         <text name="rms_report_recommendation_defective_parts" text="Zidentyfikowano wadliwe części zamienne: %s. Zaleca się profilaktyczną wymianę, aby zapobiec awarii."/>
         <text name="rms_report_recommendation_quick_fix" text="Wykryto naprawy tymczasowe: %s. Zaleca się standardową wymianę przy najbliższej okazji."/>
-        <text name="rms_report_recommendation_service_due" text="Przekroczono okres międzyobsługowy. Wymagana jest obsługa techniczna."/>
+        <text name="rms_report_recommendation_service_due" text="Zbliża się termin obsługi technicznej. Zaplanuj ją."/>
         <text name="rms_report_recommendation_service_urgent" text="Okres międzyobsługowy został znacznie przekroczony. Pilnie wykonaj obsługę techniczną."/>
         <text name="rms_report_recommendation_system_overhaul" text="Wykryto krytyczne zużycie tego układu: %s. Wykonaj częściowy remont kapitalny."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Podwyższone ryzyko awarii tego układu: %s. Przegląd %s ponownie go reguluje i zmniejsza to ryzyko."/>
         <text name="rms_report_recommendation_overhaul" text="Wykryto zużycie głównych podzespołów. Wykonaj remont kapitalny."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Wykryto oznaki zbyt intensywnej eksploatacji. Popraw warunki pracy."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Maszyna zużyła się szybciej niż normalnie. Przyczyny znajdziesz w tym raporcie."/>
         <text name="rms_report_recommendation_all_ok" text="Brak istotnych zaleceń. Pojazd w stanie zdatnym do eksploatacji."/>
-        <text name="rms_report_state_optimal" text="Optymalny"/>
-        <text name="rms_report_state_normal" text="Normalny"/>
         <text name="rms_report_state_not_available" text="Brak danych"/>
-        <text name="rms_report_state_degraded" text="Pogorszony"/>
-        <text name="rms_report_state_impaired" text="Osłabiony"/>
-        <text name="rms_report_state_critical" text="Krytyczny"/>
         <text name="rms_report_risk_low" text="Niski"/>
         <text name="rms_report_risk_moderate" text="Umiarkowany"/>
         <text name="rms_report_risk_high" text="Wysoki"/>

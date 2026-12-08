@@ -33,11 +33,11 @@ RMS tracks the wear of the parts of each system, the Condition each system draws
 - **Condition**: health and remaining service life of a system, the average of its parts. It drops about `1%` per operating hour under normal use, faster under harsh use, and very slowly on a vehicle stored outdoors. A repair renews the part it replaces; `Overhaul` restores every part of the systems it covers.
 - **Service**: the state of oils, filters, and fluids. It falls with operating hours. A fluid left past its interval costs nothing at first, doubles the wear of the systems it covers at 1.7 intervals, and keeps rising from there. Restored by `Maintenance`.
 
-Inspection reports give an approximate status (`OPTIMAL`, `REQUIRED`, `OVERDUE`). Exact percentages are shown by a `Complete` inspection or an overhaul report. A `Complete` inspection is slow and expensive, and rarely worth it: following the recommended interval works better than measuring.
+After a `Standard` inspection, the report rates each condition in words, `Excellent`, `Good`, `Fair`, `Poor` or `Very poor`, and the service as `Up to date`, `Due soon` over the last fifth of its interval, or `Overdue`. Exact percentages are shown by a `Complete` inspection or an overhaul report. A `Complete` inspection is slow and expensive, and rarely worth it: following the recommended interval works better than measuring.
 
 A report describes the machine on the day it was written. `Last check` gives its age in hours of work. Once the machine shows a fault the report did not list, has worked half a service interval since, or half its shortest calendar limit has gone by (6 months for an engine oil changed every 12), the report stays on screen greyed out under a `Recheck` mark, in the fleet menu, the workshop, the vehicle list of the game's statistics page and the box shown when you look at the machine. An inspection, a maintenance or an overhaul writes a new one.
 
-Each report also tells how much faster than normal the machine has worn since RMS follows it, and the three causes that weighed the most, such as an overloaded engine, wheel slip or late servicing. The pace reads green while it stays normal, then yellow, orange and red as it reaches twice the normal wear. Reports written before this version do not have it.
+Each report also tells how much faster than normal the machine has worn since RMS follows it, the years of its previous owner included when it was bought used, and the three causes that weighed the most, such as an overloaded engine, wheel slip or late servicing. The pace reads green while it stays normal, then yellow, orange and red as it reaches twice the normal wear. Reports written before this version do not have it.
 
 ## Wear Factors
 
@@ -203,7 +203,9 @@ The `Exhaust Smoke` setting turns the model on or off in each player's own game:
 
 ## Buying Used
 
-A used machine arrives with the life its previous owner gave it, and the shop shows how they looked after it. A careful owner's machine has its parts worn by its hours alone and each part that failed replaced; a regular owner's a little more, from skipped blow-outs and greasing; a neglected one comes with worn parts and the breakdowns of the hours since its last service, left unrepaired.
+A used machine arrives with the life its previous owner gave it, and the shop shows how they looked after it. With `Careful maintenance`, its parts are worn by its hours alone and each part that failed was replaced; with `Irregular maintenance`, they are worn a little more, from skipped blow-outs and greasing; with `Neglected maintenance`, its services were done after two intervals and it comes with worn parts and the breakdowns of the hours since its last service, left unrepaired. Its reports count the wear it took under that owner.
+
+In multiplayer, a machine a player sells can come back among the used machines. The shop then judges how it was maintained: the wear late services, late greasing and a clogged air filter added to its normal wear. Its faults and hard work do not count there, they lower its price. A machine bought neglected keeps that past when it is sold again.
 
 Run an `Inspection` before the machine sees any work. `Standard` checks for active faults, electronic ones included; `Complete` also checks for hidden faults and defective repair parts and gives the exact condition of every system, but can still miss a fault. Skipping that step is how a bargain becomes a breakdown in the middle of a field.
 
@@ -453,6 +455,9 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Reduced savegame size and multiplayer traffic
 - Changed PTO and header clutch wear to follow the engine speed at engagement
 - Changed impact, windup and clutch engagement wear to follow the Vehicle Lifespan setting
+- Reduced the wear and faults of used machines sold with neglected maintenance
+- Changed reports on used machines to show what wore them under their previous owner
+- Improved the words rating condition, service and used machine maintenance
 
 #### Fixes
 
@@ -473,6 +478,8 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Fixed a second implement on the same PTO counting as another engagement
 - Fixed replaced parts keeping the old part's wear causes in the debug window
 - Fixed a barely overdue service refusing the warranty
+- Fixed resold machines showing neglected maintenance despite good care
+- Fixed a wrong fluid or idling skewing the extra wear and its causes shown in reports
 
 ### v1.0.0.0-beta.4
 
