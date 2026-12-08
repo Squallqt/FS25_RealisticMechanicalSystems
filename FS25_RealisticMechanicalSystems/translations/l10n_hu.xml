@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Kikapcsolandó"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Az akkumulátor töltése"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Hagyja lehűlni"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Karbantartás"/>
+        <text name="rms_diagnostic_regeneration" text="A részecskeszűrő regenerálása"/>
+        <text name="rms_diagnostic_regeneration_progress" text="A regenerálás folyamata"/>
+        <text name="rms_diagnostic_regeneration_ash" text="A részecskeszűrő hamutartalma"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Gép állva"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor jár"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Hűtőfolyadék legalább %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="Indítás"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Leállítás"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerálás nem szükséges."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatikus regenerálás: a motor maga végzi."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="A részecskeszűrő telített: indítsa el a regenerálást."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerálás folyamatban."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="A szűrőt tisztítani vagy cserélni kell."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Indítsa be a motort a regeneráláshoz."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Hagyja bemelegedni a motort: a hűtőfolyadék még nem elég meleg."/>
         <text name="rms_diagnostic_ecu_label" text="Vezérlőegység:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

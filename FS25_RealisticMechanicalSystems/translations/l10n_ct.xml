@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="關閉"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="電池充電"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="等待冷卻"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="維護"/>
+        <text name="rms_diagnostic_regeneration" text="微粒過濾器再生"/>
+        <text name="rms_diagnostic_regeneration_progress" text="再生進度"/>
+        <text name="rms_diagnostic_regeneration_ash" text="微粒過濾器灰分含量"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="機器停止"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="引擎運轉"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷卻液溫度不低於 %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="開始"/>
+        <text name="rms_diagnostic_regeneration_stop" text="停止"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="無需再生。"/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="自動再生：引擎自行完成。"/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="微粒過濾器已飽和：請開始再生。"/>
+        <text name="rms_diagnostic_regeneration_state_running" text="正在再生。"/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="需要清潔或更換過濾器。"/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="請發動引擎以進行再生。"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="請讓引擎暖機：冷卻液溫度尚不夠高。"/>
         <text name="rms_diagnostic_ecu_label" text="控制單元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>

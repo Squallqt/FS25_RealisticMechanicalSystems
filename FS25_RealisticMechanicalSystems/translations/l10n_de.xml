@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Ausschalten"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Laden der Batterie"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Abkühlen lassen"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Wartung"/>
+        <text name="rms_diagnostic_regeneration" text="Regeneration des Partikelfilters"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Fortschritt der Regeneration"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Aschebeladung des Partikelfilters"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Maschine im Stillstand"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor läuft"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kühlmittel bei %s oder mehr"/>
+        <text name="rms_diagnostic_regeneration_start" text="Starten"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Stoppen"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneration nicht erforderlich."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatische Regeneration: Der Motor führt sie selbst durch."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Partikelfilter gesättigt: Regeneration starten."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regeneration läuft."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filter reinigen oder ersetzen."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Motor starten, um die Regeneration durchzuführen."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Motor warmlaufen lassen: Das Kühlmittel ist noch nicht warm genug."/>
         <text name="rms_diagnostic_ecu_label" text="Steuergerät:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

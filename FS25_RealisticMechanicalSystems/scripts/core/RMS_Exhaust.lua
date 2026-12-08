@@ -233,7 +233,7 @@ function RMS_Exhaust.calculateWetStackingLevel(input)
 end
 
 ---Returns the soot of the particulate filter, the regeneration time and whether it regenerates
--- @param table input level, ash, Stage V, blocking, load, step, coolant temperature and regeneration time of a running engine
+-- @param table input level, ash, Stage V, blocking, forcing, load, step, coolant temperature and regeneration time of a running engine
 -- @return float level soot level, 1 being the load that calls a regeneration
 -- @return float regenerationMs time of the regeneration under way (ms)
 -- @return boolean isRegenerating true while it regenerates
@@ -244,18 +244,19 @@ function RMS_Exhaust.calculateParticulateFilterLoad(input)
     end
 
     local level = input.currentLevel
-    if input.isBlocked or level >= config.SERVICE_LEVEL then
+    if input.isBlocked or level >= config.SERVICE_LEVEL and not input.isForced then
         return config.SERVICE_LEVEL, 0, false
     end
 
     local dt = input.dt
-    if level >= 1 and input.coolantTemperature >= config.REGENERATION_COOLANT then
+    if (level >= 1 or input.regenerationMs > 0) and input.coolantTemperature >= config.REGENERATION_COOLANT then
         local regenerationMs = input.regenerationMs + dt
         if regenerationMs >= config.REGENERATION_MS then
             -- the ash stays: the filter fills again sooner
             return input.ash, 0, false
         end
-        return level, regenerationMs, true
+        -- the soot burns down to the ash over what is left of the regeneration
+        return level - (level - input.ash) * dt / (config.REGENERATION_MS - input.regenerationMs), regenerationMs, true
     end
 
     local load = getNumber(input.load, 0, 0, 1)

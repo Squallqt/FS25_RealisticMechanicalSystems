@@ -40,6 +40,10 @@
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
+            <Button profile="rms_diagMenuButton" id="menuEcuMaintenanceButton" position="0px -357.65px" onClick="onClickEcuMaintenancePage" text="$l10n_rms_diagnostic_menu_ecu_maintenance">
+                <Bitmap profile="rms_diagMenuButtonBg" />
+                <Bitmap profile="rms_diagMenuButtonLine" />
+            </Button>
 
             <Text profile="rms_diagHeaderText" id="headerText" />
             <Text profile="rms_diagHeaderValue" id="headerValue" />
@@ -214,6 +218,39 @@
                     <Bitmap profile="rms_diagLine" position="26.38px -383.97px" size="489.55px 1px" />
                     <Text profile="rms_diagNote" id="maintenanceNote" position="26.38px -398.63px" size="489.55px 70.36px" textMaxNumLines="4" />
                 </GuiElement>
+            </GuiElement>
+
+            <GuiElement profile="rms_diagPage" id="ecuMaintenancePage">
+                <SmoothList profile="rms_diagList" id="actionList" size="606.8px 615.6px">
+                    <ListItem profile="rms_diagControllerRow" name="actionRow">
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Text profile="rms_diagSystemName" name="actionName" />
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="rms_diagSliderBox" id="actionSlider" position="612.67px -5.86px" size="4.4px 603.87px">
+                    <Slider profile="rms_diagSlider" dataElementId="actionList" />
+                </ThreePartBitmap>
+
+                <GuiElement profile="rms_diagDetail" id="regenerationPanel">
+                    <Text profile="rms_diagDetailTitle" position="26.38px -20.52px" size="489.55px 26.38px" text="$l10n_rms_diagnostic_regeneration" />
+                    <BoxLayout profile="rms_workshopStack" position="0px -64.49px" size="542.31px 190.55px">
+                        <GuiElement profile="rms_workshopBlock" id="regenerationRowTemplate" size="542.31px 38.11px">
+                            <Bitmap profile="rms_diagFreezeRowBg" name="background" />
+                            <Text profile="rms_diagFreezeLabel" name="label" />
+                            <Text profile="rms_diagFreezeValue" name="value" />
+                        </GuiElement>
+                    </BoxLayout>
+                    <Bitmap profile="rms_diagLine" position="26.38px -270.56px" size="489.55px 1px" />
+                    <Text profile="rms_diagNote" id="regenerationSteps" position="26.38px -285.22px" size="489.55px 87.95px" textMaxNumLines="5" />
+                </GuiElement>
+
+                <Button profile="rms_diagActionButton" id="regenerationStartButton" position="656.64px -556.97px" onClick="onClickStartRegeneration" text="$l10n_rms_diagnostic_regeneration_start">
+                    <Bitmap profile="rms_diagScanButtonBg" />
+                </Button>
+                <Button profile="rms_diagActionButton" id="regenerationStopButton" position="899.08px -556.97px" onClick="onClickStopRegeneration" text="$l10n_rms_diagnostic_regeneration_stop">
+                    <Bitmap profile="rms_diagScanButtonBg" />
+                </Button>
             </GuiElement>
 
             <Bitmap profile="rms_diagBar" position="0px -756.31px" size="1407.08px 35.18px" />

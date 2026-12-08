@@ -719,6 +719,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
         particulateFilterOilAsh = 0,
         particulateFilterRegenerationMs = 0,
         isParticulateFilterRegenerating = false,
+        isForcedRegeneration = false,
         isParticulateFilterOverloaded = false,
         isParticulateFilterBlocked = false
     }

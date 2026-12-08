@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Вимкнути"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Заряджання батареї"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Дати охолонути"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Обслуговування"/>
+        <text name="rms_diagnostic_regeneration" text="Регенерація сажового фільтра"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Хід регенерації"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Вміст золи в сажовому фільтрі"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Машина зупинена"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Двигун працює"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Охолоджувальна рідина не нижче %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="Запустити"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Зупинити"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Регенерація не потрібна."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Автоматична регенерація: двигун виконує її сам."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Сажовий фільтр переповнений: запустіть регенерацію."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Триває регенерація."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Фільтр потрібно очистити або замінити."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Запустіть двигун, щоб виконати регенерацію."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Дайте двигуну прогрітися: охолоджувальна рідина ще недостатньо гаряча."/>
         <text name="rms_diagnostic_ecu_label" text="Блок керування:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

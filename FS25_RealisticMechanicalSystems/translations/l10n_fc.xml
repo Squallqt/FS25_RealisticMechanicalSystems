@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="À éteindre"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Recharge de la batterie"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Laisser refroidir"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Maintenance"/>
+        <text name="rms_diagnostic_regeneration" text="Régénération du filtre à particules"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Progression de la régénération"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Teneur en cendres du filtre à particules"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Machine à l'arrêt"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Moteur en marche"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Liquide de refroidissement à %s ou plus"/>
+        <text name="rms_diagnostic_regeneration_start" text="Démarrer"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Arrêter"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Régénération non nécessaire."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Régénération automatique : le moteur la fait de lui-même."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filtre à particules saturé : lancez la régénération."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Régénération en cours."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtre à nettoyer ou à remplacer."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Démarrez le moteur pour lancer la régénération."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Laissez chauffer le moteur : le liquide de refroidissement n'est pas encore assez chaud."/>
         <text name="rms_diagnostic_ecu_label" text="Calculateur :"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d :"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d :"/>

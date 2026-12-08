@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Vypnout"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Nabíjení baterie"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Nechat vychladnout"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Údržba"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerace filtru pevných částic"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Průběh regenerace"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Obsah popela ve filtru pevných částic"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Stroj stojí"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor běží"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Chladicí kapalina alespoň %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="Spustit"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Zastavit"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerace není nutná."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatická regenerace: motor ji provádí sám."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filtr pevných částic je zanesený: spusťte regeneraci."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Probíhá regenerace."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtr je nutné vyčistit nebo vyměnit."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Nastartujte motor, aby bylo možné provést regeneraci."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Nechte motor zahřát: chladicí kapalina ještě není dostatečně teplá."/>
         <text name="rms_diagnostic_ecu_label" text="Řídicí jednotka:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

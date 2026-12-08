@@ -1026,6 +1026,8 @@ local function readExhaust(vehicle, spec, groups)
     if spec.hasParticulateFilter then
         table.insert(rows, itemsRow("DPF", {item("soot", pct(spec.fuelState.particulateFilterLevel)),
             item("ash", pct(spec.fuelState.particulateFilterAsh)), item("regenerating", yesNo(spec.fuelState.isParticulateFilterRegenerating)),
+            item("forced", yesNo(spec.fuelState.isForcedRegeneration)),
+            item("progress", pct(RMS_DiagnosticTool.getRegenerationProgress(vehicle))),
             item("derated", yesNo(spec.isEngineDerated))}))
     end
     local defIndex = vehicle:getConsumerFillUnitIndex(FillType.DEF)

@@ -436,6 +436,8 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     streamWriteFloat32(streamId, spec.fuelState.particulateFilterLevel)
     streamWriteFloat32(streamId, spec.fuelState.particulateFilterAsh)
     streamWriteBool(streamId, spec.fuelState.isParticulateFilterRegenerating)
+    streamWriteFloat32(streamId, spec.fuelState.particulateFilterRegenerationMs)
+    streamWriteBool(streamId, spec.fuelState.isForcedRegeneration)
 
     -- resale price
     writeResalePrice(streamId, RMS_Utils.getMarketValue(self))
@@ -519,6 +521,8 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.fuelState.particulateFilterLevel = streamReadFloat32(streamId)
     spec.fuelState.particulateFilterAsh = streamReadFloat32(streamId)
     spec.fuelState.isParticulateFilterRegenerating = streamReadBool(streamId)
+    spec.fuelState.particulateFilterRegenerationMs = streamReadFloat32(streamId)
+    spec.fuelState.isForcedRegeneration = streamReadBool(streamId)
 
     -- resale price
     readResalePrice(self, streamId)
@@ -567,6 +571,8 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
             streamWriteFloat32(streamId, spec.fuelState.particulateFilterLevel)
             streamWriteFloat32(streamId, spec.fuelState.particulateFilterAsh)
             streamWriteBool(streamId, spec.fuelState.isParticulateFilterRegenerating)
+            streamWriteFloat32(streamId, spec.fuelState.particulateFilterRegenerationMs)
+            streamWriteBool(streamId, spec.fuelState.isForcedRegeneration)
             writeTripFuel(spec, streamId)
         end
 
@@ -643,6 +649,8 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec.fuelState.particulateFilterLevel = streamReadFloat32(streamId)
             spec.fuelState.particulateFilterAsh = streamReadFloat32(streamId)
             spec.fuelState.isParticulateFilterRegenerating = streamReadBool(streamId)
+            spec.fuelState.particulateFilterRegenerationMs = streamReadFloat32(streamId)
+            spec.fuelState.isForcedRegeneration = streamReadBool(streamId)
             readTripFuel(spec, streamId)
         end
 

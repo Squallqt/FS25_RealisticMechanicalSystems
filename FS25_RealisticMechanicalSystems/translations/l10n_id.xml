@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Matikan"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Pengisian baterai"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Biarkan mendingin"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Perawatan"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerasi filter partikulat"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Kemajuan regenerasi"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Kandungan abu filter partikulat"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Kendaraan berhenti"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Mesin menyala"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Cairan pendingin %s atau lebih"/>
+        <text name="rms_diagnostic_regeneration_start" text="Mulai"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Hentikan"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerasi tidak diperlukan."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Regenerasi otomatis: mesin melakukannya sendiri."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filter partikulat jenuh: mulai regenerasi."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerasi sedang berlangsung."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filter harus dibersihkan atau diganti."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Nyalakan mesin untuk melakukan regenerasi."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Biarkan mesin memanas: cairan pendingin belum cukup panas."/>
         <text name="rms_diagnostic_ecu_label" text="Unit Kontrol:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

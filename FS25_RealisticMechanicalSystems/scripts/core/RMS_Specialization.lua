@@ -515,6 +515,8 @@ local function getSyncGroups()
             watch("realOperatingTime", 60000.0), watch("_fuelUsageRaw", 0.3),
             watch("dynamicMotorLoad", 0.01), watch("motorDemand", 0.01),
             watch("wheelSlipIntensity", 0.01),
+            watch(function(_, spec) return spec.fuelState.isParticulateFilterRegenerating end),
+            watch(RMS_DiagnosticTool.getRegenerationState), watch(RMS_DiagnosticTool.getRegenerationProgress, 0.01),
             watch("tripFuelLitres", 0.5), watch("tripEngineTime", 60000.0), watch("tripWorkFuelLitres", 0.5),
             watch("tripWorkedHectares", 0.01) } },
         { group = GROUP.THERMAL, prepare = function(vehicle) RMS_Thermal.getEngineTemperature(vehicle) end, watches = {
@@ -816,6 +818,7 @@ function RealisticMechanicalSystems.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getIsTabbable", RealisticMechanicalSystems.getIsTabbable)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "repaintVehicle", RMS_Bodywork.repaintVehicle)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getCanMotorRun", RMS_Breakdowns.getCanMotorRun)
+    SpecializationUtil.registerOverwrittenFunction(vehicleType, "getRequiresPower", RMS_DiagnosticTool.getRequiresPower)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getMotorNotAllowedWarning", RMS_Breakdowns.getMotorNotAllowedWarning)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getCanStartAIVehicle", RMS_Breakdowns.getCanStartAIVehicle)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "startMotor", RMS_Start.startMotor)

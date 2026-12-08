@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Stäng av"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Laddning av batteriet"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Låt svalna"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Underhåll"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerering av partikelfiltret"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Regenereringens förlopp"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Askhalt i partikelfiltret"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Maskinen stillastående"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motorn i gång"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kylvätska på %s eller mer"/>
+        <text name="rms_diagnostic_regeneration_start" text="Starta"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Stoppa"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering behövs inte."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatisk regenerering: motorn utför den själv."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Partikelfiltret är mättat: starta regenereringen."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerering pågår."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtret ska rengöras eller bytas."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Starta motorn för att utföra regenereringen."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Låt motorn bli varm: kylvätskan är ännu inte tillräckligt varm."/>
         <text name="rms_diagnostic_ecu_label" text="Styrenhet:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

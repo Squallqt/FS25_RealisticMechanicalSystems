@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Uitschakelen"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Opladen van de accu"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Laten afkoelen"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Onderhoud"/>
+        <text name="rms_diagnostic_regeneration" text="Regeneratie van het roetfilter"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Voortgang van de regeneratie"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Asgehalte van het roetfilter"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Machine stilstaand"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor draait"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Koelvloeistof op %s of meer"/>
+        <text name="rms_diagnostic_regeneration_start" text="Starten"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Stoppen"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneratie niet nodig."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatische regeneratie: de motor voert die zelf uit."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Roetfilter verzadigd: start de regeneratie."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regeneratie bezig."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filter reinigen of vervangen."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Start de motor om de regeneratie uit te voeren."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Laat de motor opwarmen: de koelvloeistof is nog niet warm genoeg."/>
         <text name="rms_diagnostic_ecu_label" text="Regeleenheid:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

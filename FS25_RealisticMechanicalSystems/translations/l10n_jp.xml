@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="消灯する"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="バッテリーの充電"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="冷めるまで待つ"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="メンテナンス"/>
+        <text name="rms_diagnostic_regeneration" text="粒子状物質フィルターの再生"/>
+        <text name="rms_diagnostic_regeneration_progress" text="再生の進行状況"/>
+        <text name="rms_diagnostic_regeneration_ash" text="粒子状物質フィルターの灰の量"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="機械停止"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="エンジン作動中"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却水温 %s 以上"/>
+        <text name="rms_diagnostic_regeneration_start" text="開始"/>
+        <text name="rms_diagnostic_regeneration_stop" text="停止"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="再生は不要です。"/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="自動再生：エンジンが自ら行います。"/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="粒子状物質フィルターが飽和しています：再生を開始してください。"/>
+        <text name="rms_diagnostic_regeneration_state_running" text="再生中です。"/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="フィルターの清掃または交換が必要です。"/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="再生を行うにはエンジンを始動してください。"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="エンジンを暖機してください：冷却水がまだ十分に温まっていません。"/>
         <text name="rms_diagnostic_ecu_label" text="制御ユニット："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>

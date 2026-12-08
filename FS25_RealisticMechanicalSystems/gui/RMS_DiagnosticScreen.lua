@@ -1,8 +1,8 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Screen of the diagnostic PC: connection, scan, measurement and maintenance data pages
+---Screen of the diagnostic PC: connection, scan, measurement, maintenance data and controller maintenance pages
 RMS_DiagnosticScreen = {}
-RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3, MAINTENANCE = 4 }
+RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3, MAINTENANCE = 4, ECU_MAINTENANCE = 5 }
 
 local RMS_DiagnosticScreen_mt = Class(RMS_DiagnosticScreen, MessageDialog)
 local PAGE = RMS_DiagnosticScreen.PAGE
@@ -13,6 +13,8 @@ local DETAIL_TAB = { FREEZE = 1, HELP = 2, TROUBLESHOOTING = 3 }
 local FREEZE_LABELS = { "rms_diagnostic_freeze_date", "rms_diagnostic_freeze_time", "rms_diagnostic_freeze_service_hours",
     "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_freeze_engine_load", "rms_diagnostic_spn_110", "rms_diagnostic_freeze_speed",
     "rms_diagnostic_spn_100", "rms_diagnostic_spn_9119" }
+local REGENERATION_LABELS = { "rms_diagnostic_regeneration_progress", "rms_diagnostic_spn_524135", "rms_diagnostic_regeneration_ash",
+    "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_spn_110" }
 local MACHINE_STATE_COLORS = { ok = "rms_diagColorGreenDark", plugged = "rms_diagColorGreenDark", moving = "rms_diagColorRed" }
 local shownTexts = setmetatable({}, { __mode = "k" })
 
@@ -568,6 +570,45 @@ function RMS_DiagnosticScreen:refreshMaintenancePage(target)
     setText(self.maintenanceNote, note)
 end
 
+---Returns the values the engine controller shows during a regeneration of the particulate filter, in the order of their labels
+-- @param table target machine plugged into
+-- @return table values text of each value
+local function getRegenerationValues(target)
+    local spec = target.spec_RealisticMechanicalSystems
+    return {
+        FORMATS.percent(RMS_DiagnosticTool.getRegenerationProgress(target) * 100),
+        FORMATS.percent(spec.fuelState.particulateFilterLevel * 100),
+        FORMATS.percent(spec.fuelState.particulateFilterAsh * 100),
+        FORMATS.rpm(RMS_DiagnosticTool.getEngineSpeed(target)),
+        FORMATS.temperature(spec.engineTemperature)
+    }
+end
+
+---Writes the controller maintenance page: the actions of the engine controller and the regeneration of the particulate filter
+-- @param table target machine plugged into
+function RMS_DiagnosticScreen:refreshEcuMaintenancePage(target)
+    local isPowered = RMS_DiagnosticTool.getIsPowered(target)
+    local state = RMS_DiagnosticTool.getRegenerationState(target)
+    setText(self.headerText, g_i18n:getText(isPowered and "rms_diagnostic_regeneration_state_" .. state or "rms_battery_isolator_open"))
+    setText(self.headerValue, getVoltageText(target))
+    self.actionList:setVisible(isPowered)
+    self.actionSlider:setVisible(isPowered)
+    self.regenerationPanel:setVisible(isPowered)
+    self.regenerationStartButton:setVisible(isPowered)
+    self.regenerationStopButton:setVisible(isPowered)
+    if not isPowered then
+        return
+    end
+    for index, value in ipairs(getRegenerationValues(target)) do
+        setText(self.regenerationRows[index]:getDescendantByName("value"), value)
+    end
+    setText(self.regenerationSteps, string.format("1. %s\n2. %s\n3. %s", g_i18n:getText("rms_diagnostic_regeneration_step_stop"),
+        g_i18n:getText("rms_diagnostic_regeneration_step_engine"), string.format(g_i18n:getText("rms_diagnostic_regeneration_step_coolant"),
+        g_i18n:formatTemperature(RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_COOLANT, 0))))
+    self.regenerationStartButton:setDisabled(state ~= "ready")
+    self.regenerationStopButton:setDisabled(state ~= "running")
+end
+
 ---Writes the connection page: machines in reach and the reach
 function RMS_DiagnosticScreen:refreshConnectionPage()
     local machines = getMachines(self.tool)
@@ -599,10 +640,15 @@ function RMS_DiagnosticScreen:refresh()
     if target == nil then
         self.page = PAGE.CONNECTION
     end
+    local hasFilter = target ~= nil and target.spec_RealisticMechanicalSystems.hasParticulateFilter
+    if self.page == PAGE.ECU_MAINTENANCE and not hasFilter then
+        self.page = PAGE.SCAN
+    end
     self.connectionPage:setVisible(self.page == PAGE.CONNECTION)
     self.scanPage:setVisible(self.page == PAGE.SCAN)
     self.measurementPage:setVisible(self.page == PAGE.MEASUREMENTS)
     self.maintenancePage:setVisible(self.page == PAGE.MAINTENANCE)
+    self.ecuMaintenancePage:setVisible(self.page == PAGE.ECU_MAINTENANCE)
     self.menuConnectionButton:setSelected(self.page == PAGE.CONNECTION)
     self.menuScanButton:setSelected(self.page == PAGE.SCAN)
     self.menuScanButton:setDisabled(target == nil)
@@ -610,6 +656,8 @@ function RMS_DiagnosticScreen:refresh()
     self.menuMeasurementButton:setDisabled(target == nil)
     self.menuMaintenanceButton:setSelected(self.page == PAGE.MAINTENANCE)
     self.menuMaintenanceButton:setDisabled(target == nil)
+    self.menuEcuMaintenanceButton:setVisible(hasFilter)
+    self.menuEcuMaintenanceButton:setSelected(self.page == PAGE.ECU_MAINTENANCE)
 
     if target == nil or self.page == PAGE.CONNECTION then
         self:refreshConnectionPage()
@@ -617,8 +665,10 @@ function RMS_DiagnosticScreen:refresh()
         self:refreshScanPage(target)
     elseif self.page == PAGE.MEASUREMENTS then
         self:refreshMeasurementPage(target)
-    else
+    elseif self.page == PAGE.MAINTENANCE then
         self:refreshMaintenancePage(target)
+    else
+        self:refreshEcuMaintenancePage(target)
     end
 
     local selected = self.machines[self.machineList.selectedIndex]
@@ -642,6 +692,7 @@ function RMS_DiagnosticScreen:refresh()
     local focusKey = self.page .. tostring(isLicenceValid) .. tostring(self.codeList:getIsVisible()) .. tostring(self.helpTab:getIsVisible())
         .. tostring(self.freezeTab:getIsVisible()) .. tostring(self.troubleshootingTab:getIsVisible())
         .. tostring(self.controllerList:getIsVisible()) .. tostring(self.maintenanceList:getIsVisible())
+        .. tostring(self.menuEcuMaintenanceButton:getIsVisible()) .. tostring(self.actionList:getIsVisible())
     if focusKey ~= self.focusKey then
         self.focusKey = focusKey
         self:updateFocusLinks()
@@ -656,6 +707,9 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         return
     end
     local columns = { { { self.menuConnectionButton }, { self.menuScanButton }, { self.menuMeasurementButton }, { self.menuMaintenanceButton } } }
+    if self.menuEcuMaintenanceButton:getIsVisible() then
+        table.insert(columns[1], { self.menuEcuMaintenanceButton })
+    end
     local list, fallback = self.machineList, self.menuConnectionButton
     if self.page == PAGE.CONNECTION then
         table.insert(columns, { { self.machineList } })
@@ -666,6 +720,10 @@ function RMS_DiagnosticScreen:updateFocusLinks()
     elseif self.page == PAGE.MEASUREMENTS then
         table.insert(columns, { { self.controllerList } })
         list, fallback = self.controllerList, self.menuMeasurementButton
+    elseif self.page == PAGE.ECU_MAINTENANCE then
+        table.insert(columns, { { self.actionList } })
+        table.insert(columns, { { self.regenerationStartButton, self.regenerationStopButton } })
+        list, fallback = self.actionList, self.menuEcuMaintenanceButton
     else
         table.insert(columns, { { self.maintenanceList } })
         list, fallback = self.maintenanceList, self.menuMaintenanceButton
@@ -694,7 +752,7 @@ function RMS_DiagnosticScreen:update(dt)
 end
 
 ---Returns the number of rows of a list
--- @param table list machine, code, controller or maintenance list
+-- @param table list machine, code, controller, maintenance or action list
 -- @param integer section section
 -- @return integer count number of rows
 function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
@@ -702,12 +760,14 @@ function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
         return #self.machines
     elseif list == self.maintenanceList then
         return #self.maintenanceRows
+    elseif list == self.actionList then
+        return 1
     end
     return list == self.controllerList and #self.measuredControllers or #self.rows
 end
 
 ---Template of a row of a list
--- @param table list machine, code, controller or maintenance list
+-- @param table list machine, code, controller, maintenance or action list
 -- @param integer section section
 -- @param integer index row
 -- @return string cellType name of the template
@@ -718,6 +778,8 @@ function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
         return "controllerRow"
     elseif list == self.maintenanceList then
         return "maintenanceRow"
+    elseif list == self.actionList then
+        return "actionRow"
     end
     local row = self.rows[index]
     return row ~= nil and row.entry ~= nil and "codeRow" or "systemRow"
@@ -735,6 +797,10 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
         local state = cell:getAttribute("machineState")
         state:setText(g_i18n:getText("rms_diagnostic_state_" .. machine.reason))
         state:setTextColor(unpack(getPaletteColor(MACHINE_STATE_COLORS[machine.reason] or "rms_diagColorTextGrey")))
+        return
+    end
+    if list == self.actionList then
+        cell:getAttribute("actionName"):setText(g_i18n:getText("rms_diagnostic_regeneration"))
         return
     end
     if list == self.controllerList then
@@ -920,6 +986,22 @@ function RMS_DiagnosticScreen:onClickMaintenancePage()
     self.refreshTimer = 0
 end
 
+---Shows the controller maintenance page
+function RMS_DiagnosticScreen:onClickEcuMaintenancePage()
+    self.page = PAGE.ECU_MAINTENANCE
+    self.refreshTimer = 0
+end
+
+---Starts the regeneration of the particulate filter of the plugged machine
+function RMS_DiagnosticScreen:onClickStartRegeneration()
+    RMS_DiagnosticRequestEvent.send(self.tool, nil, RMS_DiagnosticTool.ACTION.REGENERATE)
+end
+
+---Stops the regeneration of the particulate filter of the plugged machine
+function RMS_DiagnosticScreen:onClickStopRegeneration()
+    RMS_DiagnosticRequestEvent.send(self.tool, nil, RMS_DiagnosticTool.ACTION.STOP_REGENERATION)
+end
+
 ---Closes the PC
 function RMS_DiagnosticScreen:onClickBack()
     self:close()
@@ -948,6 +1030,13 @@ function RMS_DiagnosticScreen:onCreate()
     self.controllerList:setDelegate(self)
     self.maintenanceList:setDataSource(self)
     self.maintenanceList:setDelegate(self)
+    self.actionList:setDataSource(self)
+    self.actionList:setDelegate(self)
+    self.regenerationRows = RMS_Utils.cloneTemplate(self.regenerationRowTemplate, #REGENERATION_LABELS)
+    for index, row in ipairs(self.regenerationRows) do
+        row:getDescendantByName("background"):setVisible(index % 2 == 0)
+        row:getDescendantByName("label"):setText(utf8ToUpper(g_i18n:getText(REGENERATION_LABELS[index])))
+    end
     self.maintenanceFields = RMS_Utils.cloneTemplate(self.maintenanceFieldTemplate, RMS_WorkshopOrders.getMaxMaintenanceRows() + 1)
     self.measurementRows = RMS_Utils.cloneTemplate(self.measurementRowTemplate, RMS_DiagnosticTool.getMaxMeasurements())
     self.detailFields = RMS_Utils.cloneTemplate(self.detailFieldTemplate, DETAIL_FIELDS)
@@ -968,6 +1057,7 @@ function RMS_DiagnosticScreen:onOpen()
     self.maintenanceTarget, self.maintenanceFieldCount, self.troubleshootingCount = nil, nil, nil
     self.dialogEcu = nil
     self.dialogPanel:setVisible(false)
+    self.actionList:reloadData()
     self.refreshTimer = REFRESH_MS
     self:refresh()
     FocusManager:setFocus(self.focusEntry)

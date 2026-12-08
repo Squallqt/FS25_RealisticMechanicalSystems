@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Kapatın"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Batarya şarjı"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Soğumaya bırakın"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Bakım"/>
+        <text name="rms_diagnostic_regeneration" text="Partikül filtresi rejenerasyonu"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Rejenerasyon ilerlemesi"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Partikül filtresi kül içeriği"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Makine duruyor"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor çalışıyor"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Soğutma sıvısı en az %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="Başlat"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Durdur"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Rejenerasyon gerekmiyor."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Otomatik rejenerasyon: motor bunu kendisi yapıyor."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Partikül filtresi doldu: rejenerasyonu başlatın."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Rejenerasyon sürüyor."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtrenin temizlenmesi veya değiştirilmesi gerekiyor."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Rejenerasyonu yapmak için motoru çalıştırın."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Motorun ısınmasını bekleyin: soğutma sıvısı henüz yeterince sıcak değil."/>
         <text name="rms_diagnostic_ecu_label" text="Kontrol Ünitesi:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

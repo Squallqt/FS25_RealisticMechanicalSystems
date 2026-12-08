@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Switch off"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Battery charging"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Let it cool down"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Maintenance"/>
+        <text name="rms_diagnostic_regeneration" text="Particulate filter regeneration"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Regeneration progress"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Particulate filter ash content"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Machine stopped"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Engine running"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Coolant at %s or above"/>
+        <text name="rms_diagnostic_regeneration_start" text="Start"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Stop"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneration not needed."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatic regeneration: the engine runs it by itself."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Particulate filter saturated: start the regeneration."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regeneration in progress."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filter to be cleaned or replaced."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Start the engine to run the regeneration."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Let the engine warm up: the coolant is not hot enough yet."/>
         <text name="rms_diagnostic_ecu_label" text="Controller:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

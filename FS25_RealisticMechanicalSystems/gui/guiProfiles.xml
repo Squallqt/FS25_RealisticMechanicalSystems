@@ -2231,6 +2231,11 @@
         <size value="246.24px 32.25px"/>
         <textMaxWidth value="199.34px"/>
     </Profile>
+    <Profile name="rms_diagActionButton" extends="rms_diagScanButton">
+        <textAlignment value="center"/>
+        <textOffset value="0px 0px"/>
+        <textMaxWidth value="216.92px"/>
+    </Profile>
     <Profile name="rms_diagClearButtonIcon" extends="rms_diagScanButtonIcon">
         <imageSliceId value="rms_Diagnostic.trash"/>
     </Profile>

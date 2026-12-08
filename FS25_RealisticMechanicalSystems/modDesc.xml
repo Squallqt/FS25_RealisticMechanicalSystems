@@ -43,7 +43,7 @@ WORKSHOP
 DAILY CARE
 - Tow bar for a broken-down tractor, carried by hand or strapped onto a trailer: each tractor hitches one end, in either order, on its trailer hitch or on that of a front weight; the tractor you drive with its engine running tows the other one: it rolls freely, steers into your tracks and leaves the braking to you
 - Telwin Doctor Charge 155 Connect on a trolley: connect it near a vehicle to charge its battery at the current it accepts, or for starting aid (START); charging follows the game's time speed and resumes when the save is loaded
-- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them; shows what each controller measures live, what to check for a fault code, and the maintenance plan of the machine with what is left to each service
+- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them; shows what each controller measures live, what to check for a fault code, and the maintenance plan of the machine with what is left to each service; regenerates a saturated particulate filter; its scan finds the electronic faults it names, without an inspection
 - Hold R near a vehicle for a pre-shift check of fluids, radiator, air filter and greasing
 - Air Blower clears the cooling pack and removes loose dust from the air filter
 - Reversible fan (option): blows the dust out of the radiator on its own or at the press of a key, without the Air Blower; the air filter still needs the Air Blower
@@ -88,55 +88,26 @@ Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystem
 
 Changelog 1.0.0.0-beta.5:
 - Added dashboard fault symbols for the gearbox, PTO, front-wheel drive and diff lock
-- Added a dashboard screen and fault codes to CVT tractors built from 1996 to 1999
-- Added hitch control, remote valves and missing fault codes to the diagnostic tool
-- Added a Measurements page to the diagnostic tool with the live readings of each controller
-- Added a Maintenance Data page to the diagnostic tool with the deadline and content of each service
-- Added a troubleshooting tab to the diagnostic tool with what to check for a fault code
-- Added an engine lamp warning for a worn fan clutch on machines from 2006
-- Added an engine lamp warning for a clogged air filter
-- Added a low hydraulic oil warning on machines with controllers
-- Added the gearbox oil lamp to full powershift machines built from 1969 to 1989
+- Added live readings, maintenance data and fault troubleshooting to the diagnostic tool
+- Added particulate filter regeneration to the diagnostic tool
+- Added dashboard warnings for a clogged air filter, a worn fan clutch and low hydraulic oil
+- Added a dashboard screen to 1996-1999 CVT tractors and a gearbox oil lamp to older powershifts
 - Added the option to exclude implements with grease points from RMS
 - Added a tow bar
-- Changed PTO dropouts, gearbox slip and stuck remote valves to light their lamp as they happen
-- Changed the warning triangle to flash when a controller detects a fault
-- Removed lamps for faults only a controller detects from machines without one
-- Removed lamps and fault codes for worn parts no sensor watches
-- Removed the overload warning lamp
-- Changed oil temperature fault codes to follow the measured temperature
+- Changed dashboard lamps to light only for detected faults and removed the overload lamp
 - Changed a dead metal detector to stop the forage harvester instead of letting stones through
-- Changed the fan of machines from 1992 to 1996 to run on a viscous clutch that can wear
-- Increased harvesting part wear at full engine load without Realistic Harvesting
-- Reduced savegame size and multiplayer traffic
-- Changed PTO and header clutch wear to follow the engine speed at engagement
-- Changed impact, windup and clutch engagement wear to follow the Vehicle Lifespan setting
-- Reduced the wear and faults of used machines sold with neglected maintenance
-- Changed reports on used machines to show what wore them under their previous owner
+- Changed the diagnostic tool to find electronic faults without an inspection
+- Adjusted the wear of harvesting parts, clutches and impacts
+- Used machines: fewer faults after neglect, reports show what wore them
 - Improved the words rating condition, service and used machine maintenance
 - Removed the Enter button of implements and trailers from the fleet page
-- Fixed the engine load rising when a harvester runs at idle without its header
-- Fixed the engine load jumping on a parked harvester when its header is raised or lowered
-- Fixed the harvest engine load reading low on remapped harvesters
-- Fixed the straw chopper wearing too little with Realistic Harvesting on its Normal engine setting
-- Fixed harvesting parts reaching overload before the engine, as on forage harvesters
-- Fixed harvesters pulling their engine down when accelerating on the road or pushing an obstacle
-- Fixed the harvest engine load of electric harvesters staying wrong after an overheating cut
+- Fixed the engine load of harvesters and a header slip clutch seizing
 - Fixed an error when opening shop items without options
-- Fixed fault codes showing as active while their lamp was off
-- Fixed the rail pressure limiting valve sharing the fault code of other injection parts
-- Fixed the diagnostic tool advising an inspection for a hot traction battery
-- Fixed freeze frame data showing a wrong engine speed while the engine is stopped or cranking
-- Fixed the workshop announcing a fault to identify before any lamp lit
-- Fixed missing gearbox fault codes on semi-powershift tractors
-- Fixed some parts losing their saved wear when loading a savegame
-- Fixed a PTO engagement wearing both the front and rear clutches
-- Fixed a second implement on the same PTO counting as another engagement
-- Fixed replaced parts keeping the old part's wear causes in the debug window
+- Fixed wrong or missing fault codes, and faults announced too early at the workshop
+- Fixed parts losing their wear on loading and wrong wear causes in reports
 - Fixed a barely overdue service refusing the warranty
 - Fixed resold machines showing neglected maintenance despite good care
-- Fixed a wrong fluid or idling skewing the extra wear and its causes shown in reports
-- Fixed the slip clutch of a working header seizing on a harvester excluded from RMS
+- Fixed cans and grease cartridges falling through heaps
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -174,7 +145,7 @@ WERKSTATT
 TÄGLICHE PFLEGE
 - Abschleppstange für einen liegengebliebenen Traktor, von Hand getragen oder auf einem Anhänger festgezurrt: Jeder Traktor kuppelt ein Ende an, in beliebiger Reihenfolge, an seiner Anhängerkupplung oder an der eines Frontgewichts; der Traktor, den Sie mit laufendem Motor fahren, schleppt den anderen: Er rollt frei, lenkt in Ihre Spur und überlässt Ihnen das Bremsen
 - Telwin Doctor Charge 155 Connect auf einem Wagen: neben einem Fahrzeug anschließen, um seine Batterie mit dem Strom zu laden, den sie aufnimmt, oder für die Starthilfe (START); das Laden folgt der Zeitgeschwindigkeit im Spiel und wird beim Laden des Spielstands fortgesetzt
-- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie; zeigt die Live-Messwerte jedes Steuergeräts, was bei einem Fehlercode zu prüfen ist, sowie den Wartungsplan der Maschine mit der Restzeit jeder Wartung
+- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie; zeigt die Live-Messwerte jedes Steuergeräts, was bei einem Fehlercode zu prüfen ist, sowie den Wartungsplan der Maschine mit der Restzeit jeder Wartung; regeneriert einen gesättigten Partikelfilter; sein Scan findet die elektronischen Fehler, die er benennt, ohne Inspektion
 - R in Fahrzeugnähe gedrückt halten für eine Kontrolle von Betriebsflüssigkeiten, Kühler, Luftfilter und Abschmierung vor Schichtbeginn
 - Das Druckluftgebläse reinigt das Kühlerpaket und entfernt losen Staub aus dem Luftfilter
 - Wendelüfter (Option): bläst den Staub selbsttätig oder per Taste aus dem Kühler, ohne Druckluftgebläse; der Luftfilter braucht das Druckluftgebläse weiterhin
@@ -219,55 +190,26 @@ Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystem
 
 Changelog 1.0.0.0-beta.5:
 - Fehlersymbole für Getriebe, Zapfwelle, Allradantrieb und Differenzialsperre im Armaturenbrett hinzugefügt
-- Armaturenbrett mit Bildschirm und Fehlercodes für stufenlose Traktoren der Baujahre 1996 bis 1999 hinzugefügt
-- Hubwerksregelung, hydraulische Steuergeräte und fehlende Fehlercodes im Diagnosegerät hinzugefügt
-- Seite Messwerte mit den Live-Werten jedes Steuergeräts im Diagnosegerät hinzugefügt
-- Seite Wartungsdaten mit Fälligkeit und Inhalt jeder Wartung im Diagnosegerät hinzugefügt
-- Reiter zur Fehlersuche mit den Prüfpunkten eines Fehlercodes im Diagnosegerät hinzugefügt
-- Motorkontrollleuchte für eine verschlissene Lüfterkupplung an Maschinen ab 2006 hinzugefügt
-- Motorkontrollleuchte für einen verstopften Luftfilter hinzugefügt
-- Warnung bei niedrigem Hydraulikölstand an Maschinen mit Steuergeräten hinzugefügt
-- Getriebeölkontrollleuchte für Maschinen mit Volllastschaltgetriebe der Baujahre 1969 bis 1989 hinzugefügt
+- Live-Messwerte, Wartungsdaten und Fehlersuche im Diagnosegerät hinzugefügt
+- Partikelfilter-Regeneration im Diagnosegerät hinzugefügt
+- Warnungen bei verstopftem Luftfilter, verschlissener Lüfterkupplung und niedrigem Hydraulikölstand hinzugefügt
+- Anzeigebildschirm für stufenlose Traktoren von 1996 bis 1999 und Getriebeölleuchte für ältere Lastschaltgetriebe hinzugefügt
 - Option hinzugefügt, Geräte mit Schmierstellen aus RMS auszuschließen
 - Abschleppstange hinzugefügt
-- Zapfwellenausfälle, Getriebeschlupf und klemmende hydraulische Steuergeräte geändert: Ihre Kontrollleuchte leuchtet, sobald sie auftreten
-- Warndreieck geändert: Es blinkt, wenn ein Steuergerät einen Fehler erkennt
-- Kontrollleuchten für nur vom Steuergerät erkannte Fehler an Maschinen ohne Steuergerät entfernt
-- Kontrollleuchten und Fehlercodes verschlissener Teile entfernt, die kein Sensor überwacht
-- Überlastungswarnleuchte entfernt
-- Fehlercodes der Öltemperatur geändert: Sie folgen der gemessenen Temperatur
+- Kontrollleuchten geändert: Sie leuchten nur bei erkannten Fehlern, die Überlastungswarnleuchte entfällt
 - Ausgefallener Metalldetektor geändert: Er stoppt den Feldhäcksler, statt Steine durchzulassen
-- Lüfter von Maschinen der Baujahre 1992 bis 1996 geändert: Er läuft über eine Viskokupplung, die verschleißen kann
-- Höherer Verschleiß der Erntetechnik bei voller Motorlast ohne Realistic Harvesting
-- Spielstandgröße und Datenverkehr im Mehrspielermodus verringert
-- Verschleiß der Zapfwellen- und Vorsatzkupplungen geändert: Er folgt der Motordrehzahl beim Einkuppeln
-- Verschleiß durch Aufpralle, Antriebsverspannung und Einkuppeln geändert: Er folgt der Fahrzeuglebensdauer
-- Verschleiß und Schäden gebrauchter Maschinen mit vernachlässigter Wartung verringert
-- Berichte gebrauchter Maschinen geändert: Sie zeigen, was sie beim Vorbesitzer verschlissen hat
+- Diagnosegerät geändert: Es findet elektronische Fehler ohne Inspektion
+- Verschleiß von Erntetechnik und Kupplungen sowie durch Aufpralle angepasst
+- Gebrauchtmaschinen: weniger Schäden nach vernachlässigter Wartung, Berichte zeigen die Verschleißursachen
 - Bezeichnungen für Zustand, Wartung und Pflege gebrauchter Maschinen verbessert
 - Einsteigen-Taste von Geräten und Anhängern auf der Fuhrpark-Seite entfernt
-- Steigende Motorlast behoben, wenn eine Erntemaschine ohne Vorsatz im Leerlauf läuft
-- Springende Motorlast einer stehenden Erntemaschine beim Heben oder Senken des Vorsatzes behoben
-- Zu niedrige Motorlast beim Ernten mit Motoroptimierung behoben
-- Zu geringer Verschleiß des Strohhäckslers mit Realistic Harvesting in der Motoreinstellung Normal behoben
-- Überlastung der Erntetechnik vor dem Motor behoben, etwa bei Feldhäckslern
-- Einbrechender Motor von Erntemaschinen beim Beschleunigen auf der Straße oder an einem Hindernis behoben
-- Nach einer Überhitzungsabschaltung falsch bleibende Erntemotorlast elektrischer Erntemaschinen behoben
+- Falsche Motorlast von Erntemaschinen und festsitzende Rutschkupplung des Vorsatzes behoben
 - Fehler beim Öffnen von Shop-Artikeln ohne Optionen behoben
-- Fehler behoben, durch den Fehlercodes bei ausgeschalteter Kontrollleuchte als aktiv galten
-- Fehler behoben, durch den das Raildruckbegrenzungsventil den Fehlercode anderer Einspritzteile hatte
-- Fehler behoben, durch den das Diagnosegerät bei heißer Traktionsbatterie zur Inspektion riet
-- Falsche Motordrehzahl in den Standbilddaten bei abgestelltem Motor oder beim Anlassen behoben
-- Fehler behoben, durch den die Werkstatt einen unbekannten Defekt meldete, bevor eine Kontrollleuchte leuchtete
-- Fehlende Getriebefehlercodes bei Traktoren mit Teillastschaltgetriebe behoben
-- Verlust des gespeicherten Verschleißes mancher Teile beim Laden eines Spielstands behoben
-- Verschleiß der vorderen und hinteren Kupplung beim Einschalten nur einer Zapfwelle behoben
-- Zweites Gerät an derselben Zapfwelle zählt nicht mehr als weiteres Einkuppeln
-- Fehler behoben, durch den ersetzte Teile im Debugfenster die Verschleißursachen des alten Teils behielten
+- Falsche oder fehlende Fehlercodes und zu früh gemeldete Fehler in der Werkstatt behoben
+- Verlorenen Teileverschleiß beim Laden und falsche Verschleißursachen in Berichten behoben
 - Knapp überfällige Wartung, die die Garantie verweigerte, behoben
 - Fehler behoben, durch den gut gewartete Maschinen beim Weiterverkauf als vernachlässigt galten
-- Fehler behoben, durch den eine falsche Flüssigkeit oder der Leerlauf den Mehrverschleiß und seine Ursachen in Berichten verfälschte
-- Festsitzende Rutschkupplung eines laufenden Vorsatzes an einer aus RMS ausgeschlossenen Erntemaschine behoben
+- Durch Haufen fallende Kanister und Fettkartuschen behoben
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -305,7 +247,7 @@ ATELIER
 ENTRETIEN QUOTIDIEN
 - Barre de remorquage pour un tracteur en panne, portée à la main ou sanglée sur une remorque : chaque tracteur accroche un bout, dans n'importe quel ordre, à sa chape de remorque ou à celle d'une masse avant ; le tracteur que vous conduisez moteur en marche remorque l'autre : il roule librement, braque dans vos traces et vous laisse le freinage
 - Telwin Doctor Charge 155 Connect sur chariot : branchez-le près d'un véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START) ; la recharge suit la vitesse du temps de la partie et reprend au chargement de la sauvegarde
-- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface ; montre en direct ce que mesure chaque calculateur, ce qu'il faut vérifier pour un code défaut, et le plan d'entretien de la machine avec ce qui reste à chaque entretien
+- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface ; montre en direct ce que mesure chaque calculateur, ce qu'il faut vérifier pour un code défaut, et le plan d'entretien de la machine avec ce qui reste à chaque entretien ; régénère un filtre à particules saturé ; son balayage trouve sans inspection les pannes électroniques qu'il nomme
 - Maintenir R près d'un véhicule pour un contrôle avant prise de poste : niveaux, radiateur, filtre à air, graissage
 - La soufflette nettoie le bloc de refroidissement et retire la poussière superficielle du filtre à air
 - Ventilateur réversible (option) : chasse la poussière du radiateur tout seul ou à la touche, sans soufflette ; le filtre à air a toujours besoin de la soufflette
@@ -350,55 +292,26 @@ Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSyste
 
 Changelog 1.0.0.0-beta.5 :
 - Ajout de symboles de défaut au tableau de bord pour la boîte, la prise de force, le pont avant et le blocage
-- Ajout d'un tableau de bord à écran et de codes défaut aux tracteurs à variation continue de 1996 à 1999
-- Ajout de la commande du relevage, des distributeurs et des codes défaut manquants à la valise de diagnostic
-- Ajout d'une page Mesures à la valise de diagnostic, avec les valeurs en direct de chaque calculateur
-- Ajout d'une page Données d'entretien à la valise de diagnostic, avec l'échéance et le contenu de chaque entretien
-- Ajout d'un onglet de dépannage à la valise de diagnostic, avec ce qu'il faut vérifier pour un code défaut
-- Ajout du voyant moteur pour un embrayage de ventilateur usé sur les machines à partir de 2006
-- Ajout du voyant moteur pour un filtre à air colmaté
-- Ajout d'une alerte d'huile hydraulique basse sur les machines à calculateurs
-- Ajout du voyant d'huile de boîte aux machines à powershift complète de 1969 à 1989
+- Ajout des mesures en direct, des données d'entretien et du dépannage des codes à la valise de diagnostic
+- Ajout de la régénération du filtre à particules à la valise de diagnostic
+- Ajout d'alertes au tableau de bord : filtre à air colmaté, embrayage de ventilateur usé, huile hydraulique basse
+- Ajout d'un écran de bord aux tracteurs à variation continue de 1996 à 1999 et du voyant d'huile de boîte aux anciens powershifts
 - Ajout de l'option d'exclure de RMS les outils munis de graisseurs
 - Ajout d'une barre de remorquage
-- Modification de la prise de force qui décroche, de la boîte qui patine et du distributeur bloqué : leur voyant s'allume quand cela se produit
-- Modification du triangle d'alerte : il clignote quand un calculateur détecte un défaut
-- Suppression des voyants de défauts que seul un calculateur détecte sur les machines qui n'en ont pas
-- Suppression des voyants et codes défaut des pièces usées qu'aucun capteur ne surveille
-- Suppression du voyant de surcharge
-- Modification des codes défaut de température d'huile : ils suivent la température mesurée
+- Modification des voyants : ils ne signalent que les défauts détectés, et le voyant de surcharge disparaît
 - Modification du détecteur de métaux mort : il arrête l'ensileuse au lieu de laisser passer les pierres
-- Modification du ventilateur des machines de 1992 à 1996 : il passe par un embrayage visqueux qui peut s'user
-- Usure des organes de récolte accrue à pleine charge du moteur sans Realistic Harvesting
-- Réduction de la taille des sauvegardes et des échanges en multijoueur
-- Modification de l'usure des embrayages de prise de force et de coupe : elle suit le régime d'engagement
-- Modification de l'usure des chocs, de la transmission contrainte et des engagements : elle suit la durée de vie du véhicule
-- Réduction de l'usure et des pannes des occasions à l'entretien négligé
-- Modification du rapport d'une occasion : il montre ce qui l'a usée chez l'ancien propriétaire
+- Modification de la valise de diagnostic : elle trouve les pannes électroniques sans inspection
+- Ajustement de l'usure des organes de récolte, des embrayages et des chocs
+- Occasions : moins de pannes après un entretien négligé, rapports montrant ce qui les a usées
 - Amélioration des mots d'état, d'entretien et d'étiquette des occasions
 - Suppression du bouton Monter des outils et des remorques dans le parc de matériel
-- Correction de la charge du moteur qui montait au ralenti quand une machine de récolte tourne sans sa coupe
-- Correction de la charge du moteur qui sautait sur une machine de récolte à l'arrêt quand on lève ou baisse sa coupe
-- Correction de la charge du moteur trop basse en récolte sur une machine reprogrammée
-- Correction de l'usure trop faible du broyeur à paille avec Realistic Harvesting sur son réglage moteur Normal
-- Correction des organes de récolte en surcharge avant le moteur, comme sur les ensileuses
-- Correction du moteur des machines de récolte qui s'écroulait en accélérant sur la route ou contre un obstacle
-- Correction de la charge moteur de récolte des machines électriques restant fausse après une coupure par surchauffe
+- Correction de la charge du moteur des machines de récolte et du limiteur de coupe qui grippait
 - Correction d'une erreur à l'ouverture des articles du magasin sans option
-- Correction de codes défaut actifs alors que leur voyant était éteint
-- Correction du limiteur de pression de rampe, qui avait le code défaut d'autres pièces d'injection
-- Correction de la valise de diagnostic, qui conseillait une inspection pour une batterie de traction chaude
-- Correction du régime moteur faux dans les données figées, moteur arrêté ou au démarreur
-- Correction de l'atelier annonçant une panne à identifier avant qu'un voyant ne s'allume
-- Correction des codes défaut de boîte manquants sur les tracteurs semi-powershift
-- Correction de pièces qui perdaient leur usure au chargement d'une partie
-- Correction de la mise en route d'une prise de force qui usait les embrayages avant et arrière
-- Correction d'un second outil sur la même prise de force compté comme un engagement de plus
-- Correction des pièces remplacées qui gardaient les causes d'usure de l'ancienne dans la fenêtre de debug
+- Correction de codes défaut faux ou manquants, et de pannes annoncées trop tôt à l'atelier
+- Correction de pièces qui perdaient leur usure au chargement et de causes d'usure fausses dans les rapports
 - Correction d'un entretien à peine dépassé qui refusait la garantie
 - Correction des machines revendues avec un entretien négligé malgré un bon suivi
-- Correction d'un mauvais fluide ou du ralenti qui faussait l'usure en trop et ses causes dans les rapports
-- Correction du limiteur d'une coupe au travail qui grippait sur une machine de récolte exclue de RMS
+- Correction des bidons et cartouches de graisse qui passaient à travers les tas
 ]]></fr>
 
     </description>

@@ -482,6 +482,31 @@ function RealisticMechanicalSystems.ConsoleCommands:setClogging(rawArgs, rawArgT
     print(string.format("RMS: Set clogging of %s for '%s' to %.2f.", table.concat(names, " and "), vehicle:getFullName(), value))
 end
 
+---Sets the soot of the particulate filter, usage rms_setSoot <0-1.44>, 1 calling a regeneration
+-- @param string? rawArgs soot level
+-- @param string? rawArgTwo unused
+function RealisticMechanicalSystems.ConsoleCommands:setSoot(rawArgs, rawArgTwo)
+    local vehicle = self:getServerVehicle("setSoot", rawArgs, rawArgTwo)
+    if vehicle == nil then
+        return
+    end
+
+    local value = tonumber(parseArguments(rawArgs, rawArgTwo)[1])
+    local serviceLevel = RMS_Config.EXHAUST.PARTICULATE_FILTER.SERVICE_LEVEL
+    if value == nil or value < 0 or value > serviceLevel then
+        print(string.format("RMS Error: Invalid value. Usage: rms_setSoot <0.0-%.2f>", serviceLevel))
+        return
+    end
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if not spec.hasParticulateFilter then
+        print(string.format("RMS Error: Vehicle '%s' has no particulate filter.", vehicle:getFullName()))
+        return
+    end
+
+    spec.fuelState.particulateFilterLevel = value
+    print(string.format("RMS: Set the particulate filter soot of '%s' to %.2f.", vehicle:getFullName(), value))
+end
+
 addConsoleCommand("rms_listBreakdowns", "Lists all available breakdown IDs.", "listBreakdowns", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_addBreakdown", "Adds a breakdown. Usage: rms_addBreakdown [id] [stage] [way]", "addBreakdown", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_removeBreakdown", "Removes a breakdown. Usage: rms_removeBreakdown [id]", "removeBreakdown", RealisticMechanicalSystems.ConsoleCommands)
@@ -494,4 +519,6 @@ addConsoleCommand("rms_setService", "Sets vehicle service clocks. Usage: rms_set
 addConsoleCommand("rms_setGreasing", "Sets the greasing interval left of the vehicle and its implements, 0 making every grease point due. Usage: rms_setGreasing [0.0-1.0]", "setGreasing",
     RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_setClogging", "Sets the clogging of the radiator and the air filter. Usage: rms_setClogging [0.0-1.0] [radiator|airFilter]", "setClogging",
+    RealisticMechanicalSystems.ConsoleCommands)
+addConsoleCommand("rms_setSoot", "Sets the soot of the particulate filter, 1 calling a regeneration. Usage: rms_setSoot [0.0-1.44]", "setSoot",
     RealisticMechanicalSystems.ConsoleCommands)

@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Sluk"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Opladning af batteriet"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Lad køle af"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Vedligeholdelse"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerering af partikelfilteret"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Regenereringens fremskridt"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Askeindhold i partikelfilteret"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Maskinen stillestående"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motoren kører"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kølevæske på %s eller derover"/>
+        <text name="rms_diagnostic_regeneration_start" text="Start"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Stop"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering ikke nødvendig."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatisk regenerering: motoren udfører den selv."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Partikelfilteret er mættet: start regenereringen."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerering i gang."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filteret skal renses eller udskiftes."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Start motoren for at udføre regenereringen."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Lad motoren varme op: kølevæsken er endnu ikke varm nok."/>
         <text name="rms_diagnostic_ecu_label" text="Styreenhed:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

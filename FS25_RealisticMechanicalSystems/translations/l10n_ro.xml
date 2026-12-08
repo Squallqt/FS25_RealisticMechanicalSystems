@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="De stins"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Încărcarea bateriei"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Lăsați să se răcească"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Întreținere"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerarea filtrului de particule"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Progresul regenerării"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Conținutul de cenușă al filtrului de particule"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Mașina oprită"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motorul pornit"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Lichid de răcire la %s sau mai mult"/>
+        <text name="rms_diagnostic_regeneration_start" text="Pornește"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Oprește"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerarea nu este necesară."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Regenerare automată: motorul o face singur."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filtrul de particule este saturat: porniți regenerarea."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerare în curs."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtrul trebuie curățat sau înlocuit."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Porniți motorul pentru a face regenerarea."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Lăsați motorul să se încălzească: lichidul de răcire nu este încă suficient de cald."/>
         <text name="rms_diagnostic_ecu_label" text="Unitate de comandă:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

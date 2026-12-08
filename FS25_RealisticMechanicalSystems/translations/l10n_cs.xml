@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="关闭"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="电池充电"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="等待冷却"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="维护"/>
+        <text name="rms_diagnostic_regeneration" text="颗粒捕集器再生"/>
+        <text name="rms_diagnostic_regeneration_progress" text="再生进度"/>
+        <text name="rms_diagnostic_regeneration_ash" text="颗粒捕集器灰分含量"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="机器停止"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="发动机运转"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却液温度不低于 %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="开始"/>
+        <text name="rms_diagnostic_regeneration_stop" text="停止"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="无需再生。"/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="自动再生：发动机自行完成。"/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="颗粒捕集器已满：请开始再生。"/>
+        <text name="rms_diagnostic_regeneration_state_running" text="正在再生。"/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="需要清洁或更换捕集器。"/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="请启动发动机以进行再生。"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="请让发动机预热：冷却液温度尚不够高。"/>
         <text name="rms_diagnostic_ecu_label" text="控制单元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>

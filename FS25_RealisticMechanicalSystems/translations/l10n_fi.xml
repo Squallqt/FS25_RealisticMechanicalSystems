@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Sammuta"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Akun lataus"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Anna jäähtyä"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Huolto"/>
+        <text name="rms_diagnostic_regeneration" text="Hiukkassuodattimen regenerointi"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Regeneroinnin edistyminen"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Hiukkassuodattimen tuhkapitoisuus"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Kone pysäytettynä"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Moottori käynnissä"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Jäähdytysnesteen lämpötila vähintään %s"/>
+        <text name="rms_diagnostic_regeneration_start" text="Käynnistä"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Pysäytä"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerointia ei tarvita."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automaattinen regenerointi: moottori suorittaa sen itse."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Hiukkassuodatin on täynnä: käynnistä regenerointi."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerointi käynnissä."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Suodatin on puhdistettava tai vaihdettava."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Käynnistä moottori regeneroinnin suorittamiseksi."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Anna moottorin lämmetä: jäähdytysneste ei ole vielä tarpeeksi lämmintä."/>
         <text name="rms_diagnostic_ecu_label" text="Ohjausyksikkö:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

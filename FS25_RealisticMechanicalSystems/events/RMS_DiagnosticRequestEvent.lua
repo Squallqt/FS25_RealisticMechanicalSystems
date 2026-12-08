@@ -10,6 +10,9 @@ local SHARED_ERRORS = {
     moving = "rms_charger_error_moving",
     power = "rms_battery_isolator_open",
     money = "shop_messageNotEnoughMoneyToBuy",
+    regeneration_not_needed = "rms_diagnostic_regeneration_state_not_needed",
+    regeneration_automatic = "rms_diagnostic_regeneration_state_automatic",
+    regeneration_blocked = "rms_diagnostic_regeneration_state_blocked",
     unavailable = "rms_charger_error_unavailable"
 }
 
@@ -88,6 +91,10 @@ function RMS_DiagnosticRequestEvent:run(connection)
             result = RMS_DiagnosticTool.renewLicence(self.tool)
         elseif self.action == action.CLEAR then
             result = RMS_DiagnosticTool.clearCodes(self.tool, self.ecu ~= "" and self.ecu or nil)
+        elseif self.action == action.REGENERATE then
+            result = RMS_DiagnosticTool.startRegeneration(self.tool)
+        elseif self.action == action.STOP_REGENERATION then
+            result = RMS_DiagnosticTool.stopRegeneration(self.tool)
         elseif self.target ~= nil and self.tool:getIsSynchronized() and self.target:getIsSynchronized() then
             result = RMS_DiagnosticTool.plug(self.tool, self.target)
             if result == "ok" and RMS_DiagnosticTool.getIsPowered(self.target) then

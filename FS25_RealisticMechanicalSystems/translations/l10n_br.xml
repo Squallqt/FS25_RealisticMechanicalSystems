@@ -1046,6 +1046,22 @@
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Desligar"/>
         <text name="rms_diagnostic_troubleshooting_charging" text="Recarga da bateria"/>
         <text name="rms_diagnostic_troubleshooting_cool_down" text="Deixar esfriar"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Manutenção"/>
+        <text name="rms_diagnostic_regeneration" text="Regeneração do filtro de partículas"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Progresso da regeneração"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Teor de cinzas do filtro de partículas"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Máquina parada"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor em funcionamento"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Líquido de arrefecimento a %s ou mais"/>
+        <text name="rms_diagnostic_regeneration_start" text="Iniciar"/>
+        <text name="rms_diagnostic_regeneration_stop" text="Parar"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneração não necessária."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Regeneração automática: o motor a faz sozinho."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filtro de partículas saturado: inicie a regeneração."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regeneração em andamento."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtro a ser limpo ou substituído."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Ligue o motor para fazer a regeneração."/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Deixe o motor aquecer: o líquido de arrefecimento ainda não está quente o suficiente."/>
         <text name="rms_diagnostic_ecu_label" text="Unidade de controle:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>

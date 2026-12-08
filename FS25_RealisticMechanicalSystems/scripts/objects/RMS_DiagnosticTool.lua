@@ -7,10 +7,11 @@ RMS_DiagnosticTool.SPEC_TABLE_NAME = "spec_" .. RMS_DiagnosticTool.SPEC_NAME
 RMS_DiagnosticTool.CONFIGURATION = "rmsDiagnosticPc"
 RMS_DiagnosticTool.PC_OPTION = 2
 RMS_DiagnosticTool.LICENCE_MONTHS = 12
-RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5 }
+RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5, REGENERATE = 6, STOP_REGENERATION = 7 }
 RMS_DiagnosticTool.SCAN = { NONE = 0, RUNNING = 1, DONE = 2, INTERRUPTED = 3 }
 
 local CONFIGURATION_KEY = "vehicle.rmsDiagnosticTool.rmsDiagnosticPcConfigurations.rmsDiagnosticPcConfiguration"
+local WORN_PARTS = { ELECTRIC_MOTOR_BEARING_WEAR = true }
 local getIsAlive = RMS_BatteryCharger.getIsAlive
 local getDistanceToMachine = RMS_BatteryCharger.getDistanceToMachine
 
@@ -151,8 +152,11 @@ end
 function RMS_DiagnosticTool.unplug(tool)
     local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local target = spec.target
-    if target ~= nil and target.spec_RealisticMechanicalSystems.diagnosticTool == tool then
-        target.spec_RealisticMechanicalSystems.diagnosticTool = nil
+    if target ~= nil then
+        target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = false
+        if target.spec_RealisticMechanicalSystems.diagnosticTool == tool then
+            target.spec_RealisticMechanicalSystems.diagnosticTool = nil
+        end
     end
     if target ~= nil or spec.targetUniqueId ~= "" then
         spec.target, spec.targetUniqueId = nil, ""
@@ -222,7 +226,25 @@ local function addDiagnosticToLog(target, logType, readings)
     RMS_LogEntrySyncEvent.sendToClients(target, entry)
 end
 
----Called on update: plugs the saved machine, runs and ends the scan
+---Marks found the faults whose code names the part only the PC locates, worn parts excepted
+-- @param table target machine
+local function markLocatedFaultsFound(target)
+    local breakdowns = target:getActiveBreakdowns()
+    local isFound = false
+    for _, entry in ipairs(RMS_DiagnosticTool.readFaultCodes(target)) do
+        local breakdown = entry.spn ~= nil and breakdowns[entry.breakdownId] or nil
+        if breakdown ~= nil and breakdown.isActive and not breakdown.isVisible and not WORN_PARTS[entry.breakdownId]
+            and RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
+            breakdown.isVisible = true
+            isFound = true
+        end
+    end
+    if isFound then
+        RealisticMechanicalSystems.raiseRMSDirty(target, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+    end
+end
+
+---Called on update: plugs the saved machine, runs and ends the scan, stops a forced regeneration on a machine that moves
 function RMS_DiagnosticTool:onUpdate()
     local spec = self[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     if not self.isServer then
@@ -256,8 +278,15 @@ function RMS_DiagnosticTool:onUpdate()
                         table.insert(readings, fault.breakdownId .. ":" .. (fault.isCritical and "1" or "0"))
                     end
                     addDiagnosticToLog(spec.target, RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING, readings)
+                    if RMS_DiagnosticTool.getIsLicenceValid(self) then
+                        markLocatedFaultsFound(spec.target)
+                    end
                     self:raiseDirtyFlags(spec.dirtyFlag)
                 end
+            end
+            local fuelState = spec.target.spec_RealisticMechanicalSystems.fuelState
+            if fuelState.isForcedRegeneration and math.abs(spec.target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
+                fuelState.isForcedRegeneration = false
             end
             self:raiseActive()
         end
@@ -900,6 +929,81 @@ function RMS_DiagnosticTool.clearCodes(tool, ecu)
         end
     end
     return "empty"
+end
+
+---Returns where the particulate filter of a machine stands for a regeneration at the PC, on the server and on a client
+-- @param table target machine
+-- @return string state "running", "blocked", "ready" when saturated, "automatic" when called or under way, or "not_needed"
+function RMS_DiagnosticTool.getRegenerationState(target)
+    local spec = target.spec_RealisticMechanicalSystems
+    local level = spec.fuelState.particulateFilterLevel
+    if spec.fuelState.isForcedRegeneration then
+        return "running"
+    elseif spec.activeEffects.PARTICULATE_FILTER_BLOCKED ~= nil then
+        return "blocked"
+    elseif level >= RMS_Config.EXHAUST.PARTICULATE_FILTER.SERVICE_LEVEL then
+        return "ready"
+    elseif level >= 1 or spec.fuelState.isParticulateFilterRegenerating then
+        return "automatic"
+    end
+    return "not_needed"
+end
+
+---Starts the regeneration of a saturated particulate filter of the plugged machine, or returns why not, on the server
+-- @param table tool trolley
+-- @return string result "ok" or an error code
+function RMS_DiagnosticTool.startRegeneration(tool)
+    local target = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].target
+    if target == nil then
+        return "unplugged"
+    end
+    if not RMS_DiagnosticTool.getIsPowered(target) then
+        return "power"
+    end
+    local state = RMS_DiagnosticTool.getRegenerationState(target)
+    if state ~= "ready" then
+        return state == "running" and "ok" or "regeneration_" .. state
+    end
+    local spec = target.spec_RealisticMechanicalSystems
+    if target:getMotorState() ~= MotorState.ON then
+        return "regeneration_engine"
+    end
+    if spec.rawEngineTemperature < RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_COOLANT then
+        return "regeneration_cold"
+    end
+    if math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
+        return "moving"
+    end
+    spec.fuelState.isForcedRegeneration = true
+    return "ok"
+end
+
+---
+function RMS_DiagnosticTool.getRequiresPower(vehicle, superFunc)
+    if vehicle:getMotorState() ~= MotorState.ON or RMS_DiagnosticTool.getConnectedTool(vehicle) == nil then
+        return superFunc(vehicle)
+    end
+    local state = RMS_DiagnosticTool.getRegenerationState(vehicle)
+    return state == "ready" or state == "running" or superFunc(vehicle)
+end
+
+---Stops the forced regeneration of the plugged machine, on the server
+-- @param table tool trolley
+-- @return string result "ok" or "unplugged"
+function RMS_DiagnosticTool.stopRegeneration(tool)
+    local target = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].target
+    if target == nil then
+        return "unplugged"
+    end
+    target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = false
+    return "ok"
+end
+
+---Returns how far the regeneration of the particulate filter of a machine has gone, on the server and on a client
+-- @param table target machine
+-- @return float progress progress, 0 to 1
+function RMS_DiagnosticTool.getRegenerationProgress(target)
+    return target.spec_RealisticMechanicalSystems.fuelState.particulateFilterRegenerationMs / RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_MS
 end
 
 ---Returns how far a scan has gone, on the server and on a client

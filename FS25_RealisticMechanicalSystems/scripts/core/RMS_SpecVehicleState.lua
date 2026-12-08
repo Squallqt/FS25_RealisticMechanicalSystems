@@ -845,16 +845,20 @@ local function updateFuelState(vehicle, dt)
                 ash = fuelState.particulateFilterAsh,
                 isStageV = spec.hasParticulateFilter == true,
                 isBlocked = spec.activeEffects.PARTICULATE_FILTER_BLOCKED ~= nil,
+                isForced = fuelState.isForcedRegeneration,
                 load = motorLoad,
                 coolantTemperature = spec.rawEngineTemperature,
                 dt = dt
             })
+        -- a forced regeneration ends with the regeneration, finished or stopped by a cold engine
+        fuelState.isForcedRegeneration = fuelState.isForcedRegeneration and fuelState.isParticulateFilterRegenerating
     else
         fuelState.currentUsageRatio = 0
         fuelState.temperature = 0
         fuelState.idleTimer = 0
         fuelState.particulateFilterRegenerationMs = 0
         fuelState.isParticulateFilterRegenerating = false
+        fuelState.isForcedRegeneration = false
     end
 end
 
