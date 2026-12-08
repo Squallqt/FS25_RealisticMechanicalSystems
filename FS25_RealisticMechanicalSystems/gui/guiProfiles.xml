@@ -2110,15 +2110,15 @@
     </Profile>
     <Profile name="rms_diagTab" extends="rms_diagMenuButton">
         <position value="0px -131.91px"/>
-        <size value="271.15px 38.11px"/>
-        <textOffset value="45.43px 0px"/>
-        <textMaxWidth value="217px"/>
+        <size value="180.77px 38.11px"/>
+        <textOffset value="38.11px 0px"/>
+        <textMaxWidth value="138px"/>
     </Profile>
     <Profile name="rms_diagTabBg" extends="rms_diagMenuButtonBg">
         <imageColor value="$preset_colorTransparent"/>
     </Profile>
     <Profile name="rms_diagTabIcon" extends="baseReference" with="anchorMiddleLeft">
-        <position value="13.19px 0px"/>
+        <position value="8.79px 0px"/>
         <size value="23.45px 23.45px"/>
         <imageSliceId value="rms_Diagnostic.help"/>
         <imageColor value="$preset_rms_diagColorGreen"/>
@@ -2136,6 +2136,20 @@
     <Profile name="rms_diagFreezeValue" extends="rms_diagFreezeLabel">
         <position value="304.85px 0px"/>
         <size value="211.08px 38.11px"/>
+    </Profile>
+    <Profile name="rms_diagTroubleshootingTitle" extends="rms_diagText">
+        <position value="26.38px 0px"/>
+        <size value="489.55px 25.13px"/>
+        <textBold value="true"/>
+    </Profile>
+    <Profile name="rms_diagTroubleshootingLabel" extends="rms_diagText">
+        <position value="41.04px 0px"/>
+        <size value="270px 25.13px"/>
+    </Profile>
+    <Profile name="rms_diagTroubleshootingValue" extends="rms_diagText">
+        <position value="319.51px 0px"/>
+        <size value="196.42px 25.13px"/>
+        <textColor value="$preset_rms_diagColorTextGrey"/>
     </Profile>
     <Profile name="rms_diagFieldLabel" extends="rms_diagText">
         <size value="168.56px 17.59px"/>

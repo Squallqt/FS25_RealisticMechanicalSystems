@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Carga do motor"/>
         <text name="rms_diagnostic_freeze_speed" text="Velocidade do veículo"/>
         <text name="rms_diagnostic_help" text="Ajuda e componentes do código"/>
+        <text name="rms_diagnostic_troubleshooting" text="Resolução de problemas do código"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Passo %d: verificar por conta própria"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Passo %d: mandar inspecionar"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Avaria encontrada"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Luzes"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Desligar"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Carregamento da bateria"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Deixar arrefecer"/>
         <text name="rms_diagnostic_ecu_label" text="Unidade de controlo:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Injetor doseador de AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Sensor NOx a montante"/>
         <text name="rms_diagnostic_spn_3251" text="Pressão diferencial do filtro de partículas"/>
+        <text name="rms_diagnostic_spn_523470" text="Limitador de pressão da rampa de injeção"/>
         <text name="rms_diagnostic_spn_524135" text="Carga de fuligem do filtro de partículas"/>
         <text name="rms_diagnostic_spn_127" text="Pressão do óleo da transmissão"/>
         <text name="rms_diagnostic_spn_191" text="Velocidade do veio de saída da transmissão"/>

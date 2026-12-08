@@ -42,7 +42,7 @@ WORKSHOP
 DAILY CARE
 - Tow bar for a broken-down tractor, carried by hand or strapped onto a trailer: each tractor hitches one end, in either order, on its trailer hitch or on that of a front weight; the tractor you drive with its engine running tows the other one: it rolls freely, steers into your tracks and leaves the braking to you
 - Telwin Doctor Charge 155 Connect on a trolley: connect it near a vehicle to charge its battery at the current it accepts, or for starting aid (START); charging follows the game's time speed and resumes when the save is loaded
-- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them; shows what each controller measures live, and the maintenance plan of the machine with what is left to each service
+- Jaltest diagnostic tool, an option of the trolley: reads the fault codes of each controller, keeps them in memory with their freeze frame data, and clears them; shows what each controller measures live, what to check for a fault code, and the maintenance plan of the machine with what is left to each service
 - Hold R near a vehicle for a pre-shift check of fluids, radiator, air filter and greasing
 - Air Blower clears the cooling pack and removes loose dust from the air filter
 - Reversible fan (option): blows the dust out of the radiator on its own or at the press of a key, without the Air Blower; the air filter still needs the Air Blower
@@ -91,6 +91,7 @@ Changelog 1.0.0.0-beta.5:
 - Added hitch control, remote valves and missing fault codes to the diagnostic tool
 - Added a Measurements page to the diagnostic tool with the live readings of each controller
 - Added a Maintenance Data page to the diagnostic tool with the deadline and content of each service
+- Added a troubleshooting tab to the diagnostic tool with what to check for a fault code
 - Added an engine lamp warning for a worn fan clutch on machines from 2006
 - Added an engine lamp warning for a clogged air filter
 - Added a low hydraulic oil warning on machines with controllers
@@ -120,6 +121,8 @@ Changelog 1.0.0.0-beta.5:
 - Fixed the harvest engine load of electric harvesters staying wrong after an overheating cut
 - Fixed an error when opening shop items without options
 - Fixed fault codes showing as active while their lamp was off
+- Fixed the rail pressure limiting valve sharing the fault code of other injection parts
+- Fixed the diagnostic tool advising an inspection for a hot traction battery
 - Fixed freeze frame data showing a wrong engine speed while the engine is stopped or cranking
 - Fixed the workshop announcing a fault to identify before any lamp lit
 - Fixed missing gearbox fault codes on semi-powershift tractors
@@ -166,7 +169,7 @@ WERKSTATT
 TÄGLICHE PFLEGE
 - Abschleppstange für einen liegengebliebenen Traktor, von Hand getragen oder auf einem Anhänger festgezurrt: Jeder Traktor kuppelt ein Ende an, in beliebiger Reihenfolge, an seiner Anhängerkupplung oder an der eines Frontgewichts; der Traktor, den Sie mit laufendem Motor fahren, schleppt den anderen: Er rollt frei, lenkt in Ihre Spur und überlässt Ihnen das Bremsen
 - Telwin Doctor Charge 155 Connect auf einem Wagen: neben einem Fahrzeug anschließen, um seine Batterie mit dem Strom zu laden, den sie aufnimmt, oder für die Starthilfe (START); das Laden folgt der Zeitgeschwindigkeit im Spiel und wird beim Laden des Spielstands fortgesetzt
-- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie; zeigt die Live-Messwerte jedes Steuergeräts sowie den Wartungsplan der Maschine mit der Restzeit jeder Wartung
+- Jaltest-Diagnosegerät als Option des Wagens: liest die Fehlercodes jedes Steuergeräts, speichert sie mit ihren Standbilddaten und löscht sie; zeigt die Live-Messwerte jedes Steuergeräts, was bei einem Fehlercode zu prüfen ist, sowie den Wartungsplan der Maschine mit der Restzeit jeder Wartung
 - R in Fahrzeugnähe gedrückt halten für eine Kontrolle von Betriebsflüssigkeiten, Kühler, Luftfilter und Abschmierung vor Schichtbeginn
 - Das Druckluftgebläse reinigt das Kühlerpaket und entfernt losen Staub aus dem Luftfilter
 - Wendelüfter (Option): bläst den Staub selbsttätig oder per Taste aus dem Kühler, ohne Druckluftgebläse; der Luftfilter braucht das Druckluftgebläse weiterhin
@@ -215,6 +218,7 @@ Changelog 1.0.0.0-beta.5:
 - Hubwerksregelung, hydraulische Steuergeräte und fehlende Fehlercodes im Diagnosegerät hinzugefügt
 - Seite Messwerte mit den Live-Werten jedes Steuergeräts im Diagnosegerät hinzugefügt
 - Seite Wartungsdaten mit Fälligkeit und Inhalt jeder Wartung im Diagnosegerät hinzugefügt
+- Reiter zur Fehlersuche mit den Prüfpunkten eines Fehlercodes im Diagnosegerät hinzugefügt
 - Motorkontrollleuchte für eine verschlissene Lüfterkupplung an Maschinen ab 2006 hinzugefügt
 - Motorkontrollleuchte für einen verstopften Luftfilter hinzugefügt
 - Warnung bei niedrigem Hydraulikölstand an Maschinen mit Steuergeräten hinzugefügt
@@ -244,6 +248,8 @@ Changelog 1.0.0.0-beta.5:
 - Nach einer Überhitzungsabschaltung falsch bleibende Erntemotorlast elektrischer Erntemaschinen behoben
 - Fehler beim Öffnen von Shop-Artikeln ohne Optionen behoben
 - Fehler behoben, durch den Fehlercodes bei ausgeschalteter Kontrollleuchte als aktiv galten
+- Fehler behoben, durch den das Raildruckbegrenzungsventil den Fehlercode anderer Einspritzteile hatte
+- Fehler behoben, durch den das Diagnosegerät bei heißer Traktionsbatterie zur Inspektion riet
 - Falsche Motordrehzahl in den Standbilddaten bei abgestelltem Motor oder beim Anlassen behoben
 - Fehler behoben, durch den die Werkstatt einen unbekannten Defekt meldete, bevor eine Kontrollleuchte leuchtete
 - Fehlende Getriebefehlercodes bei Traktoren mit Teillastschaltgetriebe behoben
@@ -290,7 +296,7 @@ ATELIER
 ENTRETIEN QUOTIDIEN
 - Barre de remorquage pour un tracteur en panne, portée à la main ou sanglée sur une remorque : chaque tracteur accroche un bout, dans n'importe quel ordre, à sa chape de remorque ou à celle d'une masse avant ; le tracteur que vous conduisez moteur en marche remorque l'autre : il roule librement, braque dans vos traces et vous laisse le freinage
 - Telwin Doctor Charge 155 Connect sur chariot : branchez-le près d'un véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START) ; la recharge suit la vitesse du temps de la partie et reprend au chargement de la sauvegarde
-- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface ; montre en direct ce que mesure chaque calculateur, et le plan d'entretien de la machine avec ce qui reste à chaque entretien
+- Valise de diagnostic Jaltest, en option sur le chariot : lit les codes défaut de chaque calculateur, les garde en mémoire avec leurs données figées et les efface ; montre en direct ce que mesure chaque calculateur, ce qu'il faut vérifier pour un code défaut, et le plan d'entretien de la machine avec ce qui reste à chaque entretien
 - Maintenir R près d'un véhicule pour un contrôle avant prise de poste : niveaux, radiateur, filtre à air, graissage
 - La soufflette nettoie le bloc de refroidissement et retire la poussière superficielle du filtre à air
 - Ventilateur réversible (option) : chasse la poussière du radiateur tout seul ou à la touche, sans soufflette ; le filtre à air a toujours besoin de la soufflette
@@ -339,6 +345,7 @@ Changelog 1.0.0.0-beta.5 :
 - Ajout de la commande du relevage, des distributeurs et des codes défaut manquants à la valise de diagnostic
 - Ajout d'une page Mesures à la valise de diagnostic, avec les valeurs en direct de chaque calculateur
 - Ajout d'une page Données d'entretien à la valise de diagnostic, avec l'échéance et le contenu de chaque entretien
+- Ajout d'un onglet de dépannage à la valise de diagnostic, avec ce qu'il faut vérifier pour un code défaut
 - Ajout du voyant moteur pour un embrayage de ventilateur usé sur les machines à partir de 2006
 - Ajout du voyant moteur pour un filtre à air colmaté
 - Ajout d'une alerte d'huile hydraulique basse sur les machines à calculateurs
@@ -368,6 +375,8 @@ Changelog 1.0.0.0-beta.5 :
 - Correction de la charge moteur de récolte des machines électriques restant fausse après une coupure par surchauffe
 - Correction d'une erreur à l'ouverture des articles du magasin sans option
 - Correction de codes défaut actifs alors que leur voyant était éteint
+- Correction du limiteur de pression de rampe, qui avait le code défaut d'autres pièces d'injection
+- Correction de la valise de diagnostic, qui conseillait une inspection pour une batterie de traction chaude
 - Correction du régime moteur faux dans les données figées, moteur arrêté ou au démarreur
 - Correction de l'atelier annonçant une panne à identifier avant qu'un voyant ne s'allume
 - Correction des codes défaut de boîte manquants sur les tracteurs semi-powershift

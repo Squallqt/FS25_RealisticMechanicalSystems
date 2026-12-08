@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Motorbelastning"/>
         <text name="rms_diagnostic_freeze_speed" text="Køretøjets hastighed"/>
         <text name="rms_diagnostic_help" text="Hjælp og komponenter til fejlkoden"/>
+        <text name="rms_diagnostic_troubleshooting" text="Fejlfinding for fejlkoden"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Trin %d: kontrollér selv"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Trin %d: få inspiceret"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Fejl fundet"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Lys"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Sluk"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Opladning af batteriet"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Lad køle af"/>
         <text name="rms_diagnostic_ecu_label" text="Styreenhed:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue-doseringsdyse"/>
         <text name="rms_diagnostic_spn_3216" text="NOx-sensor før katalysatoren"/>
         <text name="rms_diagnostic_spn_3251" text="Differenstryk over partikelfilteret"/>
+        <text name="rms_diagnostic_spn_523470" text="Railtrykbegrænsningsventil"/>
         <text name="rms_diagnostic_spn_524135" text="Sodbelastning i partikelfilteret"/>
         <text name="rms_diagnostic_spn_127" text="Transmissionsolietryk"/>
         <text name="rms_diagnostic_spn_191" text="Transmissionsudgangsakslens omdrejningstal"/>

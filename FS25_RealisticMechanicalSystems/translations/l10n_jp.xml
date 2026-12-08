@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="エンジン負荷"/>
         <text name="rms_diagnostic_freeze_speed" text="車速"/>
         <text name="rms_diagnostic_help" text="コードのヘルプと構成部品"/>
+        <text name="rms_diagnostic_troubleshooting" text="コードのトラブルシューティング"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="手順%d：自分で確認"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="手順%d：点検を依頼"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="故障を特定済み"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="ライト"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="消灯する"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="バッテリーの充電"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="冷めるまで待つ"/>
         <text name="rms_diagnostic_ecu_label" text="制御ユニット："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="尿素水定量噴射インジェクター"/>
         <text name="rms_diagnostic_spn_3216" text="上流側NOxセンサー"/>
         <text name="rms_diagnostic_spn_3251" text="粒子状物質フィルター差圧"/>
+        <text name="rms_diagnostic_spn_523470" text="コモンレール圧力制限バルブ"/>
         <text name="rms_diagnostic_spn_524135" text="粒子状物質フィルターすす堆積量"/>
         <text name="rms_diagnostic_spn_127" text="ミッションオイル圧"/>
         <text name="rms_diagnostic_spn_191" text="変速機出力軸の速度"/>

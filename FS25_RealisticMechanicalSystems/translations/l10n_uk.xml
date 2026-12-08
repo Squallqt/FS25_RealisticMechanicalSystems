@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Навантаження двигуна"/>
         <text name="rms_diagnostic_freeze_speed" text="Швидкість транспортного засобу"/>
         <text name="rms_diagnostic_help" text="Довідка й компоненти коду"/>
+        <text name="rms_diagnostic_troubleshooting" text="Пошук несправності за кодом"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Крок %d: перевірте самі"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Крок %d: замовте огляд"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Несправність знайдено"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Освітлення"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Вимкнути"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Заряджання батареї"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Дати охолонути"/>
         <text name="rms_diagnostic_ecu_label" text="Блок керування:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Дозувальна форсунка AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Датчик NOx перед каталізатором"/>
         <text name="rms_diagnostic_spn_3251" text="Перепад тиску на сажовому фільтрі"/>
+        <text name="rms_diagnostic_spn_523470" text="Обмежувач тиску в паливній рампі"/>
         <text name="rms_diagnostic_spn_524135" text="Заповнення сажового фільтра сажею"/>
         <text name="rms_diagnostic_spn_127" text="Тиск трансмісійної оливи"/>
         <text name="rms_diagnostic_spn_191" text="Частота обертання вихідного вала трансмісії"/>

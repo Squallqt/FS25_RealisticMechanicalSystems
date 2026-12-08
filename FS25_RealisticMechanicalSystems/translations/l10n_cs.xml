@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="发动机负荷"/>
         <text name="rms_diagnostic_freeze_speed" text="车速"/>
         <text name="rms_diagnostic_help" text="故障码帮助与相关部件"/>
+        <text name="rms_diagnostic_troubleshooting" text="故障码排查"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="步骤%d：自行检查"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="步骤%d：送检"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="已找到故障"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="车灯"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="关闭"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="电池充电"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="等待冷却"/>
         <text name="rms_diagnostic_ecu_label" text="控制单元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>
@@ -1065,7 +1073,7 @@
         <text name="rms_diagnostic_ecu_transmission" text="变速箱"/>
         <text name="rms_diagnostic_ecu_tractor" text="中央计算机"/>
         <text name="rms_diagnostic_ecu_hitch" text="提升机构控制"/>
-        <text name="rms_diagnostic_ecu_valves" text="液压输出阀"/>
+        <text name="rms_diagnostic_ecu_valves" text="液压分配器"/>
         <text name="rms_diagnostic_ecu_dashboard" text="仪表板"/>
         <text name="rms_diagnostic_spn_523612" text="发动机ECU"/>
         <text name="rms_diagnostic_spn_102" text="增压压力"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="车用尿素计量喷射器"/>
         <text name="rms_diagnostic_spn_3216" text="上游NOx传感器"/>
         <text name="rms_diagnostic_spn_3251" text="颗粒捕集器压差"/>
+        <text name="rms_diagnostic_spn_523470" text="共轨限压活门"/>
         <text name="rms_diagnostic_spn_524135" text="颗粒捕集器碳粒负载"/>
         <text name="rms_diagnostic_spn_127" text="变速箱油压"/>
         <text name="rms_diagnostic_spn_191" text="变速箱输出轴速度"/>
@@ -1175,7 +1184,7 @@
         <text name="rms_diagnostic_spn_1639" text="风扇转速"/>
         <text name="rms_diagnostic_spn_1894" text="后动力输出轴接合指令"/>
         <text name="rms_diagnostic_spn_4334" text="车用尿素计量器压力"/>
-        <text name="rms_diagnostic_spn_1390" text="燃料阀进口压力"/>
-        <text name="rms_diagnostic_spn_632" text="燃料切断阀"/>
+        <text name="rms_diagnostic_spn_1390" text="燃料活门进口压力"/>
+        <text name="rms_diagnostic_spn_632" text="燃料切断活门"/>
     </texts>
 </l10n>

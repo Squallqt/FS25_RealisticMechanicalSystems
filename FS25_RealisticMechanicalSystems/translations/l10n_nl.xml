@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Motorbelasting"/>
         <text name="rms_diagnostic_freeze_speed" text="Voertuigsnelheid"/>
         <text name="rms_diagnostic_help" text="Hulp en onderdelen van de foutcode"/>
+        <text name="rms_diagnostic_troubleshooting" text="Probleemoplossing van de foutcode"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Stap %d: zelf controleren"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Stap %d: laten inspecteren"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Defect gevonden"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Verlichting"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Uitschakelen"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Opladen van de accu"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Laten afkoelen"/>
         <text name="rms_diagnostic_ecu_label" text="Regeleenheid:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue-doseerinjector"/>
         <text name="rms_diagnostic_spn_3216" text="NOx-sensor vóór de katalysator"/>
         <text name="rms_diagnostic_spn_3251" text="Drukverschil over het roetfilter"/>
+        <text name="rms_diagnostic_spn_523470" text="Raildrukbegrenzingsventiel"/>
         <text name="rms_diagnostic_spn_524135" text="Roetbelasting van het roetfilter"/>
         <text name="rms_diagnostic_spn_127" text="Transmissieoliedruk"/>
         <text name="rms_diagnostic_spn_191" text="Toerental van de uitgaande transmissieas"/>

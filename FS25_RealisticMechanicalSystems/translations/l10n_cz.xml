@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Zatížení motoru"/>
         <text name="rms_diagnostic_freeze_speed" text="Rychlost vozidla"/>
         <text name="rms_diagnostic_help" text="Nápověda a součásti chybového kódu"/>
+        <text name="rms_diagnostic_troubleshooting" text="Řešení chybového kódu"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Krok %d: zkontrolujte sami"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Krok %d: nechte prohlédnout"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Závada nalezena"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Světla"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Vypnout"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Nabíjení baterie"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Nechat vychladnout"/>
         <text name="rms_diagnostic_ecu_label" text="Řídicí jednotka:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Dávkovací vstřikovač AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Snímač NOx před katalyzátorem"/>
         <text name="rms_diagnostic_spn_3251" text="Rozdílový tlak filtru pevných částic"/>
+        <text name="rms_diagnostic_spn_523470" text="Omezovač tlaku v palivové liště"/>
         <text name="rms_diagnostic_spn_524135" text="Zatížení filtru pevných částic sazemi"/>
         <text name="rms_diagnostic_spn_127" text="Tlak převodového oleje"/>
         <text name="rms_diagnostic_spn_191" text="Otáčky výstupního hřídele převodového ústrojí"/>

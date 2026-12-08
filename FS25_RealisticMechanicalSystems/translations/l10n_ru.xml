@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Нагрузка двигателя"/>
         <text name="rms_diagnostic_freeze_speed" text="Скорость транспортного средства"/>
         <text name="rms_diagnostic_help" text="Справка и компоненты кода"/>
+        <text name="rms_diagnostic_troubleshooting" text="Поиск неисправности по коду"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Шаг %d: проверьте сами"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Шаг %d: закажите осмотр"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Неисправность найдена"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Освещение"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Выключить"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Зарядка батареи"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Дать остыть"/>
         <text name="rms_diagnostic_ecu_label" text="Блок управления:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Дозирующая форсунка AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Датчик NOx перед катализатором"/>
         <text name="rms_diagnostic_spn_3251" text="Перепад давления на сажевом фильтре"/>
+        <text name="rms_diagnostic_spn_523470" text="Ограничитель давления в топливной рампе"/>
         <text name="rms_diagnostic_spn_524135" text="Заполнение сажевого фильтра сажей"/>
         <text name="rms_diagnostic_spn_127" text="Давление трансмиссионного масла"/>
         <text name="rms_diagnostic_spn_191" text="Частота вращения выходного вала трансмиссии"/>

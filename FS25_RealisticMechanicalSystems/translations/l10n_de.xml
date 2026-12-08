@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Motorlast"/>
         <text name="rms_diagnostic_freeze_speed" text="Fahrzeuggeschwindigkeit"/>
         <text name="rms_diagnostic_help" text="Hilfe und Komponenten des Fehlercodes"/>
+        <text name="rms_diagnostic_troubleshooting" text="Fehlersuche zum Fehlercode"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Schritt %d: selbst prüfen"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Schritt %d: inspizieren lassen"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Defekt gefunden"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Beleuchtung"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Ausschalten"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Laden der Batterie"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Abkühlen lassen"/>
         <text name="rms_diagnostic_ecu_label" text="Steuergerät:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue-Dosierdüse"/>
         <text name="rms_diagnostic_spn_3216" text="NOx-Sensor vor dem Katalysator"/>
         <text name="rms_diagnostic_spn_3251" text="Differenzdruck des Partikelfilters"/>
+        <text name="rms_diagnostic_spn_523470" text="Raildruckbegrenzungsventil"/>
         <text name="rms_diagnostic_spn_524135" text="Rußbeladung des Partikelfilters"/>
         <text name="rms_diagnostic_spn_127" text="Getriebeöldruck"/>
         <text name="rms_diagnostic_spn_191" text="Drehzahl der Getriebeabtriebswelle"/>

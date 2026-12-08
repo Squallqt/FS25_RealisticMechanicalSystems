@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Engine percent load"/>
         <text name="rms_diagnostic_freeze_speed" text="Vehicle speed"/>
         <text name="rms_diagnostic_help" text="Help and Components of the Fault Code"/>
+        <text name="rms_diagnostic_troubleshooting" text="Fault Code Troubleshooting"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Step %d: check it yourself"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Step %d: have it inspected"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Fault found"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Lights"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Switch off"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Battery charging"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Let it cool down"/>
         <text name="rms_diagnostic_ecu_label" text="Controller:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue dosing injector"/>
         <text name="rms_diagnostic_spn_3216" text="Upstream NOx sensor"/>
         <text name="rms_diagnostic_spn_3251" text="Particulate filter differential pressure"/>
+        <text name="rms_diagnostic_spn_523470" text="Rail Pressure Limiting Valve"/>
         <text name="rms_diagnostic_spn_524135" text="Particulate filter soot load"/>
         <text name="rms_diagnostic_spn_127" text="Transmission oil pressure"/>
         <text name="rms_diagnostic_spn_191" text="Transmission output shaft speed"/>

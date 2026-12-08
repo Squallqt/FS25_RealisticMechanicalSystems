@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Motorterhelés"/>
         <text name="rms_diagnostic_freeze_speed" text="Járműsebesség"/>
         <text name="rms_diagnostic_help" text="A hibakód súgója és alkatrészei"/>
+        <text name="rms_diagnostic_troubleshooting" text="A hibakód hibaelhárítása"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="%d. lépés: saját ellenőrzés"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="%d. lépés: átvizsgáltatás"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Hiba megtalálva"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Világítás"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Kikapcsolandó"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Az akkumulátor töltése"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Hagyja lehűlni"/>
         <text name="rms_diagnostic_ecu_label" text="Vezérlőegység:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue-adagoló befecskendező"/>
         <text name="rms_diagnostic_spn_3216" text="Katalizátor előtti NOx-érzékelő"/>
         <text name="rms_diagnostic_spn_3251" text="Részecskeszűrő nyomáskülönbsége"/>
+        <text name="rms_diagnostic_spn_523470" text="Közös nyomócső nyomáshatárolója"/>
         <text name="rms_diagnostic_spn_524135" text="Részecskeszűrő koromterhelése"/>
         <text name="rms_diagnostic_spn_127" text="Váltóolaj nyomása"/>
         <text name="rms_diagnostic_spn_191" text="A hajtómű kimenőtengelyének fordulatszáma"/>

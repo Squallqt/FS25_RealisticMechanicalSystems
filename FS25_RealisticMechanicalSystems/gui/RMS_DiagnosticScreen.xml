@@ -121,9 +121,13 @@
                         <Bitmap profile="rms_diagTabBg" />
                         <Bitmap profile="rms_diagTabIcon" imageSliceId="rms_Diagnostic.info" />
                     </Button>
-                    <Button profile="rms_diagTab" id="helpTab" position="271.16px -131.91px" onClick="onClickHelpTab" text="$l10n_rms_diagnostic_help">
+                    <Button profile="rms_diagTab" id="helpTab" position="180.77px -131.91px" onClick="onClickHelpTab" text="$l10n_rms_diagnostic_help">
                         <Bitmap profile="rms_diagTabBg" />
                         <Bitmap profile="rms_diagTabIcon" />
+                    </Button>
+                    <Button profile="rms_diagTab" id="troubleshootingTab" position="361.54px -131.91px" onClick="onClickTroubleshootingTab" text="$l10n_rms_diagnostic_troubleshooting">
+                        <Bitmap profile="rms_diagTabBg" />
+                        <Bitmap profile="rms_diagTabIcon" imageSliceId="rms_Diagnostic.troubleshooting" />
                     </Button>
                     <BoxLayout profile="rms_workshopStack" id="freezeLayout" position="0px -170.02px" size="542.31px 304.88px">
                         <GuiElement profile="rms_workshopBlock" id="freezeRowTemplate" size="542.31px 38.11px">
@@ -136,6 +140,14 @@
                         <GuiElement profile="rms_workshopBlock" id="detailFieldTemplate" size="489.55px 42.505px">
                             <Text profile="rms_diagFieldLabel" name="label" position="0px 0px" />
                             <Text profile="rms_diagFieldValue" name="value" position="175.89px 0px" />
+                        </GuiElement>
+                    </BoxLayout>
+                    <BoxLayout profile="rms_workshopStack" id="troubleshootingLayout" position="0px -177.35px" size="542.31px 376.95px">
+                        <GuiElement profile="rms_workshopBlock" id="troubleshootingRowTemplate" size="542.31px 25.13px">
+                            <Bitmap profile="rms_diagFreezeRowBg" name="background" />
+                            <Text profile="rms_diagTroubleshootingTitle" name="title" />
+                            <Text profile="rms_diagTroubleshootingLabel" name="label" />
+                            <Text profile="rms_diagTroubleshootingValue" name="value" />
                         </GuiElement>
                     </BoxLayout>
                     <Bitmap profile="rms_diagLine" id="detailNoteLine" position="26.38px -445.58px" size="489.55px 1px" />

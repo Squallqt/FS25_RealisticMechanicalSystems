@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Tải động cơ"/>
         <text name="rms_diagnostic_freeze_speed" text="Tốc độ xe"/>
         <text name="rms_diagnostic_help" text="Trợ giúp và linh kiện của mã"/>
+        <text name="rms_diagnostic_troubleshooting" text="Khắc phục sự cố theo mã"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Bước %d: tự kiểm tra"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Bước %d: kiểm tra tại xưởng"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Đã tìm thấy hư hỏng"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Đèn"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Tắt"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Sạc pin"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Để nguội"/>
         <text name="rms_diagnostic_ecu_label" text="Bộ điều khiển:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Kim phun định lượng AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Cảm biến NOx trước bộ xúc tác"/>
         <text name="rms_diagnostic_spn_3251" text="Chênh lệch áp suất bộ lọc hạt"/>
+        <text name="rms_diagnostic_spn_523470" text="Bộ giới hạn áp suất ống phân phối nhiên liệu"/>
         <text name="rms_diagnostic_spn_524135" text="Lượng muội than trong bộ lọc hạt"/>
         <text name="rms_diagnostic_spn_127" text="Áp suất dầu hộp số"/>
         <text name="rms_diagnostic_spn_191" text="Tốc độ trục đầu ra hệ thống truyền động"/>

@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="MOTOR YÜKÜ"/>
         <text name="rms_diagnostic_freeze_speed" text="ARAÇ HIZI"/>
         <text name="rms_diagnostic_help" text="Kodun Yardımı ve Bileşenleri"/>
+        <text name="rms_diagnostic_troubleshooting" text="Arıza Kodu Sorun Giderme"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="%d. adım: kendiniz kontrol edin"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="%d. adım: muayene ettirin"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Arıza bulundu"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Işıklar"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Kapatın"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Batarya şarjı"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Soğumaya bırakın"/>
         <text name="rms_diagnostic_ecu_label" text="Kontrol Ünitesi:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue Dozaj Enjektörü"/>
         <text name="rms_diagnostic_spn_3216" text="Katalizör Öncesi NOx Sensörü"/>
         <text name="rms_diagnostic_spn_3251" text="Partikül Filtresi Fark Basıncı"/>
+        <text name="rms_diagnostic_spn_523470" text="Yakıt Rampası Basınç Sınırlayıcısı"/>
         <text name="rms_diagnostic_spn_524135" text="Partikül Filtresi Kurum Yükü"/>
         <text name="rms_diagnostic_spn_127" text="Şanzıman Yağı Basıncı"/>
         <text name="rms_diagnostic_spn_191" text="Güç Aktarma Çıkış Milinin Hızı"/>

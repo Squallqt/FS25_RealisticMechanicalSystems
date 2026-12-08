@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Beban Mesin"/>
         <text name="rms_diagnostic_freeze_speed" text="Kecepatan Kendaraan"/>
         <text name="rms_diagnostic_help" text="Bantuan dan Komponen Kode"/>
+        <text name="rms_diagnostic_troubleshooting" text="Pemecahan Masalah Kode"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Langkah %d: periksa sendiri"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Langkah %d: minta inspeksi"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Kerusakan ditemukan"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Lampu"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Matikan"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Pengisian baterai"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Biarkan mendingin"/>
         <text name="rms_diagnostic_ecu_label" text="Unit Kontrol:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Injektor Penakar AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Sensor NOx Sebelum Katalis"/>
         <text name="rms_diagnostic_spn_3251" text="Tekanan Diferensial Filter Partikulat"/>
+        <text name="rms_diagnostic_spn_523470" text="Pembatas Tekanan Rel Bahan Bakar"/>
         <text name="rms_diagnostic_spn_524135" text="Muatan Jelaga Filter Partikulat"/>
         <text name="rms_diagnostic_spn_127" text="Tekanan oli transmisi"/>
         <text name="rms_diagnostic_spn_191" text="Kecepatan Poros Keluaran Transmisi"/>

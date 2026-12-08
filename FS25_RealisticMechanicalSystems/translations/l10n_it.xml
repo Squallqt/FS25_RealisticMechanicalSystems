@@ -1038,6 +1038,14 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Carico motore"/>
         <text name="rms_diagnostic_freeze_speed" text="Velocità del veicolo"/>
         <text name="rms_diagnostic_help" text="Aiuto e componenti del codice"/>
+        <text name="rms_diagnostic_troubleshooting" text="Ricerca guasti del codice"/>
+        <text name="rms_diagnostic_troubleshooting_check" text="Fase %d: da controllare di persona"/>
+        <text name="rms_diagnostic_troubleshooting_inspect" text="Fase %d: da far ispezionare"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Guasto trovato"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Luci"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Da spegnere"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Ricarica della batteria"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Lasciar raffreddare"/>
         <text name="rms_diagnostic_ecu_label" text="Centralina:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1084,6 +1092,7 @@
         <text name="rms_diagnostic_spn_3361" text="Iniettore dosatore AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Sensore NOx a monte"/>
         <text name="rms_diagnostic_spn_3251" text="Pressione differenziale del filtro antiparticolato"/>
+        <text name="rms_diagnostic_spn_523470" text="Limitatore di pressione del rail"/>
         <text name="rms_diagnostic_spn_524135" text="Carico di fuliggine del filtro antiparticolato"/>
         <text name="rms_diagnostic_spn_127" text="Pressione dell'olio della trasmissione"/>
         <text name="rms_diagnostic_spn_191" text="Velocità dell'albero di uscita della trasmissione"/>
