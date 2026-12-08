@@ -180,7 +180,10 @@ end
 function RealisticMechanicalSystems.getExclusionReason(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if spec == nil then
-        if vehicle.spec_motorized == nil then
+        local implementSpec = vehicle.spec_rmsImplementGreasing
+        if implementSpec ~= nil and implementSpec.isExcludedVehicle then
+            return "rms_ingame_menu_reason_user"
+        elseif vehicle.spec_motorized == nil then
             return "rms_ingame_menu_reason_implement"
         end
         return "rms_ingame_menu_reason_unsupported"
@@ -197,12 +200,12 @@ function RealisticMechanicalSystems.getExclusionReason(vehicle)
 end
 
 ---Tells whether a player may include or exclude a vehicle
--- @param table vehicle vehicle
+-- @param table vehicle machine or implement
 -- @param boolean isExcluded true to exclude it
 -- @param Connection? connection player connection, nil for the local player
 -- @return boolean canSet true when the player may
 function RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, isExcluded, connection)
-    if isExcluded and vehicle:isUnderService() then
+    if isExcluded and vehicle.isUnderService ~= nil and vehicle:isUnderService() then
         return false
     end
 

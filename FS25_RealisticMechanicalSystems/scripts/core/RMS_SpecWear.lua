@@ -1131,7 +1131,7 @@ local function startHeader(vehicle, spec, drive, systemKey)
         RMS_Utils.getClutchEngagementWear("HEADER_SLIP_CLUTCH_WEAR", speedShare, 1) / share, "headerEngagementFactor", "header_engagement")
 end
 
----Follows the header the machine drives: starts, slipping, greasing
+---Follows the header the machine drives: starts, slipping
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param string systemKey key of the system
@@ -1146,7 +1146,6 @@ local function updateHeaderDrive(vehicle, spec, systemKey, dt)
         else
             drive.startSlipMs = math.max(drive.startSlipMs - dt, 0)
         end
-        RMS_Greasing.onHeaderTurned(drive.header)
     else
         drive.startSlipMs = 0
     end

@@ -429,7 +429,8 @@ function RealisticMechanicalSystems.ConsoleCommands:setGreasing(rawArgs)
 
     local isGreased = false
     for _, child in ipairs(vehicle:getChildVehicles()) do
-        if RMS_Greasing.getSpec(child) ~= nil and RMS_Greasing.getTiers(child) ~= nil then
+        local spec = RMS_Greasing.getSpec(child)
+        if spec ~= nil and spec.isVehicleNeedLubricate then
             RMS_Greasing.setIntervalLeft(child, value)
             print(string.format("RMS: Set greasing for '%s' to %.2f, %d grease points due.", child:getFullName(), value,
                 RMS_Greasing.getDuePoints(child)))

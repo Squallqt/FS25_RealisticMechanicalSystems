@@ -38,6 +38,7 @@ WORKSHOP
 - A complete inspection can reveal hidden faults, defective repair parts and a defective filter, and shows exact condition values; some faults can remain undetected
 - A worn part found by a complete inspection can be replaced before it fails, picked in the quote like a fault
 - The fleet page shows the tractor power each implement needs
+- A machine, or an implement with grease points, can be excluded from RMS on the fleet page; on a server, only by an admin
 
 DAILY CARE
 - Tow bar for a broken-down tractor, carried by hand or strapped onto a trailer: each tractor hitches one end, in either order, on its trailer hitch or on that of a front weight; the tractor you drive with its engine running tows the other one: it rolls freely, steers into your tracks and leaves the braking to you
@@ -96,6 +97,7 @@ Changelog 1.0.0.0-beta.5:
 - Added an engine lamp warning for a clogged air filter
 - Added a low hydraulic oil warning on machines with controllers
 - Added the gearbox oil lamp to full powershift machines built from 1969 to 1989
+- Added the option to exclude implements with grease points from RMS
 - Added a tow bar
 - Changed PTO dropouts, gearbox slip and stuck remote valves to light their lamp as they happen
 - Changed the warning triangle to flash when a controller detects a fault
@@ -112,6 +114,7 @@ Changelog 1.0.0.0-beta.5:
 - Reduced the wear and faults of used machines sold with neglected maintenance
 - Changed reports on used machines to show what wore them under their previous owner
 - Improved the words rating condition, service and used machine maintenance
+- Removed the Enter button of implements and trailers from the fleet page
 - Fixed the engine load rising when a harvester runs at idle without its header
 - Fixed the engine load jumping on a parked harvester when its header is raised or lowered
 - Fixed the harvest engine load reading low on remapped harvesters
@@ -133,6 +136,7 @@ Changelog 1.0.0.0-beta.5:
 - Fixed a barely overdue service refusing the warranty
 - Fixed resold machines showing neglected maintenance despite good care
 - Fixed a wrong fluid or idling skewing the extra wear and its causes shown in reports
+- Fixed the slip clutch of a working header seizing on a harvester excluded from RMS
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -165,6 +169,7 @@ WERKSTATT
 - Eine vollständige Inspektion kann verborgene Fehler, defekte Reparaturteile und einen defekten Filter aufdecken und zeigt exakte Zustandswerte; manche Defekte können unentdeckt bleiben
 - Ein bei einer vollständigen Inspektion gefundenes verschlissenes Teil lässt sich vor dem Ausfall ersetzen und wird im Kostenvoranschlag wie ein Schaden gewählt
 - Die Fuhrpark-Seite zeigt die Traktorleistung, die jedes Gerät braucht
+- Eine Maschine oder ein Gerät mit Schmierstellen lässt sich auf der Fuhrpark-Seite aus RMS ausschließen, auf einem Server nur von einem Admin
 
 TÄGLICHE PFLEGE
 - Abschleppstange für einen liegengebliebenen Traktor, von Hand getragen oder auf einem Anhänger festgezurrt: Jeder Traktor kuppelt ein Ende an, in beliebiger Reihenfolge, an seiner Anhängerkupplung oder an der eines Frontgewichts; der Traktor, den Sie mit laufendem Motor fahren, schleppt den anderen: Er rollt frei, lenkt in Ihre Spur und überlässt Ihnen das Bremsen
@@ -223,6 +228,7 @@ Changelog 1.0.0.0-beta.5:
 - Motorkontrollleuchte für einen verstopften Luftfilter hinzugefügt
 - Warnung bei niedrigem Hydraulikölstand an Maschinen mit Steuergeräten hinzugefügt
 - Getriebeölkontrollleuchte für Maschinen mit Volllastschaltgetriebe der Baujahre 1969 bis 1989 hinzugefügt
+- Option hinzugefügt, Geräte mit Schmierstellen aus RMS auszuschließen
 - Abschleppstange hinzugefügt
 - Zapfwellenausfälle, Getriebeschlupf und klemmende hydraulische Steuergeräte geändert: Ihre Kontrollleuchte leuchtet, sobald sie auftreten
 - Warndreieck geändert: Es blinkt, wenn ein Steuergerät einen Fehler erkennt
@@ -239,6 +245,7 @@ Changelog 1.0.0.0-beta.5:
 - Verschleiß und Schäden gebrauchter Maschinen mit vernachlässigter Wartung verringert
 - Berichte gebrauchter Maschinen geändert: Sie zeigen, was sie beim Vorbesitzer verschlissen hat
 - Bezeichnungen für Zustand, Wartung und Pflege gebrauchter Maschinen verbessert
+- Einsteigen-Taste von Geräten und Anhängern auf der Fuhrpark-Seite entfernt
 - Steigende Motorlast behoben, wenn eine Erntemaschine ohne Vorsatz im Leerlauf läuft
 - Springende Motorlast einer stehenden Erntemaschine beim Heben oder Senken des Vorsatzes behoben
 - Zu niedrige Motorlast beim Ernten mit Motoroptimierung behoben
@@ -260,6 +267,7 @@ Changelog 1.0.0.0-beta.5:
 - Knapp überfällige Wartung, die die Garantie verweigerte, behoben
 - Fehler behoben, durch den gut gewartete Maschinen beim Weiterverkauf als vernachlässigt galten
 - Fehler behoben, durch den eine falsche Flüssigkeit oder der Leerlauf den Mehrverschleiß und seine Ursachen in Berichten verfälschte
+- Festsitzende Rutschkupplung eines laufenden Vorsatzes an einer aus RMS ausgeschlossenen Erntemaschine behoben
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -292,6 +300,7 @@ ATELIER
 - Une inspection complète peut révéler les pannes cachées, les pièces de réparation défectueuses et un filtre défectueux, et donne les valeurs exactes ; certaines pannes peuvent rester indétectées
 - Une pièce usée relevée par une inspection complète peut être remplacée avant de lâcher, choisie dans le devis comme une panne
 - Le parc de matériel indique la puissance de tracteur dont chaque outil a besoin
+- Une machine, ou un outil muni de graisseurs, peut être exclue de RMS dans le parc de matériel ; sur un serveur, par un admin seulement
 
 ENTRETIEN QUOTIDIEN
 - Barre de remorquage pour un tracteur en panne, portée à la main ou sanglée sur une remorque : chaque tracteur accroche un bout, dans n'importe quel ordre, à sa chape de remorque ou à celle d'une masse avant ; le tracteur que vous conduisez moteur en marche remorque l'autre : il roule librement, braque dans vos traces et vous laisse le freinage
@@ -350,6 +359,7 @@ Changelog 1.0.0.0-beta.5 :
 - Ajout du voyant moteur pour un filtre à air colmaté
 - Ajout d'une alerte d'huile hydraulique basse sur les machines à calculateurs
 - Ajout du voyant d'huile de boîte aux machines à powershift complète de 1969 à 1989
+- Ajout de l'option d'exclure de RMS les outils munis de graisseurs
 - Ajout d'une barre de remorquage
 - Modification de la prise de force qui décroche, de la boîte qui patine et du distributeur bloqué : leur voyant s'allume quand cela se produit
 - Modification du triangle d'alerte : il clignote quand un calculateur détecte un défaut
@@ -366,6 +376,7 @@ Changelog 1.0.0.0-beta.5 :
 - Réduction de l'usure et des pannes des occasions à l'entretien négligé
 - Modification du rapport d'une occasion : il montre ce qui l'a usée chez l'ancien propriétaire
 - Amélioration des mots d'état, d'entretien et d'étiquette des occasions
+- Suppression du bouton Monter des outils et des remorques dans le parc de matériel
 - Correction de la charge du moteur qui montait au ralenti quand une machine de récolte tourne sans sa coupe
 - Correction de la charge du moteur qui sautait sur une machine de récolte à l'arrêt quand on lève ou baisse sa coupe
 - Correction de la charge du moteur trop basse en récolte sur une machine reprogrammée
@@ -387,6 +398,7 @@ Changelog 1.0.0.0-beta.5 :
 - Correction d'un entretien à peine dépassé qui refusait la garantie
 - Correction des machines revendues avec un entretien négligé malgré un bon suivi
 - Correction d'un mauvais fluide ou du ralenti qui faussait l'usure en trop et ses causes dans les rapports
+- Correction du limiteur d'une coupe au travail qui grippait sur une machine de récolte exclue de RMS
 ]]></fr>
 
     </description>

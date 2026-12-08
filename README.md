@@ -388,11 +388,11 @@ An electric machine is tracked like any other, with the parts it really has: an 
 ### Leaving a machine out of RMS
 
 1. Open the fleet menu (`P` key) and select `Mechanical Dashboard`.
-2. In `Equipment fleet`, open a category or `All equipment`, highlight the machine and press `X` (`Exclude from RMS`): RMS stops tracking its wear.
-3. Go back to `Equipment fleet` with the button under the list, open `Untracked equipment` in its place and pick a category: each machine states why it is left out, and `X` (`Include in RMS`) brings a supported machine back in. A machine that was never tracked starts from its resale value, like a used one.
-
-Implements with grease points are listed in `Equipment fleet`, in their category beside the machines. Their row and file show the grease points due and how often they come back. The Wear card shows the implement's condition and the price of a workshop repair, which greases it too. When greasing is overdue, two bars compare the current wear rate with normal wear after greasing. At a normal wear rate, the card shows the greasing status on one line. Implements without grease points stay in `Untracked equipment`. Implements that require tractor power show it under their category, in both lists.
+2. In `Equipment fleet`, open a category or `All equipment`, highlight the machine, or an implement with grease points, and press `X` (`Exclude from RMS`): RMS stops tracking the wear of the machine, and the implement no longer needs greasing.
+3. Go back to `Equipment fleet` with the button under the list, open `Untracked equipment` in its place and pick a category: each machine states why it is left out, and `X` (`Include in RMS`) brings a supported machine back in. A machine that was never tracked starts from its resale value, like a used one. An implement takes its greasing back where it stood.
 4. On a server, only an admin can make this choice, and a machine under a workshop procedure cannot be excluded until it is done.
+
+Implements with grease points are listed in `Equipment fleet`, in their category beside the machines. Their row and file show the grease points due and how often they come back. The Wear card shows the implement's condition and the price of a workshop repair, which greases it too. When greasing is overdue, two bars compare the current wear rate with normal wear after greasing. At a normal wear rate, the card shows the greasing status on one line. Implements without grease points, and those you excluded, stay in `Untracked equipment`. Implements that require tractor power show it under their category, in both lists.
 
 ## Debug Window
 
@@ -438,6 +438,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Added an engine lamp warning for a clogged air filter
 - Added a low hydraulic oil warning on machines with controllers
 - Added the gearbox oil lamp to full powershift machines built from 1969 to 1989
+- Added the option to exclude implements with grease points from RMS
 
 #### New Shop Items
 
@@ -460,6 +461,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Reduced the wear and faults of used machines sold with neglected maintenance
 - Changed reports on used machines to show what wore them under their previous owner
 - Improved the words rating condition, service and used machine maintenance
+- Removed the Enter button of implements and trailers from the fleet page
 
 #### Fixes
 
@@ -484,6 +486,7 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 - Fixed a barely overdue service refusing the warranty
 - Fixed resold machines showing neglected maintenance despite good care
 - Fixed a wrong fluid or idling skewing the extra wear and its causes shown in reports
+- Fixed the slip clutch of a working header seizing on a harvester excluded from RMS
 
 ### v1.0.0.0-beta.4
 
