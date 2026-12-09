@@ -3251,6 +3251,17 @@ function RMS_Utils.getMotorRpm(vehicle)
     return vehicle:getMotor():getLastRealMotorRpm() - vehicle.spec_RealisticMechanicalSystems.rpmDrop
 end
 
+---Returns the torque a combustion engine spends at a speed on its own friction and on its accessories
+-- @param table motor motor
+-- @param float rpm engine speed (rpm)
+-- @return float friction friction torque (kNm)
+-- @return float accessories accessory torque (kNm)
+function RMS_Utils.getEngineLossTorque(motor, rpm)
+    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local peakTorque = motor:getPeakTorque()
+    return RMS_Utils.interpolate(C.FRICTION_TORQUE, rpm) * peakTorque, C.ACCESSORY_TORQUE * peakTorque
+end
+
 ---Returns the interface of the harvesting mod, kept in its own mod table
 -- @return table? api interface, nil without the mod
 function RMS_Utils.getHarvestModApi()

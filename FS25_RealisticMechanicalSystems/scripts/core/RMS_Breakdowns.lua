@@ -732,7 +732,18 @@ function RMS_Breakdowns.updateParticulateFilterOverload(vehicle)
     fuelState.isFilterOut = isOut
 end
 
----Sets the torque and speed caps of the AdBlue inducement and the full filter
+local getImplementPtoRpm = PowerConsumer.getMaxPtoRpm
+
+---Tells whether the engine runs itself up for a regeneration at the diagnostic tool, no implement turning
+-- @param table vehicle vehicle
+-- @return boolean isRunningUp true while it does
+local function getIsRunningUp(vehicle)
+    local spec = getLoadedSpec(vehicle)
+    return spec ~= nil and spec.fuelState.isForcedRegeneration and getImplementPtoRpm(vehicle) == 0
+end
+
+---Sets the torque and speed caps of the AdBlue inducement and the full filter, the filter's lifted while the engine runs itself
+-- up for a regeneration at the diagnostic tool
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
@@ -765,7 +776,7 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     local torqueCap = spec.engineTorqueCap
     spec.engineTorqueCap = targetTorque < torqueCap and math.max(torqueCap - torqueStep, targetTorque) or targetTorque
 
-    if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL then
+    if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL and not getIsRunningUp(vehicle) then
         rpmCap = math.min(rpmCap or math.huge, config.PARTICULATE_FILTER.DERATE_RPM)
     end
     local isChanged = spec.engineTorqueCap ~= torqueCap or rpmCap ~= spec.engineRpmCap
@@ -789,6 +800,25 @@ function RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
     end
     return share
 end
+
+---Returns the engine speed the turning implements hold, the run-up of a regeneration left out
+-- @param table vehicle vehicle
+-- @return float rpm engine speed (rpm)
+function RMS_Breakdowns.getImplementHeldRpm(vehicle)
+    local motor = vehicle:getMotor()
+    return getIsRunningUp(vehicle) and motor.minRpm or motor:getRequiredMotorRpmRange()
+end
+
+---
+PowerConsumer.getMaxPtoRpm = Utils.overwrittenFunction(PowerConsumer.getMaxPtoRpm, function(vehicle, superFunc)
+    if not getIsRunningUp(vehicle) then
+        return superFunc(vehicle)
+    end
+    local motor = vehicle:getMotor()
+    -- the AdBlue speed cap stays, 50 rpm under it where the engine still has all its torque
+    local rpm = motor.maxRpm * RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_RPM_SHARE
+    return math.min(rpm, (vehicle.spec_RealisticMechanicalSystems.engineRpmCap or math.huge) - 50) / motor:getPtoMotorRpmRatio()
+end)
 
 ---
 VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTorqueCurveValue, function(self, superFunc, rpm)

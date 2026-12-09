@@ -53,29 +53,26 @@ function RMS_Thermal.getHasSeparateHydraulicCircuit(spec)
     return not spec.hasCommonSump and getSystemEnabled(spec, "hydraulics") and spec.fluidCapacities.hydraulicFluid > 0
 end
 
----Reads the load and speed of the engine and the power it gives against its peak
+---Reads the load and speed of the engine
 -- @param table vehicle vehicle
 -- @param boolean isMotorStarted true while the engine runs
--- @return table inputs load, rpm, power and fan of the engine
+-- @return table inputs load, rpm and fan of the engine
 function RMS_Thermal.getNativeThermalInputs(vehicle, isMotorStarted)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motor = vehicle:getMotor()
-    local work = math.min(spec.workMotorLoad, 1)
-    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, work), 0, 0, 1.5)
+    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, math.min(spec.workMotorLoad, 1)), 0, 0, 1.5)
     local motorRpm = RMS_Utils.getMotorRpm(vehicle)
     local maxRpm = sanitizeNumber(motor:getMaxRpm(), 0, 0)
     local rpm = maxRpm > 0 and sanitizeNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0
     local ratedRpm = sanitizeNumber(motor.peakMotorPowerRotSpeed, 0, 0) * 30 / math.pi
     local fanSpeed = ratedRpm > 0 and sanitizeNumber(motorRpm / ratedRpm, 0, 0, 1) or 0
     local applied = sanitizeNumber(motor:getMotorAppliedTorque(), 0, 0)
-    local peakPower = sanitizeNumber(motor.peakMotorPower, 0, 0)
-    local power = peakPower > 0 and work * motor:getTorqueCurveValue(motorRpm) * motorRpm * math.pi / 30 / peakPower or nil
     local external = sanitizeNumber(motor:getMotorExternalTorque(), 0, 0)
     local externalShare = applied > 0 and math.clamp(external / math.max(applied, external), 0, 1) or 0
     local externalLoad = load * externalShare
     return {
         motorStarted = isMotorStarted,
-        load = load, rpm = rpm, fanSpeed = fanSpeed, power = power, external = externalLoad, drive = load - externalLoad,
+        load = load, rpm = rpm, fanSpeed = fanSpeed, external = externalLoad, drive = load - externalLoad,
         speed = math.min(math.abs(vehicle:getLastSpeed()) / 50, 1),
         hydraulic = spec.isHydraulicActive and getSystemEnabled(spec, "hydraulics") and 1 or 0
     }
@@ -294,7 +291,7 @@ end
 ---Returns the warmup heat and cooling of a diesel at an ambient and a power
 -- @param table warmup warmup table by climate and power
 -- @param float ambient ambient temperature (deg C)
--- @param float power engine power
+-- @param float power engine power against its peak, 0 at idle
 -- @return float heat heating rate
 -- @return float cooling cooling rate
 local function getDieselWarmupRates(warmup, ambient, power)
@@ -311,8 +308,8 @@ local function getDieselWarmupRates(warmup, ambient, power)
         powerIndex = powerIndex + 1
     end
     local powerShare = (power - powers[powerIndex]) / (powers[powerIndex + 1] - powers[powerIndex])
-    local lowHeat = math.max(low.heat[powerIndex] + (low.heat[powerIndex + 1] - low.heat[powerIndex]) * powerShare, 0)
-    local highHeat = math.max(high.heat[powerIndex] + (high.heat[powerIndex + 1] - high.heat[powerIndex]) * powerShare, 0)
+    local lowHeat = low.heat[powerIndex] + (low.heat[powerIndex + 1] - low.heat[powerIndex]) * powerShare
+    local highHeat = high.heat[powerIndex] + (high.heat[powerIndex + 1] - high.heat[powerIndex]) * powerShare
     return lowHeat * (1 - weatherShare) + highHeat * weatherShare,
         low.cooling * (1 - weatherShare) + high.cooling * weatherShare
 end
@@ -325,7 +322,7 @@ end
 -- @param float ambient0 ambient at the start of the interval (deg C)
 -- @param float ambient1 ambient at the end of the interval (deg C)
 -- @param table inputs native thermal inputs
--- @param table options work share, charge, forced activity and fluid of the role
+-- @param table options work share, charge, forced activity, fluid and warmup power of the role
 -- @return float temperature temperature at the end (deg C)
 -- @return table values heat balance of the step
 function RMS_Thermal.advanceRole(vehicle, role, temperature, dtMS, ambient0, ambient1, inputs, options)
@@ -341,10 +338,10 @@ function RMS_Thermal.advanceRole(vehicle, role, temperature, dtMS, ambient0, amb
         + profile.heatDrive * inputs.drive + profile.heatExternal * inputs.external
         + profile.heatHydraulic * (options.hydraulicActivity or 0)) * workShare
     local passiveRate = profile.passiveCooling
-    if role == "diesel" and inputs.motorStarted and inputs.power ~= nil
+    if role == "diesel" and inputs.motorStarted and options.power ~= nil
         and temperature < profile.regulatedMax then
         local warmShare = math.clamp((temperature - profile.regulatedMin) / (profile.regulatedMax - profile.regulatedMin), 0, 1)
-        local warmupHeat, warmupCooling = getDieselWarmupRates(profile.warmup, ambient0, inputs.power)
+        local warmupHeat, warmupCooling = getDieselWarmupRates(profile.warmup, ambient0, options.power)
         heat = heat * warmShare + warmupHeat / responseRate * (1 - warmShare) * workShare
         idleHeat = idleHeat * warmShare
         passiveRate = passiveRate * warmShare + warmupCooling / responseRate * (1 - warmShare)
@@ -434,6 +431,24 @@ function RMS_Thermal:getSmoothedTemperature(dt)
     end
 end
 
+---Returns the power a combustion engine gives against its peak as its warmup reads it: its work, at the least what its
+-- friction and accessories take above idle
+-- @param table vehicle vehicle
+-- @return float? power power against the peak, nil without a peak power
+local function getWarmupPower(vehicle)
+    local motor = vehicle:getMotor()
+    local peakPower = sanitizeNumber(motor.peakMotorPower, 0, 0)
+    if peakPower <= 0 then
+        return nil
+    end
+    local rpm = RMS_Utils.getMotorRpm(vehicle)
+    local work = math.min(vehicle.spec_RealisticMechanicalSystems.workMotorLoad, 1) * motor:getTorqueCurveValue(rpm) * rpm
+    local friction, accessories = RMS_Utils.getEngineLossTorque(motor, rpm)
+    local idleFriction = RMS_Utils.getEngineLossTorque(motor, motor.minRpm)
+    local losses = (friction + accessories) * rpm - (idleFriction + accessories) * motor.minRpm
+    return math.max(work, losses) * math.pi / 30 / peakPower
+end
+
 ---Advances the combustion or electric drive temperature
 -- @param float dt interval (ms)
 -- @param table spec RMS specialization of the vehicle
@@ -449,7 +464,8 @@ function RMS_Thermal:updateEngineThermalModel(dt, spec, isMotorStarted, motorLoa
     local nextTemperature, values = RMS_Thermal.advanceRole(self, role, temperature, dt, ambientPrev, ambient, inputs, {
         fluidKey = "coolantLevel", thermostatHealth = spec.thermostatHealth, stuckPosition = spec.thermostatStuckedPosition,
         extraHeatRate = (spec.extraEngineHeat + spec.fluidEngineHeat)
-            * RMS_Config.THERMAL.PROFILES[role].faultHeatScale
+            * RMS_Config.THERMAL.PROFILES[role].faultHeatScale,
+        power = not spec.isElectricVehicle and getWarmupPower(self) or nil
     })
     RMS_Thermal.setEngineTemperature(self, nextTemperature)
     spec.thermostatState = values.opening

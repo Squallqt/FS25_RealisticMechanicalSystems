@@ -1150,8 +1150,7 @@ local function updateHeaderDrive(vehicle, spec, systemKey, dt)
         drive.startSlipMs = 0
     end
     spec.isHeaderSlipping = drive.startSlipMs > 0
-    local motor = vehicle:getMotor()
-    drive.lastRpm, drive.lastHeldRpm = motor:getLastModulatedMotorRpm(), motor:getRequiredMotorRpmRange()
+    drive.lastRpm, drive.lastHeldRpm = vehicle:getMotor():getLastModulatedMotorRpm(), RMS_Breakdowns.getImplementHeldRpm(vehicle)
 end
 
 ---Wears the harvest organs on the work they do, only while harvesting

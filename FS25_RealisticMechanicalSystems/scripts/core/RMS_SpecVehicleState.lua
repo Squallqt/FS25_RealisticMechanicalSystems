@@ -116,7 +116,6 @@ local function updateDynamicMotorLoad(vehicle, dt)
     local load = 0
     spec.workMotorLoad = 0
     if vehicle:getIsMotorStarted() and rpm > 0 then
-        local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
         local rotSpeed = rpm * math.pi / 30
         local curve = motor:getTorqueCurveValue(rpm)
         local organPower, hasAccessories = RMS_HarvestLoad.getOrganPower(vehicle)
@@ -135,8 +134,7 @@ local function updateDynamicMotorLoad(vehicle, dt)
             local driven = isHarvester and math.max(math.min(work, curve), torque - motionTorque, harvestTorque) or work
             load = curve > 0 and driven / curve or (work > 0 and 1 or 0)
         else
-            local friction = RMS_Utils.interpolate(C.FRICTION_TORQUE, rpm) * motor:getPeakTorque()
-            local accessoryTorque = C.ACCESSORY_TORQUE * motor:getPeakTorque()
+            local friction, accessoryTorque = RMS_Utils.getEngineLossTorque(motor, rpm)
             local accessories = hasAccessories and 0 or accessoryTorque
             local harvestAccessories = harvestHoldsAccessories and 0 or accessoryTorque
             local machineLoad = (torque + accessories + friction) / (curve + friction)
@@ -913,7 +911,7 @@ local function updatePtoState(vehicle)
 
     local motor = vehicle:getMotor()
     spec.ptoLastRpmShare = math.max(RMS_Utils.getMotorRpmShareAboveIdle(vehicle)
-        - (motor:getRequiredMotorRpmRange() - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0)
+        - (RMS_Breakdowns.getImplementHeldRpm(vehicle) - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0)
 end
 
 ---Returns the speed where the torque curve gives the torque asked, at the lowest the speed where it reaches its peak
