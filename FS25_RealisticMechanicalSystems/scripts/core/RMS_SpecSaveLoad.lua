@@ -936,22 +936,23 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
     end
 end
 
----Called after loading
--- @param table? savegame savegame
+---
 function RealisticMechanicalSystems:onPostLoad(savegame)
     local spec = self.spec_RealisticMechanicalSystems
     local currentOperatingTime = self:getOperatingTime()
     local savedKey = savegame ~= nil and RealisticMechanicalSystems.getSavegameKey(savegame) or nil
 
-    spec.isNewToRMS = savegame == nil or not savegame.xmlFile:hasProperty(savedKey)
     spec.isExcludedByRule = getIsAuxiliaryMachine(self.xmlFile) or getIsTowedMachine(self)
     spec.isExcludedByUser = nil
     if savegame ~= nil then
         spec.isExcludedByUser = savegame.xmlFile:getValue(savedKey .. "#userExclusion")
     end
     refreshExclusionState(spec)
+    -- a machine the rule leaves out keeps no state, a saved one dropped
+    local isLeftOut = spec.isExcludedByRule and spec.isExcludedByUser == nil
+    spec.isNewToRMS = isLeftOut or savegame == nil or not savegame.xmlFile:hasProperty(savedKey)
 
-    if savegame ~= nil then
+    if savegame ~= nil and not isLeftOut then
         loadSavedState(self, savegame.xmlFile, savedKey, savegame.key, currentOperatingTime)
     else
         spec.realOperatingTime = currentOperatingTime
