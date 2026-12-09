@@ -1694,7 +1694,6 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     RealisticMechanicalSystems.updateEngineLugging(self)
     if self.isServer then
         RMS_Steering.updateTerrainImpacts(self, dt)
-        self:updateThermalSystems(dt, false, true)
         RMS_Thermal.updateFanReversal(self, dt)
     end
     RMS_Start.update(self, dt)
@@ -1714,7 +1713,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     registerVehicle(self)
 
     if self.isServer and RMS_Main.vehicles[self.uniqueId] == nil and self:getIsControlled() then
-        self:updateThermalSystems(updateDt, true, not self:getIsMotorStarted())
+        self:updateThermalSystems(updateDt)
         self:updateBatteryChargingModel(updateDt)
     end
 
@@ -1861,7 +1860,7 @@ function RealisticMechanicalSystems:rmsUpdate(dt)
         spec.realOperatingTime = spec.realOperatingTime + dt
     end
 
-    self:updateThermalSystems(dt, true, not self:getIsMotorStarted())
+    self:updateThermalSystems(dt)
     self:updateBatteryChargingModel(dt)
 
     if self:isUnderService() then

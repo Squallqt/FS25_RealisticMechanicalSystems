@@ -357,7 +357,7 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
     if not spec.isNewToRMS then
         -- catch up only within the current mission clock
         if self.isServer and not spec.isExcludedVehicle and not self:getIsMotorStarted() then
-            self:updateThermalSystems(1, true, true)
+            self:updateThermalSystems(1)
         end
         if spec.isExcludedByUser ~= nil then
             xmlFile:setValue(key .. "#userExclusion", spec.isExcludedByUser)

@@ -335,7 +335,7 @@ function RMS_Thermal.advanceRole(vehicle, role, temperature, dtMS, ambient0, amb
     local ptoHeat = profile.heatExternal * inputs.external * workShare
     local hydraulicHeat = profile.heatHydraulic * (options.hydraulicActivity or 0) * workShare
     local heat = (profile.heatIdle + profile.heatLoad * inputs.load + profile.heatRpm * inputs.rpm
-        + profile.heatDrive * inputs.drive + profile.heatExternal * inputs.external
+        + profile.heatDrive * inputs.drive + profile.heatExternal * inputs.external + profile.heatSpeed * inputs.speed
         + profile.heatHydraulic * (options.hydraulicActivity or 0)) * workShare
     local passiveRate = profile.passiveCooling
     if role == "diesel" and inputs.motorStarted and options.power ~= nil
@@ -375,18 +375,15 @@ function RMS_Thermal.advanceRole(vehicle, role, temperature, dtMS, ambient0, amb
     }
 end
 
----Called on update: advances the engine, battery and oil temperatures, each on its own clock
+---Advances the engine, battery and oil temperatures, each on its own clock
 -- @param float dt time of the step (ms)
--- @param boolean? updateEngine true to advance the engine
--- @param boolean? updateTransmission true to advance the oil
-function RMS_Thermal:updateThermalSystems(dt, updateEngine, updateTransmission)
+function RMS_Thermal:updateThermalSystems(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    local safeDt = dt
-    if safeDt <= 0 then
+    if dt <= 0 then
         return
     end
     local started = self:getIsMotorStarted()
-    if updateEngine then RMS_Thermal.syncEngineProtection(self) end
+    RMS_Thermal.syncEngineProtection(self)
     local inputs = RMS_Thermal.getNativeThermalInputs(self, started)
     local ambient = RMS_Utils.getAmbientTemperature()
     local worldTime = RMS_Thermal.getWorldTimeMS()
@@ -394,20 +391,16 @@ function RMS_Thermal:updateThermalSystems(dt, updateEngine, updateTransmission)
     spec.rawTransmissionTemperature = getTemperature(spec.rawTransmissionTemperature, getTemperature(spec.transmissionTemperature, ambient))
     spec.transmissionTemperature = getTemperature(spec.transmissionTemperature, spec.rawTransmissionTemperature)
 
-    if updateEngine then
-        local elapsed, previousAmbient = getRoleInterval(spec, "_thermalEngineWorldTime", "_thermalEngineAmbient", safeDt, started, ambient, worldTime)
-        RMS_Thermal.updateEngineThermalModel(self, elapsed, spec, started, inputs.load, ambient, spec.radiatorClogging, previousAmbient, inputs)
-        if spec.isElectricVehicle then
-            local workDt = started and safeDt or 0
-            local batteryDt, previousBatteryAmbient = getBatteryInterval(spec, workDt, ambient, worldTime, started)
-            RMS_ElectricDrive.updateBatteryTemperature(self, workDt, ambient, batteryDt, previousBatteryAmbient, inputs)
-        end
+    local elapsed, previousAmbient = getRoleInterval(spec, "_thermalEngineWorldTime", "_thermalEngineAmbient", dt, started, ambient, worldTime)
+    RMS_Thermal.updateEngineThermalModel(self, elapsed, spec, started, inputs.load, ambient, spec.radiatorClogging, previousAmbient, inputs)
+    if spec.isElectricVehicle then
+        local workDt = started and dt or 0
+        local batteryDt, previousBatteryAmbient = getBatteryInterval(spec, workDt, ambient, worldTime, started)
+        RMS_ElectricDrive.updateBatteryTemperature(self, workDt, ambient, batteryDt, previousBatteryAmbient, inputs)
     end
-    if updateTransmission then
-        local elapsed, previousAmbient = getRoleInterval(spec, "_thermalOilWorldTime", "_thermalOilAmbient", safeDt, started, ambient, worldTime)
-        RMS_Thermal.updateTransmissionThermalModel(self, elapsed, spec, started, inputs.load, inputs.rpm, ambient,
-            spec.radiatorClogging, previousAmbient, inputs)
-    end
+    local oilElapsed, previousOilAmbient = getRoleInterval(spec, "_thermalOilWorldTime", "_thermalOilAmbient", dt, started, ambient, worldTime)
+    RMS_Thermal.updateTransmissionThermalModel(self, oilElapsed, spec, started, inputs.load, inputs.rpm, ambient,
+        spec.radiatorClogging, previousOilAmbient, inputs)
 end
 
 ---Mirrors the native engine state and eases the oil gauges
