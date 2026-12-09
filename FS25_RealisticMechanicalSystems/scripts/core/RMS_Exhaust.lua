@@ -2412,6 +2412,10 @@ local function updateJet(vehicle, state, emission, exitSpeed, deltaT, dt)
     state.leeTimer = state.leeTimer - dt
     if state.leeTimer <= 0 then
         updateLee(state, plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ)
+        -- the server keeps the roof of its own machines for the wear
+        if not vehicle.isServer then
+            vehicle.spec_RealisticMechanicalSystems.isUnderRoof = vehicle:isUnderRoof()
+        end
         state.leeTimer = puffConfig.SHELTER_CHECK_MS
     end
     local shelterTarget = getShelterTarget(vehicle, plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ, plume.lastPipeX,
