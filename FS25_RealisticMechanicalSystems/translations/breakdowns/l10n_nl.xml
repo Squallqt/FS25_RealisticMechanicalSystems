@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defect"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Het systeem werkt normaal, maar de inspectie heeft een defect onderdeel aangetoond. Het onderdeel biedt geen veiligheidsmarge meer; preventieve vervanging wordt aanbevolen om een plotselinge storing te voorkomen."/>
         <text name="rms_breakdowns_dead_battery_message" text="Accu te zwak"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Hulpaccu te zwak"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Het systeem werkt normaal, maar is volledig afhankelijk van een noodreparatie. Om een storing onder belasting te voorkomen, wordt zo snel mogelijk volledige vervanging van de onderdelen aanbevolen."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Versleten turboladerlagers. Een zacht fluitgeluid is hoorbaar en bij hoog toerental treedt licht vermogensverlies op."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Lekkende afdichtingen van de turbolader. Duidelijk vermogensverlies en hoger brandstofverbruik."/>

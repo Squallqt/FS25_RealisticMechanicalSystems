@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Cacat"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Sistem berfungsi normal, tetapi inspeksi mengungkap suku cadang yang cacat. Suku cadang tersebut tidak lagi memiliki margin keselamatan, sehingga penggantian pencegahan disarankan untuk menghindari kegagalan mendadak."/>
         <text name="rms_breakdowns_dead_battery_message" text="Baterai terlalu lemah"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Baterai bantu terlalu lemah"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Sistem berfungsi normal, tetapi sepenuhnya bergantung pada perbaikan sementara. Untuk menghindari kerusakan saat dibebani, penggantian lengkap suku cadang disarankan sesegera mungkin."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Bantalan turbocharger aus. Terdengar siulan halus dan terjadi sedikit kehilangan daya pada putaran mesin tinggi."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Seal turbocharger bocor. Kehilangan daya terasa jelas dan konsumsi bahan bakar meningkat."/>

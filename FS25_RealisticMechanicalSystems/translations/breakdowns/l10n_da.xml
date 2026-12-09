@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defekt"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Systemet fungerer normalt, men inspektionen har afsløret en defekt del. Delen har ingen sikkerhedsmargen tilbage, og en forebyggende udskiftning anbefales for at undgå et pludseligt svigt."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteriet er for svagt"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Hjælpebatteriet er for svagt"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Systemet fungerer normalt, men hviler helt på en nødreparation. For at undgå et svigt under belastning anbefales en fuld udskiftning af delene hurtigst muligt."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Slidte turboladerlejer. En svag hvinen kan høres, og der er et let effekttab ved højt omdrejningstal."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Utætte pakninger i turboladeren. Mærkbart effekttab og øget brændstofforbrug."/>

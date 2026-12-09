@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Wada"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Układ działa normalnie, ale przegląd wykazał wadliwą część. Część nie zapewnia już żadnego marginesu bezpieczeństwa, dlatego zaleca się jej profilaktyczną wymianę, aby uniknąć nagłej awarii."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akumulator zbyt słaby"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Akumulator pomocniczy zbyt słaby"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Układ działa normalnie, ale opiera się wyłącznie na naprawie tymczasowej. Aby uniknąć awarii pod obciążeniem, zaleca się jak najszybszą pełną wymianę części."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Zużyte łożyska turbosprężarki. Słychać lekki świst, a przy wysokich obrotach pojawia się niewielka utrata mocy."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Nieszczelne uszczelnienia turbosprężarki. Wyraźna utrata mocy i zwiększone zużycie paliwa."/>

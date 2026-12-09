@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="不良"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="システムは正常に作動していますが、点検で不良部品が見つかりました。この部品には安全上の余裕が残っていないため、突然の故障を避けるには予防交換を推奨します。"/>
         <text name="rms_breakdowns_dead_battery_message" text="バッテリー電力不足"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="補機バッテリー電力不足"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="システムは正常に作動していますが、応急修理だけに依存しています。負荷時の故障を避けるため、できるだけ早く部品を完全に交換することを推奨します。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="ターボチャージャーのベアリングが摩耗しています。かすかなヒューという音が聞こえ、高回転時にわずかな出力低下が生じます。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="ターボチャージャーのシールからもれています。明らかな出力低下と燃料消費量の増加が生じます。"/>

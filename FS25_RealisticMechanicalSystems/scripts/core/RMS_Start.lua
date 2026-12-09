@@ -31,6 +31,7 @@ function RMS_Start.initSpec(vehicle)
     spec.isStartRequested = false
     spec.isStartReleased = false
     spec.lastStartUxState = RMS_Start.STATE.IDLE
+    spec.isStartFailureTold = false
     spec.preheatLampTestRemainingMs = 0
     spec.preheatLampTestActive = false
     spec.preheatRemainingMs = 0
@@ -109,7 +110,7 @@ function RMS_Start.getNeedsSequence(vehicle)
     elseif spec.isElectricVehicle then
         return spec.activeEffects.ENGINE_FAILURE ~= nil
     end
-    return RMS_Preheat.isDieselVehicle(vehicle) or RMS_Start.getCrankNeed(vehicle) ~= nil
+    return RMS_Preheat.isDieselVehicle(vehicle) or RMS_Start.getCrankNeed(vehicle) ~= nil or RMS_Electrical.getIsBatteryTooWeak(vehicle)
 end
 
 ---Sets the state of the start sequence, sent to the clients by the server
@@ -127,6 +128,9 @@ local function setState(vehicle, state)
     end
     if state == RMS_Start.STATE.PREHEATING then
         spec.preheatStartTime = g_currentMission.time
+    end
+    if state ~= RMS_Start.STATE.FAILED then
+        spec.isStartFailureTold = false
     end
     if vehicle.isServer then
         RMS_StartEvent.sendEvent(vehicle, state, spec.preheatWasRequired)
@@ -213,7 +217,7 @@ local function updatePreheating(vehicle, dt)
     if spec.preheatWasRequired and RMS_Preheat.isColdStartAssistanceRequired(vehicle) then
         spec.preheatColdStartFaultSeverity = RMS_Preheat.getGlowPlugFailureSeverity(vehicle)
     end
-    if RMS_Start.getCrankNeed(vehicle) ~= nil then
+    if RMS_Start.getCrankNeed(vehicle) ~= nil or RMS_Electrical.getIsBatteryTooWeak(vehicle) then
         setState(vehicle, RMS_Start.STATE.CRANKING)
     else
         catch(vehicle, 0)
@@ -240,18 +244,25 @@ local function updateCranking(vehicle, dt)
     end
 end
 
----Plays the relay when the preheat starts
+---Plays the relay when the preheat starts, and tells the driver once that a battery too weak failed the start
 -- @param table vehicle vehicle
 local function updateClientUx(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local state = spec.startState
-    if state == spec.lastStartUxState then
-        return
+    if state ~= spec.lastStartUxState then
+        spec.lastStartUxState = state
+        if state == RMS_Start.STATE.PREHEATING and spec.preheatWasRequired then
+            RMS_SoundManager.playSample(spec.samples.preheatRelay)
+        end
     end
 
-    spec.lastStartUxState = state
-    if state == RMS_Start.STATE.PREHEATING and spec.preheatWasRequired then
-        RMS_SoundManager.playSample(spec.samples.preheatRelay)
+    -- the breakdown can come after the failure, the starter emptying the battery or the network delaying it
+    if state == RMS_Start.STATE.FAILED and not spec.isStartFailureTold then
+        local warning = RMS_Electrical.getDeadBatteryWarning(vehicle)
+        if warning ~= nil then
+            spec.isStartFailureTold = true
+            RMS_Breakdowns.showWarning(vehicle, warning, 2000)
+        end
     end
 end
 
@@ -356,7 +367,7 @@ function RMS_Start.startMotor(self, superFunc, noEventSend)
         return
     end
     if self:getIsAIActive() then
-        if spec.activeEffects.ENGINE_FAILURE == nil and not RMS_Start.getIsColdBlocked(self) then
+        if spec.activeEffects.ENGINE_FAILURE == nil and not RMS_Start.getIsColdBlocked(self) and not RMS_Electrical.getIsBatteryTooWeak(self) then
             superFunc(self, noEventSend)
         end
         return

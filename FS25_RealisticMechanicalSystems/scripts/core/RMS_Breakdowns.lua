@@ -2690,7 +2690,7 @@ function RMS_Breakdowns.getMotorNotAllowedWarning(self, superFunc)
     local reason = nil
     -- warnings stack; the run check shows the service one
     if spec.isExcludedVehicle or not self:isUnderService() then
-        reason = RMS_Breakdowns.getStartBlockReason(self)
+        reason = RMS_Breakdowns.getStartBlockReason(self) or RMS_Electrical.getDeadBatteryWarning(self)
     end
     return reason ~= nil and g_i18n:getText(reason) or RMS_AdBlue.callWithoutTank(self, superFunc)
 end

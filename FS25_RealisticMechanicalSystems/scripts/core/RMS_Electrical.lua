@@ -906,6 +906,24 @@ function RMS_Electrical:syncDeadBatteryEffect()
     end
 end
 
+---Tells whether the battery is too weak to start a machine RMS follows
+-- @param table vehicle vehicle
+-- @return boolean isTooWeak true while it cannot start the machine
+function RMS_Electrical.getIsBatteryTooWeak(vehicle)
+    return not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle and vehicle:hasBreakdown("DEAD_BATTERY")
+end
+
+---Returns the text telling the driver that the battery is too weak to start
+-- @param table vehicle vehicle
+-- @return string? warning text key, nil while the battery can start
+function RMS_Electrical.getDeadBatteryWarning(vehicle)
+    if not RMS_Electrical.getIsBatteryTooWeak(vehicle) then
+        return nil
+    end
+    return vehicle.spec_RealisticMechanicalSystems.isElectricVehicle and "rms_breakdowns_dead_auxiliary_battery_message"
+        or "rms_breakdowns_dead_battery_message"
+end
+
 ---Tells whether two vehicles may be linked by jumper cables
 -- @param table vehicleA first vehicle
 -- @param table vehicleB second vehicle

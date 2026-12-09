@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="品質問題"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="系統運作正常，但檢查發現了一個有品質問題的零組件。該零組件已沒有安全餘裕，建議預防性更換，以避免突然失效。"/>
         <text name="rms_breakdowns_dead_battery_message" text="電池電力不足"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="輔助電池電力不足"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="系統運作正常，但完全依賴臨時修理。為避免負載下發生故障，建議盡快全面更換相關零組件。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="排氣增壓器軸承磨損。可聽到輕微尖鳴聲，高轉速時功率略有下降。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="排氣增壓器密封處有油液外流。功率明顯下降，燃油消耗增加。"/>

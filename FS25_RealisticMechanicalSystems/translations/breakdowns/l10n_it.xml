@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Difetto"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Il sistema funziona normalmente, ma l'ispezione ha rilevato un componente difettoso. Il componente non offre più alcun margine di sicurezza; si consiglia una sostituzione preventiva per evitare un guasto improvviso."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batteria troppo debole"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Batteria di servizio troppo debole"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Il sistema funziona normalmente, ma dipende interamente da una riparazione provvisoria. Per evitare un guasto sotto carico, si consiglia una sostituzione completa dei componenti il prima possibile."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Cuscinetti del turbocompressore usurati. Si percepisce un leggero fischio e c'è una lieve perdita di potenza ad alto regime."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Tenute del turbocompressore che perdono. Perdita di potenza evidente e aumento del consumo di carburante."/>

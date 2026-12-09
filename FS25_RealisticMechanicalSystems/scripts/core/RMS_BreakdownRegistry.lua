@@ -990,7 +990,7 @@ for aggregation, effectIds in pairs({
     end
 end
 
----Returns an engine failure effect, extraData {starter, disableAi, message}
+---Returns an engine failure effect, extraData {starter, disableAi}
 -- @param table? extraData fields over the default ones
 -- @return table effect effect of the stage
 local function stopEngine(extraData)
@@ -1166,7 +1166,7 @@ addBreakdown("DEAD_BATTERY", {
     isPartFault = false, system = systems.ELECTRICAL, part = parts.BATTERY, isApplicable = always, isCanProgress = never,
         branches = 2
 }, {
-    { deadBatteryStop, { "LIGHTS_FAILURE", 1.0, { message = "rms_breakdowns_dead_battery_message" } }, severity = PERMANENT,
+    { deadBatteryStop, { "LIGHTS_FAILURE", 1.0 }, severity = PERMANENT,
         lamps = { { db.BATTERY, color.CRITICAL } } }
 })
 

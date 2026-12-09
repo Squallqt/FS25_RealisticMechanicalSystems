@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="결함"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="시스템은 정상 작동 중이지만 점검에서 결함 부품이 발견되었습니다. 이 부품에는 더 이상 안전 여유가 없으므로 갑작스러운 고장을 방지하기 위해 예방적 교체를 권장합니다."/>
         <text name="rms_breakdowns_dead_battery_message" text="배터리 전력 부족"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="보조 배터리 전력 부족"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="시스템은 정상 작동 중이지만 전적으로 임시 수리에 의존하고 있습니다. 부하 시 고장을 방지하려면 가능한 한 빨리 부품을 완전히 교체하는 것이 좋습니다."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="터보차저 베어링이 마모되었습니다. 희미한 휘파람 소리가 들리며 고회전 영역에서 출력이 약간 떨어집니다."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="터보차저 씰에서 누출이 발생합니다. 확연한 출력 손실과 연료 소비 증가가 나타납니다."/>

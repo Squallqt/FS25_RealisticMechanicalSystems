@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="质量问题"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="系统运行正常，但检查发现了一个有质量问题的部件。该部件已没有安全余量，建议预防性更换，以避免突然失效。"/>
         <text name="rms_breakdowns_dead_battery_message" text="电池电力不足"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="辅助电池电力不足"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="系统运行正常，但完全依赖临时修理。为避免负载下发生故障，建议尽快彻底更换相关部件。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="涡轮增压器轴承磨损。可听到轻微尖鸣声，高转速时功率略有下降。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="涡轮增压器密封处有油液外流。功率明显下降，燃油消耗增加。"/>

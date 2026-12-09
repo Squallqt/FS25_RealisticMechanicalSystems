@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Дефект"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Система працює нормально, але огляд виявив дефектну деталь. Вона більше не має запасу міцності, тому для уникнення раптової несправності рекомендовано профілактичну заміну."/>
         <text name="rms_breakdowns_dead_battery_message" text="Акумулятор надто слабкий"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Акумулятор бортової мережі надто слабкий"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Система працює нормально, але повністю залежить від тимчасового ремонту. Щоб уникнути несправності під навантаженням, рекомендується якомога швидше повністю замінити деталі."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Зношені підшипники турбокомпресора. Чутно легкий свист і помітна невелика втрата потужності на високих обертах."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Негерметичність ущільнень турбокомпресора. Помітна втрата потужності та підвищена витрата палива."/>

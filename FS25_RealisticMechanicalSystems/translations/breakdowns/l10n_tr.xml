@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Kusur"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Sistem normal çalışıyor ancak muayenede kusurlu bir parça bulundu. Parça artık güvenlik payı sağlamıyor; ani arızayı önlemek için önleyici değişim önerilir."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akü çok zayıf"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Yardımcı akü çok zayıf"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Sistem normal çalışıyor ancak tamamen geçici onarıma dayanıyor. Yük altında arızayı önlemek için mümkün olan en kısa sürede parçaların tamamen değiştirilmesi önerilir."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Aşınmış turboşarj rulmanları. Hafif bir ıslık duyuluyor ve yüksek devirlerde hafif güç kaybı yaşanıyor."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Turboşarj contalarında sızıntı. Belirgin güç kaybı ve artan yakıt tüketimi."/>

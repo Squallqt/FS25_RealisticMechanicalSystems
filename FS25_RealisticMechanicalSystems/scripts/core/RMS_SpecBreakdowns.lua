@@ -470,10 +470,6 @@ local AGGREGATIONS = {
             mergeEngineFailure(effect, RMS_Utils.deepCopy(effectData.extraData))
         elseif not wasSet then
             effect.extraData = RMS_Utils.deepCopy(effectData.extraData)
-        elseif effectData.extraData ~= nil and effectData.extraData.message ~= nil then
-            -- a message folded in still reaches the driver
-            effect.extraData = effect.extraData or {}
-            effect.extraData.message = effect.extraData.message or effectData.extraData.message
         end
     end
 }

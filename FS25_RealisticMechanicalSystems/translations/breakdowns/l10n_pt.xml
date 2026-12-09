@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defeito"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="O sistema funciona normalmente, mas a inspeção revelou uma peça defeituosa. A peça já não oferece margem de segurança, pelo que se recomenda a substituição preventiva para evitar uma avaria repentina."/>
         <text name="rms_breakdowns_dead_battery_message" text="Bateria demasiado fraca"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Bateria auxiliar demasiado fraca"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="O sistema funciona normalmente, mas depende inteiramente de uma reparação provisória. Para evitar uma avaria sob carga, recomenda-se a substituição completa das peças o mais depressa possível."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Rolamentos do turbocompressor desgastados. É audível um ligeiro assobio e nota-se uma ligeira perda de potência a altas rotações."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Fuga nas vedações do turbocompressor. Perda notável de potência e aumento do consumo de combustível."/>

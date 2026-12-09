@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defecto"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="El sistema funciona con normalidad, pero la inspección ha revelado una pieza defectuosa. La pieza ya no ofrece margen de seguridad, por lo que se recomienda una sustitución preventiva para evitar una avería repentina."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batería demasiado débil"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Batería auxiliar demasiado débil"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="El sistema funciona con normalidad, pero depende por completo de una reparación provisional. Para evitar una avería bajo carga, se recomienda una sustitución completa de las piezas lo antes posible."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Cojinetes del turbocompresor desgastados. Se oye un ligero silbido y hay una leve pérdida de potencia a alto régimen."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Fugas en las juntas del turbocompresor. Pérdida notable de potencia y mayor consumo de combustible."/>

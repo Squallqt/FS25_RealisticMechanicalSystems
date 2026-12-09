@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defekt"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Das System funktioniert derzeit normal, aber die Inspektion hat ein defektes Teil festgestellt. Das Teil bietet keine Sicherheitsreserve mehr; ein vorsorglicher Austausch wird empfohlen, um einen plötzlichen Schaden zu vermeiden."/>
         <text name="rms_breakdowns_dead_battery_message" text="Batterie zu schwach"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Bordnetzbatterie zu schwach"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Das System funktioniert derzeit normal, beruht aber vollständig auf einer Behelfsreparatur. Um einen Schaden unter Last zu vermeiden, wird so bald wie möglich ein vollständiger Austausch der Teile empfohlen."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Verschlissene Turboladerlager. Ein leises Pfeifen ist zu hören und bei hohen Drehzahlen tritt ein leichter Leistungsverlust auf."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Undichte Turboladerdichtungen. Spürbarer Leistungsverlust, erhöhter Kraftstoffverbrauch."/>

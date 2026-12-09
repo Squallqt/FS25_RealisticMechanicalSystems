@@ -228,6 +228,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Defect"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Sistemul funcționează normal, dar inspecția a descoperit o piesă defectă. Piesa nu mai oferă nicio marjă de siguranță, așadar se recomandă înlocuirea preventivă pentru a evita o avarie bruscă."/>
         <text name="rms_breakdowns_dead_battery_message" text="Baterie prea slabă"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Baterie auxiliară prea slabă"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Sistemul funcționează normal, dar depinde în întregime de o reparație provizorie. Pentru a evita o avarie sub sarcină, se recomandă înlocuirea completă a pieselor cât mai curând posibil."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Rulmenți uzați ai turbocompresorului. Se aude un șuierat slab și apare o ușoară pierdere de putere la turație ridicată."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Garnituri neetanșe ale turbocompresorului. Pierdere vizibilă de putere și consum crescut de combustibil."/>

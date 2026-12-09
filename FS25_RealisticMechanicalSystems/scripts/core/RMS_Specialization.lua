@@ -1495,18 +1495,24 @@ local function syncAirFilterCloggingEffect(vehicle)
     setBreakdownStage(vehicle, "AIRFILTER_CLOGGING", stage)
 end
 
----Stops the AI worker and a route driver a breakdown forbids
+---Stops the AI worker and a route driver a breakdown forbids, or a stopped engine its battery cannot start
 -- @param table vehicle vehicle
 local function syncDisableAiWorkers(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if not vehicle.isServer or not hasEffectFlag(spec, "disableAi") then
+    if not vehicle.isServer then
+        return
+    end
+    -- an engine stopped by its cable runs on a dead battery, but nothing restarts it; one starting finishes its start
+    local motorState = vehicle:getMotorState()
+    local isStranded = (motorState == MotorState.OFF or motorState == MotorState.IGNITION) and RMS_Electrical.getIsBatteryTooWeak(vehicle)
+    if not isStranded and not hasEffectFlag(spec, "disableAi") then
         return
     end
 
     local routeDriver = vehicle.ad
     local driverState = routeDriver ~= nil and routeDriver.stateModule or nil
     if driverState ~= nil and driverState.isActive ~= nil and driverState:isActive() and vehicle.stopAutoDrive ~= nil then
-        -- Stopped as on its own error, its loops reset
+        -- stopped as on its own error, its loops reset
         routeDriver.isStoppingWithError = true
         if driverState.setLoopsDone ~= nil then
             driverState:setLoopsDone(0)
@@ -1555,7 +1561,7 @@ local function getThermalWarning(vehicle, spec)
     return RealisticMechanicalSystems.getIsHydraulicOilHot(vehicle) and "rms_spec_overheat_hydraulic_message" or nil
 end
 
----Blinks an overheating warning, or a battery warning no lamp gives, again after a delay
+---Blinks an overheating warning, again after a delay
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function syncBlinkingWarning(vehicle, dt)
@@ -1565,24 +1571,14 @@ local function syncBlinkingWarning(vehicle, dt)
     end
     spec.blinkingWarningTimer = math.max(spec.blinkingWarningTimer - dt, 0)
 
-    local isDriven = vehicle:getIsActiveForInput(true)
-    local isAiActive = vehicle:getIsAIActive()
-    local isUnderService = vehicle:isUnderService()
     local message = nil
-    if vehicle:getIsMotorStarted() and isDriven and not isAiActive and not spec.isElectricVehicle then
+    if vehicle:getIsMotorStarted() and vehicle:getIsActiveForInput(true) and not vehicle:getIsAIActive() and not spec.isElectricVehicle
+        and not vehicle:isUnderService() then
         message = getThermalWarning(vehicle, spec)
-    end
-    if message == nil and isDriven and not isUnderService and not RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "battery") then
-        for _, effect in pairs(spec.activeEffects) do
-            if effect.extraData ~= nil and effect.extraData.message ~= nil then
-                message = effect.extraData.message
-                break
-            end
-        end
     end
 
     local isNew = spec.blinkingWarningTimer == 0 or spec.lastBlinkingWarningMessage ~= message
-    if message ~= nil and isDriven and not isAiActive and not isUnderService and isNew then
+    if message ~= nil and isNew then
         g_currentMission:showBlinkingWarning(g_i18n:getText(message), 3600)
         spec.lastBlinkingWarningMessage = message
         spec.blinkingWarningTimer = BLINKING_WARNING_REPEAT_MS
