@@ -28,8 +28,8 @@ function RMS_Start.initSpec(vehicle)
     spec.startCatchDelayMs = 0
     spec.crankProgressS = 0
     spec.hasStarterTurned = false
-    spec.isStartRequested = false
     spec.isStartReleased = false
+    spec.isKeyStartSpent = false
     spec.lastStartUxState = RMS_Start.STATE.IDLE
     spec.isStartFailureTold = false
     spec.preheatLampTestRemainingMs = 0
@@ -120,7 +120,6 @@ local function setState(vehicle, state)
     local spec = vehicle.spec_RealisticMechanicalSystems
     spec.startState = state
     spec.startTimerMs = 0
-    spec.isStartRequested = false
     if state == RMS_Start.STATE.CRANKING then
         spec.hasStarterTurned = true
     elseif state ~= RMS_Start.STATE.CATCHING then
@@ -272,6 +271,10 @@ end
 function RMS_Start.update(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if vehicle.isClient then
+        if spec.isKeyStartSpent and (not g_ignitionLockManager:getIsAvailable()
+            or g_ignitionLockManager:getState() == IgnitionLockState.OFF) then
+            spec.isKeyStartSpent = false
+        end
         updateClientUx(vehicle)
         if spec.isStarterHot and RMS_Start.getIsCranking(vehicle) then
             RMS_Breakdowns.showWarning(vehicle, "rms_start_overcranked_message", 500)
@@ -380,7 +383,6 @@ function RMS_Start.startMotor(self, superFunc, noEventSend)
                 superFunc(self, noEventSend)
             end
         elseif state ~= RMS_Start.STATE.IDLE or RMS_Start.getNeedsSequence(self) then
-            spec.isStartRequested = true
             RMS_StartEvent.sendRequest(self)
         else
             superFunc(self, noEventSend)
@@ -413,28 +415,6 @@ function RMS_Start.stopMotor(self, superFunc, noEventSend)
     end
 end
 
----Hands the start the key asks for to the sequence
--- @param table vehicle vehicle
--- @return boolean isTaken true when the game must not start the engine
-function RMS_Start.takeKeyStart(vehicle)
-    if vehicle.spec_RealisticMechanicalSystems.isStartReleased
-        or not g_ignitionLockManager:getIsAvailable()
-        or g_ignitionLockManager:getState() ~= IgnitionLockState.START
-        or not vehicle:getIsActiveForInput(true) then
-        return false
-    end
-
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local state = spec.startState
-    if state == RMS_Start.STATE.IDLE and not RMS_Start.getNeedsSequence(vehicle) then
-        return false
-    end
-    if (state == RMS_Start.STATE.IDLE or state == RMS_Start.STATE.FAILED) and not spec.isStartRequested then
-        vehicle:startMotor()
-    end
-    return true
-end
-
 ---Plays the click of a flat battery or a starter that cannot turn
 -- @param table vehicle vehicle
 local function playDeadStartSound(vehicle)
@@ -447,6 +427,32 @@ local function playDeadStartSound(vehicle)
     elseif vehicle:hasBreakdown("STARTER_RELAY_FAILURE") or spec.starterHealth <= 0 then
         RMS_SoundManager.playSample(spec.samples.starterRelayClick)
     end
+end
+
+---Starts the engine once for each turn of the ignition key from off, as its button does
+-- @param table vehicle vehicle
+-- @param boolean canRun true when nothing else keeps the engine from running
+-- @return boolean canRun true when the game may start or run the engine
+function RMS_Start.takeKeyStart(vehicle, canRun)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local motorState = vehicle:getMotorState()
+    if spec.isStartReleased or motorState ~= MotorState.OFF and motorState ~= MotorState.IGNITION
+        or not g_ignitionLockManager:getIsAvailable() or g_ignitionLockManager:getState() ~= IgnitionLockState.START
+        or not vehicle:getIsActiveForInput(true) then
+        return canRun
+    end
+    local state = spec.startState
+    if spec.isKeyStartSpent or state ~= RMS_Start.STATE.IDLE and state ~= RMS_Start.STATE.FAILED then
+        return false
+    end
+
+    -- the start is launched here whichever check asks first, the game then sees it under way
+    spec.isKeyStartSpent = true
+    playDeadStartSound(vehicle)
+    if canRun then
+        vehicle:startMotor()
+    end
+    return false
 end
 
 ---Tells whether a start sequence runs and has not failed

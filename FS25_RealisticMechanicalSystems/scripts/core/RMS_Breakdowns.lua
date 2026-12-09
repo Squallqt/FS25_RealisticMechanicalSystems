@@ -2725,10 +2725,7 @@ function RMS_Breakdowns.getMotorNotAllowedWarning(self, superFunc)
     return reason ~= nil and g_i18n:getText(reason) or RMS_AdBlue.callWithoutTank(self, superFunc)
 end
 
----Tells whether the engine may run, the key handing its start to RMS
--- @param table self vehicle
--- @param function superFunc original function
--- @return boolean canRun true when it may run
+---
 function RMS_Breakdowns.getCanMotorRun(self, superFunc)
     local spec = self.spec_RealisticMechanicalSystems
     if spec.isExcludedVehicle then
@@ -2740,14 +2737,8 @@ function RMS_Breakdowns.getCanMotorRun(self, superFunc)
         end
         return false
     end
-    if RMS_Breakdowns.getStartBlockReason(self) ~= nil then
-        return false
-    end
-
     local failure = spec.activeEffects.ENGINE_FAILURE
-    if failure ~= nil and not failure.extraData.starter then
-        return false
-    end
-
-    return RMS_AdBlue.callWithoutTank(self, superFunc) and not RMS_Start.takeKeyStart(self)
+    local canRun = RMS_Breakdowns.getStartBlockReason(self) == nil and (failure == nil or failure.extraData.starter == true)
+        and RMS_AdBlue.callWithoutTank(self, superFunc)
+    return RMS_Start.takeKeyStart(self, canRun)
 end
