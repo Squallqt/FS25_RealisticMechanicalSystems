@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Desactivado"/>
         <text name="rms_diagnostic_actuation_activate" text="Activar"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Desactivar"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Solución de problemas por síntomas"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Elige un síntoma de la lista para ver dónde buscar su causa"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Paso %d: probar con el equipo de diagnóstico"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="El motor arranca con dificultad o no arranca"/>
+        <text name="rms_diagnostic_symptom_irregular" text="El motor funciona de forma irregular o se cala"/>
+        <text name="rms_diagnostic_symptom_power" text="El motor tiene falta de potencia"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="El motor echa humo blanco"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="El motor echa humo negro o gris"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Consumo elevado de aceite de motor"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Consumo elevado de combustible"/>
+        <text name="rms_diagnostic_symptom_knock" text="El motor golpea"/>
+        <text name="rms_diagnostic_symptom_overheat" text="El motor se calienta"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Presión de aceite de motor baja"/>
+        <text name="rms_diagnostic_symptom_starter" text="El motor de arranque no gira o gira despacio"/>
+        <text name="rms_diagnostic_symptom_charging" text="La batería no se carga"/>
+        <text name="rms_diagnostic_symptom_slip" text="La transmisión patina o no transmite"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="El aceite de la transmisión se calienta"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="La hidráulica va lenta o no funciona"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="El aceite hidráulico se calienta"/>
+        <text name="rms_diagnostic_symptom_hitch" text="El elevador no sube o sube despacio"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Apague el motor para esta prueba."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Arranque el motor para esta prueba."/>
         <text name="rms_diagnostic_adblue_pressure" text="Presión de AdBlue"/>

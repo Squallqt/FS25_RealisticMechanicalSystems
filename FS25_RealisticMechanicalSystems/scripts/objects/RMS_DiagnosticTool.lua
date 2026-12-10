@@ -629,7 +629,7 @@ function RMS_DiagnosticTool.getMeasurements(target, ecu)
     return measurements
 end
 
----What a troubleshooting has the player check: a circuit, a value frozen with the code, one read live or something to do
+---What a troubleshooting has the player check: a circuit, a value frozen with the code and read live, one read live or something to do
 local CHECKS = {
     engineOil = { circuit = "engineOil" },
     coolant = { circuit = "coolant", code = "COOLANT_LEVEL" },
@@ -639,24 +639,31 @@ local CHECKS = {
     airFilter = { label = "rms_inspection_air_filter", isBlownOut = true },
     engineLoad = { label = "rms_diagnostic_freeze_engine_load", freeze = "load", unit = "percent" },
     engineSpeed = { label = "rms_diagnostic_freeze_engine_speed", freeze = "rpm", unit = "rpm", isFuelled = true },
-    engineTemperature = { label = "rms_diagnostic_spn_110", freeze = "coolant", unit = "temperature" },
+    engineTemperature = { label = "rms_diagnostic_spn_110", freeze = "coolant", unit = "temperature", code = "COOLANT_TEMPERATURE" },
     voltage = { label = "rms_diagnostic_spn_168", code = "LOW_VOLTAGE_IDLE" },
+    adBlue = { label = "rms_diagnostic_spn_1761", code = "ADBLUE_TANK_LEVEL" },
     lights = { label = "rms_diagnostic_troubleshooting_lights", action = "rms_diagnostic_troubleshooting_switch_off" },
     charging = { label = "rms_diagnostic_troubleshooting_charging", action = "rms_diagnostic_troubleshooting_cool_down" }
 }
 
----Returns what the controllers of a machine read live under a code
+---Returns what the controllers of a machine read live for a point to check, under its code or, without one, under its name
 -- @param table target machine
--- @param string code code of the measurement
+-- @param table check point to check
 -- @return any value value, nil when they do not read it
 -- @return string? unit unit of the value
-local function readMeasurement(target, code)
-    if not RMS_DiagnosticTool.getIsPowered(target)
-        or getCodeController(target, RMS_Config.DIAGNOSTIC.FAULT_CODES[code], code) == nil then
+local function readMeasurement(target, check)
+    if not RMS_DiagnosticTool.getIsPowered(target) then
         return nil
     end
     for _, measurement in ipairs(MEASUREMENTS) do
-        if measurement.code == code then
+        local isRead
+        if check.code ~= nil then
+            isRead = measurement.code == check.code
+                and getCodeController(target, RMS_Config.DIAGNOSTIC.FAULT_CODES[check.code], check.code) ~= nil
+        else
+            isRead = measurement.code == nil and measurement.label == check.label and getCarriedController(target, measurement) ~= nil
+        end
+        if isRead then
             return measurement.read(target, target.spec_RealisticMechanicalSystems), measurement.unit
         end
     end
@@ -667,8 +674,9 @@ end
 -- @param table target machine
 -- @param table check point to check
 -- @param table? freeze frozen data of the code
+-- @param boolean isLive true to read live a value a code freezes
 -- @return table? row label and value, or what to do, nil when the machine has no such point
-local function getCheckRow(target, check, freeze)
+local function getCheckRow(target, check, freeze, isLive)
     local spec = target.spec_RealisticMechanicalSystems
     if check.isBlownOut and not spec.isVehicleNeedBlowOut or check.isFuelled and spec.isElectricVehicle
         or check.circuit ~= nil and RMS_Fluids.getCapacity(target, check.circuit) <= 0 then
@@ -676,10 +684,10 @@ local function getCheckRow(target, check, freeze)
     end
     local row = { label = check.label or RMS_Fluids.getCircuitTextKey(target, check.circuit),
         action = check.action or "rms_inspection_dialog_title" }
-    if check.freeze ~= nil then
+    if check.freeze ~= nil and not isLive then
         row.value, row.unit, row.isFrozen = freeze ~= nil and freeze[check.freeze] or nil, check.unit, true
-    elseif check.code ~= nil then
-        row.value, row.unit = readMeasurement(target, check.code)
+    elseif check.code ~= nil or check.freeze ~= nil then
+        row.value, row.unit = readMeasurement(target, check)
     end
     if row.value == nil and (check.freeze ~= nil or check.code ~= nil and check.circuit == nil) then
         return nil
@@ -687,18 +695,40 @@ local function getCheckRow(target, check, freeze)
     return row
 end
 
+---Tells whether a fault of a part is found and gives what its guide looks for
+-- @param table target machine
+-- @param table part breakdown of the part, its way when the guide names one, the effects its stage must carry
+-- @param boolean mustAct true when the fault must act, a quick fix suspending it
+-- @return boolean isFound true when it is
+local function getIsPartFound(target, part, mustAct)
+    local breakdown = target:getActiveBreakdowns()[part[1]]
+    if breakdown == nil or not breakdown.isVisible or mustAct and not breakdown.isActive
+        or part.branch ~= nil and breakdown.branch ~= part.branch then
+        return false
+    end
+    if part.effects == nil then
+        return true
+    end
+    local stage = RMS_Breakdowns.BreakdownRegistry[part[1]].stages[breakdown.stage]
+    for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
+        if part.effects[effect.id] then
+            return true
+        end
+    end
+    return false
+end
+
 ---Adds the part of a breakdown to inspect, once
 -- @param table target machine
 -- @param table rows lines of the parts, filled
 -- @param string breakdownId breakdown
-local function addPartRow(target, rows, breakdownId)
+-- @param boolean isFound true when its fault is found
+local function addPartRow(target, rows, breakdownId, isFound)
     local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
     if not definition.isApplicable(target) then
         return
     end
     local label = RMS_Utils.getBreakdownPartKey(target, definition)
-    local breakdown = target:getActiveBreakdowns()[breakdownId]
-    local isFound = breakdown ~= nil and breakdown.isVisible
     for _, row in ipairs(rows) do
         if row.label == label then
             row.isFound = row.isFound or isFound
@@ -728,61 +758,216 @@ local function getReportsCode(target, breakdownId, code, entry)
         and (entry.fmi == code.warning or entry.fmi == code.critical)
 end
 
----Returns the breakdowns that can report a code on a machine, the quickest to repair first
+---Tells whether the part of a breakdown is quicker to repair than another's, by name between equals
+-- @param string a breakdown
+-- @param string b other breakdown
+-- @return boolean isQuicker true when a comes first
+local function getIsQuickerToRepair(a, b)
+    local operations = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS
+    local hoursA, hoursB = operations[a].hours, operations[b].hours
+    return hoursA < hoursB or hoursA == hoursB and a < b
+end
+
+---Returns the parts of the breakdowns that can report a code on a machine, the quickest to repair first
 -- @param table target machine
 -- @param table entry fault entry of the code
--- @return table breakdownIds breakdowns
-local function getReportingBreakdowns(target, entry)
+-- @return table parts breakdown of each part
+local function getReportingParts(target, entry)
     local breakdownIds = {}
     for breakdownId, code in pairs(RMS_Config.DIAGNOSTIC.FAULT_CODES) do
         if RMS_Breakdowns.BreakdownRegistry[breakdownId] ~= nil and getReportsCode(target, breakdownId, code, entry) then
             table.insert(breakdownIds, breakdownId)
         end
     end
-    local operations = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS
-    table.sort(breakdownIds, function(a, b)
-        local hoursA, hoursB = operations[a].hours, operations[b].hours
-        return hoursA < hoursB or hoursA == hoursB and a < b
-    end)
-    return breakdownIds
+    table.sort(breakdownIds, getIsQuickerToRepair)
+    local parts = {}
+    for index, breakdownId in ipairs(breakdownIds) do
+        parts[index] = { breakdownId }
+    end
+    return parts
 end
 
----Returns how to look for the cause of a code: what the player checks, then the parts to inspect
+---Returns the parts a guide names, in its order: its own, those of a common sump, those of the cooling
+-- @param table target machine
+-- @param table guide guide of a code
+-- @return table parts breakdown of each part, with the way the guide names
+local function getGuideParts(target, guide)
+    local C = RMS_Config.DIAGNOSTIC
+    local coolingParts = guide.hasCoolingParts and C.COOLING_PARTS or {}
+    local commonSumpParts = target.spec_RealisticMechanicalSystems.hasCommonSump and guide.commonSumpParts or {}
+    local groups = guide.isCoolingFirst and { coolingParts, guide.parts } or { guide.parts, commonSumpParts, coolingParts }
+    local parts = {}
+    for _, group in ipairs(groups) do
+        for _, part in ipairs(group) do
+            table.insert(parts, type(part) == "table" and part or { part })
+        end
+    end
+    return parts
+end
+
+---Returns the lines of a troubleshooting: the points to check, the components the PC tests, the parts to inspect
+-- @param table target machine
+-- @param table checkNames points to check
+-- @param table parts breakdown of each part, in order
+-- @param table? freeze frozen data of the code, nil for a symptom
+-- @param boolean isSymptom true for a symptom: values read live and faults found only while they act
+-- @return table? troubleshooting lines of the checks, the tests and the parts, nil when there is nothing to look for
+local function getTroubleshootingLines(target, checkNames, parts, freeze, isSymptom)
+    local checks, tests, inspected = {}, {}, {}
+    for _, name in ipairs(checkNames) do
+        local row = getCheckRow(target, CHECKS[name], freeze, isSymptom)
+        if row ~= nil then
+            table.insert(checks, row)
+        end
+    end
+    local isTested = {}
+    for _, actuation in ipairs(RMS_DiagnosticTool.getActuations(target)) do
+        isTested[actuation.definition.breakdownId] = true
+    end
+    for _, part in ipairs(parts) do
+        addPartRow(target, isTested[part[1]] and tests or inspected, part[1], getIsPartFound(target, part, isSymptom))
+    end
+    if #checks + #tests + #inspected == 0 then
+        return nil
+    end
+    return { checks = checks, tests = tests, parts = inspected }
+end
+
+---Returns how to look for the cause of a code: what the player checks, the components the PC tests, then the parts to inspect
 -- @param table target machine
 -- @param table entry fault entry of the code
--- @return table? troubleshooting lines of the checks and of the parts, nil when there is nothing to look for
+-- @return table? troubleshooting lines of the checks, the tests and the parts, nil when there is nothing to look for
 function RMS_DiagnosticTool.getTroubleshooting(target, entry)
     if entry.spn == nil or entry.breakdownId == RMS_AdBlue.FAULT_ID
         or RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
         return nil
     end
-    local C = RMS_Config.DIAGNOSTIC
-    local checks, parts = {}, {}
-    local guide = C.TROUBLESHOOTING[entry.spn]
+    local guide = RMS_Config.DIAGNOSTIC.TROUBLESHOOTING[entry.spn]
     if guide ~= nil then
-        for _, name in ipairs(guide.checks) do
-            local row = getCheckRow(target, CHECKS[name], entry.freeze)
-            if row ~= nil then
-                table.insert(checks, row)
-            end
-        end
-        local coolingParts = guide.hasCoolingParts and C.COOLING_PARTS or {}
-        local commonSumpParts = target.spec_RealisticMechanicalSystems.hasCommonSump and guide.commonSumpParts or {}
-        local groups = guide.isCoolingFirst and { coolingParts, guide.parts } or { guide.parts, commonSumpParts, coolingParts }
-        for _, group in ipairs(groups) do
-            for _, breakdownId in ipairs(group) do
-                addPartRow(target, parts, breakdownId)
-            end
-        end
-    else
-        for _, breakdownId in ipairs(getReportingBreakdowns(target, entry)) do
-            addPartRow(target, parts, breakdownId)
-        end
+        return getTroubleshootingLines(target, guide.checks, getGuideParts(target, guide), entry.freeze, false)
     end
-    return (#checks > 0 or #parts > 0) and { checks = checks, parts = parts } or nil
+    return getTroubleshootingLines(target, {}, getReportingParts(target, entry), entry.freeze, false)
 end
 
----Returns how many lines a troubleshooting shows at most, the titles of its two steps included
+local effectCarriers
+local symptomParts = {}
+
+---Returns the breakdowns of parts that carry each effect, in a stage or worn
+-- @return table carriers breakdowns by effect
+local function getEffectCarriers()
+    if effectCarriers == nil then
+        effectCarriers = {}
+        ---Adds a breakdown carrying an effect
+        -- @param string effectId effect
+        -- @param string breakdownId breakdown
+        local function addCarrier(effectId, breakdownId)
+            effectCarriers[effectId] = effectCarriers[effectId] or {}
+            effectCarriers[effectId][breakdownId] = true
+        end
+
+        for breakdownId, definition in pairs(RMS_Breakdowns.BreakdownRegistry) do
+            if definition.isPartFault then
+                for _, stage in ipairs(definition.stages) do
+                    for _, effect in ipairs(stage.effects) do
+                        addCarrier(effect.id, breakdownId)
+                    end
+                end
+            end
+        end
+        for _, symptom in ipairs(RMS_Config.CORE.WORN_PART_SYMPTOMS) do
+            for _, carriers in ipairs({ symptom.combustion or {}, symptom.electric or {} }) do
+                for _, breakdownId in ipairs(carriers) do
+                    addCarrier(symptom.effect, breakdownId)
+                end
+            end
+        end
+    end
+    return effectCarriers
+end
+
+---Returns the parts that give a symptom: those carrying one of its effects in its systems, and those it names, the quickest to repair first
+-- @param table symptom symptom
+-- @return table parts breakdown of each part, with the effects its stage must carry or the way the symptom names
+local function getSymptomParts(symptom)
+    if symptomParts[symptom] == nil then
+        local systems, effects, carriedEffects = {}, {}, {}
+        for _, system in ipairs(symptom.systems) do
+            systems[RealisticMechanicalSystems.SYSTEMS[system]] = true
+        end
+        for _, effectId in ipairs(symptom.effects) do
+            effects[effectId] = true
+        end
+        -- a listed effect may give the symptom, the PC not knowing whether it does: its part is listed, never marked found
+        for _, effectIds in ipairs({ symptom.effects, symptom.listedEffects or {} }) do
+            for _, effectId in ipairs(effectIds) do
+                for breakdownId in pairs(getEffectCarriers()[effectId] or {}) do
+                    if systems[RMS_Breakdowns.BreakdownRegistry[breakdownId].system] then
+                        carriedEffects[breakdownId] = carriedEffects[breakdownId] or (effects[effectId] and effects or {})
+                    end
+                end
+            end
+        end
+        local parts = {}
+        for breakdownId, partEffects in pairs(carriedEffects) do
+            table.insert(parts, { breakdownId, effects = partEffects })
+        end
+        for _, part in ipairs(symptom.parts or {}) do
+            table.insert(parts, part)
+        end
+        table.sort(parts, function(a, b) return getIsQuickerToRepair(a[1], b[1]) end)
+        symptomParts[symptom] = parts
+    end
+    return symptomParts[symptom]
+end
+
+---Returns how to look for the cause of a symptom: what the player checks, the components the PC tests, then the parts to inspect
+-- @param table target machine
+-- @param table symptom symptom
+-- @return table? troubleshooting lines of the checks, the tests and the parts, nil when the machine has nothing that gives it
+function RMS_DiagnosticTool.getSymptomTroubleshooting(target, symptom)
+    if symptom.guide ~= nil then
+        local guide = RMS_Config.DIAGNOSTIC.TROUBLESHOOTING[symptom.guide]
+        local effects = {}
+        for _, effectId in ipairs(symptom.effects) do
+            effects[effectId] = true
+        end
+        local parts = {}
+        for index, part in ipairs(getGuideParts(target, guide)) do
+            parts[index] = { part[1], branch = part.branch, effects = effects }
+        end
+        table.sort(parts, function(a, b) return getIsQuickerToRepair(a[1], b[1]) end)
+        return getTroubleshootingLines(target, guide.checks, parts, nil, true)
+    end
+    return getTroubleshootingLines(target, symptom.checks, getSymptomParts(symptom), nil, true)
+end
+
+---Returns the symptoms the PC guides on a fuelled machine, each under the first of its controllers the machine carries, in the order of the page
+-- @param table target machine
+-- @return table symptoms definition and controller of each symptom, none on an electric machine
+function RMS_DiagnosticTool.getSymptoms(target)
+    if target.spec_RealisticMechanicalSystems.isElectricVehicle then
+        return {}
+    end
+    local isCarried = {}
+    for _, ecu in ipairs(RMS_DiagnosticTool.getControllers(target)) do
+        isCarried[ecu] = true
+    end
+    local symptoms = {}
+    for _, definition in ipairs(RMS_Config.DIAGNOSTIC.SYMPTOMS) do
+        for _, ecu in ipairs(definition.ecus) do
+            if isCarried[ecu] then
+                local troubleshooting = RMS_DiagnosticTool.getSymptomTroubleshooting(target, definition)
+                if troubleshooting ~= nil and #troubleshooting.tests + #troubleshooting.parts > 0 then
+                    table.insert(symptoms, { definition = definition, ecu = ecu })
+                end
+                break
+            end
+        end
+    end
+    return symptoms
+end
+
+---Returns how many lines the troubleshooting of a code shows at most, the titles of its three steps included
 -- @return integer count lines
 function RMS_DiagnosticTool.getMaxTroubleshootingRows()
     local C = RMS_Config.DIAGNOSTIC
@@ -790,7 +975,7 @@ function RMS_DiagnosticTool.getMaxTroubleshootingRows()
     for _, guide in pairs(C.TROUBLESHOOTING) do
         most = math.max(most, #guide.checks + #guide.parts + #(guide.commonSumpParts or {}) + (guide.hasCoolingParts and #C.COOLING_PARTS or 0))
     end
-    return most + 2
+    return most + 3
 end
 
 ---Adds the codes the controllers set from measured values

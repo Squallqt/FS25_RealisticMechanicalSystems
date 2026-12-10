@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Deaktiviert"/>
         <text name="rms_diagnostic_actuation_activate" text="Aktivieren"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Deaktivieren"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Fehlersuche nach Symptomen"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Wähle ein Symptom aus der Liste, um zu sehen, wo die Ursache zu suchen ist"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Schritt %d: mit dem Diagnosegerät testen"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Motor springt schwer oder gar nicht an"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Motor läuft unruhig oder geht aus"/>
+        <text name="rms_diagnostic_symptom_power" text="Motor hat zu wenig Leistung"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Motor stößt weißen Rauch aus"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Motor stößt schwarzen oder grauen Rauch aus"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Hoher Motorölverbrauch"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Hoher Kraftstoffverbrauch"/>
+        <text name="rms_diagnostic_symptom_knock" text="Motor klopft"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Motor wird zu heiß"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Motoröldruck zu niedrig"/>
+        <text name="rms_diagnostic_symptom_starter" text="Anlasser dreht nicht oder zu langsam"/>
+        <text name="rms_diagnostic_symptom_charging" text="Batterie wird nicht geladen"/>
+        <text name="rms_diagnostic_symptom_slip" text="Getriebe rutscht oder treibt nicht mehr an"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Getriebeöl wird zu heiß"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hydraulik langsam oder ohne Funktion"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hydrauliköl wird zu heiß"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Hubwerk hebt nicht oder nur langsam"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Motor für diesen Test abstellen."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Motor für diesen Test starten."/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue-Druck"/>

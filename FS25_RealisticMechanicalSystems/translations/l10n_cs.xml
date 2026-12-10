@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="已停用"/>
         <text name="rms_diagnostic_actuation_activate" text="激活"/>
         <text name="rms_diagnostic_actuation_deactivate" text="停用"/>
+        <text name="rms_diagnostic_menu_symptoms" text="按故障现象排查"/>
+        <text name="rms_diagnostic_symptoms_hint" text="从列表中选择一个故障现象，查看应在何处寻找原因"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="步骤%d：用检测设备测试"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="发动机启动困难或无法启动"/>
+        <text name="rms_diagnostic_symptom_irregular" text="发动机运转不稳或停机"/>
+        <text name="rms_diagnostic_symptom_power" text="发动机动力不足"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="发动机排气发白"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="发动机排气发黑或发灰"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="机油消耗过多"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="燃油消耗过多"/>
+        <text name="rms_diagnostic_symptom_knock" text="发动机有撞击声"/>
+        <text name="rms_diagnostic_symptom_overheat" text="发动机过热"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="机油压力低"/>
+        <text name="rms_diagnostic_symptom_starter" text="起动机不转或转动缓慢"/>
+        <text name="rms_diagnostic_symptom_charging" text="电池不充电"/>
+        <text name="rms_diagnostic_symptom_slip" text="传动系统打滑或无驱动"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="变速箱油过热"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="液压系统缓慢或不工作"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="液压油过热"/>
+        <text name="rms_diagnostic_symptom_hitch" text="提升机构不升或上升缓慢"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="请关闭发动机以进行此测试。"/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="请启动发动机以进行此测试。"/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue压力"/>

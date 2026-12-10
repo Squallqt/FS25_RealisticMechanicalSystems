@@ -1972,6 +1972,16 @@
     <Profile name="rms_diagCodeRow" extends="rms_diagRow">
         <height value="46.9px"/>
     </Profile>
+    <Profile name="rms_diagGuideTitleRow" extends="rms_diagSystemRow">
+        <height value="25.13px"/>
+        <imageHighlightedColor value="$preset_rms_diagColorGreenPale"/>
+    </Profile>
+    <Profile name="rms_diagGuideLineRow" extends="rms_diagRow">
+        <height value="25.13px"/>
+        <imageFocusedColor value="$preset_colorWhite"/>
+        <imageHighlightedColor value="$preset_colorWhite"/>
+        <imageSelectedColor value="$preset_colorWhite"/>
+    </Profile>
     <Profile name="rms_diagRowLine" extends="baseReference" with="anchorTopStretchingX">
         <size value="606.8px 1px"/>
         <imageColor value="$preset_rms_diagColorLine"/>

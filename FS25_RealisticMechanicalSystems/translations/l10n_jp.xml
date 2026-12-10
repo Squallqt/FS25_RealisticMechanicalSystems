@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="停止中"/>
         <text name="rms_diagnostic_actuation_activate" text="作動"/>
         <text name="rms_diagnostic_actuation_deactivate" text="停止"/>
+        <text name="rms_diagnostic_menu_symptoms" text="現象別トラブルシューティング"/>
+        <text name="rms_diagnostic_symptoms_hint" text="リストから現象を選び、原因を探す場所を確認してください"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="手順%d：スキャンツールでテスト"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="エンジンがかかりにくい、またはかからない"/>
+        <text name="rms_diagnostic_symptom_irregular" text="エンジンの回転が不安定、またはエンストする"/>
+        <text name="rms_diagnostic_symptom_power" text="エンジンの出力不足"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="エンジンから白煙が出る"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="エンジンから黒煙または灰色の煙が出る"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="エンジンオイルの消費が多い"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="燃料の消費が多い"/>
+        <text name="rms_diagnostic_symptom_knock" text="エンジンがノッキングする"/>
+        <text name="rms_diagnostic_symptom_overheat" text="エンジンがオーバーヒートする"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="エンジンオイル圧が低い"/>
+        <text name="rms_diagnostic_symptom_starter" text="スターターが回らない、または回りが遅い"/>
+        <text name="rms_diagnostic_symptom_charging" text="バッテリーが充電されない"/>
+        <text name="rms_diagnostic_symptom_slip" text="トランスミッションが滑る、または駆動しない"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="トランスミッションオイルが過熱する"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="油圧が遅い、または作動しない"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="作動油が過熱する"/>
+        <text name="rms_diagnostic_symptom_hitch" text="リフトが上がらない、または上がりが遅い"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="このテストのためにエンジンを停止してください。"/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="このテストのためにエンジンを始動してください。"/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue圧力"/>

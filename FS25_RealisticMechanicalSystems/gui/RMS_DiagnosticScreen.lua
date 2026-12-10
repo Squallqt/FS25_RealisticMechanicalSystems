@@ -1,8 +1,8 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Screen of the diagnostic PC: connection, scan, measurement, maintenance data and controller maintenance pages
+---Screen of the diagnostic PC: connection, scan, measurement, maintenance data, symptom, actuation and controller maintenance pages
 RMS_DiagnosticScreen = {}
-RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3, MAINTENANCE = 4, ECU_MAINTENANCE = 5, ACTUATION = 6 }
+RMS_DiagnosticScreen.PAGE = { CONNECTION = 1, SCAN = 2, MEASUREMENTS = 3, MAINTENANCE = 4, ECU_MAINTENANCE = 5, ACTUATION = 6, SYMPTOMS = 7 }
 
 local RMS_DiagnosticScreen_mt = Class(RMS_DiagnosticScreen, MessageDialog)
 local PAGE = RMS_DiagnosticScreen.PAGE
@@ -229,7 +229,7 @@ local function getFreezeValues(freeze)
 end
 
 ---Returns the lines of a troubleshooting, each step under its title
--- @param table troubleshooting troubleshooting of the code
+-- @param table troubleshooting troubleshooting of a code or a symptom
 -- @return table rows title, or label and value, of each line
 local function getTroubleshootingRows(troubleshooting)
     local rows, step = {}, 0
@@ -254,13 +254,18 @@ local function getTroubleshootingRows(troubleshooting)
         end
         table.insert(rows, { label = g_i18n:getText(check.label), value = value })
     end
+    addTitle("rms_diagnostic_troubleshooting_test", troubleshooting.tests)
+    for _, part in ipairs(troubleshooting.tests) do
+        table.insert(rows, { label = g_i18n:getText(part.label),
+            value = g_i18n:getText(part.isFound and "rms_diagnostic_troubleshooting_found" or "rms_diagnostic_menu_actuation"), isFound = part.isFound })
+    end
     addTitle("rms_diagnostic_troubleshooting_inspect", troubleshooting.parts)
+    local types = RealisticMechanicalSystems.INSPECTION_TYPES
     for _, part in ipairs(troubleshooting.parts) do
-        local value = g_i18n:getText("rms_spec_state_inspection")
-        if part.isFound then
-            value = g_i18n:getText("rms_diagnostic_troubleshooting_found")
-        elseif part.needsTool then
-            value = string.format("%s · %s", value, g_i18n:getText(RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD))
+        local value = g_i18n:getText("rms_diagnostic_troubleshooting_found")
+        if not part.isFound then
+            value = string.format("%s · %s", g_i18n:getText("rms_spec_state_inspection"),
+                g_i18n:getText(part.needsTool and types.STANDARD or types.VISUAL))
         end
         table.insert(rows, { label = g_i18n:getText(part.label), value = value, isFound = part.isFound })
     end
@@ -661,6 +666,41 @@ function RMS_DiagnosticScreen:refreshActuationPage(target)
     self.deactivateButton:setDisabled(not isTested)
 end
 
+---Writes the symptom page: the symptoms of the machine and the troubleshooting of the selected one, read without power too
+-- @param table target machine plugged into
+function RMS_DiagnosticScreen:refreshSymptomPage(target)
+    local isLicenceValid = RMS_DiagnosticTool.getIsLicenceValid(self.tool)
+    if not isLicenceValid then
+        setText(self.headerText, g_i18n:getText("rms_diagnostic_licence_expired"))
+    else
+        setText(self.headerText, RMS_DiagnosticTool.getIsPowered(target) and g_i18n:getText("rms_diagnostic_symptoms_hint")
+            or getPowerText(target))
+    end
+    setText(self.headerValue, getVoltageText(target))
+    self.symptomList:setVisible(isLicenceValid)
+    self.symptomSlider:setVisible(isLicenceValid)
+    local symptom = self.symptoms[self.symptomList.selectedIndex]
+    self.symptomPanel:setVisible(isLicenceValid and symptom ~= nil)
+    if not isLicenceValid or symptom == nil then
+        return
+    end
+    setText(self.symptomTitle, g_i18n:getText("rms_diagnostic_symptom_" .. symptom.definition.name))
+    local rows = getTroubleshootingRows(RMS_DiagnosticTool.getSymptomTroubleshooting(target, symptom.definition))
+    local parts = {}
+    for _, row in ipairs(rows) do
+        table.insert(parts, string.format("%s%s%s%s", row.title or "", row.label or "", row.value or "", tostring(row.isFound)))
+    end
+    local signature = table.concat(parts, "|")
+    if signature ~= self.guideSignature or symptom.definition ~= self.guideSymptom then
+        self.guideSignature, self.guideRows = signature, rows
+        RMS_Utils.reloadListTemplates(self.guideList)
+    end
+    if symptom.definition ~= self.guideSymptom then
+        self.guideSymptom = symptom.definition
+        self.guideList:setSelectedItem(1, 1, false, true)
+    end
+end
+
 ---Writes the connection page: machines in reach and the reach
 function RMS_DiagnosticScreen:refreshConnectionPage()
     local machines = getMachines(self.tool)
@@ -696,12 +736,19 @@ function RMS_DiagnosticScreen:refresh()
     if self.page == PAGE.ECU_MAINTENANCE and not hasFilter then
         self.page = PAGE.SCAN
     end
-    if self.actuationsTarget ~= target then
-        self.actuationsTarget, self.actuations = target, target ~= nil and RMS_DiagnosticTool.getActuations(target) or {}
+    if self.listsTarget ~= target then
+        self.listsTarget = target
+        self.actuations = target ~= nil and RMS_DiagnosticTool.getActuations(target) or {}
+        self.symptoms = target ~= nil and RMS_DiagnosticTool.getSymptoms(target) or {}
         self.componentList:reloadData()
+        self.symptomList:reloadData()
     end
     local hasActuations = #self.actuations > 0
     if self.page == PAGE.ACTUATION and not hasActuations then
+        self.page = PAGE.SCAN
+    end
+    local hasSymptoms = #self.symptoms > 0
+    if self.page == PAGE.SYMPTOMS and not hasSymptoms then
         self.page = PAGE.SCAN
     end
     self.connectionPage:setVisible(self.page == PAGE.CONNECTION)
@@ -710,6 +757,7 @@ function RMS_DiagnosticScreen:refresh()
     self.maintenancePage:setVisible(self.page == PAGE.MAINTENANCE)
     self.ecuMaintenancePage:setVisible(self.page == PAGE.ECU_MAINTENANCE)
     self.actuationPage:setVisible(self.page == PAGE.ACTUATION)
+    self.symptomPage:setVisible(self.page == PAGE.SYMPTOMS)
     self.menuConnectionButton:setSelected(self.page == PAGE.CONNECTION)
     self.menuScanButton:setSelected(self.page == PAGE.SCAN)
     self.menuScanButton:setDisabled(target == nil)
@@ -717,6 +765,8 @@ function RMS_DiagnosticScreen:refresh()
     self.menuMeasurementButton:setDisabled(target == nil)
     self.menuMaintenanceButton:setSelected(self.page == PAGE.MAINTENANCE)
     self.menuMaintenanceButton:setDisabled(target == nil)
+    self.menuSymptomButton:setSelected(self.page == PAGE.SYMPTOMS)
+    self.menuSymptomButton:setDisabled(not hasSymptoms)
     self.menuActuationButton:setVisible(hasActuations)
     self.menuActuationButton:setSelected(self.page == PAGE.ACTUATION)
     self.menuEcuMaintenanceButton:setVisible(hasFilter)
@@ -735,6 +785,8 @@ function RMS_DiagnosticScreen:refresh()
         self:refreshMaintenancePage(target)
     elseif self.page == PAGE.ECU_MAINTENANCE then
         self:refreshEcuMaintenancePage(target)
+    elseif self.page == PAGE.SYMPTOMS then
+        self:refreshSymptomPage(target)
     else
         self:refreshActuationPage(target)
     end
@@ -762,6 +814,7 @@ function RMS_DiagnosticScreen:refresh()
         .. tostring(self.controllerList:getIsVisible()) .. tostring(self.maintenanceList:getIsVisible())
         .. tostring(self.menuEcuMaintenanceButton:getIsVisible()) .. tostring(self.actionList:getIsVisible())
         .. tostring(self.menuActuationButton:getIsVisible()) .. tostring(self.componentList:getIsVisible())
+        .. tostring(self.menuSymptomButton:getIsDisabled()) .. tostring(self.symptomList:getIsVisible())
     if focusKey ~= self.focusKey then
         self.focusKey = focusKey
         self:updateFocusLinks()
@@ -776,6 +829,9 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         return
     end
     local columns = { { { self.menuConnectionButton }, { self.menuScanButton }, { self.menuMeasurementButton }, { self.menuMaintenanceButton } } }
+    if not self.menuSymptomButton:getIsDisabled() then
+        table.insert(columns[1], { self.menuSymptomButton })
+    end
     if self.menuActuationButton:getIsVisible() then
         table.insert(columns[1], { self.menuActuationButton })
     end
@@ -800,6 +856,10 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         table.insert(columns, { { self.componentList } })
         table.insert(columns, { { self.deactivateButton, self.activateButton } })
         list, fallback = self.componentList, self.menuActuationButton
+    elseif self.page == PAGE.SYMPTOMS then
+        table.insert(columns, { { self.symptomList } })
+        table.insert(columns, { { self.guideList } })
+        list, fallback = self.symptomList, self.menuSymptomButton
     else
         table.insert(columns, { { self.maintenanceList } })
         list, fallback = self.maintenanceList, self.menuMaintenanceButton
@@ -828,11 +888,15 @@ function RMS_DiagnosticScreen:update(dt)
 end
 
 ---Returns the number of rows of a list
--- @param table list machine, code, controller, maintenance, action or component list
+-- @param table list machine, code, controller, maintenance, action, component, symptom or guide list
 -- @param integer section section
 -- @return integer count number of rows
 function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
-    if list == self.machineList then
+    if list == self.symptomList then
+        return #self.symptoms
+    elseif list == self.guideList then
+        return #self.guideRows
+    elseif list == self.machineList then
         return #self.machines
     elseif list == self.maintenanceList then
         return #self.maintenanceRows
@@ -845,12 +909,17 @@ function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
 end
 
 ---Template of a row of a list
--- @param table list machine, code, controller, maintenance, action or component list
+-- @param table list machine, code, controller, maintenance, action, component, symptom or guide list
 -- @param integer section section
 -- @param integer index row
 -- @return string cellType name of the template
 function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
-    if list == self.machineList then
+    if list == self.symptomList then
+        return "symptomRow"
+    elseif list == self.guideList then
+        local row = self.guideRows[index]
+        return row ~= nil and row.title ~= nil and "guideTitleRow" or "guideLineRow"
+    elseif list == self.machineList then
         return "machineRow"
     elseif list == self.controllerList then
         return "controllerRow"
@@ -867,6 +936,18 @@ end
 
 ---
 function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index, cell)
+    if list == self.guideList then
+        local row = self.guideRows[index]
+        if row.title ~= nil then
+            cell:getAttribute("guideTitle"):setText(row.title)
+            return
+        end
+        cell:getAttribute("guideLabel"):setText(row.label)
+        local value = cell:getAttribute("guideValue")
+        value:setText(row.value)
+        value:setTextColor(unpack(getPaletteColor(row.isFound and "rms_diagColorRed" or "rms_diagColorTextGrey")))
+        return
+    end
     -- a row covers the bottom edge of the row above, so each row draws its line at the top
     cell:getAttribute("rowLine"):setVisible(index > 1)
     cell:getAttribute("rowEndLine"):setVisible(index == self:getNumberOfItemsInSection(list, section))
@@ -883,9 +964,17 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
         cell:getAttribute("actionName"):setText(g_i18n:getText("rms_diagnostic_regeneration"))
         return
     end
+    if list == self.symptomList then
+        local symptom = self.symptoms[index]
+        cell:getAttribute("symptomName"):setText(g_i18n:getText("rms_diagnostic_symptom_" .. symptom.definition.name))
+        local ecu = cell:getAttribute("symptomEcu")
+        ecu:setText(g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(symptom.ecu)))
+        ecu:setTextColor(unpack(getPaletteColor("rms_diagColorTextGrey")))
+        return
+    end
     if list == self.componentList then
         local actuation = self.actuations[index]
-        cell:getAttribute("componentName"):setText(RMS_Utils.getBreakdownPartName(actuation.definition.breakdownId, self.actuationsTarget))
+        cell:getAttribute("componentName"):setText(RMS_Utils.getBreakdownPartName(actuation.definition.breakdownId, self.listsTarget))
         local ecu = cell:getAttribute("componentEcu")
         ecu:setText(g_i18n:getText("rms_diagnostic_ecu_" .. string.lower(actuation.ecu)))
         ecu:setTextColor(unpack(getPaletteColor("rms_diagColorTextGrey")))
@@ -1080,6 +1169,12 @@ function RMS_DiagnosticScreen:onClickEcuMaintenancePage()
     self.refreshTimer = 0
 end
 
+---Shows the symptom page
+function RMS_DiagnosticScreen:onClickSymptomPage()
+    self.page = PAGE.SYMPTOMS
+    self.refreshTimer = 0
+end
+
 ---Shows the actuation page
 function RMS_DiagnosticScreen:onClickActuationPage()
     self.page = PAGE.ACTUATION
@@ -1148,6 +1243,10 @@ function RMS_DiagnosticScreen:onCreate()
     self.actionList:setDelegate(self)
     self.componentList:setDataSource(self)
     self.componentList:setDelegate(self)
+    self.symptomList:setDataSource(self)
+    self.symptomList:setDelegate(self)
+    self.guideList:setDataSource(self)
+    self.guideList:setDelegate(self)
     self.actuationRows = RMS_Utils.cloneTemplate(self.actuationRowTemplate, 2)
     for index, row in ipairs(self.actuationRows) do
         row:getDescendantByName("background"):setVisible(index % 2 == 0)
@@ -1176,11 +1275,14 @@ function RMS_DiagnosticScreen:onOpen()
     self.machinesSignature, self.rowsSignature, self.maintenanceSignature = nil, nil, nil
     self.controllersTarget, self.measuredTarget, self.measurementCount, self.focusKey = nil, nil, nil, nil
     self.maintenanceTarget, self.maintenanceFieldCount, self.troubleshootingCount = nil, nil, nil
-    self.actuationsTarget, self.actuations = nil, {}
+    self.listsTarget, self.actuations, self.symptoms = nil, {}, {}
+    self.guideRows, self.guideSignature, self.guideSymptom = {}, nil, nil
     self.dialogEcu = nil
     self.dialogPanel:setVisible(false)
     self.actionList:reloadData()
     self.componentList:reloadData()
+    self.symptomList:reloadData()
+    self.guideList:reloadData()
     self.refreshTimer = REFRESH_MS
     self:refresh()
     FocusManager:setFocus(self.focusEntry)

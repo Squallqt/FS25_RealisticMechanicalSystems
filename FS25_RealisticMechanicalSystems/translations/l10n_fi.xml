@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Ei aktiivinen"/>
         <text name="rms_diagnostic_actuation_activate" text="Aktivoi"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Poista käytöstä"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Vianetsintä oireiden mukaan"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Valitse oire luettelosta nähdäksesi, mistä sen syytä etsitään"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Vaihe %d: testaa vianmäärityslaitteella"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Moottori käynnistyy huonosti tai ei käynnisty"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Moottori käy epätasaisesti tai sammuu"/>
+        <text name="rms_diagnostic_symptom_power" text="Moottorista puuttuu tehoa"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Moottori savuttaa valkoista"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Moottori savuttaa mustaa tai harmaata"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Moottoriöljyn kulutus on suuri"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Polttoaineen kulutus on suuri"/>
+        <text name="rms_diagnostic_symptom_knock" text="Moottori nakuttaa"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Moottori ylikuumenee"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Moottoriöljyn paine on matala"/>
+        <text name="rms_diagnostic_symptom_starter" text="Käynnistinmoottori ei pyöritä tai pyörittää hitaasti"/>
+        <text name="rms_diagnostic_symptom_charging" text="Akku ei lataudu"/>
+        <text name="rms_diagnostic_symptom_slip" text="Voimansiirto luistaa tai ei vedä"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Voimansiirtoöljy ylikuumenee"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hydrauliikka on hidas tai ei toimi"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hydrauliöljy ylikuumenee"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Nostolaite ei nosta tai nostaa hitaasti"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Sammuta moottori tätä testiä varten."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Käynnistä moottori tätä testiä varten."/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue-paine"/>

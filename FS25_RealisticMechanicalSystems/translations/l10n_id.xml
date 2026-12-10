@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Nonaktif"/>
         <text name="rms_diagnostic_actuation_activate" text="Aktifkan"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Nonaktifkan"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Pemecahan masalah berdasarkan gejala"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Pilih gejala dari daftar untuk melihat di mana mencari penyebabnya"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Langkah %d: uji dengan alat diagnostik"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Mesin sulit hidup atau tidak mau hidup"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Mesin berjalan tidak rata atau mati"/>
+        <text name="rms_diagnostic_symptom_power" text="Mesin kurang tenaga"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Mesin mengeluarkan asap putih"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Mesin mengeluarkan asap hitam atau abu-abu"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Konsumsi oli mesin tinggi"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Konsumsi bahan bakar tinggi"/>
+        <text name="rms_diagnostic_symptom_knock" text="Mesin mengetuk"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Mesin terlalu panas"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Tekanan oli mesin rendah"/>
+        <text name="rms_diagnostic_symptom_starter" text="Motor starter tidak berputar atau berputar lambat"/>
+        <text name="rms_diagnostic_symptom_charging" text="Aki tidak terisi"/>
+        <text name="rms_diagnostic_symptom_slip" text="Transmisi selip atau tidak menggerakkan"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Oli transmisi terlalu panas"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hidraulik lambat atau tidak berfungsi"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Oli hidraulik terlalu panas"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Pengangkat tidak naik atau naik lambat"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Matikan mesin untuk uji ini."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Nyalakan mesin untuk uji ini."/>
         <text name="rms_diagnostic_adblue_pressure" text="Tekanan AdBlue"/>

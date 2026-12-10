@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Deactivated"/>
         <text name="rms_diagnostic_actuation_activate" text="Activate"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Deactivate"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Troubleshooting by symptoms"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Select a symptom from the list to see where to look for its cause"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Step %d: test it with the diagnostic tool"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Engine hard to start or will not start"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Engine runs irregularly or stalls"/>
+        <text name="rms_diagnostic_symptom_power" text="Engine lacks power"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Engine emits white smoke"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Engine emits black or gray smoke"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="High engine oil consumption"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="High fuel consumption"/>
+        <text name="rms_diagnostic_symptom_knock" text="Engine knocks"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Engine overheats"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Low engine oil pressure"/>
+        <text name="rms_diagnostic_symptom_starter" text="Starter will not crank or cranks slowly"/>
+        <text name="rms_diagnostic_symptom_charging" text="Battery will not charge"/>
+        <text name="rms_diagnostic_symptom_slip" text="Transmission slips or does not drive"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Transmission oil overheats"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hydraulics slow or not working"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hydraulic oil overheats"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Hitch fails to lift or lifts slowly"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Stop the engine for this test."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Start the engine for this test."/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue pressure"/>

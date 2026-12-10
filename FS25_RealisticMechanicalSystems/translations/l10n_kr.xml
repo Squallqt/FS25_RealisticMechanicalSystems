@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="해제"/>
         <text name="rms_diagnostic_actuation_activate" text="작동"/>
         <text name="rms_diagnostic_actuation_deactivate" text="해제"/>
+        <text name="rms_diagnostic_menu_symptoms" text="증상별 문제 해결"/>
+        <text name="rms_diagnostic_symptoms_hint" text="목록에서 증상을 선택하여 원인을 찾을 곳을 확인하십시오"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="%d단계: 진단 장비로 테스트"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="엔진 시동이 잘 걸리지 않거나 걸리지 않음"/>
+        <text name="rms_diagnostic_symptom_irregular" text="엔진이 불규칙하게 돌거나 꺼짐"/>
+        <text name="rms_diagnostic_symptom_power" text="엔진 출력 부족"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="엔진에서 흰 연기가 남"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="엔진에서 검은 연기나 회색 연기가 남"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="엔진 오일 소모가 많음"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="연료 소모가 많음"/>
+        <text name="rms_diagnostic_symptom_knock" text="엔진 노킹"/>
+        <text name="rms_diagnostic_symptom_overheat" text="엔진 과열"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="엔진 오일 압력 낮음"/>
+        <text name="rms_diagnostic_symptom_starter" text="시동 모터가 돌지 않거나 느리게 돌아감"/>
+        <text name="rms_diagnostic_symptom_charging" text="배터리가 충전되지 않음"/>
+        <text name="rms_diagnostic_symptom_slip" text="변속기가 미끄러지거나 구동되지 않음"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="변속기 오일 과열"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="유압이 느리거나 작동하지 않음"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="유압 오일 과열"/>
+        <text name="rms_diagnostic_symptom_hitch" text="리프트가 올라가지 않거나 느리게 올라감"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="이 테스트를 위해 엔진을 정지하십시오."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="이 테스트를 위해 엔진을 시동하십시오."/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue 압력"/>

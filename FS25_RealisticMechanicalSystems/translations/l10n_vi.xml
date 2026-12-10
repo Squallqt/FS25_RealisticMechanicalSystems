@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Đã tắt"/>
         <text name="rms_diagnostic_actuation_activate" text="Kích hoạt"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Tắt"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Khắc phục sự cố theo triệu chứng"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Chọn một triệu chứng trong danh sách để xem cần tìm nguyên nhân ở đâu"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Bước %d: kiểm tra bằng thiết bị chẩn đoán"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Động cơ khó khởi động hoặc không khởi động"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Động cơ chạy không đều hoặc chết máy"/>
+        <text name="rms_diagnostic_symptom_power" text="Động cơ yếu"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Động cơ xả khói trắng"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Động cơ xả khói đen hoặc xám"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Hao dầu động cơ nhiều"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Hao nhiên liệu nhiều"/>
+        <text name="rms_diagnostic_symptom_knock" text="Động cơ bị gõ"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Động cơ quá nóng"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Áp suất dầu động cơ thấp"/>
+        <text name="rms_diagnostic_symptom_starter" text="Máy khởi động không quay hoặc quay chậm"/>
+        <text name="rms_diagnostic_symptom_charging" text="Ắc quy không sạc"/>
+        <text name="rms_diagnostic_symptom_slip" text="Hộp số bị trượt hoặc không truyền động"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Dầu hộp số quá nóng"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Thủy lực chậm hoặc không hoạt động"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Dầu thủy lực quá nóng"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Cơ cấu nâng không nâng hoặc nâng chậm"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Hãy tắt máy để thực hiện kiểm tra này."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Hãy nổ máy để thực hiện kiểm tra này."/>
         <text name="rms_diagnostic_adblue_pressure" text="Áp suất AdBlue"/>

@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Kikapcsolva"/>
         <text name="rms_diagnostic_actuation_activate" text="Aktiválás"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Kikapcsolás"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Hibakeresés tünetek alapján"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Válassz egy tünetet a listából, hogy lásd, hol kell keresni az okát"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="%d. lépés: tesztelés a diagnosztikai eszközzel"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="A motor nehezen indul vagy nem indul"/>
+        <text name="rms_diagnostic_symptom_irregular" text="A motor egyenetlenül jár vagy leáll"/>
+        <text name="rms_diagnostic_symptom_power" text="A motornak nincs elég teljesítménye"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="A motor fehéren füstöl"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="A motor feketén vagy szürkén füstöl"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Magas motorolaj-fogyasztás"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Magas üzemanyag-fogyasztás"/>
+        <text name="rms_diagnostic_symptom_knock" text="A motor kopog"/>
+        <text name="rms_diagnostic_symptom_overheat" text="A motor túlmelegszik"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Alacsony motorolajnyomás"/>
+        <text name="rms_diagnostic_symptom_starter" text="Az indítómotor nem forgat vagy lassan forgat"/>
+        <text name="rms_diagnostic_symptom_charging" text="Az akkumulátor nem töltődik"/>
+        <text name="rms_diagnostic_symptom_slip" text="A váltó csúszik vagy nem hajt"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="A váltóolaj túlmelegszik"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="A hidraulika lassú vagy nem működik"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="A hidraulikaolaj túlmelegszik"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Az emelőmű nem emel vagy lassan emel"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Állítsa le a motort ehhez a teszthez."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Indítsa be a motort ehhez a teszthez."/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue-nyomás"/>

@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Dezactivat"/>
         <text name="rms_diagnostic_actuation_activate" text="Activează"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Dezactivează"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Depanare după simptome"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Alege un simptom din listă pentru a vedea unde să cauți cauza"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Pasul %d: de testat cu echipamentul de diagnoză"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Motorul pornește greu sau nu pornește"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Motorul merge neregulat sau se oprește"/>
+        <text name="rms_diagnostic_symptom_power" text="Motorul nu are putere"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Motorul scoate fum alb"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Motorul scoate fum negru sau gri"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Consum mare de ulei de motor"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Consum mare de combustibil"/>
+        <text name="rms_diagnostic_symptom_knock" text="Motorul bate"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Motorul se supraîncălzește"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Presiune scăzută a uleiului de motor"/>
+        <text name="rms_diagnostic_symptom_starter" text="Demarorul nu se învârte sau se învârte încet"/>
+        <text name="rms_diagnostic_symptom_charging" text="Bateria nu se încarcă"/>
+        <text name="rms_diagnostic_symptom_slip" text="Transmisia patinează sau nu mai antrenează"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Uleiul transmisiei se supraîncălzește"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hidraulica este lentă sau nu funcționează"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Uleiul hidraulic se supraîncălzește"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Ridicătorul nu urcă sau urcă încet"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Opriți motorul pentru acest test."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Porniți motorul pentru acest test."/>
         <text name="rms_diagnostic_adblue_pressure" text="Presiune AdBlue"/>

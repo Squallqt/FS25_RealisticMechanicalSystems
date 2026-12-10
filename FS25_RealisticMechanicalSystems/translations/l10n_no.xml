@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Deaktivert"/>
         <text name="rms_diagnostic_actuation_activate" text="Aktiver"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Deaktiver"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Feilsøking etter symptomer"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Velg et symptom i listen for å se hvor årsaken skal letes etter"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Trinn %d: test med diagnoseutstyret"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Motoren starter tungt eller ikke i det hele tatt"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Motoren går ujevnt eller stopper"/>
+        <text name="rms_diagnostic_symptom_power" text="Motoren mangler effekt"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Motoren ryker hvitt"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Motoren ryker svart eller grått"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Høyt motoroljeforbruk"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Høyt drivstofforbruk"/>
+        <text name="rms_diagnostic_symptom_knock" text="Motoren banker"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Motoren blir overopphetet"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Lavt motoroljetrykk"/>
+        <text name="rms_diagnostic_symptom_starter" text="Startmotoren drar ikke rundt eller drar sakte"/>
+        <text name="rms_diagnostic_symptom_charging" text="Batteriet lades ikke"/>
+        <text name="rms_diagnostic_symptom_slip" text="Transmisjonen slurer eller driver ikke"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Transmisjonsoljen blir overopphetet"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hydraulikken er treg eller virker ikke"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hydraulikkoljen blir overopphetet"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Løftet løfter ikke eller løfter sakte"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Stopp motoren for denne testen."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Start motoren for denne testen."/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue-trykk"/>

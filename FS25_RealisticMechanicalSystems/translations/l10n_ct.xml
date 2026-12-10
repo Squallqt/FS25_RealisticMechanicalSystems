@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="已停用"/>
         <text name="rms_diagnostic_actuation_activate" text="啟動"/>
         <text name="rms_diagnostic_actuation_deactivate" text="停用"/>
+        <text name="rms_diagnostic_menu_symptoms" text="依故障現象排查"/>
+        <text name="rms_diagnostic_symptoms_hint" text="從清單中選擇一個故障現象，查看應在何處尋找原因"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="步驟%d：用檢測設備測試"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="發動機啟動困難或無法啟動"/>
+        <text name="rms_diagnostic_symptom_irregular" text="發動機運轉不穩或停機"/>
+        <text name="rms_diagnostic_symptom_power" text="發動機動力不足"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="發動機冒白煙"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="發動機冒黑煙或灰煙"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="機油消耗過多"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="燃油消耗過多"/>
+        <text name="rms_diagnostic_symptom_knock" text="發動機有撞擊聲"/>
+        <text name="rms_diagnostic_symptom_overheat" text="發動機過熱"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="機油壓力低"/>
+        <text name="rms_diagnostic_symptom_starter" text="起動機不轉或轉動緩慢"/>
+        <text name="rms_diagnostic_symptom_charging" text="電池不充電"/>
+        <text name="rms_diagnostic_symptom_slip" text="傳動系統打滑或無驅動"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="變速箱油過熱"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="液壓系統緩慢或不運作"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="液壓油過熱"/>
+        <text name="rms_diagnostic_symptom_hitch" text="提升機構不升或上升緩慢"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="請關閉引擎以進行此測試。"/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="請發動引擎以進行此測試。"/>
         <text name="rms_diagnostic_adblue_pressure" text="AdBlue壓力"/>

@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Désactivé"/>
         <text name="rms_diagnostic_actuation_activate" text="Activer"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Désactiver"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Dépannage par symptômes"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Choisissez un symptôme dans la liste pour voir où chercher sa cause"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Étape %d : à tester à la valise"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Le moteur démarre difficilement ou ne démarre pas"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Le moteur tourne irrégulièrement ou cale"/>
+        <text name="rms_diagnostic_symptom_power" text="Le moteur manque de puissance"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Le moteur fume blanc"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Le moteur fume noir ou gris"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Le moteur consomme trop d'huile"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Le moteur consomme trop de carburant"/>
+        <text name="rms_diagnostic_symptom_knock" text="Le moteur cogne"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Le moteur chauffe"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Pression d'huile moteur basse"/>
+        <text name="rms_diagnostic_symptom_starter" text="Le démarreur ne tourne pas ou tourne lentement"/>
+        <text name="rms_diagnostic_symptom_charging" text="La batterie ne se charge pas"/>
+        <text name="rms_diagnostic_symptom_slip" text="La transmission patine ou n'entraîne plus"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="L'huile de transmission chauffe"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="L'hydraulique est lente ou ne fonctionne plus"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="L'huile hydraulique chauffe"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Le relevage ne monte pas ou monte lentement"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Arrêtez le moteur pour cet essai."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Démarrez le moteur pour cet essai."/>
         <text name="rms_diagnostic_adblue_pressure" text="Pression d'AdBlue"/>

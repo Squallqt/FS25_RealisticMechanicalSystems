@@ -40,11 +40,15 @@
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
-            <Button profile="rms_diagMenuButton" id="menuActuationButton" position="0px -357.65px" onClick="onClickActuationPage" text="$l10n_rms_diagnostic_menu_actuation">
+            <Button profile="rms_diagMenuButton" id="menuSymptomButton" position="0px -357.65px" onClick="onClickSymptomPage" text="$l10n_rms_diagnostic_menu_symptoms">
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
-            <Button profile="rms_diagMenuButton" id="menuEcuMaintenanceButton" position="0px -410.42px" onClick="onClickEcuMaintenancePage" text="$l10n_rms_diagnostic_menu_ecu_maintenance">
+            <Button profile="rms_diagMenuButton" id="menuActuationButton" position="0px -410.42px" onClick="onClickActuationPage" text="$l10n_rms_diagnostic_menu_actuation">
+                <Bitmap profile="rms_diagMenuButtonBg" />
+                <Bitmap profile="rms_diagMenuButtonLine" />
+            </Button>
+            <Button profile="rms_diagMenuButton" id="menuEcuMaintenanceButton" position="0px -463.19px" onClick="onClickEcuMaintenancePage" text="$l10n_rms_diagnostic_menu_ecu_maintenance">
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
@@ -288,6 +292,36 @@
                 <Button profile="rms_diagActionButton" id="activateButton" position="899.08px -556.97px" onClick="onClickActivate" text="$l10n_rms_diagnostic_actuation_activate">
                     <Bitmap profile="rms_diagScanButtonBg" />
                 </Button>
+            </GuiElement>
+
+            <GuiElement profile="rms_diagPage" id="symptomPage">
+                <SmoothList profile="rms_diagList" id="symptomList" size="606.8px 615.6px">
+                    <ListItem profile="rms_diagMachineRow" name="symptomRow">
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Text profile="rms_diagMachineName" name="symptomName" />
+                        <Text profile="rms_diagMachineState" name="symptomEcu" />
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="rms_diagSliderBox" id="symptomSlider" position="612.67px -5.86px" size="4.4px 603.87px">
+                    <Slider profile="rms_diagSlider" dataElementId="symptomList" />
+                </ThreePartBitmap>
+
+                <GuiElement profile="rms_diagDetail" id="symptomPanel">
+                    <Text profile="rms_diagDetailTitle" id="symptomTitle" position="26.38px -20.52px" size="489.55px 26.38px" />
+                    <SmoothList profile="rms_diagList" id="guideList" position="0px -64.49px" size="536.45px 477.47px">
+                        <ListItem profile="rms_diagGuideTitleRow" name="guideTitleRow">
+                            <Text profile="rms_diagTroubleshootingTitle" name="guideTitle" />
+                        </ListItem>
+                        <ListItem profile="rms_diagGuideLineRow" name="guideLineRow">
+                            <Text profile="rms_diagTroubleshootingLabel" name="guideLabel" />
+                            <Text profile="rms_diagTroubleshootingValue" name="guideValue" />
+                        </ListItem>
+                    </SmoothList>
+                    <ThreePartBitmap profile="rms_diagSliderBox" position="537.91px -70.35px" size="4.4px 465.75px">
+                        <Slider profile="rms_diagSlider" dataElementId="guideList" />
+                    </ThreePartBitmap>
+                </GuiElement>
             </GuiElement>
 
             <Bitmap profile="rms_diagBar" position="0px -756.31px" size="1407.08px 35.18px" />

@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Деактивовано"/>
         <text name="rms_diagnostic_actuation_activate" text="Активувати"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Деактивувати"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Пошук несправностей за симптомами"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Виберіть симптом у списку, щоб побачити, де шукати його причину"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Крок %d: перевірте діагностичним приладом"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Двигун важко запускається або не запускається"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Двигун працює нерівно або глохне"/>
+        <text name="rms_diagnostic_symptom_power" text="Двигуну бракує потужності"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Двигун димить білим"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Двигун димить чорним або сірим"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Підвищена витрата моторної оливи"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Підвищена витрата пального"/>
+        <text name="rms_diagnostic_symptom_knock" text="Двигун стукає"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Двигун перегрівається"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Низький тиск моторної оливи"/>
+        <text name="rms_diagnostic_symptom_starter" text="Стартер не крутить або крутить повільно"/>
+        <text name="rms_diagnostic_symptom_charging" text="Акумулятор не заряджається"/>
+        <text name="rms_diagnostic_symptom_slip" text="Трансмісія пробуксовує або не передає привід"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Трансмісійна олива перегрівається"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Гідравліка працює повільно або не працює"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Гідравлічна олива перегрівається"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Навіска не піднімається або піднімається повільно"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Заглушіть двигун для цього тесту."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Запустіть двигун для цього тесту."/>
         <text name="rms_diagnostic_adblue_pressure" text="Тиск AdBlue"/>

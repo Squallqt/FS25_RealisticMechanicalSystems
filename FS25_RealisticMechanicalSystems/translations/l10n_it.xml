@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Disattivato"/>
         <text name="rms_diagnostic_actuation_activate" text="Attiva"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Disattiva"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Ricerca guasti per sintomi"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Scegli un sintomo dall'elenco per vedere dove cercarne la causa"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Fase %d: da provare con lo strumento di diagnosi"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Il motore si avvia a fatica o non si avvia"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Il motore gira in modo irregolare o si spegne"/>
+        <text name="rms_diagnostic_symptom_power" text="Il motore manca di potenza"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Il motore emette fumo bianco"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Il motore emette fumo nero o grigio"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Consumo elevato di olio motore"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Consumo elevato di carburante"/>
+        <text name="rms_diagnostic_symptom_knock" text="Il motore batte in testa"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Il motore si surriscalda"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Pressione dell'olio motore bassa"/>
+        <text name="rms_diagnostic_symptom_starter" text="Il motorino di avviamento non gira o gira lentamente"/>
+        <text name="rms_diagnostic_symptom_charging" text="La batteria non si carica"/>
+        <text name="rms_diagnostic_symptom_slip" text="La trasmissione slitta o non trasmette il moto"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="L'olio della trasmissione si surriscalda"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="L'impianto idraulico è lento o non funziona"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="L'olio idraulico si surriscalda"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Il sollevatore non sale o sale lentamente"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Spegnere il motore per questo test."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Avviare il motore per questo test."/>
         <text name="rms_diagnostic_adblue_pressure" text="Pressione AdBlue"/>

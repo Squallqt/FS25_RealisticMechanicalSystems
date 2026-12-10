@@ -1075,6 +1075,26 @@
         <text name="rms_diagnostic_actuation_off" text="Деактивировано"/>
         <text name="rms_diagnostic_actuation_activate" text="Активировать"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Деактивировать"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Поиск неисправностей по симптомам"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Выберите симптом в списке, чтобы увидеть, где искать его причину"/>
+        <text name="rms_diagnostic_troubleshooting_test" text="Шаг %d: проверьте диагностическим прибором"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Двигатель трудно запускается или не запускается"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Двигатель работает неровно или глохнет"/>
+        <text name="rms_diagnostic_symptom_power" text="Двигатель не развивает мощность"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Двигатель дымит белым"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Двигатель дымит чёрным или серым"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Повышенный расход моторного масла"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Повышенный расход топлива"/>
+        <text name="rms_diagnostic_symptom_knock" text="Двигатель стучит"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Двигатель перегревается"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Низкое давление моторного масла"/>
+        <text name="rms_diagnostic_symptom_starter" text="Стартер не крутит или крутит медленно"/>
+        <text name="rms_diagnostic_symptom_charging" text="Аккумулятор не заряжается"/>
+        <text name="rms_diagnostic_symptom_slip" text="Трансмиссия пробуксовывает или не передаёт привод"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Трансмиссионное масло перегревается"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Гидравлика работает медленно или не работает"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Гидравлическое масло перегревается"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Навеска не поднимается или поднимается медленно"/>
         <text name="rms_diagnostic_error_actuation_engine_running" text="Заглушите двигатель для этого теста."/>
         <text name="rms_diagnostic_error_actuation_engine_off" text="Запустите двигатель для этого теста."/>
         <text name="rms_diagnostic_adblue_pressure" text="Давление AdBlue"/>
