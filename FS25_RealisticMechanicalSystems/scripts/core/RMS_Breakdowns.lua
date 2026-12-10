@@ -1807,11 +1807,12 @@ end
 -- @return boolean isTakenUp true while they take it up
 local function getIsFrontDriveTakenUp(vehicle, noise, dt)
     local direction = vehicle:getLastSpeed() > 0.5 and vehicle.movingDirection or 0
-    if direction ~= 0 and direction ~= (noise.direction or 0) and RMS_Drivetrain.getIsFrontAxleDriven(vehicle) then
+    local isDriven = RMS_Drivetrain.getIsFrontAxleDriven(vehicle)
+    if direction ~= 0 and direction ~= (noise.direction or 0) and isDriven then
         noise.loadedFor = CLUNK_LOAD_MS
     end
     noise.direction = direction
-    noise.loadedFor = math.max((noise.loadedFor or 0) - dt, 0)
+    noise.loadedFor = isDriven and math.max((noise.loadedFor or 0) - dt, 0) or 0
     return noise.loadedFor > 0
 end
 

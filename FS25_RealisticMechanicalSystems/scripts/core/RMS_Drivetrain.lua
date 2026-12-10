@@ -529,10 +529,10 @@ end
 ---Tells whether the front axle is driven, the faults counted
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
--- @return boolean isDriven true when driven
+-- @return boolean isDriven true when driven, or without an axle to engage
 local function getEffectiveFourWheelDrive(vehicle, state)
-    if state.layout == nil or state.layout.centerIdx0 == nil then
-        return true 
+    if not state.hasCenterDiff then
+        return true
     end
     local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
     if effects.FOUR_WD_STUCK_ENGAGED ~= nil then
@@ -1329,7 +1329,7 @@ end
 -- @param float dt time of the step (ms)
 local function updateWindupModel(vehicle, state, spec, dt)
     local C = getConfig()
-    local fourWheelDrive = state.layout ~= nil and state.layout.centerIdx0 ~= nil and getEffectiveFourWheelDrive(vehicle, state)
+    local fourWheelDrive = state.hasCenterDiff and getEffectiveFourWheelDrive(vehicle, state)
         and (state.driveMode ~= RMS_Drivetrain.MODE.AUTO or spec.activeEffects.FOUR_WD_STUCK_ENGAGED ~= nil)
     local windupFactor = 0
 

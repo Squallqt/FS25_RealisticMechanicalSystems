@@ -23,7 +23,7 @@ RMS_Hud.LAMP_INK = {
 }
 RMS_Hud.LAMP = { SIZE = 19.2, CELL = 72 }
 RMS_Hud.LAMP_SCALE = { preheat = 1.2516, oilCan = 1.5521, limitedPower = 1.3075, tractionBattery = 1.1292 }
-RMS_Hud.ROW = { PITCH = 28 }
+RMS_Hud.ROW = { PITCH = 28, FREE_MIDDLE = 36.7 }
 RMS_Hud.GLOW = { SIZE = 30.4, ALPHA = 0.35 }
 RMS_Hud.DASHBOARD = {
     ENGINE_LAMPS = { "engine", "dpf", "fanReversal" },
@@ -368,6 +368,7 @@ function RMS_Hud:storeScaledValues()
     self.rowCenterY = serviceAnchorY - self:scalePixelToScreenHeight(10)
     -- The service anchor is the foot of an 11 px mark
     self.serviceCentreY = serviceAnchorY + self:scalePixelToScreenHeight(5.5)
+    self.freeMiddleY = self:scalePixelToScreenHeight(RMS_Hud.ROW.FREE_MIDDLE)
 
     self.lampGlow:setDimension(pixelSize(RMS_Hud.GLOW.SIZE, RMS_Hud.GLOW.SIZE))
 
@@ -393,19 +394,22 @@ function RMS_Hud.getIsParticulateFilterCalling(spec)
     return spec.fuelState.particulateFilterLevel >= 1 and not spec.fuelState.isParticulateFilterRegenerating
 end
 
+---Returns the foot and the height of a lamp's ink about the middle of its cell
+-- @param string slice picture of the lamp
+-- @return float foot foot (reference pixels)
+-- @return float height height (reference pixels)
+local function getLampInk(slice)
+    local lamp, ink = RMS_Hud.LAMP, RMS_Hud.LAMP_INK[slice]
+    local scale = lamp.SIZE * (RMS_Hud.LAMP_SCALE[slice] or 1) / lamp.CELL
+    return (ink[3] - lamp.CELL * 0.5) * scale, ink[2] * scale
+end
+
 ---Returns the lift aligning a row lamp by its ink
 -- @param string slice picture of the lamp
 -- @return float lift lift (reference pixels)
 function RMS_Hud.getRowLampLift(slice)
-    local lamp = RMS_Hud.LAMP
-    ---Returns the foot of the ink of a lamp about the middle of its cell
-    -- @param string name picture of the lamp
-    -- @return float foot foot (reference pixels)
-    local function foot(name)
-        return (RMS_Hud.LAMP_INK[name][3] - lamp.CELL * 0.5) * lamp.SIZE * (RMS_Hud.LAMP_SCALE[name] or 1) / lamp.CELL
-    end
     local reference = slice == "oilCan" and "preheat" or slice
-    return foot("warning") - foot(reference)
+    return getLampInk("warning") - getLampInk(reference)
 end
 
 ---Returns the picture of a dial lamp
@@ -1943,25 +1947,40 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
     if data == nil or data.hasDrive ~= hasDrive or data.hasCenterDiff ~= hasCenterDiff or data.hasPark ~= hasPark
         or data.hasPto ~= hasPto or data.filter ~= spec.hasParticulateFilter then
         local content = RMS_Hud.getDashboardContent(vehicle, isRoad)
-        local slots = { { id = spec.isElectricVehicle and "limitedPower" or "preheat", x = -RMS_Hud.ROW.PITCH },
-            { id = "warning" }, { id = spec.isElectricVehicle and "tractionBattery" or "oil", x = RMS_Hud.ROW.PITCH } }
-        local shown, dialLamps = {}, {}
-        for _, slot in ipairs(slots) do
-            if isFitted(vehicle, slot.id) then
-                local slice = RMS_Hud.getDialLampSlice(slot.id, isRoad)
-                local x, y, lift
-                if slot.x == nil then
-                    local ink, lamp = RMS_Hud.LAMP_INK[slice], RMS_Hud.LAMP
-                    local size = lamp.SIZE * (RMS_Hud.LAMP_SCALE[slice] or 1)
-                    local inkMiddle = (ink[3] + ink[2] * 0.5 - lamp.CELL * 0.5) * size / lamp.CELL
-                    x, y, lift = 0, self.serviceCentreY, -self:scalePixelToScreenHeight(inkMiddle)
-                else
-                    x, y = self:scalePixelToScreenWidth(slot.x), self.rowCenterY
-                    lift = self:scalePixelToScreenHeight(RMS_Hud.getRowLampLift(slice))
-                end
-                dialLamps[#dialLamps + 1] = { id = slot.id, icon = self.lampIcons[slice], slice = slice, x = x, y = y, lift = lift }
-                shown[slot.id] = true
+        local leftId = spec.isElectricVehicle and "limitedPower" or "preheat"
+        local rightId = spec.isElectricVehicle and "tractionBattery" or "oil"
+        -- with both side lamps, the warning sits above the middle of the row
+        local isWarningAbove = isFitted(vehicle, leftId) and isFitted(vehicle, rightId)
+        local rowIds = {}
+        for _, id in ipairs({ leftId, "warning", rightId }) do
+            if isFitted(vehicle, id) and not (isWarningAbove and id == "warning") then
+                rowIds[#rowIds + 1] = id
             end
+        end
+        local pitch = isWarningAbove and 2 * RMS_Hud.ROW.PITCH or RMS_Hud.ROW.PITCH
+        -- without the warning above, the lamps stand on one foot line, centred in the free middle of the dial
+        local inkHeight = 0
+        for _, id in ipairs(rowIds) do
+            local _, height = getLampInk(RMS_Hud.getDialLampSlice(id, isRoad))
+            inkHeight = math.max(inkHeight, height)
+        end
+        local shown, dialLamps = {}, {}
+        for index, id in ipairs(rowIds) do
+            local slice = RMS_Hud.getDialLampSlice(id, isRoad)
+            local x = self:scalePixelToScreenWidth((index - (#rowIds + 1) * 0.5) * pitch)
+            local y, lift = self.rowCenterY, RMS_Hud.getRowLampLift(slice)
+            if not isWarningAbove then
+                y, lift = self.freeMiddleY, -(inkHeight * 0.5 + getLampInk(slice))
+            end
+            dialLamps[#dialLamps + 1] = { id = id, icon = self.lampIcons[slice], slice = slice, x = x, y = y,
+                lift = self:scalePixelToScreenHeight(lift) }
+            shown[id] = true
+        end
+        if isWarningAbove and isFitted(vehicle, "warning") then
+            local foot, height = getLampInk("warning")
+            dialLamps[#dialLamps + 1] = { id = "warning", icon = self.lampIcons.warning, slice = "warning", x = 0, y = self.serviceCentreY,
+                lift = -self:scalePixelToScreenHeight(foot + height * 0.5) }
+            shown.warning = true
         end
         for _, list in ipairs({ content.windows, content.readings }) do
             for _, id in ipairs(list) do

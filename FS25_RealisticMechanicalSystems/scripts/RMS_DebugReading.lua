@@ -252,7 +252,8 @@ local function getKind(vehicle, spec)
     if spec.isElectricVehicle then
         table.insert(kind, "electric")
     else
-        local energy = vehicle.spec_motorized.consumersByFillTypeName.METHANE ~= nil and "methane" or "diesel"
+        local energy = vehicle.spec_motorized.consumersByFillTypeName.METHANE ~= nil and "methane"
+            or spec.isDieselVehicle and "diesel" or "petrol"
         table.insert(kind, energy .. (spec.hasParticulateFilter and " Stage V" or ""))
     end
     return kind
