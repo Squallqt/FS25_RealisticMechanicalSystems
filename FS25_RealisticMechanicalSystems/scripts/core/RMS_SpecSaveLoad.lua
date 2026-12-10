@@ -660,7 +660,6 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.hydraulicsMoveAlphaCache = {}
     self.spec_RealisticMechanicalSystems.hydraulicsLiftRatioCache = {}
     self.spec_RealisticMechanicalSystems.hydraulicLiftMassByJoint = {}
-    self.spec_RealisticMechanicalSystems.hydraulicActiveTargetCount = 0
     self.spec_RealisticMechanicalSystems.isHydraulicActive = false
     self.spec_RealisticMechanicalSystems.isHydraulicLiftMoving = false
     self.spec_RealisticMechanicalSystems.isPtoActive = false

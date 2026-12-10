@@ -405,7 +405,6 @@ local function updateImplementChainState(vehicle, dt)
     spec.isHydraulicActive = false
     spec.isHydraulicLiftMoving = false
     spec.hydraulicLiftMassByJoint = {}
-    spec.hydraulicActiveTargetCount = 0
 
     local nextMoveAlphaCache = {}
     local nextLiftRatioCache = {}
@@ -522,7 +521,6 @@ local function updateImplementChainState(vehicle, dt)
         end
         if impl.isMoving or impl.isCylinderedMoving or impl.isAttacherJointControlMoving or impl.isHydraulicHammerActive then
             spec.isHydraulicActive = true
-            spec.hydraulicActiveTargetCount = spec.hydraulicActiveTargetCount + 1
         end
         if impl.isMoving then
             spec.isHydraulicLiftMoving = true
