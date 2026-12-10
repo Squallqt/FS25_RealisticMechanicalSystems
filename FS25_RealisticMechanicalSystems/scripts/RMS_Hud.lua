@@ -819,10 +819,7 @@ end
 -- @param table vehicle vehicle
 -- @return table color rgba color
 function RMS_Hud.getFrontWheelDriveColor(state, vehicle)
-    local isDriving = state.driveMode == RMS_Drivetrain.MODE.FOUR_WD
-        or (state.driveMode == RMS_Drivetrain.MODE.AUTO and state.autoEngaged)
-        or (state.diffLockEngaged and RMS_Drivetrain.getHasDriveManagement(vehicle))
-    if not isDriving then
+    if not RMS_Drivetrain.getIsFrontAxleDriven(vehicle) then
         return RMS_Breakdowns.COLORS.DEFAULT
     end
     local isWindingUp = state.windupActive and state.windupStress > RMS_Config.DRIVETRAIN.WINDUP_4WD_WARNING_THRESHOLD

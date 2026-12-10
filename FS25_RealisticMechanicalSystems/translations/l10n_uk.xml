@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Не під’єднуйте обладнання до машини в русі."/>
         <text name="rms_diagnostic_plug_note_power" text="Двигун може залишатися вимкненим: лише маса машини не має бути вимкнена."/>
         <text name="rms_diagnostic_scan_idle" text="Запустіть сканування, щоб зчитати блоки керування машини."/>
+        <text name="rms_diagnostic_no_current" text="Жоден блок керування не відповідає: немає струму."/>
         <text name="rms_diagnostic_scan_running" text="Триває сканування: %d з %d систем"/>
         <text name="rms_diagnostic_scan_done" text="Сканування систем завершено."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Сканування перервано: масу вимкнено."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Сканування перервано: машина залишилася без струму."/>
         <text name="rms_diagnostic_detected" text="Виявлено систем: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Напруга: %s В"/>
         <text name="rms_diagnostic_no_fault" text="Немає кодів помилок"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Хід регенерації"/>
         <text name="rms_diagnostic_regeneration_ash" text="Вміст золи в сажовому фільтрі"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Машина зупинена"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Коробка передач у нейтралі"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Двигун працює"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Охолоджувальна рідина не нижче %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Охолоджувальна рідина вище %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Запустити"/>
         <text name="rms_diagnostic_regeneration_stop" text="Зупинити"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Регенерація не потрібна."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Триває регенерація."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Фільтр потрібно очистити або замінити."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Запустіть двигун, щоб виконати регенерацію."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Переведіть коробку передач у нейтраль, щоб виконати регенерацію."/>
+        <text name="rms_diagnostic_menu_actuation" text="Активація компонентів"/>
+        <text name="rms_diagnostic_actuation_hint" text="Виберіть компонент для керування."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Натискайте кнопки, щоб керувати компонентом, і перевірте, чи правильно він працює."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Умова: двигун заглушено, машина зупинена."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Умова: двигун працює, машина зупинена."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Умова: машина зупинена."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Стан тесту"/>
+        <text name="rms_diagnostic_actuation_on" text="Активовано"/>
+        <text name="rms_diagnostic_actuation_off" text="Деактивовано"/>
+        <text name="rms_diagnostic_actuation_activate" text="Активувати"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Деактивувати"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Заглушіть двигун для цього тесту."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Запустіть двигун для цього тесту."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Тиск AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Дайте двигуну прогрітися: охолоджувальна рідина ще недостатньо гаряча."/>
         <text name="rms_diagnostic_ecu_label" text="Блок керування:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

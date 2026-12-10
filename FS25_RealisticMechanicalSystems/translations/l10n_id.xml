@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Jangan hubungkan alat ke mesin yang sedang bergerak."/>
         <text name="rms_diagnostic_plug_note_power" text="Mesin tidak perlu dihidupkan: cukup pastikan baterainya tidak terputus."/>
         <text name="rms_diagnostic_scan_idle" text="Mulai pemindaian untuk membaca unit kontrol mesin."/>
+        <text name="rms_diagnostic_no_current" text="Tidak ada unit kontrol yang merespons: tidak ada arus listrik."/>
         <text name="rms_diagnostic_scan_running" text="Pemindaian berlangsung: %d dari %d sistem"/>
         <text name="rms_diagnostic_scan_done" text="Pemindaian sistem selesai."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Pemindaian terhenti: baterai diputus."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Pemindaian terhenti: mesin kehilangan arus listrik."/>
         <text name="rms_diagnostic_detected" text="Sistem Terdeteksi: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tegangan: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Tidak Ada Kode Kesalahan"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Kemajuan regenerasi"/>
         <text name="rms_diagnostic_regeneration_ash" text="Kandungan abu filter partikulat"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Kendaraan berhenti"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Transmisi pada posisi netral"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Mesin menyala"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Cairan pendingin %s atau lebih"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Cairan pendingin di atas %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Mulai"/>
         <text name="rms_diagnostic_regeneration_stop" text="Hentikan"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerasi tidak diperlukan."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regenerasi sedang berlangsung."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filter harus dibersihkan atau diganti."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Nyalakan mesin untuk melakukan regenerasi."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Pindahkan transmisi ke posisi netral untuk melakukan regenerasi."/>
+        <text name="rms_diagnostic_menu_actuation" text="Aktivasi komponen"/>
+        <text name="rms_diagnostic_actuation_hint" text="Pilih komponen yang akan dikendalikan."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Tekan tombol untuk mengendalikan komponen dan periksa apakah komponen bekerja dengan benar."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Syarat: mesin mati, kendaraan berhenti."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Syarat: mesin menyala, kendaraan berhenti."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Syarat: kendaraan berhenti."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Status uji"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktif"/>
+        <text name="rms_diagnostic_actuation_off" text="Nonaktif"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktifkan"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Nonaktifkan"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Matikan mesin untuk uji ini."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Nyalakan mesin untuk uji ini."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Tekanan AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Biarkan mesin memanas: cairan pendingin belum cukup panas."/>
         <text name="rms_diagnostic_ecu_label" text="Unit Kontrol:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

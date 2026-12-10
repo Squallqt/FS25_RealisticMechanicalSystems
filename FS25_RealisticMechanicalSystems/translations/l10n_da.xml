@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Tilslut ikke diagnoseudstyret til en maskine i bevægelse."/>
         <text name="rms_diagnostic_plug_note_power" text="Motoren kan forblive slukket: kun maskinens batteri må ikke være afbrudt."/>
         <text name="rms_diagnostic_scan_idle" text="Start scanningen for at aflæse maskinens styreenheder."/>
+        <text name="rms_diagnostic_no_current" text="Ingen styreenhed svarer: ingen strøm."/>
         <text name="rms_diagnostic_scan_running" text="Scanning i gang: %d af %d systemer"/>
         <text name="rms_diagnostic_scan_done" text="Systemscanning fuldført."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scanning afbrudt: batteriet er blevet afbrudt."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scanning afbrudt: maskinen mistede strømmen."/>
         <text name="rms_diagnostic_detected" text="Fundne systemer: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spænding: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Ingen fejlkode"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Regenereringens fremskridt"/>
         <text name="rms_diagnostic_regeneration_ash" text="Askeindhold i partikelfilteret"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Maskinen stillestående"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Gearkasse i frigear"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motoren kører"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Kølevæske på %s eller derover"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kølevæske over %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Start"/>
         <text name="rms_diagnostic_regeneration_stop" text="Stop"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering ikke nødvendig."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regenerering i gang."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filteret skal renses eller udskiftes."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Start motoren for at udføre regenereringen."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Sæt gearkassen i frigear for at udføre regenereringen."/>
+        <text name="rms_diagnostic_menu_actuation" text="Aktivering af komponenter"/>
+        <text name="rms_diagnostic_actuation_hint" text="Vælg en komponent, der skal styres."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Tryk på knapperne for at styre komponenten, og kontrollér, at den fungerer korrekt."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Betingelse: motor slukket, maskinen stillestående."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Betingelse: motor i gang, maskinen stillestående."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Betingelse: maskinen stillestående."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Teststatus"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktiveret"/>
+        <text name="rms_diagnostic_actuation_off" text="Deaktiveret"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktivér"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Deaktivér"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Stop motoren for denne test."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Start motoren for denne test."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-tryk"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Lad motoren varme op: kølevæsken er endnu ikke varm nok."/>
         <text name="rms_diagnostic_ecu_label" text="Styreenhed:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

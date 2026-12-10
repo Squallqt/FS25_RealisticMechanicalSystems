@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Cihazı hareket hâlindeki bir makineye bağlama."/>
         <text name="rms_diagnostic_plug_note_power" text="Motor kapalı kalabilir: yalnızca makinenin aküsü devre dışı olmamalı."/>
         <text name="rms_diagnostic_scan_idle" text="Makinenin kontrol ünitelerini okumak için taramayı başlat."/>
+        <text name="rms_diagnostic_no_current" text="Hiçbir kontrol ünitesi yanıt vermiyor: akım yok."/>
         <text name="rms_diagnostic_scan_running" text="Tarama sürüyor: %d / %d sistem"/>
         <text name="rms_diagnostic_scan_done" text="Sistem taraması tamamlandı."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Tarama kesildi: akü devre dışı bırakıldı."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Tarama kesildi: makinenin akımı kesildi."/>
         <text name="rms_diagnostic_detected" text="Algılanan Sistemler: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Gerilim: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Arıza Kodu Yok"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Rejenerasyon ilerlemesi"/>
         <text name="rms_diagnostic_regeneration_ash" text="Partikül filtresi kül içeriği"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Makine duruyor"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Şanzıman boşta"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor çalışıyor"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Soğutma sıvısı en az %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Soğutma sıvısı %s üzerinde"/>
         <text name="rms_diagnostic_regeneration_start" text="Başlat"/>
         <text name="rms_diagnostic_regeneration_stop" text="Durdur"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Rejenerasyon gerekmiyor."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Rejenerasyon sürüyor."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filtrenin temizlenmesi veya değiştirilmesi gerekiyor."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Rejenerasyonu yapmak için motoru çalıştırın."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Rejenerasyonu yapmak için şanzımanı boşa alın."/>
+        <text name="rms_diagnostic_menu_actuation" text="Bileşen etkinleştirme"/>
+        <text name="rms_diagnostic_actuation_hint" text="Kontrol edilecek bir bileşen seç."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Bileşeni kontrol etmek için düğmelere bas ve doğru çalışıp çalışmadığını kontrol et."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Koşul: motor kapalı, makine duruyor."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Koşul: motor çalışıyor, makine duruyor."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Koşul: makine duruyor."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Test durumu"/>
+        <text name="rms_diagnostic_actuation_on" text="Etkin"/>
+        <text name="rms_diagnostic_actuation_off" text="Devre dışı"/>
+        <text name="rms_diagnostic_actuation_activate" text="Etkinleştir"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Devre dışı bırak"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Bu test için motoru durdurun."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Bu test için motoru çalıştırın."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue basıncı"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Motorun ısınmasını bekleyin: soğutma sıvısı henüz yeterince sıcak değil."/>
         <text name="rms_diagnostic_ecu_label" text="Kontrol Ünitesi:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

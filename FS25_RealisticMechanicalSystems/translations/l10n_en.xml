@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Do not connect the tool to a moving machine."/>
         <text name="rms_diagnostic_plug_note_power" text="The engine can stay off: only the machine's battery must not be disconnected."/>
         <text name="rms_diagnostic_scan_idle" text="Start the scan to read the machine's controllers."/>
+        <text name="rms_diagnostic_no_current" text="No controller answers: no current."/>
         <text name="rms_diagnostic_scan_running" text="Scan in progress: %d of %d systems"/>
         <text name="rms_diagnostic_scan_done" text="System scan completed."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scan interrupted: the battery was disconnected."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scan interrupted: the machine lost its current."/>
         <text name="rms_diagnostic_detected" text="Detected systems: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Voltage: %s V"/>
         <text name="rms_diagnostic_no_fault" text="No Fault Codes"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Regeneration progress"/>
         <text name="rms_diagnostic_regeneration_ash" text="Particulate filter ash content"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Machine stopped"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Gearbox in neutral"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Engine running"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Coolant at %s or above"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Coolant above %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Start"/>
         <text name="rms_diagnostic_regeneration_stop" text="Stop"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneration not needed."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regeneration in progress."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filter to be cleaned or replaced."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Start the engine to run the regeneration."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Put the gearbox in neutral to run the regeneration."/>
+        <text name="rms_diagnostic_menu_actuation" text="Actuate components"/>
+        <text name="rms_diagnostic_actuation_hint" text="Select a component to control."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Press the buttons to control the component and check whether it is properly operated."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Condition: engine off, machine stopped."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Condition: engine running, machine stopped."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Condition: machine stopped."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Test state"/>
+        <text name="rms_diagnostic_actuation_on" text="Activated"/>
+        <text name="rms_diagnostic_actuation_off" text="Deactivated"/>
+        <text name="rms_diagnostic_actuation_activate" text="Activate"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Deactivate"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Stop the engine for this test."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Start the engine for this test."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue pressure"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Let the engine warm up: the coolant is not hot enough yet."/>
         <text name="rms_diagnostic_ecu_label" text="Controller:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

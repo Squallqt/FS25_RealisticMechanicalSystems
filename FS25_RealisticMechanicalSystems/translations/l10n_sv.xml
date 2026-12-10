@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Anslut inte diagnosutrustningen till en maskin i rörelse."/>
         <text name="rms_diagnostic_plug_note_power" text="Motorn kan vara avstängd: bara maskinens batteri får inte vara frånkopplat."/>
         <text name="rms_diagnostic_scan_idle" text="Starta skanningen för att läsa av maskinens styrenheter."/>
+        <text name="rms_diagnostic_no_current" text="Ingen styrenhet svarar: ingen ström."/>
         <text name="rms_diagnostic_scan_running" text="Skanning pågår: %d av %d system"/>
         <text name="rms_diagnostic_scan_done" text="Systemskanning klar."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Skanning avbruten: batteriet kopplades från."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Skanning avbruten: maskinen tappade strömmen."/>
         <text name="rms_diagnostic_detected" text="Hittade system: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spänning: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Ingen felkod"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Regenereringens förlopp"/>
         <text name="rms_diagnostic_regeneration_ash" text="Askhalt i partikelfiltret"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Maskinen stillastående"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Växellåda i neutralläge"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motorn i gång"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Kylvätska på %s eller mer"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kylvätska över %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Starta"/>
         <text name="rms_diagnostic_regeneration_stop" text="Stoppa"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering behövs inte."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regenerering pågår."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filtret ska rengöras eller bytas."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Starta motorn för att utföra regenereringen."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Lägg växellådan i neutralläge för att utföra regenereringen."/>
+        <text name="rms_diagnostic_menu_actuation" text="Aktivering av komponenter"/>
+        <text name="rms_diagnostic_actuation_hint" text="Välj en komponent att styra."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Tryck på knapparna för att styra komponenten och kontrollera att den fungerar korrekt."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Villkor: motorn avstängd, maskinen stillastående."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Villkor: motorn i gång, maskinen stillastående."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Villkor: maskinen stillastående."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Teststatus"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktiverad"/>
+        <text name="rms_diagnostic_actuation_off" text="Avaktiverad"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktivera"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Avaktivera"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Stäng av motorn för det här testet."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Starta motorn för det här testet."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-tryck"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Låt motorn bli varm: kylvätskan är ännu inte tillräckligt varm."/>
         <text name="rms_diagnostic_ecu_label" text="Styrenhet:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

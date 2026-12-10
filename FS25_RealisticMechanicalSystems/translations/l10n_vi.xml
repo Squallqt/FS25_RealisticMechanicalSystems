@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Không cắm thiết bị vào máy đang di chuyển."/>
         <text name="rms_diagnostic_plug_note_power" text="Động cơ có thể tắt: chỉ cần ắc quy của máy không bị ngắt."/>
         <text name="rms_diagnostic_scan_idle" text="Bắt đầu quét để đọc các bộ điều khiển của máy."/>
+        <text name="rms_diagnostic_no_current" text="Không có bộ điều khiển nào phản hồi: không có dòng điện."/>
         <text name="rms_diagnostic_scan_running" text="Đang quét: %d trên %d hệ thống"/>
         <text name="rms_diagnostic_scan_done" text="Đã quét xong các hệ thống."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Quét bị gián đoạn: ắc quy đã bị ngắt."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Quét bị gián đoạn: máy bị mất điện."/>
         <text name="rms_diagnostic_detected" text="Hệ thống phát hiện: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Điện áp: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Không có mã lỗi"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Tiến trình tái sinh"/>
         <text name="rms_diagnostic_regeneration_ash" text="Lượng tro trong bộ lọc hạt"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Máy đứng yên"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Hộp số ở số N"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Động cơ đang chạy"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Nước làm mát từ %s trở lên"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Nước làm mát trên %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Bắt đầu"/>
         <text name="rms_diagnostic_regeneration_stop" text="Dừng"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Không cần tái sinh."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Đang tái sinh."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Cần làm sạch hoặc thay bộ lọc."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Hãy nổ máy để thực hiện tái sinh."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Hãy về số N để thực hiện tái sinh."/>
+        <text name="rms_diagnostic_menu_actuation" text="Kích hoạt linh kiện"/>
+        <text name="rms_diagnostic_actuation_hint" text="Chọn một linh kiện để điều khiển."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Nhấn các nút để điều khiển linh kiện và kiểm tra xem nó có hoạt động đúng không."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Điều kiện: tắt máy, máy đứng yên."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Điều kiện: máy đang nổ, máy đứng yên."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Điều kiện: máy đứng yên."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Trạng thái kiểm tra"/>
+        <text name="rms_diagnostic_actuation_on" text="Đã kích hoạt"/>
+        <text name="rms_diagnostic_actuation_off" text="Đã tắt"/>
+        <text name="rms_diagnostic_actuation_activate" text="Kích hoạt"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Tắt"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Hãy tắt máy để thực hiện kiểm tra này."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Hãy nổ máy để thực hiện kiểm tra này."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Áp suất AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Hãy để động cơ ấm lên: nước làm mát chưa đủ nóng."/>
         <text name="rms_diagnostic_ecu_label" text="Bộ điều khiển:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

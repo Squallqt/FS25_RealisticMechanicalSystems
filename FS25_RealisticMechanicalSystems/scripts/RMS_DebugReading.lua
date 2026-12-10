@@ -662,10 +662,17 @@ local function readFaults(vehicle, spec, reading)
             table.insert(lamps, {text = (id:gsub("(%l)(%u)", "%1 %2"):lower()), color = lampOf[RMS_Hud.getLitLampColor(id, lampColors[id], vehicle)]})
         end
     end
-    local readCodes = RMS_DiagnosticTool.readFaultCodes(vehicle)
+    local readCodes, powerFault = RMS_DiagnosticTool.readFaultCodes(vehicle)
     local codes = {}
     if readCodes == nil then
-        table.insert(codes, "unreadable, battery cut off")
+        table.insert(codes, powerFault == "power" and "unreadable, battery cut off" or "unreadable, no current")
+    end
+    for _, definition in ipairs(RMS_DiagnosticTool.ACTUATIONS) do
+        local isOn = RMS_DiagnosticTool.getActuatedState(vehicle, definition.id)
+        if isOn ~= nil then
+            table.insert(codes, string.format("PC test, %s %s%s", definition.id:lower():gsub("_", " "), isOn and "on" or "off",
+                RMS_DiagnosticTool.getActuationAnswers(vehicle, definition) and "" or ", not answering"))
+        end
     end
     for _, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
         local breakdown = spec.activeBreakdowns[entry.breakdownId]

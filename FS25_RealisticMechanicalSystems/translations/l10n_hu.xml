@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Ne csatlakoztasd a diagnosztikai eszközt mozgó géphez."/>
         <text name="rms_diagnostic_plug_note_power" text="A motor maradhat leállítva: csak a gép akkumulátora nem lehet leválasztva."/>
         <text name="rms_diagnostic_scan_idle" text="Indítsd el az átvizsgálást a gép vezérlőegységeinek kiolvasásához."/>
+        <text name="rms_diagnostic_no_current" text="Egyik vezérlőegység sem válaszol: nincs áram."/>
         <text name="rms_diagnostic_scan_running" text="Átvizsgálás folyamatban: %d/%d rendszer"/>
         <text name="rms_diagnostic_scan_done" text="A rendszerek átvizsgálása befejeződött."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Az átvizsgálás megszakadt: az akkumulátort leválasztották."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Az átvizsgálás megszakadt: a gép áram nélkül maradt."/>
         <text name="rms_diagnostic_detected" text="Észlelt rendszerek: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Feszültség: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Nincs hibakód"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="A regenerálás folyamata"/>
         <text name="rms_diagnostic_regeneration_ash" text="A részecskeszűrő hamutartalma"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Gép állva"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Sebességváltó üresben"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor jár"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Hűtőfolyadék legalább %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Hűtőfolyadék %s felett"/>
         <text name="rms_diagnostic_regeneration_start" text="Indítás"/>
         <text name="rms_diagnostic_regeneration_stop" text="Leállítás"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerálás nem szükséges."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regenerálás folyamatban."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="A szűrőt tisztítani vagy cserélni kell."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Indítsa be a motort a regeneráláshoz."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Tegye üresbe a sebességváltót a regeneráláshoz."/>
+        <text name="rms_diagnostic_menu_actuation" text="Alkatrészek aktiválása"/>
+        <text name="rms_diagnostic_actuation_hint" text="Válassz ki egy vezérelni kívánt alkatrészt."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Nyomd meg a gombokat az alkatrész vezérléséhez, és ellenőrizd, hogy megfelelően működik-e."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Feltétel: motor leállítva, gép állva."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Feltétel: motor jár, gép állva."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Feltétel: gép állva."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Teszt állapota"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktiválva"/>
+        <text name="rms_diagnostic_actuation_off" text="Kikapcsolva"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktiválás"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Kikapcsolás"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Állítsa le a motort ehhez a teszthez."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Indítsa be a motort ehhez a teszthez."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-nyomás"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Hagyja bemelegedni a motort: a hűtőfolyadék még nem elég meleg."/>
         <text name="rms_diagnostic_ecu_label" text="Vezérlőegység:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

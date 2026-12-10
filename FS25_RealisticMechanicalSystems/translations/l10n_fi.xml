@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Älä kytke vianmäärityslaitetta liikkuvaan koneeseen."/>
         <text name="rms_diagnostic_plug_note_power" text="Moottori voi olla sammutettuna: vain koneen akun virtaa ei saa olla katkaistu."/>
         <text name="rms_diagnostic_scan_idle" text="Aloita skannaus lukeaksesi koneen ohjausyksiköt."/>
+        <text name="rms_diagnostic_no_current" text="Mikään ohjausyksikkö ei vastaa: ei virtaa."/>
         <text name="rms_diagnostic_scan_running" text="Skannaus käynnissä: %d/%d järjestelmää"/>
         <text name="rms_diagnostic_scan_done" text="Järjestelmien skannaus valmis."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Skannaus keskeytyi: akun virta katkaistiin."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Skannaus keskeytyi: koneesta katkesi virta."/>
         <text name="rms_diagnostic_detected" text="Havaitut järjestelmät: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Jännite: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Ei vikakoodia"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Regeneroinnin edistyminen"/>
         <text name="rms_diagnostic_regeneration_ash" text="Hiukkassuodattimen tuhkapitoisuus"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Kone pysäytettynä"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Vaihteisto vapaalla"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Moottori käynnissä"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Jäähdytysnesteen lämpötila vähintään %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Jäähdytysnesteen lämpötila yli %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Käynnistä"/>
         <text name="rms_diagnostic_regeneration_stop" text="Pysäytä"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerointia ei tarvita."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regenerointi käynnissä."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Suodatin on puhdistettava tai vaihdettava."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Käynnistä moottori regeneroinnin suorittamiseksi."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Kytke vaihteisto vapaalle regeneroinnin suorittamiseksi."/>
+        <text name="rms_diagnostic_menu_actuation" text="Komponenttien ohjaus"/>
+        <text name="rms_diagnostic_actuation_hint" text="Valitse ohjattava komponentti."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Paina painikkeita ohjataksesi komponenttia ja tarkista, että se toimii oikein."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Ehto: moottori sammutettuna, kone pysäytettynä."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Ehto: moottori käynnissä, kone pysäytettynä."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Ehto: kone pysäytettynä."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Testin tila"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktivoitu"/>
+        <text name="rms_diagnostic_actuation_off" text="Ei aktiivinen"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktivoi"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Poista käytöstä"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Sammuta moottori tätä testiä varten."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Käynnistä moottori tätä testiä varten."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-paine"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Anna moottorin lämmetä: jäähdytysneste ei ole vielä tarpeeksi lämmintä."/>
         <text name="rms_diagnostic_ecu_label" text="Ohjausyksikkö:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

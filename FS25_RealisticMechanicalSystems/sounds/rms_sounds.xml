@@ -89,6 +89,10 @@
         <volume indoor="0.3" outdoor="0.15" />
         <lowpassGain indoor="1.00" outdoor="0.50" />
     </preheatRelay>
+    <preheatRelayOutside file="sounds/preheatRelay.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" volumeScale="1.66" >
+        <volume indoor="0.10" outdoor="0.35" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </preheatRelayOutside>
     <hvContactor file="sounds/hvContactor.ogg" linkNode="0>" innerRadius="2.0" outerRadius="30.0" isLocalSound="true" supportsReverb="false" volumeScale="0.89" >
         <volume indoor="0.3" outdoor="0.15" />
         <lowpassGain indoor="1.00" outdoor="0.50" />

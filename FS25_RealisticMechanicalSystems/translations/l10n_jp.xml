@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="動いている車両にスキャンツールを接続しないでください。"/>
         <text name="rms_diagnostic_plug_note_power" text="エンジンは停止したままで構いません：車両のバッテリーを遮断しないでください。"/>
         <text name="rms_diagnostic_scan_idle" text="スキャンを開始して車両の制御ユニットを読み取ってください。"/>
+        <text name="rms_diagnostic_no_current" text="制御ユニットが応答しません：電流がありません。"/>
         <text name="rms_diagnostic_scan_running" text="スキャン中：%d / %d システム"/>
         <text name="rms_diagnostic_scan_done" text="システムスキャンが完了しました。"/>
-        <text name="rms_diagnostic_scan_interrupted" text="スキャン中断：バッテリーが遮断されました。"/>
+        <text name="rms_diagnostic_scan_interrupted" text="スキャン中断：機械の電源が失われました。"/>
         <text name="rms_diagnostic_detected" text="検出されたシステム：(%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="電圧：%s V"/>
         <text name="rms_diagnostic_no_fault" text="故障コードなし"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="再生の進行状況"/>
         <text name="rms_diagnostic_regeneration_ash" text="粒子状物質フィルターの灰の量"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="機械停止"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="変速機がニュートラル"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="エンジン作動中"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却水温 %s 以上"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却水温 %s より高い"/>
         <text name="rms_diagnostic_regeneration_start" text="開始"/>
         <text name="rms_diagnostic_regeneration_stop" text="停止"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="再生は不要です。"/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="再生中です。"/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="フィルターの清掃または交換が必要です。"/>
         <text name="rms_diagnostic_error_regeneration_engine" text="再生を行うにはエンジンを始動してください。"/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="再生を行うには変速機をニュートラルにしてください。"/>
+        <text name="rms_diagnostic_menu_actuation" text="部品の作動"/>
+        <text name="rms_diagnostic_actuation_hint" text="制御する部品を選択してください。"/>
+        <text name="rms_diagnostic_actuation_instruction" text="ボタンを押して部品を制御し、正しく作動するか確認してください。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="条件：エンジン停止、機械停止。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="条件：エンジン始動中、機械停止。"/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="条件：機械停止。"/>
+        <text name="rms_diagnostic_actuation_test_state" text="テスト状態"/>
+        <text name="rms_diagnostic_actuation_on" text="作動中"/>
+        <text name="rms_diagnostic_actuation_off" text="停止中"/>
+        <text name="rms_diagnostic_actuation_activate" text="作動"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="停止"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="このテストのためにエンジンを停止してください。"/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="このテストのためにエンジンを始動してください。"/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue圧力"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="エンジンを暖機してください：冷却水がまだ十分に温まっていません。"/>
         <text name="rms_diagnostic_ecu_label" text="制御ユニット："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>

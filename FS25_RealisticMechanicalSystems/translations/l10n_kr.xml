@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="움직이는 기계에 진단 장비를 연결하지 마십시오."/>
         <text name="rms_diagnostic_plug_note_power" text="엔진은 꺼져 있어도 됩니다: 기계의 배터리만 차단되지 않으면 됩니다."/>
         <text name="rms_diagnostic_scan_idle" text="스캔을 시작하여 기계의 제어 장치를 판독하십시오."/>
+        <text name="rms_diagnostic_no_current" text="응답하는 제어 장치가 없습니다: 전류가 없습니다."/>
         <text name="rms_diagnostic_scan_running" text="스캔 중: %d/%d 시스템"/>
         <text name="rms_diagnostic_scan_done" text="시스템 스캔이 완료되었습니다."/>
-        <text name="rms_diagnostic_scan_interrupted" text="스캔 중단: 배터리가 차단되었습니다."/>
+        <text name="rms_diagnostic_scan_interrupted" text="스캔 중단: 기계의 전원이 끊겼습니다."/>
         <text name="rms_diagnostic_detected" text="감지된 시스템: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="전압: %s V"/>
         <text name="rms_diagnostic_no_fault" text="고장 코드 없음"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="재생 진행 상황"/>
         <text name="rms_diagnostic_regeneration_ash" text="매연저감 필터 회분 함량"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="기계 정지 상태"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="변속기 중립"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="엔진 작동 중"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="열 교환액 온도 %s 이상"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="열 교환액 온도 %s 초과"/>
         <text name="rms_diagnostic_regeneration_start" text="시작"/>
         <text name="rms_diagnostic_regeneration_stop" text="정지"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="재생이 필요하지 않습니다."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="재생 중입니다."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="필터를 청소하거나 교체해야 합니다."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="재생을 하려면 엔진을 시동하십시오."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="재생을 하려면 변속기를 중립에 두십시오."/>
+        <text name="rms_diagnostic_menu_actuation" text="부품 작동"/>
+        <text name="rms_diagnostic_actuation_hint" text="제어할 부품을 선택하십시오."/>
+        <text name="rms_diagnostic_actuation_instruction" text="버튼을 눌러 부품을 제어하고 올바르게 작동하는지 확인하십시오."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="조건: 엔진 정지, 기계 정지 상태."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="조건: 엔진 작동 중, 기계 정지 상태."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="조건: 기계 정지 상태."/>
+        <text name="rms_diagnostic_actuation_test_state" text="테스트 상태"/>
+        <text name="rms_diagnostic_actuation_on" text="작동"/>
+        <text name="rms_diagnostic_actuation_off" text="해제"/>
+        <text name="rms_diagnostic_actuation_activate" text="작동"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="해제"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="이 테스트를 위해 엔진을 정지하십시오."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="이 테스트를 위해 엔진을 시동하십시오."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue 압력"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="엔진을 예열하십시오: 열 교환액이 아직 충분히 뜨겁지 않습니다."/>
         <text name="rms_diagnostic_ecu_label" text="제어 장치:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

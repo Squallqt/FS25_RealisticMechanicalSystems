@@ -1411,6 +1411,7 @@ RMS_Config = {
             PASSIVE_LOAD = 0.40,
             REGENERATION_MS = 1500000,
             REGENERATION_COOLANT = 70,
+            FORCED_REGENERATION_COOLANT = 60,
             REGENERATION_RPM_SHARE = 1500 / 2100,
             DERATE_LEVEL = 1.14,
             SERVICE_LEVEL = 1.44,
@@ -1559,6 +1560,14 @@ RMS_Config = {
         SCAN_DURATION_MS = 120000,
         CVT_CONTROLLERS_YEAR = 1996,
         SLIP_LIMIT_RATIO = 0.7,
+        ACTUATION = {
+            PREHEAT_MS = 15000,
+            FUEL_PRIMING_MS = 40000,
+            FUEL_PRIMING_PRESSURE = 150,
+            FUEL_RUNNING_PRESSURE = 80,
+            FUEL_RUNNING_LOW_PRESSURE = 70,
+            ADBLUE_PRESSURE = 900,
+        },
         ECUS = { "ENGINE", "INVERTER", "TRACTION_BATTERY", "CONVERTER", "CHARGER", "TRANSMISSION", "TRACTOR", "HITCH", "VALVES", "DASHBOARD" },
         FAULT_CODES = {
             ECU_MALFUNCTION = { ecu = "ENGINE", spn = 523612, warning = 12, critical = 12 },

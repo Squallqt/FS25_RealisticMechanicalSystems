@@ -216,7 +216,7 @@ function RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, isExcluded, 
 end
 
 RealisticMechanicalSystems.SAMPLE_NAMES = {
-    "starterRelayClick", "batteryClicking", "preheatRelay",
+    "starterRelayClick", "batteryClicking", "preheatRelay", "preheatRelayOutside",
     "hvContactor", "alarm", "warning", "transmissionShiftFailed", "gearDisengage", "powershiftClunk", "brakes",
     "parkBrakeLeverApply", "parkBrakeLeverRelease", "parkBrakeAutoApply", "parkBrakeAutoRelease", "parkBrakeSwitchOn",
     "parkBrakeSwitchOff", "fanReversalSwitch", "fanReversal", "parkBrakeTruckApply", "parkBrakeTruckRelease",

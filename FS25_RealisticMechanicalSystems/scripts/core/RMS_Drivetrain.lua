@@ -540,6 +540,10 @@ local function getEffectiveFourWheelDrive(vehicle, state)
     elseif effects.FOUR_WD_ENGAGE_FAILURE ~= nil then
         return false
     end
+    local actuated = RMS_DiagnosticTool.getActuatedState(vehicle, "FRONT_DRIVE")
+    if actuated ~= nil then
+        return actuated
+    end
     if state.diffLockEngaged and RMS_Drivetrain.getHasDriveManagement(vehicle) then
         return true
     end

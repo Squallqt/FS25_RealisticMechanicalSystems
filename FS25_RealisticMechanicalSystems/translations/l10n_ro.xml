@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Nu conecta echipamentul la un utilaj în mișcare."/>
         <text name="rms_diagnostic_plug_note_power" text="Motorul poate rămâne oprit: doar bateria utilajului nu trebuie să fie decuplată."/>
         <text name="rms_diagnostic_scan_idle" text="Pornește scanarea pentru a citi unitățile de comandă ale utilajului."/>
+        <text name="rms_diagnostic_no_current" text="Nicio unitate de comandă nu răspunde: lipsă curent."/>
         <text name="rms_diagnostic_scan_running" text="Scanare în curs: %d sisteme din %d"/>
         <text name="rms_diagnostic_scan_done" text="Scanare încheiată."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scanare întreruptă: bateria a fost decuplată."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scanare întreruptă: utilajul a rămas fără curent."/>
         <text name="rms_diagnostic_detected" text="Sisteme detectate: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tensiune: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Niciun cod de eroare"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Progresul regenerării"/>
         <text name="rms_diagnostic_regeneration_ash" text="Conținutul de cenușă al filtrului de particule"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Mașina oprită"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Cutia de viteze în neutru"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motorul pornit"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Lichid de răcire la %s sau mai mult"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Lichid de răcire peste %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Pornește"/>
         <text name="rms_diagnostic_regeneration_stop" text="Oprește"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerarea nu este necesară."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regenerare în curs."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filtrul trebuie curățat sau înlocuit."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Porniți motorul pentru a face regenerarea."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Puneți cutia de viteze în neutru pentru a face regenerarea."/>
+        <text name="rms_diagnostic_menu_actuation" text="Activarea componentelor"/>
+        <text name="rms_diagnostic_actuation_hint" text="Alege o componentă de comandat."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Apasă butoanele pentru a comanda componenta și verifică dacă funcționează corect."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Condiție: motor oprit, mașina oprită."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Condiție: motor pornit, mașina oprită."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Condiție: mașina oprită."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Starea testului"/>
+        <text name="rms_diagnostic_actuation_on" text="Activat"/>
+        <text name="rms_diagnostic_actuation_off" text="Dezactivat"/>
+        <text name="rms_diagnostic_actuation_activate" text="Activează"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Dezactivează"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Opriți motorul pentru acest test."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Porniți motorul pentru acest test."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Presiune AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Lăsați motorul să se încălzească: lichidul de răcire nu este încă suficient de cald."/>
         <text name="rms_diagnostic_ecu_label" text="Unitate de comandă:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

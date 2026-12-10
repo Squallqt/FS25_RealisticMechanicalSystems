@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Sluit de diagnoseapparatuur niet aan op een rijdende machine."/>
         <text name="rms_diagnostic_plug_note_power" text="De motor mag uit blijven: alleen de accu van de machine mag niet uitgeschakeld zijn."/>
         <text name="rms_diagnostic_scan_idle" text="Start de scan om de regeleenheden van de machine uit te lezen."/>
+        <text name="rms_diagnostic_no_current" text="Geen enkele regeleenheid reageert: geen stroom."/>
         <text name="rms_diagnostic_scan_running" text="Scan bezig: %d van %d systemen"/>
         <text name="rms_diagnostic_scan_done" text="Systeemscan voltooid."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scan onderbroken: de accu is uitgeschakeld."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scan onderbroken: de machine heeft geen stroom meer."/>
         <text name="rms_diagnostic_detected" text="Gevonden systemen: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spanning: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Geen foutcode"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Voortgang van de regeneratie"/>
         <text name="rms_diagnostic_regeneration_ash" text="Asgehalte van het roetfilter"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Machine stilstaand"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Versnellingsbak in neutraal"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor draait"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Koelvloeistof op %s of meer"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Koelvloeistof boven %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Starten"/>
         <text name="rms_diagnostic_regeneration_stop" text="Stoppen"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneratie niet nodig."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regeneratie bezig."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filter reinigen of vervangen."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Start de motor om de regeneratie uit te voeren."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Zet de versnellingsbak in neutraal om de regeneratie uit te voeren."/>
+        <text name="rms_diagnostic_menu_actuation" text="Componenten aansturen"/>
+        <text name="rms_diagnostic_actuation_hint" text="Kies een component om aan te sturen."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Druk op de knoppen om de component aan te sturen en controleer of hij goed werkt."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Voorwaarde: motor uit, machine stilstaand."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Voorwaarde: motor draait, machine stilstaand."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Voorwaarde: machine stilstaand."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Teststatus"/>
+        <text name="rms_diagnostic_actuation_on" text="Geactiveerd"/>
+        <text name="rms_diagnostic_actuation_off" text="Gedeactiveerd"/>
+        <text name="rms_diagnostic_actuation_activate" text="Activeren"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Deactiveren"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Zet de motor uit voor deze test."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Start de motor voor deze test."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-druk"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Laat de motor opwarmen: de koelvloeistof is nog niet warm genoeg."/>
         <text name="rms_diagnostic_ecu_label" text="Regeleenheid:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

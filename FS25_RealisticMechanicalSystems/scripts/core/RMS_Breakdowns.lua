@@ -228,7 +228,11 @@ RMS_Breakdowns.EffectApplicators.ENGINE_HARD_START_MODIFIER = {}
 RMS_Breakdowns.EffectApplicators.GLOW_PLUG_HARD_START_MODIFIER = {}
 
 RMS_Breakdowns.EffectApplicators.LIGHTS_FAILURE = {
-    apply = function(vehicle) RMS_Electrical.switchOffAllLights(vehicle, true) end
+    apply = function(vehicle)
+        if RMS_Electrical.getIsUnpowered(vehicle) then
+            RMS_Electrical.switchOffAllLights(vehicle, not vehicle.isServer)
+        end
+    end
 }
 
 local LIGHT_CIRCUITS = {

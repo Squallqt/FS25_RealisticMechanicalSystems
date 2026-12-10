@@ -249,7 +249,9 @@ function RMS_Exhaust.calculateParticulateFilterLoad(input)
     end
 
     local dt = input.dt
-    if (level >= 1 or input.regenerationMs > 0) and input.coolantTemperature >= config.REGENERATION_COOLANT then
+    local isWarm = input.isForced and input.coolantTemperature > config.FORCED_REGENERATION_COOLANT
+        or input.coolantTemperature >= config.REGENERATION_COOLANT
+    if (level >= 1 or input.regenerationMs > 0) and isWarm then
         local regenerationMs = input.regenerationMs + dt
         if regenerationMs >= config.REGENERATION_MS then
             -- the ash stays: the filter fills again sooner

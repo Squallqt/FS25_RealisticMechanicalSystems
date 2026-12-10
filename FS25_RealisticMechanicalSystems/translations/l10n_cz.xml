@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Nepřipojuj diagnostické zařízení ke stroji v pohybu."/>
         <text name="rms_diagnostic_plug_note_power" text="Motor může zůstat vypnutý: jen baterie stroje nesmí být odpojena."/>
         <text name="rms_diagnostic_scan_idle" text="Spusť skenování a načti řídicí jednotky stroje."/>
+        <text name="rms_diagnostic_no_current" text="Žádná řídicí jednotka neodpovídá: chybí proud."/>
         <text name="rms_diagnostic_scan_running" text="Probíhá skenování: %d z %d systémů"/>
         <text name="rms_diagnostic_scan_done" text="Skenování systémů dokončeno."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Skenování přerušeno: baterie byla odpojena."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Skenování přerušeno: stroj ztratil proud."/>
         <text name="rms_diagnostic_detected" text="Zjištěné systémy: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Napětí: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Žádný chybový kód"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Průběh regenerace"/>
         <text name="rms_diagnostic_regeneration_ash" text="Obsah popela ve filtru pevných částic"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Stroj stojí"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Převodovka v neutrálu"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor běží"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Chladicí kapalina alespoň %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Chladicí kapalina nad %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Spustit"/>
         <text name="rms_diagnostic_regeneration_stop" text="Zastavit"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerace není nutná."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Probíhá regenerace."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filtr je nutné vyčistit nebo vyměnit."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Nastartujte motor, aby bylo možné provést regeneraci."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Přeřaďte převodovku do neutrálu, aby bylo možné provést regeneraci."/>
+        <text name="rms_diagnostic_menu_actuation" text="Aktivace komponent"/>
+        <text name="rms_diagnostic_actuation_hint" text="Vyberte komponentu, kterou chcete ovládat."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Stiskněte tlačítka pro ovládání komponenty a zkontrolujte, zda funguje správně."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Podmínka: motor vypnutý, stroj stojí."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Podmínka: motor běží, stroj stojí."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Podmínka: stroj stojí."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Stav testu"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktivováno"/>
+        <text name="rms_diagnostic_actuation_off" text="Deaktivováno"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktivovat"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Deaktivovat"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Pro tento test vypněte motor."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Pro tento test nastartujte motor."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Tlak AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Nechte motor zahřát: chladicí kapalina ještě není dostatečně teplá."/>
         <text name="rms_diagnostic_ecu_label" text="Řídicí jednotka:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

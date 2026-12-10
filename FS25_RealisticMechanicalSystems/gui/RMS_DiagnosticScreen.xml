@@ -40,7 +40,11 @@
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
-            <Button profile="rms_diagMenuButton" id="menuEcuMaintenanceButton" position="0px -357.65px" onClick="onClickEcuMaintenancePage" text="$l10n_rms_diagnostic_menu_ecu_maintenance">
+            <Button profile="rms_diagMenuButton" id="menuActuationButton" position="0px -357.65px" onClick="onClickActuationPage" text="$l10n_rms_diagnostic_menu_actuation">
+                <Bitmap profile="rms_diagMenuButtonBg" />
+                <Bitmap profile="rms_diagMenuButtonLine" />
+            </Button>
+            <Button profile="rms_diagMenuButton" id="menuEcuMaintenanceButton" position="0px -410.42px" onClick="onClickEcuMaintenancePage" text="$l10n_rms_diagnostic_menu_ecu_maintenance">
                 <Bitmap profile="rms_diagMenuButtonBg" />
                 <Bitmap profile="rms_diagMenuButtonLine" />
             </Button>
@@ -182,7 +186,7 @@
 
                 <GuiElement profile="rms_diagDetail" id="measurementPanel">
                     <Text profile="rms_diagDetailTitle" id="measurementTitle" position="26.38px -20.52px" size="489.55px 26.38px" />
-                    <BoxLayout profile="rms_workshopStack" id="measurementLayout" position="0px -64.49px" size="542.31px 304.88px">
+                    <BoxLayout profile="rms_workshopStack" id="measurementLayout" position="0px -64.49px" size="542.31px 457.32px">
                         <GuiElement profile="rms_workshopBlock" id="measurementRowTemplate" size="542.31px 38.11px">
                             <Bitmap profile="rms_diagFreezeRowBg" name="background" />
                             <Text profile="rms_diagFreezeLabel" name="label" />
@@ -249,6 +253,39 @@
                     <Bitmap profile="rms_diagScanButtonBg" />
                 </Button>
                 <Button profile="rms_diagActionButton" id="regenerationStopButton" position="899.08px -556.97px" onClick="onClickStopRegeneration" text="$l10n_rms_diagnostic_regeneration_stop">
+                    <Bitmap profile="rms_diagScanButtonBg" />
+                </Button>
+            </GuiElement>
+
+            <GuiElement profile="rms_diagPage" id="actuationPage">
+                <SmoothList profile="rms_diagList" id="componentList" size="606.8px 615.6px">
+                    <ListItem profile="rms_diagMachineRow" name="componentRow">
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Text profile="rms_diagMachineName" name="componentName" />
+                        <Text profile="rms_diagMachineState" name="componentEcu" />
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="rms_diagSliderBox" id="componentSlider" position="612.67px -5.86px" size="4.4px 603.87px">
+                    <Slider profile="rms_diagSlider" dataElementId="componentList" />
+                </ThreePartBitmap>
+
+                <GuiElement profile="rms_diagDetail" id="actuationPanel">
+                    <Text profile="rms_diagDetailTitle" id="actuationTitle" position="26.38px -20.52px" size="489.55px 26.38px" />
+                    <Text profile="rms_diagNote" id="actuationInstruction" position="26.38px -64.49px" size="489.55px 87.95px" textMaxNumLines="5" />
+                    <BoxLayout profile="rms_workshopStack" position="0px -167.06px" size="542.31px 76.22px">
+                        <GuiElement profile="rms_workshopBlock" id="actuationRowTemplate" size="542.31px 38.11px">
+                            <Bitmap profile="rms_diagFreezeRowBg" name="background" />
+                            <Text profile="rms_diagFreezeLabel" name="label" />
+                            <Text profile="rms_diagFreezeValue" name="value" />
+                        </GuiElement>
+                    </BoxLayout>
+                </GuiElement>
+
+                <Button profile="rms_diagActionButton" id="deactivateButton" position="656.64px -556.97px" onClick="onClickDeactivate" text="$l10n_rms_diagnostic_actuation_deactivate">
+                    <Bitmap profile="rms_diagScanButtonBg" />
+                </Button>
+                <Button profile="rms_diagActionButton" id="activateButton" position="899.08px -556.97px" onClick="onClickActivate" text="$l10n_rms_diagnostic_actuation_activate">
                     <Bitmap profile="rms_diagScanButtonBg" />
                 </Button>
             </GuiElement>

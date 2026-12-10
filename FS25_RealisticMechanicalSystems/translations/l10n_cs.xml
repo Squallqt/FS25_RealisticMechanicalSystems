@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="请勿将检测设备连接到行驶中的机器。"/>
         <text name="rms_diagnostic_plug_note_power" text="发动机可保持停止运转：只需机器的电池未断开。"/>
         <text name="rms_diagnostic_scan_idle" text="开始扫描以读取机器的控制单元。"/>
+        <text name="rms_diagnostic_no_current" text="没有控制单元响应：无电流。"/>
         <text name="rms_diagnostic_scan_running" text="正在扫描：%d / %d个系统"/>
         <text name="rms_diagnostic_scan_done" text="系统扫描完成。"/>
-        <text name="rms_diagnostic_scan_interrupted" text="扫描中断：电池已断开。"/>
+        <text name="rms_diagnostic_scan_interrupted" text="扫描中断：机器断电。"/>
         <text name="rms_diagnostic_detected" text="检测到的系统：(%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="电压：%s V"/>
         <text name="rms_diagnostic_no_fault" text="无故障码"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="再生进度"/>
         <text name="rms_diagnostic_regeneration_ash" text="颗粒捕集器灰分含量"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="机器停止"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="变速箱处于空挡"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="发动机运转"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却液温度不低于 %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却液温度高于 %s"/>
         <text name="rms_diagnostic_regeneration_start" text="开始"/>
         <text name="rms_diagnostic_regeneration_stop" text="停止"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="无需再生。"/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="正在再生。"/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="需要清洁或更换捕集器。"/>
         <text name="rms_diagnostic_error_regeneration_engine" text="请启动发动机以进行再生。"/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="请将变速箱置于空挡以进行再生。"/>
+        <text name="rms_diagnostic_menu_actuation" text="部件激活"/>
+        <text name="rms_diagnostic_actuation_hint" text="选择要控制的部件。"/>
+        <text name="rms_diagnostic_actuation_instruction" text="按下按钮控制该部件，并检查其是否正常工作。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="条件：发动机关闭，机器停止。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="条件：发动机运转，机器停止。"/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="条件：机器停止。"/>
+        <text name="rms_diagnostic_actuation_test_state" text="测试状态"/>
+        <text name="rms_diagnostic_actuation_on" text="已激活"/>
+        <text name="rms_diagnostic_actuation_off" text="已停用"/>
+        <text name="rms_diagnostic_actuation_activate" text="激活"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="停用"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="请关闭发动机以进行此测试。"/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="请启动发动机以进行此测试。"/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue压力"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="请让发动机预热：冷却液温度尚不够高。"/>
         <text name="rms_diagnostic_ecu_label" text="控制单元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>

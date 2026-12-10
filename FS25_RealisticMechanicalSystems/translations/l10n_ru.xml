@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Не подключайте оборудование к движущейся машине."/>
         <text name="rms_diagnostic_plug_note_power" text="Двигатель может оставаться заглушённым: только масса машины не должна быть отключена."/>
         <text name="rms_diagnostic_scan_idle" text="Запустите сканирование, чтобы считать блоки управления машины."/>
+        <text name="rms_diagnostic_no_current" text="Ни один блок управления не отвечает: нет тока."/>
         <text name="rms_diagnostic_scan_running" text="Идёт сканирование: %d из %d систем"/>
         <text name="rms_diagnostic_scan_done" text="Сканирование систем завершено."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Сканирование прервано: масса отключена."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Сканирование прервано: машина осталась без тока."/>
         <text name="rms_diagnostic_detected" text="Обнаружено систем: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Напряжение: %s В"/>
         <text name="rms_diagnostic_no_fault" text="Нет кодов ошибок"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Ход регенерации"/>
         <text name="rms_diagnostic_regeneration_ash" text="Содержание золы в сажевом фильтре"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Машина остановлена"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Коробка передач в нейтрали"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Двигатель работает"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Охлаждающая жидкость не ниже %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Охлаждающая жидкость выше %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Запустить"/>
         <text name="rms_diagnostic_regeneration_stop" text="Остановить"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Регенерация не требуется."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Идёт регенерация."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Фильтр нужно очистить или заменить."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Запустите двигатель, чтобы выполнить регенерацию."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Переведите коробку передач в нейтраль, чтобы выполнить регенерацию."/>
+        <text name="rms_diagnostic_menu_actuation" text="Активация компонентов"/>
+        <text name="rms_diagnostic_actuation_hint" text="Выберите компонент для управления."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Нажимайте кнопки, чтобы управлять компонентом, и проверьте, правильно ли он работает."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Условие: двигатель заглушен, машина остановлена."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Условие: двигатель работает, машина остановлена."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Условие: машина остановлена."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Состояние теста"/>
+        <text name="rms_diagnostic_actuation_on" text="Активировано"/>
+        <text name="rms_diagnostic_actuation_off" text="Деактивировано"/>
+        <text name="rms_diagnostic_actuation_activate" text="Активировать"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Деактивировать"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Заглушите двигатель для этого теста."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Запустите двигатель для этого теста."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Давление AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Дайте двигателю прогреться: охлаждающая жидкость ещё недостаточно горячая."/>
         <text name="rms_diagnostic_ecu_label" text="Блок управления:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

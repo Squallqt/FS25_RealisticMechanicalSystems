@@ -9,6 +9,7 @@ local SHARED_ERRORS = {
     access = "rms_charger_error_access",
     moving = "rms_charger_error_moving",
     power = "rms_battery_isolator_open",
+    current = "rms_diagnostic_no_current",
     money = "shop_messageNotEnoughMoneyToBuy",
     regeneration_not_needed = "rms_diagnostic_regeneration_state_not_needed",
     regeneration_automatic = "rms_diagnostic_regeneration_state_automatic",
@@ -27,15 +28,15 @@ end
 -- @param table? target machine to plug into, nil for the other actions and in a reply
 -- @param integer action RMS_DiagnosticTool.ACTION
 -- @param string? result reply of the server, "ok", a result of the clearing or an error code
--- @param string? ecu controller whose codes to clear, nil for all
+-- @param string? argument controller whose codes to clear (nil for all) or component to switch
 -- @return table self instance of event
-function RMS_DiagnosticRequestEvent.new(tool, target, action, result, ecu)
+function RMS_DiagnosticRequestEvent.new(tool, target, action, result, argument)
     local self = RMS_DiagnosticRequestEvent.emptyNew()
     self.tool = tool
     self.target = target
     self.action = action
     self.result = result or ""
-    self.ecu = ecu or ""
+    self.argument = argument or ""
     return self
 end
 
@@ -43,18 +44,18 @@ end
 function RMS_DiagnosticRequestEvent:writeStream(streamId)
     NetworkUtil.writeNodeObject(streamId, self.tool)
     NetworkUtil.writeNodeObject(streamId, self.target)
-    streamWriteUIntN(streamId, self.action, 3)
+    streamWriteUIntN(streamId, self.action, 4)
     streamWriteString(streamId, self.result)
-    streamWriteString(streamId, self.ecu)
+    streamWriteString(streamId, self.argument)
 end
 
 ---
 function RMS_DiagnosticRequestEvent:readStream(streamId, connection)
     self.tool = NetworkUtil.readNodeObject(streamId)
     self.target = NetworkUtil.readNodeObject(streamId)
-    self.action = streamReadUIntN(streamId, 3)
+    self.action = streamReadUIntN(streamId, 4)
     self.result = streamReadString(streamId)
-    self.ecu = streamReadString(streamId)
+    self.argument = streamReadString(streamId)
     self:run(connection)
 end
 
@@ -90,11 +91,13 @@ function RMS_DiagnosticRequestEvent:run(connection)
         elseif self.action == action.RENEW then
             result = RMS_DiagnosticTool.renewLicence(self.tool)
         elseif self.action == action.CLEAR then
-            result = RMS_DiagnosticTool.clearCodes(self.tool, self.ecu ~= "" and self.ecu or nil)
+            result = RMS_DiagnosticTool.clearCodes(self.tool, self.argument ~= "" and self.argument or nil)
         elseif self.action == action.REGENERATE then
             result = RMS_DiagnosticTool.startRegeneration(self.tool)
         elseif self.action == action.STOP_REGENERATION then
             result = RMS_DiagnosticTool.stopRegeneration(self.tool)
+        elseif self.action == action.ACTIVATE or self.action == action.DEACTIVATE then
+            result = RMS_DiagnosticTool.actuate(self.tool, self.argument, self.action == action.ACTIVATE)
         elseif self.target ~= nil and self.tool:getIsSynchronized() and self.target:getIsSynchronized() then
             result = RMS_DiagnosticTool.plug(self.tool, self.target)
             if result == "ok" and RMS_DiagnosticTool.getIsPowered(self.target) then
@@ -109,7 +112,7 @@ end
 -- @param table tool diagnostic trolley
 -- @param table? target machine to plug into
 -- @param integer action RMS_DiagnosticTool.ACTION
--- @param string? ecu controller whose codes to clear, nil for all
-function RMS_DiagnosticRequestEvent.send(tool, target, action, ecu)
-    g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, ecu))
+-- @param string? argument controller whose codes to clear (nil for all) or component to switch
+function RMS_DiagnosticRequestEvent.send(tool, target, action, argument)
+    g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, argument))
 end

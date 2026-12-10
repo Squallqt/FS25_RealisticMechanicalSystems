@@ -618,6 +618,10 @@ local function commitNode(vehicle, node, spec, dt, days)
     spec.systemVoltageV = spec.systemVoltageV + alpha * (node.voltageV - spec.systemVoltageV)
     spec.electricalBalance = node
     RMS_Electrical.updateWarnings(vehicle, node, dt)
+    -- a charger that stops feeding a battery too weak to crank leaves the lamps dark
+    if RMS_Electrical.getIsUnpowered(vehicle) then
+        RMS_Electrical.switchOffAllLights(vehicle, false)
+    end
 end
 
 ---Returns the machine linked by cables, unlinked once one of them moves
@@ -791,12 +795,36 @@ function RMS_Electrical.getIsStarterOverheated(vehicle)
     return vehicle.spec_RealisticMechanicalSystems.starterHeatK > C.STARTER_PERMISSIBLE_RISE_K / (1 - math.exp(-cycleS / coolingS))
 end
 
----Tells whether no lamp of a machine gets any current
+---Tells whether a fault other than a battery too weak to crank cuts the current to the lamps
+-- @param table vehicle vehicle
+-- @return boolean isCut true when one does
+local function getIsWiringCut(vehicle)
+    local registry = RMS_Breakdowns.BreakdownRegistry
+    for breakdownId, breakdown in pairs(vehicle:getActiveBreakdowns()) do
+        if breakdownId ~= "DEAD_BATTERY" and breakdown.isActive then
+            for _, effect in ipairs(RMS_Utils.getBranchItems(registry[breakdownId].stages[breakdown.stage].effects, breakdown)) do
+                if effect.id == "LIGHTS_FAILURE" then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+---Tells whether no lamp nor controller of a machine gets any current, on the server and on a client
 -- @param table vehicle vehicle
 -- @return boolean isUnpowered true when none does
 function RMS_Electrical.getIsUnpowered(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    return spec.batteryIsolated or spec.activeEffects.LIGHTS_FAILURE ~= nil
+    if spec.batteryIsolated then
+        return true
+    end
+    if spec.activeEffects.LIGHTS_FAILURE == nil then
+        return false
+    end
+    -- a charger feeding the circuit lights it whatever the battery can crank
+    return not RMS_BatteryCharger.getIsSupplying(RMS_BatteryCharger.getConnectedCharger(vehicle), vehicle) or getIsWiringCut(vehicle)
 end
 
 ---Tells whether the lights of a machine stay off whatever asks for them
@@ -819,7 +847,7 @@ function RMS_Electrical.switchOffAllLights(vehicle, noEventSend)
         return
     end
     if vehicle:getLightsTypesMask() ~= 0 then
-        vehicle:setLightsTypesMask(0, true, noEventSend)
+        vehicle:setLightsTypesMask(0, false, noEventSend)
     end
     if vehicle:getBeaconLightsVisibility() then
         vehicle:setBeaconLightsVisibility(false, true, noEventSend)

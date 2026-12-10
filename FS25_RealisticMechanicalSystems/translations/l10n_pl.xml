@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Nie podłączaj urządzenia diagnostycznego do maszyny w ruchu."/>
         <text name="rms_diagnostic_plug_note_power" text="Silnik może pozostać wyłączony: tylko akumulator maszyny nie może być odłączony."/>
         <text name="rms_diagnostic_scan_idle" text="Uruchom skanowanie, aby odczytać sterowniki maszyny."/>
+        <text name="rms_diagnostic_no_current" text="Żaden sterownik nie odpowiada: brak prądu."/>
         <text name="rms_diagnostic_scan_running" text="Skanowanie w toku: %d z %d systemów"/>
         <text name="rms_diagnostic_scan_done" text="Skanowanie systemów zakończone."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Skanowanie przerwane: akumulator został odłączony."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Skanowanie przerwane: maszyna straciła zasilanie."/>
         <text name="rms_diagnostic_detected" text="Wykryte systemy: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Napięcie: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Brak kodów błędów"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Postęp regeneracji"/>
         <text name="rms_diagnostic_regeneration_ash" text="Zawartość popiołu w filtrze cząstek stałych"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Maszyna zatrzymana"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Skrzynia biegów na luzie"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Silnik pracuje"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Płyn chłodzący co najmniej %s"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Płyn chłodzący powyżej %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Uruchom"/>
         <text name="rms_diagnostic_regeneration_stop" text="Zatrzymaj"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneracja niepotrzebna."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regeneracja w toku."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filtr do wyczyszczenia lub wymiany."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Uruchom silnik, aby przeprowadzić regenerację."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Ustaw skrzynię biegów na luz, aby przeprowadzić regenerację."/>
+        <text name="rms_diagnostic_menu_actuation" text="Aktywacja podzespołów"/>
+        <text name="rms_diagnostic_actuation_hint" text="Wybierz podzespół do sterowania."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Naciśnij przyciski, aby sterować podzespołem, i sprawdź, czy działa prawidłowo."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Warunek: silnik wyłączony, maszyna zatrzymana."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Warunek: silnik pracuje, maszyna zatrzymana."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Warunek: maszyna zatrzymana."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Stan testu"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktywny"/>
+        <text name="rms_diagnostic_actuation_off" text="Nieaktywny"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktywuj"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Dezaktywuj"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Wyłącz silnik na czas tego testu."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Uruchom silnik na czas tego testu."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Ciśnienie AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Pozwól silnikowi się rozgrzać: płyn chłodzący nie jest jeszcze wystarczająco ciepły."/>
         <text name="rms_diagnostic_ecu_label" text="Sterownik:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

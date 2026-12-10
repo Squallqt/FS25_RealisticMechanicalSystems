@@ -395,18 +395,27 @@ function RMS_BatteryCharger.tryStart(charger, target, requester, restoring, mode
     return "ok"
 end
 
+---Tells whether a charger feeds the circuit of its target, on the server and on a client
+-- @param table? charger charger connected to the target, nil for none
+-- @param table target machine
+-- @return boolean isSupplying true while it gives current
+function RMS_BatteryCharger.getIsSupplying(charger, target)
+    local spec = getSpec(charger)
+    return spec ~= nil and spec.state == RMS_BatteryCharger.STATE.CHARGING
+        and (spec.mode ~= RMS_BatteryCharger.MODE.START or not target:getIsMotorStarted())
+end
+
 ---Returns the current the charger gives its target
 -- @param table target machine
 -- @param boolean isCranking true while the machine cranks
 -- @return float current current (A)
 function RMS_BatteryCharger.getAvailableCurrent(target, isCranking)
     local charger = target.spec_RealisticMechanicalSystems.batteryCharger
-    local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
-    if spec.state ~= RMS_BatteryCharger.STATE.CHARGING then return 0 end
+    if not RMS_BatteryCharger.getIsSupplying(charger, target) then return 0 end
     -- A pending disconnect must supply no current
     if RMS_BatteryCharger.validate(charger, target) ~= "ok" then return 0 end
+    local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
     if spec.mode == RMS_BatteryCharger.MODE.START then
-        if target:getIsMotorStarted() then return 0 end
         return isCranking and RMS_BatteryCharger.START_CURRENT_A or spec.maxCurrent
     end
     local rating = target.spec_RealisticMechanicalSystems.electricalRating

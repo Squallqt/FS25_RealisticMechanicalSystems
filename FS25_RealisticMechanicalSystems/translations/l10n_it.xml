@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Non collegare lo strumento a una macchina in movimento."/>
         <text name="rms_diagnostic_plug_note_power" text="Il motore può restare spento: solo la batteria della macchina non deve essere scollegata."/>
         <text name="rms_diagnostic_scan_idle" text="Avvia la scansione per leggere le centraline della macchina."/>
+        <text name="rms_diagnostic_no_current" text="Nessuna centralina risponde: manca la corrente."/>
         <text name="rms_diagnostic_scan_running" text="Scansione in corso: %d sistemi su %d"/>
         <text name="rms_diagnostic_scan_done" text="Scansione completata."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scansione interrotta: la batteria è stata scollegata."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scansione interrotta: la macchina è rimasta senza corrente."/>
         <text name="rms_diagnostic_detected" text="Sistemi rilevati: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tensione: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Nessun codice di errore"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Avanzamento della rigenerazione"/>
         <text name="rms_diagnostic_regeneration_ash" text="Contenuto di ceneri del filtro antiparticolato"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Macchina ferma"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Cambio in folle"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motore in moto"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Liquido di raffreddamento a %s o più"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Liquido di raffreddamento sopra %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Avvia"/>
         <text name="rms_diagnostic_regeneration_stop" text="Arresta"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Rigenerazione non necessaria."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Rigenerazione in corso."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filtro da pulire o sostituire."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Avviare il motore per eseguire la rigenerazione."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Mettere il cambio in folle per eseguire la rigenerazione."/>
+        <text name="rms_diagnostic_menu_actuation" text="Attivazione componenti"/>
+        <text name="rms_diagnostic_actuation_hint" text="Scegli un componente da comandare."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Premi i pulsanti per comandare il componente e verifica che funzioni correttamente."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Condizione: motore spento, macchina ferma."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Condizione: motore acceso, macchina ferma."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Condizione: macchina ferma."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Stato del test"/>
+        <text name="rms_diagnostic_actuation_on" text="Attivato"/>
+        <text name="rms_diagnostic_actuation_off" text="Disattivato"/>
+        <text name="rms_diagnostic_actuation_activate" text="Attiva"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Disattiva"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Spegnere il motore per questo test."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Avviare il motore per questo test."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Pressione AdBlue"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Lasciare scaldare il motore: il liquido di raffreddamento non è ancora abbastanza caldo."/>
         <text name="rms_diagnostic_ecu_label" text="Centralina:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

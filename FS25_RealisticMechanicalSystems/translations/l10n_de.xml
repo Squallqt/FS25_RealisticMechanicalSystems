@@ -1004,9 +1004,10 @@
         <text name="rms_diagnostic_plug_note_moving" text="Schließe das Diagnosegerät nicht an eine fahrende Maschine an."/>
         <text name="rms_diagnostic_plug_note_power" text="Der Motor kann aus bleiben: Nur die Batterie der Maschine darf nicht getrennt sein."/>
         <text name="rms_diagnostic_scan_idle" text="Starte den Scan, um die Steuergeräte der Maschine auszulesen."/>
+        <text name="rms_diagnostic_no_current" text="Kein Steuergerät antwortet: kein Strom."/>
         <text name="rms_diagnostic_scan_running" text="Scan läuft: %d von %d Systemen"/>
         <text name="rms_diagnostic_scan_done" text="Systemscan abgeschlossen."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scan unterbrochen: Die Batterie wurde getrennt."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scan unterbrochen: Die Maschine hat keinen Strom mehr."/>
         <text name="rms_diagnostic_detected" text="Erkannte Systeme: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spannung: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Kein Fehlercode"/>
@@ -1051,8 +1052,9 @@
         <text name="rms_diagnostic_regeneration_progress" text="Fortschritt der Regeneration"/>
         <text name="rms_diagnostic_regeneration_ash" text="Aschebeladung des Partikelfilters"/>
         <text name="rms_diagnostic_regeneration_step_stop" text="Maschine im Stillstand"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Getriebe in Neutralstellung"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor läuft"/>
-        <text name="rms_diagnostic_regeneration_step_coolant" text="Kühlmittel bei %s oder mehr"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kühlmittel über %s"/>
         <text name="rms_diagnostic_regeneration_start" text="Starten"/>
         <text name="rms_diagnostic_regeneration_stop" text="Stoppen"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneration nicht erforderlich."/>
@@ -1061,6 +1063,21 @@
         <text name="rms_diagnostic_regeneration_state_running" text="Regeneration läuft."/>
         <text name="rms_diagnostic_regeneration_state_blocked" text="Filter reinigen oder ersetzen."/>
         <text name="rms_diagnostic_error_regeneration_engine" text="Motor starten, um die Regeneration durchzuführen."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Getriebe in Neutralstellung bringen, um die Regeneration durchzuführen."/>
+        <text name="rms_diagnostic_menu_actuation" text="Ansteuerung von Komponenten"/>
+        <text name="rms_diagnostic_actuation_hint" text="Wähle eine Komponente, die du ansteuern willst."/>
+        <text name="rms_diagnostic_actuation_instruction" text="Drücke die Tasten, um die Komponente anzusteuern, und prüfe, ob sie richtig arbeitet."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Bedingung: Motor aus, Maschine im Stillstand."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Bedingung: Motor läuft, Maschine im Stillstand."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Bedingung: Maschine im Stillstand."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Teststatus"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktiviert"/>
+        <text name="rms_diagnostic_actuation_off" text="Deaktiviert"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktivieren"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Deaktivieren"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Motor für diesen Test abstellen."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Motor für diesen Test starten."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-Druck"/>
         <text name="rms_diagnostic_error_regeneration_cold" text="Motor warmlaufen lassen: Das Kühlmittel ist noch nicht warm genug."/>
         <text name="rms_diagnostic_ecu_label" text="Steuergerät:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>

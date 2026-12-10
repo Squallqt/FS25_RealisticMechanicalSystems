@@ -7,13 +7,15 @@ RMS_DiagnosticTool.SPEC_TABLE_NAME = "spec_" .. RMS_DiagnosticTool.SPEC_NAME
 RMS_DiagnosticTool.CONFIGURATION = "rmsDiagnosticPc"
 RMS_DiagnosticTool.PC_OPTION = 2
 RMS_DiagnosticTool.LICENCE_MONTHS = 12
-RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5, REGENERATE = 6, STOP_REGENERATION = 7 }
+RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5, REGENERATE = 6, STOP_REGENERATION = 7,
+    ACTIVATE = 8, DEACTIVATE = 9 }
 RMS_DiagnosticTool.SCAN = { NONE = 0, RUNNING = 1, DONE = 2, INTERRUPTED = 3 }
 
 local CONFIGURATION_KEY = "vehicle.rmsDiagnosticTool.rmsDiagnosticPcConfigurations.rmsDiagnosticPcConfiguration"
 local WORN_PARTS = { ELECTRIC_MOTOR_BEARING_WEAR = true }
 local getIsAlive = RMS_BatteryCharger.getIsAlive
 local getDistanceToMachine = RMS_BatteryCharger.getDistanceToMachine
+local actuatingTools = {}
 
 ---Returns the diagnostic specialization of a vehicle, nil without one
 -- @param table vehicle vehicle
@@ -93,6 +95,7 @@ function RMS_DiagnosticTool:onDelete()
     if self.isServer and self[RMS_DiagnosticTool.SPEC_TABLE_NAME].dirtyFlag ~= nil then
         RMS_DiagnosticTool.unplug(self)
     end
+    actuatingTools[self] = nil
 end
 
 ---Returns why the PC may not be plugged into a machine, "ok" when it may
@@ -150,6 +153,7 @@ end
 ---Unplugs the PC of a trolley, on the server
 -- @param table tool trolley
 function RMS_DiagnosticTool.unplug(tool)
+    RMS_DiagnosticTool.endActuation(tool)
     local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local target = spec.target
     if target ~= nil then
@@ -288,6 +292,7 @@ function RMS_DiagnosticTool:onUpdate()
             if fuelState.isForcedRegeneration and math.abs(spec.target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
                 fuelState.isForcedRegeneration = false
             end
+            RMS_DiagnosticTool.updateActuation(self)
             self:raiseActive()
         end
     end
@@ -321,11 +326,21 @@ function RMS_DiagnosticTool.getSpnName(spn)
     return g_i18n:getText("rms_diagnostic_spn_" .. spn)
 end
 
----Tells whether the battery isolator of a machine is closed
+---Returns why the controllers of a machine do not answer, on the server and on a client
 -- @param table target machine
--- @return boolean isPowered true when the isolator is closed
+-- @return string? reason "power" with the battery isolator open, "current" without current, nil when they answer
+function RMS_DiagnosticTool.getPowerFault(target)
+    if target.spec_RealisticMechanicalSystems.batteryIsolated then
+        return "power"
+    end
+    return RMS_Electrical.getIsUnpowered(target) and "current" or nil
+end
+
+---Tells whether the controllers of a machine answer the PC
+-- @param table target machine
+-- @return boolean isPowered true when they answer
 function RMS_DiagnosticTool.getIsPowered(target)
-    return not target.spec_RealisticMechanicalSystems.batteryIsolated
+    return RMS_DiagnosticTool.getPowerFault(target) == nil
 end
 
 ---Returns the engine speed the controllers read: running, turned by the starter, or still
@@ -481,6 +496,61 @@ local function readLevelSwitch(isFitted, getIsLow, vehicle)
     return getIsLow(vehicle)
 end
 
+---Tells whether a fault of a machine has come out, a dormant one doing nothing yet
+-- @param table target machine
+-- @param string breakdownId breakdown
+-- @return boolean isActive true once it acts
+local function getIsFaultActive(target, breakdownId)
+    local breakdown = target:getActiveBreakdowns()[breakdownId]
+    return breakdown ~= nil and breakdown.isActive
+end
+
+---Returns the fuel supply pressure the engine controller reads, nil without the supply pump
+-- @param table vehicle machine
+-- @return float? pressure pressure (kPa)
+function RMS_DiagnosticTool.getFuelSupplyPressure(vehicle)
+    local definition = RMS_Breakdowns.BreakdownRegistry.FUEL_PUMP_MALFUNCTION
+    if not definition.isApplicable(vehicle) then
+        return nil
+    end
+    local C = RMS_Config.DIAGNOSTIC.ACTUATION
+    local pressure, lowPressure
+    if vehicle:getIsMotorStarted() then
+        pressure, lowPressure = C.FUEL_RUNNING_PRESSURE, C.FUEL_RUNNING_LOW_PRESSURE
+    elseif RMS_DiagnosticTool.getActuatedState(vehicle, "FUEL_PUMP") then
+        pressure, lowPressure = C.FUEL_PRIMING_PRESSURE, C.FUEL_PRIMING_PRESSURE
+    else
+        return 0
+    end
+    if getIsFaultActive(vehicle, "FUEL_PUMP_MALFUNCTION") then
+        -- a worn pump stays under the healthy figure, lower at each stage
+        return lowPressure * (1 - vehicle:getActiveBreakdowns().FUEL_PUMP_MALFUNCTION.stage / (#definition.stages + 1))
+    end
+    return pressure
+end
+
+---Returns the AdBlue pressure the engine controller reads, nil without AdBlue
+-- @param table vehicle machine
+-- @return float? pressure pressure (kPa)
+function RMS_DiagnosticTool.getAdBluePressure(vehicle)
+    if not RMS_Breakdowns.BreakdownRegistry.ADBLUE_PUMP_FAILURE.isApplicable(vehicle) then
+        return nil
+    end
+    local isPumping = vehicle:getIsMotorStarted() or RMS_DiagnosticTool.getActuatedState(vehicle, "ADBLUE_PUMP") == true
+    local hasFluid = (RMS_AdBlue.getLevel(vehicle) or 0) > 0
+    return isPumping and hasFluid and not getIsFaultActive(vehicle, "ADBLUE_PUMP_FAILURE") and RMS_Config.DIAGNOSTIC.ACTUATION.ADBLUE_PRESSURE or 0
+end
+
+---Returns the fan speed the engine controller reads, nil without a fan it drives
+-- @param table vehicle machine
+-- @return float? rpm fan speed (rpm)
+function RMS_DiagnosticTool.getFanSpeed(vehicle)
+    if RMS_Utils.getFanDrive(vehicle) ~= "ELECTRONIC" then
+        return nil
+    end
+    return RMS_DiagnosticTool.getEngineSpeed(vehicle) * vehicle.spec_RealisticMechanicalSystems.fanClutchHealth
+end
+
 ---Measurements the controllers read live, in the order of the page; one with a code takes its controller and name from it
 local MEASUREMENTS = {
     { ecu = "ENGINE", label = "rms_diagnostic_freeze_engine_speed", unit = "rpm",
@@ -493,6 +563,10 @@ local MEASUREMENTS = {
             RealisticMechanicalSystems.getIsCoolantLevelLow, vehicle)
     end },
     { code = "OIL_PRESSURE", unit = "pressure", read = function(vehicle) return RMS_DiagnosticTool.getOilPressure(vehicle) end },
+    { code = "FUEL_PUMP_MALFUNCTION", unit = "pressure", read = function(vehicle) return RMS_DiagnosticTool.getFuelSupplyPressure(vehicle) end },
+    { code = "FAN_CLUTCH_FAILURE", unit = "rpm", read = function(vehicle) return RMS_DiagnosticTool.getFanSpeed(vehicle) end },
+    { ecu = "ENGINE", label = "rms_diagnostic_adblue_pressure", unit = "pressure",
+        read = function(vehicle) return RMS_DiagnosticTool.getAdBluePressure(vehicle) end },
     { code = "ADBLUE_TANK_LEVEL", unit = "percent", read = function(vehicle)
         local level = RMS_AdBlue.getLevel(vehicle)
         return level ~= nil and level * 100 or nil
@@ -793,10 +867,11 @@ end
 ---Returns the codes the controllers of a machine hold, nil without power
 -- @param table target machine
 -- @return table? codes fault entries, nil without power
--- @return string? reason "power" without power
+-- @return string? reason "power" or "current" without power
 function RMS_DiagnosticTool.readFaultCodes(target)
-    if not RMS_DiagnosticTool.getIsPowered(target) then
-        return nil, "power"
+    local fault = RMS_DiagnosticTool.getPowerFault(target)
+    if fault ~= nil then
+        return nil, fault
     end
     local registry = RMS_Breakdowns.BreakdownRegistry
     local critical = RMS_Breakdowns.COLORS.CRITICAL
@@ -880,9 +955,9 @@ function RMS_DiagnosticTool.startScan(tool)
     if spec.target == nil then
         return "unplugged"
     end
-    local codes = RMS_DiagnosticTool.readFaultCodes(spec.target)
+    local codes, fault = RMS_DiagnosticTool.readFaultCodes(spec.target)
     if codes == nil then
-        return "power"
+        return fault
     end
     RMS_FaultMemory.update(spec.target)
     spec.scanState = RMS_DiagnosticTool.SCAN.RUNNING
@@ -908,8 +983,9 @@ function RMS_DiagnosticTool.clearCodes(tool, ecu)
     if target == nil then
         return "unplugged"
     end
-    if not RMS_DiagnosticTool.getIsPowered(target) then
-        return "power"
+    local fault = RMS_DiagnosticTool.getPowerFault(target)
+    if fault ~= nil then
+        return fault
     end
     -- the controllers answer the PC with what they read now, even with the engine off
     RMS_FaultMemory.update(target)
@@ -949,6 +1025,14 @@ function RMS_DiagnosticTool.getRegenerationState(target)
     return "not_needed"
 end
 
+---Tells whether a machine shifts through gears, the only transmission the game knows a neutral for
+-- @param table target machine
+-- @return boolean hasGearbox true with gears
+function RMS_DiagnosticTool.getHasGearbox(target)
+    local motor = target:getMotor()
+    return motor.forwardGears ~= nil or motor.backwardGears ~= nil
+end
+
 ---Starts the regeneration of a saturated particulate filter of the plugged machine, or returns why not, on the server
 -- @param table tool trolley
 -- @return string result "ok" or an error code
@@ -957,8 +1041,9 @@ function RMS_DiagnosticTool.startRegeneration(tool)
     if target == nil then
         return "unplugged"
     end
-    if not RMS_DiagnosticTool.getIsPowered(target) then
-        return "power"
+    local fault = RMS_DiagnosticTool.getPowerFault(target)
+    if fault ~= nil then
+        return fault
     end
     local state = RMS_DiagnosticTool.getRegenerationState(target)
     if state ~= "ready" then
@@ -968,8 +1053,11 @@ function RMS_DiagnosticTool.startRegeneration(tool)
     if target:getMotorState() ~= MotorState.ON then
         return "regeneration_engine"
     end
-    if spec.rawEngineTemperature < RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_COOLANT then
+    if spec.rawEngineTemperature <= RMS_Config.EXHAUST.PARTICULATE_FILTER.FORCED_REGENERATION_COOLANT then
         return "regeneration_cold"
+    end
+    if RMS_DiagnosticTool.getHasGearbox(target) and not target:getMotor():getIsInNeutral() then
+        return "regeneration_gear"
     end
     if math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
         return "moving"
@@ -997,6 +1085,203 @@ function RMS_DiagnosticTool.stopRegeneration(tool)
     end
     target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = false
     return "ok"
+end
+
+---Components the PC switches on and off, in the order of the page; each one carried with the controller that codes its fault
+local ACTUATIONS = {
+    { id = "PREHEAT_RELAY", breakdownId = "PREHEAT_RELAY_FAILURE", isEngineOff = true, duration = "PREHEAT_MS" },
+    { id = "FUEL_PUMP", breakdownId = "FUEL_PUMP_MALFUNCTION", isEngineOff = true, duration = "FUEL_PRIMING_MS" },
+    { id = "ADBLUE_PUMP", breakdownId = "ADBLUE_PUMP_FAILURE" },
+    { id = "FAN", breakdownId = "FAN_CLUTCH_FAILURE", isEngineOn = true,
+        isFitted = function(target) return RMS_Utils.getFanDrive(target) == "ELECTRONIC" end },
+    { id = "FRONT_DRIVE", breakdownId = "FOUR_WD_CONTROL_FAILURE", revealedOffBranches = { [2] = true } }
+}
+RMS_DiagnosticTool.ACTUATIONS = ACTUATIONS
+
+---Sets the test of a component a trolley holds, kept in the trolleys under test, on the server and on a client
+-- @param table tool trolley
+-- @param table? actuation test, nil for none
+local function setActuation(tool, actuation)
+    tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].actuation = actuation
+    actuatingTools[tool] = actuation ~= nil or nil
+end
+
+---Returns the components of a machine the PC switches on and off, in the order of the page
+-- @param table target machine
+-- @return table actuations definition and controller of each component
+function RMS_DiagnosticTool.getActuations(target)
+    local actuations = {}
+    for index, definition in ipairs(ACTUATIONS) do
+        local ecu = getCodeController(target, RMS_Config.DIAGNOSTIC.FAULT_CODES[definition.breakdownId], definition.breakdownId)
+        if ecu ~= nil and RMS_Breakdowns.BreakdownRegistry[definition.breakdownId].isApplicable(target)
+            and (definition.isFitted == nil or definition.isFitted(target)) then
+            table.insert(actuations, { index = index, definition = definition, ecu = ecu })
+        end
+    end
+    return actuations
+end
+
+---Returns whether the PC holds a component of a machine on, on the server and on a client
+-- @param table target machine
+-- @param string id component
+-- @return boolean? isOn true when switched on, false when switched off, nil without a test of it
+function RMS_DiagnosticTool.getActuatedState(target, id)
+    for tool in pairs(actuatingTools) do
+        local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+        if ACTUATIONS[spec.actuation.index].id == id and RMS_Utils.getConnectedObject(spec) == target then
+            return spec.actuation.isOn
+        end
+    end
+    return nil
+end
+
+---Tells whether a component answers the PC, its fault keeping it still
+-- @param table target machine
+-- @param table definition component
+-- @return boolean answers true when it answers
+function RMS_DiagnosticTool.getActuationAnswers(target, definition)
+    return not getIsFaultActive(target, definition.breakdownId)
+end
+
+---Tells whether a component the PC switched on works, on the server and on a client
+-- @param table target machine
+-- @param string id component
+-- @return boolean isWorking true while switched on and answering
+function RMS_DiagnosticTool.getIsActuationWorking(target, id)
+    if RMS_DiagnosticTool.getActuatedState(target, id) ~= true then
+        return false
+    end
+    for _, definition in ipairs(ACTUATIONS) do
+        if definition.id == id then
+            return RMS_DiagnosticTool.getActuationAnswers(target, definition)
+        end
+    end
+    return false
+end
+
+---Plays the click of a component the PC switches, for the players around the machine
+-- @param table target machine
+-- @param table definition component
+local function playActuationClick(target, definition)
+    local samples = target.spec_RealisticMechanicalSystems.samples
+    local sample = definition.id == "PREHEAT_RELAY" and samples.preheatRelayOutside
+        or definition.id == "FRONT_DRIVE" and samples.starterRelayClick or nil
+    if sample ~= nil and RMS_DiagnosticTool.getActuationAnswers(target, definition) then
+        RMS_SoundManager.playSample(sample)
+    end
+end
+
+---Ends the test of a component, on the server
+-- @param table tool trolley
+function RMS_DiagnosticTool.endActuation(tool)
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    if spec.actuation == nil then
+        return
+    end
+    local wasOn = spec.actuation.isOn
+    local definition = ACTUATIONS[spec.actuation.index]
+    setActuation(tool, nil)
+    if wasOn and spec.target ~= nil and tool.isClient then
+        playActuationClick(spec.target, definition)
+    end
+    tool:raiseDirtyFlags(spec.dirtyFlag)
+end
+
+---Marks found the fault of a component that did not follow the command, on the server
+-- @param table target machine
+-- @param table definition component
+-- @param boolean isOn true for the command that switches it on
+local function revealActuatedFault(target, definition, isOn)
+    local breakdown = target:getActiveBreakdowns()[definition.breakdownId]
+    if breakdown == nil or not breakdown.isActive or breakdown.isVisible then
+        return
+    end
+    local isRevealedOff = definition.revealedOffBranches ~= nil and definition.revealedOffBranches[breakdown.branch or 1] == true
+    if isOn ~= isRevealedOff then
+        breakdown.isVisible = true
+        RealisticMechanicalSystems.raiseRMSDirty(target, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+    end
+end
+
+---Returns why a component of the plugged machine may not be switched now, "ok" when it may
+-- @param table target machine
+-- @param table definition component
+-- @return string result "ok" or an error code
+local function validateActuation(target, definition)
+    local fault = RMS_DiagnosticTool.getPowerFault(target)
+    if fault ~= nil then
+        return fault
+    end
+    if math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
+        return "moving"
+    end
+    local isRunning = target:getMotorState() == MotorState.ON
+    if definition.isEngineOff and target:getIsMotorStarted() then
+        return "actuation_engine_running"
+    end
+    if definition.isEngineOn and not isRunning then
+        return "actuation_engine_off"
+    end
+    return "ok"
+end
+
+---Switches a component of the plugged machine on or off, or returns why not, on the server
+-- @param table tool trolley
+-- @param string id component
+-- @param boolean isOn true to switch it on
+-- @return string result "ok" or an error code
+function RMS_DiagnosticTool.actuate(tool, id, isOn)
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    local target = spec.target
+    if target == nil then
+        return "unplugged"
+    end
+    local entry
+    for _, actuation in ipairs(RMS_DiagnosticTool.getActuations(target)) do
+        if actuation.definition.id == id then
+            entry = actuation
+        end
+    end
+    if entry == nil then
+        return "unavailable"
+    end
+    local definition = entry.definition
+    local result = validateActuation(target, definition)
+    if result ~= "ok" then
+        return result
+    end
+    if spec.actuation ~= nil and spec.actuation.index ~= entry.index then
+        RMS_DiagnosticTool.endActuation(tool)
+    end
+    if not isOn and spec.actuation == nil then
+        return "ok"
+    end
+    local wasOn = spec.actuation ~= nil and spec.actuation.isOn
+    local durationMs = definition.duration ~= nil and RMS_Config.DIAGNOSTIC.ACTUATION[definition.duration] or nil
+    setActuation(tool, { index = entry.index, isOn = isOn,
+        endTime = isOn and durationMs ~= nil and g_currentMission.time + durationMs or nil })
+    if wasOn ~= isOn and tool.isClient then
+        playActuationClick(target, definition)
+    end
+    revealActuatedFault(target, definition, isOn)
+    tool:raiseDirtyFlags(spec.dirtyFlag)
+    tool:raiseActive()
+    return "ok"
+end
+
+---Ends the test of a component once its time runs out or its conditions fail, on the server
+-- @param table tool trolley
+function RMS_DiagnosticTool.updateActuation(tool)
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    local actuation = spec.actuation
+    if actuation == nil then
+        return
+    end
+    if validateActuation(spec.target, ACTUATIONS[actuation.index]) ~= "ok" then
+        RMS_DiagnosticTool.endActuation(tool)
+    elseif actuation.endTime ~= nil and g_currentMission.time >= actuation.endTime then
+        RMS_DiagnosticTool.endActuation(tool)
+    end
 end
 
 ---Returns how far the regeneration of the particulate filter of a machine has gone, on the server and on a client
@@ -1079,7 +1364,7 @@ function RMS_DiagnosticTool:saveToXMLFile(xmlFile, key)
     xmlFile:setValue(key .. "#licenceMonths", spec.licenceMonths)
 end
 
----Writes the plugged machine, the licence and the scan
+---Writes the plugged machine, the licence, the test of a component and the scan
 -- @param table spec diagnostic specialization
 -- @param integer streamId stream id
 local function writeState(spec, streamId)
@@ -1089,6 +1374,10 @@ local function writeState(spec, streamId)
         NetworkUtil.writeNodeObject(streamId, target)
     end
     streamWriteUIntN(streamId, spec.licenceMonths, 4)
+    streamWriteUIntN(streamId, spec.actuation ~= nil and spec.actuation.index or 0, 3)
+    if spec.actuation ~= nil then
+        streamWriteBool(streamId, spec.actuation.isOn)
+    end
     streamWriteUIntN(streamId, spec.scanState, 2)
     if spec.scanState ~= RMS_DiagnosticTool.SCAN.NONE then
         streamWriteFloat32(streamId, g_currentMission.time - spec.scanStartTime)
@@ -1100,15 +1389,44 @@ local function writeState(spec, streamId)
     end
 end
 
----Reads the plugged machine, the licence and the scan
+---Plays the clicks of the components whose test changed, on a client
+-- @param table spec diagnostic specialization
+-- @param table? previous test before the change
+-- @param table? previousTarget machine plugged into before the change, the one a test ended by unplugging clicks on
+local function playChangedClicks(spec, previous, previousTarget)
+    local target = RMS_Utils.getConnectedObject(spec) or previousTarget
+    if not getIsAlive(target) then
+        return
+    end
+    local current = spec.actuation
+    local wasOn = previous ~= nil and previous.isOn
+    local isOn = current ~= nil and current.isOn
+    if previous ~= nil and current ~= nil and previous.index ~= current.index then
+        if wasOn then playActuationClick(target, ACTUATIONS[previous.index]) end
+        if isOn then playActuationClick(target, ACTUATIONS[current.index]) end
+    elseif wasOn ~= isOn then
+        playActuationClick(target, ACTUATIONS[(current or previous).index])
+    end
+end
+
+---Reads the plugged machine, the licence, the test of a component and the scan
 -- @param table spec diagnostic specialization
 -- @param integer streamId stream id
-local function readState(spec, streamId)
+-- @param table tool trolley
+-- @param boolean isUpdate true for a change, false on join
+local function readState(spec, streamId, tool, isUpdate)
+    local previousTarget = RMS_Utils.getConnectedObject(spec)
     spec.targetObjectId = nil
     if streamReadBool(streamId) then
         spec.targetObjectId = NetworkUtil.readNodeObjectId(streamId)
     end
     spec.licenceMonths = streamReadUIntN(streamId, 4)
+    local previous = spec.actuation
+    local index = streamReadUIntN(streamId, 3)
+    setActuation(tool, index > 0 and { index = index, isOn = streamReadBool(streamId) } or nil)
+    if isUpdate then
+        playChangedClicks(spec, previous, previousTarget)
+    end
     spec.scanState = streamReadUIntN(streamId, 2)
     spec.scanFaults = {}
     if spec.scanState ~= RMS_DiagnosticTool.SCAN.NONE then
@@ -1129,7 +1447,7 @@ end
 ---Called on client side on join
 -- @param integer streamId stream id
 function RMS_DiagnosticTool:onReadStream(streamId)
-    readState(self[RMS_DiagnosticTool.SPEC_TABLE_NAME], streamId)
+    readState(self[RMS_DiagnosticTool.SPEC_TABLE_NAME], streamId, self, false)
 end
 
 ---Called on server side on update
@@ -1153,6 +1471,6 @@ end
 -- @param Connection connection connection
 function RMS_DiagnosticTool:onReadUpdateStream(streamId, timestamp, connection)
     if connection:getIsServer() and streamReadBool(streamId) then
-        readState(self[RMS_DiagnosticTool.SPEC_TABLE_NAME], streamId)
+        readState(self[RMS_DiagnosticTool.SPEC_TABLE_NAME], streamId, self, true)
     end
 end
