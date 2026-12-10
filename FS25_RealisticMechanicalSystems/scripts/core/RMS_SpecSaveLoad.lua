@@ -593,7 +593,6 @@ function RealisticMechanicalSystems:onLoad(savegame)
 
     self.spec_RealisticMechanicalSystems.engineTemperature = -99
     self.spec_RealisticMechanicalSystems.rawEngineTemperature = -99
-    self.spec_RealisticMechanicalSystems._smoothedMotorLoad = 0
     self.spec_RealisticMechanicalSystems.radiatorHealth = 1.0
     self.spec_RealisticMechanicalSystems.fanClutchHealth = 1.0
     self.spec_RealisticMechanicalSystems.hasReversibleFan = self.configurations[RMS_Thermal.REVERSIBLE_FAN] == 2

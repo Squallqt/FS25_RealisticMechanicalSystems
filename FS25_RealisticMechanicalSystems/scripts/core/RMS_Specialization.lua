@@ -1664,20 +1664,6 @@ local function updateOverloadLevel(vehicle, dt)
     spec.overloadLevel = highestRate / (CORE.OVERLOAD_WEAR_RATE * CORE.BASE_SYSTEMS_WEAR / CORE.REFERENCE_SYSTEMS_WEAR)
 end
 
----Smooths the engine load over about 300 ms
--- @param table vehicle vehicle
--- @param float dt time of the step (ms)
-local function getSmoothedMotorLoad(vehicle, dt)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if not vehicle:getIsMotorStarted() then
-        spec._smoothedMotorLoad = 0
-        return
-    end
-    local load = math.max(RMS_Utils.getMotorLoad(vehicle), 0)
-    local previous = spec._smoothedMotorLoad
-    spec._smoothedMotorLoad = previous + math.min(dt / (300 + dt), 1) * (load - previous)
-end
-
 ---
 function RealisticMechanicalSystems:onUpdate(dt, ...)
     local spec = self.spec_RealisticMechanicalSystems
@@ -1706,7 +1692,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
         return
     end
 
-    -- Discard missed sample intervals
+    -- discard missed sample intervals
     spec.onUpdateTimer = spec.onUpdateTimer % updateDelay
     local updateDt = updateDelay
 
@@ -1729,8 +1715,6 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     end
 
     syncFuelConsumption(self)
-
-    getSmoothedMotorLoad(self, updateDt)
 
     if spec.isElectricVehicle then
         RMS_ElectricDrive.syncColdBattery(self)
