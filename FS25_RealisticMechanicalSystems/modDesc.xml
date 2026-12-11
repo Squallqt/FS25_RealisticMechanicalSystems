@@ -361,11 +361,11 @@ Changelog 1.0.0.0-beta.5 :
     <storeItems>
         <storeItem xmlFilename="objects/batteryCharger/batteryCharger.xml"/>
         <storeItem xmlFilename="objects/batteryCharger/batteryCharger_placeable.xml"/>
-        <storeItem xmlFilename="objects/greaseGun/greaseGun.xml"/>
-        <storeItem xmlFilename="objects/greaseCartridge/greaseCartridge.xml"/>
-        <storeItem xmlFilename="objects/airBlower/airBlower.xml"/>
         <storeItem xmlFilename="objects/jumperCables/jumperCables.xml"/>
         <storeItem xmlFilename="objects/towBar/towBar.xml"/>
+        <storeItem xmlFilename="objects/airBlower/airBlower.xml"/>
+        <storeItem xmlFilename="objects/greaseGun/greaseGun.xml"/>
+        <storeItem xmlFilename="objects/greaseCartridge/greaseCartridge.xml"/>
         <storeItem xmlFilename="objects/fluids/shared/canisterHand5L.xml"/>
         <storeItem xmlFilename="objects/fluids/shared/canisterHand20L.xml"/>
         <storeItem xmlFilename="objects/fluids/products/totalEnergiesAdBlue/canisterHand10L.xml"/>
