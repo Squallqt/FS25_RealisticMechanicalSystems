@@ -94,7 +94,6 @@ function RMS_VehicleChangeStatusEvent:run(connection)
         end
 
         self.vehicle:recalculateAndApplyEffects()
-        self.vehicle:recalculateAndApplyIndicators()
 
         if self.notificationText ~= "" and g_currentMission:getFarmId() == self.vehicle.ownerFarmId then
             g_currentMission.hud:addSideNotification({1, 1, 1, 1}, self.notificationText)

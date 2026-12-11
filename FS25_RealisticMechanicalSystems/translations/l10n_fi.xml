@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Valmistumisaika"/>
         <text name="rms_ws_label_total_estimate" text="Arvioitu yhteensä"/>
         <text name="rms_ws_button_configure_repair" text="Määritä korjaus"/>
-        <text name="rms_ws_info_inspection_reveals" text="Tarkastus tai huolto voi todeta lisää vikoja."/>
+        <text name="rms_ws_info_inspection_reveals" text="Tarkastus voi todeta lisää vikoja."/>
         <text name="rms_ws_status_ready_title" text="Korjaamo valmis"/>
         <text name="rms_ws_status_ready_hint" text="Valitse toimenpide. Vaihtoehdot, osat ja hinta vahvistetaan ennen aloitusta."/>
         <text name="rms_ws_status_closed_hint" text="Toimenpiteitä voi tilata klo %s ja %s välillä."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Viimeisin huolto"/>
         <text name="rms_ws_task_inspection" text="Tarkastus"/>
         <text name="rms_ws_task_overhaul" text="Peruskorjaus"/>
-        <text name="rms_ws_info_no_breakdowns" text="Ei todettuja vikoja. Tarkastus tai huolto toteaa viat, joita kone ei vielä näytä."/>
-        <text name="rms_ws_info_warning_unidentified" text="Varoitusvalo palaa: vika on todettava. Tarkastus tai huolto toteaa sen, minkä jälkeen sen voi korjata."/>
+        <text name="rms_ws_info_no_breakdowns" text="Ei todettuja vikoja. Tarkastus toteaa viat, joita kone ei vielä näytä."/>
+        <text name="rms_ws_info_warning_unidentified" text="Varoitusvalo palaa: vika on todettava. Tarkastus toteaa sen, minkä jälkeen sen voi korjata."/>
         <text name="rms_ws_faults_none_title" text="Ei todettuja vikoja"/>
-        <text name="rms_ws_faults_none_hint" text="Tarkastus tai huolto toteaa viat, joita kone ei vielä näytä."/>
+        <text name="rms_ws_faults_none_hint" text="Tarkastus toteaa viat, joita kone ei vielä näytä."/>
         <text name="rms_ws_faults_warning_title" text="Vika on todettava"/>
-        <text name="rms_ws_faults_warning_hint" text="Varoitusvalo palaa. Tarkastus tai huolto toteaa vian, minkä jälkeen sen voi korjata."/>
+        <text name="rms_ws_faults_warning_hint" text="Varoitusvalo palaa. Tarkastus toteaa vian, minkä jälkeen sen voi korjata."/>
         <text name="rms_ws_reason_repair_unselected" text="Yhtään vikaa ei ole valittu. Valitse korjattavat viat kohdassa Vianmääritys ja arvio."/>
         <text name="rms_ws_reason_overhaul_none" text="Mekaaninen peruskorjaus kunnostaa alle 50 % kunnossa olevat järjestelmät. Tässä koneessa ei ole yhtään."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Liikkuva korjaamo ei tee maalausta. Se tehdään jälleenmyyjällä."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Venttiilit, ruiskut, termostaatti"/>
         <text name="rms_ws_levels_checks_done" text="Tehty"/>
         <text name="rms_ws_levels_fault_search" text="Vianetsintä"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Kuten vakiotarkastus"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ilman vikakoodien lukua"/>
-        <text name="rms_ws_levels_included" text="Sisältyy"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Näkyvät viat ja vikakoodit"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Näkyvät viat ilman vikakoodeja"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Näkyvät viat ja sähköpiirit"/>
+        <text name="rms_ws_levels_visual_codes" text="Silmin ja koodit"/>
+        <text name="rms_ws_levels_visual" text="Silmin"/>
+        <text name="rms_ws_levels_visual_circuits" text="Silmin ja piirit"/>
         <text name="rms_ws_quote_included" text="Sisältyy"/>
-        <text name="rms_ws_levels_mechanical" text="Mekaaniset"/>
         <text name="rms_ws_levels_every_level" text="Joka tasolla: jäähdyttimen puhdistus ja voitelu."/>
         <text name="rms_ws_quality_part_wear" text="Osan kuluminen"/>
         <text name="rms_ws_quality_factory_kept" text="Tehdastakuu säilyy"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Arviot"/>
         <text name="rms_ws_inspection_measures" text="Mittaukset"/>
         <text name="rms_ws_inspection_assessed" text="Arvioitu"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Myös huolto tekee tämän vianetsinnän, kuten vakiotarkastus."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Huolto toteaa vain sen, mikä näkyy, ja sen, mitä se tarkastaa."/>
         <text name="rms_ws_quote_title" text="Tarjouksen erittely"/>
         <text name="rms_ws_quote_empty_title" text="Tarjouksesi näkyy tässä"/>
         <text name="rms_ws_quote_empty_text" text="Valitse toimenpide luettelosta"/>

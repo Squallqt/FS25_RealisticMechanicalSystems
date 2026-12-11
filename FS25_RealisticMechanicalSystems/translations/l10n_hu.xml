@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Befejezési idő"/>
         <text name="rms_ws_label_total_estimate" text="Becsült összeg"/>
         <text name="rms_ws_button_configure_repair" text="Javítás beállítása"/>
-        <text name="rms_ws_info_inspection_reveals" text="Egy átvizsgálás vagy karbantartás további meghibásodásokat azonosíthat."/>
+        <text name="rms_ws_info_inspection_reveals" text="Egy átvizsgálás további meghibásodásokat azonosíthat."/>
         <text name="rms_ws_status_ready_title" text="A műhely készen áll"/>
         <text name="rms_ws_status_ready_hint" text="Válassz eljárást. A beállításokat, az alkatrészeket és az árat indítás előtt kell megerősíteni."/>
         <text name="rms_ws_status_closed_hint" text="Eljárást %s és %s között lehet rendelni."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Utolsó karbantartás"/>
         <text name="rms_ws_task_inspection" text="Átvizsgálás"/>
         <text name="rms_ws_task_overhaul" text="Nagyjavítás"/>
-        <text name="rms_ws_info_no_breakdowns" text="Nincs azonosított meghibásodás. Egy átvizsgálás vagy karbantartás azonosítja azokat, amelyeket a gép még nem mutat."/>
-        <text name="rms_ws_info_warning_unidentified" text="Figyelmeztető lámpa ég: azonosítandó meghibásodás. Egy átvizsgálás vagy karbantartás azonosítja, utána javítható."/>
+        <text name="rms_ws_info_no_breakdowns" text="Nincs azonosított meghibásodás. Egy átvizsgálás azonosítja azokat, amelyeket a gép még nem mutat."/>
+        <text name="rms_ws_info_warning_unidentified" text="Figyelmeztető lámpa ég: azonosítandó meghibásodás. Egy átvizsgálás azonosítja, utána javítható."/>
         <text name="rms_ws_faults_none_title" text="Nincs azonosított meghibásodás"/>
-        <text name="rms_ws_faults_none_hint" text="Egy átvizsgálás vagy karbantartás azonosítja azokat a meghibásodásokat, amelyeket a gép még nem mutat."/>
+        <text name="rms_ws_faults_none_hint" text="Egy átvizsgálás azonosítja azokat a meghibásodásokat, amelyeket a gép még nem mutat."/>
         <text name="rms_ws_faults_warning_title" text="Azonosítandó meghibásodás"/>
-        <text name="rms_ws_faults_warning_hint" text="Figyelmeztető lámpa ég. Egy átvizsgálás vagy karbantartás azonosítja a meghibásodást, utána javítható."/>
+        <text name="rms_ws_faults_warning_hint" text="Figyelmeztető lámpa ég. Egy átvizsgálás azonosítja a meghibásodást, utána javítható."/>
         <text name="rms_ws_reason_repair_unselected" text="Nincs kijelölt meghibásodás. Jelöld ki a javítandókat a Diagnosztika és árajánlat lapon."/>
         <text name="rms_ws_reason_overhaul_none" text="A mechanikai nagyjavítás az 50% állapot alatti rendszereket hozza rendbe. Ennél a gépnél nincs ilyen."/>
         <text name="rms_ws_reason_bodywork_mobile" text="A mobil műhely nem végez fényezést. Azt a kereskedőnél végzik."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Szelepek, befecskendezők, termosztát"/>
         <text name="rms_ws_levels_checks_done" text="Elvégezve"/>
         <text name="rms_ws_levels_fault_search" text="Hibakeresés"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Mint egy normál átvizsgálás"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Hibakódok kiolvasása nélkül"/>
-        <text name="rms_ws_levels_included" text="Tartalmazza"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Ami látható, és a hibakódok"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ami látható, hibakódok nélkül"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ami látható, és az elektromos áramkörök"/>
+        <text name="rms_ws_levels_visual_codes" text="Vizuális + kódok"/>
+        <text name="rms_ws_levels_visual" text="Vizuális"/>
+        <text name="rms_ws_levels_visual_circuits" text="Vizuális + áramkörök"/>
         <text name="rms_ws_quote_included" text="Tartalmazza"/>
-        <text name="rms_ws_levels_mechanical" text="Mechanikai"/>
         <text name="rms_ws_levels_every_level" text="Minden szinten: hűtőtisztítás és kenés."/>
         <text name="rms_ws_quality_part_wear" text="Alkatrész kopása"/>
         <text name="rms_ws_quality_factory_kept" text="Gyári garancia megmarad"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Minősítések"/>
         <text name="rms_ws_inspection_measures" text="Mért értékek"/>
         <text name="rms_ws_inspection_assessed" text="Értékelve"/>
-        <text name="rms_ws_inspection_maintenance_note" text="A karbantartás is elvégzi ezt a hibakeresést, akárcsak a normál átvizsgálás."/>
+        <text name="rms_ws_inspection_maintenance_note" text="A karbantartás csak azt azonosítja, ami látható, és amit ellenőriz."/>
         <text name="rms_ws_quote_title" text="Árajánlat részletei"/>
         <text name="rms_ws_quote_empty_title" text="Itt jelenik meg az árajánlat"/>
         <text name="rms_ws_quote_empty_text" text="Válassz egy beavatkozást a listából"/>

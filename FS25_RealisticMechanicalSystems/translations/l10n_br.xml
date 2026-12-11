@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Hora de término"/>
         <text name="rms_ws_label_total_estimate" text="Total estimado"/>
         <text name="rms_ws_button_configure_repair" text="Configurar o reparo"/>
-        <text name="rms_ws_info_inspection_reveals" text="Uma inspeção ou uma manutenção pode identificar outras avarias."/>
+        <text name="rms_ws_info_inspection_reveals" text="Uma inspeção pode identificar outras avarias."/>
         <text name="rms_ws_status_ready_title" text="Oficina pronta"/>
         <text name="rms_ws_status_ready_hint" text="Selecione uma intervenção. As opções, as peças e o preço serão confirmados antes do início."/>
         <text name="rms_ws_status_closed_hint" text="As intervenções são aceitas das %s às %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Última manutenção"/>
         <text name="rms_ws_task_inspection" text="Inspeção"/>
         <text name="rms_ws_task_overhaul" text="Revisão"/>
-        <text name="rms_ws_info_no_breakdowns" text="Nenhuma avaria identificada. Uma inspeção ou uma manutenção identifica as que a máquina ainda não mostra."/>
-        <text name="rms_ws_info_warning_unidentified" text="Luz de alerta acesa: avaria a identificar. Uma inspeção ou uma manutenção a identifica, e depois ela pode ser reparada."/>
+        <text name="rms_ws_info_no_breakdowns" text="Nenhuma avaria identificada. Uma inspeção identifica as que a máquina ainda não mostra."/>
+        <text name="rms_ws_info_warning_unidentified" text="Luz de alerta acesa: avaria a identificar. Uma inspeção a identifica, e depois ela pode ser reparada."/>
         <text name="rms_ws_faults_none_title" text="Nenhuma avaria identificada"/>
-        <text name="rms_ws_faults_none_hint" text="Uma inspeção ou uma manutenção identifica as avarias que a máquina ainda não mostra."/>
+        <text name="rms_ws_faults_none_hint" text="Uma inspeção identifica as avarias que a máquina ainda não mostra."/>
         <text name="rms_ws_faults_warning_title" text="Avaria a identificar"/>
-        <text name="rms_ws_faults_warning_hint" text="Há uma luz de alerta acesa. Uma inspeção ou uma manutenção identifica a avaria, e depois ela pode ser reparada."/>
+        <text name="rms_ws_faults_warning_hint" text="Há uma luz de alerta acesa. Uma inspeção identifica a avaria, e depois ela pode ser reparada."/>
         <text name="rms_ws_reason_repair_unselected" text="Nenhuma avaria marcada. Marque em Diagnóstico e orçamento as avarias a reparar."/>
         <text name="rms_ws_reason_overhaul_none" text="Uma revisão mecânica recupera os sistemas abaixo de 50% de estado. Esta máquina não tem nenhum."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Uma oficina móvel não faz pintura. Ela é feita na concessionária."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Válvulas, injetores, termostato"/>
         <text name="rms_ws_levels_checks_done" text="Feitas"/>
         <text name="rms_ws_levels_fault_search" text="Busca de avarias"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Como uma inspeção padrão"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Sem leitura dos códigos de falha"/>
-        <text name="rms_ws_levels_included" text="Incluída"/>
+        <text name="rms_ws_levels_fault_search_detail" text="O que se vê e os códigos de falha"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="O que se vê, sem os códigos de falha"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="O que se vê e os circuitos elétricos"/>
+        <text name="rms_ws_levels_visual_codes" text="Visual e códigos"/>
+        <text name="rms_ws_levels_visual" text="Visual"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visual e circuitos"/>
         <text name="rms_ws_quote_included" text="Incluído"/>
-        <text name="rms_ws_levels_mechanical" text="Mecânicas"/>
         <text name="rms_ws_levels_every_level" text="Em todos os níveis: radiador limpo e lubrificação."/>
         <text name="rms_ws_quality_part_wear" text="Desgaste da peça"/>
         <text name="rms_ws_quality_factory_kept" text="Mantém a garantia de fábrica"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Conceitos"/>
         <text name="rms_ws_inspection_measures" text="Medições"/>
         <text name="rms_ws_inspection_assessed" text="Avaliado"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Uma manutenção também faz essa busca de avarias, como a inspeção padrão."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Uma manutenção só identifica o que se vê e o que ela verifica."/>
         <text name="rms_ws_quote_title" text="Detalhes do orçamento"/>
         <text name="rms_ws_quote_empty_title" text="Seu orçamento aparecerá aqui"/>
         <text name="rms_ws_quote_empty_text" text="Escolha um serviço da lista"/>

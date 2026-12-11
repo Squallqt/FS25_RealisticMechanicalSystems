@@ -242,15 +242,16 @@ end
 -- @return table rows rows of the order table
 local function getLevelRows(vehicle, workshopType)
     local rows = RMS_WorkshopOrders.getMaintenanceRows(vehicle)
-    local readsFaultCodes = RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
-    table.insert(rows, { name = "rms_ws_levels_fault_search", icon = "rms_workshopLevelIconFaultSearch",
-        detail = readsFaultCodes and "rms_ws_levels_fault_search_detail" or "rms_ws_levels_fault_search_no_tool_detail",
-        getCell = function()
-            if readsFaultCodes then
-                return g_i18n:getText("rms_ws_levels_included"), 2
-            end
-            return g_i18n:getText("rms_ws_levels_mechanical"), 1
-        end })
+    local cell, detail, level = "rms_ws_levels_visual_circuits", "rms_ws_levels_fault_search_circuits_detail", 2
+    if RMS_DiagnosticTool.getHasControllers(vehicle) then
+        if RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType) then
+            cell, detail = "rms_ws_levels_visual_codes", "rms_ws_levels_fault_search_detail"
+        else
+            cell, detail, level = "rms_ws_levels_visual", "rms_ws_levels_fault_search_no_tool_detail", 1
+        end
+    end
+    table.insert(rows, { name = "rms_ws_levels_fault_search", icon = "rms_workshopLevelIconFaultSearch", detail = detail,
+        getCell = function() return g_i18n:getText(cell), level end })
     return rows
 end
 

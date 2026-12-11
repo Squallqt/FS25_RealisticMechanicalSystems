@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Ora di fine"/>
         <text name="rms_ws_label_total_estimate" text="Totale stimato"/>
         <text name="rms_ws_button_configure_repair" text="Configura la riparazione"/>
-        <text name="rms_ws_info_inspection_reveals" text="Un'ispezione o una manutenzione può identificare altri guasti."/>
+        <text name="rms_ws_info_inspection_reveals" text="Un'ispezione può identificare altri guasti."/>
         <text name="rms_ws_status_ready_title" text="Officina pronta"/>
         <text name="rms_ws_status_ready_hint" text="Seleziona un intervento. Opzioni, ricambi e prezzo verranno confermati prima dell'avvio."/>
         <text name="rms_ws_status_closed_hint" text="Gli interventi si prenotano dalle %s alle %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Ultima manutenzione"/>
         <text name="rms_ws_task_inspection" text="Ispezione"/>
         <text name="rms_ws_task_overhaul" text="Revisione"/>
-        <text name="rms_ws_info_no_breakdowns" text="Nessun guasto identificato. Un'ispezione o una manutenzione identifica quelli che la macchina non mostra ancora."/>
-        <text name="rms_ws_info_warning_unidentified" text="Spia accesa: guasto da identificare. Un'ispezione o una manutenzione lo identifica, poi si può riparare."/>
+        <text name="rms_ws_info_no_breakdowns" text="Nessun guasto identificato. Un'ispezione identifica quelli che la macchina non mostra ancora."/>
+        <text name="rms_ws_info_warning_unidentified" text="Spia accesa: guasto da identificare. Un'ispezione lo identifica, poi si può riparare."/>
         <text name="rms_ws_faults_none_title" text="Nessun guasto identificato"/>
-        <text name="rms_ws_faults_none_hint" text="Un'ispezione o una manutenzione identifica i guasti che la macchina non mostra ancora."/>
+        <text name="rms_ws_faults_none_hint" text="Un'ispezione identifica i guasti che la macchina non mostra ancora."/>
         <text name="rms_ws_faults_warning_title" text="Guasto da identificare"/>
-        <text name="rms_ws_faults_warning_hint" text="Una spia è accesa. Un'ispezione o una manutenzione identifica il guasto, poi si può riparare."/>
+        <text name="rms_ws_faults_warning_hint" text="Una spia è accesa. Un'ispezione identifica il guasto, poi si può riparare."/>
         <text name="rms_ws_reason_repair_unselected" text="Nessun guasto spuntato. Spunta in Diagnosi e preventivo i guasti da riparare."/>
         <text name="rms_ws_reason_overhaul_none" text="Una revisione meccanica ripristina i sistemi sotto il 50% di stato. Questa macchina non ne ha."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un'officina mobile non esegue verniciature. Si eseguono dal concessionario."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Valvole, iniettori, termostato"/>
         <text name="rms_ws_levels_checks_done" text="Eseguiti"/>
         <text name="rms_ws_levels_fault_search" text="Ricerca guasti"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Come un'ispezione standard"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Senza lettura dei codici di errore"/>
-        <text name="rms_ws_levels_included" text="Inclusa"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Ciò che si vede e i codici di errore"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ciò che si vede, senza i codici di errore"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ciò che si vede e i circuiti elettrici"/>
+        <text name="rms_ws_levels_visual_codes" text="Visiva e codici"/>
+        <text name="rms_ws_levels_visual" text="Visiva"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visiva e circuiti"/>
         <text name="rms_ws_quote_included" text="Inclusa"/>
-        <text name="rms_ws_levels_mechanical" text="Meccanici"/>
         <text name="rms_ws_levels_every_level" text="A ogni livello: radiatore pulito e ingrassaggio."/>
         <text name="rms_ws_quality_part_wear" text="Usura del ricambio"/>
         <text name="rms_ws_quality_factory_kept" text="Garanzia di fabbrica mantenuta"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Giudizi"/>
         <text name="rms_ws_inspection_measures" text="Misure"/>
         <text name="rms_ws_inspection_assessed" text="Valutato"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Anche una manutenzione esegue questa ricerca guasti, come l'ispezione standard."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Una manutenzione identifica solo ciò che si vede e ciò che controlla."/>
         <text name="rms_ws_quote_title" text="Dettaglio del preventivo"/>
         <text name="rms_ws_quote_empty_title" text="Il tuo preventivo apparirà qui"/>
         <text name="rms_ws_quote_empty_text" text="Scegli un intervento dall'elenco"/>

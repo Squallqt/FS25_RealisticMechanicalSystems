@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Bitiş Saati"/>
         <text name="rms_ws_label_total_estimate" text="Tahmini Toplam"/>
         <text name="rms_ws_button_configure_repair" text="Onarımı yapılandır"/>
-        <text name="rms_ws_info_inspection_reveals" text="Muayene ya da bakım başka arızaları tespit edebilir."/>
+        <text name="rms_ws_info_inspection_reveals" text="Muayene başka arızaları tespit edebilir."/>
         <text name="rms_ws_status_ready_title" text="Atölye Hazır"/>
         <text name="rms_ws_status_ready_hint" text="Bir işlem seç. Seçenekler, parçalar ve fiyat başlamadan önce onaylanır."/>
         <text name="rms_ws_status_closed_hint" text="İşlemler %s ile %s arasında kabul edilir."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Son Bakım"/>
         <text name="rms_ws_task_inspection" text="Muayene"/>
         <text name="rms_ws_task_overhaul" text="Revizyon"/>
-        <text name="rms_ws_info_no_breakdowns" text="Tespit edilmiş arıza yok. Muayene ya da bakım, makinenin henüz göstermediği arızaları tespit eder."/>
-        <text name="rms_ws_info_warning_unidentified" text="Uyarı lambası yanıyor: tespit edilecek arıza. Muayene ya da bakım onu tespit eder, ardından onarılabilir."/>
+        <text name="rms_ws_info_no_breakdowns" text="Tespit edilmiş arıza yok. Muayene, makinenin henüz göstermediği arızaları tespit eder."/>
+        <text name="rms_ws_info_warning_unidentified" text="Uyarı lambası yanıyor: tespit edilecek arıza. Muayene onu tespit eder, ardından onarılabilir."/>
         <text name="rms_ws_faults_none_title" text="Tespit Edilmiş Arıza Yok"/>
-        <text name="rms_ws_faults_none_hint" text="Muayene ya da bakım, makinenin henüz göstermediği arızaları tespit eder."/>
+        <text name="rms_ws_faults_none_hint" text="Muayene, makinenin henüz göstermediği arızaları tespit eder."/>
         <text name="rms_ws_faults_warning_title" text="Tespit Edilecek Arıza"/>
-        <text name="rms_ws_faults_warning_hint" text="Uyarı lambası yanıyor. Muayene ya da bakım arızayı tespit eder, ardından onarılabilir."/>
+        <text name="rms_ws_faults_warning_hint" text="Uyarı lambası yanıyor. Muayene arızayı tespit eder, ardından onarılabilir."/>
         <text name="rms_ws_reason_repair_unselected" text="İşaretli arıza yok. Onarılacak arızaları Teşhis ve Teklif bölümünde işaretle."/>
         <text name="rms_ws_reason_overhaul_none" text="Mekanik revizyon, durumu %50'nin altındaki sistemleri yeniler. Bu makinede böyle bir sistem yok."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Mobil atölye boyama yapmaz. Boyama bayide yapılır."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Valfler, enjektörler, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Yapıldı"/>
         <text name="rms_ws_levels_fault_search" text="Arıza arama"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Standart muayene gibi"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Arıza kodları okunmadan"/>
-        <text name="rms_ws_levels_included" text="Dahil"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Görülenler ve arıza kodları"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Görülenler, arıza kodları olmadan"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Görülenler ve elektrik devreleri"/>
+        <text name="rms_ws_levels_visual_codes" text="Görsel ve kodlar"/>
+        <text name="rms_ws_levels_visual" text="Görsel"/>
+        <text name="rms_ws_levels_visual_circuits" text="Görsel ve devreler"/>
         <text name="rms_ws_quote_included" text="Dahil"/>
-        <text name="rms_ws_levels_mechanical" text="Mekanik"/>
         <text name="rms_ws_levels_every_level" text="Her seviyede: radyatör temizliği ve gresleme."/>
         <text name="rms_ws_quality_part_wear" text="Parça aşınması"/>
         <text name="rms_ws_quality_factory_kept" text="Fabrika Garantisi Korunur"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Değerlendirme"/>
         <text name="rms_ws_inspection_measures" text="Ölçümler"/>
         <text name="rms_ws_inspection_assessed" text="Belirlendi"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Bakım da standart muayene gibi bu arıza aramasını yapar."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Bakım yalnızca görüleni ve kontrol ettiğini tespit eder."/>
         <text name="rms_ws_quote_title" text="Teklif Ayrıntıları"/>
         <text name="rms_ws_quote_empty_title" text="Teklifiniz burada görünecek"/>
         <text name="rms_ws_quote_empty_text" text="Listeden bir işlem seçin"/>

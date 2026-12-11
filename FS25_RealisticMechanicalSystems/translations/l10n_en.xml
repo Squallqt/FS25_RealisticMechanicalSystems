@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Finish Time"/>
         <text name="rms_ws_label_total_estimate" text="Estimated Total"/>
         <text name="rms_ws_button_configure_repair" text="Configure the repair"/>
-        <text name="rms_ws_info_inspection_reveals" text="An inspection or a service can identify further breakdowns."/>
+        <text name="rms_ws_info_inspection_reveals" text="An inspection can identify further breakdowns."/>
         <text name="rms_ws_status_ready_title" text="Workshop ready"/>
         <text name="rms_ws_status_ready_hint" text="Select a procedure. Options, parts and price are confirmed before it starts."/>
         <text name="rms_ws_status_closed_hint" text="Procedures can be ordered from %s to %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Last Maintenance"/>
         <text name="rms_ws_task_inspection" text="Inspection"/>
         <text name="rms_ws_task_overhaul" text="Overhaul"/>
-        <text name="rms_ws_info_no_breakdowns" text="No identified breakdown. An inspection or a service identifies those the machine does not show yet."/>
-        <text name="rms_ws_info_warning_unidentified" text="Warning light on: breakdown to identify. An inspection or a service identifies it, then it can be repaired."/>
+        <text name="rms_ws_info_no_breakdowns" text="No identified breakdown. An inspection identifies those the machine does not show yet."/>
+        <text name="rms_ws_info_warning_unidentified" text="Warning light on: breakdown to identify. An inspection identifies it, then it can be repaired."/>
         <text name="rms_ws_faults_none_title" text="No identified breakdown"/>
-        <text name="rms_ws_faults_none_hint" text="An inspection or a service identifies the breakdowns the machine does not show yet."/>
+        <text name="rms_ws_faults_none_hint" text="An inspection identifies the breakdowns the machine does not show yet."/>
         <text name="rms_ws_faults_warning_title" text="Breakdown to identify"/>
-        <text name="rms_ws_faults_warning_hint" text="A warning light is on. An inspection or a service identifies the breakdown, then it can be repaired."/>
+        <text name="rms_ws_faults_warning_hint" text="A warning light is on. An inspection identifies the breakdown, then it can be repaired."/>
         <text name="rms_ws_reason_repair_unselected" text="No breakdown ticked. Tick the breakdowns to repair in Diagnostic and Estimate."/>
         <text name="rms_ws_reason_overhaul_none" text="A mechanical overhaul restores the systems below 50% condition. None is on this machine."/>
         <text name="rms_ws_reason_bodywork_mobile" text="A mobile workshop does no repainting. It is done at the dealer."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Valves, injectors, thermostat"/>
         <text name="rms_ws_levels_checks_done" text="Done"/>
         <text name="rms_ws_levels_fault_search" text="Fault search"/>
-        <text name="rms_ws_levels_fault_search_detail" text="As a standard inspection"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Without reading fault codes"/>
-        <text name="rms_ws_levels_included" text="Included"/>
+        <text name="rms_ws_levels_fault_search_detail" text="What can be seen and the fault codes"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="What can be seen, without the fault codes"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="What can be seen and the electrical circuits"/>
+        <text name="rms_ws_levels_visual_codes" text="Visual and codes"/>
+        <text name="rms_ws_levels_visual" text="Visual"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visual and circuits"/>
         <text name="rms_ws_quote_included" text="Included"/>
-        <text name="rms_ws_levels_mechanical" text="Mechanical"/>
         <text name="rms_ws_levels_every_level" text="At every level: radiator cleaned and machine greased."/>
         <text name="rms_ws_quality_part_wear" text="Part wear"/>
         <text name="rms_ws_quality_factory_kept" text="Factory Warranty Kept"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Ratings"/>
         <text name="rms_ws_inspection_measures" text="Figures"/>
         <text name="rms_ws_inspection_assessed" text="Assessed"/>
-        <text name="rms_ws_inspection_maintenance_note" text="A service runs this fault search too, as the standard inspection does."/>
+        <text name="rms_ws_inspection_maintenance_note" text="A service identifies only what can be seen and what it checks."/>
         <text name="rms_ws_quote_title" text="Quote Details"/>
         <text name="rms_ws_quote_empty_title" text="Your quote will appear here"/>
         <text name="rms_ws_quote_empty_text" text="Choose a procedure from the list"/>

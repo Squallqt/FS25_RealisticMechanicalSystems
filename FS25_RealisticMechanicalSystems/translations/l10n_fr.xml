@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Heure de fin"/>
         <text name="rms_ws_label_total_estimate" text="Total estimé"/>
         <text name="rms_ws_button_configure_repair" text="Configurer la réparation"/>
-        <text name="rms_ws_info_inspection_reveals" text="Une inspection ou un entretien peut identifier d'autres pannes."/>
+        <text name="rms_ws_info_inspection_reveals" text="Une inspection peut identifier d'autres pannes."/>
         <text name="rms_ws_status_ready_title" text="Atelier prêt"/>
         <text name="rms_ws_status_ready_hint" text="Sélectionnez une intervention. Les options, les pièces et le prix seront confirmés avant le démarrage."/>
         <text name="rms_ws_status_closed_hint" text="Les interventions se commandent de %s à %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Dernier entretien"/>
         <text name="rms_ws_task_inspection" text="Inspection"/>
         <text name="rms_ws_task_overhaul" text="Révision"/>
-        <text name="rms_ws_info_no_breakdowns" text="Aucune panne identifiée. Une inspection ou un entretien identifie celles que la machine ne montre pas encore."/>
-        <text name="rms_ws_info_warning_unidentified" text="Voyant allumé : panne à identifier. Une inspection ou un entretien l'identifie. Sa réparation se commande ensuite."/>
+        <text name="rms_ws_info_no_breakdowns" text="Aucune panne identifiée. Une inspection identifie celles que la machine ne montre pas encore."/>
+        <text name="rms_ws_info_warning_unidentified" text="Voyant allumé : panne à identifier. Une inspection l'identifie. Sa réparation se commande ensuite."/>
         <text name="rms_ws_faults_none_title" text="Aucune panne identifiée"/>
-        <text name="rms_ws_faults_none_hint" text="Une inspection ou un entretien identifie les pannes que la machine ne montre pas encore."/>
+        <text name="rms_ws_faults_none_hint" text="Une inspection identifie les pannes que la machine ne montre pas encore."/>
         <text name="rms_ws_faults_warning_title" text="Panne à identifier"/>
-        <text name="rms_ws_faults_warning_hint" text="Un voyant est allumé. Une inspection ou un entretien identifie la panne. Sa réparation se commande ensuite."/>
+        <text name="rms_ws_faults_warning_hint" text="Un voyant est allumé. Une inspection identifie la panne. Sa réparation se commande ensuite."/>
         <text name="rms_ws_reason_repair_unselected" text="Aucune panne cochée. Cochez dans Diagnostic et devis les pannes à réparer."/>
         <text name="rms_ws_reason_overhaul_none" text="Une révision mécanique remet en état les systèmes sous 50 % d'état. Aucun ne l'est sur cette machine."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobile ne fait pas de peinture. Elle se fait chez le concessionnaire."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Soupapes, injecteurs, thermostat"/>
         <text name="rms_ws_levels_checks_done" text="Faits"/>
         <text name="rms_ws_levels_fault_search" text="Recherche de pannes"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Comme une inspection standard"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Sans lecture des codes défaut"/>
-        <text name="rms_ws_levels_included" text="Incluse"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Ce qui se voit et les codes défaut"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ce qui se voit, sans les codes défaut"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ce qui se voit et les circuits électriques"/>
+        <text name="rms_ws_levels_visual_codes" text="Visuelle et codes"/>
+        <text name="rms_ws_levels_visual" text="Visuelle"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visuelle et circuits"/>
         <text name="rms_ws_quote_included" text="Inclus"/>
-        <text name="rms_ws_levels_mechanical" text="Mécaniques"/>
         <text name="rms_ws_levels_every_level" text="À chaque niveau : radiateur nettoyé et graissage."/>
         <text name="rms_ws_quality_part_wear" text="Usure de la pièce"/>
         <text name="rms_ws_quality_factory_kept" text="Garantie usine gardée"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Appréciations"/>
         <text name="rms_ws_inspection_measures" text="Mesures"/>
         <text name="rms_ws_inspection_assessed" text="Évalué"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Un entretien fait aussi cette recherche de pannes, comme l'inspection standard."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Un entretien n'identifie que ce qui se voit et ce qu'il contrôle."/>
         <text name="rms_ws_quote_title" text="Détail du devis"/>
         <text name="rms_ws_quote_empty_title" text="Votre devis s'affichera ici"/>
         <text name="rms_ws_quote_empty_text" text="Choisissez une intervention dans la liste"/>

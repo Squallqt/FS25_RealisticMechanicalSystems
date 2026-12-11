@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Eindtijd"/>
         <text name="rms_ws_label_total_estimate" text="Geschat totaal"/>
         <text name="rms_ws_button_configure_repair" text="Reparatie configureren"/>
-        <text name="rms_ws_info_inspection_reveals" text="Een inspectie of een onderhoudsbeurt kan meer storingen vaststellen."/>
+        <text name="rms_ws_info_inspection_reveals" text="Een inspectie kan meer storingen vaststellen."/>
         <text name="rms_ws_status_ready_title" text="Werkplaats gereed"/>
         <text name="rms_ws_status_ready_hint" text="Selecteer een procedure. De opties, onderdelen en prijs worden vóór de start bevestigd."/>
         <text name="rms_ws_status_closed_hint" text="Procedures worden aangenomen van %s tot %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Laatste onderhoud"/>
         <text name="rms_ws_task_inspection" text="Inspectie"/>
         <text name="rms_ws_task_overhaul" text="Revisie"/>
-        <text name="rms_ws_info_no_breakdowns" text="Geen vastgestelde storing. Een inspectie of een onderhoudsbeurt stelt de storingen vast die de machine nog niet toont."/>
-        <text name="rms_ws_info_warning_unidentified" text="Waarschuwingslampje aan: storing vast te stellen. Een inspectie of een onderhoudsbeurt stelt hem vast, daarna kan hij worden gerepareerd."/>
+        <text name="rms_ws_info_no_breakdowns" text="Geen vastgestelde storing. Een inspectie stelt de storingen vast die de machine nog niet toont."/>
+        <text name="rms_ws_info_warning_unidentified" text="Waarschuwingslampje aan: storing vast te stellen. Een inspectie stelt hem vast, daarna kan hij worden gerepareerd."/>
         <text name="rms_ws_faults_none_title" text="Geen vastgestelde storing"/>
-        <text name="rms_ws_faults_none_hint" text="Een inspectie of een onderhoudsbeurt stelt de storingen vast die de machine nog niet toont."/>
+        <text name="rms_ws_faults_none_hint" text="Een inspectie stelt de storingen vast die de machine nog niet toont."/>
         <text name="rms_ws_faults_warning_title" text="Storing vast te stellen"/>
-        <text name="rms_ws_faults_warning_hint" text="Er brandt een waarschuwingslampje. Een inspectie of een onderhoudsbeurt stelt de storing vast, daarna kan hij worden gerepareerd."/>
+        <text name="rms_ws_faults_warning_hint" text="Er brandt een waarschuwingslampje. Een inspectie stelt de storing vast, daarna kan hij worden gerepareerd."/>
         <text name="rms_ws_reason_repair_unselected" text="Geen storing aangevinkt. Vink in Diagnose en offerte de storingen aan die gerepareerd moeten worden."/>
         <text name="rms_ws_reason_overhaul_none" text="Een mechanische revisie herstelt de systemen onder 50% conditie. Deze machine heeft er geen."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Een mobiele werkplaats doet geen spuitwerk. Dat gebeurt bij de dealer."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Kleppen, injectoren, thermostaat"/>
         <text name="rms_ws_levels_checks_done" text="Gedaan"/>
         <text name="rms_ws_levels_fault_search" text="Storingen zoeken"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Zoals een standaardinspectie"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Zonder uitlezen van foutcodes"/>
-        <text name="rms_ws_levels_included" text="Inbegrepen"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Wat zichtbaar is en de foutcodes"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Wat zichtbaar is, zonder de foutcodes"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Wat zichtbaar is en de elektrische circuits"/>
+        <text name="rms_ws_levels_visual_codes" text="Visueel en codes"/>
+        <text name="rms_ws_levels_visual" text="Visueel"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visueel en circuits"/>
         <text name="rms_ws_quote_included" text="Inbegrepen"/>
-        <text name="rms_ws_levels_mechanical" text="Mechanisch"/>
         <text name="rms_ws_levels_every_level" text="Bij elk niveau: radiateur gereinigd en smeren."/>
         <text name="rms_ws_quality_part_wear" text="Slijtage van het onderdeel"/>
         <text name="rms_ws_quality_factory_kept" text="Fabrieksgarantie blijft"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Beoordelingen"/>
         <text name="rms_ws_inspection_measures" text="Meetwaarden"/>
         <text name="rms_ws_inspection_assessed" text="Beoordeeld"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Een onderhoudsbeurt zoekt ook naar storingen, zoals de standaardinspectie."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Een onderhoudsbeurt stelt alleen vast wat zichtbaar is en wat ze controleert."/>
         <text name="rms_ws_quote_title" text="Offertedetails"/>
         <text name="rms_ws_quote_empty_title" text="Je offerte verschijnt hier"/>
         <text name="rms_ws_quote_empty_text" text="Kies een werkzaamheid uit de lijst"/>

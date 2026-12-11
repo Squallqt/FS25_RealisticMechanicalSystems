@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Godzina zakończenia"/>
         <text name="rms_ws_label_total_estimate" text="Szacowana suma"/>
         <text name="rms_ws_button_configure_repair" text="Skonfiguruj naprawę"/>
-        <text name="rms_ws_info_inspection_reveals" text="Przegląd lub obsługa techniczna może zidentyfikować kolejne awarie."/>
+        <text name="rms_ws_info_inspection_reveals" text="Przegląd może zidentyfikować kolejne awarie."/>
         <text name="rms_ws_status_ready_title" text="Warsztat gotowy"/>
         <text name="rms_ws_status_ready_hint" text="Wybierz czynność. Opcje, części i cena zostaną potwierdzone przed rozpoczęciem."/>
         <text name="rms_ws_status_closed_hint" text="Czynności można zlecać od %s do %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Ostatnia obsługa"/>
         <text name="rms_ws_task_inspection" text="Przegląd"/>
         <text name="rms_ws_task_overhaul" text="Remont kapitalny"/>
-        <text name="rms_ws_info_no_breakdowns" text="Brak zidentyfikowanych awarii. Przegląd lub obsługa techniczna identyfikuje te, których maszyna jeszcze nie pokazuje."/>
-        <text name="rms_ws_info_warning_unidentified" text="Kontrolka świeci: awaria do zidentyfikowania. Przegląd lub obsługa techniczna ją identyfikuje, a potem można ją naprawić."/>
+        <text name="rms_ws_info_no_breakdowns" text="Brak zidentyfikowanych awarii. Przegląd identyfikuje te, których maszyna jeszcze nie pokazuje."/>
+        <text name="rms_ws_info_warning_unidentified" text="Kontrolka świeci: awaria do zidentyfikowania. Przegląd ją identyfikuje, a potem można ją naprawić."/>
         <text name="rms_ws_faults_none_title" text="Brak zidentyfikowanych awarii"/>
-        <text name="rms_ws_faults_none_hint" text="Przegląd lub obsługa techniczna identyfikuje awarie, których maszyna jeszcze nie pokazuje."/>
+        <text name="rms_ws_faults_none_hint" text="Przegląd identyfikuje awarie, których maszyna jeszcze nie pokazuje."/>
         <text name="rms_ws_faults_warning_title" text="Awaria do zidentyfikowania"/>
-        <text name="rms_ws_faults_warning_hint" text="Kontrolka świeci. Przegląd lub obsługa techniczna identyfikuje awarię, a potem można ją naprawić."/>
+        <text name="rms_ws_faults_warning_hint" text="Kontrolka świeci. Przegląd identyfikuje awarię, a potem można ją naprawić."/>
         <text name="rms_ws_reason_repair_unselected" text="Nie zaznaczono żadnej awarii. Zaznacz w Diagnostyka i wycena awarie do naprawy."/>
         <text name="rms_ws_reason_overhaul_none" text="Remont kapitalny przywraca układy o stanie poniżej 50%. Ta maszyna nie ma żadnego takiego."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Mobilny warsztat nie wykonuje lakierowania. Wykonuje je dealer."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Zawory, wtryskiwacze, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Wykonane"/>
         <text name="rms_ws_levels_fault_search" text="Wyszukiwanie awarii"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Jak przegląd standardowy"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Bez odczytu kodów błędów"/>
-        <text name="rms_ws_levels_included" text="Wliczone"/>
+        <text name="rms_ws_levels_fault_search_detail" text="To, co widać, i kody błędów"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="To, co widać, bez kodów błędów"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="To, co widać, i obwody elektryczne"/>
+        <text name="rms_ws_levels_visual_codes" text="Wizualne i kody"/>
+        <text name="rms_ws_levels_visual" text="Wizualne"/>
+        <text name="rms_ws_levels_visual_circuits" text="Wizualne i obwody"/>
         <text name="rms_ws_quote_included" text="Wliczone"/>
-        <text name="rms_ws_levels_mechanical" text="Mechaniczne"/>
         <text name="rms_ws_levels_every_level" text="Na każdym poziomie: czyszczenie chłodnicy i smarowanie."/>
         <text name="rms_ws_quality_part_wear" text="Zużycie części"/>
         <text name="rms_ws_quality_factory_kept" text="Gwarancja fabryczna zachowana"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Oceny"/>
         <text name="rms_ws_inspection_measures" text="Pomiary"/>
         <text name="rms_ws_inspection_assessed" text="Oceniono"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Obsługa techniczna też wykonuje to wyszukiwanie awarii, jak przegląd standardowy."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Obsługa techniczna identyfikuje tylko to, co widać, i to, co sprawdza."/>
         <text name="rms_ws_quote_title" text="Szczegóły kosztorysu"/>
         <text name="rms_ws_quote_empty_title" text="Tutaj pojawi się Twój kosztorys"/>
         <text name="rms_ws_quote_empty_text" text="Wybierz usługę z listy"/>

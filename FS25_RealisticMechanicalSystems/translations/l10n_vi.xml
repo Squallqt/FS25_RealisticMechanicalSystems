@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Giờ hoàn tất"/>
         <text name="rms_ws_label_total_estimate" text="Tổng ước tính"/>
         <text name="rms_ws_button_configure_repair" text="Thiết lập sửa chữa"/>
-        <text name="rms_ws_info_inspection_reveals" text="Kiểm tra hoặc bảo dưỡng có thể xác định thêm hỏng hóc."/>
+        <text name="rms_ws_info_inspection_reveals" text="Kiểm tra có thể xác định thêm hỏng hóc."/>
         <text name="rms_ws_status_ready_title" text="Xưởng đã sẵn sàng"/>
         <text name="rms_ws_status_ready_hint" text="Chọn một quy trình. Các tùy chọn, linh kiện và giá sẽ được xác nhận trước khi bắt đầu."/>
         <text name="rms_ws_status_closed_hint" text="Có thể đặt quy trình từ %s đến %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Lần bảo dưỡng gần nhất"/>
         <text name="rms_ws_task_inspection" text="Kiểm tra"/>
         <text name="rms_ws_task_overhaul" text="Đại tu"/>
-        <text name="rms_ws_info_no_breakdowns" text="Chưa xác định hỏng hóc nào. Kiểm tra hoặc bảo dưỡng sẽ xác định những hỏng hóc mà máy chưa biểu hiện."/>
-        <text name="rms_ws_info_warning_unidentified" text="Đèn cảnh báo sáng: cần xác định hỏng hóc. Kiểm tra hoặc bảo dưỡng sẽ xác định, sau đó có thể sửa chữa."/>
+        <text name="rms_ws_info_no_breakdowns" text="Chưa xác định hỏng hóc nào. Kiểm tra sẽ xác định những hỏng hóc mà máy chưa biểu hiện."/>
+        <text name="rms_ws_info_warning_unidentified" text="Đèn cảnh báo sáng: cần xác định hỏng hóc. Kiểm tra sẽ xác định, sau đó có thể sửa chữa."/>
         <text name="rms_ws_faults_none_title" text="Chưa xác định hỏng hóc nào"/>
-        <text name="rms_ws_faults_none_hint" text="Kiểm tra hoặc bảo dưỡng sẽ xác định những hỏng hóc mà máy chưa biểu hiện."/>
+        <text name="rms_ws_faults_none_hint" text="Kiểm tra sẽ xác định những hỏng hóc mà máy chưa biểu hiện."/>
         <text name="rms_ws_faults_warning_title" text="Cần xác định hỏng hóc"/>
-        <text name="rms_ws_faults_warning_hint" text="Đèn cảnh báo đang sáng. Kiểm tra hoặc bảo dưỡng sẽ xác định hỏng hóc, sau đó có thể sửa chữa."/>
+        <text name="rms_ws_faults_warning_hint" text="Đèn cảnh báo đang sáng. Kiểm tra sẽ xác định hỏng hóc, sau đó có thể sửa chữa."/>
         <text name="rms_ws_reason_repair_unselected" text="Chưa đánh dấu hỏng hóc nào. Hãy đánh dấu các hỏng hóc cần sửa trong Chẩn đoán và báo giá."/>
         <text name="rms_ws_reason_overhaul_none" text="Đại tu cơ khí phục hồi các hệ thống dưới 50% tình trạng. Máy này không có hệ thống nào như vậy."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Xưởng lưu động không sơn xe. Việc sơn xe được thực hiện tại đại lý."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Xupáp, kim phun, van hằng nhiệt"/>
         <text name="rms_ws_levels_checks_done" text="Đã làm"/>
         <text name="rms_ws_levels_fault_search" text="Tìm hỏng hóc"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Như kiểm tra tiêu chuẩn"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Không đọc mã lỗi"/>
-        <text name="rms_ws_levels_included" text="Đã bao gồm"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Những gì nhìn thấy và mã lỗi"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Những gì nhìn thấy, không đọc mã lỗi"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Những gì nhìn thấy và mạch điện"/>
+        <text name="rms_ws_levels_visual_codes" text="Trực quan và mã"/>
+        <text name="rms_ws_levels_visual" text="Trực quan"/>
+        <text name="rms_ws_levels_visual_circuits" text="Trực quan và mạch"/>
         <text name="rms_ws_quote_included" text="Đã bao gồm"/>
-        <text name="rms_ws_levels_mechanical" text="Cơ khí"/>
         <text name="rms_ws_levels_every_level" text="Ở mọi cấp: vệ sinh két tản nhiệt và bôi trơn."/>
         <text name="rms_ws_quality_part_wear" text="Độ mòn phụ tùng"/>
         <text name="rms_ws_quality_factory_kept" text="Giữ bảo hành nhà máy"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Đánh giá"/>
         <text name="rms_ws_inspection_measures" text="Số đo"/>
         <text name="rms_ws_inspection_assessed" text="Đã đánh giá"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Bảo dưỡng cũng thực hiện việc tìm hỏng hóc này, như kiểm tra tiêu chuẩn."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Bảo dưỡng chỉ xác định những gì nhìn thấy và những gì nó kiểm tra."/>
         <text name="rms_ws_quote_title" text="Chi tiết báo giá"/>
         <text name="rms_ws_quote_empty_title" text="Báo giá của bạn sẽ hiện ở đây"/>
         <text name="rms_ws_quote_empty_text" text="Chọn một hạng mục trong danh sách"/>

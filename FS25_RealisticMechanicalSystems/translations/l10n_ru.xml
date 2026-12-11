@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Время окончания"/>
         <text name="rms_ws_label_total_estimate" text="Итого по смете"/>
         <text name="rms_ws_button_configure_repair" text="Настроить ремонт"/>
-        <text name="rms_ws_info_inspection_reveals" text="Осмотр или техобслуживание может выявить другие неисправности."/>
+        <text name="rms_ws_info_inspection_reveals" text="Осмотр может выявить другие неисправности."/>
         <text name="rms_ws_status_ready_title" text="Мастерская готова"/>
         <text name="rms_ws_status_ready_hint" text="Выберите работу. Параметры, детали и цена будут подтверждены до начала."/>
         <text name="rms_ws_status_closed_hint" text="Работы принимаются с %s до %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Последнее техобслуживание"/>
         <text name="rms_ws_task_inspection" text="Осмотр"/>
         <text name="rms_ws_task_overhaul" text="Капитальный ремонт"/>
-        <text name="rms_ws_info_no_breakdowns" text="Выявленных неисправностей нет. Осмотр или техобслуживание выявит те, что техника ещё не показывает."/>
-        <text name="rms_ws_info_warning_unidentified" text="Горит индикатор: неисправность нужно выявить. Осмотр или техобслуживание её выявит, затем её можно отремонтировать."/>
+        <text name="rms_ws_info_no_breakdowns" text="Выявленных неисправностей нет. Осмотр выявит те, что техника ещё не показывает."/>
+        <text name="rms_ws_info_warning_unidentified" text="Горит индикатор: неисправность нужно выявить. Осмотр её выявит, затем её можно отремонтировать."/>
         <text name="rms_ws_faults_none_title" text="Выявленных неисправностей нет"/>
-        <text name="rms_ws_faults_none_hint" text="Осмотр или техобслуживание выявит неисправности, которые техника ещё не показывает."/>
+        <text name="rms_ws_faults_none_hint" text="Осмотр выявит неисправности, которые техника ещё не показывает."/>
         <text name="rms_ws_faults_warning_title" text="Неисправность нужно выявить"/>
-        <text name="rms_ws_faults_warning_hint" text="Горит индикатор. Осмотр или техобслуживание выявит неисправность, затем её можно отремонтировать."/>
+        <text name="rms_ws_faults_warning_hint" text="Горит индикатор. Осмотр выявит неисправность, затем её можно отремонтировать."/>
         <text name="rms_ws_reason_repair_unselected" text="Ни одна неисправность не отмечена. Отметьте в разделе «Диагностика и смета» неисправности для ремонта."/>
         <text name="rms_ws_reason_overhaul_none" text="Капитальный ремонт восстанавливает системы с состоянием ниже 50%. У этой техники таких нет."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Мобильная мастерская не выполняет покраску. Её выполняют у дилера."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Клапаны, форсунки, термостат"/>
         <text name="rms_ws_levels_checks_done" text="Выполнено"/>
         <text name="rms_ws_levels_fault_search" text="Поиск неисправностей"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Как стандартный осмотр"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Без считывания кодов ошибок"/>
-        <text name="rms_ws_levels_included" text="Включён"/>
+        <text name="rms_ws_levels_fault_search_detail" text="То, что видно, и коды ошибок"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="То, что видно, без кодов ошибок"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="То, что видно, и электрические цепи"/>
+        <text name="rms_ws_levels_visual_codes" text="Визуальный и коды"/>
+        <text name="rms_ws_levels_visual" text="Визуальный"/>
+        <text name="rms_ws_levels_visual_circuits" text="Визуальный и цепи"/>
         <text name="rms_ws_quote_included" text="Включено"/>
-        <text name="rms_ws_levels_mechanical" text="Механические"/>
         <text name="rms_ws_levels_every_level" text="На каждом уровне: очистка радиатора и смазка."/>
         <text name="rms_ws_quality_part_wear" text="Износ детали"/>
         <text name="rms_ws_quality_factory_kept" text="Заводская гарантия сохраняется"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Оценки"/>
         <text name="rms_ws_inspection_measures" text="Измерения"/>
         <text name="rms_ws_inspection_assessed" text="Оценён"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Техобслуживание тоже выполняет этот поиск неисправностей, как стандартный осмотр."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Техобслуживание выявляет только то, что видно, и то, что оно проверяет."/>
         <text name="rms_ws_quote_title" text="Детализация сметы"/>
         <text name="rms_ws_quote_empty_title" text="Здесь появится ваша смета"/>
         <text name="rms_ws_quote_empty_text" text="Выберите работу из списка"/>

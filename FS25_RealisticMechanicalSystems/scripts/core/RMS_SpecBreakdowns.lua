@@ -518,6 +518,17 @@ local function getStageEffectValue(vehicle, breakdownId, breakdown, effectData, 
     return value
 end
 
+---Returns what a breakdown shows to a check on foot at its stage, nothing while it does not act
+-- @param string breakdownId breakdown
+-- @param table breakdown state of the breakdown
+-- @return table hints inspection hints of its way
+function RealisticMechanicalSystems.getBreakdownFieldHints(breakdownId, breakdown)
+    if not breakdown.isActive then
+        return {}
+    end
+    return RMS_Utils.getBranchItems(RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage].inspection, breakdown)
+end
+
 ---Rebuilds the active effects from the breakdowns and applies the difference
 -- @param boolean? noSideNotifications true when restoring an initial network snapshot
 function RealisticMechanicalSystems:recalculateAndApplyEffects(noSideNotifications)
@@ -606,7 +617,7 @@ local function getAnyHolds(conditions)
     end
 end
 
----Rebuilds the dashboard indicators from the active breakdowns
+---Rebuilds the dashboard indicators from the breakdowns that act
 function RealisticMechanicalSystems:recalculateAndApplyIndicators()
     local spec = self.spec_RealisticMechanicalSystems
     spec.activeIndicators = {}
@@ -617,7 +628,8 @@ function RealisticMechanicalSystems:recalculateAndApplyIndicators()
     local priority = RMS_Breakdowns.COLOR_PRIORITY
     for breakdownId, breakdown in pairs(self:getActiveBreakdowns()) do
         local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        for _, lamp in ipairs(RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown)) do
+        local lamps = breakdown.isActive and RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown) or {}
+        for _, lamp in ipairs(lamps) do
             local indicator = spec.activeIndicators[lamp.id]
             if indicator == nil then
                 local switchOnConditions, switchOffConditions = {}, {}

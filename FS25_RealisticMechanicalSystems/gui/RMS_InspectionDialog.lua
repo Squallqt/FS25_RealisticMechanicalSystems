@@ -182,7 +182,7 @@ function Report:readBreakdowns()
     local hasUnidentified = false
     for id, breakdown in pairs(self.vehicle:getActiveBreakdowns()) do
         local definition = RMS_Breakdowns.BreakdownRegistry[id]
-        local findings = RMS_Utils.getBranchItems(definition.stages[breakdown.stage].inspection, breakdown)
+        local findings = RealisticMechanicalSystems.getBreakdownFieldHints(id, breakdown)
         -- a filter has its own row
         if #findings > 0 and not breakdown.isVisible and definition.isPartFault and RMS_Consumables.getFilterOfBreakdown(id) == nil then
             hasUnidentified = true

@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Sluttid"/>
         <text name="rms_ws_label_total_estimate" text="Beräknad summa"/>
         <text name="rms_ws_button_configure_repair" text="Ställ in reparationen"/>
-        <text name="rms_ws_info_inspection_reveals" text="En inspektion eller en service kan fastställa fler fel."/>
+        <text name="rms_ws_info_inspection_reveals" text="En inspektion kan fastställa fler fel."/>
         <text name="rms_ws_status_ready_title" text="Verkstaden är redo"/>
         <text name="rms_ws_status_ready_hint" text="Välj en åtgärd. Tillval, delar och pris bekräftas innan den startar."/>
         <text name="rms_ws_status_closed_hint" text="Åtgärder kan beställas mellan %s och %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Senaste underhåll"/>
         <text name="rms_ws_task_inspection" text="Inspektion"/>
         <text name="rms_ws_task_overhaul" text="Renovering"/>
-        <text name="rms_ws_info_no_breakdowns" text="Inga fastställda fel. En inspektion eller en service fastställer dem som maskinen ännu inte visar."/>
-        <text name="rms_ws_info_warning_unidentified" text="Varningslampa tänd: fel att fastställa. En inspektion eller en service fastställer det, sedan kan det repareras."/>
+        <text name="rms_ws_info_no_breakdowns" text="Inga fastställda fel. En inspektion fastställer dem som maskinen ännu inte visar."/>
+        <text name="rms_ws_info_warning_unidentified" text="Varningslampa tänd: fel att fastställa. En inspektion fastställer det, sedan kan det repareras."/>
         <text name="rms_ws_faults_none_title" text="Inga fastställda fel"/>
-        <text name="rms_ws_faults_none_hint" text="En inspektion eller en service fastställer de fel som maskinen ännu inte visar."/>
+        <text name="rms_ws_faults_none_hint" text="En inspektion fastställer de fel som maskinen ännu inte visar."/>
         <text name="rms_ws_faults_warning_title" text="Fel att fastställa"/>
-        <text name="rms_ws_faults_warning_hint" text="En varningslampa är tänd. En inspektion eller en service fastställer felet, sedan kan det repareras."/>
+        <text name="rms_ws_faults_warning_hint" text="En varningslampa är tänd. En inspektion fastställer felet, sedan kan det repareras."/>
         <text name="rms_ws_reason_repair_unselected" text="Inget fel markerat. Markera felen som ska repareras under Diagnos och prisförslag."/>
         <text name="rms_ws_reason_overhaul_none" text="En mekanisk renovering återställer system under 50 % skick. Den här maskinen har inga."/>
         <text name="rms_ws_reason_bodywork_mobile" text="En mobil verkstad utför ingen lackering. Den utförs hos återförsäljaren."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Ventiler, spridare, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Utfört"/>
         <text name="rms_ws_levels_fault_search" text="Felsökning"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Som en standardinspektion"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Utan avläsning av felkoder"/>
-        <text name="rms_ws_levels_included" text="Ingår"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Det som syns och felkoderna"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Det som syns, utan felkoderna"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Det som syns och de elektriska kretsarna"/>
+        <text name="rms_ws_levels_visual_codes" text="Visuell och koder"/>
+        <text name="rms_ws_levels_visual" text="Visuell"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visuell och kretsar"/>
         <text name="rms_ws_quote_included" text="Ingår"/>
-        <text name="rms_ws_levels_mechanical" text="Mekaniska"/>
         <text name="rms_ws_levels_every_level" text="På varje nivå: kylaren rengörs och smörjning."/>
         <text name="rms_ws_quality_part_wear" text="Delens slitage"/>
         <text name="rms_ws_quality_factory_kept" text="Fabriksgarantin kvarstår"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Bedömningar"/>
         <text name="rms_ws_inspection_measures" text="Mätvärden"/>
         <text name="rms_ws_inspection_assessed" text="Bedömd"/>
-        <text name="rms_ws_inspection_maintenance_note" text="En service gör också denna felsökning, som standardinspektionen."/>
+        <text name="rms_ws_inspection_maintenance_note" text="En service fastställer bara det som syns och det den kontrollerar."/>
         <text name="rms_ws_quote_title" text="Offertdetaljer"/>
         <text name="rms_ws_quote_empty_title" text="Din offert visas här"/>
         <text name="rms_ws_quote_empty_text" text="Välj ett ingrepp i listan"/>

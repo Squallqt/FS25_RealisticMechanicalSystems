@@ -532,7 +532,6 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     readTripFuel(spec, streamId)
 
     self:recalculateAndApplyEffects(true)
-    self:recalculateAndApplyIndicators()
     if spec.isElectricVehicle then
         RMS_ElectricDrive.applyBatteryCapacity(self)
     end
@@ -692,7 +691,6 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec.preventiveParts = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
             spec.seenBreakdowns = RealisticMechanicalSystems.readSeenBreakdowns(streamReadString(streamId))
             self:recalculateAndApplyEffects()
-            self:recalculateAndApplyIndicators()
         end
 
         -- service progress

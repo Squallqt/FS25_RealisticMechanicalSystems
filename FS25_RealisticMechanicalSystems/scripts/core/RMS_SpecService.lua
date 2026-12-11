@@ -26,8 +26,9 @@ function RealisticMechanicalSystems.getIsPickedForRepair(vehicle, breakdownId, o
         return false
     end
     if optionOne == R.REPAIR_TYPES.LOW then
-        -- a state has no part to patch up
-        return breakdown.isActive and RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault
+        -- a state has no part to patch up, and another mod keeps the symptoms of its own wear
+        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+        return breakdown.isActive and definition.isPartFault and definition.isCanQuickFix
     end
     return optionOne == R.REPAIR_TYPES.MEDIUM or optionOne == R.REPAIR_TYPES.HIGH
 end
@@ -759,11 +760,11 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
                 local breakdownId = spec.pendingInspectionQueue[spec.pendingProgressStepIndex]
                 local breakdown = self:getActiveBreakdowns()[breakdownId]
                 if breakdown ~= nil and not breakdown.isVisible then
-                    local needsTool = RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(breakdownId)
                     local inspectionDetectionMul = 1.0
                     if serviceType == states.INSPECTION then
-                        inspectionDetectionMul = RealisticMechanicalSystems.getInspectionDetectionShare(optionOne, needsTool)
-                    elseif needsTool and not RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(self, spec.workshopType) then
+                        inspectionDetectionMul = RealisticMechanicalSystems.getInspectionDetectionShare(optionOne,
+                            RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(breakdownId))
+                    elseif not RealisticMechanicalSystems.getMaintenanceChecksBreakdown(self, breakdownId, breakdown, optionOne, spec.workshopType) then
                         inspectionDetectionMul = 0
                     end
                     local chance = RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage].detectionChance * inspectionDetectionMul
@@ -845,6 +846,24 @@ end
 function RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
     return RMS_FluidWorkshop.getWorkshopAvailability(vehicle, RealisticMechanicalSystems.STATUS.INSPECTION, workshopType,
         RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD) == true
+end
+
+---Tells whether a maintenance looks for a fault: by what it shows on foot, by what its level checks, or by its code
+-- @param table vehicle vehicle
+-- @param string breakdownId breakdown
+-- @param table breakdown state of the breakdown
+-- @param string maintenanceType maintenance level
+-- @param string? workshopType workshop
+-- @return boolean isChecked true when the maintenance looks for it
+function RealisticMechanicalSystems.getMaintenanceChecksBreakdown(vehicle, breakdownId, breakdown, maintenanceType, workshopType)
+    local R = RealisticMechanicalSystems
+    if #R.getBreakdownFieldHints(breakdownId, breakdown) > 0 then
+        return true
+    elseif R.getBreakdownNeedsDiagnosticTool(breakdownId) then
+        return R.getMaintenanceReadsFaultCodes(vehicle, workshopType)
+    end
+    return table.hasElement(R.SERVICE_CHECKS, breakdownId)
+        or maintenanceType == R.MAINTENANCE_TYPES.PREVENTIVE and table.hasElement(R.MAJOR_SERVICE_CHECKS, breakdownId)
 end
 
 ---Tells whether a repair clears the fault codes the controllers of a machine store

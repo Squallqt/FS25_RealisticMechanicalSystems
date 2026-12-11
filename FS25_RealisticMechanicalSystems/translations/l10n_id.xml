@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Waktu Selesai"/>
         <text name="rms_ws_label_total_estimate" text="Total Perkiraan"/>
         <text name="rms_ws_button_configure_repair" text="Atur perbaikan"/>
-        <text name="rms_ws_info_inspection_reveals" text="Inspeksi atau perawatan dapat mengidentifikasi kerusakan lain."/>
+        <text name="rms_ws_info_inspection_reveals" text="Inspeksi dapat mengidentifikasi kerusakan lain."/>
         <text name="rms_ws_status_ready_title" text="Bengkel siap"/>
         <text name="rms_ws_status_ready_hint" text="Pilih prosedur. Opsi, suku cadang, dan harga akan dikonfirmasi sebelum prosedur dimulai."/>
         <text name="rms_ws_status_closed_hint" text="Prosedur dapat dipesan pukul %s sampai %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Perawatan Terakhir"/>
         <text name="rms_ws_task_inspection" text="Inspeksi"/>
         <text name="rms_ws_task_overhaul" text="Rekondisi"/>
-        <text name="rms_ws_info_no_breakdowns" text="Tidak ada kerusakan yang teridentifikasi. Inspeksi atau perawatan mengidentifikasi kerusakan yang belum ditunjukkan mesin."/>
-        <text name="rms_ws_info_warning_unidentified" text="Lampu peringatan menyala: kerusakan perlu diidentifikasi. Inspeksi atau perawatan mengidentifikasinya, lalu kerusakan dapat diperbaiki."/>
+        <text name="rms_ws_info_no_breakdowns" text="Tidak ada kerusakan yang teridentifikasi. Inspeksi mengidentifikasi kerusakan yang belum ditunjukkan mesin."/>
+        <text name="rms_ws_info_warning_unidentified" text="Lampu peringatan menyala: kerusakan perlu diidentifikasi. Inspeksi mengidentifikasinya, lalu kerusakan dapat diperbaiki."/>
         <text name="rms_ws_faults_none_title" text="Tidak ada kerusakan yang teridentifikasi"/>
-        <text name="rms_ws_faults_none_hint" text="Inspeksi atau perawatan mengidentifikasi kerusakan yang belum ditunjukkan mesin."/>
+        <text name="rms_ws_faults_none_hint" text="Inspeksi mengidentifikasi kerusakan yang belum ditunjukkan mesin."/>
         <text name="rms_ws_faults_warning_title" text="Kerusakan perlu diidentifikasi"/>
-        <text name="rms_ws_faults_warning_hint" text="Lampu peringatan menyala. Inspeksi atau perawatan mengidentifikasi kerusakan, lalu kerusakan dapat diperbaiki."/>
+        <text name="rms_ws_faults_warning_hint" text="Lampu peringatan menyala. Inspeksi mengidentifikasi kerusakan, lalu kerusakan dapat diperbaiki."/>
         <text name="rms_ws_reason_repair_unselected" text="Tidak ada kerusakan yang dicentang. Centang kerusakan yang akan diperbaiki di Diagnostik dan Perkiraan."/>
         <text name="rms_ws_reason_overhaul_none" text="Rekondisi mekanis memulihkan sistem di bawah 50% kondisi. Mesin ini tidak memilikinya."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Bengkel bergerak tidak melakukan pengecatan. Pengecatan dilakukan di dealer."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Katup, injektor, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Selesai"/>
         <text name="rms_ws_levels_fault_search" text="Pencarian kerusakan"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Seperti inspeksi standar"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Tanpa membaca kode kesalahan"/>
-        <text name="rms_ws_levels_included" text="Termasuk"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Yang terlihat dan kode kesalahan"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Yang terlihat, tanpa kode kesalahan"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Yang terlihat dan rangkaian listrik"/>
+        <text name="rms_ws_levels_visual_codes" text="Visual dan kode"/>
+        <text name="rms_ws_levels_visual" text="Visual"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visual dan rangkaian"/>
         <text name="rms_ws_quote_included" text="Termasuk"/>
-        <text name="rms_ws_levels_mechanical" text="Mekanis"/>
         <text name="rms_ws_levels_every_level" text="Di setiap tingkat: radiator dibersihkan dan pelumasan."/>
         <text name="rms_ws_quality_part_wear" text="Keausan suku cadang"/>
         <text name="rms_ws_quality_factory_kept" text="Garansi Pabrik Tetap"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Penilaian"/>
         <text name="rms_ws_inspection_measures" text="Pengukuran"/>
         <text name="rms_ws_inspection_assessed" text="Dinilai"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Perawatan juga melakukan pencarian kerusakan ini, seperti inspeksi standar."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Perawatan hanya mengidentifikasi yang terlihat dan yang diperiksanya."/>
         <text name="rms_ws_quote_title" text="Rincian Penawaran"/>
         <text name="rms_ws_quote_empty_title" text="Penawaran Anda akan tampil di sini"/>
         <text name="rms_ws_quote_empty_text" text="Pilih layanan dari daftar"/>

@@ -1199,6 +1199,7 @@ local function addBreakdown(id, def, stages)
         isApplicable = def.system ~= nil and getIsApplicableInSystem(def.system, def.isApplicable) or def.isApplicable,
         isCanProgress = def.isCanProgress,
         isCanRepair = def.isCanRepair,
+        isCanQuickFix = def.isCanQuickFix ~= false,
         rampSteps = def.rampSteps,
         causes = def.causes,
         component = def.component,
@@ -2005,7 +2006,8 @@ addBreakdown("REDUCER_GEAR_WEAR", {
 })
 
 addBreakdown("CVT_ADDON_MALFUNCTION", {
-    system = systems.TRANSMISSION, part = parts.CVT, isApplicable = hasCVTAddon, isCanProgress = never, progress = 1.4
+    system = systems.TRANSMISSION, part = parts.CVT, isApplicable = hasCVTAddon, isCanProgress = never, isCanQuickFix = false,
+        progress = 1.4
 }, {
     { },
     { lamps = { { db.GEARBOX, color.WARNING } } },

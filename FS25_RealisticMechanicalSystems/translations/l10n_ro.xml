@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Ora finalizării"/>
         <text name="rms_ws_label_total_estimate" text="Total estimat"/>
         <text name="rms_ws_button_configure_repair" text="Configurează reparația"/>
-        <text name="rms_ws_info_inspection_reveals" text="O inspecție sau o întreținere poate identifica alte avarii."/>
+        <text name="rms_ws_info_inspection_reveals" text="O inspecție poate identifica alte avarii."/>
         <text name="rms_ws_status_ready_title" text="Atelier pregătit"/>
         <text name="rms_ws_status_ready_hint" text="Selectează o intervenție. Opțiunile, piesele și prețul vor fi confirmate înainte de începere."/>
         <text name="rms_ws_status_closed_hint" text="Intervențiile se comandă între %s și %s."/>
@@ -129,12 +129,12 @@
         <text name="rms_ws_label_last_maintenance" text="Ultima întreținere"/>
         <text name="rms_ws_task_inspection" text="Inspecție"/>
         <text name="rms_ws_task_overhaul" text="Recondiționare"/>
-        <text name="rms_ws_info_no_breakdowns" text="Nicio avarie identificată. O inspecție sau o întreținere le identifică pe cele pe care utilajul nu le arată încă."/>
-        <text name="rms_ws_info_warning_unidentified" text="Martor aprins: avarie de identificat. O inspecție sau o întreținere o identifică, apoi se poate repara."/>
+        <text name="rms_ws_info_no_breakdowns" text="Nicio avarie identificată. O inspecție le identifică pe cele pe care utilajul nu le arată încă."/>
+        <text name="rms_ws_info_warning_unidentified" text="Martor aprins: avarie de identificat. O inspecție o identifică, apoi se poate repara."/>
         <text name="rms_ws_faults_none_title" text="Nicio avarie identificată"/>
-        <text name="rms_ws_faults_none_hint" text="O inspecție sau o întreținere identifică avariile pe care utilajul nu le arată încă."/>
+        <text name="rms_ws_faults_none_hint" text="O inspecție identifică avariile pe care utilajul nu le arată încă."/>
         <text name="rms_ws_faults_warning_title" text="Avarie de identificat"/>
-        <text name="rms_ws_faults_warning_hint" text="Un martor este aprins. O inspecție sau o întreținere identifică avaria, apoi se poate repara."/>
+        <text name="rms_ws_faults_warning_hint" text="Un martor este aprins. O inspecție identifică avaria, apoi se poate repara."/>
         <text name="rms_ws_reason_repair_unselected" text="Nicio avarie bifată. Bifează în Diagnostic și deviz avariile de reparat."/>
         <text name="rms_ws_reason_overhaul_none" text="O recondiționare mecanică repune în stare sistemele sub 50% stare. Acest utilaj nu are niciunul."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobil nu face vopsire. Aceasta se face la reprezentanță."/>
@@ -319,11 +319,13 @@
         <text name="rms_ws_levels_checks_detail" text="Supape, injectoare, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Efectuate"/>
         <text name="rms_ws_levels_fault_search" text="Căutarea avariilor"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Ca o inspecție standard"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Fără citirea codurilor de eroare"/>
-        <text name="rms_ws_levels_included" text="Inclusă"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Ce se vede și codurile de eroare"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ce se vede, fără codurile de eroare"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ce se vede și circuitele electrice"/>
+        <text name="rms_ws_levels_visual_codes" text="Vizuală și coduri"/>
+        <text name="rms_ws_levels_visual" text="Vizuală"/>
+        <text name="rms_ws_levels_visual_circuits" text="Vizuală și circuite"/>
         <text name="rms_ws_quote_included" text="Inclusă"/>
-        <text name="rms_ws_levels_mechanical" text="Mecanice"/>
         <text name="rms_ws_levels_every_level" text="La fiecare nivel: radiator curățat și lubrifiere."/>
         <text name="rms_ws_quality_part_wear" text="Uzura piesei"/>
         <text name="rms_ws_quality_factory_kept" text="Păstrează garanția de fabrică"/>
@@ -442,7 +444,7 @@
         <text name="rms_ws_inspection_ratings" text="Aprecieri"/>
         <text name="rms_ws_inspection_measures" text="Măsurători"/>
         <text name="rms_ws_inspection_assessed" text="Evaluat"/>
-        <text name="rms_ws_inspection_maintenance_note" text="O întreținere face și această căutare a avariilor, ca inspecția standard."/>
+        <text name="rms_ws_inspection_maintenance_note" text="O întreținere identifică doar ce se vede și ce verifică."/>
         <text name="rms_ws_quote_title" text="Detaliile devizului"/>
         <text name="rms_ws_quote_empty_title" text="Devizul tău va apărea aici"/>
         <text name="rms_ws_quote_empty_text" text="Alege o intervenție din listă"/>
