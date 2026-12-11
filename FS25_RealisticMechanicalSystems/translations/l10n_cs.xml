@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="提升机构控制"/>
         <text name="rms_diagnostic_ecu_valves" text="液压分配器"/>
         <text name="rms_diagnostic_ecu_dashboard" text="仪表板"/>
+        <text name="rms_diagnostic_ecu_header" text="割台控制"/>
+        <text name="rms_diagnostic_ecu_brakes" text="制动器"/>
+        <text name="rms_diagnostic_ecu_suspension" text="前桥悬挂"/>
+        <text name="rms_diagnostic_ecu_steering" text="转向"/>
+        <text name="rms_diagnostic_ecu_lighting" text="照明"/>
+        <text name="rms_diagnostic_ecu_armrest" text="扶手"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="金属探测器"/>
         <text name="rms_diagnostic_spn_523612" text="发动机ECU"/>
         <text name="rms_diagnostic_spn_102" text="增压压力"/>
         <text name="rms_diagnostic_spn_100" text="机油压力"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="车用尿素计量器压力"/>
         <text name="rms_diagnostic_spn_1390" text="燃料活门进口压力"/>
         <text name="rms_diagnostic_spn_632" text="燃料切断活门"/>
+        <text name="rms_diagnostic_spn_1058" text="挂车制动压力"/>
+        <text name="rms_diagnostic_spn_619" text="停车制动控制"/>
+        <text name="rms_diagnostic_spn_1721" text="前桥高度"/>
+        <text name="rms_diagnostic_spn_523902" text="悬挂升起指令"/>
+        <text name="rms_diagnostic_spn_523822" text="自动导航轮角传感器"/>
+        <text name="rms_diagnostic_spn_524105" text="分配器手柄传感器"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS控制单元"/>
+        <text name="rms_diagnostic_spn_2350" text="近光灯"/>
+        <text name="rms_diagnostic_spn_2348" text="远光灯"/>
+        <text name="rms_diagnostic_spn_2354" text="前工作灯"/>
+        <text name="rms_diagnostic_spn_2362" text="后工作灯"/>
+        <text name="rms_diagnostic_spn_2386" text="旋转警示灯"/>
+        <text name="rms_diagnostic_spn_2368" text="转向灯"/>
+        <text name="rms_diagnostic_spn_300502" text="金属探测器传感器"/>
+        <text name="rms_diagnostic_spn_1498" text="割台离合器"/>
+        <text name="rms_diagnostic_spn_3102" text="卸粮筒展开电磁线圈"/>
+        <text name="rms_diagnostic_spn_1519" text="割台升起电磁线圈"/>
+        <text name="rms_diagnostic_spn_1534" text="割台高度传感器"/>
     </texts>
 </l10n>

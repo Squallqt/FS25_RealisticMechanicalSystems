@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Lyftstyrning"/>
         <text name="rms_diagnostic_ecu_valves" text="Hydraulventiler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Instrumentpanel"/>
+        <text name="rms_diagnostic_ecu_header" text="Skärbordsstyrning"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Bromsar"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Framaxelfjädring"/>
+        <text name="rms_diagnostic_ecu_steering" text="Styrning"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Belysning"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Armstöd"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metalldetektor"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Laddtryck"/>
         <text name="rms_diagnostic_spn_100" text="Motoroljetryck"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Tryck i AdBlue-doseringsenheten"/>
         <text name="rms_diagnostic_spn_1390" text="Ingångstryck vid bränsleventilen"/>
         <text name="rms_diagnostic_spn_632" text="Bränsleavstängningsventil"/>
+        <text name="rms_diagnostic_spn_1058" text="Släpvagnsbromstryck"/>
+        <text name="rms_diagnostic_spn_619" text="Parkeringsbromsstyrning"/>
+        <text name="rms_diagnostic_spn_1721" text="Framaxelhöjd"/>
+        <text name="rms_diagnostic_spn_523902" text="Fjädring höj-kommando"/>
+        <text name="rms_diagnostic_spn_523822" text="Hjulvinkelgivare för autostyrning"/>
+        <text name="rms_diagnostic_spn_524105" text="Givare i ventilspak"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-styrenhet"/>
+        <text name="rms_diagnostic_spn_2350" text="Halvljus"/>
+        <text name="rms_diagnostic_spn_2348" text="Helljus"/>
+        <text name="rms_diagnostic_spn_2354" text="Arbetsbelysning fram"/>
+        <text name="rms_diagnostic_spn_2362" text="Arbetsbelysning bak"/>
+        <text name="rms_diagnostic_spn_2386" text="Varningsljus"/>
+        <text name="rms_diagnostic_spn_2368" text="Körriktningsvisare"/>
+        <text name="rms_diagnostic_spn_300502" text="Metalldetektorgivare"/>
+        <text name="rms_diagnostic_spn_1498" text="Skärbordskoppling"/>
+        <text name="rms_diagnostic_spn_3102" text="Magnetventil för utsvängning av tömningsrör"/>
+        <text name="rms_diagnostic_spn_1519" text="Magnetventil för lyft av skärbord"/>
+        <text name="rms_diagnostic_spn_1534" text="Skärbordshöjdgivare"/>
     </texts>
 </l10n>

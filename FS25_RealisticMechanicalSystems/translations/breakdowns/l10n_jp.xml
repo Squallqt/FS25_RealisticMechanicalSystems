@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="ブレーキ操作機構"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="トレーラーブレーキバルブ"/>
         <text name="rms_breakdowns_part_park_brake" text="駐車ブレーキ"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="パーキングブレーキ制御"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="フロントアクスル高さセンサー"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="フロントアクスルサスペンションシリンダー"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="自動操舵の車輪角センサー"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="バルブレバーセンサー"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS制御ユニット"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="ヘッダークラッチ"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="排出オーガーソレノイド"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="ハブベアリングとオイルシール"/>
         <text name="rms_breakdowns_part_alternator" text="オルタネーター"/>
         <text name="rms_breakdowns_part_starter" text="スターター"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="駐車ブレーキに中度の不具合が発生しています。解除後もはっきりと引きずり、機械の動きを妨げます。"/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="駐車ブレーキに重度の不具合が発生しています。解除後も半分作動したままになり、機械の動きを強く妨げます。"/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="駐車ブレーキが完全に故障しています。解除できなくなり、作動中と同じように機械を止めたままにします。"/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="パーキングブレーキ制御の故障。停止時にブレーキが自動でかからなくなりましたが、手動ではかかります。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="フロントアクスル高さセンサーの故障。サスペンションがロックし、前輪が動かなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="フロントアクスルサスペンションシリンダーの漏れが始まっています。停車中に前部が沈みます。"/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="フロントアクスルサスペンションシリンダーの漏れ。走行中も前部がストッパーに当たったままです。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="自動操舵の車輪角センサーの故障。自動操舵が作動しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="バルブレバーセンサーの故障。油圧機能がレバーに反応しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS制御ユニットの故障。ISOBUSで接続した作業機が始動しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="ヘッダークラッチの故障。ヘッダーと収穫が始動しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="排出オーガーソレノイドの故障。オーガーが展開しなくなりました。故障コードが記録されました。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="ハブベアリングとオイルシールが軽度に摩耗しています。機械抵抗がわずかに増え、通常とは異なる作動音が生じる場合があります。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="ハブベアリングとオイルシールが中度に摩耗しています。まさつが明らかに増え、異音が大きくなり、機械効率が低下します。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="ハブベアリングとオイルシールが重度に摩耗しています。まさつと異音が大きく、負荷時に実際に焼き付くおそれがあります。"/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="清選ファンとシーブ"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="エレベーターとコンベヤー"/>
         <text name="rms_breakdowns_harvest_failure_message" text="収穫不能：収穫部品が壊れています"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="自動操舵は使用できません：車輪角センサー"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS：作業機と通信できません"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="ヘッダークラッチ故障"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="詰まり：収穫が停止しました"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="金属探知機が作動：収穫が停止しました"/>
         <text name="rms_breakdowns_chopper_failure_message" text="チョッパー故障：わらが列状に落ちます"/>

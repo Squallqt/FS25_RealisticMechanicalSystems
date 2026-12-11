@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Comandă de frână"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Supapă de frână a remorcii"/>
         <text name="rms_breakdowns_part_park_brake" text="Frână de parcare"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Comanda frânei de parcare"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Senzorul de înălțime al punții față"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Cilindrul suspensiei punții față"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Senzorul de unghi al roții ghidării"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Senzorul manetei distribuitorului"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Calculator ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Cuplajul hederului"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Electrovalva melcului de descărcare"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Rulment și simering de butuc"/>
         <text name="rms_breakdowns_part_alternator" text="Alternator"/>
         <text name="rms_breakdowns_part_starter" text="Demaror"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Defecțiune moderată a frânei de parcare. Odată eliberată, freacă vizibil și reține utilajul."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Defecțiune gravă a frânei de parcare. Odată eliberată, rămâne pe jumătate acționată și reține puternic utilajul."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Defecțiune totală a frânei de parcare. Nu se mai eliberează și ține utilajul ca și cum ar fi acționată."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Defect al comenzii frânei de parcare. Frâna nu se mai aplică singură la oprire; se mai aplică de mână. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Defect al senzorului de înălțime al punții față. Suspensia se blochează și puntea față nu mai lucrează. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Scurgere incipientă la un cilindru al suspensiei punții față. Fața coboară cât timp utilajul stă pe loc."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Scurgere la un cilindru al suspensiei punții față. Fața rămâne pe opritori chiar și în mers. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Defect al senzorului de unghi al roții ghidării. Ghidarea automată nu se mai cuplează. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Defect al unui senzor al manetei distribuitorului. O funcție hidraulică nu mai răspunde la maneta ei. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Defect al calculatorului ISOBUS. Un utilaj conectat prin ISOBUS nu mai pornește. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Defect al cuplajului hederului. Hederul, și odată cu el recoltarea, nu mai pornește. Se înregistrează un cod de eroare."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Defect al electrovalvei melcului de descărcare. Melcul nu se mai desface. Se înregistrează un cod de eroare."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Uzură ușoară a rulmentului și simeringului de butuc. Rezistența mecanică crește ușor și poate apărea un zgomot neobișnuit în timpul funcționării."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Uzură moderată a rulmentului și simeringului de butuc. Frecarea crește vizibil, zgomotul devine mai pronunțat, iar eficiența mecanică scade."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Uzură gravă a rulmentului și simeringului de butuc. Frecarea este ridicată, zgomotul este puternic și există un risc real de gripare sub sarcină."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Ventilator și site de curățare"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatoare și transportoare"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Recoltare imposibilă: un organ de recoltare este rupt"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Ghidare indisponibilă: senzorul de unghi al roții"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: nicio comunicare cu utilajul"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Defect al cuplajului hederului"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Înfundare: recoltarea s-a oprit"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Detectorul de metale s-a declanșat: recoltarea s-a oprit"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Tocător defect: paiele cad în brazdă"/>

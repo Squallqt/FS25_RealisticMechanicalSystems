@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Řízení závěsu"/>
         <text name="rms_diagnostic_ecu_valves" text="Hydraulické rozvaděče"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Palubní deska"/>
+        <text name="rms_diagnostic_ecu_header" text="Řízení žacího ústrojí"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Brzdy"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Odpružení přední nápravy"/>
+        <text name="rms_diagnostic_ecu_steering" text="Řízení"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Osvětlení"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Loketní opěrka"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Detektor kovů"/>
         <text name="rms_diagnostic_spn_523612" text="ECU motoru"/>
         <text name="rms_diagnostic_spn_102" text="Plnicí tlak"/>
         <text name="rms_diagnostic_spn_100" text="Tlak motorového oleje"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Tlak dávkovače AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Vstupní tlak palivového ventilu"/>
         <text name="rms_diagnostic_spn_632" text="Uzavírací ventil paliva"/>
+        <text name="rms_diagnostic_spn_1058" text="Brzdný tlak přívěsu"/>
+        <text name="rms_diagnostic_spn_619" text="Ovládání parkovací brzdy"/>
+        <text name="rms_diagnostic_spn_1721" text="Výška přední nápravy"/>
+        <text name="rms_diagnostic_spn_523902" text="Příkaz ke zvednutí odpružení"/>
+        <text name="rms_diagnostic_spn_523822" text="Snímač úhlu kol automatického řízení"/>
+        <text name="rms_diagnostic_spn_524105" text="Snímač páky rozvaděče"/>
+        <text name="rms_diagnostic_spn_629" text="Řídicí jednotka ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Potkávací světla"/>
+        <text name="rms_diagnostic_spn_2348" text="Dálková světla"/>
+        <text name="rms_diagnostic_spn_2354" text="Přední pracovní světla"/>
+        <text name="rms_diagnostic_spn_2362" text="Zadní pracovní světla"/>
+        <text name="rms_diagnostic_spn_2386" text="Maják"/>
+        <text name="rms_diagnostic_spn_2368" text="Směrovky"/>
+        <text name="rms_diagnostic_spn_300502" text="Snímač detektoru kovů"/>
+        <text name="rms_diagnostic_spn_1498" text="Spojka žacího ústrojí"/>
+        <text name="rms_diagnostic_spn_3102" text="Elektromagnetický ventil vysunutí vyprazdňovacího šneku"/>
+        <text name="rms_diagnostic_spn_1519" text="Elektromagnetický ventil zvedání žacího ústrojí"/>
+        <text name="rms_diagnostic_spn_1534" text="Snímač výšky žacího ústrojí"/>
     </texts>
 </l10n>

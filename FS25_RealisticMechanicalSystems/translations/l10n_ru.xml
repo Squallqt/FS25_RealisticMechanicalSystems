@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Управление навеской"/>
         <text name="rms_diagnostic_ecu_valves" text="Гидрораспределители"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Приборная панель"/>
+        <text name="rms_diagnostic_ecu_header" text="Управление жаткой"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Тормоза"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Подвеска переднего моста"/>
+        <text name="rms_diagnostic_ecu_steering" text="Рулевое управление"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Освещение"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Подлокотник"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Металлодетектор"/>
         <text name="rms_diagnostic_spn_523612" text="ЭБУ двигателя"/>
         <text name="rms_diagnostic_spn_102" text="Давление наддува"/>
         <text name="rms_diagnostic_spn_100" text="Давление моторного масла"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Давление дозатора AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Давление на входе топливного клапана"/>
         <text name="rms_diagnostic_spn_632" text="Топливный отсечной клапан"/>
+        <text name="rms_diagnostic_spn_1058" text="Давление торможения прицепа"/>
+        <text name="rms_diagnostic_spn_619" text="Управление стояночным тормозом"/>
+        <text name="rms_diagnostic_spn_1721" text="Высота переднего моста"/>
+        <text name="rms_diagnostic_spn_523902" text="Команда подъёма подвески"/>
+        <text name="rms_diagnostic_spn_523822" text="Датчик угла колёс автопилота"/>
+        <text name="rms_diagnostic_spn_524105" text="Датчик рычага гидрораспределителя"/>
+        <text name="rms_diagnostic_spn_629" text="Блок управления ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Ближний свет"/>
+        <text name="rms_diagnostic_spn_2348" text="Дальний свет"/>
+        <text name="rms_diagnostic_spn_2354" text="Передние рабочие фары"/>
+        <text name="rms_diagnostic_spn_2362" text="Задние рабочие фары"/>
+        <text name="rms_diagnostic_spn_2386" text="Проблесковый маячок"/>
+        <text name="rms_diagnostic_spn_2368" text="Указатели поворота"/>
+        <text name="rms_diagnostic_spn_300502" text="Датчик металлодетектора"/>
+        <text name="rms_diagnostic_spn_1498" text="Муфта привода жатки"/>
+        <text name="rms_diagnostic_spn_3102" text="Электроклапан выдвижения выгрузного шнека"/>
+        <text name="rms_diagnostic_spn_1519" text="Электроклапан подъёма жатки"/>
+        <text name="rms_diagnostic_spn_1534" text="Датчик высоты жатки"/>
     </texts>
 </l10n>

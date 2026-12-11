@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Fékvezérlés"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Pótkocsi-fékszelep"/>
         <text name="rms_breakdowns_part_park_brake" text="Rögzítőfék"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Rögzítőfék-vezérlés"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Első híd magasságérzékelője"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Első híd rugózóhengere"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Automatikus kormányzás kerékszög-érzékelője"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Szelepkar-érzékelő"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS-vezérlőegység"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Vágóasztal-kapcsoló"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Ürítőcső mágnesszelepe"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Kerékagycsapágy és tömítés"/>
         <text name="rms_breakdowns_part_alternator" text="Generátor"/>
         <text name="rms_breakdowns_part_starter" text="Indítómotor"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Közepes meghibásodás a rögzítőfékben. Kiengedve is érezhetően súrlódik, és visszafogja a gépet."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Súlyos meghibásodás a rögzítőfékben. Kiengedve is félig behúzva marad, és erősen visszafogja a gépet."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Teljes hiba a rögzítőfékben. Már nem lehet kiengedni, és úgy tartja a gépet, mintha be lenne húzva."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="A rögzítőfék-vezérlés meghibásodott. A fék megálláskor már nem húzódik be magától; kézzel még behúzható. Hibakód tárolva."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Az első híd magasságérzékelője meghibásodott. A rugózás reteszelődik, és az első híd nem rugózik. Hibakód tárolva."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Az első híd egyik rugózóhengere szivárogni kezd. Az eleje lesüllyed, amíg a gép áll."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Az első híd rugózóhengere szivárog. Az eleje menet közben is az ütközőkön marad. Hibakód tárolva."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Az automatikus kormányzás kerékszög-érzékelője meghibásodott. Az automatikus kormányzás nem kapcsolható be. Hibakód tárolva."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Egy szelepkar-érzékelő meghibásodott. Egy hidraulikus funkció nem reagál a karjára. Hibakód tárolva."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Az ISOBUS-vezérlőegység meghibásodott. Az ISOBUS-on csatlakoztatott munkagép nem indul. Hibakód tárolva."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="A vágóasztal-kapcsoló meghibásodott. A vágóasztal, és vele az aratás, nem indul. Hibakód tárolva."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Az ürítőcső mágnesszelepe meghibásodott. A cső nem fordul ki. Hibakód tárolva."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Enyhe kerékagycsapágy- és tömítéskopás. A mechanikai ellenállás enyhén megnő, és szokatlan üzemi zaj jelentkezhet."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Közepes kerékagycsapágy- és tömítéskopás. A súrlódás érezhetően megnő, a zaj erősebbé válik, és a mechanikai hatékonyság csökken."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Súlyos kerékagycsapágy- és tömítéskopás. A súrlódás nagy, a zaj jelentős, és terhelés alatt valós a megszorulás kockázata."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Tisztítóventilátor és rosták"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Felhordók és szállítók"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Betakarítás lehetetlen: egy betakarító egység eltört"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Automatikus kormányzás nem elérhető: kerékszög-érzékelő"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: nincs kapcsolat a munkagéppel"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Vágóasztal-kapcsoló hiba"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Dugulás: a betakarítás leállt"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="A fémérzékelő jelzett: a betakarítás leállt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Szecskázó elromlott: a szalma rendre hullik"/>

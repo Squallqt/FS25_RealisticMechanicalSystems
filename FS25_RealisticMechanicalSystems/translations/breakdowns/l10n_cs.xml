@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="制动操纵机构"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="挂车制动活门"/>
         <text name="rms_breakdowns_part_park_brake" text="停车制动"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="停车制动控制"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="前桥高度传感器"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="前桥悬挂油缸"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="自动导航轮角传感器"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="分配器手柄传感器"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS控制单元"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="割台离合器"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="卸粮筒电磁线圈"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="轮毂轴承和油封"/>
         <text name="rms_breakdowns_part_alternator" text="发电机"/>
         <text name="rms_breakdowns_part_starter" text="启动机"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="停车制动发生中度故障。解除后仍有明显制动拖阻，阻碍机器行驶。"/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="停车制动发生严重故障。解除后仍保持半启用状态，强烈阻碍机器行驶。"/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="停车制动完全失效。无法再解除，像启用时一样将机器制动住。"/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="停车制动控制故障。停车时制动器不再自动施加，但仍可手动施加。已记录故障代码。"/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="前桥高度传感器故障。悬挂锁死，前桥不再起作用。已记录故障代码。"/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="前桥悬挂油缸开始泄漏。机器停放时前部下沉。"/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="前桥悬挂油缸泄漏。行驶时前部也停留在限位上。已记录故障代码。"/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="自动导航轮角传感器故障。自动导航无法再启用。已记录故障代码。"/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="分配器手柄传感器故障。某个液压功能不再响应其手柄。已记录故障代码。"/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS控制单元故障。通过ISOBUS连接的农具无法再启动。已记录故障代码。"/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="割台离合器故障。割台以及收获无法再启动。已记录故障代码。"/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="卸粮筒电磁线圈故障。卸粮筒无法再展开。已记录故障代码。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="轮毂轴承和油封轻微磨损。机械阻力略有增加，可能出现异常运行噪声。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="轮毂轴承和油封中度磨损。接触面运动阻力明显增加，噪声加重，机械效率下降。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="轮毂轴承和油封严重磨损。接触面运动阻力和噪声很大，负载下确实存在卡死风险。"/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="清选风机和筛子"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="升运器和输送器"/>
         <text name="rms_breakdowns_harvest_failure_message" text="无法收获：一个收获部件已损坏"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="自动导航不可用：轮角传感器"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS：与农具无通信"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="割台离合器故障"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="堵塞：收获已停止"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="金属探测器触发：收获已停止"/>
         <text name="rms_breakdowns_chopper_failure_message" text="切碎器损坏：秸秆落成草条"/>

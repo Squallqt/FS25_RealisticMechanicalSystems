@@ -167,17 +167,17 @@ function RMS_FaultMemory.clearInactive(vehicle, ecu)
     if not vehicle.isServer or memory == nil then
         return 0
     end
-    local count = 0
+    -- the kept codes go into a new memory, which tells its readers the memory changed
+    local count, kept = 0, {}
     for key, entry in pairs(memory) do
         if not entry.isActive and (ecu == nil or entry.ecu == ecu) then
-            memory[key] = nil
             count = count + 1
+        else
+            kept[key] = entry
         end
     end
     if count > 0 then
-        if next(memory) == nil then
-            spec.faultMemory = nil
-        end
+        spec.faultMemory = next(kept) ~= nil and kept or nil
         markDirty(vehicle)
     end
     return count

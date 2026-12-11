@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Kaldırıcı Kontrolü"/>
         <text name="rms_diagnostic_ecu_valves" text="Hidrolik Valfler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Gösterge Paneli"/>
+        <text name="rms_diagnostic_ecu_header" text="Tabla Kontrolü"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Frenler"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Ön Aks Süspansiyonu"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direksiyon"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Aydınlatma"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Kolçak"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metal Dedektörü"/>
         <text name="rms_diagnostic_spn_523612" text="Motor ECU’su"/>
         <text name="rms_diagnostic_spn_102" text="Turbo Basıncı"/>
         <text name="rms_diagnostic_spn_100" text="Motor Yağı Basıncı"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="AdBlue Dozaj Basıncı"/>
         <text name="rms_diagnostic_spn_1390" text="Yakıt Valfi Giriş Basıncı"/>
         <text name="rms_diagnostic_spn_632" text="Yakıt Kesme Valfi"/>
+        <text name="rms_diagnostic_spn_1058" text="Römork fren basıncı"/>
+        <text name="rms_diagnostic_spn_619" text="Park freni kontrolü"/>
+        <text name="rms_diagnostic_spn_1721" text="Ön aks yüksekliği"/>
+        <text name="rms_diagnostic_spn_523902" text="Süspansiyon kaldırma komutu"/>
+        <text name="rms_diagnostic_spn_523822" text="Otomatik dümenleme tekerlek açısı sensörü"/>
+        <text name="rms_diagnostic_spn_524105" text="Valf kolu sensörü"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS kontrol ünitesi"/>
+        <text name="rms_diagnostic_spn_2350" text="Kısa farlar"/>
+        <text name="rms_diagnostic_spn_2348" text="Uzun farlar"/>
+        <text name="rms_diagnostic_spn_2354" text="Ön çalışma lambaları"/>
+        <text name="rms_diagnostic_spn_2362" text="Arka çalışma lambaları"/>
+        <text name="rms_diagnostic_spn_2386" text="Tepe lambası"/>
+        <text name="rms_diagnostic_spn_2368" text="Sinyal lambaları"/>
+        <text name="rms_diagnostic_spn_300502" text="Metal dedektörü sensörü"/>
+        <text name="rms_diagnostic_spn_1498" text="Tabla kavraması"/>
+        <text name="rms_diagnostic_spn_3102" text="Boşaltma helezonu açma solenoidi"/>
+        <text name="rms_diagnostic_spn_1519" text="Tabla kaldırma solenoidi"/>
+        <text name="rms_diagnostic_spn_1534" text="Tabla yükseklik sensörü"/>
     </texts>
 </l10n>

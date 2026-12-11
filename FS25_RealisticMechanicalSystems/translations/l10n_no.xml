@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Løftestyring"/>
         <text name="rms_diagnostic_ecu_valves" text="Hydraulikkventiler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Instrumentpanel"/>
+        <text name="rms_diagnostic_ecu_header" text="Kuttebordstyring"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Bremser"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Forakselfjæring"/>
+        <text name="rms_diagnostic_ecu_steering" text="Styring"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Belysning"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Armlene"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metalldetektor"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladetrykk"/>
         <text name="rms_diagnostic_spn_100" text="Motoroljetrykk"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Trykk i AdBlue-doseringsenheten"/>
         <text name="rms_diagnostic_spn_1390" text="Inngangstrykk ved drivstoffventilen"/>
         <text name="rms_diagnostic_spn_632" text="Drivstoffstengeventil"/>
+        <text name="rms_diagnostic_spn_1058" text="Hengerbremsetrykk"/>
+        <text name="rms_diagnostic_spn_619" text="Parkeringsbremsestyring"/>
+        <text name="rms_diagnostic_spn_1721" text="Forakselhøyde"/>
+        <text name="rms_diagnostic_spn_523902" text="Fjæring hev-kommando"/>
+        <text name="rms_diagnostic_spn_523822" text="Hjulvinkelsensor for autostyring"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensor i ventilspak"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-styreenhet"/>
+        <text name="rms_diagnostic_spn_2350" text="Nærlys"/>
+        <text name="rms_diagnostic_spn_2348" text="Fjernlys"/>
+        <text name="rms_diagnostic_spn_2354" text="Arbeidslys foran"/>
+        <text name="rms_diagnostic_spn_2362" text="Arbeidslys bak"/>
+        <text name="rms_diagnostic_spn_2386" text="Varsellys"/>
+        <text name="rms_diagnostic_spn_2368" text="Blinklys"/>
+        <text name="rms_diagnostic_spn_300502" text="Metalldetektorsensor"/>
+        <text name="rms_diagnostic_spn_1498" text="Kuttebordkobling"/>
+        <text name="rms_diagnostic_spn_3102" text="Magnetventil for utsving av tømmerør"/>
+        <text name="rms_diagnostic_spn_1519" text="Magnetventil for løft av kuttebord"/>
+        <text name="rms_diagnostic_spn_1534" text="Kuttebordhøydesensor"/>
     </texts>
 </l10n>

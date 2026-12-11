@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="리프트 제어"/>
         <text name="rms_diagnostic_ecu_valves" text="유압 밸브"/>
         <text name="rms_diagnostic_ecu_dashboard" text="계기판"/>
+        <text name="rms_diagnostic_ecu_header" text="헤더 제어"/>
+        <text name="rms_diagnostic_ecu_brakes" text="브레이크"/>
+        <text name="rms_diagnostic_ecu_suspension" text="앞차축 서스펜션"/>
+        <text name="rms_diagnostic_ecu_steering" text="조향"/>
+        <text name="rms_diagnostic_ecu_lighting" text="조명"/>
+        <text name="rms_diagnostic_ecu_armrest" text="팔걸이"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="금속 탐지기"/>
         <text name="rms_diagnostic_spn_523612" text="엔진 ECU"/>
         <text name="rms_diagnostic_spn_102" text="과급 압력"/>
         <text name="rms_diagnostic_spn_100" text="엔진 오일 압력"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="요소수 정량 분사 장치 압력"/>
         <text name="rms_diagnostic_spn_1390" text="연료 밸브 입구 압력"/>
         <text name="rms_diagnostic_spn_632" text="연료 차단 밸브"/>
+        <text name="rms_diagnostic_spn_1058" text="트레일러 제동 압력"/>
+        <text name="rms_diagnostic_spn_619" text="주차 브레이크 제어"/>
+        <text name="rms_diagnostic_spn_1721" text="앞차축 높이"/>
+        <text name="rms_diagnostic_spn_523902" text="서스펜션 상승 명령"/>
+        <text name="rms_diagnostic_spn_523822" text="자동 조향 바퀴 각도 센서"/>
+        <text name="rms_diagnostic_spn_524105" text="밸브 레버 센서"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS 제어 장치"/>
+        <text name="rms_diagnostic_spn_2350" text="하향등"/>
+        <text name="rms_diagnostic_spn_2348" text="상향등"/>
+        <text name="rms_diagnostic_spn_2354" text="전방 작업등"/>
+        <text name="rms_diagnostic_spn_2362" text="후방 작업등"/>
+        <text name="rms_diagnostic_spn_2386" text="경광등"/>
+        <text name="rms_diagnostic_spn_2368" text="방향 지시등"/>
+        <text name="rms_diagnostic_spn_300502" text="금속 탐지기 센서"/>
+        <text name="rms_diagnostic_spn_1498" text="헤더 클러치"/>
+        <text name="rms_diagnostic_spn_3102" text="배출 오거 전개 솔레노이드"/>
+        <text name="rms_diagnostic_spn_1519" text="헤더 상승 솔레노이드"/>
+        <text name="rms_diagnostic_spn_1534" text="헤더 높이 센서"/>
     </texts>
 </l10n>

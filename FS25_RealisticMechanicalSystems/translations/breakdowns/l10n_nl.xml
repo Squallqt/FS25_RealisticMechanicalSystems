@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Rembediening"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Aanhangerremventiel"/>
         <text name="rms_breakdowns_part_park_brake" text="Parkeerrem"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Parkeerremaansturing"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Voorashoogtesensor"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Veringcilinder van de vooras"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Wielhoeksensor van de automatische besturing"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensor van de ventielhendel"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS-regeleenheid"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Maaibordkoppeling"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Magneetventiel van de losbuis"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Naaflager en keerring"/>
         <text name="rms_breakdowns_part_alternator" text="Dynamo"/>
         <text name="rms_breakdowns_part_starter" text="Startmotor"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Matige storing van de parkeerrem. Eenmaal losgezet sleept hij duidelijk en houdt de machine tegen."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Ernstige storing van de parkeerrem. Eenmaal losgezet blijft hij half aangetrokken en houdt de machine sterk tegen."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Volledige uitval van de parkeerrem. Hij laat niet meer los en houdt de machine vast alsof hij aangetrokken is."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Storing van de parkeerremaansturing. De rem schakelt bij stilstand niet meer zelf in; met de hand gaat het nog. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Storing van de voorashoogtesensor. De vering blokkeert en de vooras veert niet meer. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Beginnend lek van een veringcilinder van de vooras. De voorkant zakt in zolang de machine stilstaat."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Lekkende veringcilinder van de vooras. De voorkant blijft ook tijdens het rijden op de aanslagen. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Storing van de wielhoeksensor van de automatische besturing. De automatische besturing schakelt niet meer in. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Storing van een sensor van de ventielhendel. Een hydraulische functie reageert niet meer op haar hendel. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Storing van de ISOBUS-regeleenheid. Een via ISOBUS aangesloten werktuig start niet meer. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Storing van de maaibordkoppeling. Het maaibord, en daarmee de oogst, start niet meer. Er wordt een foutcode opgeslagen."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Storing van het magneetventiel van de losbuis. De buis zwenkt niet meer uit. Er wordt een foutcode opgeslagen."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lichte slijtage van het naaflager en de keerring. De mechanische weerstand neemt licht toe en er kan ongewoon loopgeluid ontstaan."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Matige slijtage van het naaflager en de keerring. De wrijving neemt duidelijk toe, het geluid wordt sterker en de mechanische efficiëntie daalt."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Ernstige slijtage van het naaflager en de keerring. De wrijving en het geluid zijn groot en onder belasting bestaat een reëel risico op vastlopen."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Reinigingsventilator en zeven"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatoren en transporteurs"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Oogsten onmogelijk: een oogstonderdeel is kapot"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Automatische besturing niet beschikbaar: wielhoeksensor"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: geen verbinding met het werktuig"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Storing maaibordkoppeling"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Verstopping: het oogsten is gestopt"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metaaldetector geactiveerd: het oogsten is gestopt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Hakselaar kapot: het stro valt in een zwad"/>

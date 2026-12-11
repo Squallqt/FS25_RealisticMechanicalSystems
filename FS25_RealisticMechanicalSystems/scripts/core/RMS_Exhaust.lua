@@ -487,12 +487,27 @@ local function getEngineOilServiceProgress(vehicle)
     return vehicle:readServiceClock(vehicle:getServiceClocks()[1]).progress
 end
 
+---Tells whether the combustion engine of a machine falls under Stage IV
+-- @param table vehicle vehicle
+-- @return boolean isStageIV true when it does
+function RMS_Exhaust.getIsVehicleStageIV(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    return not spec.isElectricVehicle and RMS_Exhaust.getIsStageIV(spec.year, getPeakPowerKw(vehicle))
+end
+
+---Tells whether the combustion engine of a machine falls under Stage V
+-- @param table vehicle vehicle
+-- @return boolean isStageV true when it does
+function RMS_Exhaust.getIsVehicleStageV(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    return not spec.isElectricVehicle and RMS_Exhaust.getIsStageV(spec.year, getPeakPowerKw(vehicle))
+end
+
 ---Tells whether a Stage V diesel carries a particulate filter
 -- @param table vehicle vehicle
 -- @return boolean hasFilter true for such a diesel
 function RMS_Exhaust.getHasParticulateFilter(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    return spec.isDieselVehicle and RMS_Exhaust.getIsStageV(spec.year, getPeakPowerKw(vehicle))
+    return vehicle.spec_RealisticMechanicalSystems.isDieselVehicle and RMS_Exhaust.getIsVehicleStageV(vehicle)
 end
 
 ---Resolves once the turbo, the AdBlue and the methane of the engine

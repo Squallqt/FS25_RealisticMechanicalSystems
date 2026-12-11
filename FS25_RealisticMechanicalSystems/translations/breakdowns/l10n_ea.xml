@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Mando de freno"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Válvula de freno del remolque"/>
         <text name="rms_breakdowns_part_park_brake" text="Freno de estacionamiento"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Control del freno de estacionamiento"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Sensor de altura del eje delantero"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Cilindro de suspensión del eje delantero"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Sensor de ángulo de rueda del guiado"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensor de palanca de la válvula remota"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Unidad de control ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Embrague del cabezal"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Solenoide del sinfín de descarga"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Rodamiento y retén del buje"/>
         <text name="rms_breakdowns_part_alternator" text="Alternador"/>
         <text name="rms_breakdowns_part_starter" text="Motor de arranque"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Fallo moderado del freno de estacionamiento. Una vez liberado, roza claramente y retiene la máquina."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Fallo severo del freno de estacionamiento. Una vez liberado, queda medio accionado y retiene con fuerza la máquina."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Fallo total del freno de estacionamiento. Ya no se libera y retiene la máquina como si estuviera accionado."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Falla del control del freno de estacionamiento. El freno ya no se aplica solo al detenerse; todavía se aplica a mano. Se registra un código de falla."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Falla del sensor de altura del eje delantero. La suspensión se bloquea y el eje delantero deja de trabajar. Se registra un código de falla."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Fuga incipiente de un cilindro de suspensión del eje delantero. El frente baja mientras la máquina está detenida."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Fuga de un cilindro de suspensión del eje delantero. El frente queda sobre sus topes incluso en marcha. Se registra un código de falla."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Falla del sensor de ángulo de rueda del guiado. El guiado automático ya no se activa. Se registra un código de falla."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Falla de un sensor de palanca de la válvula remota. Una función hidráulica ya no responde a su palanca. Se registra un código de falla."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Falla de la unidad de control ISOBUS. Un implemento conectado por ISOBUS ya no arranca. Se registra un código de falla."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Falla del embrague del cabezal. El cabezal, y con él la cosecha, ya no arranca. Se registra un código de falla."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Falla del solenoide del sinfín de descarga. El sinfín ya no se despliega. Se registra un código de falla."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Desgaste leve del rodamiento y retén del buje. La resistencia mecánica aumenta ligeramente y puede aparecer un ruido de funcionamiento inusual."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Desgaste moderado del rodamiento y retén del buje. La fricción aumenta notablemente, el ruido se hace más marcado y la eficiencia mecánica disminuye."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Desgaste severo del rodamiento y retén del buje. La fricción es elevada, el ruido es importante y existe un riesgo real de agarrotamiento bajo carga."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Soplante y cribas de limpieza"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevadores y transportadores"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Cosecha imposible: un órgano de cosecha está roto"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Guiado no disponible: sensor de ángulo de rueda"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: sin comunicación con el implemento"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Falla del embrague del cabezal"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Atasco: la cosecha se ha detenido"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Detector de metales activado: la cosecha se ha detenido"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Picador roto: la paja cae en hilera"/>

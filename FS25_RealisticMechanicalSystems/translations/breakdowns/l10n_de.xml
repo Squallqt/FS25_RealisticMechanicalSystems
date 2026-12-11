@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Bremsbetätigung"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Anhängerbremsventil"/>
         <text name="rms_breakdowns_part_park_brake" text="Feststellbremse"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Parkbremsansteuerung"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Vorderachshöhensensor"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Federungszylinder der Vorderachse"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Radwinkelsensor der Lenkautomatik"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensor des Steuergerätehebels"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS-Steuergerät"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Schneidwerkskupplung"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Magnetventil des Abtankrohrs"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Radnabenlager und Wellendichtring"/>
         <text name="rms_breakdowns_part_alternator" text="Lichtmaschine"/>
         <text name="rms_breakdowns_part_starter" text="Starter"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Mäßige Fehlfunktion der Feststellbremse. Nach dem Lösen schleift sie deutlich und hält die Maschine zurück."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Schwere Fehlfunktion der Feststellbremse. Nach dem Lösen bleibt sie halb angezogen und hält die Maschine stark zurück."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Vollständiger Ausfall der Feststellbremse. Sie lässt sich nicht mehr lösen und hält die Maschine wie angezogen fest."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Ausfall der Parkbremsansteuerung. Die Bremse legt sich beim Anhalten nicht mehr selbst ein; von Hand lässt sie sich noch einlegen. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Ausfall des Vorderachshöhensensors. Die Federung blockiert und die Vorderachse federt nicht mehr. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Beginnende Undichtigkeit eines Federungszylinders der Vorderachse. Die Front sackt ab, solange die Maschine steht."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Undichter Federungszylinder der Vorderachse. Die Front bleibt auch in Fahrt auf den Anschlägen. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Ausfall des Radwinkelsensors der Lenkautomatik. Die automatische Lenkung lässt sich nicht mehr aktivieren. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Ausfall eines Sensors des Steuergerätehebels. Eine Hydraulikfunktion reagiert nicht mehr auf ihren Hebel. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Ausfall des ISOBUS-Steuergeräts. Ein über ISOBUS angeschlossenes Gerät lässt sich nicht mehr einschalten. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Ausfall der Schneidwerkskupplung. Das Schneidwerk und damit die Ernte lassen sich nicht mehr einschalten. Ein Fehlercode wird gespeichert."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Ausfall des Magnetventils des Abtankrohrs. Das Rohr schwenkt nicht mehr aus. Ein Fehlercode wird gespeichert."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Leichter Verschleiß des Radnabenlagers und Wellendichtrings. Der mechanische Widerstand steigt leicht an und ungewöhnliche Laufgeräusche können auftreten."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Mäßiger Verschleiß des Radnabenlagers und Wellendichtrings. Die Reibung steigt deutlich, das Geräusch wird stärker und die mechanische Effizienz sinkt."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Schwerer Verschleiß des Radnabenlagers und Wellendichtrings. Die Reibung ist hoch, die Geräuschentwicklung deutlich und unter Last besteht echte Fressgefahr."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Reinigungsgebläse und Siebe"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatoren und Förderbänder"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Ernte unmöglich: ein Ernteorgan ist defekt"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Lenkautomatik nicht verfügbar: Radwinkelsensor"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: keine Verbindung zum Gerät"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Schneidwerkskupplung gestört"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Verstopfung: die Ernte ist stehen geblieben"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metalldetektor hat ausgelöst: die Ernte ist stehen geblieben"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Häcksler defekt: das Stroh fällt in den Schwad"/>

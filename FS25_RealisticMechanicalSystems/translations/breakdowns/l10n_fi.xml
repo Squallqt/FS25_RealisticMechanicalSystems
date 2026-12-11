@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Jarrujen käyttölaite"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Perävaunun jarruventtiili"/>
         <text name="rms_breakdowns_part_park_brake" text="Seisontajarru"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Seisontajarrun ohjaus"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Etuakselin korkeusanturi"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Etuakselin jousitussylinteri"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Automaattiohjauksen pyöränkulma-anturi"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Venttiilivivun anturi"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS-ohjainyksikkö"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Leikkuupöydän kytkin"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Purkuputken magneettiventtiili"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Navan laakeri ja tiiviste"/>
         <text name="rms_breakdowns_part_alternator" text="Laturi"/>
         <text name="rms_breakdowns_part_starter" text="Käynnistin"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Kohtalainen seisontajarrun toimintahäiriö. Vapautettuna se laahaa selvästi ja jarruttaa konetta."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Vakava seisontajarrun toimintahäiriö. Vapautettuna se jää puoliksi kytketyksi ja jarruttaa konetta voimakkaasti."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Täydellinen seisontajarrun vika. Se ei enää vapaudu ja pitää konetta paikallaan kuin olisi kytketty."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Seisontajarrun ohjauksen vika. Jarru ei enää kytkeydy itsestään pysähdyttäessä; käsin se kytkeytyy yhä. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Etuakselin korkeusanturin vika. Jousitus lukittuu eikä etuakseli enää jousta. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Etuakselin jousitussylinteri alkaa vuotaa. Keula painuu alas koneen seistessä."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Etuakselin jousitussylinteri vuotaa. Keula pysyy rajoittimillaan myös ajossa. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Automaattiohjauksen pyöränkulma-anturin vika. Automaattiohjaus ei enää kytkeydy. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Venttiilivivun anturin vika. Hydraulitoiminto ei enää vastaa vipuunsa. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS-ohjainyksikön vika. ISOBUSilla kytketty työkone ei enää käynnisty. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Leikkuupöydän kytkimen vika. Leikkuupöytä, ja sen myötä korjuu, ei enää käynnisty. Vikakoodi tallennetaan."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Purkuputken magneettiventtiilin vika. Putki ei enää käänny ulos. Vikakoodi tallennetaan."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lievä navan laakerin ja tiivisteen kuluminen. Mekaaninen vastus kasvaa hieman ja epätavallista käyntiääntä saattaa esiintyä."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Kohtalainen navan laakerin ja tiivisteen kuluminen. Kitka kasvaa selvästi, ääni voimistuu ja mekaaninen hyötysuhde heikkenee."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Vakava navan laakerin ja tiivisteen kuluminen. Kitka on suuri, ääni on voimakas ja kuormituksessa on todellinen jumiutumisriski."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Puhdistuspuhallin ja seulat"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevaattorit ja kuljettimet"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Korjuu mahdoton: korjuuosa on rikki"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Automaattiohjaus ei käytettävissä: pyöränkulma-anturi"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: ei yhteyttä työkoneeseen"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Leikkuupöydän kytkimen vika"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tukos: korjuu on pysähtynyt"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metallitunnistin laukesi: korjuu on pysähtynyt"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Silppuri rikki: oljet putoavat karhoon"/>

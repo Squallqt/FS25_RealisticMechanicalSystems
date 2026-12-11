@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Hefinrichtingsregeling"/>
         <text name="rms_diagnostic_ecu_valves" text="Hydraulische ventielen"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Dashboard"/>
+        <text name="rms_diagnostic_ecu_header" text="Maaibordbesturing"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Remmen"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Voorasvering"/>
+        <text name="rms_diagnostic_ecu_steering" text="Besturing"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Verlichting"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Armsteun"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metaaldetector"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Laaddruk"/>
         <text name="rms_diagnostic_spn_100" text="Motoroliedruk"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Druk van de AdBlue-doseerunit"/>
         <text name="rms_diagnostic_spn_1390" text="Inlaatdruk van de brandstofklep"/>
         <text name="rms_diagnostic_spn_632" text="Brandstofafsluitklep"/>
+        <text name="rms_diagnostic_spn_1058" text="Aanhangwagenremdruk"/>
+        <text name="rms_diagnostic_spn_619" text="Parkeerremaansturing"/>
+        <text name="rms_diagnostic_spn_1721" text="Voorashoogte"/>
+        <text name="rms_diagnostic_spn_523902" text="Vering heffen-commando"/>
+        <text name="rms_diagnostic_spn_523822" text="Wielhoeksensor van de automatische besturing"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensor van de ventielhendel"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-regeleenheid"/>
+        <text name="rms_diagnostic_spn_2350" text="Dimlicht"/>
+        <text name="rms_diagnostic_spn_2348" text="Grootlicht"/>
+        <text name="rms_diagnostic_spn_2354" text="Werklampen voor"/>
+        <text name="rms_diagnostic_spn_2362" text="Werklampen achter"/>
+        <text name="rms_diagnostic_spn_2386" text="Zwaailamp"/>
+        <text name="rms_diagnostic_spn_2368" text="Richtingaanwijzers"/>
+        <text name="rms_diagnostic_spn_300502" text="Metaaldetectorsensor"/>
+        <text name="rms_diagnostic_spn_1498" text="Maaibordkoppeling"/>
+        <text name="rms_diagnostic_spn_3102" text="Magneetventiel losbuis uitzwenken"/>
+        <text name="rms_diagnostic_spn_1519" text="Magneetventiel maaibord heffen"/>
+        <text name="rms_diagnostic_spn_1534" text="Maaibordhoogtesensor"/>
     </texts>
 </l10n>

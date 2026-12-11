@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Bromsmanövrering"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Släpvagnsbromsventil"/>
         <text name="rms_breakdowns_part_park_brake" text="Parkeringsbroms"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Parkeringsbromsstyrning"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Framaxelhöjdgivare"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Fjädringscylinder i framaxeln"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Hjulvinkelgivare för autostyrning"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Givare i ventilspak"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS-styrenhet"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Skärbordskoppling"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Magnetventil för tömningsrör"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Navlager och navtätning"/>
         <text name="rms_breakdowns_part_alternator" text="Generator"/>
         <text name="rms_breakdowns_part_starter" text="Startmotor"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Måttligt haveri i parkeringsbromsen. När den är släppt släpar den tydligt och håller emot maskinen."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Allvarligt haveri i parkeringsbromsen. När den är släppt förblir den halvt åtdragen och håller emot maskinen kraftigt."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Fullständigt haveri i parkeringsbromsen. Den släpper inte längre och håller fast maskinen som om den vore åtdragen."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Fel i parkeringsbromsstyrningen. Bromsen läggs inte längre i av sig själv vid stopp; den kan fortfarande läggas i för hand. En felkod sparas."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Fel i framaxelhöjdgivaren. Fjädringen låser sig och framaxeln fjädrar inte längre. En felkod sparas."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Begynnande läckage i en fjädringscylinder i framaxeln. Fronten sjunker medan maskinen står stilla."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Läckande fjädringscylinder i framaxeln. Fronten ligger kvar mot stoppen även under körning. En felkod sparas."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Fel i hjulvinkelgivaren för autostyrning. Autostyrningen kan inte längre aktiveras. En felkod sparas."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Fel i en givare i ventilspaken. En hydraulfunktion svarar inte längre på sin spak. En felkod sparas."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Fel i ISOBUS-styrenheten. Ett redskap anslutet via ISOBUS startar inte längre. En felkod sparas."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Fel i skärbordskopplingen. Skärbordet, och därmed skörden, startar inte längre. En felkod sparas."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Fel i magnetventilen för tömningsröret. Röret svänger inte längre ut. En felkod sparas."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lätt slitage på navlagret och navtätningen. Det mekaniska motståndet stiger något, och ett ovanligt driftljud kan uppstå."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Måttligt slitage på navlagret och navtätningen. Friktionen stiger tydligt, ljudet blir mer markant, och den mekaniska verkningsgraden faller."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Allvarligt slitage på navlagret och navtätningen. Friktionen är hög, ljudet är kraftigt, och det finns en reell risk att de skär under belastning."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Rensfläkt och soldar"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatorer och transportörer"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Skörd omöjlig: en skördedel är trasig"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Autostyrning ej tillgänglig: hjulvinkelgivare"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: ingen kontakt med redskapet"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Fel i skärbordskopplingen"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Stopp: skörden har stannat"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metalldetektorn har löst ut: skörden har stannat"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmhacken trasig: halmen faller i sträng"/>

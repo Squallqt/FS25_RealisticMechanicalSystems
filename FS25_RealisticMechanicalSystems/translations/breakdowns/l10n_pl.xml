@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Sterowanie hamulcami"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Zawór hamulcowy przyczepy"/>
         <text name="rms_breakdowns_part_park_brake" text="Hamulec postojowy"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Sterowanie hamulcem postojowym"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Czujnik wysokości osi przedniej"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Siłownik amortyzacji osi przedniej"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Czujnik kąta skrętu kół prowadzenia"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Czujnik dźwigni rozdzielacza"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Sterownik ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Sprzęgło zespołu żniwnego"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Elektrozawór rury wyładowczej"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Łożysko i uszczelniacz piasty"/>
         <text name="rms_breakdowns_part_alternator" text="Alternator"/>
         <text name="rms_breakdowns_part_starter" text="Rozrusznik"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Umiarkowane uszkodzenie hamulca postojowego. Po zwolnieniu wyraźnie ociera i przyhamowuje maszynę."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Poważne uszkodzenie hamulca postojowego. Po zwolnieniu pozostaje do połowy zaciągnięty i mocno hamuje maszynę."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Całkowita awaria hamulca postojowego. Nie daje się już zwolnić i trzyma maszynę, jakby był zaciągnięty."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Usterka sterowania hamulcem postojowym. Hamulec nie włącza się już sam po zatrzymaniu; nadal można go włączyć ręcznie. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Usterka czujnika wysokości osi przedniej. Amortyzacja blokuje się, a oś przednia przestaje pracować. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Początek wycieku z siłownika amortyzacji osi przedniej. Przód opada, gdy maszyna stoi."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Wyciek z siłownika amortyzacji osi przedniej. Przód pozostaje na odbojach nawet w jeździe. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Usterka czujnika kąta skrętu kół prowadzenia. Automatyczne prowadzenie nie włącza się. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Usterka czujnika dźwigni rozdzielacza. Funkcja hydrauliczna nie reaguje na swoją dźwignię. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Usterka sterownika ISOBUS. Maszyna podłączona przez ISOBUS nie uruchamia się. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Usterka sprzęgła zespołu żniwnego. Zespół żniwny, a z nim zbiór, nie uruchamia się. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Usterka elektrozaworu rury wyładowczej. Rura nie wysuwa się. Zapisano kod usterki."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lekkie zużycie łożyska i uszczelniacza piasty. Opór mechaniczny nieznacznie wzrasta i może pojawić się nietypowy hałas pracy."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Umiarkowane zużycie łożyska i uszczelniacza piasty. Tarcie wyraźnie wzrasta, hałas staje się bardziej wyczuwalny, a sprawność mechaniczna spada."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Poważne zużycie łożyska i uszczelniacza piasty. Tarcie jest wysokie, hałas jest znaczny i istnieje realne ryzyko zatarcia pod obciążeniem."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Wentylator i sita czyszczące"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elewatory i przenośniki"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Zbiór niemożliwy: zespół żniwny jest uszkodzony"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Prowadzenie niedostępne: czujnik kąta skrętu kół"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: brak łączności z maszyną"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Usterka sprzęgła zespołu żniwnego"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Zapchanie: zbiór został zatrzymany"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Zadziałał detektor metali: zbiór został zatrzymany"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Rozdrabniacz uszkodzony: słoma spada w pokos"/>

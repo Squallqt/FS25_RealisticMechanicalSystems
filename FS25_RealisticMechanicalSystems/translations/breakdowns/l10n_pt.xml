@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Comando do travão"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Válvula de travão do reboque"/>
         <text name="rms_breakdowns_part_park_brake" text="Travão de estacionamento"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Comando do travão de estacionamento"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Sensor de altura do eixo dianteiro"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Cilindro de suspensão do eixo dianteiro"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Sensor de ângulo da roda do guiamento"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensor da alavanca do distribuidor"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Unidade de controlo ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Embraiagem da plataforma"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Eletroválvula do sem-fim de descarga"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Rolamento e vedante do cubo"/>
         <text name="rms_breakdowns_part_alternator" text="Alternador"/>
         <text name="rms_breakdowns_part_starter" text="Motor de arranque"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Falha moderada do travão de estacionamento. Depois de libertado, roça claramente e retém a máquina."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Falha grave do travão de estacionamento. Depois de libertado, fica meio acionado e retém fortemente a máquina."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Falha total do travão de estacionamento. Já não se liberta e retém a máquina como se estivesse acionado."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Avaria do comando do travão de estacionamento. O travão já não se aplica sozinho ao parar; ainda se aplica à mão. É registado um código de avaria."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Avaria do sensor de altura do eixo dianteiro. A suspensão bloqueia e o eixo dianteiro deixa de trabalhar. É registado um código de avaria."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Fuga inicial de um cilindro de suspensão do eixo dianteiro. A frente desce enquanto a máquina está parada."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Fuga de um cilindro de suspensão do eixo dianteiro. A frente fica nos batentes mesmo em andamento. É registado um código de avaria."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Avaria do sensor de ângulo da roda do guiamento. O guiamento automático já não engata. É registado um código de avaria."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Avaria de um sensor da alavanca do distribuidor. Uma função hidráulica já não responde à sua alavanca. É registado um código de avaria."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Avaria da unidade de controlo ISOBUS. Uma alfaia ligada por ISOBUS já não arranca. É registado um código de avaria."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Avaria da embraiagem da plataforma. A plataforma, e com ela a colheita, já não arranca. É registado um código de avaria."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Avaria da eletroválvula do sem-fim de descarga. O sem-fim já não se abre. É registado um código de avaria."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Desgaste ligeiro do rolamento e vedante do cubo. A resistência mecânica aumenta ligeiramente e pode surgir um ruído de funcionamento invulgar."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Desgaste moderado do rolamento e vedante do cubo. O atrito aumenta notavelmente, o ruído torna-se mais pronunciado e a eficiência mecânica diminui."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Desgaste grave do rolamento e vedante do cubo. O atrito é alto, o ruído é significativo e existe um risco real de bloqueio sob carga."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Ventilador e crivos de limpeza"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevadores e transportadores"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Colheita impossível: um órgão de colheita está partido"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Guiamento indisponível: sensor de ângulo da roda"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: sem comunicação com a alfaia"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Avaria da embraiagem da plataforma"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Encravamento: a colheita parou"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Detetor de metais acionado: a colheita parou"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Picador partido: a palha cai em fileira"/>

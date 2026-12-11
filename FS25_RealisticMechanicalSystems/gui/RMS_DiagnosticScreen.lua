@@ -381,8 +381,11 @@ end
 function RMS_DiagnosticScreen:refreshScanPage(target)
     local spec = self.tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local SCAN = RMS_DiagnosticTool.SCAN
-    if self.controllersTarget ~= target then
-        self.controllersTarget, self.controllers = target, RMS_DiagnosticTool.getControllers(target)
+    -- a finished scan or a cleared memory reads again the controllers that answer
+    local memory = target.spec_RealisticMechanicalSystems.faultMemory
+    if self.controllersTarget ~= target or self.controllersScanState ~= spec.scanState or self.controllersMemory ~= memory then
+        self.controllersTarget, self.controllersScanState, self.controllersMemory = target, spec.scanState, memory
+        self.controllers = RMS_DiagnosticTool.getControllers(target)
     end
     local isPowered = RMS_DiagnosticTool.getIsPowered(target)
     local rows, answered, total = {}, 0, 0

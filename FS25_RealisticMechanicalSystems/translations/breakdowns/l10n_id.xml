@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Kontrol Rem"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Katup Rem Trailer"/>
         <text name="rms_breakdowns_part_park_brake" text="Rem Parkir"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Kontrol rem parkir"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Sensor tinggi gandar depan"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Silinder suspensi gandar depan"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Sensor sudut roda kemudi otomatis"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensor tuas katup"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Unit kontrol ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Kopling header"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Solenoid auger pembongkaran"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Bantalan dan Sil Hub Roda"/>
         <text name="rms_breakdowns_part_alternator" text="Alternator"/>
         <text name="rms_breakdowns_part_starter" text="Motor Starter"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Kegagalan sedang rem parkir. Setelah dilepas, rem bergesekan dengan jelas dan menahan mesin."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Kegagalan berat rem parkir. Setelah dilepas, rem tetap setengah aktif dan menahan mesin dengan kuat."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Kegagalan total rem parkir. Rem tidak lagi bisa dilepas dan menahan mesin seolah-olah diaktifkan."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Kerusakan kontrol rem parkir. Rem tidak lagi aktif sendiri saat berhenti; masih bisa diaktifkan dengan tangan. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Kerusakan sensor tinggi gandar depan. Suspensi terkunci dan gandar depan tidak lagi bekerja. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Kebocoran awal silinder suspensi gandar depan. Bagian depan turun saat mesin berhenti."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Kebocoran silinder suspensi gandar depan. Bagian depan tetap di penahannya bahkan saat berjalan. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Kerusakan sensor sudut roda kemudi otomatis. Kemudi otomatis tidak lagi aktif. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Kerusakan sensor tuas katup. Satu fungsi hidraulik tidak lagi menanggapi tuasnya. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Kerusakan unit kontrol ISOBUS. Alat yang tersambung lewat ISOBUS tidak lagi menyala. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Kerusakan kopling header. Header, dan dengan itu panen, tidak lagi menyala. Kode kerusakan disimpan."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Kerusakan solenoid auger pembongkaran. Auger tidak lagi terbuka. Kode kerusakan disimpan."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Keausan ringan pada bantalan dan sil hub roda. Hambatan mekanis sedikit meningkat dan suara pengoperasian yang tidak biasa dapat muncul."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Keausan sedang pada bantalan dan sil hub roda. Gesekan jelas meningkat, suara menjadi lebih kuat, dan efisiensi mekanis menurun."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Keausan berat pada bantalan dan sil hub roda. Gesekan tinggi, suaranya keras, dan terdapat risiko nyata bantalan macet saat dibebani."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Kipas dan Ayakan Pembersih"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevator dan Konveyor"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Panen tidak mungkin: satu bagian panen rusak"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Kemudi otomatis tidak tersedia: sensor sudut roda"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: tidak ada komunikasi dengan alat"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Kopling header rusak"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Penyumbatan: panen terhenti"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Detektor logam aktif: panen terhenti"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Pencacah rusak: jerami jatuh membentuk barisan"/>

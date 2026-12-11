@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Ovládání brzd"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Brzdový ventil přívěsu"/>
         <text name="rms_breakdowns_part_park_brake" text="Parkovací brzda"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Ovládání parkovací brzdy"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Snímač výšky přední nápravy"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Válec odpružení přední nápravy"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Snímač úhlu kol automatického řízení"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Snímač páky rozvaděče"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Řídicí jednotka ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Spojka žacího ústrojí"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Elektromagnetický ventil vyprazdňovacího šneku"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Ložisko a těsnění náboje"/>
         <text name="rms_breakdowns_part_alternator" text="Alternátor"/>
         <text name="rms_breakdowns_part_starter" text="Startér"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Střední porucha parkovací brzdy. Po uvolnění znatelně drhne a brzdí stroj."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Silná porucha parkovací brzdy. Po uvolnění zůstává napůl zatažená a silně brzdí stroj."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Úplné selhání parkovací brzdy. Už se neuvolní a drží stroj, jako by byla zatažená."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Porucha ovládání parkovací brzdy. Brzda se po zastavení už sama nezatáhne; ručně ji lze zatáhnout dál. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Porucha snímače výšky přední nápravy. Odpružení se zablokuje a přední náprava už nepruží. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Začínající únik z válce odpružení přední nápravy. Předek klesá, když stroj stojí."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Únik z válce odpružení přední nápravy. Předek zůstává na dorazech i za jízdy. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Porucha snímače úhlu kol automatického řízení. Automatické řízení už nelze zapnout. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Porucha snímače páky rozvaděče. Hydraulická funkce už nereaguje na svou páku. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Porucha řídicí jednotky ISOBUS. Stroj připojený přes ISOBUS se už nespustí. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Porucha spojky žacího ústrojí. Žací ústrojí, a s ním sklizeň, se už nespustí. Je uložen chybový kód."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Porucha elektromagnetického ventilu vyprazdňovacího šneku. Šnek se už nevysune. Je uložen chybový kód."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lehké opotřebení ložiska a těsnění náboje. Mechanický odpor se mírně zvyšuje a může se objevit neobvyklý provozní hluk."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Střední opotřebení ložiska a těsnění náboje. Tření znatelně stoupá, hluk je výraznější a mechanická účinnost klesá."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Silné opotřebení ložiska a těsnění náboje. Tření je vysoké, hluk je značný a pod zatížením hrozí skutečné riziko zadření."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Čisticí ventilátor a síta"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevátory a dopravníky"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Sklizeň nemožná: sklízecí ústrojí je rozbité"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Automatické řízení nedostupné: snímač úhlu kol"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: žádné spojení se strojem"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Porucha spojky žacího ústrojí"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Ucpání: sklizeň se zastavila"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Detektor kovů zareagoval: sklizeň se zastavila"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Drtič rozbitý: sláma padá do řádku"/>

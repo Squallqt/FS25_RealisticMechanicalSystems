@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="브레이크 작동 장치"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="트레일러 브레이크 밸브"/>
         <text name="rms_breakdowns_part_park_brake" text="주차 브레이크"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="주차 브레이크 제어"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="앞차축 높이 센서"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="앞차축 서스펜션 실린더"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="자동 조향 바퀴 각도 센서"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="밸브 레버 센서"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS 제어 장치"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="헤더 클러치"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="배출 오거 솔레노이드"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="허브 베어링과 오일 씰"/>
         <text name="rms_breakdowns_part_alternator" text="발전기"/>
         <text name="rms_breakdowns_part_starter" text="스타터"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="주차 브레이크가 중간 정도로 오작동합니다. 해제한 뒤에도 확연하게 끌려 장비를 붙잡습니다."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="주차 브레이크가 심하게 오작동합니다. 해제한 뒤에도 절반 정도 체결된 상태로 남아 장비를 강하게 붙잡습니다."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="주차 브레이크가 완전히 고장 났습니다. 더 이상 해제되지 않으며 체결된 것처럼 장비를 붙잡습니다."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="주차 브레이크 제어 고장. 정지 시 브레이크가 더 이상 자동으로 걸리지 않지만 손으로는 걸립니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="앞차축 높이 센서 고장. 서스펜션이 잠기고 앞차축이 더 이상 작동하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="앞차축 서스펜션 실린더에 누유가 시작되었습니다. 기계가 서 있는 동안 앞부분이 내려앉습니다."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="앞차축 서스펜션 실린더 누유. 주행 중에도 앞부분이 스토퍼에 닿아 있습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="자동 조향 바퀴 각도 센서 고장. 자동 조향이 더 이상 켜지지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="밸브 레버 센서 고장. 유압 기능이 레버에 더 이상 반응하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS 제어 장치 고장. ISOBUS로 연결된 작업기가 더 이상 작동하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="헤더 클러치 고장. 헤더와 수확이 더 이상 작동하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="배출 오거 솔레노이드 고장. 오거가 더 이상 펼쳐지지 않습니다. 고장 코드가 저장되었습니다."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="허브 베어링과 오일 씰이 약간 마모되었습니다. 기계적 저항이 조금 증가하고 비정상적인 작동 소음이 발생할 수 있습니다."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="허브 베어링과 오일 씰이 중간 정도로 마모되었습니다. 마찰이 확연히 증가하고 소음이 커지며 기계적 효율이 떨어집니다."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="허브 베어링과 오일 씰이 심하게 마모되었습니다. 마찰과 소음이 크며 부하 시 고착될 실제 위험이 있습니다."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="선별 팬과 체"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="엘리베이터와 컨베이어"/>
         <text name="rms_breakdowns_harvest_failure_message" text="수확 불가: 수확 부품이 고장 났습니다"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="자동 조향 사용 불가: 바퀴 각도 센서"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: 작업기와 통신 없음"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="헤더 클러치 고장"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="막힘: 수확이 멈췄습니다"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="금속 감지기 작동: 수확이 멈췄습니다"/>
         <text name="rms_breakdowns_chopper_failure_message" text="초퍼 고장: 짚이 줄지어 떨어집니다"/>

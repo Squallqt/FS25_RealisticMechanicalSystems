@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Hitch Control"/>
         <text name="rms_diagnostic_ecu_valves" text="Remote Valves"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Dashboard"/>
+        <text name="rms_diagnostic_ecu_header" text="Header Control"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Brakes"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Front Axle Suspension"/>
+        <text name="rms_diagnostic_ecu_steering" text="Steering"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Lighting"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Armrest"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metal Detector"/>
         <text name="rms_diagnostic_spn_523612" text="Engine ECU"/>
         <text name="rms_diagnostic_spn_102" text="Engine intake manifold pressure"/>
         <text name="rms_diagnostic_spn_100" text="Engine oil pressure"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="AdBlue doser pressure"/>
         <text name="rms_diagnostic_spn_1390" text="Engine fuel valve inlet pressure"/>
         <text name="rms_diagnostic_spn_632" text="Engine fuel shutoff valve"/>
+        <text name="rms_diagnostic_spn_1058" text="Trailer brake control pressure"/>
+        <text name="rms_diagnostic_spn_619" text="Park brake control"/>
+        <text name="rms_diagnostic_spn_1721" text="Front axle height"/>
+        <text name="rms_diagnostic_spn_523902" text="Suspension raise command"/>
+        <text name="rms_diagnostic_spn_523822" text="Guidance wheel angle sensor"/>
+        <text name="rms_diagnostic_spn_524105" text="Remote valve lever sensor"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS controller"/>
+        <text name="rms_diagnostic_spn_2350" text="Low beam lights"/>
+        <text name="rms_diagnostic_spn_2348" text="High beam lights"/>
+        <text name="rms_diagnostic_spn_2354" text="Front work lights"/>
+        <text name="rms_diagnostic_spn_2362" text="Rear work lights"/>
+        <text name="rms_diagnostic_spn_2386" text="Beacon light"/>
+        <text name="rms_diagnostic_spn_2368" text="Turn signals"/>
+        <text name="rms_diagnostic_spn_300502" text="Metal detector sensor"/>
+        <text name="rms_diagnostic_spn_1498" text="Header engagement"/>
+        <text name="rms_diagnostic_spn_3102" text="Auger swing-out solenoid"/>
+        <text name="rms_diagnostic_spn_1519" text="Header raise solenoid"/>
+        <text name="rms_diagnostic_spn_1534" text="Header height sensor"/>
     </texts>
 </l10n>

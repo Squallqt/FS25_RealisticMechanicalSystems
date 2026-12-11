@@ -968,6 +968,23 @@ local function getHasClutchGearbox(motor)
     return motor.minForwardGearRatio == nil and motor.gearType ~= VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
 end
 
+---Tells whether a machine carries an automatic park brake: a field machine of its era whose gearbox has no clutch to hold it
+-- @param table vehicle vehicle
+-- @return boolean hasAutomatic true with one
+function RMS_Drivetrain.getHasAutomaticParkBrake(vehicle)
+    return not RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not getHasClutchGearbox(vehicle:getMotor())
+        and vehicle.spec_RealisticMechanicalSystems.year >= getConfig().PARKBRAKE_AUTO_MIN_YEAR
+end
+
+---Tells whether the park brake applies and releases itself, its control working
+-- @param table vehicle vehicle
+-- @param table state drivetrain state of the vehicle
+-- @return boolean isSelfActing true when it does
+local function getIsParkBrakeSelfActing(vehicle, state)
+    return state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
+        and vehicle.spec_RealisticMechanicalSystems.activeEffects.PARK_BRAKE_AUTO_FAILURE == nil
+end
+
 ---Tells whether a gear holds the machine with the engine off
 -- @param table vehicle vehicle
 -- @return boolean isHeld true when a gear holds it
@@ -982,8 +999,7 @@ end
 -- @return boolean isRollingFree true when nothing holds it
 function RMS_Drivetrain.getIsRollingFree(vehicle)
     local state = getActingParkState(vehicle)
-    if state == nil or state.parkBrake or state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
-            or getIsHeldInGear(vehicle) then
+    if state == nil or state.parkBrake or getIsParkBrakeSelfActing(vehicle, state) or getIsHeldInGear(vehicle) then
         return false
     end
 
@@ -1114,7 +1130,7 @@ function RMS_Drivetrain.resolveParkBrakeKind(vehicle)
         if vehicle.spec_motorized.consumersByFillTypeName.AIR ~= nil then
             kind = RMS_Drivetrain.PARK_KIND.AIR_VALVE
         end
-    elseif not getHasClutchGearbox(vehicle:getMotor()) and spec.year >= getConfig().PARKBRAKE_AUTO_MIN_YEAR then
+    elseif RMS_Drivetrain.getHasAutomaticParkBrake(vehicle) then
         kind = RMS_Drivetrain.PARK_KIND.AUTOMATIC
     end
 
@@ -1134,7 +1150,7 @@ function RMS_Drivetrain.onDriverLeft(vehicle, wasEntered)
     end
 
     local state = RMS_Drivetrain.getState(vehicle)
-    local isAutomatic = state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
+    local isAutomatic = getIsParkBrakeSelfActing(vehicle, state)
     if vehicle.isServer then
         if isAutomatic and not state.parkBrake and vehicle:getLastSpeed() < PARK_STANDSTILL_KMH then
             RMS_Drivetrain.setParkBrake(vehicle, true)
@@ -1416,7 +1432,7 @@ local function updateLocalNotifications(vehicle, state, dt)
 
     state._parkWarningCooldown = math.max(state._parkWarningCooldown - dt, 0)
     if state._parkWarningCooldown <= 0
-            and state.parkKind ~= RMS_Drivetrain.PARK_KIND.AUTOMATIC
+            and not getIsParkBrakeSelfActing(vehicle, state)
             and RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
             and getThrottle(vehicle) > PARK_THROTTLE_THRESHOLD then
         g_currentMission:showBlinkingWarning(g_i18n:getText("rms_drivetrain_warning_parkbrake"), 2000)
@@ -1458,12 +1474,14 @@ local function updateParkBrakeState(vehicle, state, dt)
     end
 
     local isControlled = vehicle:getIsControlled()
-    if wasAIActive and not isControlled and not state.parkBrake then
+    local isSelfActing = getIsParkBrakeSelfActing(vehicle, state)
+    if wasAIActive and not isControlled and not state.parkBrake
+            and (isSelfActing or state.parkKind ~= RMS_Drivetrain.PARK_KIND.AUTOMATIC) then
         RMS_Drivetrain.setParkBrake(vehicle, true)
         return
     end
 
-    if state.parkKind ~= RMS_Drivetrain.PARK_KIND.AUTOMATIC then
+    if not isSelfActing then
         return
     end
 
@@ -1597,7 +1615,7 @@ function RMS_Drivetrain.getWindupWearFactor(vehicle)
     return RMS_Drivetrain.getState(vehicle).windupWearFactor
 end
 
----Writes the drivetrain state
+---Writes the drivetrain state, with how far a slow leak has let the front axle sink
 -- @param table vehicle vehicle
 -- @param integer streamId stream ID
 function RMS_Drivetrain.writeStreamState(vehicle, streamId)
@@ -1612,9 +1630,10 @@ function RMS_Drivetrain.writeStreamState(vehicle, streamId)
     streamWriteUIntN(streamId, state.parkKind, 2)
     streamWriteBool(streamId, state.windupActive)
     streamWriteUInt8(streamId, math.floor(state.windupStress * 255 + 0.5))
+    streamWriteUInt8(streamId, math.floor(RMS_Breakdowns.getFrontAxleLeakShare(vehicle) * 255 + 0.5))
 end
 
----Reads the drivetrain state
+---Reads the drivetrain state, with how far a slow leak has let the front axle sink
 -- @param table vehicle vehicle
 -- @param integer streamId stream ID
 -- @param boolean? isArrival true on joining, playing no sound
@@ -1629,6 +1648,7 @@ function RMS_Drivetrain.readStreamState(vehicle, streamId, isArrival)
     local parkKind = streamReadUIntN(streamId, 2)
     local windupActive = streamReadBool(streamId)
     local windupStress = streamReadUInt8(streamId) / 255
+    local frontAxleLeakShare = streamReadUInt8(streamId) / 255
 
     local state = RMS_Drivetrain.getState(vehicle)
     local parkChanged = state.parkBrake ~= parkBrake
@@ -1646,6 +1666,7 @@ function RMS_Drivetrain.readStreamState(vehicle, streamId, isArrival)
     if parkChanged and not isArrival then
         playParkBrakeSound(vehicle, state)
     end
+    RMS_Breakdowns.setFrontAxleLeakShare(vehicle, frontAxleLeakShare)
 end
 
 ---Writes the drive mode and the lock request to the savegame

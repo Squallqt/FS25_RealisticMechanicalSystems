@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Controlo do elevador"/>
         <text name="rms_diagnostic_ecu_valves" text="Distribuidores"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Painel de instrumentos"/>
+        <text name="rms_diagnostic_ecu_header" text="Controlo da plataforma"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Travões"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Suspensão do eixo dianteiro"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direção"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Iluminação"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Apoio de braço"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Detetor de metais"/>
         <text name="rms_diagnostic_spn_523612" text="ECU do motor"/>
         <text name="rms_diagnostic_spn_102" text="Pressão de sobrealimentação"/>
         <text name="rms_diagnostic_spn_100" text="Pressão do óleo do motor"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Pressão do doseador de AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Pressão de entrada da válvula de combustível"/>
         <text name="rms_diagnostic_spn_632" text="Válvula de corte de combustível"/>
+        <text name="rms_diagnostic_spn_1058" text="Pressão de travagem do reboque"/>
+        <text name="rms_diagnostic_spn_619" text="Comando do travão de estacionamento"/>
+        <text name="rms_diagnostic_spn_1721" text="Altura do eixo dianteiro"/>
+        <text name="rms_diagnostic_spn_523902" text="Comando de subida da suspensão"/>
+        <text name="rms_diagnostic_spn_523822" text="Sensor de ângulo da roda do guiamento"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensor da alavanca do distribuidor"/>
+        <text name="rms_diagnostic_spn_629" text="Unidade de controlo ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Médios"/>
+        <text name="rms_diagnostic_spn_2348" text="Máximos"/>
+        <text name="rms_diagnostic_spn_2354" text="Faróis de trabalho dianteiros"/>
+        <text name="rms_diagnostic_spn_2362" text="Faróis de trabalho traseiros"/>
+        <text name="rms_diagnostic_spn_2386" text="Rotativo"/>
+        <text name="rms_diagnostic_spn_2368" text="Piscas"/>
+        <text name="rms_diagnostic_spn_300502" text="Sensor do detetor de metais"/>
+        <text name="rms_diagnostic_spn_1498" text="Embraiagem da plataforma"/>
+        <text name="rms_diagnostic_spn_3102" text="Eletroválvula de saída do sem-fim"/>
+        <text name="rms_diagnostic_spn_1519" text="Eletroválvula de subida da plataforma"/>
+        <text name="rms_diagnostic_spn_1534" text="Sensor de altura da plataforma"/>
     </texts>
 </l10n>

@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Commande du relevage"/>
         <text name="rms_diagnostic_ecu_valves" text="Distributeurs"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Tableau de bord"/>
+        <text name="rms_diagnostic_ecu_header" text="Commande de la coupe"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Freins"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Suspension du pont avant"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direction"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Éclairage"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Accoudoir"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Détecteur de métaux"/>
         <text name="rms_diagnostic_spn_523612" text="ECU du moteur"/>
         <text name="rms_diagnostic_spn_102" text="Pression de suralimentation"/>
         <text name="rms_diagnostic_spn_100" text="Pression d'huile moteur"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Pression du doseur d'AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Pression d'entrée de la valve de carburant"/>
         <text name="rms_diagnostic_spn_632" text="Électrovanne d'arrêt de carburant"/>
+        <text name="rms_diagnostic_spn_1058" text="Pression de freinage de remorque"/>
+        <text name="rms_diagnostic_spn_619" text="Commande du frein de stationnement"/>
+        <text name="rms_diagnostic_spn_1721" text="Hauteur du pont avant"/>
+        <text name="rms_diagnostic_spn_523902" text="Commande de montée de la suspension"/>
+        <text name="rms_diagnostic_spn_523822" text="Capteur d'angle de roue du guidage"/>
+        <text name="rms_diagnostic_spn_524105" text="Capteur du levier de distributeur"/>
+        <text name="rms_diagnostic_spn_629" text="Calculateur ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Feux de croisement"/>
+        <text name="rms_diagnostic_spn_2348" text="Feux de route"/>
+        <text name="rms_diagnostic_spn_2354" text="Phares de travail avant"/>
+        <text name="rms_diagnostic_spn_2362" text="Phares de travail arrière"/>
+        <text name="rms_diagnostic_spn_2386" text="Gyrophare"/>
+        <text name="rms_diagnostic_spn_2368" text="Clignotants"/>
+        <text name="rms_diagnostic_spn_300502" text="Capteur du détecteur de métaux"/>
+        <text name="rms_diagnostic_spn_1498" text="Embrayage de la coupe"/>
+        <text name="rms_diagnostic_spn_3102" text="Électrovanne de sortie de la vis"/>
+        <text name="rms_diagnostic_spn_1519" text="Électrovanne de montée de la coupe"/>
+        <text name="rms_diagnostic_spn_1534" text="Capteur de hauteur de coupe"/>
     </texts>
 </l10n>

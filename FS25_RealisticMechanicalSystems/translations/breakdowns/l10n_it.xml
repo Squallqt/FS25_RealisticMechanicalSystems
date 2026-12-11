@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Comando del freno"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Valvola freno rimorchio"/>
         <text name="rms_breakdowns_part_park_brake" text="Freno di stazionamento"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Comando freno di stazionamento"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Sensore altezza assale anteriore"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Cilindro sospensione assale anteriore"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Sensore angolo ruota della guida"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensore leva distributore"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Centralina ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Innesto testata"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Elettrovalvola coclea di scarico"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Cuscinetto e paraolio del mozzo"/>
         <text name="rms_breakdowns_part_alternator" text="Alternatore"/>
         <text name="rms_breakdowns_part_starter" text="Motorino di avviamento"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Malfunzionamento moderato del freno di stazionamento. Una volta rilasciato, sfrega in modo evidente e trattiene la macchina."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Grave malfunzionamento del freno di stazionamento. Una volta rilasciato, resta inserito a metà e trattiene fortemente la macchina."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Guasto completo del freno di stazionamento. Non si rilascia più e trattiene la macchina come se fosse inserito."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Guasto del comando del freno di stazionamento. Il freno non si inserisce più da solo all'arresto; si inserisce ancora a mano. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Guasto del sensore altezza assale anteriore. La sospensione si blocca e l'assale anteriore non lavora più. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Perdita iniziale di un cilindro della sospensione anteriore. L'avantreno si abbassa mentre la macchina è ferma."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Perdita di un cilindro della sospensione anteriore. L'avantreno resta sui fermi anche in marcia. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Guasto del sensore angolo ruota della guida. La guida automatica non si inserisce più. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Guasto di un sensore leva distributore. Una funzione idraulica non risponde più alla sua leva. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Guasto della centralina ISOBUS. Un attrezzo collegato via ISOBUS non si avvia più. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Guasto dell'innesto testata. La testata, e con essa la raccolta, non si avvia più. Viene registrato un codice guasto."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Guasto dell'elettrovalvola della coclea di scarico. La coclea non si apre più. Viene registrato un codice guasto."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Usura lieve del cuscinetto e del paraolio del mozzo. La resistenza meccanica aumenta leggermente e può comparire un rumore di funzionamento insolito."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Usura moderata del cuscinetto e del paraolio del mozzo. L'attrito aumenta sensibilmente, il rumore diventa più marcato e l'efficienza meccanica diminuisce."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Grave usura del cuscinetto e del paraolio del mozzo. L'attrito è elevato, il rumore è forte ed esiste un rischio reale di grippaggio sotto carico."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Ventilatore e crivelli di pulizia"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatori e trasportatori"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Raccolta impossibile: un organo di raccolta è rotto"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Guida non disponibile: sensore angolo ruota"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: nessuna comunicazione con l'attrezzo"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Guasto innesto testata"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Intasamento: la raccolta si è fermata"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Rilevatore di metalli scattato: la raccolta si è fermata"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Trinciapaglia rotto: la paglia cade in andana"/>

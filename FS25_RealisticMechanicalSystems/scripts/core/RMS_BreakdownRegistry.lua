@@ -299,6 +299,14 @@ RMS_Breakdowns.PARTS = {
     TRAILER_BRAKE_VALVE = "rms_breakdowns_part_trailer_brake_valve",
     BRAKE_DISCS = "rms_breakdowns_part_brake_discs",
     PARK_BRAKE = "rms_breakdowns_part_park_brake",
+    PARK_BRAKE_CONTROL = "rms_breakdowns_part_park_brake_control",
+    FRONT_SUSPENSION_SENSOR = "rms_breakdowns_part_front_suspension_sensor",
+    FRONT_SUSPENSION_CYLINDER = "rms_breakdowns_part_front_suspension_cylinder",
+    GUIDANCE_ANGLE_SENSOR = "rms_breakdowns_part_guidance_angle_sensor",
+    ARMREST_LEVER_SENSOR = "rms_breakdowns_part_armrest_lever_sensor",
+    ISOBUS_CONTROLLER = "rms_breakdowns_part_isobus_controller",
+    HEADER_ENGAGE_CLUTCH = "rms_breakdowns_part_header_engage_clutch",
+    UNLOADING_AUGER_SOLENOID = "rms_breakdowns_part_unloading_auger_solenoid",
     WHEEL_BEARING = "rms_breakdowns_part_wheel_hub_bearing",
     STEERING_LINKAGE = "rms_breakdowns_part_steering_linkage",
     STEERING_KNUCKLE_PIVOT = "rms_breakdowns_part_steering_knuckle_pivot",
@@ -475,6 +483,14 @@ local stagePartPrices = {
     BRAKE_CONTROL_FAILURE = { { 0.08516, 0.001883 }, { 0.08516, 0.001883 }, { 0.08516, 1.124 }, { 0.08516, 1.124 } },
     TRAILER_BRAKE_VALVE_FAILURE = { 0.2023, 0.2023, 0.2023, 0.2023 },
     PARK_BRAKE_MALFUNCTION = { 0.05056, 0.05056, 0.05056, 0.05056 },
+    PARK_BRAKE_CONTROL_FAILURE = { 0.1427 },
+    FRONT_SUSPENSION_SENSOR_FAILURE = { 0.07243 },
+    FRONT_SUSPENSION_CYLINDER_LEAK = { 0.08889, 0.08889 },
+    GUIDANCE_ANGLE_SENSOR_FAILURE = { 0.07243 },
+    ARMREST_LEVER_FAILURE = { 0.004688 },
+    ISOBUS_CONTROLLER_FAILURE = { 0.1427 },
+    HEADER_ENGAGE_FAILURE = { 0.1427 },
+    UNLOADING_AUGER_SOLENOID_FAILURE = { 0.1427 },
     WHEEL_HUB_BEARING_WEAR = { 0.06082, 0.06082, 0.06082, 0.3099 },
     STEERING_LINKAGE_WEAR = { 0.126, 0.126, 0.2436, 0.2436 },
     STEERING_KNUCKLE_PIVOT_WEAR = { 0.02471, 0.02471, 0.1459, 0.8786 },
@@ -622,6 +638,66 @@ end
 -- @return boolean isApplicable true when it wears
 local function isPtoBreakdownApplicable(vehicle)
     return RMS_Utils.getHasWearablePto(vehicle)
+end
+
+---Tells whether a tractor applies its park brake itself
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function getHasAutomaticParkBrake(vehicle)
+    return RMS_Drivetrain.getIsInCategories(vehicle, RMS_Fluids.TRACTOR_CATEGORIES) and RMS_Drivetrain.getHasAutomaticParkBrake(vehicle)
+end
+
+---Tells whether a tractor of a full bus rides on a front axle suspension that steers
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true on one
+local function isFrontSuspensionApplicable(vehicle)
+    return RMS_DiagnosticTool.getHasFullBus(vehicle) and RMS_Drivetrain.getIsInCategories(vehicle, RMS_Fluids.TRACTOR_CATEGORIES)
+        and not getIsArticulated(vehicle) and getHasSteeredRoadWheel(vehicle)
+end
+
+---Tells whether a machine of a full bus steers on the guidance of the game
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isGuidanceApplicable(vehicle)
+    return vehicle.spec_aiAutomaticSteering ~= nil and RMS_DiagnosticTool.getHasFullBus(vehicle)
+end
+
+---Tells whether a tractor of a full bus commands its hydraulic functions from the levers of its armrest
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isArmrestLeverApplicable(vehicle)
+    return RMS_DiagnosticTool.getHasFullBus(vehicle) and RMS_Drivetrain.getIsInCategories(vehicle, RMS_Fluids.TRACTOR_CATEGORIES)
+        and isHydraulicActuatorBreakdownApplicable(vehicle)
+end
+
+---Tells whether the machine offers an ISOBUS socket to its implements
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true with one
+local function isIsobusApplicable(vehicle)
+    return RMS_DiagnosticTool.getHasIsobusSocket(vehicle)
+end
+
+---Tells whether a harvester with controllers engages a header
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isHeaderEngageApplicable(vehicle)
+    if RMS_Drivetrain.getHarvestKind(vehicle) == nil or not RMS_DiagnosticTool.getHasControllers(vehicle) then
+        return false
+    end
+    for _, jointDesc in pairs(vehicle.spec_attacherJoints ~= nil and vehicle.spec_attacherJoints.attacherJoints or {}) do
+        if jointDesc.jointType == AttacherJoints.JOINTTYPE_CUTTER or jointDesc.jointType == AttacherJoints.JOINTTYPE_CUTTERHARVESTER then
+            return true
+        end
+    end
+    return false
+end
+
+---Tells whether a combine with controllers swings out an unloading auger
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isUnloadingAugerApplicable(vehicle)
+    return vehicle.spec_pipe ~= nil and RMS_Drivetrain.getHarvestKind(vehicle) == "grain"
+        and RMS_DiagnosticTool.getHasControllers(vehicle)
 end
 
 ---Tells whether an electric machine drives through a reducer
@@ -961,24 +1037,24 @@ for aggregation, effectIds in pairs({
         "COOLANT_STEAM_NOISE_EFFECT", "CVT_MAX_RATIO_MODIFIER", "CVT_SLIP_EFFECT", "DRIVE_LOSS_EFFECT",
         "ELECTRICAL_CONTACT_RESISTANCE_EFFECT", "ELECTRIC_MOTOR_BEARING_NOISE_EFFECT", "ENGINE_HARD_START_MODIFIER",
         "ENGINE_KNOCKING_NOISE_EFFECT", "EXHAUST_OIL", "EXHAUST_SOOT", "EXHAUST_UNBURNT", "FAN_BLADE_NOISE_EFFECT",
-        "FAN_CLUTCH_NOISE_EFFECT", "FRONT_AXLE_SHAFT_NOISE_EFFECT", "GAS_LEAK_NOISE_EFFECT", "GEARBOX_BEARING_NOISE_EFFECT",
+        "FAN_CLUTCH_NOISE_EFFECT", "FRONT_AXLE_SHAFT_NOISE_EFFECT", "FRONT_SUSPENSION_LOCKED", "FRONT_SUSPENSION_SETTLED", "GAS_LEAK_NOISE_EFFECT", "GEARBOX_BEARING_NOISE_EFFECT",
         "GEAR_SHIFT_FAILURE_CHANCE", "GEAR_WHINE_NOISE_EFFECT", "GLOW_PLUG_COLD_IDLE_EFFECT", "GLOW_PLUG_FAILURE",
-        "GLOW_PLUG_HARD_START_MODIFIER", "HARVEST_BEARING_NOISE_EFFECT", "HARVEST_THROUGHPUT_LIMIT", "HEADER_BELT_SQUEAL_NOISE_EFFECT",
+        "GLOW_PLUG_HARD_START_MODIFIER", "GUIDANCE_BLOCKED", "HARVEST_BEARING_NOISE_EFFECT", "HARVEST_THROUGHPUT_LIMIT", "HEADER_BELT_SQUEAL_NOISE_EFFECT", "HEADER_ENGAGE_BLOCKED",
         "HEADER_SHAFT_BREAK_NOISE_EFFECT", "HIGH_PRESSURE_PUMP_NOISE_EFFECT", "HOSE_BURST_NOISE_EFFECT", "HYDRAULIC_FLUID_LEAK_RATE",
         "HYDRAULIC_HOLD_DRIFT_EFFECT", "HYDRAULIC_PUMP_NOISE_EFFECT", "HYDROSTATIC_WHINE_NOISE_EFFECT", "IDLE_HUNTING_EFFECT",
-        "INJECTOR_KNOCK_NOISE_EFFECT", "LOADER_PINS_NOISE_EFFECT", "MAX_SPEED_MODIFIER", "PARK_BRAKE_DRAG_EFFECT",
+        "INJECTOR_KNOCK_NOISE_EFFECT", "ISOBUS_IMPLEMENT_BLOCKED", "LOADER_PINS_NOISE_EFFECT", "MAX_SPEED_MODIFIER", "PARK_BRAKE_AUTO_FAILURE", "PARK_BRAKE_DRAG_EFFECT",
         "PARK_BRAKE_DRAG_NOISE_EFFECT", "PISTON_SLAP_NOISE_EFFECT", "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT",
         "PTO_BEARING_NOISE_EFFECT", "PTO_ENGAGEMENT_BLOCKED_CHANCE", "PTO_SHAFT_BREAK_NOISE_EFFECT", "PTO_SPLINES_NOISE_EFFECT",
         "PTO_STUCK_ENGAGED_CHANCE", "STEERING_KNUCKLE_NOISE_EFFECT", "STEERING_LINKAGE_NOISE_EFFECT",
         "STEERING_ORBITROL_NOISE_EFFECT", "STEERING_PLAY_EFFECT", "STEERING_STATIC_BIAS_EFFECT", "STEERING_WHEEL_FREE_EFFECT",
         "TRACK_CLATTER_NOISE_EFFECT", "TRACK_ROLLER_NOISE_EFFECT", "TRANSMISSION_OIL_LEAK_RATE",
-        "TRANSMISSION_PUMP_NOISE_EFFECT", "TRANSMISSION_SLIP_EFFECT", "TURBO_WHISTLE_NOISE_EFFECT", "VALVE_TRAIN_NOISE_EFFECT",
+        "TRANSMISSION_PUMP_NOISE_EFFECT", "TRANSMISSION_SLIP_EFFECT", "TURBO_WHISTLE_NOISE_EFFECT", "UNLOADING_AUGER_BLOCKED", "VALVE_TRAIN_NOISE_EFFECT",
         "WATER_PUMP_BEARING_NOISE_EFFECT", "WHEEL_HUB_BEARING_NOISE_EFFECT", "WHEEL_SEIZURE_EFFECT",
         "WHEEL_SEIZURE_GRIND_NOISE_EFFECT" },
     sum = { "ELECTRICAL_LEAKAGE_EFFECT", "ENGINE_HEAT_MODIFIER", "ENGINE_TORQUE_MODIFIER",
         "FUEL_CONSUMPTION_MODIFIER", "HARVEST_GRAIN_LOSS", "HARVEST_POWER_DEMAND", "HYDRAULIC_HEAT_MODIFIER",
         "OIL_PRESSURE_LOSS", "TRACTION_BATTERY_CAPACITY_MODIFIER", "TRANSMISSION_HEAT_MODIFIER" },
-    boolean_or = { "BEACON_LIGHTS_FAILURE", "CHOPPER_FAILURE", "DIFF_LOCK_ENGAGE_FAILURE", "DIFF_LOCK_STUCK_ENGAGED",
+    boolean_or = { "ARMREST_FUNCTION_BLOCKED", "BEACON_LIGHTS_FAILURE", "CHOPPER_FAILURE", "DIFF_LOCK_ENGAGE_FAILURE", "DIFF_LOCK_STUCK_ENGAGED",
         "ENGINE_FAILURE", "FOUR_WD_ENGAGE_FAILURE", "FOUR_WD_STUCK_ENGAGED", "FRONT_PTO_FAILURE",
         "FRONT_WORK_LIGHTS_FAILURE", "HARVEST_FAILURE", "HIGH_BEAM_FAILURE", "HYDRAULIC_FUNCTION_BLOCKED_EFFECT",
         "LIFT_CONTROL_FAILURE", "LIGHTS_FAILURE", "LOW_BEAM_FAILURE", "NOX_MONITORING_FAILURE",
@@ -1259,50 +1335,57 @@ addBreakdown("PREHEAT_RELAY_FAILURE", {
 addBreakdown("LOW_BEAM_FAILURE", {
     system = systems.ELECTRICAL, part = parts.LOW_BEAM_BULBS, isApplicable = getCarriesBulbs("LOW_BEAM_FAILURE"),
         wearsWhile = getIsCircuitLit("LOW_BEAM_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H7"
+        component = "HALOGEN_H7", seenBy = "measure"
 }, {
-    { { "LOW_BEAM_FAILURE", 1 }, severity = MAJOR }
+    { { "LOW_BEAM_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("HIGH_BEAM_FAILURE", {
     system = systems.ELECTRICAL, part = parts.HIGH_BEAM_BULBS, isApplicable = getCarriesBulbs("HIGH_BEAM_FAILURE"),
         wearsWhile = getIsCircuitLit("HIGH_BEAM_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H7"
+        component = "HALOGEN_H7", seenBy = "measure"
 }, {
-    { { "HIGH_BEAM_FAILURE", 1 }, severity = MAJOR }
+    { { "HIGH_BEAM_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("FRONT_WORK_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.FRONT_WORK_LIGHT_BULBS,
         isApplicable = getCarriesBulbs("FRONT_WORK_LIGHTS_FAILURE"),
         wearsWhile = getIsCircuitLit("FRONT_WORK_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H3"
+        component = "HALOGEN_H3", seenBy = "measure"
 }, {
-    { { "FRONT_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "FRONT_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("REAR_WORK_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.REAR_WORK_LIGHT_BULBS,
         isApplicable = getCarriesBulbs("REAR_WORK_LIGHTS_FAILURE"),
         wearsWhile = getIsCircuitLit("REAR_WORK_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H3"
+        component = "HALOGEN_H3", seenBy = "measure"
 }, {
-    { { "REAR_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "REAR_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("BEACON_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.BEACON_BULB, isApplicable = getCarriesBulbs("BEACON_LIGHTS_FAILURE"),
         wearsWhile = getIsCircuitLit("BEACON_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H1"
+        component = "HALOGEN_H1", seenBy = "measure"
 }, {
-    { { "BEACON_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "BEACON_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("TURN_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.TURN_SIGNAL_BULBS, isApplicable = getCarriesBulbs("TURN_LIGHTS_FAILURE"),
-        wearsWhile = getIsCircuitLit("TURN_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} }, component = "P21W"
+        wearsWhile = getIsCircuitLit("TURN_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} }, component = "P21W", seenBy = "measure"
 }, {
-    { { "TURN_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "TURN_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
+addBreakdown("ISOBUS_CONTROLLER_FAILURE", {
+    system = systems.ELECTRICAL, part = parts.ISOBUS_CONTROLLER, isApplicable = isIsobusApplicable,
+        causes = { primary = {}, secondary = {} }, component = "SOLID_STATE_CONTROLLER", seenBy = "measure"
+}, {
+    { { "ISOBUS_IMPLEMENT_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("BATTERY_SULFATION", {
@@ -1986,6 +2069,13 @@ addBreakdown("HYDRAULIC_SPOOL_VALVE_MALFUNCTION", {
         branchDescriptions = { "rms_breakdowns_hydraulic_spool_valve_stage4_description", "rms_breakdowns_hydraulic_spool_valve_malfunction_branch2_stage1_description" } }
 })
 
+addBreakdown("ARMREST_LEVER_FAILURE", {
+    system = systems.HYDRAULICS, part = parts.ARMREST_LEVER_SENSOR, isApplicable = isArmrestLeverApplicable,
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
+}, {
+    { { "ARMREST_FUNCTION_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
 addBreakdown("LIFT_VALVE_FAILURE", {
     system = systems.HYDRAULICS, part = parts.LIFT_VALVE, isApplicable = isHitchLiftBreakdownApplicable,
         getNameVariant = getLiftVariant, variantParts = { header = parts.HEADER_LIFT_VALVE },
@@ -2223,7 +2313,7 @@ addBreakdown("BRAKE_CONTROL_FAILURE", {
 }, {
     { { "BRAKE_PULL_EFFECT", 0.2, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -0.29, branch = 2 }, hint = true },
     { { "BRAKE_PULL_EFFECT", 0.5, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -0.5, branch = 2 },
-        lamps = { { db.BRAKES, color.WARNING, branch = 2 } }, hint = true },
+        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
     { { "BRAKE_PULL_EFFECT", 1.2, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -0.56, branch = 2 },
         lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
     { { "BRAKE_PULL_EFFECT", 1.2, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -1.0, { disableAi = true }, branch = 2 },
@@ -2233,12 +2323,12 @@ addBreakdown("BRAKE_CONTROL_FAILURE", {
 addBreakdown("TRAILER_BRAKE_VALVE_FAILURE", {
     system = systems.CHASSIS, part = parts.TRAILER_BRAKE_VALVE, isApplicable = isTrailerBrakeValveApplicable,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = {} }, component = "TRAILER_BRAKE_VALVE",
-        progress = 0.9
+        progress = 0.9, seenBy = "measure"
 }, {
     { { "TRAILER_BRAKE_FAILURE", -0.29 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -0.5 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -0.56 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -1.0 }, hint = true }
+    { { "TRAILER_BRAKE_FAILURE", -0.5 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true },
+    { { "TRAILER_BRAKE_FAILURE", -0.56 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true },
+    { { "TRAILER_BRAKE_FAILURE", -1.0 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true }
 })
 
 addBreakdown("PARK_BRAKE_MALFUNCTION", {
@@ -2249,6 +2339,13 @@ addBreakdown("PARK_BRAKE_MALFUNCTION", {
     { { "PARK_BRAKE_DRAG_EFFECT", 0.25 }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 0.5 } },
     { { "PARK_BRAKE_DRAG_EFFECT", 0.5 }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 0.8 } },
     { { "PARK_BRAKE_DRAG_EFFECT", 1.0, { disableAi = true } }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 1.0 } }
+})
+
+addBreakdown("PARK_BRAKE_CONTROL_FAILURE", {
+    system = systems.CHASSIS, part = parts.PARK_BRAKE_CONTROL, isApplicable = getHasAutomaticParkBrake,
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", seenBy = "measure"
+}, {
+    { { "PARK_BRAKE_AUTO_FAILURE", 1 }, severity = MAJOR, lamps = { { db.BRAKES, color.WARNING } } }
 })
 
 addBreakdown("WHEEL_HUB_BEARING_WEAR", {
@@ -2308,6 +2405,13 @@ addBreakdown("STEERING_CYLINDER_LEAK", {
     { { "STEERING_STATIC_BIAS_EFFECT", 1.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 }, hint = true }
 })
 
+addBreakdown("GUIDANCE_ANGLE_SENSOR_FAILURE", {
+    system = systems.CHASSIS, part = parts.GUIDANCE_ANGLE_SENSOR, isApplicable = isGuidanceApplicable,
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
+}, {
+    { { "GUIDANCE_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
 addBreakdown("LOADER_PIVOT_PIN_WEAR", {
     system = systems.CHASSIS, part = parts.LOADER_PINS_AND_BUSHINGS, isApplicable = isFrontLoaderPivotBreakdownApplicable,
         isCanProgress = getIsRolling, getNameVariant = getLoaderVariant,
@@ -2329,6 +2433,22 @@ addBreakdown("CAB_SUSPENSION_DAMPER_LEAK", {
     { { "CAB_DAMPING_MODIFIER", -0.55 }, hint = true },
     { { "CAB_DAMPING_MODIFIER", -0.8 }, { "CAB_DAMPER_NOISE_EFFECT", 0.8 }, hint = true },
     { { "CAB_DAMPING_MODIFIER", -0.95 }, { "CAB_DAMPER_NOISE_EFFECT", 1.0 }, hint = true }
+})
+
+addBreakdown("FRONT_SUSPENSION_SENSOR_FAILURE", {
+    system = systems.CHASSIS, part = parts.FRONT_SUSPENSION_SENSOR, isApplicable = isFrontSuspensionApplicable,
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
+}, {
+    { { "FRONT_SUSPENSION_LOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
+addBreakdown("FRONT_SUSPENSION_CYLINDER_LEAK", {
+    system = systems.CHASSIS, part = parts.FRONT_SUSPENSION_CYLINDER, isApplicable = isFrontSuspensionApplicable,
+        isCanProgress = getIsRolling, causes = { primary = { "vf" }, secondary = { "tif" } }, component = "MECHANICAL_SEAL",
+        progress = 1.2, seenBy = "measure"
+}, {
+    { { "FRONT_SUSPENSION_SETTLED", 1, { whileParked = true } } },
+    { { "FRONT_SUSPENSION_SETTLED", 1 }, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("TRACK_ROLLER_BEARING_WEAR", {
@@ -2918,7 +3038,7 @@ local function getHarvestSymptoms(profile)
     local function bearingNoise(value) return { "HARVEST_BEARING_NOISE_EFFECT", value } end
     ---Returns the effect stopping the harvest
     -- @return table effect effect
-    local function stop() return { "HARVEST_FAILURE", 1.0, { disableAi = true } } end
+    local function stop() return { "HARVEST_FAILURE", 1.0 } end
 
     if profile == "feed" then
         return { { throughput(0.10) }, { throughput(0.15), blockage(30) }, { throughput(0.25), blockage(10) }, { stop() } }
@@ -2952,10 +3072,14 @@ end
 -- @param string id breakdown
 -- @param table def definition
 local function addHarvestOrgan(id, def)
+    local stages = getHarvestSymptoms(def.symptoms)
+    for _, stage in ipairs(def.lamps ~= nil and stages or {}) do
+        stage.lamps = def.lamps
+    end
     addBreakdown(id, { system = systems.HARVEST, part = def.part, isApplicable = def.isApplicable,
         isCanProgress = def.isCanProgress or isHarvestRunning, causes = def.causes, component = def.component, texts = def.texts,
-        progress = def.progress, wearsWhileDriven = def.wearsWhileDriven, wearsByCausesOnly = def.wearsByCausesOnly },
-        getHarvestSymptoms(def.symptoms))
+        progress = def.progress, wearsWhileDriven = def.wearsWhileDriven, wearsByCausesOnly = def.wearsByCausesOnly,
+        seenBy = def.seenBy }, stages)
 end
 
 ---Returns the causes of a harvest organ, harvest effort first
@@ -3003,7 +3127,22 @@ addHarvestOrgan("STRAW_CHOPPER_WEAR", { part = parts.STRAW_CHOPPER, isApplicable
 addHarvestOrgan("FEED_ROLL_WEAR", { part = parts.FEED_ROLLS, isApplicable = isForageHarvester, component = "FEED_ROLLS",
     causes = causes({ "hstf" }), symptoms = "feed", texts = "feed_roll_wear" })
 addHarvestOrgan("METAL_DETECTOR_FAILURE", { part = parts.METAL_DETECTOR, isApplicable = isForageHarvester, component = "TRANSDUCER",
-    causes = causes({}), symptoms = "detector", texts = "metal_detector_failure" })
+    causes = causes({}), symptoms = "detector", texts = "metal_detector_failure", seenBy = "measure",
+    lamps = { { db.WARNING, color.WARNING } } })
+
+addBreakdown("HEADER_ENGAGE_FAILURE", {
+    system = systems.HARVEST, part = parts.HEADER_ENGAGE_CLUTCH, isApplicable = isHeaderEngageApplicable,
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", seenBy = "measure"
+}, {
+    { { "HEADER_ENGAGE_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
+addBreakdown("UNLOADING_AUGER_SOLENOID_FAILURE", {
+    system = systems.HARVEST, part = parts.UNLOADING_AUGER_SOLENOID, isApplicable = isUnloadingAugerApplicable,
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", seenBy = "measure"
+}, {
+    { { "UNLOADING_AUGER_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
 addHarvestOrgan("CUTTERHEAD_WEAR", { part = parts.CUTTERHEAD, isApplicable = isForageHarvester, component = "CUTTERHEAD",
     causes = causes({ "hstf" }), symptoms = "cutting", texts = "cutterhead_wear" })
 addHarvestOrgan("FORAGE_KNIFE_WEAR", { part = parts.FORAGE_KNIVES, isApplicable = isForageHarvester, component = "FORAGE_KNIVES",

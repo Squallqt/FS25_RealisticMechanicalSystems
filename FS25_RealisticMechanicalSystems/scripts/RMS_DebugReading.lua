@@ -383,6 +383,14 @@ local function readService(vehicle, spec, groups)
         table.insert(built, item("engine oil every", string.format("%d h", R.getServiceProgramHours(vehicle, "engine"))))
     end
     table.insert(rows, itemsRow("Built", built))
+    local controllers = {}
+    for _, ecu in ipairs(RMS_DiagnosticTool.getControllers(vehicle)) do
+        table.insert(controllers, (ecu:lower():gsub("_", " ")))
+    end
+    table.insert(rows, itemsRow("Controllers", {item("scanned", #controllers > 0 and table.concat(controllers, ", ") or "none"),
+        item("full bus", yesNo(RMS_DiagnosticTool.getHasFullBus(vehicle))),
+        item("ISOBUS socket", yesNo(RMS_DiagnosticTool.getHasIsobusSocket(vehicle))),
+        item("front axle", RMS_Breakdowns.getFrontAxleState(vehicle))}))
 
     local report = R.getReferenceReport(vehicle)
     if report ~= nil then
@@ -677,7 +685,8 @@ local function readFaults(vehicle, spec, reading)
     end
     for _, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
         local breakdown = spec.activeBreakdowns[entry.breakdownId]
-        table.insert(codes, string.format("SPN %d FMI %d, %s x%d%s", entry.spn, entry.fmi, entry.isActive and "active" or "inactive", entry.count,
+        table.insert(codes, string.format("%s SPN %d FMI %d, %s x%d%s", entry.ecu:lower():gsub("_", " "), entry.spn, entry.fmi,
+            entry.isActive and "active" or "inactive", entry.count,
             (breakdown == nil or breakdown.isVisible) and "" or " (hidden)"))
     end
     for _, entry in ipairs(readCodes or {}) do

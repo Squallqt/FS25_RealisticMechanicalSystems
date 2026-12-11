@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Hubwerksregelung"/>
         <text name="rms_diagnostic_ecu_valves" text="Steuergeräte"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Armaturenbrett"/>
+        <text name="rms_diagnostic_ecu_header" text="Schneidwerkssteuerung"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Bremsen"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Vorderachsfederung"/>
+        <text name="rms_diagnostic_ecu_steering" text="Lenkung"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Beleuchtung"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Armlehne"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metalldetektor"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladeluftdruck"/>
         <text name="rms_diagnostic_spn_100" text="Motoröldruck"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="AdBlue-Dosierdruck"/>
         <text name="rms_diagnostic_spn_1390" text="Eingangsdruck des Kraftstoffventils"/>
         <text name="rms_diagnostic_spn_632" text="Kraftstoffabsperrventil"/>
+        <text name="rms_diagnostic_spn_1058" text="Anhängerbremsdruck"/>
+        <text name="rms_diagnostic_spn_619" text="Parkbremsansteuerung"/>
+        <text name="rms_diagnostic_spn_1721" text="Vorderachshöhe"/>
+        <text name="rms_diagnostic_spn_523902" text="Federung Heben-Befehl"/>
+        <text name="rms_diagnostic_spn_523822" text="Radwinkelsensor der Lenkautomatik"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensor des Steuergerätehebels"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-Steuergerät"/>
+        <text name="rms_diagnostic_spn_2350" text="Abblendlicht"/>
+        <text name="rms_diagnostic_spn_2348" text="Fernlicht"/>
+        <text name="rms_diagnostic_spn_2354" text="Arbeitsscheinwerfer vorn"/>
+        <text name="rms_diagnostic_spn_2362" text="Arbeitsscheinwerfer hinten"/>
+        <text name="rms_diagnostic_spn_2386" text="Rundumleuchte"/>
+        <text name="rms_diagnostic_spn_2368" text="Blinker"/>
+        <text name="rms_diagnostic_spn_300502" text="Metalldetektorsensor"/>
+        <text name="rms_diagnostic_spn_1498" text="Schneidwerkskupplung"/>
+        <text name="rms_diagnostic_spn_3102" text="Magnetventil Abtankrohr ausschwenken"/>
+        <text name="rms_diagnostic_spn_1519" text="Magnetventil Schneidwerk heben"/>
+        <text name="rms_diagnostic_spn_1534" text="Schneidwerkshöhensensor"/>
     </texts>
 </l10n>

@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Bremsebetjening"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Tilhengerbremseventil"/>
         <text name="rms_breakdowns_part_park_brake" text="Parkeringsbrems"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Parkeringsbremsestyring"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Forakselhøydesensor"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Fjæringssylinder i forakselen"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Hjulvinkelsensor for autostyring"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Sensor i ventilspak"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS-styreenhet"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Kuttebordkobling"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Magnetventil for tømmerør"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Navlager og navtetning"/>
         <text name="rms_breakdowns_part_alternator" text="Dynamo"/>
         <text name="rms_breakdowns_part_starter" text="Startmotor"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Moderat svikt i parkeringsbremsen. Når den er sluppet, sleper den tydelig og holder maskinen tilbake."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Alvorlig svikt i parkeringsbremsen. Når den er sluppet, forblir den halvveis satt på og holder maskinen kraftig tilbake."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Fullstendig svikt i parkeringsbremsen. Den slipper ikke lenger og holder maskinen som om den var satt på."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Feil i parkeringsbremsestyringen. Bremsen settes ikke lenger på av seg selv ved stopp; den kan fortsatt settes på for hånd. En feilkode lagres."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Feil i forakselhøydesensoren. Fjæringen låses, og forakselen fjærer ikke lenger. En feilkode lagres."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Begynnende lekkasje i en fjæringssylinder i forakselen. Fronten synker mens maskinen står stille."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Lekk fjæringssylinder i forakselen. Fronten blir liggende på stoppene også under kjøring. En feilkode lagres."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Feil i hjulvinkelsensoren for autostyring. Autostyringen kan ikke lenger aktiveres. En feilkode lagres."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Feil i en sensor i ventilspaken. En hydraulikkfunksjon svarer ikke lenger på spaken sin. En feilkode lagres."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Feil i ISOBUS-styreenheten. Et redskap koblet til via ISOBUS starter ikke lenger. En feilkode lagres."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Feil i kuttebordkoblingen. Kuttebordet, og dermed tresking, starter ikke lenger. En feilkode lagres."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Feil i magnetventilen for tømmerøret. Røret svinger ikke lenger ut. En feilkode lagres."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lett slitasje på navlageret og navtetningen. Den mekaniske motstanden stiger litt, og det kan oppstå en uvanlig driftsstøy."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Moderat slitasje på navlageret og navtetningen. Friksjonen stiger tydelig, støyen blir mer markant, og den mekaniske virkningsgraden faller."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Alvorlig slitasje på navlageret og navtetningen. Friksjonen er høy, støyen er kraftig, og det er reell fare for at de setter seg fast under belastning."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Rensevifte og såld"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatorer og transportører"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Høsting umulig: en høstedel er ødelagt"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Autostyring utilgjengelig: hjulvinkelsensor"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: ingen forbindelse med redskapet"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Feil i kuttebordkoblingen"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tetting: høstingen har stoppet"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metalldetektoren har løst ut: høstingen har stoppet"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Halmkutter ødelagt: halmen faller i streng"/>

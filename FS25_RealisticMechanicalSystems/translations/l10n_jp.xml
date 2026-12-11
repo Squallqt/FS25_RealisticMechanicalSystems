@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="リフト制御"/>
         <text name="rms_diagnostic_ecu_valves" text="油圧バルブ"/>
         <text name="rms_diagnostic_ecu_dashboard" text="ダッシュボード"/>
+        <text name="rms_diagnostic_ecu_header" text="ヘッダー制御"/>
+        <text name="rms_diagnostic_ecu_brakes" text="ブレーキ"/>
+        <text name="rms_diagnostic_ecu_suspension" text="フロントアクスルサスペンション"/>
+        <text name="rms_diagnostic_ecu_steering" text="ステアリング"/>
+        <text name="rms_diagnostic_ecu_lighting" text="ライト"/>
+        <text name="rms_diagnostic_ecu_armrest" text="アームレスト"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="金属探知機"/>
         <text name="rms_diagnostic_spn_523612" text="エンジンECU"/>
         <text name="rms_diagnostic_spn_102" text="過給圧"/>
         <text name="rms_diagnostic_spn_100" text="エンジンオイル圧"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="尿素水定量噴射装置の圧力"/>
         <text name="rms_diagnostic_spn_1390" text="燃料バルブ入口圧"/>
         <text name="rms_diagnostic_spn_632" text="燃料遮断バルブ"/>
+        <text name="rms_diagnostic_spn_1058" text="トレーラーブレーキ圧"/>
+        <text name="rms_diagnostic_spn_619" text="パーキングブレーキ制御"/>
+        <text name="rms_diagnostic_spn_1721" text="フロントアクスル高さ"/>
+        <text name="rms_diagnostic_spn_523902" text="サスペンション上昇指令"/>
+        <text name="rms_diagnostic_spn_523822" text="自動操舵の車輪角センサー"/>
+        <text name="rms_diagnostic_spn_524105" text="バルブレバーセンサー"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS制御ユニット"/>
+        <text name="rms_diagnostic_spn_2350" text="ロービーム"/>
+        <text name="rms_diagnostic_spn_2348" text="ハイビーム"/>
+        <text name="rms_diagnostic_spn_2354" text="前部作業灯"/>
+        <text name="rms_diagnostic_spn_2362" text="後部作業灯"/>
+        <text name="rms_diagnostic_spn_2386" text="回転灯"/>
+        <text name="rms_diagnostic_spn_2368" text="ウインカー"/>
+        <text name="rms_diagnostic_spn_300502" text="金属探知機センサー"/>
+        <text name="rms_diagnostic_spn_1498" text="ヘッダークラッチ"/>
+        <text name="rms_diagnostic_spn_3102" text="排出オーガー展開ソレノイド"/>
+        <text name="rms_diagnostic_spn_1519" text="ヘッダー上昇ソレノイド"/>
+        <text name="rms_diagnostic_spn_1534" text="ヘッダー高さセンサー"/>
     </texts>
 </l10n>

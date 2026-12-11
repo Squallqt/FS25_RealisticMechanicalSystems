@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Привід гальм"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Гальмівний клапан причепа"/>
         <text name="rms_breakdowns_part_park_brake" text="Стоянкове гальмо"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Керування стоянковим гальмом"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Датчик висоти переднього моста"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Циліндр підвіски переднього моста"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Датчик кута коліс автопілота"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Датчик важеля гідророзподільника"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Блок керування ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Муфта приводу жатки"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Електроклапан вивантажувального шнека"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Підшипник та сальник маточини"/>
         <text name="rms_breakdowns_part_alternator" text="Генератор"/>
         <text name="rms_breakdowns_part_starter" text="Стартер"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Помірна несправність стоянкового гальма. Відпущене, воно помітно підгальмовує й утримує техніку."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Сильна несправність стоянкового гальма. Відпущене, воно залишається наполовину затягнутим і сильно утримує техніку."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Повна відмова стоянкового гальма. Воно більше не відпускається й тримає техніку, наче затягнуте."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Несправність керування стоянковим гальмом. Гальмо більше не вмикається само під час зупинки; вручну воно ще вмикається. Код несправності збережено."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Несправність датчика висоти переднього моста. Підвіска блокується, передній міст більше не працює. Код несправності збережено."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Початковий витік циліндра підвіски переднього моста. Передок осідає, поки машина стоїть."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Витік циліндра підвіски переднього моста. Передок залишається на упорах навіть під час руху. Код несправності збережено."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Несправність датчика кута коліс автопілота. Автопілот більше не вмикається. Код несправності збережено."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Несправність датчика важеля гідророзподільника. Гідравлічна функція більше не відповідає на свій важіль. Код несправності збережено."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Несправність блока керування ISOBUS. Знаряддя, під'єднане через ISOBUS, більше не вмикається. Код несправності збережено."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Несправність муфти приводу жатки. Жатка, а з нею і збирання, більше не вмикається. Код несправності збережено."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Несправність електроклапана вивантажувального шнека. Шнек більше не висувається. Код несправності збережено."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Легкий знос підшипника та сальника маточини. Механічний опір трохи зростає, і може з’явитися незвичний робочий шум."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Помірний знос підшипника та сальника маточини. Тертя помітно зростає, шум посилюється, а механічна ефективність знижується."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Сильний знос підшипника та сальника маточини. Тертя високе, шум значний, а під навантаженням існує реальний ризик заклинювання."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Очисний вентилятор і решета"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Елеватори та транспортери"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Збирання неможливе: збиральний вузол зламано"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Автопілот недоступний: датчик кута коліс"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: немає зв'язку зі знаряддям"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Несправність муфти жатки"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Забивання: збирання зупинилося"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Спрацював детектор металу: збирання зупинилося"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Подрібнювач зламано: солома падає у валок"/>

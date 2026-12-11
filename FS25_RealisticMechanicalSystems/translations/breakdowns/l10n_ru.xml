@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Привод тормозов"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Тормозной клапан прицепа"/>
         <text name="rms_breakdowns_part_park_brake" text="Стояночный тормоз"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Управление стояночным тормозом"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Датчик высоты переднего моста"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Цилиндр подвески переднего моста"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Датчик угла колёс автопилота"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Датчик рычага гидрораспределителя"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Блок управления ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Муфта привода жатки"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Электроклапан выгрузного шнека"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Подшипник и сальник ступицы"/>
         <text name="rms_breakdowns_part_alternator" text="Генератор"/>
         <text name="rms_breakdowns_part_starter" text="Стартер"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Умеренная неисправность стояночного тормоза. Отпущенный, он заметно подтормаживает и удерживает технику."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Сильная неисправность стояночного тормоза. Отпущенный, он остаётся наполовину затянутым и сильно удерживает технику."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Полный отказ стояночного тормоза. Он больше не отпускается и держит технику, как затянутый."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Неисправность управления стояночным тормозом. Тормоз больше не включается сам при остановке; вручную он ещё включается. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Неисправность датчика высоты переднего моста. Подвеска блокируется, передний мост больше не работает. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Начинающаяся утечка цилиндра подвески переднего моста. Передок проседает, пока машина стоит."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Утечка цилиндра подвески переднего моста. Передок остаётся на упорах даже в движении. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Неисправность датчика угла колёс автопилота. Автопилот больше не включается. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Неисправность датчика рычага гидрораспределителя. Гидравлическая функция больше не отвечает на свой рычаг. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Неисправность блока управления ISOBUS. Орудие, подключённое по ISOBUS, больше не включается. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Неисправность муфты привода жатки. Жатка, а с ней и уборка, больше не включается. Код неисправности сохранён."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Неисправность электроклапана выгрузного шнека. Шнек больше не выдвигается. Код неисправности сохранён."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Лёгкий износ подшипника и сальника ступицы. Механическое сопротивление немного возрастает, возможен необычный шум при работе."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Умеренный износ подшипника и сальника ступицы. Трение заметно увеличивается, шум становится выраженнее, механическая эффективность падает."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Сильный износ подшипника и сальника ступицы. Трение высокое, шум сильный, под нагрузкой есть реальный риск заклинивания."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Очистительный вентилятор и решёта"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Элеваторы и транспортёры"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Уборка невозможна: уборочный узел сломан"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Автопилот недоступен: датчик угла колёс"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: нет связи с орудием"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Неисправность муфты жатки"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Забивание: уборка остановлена"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Сработал детектор металла: уборка остановлена"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Измельчитель сломан: солома падает в валок"/>

@@ -11,6 +11,7 @@ RMS_Hud.INSPECTION_SHADE_ALPHA = 0.55
 RMS_Hud.INSPECTION_LABEL_SIZE = 17
 RMS_Hud.POWER_REFRESH_MS = 250
 RMS_Hud.LAMP_BLINK = { PHASE_MS = 500, SHORT_PHASES = 8 }
+RMS_Hud.STEADY_LAMPS = { brakes = true }
 RMS_Hud.LIT_LAMP_COLOR = { oil = "CRITICAL", battery = "CRITICAL", coolant = "CRITICAL", engine = "WARNING",
     preheat = "WARNING", dpf = "WARNING", service = "WARNING", tractionBattery = "WARNING", limitedPower = "WARNING" }
 RMS_Hud.LAMP_BEEP_PAUSE_MS = { DEFAULT = 1800, warning = 1400, service = 2500 }
@@ -900,10 +901,13 @@ function RMS_Hud:resolveLampColors(spec, lampColors, isRoutine, shown, isMotorOn
         if not isRoutine[id] then
             local isContinuous = blinksWhileLit
                 or id == "dpf" and color == colors.WARNING and RMS_Hud.getIsParticulateFilterCalling(spec)
-            color = self:getLampBlinkColor(id, color, isContinuous, canBlink)
+            local blinkColor = self:getLampBlinkColor(id, color, isContinuous, canBlink)
+            if not RMS_Hud.STEADY_LAMPS[id] then
+                color = blinkColor
+            end
             local blinkTime = self.lampStates[id].blinkTime
             if flashColor == nil and blinkTime ~= nil and blinkTime < flashTime and getIsLitByController(spec, light) then
-                flashColor = color
+                flashColor = blinkColor
             end
         end
         resolved[id] = color

@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Sterowanie podnośnikiem"/>
         <text name="rms_diagnostic_ecu_valves" text="Rozdzielacze"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Deska rozdzielcza"/>
+        <text name="rms_diagnostic_ecu_header" text="Sterowanie zespołem żniwnym"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Hamulce"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Amortyzacja osi przedniej"/>
+        <text name="rms_diagnostic_ecu_steering" text="Układ kierowniczy"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Oświetlenie"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Podłokietnik"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Wykrywacz metali"/>
         <text name="rms_diagnostic_spn_523612" text="ECU silnika"/>
         <text name="rms_diagnostic_spn_102" text="Ciśnienie doładowania"/>
         <text name="rms_diagnostic_spn_100" text="Ciśnienie oleju silnikowego"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Ciśnienie dozownika AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Ciśnienie na wlocie zaworu paliwa"/>
         <text name="rms_diagnostic_spn_632" text="Zawór odcinający paliwo"/>
+        <text name="rms_diagnostic_spn_1058" text="Ciśnienie hamowania przyczepy"/>
+        <text name="rms_diagnostic_spn_619" text="Sterowanie hamulcem postojowym"/>
+        <text name="rms_diagnostic_spn_1721" text="Wysokość osi przedniej"/>
+        <text name="rms_diagnostic_spn_523902" text="Polecenie podnoszenia zawieszenia"/>
+        <text name="rms_diagnostic_spn_523822" text="Czujnik kąta skrętu kół prowadzenia"/>
+        <text name="rms_diagnostic_spn_524105" text="Czujnik dźwigni rozdzielacza"/>
+        <text name="rms_diagnostic_spn_629" text="Sterownik ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Światła mijania"/>
+        <text name="rms_diagnostic_spn_2348" text="Światła drogowe"/>
+        <text name="rms_diagnostic_spn_2354" text="Przednie reflektory robocze"/>
+        <text name="rms_diagnostic_spn_2362" text="Tylne reflektory robocze"/>
+        <text name="rms_diagnostic_spn_2386" text="Kogut"/>
+        <text name="rms_diagnostic_spn_2368" text="Kierunkowskazy"/>
+        <text name="rms_diagnostic_spn_300502" text="Czujnik wykrywacza metali"/>
+        <text name="rms_diagnostic_spn_1498" text="Sprzęgło zespołu żniwnego"/>
+        <text name="rms_diagnostic_spn_3102" text="Elektrozawór wysuwu rury wyładowczej"/>
+        <text name="rms_diagnostic_spn_1519" text="Elektrozawór podnoszenia zespołu żniwnego"/>
+        <text name="rms_diagnostic_spn_1534" text="Czujnik wysokości zespołu żniwnego"/>
     </texts>
 </l10n>

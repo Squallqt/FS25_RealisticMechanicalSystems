@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Fren Kumandası"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Römork Fren Valfi"/>
         <text name="rms_breakdowns_part_park_brake" text="El Freni"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Park freni kontrolü"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Ön aks yükseklik sensörü"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Ön aks süspansiyon silindiri"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Otomatik dümenleme tekerlek açısı sensörü"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Valf kolu sensörü"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS kontrol ünitesi"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Tabla kavraması"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Boşaltma helezonu solenoidi"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Porya Rulmanı ve Keçesi"/>
         <text name="rms_breakdowns_part_alternator" text="Alternatör"/>
         <text name="rms_breakdowns_part_starter" text="Marş Motoru"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="El freninde orta derecede arıza. Bırakıldıktan sonra belirgin şekilde sürtüyor ve makineyi geride tutuyor."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="El freninde ciddi arıza. Bırakıldıktan sonra yarı çekili kalıyor ve makineyi güçlü şekilde geride tutuyor."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="El freninde tam arıza. Artık bırakılamıyor ve makineyi çekiliymiş gibi tutuyor."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Park freni kontrol arızası. Fren duruşta artık kendiliğinden devreye girmiyor; elle hâlâ çekilebiliyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Ön aks yükseklik sensörü arızası. Süspansiyon kilitleniyor ve ön aks artık çalışmıyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Ön aks süspansiyon silindirinde başlayan kaçak. Makine dururken ön kısım çöküyor."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Ön aks süspansiyon silindirinde kaçak. Ön kısım seyir hâlinde bile tamponlarda kalıyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Otomatik dümenleme tekerlek açısı sensörü arızası. Otomatik dümenleme artık devreye girmiyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Valf kolu sensörü arızası. Bir hidrolik fonksiyon artık koluna yanıt vermiyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS kontrol ünitesi arızası. ISOBUS ile bağlı ekipman artık çalışmıyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Tabla kavraması arızası. Tabla, ve onunla birlikte hasat, artık çalışmıyor. Bir arıza kodu kaydedildi."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Boşaltma helezonu solenoidi arızası. Helezon artık açılmıyor. Bir arıza kodu kaydedildi."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Porya rulmanı ve keçesinde hafif aşınma. Mekanik direnç biraz artar ve alışılmadık bir çalışma sesi ortaya çıkabilir."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Porya rulmanı ve keçesinde orta derecede aşınma. Sürtünme belirgin biçimde artar, ses güçlenir ve mekanik verim düşer."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Porya rulmanı ve keçesinde ciddi aşınma. Sürtünme ve ses yüksek; yük altında gerçek bir sıkışma riski var."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Temizleme Fanı ve Elekleri"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevatörler ve Taşıyıcılar"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Hasat imkânsız: bir hasat organı bozuldu"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Otomatik dümenleme kullanılamıyor: tekerlek açısı sensörü"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: ekipmanla iletişim yok"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Tabla kavraması arızası"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tıkanma: hasat durdu"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metal dedektörü devreye girdi: hasat durdu"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Saman parçalayıcı bozuk: saman namlu halinde düşüyor"/>

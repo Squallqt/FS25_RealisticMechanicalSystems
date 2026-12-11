@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Điều khiển cơ cấu nâng"/>
         <text name="rms_diagnostic_ecu_valves" text="Van thủy lực"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Bảng đồng hồ"/>
+        <text name="rms_diagnostic_ecu_header" text="Điều khiển bàn cắt"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Phanh"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Hệ treo cầu trước"/>
+        <text name="rms_diagnostic_ecu_steering" text="Lái"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Chiếu sáng"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Tay vịn"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Máy dò kim loại"/>
         <text name="rms_diagnostic_spn_523612" text="ECU động cơ"/>
         <text name="rms_diagnostic_spn_102" text="Áp suất tăng áp"/>
         <text name="rms_diagnostic_spn_100" text="Áp suất dầu động cơ"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Áp suất bộ định lượng AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Áp suất đầu vào van nhiên liệu"/>
         <text name="rms_diagnostic_spn_632" text="Van ngắt nhiên liệu"/>
+        <text name="rms_diagnostic_spn_1058" text="Áp suất phanh rơ moóc"/>
+        <text name="rms_diagnostic_spn_619" text="Điều khiển phanh đỗ"/>
+        <text name="rms_diagnostic_spn_1721" text="Độ cao cầu trước"/>
+        <text name="rms_diagnostic_spn_523902" text="Lệnh nâng hệ treo"/>
+        <text name="rms_diagnostic_spn_523822" text="Cảm biến góc bánh xe dẫn hướng tự động"/>
+        <text name="rms_diagnostic_spn_524105" text="Cảm biến cần van"/>
+        <text name="rms_diagnostic_spn_629" text="Bộ điều khiển ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Đèn cốt"/>
+        <text name="rms_diagnostic_spn_2348" text="Đèn pha"/>
+        <text name="rms_diagnostic_spn_2354" text="Đèn làm việc phía trước"/>
+        <text name="rms_diagnostic_spn_2362" text="Đèn làm việc phía sau"/>
+        <text name="rms_diagnostic_spn_2386" text="Đèn xoay"/>
+        <text name="rms_diagnostic_spn_2368" text="Đèn xi nhan"/>
+        <text name="rms_diagnostic_spn_300502" text="Cảm biến máy dò kim loại"/>
+        <text name="rms_diagnostic_spn_1498" text="Ly hợp bàn cắt"/>
+        <text name="rms_diagnostic_spn_3102" text="Van điện từ mở vít xả"/>
+        <text name="rms_diagnostic_spn_1519" text="Van điện từ nâng bàn cắt"/>
+        <text name="rms_diagnostic_spn_1534" text="Cảm biến độ cao bàn cắt"/>
     </texts>
 </l10n>

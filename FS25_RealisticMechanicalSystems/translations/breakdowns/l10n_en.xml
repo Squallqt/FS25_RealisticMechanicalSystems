@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Brake Control"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Trailer Brake Valve"/>
         <text name="rms_breakdowns_part_park_brake" text="Parking Brake"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Park brake control"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Front axle height sensor"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Front axle suspension cylinder"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Guidance wheel angle sensor"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Remote valve lever sensor"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS controller"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Header clutch"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Unloading auger solenoid"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Wheel Hub Bearing and Seal"/>
         <text name="rms_breakdowns_part_alternator" text="Alternator"/>
         <text name="rms_breakdowns_part_starter" text="Starter"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Moderate parking brake failure. Once released, it drags noticeably and holds the machine back."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Severe parking brake failure. Once released, it stays half engaged and strongly holds the machine back."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Complete parking brake failure. It no longer releases and holds the machine as if it were engaged."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Park brake control failure. The brake no longer applies itself when the machine stops; it still applies by hand. A fault code is stored."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Front axle height sensor failure. The suspension locks and the front axle no longer gives. A fault code is stored."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Front axle suspension cylinder starting to leak. The front sinks while the machine stands."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Leaking front axle suspension cylinder. The front stays on its stops even on the move. A fault code is stored."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Guidance wheel angle sensor failure. The automatic steering no longer engages. A fault code is stored."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Remote valve lever sensor failure. A hydraulic function no longer answers its lever. A fault code is stored."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS controller failure. An implement plugged in over ISOBUS no longer starts. A fault code is stored."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Header clutch failure. The header, and with it the harvest, no longer starts. A fault code is stored."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Unloading auger solenoid failure. The auger no longer swings out. A fault code is stored."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Light wheel hub bearing and seal wear. Resistance rises slightly and an unusual noise may appear."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Moderate wheel hub bearing and seal wear. Friction and noise rise, reducing mechanical efficiency."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Severe wheel hub bearing and seal wear. Friction is high, noise is loud and seizure under load becomes likely."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Cleaning Fan and Sieves"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elevators and Conveyors"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Harvesting impossible: a harvesting part is broken"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Guidance unavailable: wheel angle sensor"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: no communication with the implement"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Header clutch fault"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Blockage: harvesting has stopped"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Metal detector tripped: harvesting has stopped"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Chopper broken: the straw drops in a swath"/>

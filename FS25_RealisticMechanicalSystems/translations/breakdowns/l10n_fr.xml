@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Commande de frein"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Valve de frein de remorque"/>
         <text name="rms_breakdowns_part_park_brake" text="Frein de parking"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Commande du frein de parking"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Capteur de hauteur du pont avant"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Vérin de suspension du pont avant"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Capteur d'angle de roue du guidage"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Capteur de levier de distributeur"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Calculateur ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Embrayage de la coupe"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Électrovanne de la vis de vidange"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Roulement et joint de moyeu"/>
         <text name="rms_breakdowns_part_alternator" text="Alternateur"/>
         <text name="rms_breakdowns_part_starter" text="Démarreur"/>
@@ -338,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Défaillance modérée du frein de parking. Une fois desserré, il frotte nettement et retient la machine."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Défaillance sévère du frein de parking. Une fois desserré, il reste à moitié serré et retient fortement la machine."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Défaillance totale du frein de parking. Il ne se desserre plus et retient la machine comme s'il était serré."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Défaillance de la commande du frein de parking. Le frein ne se serre plus tout seul à l'arrêt ; il se serre encore à la main. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Défaillance du capteur de hauteur du pont avant. La suspension se bloque et l'avant ne travaille plus. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Fuite naissante d'un vérin de suspension du pont avant. L'avant s'affaisse quand la machine reste arrêtée."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Fuite d'un vérin de suspension du pont avant. L'avant reste sur ses butées même en roulant. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Défaillance du capteur d'angle de roue du guidage. Le guidage automatique ne s'enclenche plus. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Défaillance d'un capteur de levier de distributeur. Une fonction hydraulique ne répond plus à son levier. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Défaillance du calculateur ISOBUS. Un outil branché en ISOBUS ne se met plus en marche. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Défaillance de l'embrayage de la coupe. La coupe, et avec elle la récolte, ne se met plus en marche. Un code défaut est enregistré."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Défaillance de l'électrovanne de la vis de vidange. La vis ne se déplie plus. Un code défaut est enregistré."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Usure légère du roulement et du joint de moyeu. La résistance augmente légèrement et un bruit inhabituel peut apparaître."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Usure modérée du roulement et du joint de moyeu. La friction et le bruit augmentent et l'efficacité mécanique diminue."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Usure sévère du roulement et du joint de moyeu. La friction est élevée, le bruit est important et le grippage menace sous charge."/>
@@ -821,6 +838,9 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Soufflerie et grilles de nettoyage"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Élévateurs et convoyeurs"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Récolte impossible : un organe est cassé"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Guidage indisponible : capteur d'angle de roue"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS : pas de communication avec l'outil"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Embrayage de la coupe en défaut"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Bourrage : la récolte s'est arrêtée"/>
         <text name="rms_breakdowns_metal_detector_trip_message" text="Détecteur de métaux déclenché : la récolte s'est arrêtée"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Broyeur cassé : la paille tombe en andain"/>

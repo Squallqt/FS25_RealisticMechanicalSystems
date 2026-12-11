@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Emelőmű-vezérlés"/>
         <text name="rms_diagnostic_ecu_valves" text="Hidraulikus vezérlőszelepek"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Műszerfal"/>
+        <text name="rms_diagnostic_ecu_header" text="Vágóasztal-vezérlés"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Fékek"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Első híd rugózása"/>
+        <text name="rms_diagnostic_ecu_steering" text="Kormányzás"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Világítás"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Kartámasz"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Fémérzékelő"/>
         <text name="rms_diagnostic_spn_523612" text="Motor ECU"/>
         <text name="rms_diagnostic_spn_102" text="Töltőnyomás"/>
         <text name="rms_diagnostic_spn_100" text="Motorolajnyomás"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="AdBlue-adagoló nyomása"/>
         <text name="rms_diagnostic_spn_1390" text="Üzemanyagszelep bemeneti nyomása"/>
         <text name="rms_diagnostic_spn_632" text="Üzemanyag-elzáró szelep"/>
+        <text name="rms_diagnostic_spn_1058" text="Pótkocsi fékezőnyomása"/>
+        <text name="rms_diagnostic_spn_619" text="Rögzítőfék-vezérlés"/>
+        <text name="rms_diagnostic_spn_1721" text="Első híd magassága"/>
+        <text name="rms_diagnostic_spn_523902" text="Rugózás emelési parancs"/>
+        <text name="rms_diagnostic_spn_523822" text="Automatikus kormányzás kerékszög-érzékelője"/>
+        <text name="rms_diagnostic_spn_524105" text="Szelepkar-érzékelő"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-vezérlőegység"/>
+        <text name="rms_diagnostic_spn_2350" text="Tompított fényszóró"/>
+        <text name="rms_diagnostic_spn_2348" text="Távolsági fényszóró"/>
+        <text name="rms_diagnostic_spn_2354" text="Első munkalámpák"/>
+        <text name="rms_diagnostic_spn_2362" text="Hátsó munkalámpák"/>
+        <text name="rms_diagnostic_spn_2386" text="Villogó jelzőfény"/>
+        <text name="rms_diagnostic_spn_2368" text="Irányjelzők"/>
+        <text name="rms_diagnostic_spn_300502" text="Fémérzékelő szenzora"/>
+        <text name="rms_diagnostic_spn_1498" text="Vágóasztal-kapcsoló"/>
+        <text name="rms_diagnostic_spn_3102" text="Ürítőcső kihajtó mágnesszelep"/>
+        <text name="rms_diagnostic_spn_1519" text="Vágóasztal-emelő mágnesszelep"/>
+        <text name="rms_diagnostic_spn_1534" text="Vágóasztal-magasság érzékelő"/>
     </texts>
 </l10n>

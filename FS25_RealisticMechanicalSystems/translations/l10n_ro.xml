@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Comanda ridicătorului"/>
         <text name="rms_diagnostic_ecu_valves" text="Distribuitoare hidraulice"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Tablou de bord"/>
+        <text name="rms_diagnostic_ecu_header" text="Comanda hederului"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Frâne"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Suspensia punții față"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direcție"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Iluminare"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Cotieră"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Detector de metale"/>
         <text name="rms_diagnostic_spn_523612" text="ECU a motorului"/>
         <text name="rms_diagnostic_spn_102" text="Presiune de supraalimentare"/>
         <text name="rms_diagnostic_spn_100" text="Presiunea uleiului de motor"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Presiunea dozatorului AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Presiunea la intrarea supapei de combustibil"/>
         <text name="rms_diagnostic_spn_632" text="Supapa de întrerupere a combustibilului"/>
+        <text name="rms_diagnostic_spn_1058" text="Presiunea de frânare a remorcii"/>
+        <text name="rms_diagnostic_spn_619" text="Comanda frânei de parcare"/>
+        <text name="rms_diagnostic_spn_1721" text="Înălțimea punții față"/>
+        <text name="rms_diagnostic_spn_523902" text="Comanda de ridicare a suspensiei"/>
+        <text name="rms_diagnostic_spn_523822" text="Senzorul de unghi al roții ghidării"/>
+        <text name="rms_diagnostic_spn_524105" text="Senzorul manetei distribuitorului"/>
+        <text name="rms_diagnostic_spn_629" text="Calculator ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Faza scurtă"/>
+        <text name="rms_diagnostic_spn_2348" text="Faza lungă"/>
+        <text name="rms_diagnostic_spn_2354" text="Proiectoare de lucru față"/>
+        <text name="rms_diagnostic_spn_2362" text="Proiectoare de lucru spate"/>
+        <text name="rms_diagnostic_spn_2386" text="Girofar"/>
+        <text name="rms_diagnostic_spn_2368" text="Semnalizatoare"/>
+        <text name="rms_diagnostic_spn_300502" text="Senzorul detectorului de metale"/>
+        <text name="rms_diagnostic_spn_1498" text="Cuplajul hederului"/>
+        <text name="rms_diagnostic_spn_3102" text="Electrovalva de scoatere a melcului"/>
+        <text name="rms_diagnostic_spn_1519" text="Electrovalva de ridicare a hederului"/>
+        <text name="rms_diagnostic_spn_1534" text="Senzorul de înălțime a hederului"/>
     </texts>
 </l10n>

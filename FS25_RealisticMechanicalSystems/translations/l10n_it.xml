@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Controllo sollevatore"/>
         <text name="rms_diagnostic_ecu_valves" text="Distributori"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Cruscotto"/>
+        <text name="rms_diagnostic_ecu_header" text="Controllo testata"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Freni"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Sospensione assale anteriore"/>
+        <text name="rms_diagnostic_ecu_steering" text="Sterzo"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Illuminazione"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Bracciolo"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metal detector"/>
         <text name="rms_diagnostic_spn_523612" text="ECU del motore"/>
         <text name="rms_diagnostic_spn_102" text="Pressione di sovralimentazione"/>
         <text name="rms_diagnostic_spn_100" text="Pressione dell'olio motore"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Pressione del dosatore AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Pressione in ingresso della valvola del carburante"/>
         <text name="rms_diagnostic_spn_632" text="Valvola di intercettazione del carburante"/>
+        <text name="rms_diagnostic_spn_1058" text="Pressione frenatura rimorchio"/>
+        <text name="rms_diagnostic_spn_619" text="Comando freno di stazionamento"/>
+        <text name="rms_diagnostic_spn_1721" text="Altezza assale anteriore"/>
+        <text name="rms_diagnostic_spn_523902" text="Comando salita sospensione"/>
+        <text name="rms_diagnostic_spn_523822" text="Sensore angolo ruota della guida"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensore leva distributore"/>
+        <text name="rms_diagnostic_spn_629" text="Centralina ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Anabbaglianti"/>
+        <text name="rms_diagnostic_spn_2348" text="Abbaglianti"/>
+        <text name="rms_diagnostic_spn_2354" text="Fari di lavoro anteriori"/>
+        <text name="rms_diagnostic_spn_2362" text="Fari di lavoro posteriori"/>
+        <text name="rms_diagnostic_spn_2386" text="Lampeggiante"/>
+        <text name="rms_diagnostic_spn_2368" text="Indicatori di direzione"/>
+        <text name="rms_diagnostic_spn_300502" text="Sensore del metal detector"/>
+        <text name="rms_diagnostic_spn_1498" text="Innesto testata"/>
+        <text name="rms_diagnostic_spn_3102" text="Elettrovalvola apertura coclea"/>
+        <text name="rms_diagnostic_spn_1519" text="Elettrovalvola salita testata"/>
+        <text name="rms_diagnostic_spn_1534" text="Sensore altezza testata"/>
     </texts>
 </l10n>

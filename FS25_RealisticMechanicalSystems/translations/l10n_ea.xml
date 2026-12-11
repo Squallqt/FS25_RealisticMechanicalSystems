@@ -1129,6 +1129,14 @@
         <text name="rms_diagnostic_ecu_hitch" text="Control del elevador"/>
         <text name="rms_diagnostic_ecu_valves" text="Válvulas de control remoto"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Tablero"/>
+        <text name="rms_diagnostic_ecu_header" text="Control del cabezal"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Frenos"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Suspensión del eje delantero"/>
+        <text name="rms_diagnostic_ecu_steering" text="Dirección"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Iluminación"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Apoyabrazos"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Detector de metales"/>
         <text name="rms_diagnostic_spn_523612" text="ECU del motor"/>
         <text name="rms_diagnostic_spn_102" text="Presión de sobrealimentación"/>
         <text name="rms_diagnostic_spn_100" text="Presión de aceite del motor"/>
@@ -1240,5 +1248,23 @@
         <text name="rms_diagnostic_spn_4334" text="Presión del dosificador de AdBlue"/>
         <text name="rms_diagnostic_spn_1390" text="Presión de entrada de la válvula de combustible"/>
         <text name="rms_diagnostic_spn_632" text="Válvula de corte de combustible"/>
+        <text name="rms_diagnostic_spn_1058" text="Presión de frenado del remolque"/>
+        <text name="rms_diagnostic_spn_619" text="Control del freno de estacionamiento"/>
+        <text name="rms_diagnostic_spn_1721" text="Altura del eje delantero"/>
+        <text name="rms_diagnostic_spn_523902" text="Orden de subida de la suspensión"/>
+        <text name="rms_diagnostic_spn_523822" text="Sensor de ángulo de rueda del guiado"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensor de la palanca de la válvula remota"/>
+        <text name="rms_diagnostic_spn_629" text="Unidad de control ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Luces bajas"/>
+        <text name="rms_diagnostic_spn_2348" text="Luces altas"/>
+        <text name="rms_diagnostic_spn_2354" text="Luces de trabajo delanteras"/>
+        <text name="rms_diagnostic_spn_2362" text="Luces de trabajo traseras"/>
+        <text name="rms_diagnostic_spn_2386" text="Baliza"/>
+        <text name="rms_diagnostic_spn_2368" text="Direccionales"/>
+        <text name="rms_diagnostic_spn_300502" text="Sensor del detector de metales"/>
+        <text name="rms_diagnostic_spn_1498" text="Embrague del cabezal"/>
+        <text name="rms_diagnostic_spn_3102" text="Electroválvula de salida del sinfín"/>
+        <text name="rms_diagnostic_spn_1519" text="Electroválvula de subida del cabezal"/>
+        <text name="rms_diagnostic_spn_1534" text="Sensor de altura del cabezal"/>
     </texts>
 </l10n>
