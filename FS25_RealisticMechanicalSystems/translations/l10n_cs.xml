@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="已打黄油"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="巴"/>
+        <text name="rms_unit_rpm" text="转/分"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="压缩空气吹尘器"/>
         <text name="rms_air_blower_no_vehicle" text="清洁范围内没有载具"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="可逆风扇"/>
         <text name="rms_diagnostic_open" text="使用检测设备"/>
         <text name="rms_diagnostic_menu" text="检测菜单"/>
-        <text name="rms_diagnostic_menu_connection" text="连接"/>
         <text name="rms_diagnostic_menu_scan" text="全系统扫描"/>
         <text name="rms_diagnostic_menu_measurements" text="测量值"/>
-        <text name="rms_diagnostic_measurements_hint" text="从列表中选择一个控制单元，读取其实时测量值"/>
         <text name="rms_diagnostic_menu_maintenance" text="保养数据"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="使用 AdBlue 或装有颗粒捕集器的发动机必须使用 %s 机油。"/>
         <text name="rms_diagnostic_connect" text="连接"/>
         <text name="rms_diagnostic_disconnect" text="断开"/>
-        <text name="rms_diagnostic_licence_end" text="许可证到期：%s，第%d年"/>
         <text name="rms_diagnostic_licence_expired" text="许可证已过期"/>
         <text name="rms_diagnostic_licence_renew" text="续期许可证（%s）"/>
         <text name="rms_diagnostic_note_no_licence" text="许可证已过期：此代码的技术信息已不可用。续期许可证即可恢复。"/>
-        <text name="rms_diagnostic_connection_hint" text="从列表中选择一台机器，然后点击“连接”"/>
         <text name="rms_diagnostic_reach" text="连接范围：%s"/>
         <text name="rms_diagnostic_no_machine" text="推车4 m范围内没有本农场的机器"/>
         <text name="rms_diagnostic_state_ok" text="可以连接"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="正在移动：停下机器后才能连接"/>
         <text name="rms_diagnostic_state_electronics" text="无控制单元：这台机器没有可读取的内容"/>
         <text name="rms_diagnostic_state_busy" text="已连接另一辆推车的检测设备"/>
-        <text name="rms_diagnostic_plug_title" text="连接：检测插座"/>
-        <text name="rms_diagnostic_plug_socket_label" text="插座："/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9针，J1939网络"/>
-        <text name="rms_diagnostic_plug_machine_label" text="机器："/>
-        <text name="rms_diagnostic_plug_machine" text="停止"/>
-        <text name="rms_diagnostic_plug_reading_label" text="读取："/>
-        <text name="rms_diagnostic_plug_reading" text="点火开关接通"/>
-        <text name="rms_diagnostic_plug_note_moving" text="请勿将检测设备连接到行驶中的机器。"/>
-        <text name="rms_diagnostic_plug_note_power" text="发动机可保持停止运转：只需机器的电池未断开。"/>
         <text name="rms_diagnostic_scan_idle" text="开始扫描以读取机器的控制单元。"/>
         <text name="rms_diagnostic_no_current" text="没有控制单元响应：无电流。"/>
         <text name="rms_diagnostic_scan_running" text="正在扫描：%d / %d个系统"/>
-        <text name="rms_diagnostic_scan_done" text="系统扫描完成。"/>
         <text name="rms_diagnostic_scan_interrupted" text="扫描中断：机器断电。"/>
         <text name="rms_diagnostic_detected" text="检测到的系统：(%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="电压：%s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="历史故障码"/>
         <text name="rms_diagnostic_legend_system_active" text="有当前故障码"/>
         <text name="rms_diagnostic_legend_system_inactive" text="无当前故障码"/>
-        <text name="rms_diagnostic_clear_button" text="清除故障码"/>
         <text name="rms_diagnostic_warning" text="警告"/>
         <text name="rms_diagnostic_clear_warning" text="将从控制单元的存储器中清除所有故障码。"/>
         <text name="rms_diagnostic_clear_warning_all" text="将从所有控制单元的存储器中清除所有故障码。"/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="已清除的故障码"/>
         <text name="rms_diagnostic_log_inactive" text="%s（历史）"/>
         <text name="rms_diagnostic_no_scan" text="未扫描"/>
-        <text name="rms_diagnostic_scan_start" text="开始扫描"/>
-        <text name="rms_diagnostic_scan_again" text="重新扫描"/>
         <text name="rms_diagnostic_freeze" text="故障快照"/>
         <text name="rms_diagnostic_freeze_date" text="日期（最近一次发生）"/>
         <text name="rms_diagnostic_freeze_time" text="时间（最近一次发生）"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="车速"/>
         <text name="rms_diagnostic_help" text="故障码帮助与相关部件"/>
         <text name="rms_diagnostic_troubleshooting" text="故障码排查"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="步骤%d：自行检查"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="步骤%d：送检"/>
         <text name="rms_diagnostic_troubleshooting_found" text="已找到故障"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="车灯"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="关闭"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="变速箱处于空挡"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="发动机运转"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="冷却液温度高于 %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="开始"/>
-        <text name="rms_diagnostic_regeneration_stop" text="停止"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="无需再生。"/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="自动再生：发动机自行完成。"/>
         <text name="rms_diagnostic_regeneration_state_ready" text="颗粒捕集器已满：请开始再生。"/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="请启动发动机以进行再生。"/>
         <text name="rms_diagnostic_error_regeneration_gear" text="请将变速箱置于空挡以进行再生。"/>
         <text name="rms_diagnostic_menu_actuation" text="部件激活"/>
-        <text name="rms_diagnostic_actuation_hint" text="选择要控制的部件。"/>
         <text name="rms_diagnostic_actuation_instruction" text="按下按钮控制该部件，并检查其是否正常工作。"/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="条件：发动机关闭，机器停止。"/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="条件：发动机运转，机器停止。"/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="激活"/>
         <text name="rms_diagnostic_actuation_deactivate" text="停用"/>
         <text name="rms_diagnostic_menu_symptoms" text="按故障现象排查"/>
+        <text name="rms_diagnostic_menu_system_data" text="系统技术数据"/>
+        <text name="rms_diagnostic_menu_diagrams" text="电路图"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="车辆技术数据"/>
+        <text name="rms_diagnostic_menu_releases" text="技术通告与程序"/>
+        <text name="rms_diagnostic_menu_guides" text="部件更换指南"/>
+        <text name="rms_diagnostic_menu_repair_times" text="维修工时"/>
+        <text name="rms_diagnostic_licence_days" text="许可证剩余天数：%d"/>
+        <text name="rms_diagnostic_category_tractor" text="拖拉机"/>
+        <text name="rms_diagnostic_category_harvest" text="收获机械"/>
+        <text name="rms_diagnostic_category_implement" text="自走式与牵引式农具"/>
+        <text name="rms_diagnostic_manual" text="手动"/>
+        <text name="rms_diagnostic_families" text="系列"/>
+        <text name="rms_diagnostic_all" text="全部"/>
+        <text name="rms_diagnostic_model_hint" text="从列表中选择车型（选项：%d/%d）"/>
+        <text name="rms_diagnostic_system_selection" text="系统选择"/>
+        <text name="rms_diagnostic_types" text="类型"/>
+        <text name="rms_diagnostic_main_systems" text="主要系统"/>
+        <text name="rms_diagnostic_special_functions" text="特殊功能（快捷方式）"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="手动检测"/>
+        <text name="rms_diagnostic_system_hint" text="从列表中选择系统并点击连接（选项：%d/%d）"/>
+        <text name="rms_diagnostic_search" text="搜索..."/>
+        <text name="rms_diagnostic_detecting" text="正在检测系统..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="系统扫描完成。选择一个系统并按连接以继续。"/>
+        <text name="rms_diagnostic_collapse_all" text="折叠所有故障码"/>
+        <text name="rms_diagnostic_expand_all" text="展开所有故障码"/>
+        <text name="rms_diagnostic_action_hint" text="选择所需操作"/>
+        <text name="rms_diagnostic_tile_read" text="读取故障码"/>
+        <text name="rms_diagnostic_tile_clear" text="清除故障码"/>
+        <text name="rms_diagnostic_diagnosis" text="检测"/>
+        <text name="rms_diagnostic_codes_stored" text="内存中的故障码：%d"/>
+        <text name="rms_diagnostic_measurement_selection" text="测量值选择"/>
+        <text name="rms_diagnostic_measurement_hint" text="选择要显示的测量值（总计：%d / 已选：%d）"/>
+        <text name="rms_diagnostic_select_all_measurements" text="选择所有测量值"/>
+        <text name="rms_diagnostic_groups" text="组"/>
+        <text name="rms_diagnostic_group_pressure" text="压力"/>
+        <text name="rms_diagnostic_group_temperature" text="温度"/>
+        <text name="rms_diagnostic_group_angular" text="角速度"/>
+        <text name="rms_diagnostic_group_voltage" text="电压"/>
+        <text name="rms_diagnostic_group_percent" text="百分比"/>
+        <text name="rms_diagnostic_group_level" text="液位"/>
+        <text name="rms_diagnostic_group_speed" text="速度"/>
+        <text name="rms_diagnostic_group_time" text="时间"/>
+        <text name="rms_diagnostic_initial_conditions" text="初始条件："/>
+        <text name="rms_diagnostic_gear_position" text="变速箱位置"/>
+        <text name="rms_diagnostic_gear_neutral" text="空挡"/>
+        <text name="rms_diagnostic_gear_engaged" text="已挂挡"/>
+        <text name="rms_diagnostic_machine_type" text="车辆类型：%s"/>
+        <text name="rms_diagnostic_other_engine" text="选择其他发动机类型"/>
+        <text name="rms_diagnostic_technical_release" text="显示技术通告"/>
+        <text name="rms_diagnostic_select_all_services" text="选择所有保养"/>
+        <text name="rms_diagnostic_next_service" text="下次保养：%s，剩余 %s"/>
+        <text name="rms_diagnostic_step" text="第 %d 步：%s"/>
+        <text name="rms_diagnostic_information" text="信息"/>
         <text name="rms_diagnostic_symptoms_hint" text="从列表中选择一个故障现象，查看应在何处寻找原因"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="步骤%d：用检测设备测试"/>
         <text name="rms_diagnostic_symptom_hard_start" text="发动机启动困难或无法启动"/>
         <text name="rms_diagnostic_symptom_irregular" text="发动机运转不稳或停机"/>
         <text name="rms_diagnostic_symptom_power" text="发动机动力不足"/>

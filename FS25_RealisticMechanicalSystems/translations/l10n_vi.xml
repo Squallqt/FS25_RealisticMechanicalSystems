@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Đã bơm mỡ"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Máy thổi khí nén"/>
         <text name="rms_air_blower_no_vehicle" text="Không có xe nào trong tầm vệ sinh"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Quạt đảo chiều"/>
         <text name="rms_diagnostic_open" text="Dùng thiết bị chẩn đoán"/>
         <text name="rms_diagnostic_menu" text="Menu chẩn đoán"/>
-        <text name="rms_diagnostic_menu_connection" text="Kết nối"/>
         <text name="rms_diagnostic_menu_scan" text="Quét toàn bộ hệ thống"/>
         <text name="rms_diagnostic_menu_measurements" text="Giá trị đo"/>
-        <text name="rms_diagnostic_measurements_hint" text="Chọn một bộ điều khiển trong danh sách để đọc các giá trị đo trực tiếp"/>
         <text name="rms_diagnostic_menu_maintenance" text="Dữ liệu bảo dưỡng"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Với AdBlue hoặc bộ lọc hạt, cần dầu động cơ %s."/>
         <text name="rms_diagnostic_connect" text="Kết nối"/>
         <text name="rms_diagnostic_disconnect" text="Ngắt kết nối"/>
-        <text name="rms_diagnostic_licence_end" text="Hết hạn giấy phép: %s, năm %d"/>
         <text name="rms_diagnostic_licence_expired" text="Giấy phép đã hết hạn"/>
         <text name="rms_diagnostic_licence_renew" text="Gia hạn giấy phép (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Giấy phép đã hết hạn: thông tin kỹ thuật của mã này không còn khả dụng. Hãy gia hạn giấy phép để xem lại."/>
-        <text name="rms_diagnostic_connection_hint" text="Chọn một máy trong danh sách rồi bấm Kết nối"/>
         <text name="rms_diagnostic_reach" text="Tầm với: %s"/>
         <text name="rms_diagnostic_no_machine" text="Không có máy nào của trang trại trong phạm vi 4 m quanh xe đẩy"/>
         <text name="rms_diagnostic_state_ok" text="Sẵn sàng kết nối"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="Đang di chuyển: dừng máy để kết nối"/>
         <text name="rms_diagnostic_state_electronics" text="Không có bộ điều khiển: máy này không có gì để đọc"/>
         <text name="rms_diagnostic_state_busy" text="Thiết bị của một xe đẩy khác đang được cắm"/>
-        <text name="rms_diagnostic_plug_title" text="Kết nối: ổ cắm chẩn đoán"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Ổ cắm:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9 chân, mạng J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Máy:"/>
-        <text name="rms_diagnostic_plug_machine" text="Đứng yên"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Đọc:"/>
-        <text name="rms_diagnostic_plug_reading" text="Đã bật khóa điện"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Không cắm thiết bị vào máy đang di chuyển."/>
-        <text name="rms_diagnostic_plug_note_power" text="Động cơ có thể tắt: chỉ cần ắc quy của máy không bị ngắt."/>
         <text name="rms_diagnostic_scan_idle" text="Bắt đầu quét để đọc các bộ điều khiển của máy."/>
         <text name="rms_diagnostic_no_current" text="Không có bộ điều khiển nào phản hồi: không có dòng điện."/>
         <text name="rms_diagnostic_scan_running" text="Đang quét: %d trên %d hệ thống"/>
-        <text name="rms_diagnostic_scan_done" text="Đã quét xong các hệ thống."/>
         <text name="rms_diagnostic_scan_interrupted" text="Quét bị gián đoạn: máy bị mất điện."/>
         <text name="rms_diagnostic_detected" text="Hệ thống phát hiện: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Điện áp: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Mã lỗi không còn hoạt động"/>
         <text name="rms_diagnostic_legend_system_active" text="Có mã hoạt động"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Không có mã hoạt động"/>
-        <text name="rms_diagnostic_clear_button" text="Xóa mã"/>
         <text name="rms_diagnostic_warning" text="CẢNH BÁO"/>
         <text name="rms_diagnostic_clear_warning" text="Tất cả mã lỗi sẽ được xóa khỏi bộ nhớ của bộ điều khiển."/>
         <text name="rms_diagnostic_clear_warning_all" text="Tất cả mã lỗi sẽ được xóa khỏi bộ nhớ của mọi bộ điều khiển."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Mã đã xóa"/>
         <text name="rms_diagnostic_log_inactive" text="%s, không còn hoạt động"/>
         <text name="rms_diagnostic_no_scan" text="Chưa quét"/>
-        <text name="rms_diagnostic_scan_start" text="Bắt đầu quét"/>
-        <text name="rms_diagnostic_scan_again" text="Quét lại"/>
         <text name="rms_diagnostic_freeze" text="Dữ liệu khung đóng băng"/>
         <text name="rms_diagnostic_freeze_date" text="Ngày (lần xuất hiện cuối)"/>
         <text name="rms_diagnostic_freeze_time" text="Giờ (lần xuất hiện cuối)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Tốc độ xe"/>
         <text name="rms_diagnostic_help" text="Trợ giúp và linh kiện của mã"/>
         <text name="rms_diagnostic_troubleshooting" text="Khắc phục sự cố theo mã"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Bước %d: tự kiểm tra"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Bước %d: kiểm tra tại xưởng"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Đã tìm thấy hư hỏng"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Đèn"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Tắt"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Hộp số ở số N"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Động cơ đang chạy"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Nước làm mát trên %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Bắt đầu"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Dừng"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Không cần tái sinh."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Tái sinh tự động: động cơ tự thực hiện."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Bộ lọc hạt đã bão hòa: hãy bắt đầu tái sinh."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Hãy nổ máy để thực hiện tái sinh."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Hãy về số N để thực hiện tái sinh."/>
         <text name="rms_diagnostic_menu_actuation" text="Kích hoạt linh kiện"/>
-        <text name="rms_diagnostic_actuation_hint" text="Chọn một linh kiện để điều khiển."/>
         <text name="rms_diagnostic_actuation_instruction" text="Nhấn các nút để điều khiển linh kiện và kiểm tra xem nó có hoạt động đúng không."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Điều kiện: tắt máy, máy đứng yên."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Điều kiện: máy đang nổ, máy đứng yên."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Kích hoạt"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Tắt"/>
         <text name="rms_diagnostic_menu_symptoms" text="Khắc phục sự cố theo triệu chứng"/>
+        <text name="rms_diagnostic_menu_system_data" text="Dữ liệu kỹ thuật hệ thống"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Sơ đồ"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Dữ liệu kỹ thuật xe"/>
+        <text name="rms_diagnostic_menu_releases" text="Thông báo kỹ thuật và quy trình"/>
+        <text name="rms_diagnostic_menu_guides" text="Hướng dẫn thay thế linh kiện"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Thời gian sửa chữa"/>
+        <text name="rms_diagnostic_licence_days" text="Số ngày bản quyền: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Máy kéo"/>
+        <text name="rms_diagnostic_category_harvest" text="Thiết bị thu hoạch"/>
+        <text name="rms_diagnostic_category_implement" text="Máy tự hành và nông cụ kéo"/>
+        <text name="rms_diagnostic_manual" text="THỦ CÔNG"/>
+        <text name="rms_diagnostic_families" text="Dòng xe"/>
+        <text name="rms_diagnostic_all" text="TẤT CẢ"/>
+        <text name="rms_diagnostic_model_hint" text="Chọn một mẫu trong danh sách (Tùy chọn: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Chọn hệ thống"/>
+        <text name="rms_diagnostic_types" text="Loại"/>
+        <text name="rms_diagnostic_main_systems" text="HỆ THỐNG CHÍNH"/>
+        <text name="rms_diagnostic_special_functions" text="Chức năng đặc biệt (lối tắt)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Chẩn đoán thủ công"/>
+        <text name="rms_diagnostic_system_hint" text="Chọn một hệ thống trong danh sách và nhấn Kết nối (Tùy chọn: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Tìm kiếm..."/>
+        <text name="rms_diagnostic_detecting" text="ĐANG PHÁT HIỆN HỆ THỐNG..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Đã quét xong các hệ thống. Chọn một hệ thống và nhấn Kết nối để tiếp tục."/>
+        <text name="rms_diagnostic_collapse_all" text="Thu gọn tất cả mã lỗi"/>
+        <text name="rms_diagnostic_expand_all" text="Mở rộng tất cả mã lỗi"/>
+        <text name="rms_diagnostic_action_hint" text="Chọn thao tác mong muốn"/>
+        <text name="rms_diagnostic_tile_read" text="Đọc mã lỗi"/>
+        <text name="rms_diagnostic_tile_clear" text="Xóa mã lỗi"/>
+        <text name="rms_diagnostic_diagnosis" text="Chẩn đoán"/>
+        <text name="rms_diagnostic_codes_stored" text="Số mã lỗi trong bộ nhớ: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Chọn giá trị đo"/>
+        <text name="rms_diagnostic_measurement_hint" text="Chọn các giá trị đo cần hiển thị (Tổng: %d / Đã chọn: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Chọn tất cả giá trị đo"/>
+        <text name="rms_diagnostic_groups" text="Nhóm"/>
+        <text name="rms_diagnostic_group_pressure" text="Áp suất"/>
+        <text name="rms_diagnostic_group_temperature" text="Nhiệt độ"/>
+        <text name="rms_diagnostic_group_angular" text="Vận tốc góc"/>
+        <text name="rms_diagnostic_group_voltage" text="Điện áp"/>
+        <text name="rms_diagnostic_group_percent" text="Phần trăm"/>
+        <text name="rms_diagnostic_group_level" text="Mức"/>
+        <text name="rms_diagnostic_group_speed" text="Tốc độ"/>
+        <text name="rms_diagnostic_group_time" text="Thời gian"/>
+        <text name="rms_diagnostic_initial_conditions" text="Điều kiện ban đầu:"/>
+        <text name="rms_diagnostic_gear_position" text="Vị trí hộp số"/>
+        <text name="rms_diagnostic_gear_neutral" text="Số mo"/>
+        <text name="rms_diagnostic_gear_engaged" text="Đang vào số"/>
+        <text name="rms_diagnostic_machine_type" text="Loại xe: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Chọn loại động cơ khác"/>
+        <text name="rms_diagnostic_technical_release" text="Hiển thị thông báo kỹ thuật"/>
+        <text name="rms_diagnostic_select_all_services" text="Chọn tất cả lần bảo dưỡng"/>
+        <text name="rms_diagnostic_next_service" text="Bảo dưỡng tiếp theo: %s, sau %s"/>
+        <text name="rms_diagnostic_step" text="Bước %d: %s"/>
+        <text name="rms_diagnostic_information" text="THÔNG TIN"/>
         <text name="rms_diagnostic_symptoms_hint" text="Chọn một triệu chứng trong danh sách để xem cần tìm nguyên nhân ở đâu"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Bước %d: kiểm tra bằng thiết bị chẩn đoán"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Động cơ khó khởi động hoặc không khởi động"/>
         <text name="rms_diagnostic_symptom_irregular" text="Động cơ chạy không đều hoặc chết máy"/>
         <text name="rms_diagnostic_symptom_power" text="Động cơ yếu"/>

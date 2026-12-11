@@ -2,21 +2,71 @@
 <texture>
     <meta>
         <filename>rms_diagnostic.png</filename>
-        <size width="512" height="256" />
+        <size width="1024" height="1024" />
     </meta>
     <slices>
-        <slice id="logo" uvs="8px 8px 212px 88px" />
-        <slice id="close" uvs="396px 8px 72px 72px" />
-        <slice id="connect" uvs="396px 88px 72px 72px" />
-        <slice id="stethoscope" uvs="228px 8px 160px 160px" />
-        <slice id="faultActive" uvs="8px 176px 72px 72px" />
-        <slice id="warning" uvs="88px 176px 60px 60px" />
-        <slice id="info" uvs="128px 96px 64px 64px" />
-        <slice id="help" uvs="156px 176px 64px 64px" />
-        <slice id="troubleshooting" uvs="24px 104px 64px 64px" />
-        <slice id="faultInactive" uvs="244px 184px 72px 72px" />
-        <slice id="warningInactive" uvs="316px 184px 60px 60px" />
-        <slice id="trash" uvs="376px 184px 64px 64px" />
-        <slice id="dialogWarning" uvs="440px 184px 72px 72px" />
+        <slice id="logo" uvs="8px 576px 636px 264px" />
+        <slice id="close" uvs="8px 8px 72px 72px" />
+        <slice id="connect" uvs="88px 8px 72px 72px" />
+        <slice id="stethoscope" uvs="168px 8px 160px 160px" />
+        <slice id="faultActive" uvs="336px 8px 72px 72px" />
+        <slice id="warning" uvs="416px 8px 60px 60px" />
+        <slice id="help" uvs="484px 8px 64px 64px" />
+        <slice id="troubleshooting" uvs="556px 8px 64px 64px" />
+        <slice id="faultInactive" uvs="628px 8px 72px 72px" />
+        <slice id="warningInactive" uvs="708px 8px 60px 60px" />
+        <slice id="trash" uvs="776px 8px 64px 64px" />
+        <slice id="dialogWarning" uvs="848px 8px 72px 72px" />
+        <slice id="arrowLeft" uvs="8px 264px 64px 64px" />
+        <slice id="chevronLeft" uvs="80px 264px 64px 64px" />
+        <slice id="chevronUp" uvs="152px 264px 64px 64px" />
+        <slice id="chevronDown" uvs="224px 264px 64px 64px" />
+        <slice id="star" uvs="296px 264px 64px 64px" />
+        <slice id="home" uvs="368px 264px 64px 64px" />
+        <slice id="search" uvs="440px 264px 64px 64px" />
+        <slice id="check" uvs="512px 264px 64px 64px" />
+        <slice id="cross" uvs="584px 264px 64px 64px" />
+        <slice id="refresh" uvs="656px 264px 64px 64px" />
+        <slice id="pause" uvs="728px 264px 64px 64px" />
+        <slice id="report" uvs="800px 264px 64px 64px" />
+        <slice id="list" uvs="872px 264px 64px 64px" />
+        <slice id="keyboard" uvs="944px 264px 64px 64px" />
+        <slice id="print" uvs="8px 336px 64px 64px" />
+        <slice id="camera" uvs="80px 336px 64px 64px" />
+        <slice id="grid" uvs="152px 336px 64px 64px" />
+        <slice id="minimize" uvs="224px 336px 64px 64px" />
+        <slice id="maximize" uvs="296px 336px 64px 64px" />
+        <slice id="globe" uvs="368px 336px 64px 64px" />
+        <slice id="usb" uvs="440px 336px 64px 64px" />
+        <slice id="wifi" uvs="512px 336px 64px 64px" />
+        <slice id="zoom" uvs="584px 336px 64px 64px" />
+        <slice id="calendar" uvs="656px 336px 64px 64px" />
+        <slice id="battery" uvs="728px 336px 64px 64px" />
+        <slice id="pencil" uvs="800px 336px 64px 64px" />
+        <slice id="plus" uvs="872px 336px 64px 64px" />
+        <slice id="boxMinus" uvs="944px 336px 64px 64px" />
+        <slice id="boxPlus" uvs="8px 408px 64px 64px" />
+        <slice id="checkboxOff" uvs="80px 408px 64px 64px" />
+        <slice id="checkboxOn" uvs="152px 408px 64px 64px" />
+        <slice id="radioOff" uvs="224px 408px 64px 64px" />
+        <slice id="radioOn" uvs="296px 408px 64px 64px" />
+        <slice id="gauge" uvs="368px 408px 64px 64px" />
+        <slice id="monitor" uvs="440px 408px 64px 64px" />
+        <slice id="clipboard" uvs="512px 408px 64px 64px" />
+        <slice id="oilCan" uvs="584px 408px 64px 64px" />
+        <slice id="diagrams" uvs="656px 408px 64px 64px" />
+        <slice id="omega" uvs="728px 408px 64px 64px" />
+        <slice id="wrenchGlobe" uvs="800px 408px 64px 64px" />
+        <slice id="symptoms" uvs="872px 408px 64px 64px" />
+        <slice id="releases" uvs="944px 408px 64px 64px" />
+        <slice id="guides" uvs="8px 480px 64px 64px" />
+        <slice id="repairTimes" uvs="80px 480px 64px 64px" />
+        <slice id="cable" uvs="152px 480px 64px 64px" />
+        <slice id="ecu" uvs="224px 480px 64px 64px" />
+        <slice id="bell" uvs="296px 480px 64px 64px" />
+        <slice id="dialogInfo" uvs="368px 480px 64px 64px" />
+        <slice id="tick" uvs="440px 480px 64px 64px" />
+        <slice id="info" uvs="512px 480px 64px 64px" />
+        <slice id="progressFill" uvs="672px 580px 16px 46px" />
     </slices>
 </texture>

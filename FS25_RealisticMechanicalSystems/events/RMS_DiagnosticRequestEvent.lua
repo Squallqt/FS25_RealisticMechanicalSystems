@@ -25,10 +25,10 @@ end
 
 ---Create new instance of event
 -- @param table tool diagnostic trolley
--- @param table? target machine to plug into, nil for the other actions and in a reply
+-- @param table? target machine to plug into or the command acts on, nil to renew and in a reply
 -- @param integer action RMS_DiagnosticTool.ACTION
 -- @param string? result reply of the server, "ok", a result of the clearing or an error code
--- @param string? argument controller whose codes to clear (nil for all) or component to switch
+-- @param string? argument controller whose codes to clear (nil for all), component to switch, or SCAN_IF_NEEDED
 -- @return table self instance of event
 function RMS_DiagnosticRequestEvent.new(tool, target, action, result, argument)
     local self = RMS_DiagnosticRequestEvent.emptyNew()
@@ -64,8 +64,11 @@ end
 function RMS_DiagnosticRequestEvent:run(connection)
     if connection:getIsServer() then
         if self.result == "cleared" or self.result == "empty" then
-            RMS_DiagnosticScreen.INSTANCE:showMessage(g_i18n:getText("rms_diagnostic_clear_" .. self.result))
+            RMS_DiagnosticScreen.INSTANCE:showMessage(g_i18n:getText("rms_diagnostic_clear_" .. self.result), true)
         elseif self.result ~= "" and self.result ~= "ok" then
+            if self.action == RMS_DiagnosticTool.ACTION.PLUG then
+                RMS_DiagnosticScreen.INSTANCE:cancelPlugWait()
+            end
             RMS_DiagnosticScreen.INSTANCE:showMessage(g_i18n:getText(SHARED_ERRORS[self.result] or ("rms_diagnostic_error_" .. self.result)))
         end
         return
@@ -83,13 +86,19 @@ function RMS_DiagnosticRequestEvent:run(connection)
         elseif player:getIsInVehicle()
             or MathUtil.vector3Length(cx - px, cy - py, cz - pz) > RMS_BatteryCharger.MAX_DISTANCE then
             result = "player_distance"
+        elseif self.action ~= action.PLUG and self.action ~= action.RENEW
+            and self.target ~= RMS_DiagnosticTool.getTarget(self.tool) then
+            -- a command acts only on the machine the player saw, another player may have plugged the PC elsewhere since
+            result = "unplugged"
         elseif self.action == action.UNPLUG then
             RMS_DiagnosticTool.unplug(self.tool)
             result = "ok"
         elseif self.action == action.SCAN then
-            result = RMS_DiagnosticTool.startScan(self.tool)
+            result = RMS_DiagnosticTool.startScan(self.tool, self.argument == RMS_DiagnosticTool.SCAN_IF_NEEDED)
         elseif self.action == action.RENEW then
             result = RMS_DiagnosticTool.renewLicence(self.tool)
+        elseif self.action == action.READ then
+            result = RMS_DiagnosticTool.readMemory(self.tool)
         elseif self.action == action.CLEAR then
             result = RMS_DiagnosticTool.clearCodes(self.tool, self.argument ~= "" and self.argument or nil)
         elseif self.action == action.REGENERATE then
@@ -99,9 +108,11 @@ function RMS_DiagnosticRequestEvent:run(connection)
         elseif self.action == action.ACTIVATE or self.action == action.DEACTIVATE then
             result = RMS_DiagnosticTool.actuate(self.tool, self.argument, self.action == action.ACTIVATE)
         elseif self.target ~= nil and self.tool:getIsSynchronized() and self.target:getIsSynchronized() then
+            local isPlugged = RMS_DiagnosticTool.getTarget(self.tool) == self.target
             result = RMS_DiagnosticTool.plug(self.tool, self.target)
             if result == "ok" and RMS_DiagnosticTool.getIsPowered(self.target) then
-                RMS_DiagnosticTool.startScan(self.tool)
+                -- the machine already plugged keeps a scan running or done
+                RMS_DiagnosticTool.startScan(self.tool, isPlugged)
             end
         end
     end
@@ -112,7 +123,7 @@ end
 -- @param table tool diagnostic trolley
 -- @param table? target machine to plug into
 -- @param integer action RMS_DiagnosticTool.ACTION
--- @param string? argument controller whose codes to clear (nil for all) or component to switch
+-- @param string? argument controller whose codes to clear (nil for all), component to switch, or SCAN_IF_NEEDED
 function RMS_DiagnosticRequestEvent.send(tool, target, action, argument)
     g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, argument))
 end

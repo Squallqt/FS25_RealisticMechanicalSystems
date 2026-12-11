@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Smorda"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Tryckluftsblåsare"/>
         <text name="rms_air_blower_no_vehicle" text="Inget fordon inom rengöringsavstånd"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Reversibel fläkt"/>
         <text name="rms_diagnostic_open" text="Använd diagnosutrustningen"/>
         <text name="rms_diagnostic_menu" text="Diagnosmeny"/>
-        <text name="rms_diagnostic_menu_connection" text="Anslutning"/>
         <text name="rms_diagnostic_menu_scan" text="Skanning av alla system"/>
         <text name="rms_diagnostic_menu_measurements" text="Mätvärden"/>
-        <text name="rms_diagnostic_measurements_hint" text="Välj en styrenhet i listan för att läsa av dess mätvärden i realtid"/>
         <text name="rms_diagnostic_menu_maintenance" text="Underhållsdata"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Med AdBlue eller partikelfilter krävs motorolja %s."/>
         <text name="rms_diagnostic_connect" text="Anslut"/>
         <text name="rms_diagnostic_disconnect" text="Koppla från"/>
-        <text name="rms_diagnostic_licence_end" text="Licensen löper ut: %s, år %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licensen har gått ut"/>
         <text name="rms_diagnostic_licence_renew" text="Förnya licensen (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licensen har gått ut: den tekniska informationen om den här koden är inte längre tillgänglig. Förnya licensen för att få tillbaka den."/>
-        <text name="rms_diagnostic_connection_hint" text="Välj en maskin i listan och klicka på Anslut"/>
         <text name="rms_diagnostic_reach" text="Räckvidd: %s"/>
         <text name="rms_diagnostic_no_machine" text="Ingen av gårdens maskiner inom 4 m från vagnen"/>
         <text name="rms_diagnostic_state_ok" text="Redo att anslutas"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="I rörelse: stanna maskinen för att ansluta den"/>
         <text name="rms_diagnostic_state_electronics" text="Ingen styrenhet: inget att läsa av på den här maskinen"/>
         <text name="rms_diagnostic_state_busy" text="En annan vagns diagnosutrustning är ansluten"/>
-        <text name="rms_diagnostic_plug_title" text="Anslutning: diagnosuttag"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Uttag:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9-polig, J1939-nät"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Maskin:"/>
-        <text name="rms_diagnostic_plug_machine" text="Stillastående"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Avläsning:"/>
-        <text name="rms_diagnostic_plug_reading" text="Tändningen på"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Anslut inte diagnosutrustningen till en maskin i rörelse."/>
-        <text name="rms_diagnostic_plug_note_power" text="Motorn kan vara avstängd: bara maskinens batteri får inte vara frånkopplat."/>
         <text name="rms_diagnostic_scan_idle" text="Starta skanningen för att läsa av maskinens styrenheter."/>
         <text name="rms_diagnostic_no_current" text="Ingen styrenhet svarar: ingen ström."/>
         <text name="rms_diagnostic_scan_running" text="Skanning pågår: %d av %d system"/>
-        <text name="rms_diagnostic_scan_done" text="Systemskanning klar."/>
         <text name="rms_diagnostic_scan_interrupted" text="Skanning avbruten: maskinen tappade strömmen."/>
         <text name="rms_diagnostic_detected" text="Hittade system: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spänning: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Inaktiv felkod"/>
         <text name="rms_diagnostic_legend_system_active" text="Med aktiva felkoder"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Utan aktiva felkoder"/>
-        <text name="rms_diagnostic_clear_button" text="Radera koder"/>
         <text name="rms_diagnostic_warning" text="VARNING"/>
         <text name="rms_diagnostic_clear_warning" text="Alla felkoder raderas ur minnet i styrenheten."/>
         <text name="rms_diagnostic_clear_warning_all" text="Alla felkoder raderas ur minnet i alla styrenheter."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Raderade koder"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen skanning"/>
-        <text name="rms_diagnostic_scan_start" text="Starta skanning"/>
-        <text name="rms_diagnostic_scan_again" text="Skanna igen"/>
         <text name="rms_diagnostic_freeze" text="Frysbildsdata"/>
         <text name="rms_diagnostic_freeze_date" text="Datum (senaste förekomst)"/>
         <text name="rms_diagnostic_freeze_time" text="Klockslag (senaste förekomst)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Fordonets hastighet"/>
         <text name="rms_diagnostic_help" text="Hjälp och komponenter för felkoden"/>
         <text name="rms_diagnostic_troubleshooting" text="Felsökning för felkoden"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Steg %d: kontrollera själv"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Steg %d: låt inspektera"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Fel hittat"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Belysning"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Stäng av"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Växellåda i neutralläge"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motorn i gång"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Kylvätska över %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Starta"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Stoppa"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering behövs inte."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Automatisk regenerering: motorn utför den själv."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Partikelfiltret är mättat: starta regenereringen."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Starta motorn för att utföra regenereringen."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Lägg växellådan i neutralläge för att utföra regenereringen."/>
         <text name="rms_diagnostic_menu_actuation" text="Aktivering av komponenter"/>
-        <text name="rms_diagnostic_actuation_hint" text="Välj en komponent att styra."/>
         <text name="rms_diagnostic_actuation_instruction" text="Tryck på knapparna för att styra komponenten och kontrollera att den fungerar korrekt."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Villkor: motorn avstängd, maskinen stillastående."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Villkor: motorn i gång, maskinen stillastående."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Aktivera"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Avaktivera"/>
         <text name="rms_diagnostic_menu_symptoms" text="Felsökning efter symtom"/>
+        <text name="rms_diagnostic_menu_system_data" text="Tekniska systemdata"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Kopplingsscheman"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Tekniska fordonsdata"/>
+        <text name="rms_diagnostic_menu_releases" text="Tekniska meddelanden och procedurer"/>
+        <text name="rms_diagnostic_menu_guides" text="Guider för komponentbyte"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Reparationstider"/>
+        <text name="rms_diagnostic_licence_days" text="Licensdagar: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktor"/>
+        <text name="rms_diagnostic_category_harvest" text="Skördemaskiner"/>
+        <text name="rms_diagnostic_category_implement" text="Självgående och bogserade redskap"/>
+        <text name="rms_diagnostic_manual" text="MANUELL"/>
+        <text name="rms_diagnostic_families" text="Familjer"/>
+        <text name="rms_diagnostic_all" text="ALLA"/>
+        <text name="rms_diagnostic_model_hint" text="Välj en modell i listan (Alternativ: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Systemval"/>
+        <text name="rms_diagnostic_types" text="Typer"/>
+        <text name="rms_diagnostic_main_systems" text="HUVUDSYSTEM"/>
+        <text name="rms_diagnostic_special_functions" text="Specialfunktioner (genvägar)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Manuell diagnos"/>
+        <text name="rms_diagnostic_system_hint" text="Välj ett system i listan och klicka på Anslut (Alternativ: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Sök..."/>
+        <text name="rms_diagnostic_detecting" text="IDENTIFIERAR SYSTEM..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Systemskanning klar. Välj ett system och tryck på Anslut för att fortsätta."/>
+        <text name="rms_diagnostic_collapse_all" text="Fäll ihop alla felkoder"/>
+        <text name="rms_diagnostic_expand_all" text="Fäll ut alla felkoder"/>
+        <text name="rms_diagnostic_action_hint" text="Välj önskad åtgärd"/>
+        <text name="rms_diagnostic_tile_read" text="Avläsning av felkoder"/>
+        <text name="rms_diagnostic_tile_clear" text="Radering av felkoder"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnos"/>
+        <text name="rms_diagnostic_codes_stored" text="Felkod(er) i minnet: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Val av mätvärden"/>
+        <text name="rms_diagnostic_measurement_hint" text="Välj de mätvärden som ska visas (Totalt: %d / Valda: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Välj alla mätvärden"/>
+        <text name="rms_diagnostic_groups" text="Grupper"/>
+        <text name="rms_diagnostic_group_pressure" text="Tryck"/>
+        <text name="rms_diagnostic_group_temperature" text="Temperatur"/>
+        <text name="rms_diagnostic_group_angular" text="Vinkelhastighet"/>
+        <text name="rms_diagnostic_group_voltage" text="Spänning"/>
+        <text name="rms_diagnostic_group_percent" text="Procent"/>
+        <text name="rms_diagnostic_group_level" text="Nivå"/>
+        <text name="rms_diagnostic_group_speed" text="Hastighet"/>
+        <text name="rms_diagnostic_group_time" text="Tid"/>
+        <text name="rms_diagnostic_initial_conditions" text="Startvillkor:"/>
+        <text name="rms_diagnostic_gear_position" text="Växellådans läge"/>
+        <text name="rms_diagnostic_gear_neutral" text="Neutralläge"/>
+        <text name="rms_diagnostic_gear_engaged" text="Växel ilagd"/>
+        <text name="rms_diagnostic_machine_type" text="Fordonstyp: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Välj en annan motortyp"/>
+        <text name="rms_diagnostic_technical_release" text="Visa tekniskt meddelande"/>
+        <text name="rms_diagnostic_select_all_services" text="Välj alla servicetillfällen"/>
+        <text name="rms_diagnostic_next_service" text="Nästa service: %s, om %s"/>
+        <text name="rms_diagnostic_step" text="Steg %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMATION"/>
         <text name="rms_diagnostic_symptoms_hint" text="Välj ett symtom i listan för att se var orsaken ska sökas"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Steg %d: testa med diagnosutrustningen"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Motorn startar trögt eller inte alls"/>
         <text name="rms_diagnostic_symptom_irregular" text="Motorn går ojämnt eller stannar"/>
         <text name="rms_diagnostic_symptom_power" text="Motorn saknar effekt"/>

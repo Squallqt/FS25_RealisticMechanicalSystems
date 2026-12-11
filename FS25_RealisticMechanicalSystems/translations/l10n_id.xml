@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Dilumasi"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Peniup Udara Bertekanan"/>
         <text name="rms_air_blower_no_vehicle" text="Tidak ada kendaraan dalam jangkauan pembersihan"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Kipas Reversibel"/>
         <text name="rms_diagnostic_open" text="Gunakan alat diagnostik"/>
         <text name="rms_diagnostic_menu" text="Menu Diagnostik"/>
-        <text name="rms_diagnostic_menu_connection" text="Sambungan"/>
         <text name="rms_diagnostic_menu_scan" text="Pindai Semua Sistem"/>
         <text name="rms_diagnostic_menu_measurements" text="Pengukuran"/>
-        <text name="rms_diagnostic_measurements_hint" text="Pilih unit kontrol dari daftar untuk membaca pengukuran langsungnya"/>
         <text name="rms_diagnostic_menu_maintenance" text="Data Perawatan"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Dengan AdBlue atau filter partikulat, gunakan oli mesin %s."/>
         <text name="rms_diagnostic_connect" text="Hubungkan"/>
         <text name="rms_diagnostic_disconnect" text="Putuskan"/>
-        <text name="rms_diagnostic_licence_end" text="Lisensi berakhir: %s, tahun %d"/>
         <text name="rms_diagnostic_licence_expired" text="Lisensi kedaluwarsa"/>
         <text name="rms_diagnostic_licence_renew" text="Perpanjang lisensi (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisensi kedaluwarsa: informasi teknis kode ini tidak lagi tersedia. Perpanjang lisensi untuk mendapatkannya kembali."/>
-        <text name="rms_diagnostic_connection_hint" text="Pilih mesin dari daftar lalu klik Hubungkan"/>
         <text name="rms_diagnostic_reach" text="Jangkauan: %s"/>
         <text name="rms_diagnostic_no_machine" text="Tidak ada mesin pertanian dalam jarak 4 m dari troli"/>
         <text name="rms_diagnostic_state_ok" text="Siap Dihubungkan"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="Sedang bergerak: hentikan mesin untuk menghubungkannya"/>
         <text name="rms_diagnostic_state_electronics" text="Tanpa unit kontrol: tidak ada yang bisa dibaca pada mesin ini"/>
         <text name="rms_diagnostic_state_busy" text="Alat dari troli lain sedang terhubung"/>
-        <text name="rms_diagnostic_plug_title" text="Sambungan: Soket Diagnostik"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Soket:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9 pin, jaringan J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Mesin:"/>
-        <text name="rms_diagnostic_plug_machine" text="Berhenti"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Pembacaan:"/>
-        <text name="rms_diagnostic_plug_reading" text="Kontak menyala"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Jangan hubungkan alat ke mesin yang sedang bergerak."/>
-        <text name="rms_diagnostic_plug_note_power" text="Mesin tidak perlu dihidupkan: cukup pastikan baterainya tidak terputus."/>
         <text name="rms_diagnostic_scan_idle" text="Mulai pemindaian untuk membaca unit kontrol mesin."/>
         <text name="rms_diagnostic_no_current" text="Tidak ada unit kontrol yang merespons: tidak ada arus listrik."/>
         <text name="rms_diagnostic_scan_running" text="Pemindaian berlangsung: %d dari %d sistem"/>
-        <text name="rms_diagnostic_scan_done" text="Pemindaian sistem selesai."/>
         <text name="rms_diagnostic_scan_interrupted" text="Pemindaian terhenti: mesin kehilangan arus listrik."/>
         <text name="rms_diagnostic_detected" text="Sistem Terdeteksi: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tegangan: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Kode Kesalahan Nonaktif"/>
         <text name="rms_diagnostic_legend_system_active" text="Dengan Kode Aktif"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Tanpa Kode Aktif"/>
-        <text name="rms_diagnostic_clear_button" text="Hapus kode"/>
         <text name="rms_diagnostic_warning" text="PERINGATAN"/>
         <text name="rms_diagnostic_clear_warning" text="Semua kode kesalahan akan dihapus dari memori unit kontrol."/>
         <text name="rms_diagnostic_clear_warning_all" text="Semua kode kesalahan akan dihapus dari memori semua unit kontrol."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Kode yang Dihapus"/>
         <text name="rms_diagnostic_log_inactive" text="%s, tidak aktif"/>
         <text name="rms_diagnostic_no_scan" text="Belum Ada Pemindaian"/>
-        <text name="rms_diagnostic_scan_start" text="Mulai pemindaian"/>
-        <text name="rms_diagnostic_scan_again" text="Pindai ulang"/>
         <text name="rms_diagnostic_freeze" text="Data Freeze Frame"/>
         <text name="rms_diagnostic_freeze_date" text="Tanggal (Kejadian Terakhir)"/>
         <text name="rms_diagnostic_freeze_time" text="Waktu (Kejadian Terakhir)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Kecepatan Kendaraan"/>
         <text name="rms_diagnostic_help" text="Bantuan dan Komponen Kode"/>
         <text name="rms_diagnostic_troubleshooting" text="Pemecahan Masalah Kode"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Langkah %d: periksa sendiri"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Langkah %d: minta inspeksi"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Kerusakan ditemukan"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Lampu"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Matikan"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Transmisi pada posisi netral"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Mesin menyala"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Cairan pendingin di atas %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Mulai"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Hentikan"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerasi tidak diperlukan."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Regenerasi otomatis: mesin melakukannya sendiri."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Filter partikulat jenuh: mulai regenerasi."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Nyalakan mesin untuk melakukan regenerasi."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Pindahkan transmisi ke posisi netral untuk melakukan regenerasi."/>
         <text name="rms_diagnostic_menu_actuation" text="Aktivasi komponen"/>
-        <text name="rms_diagnostic_actuation_hint" text="Pilih komponen yang akan dikendalikan."/>
         <text name="rms_diagnostic_actuation_instruction" text="Tekan tombol untuk mengendalikan komponen dan periksa apakah komponen bekerja dengan benar."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Syarat: mesin mati, kendaraan berhenti."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Syarat: mesin menyala, kendaraan berhenti."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Aktifkan"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Nonaktifkan"/>
         <text name="rms_diagnostic_menu_symptoms" text="Pemecahan masalah berdasarkan gejala"/>
+        <text name="rms_diagnostic_menu_system_data" text="Data teknis sistem"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Diagram"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Data teknis kendaraan"/>
+        <text name="rms_diagnostic_menu_releases" text="Buletin teknis dan prosedur"/>
+        <text name="rms_diagnostic_menu_guides" text="Panduan penggantian komponen"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Waktu perbaikan"/>
+        <text name="rms_diagnostic_licence_days" text="Hari lisensi: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktor"/>
+        <text name="rms_diagnostic_category_harvest" text="Peralatan panen"/>
+        <text name="rms_diagnostic_category_implement" text="Mesin swagerak dan peralatan tarik"/>
+        <text name="rms_diagnostic_manual" text="MANUAL"/>
+        <text name="rms_diagnostic_families" text="Keluarga"/>
+        <text name="rms_diagnostic_all" text="SEMUA"/>
+        <text name="rms_diagnostic_model_hint" text="Pilih model dari daftar (Opsi: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Pemilihan sistem"/>
+        <text name="rms_diagnostic_types" text="Jenis"/>
+        <text name="rms_diagnostic_main_systems" text="SISTEM UTAMA"/>
+        <text name="rms_diagnostic_special_functions" text="Fungsi khusus (pintasan)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Diagnosis manual"/>
+        <text name="rms_diagnostic_system_hint" text="Pilih sistem dari daftar lalu klik Hubungkan (Opsi: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Cari..."/>
+        <text name="rms_diagnostic_detecting" text="MENDETEKSI SISTEM..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Pemindaian sistem selesai. Pilih sistem lalu tekan Hubungkan untuk melanjutkan."/>
+        <text name="rms_diagnostic_collapse_all" text="Ciutkan semua kode kesalahan"/>
+        <text name="rms_diagnostic_expand_all" text="Bentangkan semua kode kesalahan"/>
+        <text name="rms_diagnostic_action_hint" text="Pilih tindakan yang diinginkan"/>
+        <text name="rms_diagnostic_tile_read" text="Pembacaan kode kesalahan"/>
+        <text name="rms_diagnostic_tile_clear" text="Penghapusan kode kesalahan"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnosis"/>
+        <text name="rms_diagnostic_codes_stored" text="Kode kesalahan tersimpan di memori: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Pemilihan pengukuran"/>
+        <text name="rms_diagnostic_measurement_hint" text="Pilih pengukuran yang ingin ditampilkan (Total: %d / Terpilih: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Pilih semua pengukuran"/>
+        <text name="rms_diagnostic_groups" text="Grup"/>
+        <text name="rms_diagnostic_group_pressure" text="Tekanan"/>
+        <text name="rms_diagnostic_group_temperature" text="Suhu"/>
+        <text name="rms_diagnostic_group_angular" text="Kecepatan sudut"/>
+        <text name="rms_diagnostic_group_voltage" text="Tegangan"/>
+        <text name="rms_diagnostic_group_percent" text="Persentase"/>
+        <text name="rms_diagnostic_group_level" text="Level"/>
+        <text name="rms_diagnostic_group_speed" text="Kecepatan"/>
+        <text name="rms_diagnostic_group_time" text="Waktu"/>
+        <text name="rms_diagnostic_initial_conditions" text="Kondisi awal:"/>
+        <text name="rms_diagnostic_gear_position" text="Posisi transmisi"/>
+        <text name="rms_diagnostic_gear_neutral" text="Netral"/>
+        <text name="rms_diagnostic_gear_engaged" text="Masuk gigi"/>
+        <text name="rms_diagnostic_machine_type" text="Jenis kendaraan: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Pilih jenis mesin lain"/>
+        <text name="rms_diagnostic_technical_release" text="Tampilkan buletin teknis"/>
+        <text name="rms_diagnostic_select_all_services" text="Pilih semua servis"/>
+        <text name="rms_diagnostic_next_service" text="Servis berikutnya: %s, dalam %s"/>
+        <text name="rms_diagnostic_step" text="Langkah %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMASI"/>
         <text name="rms_diagnostic_symptoms_hint" text="Pilih gejala dari daftar untuk melihat di mana mencari penyebabnya"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Langkah %d: uji dengan alat diagnostik"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Mesin sulit hidup atau tidak mau hidup"/>
         <text name="rms_diagnostic_symptom_irregular" text="Mesin berjalan tidak rata atau mati"/>
         <text name="rms_diagnostic_symptom_power" text="Mesin kurang tenaga"/>

@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="주입 완료"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="에어 블로워"/>
         <text name="rms_air_blower_no_vehicle" text="청소 범위 내에 차량이 없습니다"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="리버서블 팬"/>
         <text name="rms_diagnostic_open" text="진단 장비 사용"/>
         <text name="rms_diagnostic_menu" text="진단 메뉴"/>
-        <text name="rms_diagnostic_menu_connection" text="연결"/>
         <text name="rms_diagnostic_menu_scan" text="전체 시스템 스캔"/>
         <text name="rms_diagnostic_menu_measurements" text="측정값"/>
-        <text name="rms_diagnostic_measurements_hint" text="목록에서 제어 장치를 선택하여 실시간 측정값을 판독하십시오"/>
         <text name="rms_diagnostic_menu_maintenance" text="정비 데이터"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue나 매연저감 필터가 있는 엔진에는 %s 엔진 오일이 필요합니다."/>
         <text name="rms_diagnostic_connect" text="연결"/>
         <text name="rms_diagnostic_disconnect" text="연결 해제"/>
-        <text name="rms_diagnostic_licence_end" text="라이선스 만료: %s, %d년차"/>
         <text name="rms_diagnostic_licence_expired" text="라이선스 만료됨"/>
         <text name="rms_diagnostic_licence_renew" text="라이선스 갱신 (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="라이선스 만료됨: 이 코드의 기술 정보를 더 이상 사용할 수 없습니다. 라이선스를 갱신하면 다시 볼 수 있습니다."/>
-        <text name="rms_diagnostic_connection_hint" text="목록에서 기계를 선택하고 연결을 클릭하십시오"/>
         <text name="rms_diagnostic_reach" text="연결 범위: %s"/>
         <text name="rms_diagnostic_no_machine" text="카트에서 4 m 이내에 농장 기계가 없습니다"/>
         <text name="rms_diagnostic_state_ok" text="연결 준비 완료"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="이동 중: 연결하려면 기계를 정지하십시오"/>
         <text name="rms_diagnostic_state_electronics" text="제어 장치 없음: 이 기계에는 판독할 항목이 없습니다"/>
         <text name="rms_diagnostic_state_busy" text="다른 카트의 진단 장비가 연결되어 있습니다"/>
-        <text name="rms_diagnostic_plug_title" text="연결: 진단 소켓"/>
-        <text name="rms_diagnostic_plug_socket_label" text="소켓:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9핀, J1939 네트워크"/>
-        <text name="rms_diagnostic_plug_machine_label" text="기계:"/>
-        <text name="rms_diagnostic_plug_machine" text="정지 상태"/>
-        <text name="rms_diagnostic_plug_reading_label" text="판독:"/>
-        <text name="rms_diagnostic_plug_reading" text="점화 스위치 ON"/>
-        <text name="rms_diagnostic_plug_note_moving" text="움직이는 기계에 진단 장비를 연결하지 마십시오."/>
-        <text name="rms_diagnostic_plug_note_power" text="엔진은 꺼져 있어도 됩니다: 기계의 배터리만 차단되지 않으면 됩니다."/>
         <text name="rms_diagnostic_scan_idle" text="스캔을 시작하여 기계의 제어 장치를 판독하십시오."/>
         <text name="rms_diagnostic_no_current" text="응답하는 제어 장치가 없습니다: 전류가 없습니다."/>
         <text name="rms_diagnostic_scan_running" text="스캔 중: %d/%d 시스템"/>
-        <text name="rms_diagnostic_scan_done" text="시스템 스캔이 완료되었습니다."/>
         <text name="rms_diagnostic_scan_interrupted" text="스캔 중단: 기계의 전원이 끊겼습니다."/>
         <text name="rms_diagnostic_detected" text="감지된 시스템: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="전압: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="비활성 고장 코드"/>
         <text name="rms_diagnostic_legend_system_active" text="활성 고장 코드 있음"/>
         <text name="rms_diagnostic_legend_system_inactive" text="활성 고장 코드 없음"/>
-        <text name="rms_diagnostic_clear_button" text="코드 지우기"/>
         <text name="rms_diagnostic_warning" text="경고"/>
         <text name="rms_diagnostic_clear_warning" text="제어 장치의 메모리에서 고장 코드가 모두 지워집니다."/>
         <text name="rms_diagnostic_clear_warning_all" text="모든 제어 장치의 메모리에서 고장 코드가 모두 지워집니다."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="지운 코드"/>
         <text name="rms_diagnostic_log_inactive" text="%s, 비활성"/>
         <text name="rms_diagnostic_no_scan" text="스캔 없음"/>
-        <text name="rms_diagnostic_scan_start" text="스캔 시작"/>
-        <text name="rms_diagnostic_scan_again" text="다시 스캔"/>
         <text name="rms_diagnostic_freeze" text="프리즈 프레임 데이터"/>
         <text name="rms_diagnostic_freeze_date" text="날짜(마지막 발생)"/>
         <text name="rms_diagnostic_freeze_time" text="시각(마지막 발생)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="차량 속도"/>
         <text name="rms_diagnostic_help" text="코드 도움말 및 구성품"/>
         <text name="rms_diagnostic_troubleshooting" text="코드 문제 해결"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="%d단계: 직접 확인"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="%d단계: 점검 요청"/>
         <text name="rms_diagnostic_troubleshooting_found" text="고장 확인됨"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="조명"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="끄기"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="변속기 중립"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="엔진 작동 중"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="열 교환액 온도 %s 초과"/>
-        <text name="rms_diagnostic_regeneration_start" text="시작"/>
-        <text name="rms_diagnostic_regeneration_stop" text="정지"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="재생이 필요하지 않습니다."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="자동 재생: 엔진이 스스로 수행합니다."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="매연저감 필터 포화: 재생을 시작하십시오."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="재생을 하려면 엔진을 시동하십시오."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="재생을 하려면 변속기를 중립에 두십시오."/>
         <text name="rms_diagnostic_menu_actuation" text="부품 작동"/>
-        <text name="rms_diagnostic_actuation_hint" text="제어할 부품을 선택하십시오."/>
         <text name="rms_diagnostic_actuation_instruction" text="버튼을 눌러 부품을 제어하고 올바르게 작동하는지 확인하십시오."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="조건: 엔진 정지, 기계 정지 상태."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="조건: 엔진 작동 중, 기계 정지 상태."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="작동"/>
         <text name="rms_diagnostic_actuation_deactivate" text="해제"/>
         <text name="rms_diagnostic_menu_symptoms" text="증상별 문제 해결"/>
+        <text name="rms_diagnostic_menu_system_data" text="시스템 기술 데이터"/>
+        <text name="rms_diagnostic_menu_diagrams" text="배선도"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="차량 기술 데이터"/>
+        <text name="rms_diagnostic_menu_releases" text="기술 공지 및 절차"/>
+        <text name="rms_diagnostic_menu_guides" text="부품 교체 가이드"/>
+        <text name="rms_diagnostic_menu_repair_times" text="수리 시간"/>
+        <text name="rms_diagnostic_licence_days" text="라이선스 남은 일수: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="트랙터"/>
+        <text name="rms_diagnostic_category_harvest" text="수확 장비"/>
+        <text name="rms_diagnostic_category_implement" text="자주식 및 견인식 작업기"/>
+        <text name="rms_diagnostic_manual" text="수동"/>
+        <text name="rms_diagnostic_families" text="계열"/>
+        <text name="rms_diagnostic_all" text="전체"/>
+        <text name="rms_diagnostic_model_hint" text="목록에서 모델을 선택하십시오 (옵션: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="시스템 선택"/>
+        <text name="rms_diagnostic_types" text="유형"/>
+        <text name="rms_diagnostic_main_systems" text="주요 시스템"/>
+        <text name="rms_diagnostic_special_functions" text="특수 기능 (바로 가기)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="수동 진단"/>
+        <text name="rms_diagnostic_system_hint" text="목록에서 시스템을 선택하고 연결을 클릭하십시오 (옵션: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="검색..."/>
+        <text name="rms_diagnostic_detecting" text="시스템 감지 중..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="시스템 스캔이 완료되었습니다. 시스템을 선택하고 연결을 눌러 계속하십시오."/>
+        <text name="rms_diagnostic_collapse_all" text="모든 고장 코드 접기"/>
+        <text name="rms_diagnostic_expand_all" text="모든 고장 코드 펼치기"/>
+        <text name="rms_diagnostic_action_hint" text="원하는 작업을 선택하십시오"/>
+        <text name="rms_diagnostic_tile_read" text="고장 코드 읽기"/>
+        <text name="rms_diagnostic_tile_clear" text="고장 코드 삭제"/>
+        <text name="rms_diagnostic_diagnosis" text="진단"/>
+        <text name="rms_diagnostic_codes_stored" text="메모리에 저장된 고장 코드: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="측정값 선택"/>
+        <text name="rms_diagnostic_measurement_hint" text="표시할 측정값을 선택하십시오 (전체: %d / 선택: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="모든 측정값 선택"/>
+        <text name="rms_diagnostic_groups" text="그룹"/>
+        <text name="rms_diagnostic_group_pressure" text="압력"/>
+        <text name="rms_diagnostic_group_temperature" text="온도"/>
+        <text name="rms_diagnostic_group_angular" text="각속도"/>
+        <text name="rms_diagnostic_group_voltage" text="전압"/>
+        <text name="rms_diagnostic_group_percent" text="백분율"/>
+        <text name="rms_diagnostic_group_level" text="레벨"/>
+        <text name="rms_diagnostic_group_speed" text="속도"/>
+        <text name="rms_diagnostic_group_time" text="시간"/>
+        <text name="rms_diagnostic_initial_conditions" text="초기 조건:"/>
+        <text name="rms_diagnostic_gear_position" text="변속기 위치"/>
+        <text name="rms_diagnostic_gear_neutral" text="중립"/>
+        <text name="rms_diagnostic_gear_engaged" text="기어 체결"/>
+        <text name="rms_diagnostic_machine_type" text="차량 유형: %s"/>
+        <text name="rms_diagnostic_other_engine" text="다른 엔진 유형 선택"/>
+        <text name="rms_diagnostic_technical_release" text="기술 공지 표시"/>
+        <text name="rms_diagnostic_select_all_services" text="모든 정비 선택"/>
+        <text name="rms_diagnostic_next_service" text="다음 정비: %s, %s 후"/>
+        <text name="rms_diagnostic_step" text="%d단계: %s"/>
+        <text name="rms_diagnostic_information" text="정보"/>
         <text name="rms_diagnostic_symptoms_hint" text="목록에서 증상을 선택하여 원인을 찾을 곳을 확인하십시오"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="%d단계: 진단 장비로 테스트"/>
         <text name="rms_diagnostic_symptom_hard_start" text="엔진 시동이 잘 걸리지 않거나 걸리지 않음"/>
         <text name="rms_diagnostic_symptom_irregular" text="엔진이 불규칙하게 돌거나 꺼짐"/>
         <text name="rms_diagnostic_symptom_power" text="엔진 출력 부족"/>

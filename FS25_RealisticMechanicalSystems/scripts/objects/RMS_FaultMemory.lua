@@ -179,6 +179,7 @@ function RMS_FaultMemory.clearInactive(vehicle, ecu)
     if count > 0 then
         spec.faultMemory = next(kept) ~= nil and kept or nil
         markDirty(vehicle)
+        RMS_DiagnosticTool.forgetClearedCodes(vehicle)
     end
     return count
 end

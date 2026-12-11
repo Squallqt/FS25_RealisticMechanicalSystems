@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Gesmeerd"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Persluchtblazer"/>
         <text name="rms_air_blower_no_vehicle" text="Geen voertuig binnen reinigingsbereik"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Omkeerbare ventilator"/>
         <text name="rms_diagnostic_open" text="Diagnoseapparatuur gebruiken"/>
         <text name="rms_diagnostic_menu" text="Diagnosemenu"/>
-        <text name="rms_diagnostic_menu_connection" text="Aansluiting"/>
         <text name="rms_diagnostic_menu_scan" text="Scan van alle systemen"/>
         <text name="rms_diagnostic_menu_measurements" text="Metingen"/>
-        <text name="rms_diagnostic_measurements_hint" text="Kies een regeleenheid uit de lijst om de metingen live uit te lezen"/>
         <text name="rms_diagnostic_menu_maintenance" text="Onderhoudsgegevens"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Met AdBlue of een roetfilter is motorolie %s nodig."/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Loskoppelen"/>
-        <text name="rms_diagnostic_licence_end" text="Einde licentie: %s, jaar %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licentie verlopen"/>
         <text name="rms_diagnostic_licence_renew" text="Licentie verlengen (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licentie verlopen: de technische informatie bij deze code is niet meer beschikbaar. Verleng de licentie om ze terug te krijgen."/>
-        <text name="rms_diagnostic_connection_hint" text="Kies een machine uit de lijst en klik op Verbinden"/>
         <text name="rms_diagnostic_reach" text="Bereik: %s"/>
         <text name="rms_diagnostic_no_machine" text="Geen machine van de boerderij binnen 4 m van de kar"/>
         <text name="rms_diagnostic_state_ok" text="Klaar om aan te sluiten"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="In beweging: zet de machine stil om ze aan te sluiten"/>
         <text name="rms_diagnostic_state_electronics" text="Geen regeleenheid: niets uit te lezen op deze machine"/>
         <text name="rms_diagnostic_state_busy" text="De diagnoseapparatuur van een andere kar is aangesloten"/>
-        <text name="rms_diagnostic_plug_title" text="Aansluiting: diagnoseaansluiting"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Aansluiting:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9-polig, J1939-netwerk"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Machine:"/>
-        <text name="rms_diagnostic_plug_machine" text="Stilstaand"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Uitlezen:"/>
-        <text name="rms_diagnostic_plug_reading" text="Met contact aan"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Sluit de diagnoseapparatuur niet aan op een rijdende machine."/>
-        <text name="rms_diagnostic_plug_note_power" text="De motor mag uit blijven: alleen de accu van de machine mag niet uitgeschakeld zijn."/>
         <text name="rms_diagnostic_scan_idle" text="Start de scan om de regeleenheden van de machine uit te lezen."/>
         <text name="rms_diagnostic_no_current" text="Geen enkele regeleenheid reageert: geen stroom."/>
         <text name="rms_diagnostic_scan_running" text="Scan bezig: %d van %d systemen"/>
-        <text name="rms_diagnostic_scan_done" text="Systeemscan voltooid."/>
         <text name="rms_diagnostic_scan_interrupted" text="Scan onderbroken: de machine heeft geen stroom meer."/>
         <text name="rms_diagnostic_detected" text="Gevonden systemen: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spanning: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Inactieve foutcode"/>
         <text name="rms_diagnostic_legend_system_active" text="Met actieve codes"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Zonder actieve codes"/>
-        <text name="rms_diagnostic_clear_button" text="Codes wissen"/>
         <text name="rms_diagnostic_warning" text="WAARSCHUWING"/>
         <text name="rms_diagnostic_clear_warning" text="Alle foutcodes worden uit het geheugen van de regeleenheid gewist."/>
         <text name="rms_diagnostic_clear_warning_all" text="Alle foutcodes worden uit het geheugen van alle regeleenheden gewist."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Gewiste codes"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inactief"/>
         <text name="rms_diagnostic_no_scan" text="Geen scan"/>
-        <text name="rms_diagnostic_scan_start" text="Scan starten"/>
-        <text name="rms_diagnostic_scan_again" text="Opnieuw scannen"/>
         <text name="rms_diagnostic_freeze" text="Freeze Frame-gegevens"/>
         <text name="rms_diagnostic_freeze_date" text="Datum (laatste optreden)"/>
         <text name="rms_diagnostic_freeze_time" text="Tijdstip (laatste optreden)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Voertuigsnelheid"/>
         <text name="rms_diagnostic_help" text="Hulp en onderdelen van de foutcode"/>
         <text name="rms_diagnostic_troubleshooting" text="Probleemoplossing van de foutcode"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Stap %d: zelf controleren"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Stap %d: laten inspecteren"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Defect gevonden"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Verlichting"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Uitschakelen"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Versnellingsbak in neutraal"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor draait"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Koelvloeistof boven %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Starten"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Stoppen"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regeneratie niet nodig."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Automatische regeneratie: de motor voert die zelf uit."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Roetfilter verzadigd: start de regeneratie."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Start de motor om de regeneratie uit te voeren."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Zet de versnellingsbak in neutraal om de regeneratie uit te voeren."/>
         <text name="rms_diagnostic_menu_actuation" text="Componenten aansturen"/>
-        <text name="rms_diagnostic_actuation_hint" text="Kies een component om aan te sturen."/>
         <text name="rms_diagnostic_actuation_instruction" text="Druk op de knoppen om de component aan te sturen en controleer of hij goed werkt."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Voorwaarde: motor uit, machine stilstaand."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Voorwaarde: motor draait, machine stilstaand."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Activeren"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Deactiveren"/>
         <text name="rms_diagnostic_menu_symptoms" text="Probleemoplossing op symptoom"/>
+        <text name="rms_diagnostic_menu_system_data" text="Technische systeemgegevens"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Schema's"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Technische voertuiggegevens"/>
+        <text name="rms_diagnostic_menu_releases" text="Technische bulletins en procedures"/>
+        <text name="rms_diagnostic_menu_guides" text="Handleidingen voor onderdelenvervanging"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Reparatietijden"/>
+        <text name="rms_diagnostic_licence_days" text="Licentiedagen: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Trekker"/>
+        <text name="rms_diagnostic_category_harvest" text="Oogstmachines"/>
+        <text name="rms_diagnostic_category_implement" text="Zelfrijdende en getrokken werktuigen"/>
+        <text name="rms_diagnostic_manual" text="HANDMATIG"/>
+        <text name="rms_diagnostic_families" text="Families"/>
+        <text name="rms_diagnostic_all" text="ALLE"/>
+        <text name="rms_diagnostic_model_hint" text="Selecteer een model uit de lijst (Opties: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Systeemselectie"/>
+        <text name="rms_diagnostic_types" text="Types"/>
+        <text name="rms_diagnostic_main_systems" text="HOOFDSYSTEMEN"/>
+        <text name="rms_diagnostic_special_functions" text="Speciale functies (snelkoppelingen)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Handmatige diagnose"/>
+        <text name="rms_diagnostic_system_hint" text="Selecteer een systeem uit de lijst en klik op Verbinden (Opties: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Zoeken..."/>
+        <text name="rms_diagnostic_detecting" text="SYSTEMEN DETECTEREN..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Systeemscan voltooid. Selecteer een systeem en druk op Verbinden om verder te gaan."/>
+        <text name="rms_diagnostic_collapse_all" text="Alle foutcodes samenvouwen"/>
+        <text name="rms_diagnostic_expand_all" text="Alle foutcodes uitvouwen"/>
+        <text name="rms_diagnostic_action_hint" text="Selecteer de gewenste actie"/>
+        <text name="rms_diagnostic_tile_read" text="Foutcodes uitlezen"/>
+        <text name="rms_diagnostic_tile_clear" text="Foutcodes wissen"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnose"/>
+        <text name="rms_diagnostic_codes_stored" text="Opgeslagen foutcode(s): %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Selectie van metingen"/>
+        <text name="rms_diagnostic_measurement_hint" text="Selecteer de metingen die u wilt weergeven (Totaal: %d / Geselecteerd: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Alle metingen selecteren"/>
+        <text name="rms_diagnostic_groups" text="Groepen"/>
+        <text name="rms_diagnostic_group_pressure" text="Druk"/>
+        <text name="rms_diagnostic_group_temperature" text="Temperatuur"/>
+        <text name="rms_diagnostic_group_angular" text="Hoeksnelheid"/>
+        <text name="rms_diagnostic_group_voltage" text="Spanning"/>
+        <text name="rms_diagnostic_group_percent" text="Percentage"/>
+        <text name="rms_diagnostic_group_level" text="Niveau"/>
+        <text name="rms_diagnostic_group_speed" text="Snelheid"/>
+        <text name="rms_diagnostic_group_time" text="Tijd"/>
+        <text name="rms_diagnostic_initial_conditions" text="Beginvoorwaarden:"/>
+        <text name="rms_diagnostic_gear_position" text="Stand van de transmissie"/>
+        <text name="rms_diagnostic_gear_neutral" text="Neutraal"/>
+        <text name="rms_diagnostic_gear_engaged" text="In versnelling"/>
+        <text name="rms_diagnostic_machine_type" text="Voertuigtype: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Ander motortype selecteren"/>
+        <text name="rms_diagnostic_technical_release" text="Technisch bulletin tonen"/>
+        <text name="rms_diagnostic_select_all_services" text="Alle onderhoudsbeurten selecteren"/>
+        <text name="rms_diagnostic_next_service" text="Volgende onderhoudsbeurt: %s, over %s"/>
+        <text name="rms_diagnostic_step" text="Stap %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMATIE"/>
         <text name="rms_diagnostic_symptoms_hint" text="Kies een symptoom uit de lijst om te zien waar de oorzaak te zoeken"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Stap %d: testen met de diagnoseapparatuur"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Motor start moeilijk of helemaal niet"/>
         <text name="rms_diagnostic_symptom_irregular" text="Motor loopt onregelmatig of slaat af"/>
         <text name="rms_diagnostic_symptom_power" text="Motor heeft te weinig vermogen"/>

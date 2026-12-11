@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Smurt"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Trykluftblæser"/>
         <text name="rms_air_blower_no_vehicle" text="Intet køretøj inden for rengøringsafstand"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Vendbar ventilator"/>
         <text name="rms_diagnostic_open" text="Brug diagnoseudstyret"/>
         <text name="rms_diagnostic_menu" text="Diagnosemenu"/>
-        <text name="rms_diagnostic_menu_connection" text="Tilslutning"/>
         <text name="rms_diagnostic_menu_scan" text="Scanning af alle systemer"/>
         <text name="rms_diagnostic_menu_measurements" text="Målinger"/>
-        <text name="rms_diagnostic_measurements_hint" text="Vælg en styreenhed på listen for at aflæse dens målinger live"/>
         <text name="rms_diagnostic_menu_maintenance" text="Vedligeholdelsesdata"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Med AdBlue eller partikelfilter skal der bruges motorolie %s."/>
         <text name="rms_diagnostic_connect" text="Tilslut"/>
         <text name="rms_diagnostic_disconnect" text="Afbryd"/>
-        <text name="rms_diagnostic_licence_end" text="Licensen udløber: %s, år %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licensen er udløbet"/>
         <text name="rms_diagnostic_licence_renew" text="Forny licensen (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licensen er udløbet: de tekniske oplysninger om denne kode er ikke længere tilgængelige. Forny licensen for at få dem tilbage."/>
-        <text name="rms_diagnostic_connection_hint" text="Vælg en maskine på listen, og klik på Tilslut"/>
         <text name="rms_diagnostic_reach" text="Rækkevidde: %s"/>
         <text name="rms_diagnostic_no_machine" text="Ingen af gårdens maskiner inden for 4 m af vognen"/>
         <text name="rms_diagnostic_state_ok" text="Klar til tilslutning"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="I bevægelse: stands maskinen for at tilslutte den"/>
         <text name="rms_diagnostic_state_electronics" text="Ingen styreenhed: intet at aflæse på denne maskine"/>
         <text name="rms_diagnostic_state_busy" text="En anden vogns diagnoseudstyr er tilsluttet"/>
-        <text name="rms_diagnostic_plug_title" text="Tilslutning: diagnosestik"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Stik:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9-polet, J1939-net"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Maskine:"/>
-        <text name="rms_diagnostic_plug_machine" text="Stillestående"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Aflæsning:"/>
-        <text name="rms_diagnostic_plug_reading" text="Tændingen slået til"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Tilslut ikke diagnoseudstyret til en maskine i bevægelse."/>
-        <text name="rms_diagnostic_plug_note_power" text="Motoren kan forblive slukket: kun maskinens batteri må ikke være afbrudt."/>
         <text name="rms_diagnostic_scan_idle" text="Start scanningen for at aflæse maskinens styreenheder."/>
         <text name="rms_diagnostic_no_current" text="Ingen styreenhed svarer: ingen strøm."/>
         <text name="rms_diagnostic_scan_running" text="Scanning i gang: %d af %d systemer"/>
-        <text name="rms_diagnostic_scan_done" text="Systemscanning fuldført."/>
         <text name="rms_diagnostic_scan_interrupted" text="Scanning afbrudt: maskinen mistede strømmen."/>
         <text name="rms_diagnostic_detected" text="Fundne systemer: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spænding: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Inaktiv fejlkode"/>
         <text name="rms_diagnostic_legend_system_active" text="Med aktive fejlkoder"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Uden aktive fejlkoder"/>
-        <text name="rms_diagnostic_clear_button" text="Slet koder"/>
         <text name="rms_diagnostic_warning" text="ADVARSEL"/>
         <text name="rms_diagnostic_clear_warning" text="Alle fejlkoder slettes fra hukommelsen i styreenheden."/>
         <text name="rms_diagnostic_clear_warning_all" text="Alle fejlkoder slettes fra hukommelsen i alle styreenheder."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Slettede koder"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen scanning"/>
-        <text name="rms_diagnostic_scan_start" text="Start scanning"/>
-        <text name="rms_diagnostic_scan_again" text="Scan igen"/>
         <text name="rms_diagnostic_freeze" text="Fryserammedata"/>
         <text name="rms_diagnostic_freeze_date" text="Dato (seneste forekomst)"/>
         <text name="rms_diagnostic_freeze_time" text="Klokkeslæt (seneste forekomst)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Køretøjets hastighed"/>
         <text name="rms_diagnostic_help" text="Hjælp og komponenter til fejlkoden"/>
         <text name="rms_diagnostic_troubleshooting" text="Fejlfinding for fejlkoden"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Trin %d: kontrollér selv"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Trin %d: få inspiceret"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Fejl fundet"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Lys"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Sluk"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Gearkasse i frigear"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motoren kører"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Kølevæske over %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Start"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Stop"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering ikke nødvendig."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Automatisk regenerering: motoren udfører den selv."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Partikelfilteret er mættet: start regenereringen."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Start motoren for at udføre regenereringen."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Sæt gearkassen i frigear for at udføre regenereringen."/>
         <text name="rms_diagnostic_menu_actuation" text="Aktivering af komponenter"/>
-        <text name="rms_diagnostic_actuation_hint" text="Vælg en komponent, der skal styres."/>
         <text name="rms_diagnostic_actuation_instruction" text="Tryk på knapperne for at styre komponenten, og kontrollér, at den fungerer korrekt."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Betingelse: motor slukket, maskinen stillestående."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Betingelse: motor i gang, maskinen stillestående."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Aktivér"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Deaktivér"/>
         <text name="rms_diagnostic_menu_symptoms" text="Fejlfinding efter symptomer"/>
+        <text name="rms_diagnostic_menu_system_data" text="Tekniske systemdata"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Diagrammer"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Tekniske køretøjsdata"/>
+        <text name="rms_diagnostic_menu_releases" text="Tekniske meddelelser og procedurer"/>
+        <text name="rms_diagnostic_menu_guides" text="Vejledninger til komponentudskiftning"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Reparationstider"/>
+        <text name="rms_diagnostic_licence_days" text="Licensdage: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktor"/>
+        <text name="rms_diagnostic_category_harvest" text="Høstmaskiner"/>
+        <text name="rms_diagnostic_category_implement" text="Selvkørende og bugserede redskaber"/>
+        <text name="rms_diagnostic_manual" text="MANUEL"/>
+        <text name="rms_diagnostic_families" text="Familier"/>
+        <text name="rms_diagnostic_all" text="ALLE"/>
+        <text name="rms_diagnostic_model_hint" text="Vælg en model på listen (Muligheder: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Systemvalg"/>
+        <text name="rms_diagnostic_types" text="Typer"/>
+        <text name="rms_diagnostic_main_systems" text="HOVEDSYSTEMER"/>
+        <text name="rms_diagnostic_special_functions" text="Specialfunktioner (genveje)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Manuel diagnose"/>
+        <text name="rms_diagnostic_system_hint" text="Vælg et system på listen, og klik på Tilslut (Muligheder: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Søg..."/>
+        <text name="rms_diagnostic_detecting" text="REGISTRERER SYSTEMER..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Systemscanning fuldført. Vælg et system, og tryk på Tilslut for at fortsætte."/>
+        <text name="rms_diagnostic_collapse_all" text="Skjul alle fejlkoder"/>
+        <text name="rms_diagnostic_expand_all" text="Vis alle fejlkoder"/>
+        <text name="rms_diagnostic_action_hint" text="Vælg den ønskede handling"/>
+        <text name="rms_diagnostic_tile_read" text="Aflæsning af fejlkoder"/>
+        <text name="rms_diagnostic_tile_clear" text="Sletning af fejlkoder"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnose"/>
+        <text name="rms_diagnostic_codes_stored" text="Fejlkode(r) i hukommelsen: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Valg af målinger"/>
+        <text name="rms_diagnostic_measurement_hint" text="Vælg de målinger, der skal vises (I alt: %d / Valgt: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Vælg alle målinger"/>
+        <text name="rms_diagnostic_groups" text="Grupper"/>
+        <text name="rms_diagnostic_group_pressure" text="Tryk"/>
+        <text name="rms_diagnostic_group_temperature" text="Temperatur"/>
+        <text name="rms_diagnostic_group_angular" text="Vinkelhastighed"/>
+        <text name="rms_diagnostic_group_voltage" text="Spænding"/>
+        <text name="rms_diagnostic_group_percent" text="Procent"/>
+        <text name="rms_diagnostic_group_level" text="Niveau"/>
+        <text name="rms_diagnostic_group_speed" text="Hastighed"/>
+        <text name="rms_diagnostic_group_time" text="Tid"/>
+        <text name="rms_diagnostic_initial_conditions" text="Startbetingelser:"/>
+        <text name="rms_diagnostic_gear_position" text="Transmissionens position"/>
+        <text name="rms_diagnostic_gear_neutral" text="Neutral"/>
+        <text name="rms_diagnostic_gear_engaged" text="I gear"/>
+        <text name="rms_diagnostic_machine_type" text="Køretøjstype: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Vælg en anden motortype"/>
+        <text name="rms_diagnostic_technical_release" text="Vis teknisk meddelelse"/>
+        <text name="rms_diagnostic_select_all_services" text="Vælg alle serviceeftersyn"/>
+        <text name="rms_diagnostic_next_service" text="Næste service: %s, om %s"/>
+        <text name="rms_diagnostic_step" text="Trin %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMATION"/>
         <text name="rms_diagnostic_symptoms_hint" text="Vælg et symptom på listen for at se, hvor årsagen skal findes"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Trin %d: test med diagnoseudstyret"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Motoren starter dårligt eller slet ikke"/>
         <text name="rms_diagnostic_symptom_irregular" text="Motoren går ujævnt eller går i stå"/>
         <text name="rms_diagnostic_symptom_power" text="Motoren mangler kraft"/>

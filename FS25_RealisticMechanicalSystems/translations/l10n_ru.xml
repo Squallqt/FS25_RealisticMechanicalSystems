@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Смазано"/>
         <text name="rms_unit_milliliterShort" text="мл"/>
         <text name="rms_unit_bar" text="бар"/>
+        <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="В"/>
         <text name="rms_air_blower_name" text="Воздуходувка"/>
         <text name="rms_air_blower_no_vehicle" text="Нет техники в зоне очистки"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Реверсивный вентилятор"/>
         <text name="rms_diagnostic_open" text="Запустить диагностику"/>
         <text name="rms_diagnostic_menu" text="Меню диагностики"/>
-        <text name="rms_diagnostic_menu_connection" text="Подключение"/>
         <text name="rms_diagnostic_menu_scan" text="Сканирование всех систем"/>
         <text name="rms_diagnostic_menu_measurements" text="Измерения"/>
-        <text name="rms_diagnostic_measurements_hint" text="Выберите блок управления в списке, чтобы считать его измерения в реальном времени"/>
         <text name="rms_diagnostic_menu_maintenance" text="Данные техобслуживания"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="При AdBlue или сажевом фильтре нужно моторное масло %s."/>
         <text name="rms_diagnostic_connect" text="Подключить"/>
         <text name="rms_diagnostic_disconnect" text="Отключить"/>
-        <text name="rms_diagnostic_licence_end" text="Окончание лицензии: %s, год %d"/>
         <text name="rms_diagnostic_licence_expired" text="Лицензия истекла"/>
         <text name="rms_diagnostic_licence_renew" text="Продлить лицензию (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Лицензия истекла: техническая информация по этому коду больше недоступна. Продлите лицензию, чтобы вернуть её."/>
-        <text name="rms_diagnostic_connection_hint" text="Выберите машину в списке и нажмите «Подключить»"/>
         <text name="rms_diagnostic_reach" text="Дальность: %s"/>
         <text name="rms_diagnostic_no_machine" text="Нет машин фермы в пределах 4 м от тележки"/>
         <text name="rms_diagnostic_state_ok" text="Готова к подключению"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="В движении: остановите машину, чтобы подключить её"/>
         <text name="rms_diagnostic_state_electronics" text="Нет блока управления: на этой машине нечего считывать"/>
         <text name="rms_diagnostic_state_busy" text="Подключено оборудование другой тележки"/>
-        <text name="rms_diagnostic_plug_title" text="Подключение: диагностический разъём"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Разъём:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch, 9 контактов, сеть J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Машина:"/>
-        <text name="rms_diagnostic_plug_machine" text="Остановлена"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Считывание:"/>
-        <text name="rms_diagnostic_plug_reading" text="При включённом зажигании"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Не подключайте оборудование к движущейся машине."/>
-        <text name="rms_diagnostic_plug_note_power" text="Двигатель может оставаться заглушённым: только масса машины не должна быть отключена."/>
         <text name="rms_diagnostic_scan_idle" text="Запустите сканирование, чтобы считать блоки управления машины."/>
         <text name="rms_diagnostic_no_current" text="Ни один блок управления не отвечает: нет тока."/>
         <text name="rms_diagnostic_scan_running" text="Идёт сканирование: %d из %d систем"/>
-        <text name="rms_diagnostic_scan_done" text="Сканирование систем завершено."/>
         <text name="rms_diagnostic_scan_interrupted" text="Сканирование прервано: машина осталась без тока."/>
         <text name="rms_diagnostic_detected" text="Обнаружено систем: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Напряжение: %s В"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Неактивный код ошибки"/>
         <text name="rms_diagnostic_legend_system_active" text="С активными кодами"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Без активных кодов"/>
-        <text name="rms_diagnostic_clear_button" text="Стереть коды"/>
         <text name="rms_diagnostic_warning" text="ПРЕДУПРЕЖДЕНИЕ"/>
         <text name="rms_diagnostic_clear_warning" text="Из памяти блока управления будут стёрты все коды ошибок."/>
         <text name="rms_diagnostic_clear_warning_all" text="Из памяти всех блоков управления будут стёрты все коды ошибок."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Стёртые коды"/>
         <text name="rms_diagnostic_log_inactive" text="%s, неактивный"/>
         <text name="rms_diagnostic_no_scan" text="Нет сканирования"/>
-        <text name="rms_diagnostic_scan_start" text="Запустить сканирование"/>
-        <text name="rms_diagnostic_scan_again" text="Повторить сканирование"/>
         <text name="rms_diagnostic_freeze" text="Данные стоп-кадра"/>
         <text name="rms_diagnostic_freeze_date" text="Дата (последнее появление)"/>
         <text name="rms_diagnostic_freeze_time" text="Время (последнее появление)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Скорость транспортного средства"/>
         <text name="rms_diagnostic_help" text="Справка и компоненты кода"/>
         <text name="rms_diagnostic_troubleshooting" text="Поиск неисправности по коду"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Шаг %d: проверьте сами"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Шаг %d: закажите осмотр"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Неисправность найдена"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Освещение"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Выключить"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Коробка передач в нейтрали"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Двигатель работает"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Охлаждающая жидкость выше %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Запустить"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Остановить"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Регенерация не требуется."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Автоматическая регенерация: двигатель выполняет её сам."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Сажевый фильтр переполнен: запустите регенерацию."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Запустите двигатель, чтобы выполнить регенерацию."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Переведите коробку передач в нейтраль, чтобы выполнить регенерацию."/>
         <text name="rms_diagnostic_menu_actuation" text="Активация компонентов"/>
-        <text name="rms_diagnostic_actuation_hint" text="Выберите компонент для управления."/>
         <text name="rms_diagnostic_actuation_instruction" text="Нажимайте кнопки, чтобы управлять компонентом, и проверьте, правильно ли он работает."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Условие: двигатель заглушен, машина остановлена."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Условие: двигатель работает, машина остановлена."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Активировать"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Деактивировать"/>
         <text name="rms_diagnostic_menu_symptoms" text="Поиск неисправностей по симптомам"/>
+        <text name="rms_diagnostic_menu_system_data" text="Технические данные системы"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Схемы"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Технические данные машины"/>
+        <text name="rms_diagnostic_menu_releases" text="Технические бюллетени и процедуры"/>
+        <text name="rms_diagnostic_menu_guides" text="Руководства по замене компонентов"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Нормы времени на ремонт"/>
+        <text name="rms_diagnostic_licence_days" text="Дней лицензии: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Трактор"/>
+        <text name="rms_diagnostic_category_harvest" text="Уборочная техника"/>
+        <text name="rms_diagnostic_category_implement" text="Самоходная и прицепная техника"/>
+        <text name="rms_diagnostic_manual" text="ВРУЧНУЮ"/>
+        <text name="rms_diagnostic_families" text="Семейства"/>
+        <text name="rms_diagnostic_all" text="ВСЕ"/>
+        <text name="rms_diagnostic_model_hint" text="Выберите модель из списка (Варианты: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Выбор системы"/>
+        <text name="rms_diagnostic_types" text="Типы"/>
+        <text name="rms_diagnostic_main_systems" text="ОСНОВНЫЕ СИСТЕМЫ"/>
+        <text name="rms_diagnostic_special_functions" text="Специальные функции (быстрый доступ)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Ручная диагностика"/>
+        <text name="rms_diagnostic_system_hint" text="Выберите систему из списка и нажмите Подключить (Варианты: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Поиск..."/>
+        <text name="rms_diagnostic_detecting" text="ОБНАРУЖЕНИЕ СИСТЕМ..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Сканирование систем завершено. Выберите систему и нажмите Подключить, чтобы продолжить."/>
+        <text name="rms_diagnostic_collapse_all" text="Свернуть все коды ошибок"/>
+        <text name="rms_diagnostic_expand_all" text="Развернуть все коды ошибок"/>
+        <text name="rms_diagnostic_action_hint" text="Выберите нужное действие"/>
+        <text name="rms_diagnostic_tile_read" text="Чтение кодов ошибок"/>
+        <text name="rms_diagnostic_tile_clear" text="Удаление кодов ошибок"/>
+        <text name="rms_diagnostic_diagnosis" text="Диагностика"/>
+        <text name="rms_diagnostic_codes_stored" text="Кодов ошибок в памяти: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Выбор измерений"/>
+        <text name="rms_diagnostic_measurement_hint" text="Выберите измерения для отображения (Всего: %d / Выбрано: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Выбрать все измерения"/>
+        <text name="rms_diagnostic_groups" text="Группы"/>
+        <text name="rms_diagnostic_group_pressure" text="Давление"/>
+        <text name="rms_diagnostic_group_temperature" text="Температура"/>
+        <text name="rms_diagnostic_group_angular" text="Угловая скорость"/>
+        <text name="rms_diagnostic_group_voltage" text="Напряжение"/>
+        <text name="rms_diagnostic_group_percent" text="Процент"/>
+        <text name="rms_diagnostic_group_level" text="Уровень"/>
+        <text name="rms_diagnostic_group_speed" text="Скорость"/>
+        <text name="rms_diagnostic_group_time" text="Время"/>
+        <text name="rms_diagnostic_initial_conditions" text="Начальные условия:"/>
+        <text name="rms_diagnostic_gear_position" text="Положение коробки передач"/>
+        <text name="rms_diagnostic_gear_neutral" text="Нейтраль"/>
+        <text name="rms_diagnostic_gear_engaged" text="Передача включена"/>
+        <text name="rms_diagnostic_machine_type" text="Тип машины: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Выбрать другой тип двигателя"/>
+        <text name="rms_diagnostic_technical_release" text="Показать технический бюллетень"/>
+        <text name="rms_diagnostic_select_all_services" text="Выбрать все виды ТО"/>
+        <text name="rms_diagnostic_next_service" text="Следующее ТО: %s, через %s"/>
+        <text name="rms_diagnostic_step" text="Шаг %d: %s"/>
+        <text name="rms_diagnostic_information" text="ИНФОРМАЦИЯ"/>
         <text name="rms_diagnostic_symptoms_hint" text="Выберите симптом в списке, чтобы увидеть, где искать его причину"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Шаг %d: проверьте диагностическим прибором"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Двигатель трудно запускается или не запускается"/>
         <text name="rms_diagnostic_symptom_irregular" text="Двигатель работает неровно или глохнет"/>
         <text name="rms_diagnostic_symptom_power" text="Двигатель не развивает мощность"/>

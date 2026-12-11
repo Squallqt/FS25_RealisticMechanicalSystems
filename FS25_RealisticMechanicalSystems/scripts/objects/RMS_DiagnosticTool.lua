@@ -8,8 +8,9 @@ RMS_DiagnosticTool.CONFIGURATION = "rmsDiagnosticPc"
 RMS_DiagnosticTool.PC_OPTION = 2
 RMS_DiagnosticTool.LICENCE_MONTHS = 12
 RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5, REGENERATE = 6, STOP_REGENERATION = 7,
-    ACTIVATE = 8, DEACTIVATE = 9 }
+    ACTIVATE = 8, DEACTIVATE = 9, READ = 10 }
 RMS_DiagnosticTool.SCAN = { NONE = 0, RUNNING = 1, DONE = 2, INTERRUPTED = 3 }
+RMS_DiagnosticTool.SCAN_IF_NEEDED = "ifNeeded"
 
 local CONFIGURATION_KEY = "vehicle.rmsDiagnosticTool.rmsDiagnosticPcConfigurations.rmsDiagnosticPcConfiguration"
 local WORN_PARTS = { ELECTRIC_MOTOR_BEARING_WEAR = true }
@@ -75,6 +76,7 @@ function RMS_DiagnosticTool:onLoad(savegame)
     spec.licenceMonths = RMS_DiagnosticTool.LICENCE_MONTHS
     spec.scanState = RMS_DiagnosticTool.SCAN.NONE
     spec.scanFaults = {}
+    spec.scanCodes = {}
     spec.screenOn = I3DUtil.indexToObject(self.components, "diagnosticScreenOn", self.i3dMappings)
     spec.screenOff = I3DUtil.indexToObject(self.components, "diagnosticScreenOff", self.i3dMappings)
     spec.pcRoot = I3DUtil.indexToObject(self.components, "diagnosticPcRoot", self.i3dMappings)
@@ -139,8 +141,12 @@ function RMS_DiagnosticTool.plug(tool, target)
     if reason ~= "ok" then
         return reason
     end
-    RMS_DiagnosticTool.unplug(tool)
     local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    if spec.target == target then
+        -- a second order for the machine already plugged, two players asking at once, keeps the plug and its scan
+        return "ok"
+    end
+    RMS_DiagnosticTool.unplug(tool)
     spec.target = target
     spec.targetUniqueId = target:getUniqueId()
     target.spec_RealisticMechanicalSystems.diagnosticTool = tool
@@ -164,7 +170,7 @@ function RMS_DiagnosticTool.unplug(tool)
     end
     if target ~= nil or spec.targetUniqueId ~= "" then
         spec.target, spec.targetUniqueId = nil, ""
-        spec.scanState, spec.scanFaults = RMS_DiagnosticTool.SCAN.NONE, {}
+        spec.scanState, spec.scanFaults, spec.scanCodes = RMS_DiagnosticTool.SCAN.NONE, {}, {}
         updateScreen(spec)
         tool:raiseDirtyFlags(spec.dirtyFlag)
     end
@@ -230,13 +236,19 @@ local function addDiagnosticToLog(target, logType, readings)
     RMS_LogEntrySyncEvent.sendToClients(target, entry)
 end
 
----Marks found the faults whose code names the part only the PC locates, worn parts excepted
+---Marks found the faults whose code names the part only the PC locates, worn parts excepted, among the codes the scan read
 -- @param table target machine
-local function markLocatedFaultsFound(target)
+-- @param table scanCodes codes of the memory when the scan started
+local function markLocatedFaultsFound(target, scanCodes)
     local breakdowns = target:getActiveBreakdowns()
     local isFound = false
+    local isRead = {}
+    for _, code in ipairs(scanCodes) do
+        isRead[string.format("%s %d %d", code.ecu, code.spn, code.fmi)] = true
+    end
     for _, entry in ipairs(RMS_DiagnosticTool.readFaultCodes(target)) do
-        local breakdown = entry.spn ~= nil and breakdowns[entry.breakdownId] or nil
+        local isScanned = entry.spn ~= nil and isRead[string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi)]
+        local breakdown = isScanned and breakdowns[entry.breakdownId] or nil
         if breakdown ~= nil and breakdown.isActive and not breakdown.isVisible and not WORN_PARTS[entry.breakdownId]
             and RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
             breakdown.isVisible = true
@@ -277,13 +289,13 @@ function RMS_DiagnosticTool:onUpdate()
                     self:raiseDirtyFlags(spec.dirtyFlag)
                 elseif g_currentMission.time - spec.scanStartTime >= RMS_Config.DIAGNOSTIC.SCAN_DURATION_MS then
                     spec.scanState = RMS_DiagnosticTool.SCAN.DONE
-                    local readings = getStoredReadings(RMS_FaultMemory.getEntries(spec.target))
+                    local readings = getStoredReadings(spec.scanCodes)
                     for _, fault in ipairs(spec.scanFaults) do
                         table.insert(readings, fault.breakdownId .. ":" .. (fault.isCritical and "1" or "0"))
                     end
                     addDiagnosticToLog(spec.target, RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING, readings)
                     if RMS_DiagnosticTool.getIsLicenceValid(self) then
-                        markLocatedFaultsFound(spec.target)
+                        markLocatedFaultsFound(spec.target, spec.scanCodes)
                     end
                     self:raiseDirtyFlags(spec.dirtyFlag)
                 end
@@ -1188,11 +1200,15 @@ end
 
 ---Starts a scan of the plugged machine, or returns why not
 -- @param table tool trolley
+-- @param boolean? isIfNeeded true to keep a scan that runs or has finished
 -- @return string result "ok" or an error code
-function RMS_DiagnosticTool.startScan(tool)
+function RMS_DiagnosticTool.startScan(tool, isIfNeeded)
     local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     if spec.target == nil then
         return "unplugged"
+    end
+    if isIfNeeded and (spec.scanState == RMS_DiagnosticTool.SCAN.RUNNING or spec.scanState == RMS_DiagnosticTool.SCAN.DONE) then
+        return "ok"
     end
     local codes, fault = RMS_DiagnosticTool.readFaultCodes(spec.target)
     if codes == nil then
@@ -1208,8 +1224,50 @@ function RMS_DiagnosticTool.startScan(tool)
             table.insert(spec.scanFaults, entry)
         end
     end
+    -- the scan shows the memory as it read it: a code stored after it waits for the next scan
+    spec.scanCodes = {}
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(spec.target)) do
+        table.insert(spec.scanCodes, { ecu = entry.ecu, spn = entry.spn, fmi = entry.fmi, isActive = entry.isActive, count = entry.count })
+    end
     tool:raiseDirtyFlags(spec.dirtyFlag)
     tool:raiseActive()
+    return "ok"
+end
+
+---Takes out of the scan of the PC plugged into a machine the codes cleared from its memory, on the server:
+-- a fault coming back stores a new code, which waits for the next scan
+-- @param table target machine whose memory was cleared
+function RMS_DiagnosticTool.forgetClearedCodes(target)
+    local tool = RMS_DiagnosticTool.getConnectedTool(target)
+    if tool == nil then
+        return
+    end
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    local stored = {}
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(target)) do
+        stored[string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi)] = true
+    end
+    local kept = {}
+    for _, code in ipairs(spec.scanCodes) do
+        if stored[string.format("%s %d %d", code.ecu, code.spn, code.fmi)] then
+            table.insert(kept, code)
+        end
+    end
+    if #kept ~= #spec.scanCodes then
+        spec.scanCodes = kept
+        tool:raiseDirtyFlags(spec.dirtyFlag)
+    end
+end
+
+---Has the controllers of the plugged machine answer the fault code reading with what they read now, even with the engine off, on the server
+-- @param table tool trolley
+-- @return string result "ok" or "unplugged"
+function RMS_DiagnosticTool.readMemory(tool)
+    local target = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].target
+    if target == nil then
+        return "unplugged"
+    end
+    RMS_FaultMemory.update(target)
     return "ok"
 end
 
@@ -1272,6 +1330,18 @@ function RMS_DiagnosticTool.getHasGearbox(target)
     return motor.forwardGears ~= nil or motor.backwardGears ~= nil
 end
 
+---Returns which conditions of a regeneration started by the PC a machine does not meet
+-- @param table target machine plugged into
+-- @return table blockers engine, cold, gear and moving, each true when it keeps the regeneration from starting
+function RMS_DiagnosticTool.getRegenerationBlockers(target)
+    return {
+        engine = target:getMotorState() ~= MotorState.ON,
+        cold = target.spec_RealisticMechanicalSystems.rawEngineTemperature <= RMS_Config.EXHAUST.PARTICULATE_FILTER.FORCED_REGENERATION_COOLANT,
+        gear = RMS_DiagnosticTool.getHasGearbox(target) and not target:getMotor():getIsInNeutral(),
+        moving = math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED
+    }
+end
+
 ---Starts the regeneration of a saturated particulate filter of the plugged machine, or returns why not, on the server
 -- @param table tool trolley
 -- @return string result "ok" or an error code
@@ -1288,20 +1358,17 @@ function RMS_DiagnosticTool.startRegeneration(tool)
     if state ~= "ready" then
         return state == "running" and "ok" or "regeneration_" .. state
     end
-    local spec = target.spec_RealisticMechanicalSystems
-    if target:getMotorState() ~= MotorState.ON then
+    local blockers = RMS_DiagnosticTool.getRegenerationBlockers(target)
+    if blockers.engine then
         return "regeneration_engine"
-    end
-    if spec.rawEngineTemperature <= RMS_Config.EXHAUST.PARTICULATE_FILTER.FORCED_REGENERATION_COOLANT then
+    elseif blockers.cold then
         return "regeneration_cold"
-    end
-    if RMS_DiagnosticTool.getHasGearbox(target) and not target:getMotor():getIsInNeutral() then
+    elseif blockers.gear then
         return "regeneration_gear"
-    end
-    if math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
+    elseif blockers.moving then
         return "moving"
     end
-    spec.fuelState.isForcedRegeneration = true
+    target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = true
     return "ok"
 end
 
@@ -1489,11 +1556,16 @@ function RMS_DiagnosticTool.actuate(tool, id, isOn)
     if result ~= "ok" then
         return result
     end
+    if not isOn then
+        -- switching the component off ends its own test, the controller taking it back; another player's test of another goes on
+        if spec.actuation ~= nil and spec.actuation.index == entry.index then
+            revealActuatedFault(target, definition, false)
+            RMS_DiagnosticTool.endActuation(tool)
+        end
+        return "ok"
+    end
     if spec.actuation ~= nil and spec.actuation.index ~= entry.index then
         RMS_DiagnosticTool.endActuation(tool)
-    end
-    if not isOn and spec.actuation == nil then
-        return "ok"
     end
     local wasOn = spec.actuation ~= nil and spec.actuation.isOn
     local durationMs = definition.duration ~= nil and RMS_Config.DIAGNOSTIC.ACTUATION[definition.duration] or nil
@@ -1565,16 +1637,6 @@ function RMS_DiagnosticTool.getLicencePrice()
     return RMS_Utils.getGamePrice(RMS_Config.DIAGNOSTIC.LICENCE_PRICE)
 end
 
----Returns the month and the year the licence of a PC runs out in
--- @param table tool trolley
--- @return integer period month of the year, 1 to 12
--- @return integer year year
-function RMS_DiagnosticTool.getLicenceEnd(tool)
-    local environment = g_currentMission.environment
-    local months = environment.currentPeriod - 1 + tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].licenceMonths
-    return months % 12 + 1, environment.currentYear + math.floor(months / 12)
-end
-
 ---Renews an expired licence, or returns why not
 -- @param table tool trolley
 -- @return string result "ok" or "money"
@@ -1625,6 +1687,14 @@ local function writeState(spec, streamId)
             streamWriteString(streamId, fault.breakdownId)
             streamWriteBool(streamId, fault.isCritical)
         end
+        streamWriteUInt16(streamId, #spec.scanCodes)
+        for _, code in ipairs(spec.scanCodes) do
+            streamWriteString(streamId, code.ecu)
+            streamWriteUIntN(streamId, code.spn, 19)
+            streamWriteUIntN(streamId, code.fmi, 5)
+            streamWriteBool(streamId, code.isActive)
+            streamWriteUIntN(streamId, code.count, 7)
+        end
     end
 end
 
@@ -1667,11 +1737,15 @@ local function readState(spec, streamId, tool, isUpdate)
         playChangedClicks(spec, previous, previousTarget)
     end
     spec.scanState = streamReadUIntN(streamId, 2)
-    spec.scanFaults = {}
+    spec.scanFaults, spec.scanCodes = {}, {}
     if spec.scanState ~= RMS_DiagnosticTool.SCAN.NONE then
         spec.scanStartTime = g_currentMission.time - streamReadFloat32(streamId)
         for _ = 1, streamReadUInt8(streamId) do
             table.insert(spec.scanFaults, { breakdownId = streamReadString(streamId), isCritical = streamReadBool(streamId) })
+        end
+        for _ = 1, streamReadUInt16(streamId) do
+            table.insert(spec.scanCodes, { ecu = streamReadString(streamId), spn = streamReadUIntN(streamId, 19), fmi = streamReadUIntN(streamId, 5),
+                isActive = streamReadBool(streamId), count = streamReadUIntN(streamId, 7) })
         end
     end
     updateScreen(spec)

@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Zsírozva"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Légfúvó"/>
         <text name="rms_air_blower_no_vehicle" text="Nincs jármű tisztítási hatótávban"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Irányváltós ventilátor"/>
         <text name="rms_diagnostic_open" text="Diagnosztikai eszköz használata"/>
         <text name="rms_diagnostic_menu" text="Diagnosztikai menü"/>
-        <text name="rms_diagnostic_menu_connection" text="Csatlakoztatás"/>
         <text name="rms_diagnostic_menu_scan" text="Minden rendszer átvizsgálása"/>
         <text name="rms_diagnostic_menu_measurements" text="Mérések"/>
-        <text name="rms_diagnostic_measurements_hint" text="Válassz egy vezérlőegységet a listából, és olvasd le az élő mérési értékeit"/>
         <text name="rms_diagnostic_menu_maintenance" text="Karbantartási adatok"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue vagy részecskeszűrő esetén %s motorolaj szükséges."/>
         <text name="rms_diagnostic_connect" text="Csatlakoztatás"/>
         <text name="rms_diagnostic_disconnect" text="Leválasztás"/>
-        <text name="rms_diagnostic_licence_end" text="Licenc vége: %s, %d. év"/>
         <text name="rms_diagnostic_licence_expired" text="A licenc lejárt"/>
         <text name="rms_diagnostic_licence_renew" text="Licenc megújítása (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="A licenc lejárt: a kód műszaki adatai már nem érhetők el. Újítsd meg a licencet, hogy újra elérd őket."/>
-        <text name="rms_diagnostic_connection_hint" text="Válassz egy gépet a listából, és kattints a Csatlakoztatás gombra"/>
         <text name="rms_diagnostic_reach" text="Hatótáv: %s"/>
         <text name="rms_diagnostic_no_machine" text="Nincs a gazdaság gépei közül egy sem 4 m-en belül a kocsitól"/>
         <text name="rms_diagnostic_state_ok" text="Csatlakoztatható"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="Mozgásban: állítsd meg a gépet a csatlakoztatáshoz"/>
         <text name="rms_diagnostic_state_electronics" text="Nincs vezérlőegység: ezen a gépen nincs mit kiolvasni"/>
         <text name="rms_diagnostic_state_busy" text="Egy másik kocsi diagnosztikai eszköze van rácsatlakoztatva"/>
-        <text name="rms_diagnostic_plug_title" text="Csatlakoztatás: diagnosztikai aljzat"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Aljzat:"/>
-        <text name="rms_diagnostic_plug_socket" text="9 pólusú Deutsch, J1939 hálózat"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Gép:"/>
-        <text name="rms_diagnostic_plug_machine" text="Álló helyzetben"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Kiolvasás:"/>
-        <text name="rms_diagnostic_plug_reading" text="Bekapcsolt gyújtással"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Ne csatlakoztasd a diagnosztikai eszközt mozgó géphez."/>
-        <text name="rms_diagnostic_plug_note_power" text="A motor maradhat leállítva: csak a gép akkumulátora nem lehet leválasztva."/>
         <text name="rms_diagnostic_scan_idle" text="Indítsd el az átvizsgálást a gép vezérlőegységeinek kiolvasásához."/>
         <text name="rms_diagnostic_no_current" text="Egyik vezérlőegység sem válaszol: nincs áram."/>
         <text name="rms_diagnostic_scan_running" text="Átvizsgálás folyamatban: %d/%d rendszer"/>
-        <text name="rms_diagnostic_scan_done" text="A rendszerek átvizsgálása befejeződött."/>
         <text name="rms_diagnostic_scan_interrupted" text="Az átvizsgálás megszakadt: a gép áram nélkül maradt."/>
         <text name="rms_diagnostic_detected" text="Észlelt rendszerek: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Feszültség: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Inaktív hibakód"/>
         <text name="rms_diagnostic_legend_system_active" text="Aktív hibakóddal"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Aktív hibakód nélkül"/>
-        <text name="rms_diagnostic_clear_button" text="Kódok törlése"/>
         <text name="rms_diagnostic_warning" text="FIGYELMEZTETÉS"/>
         <text name="rms_diagnostic_clear_warning" text="Az összes hibakód törlődik a vezérlőegység memóriájából."/>
         <text name="rms_diagnostic_clear_warning_all" text="Az összes hibakód törlődik az összes vezérlőegység memóriájából."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Törölt kódok"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inaktív"/>
         <text name="rms_diagnostic_no_scan" text="Nincs átvizsgálás"/>
-        <text name="rms_diagnostic_scan_start" text="Átvizsgálás indítása"/>
-        <text name="rms_diagnostic_scan_again" text="Újbóli átvizsgálás"/>
         <text name="rms_diagnostic_freeze" text="Kimerevített képkocka adatai"/>
         <text name="rms_diagnostic_freeze_date" text="Dátum (utolsó előfordulás)"/>
         <text name="rms_diagnostic_freeze_time" text="Időpont (utolsó előfordulás)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Járműsebesség"/>
         <text name="rms_diagnostic_help" text="A hibakód súgója és alkatrészei"/>
         <text name="rms_diagnostic_troubleshooting" text="A hibakód hibaelhárítása"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="%d. lépés: saját ellenőrzés"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="%d. lépés: átvizsgáltatás"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Hiba megtalálva"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Világítás"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Kikapcsolandó"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Sebességváltó üresben"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor jár"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Hűtőfolyadék %s felett"/>
-        <text name="rms_diagnostic_regeneration_start" text="Indítás"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Leállítás"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerálás nem szükséges."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Automatikus regenerálás: a motor maga végzi."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="A részecskeszűrő telített: indítsa el a regenerálást."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Indítsa be a motort a regeneráláshoz."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Tegye üresbe a sebességváltót a regeneráláshoz."/>
         <text name="rms_diagnostic_menu_actuation" text="Alkatrészek aktiválása"/>
-        <text name="rms_diagnostic_actuation_hint" text="Válassz ki egy vezérelni kívánt alkatrészt."/>
         <text name="rms_diagnostic_actuation_instruction" text="Nyomd meg a gombokat az alkatrész vezérléséhez, és ellenőrizd, hogy megfelelően működik-e."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Feltétel: motor leállítva, gép állva."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Feltétel: motor jár, gép állva."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Aktiválás"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Kikapcsolás"/>
         <text name="rms_diagnostic_menu_symptoms" text="Hibakeresés tünetek alapján"/>
+        <text name="rms_diagnostic_menu_system_data" text="Rendszer műszaki adatai"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Kapcsolási rajzok"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Jármű műszaki adatai"/>
+        <text name="rms_diagnostic_menu_releases" text="Műszaki közlemények és eljárások"/>
+        <text name="rms_diagnostic_menu_guides" text="Alkatrészcsere-útmutatók"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Javítási idők"/>
+        <text name="rms_diagnostic_licence_days" text="Licencnapok: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktor"/>
+        <text name="rms_diagnostic_category_harvest" text="Betakarító gépek"/>
+        <text name="rms_diagnostic_category_implement" text="Önjáró és vontatott munkagépek"/>
+        <text name="rms_diagnostic_manual" text="KÉZI"/>
+        <text name="rms_diagnostic_families" text="Családok"/>
+        <text name="rms_diagnostic_all" text="MIND"/>
+        <text name="rms_diagnostic_model_hint" text="Válasszon modellt a listából (Lehetőségek: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Rendszer kiválasztása"/>
+        <text name="rms_diagnostic_types" text="Típusok"/>
+        <text name="rms_diagnostic_main_systems" text="FŐ RENDSZEREK"/>
+        <text name="rms_diagnostic_special_functions" text="Különleges funkciók (gyorsgombok)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Kézi diagnosztika"/>
+        <text name="rms_diagnostic_system_hint" text="Válasszon rendszert a listából, és kattintson a Csatlakoztatás gombra (Lehetőségek: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Keresés..."/>
+        <text name="rms_diagnostic_detecting" text="RENDSZEREK FELISMERÉSE..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="A rendszerek átvizsgálása befejeződött. Válasszon rendszert, és a folytatáshoz nyomja meg a Csatlakoztatás gombot."/>
+        <text name="rms_diagnostic_collapse_all" text="Összes hibakód összecsukása"/>
+        <text name="rms_diagnostic_expand_all" text="Összes hibakód kibontása"/>
+        <text name="rms_diagnostic_action_hint" text="Válassza ki a kívánt műveletet"/>
+        <text name="rms_diagnostic_tile_read" text="Hibakódok olvasása"/>
+        <text name="rms_diagnostic_tile_clear" text="Hibakódok törlése"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnosztika"/>
+        <text name="rms_diagnostic_codes_stored" text="Tárolt hibakódok: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Mérések kiválasztása"/>
+        <text name="rms_diagnostic_measurement_hint" text="Válassza ki a megjelenítendő méréseket (Összesen: %d / Kiválasztva: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Összes mérés kiválasztása"/>
+        <text name="rms_diagnostic_groups" text="Csoportok"/>
+        <text name="rms_diagnostic_group_pressure" text="Nyomás"/>
+        <text name="rms_diagnostic_group_temperature" text="Hőmérséklet"/>
+        <text name="rms_diagnostic_group_angular" text="Szögsebesség"/>
+        <text name="rms_diagnostic_group_voltage" text="Feszültség"/>
+        <text name="rms_diagnostic_group_percent" text="Százalék"/>
+        <text name="rms_diagnostic_group_level" text="Szint"/>
+        <text name="rms_diagnostic_group_speed" text="Sebesség"/>
+        <text name="rms_diagnostic_group_time" text="Idő"/>
+        <text name="rms_diagnostic_initial_conditions" text="Kiinduló feltételek:"/>
+        <text name="rms_diagnostic_gear_position" text="Sebességváltó állása"/>
+        <text name="rms_diagnostic_gear_neutral" text="Üres"/>
+        <text name="rms_diagnostic_gear_engaged" text="Sebességben"/>
+        <text name="rms_diagnostic_machine_type" text="Járműtípus: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Másik motortípus kiválasztása"/>
+        <text name="rms_diagnostic_technical_release" text="Műszaki közlemény megjelenítése"/>
+        <text name="rms_diagnostic_select_all_services" text="Összes szerviz kiválasztása"/>
+        <text name="rms_diagnostic_next_service" text="Következő szerviz: %s, %s múlva"/>
+        <text name="rms_diagnostic_step" text="%d. lépés: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMÁCIÓ"/>
         <text name="rms_diagnostic_symptoms_hint" text="Válassz egy tünetet a listából, hogy lásd, hol kell keresni az okát"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="%d. lépés: tesztelés a diagnosztikai eszközzel"/>
         <text name="rms_diagnostic_symptom_hard_start" text="A motor nehezen indul vagy nem indul"/>
         <text name="rms_diagnostic_symptom_irregular" text="A motor egyenetlenül jár vagy leáll"/>
         <text name="rms_diagnostic_symptom_power" text="A motornak nincs elég teljesítménye"/>

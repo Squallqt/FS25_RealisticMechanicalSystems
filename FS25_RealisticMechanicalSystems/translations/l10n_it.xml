@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Ingrassati"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Soffiatore ad aria compressa"/>
         <text name="rms_air_blower_no_vehicle" text="Nessun veicolo nel raggio di pulizia"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Ventola reversibile"/>
         <text name="rms_diagnostic_open" text="Usa lo strumento di diagnosi"/>
         <text name="rms_diagnostic_menu" text="Menu diagnosi"/>
-        <text name="rms_diagnostic_menu_connection" text="Collegamento"/>
         <text name="rms_diagnostic_menu_scan" text="Scansione di tutti i sistemi"/>
         <text name="rms_diagnostic_menu_measurements" text="Misurazioni"/>
-        <text name="rms_diagnostic_measurements_hint" text="Scegli una centralina dall'elenco per leggerne le misurazioni in tempo reale"/>
         <text name="rms_diagnostic_menu_maintenance" text="Dati di manutenzione"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Con AdBlue o filtro antiparticolato serve olio motore %s."/>
         <text name="rms_diagnostic_connect" text="Collega"/>
         <text name="rms_diagnostic_disconnect" text="Scollega"/>
-        <text name="rms_diagnostic_licence_end" text="Fine licenza: %s, anno %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licenza scaduta"/>
         <text name="rms_diagnostic_licence_renew" text="Rinnova la licenza (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licenza scaduta: le informazioni tecniche di questo codice non sono più disponibili. Rinnova la licenza per riaverle."/>
-        <text name="rms_diagnostic_connection_hint" text="Scegli una macchina dall'elenco e clicca su Collega"/>
         <text name="rms_diagnostic_reach" text="Portata: %s"/>
         <text name="rms_diagnostic_no_machine" text="Nessuna macchina della fattoria a meno di 4 m dal carrello"/>
         <text name="rms_diagnostic_state_ok" text="Pronta per il collegamento"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="In movimento: ferma la macchina per collegarla"/>
         <text name="rms_diagnostic_state_electronics" text="Senza centralina: niente da leggere su questa macchina"/>
         <text name="rms_diagnostic_state_busy" text="È collegato lo strumento di un altro carrello"/>
-        <text name="rms_diagnostic_plug_title" text="Collegamento: presa di diagnosi"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Presa:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch a 9 poli, rete J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Macchina:"/>
-        <text name="rms_diagnostic_plug_machine" text="Ferma"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Lettura:"/>
-        <text name="rms_diagnostic_plug_reading" text="Quadro acceso"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Non collegare lo strumento a una macchina in movimento."/>
-        <text name="rms_diagnostic_plug_note_power" text="Il motore può restare spento: solo la batteria della macchina non deve essere scollegata."/>
         <text name="rms_diagnostic_scan_idle" text="Avvia la scansione per leggere le centraline della macchina."/>
         <text name="rms_diagnostic_no_current" text="Nessuna centralina risponde: manca la corrente."/>
         <text name="rms_diagnostic_scan_running" text="Scansione in corso: %d sistemi su %d"/>
-        <text name="rms_diagnostic_scan_done" text="Scansione completata."/>
         <text name="rms_diagnostic_scan_interrupted" text="Scansione interrotta: la macchina è rimasta senza corrente."/>
         <text name="rms_diagnostic_detected" text="Sistemi rilevati: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tensione: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Codice di errore inattivo"/>
         <text name="rms_diagnostic_legend_system_active" text="Con codici attivi"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Senza codici attivi"/>
-        <text name="rms_diagnostic_clear_button" text="Cancella codici"/>
         <text name="rms_diagnostic_warning" text="AVVERTENZA"/>
         <text name="rms_diagnostic_clear_warning" text="Tutti i codici di errore verranno cancellati dalla memoria della centralina."/>
         <text name="rms_diagnostic_clear_warning_all" text="Tutti i codici di errore verranno cancellati dalla memoria di tutte le centraline."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Codici cancellati"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inattivo"/>
         <text name="rms_diagnostic_no_scan" text="Nessuna scansione"/>
-        <text name="rms_diagnostic_scan_start" text="Avvia la scansione"/>
-        <text name="rms_diagnostic_scan_again" text="Ripeti la scansione"/>
         <text name="rms_diagnostic_freeze" text="Dati Freeze Frame"/>
         <text name="rms_diagnostic_freeze_date" text="Data (ultima occorrenza)"/>
         <text name="rms_diagnostic_freeze_time" text="Ora (ultima occorrenza)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Velocità del veicolo"/>
         <text name="rms_diagnostic_help" text="Aiuto e componenti del codice"/>
         <text name="rms_diagnostic_troubleshooting" text="Ricerca guasti del codice"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Fase %d: da controllare di persona"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Fase %d: da far ispezionare"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Guasto trovato"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Luci"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Da spegnere"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Cambio in folle"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motore in moto"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Liquido di raffreddamento sopra %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Avvia"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Arresta"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Rigenerazione non necessaria."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Rigenerazione automatica: il motore la esegue da sé."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Filtro antiparticolato saturo: avviare la rigenerazione."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Avviare il motore per eseguire la rigenerazione."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Mettere il cambio in folle per eseguire la rigenerazione."/>
         <text name="rms_diagnostic_menu_actuation" text="Attivazione componenti"/>
-        <text name="rms_diagnostic_actuation_hint" text="Scegli un componente da comandare."/>
         <text name="rms_diagnostic_actuation_instruction" text="Premi i pulsanti per comandare il componente e verifica che funzioni correttamente."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Condizione: motore spento, macchina ferma."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Condizione: motore acceso, macchina ferma."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Attiva"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Disattiva"/>
         <text name="rms_diagnostic_menu_symptoms" text="Ricerca guasti per sintomi"/>
+        <text name="rms_diagnostic_menu_system_data" text="Dati tecnici del sistema"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Schemi"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Dati tecnici del veicolo"/>
+        <text name="rms_diagnostic_menu_releases" text="Note tecniche e procedure"/>
+        <text name="rms_diagnostic_menu_guides" text="Guide alla sostituzione dei componenti"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Tempi di riparazione"/>
+        <text name="rms_diagnostic_licence_days" text="Giorni di licenza: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Trattore"/>
+        <text name="rms_diagnostic_category_harvest" text="Macchine da raccolta"/>
+        <text name="rms_diagnostic_category_implement" text="Semoventi e attrezzi trainati"/>
+        <text name="rms_diagnostic_manual" text="MANUALE"/>
+        <text name="rms_diagnostic_families" text="Famiglie"/>
+        <text name="rms_diagnostic_all" text="TUTTI"/>
+        <text name="rms_diagnostic_model_hint" text="Selezionare un modello dall'elenco (Opzioni: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Selezione del sistema"/>
+        <text name="rms_diagnostic_types" text="Tipi"/>
+        <text name="rms_diagnostic_main_systems" text="SISTEMI PRINCIPALI"/>
+        <text name="rms_diagnostic_special_functions" text="Funzioni speciali (scorciatoie)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Diagnosi manuale"/>
+        <text name="rms_diagnostic_system_hint" text="Selezionare un sistema dall'elenco e fare clic su Collega (Opzioni: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Cerca..."/>
+        <text name="rms_diagnostic_detecting" text="RILEVAMENTO SISTEMI..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Scansione dei sistemi completata. Selezionare un sistema e premere Collega per continuare."/>
+        <text name="rms_diagnostic_collapse_all" text="Comprimi tutti i codici di errore"/>
+        <text name="rms_diagnostic_expand_all" text="Espandi tutti i codici di errore"/>
+        <text name="rms_diagnostic_action_hint" text="Selezionare l'azione desiderata"/>
+        <text name="rms_diagnostic_tile_read" text="Lettura dei codici di errore"/>
+        <text name="rms_diagnostic_tile_clear" text="Cancellazione dei codici di errore"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnosi"/>
+        <text name="rms_diagnostic_codes_stored" text="Codici di errore in memoria: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Selezione delle misurazioni"/>
+        <text name="rms_diagnostic_measurement_hint" text="Selezionare le misurazioni da visualizzare (Totale: %d / Selezionate: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Seleziona tutte le misurazioni"/>
+        <text name="rms_diagnostic_groups" text="Gruppi"/>
+        <text name="rms_diagnostic_group_pressure" text="Pressione"/>
+        <text name="rms_diagnostic_group_temperature" text="Temperatura"/>
+        <text name="rms_diagnostic_group_angular" text="Velocità angolare"/>
+        <text name="rms_diagnostic_group_voltage" text="Tensione"/>
+        <text name="rms_diagnostic_group_percent" text="Percentuale"/>
+        <text name="rms_diagnostic_group_level" text="Livello"/>
+        <text name="rms_diagnostic_group_speed" text="Velocità"/>
+        <text name="rms_diagnostic_group_time" text="Tempo"/>
+        <text name="rms_diagnostic_initial_conditions" text="Condizioni iniziali:"/>
+        <text name="rms_diagnostic_gear_position" text="Posizione del cambio"/>
+        <text name="rms_diagnostic_gear_neutral" text="Folle"/>
+        <text name="rms_diagnostic_gear_engaged" text="Marcia inserita"/>
+        <text name="rms_diagnostic_machine_type" text="Tipo di veicolo: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Seleziona un altro tipo di motore"/>
+        <text name="rms_diagnostic_technical_release" text="Mostra nota tecnica"/>
+        <text name="rms_diagnostic_select_all_services" text="Seleziona tutte le manutenzioni"/>
+        <text name="rms_diagnostic_next_service" text="Prossima manutenzione: %s, tra %s"/>
+        <text name="rms_diagnostic_step" text="Passo %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMAZIONE"/>
         <text name="rms_diagnostic_symptoms_hint" text="Scegli un sintomo dall'elenco per vedere dove cercarne la causa"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Fase %d: da provare con lo strumento di diagnosi"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Il motore si avvia a fatica o non si avvia"/>
         <text name="rms_diagnostic_symptom_irregular" text="Il motore gira in modo irregolare o si spegne"/>
         <text name="rms_diagnostic_symptom_power" text="Il motore manca di potenza"/>

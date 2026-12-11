@@ -635,6 +635,7 @@
         <text name="rms_grease_hud_greased" text="Promazaných"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Ofukovací pistole"/>
         <text name="rms_air_blower_no_vehicle" text="V dosahu čištění není žádné vozidlo"/>
@@ -975,19 +976,15 @@
         <text name="rms_configuration_reversibleFan" text="Reverzní ventilátor"/>
         <text name="rms_diagnostic_open" text="Použít diagnostické zařízení"/>
         <text name="rms_diagnostic_menu" text="Diagnostická nabídka"/>
-        <text name="rms_diagnostic_menu_connection" text="Připojení"/>
         <text name="rms_diagnostic_menu_scan" text="Skenování všech systémů"/>
         <text name="rms_diagnostic_menu_measurements" text="Měření"/>
-        <text name="rms_diagnostic_measurements_hint" text="Vyber ze seznamu řídicí jednotku a sleduj její měření v reálném čase"/>
         <text name="rms_diagnostic_menu_maintenance" text="Údaje o údržbě"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="S AdBlue nebo filtrem pevných částic je nutný motorový olej %s."/>
         <text name="rms_diagnostic_connect" text="Připojit"/>
         <text name="rms_diagnostic_disconnect" text="Odpojit"/>
-        <text name="rms_diagnostic_licence_end" text="Konec licence: %s, rok %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licence vypršela"/>
         <text name="rms_diagnostic_licence_renew" text="Obnovit licenci (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licence vypršela: technické informace k tomuto kódu už nejsou k dispozici. Obnov licenci, abys je znovu získal."/>
-        <text name="rms_diagnostic_connection_hint" text="Vyber stroj ze seznamu a klikni na Připojit"/>
         <text name="rms_diagnostic_reach" text="Dosah: %s"/>
         <text name="rms_diagnostic_no_machine" text="Žádný stroj farmy do 4 m od vozíku"/>
         <text name="rms_diagnostic_state_ok" text="Připraveno k připojení"/>
@@ -995,19 +992,9 @@
         <text name="rms_diagnostic_state_moving" text="V pohybu: před připojením stroj zastav"/>
         <text name="rms_diagnostic_state_electronics" text="Bez řídicí jednotky: na tomto stroji není co načíst"/>
         <text name="rms_diagnostic_state_busy" text="Je připojeno diagnostické zařízení jiného vozíku"/>
-        <text name="rms_diagnostic_plug_title" text="Připojení: diagnostická zásuvka"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Zásuvka:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9pinová, síť J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Stroj:"/>
-        <text name="rms_diagnostic_plug_machine" text="V klidu"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Načtení:"/>
-        <text name="rms_diagnostic_plug_reading" text="Při zapnutém zapalování"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Nepřipojuj diagnostické zařízení ke stroji v pohybu."/>
-        <text name="rms_diagnostic_plug_note_power" text="Motor může zůstat vypnutý: jen baterie stroje nesmí být odpojena."/>
         <text name="rms_diagnostic_scan_idle" text="Spusť skenování a načti řídicí jednotky stroje."/>
         <text name="rms_diagnostic_no_current" text="Žádná řídicí jednotka neodpovídá: chybí proud."/>
         <text name="rms_diagnostic_scan_running" text="Probíhá skenování: %d z %d systémů"/>
-        <text name="rms_diagnostic_scan_done" text="Skenování systémů dokončeno."/>
         <text name="rms_diagnostic_scan_interrupted" text="Skenování přerušeno: stroj ztratil proud."/>
         <text name="rms_diagnostic_detected" text="Zjištěné systémy: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Napětí: %s V"/>
@@ -1018,7 +1005,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Neaktivní chybový kód"/>
         <text name="rms_diagnostic_legend_system_active" text="S aktivními kódy"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Bez aktivních kódů"/>
-        <text name="rms_diagnostic_clear_button" text="Vymazat kódy"/>
         <text name="rms_diagnostic_warning" text="UPOZORNĚNÍ"/>
         <text name="rms_diagnostic_clear_warning" text="Z paměti řídicí jednotky budou vymazány všechny chybové kódy."/>
         <text name="rms_diagnostic_clear_warning_all" text="Z paměti všech řídicích jednotek budou vymazány všechny chybové kódy."/>
@@ -1030,8 +1016,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Vymazané kódy"/>
         <text name="rms_diagnostic_log_inactive" text="%s, neaktivní"/>
         <text name="rms_diagnostic_no_scan" text="Žádné skenování"/>
-        <text name="rms_diagnostic_scan_start" text="Spustit skenování"/>
-        <text name="rms_diagnostic_scan_again" text="Skenovat znovu"/>
         <text name="rms_diagnostic_freeze" text="Zmrazená data"/>
         <text name="rms_diagnostic_freeze_date" text="Datum (poslední výskyt)"/>
         <text name="rms_diagnostic_freeze_time" text="Čas (poslední výskyt)"/>
@@ -1041,8 +1025,6 @@
         <text name="rms_diagnostic_freeze_speed" text="Rychlost vozidla"/>
         <text name="rms_diagnostic_help" text="Nápověda a součásti chybového kódu"/>
         <text name="rms_diagnostic_troubleshooting" text="Řešení chybového kódu"/>
-        <text name="rms_diagnostic_troubleshooting_check" text="Krok %d: zkontrolujte sami"/>
-        <text name="rms_diagnostic_troubleshooting_inspect" text="Krok %d: nechte prohlédnout"/>
         <text name="rms_diagnostic_troubleshooting_found" text="Závada nalezena"/>
         <text name="rms_diagnostic_troubleshooting_lights" text="Světla"/>
         <text name="rms_diagnostic_troubleshooting_switch_off" text="Vypnout"/>
@@ -1056,8 +1038,6 @@
         <text name="rms_diagnostic_regeneration_step_neutral" text="Převodovka v neutrálu"/>
         <text name="rms_diagnostic_regeneration_step_engine" text="Motor běží"/>
         <text name="rms_diagnostic_regeneration_step_coolant" text="Chladicí kapalina nad %s"/>
-        <text name="rms_diagnostic_regeneration_start" text="Spustit"/>
-        <text name="rms_diagnostic_regeneration_stop" text="Zastavit"/>
         <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerace není nutná."/>
         <text name="rms_diagnostic_regeneration_state_automatic" text="Automatická regenerace: motor ji provádí sám."/>
         <text name="rms_diagnostic_regeneration_state_ready" text="Filtr pevných částic je zanesený: spusťte regeneraci."/>
@@ -1066,7 +1046,6 @@
         <text name="rms_diagnostic_error_regeneration_engine" text="Nastartujte motor, aby bylo možné provést regeneraci."/>
         <text name="rms_diagnostic_error_regeneration_gear" text="Přeřaďte převodovku do neutrálu, aby bylo možné provést regeneraci."/>
         <text name="rms_diagnostic_menu_actuation" text="Aktivace komponent"/>
-        <text name="rms_diagnostic_actuation_hint" text="Vyberte komponentu, kterou chcete ovládat."/>
         <text name="rms_diagnostic_actuation_instruction" text="Stiskněte tlačítka pro ovládání komponenty a zkontrolujte, zda funguje správně."/>
         <text name="rms_diagnostic_actuation_condition_engine_off" text="Podmínka: motor vypnutý, stroj stojí."/>
         <text name="rms_diagnostic_actuation_condition_engine_on" text="Podmínka: motor běží, stroj stojí."/>
@@ -1077,8 +1056,60 @@
         <text name="rms_diagnostic_actuation_activate" text="Aktivovat"/>
         <text name="rms_diagnostic_actuation_deactivate" text="Deaktivovat"/>
         <text name="rms_diagnostic_menu_symptoms" text="Hledání závad podle příznaků"/>
+        <text name="rms_diagnostic_menu_system_data" text="Technické údaje systému"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Schémata"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Technické údaje vozidla"/>
+        <text name="rms_diagnostic_menu_releases" text="Technické bulletiny a postupy"/>
+        <text name="rms_diagnostic_menu_guides" text="Návody k výměně součástí"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Časy oprav"/>
+        <text name="rms_diagnostic_licence_days" text="Dny licence: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktor"/>
+        <text name="rms_diagnostic_category_harvest" text="Sklízecí stroje"/>
+        <text name="rms_diagnostic_category_implement" text="Samojízdné a tažené stroje"/>
+        <text name="rms_diagnostic_manual" text="RUČNĚ"/>
+        <text name="rms_diagnostic_families" text="Řady"/>
+        <text name="rms_diagnostic_all" text="VŠE"/>
+        <text name="rms_diagnostic_model_hint" text="Vyberte model ze seznamu (Možnosti: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Výběr systému"/>
+        <text name="rms_diagnostic_types" text="Typy"/>
+        <text name="rms_diagnostic_main_systems" text="HLAVNÍ SYSTÉMY"/>
+        <text name="rms_diagnostic_special_functions" text="Speciální funkce (zkratky)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Ruční diagnostika"/>
+        <text name="rms_diagnostic_system_hint" text="Vyberte systém ze seznamu a klikněte na Připojit (Možnosti: %d/%d)"/>
+        <text name="rms_diagnostic_search" text="Hledat..."/>
+        <text name="rms_diagnostic_detecting" text="ZJIŠŤOVÁNÍ SYSTÉMŮ..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Skenování systémů dokončeno. Vyberte systém a pokračujte stisknutím Připojit."/>
+        <text name="rms_diagnostic_collapse_all" text="Sbalit všechny chybové kódy"/>
+        <text name="rms_diagnostic_expand_all" text="Rozbalit všechny chybové kódy"/>
+        <text name="rms_diagnostic_action_hint" text="Vyberte požadovanou akci"/>
+        <text name="rms_diagnostic_tile_read" text="Čtení chybových kódů"/>
+        <text name="rms_diagnostic_tile_clear" text="Mazání chybových kódů"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnostika"/>
+        <text name="rms_diagnostic_codes_stored" text="Chybové kódy v paměti: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Výběr měření"/>
+        <text name="rms_diagnostic_measurement_hint" text="Vyberte měření k zobrazení (Celkem: %d / Vybráno: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Vybrat všechna měření"/>
+        <text name="rms_diagnostic_groups" text="Skupiny"/>
+        <text name="rms_diagnostic_group_pressure" text="Tlak"/>
+        <text name="rms_diagnostic_group_temperature" text="Teplota"/>
+        <text name="rms_diagnostic_group_angular" text="Úhlová rychlost"/>
+        <text name="rms_diagnostic_group_voltage" text="Napětí"/>
+        <text name="rms_diagnostic_group_percent" text="Procento"/>
+        <text name="rms_diagnostic_group_level" text="Hladina"/>
+        <text name="rms_diagnostic_group_speed" text="Rychlost"/>
+        <text name="rms_diagnostic_group_time" text="Čas"/>
+        <text name="rms_diagnostic_initial_conditions" text="Výchozí podmínky:"/>
+        <text name="rms_diagnostic_gear_position" text="Poloha převodovky"/>
+        <text name="rms_diagnostic_gear_neutral" text="Neutrál"/>
+        <text name="rms_diagnostic_gear_engaged" text="Zařazený převod"/>
+        <text name="rms_diagnostic_machine_type" text="Typ vozidla: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Vybrat jiný typ motoru"/>
+        <text name="rms_diagnostic_technical_release" text="Zobrazit technický bulletin"/>
+        <text name="rms_diagnostic_select_all_services" text="Vybrat všechny servisní prohlídky"/>
+        <text name="rms_diagnostic_next_service" text="Další servis: %s, za %s"/>
+        <text name="rms_diagnostic_step" text="Krok %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMACE"/>
         <text name="rms_diagnostic_symptoms_hint" text="Vyberte ze seznamu příznak a zjistěte, kde hledat jeho příčinu"/>
-        <text name="rms_diagnostic_troubleshooting_test" text="Krok %d: otestujte diagnostickým zařízením"/>
         <text name="rms_diagnostic_symptom_hard_start" text="Motor startuje obtížně nebo nenastartuje"/>
         <text name="rms_diagnostic_symptom_irregular" text="Motor běží nepravidelně nebo zhasíná"/>
         <text name="rms_diagnostic_symptom_power" text="Motor nemá dostatečný výkon"/>
