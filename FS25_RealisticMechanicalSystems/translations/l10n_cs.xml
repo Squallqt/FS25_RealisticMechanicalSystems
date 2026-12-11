@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="移动维修车间不做喷漆，喷漆在经销商处进行。"/>
         <text name="rms_ws_reason_refill_dealer" text="只有经销商提供油液补充。在其他地方，使用容器补充。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。请使用设备齐全的维修车间。"/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。请将推车的检测设备连接到机器上。"/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。请将推车的检测设备连接到机器上。检测推车：商店的保养类别。"/>
         <text name="rms_mobile_workshop_diagnostic_required" text="需要电子检测"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="需要拆卸或专用工具"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="需要具备高压资质的技师"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="清洗"/>
         <text name="rms_sell_dialog_deposit_refund" text="押金退还"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，机器会像真实机器一样磨损和故障。只需遵守三条规则，就能避免故障接连不断：&#10;&#10;1. 按时保养。游戏菜单中的机械仪表板会显示每台机器的下次保养。&#10;2. 每天做好机器准备。在机器附近长按%s，即可检查油液液位、散热器、空气滤清器和打黄油情况。请用压缩空气吹尘器清洁散热器和空气滤清器，并用黄油加注器为机器打黄油。农具和挂车也需要打黄油：机械仪表板会列出需要打黄油的设备。压缩空气吹尘器、黄油加注器和黄油筒可在商店的保养类别中购买。&#10;3. 爱护机器：过载、过热、发动机冷车作业和车轮打滑都会造成磨损。&#10;&#10;如果觉得游戏太难，请在机械仪表板的RMS设置选项卡中延长载具使用期限和保养间隔。"/>
+        <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，机器会像真实机器一样磨损和故障。只需遵守三条规则，就能避免故障接连不断：&#10;&#10;1. 按时保养。游戏菜单中的机械仪表板会显示每台机器的下次保养。&#10;2. 每天做好机器准备。在机器附近长按%s，即可检查油液液位、散热器、空气滤清器和打黄油情况。请用压缩空气吹尘器清洁散热器和空气滤清器，并用黄油加注器为机器打黄油。农具和挂车也需要打黄油：机械仪表板会列出需要打黄油的设备。压缩空气吹尘器、黄油加注器、黄油筒以及可选配检测设备的检测推车可在商店的保养类别中购买。&#10;3. 爱护机器：过载、过热、发动机冷车作业和车轮打滑都会造成磨损。&#10;&#10;如果觉得游戏太难，请在机械仪表板的RMS设置选项卡中延长载具使用期限和保养间隔。"/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="检测推车"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="推车式Telwin充电器，12 V时为150 A，24 V时为80 A。在载具附近连接，可按电池能接受的电流充电，或提供启动辅助（START，12 V时为200 A）。充电随游戏时间流速进行。"/>
+        <text name="rms_charger_function" text="带启动辅助功能的12 V和24 V Doctor Charge 155 Connect充电器。可选配Jaltest检测设备。"/>
         <text name="rms_diagnostic_configuration" text="检测设备"/>
         <text name="rms_configuration_reversibleFan" text="可逆风扇"/>
         <text name="rms_diagnostic_open" text="使用检测设备"/>

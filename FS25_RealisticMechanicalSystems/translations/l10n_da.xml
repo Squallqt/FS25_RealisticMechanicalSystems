@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Et mobilt værksted udfører ikke lakarbejde. Det udføres hos forhandleren."/>
         <text name="rms_ws_reason_refill_dealer" text="Kun forhandleren udfører påfyldning af væsker. Andre steder sker det med dunken."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Brug et udstyret værksted."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Tilslut en vogns diagnoseudstyr til maskinen."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Tilslut en vogns diagnoseudstyr til maskinen. Diagnosevogn: butikken, kategorien Vedligeholdelse."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronisk diagnose kræves"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Adskillelse eller specialværktøj kræves"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Højspændingsuddannet tekniker kræves"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Vask"/>
         <text name="rms_sell_dialog_deposit_refund" text="Tilbagebetalt depositum"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slides dine maskiner og bryder sammen som rigtige maskiner. Tre regler er nok til at spille uden konstante nedbrud:&#10;&#10;1. Udfør service til tiden. Mekanisk oversigt i spilmenuen viser den næste service for hver maskine.&#10;2. Gør dine maskiner klar hver dag. Hold %s nede ved en maskine for at kontrollere den: væskestande, køler, luftfilter, smøring. Rens køler og luftfilter med trykluftblæseren, og smør maskinerne med fedtpistolen. Dine redskaber og påhæng skal også smøres: Mekanisk oversigt viser dem, der står for tur. Trykluftblæser, fedtpistol og fedtpatroner findes i butikken under kategorien Vedligeholdelse.&#10;3. Skån dine maskiner: overbelastning, overophedning, arbejde med kold motor og hjulspin slider på dem.&#10;&#10;Hvis spillet føles for svært, så hæv Køretøjets levetid og Afstand mellem service under fanen RMS-INDSTILLINGER i Mekanisk oversigt."/>
+        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slides dine maskiner og bryder sammen som rigtige maskiner. Tre regler er nok til at spille uden konstante nedbrud:&#10;&#10;1. Udfør service til tiden. Mekanisk oversigt i spilmenuen viser den næste service for hver maskine.&#10;2. Gør dine maskiner klar hver dag. Hold %s nede ved en maskine for at kontrollere den: væskestande, køler, luftfilter, smøring. Rens køler og luftfilter med trykluftblæseren, og smør maskinerne med fedtpistolen. Dine redskaber og påhæng skal også smøres: Mekanisk oversigt viser dem, der står for tur. Trykluftblæser, fedtpistol, fedtpatroner og diagnosevognen med diagnoseudstyr som ekstraudstyr findes i butikken under kategorien Vedligeholdelse.&#10;3. Skån dine maskiner: overbelastning, overophedning, arbejde med kold motor og hjulspin slider på dem.&#10;&#10;Hvis spillet føles for svært, så hæv Køretøjets levetid og Afstand mellem service under fanen RMS-INDSTILLINGER i Mekanisk oversigt."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Diagnosevogn"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Telwin-lader på vogn, 150 A ved 12 V, 80 A ved 24 V. Tilslut den nær køretøjet for at oplade batteriet med den strøm, det kan modtage, eller for at give starthjælp (START, 200 A ved 12 V). Opladningen følger spillets tidshastighed."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect-lader til 12 og 24 V med starthjælp. Jaltest-diagnoseudstyr som ekstraudstyr."/>
         <text name="rms_diagnostic_configuration" text="Diagnoseudstyr"/>
         <text name="rms_configuration_reversibleFan" text="Vendbar ventilator"/>
         <text name="rms_diagnostic_open" text="Brug diagnoseudstyret"/>

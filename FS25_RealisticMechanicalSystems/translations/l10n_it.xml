@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Un'officina mobile non esegue verniciature. Si eseguono dal concessionario."/>
         <text name="rms_ws_reason_refill_dealer" text="Solo il concessionario esegue il rabbocco dei fluidi. Altrove si fa con la tanica."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Usa un'officina attrezzata."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Collega alla macchina lo strumento di diagnosi di un carrello."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Collega alla macchina lo strumento di diagnosi di un carrello. Carrello di diagnosi: negozio, categoria Manutenzione."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnosi elettronica necessaria"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Smontaggio o attrezzatura specializzata necessari"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Tecnico abilitato all'alta tensione necessario"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Lavaggio"/>
         <text name="rms_sell_dialog_deposit_refund" text="Deposito restituito"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, le tue macchine si usurano e si guastano come quelle vere. Bastano tre regole per giocare senza guasti continui:&#10;&#10;1. Fai la manutenzione per tempo. Il Cruscotto meccanico, nel menu di gioco, mostra la prossima manutenzione di ogni macchina.&#10;2. Prepara le tue macchine ogni giorno. Tieni premuto %s vicino a una macchina per controllarla: livelli, radiatore, filtro dell'aria, ingrassaggio. Pulisci radiatore e filtro dell'aria con il soffiatore ad aria compressa e ingrassa le macchine con la pistola ingrassatrice. Anche i tuoi attrezzi e rimorchi vanno ingrassati: il Cruscotto meccanico elenca quelli da ingrassare. Soffiatore, pistola ingrassatrice e cartucce di grasso sono nel negozio, categoria Manutenzione.&#10;3. Tratta bene le tue macchine: sovraccarico, surriscaldamento, lavoro a motore freddo e slittamento delle ruote le usurano.&#10;&#10;Se la partita ti sembra troppo difficile, aumenta la Durata utile del veicolo e la Distanza tra manutenzioni nella scheda IMPOSTAZIONI RMS del Cruscotto meccanico."/>
+        <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, le tue macchine si usurano e si guastano come quelle vere. Bastano tre regole per giocare senza guasti continui:&#10;&#10;1. Fai la manutenzione per tempo. Il Cruscotto meccanico, nel menu di gioco, mostra la prossima manutenzione di ogni macchina.&#10;2. Prepara le tue macchine ogni giorno. Tieni premuto %s vicino a una macchina per controllarla: livelli, radiatore, filtro dell'aria, ingrassaggio. Pulisci radiatore e filtro dell'aria con il soffiatore ad aria compressa e ingrassa le macchine con la pistola ingrassatrice. Anche i tuoi attrezzi e rimorchi vanno ingrassati: il Cruscotto meccanico elenca quelli da ingrassare. Soffiatore, pistola ingrassatrice, cartucce di grasso e carrello di diagnosi, con il suo strumento di diagnosi opzionale, sono nel negozio, categoria Manutenzione.&#10;3. Tratta bene le tue macchine: sovraccarico, surriscaldamento, lavoro a motore freddo e slittamento delle ruote le usurano.&#10;&#10;Se la partita ti sembra troppo difficile, aumenta la Durata utile del veicolo e la Distanza tra manutenzioni nella scheda IMPOSTAZIONI RMS del Cruscotto meccanico."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Carrello di diagnosi"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Caricabatterie Telwin su carrello, 150 A a 12 V, 80 A a 24 V. Collegalo vicino al veicolo per ricaricarne la batteria alla corrente che accetta o per assistere l'avviamento (START, 200 A a 12 V). La ricarica segue la velocità del tempo della partita."/>
+        <text name="rms_charger_function" text="Caricabatterie Doctor Charge 155 Connect da 12 e 24 V, con assistenza all'avviamento. Strumento di diagnosi Jaltest opzionale."/>
         <text name="rms_diagnostic_configuration" text="Strumento di diagnosi"/>
         <text name="rms_configuration_reversibleFan" text="Ventola reversibile"/>
         <text name="rms_diagnostic_open" text="Usa lo strumento di diagnosi"/>

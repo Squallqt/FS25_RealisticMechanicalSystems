@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Et mobilt verksted utfører ikke lakkering. Den utføres hos forhandleren."/>
         <text name="rms_ws_reason_refill_dealer" text="Bare forhandleren utfører påfylling av væsker. Andre steder gjøres det med kannen."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Bruk et utstyrt verksted."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Koble en vogns diagnoseutstyr til maskinen."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Koble en vogns diagnoseutstyr til maskinen. Diagnosevogn: butikken, kategorien Vedlikehold."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronisk diagnose kreves"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Demontering eller spesialverktøy kreves"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Høyspenningskvalifisert tekniker kreves"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Vask"/>
         <text name="rms_sell_dialog_deposit_refund" text="Tilbakebetalt depositum"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slites maskinene dine og bryter sammen som ekte maskiner. Tre regler er nok til å spille uten stadige havarier:&#10;&#10;1. Utfør service i tide. Mekanisk oversikt i spillmenyen viser neste service for hver maskin.&#10;2. Gjør maskinene dine klare hver dag. Hold %s inne ved en maskin for å kontrollere den: væskenivåer, kjøler, luftfilter, smøring. Rens kjøler og luftfilter med trykkluftblåseren, og smør maskinene med fettpressen. Redskapene og hengerne dine må også smøres: Mekanisk oversikt viser dem som står for tur. Trykkluftblåser, fettpresse og fettpatroner finnes i butikken under kategorien Vedlikehold.&#10;3. Skån maskinene dine: overbelastning, overoppheting, arbeid med kald motor og hjulspinn sliter på dem.&#10;&#10;Hvis spillet føles for vanskelig, øk Kjøretøyets levetid og Avstand mellom service under fanen RMS-INNSTILLINGER i Mekanisk oversikt."/>
+        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slites maskinene dine og bryter sammen som ekte maskiner. Tre regler er nok til å spille uten stadige havarier:&#10;&#10;1. Utfør service i tide. Mekanisk oversikt i spillmenyen viser neste service for hver maskin.&#10;2. Gjør maskinene dine klare hver dag. Hold %s inne ved en maskin for å kontrollere den: væskenivåer, kjøler, luftfilter, smøring. Rens kjøler og luftfilter med trykkluftblåseren, og smør maskinene med fettpressen. Redskapene og hengerne dine må også smøres: Mekanisk oversikt viser dem som står for tur. Trykkluftblåser, fettpresse, fettpatroner og diagnosevognen med diagnoseutstyr som tilvalg finnes i butikken under kategorien Vedlikehold.&#10;3. Skån maskinene dine: overbelastning, overoppheting, arbeid med kald motor og hjulspinn sliter på dem.&#10;&#10;Hvis spillet føles for vanskelig, øk Kjøretøyets levetid og Avstand mellom service under fanen RMS-INNSTILLINGER i Mekanisk oversikt."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Diagnosevogn"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Telwin-lader på vogn, 150 A ved 12 V, 80 A ved 24 V. Koble den til nær kjøretøyet for å lade batteriet med strømmen det kan ta imot, eller for å gi starthjelp (START, 200 A ved 12 V). Ladingen følger spillets tidshastighet."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect-lader for 12 og 24 V med starthjelp. Jaltest-diagnoseutstyr som tilvalg."/>
         <text name="rms_diagnostic_configuration" text="Diagnoseutstyr"/>
         <text name="rms_configuration_reversibleFan" text="Reverserbar vifte"/>
         <text name="rms_diagnostic_open" text="Bruk diagnoseutstyret"/>

@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="이동식 정비소에서는 도장을 하지 않습니다. 대리점에서 합니다."/>
         <text name="rms_ws_reason_refill_dealer" text="유체 보충은 대리점에서만 합니다. 다른 곳에서는 용기로 보충합니다."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. 장비를 갖춘 정비소를 이용하세요."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. 카트의 진단 장비를 기계에 연결하세요."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. 카트의 진단 장비를 기계에 연결하세요. 진단 카트: 상점의 정비 카테고리."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="전자 진단 필요"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="분해 또는 전문 공구 필요"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="고전압 자격 정비사 필요"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="세척"/>
         <text name="rms_sell_dialog_deposit_refund" text="보증금 반환"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systems에서는 기계가 실제처럼 마모되고 고장 납니다. 다음 세 가지 규칙만 지키면 고장이 계속되지 않게 플레이할 수 있습니다.&#10;&#10;1. 정비를 제때 하십시오. 게임 메뉴의 기계 대시보드에서 각 기계의 다음 정비를 확인할 수 있습니다.&#10;2. 매일 기계를 준비하십시오. 기계 근처에서 %s 키를 길게 누르면 유체 잔량, 라디에이터, 에어 필터, 그리스 주입을 점검할 수 있습니다. 라디에이터와 에어 필터는 에어 블로워로 청소하고, 기계에는 그리스 건으로 그리스를 주입하십시오. 장비와 트레일러에도 그리스 주입이 필요합니다. 기계 대시보드에 그리스 주입이 필요한 장비가 표시됩니다. 에어 블로워, 그리스 건, 그리스 카트리지는 상점의 정비 카테고리에 있습니다.&#10;3. 기계를 소중히 다루십시오. 과부하, 과열, 엔진이 차가운 상태에서의 작업, 바퀴 미끄러짐은 기계를 마모시킵니다.&#10;&#10;게임이 너무 어렵다면 기계 대시보드의 RMS 설정 탭에서 차량 수명과 정비 간격을 늘리십시오."/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systems에서는 기계가 실제처럼 마모되고 고장 납니다. 다음 세 가지 규칙만 지키면 고장이 계속되지 않게 플레이할 수 있습니다.&#10;&#10;1. 정비를 제때 하십시오. 게임 메뉴의 기계 대시보드에서 각 기계의 다음 정비를 확인할 수 있습니다.&#10;2. 매일 기계를 준비하십시오. 기계 근처에서 %s 키를 길게 누르면 유체 잔량, 라디에이터, 에어 필터, 그리스 주입을 점검할 수 있습니다. 라디에이터와 에어 필터는 에어 블로워로 청소하고, 기계에는 그리스 건으로 그리스를 주입하십시오. 장비와 트레일러에도 그리스 주입이 필요합니다. 기계 대시보드에 그리스 주입이 필요한 장비가 표시됩니다. 에어 블로워, 그리스 건, 그리스 카트리지, 진단 장비를 옵션으로 달 수 있는 진단 카트는 상점의 정비 카테고리에 있습니다.&#10;3. 기계를 소중히 다루십시오. 과부하, 과열, 엔진이 차가운 상태에서의 작업, 바퀴 미끄러짐은 기계를 마모시킵니다.&#10;&#10;게임이 너무 어렵다면 기계 대시보드의 RMS 설정 탭에서 차량 수명과 정비 간격을 늘리십시오."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="진단 카트"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="카트형 Telwin 충전기입니다. 12 V에서 150 A, 24 V에서 80 A입니다. 차량 근처에 연결하여 배터리가 받아들일 수 있는 전류로 충전하거나 시동을 보조하십시오(START, 12 V에서 200 A). 충전은 게임 시간 배속을 따릅니다."/>
+        <text name="rms_charger_function" text="시동 보조 기능이 있는 12 V 및 24 V Doctor Charge 155 Connect 충전기입니다. Jaltest 진단 장비는 옵션입니다."/>
         <text name="rms_diagnostic_configuration" text="진단 장비"/>
         <text name="rms_configuration_reversibleFan" text="리버서블 팬"/>
         <text name="rms_diagnostic_open" text="진단 장비 사용"/>

@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Uma oficina móvel não faz pintura. Ela é feita na concessionária."/>
         <text name="rms_ws_reason_refill_dealer" text="Só a concessionária faz a reposição de fluidos. Em outro lugar, ela é feita com o galão."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Use uma oficina equipada."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conecte o equipamento de diagnóstico de um carrinho à máquina."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conecte o equipamento de diagnóstico de um carrinho à máquina. Carrinho de diagnóstico: loja, categoria Manutenção."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnóstico eletrônico necessário"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Desmontagem ou ferramentas especializadas necessárias"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Técnico habilitado em alta tensão necessário"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Lavagem"/>
         <text name="rms_sell_dialog_deposit_refund" text="Caução devolvida"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Com o Realistic Mechanical Systems, suas máquinas se desgastam e quebram como as de verdade. Três regras bastam para jogar sem quebras constantes:&#10;&#10;1. Faça a manutenção em dia. O Painel mecânico, no menu do jogo, mostra a próxima manutenção de cada máquina.&#10;2. Prepare suas máquinas todos os dias. Segure %s perto de uma máquina para verificá-la: níveis, radiador, filtro de ar, lubrificação. Limpe o radiador e o filtro de ar com o soprador de ar comprimido e lubrifique as máquinas com a pistola de graxa. Seus implementos e reboques também precisam de graxa: o Painel mecânico lista os que estão pendentes. O soprador, a pistola e os cartuchos de graxa ficam na loja, categoria Manutenção.&#10;3. Poupe suas máquinas: a sobrecarga, o superaquecimento, trabalhar com o motor frio e a patinação das rodas as desgastam.&#10;&#10;Se o jogo parecer difícil demais, aumente a Vida útil do veículo e o Espaçamento das manutenções na aba CONFIGURAÇÕES RMS do Painel mecânico."/>
+        <text name="rms_welcome_message" text="Com o Realistic Mechanical Systems, suas máquinas se desgastam e quebram como as de verdade. Três regras bastam para jogar sem quebras constantes:&#10;&#10;1. Faça a manutenção em dia. O Painel mecânico, no menu do jogo, mostra a próxima manutenção de cada máquina.&#10;2. Prepare suas máquinas todos os dias. Segure %s perto de uma máquina para verificá-la: níveis, radiador, filtro de ar, lubrificação. Limpe o radiador e o filtro de ar com o soprador de ar comprimido e lubrifique as máquinas com a pistola de graxa. Seus implementos e reboques também precisam de graxa: o Painel mecânico lista os que estão pendentes. O soprador, a pistola, os cartuchos de graxa e o carrinho de diagnóstico, com seu equipamento de diagnóstico opcional, ficam na loja, categoria Manutenção.&#10;3. Poupe suas máquinas: a sobrecarga, o superaquecimento, trabalhar com o motor frio e a patinação das rodas as desgastam.&#10;&#10;Se o jogo parecer difícil demais, aumente a Vida útil do veículo e o Espaçamento das manutenções na aba CONFIGURAÇÕES RMS do Painel mecânico."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Carrinho de diagnóstico"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Carregador Telwin com carrinho, 150 A em 12 V, 80 A em 24 V. Conecte-o perto do veículo para recarregar a bateria com a corrente que ela aceita ou para auxiliar na partida (START, 200 A em 12 V). A recarga acompanha a velocidade do tempo da partida."/>
+        <text name="rms_charger_function" text="Carregador Doctor Charge 155 Connect de 12 e 24 V, com auxílio na partida. Equipamento de diagnóstico Jaltest opcional."/>
         <text name="rms_diagnostic_configuration" text="Equipamento de diagnóstico"/>
         <text name="rms_configuration_reversibleFan" text="Ventilador reversível"/>
         <text name="rms_diagnostic_open" text="Usar o equipamento de diagnóstico"/>

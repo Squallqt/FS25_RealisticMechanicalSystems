@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobil nu face vopsire. Aceasta se face la reprezentanță."/>
         <text name="rms_ws_reason_refill_dealer" text="Doar reprezentanța face completarea fluidelor. În altă parte, se face cu canistra."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Folosește un atelier echipat."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conectează la utilaj echipamentul de diagnoză al unui cărucior."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conectează la utilaj echipamentul de diagnoză al unui cărucior. Cărucior de diagnoză: magazin, categoria Întreținere."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Este necesar un diagnostic electronic"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Este necesară demontarea sau o unealtă specializată"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Este necesar un tehnician autorizat pentru înaltă tensiune"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Spălare"/>
         <text name="rms_sell_dialog_deposit_refund" text="Depozit returnat"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Cu Realistic Mechanical Systems, utilajele tale se uzează și se defectează ca cele reale. Trei reguli sunt de ajuns ca să joci fără defecțiuni repetate:&#10;&#10;1. Fă întreținerea la timp. Pagina Panou mecanic din meniul jocului arată următoarea întreținere a fiecărui utilaj.&#10;2. Pregătește-ți utilajele în fiecare zi. Ține apăsat %s lângă un utilaj ca să-l verifici: niveluri, radiator, filtru de aer, gresare. Curăță radiatorul și filtrul de aer cu suflanta cu aer comprimat și gresează utilajele cu pistolul de gresat. Echipamentele atașate și remorcile tale trebuie și ele gresate: pagina Panou mecanic le arată pe cele scadente. Suflanta, pistolul de gresat și cartușele de vaselină se găsesc în magazin, la categoria Întreținere.&#10;3. Cruță-ți utilajele: suprasarcina, supraîncălzirea, lucrul cu motorul rece și patinarea roților le uzează.&#10;&#10;Dacă jocul ți se pare prea greu, mărește Durata de viață a vehiculului și Distanța dintre întrețineri în fila SETĂRI RMS a paginii Panou mecanic."/>
+        <text name="rms_welcome_message" text="Cu Realistic Mechanical Systems, utilajele tale se uzează și se defectează ca cele reale. Trei reguli sunt de ajuns ca să joci fără defecțiuni repetate:&#10;&#10;1. Fă întreținerea la timp. Pagina Panou mecanic din meniul jocului arată următoarea întreținere a fiecărui utilaj.&#10;2. Pregătește-ți utilajele în fiecare zi. Ține apăsat %s lângă un utilaj ca să-l verifici: niveluri, radiator, filtru de aer, gresare. Curăță radiatorul și filtrul de aer cu suflanta cu aer comprimat și gresează utilajele cu pistolul de gresat. Echipamentele atașate și remorcile tale trebuie și ele gresate: pagina Panou mecanic le arată pe cele scadente. Suflanta, pistolul de gresat, cartușele de vaselină și căruciorul de diagnoză, cu echipamentul de diagnoză opțional, se găsesc în magazin, la categoria Întreținere.&#10;3. Cruță-ți utilajele: suprasarcina, supraîncălzirea, lucrul cu motorul rece și patinarea roților le uzează.&#10;&#10;Dacă jocul ți se pare prea greu, mărește Durata de viață a vehiculului și Distanța dintre întrețineri în fila SETĂRI RMS a paginii Panou mecanic."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Cărucior de diagnoză"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Încărcător Telwin pe cărucior, 150 A la 12 V, 80 A la 24 V. Conectează-l lângă vehicul pentru a-i reîncărca bateria la curentul acceptat sau pentru asistență la pornire (START, 200 A la 12 V). Încărcarea urmează viteza timpului din joc."/>
+        <text name="rms_charger_function" text="Încărcător Doctor Charge 155 Connect de 12 și 24 V, cu asistență la pornire. Echipament de diagnoză Jaltest opțional."/>
         <text name="rms_diagnostic_configuration" text="Echipament de diagnoză"/>
         <text name="rms_configuration_reversibleFan" text="Ventilator reversibil"/>
         <text name="rms_diagnostic_open" text="Folosește echipamentul de diagnoză"/>

@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Liikkuva korjaamo ei tee maalausta. Se tehdään jälleenmyyjällä."/>
         <text name="rms_ws_reason_refill_dealer" text="Vain jälleenmyyjä tekee nesteiden täydennyksen. Muualla se tehdään kanisterilla."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Käytä varusteltua korjaamoa."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Kytke kärryn vianmäärityslaite koneeseen."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Kytke kärryn vianmäärityslaite koneeseen. Vianmäärityskärry: kaupan Huolto-luokka."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektroninen diagnostiikka vaaditaan"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Purkaminen tai erikoistyökalut vaaditaan"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Suurjännitepätevä asentaja vaaditaan"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Pesu"/>
         <text name="rms_sell_dialog_deposit_refund" text="Vakuuden palautus"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systems -modissa koneesi kuluvat ja hajoavat kuten oikeat koneet. Kolme sääntöä riittää, jotta voit pelata ilman jatkuvia vikoja:&#10;&#10;1. Huolla ajallaan. Pelivalikon Koneiden hallintapaneeli näyttää jokaisen koneen seuraavan huollon.&#10;2. Valmistele koneesi joka päivä. Pidä %s painettuna koneen lähellä tarkistaaksesi sen: nestetasot, jäähdytin, ilmasuodatin, rasvaus. Puhdista jäähdytin ja ilmasuodatin paineilmapuhaltimella ja rasvaa koneet rasvaruiskulla. Myös työkoneet ja perävaunut täytyy rasvata: Koneiden hallintapaneeli näyttää, mitkä ovat vuorossa. Paineilmapuhallin, rasvaruisku ja rasvapatruunat löytyvät kaupan Huolto-luokasta.&#10;3. Säästä koneitasi: ylikuormitus, ylikuumeneminen, työskentely kylmällä moottorilla ja pyörien luisto kuluttavat niitä.&#10;&#10;Jos peli tuntuu liian vaikealta, kasvata Ajoneuvon käyttöikä- ja Huoltojen väli -asetuksia Koneiden hallintapaneelin RMS-ASETUKSET-välilehdellä."/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systems -modissa koneesi kuluvat ja hajoavat kuten oikeat koneet. Kolme sääntöä riittää, jotta voit pelata ilman jatkuvia vikoja:&#10;&#10;1. Huolla ajallaan. Pelivalikon Koneiden hallintapaneeli näyttää jokaisen koneen seuraavan huollon.&#10;2. Valmistele koneesi joka päivä. Pidä %s painettuna koneen lähellä tarkistaaksesi sen: nestetasot, jäähdytin, ilmasuodatin, rasvaus. Puhdista jäähdytin ja ilmasuodatin paineilmapuhaltimella ja rasvaa koneet rasvaruiskulla. Myös työkoneet ja perävaunut täytyy rasvata: Koneiden hallintapaneeli näyttää, mitkä ovat vuorossa. Paineilmapuhallin, rasvaruisku, rasvapatruunat ja vianmäärityskärry, jonka lisävarusteena on vianmäärityslaite, löytyvät kaupan Huolto-luokasta.&#10;3. Säästä koneitasi: ylikuormitus, ylikuumeneminen, työskentely kylmällä moottorilla ja pyörien luisto kuluttavat niitä.&#10;&#10;Jos peli tuntuu liian vaikealta, kasvata Ajoneuvon käyttöikä- ja Huoltojen väli -asetuksia Koneiden hallintapaneelin RMS-ASETUKSET-välilehdellä."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Vianmäärityskärry"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Telwin-laturi vaunussa, 150 A 12 V:n ja 80 A 24 V:n jännitteellä. Kytke se ajoneuvon lähelle ladataksesi akkua sen vastaanottamalla virralla tai antaaksesi käynnistysapua (START, 200 A 12 V:n jännitteellä). Lataus seuraa pelin ajan nopeutta."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect -laturi 12 ja 24 V:n akuille, käynnistysavulla. Lisävarusteena Jaltest-vianmäärityslaite."/>
         <text name="rms_diagnostic_configuration" text="Vianmäärityslaite"/>
         <text name="rms_configuration_reversibleFan" text="Suunnanvaihtotuuletin"/>
         <text name="rms_diagnostic_open" text="Käytä vianmäärityslaitetta"/>

@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Een mobiele werkplaats doet geen spuitwerk. Dat gebeurt bij de dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Alleen de dealer vult vloeistoffen bij. Elders gebeurt dat met de kan."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gebruik een uitgeruste werkplaats."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Sluit de diagnoseapparatuur van een kar aan op de machine."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Sluit de diagnoseapparatuur van een kar aan op de machine. Diagnosewagen: winkel, categorie Onderhoud."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronische diagnose vereist"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Demontage of speciaal gereedschap vereist"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Gekwalificeerde hoogspanningstechnicus vereist"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Reiniging"/>
         <text name="rms_sell_dialog_deposit_refund" text="Terugbetaalde borg"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Met Realistic Mechanical Systems slijten je machines en gaan ze kapot zoals echte. Drie regels zijn genoeg om te spelen zonder voortdurende storingen:&#10;&#10;1. Doe het onderhoud op tijd. Het Mechanisch dashboard in het spelmenu toont het volgende onderhoud van elke machine.&#10;2. Bereid je machines elke dag voor. Houd %s ingedrukt bij een machine om hem te controleren: vloeistofniveaus, radiateur, luchtfilter, smeren. Reinig de radiateur en het luchtfilter met de persluchtblazer en smeer de machines met de vetspuit. Ook je werktuigen en aanhangers moeten gesmeerd worden: het Mechanisch dashboard toont welke aan de beurt zijn. Persluchtblazer, vetspuit en vetpatronen vind je in de winkel, categorie Onderhoud.&#10;3. Spaar je machines: overbelasting, oververhitting, werken met een koude motor en wielslip verslijten ze.&#10;&#10;Vind je het spel te moeilijk, verhoog dan de Levensduur voertuig en de Onderhoudsafstand op het tabblad RMS-INSTELLINGEN van het Mechanisch dashboard."/>
+        <text name="rms_welcome_message" text="Met Realistic Mechanical Systems slijten je machines en gaan ze kapot zoals echte. Drie regels zijn genoeg om te spelen zonder voortdurende storingen:&#10;&#10;1. Doe het onderhoud op tijd. Het Mechanisch dashboard in het spelmenu toont het volgende onderhoud van elke machine.&#10;2. Bereid je machines elke dag voor. Houd %s ingedrukt bij een machine om hem te controleren: vloeistofniveaus, radiateur, luchtfilter, smeren. Reinig de radiateur en het luchtfilter met de persluchtblazer en smeer de machines met de vetspuit. Ook je werktuigen en aanhangers moeten gesmeerd worden: het Mechanisch dashboard toont welke aan de beurt zijn. Persluchtblazer, vetspuit, vetpatronen en de diagnosewagen, met optionele diagnoseapparatuur, vind je in de winkel, categorie Onderhoud.&#10;3. Spaar je machines: overbelasting, oververhitting, werken met een koude motor en wielslip verslijten ze.&#10;&#10;Vind je het spel te moeilijk, verhoog dan de Levensduur voertuig en de Onderhoudsafstand op het tabblad RMS-INSTELLINGEN van het Mechanisch dashboard."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Diagnosewagen"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Telwin-lader op een wagen, 150 A bij 12 V, 80 A bij 24 V. Sluit hem bij het voertuig aan om de accu op te laden met de stroom die deze aankan of om starthulp te geven (START, 200 A bij 12 V). Het opladen volgt de tijdsnelheid van het spel."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect-lader voor 12 en 24 V, met starthulp. Optionele Jaltest-diagnoseapparatuur."/>
         <text name="rms_diagnostic_configuration" text="Diagnoseapparatuur"/>
         <text name="rms_configuration_reversibleFan" text="Omkeerbare ventilator"/>
         <text name="rms_diagnostic_open" text="Diagnoseapparatuur gebruiken"/>

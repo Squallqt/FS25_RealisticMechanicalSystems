@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Mobilní dílna lakování neprovádí. Provádí se u prodejce."/>
         <text name="rms_ws_reason_refill_dealer" text="Doplnění kapalin provádí pouze prodejce. Jinde se provádí z kanystru."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Použijte vybavenou dílnu."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Připojte ke stroji diagnostické zařízení vozíku."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Připojte ke stroji diagnostické zařízení vozíku. Diagnostický vozík: obchod, kategorie Údržba."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Vyžadována elektronická diagnostika"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Vyžadována demontáž nebo speciální nástroje"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Vyžadován technik s vysokonapěťovou kvalifikací"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Mytí"/>
         <text name="rms_sell_dialog_deposit_refund" text="Vrácená kauce"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="S Realistic Mechanical Systems se tvoje stroje opotřebovávají a porouchávají jako skutečné. Ke hraní bez neustálých poruch stačí tři pravidla:&#10;&#10;1. Prováděj údržbu včas. Mechanický přehled v herním menu ukazuje další údržbu každého stroje.&#10;2. Připravuj své stroje každý den. Podržením %s u stroje ho zkontroluješ: hladiny kapalin, chladič, vzduchový filtr, mazání. Chladič a vzduchový filtr čisti ofukovací pistolí a stroje promaž mazacím lisem. Také tvoje nářadí a přívěsy je třeba mazat: Mechanický přehled ukazuje ty, na které přišla řada. Ofukovací pistoli, mazací lis a kartuše s mazivem najdeš v obchodě v kategorii Údržba.&#10;3. Šetři své stroje: přetížení, přehřátí, práce se studeným motorem a prokluz kol je opotřebovávají.&#10;&#10;Pokud je pro tebe hra příliš těžká, prodluž Životnost vozidla a Rozestupy údržby na kartě NASTAVENÍ RMS v Mechanickém přehledu."/>
+        <text name="rms_welcome_message" text="S Realistic Mechanical Systems se tvoje stroje opotřebovávají a porouchávají jako skutečné. Ke hraní bez neustálých poruch stačí tři pravidla:&#10;&#10;1. Prováděj údržbu včas. Mechanický přehled v herním menu ukazuje další údržbu každého stroje.&#10;2. Připravuj své stroje každý den. Podržením %s u stroje ho zkontroluješ: hladiny kapalin, chladič, vzduchový filtr, mazání. Chladič a vzduchový filtr čisti ofukovací pistolí a stroje promaž mazacím lisem. Také tvoje nářadí a přívěsy je třeba mazat: Mechanický přehled ukazuje ty, na které přišla řada. Ofukovací pistoli, mazací lis, kartuše s mazivem a diagnostický vozík s volitelným diagnostickým zařízením najdeš v obchodě v kategorii Údržba.&#10;3. Šetři své stroje: přetížení, přehřátí, práce se studeným motorem a prokluz kol je opotřebovávají.&#10;&#10;Pokud je pro tebe hra příliš těžká, prodluž Životnost vozidla a Rozestupy údržby na kartě NASTAVENÍ RMS v Mechanickém přehledu."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Diagnostický vozík"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Nabíječka Telwin na vozíku, 150 A při 12 V, 80 A při 24 V. Připoj ji poblíž vozidla pro dobití baterie proudem, který přijímá, nebo pro pomoc při startování (START, 200 A při 12 V). Nabíjení sleduje rychlost času ve hře."/>
+        <text name="rms_charger_function" text="Nabíječka Doctor Charge 155 Connect pro 12 a 24 V s pomocí při startování. Volitelné diagnostické zařízení Jaltest."/>
         <text name="rms_diagnostic_configuration" text="Diagnostické zařízení"/>
         <text name="rms_configuration_reversibleFan" text="Reverzní ventilátor"/>
         <text name="rms_diagnostic_open" text="Použít diagnostické zařízení"/>

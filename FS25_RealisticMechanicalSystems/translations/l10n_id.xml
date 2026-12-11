@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Bengkel bergerak tidak melakukan pengecatan. Pengecatan dilakukan di dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Hanya dealer yang melakukan penambahan fluida. Di tempat lain, dilakukan dengan wadah."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gunakan bengkel yang lengkap."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Hubungkan alat diagnostik dari troli ke mesin."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Hubungkan alat diagnostik dari troli ke mesin. Troli Diagnostik: toko, kategori Perawatan."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnosis elektronik diperlukan"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Pembongkaran atau alat khusus diperlukan"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Teknisi bersertifikat tegangan tinggi diperlukan"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Pencucian"/>
         <text name="rms_sell_dialog_deposit_refund" text="Pengembalian deposit"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Dengan Realistic Mechanical Systems, mesinmu aus dan rusak seperti mesin sungguhan. Tiga aturan sudah cukup untuk bermain tanpa kerusakan terus-menerus:&#10;&#10;1. Lakukan perawatan tepat waktu. Dasbor Mekanis di menu permainan menampilkan perawatan berikutnya untuk setiap mesin.&#10;2. Siapkan mesinmu setiap hari. Tahan %s di dekat mesin untuk memeriksanya: level cairan, radiator, filter udara, pelumasan. Bersihkan radiator dan filter udaranya dengan peniup udara bertekanan, lalu lumasi mesin dengan pistol gemuk. Implemen dan trailermu juga perlu dilumasi: Dasbor Mekanis menampilkan yang sudah waktunya. Peniup udara bertekanan, pistol gemuk, dan kartrid gemuk ada di toko, kategori Perawatan.&#10;3. Rawat mesinmu: kelebihan beban, panas berlebih, bekerja saat mesin masih dingin, dan selip roda membuatnya aus.&#10;&#10;Jika permainan terasa terlalu sulit, tingkatkan Masa Pakai Kendaraan dan Jarak antarperawatan di tab PENGATURAN RMS pada Dasbor Mekanis."/>
+        <text name="rms_welcome_message" text="Dengan Realistic Mechanical Systems, mesinmu aus dan rusak seperti mesin sungguhan. Tiga aturan sudah cukup untuk bermain tanpa kerusakan terus-menerus:&#10;&#10;1. Lakukan perawatan tepat waktu. Dasbor Mekanis di menu permainan menampilkan perawatan berikutnya untuk setiap mesin.&#10;2. Siapkan mesinmu setiap hari. Tahan %s di dekat mesin untuk memeriksanya: level cairan, radiator, filter udara, pelumasan. Bersihkan radiator dan filter udaranya dengan peniup udara bertekanan, lalu lumasi mesin dengan pistol gemuk. Implemen dan trailermu juga perlu dilumasi: Dasbor Mekanis menampilkan yang sudah waktunya. Peniup udara bertekanan, pistol gemuk, kartrid gemuk, dan troli diagnostik dengan alat diagnostik opsional ada di toko, kategori Perawatan.&#10;3. Rawat mesinmu: kelebihan beban, panas berlebih, bekerja saat mesin masih dingin, dan selip roda membuatnya aus.&#10;&#10;Jika permainan terasa terlalu sulit, tingkatkan Masa Pakai Kendaraan dan Jarak antarperawatan di tab PENGATURAN RMS pada Dasbor Mekanis."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Troli Diagnostik"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Pengisi daya Telwin beroda, 150 A pada 12 V, 80 A pada 24 V. Hubungkan di dekat kendaraan untuk mengisi ulang akinya dengan arus yang dapat diterima, atau untuk membantu penyalaan (START, 200 A pada 12 V). Pengisian mengikuti kecepatan waktu permainan."/>
+        <text name="rms_charger_function" text="Pengisi daya Doctor Charge 155 Connect 12 dan 24 V dengan bantuan penyalaan. Alat diagnostik Jaltest opsional."/>
         <text name="rms_diagnostic_configuration" text="Alat Diagnostik"/>
         <text name="rms_configuration_reversibleFan" text="Kipas Reversibel"/>
         <text name="rms_diagnostic_open" text="Gunakan alat diagnostik"/>

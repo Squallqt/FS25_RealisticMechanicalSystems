@@ -2,7 +2,7 @@
 <placeable type="rmsTrolleyPlaceable">
     <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
     <storeData>
-        <name>$l10n_rms_charger_name</name>
+        <name>$l10n_rms_trolley_name</name>
         <functions>
             <function>$l10n_rms_charger_function</function>
         </functions>

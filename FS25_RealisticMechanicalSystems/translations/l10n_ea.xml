@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Un taller móvil no hace trabajos de pintura. Se hacen en el concesionario."/>
         <text name="rms_ws_reason_refill_dealer" text="Solo el concesionario hace la reposición de fluidos. En otro lugar, se hace con el bidón."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Utiliza un taller equipado."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conecta el equipo de diagnóstico de un carro a la máquina."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conecta el equipo de diagnóstico de un carro a la máquina. Carro de diagnóstico: tienda, categoría Mantenimiento."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnóstico electrónico necesario"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Desmontaje o herramientas especializadas necesarios"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Técnico habilitado en alta tensión necesario"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Lavado"/>
         <text name="rms_sell_dialog_deposit_refund" text="Devolución del depósito"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, tus máquinas se desgastan y se averían como las de verdad. Tres reglas bastan para jugar sin averías constantes:&#10;&#10;1. Haz el mantenimiento a tiempo. El Panel mecánico, en el menú del juego, muestra el próximo mantenimiento de cada máquina.&#10;2. Prepara tus máquinas cada día. Mantén %s cerca de una máquina para revisarla: niveles, radiador, filtro de aire, engrase. Limpia su radiador y su filtro de aire con el soplador de aire y engrásalas con la pistola de engrase. Tus implementos y remolques también se engrasan: el Panel mecánico indica los que hay que engrasar. El soplador de aire, la pistola de engrase y los cartuchos de grasa están en la tienda, categoría Mantenimiento.&#10;3. Cuida tus máquinas: la sobrecarga, el sobrecalentamiento, trabajar con el motor frío y el patinaje de las ruedas las desgastan.&#10;&#10;Si la partida te resulta demasiado difícil, alarga la Vida útil del vehículo y el Espaciado del mantenimiento en la pestaña AJUSTES DE RMS del Panel mecánico."/>
+        <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, tus máquinas se desgastan y se averían como las de verdad. Tres reglas bastan para jugar sin averías constantes:&#10;&#10;1. Haz el mantenimiento a tiempo. El Panel mecánico, en el menú del juego, muestra el próximo mantenimiento de cada máquina.&#10;2. Prepara tus máquinas cada día. Mantén %s cerca de una máquina para revisarla: niveles, radiador, filtro de aire, engrase. Limpia su radiador y su filtro de aire con el soplador de aire y engrásalas con la pistola de engrase. Tus implementos y remolques también se engrasan: el Panel mecánico indica los que hay que engrasar. El soplador de aire, la pistola de engrase, los cartuchos de grasa y el carro de diagnóstico, con su equipo de diagnóstico opcional, están en la tienda, categoría Mantenimiento.&#10;3. Cuida tus máquinas: la sobrecarga, el sobrecalentamiento, trabajar con el motor frío y el patinaje de las ruedas las desgastan.&#10;&#10;Si la partida te resulta demasiado difícil, alarga la Vida útil del vehículo y el Espaciado del mantenimiento en la pestaña AJUSTES DE RMS del Panel mecánico."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Carro de diagnóstico"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Cargador Telwin con carro, 150 A a 12 V, 80 A a 24 V. Conéctalo cerca del vehículo para recargar su batería a la corriente que admite o para ayudar al arranque (START, 200 A a 12 V). La recarga sigue la velocidad del tiempo de la partida."/>
+        <text name="rms_charger_function" text="Cargador Doctor Charge 155 Connect de 12 y 24 V, con ayuda al arranque. Equipo de diagnóstico Jaltest opcional."/>
         <text name="rms_diagnostic_configuration" text="Equipo de diagnóstico"/>
         <text name="rms_configuration_reversibleFan" text="Ventilador reversible"/>
         <text name="rms_diagnostic_open" text="Usar el equipo de diagnóstico"/>

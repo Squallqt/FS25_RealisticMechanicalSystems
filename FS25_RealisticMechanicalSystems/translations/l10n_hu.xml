@@ -140,7 +140,7 @@
         <text name="rms_ws_reason_bodywork_mobile" text="A mobil műhely nem végez fényezést. Azt a kereskedőnél végzik."/>
         <text name="rms_ws_reason_refill_dealer" text="Folyadékok utántöltését csak a kereskedő végzi. Máshol kannából töltik."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Használj felszerelt műhelyt."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Csatlakoztasd egy kocsi diagnosztikai eszközét a géphez."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Csatlakoztasd egy kocsi diagnosztikai eszközét a géphez. Diagnosztikai kocsi: bolt, Karbantartás kategória."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronikus diagnosztika szükséges"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Szétszerelés vagy speciális szerszám szükséges"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Nagyfeszültségre képesített szerelő szükséges"/>
@@ -966,10 +966,11 @@
         <text name="rms_sell_dialog_washing_penalty" text="Mosás"/>
         <text name="rms_sell_dialog_deposit_refund" text="Visszakapott kaució"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="A Realistic Mechanical Systems modban a gépeid úgy kopnak és hibásodnak meg, mint a valódiak. Három szabály elég ahhoz, hogy folytonos meghibásodások nélkül játssz:&#10;&#10;1. Végezd el időben a karbantartást. A játék menüjében a Gépészeti áttekintés mutatja minden gép következő karbantartását.&#10;2. Készítsd fel a gépeidet minden nap. Egy gép mellett tartsd lenyomva a(z) %s gombot az ellenőrzéshez: folyadékszintek, hűtő, légszűrő, zsírzás. A hűtőt és a légszűrőt tisztítsd meg a légfúvóval, a gépeket pedig zsírozd le a zsírzópisztollyal. Az eszközeidet és pótkocsijaidat is zsírozni kell: a Gépészeti áttekintés felsorolja az esedékeseket. A légfúvó, a zsírzópisztoly és a zsírpatronok a boltban, a Karbantartás kategóriában találhatók.&#10;3. Kíméld a gépeidet: a túlterhelés, a túlmelegedés, a hideg motorral végzett munka és a kerékcsúszás koptatja őket.&#10;&#10;Ha túl nehéz a játék, növeld a Jármű élettartama és a Karbantartások távolsága beállítást a Gépészeti áttekintés RMS BEÁLLÍTÁSOK lapján."/>
+        <text name="rms_welcome_message" text="A Realistic Mechanical Systems modban a gépeid úgy kopnak és hibásodnak meg, mint a valódiak. Három szabály elég ahhoz, hogy folytonos meghibásodások nélkül játssz:&#10;&#10;1. Végezd el időben a karbantartást. A játék menüjében a Gépészeti áttekintés mutatja minden gép következő karbantartását.&#10;2. Készítsd fel a gépeidet minden nap. Egy gép mellett tartsd lenyomva a(z) %s gombot az ellenőrzéshez: folyadékszintek, hűtő, légszűrő, zsírzás. A hűtőt és a légszűrőt tisztítsd meg a légfúvóval, a gépeket pedig zsírozd le a zsírzópisztollyal. Az eszközeidet és pótkocsijaidat is zsírozni kell: a Gépészeti áttekintés felsorolja az esedékeseket. A légfúvó, a zsírzópisztoly, a zsírpatronok és az opcionális diagnosztikai eszközzel felszerelhető diagnosztikai kocsi a boltban, a Karbantartás kategóriában találhatók.&#10;3. Kíméld a gépeidet: a túlterhelés, a túlmelegedés, a hideg motorral végzett munka és a kerékcsúszás koptatja őket.&#10;&#10;Ha túl nehéz a játék, növeld a Jármű élettartama és a Karbantartások távolsága beállítást a Gépészeti áttekintés RMS BEÁLLÍTÁSOK lapján."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Diagnosztikai kocsi"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Kocsira szerelt Telwin töltő, 150 A 12 V-on, 80 A 24 V-on. Csatlakoztasd a jármű közelében az akkumulátor által fogadott árammal történő töltéshez vagy indítássegítéshez (START, 200 A 12 V-on). A töltés a játék idősebességét követi."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect töltő 12 és 24 V-hoz, indítássegítéssel. Opcionális Jaltest diagnosztikai eszköz."/>
         <text name="rms_diagnostic_configuration" text="Diagnosztikai eszköz"/>
         <text name="rms_configuration_reversibleFan" text="Irányváltós ventilátor"/>
         <text name="rms_diagnostic_open" text="Diagnosztikai eszköz használata"/>

@@ -2,14 +2,14 @@
 <vehicle type="rmsBatteryCharger">
     <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
     <storeData>
-        <name>$l10n_rms_charger_name</name>
+        <name>$l10n_rms_trolley_name</name>
         <functions>
             <function>$l10n_rms_charger_function</function>
         </functions>
         <image>objects/batteryCharger/store_batteryCharger.png</image>
         <price>800</price>
         <lifetime>600</lifetime>
-        <rotation>0</rotation>
+        <rotation>180</rotation>
         <brand>TELWIN</brand>
         <category>rmsMaintenance</category>
         <shopHeight>0.955</shopHeight>
@@ -18,7 +18,6 @@
         <specs>
             <weight ignore="true" />
         </specs>
-        <showInStore>false</showInStore>
     </storeData>
     <base>
         <typeDesc>$l10n_rms_charger_name</typeDesc>
