@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Manuel arıza tespiti"/>
         <text name="rms_diagnostic_system_hint" text="Listeden bir sistem seçin ve Bağla düğmesine tıklayın (Seçenekler: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Ara..."/>
+        <text name="rms_diagnostic_report" text="Rapor önizlemesi"/>
         <text name="rms_diagnostic_detecting" text="SİSTEMLER ALGILANIYOR..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Sistem taraması tamamlandı. Devam etmek için bir sistem seçin ve Bağla düğmesine basın."/>
         <text name="rms_diagnostic_collapse_all" text="Tüm arıza kodlarını daralt"/>

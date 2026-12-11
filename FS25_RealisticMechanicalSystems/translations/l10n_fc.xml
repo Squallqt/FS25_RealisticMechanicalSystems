@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Diagnostic manuel"/>
         <text name="rms_diagnostic_system_hint" text="Sélectionnez un système dans la liste et cliquez sur Connecter (Options : %d/%d)"/>
         <text name="rms_diagnostic_search" text="Rechercher..."/>
+        <text name="rms_diagnostic_report" text="Aperçu du rapport"/>
         <text name="rms_diagnostic_detecting" text="DÉTECTION DES SYSTÈMES..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Balayage des systèmes terminé. Sélectionnez un système et appuyez sur Connecter pour continuer."/>
         <text name="rms_diagnostic_collapse_all" text="Réduire tous les codes défaut"/>

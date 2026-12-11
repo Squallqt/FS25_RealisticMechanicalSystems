@@ -28,7 +28,7 @@ end
 -- @param table? target machine to plug into or the command acts on, nil to renew and in a reply
 -- @param integer action RMS_DiagnosticTool.ACTION
 -- @param string? result reply of the server, "ok", a result of the clearing or an error code
--- @param string? argument controller whose codes to clear (nil for all), component to switch, or SCAN_IF_NEEDED
+-- @param string? argument controller whose codes to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
 -- @return table self instance of event
 function RMS_DiagnosticRequestEvent.new(tool, target, action, result, argument)
     local self = RMS_DiagnosticRequestEvent.emptyNew()
@@ -110,7 +110,7 @@ function RMS_DiagnosticRequestEvent:run(connection)
         elseif self.target ~= nil and self.tool:getIsSynchronized() and self.target:getIsSynchronized() then
             local isPlugged = RMS_DiagnosticTool.getTarget(self.tool) == self.target
             result = RMS_DiagnosticTool.plug(self.tool, self.target)
-            if result == "ok" and RMS_DiagnosticTool.getIsPowered(self.target) then
+            if result == "ok" and self.argument == RMS_DiagnosticTool.PLUG_AND_SCAN and RMS_DiagnosticTool.getIsPowered(self.target) then
                 -- the machine already plugged keeps a scan running or done
                 RMS_DiagnosticTool.startScan(self.tool, isPlugged)
             end
@@ -123,7 +123,7 @@ end
 -- @param table tool diagnostic trolley
 -- @param table? target machine to plug into
 -- @param integer action RMS_DiagnosticTool.ACTION
--- @param string? argument controller whose codes to clear (nil for all), component to switch, or SCAN_IF_NEEDED
+-- @param string? argument controller whose codes to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
 function RMS_DiagnosticRequestEvent.send(tool, target, action, argument)
     g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, argument))
 end

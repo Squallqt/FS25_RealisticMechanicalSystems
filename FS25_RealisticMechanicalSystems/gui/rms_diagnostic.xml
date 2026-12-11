@@ -33,7 +33,7 @@
         <slice id="keyboard" uvs="944px 264px 64px 64px" />
         <slice id="print" uvs="8px 336px 64px 64px" />
         <slice id="camera" uvs="80px 336px 64px 64px" />
-        <slice id="grid" uvs="152px 336px 64px 64px" />
+        <slice id="grid" uvs="146px 330px 64px 64px" />
         <slice id="minimize" uvs="224px 336px 64px 64px" />
         <slice id="maximize" uvs="296px 336px 64px 64px" />
         <slice id="globe" uvs="368px 336px 64px 64px" />

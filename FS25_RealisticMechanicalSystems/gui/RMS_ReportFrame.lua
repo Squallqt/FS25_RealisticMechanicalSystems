@@ -414,7 +414,7 @@ function RMS_ReportFrame:updateScreen()
             RMS_Utils.formatServiceOption(vehicle, entry.type, entry.optionOne)),
         g_i18n:getText(entry.location),
         string.format("%d %s", conditionData.age, g_i18n:getText("rms_ws_age_unit")),
-        RMS_Utils.formatHours(math.floor(conditionData.operatingHours * 10) / 10),
+        RMS_Utils.formatLogHours(conditionData),
         "ODO " .. RMS_Utils.formatOdometerKilometers(conditionData.odometerKilometers)
     }, " · "), nil, nil, true)
 

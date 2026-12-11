@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Manuell diagnose"/>
         <text name="rms_diagnostic_system_hint" text="Velg et system fra listen og klikk på Koble til (Alternativer: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Søk..."/>
+        <text name="rms_diagnostic_report" text="Forhåndsvisning av rapport"/>
         <text name="rms_diagnostic_detecting" text="OPPDAGER SYSTEMER..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Systemskanning fullført. Velg et system og trykk på Koble til for å fortsette."/>
         <text name="rms_diagnostic_collapse_all" text="Skjul alle feilkoder"/>

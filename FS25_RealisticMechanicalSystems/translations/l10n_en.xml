@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Manual diagnosis"/>
         <text name="rms_diagnostic_system_hint" text="Select a system from the list and click on Connect (Options: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Search..."/>
+        <text name="rms_diagnostic_report" text="Report preview"/>
         <text name="rms_diagnostic_detecting" text="DETECTING SYSTEMS..."/>
         <text name="rms_diagnostic_scan_done_hint" text="System scan completed. Select a system and press Connect to continue."/>
         <text name="rms_diagnostic_collapse_all" text="Collapse all fault codes"/>

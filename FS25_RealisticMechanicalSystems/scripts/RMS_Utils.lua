@@ -2246,6 +2246,13 @@ function RMS_Utils.getResolvedBreakdownsCount(log)
     return count
 end
 
+---Returns the hour meter a maintenance log entry or report kept, cut to the tenth as every screen writes it
+-- @param table conditionData condition data of the entry
+-- @return string text hours
+function RMS_Utils.formatLogHours(conditionData)
+    return RMS_Utils.formatHours(math.floor(conditionData.operatingHours * 10) / 10)
+end
+
 ---Formats a maintenance log date in the same compact form as the report screen
 -- @param table entry log entry
 -- @return string text date

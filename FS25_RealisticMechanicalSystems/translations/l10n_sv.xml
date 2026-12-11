@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Manuell diagnos"/>
         <text name="rms_diagnostic_system_hint" text="Välj ett system i listan och klicka på Anslut (Alternativ: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Sök..."/>
+        <text name="rms_diagnostic_report" text="Förhandsgranskning av rapport"/>
         <text name="rms_diagnostic_detecting" text="IDENTIFIERAR SYSTEM..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Systemskanning klar. Välj ett system och tryck på Anslut för att fortsätta."/>
         <text name="rms_diagnostic_collapse_all" text="Fäll ihop alla felkoder"/>

@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Kézi diagnosztika"/>
         <text name="rms_diagnostic_system_hint" text="Válasszon rendszert a listából, és kattintson a Csatlakoztatás gombra (Lehetőségek: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Keresés..."/>
+        <text name="rms_diagnostic_report" text="Jelentés előnézete"/>
         <text name="rms_diagnostic_detecting" text="RENDSZEREK FELISMERÉSE..."/>
         <text name="rms_diagnostic_scan_done_hint" text="A rendszerek átvizsgálása befejeződött. Válasszon rendszert, és a folytatáshoz nyomja meg a Csatlakoztatás gombot."/>
         <text name="rms_diagnostic_collapse_all" text="Összes hibakód összecsukása"/>

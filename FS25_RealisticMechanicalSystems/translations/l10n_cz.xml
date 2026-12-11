@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Ruční diagnostika"/>
         <text name="rms_diagnostic_system_hint" text="Vyberte systém ze seznamu a klikněte na Připojit (Možnosti: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Hledat..."/>
+        <text name="rms_diagnostic_report" text="Náhled zprávy"/>
         <text name="rms_diagnostic_detecting" text="ZJIŠŤOVÁNÍ SYSTÉMŮ..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Skenování systémů dokončeno. Vyberte systém a pokračujte stisknutím Připojit."/>
         <text name="rms_diagnostic_collapse_all" text="Sbalit všechny chybové kódy"/>

@@ -11,6 +11,7 @@ RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR =
     ACTIVATE = 8, DEACTIVATE = 9, READ = 10 }
 RMS_DiagnosticTool.SCAN = { NONE = 0, RUNNING = 1, DONE = 2, INTERRUPTED = 3 }
 RMS_DiagnosticTool.SCAN_IF_NEEDED = "ifNeeded"
+RMS_DiagnosticTool.PLUG_AND_SCAN = "scan"
 
 local CONFIGURATION_KEY = "vehicle.rmsDiagnosticTool.rmsDiagnosticPcConfigurations.rmsDiagnosticPcConfiguration"
 local WORN_PARTS = { ELECTRIC_MOTOR_BEARING_WEAR = true }

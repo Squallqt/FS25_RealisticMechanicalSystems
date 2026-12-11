@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="手動檢測"/>
         <text name="rms_diagnostic_system_hint" text="從清單中選擇系統並點擊連接（選項：%d/%d）"/>
         <text name="rms_diagnostic_search" text="搜尋..."/>
+        <text name="rms_diagnostic_report" text="報告預覽"/>
         <text name="rms_diagnostic_detecting" text="正在偵測系統..."/>
         <text name="rms_diagnostic_scan_done_hint" text="系統掃描完成。選擇一個系統並按連接以繼續。"/>
         <text name="rms_diagnostic_collapse_all" text="摺疊所有故障碼"/>

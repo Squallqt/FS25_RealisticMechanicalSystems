@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Diagnosis manual"/>
         <text name="rms_diagnostic_system_hint" text="Pilih sistem dari daftar lalu klik Hubungkan (Opsi: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Cari..."/>
+        <text name="rms_diagnostic_report" text="Pratinjau laporan"/>
         <text name="rms_diagnostic_detecting" text="MENDETEKSI SISTEM..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Pemindaian sistem selesai. Pilih sistem lalu tekan Hubungkan untuk melanjutkan."/>
         <text name="rms_diagnostic_collapse_all" text="Ciutkan semua kode kesalahan"/>

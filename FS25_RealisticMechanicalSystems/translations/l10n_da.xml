@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Manuel diagnose"/>
         <text name="rms_diagnostic_system_hint" text="Vælg et system på listen, og klik på Tilslut (Muligheder: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Søg..."/>
+        <text name="rms_diagnostic_report" text="Forhåndsvisning af rapport"/>
         <text name="rms_diagnostic_detecting" text="REGISTRERER SYSTEMER..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Systemscanning fuldført. Vælg et system, og tryk på Tilslut for at fortsætte."/>
         <text name="rms_diagnostic_collapse_all" text="Skjul alle fejlkoder"/>

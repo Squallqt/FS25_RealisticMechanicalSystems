@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Ручная диагностика"/>
         <text name="rms_diagnostic_system_hint" text="Выберите систему из списка и нажмите Подключить (Варианты: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Поиск..."/>
+        <text name="rms_diagnostic_report" text="Предпросмотр отчёта"/>
         <text name="rms_diagnostic_detecting" text="ОБНАРУЖЕНИЕ СИСТЕМ..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Сканирование систем завершено. Выберите систему и нажмите Подключить, чтобы продолжить."/>
         <text name="rms_diagnostic_collapse_all" text="Свернуть все коды ошибок"/>

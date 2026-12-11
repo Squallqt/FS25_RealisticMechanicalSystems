@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="수동 진단"/>
         <text name="rms_diagnostic_system_hint" text="목록에서 시스템을 선택하고 연결을 클릭하십시오 (옵션: %d/%d)"/>
         <text name="rms_diagnostic_search" text="검색..."/>
+        <text name="rms_diagnostic_report" text="보고서 미리 보기"/>
         <text name="rms_diagnostic_detecting" text="시스템 감지 중..."/>
         <text name="rms_diagnostic_scan_done_hint" text="시스템 스캔이 완료되었습니다. 시스템을 선택하고 연결을 눌러 계속하십시오."/>
         <text name="rms_diagnostic_collapse_all" text="모든 고장 코드 접기"/>

@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Diagnosi manuale"/>
         <text name="rms_diagnostic_system_hint" text="Selezionare un sistema dall'elenco e fare clic su Collega (Opzioni: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Cerca..."/>
+        <text name="rms_diagnostic_report" text="Anteprima del rapporto"/>
         <text name="rms_diagnostic_detecting" text="RILEVAMENTO SISTEMI..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Scansione dei sistemi completata. Selezionare un sistema e premere Collega per continuare."/>
         <text name="rms_diagnostic_collapse_all" text="Comprimi tutti i codici di errore"/>

@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Handmatige diagnose"/>
         <text name="rms_diagnostic_system_hint" text="Selecteer een systeem uit de lijst en klik op Verbinden (Opties: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Zoeken..."/>
+        <text name="rms_diagnostic_report" text="Rapportvoorbeeld"/>
         <text name="rms_diagnostic_detecting" text="SYSTEMEN DETECTEREN..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Systeemscan voltooid. Selecteer een systeem en druk op Verbinden om verder te gaan."/>
         <text name="rms_diagnostic_collapse_all" text="Alle foutcodes samenvouwen"/>

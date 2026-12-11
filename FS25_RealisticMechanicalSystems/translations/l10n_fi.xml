@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="Manuaalinen diagnoosi"/>
         <text name="rms_diagnostic_system_hint" text="Valitse järjestelmä luettelosta ja napsauta Yhdistä (Vaihtoehdot: %d/%d)"/>
         <text name="rms_diagnostic_search" text="Hae..."/>
+        <text name="rms_diagnostic_report" text="Raportin esikatselu"/>
         <text name="rms_diagnostic_detecting" text="JÄRJESTELMIÄ TUNNISTETAAN..."/>
         <text name="rms_diagnostic_scan_done_hint" text="Järjestelmien skannaus valmis. Valitse järjestelmä ja jatka painamalla Yhdistä."/>
         <text name="rms_diagnostic_collapse_all" text="Kutista kaikki vikakoodit"/>

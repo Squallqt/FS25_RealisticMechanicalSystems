@@ -1079,6 +1079,7 @@
         <text name="rms_diagnostic_manual_diagnosis" text="手動故障判定"/>
         <text name="rms_diagnostic_system_hint" text="リストからシステムを選択し、接続をクリックしてください（選択肢：%d/%d）"/>
         <text name="rms_diagnostic_search" text="検索..."/>
+        <text name="rms_diagnostic_report" text="報告書のプレビュー"/>
         <text name="rms_diagnostic_detecting" text="システムを検出中..."/>
         <text name="rms_diagnostic_scan_done_hint" text="システムスキャンが完了しました。システムを選択し、接続を押して続行してください。"/>
         <text name="rms_diagnostic_collapse_all" text="すべての故障コードを折りたたむ"/>

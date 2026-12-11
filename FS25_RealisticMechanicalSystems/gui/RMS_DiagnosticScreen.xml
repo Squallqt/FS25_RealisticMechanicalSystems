@@ -12,24 +12,30 @@
             <Bitmap profile="rms_diagBar" position="0px 0px" size="1407.08px 56px" />
             <Bitmap profile="rms_diagLogo" />
             <Text profile="rms_diagTopLabelDim" position="108px 0px" size="44px 56px" text="GRP" />
-            <Text profile="rms_diagTopLabel" position="156px -12px" size="44px 16px" text="VIN" />
-            <Text profile="rms_diagTopLabel" position="156px -28px" size="44px 16px" text="INFO" />
-            <Text profile="rms_diagTopLabel" position="206px -12px" size="52px 16px" text="OEM" />
-            <Text profile="rms_diagTopLabel" position="206px -28px" size="52px 14px" text="RP1210" textSize="8.79px" />
+            <Text profile="rms_diagTopLabelDim" position="156px -12px" size="44px 16px" text="VIN" />
+            <Text profile="rms_diagTopLabelDim" position="156px -28px" size="44px 16px" text="INFO" />
+            <Text profile="rms_diagTopLabelDim" position="206px -12px" size="52px 16px" text="OEM" />
+            <Text profile="rms_diagTopLabelDim" position="206px -28px" size="52px 14px" text="RP1210" textSize="8.79px" />
             <Bitmap profile="rms_diagOrangeBar" position="266px 0px" size="50px 56px" />
-            <Bitmap profile="rms_diagTopIcon" position="277px -14px" imageSliceId="rms_Diagnostic.radioOff" />
-            <Text profile="rms_diagTopLabel" position="266px 0px" size="50px 56px" text="!" textSize="17.59px" />
-            <Bitmap profile="rms_diagTopIcon" position="880px -14px" imageSliceId="rms_Diagnostic.globe" />
-            <Bitmap profile="rms_diagTopIcon" position="928px -14px" imageSliceId="rms_Diagnostic.report" />
-            <Bitmap profile="rms_diagTopIcon" position="976px -14px" imageSliceId="rms_Diagnostic.list" />
-            <Bitmap profile="rms_diagTopIcon" position="1024px -14px" imageSliceId="rms_Diagnostic.keyboard" />
+            <Bitmap profile="rms_diagTopIconDim" position="277px -14px" imageSliceId="rms_Diagnostic.radioOff" />
+            <Text profile="rms_diagTopLabelDim" position="266px 0px" size="50px 56px" text="!" textSize="17.59px" />
+            <Bitmap profile="rms_diagTopIconDim" position="880px -14px" imageSliceId="rms_Diagnostic.globe" />
+            <Button profile="rms_diagTopIconButton" id="reportButton" position="920px 0px" onClick="onClickReport">
+                <Bitmap profile="rms_diagTopButtonIcon" imageSliceId="rms_Diagnostic.report" />
+            </Button>
+            <Bitmap profile="rms_diagTopIconDim" position="976px -14px" imageSliceId="rms_Diagnostic.list" />
+            <Button profile="rms_diagTopIconButton" id="keyboardButton" position="1016px 0px" onClick="onClickKeyboard">
+                <Bitmap profile="rms_diagTopButtonIcon" imageSliceId="rms_Diagnostic.keyboard" />
+            </Button>
             <Bitmap profile="rms_diagTopIconDim" position="1072px -14px" imageSliceId="rms_Diagnostic.print" />
-            <Bitmap profile="rms_diagTopIcon" position="1120px -14px" imageSliceId="rms_Diagnostic.camera" />
-            <Bitmap profile="rms_diagTopIcon" position="1168px -14px" imageSliceId="rms_Diagnostic.help" />
+            <Bitmap profile="rms_diagTopIconDim" position="1120px -14px" imageSliceId="rms_Diagnostic.camera" />
+            <Bitmap profile="rms_diagTopIconDim" position="1168px -14px" imageSliceId="rms_Diagnostic.help" />
             <Bitmap profile="rms_diagWhiteFill" position="1214px -4px" size="48px 48px" />
-            <Bitmap profile="rms_diagIcon" position="1225px -15px" size="26px 26px" imageSliceId="rms_Diagnostic.grid" />
-            <Bitmap profile="rms_diagTopIcon" position="1272px -14px" imageSliceId="rms_Diagnostic.minimize" />
-            <Bitmap profile="rms_diagTopIcon" position="1316px -14px" imageSliceId="rms_Diagnostic.maximize" />
+            <Bitmap profile="rms_diagIconGrey" position="1225px -15px" size="26px 26px" imageSliceId="rms_Diagnostic.grid" />
+            <Button profile="rms_diagTopIconButton" id="minimizeButton" position="1264px 0px" onClick="onClickMinimize">
+                <Bitmap profile="rms_diagTopButtonIcon" imageSliceId="rms_Diagnostic.minimize" />
+            </Button>
+            <Bitmap profile="rms_diagTopIconDim" position="1316px -14px" imageSliceId="rms_Diagnostic.maximize" />
             <Button profile="rms_diagCloseButton" id="closeButton" onClick="onClickBack">
                 <Bitmap profile="rms_diagCloseIcon" />
             </Button>
@@ -38,7 +44,7 @@
             <Button profile="rms_diagNavIconButton" id="backButton" position="4px -56px" onClick="onClickNavBack">
                 <Bitmap profile="rms_diagNavIcon" imageSliceId="rms_Diagnostic.arrowLeft" />
             </Button>
-            <Bitmap profile="rms_diagIcon" position="54px -69px" size="28px 28px" imageSliceId="rms_Diagnostic.star" />
+            <Bitmap profile="rms_diagIconGrey" position="54px -69px" size="28px 28px" imageSliceId="rms_Diagnostic.star" />
             <Button profile="rms_diagNavIconButton" id="homeButton" position="88px -56px" onClick="onClickHome">
                 <Bitmap profile="rms_diagNavIcon" imageSliceId="rms_Diagnostic.home" />
             </Button>
@@ -103,7 +109,7 @@
                     <Bitmap profile="rms_diagMenuButtonLine" />
                     <Bitmap profile="rms_diagMenuItemIcon" imageSliceId="rms_Diagnostic.repairTimes" />
                 </Button>
-                <Bitmap profile="rms_diagIcon" position="16px -598px" size="26px 26px" imageSliceId="rms_Diagnostic.chevronLeft" />
+                <Bitmap profile="rms_diagIconGrey" position="16px -598px" size="26px 26px" imageSliceId="rms_Diagnostic.chevronLeft" />
                 <Bitmap profile="rms_diagBar" position="232px 0px" size="8px 642px" />
             </GuiElement>
 
@@ -132,7 +138,9 @@
                     <Bitmap profile="rms_diagActionIcon" imageSliceId="rms_Diagnostic.cross" />
                 </Button>
                 <Bitmap profile="rms_diagActionDecor" id="actionHelpIcon" imageSliceId="rms_Diagnostic.help" />
-                <Bitmap profile="rms_diagActionDecor" id="actionReportIcon" imageSliceId="rms_Diagnostic.report" />
+                <Button profile="rms_diagActionIconButton" id="actionReportButton" onClick="onClickReport">
+                    <Bitmap profile="rms_diagActionIcon" imageSliceId="rms_Diagnostic.report" />
+                </Button>
             </GuiElement>
 
             <!-- page header -->
@@ -171,8 +179,8 @@
                 <GuiElement profile="rms_diagModuleTile" position="640px -36px">
                     <Bitmap profile="rms_diagModuleFrame" />
                     <Bitmap profile="rms_diagModuleBg" />
-                    <Text profile="rms_diagModuleTitleBlue" text="CV" />
-                    <Text profile="rms_diagModuleSubBlue" text="COMMERCIAL" />
+                    <Text profile="rms_diagModuleTitleDim" text="CV" />
+                    <Text profile="rms_diagModuleSubDim" text="COMMERCIAL" />
                 </GuiElement>
                 <GuiElement profile="rms_diagModuleTile" position="748px -36px">
                     <Bitmap profile="rms_diagModuleFrame" />
@@ -183,20 +191,20 @@
                 <GuiElement profile="rms_diagModuleTile" position="856px -36px">
                     <Bitmap profile="rms_diagModuleFrame" />
                     <Bitmap profile="rms_diagModuleBg" />
-                    <Text profile="rms_diagModuleTitleYellow" text="OHW" />
-                    <Text profile="rms_diagModuleSubYellow" text="OFF-HIGHWAY" />
+                    <Text profile="rms_diagModuleTitleDim" text="OHW" />
+                    <Text profile="rms_diagModuleSubDim" text="OFF-HIGHWAY" />
                 </GuiElement>
                 <GuiElement profile="rms_diagModuleTile" position="964px -36px">
                     <Bitmap profile="rms_diagModuleFrame" />
                     <Bitmap profile="rms_diagModuleBg" />
-                    <Text profile="rms_diagModuleTitleWine" text="MHE" />
-                    <Text profile="rms_diagModuleSubWine" text="MATERIAL HANDLING" />
+                    <Text profile="rms_diagModuleTitleDim" text="MHE" />
+                    <Text profile="rms_diagModuleSubDim" text="MATERIAL HANDLING" />
                 </GuiElement>
                 <GuiElement profile="rms_diagModuleTile" position="1072px -36px">
                     <Bitmap profile="rms_diagModuleFrame" />
                     <Bitmap profile="rms_diagModuleBg" />
-                    <Text profile="rms_diagModuleTitleTeal" text="marine" />
-                    <Text profile="rms_diagModuleSubTeal" text="VESSELS" />
+                    <Text profile="rms_diagModuleTitleDim" text="marine" />
+                    <Text profile="rms_diagModuleSubDim" text="VESSELS" />
                 </GuiElement>
                 <Bitmap profile="rms_diagIcon" position="784px -128px" size="24px 24px" imageSliceId="rms_Diagnostic.chevronDown" />
                 <Button profile="rms_diagCategoryTile" id="categoryTractorButton" position="122px -200px" onClick="onClickCategoryTractor" text="$l10n_rms_diagnostic_category_tractor">
@@ -217,8 +225,12 @@
             <!-- vehicle browser -->
             <GuiElement profile="rms_diagPage" id="browserPage">
                 <Text profile="rms_diagColumnTitle" position="0px -50px" text="$l10n_rms_diagnostic_families" />
-                <Bitmap profile="rms_diagIcon" position="140px -63px" size="22px 22px" imageSliceId="rms_Diagnostic.chevronUp" />
-                <Bitmap profile="rms_diagIcon" position="168px -63px" size="22px 22px" imageSliceId="rms_Diagnostic.chevronDown" />
+                <Button profile="rms_diagChevronButton" id="familyUpButton" position="137px -60px" onClick="onClickFamilyUp">
+                    <Bitmap profile="rms_diagChevronIcon" imageSliceId="rms_Diagnostic.chevronUp" />
+                </Button>
+                <Button profile="rms_diagChevronButton" id="familyDownButton" position="165px -60px" onClick="onClickFamilyDown">
+                    <Bitmap profile="rms_diagChevronIcon" imageSliceId="rms_Diagnostic.chevronDown" />
+                </Button>
                 <Bitmap profile="rms_diagLine" position="0px -98px" size="200px 1px" />
                 <SmoothList profile="rms_diagList" id="familyList" position="0px -99px" size="200px 543px">
                     <ListItem profile="rms_diagFamilyRow" name="familyRow">
@@ -229,8 +241,8 @@
                 <Bitmap profile="rms_diagLine" position="200px -50px" size="1px 592px" />
                 <GuiElement profile="rms_diagSearchBox" position="216px -58px" size="560px 34px">
                     <Bitmap profile="rms_diagSearchFrame" />
-                    <Bitmap profile="rms_diagSearchBg" size="558px 32px" />
-                    <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                    <TextInput profile="rms_diagSearchInput" id="browserSearch" size="558px 32px" maxInputTextWidth="510px" onTextChanged="onSearchChanged" />
+                    <Text profile="rms_diagSearchText" id="browserSearchHint" text="$l10n_rms_diagnostic_search" />
                     <Bitmap profile="rms_diagSearchIcon" position="530px -6px" />
                 </GuiElement>
                 <SmoothList profile="rms_diagList" id="modelList" position="208px -100px" size="898px 542px" onClick="onClickModel">
@@ -250,8 +262,12 @@
             <!-- system selection -->
             <GuiElement profile="rms_diagPage" id="systemsPage">
                 <Text profile="rms_diagColumnTitle" position="208px -50px" text="$l10n_rms_diagnostic_types" />
-                <Bitmap profile="rms_diagIcon" position="348px -63px" size="22px 22px" imageSliceId="rms_Diagnostic.chevronUp" />
-                <Bitmap profile="rms_diagIcon" position="376px -63px" size="22px 22px" imageSliceId="rms_Diagnostic.chevronDown" />
+                <Button profile="rms_diagChevronButton" id="typeUpButton" position="345px -60px" onClick="onClickTypeUp">
+                    <Bitmap profile="rms_diagChevronIcon" imageSliceId="rms_Diagnostic.chevronUp" />
+                </Button>
+                <Button profile="rms_diagChevronButton" id="typeDownButton" position="373px -60px" onClick="onClickTypeDown">
+                    <Bitmap profile="rms_diagChevronIcon" imageSliceId="rms_Diagnostic.chevronDown" />
+                </Button>
                 <Bitmap profile="rms_diagLine" position="208px -98px" size="200px 1px" />
                 <SmoothList profile="rms_diagList" id="typeList" position="208px -99px" size="200px 543px">
                     <ListItem profile="rms_diagFamilyRow" name="typeRow">
@@ -263,8 +279,8 @@
                 <Bitmap profile="rms_diagLine" position="408px -50px" size="1px 592px" />
                 <GuiElement profile="rms_diagSearchBox" position="424px -58px" size="560px 34px">
                     <Bitmap profile="rms_diagSearchFrame" />
-                    <Bitmap profile="rms_diagSearchBg" size="558px 32px" />
-                    <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                    <TextInput profile="rms_diagSearchInput" id="systemsSearch" size="558px 32px" maxInputTextWidth="510px" onTextChanged="onSearchChanged" />
+                    <Text profile="rms_diagSearchText" id="systemsSearchHint" text="$l10n_rms_diagnostic_search" />
                     <Bitmap profile="rms_diagSearchIcon" position="530px -6px" />
                 </GuiElement>
                 <SmoothList profile="rms_diagList" id="systemList" position="416px -100px" size="690px 542px">
@@ -287,8 +303,8 @@
                 </Button>
                 <GuiElement profile="rms_diagSearchBox" position="560px -58px" size="440px 34px">
                     <Bitmap profile="rms_diagSearchFrame" />
-                    <Bitmap profile="rms_diagSearchBg" size="438px 32px" />
-                    <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                    <TextInput profile="rms_diagSearchInput" id="scanSearch" size="438px 32px" maxInputTextWidth="390px" onTextChanged="onSearchChanged" />
+                    <Text profile="rms_diagSearchText" id="scanSearchHint" text="$l10n_rms_diagnostic_search" />
                     <Bitmap profile="rms_diagSearchIcon" position="410px -6px" />
                 </GuiElement>
                 <Bitmap profile="rms_diagLine" position="208px -98px" size="912px 1px" />
@@ -345,8 +361,8 @@
             <GuiElement profile="rms_diagPage" id="functionsPage">
                 <GuiElement profile="rms_diagSearchBox" position="16px -58px" size="1088px 34px">
                     <Bitmap profile="rms_diagSearchFrame" />
-                    <Bitmap profile="rms_diagSearchBg" size="1086px 32px" />
-                    <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                    <TextInput profile="rms_diagSearchInput" id="functionsSearch" size="1086px 32px" maxInputTextWidth="1038px" onTextChanged="onSearchChanged" />
+                    <Text profile="rms_diagSearchText" id="functionsSearchHint" text="$l10n_rms_diagnostic_search" />
                     <Bitmap profile="rms_diagSearchIcon" position="1058px -6px" />
                 </GuiElement>
                 <Button profile="rms_diagTile" id="tileReadButton" position="16px -110px" onClick="onClickTileRead" text="$l10n_rms_diagnostic_tile_read">
@@ -466,10 +482,14 @@
             <GuiElement profile="rms_diagPage" id="measurementPage">
                 <GuiElement profile="rms_diagPanel" id="measureSelectPanel" position="0px 0px" size="1120px 642px">
                     <Text profile="rms_diagColumnTitle" position="0px -50px" text="$l10n_rms_diagnostic_groups" />
-                    <Bitmap profile="rms_diagIcon" position="140px -63px" size="22px 22px" imageSliceId="rms_Diagnostic.chevronUp" />
-                    <Bitmap profile="rms_diagIcon" position="168px -63px" size="22px 22px" imageSliceId="rms_Diagnostic.chevronDown" />
+                    <Button profile="rms_diagChevronButton" id="groupUpButton" position="137px -60px" onClick="onClickGroupUp">
+                        <Bitmap profile="rms_diagChevronIcon" imageSliceId="rms_Diagnostic.chevronUp" />
+                    </Button>
+                    <Button profile="rms_diagChevronButton" id="groupDownButton" position="165px -60px" onClick="onClickGroupDown">
+                        <Bitmap profile="rms_diagChevronIcon" imageSliceId="rms_Diagnostic.chevronDown" />
+                    </Button>
                     <Bitmap profile="rms_diagLine" position="0px -98px" size="200px 1px" />
-                    <SmoothList profile="rms_diagList" id="groupList" position="0px -99px" size="200px 543px">
+                    <SmoothList profile="rms_diagList" id="groupList" position="0px -99px" size="200px 543px" onClick="onClickGroupRow" onDoubleClick="onClickGroupRow">
                         <ListItem profile="rms_diagFamilyRow" name="groupRow">
                             <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
                             <Text profile="rms_diagFamilyName" name="groupName" size="140px 46px" />
@@ -480,15 +500,15 @@
                     <Text profile="rms_diagHeaderText" id="measureCountText" position="216px -50px" size="880px 46px" />
                     <GuiElement profile="rms_diagSearchBox" position="216px -98px" size="560px 34px">
                         <Bitmap profile="rms_diagSearchFrame" />
-                        <Bitmap profile="rms_diagSearchBg" size="558px 32px" />
-                        <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                        <TextInput profile="rms_diagSearchInput" id="measureSearch" size="558px 32px" maxInputTextWidth="510px" onTextChanged="onSearchChanged" />
+                        <Text profile="rms_diagSearchText" id="measureSearchHint" text="$l10n_rms_diagnostic_search" />
                         <Bitmap profile="rms_diagSearchIcon" position="530px -6px" />
                     </GuiElement>
                     <Button profile="rms_diagSelectAllButton" id="selectAllButton" position="208px -140px" onClick="onClickSelectAllMeasurements" text="$l10n_rms_diagnostic_select_all_measurements">
                         <Bitmap profile="rms_diagSelectAllBg" />
                         <Bitmap profile="rms_diagRowCheck" id="selectAllCheck" position="12px -12px" />
                     </Button>
-                    <SmoothList profile="rms_diagList" id="measureList" position="208px -184px" size="898px 458px" onClick="onClickMeasureRow">
+                    <SmoothList profile="rms_diagList" id="measureList" position="208px -184px" size="898px 458px" onClick="onClickMeasureRow" onDoubleClick="onClickMeasureRow">
                         <ListItem profile="rms_diagSelectRow" name="measureRow">
                             <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
                             <Bitmap profile="rms_diagRowCheck" name="measureCheck" position="12px -11px" />
@@ -528,7 +548,7 @@
                             <Bitmap profile="rms_diagRowBg" name="background" size="1120px 64px" />
                             <Text profile="rms_diagFreezeLabel" name="label" size="760px 64px" textBold="true" />
                             <Text profile="rms_diagFreezeValue" name="value" position="800px 0px" size="220px 64px" textBold="true" />
-                            <Bitmap profile="rms_diagRowIcon" name="pencil" position="1060px 0px" imageSliceId="rms_Diagnostic.pencil" />
+                            <Bitmap profile="rms_diagRowIconGrey" name="pencil" position="1060px 0px" imageSliceId="rms_Diagnostic.pencil" />
                         </GuiElement>
                     </BoxLayout>
                     <Bitmap profile="rms_diagWhiteFill" position="0px -578px" size="1120px 64px" />
@@ -588,21 +608,21 @@
                 <Bitmap profile="rms_diagLine" position="360px -50px" size="1px 592px" />
                 <GuiElement profile="rms_diagSearchBox" position="376px -58px" size="600px 34px">
                     <Bitmap profile="rms_diagSearchFrame" />
-                    <Bitmap profile="rms_diagSearchBg" size="598px 32px" />
-                    <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                    <TextInput profile="rms_diagSearchInput" id="maintenanceSearch" size="598px 32px" maxInputTextWidth="550px" onTextChanged="onSearchChanged" />
+                    <Text profile="rms_diagSearchText" id="maintenanceSearchHint" text="$l10n_rms_diagnostic_search" />
                     <Bitmap profile="rms_diagSearchIcon" position="570px -6px" />
                 </GuiElement>
                 <GuiElement profile="rms_diagPanel" id="maintenancePanel" position="361px -100px" size="759px 542px">
                     <Text profile="rms_diagColumnTitle" id="maintenanceTitle" position="16px 0px" size="680px 44px" />
                     <Bitmap profile="rms_diagIconGrey" position="712px -10px" size="24px 24px" imageSliceId="rms_Diagnostic.pencil" />
                     <Bitmap profile="rms_diagLine" position="0px -44px" size="759px 1px" />
-                    <Bitmap profile="rms_diagRowCheck" position="16px -56px" imageSliceId="rms_Diagnostic.checkboxOn" />
+                    <Bitmap profile="rms_diagRowCheckGrey" position="16px -56px" imageSliceId="rms_Diagnostic.checkboxOn" />
                     <Text profile="rms_diagSelectText" position="56px -45px" size="680px 44px" text="$l10n_rms_diagnostic_select_all_services" textBold="true" />
                     <Bitmap profile="rms_diagLine" position="0px -89px" size="759px 1px" />
                     <BoxLayout profile="rms_workshopStack" id="maintenanceLayout" position="0px -90px" size="745px 330px">
                         <GuiElement profile="rms_workshopBlock" id="maintenanceFieldTemplate" size="745px 42px">
                             <Bitmap profile="rms_diagRowBg" name="background" size="745px 42px" />
-                            <Bitmap profile="rms_diagRowCheck" name="check" position="16px -10px" imageSliceId="rms_Diagnostic.checkboxOn" />
+                            <Bitmap profile="rms_diagRowCheckGrey" name="check" position="16px -10px" imageSliceId="rms_Diagnostic.checkboxOn" />
                             <Text profile="rms_diagFreezeLabel" name="label" position="56px 0px" size="270px 42px" />
                             <Text profile="rms_diagFreezeValue" name="value" position="336px 0px" size="395px 42px" />
                         </GuiElement>
@@ -616,8 +636,8 @@
             <GuiElement profile="rms_diagPage" id="symptomPage">
                 <GuiElement profile="rms_diagSearchBox" position="16px -58px" size="390px 34px">
                     <Bitmap profile="rms_diagSearchFrame" />
-                    <Bitmap profile="rms_diagSearchBg" size="388px 32px" />
-                    <Text profile="rms_diagSearchText" text="$l10n_rms_diagnostic_search" />
+                    <TextInput profile="rms_diagSearchInput" id="symptomSearch" size="388px 32px" maxInputTextWidth="340px" onTextChanged="onSearchChanged" />
+                    <Text profile="rms_diagSearchText" id="symptomSearchHint" text="$l10n_rms_diagnostic_search" />
                     <Bitmap profile="rms_diagSearchIcon" position="360px -6px" />
                 </GuiElement>
                 <SmoothList profile="rms_diagList" id="symptomList" position="0px -100px" size="414px 542px">
@@ -648,6 +668,24 @@
                 </GuiElement>
             </GuiElement>
 
+            <!-- report preview -->
+            <GuiElement profile="rms_diagPage" id="reportPage">
+                <Bitmap profile="rms_diagLine" position="0px -50px" size="1120px 1px" />
+                <SmoothList profile="rms_diagList" id="reportList" position="0px -51px" size="1106px 591px">
+                    <ListItem profile="rms_diagControllerRow" name="reportRow">
+                        <Bitmap profile="rms_diagRowLine" name="rowLine" />
+                        <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
+                        <Text profile="rms_diagReportDate" name="reportDate" />
+                        <Text profile="rms_diagReportHours" name="reportHours" />
+                        <Text profile="rms_diagReportTitle" name="reportTitle" />
+                        <Text profile="rms_diagReportCodes" name="reportCodes" />
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="rms_diagSliderBox" position="1110px -56px" size="4.4px 580px">
+                    <Slider profile="rms_diagSlider" dataElementId="reportList" />
+                </ThreePartBitmap>
+            </GuiElement>
+
             <!-- status bar -->
             <Bitmap profile="rms_diagBar" position="0px -752px" size="1407.08px 39.48px" />
             <Bitmap profile="rms_diagStatusIcon" position="12px -759px" imageSliceId="rms_Diagnostic.usb" />
@@ -666,7 +704,7 @@
             <!-- scan progress -->
             <GuiElement profile="rms_diagDialog" id="progressPanel">
                 <GuiElement profile="newLayer" />
-                <Button profile="rms_diagDialogShade" onClick="onClickDialogShade">
+                <Button profile="rms_diagDialogShade" id="progressShade" onClick="onClickDialogShade">
                     <Bitmap profile="rms_diagDialogShadeBg" />
                 </Button>
                 <Bitmap profile="rms_diagProgressBox" />
