@@ -209,15 +209,6 @@ local function getReportEntries(target)
     return {}
 end
 
----Returns the days left to a licence, a game month standing for a real month
--- @param table tool diagnostic trolley
--- @return integer days days left
-local function getLicenceDays(tool)
-    local environment = g_currentMission.environment
-    local elapsed = (environment.currentDayInPeriod - 1 + environment.currentHour / 24) / environment.daysPerPeriod
-    return math.max(math.ceil((tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].licenceMonths - elapsed) * 365 / 12), 0)
-end
-
 ---Returns the parameter and failure mode of a code, as a sentence
 -- @param table entry fault entry of the code
 -- @return string text sentence
@@ -615,7 +606,7 @@ function RMS_DiagnosticScreen:refreshScanPage(target)
         self:setHeader(g_i18n:getText(spec.scanState == SCAN.INTERRUPTED and "rms_diagnostic_scan_interrupted" or "rms_diagnostic_scan_idle"), voltage)
     end
 
-    local signature = tostring(target) .. getRowsSignature(rows)
+    local signature = tostring(target) .. tostring(RMS_DiagnosticTool.getIsLicenceValid(self.tool)) .. getRowsSignature(rows)
     if signature ~= self.rowsSignature then
         self.rowsSignature = signature
         self.rows = rows
@@ -769,7 +760,7 @@ function RMS_DiagnosticScreen:refreshCodesPage(target)
     for _, entry in ipairs(entries) do
         table.insert(rows, { entry = entry, ecu = self.ecu })
     end
-    local signature = tostring(target) .. tostring(self.ecu) .. getRowsSignature(rows)
+    local signature = tostring(target) .. tostring(self.ecu) .. tostring(RMS_DiagnosticTool.getIsLicenceValid(self.tool)) .. getRowsSignature(rows)
     if signature ~= self.ecuRowsSignature then
         local selected = self.ecuRows[self.ecuCodeList.selectedIndex] or self.pendingCode
         self.pendingCode = nil
@@ -1390,8 +1381,9 @@ function RMS_DiagnosticScreen:refresh()
     self.cableIcon:setImageColor(nil, unpack(getPaletteColor(target ~= nil and "rms_diagColorGreen" or "rms_diagColorLine")))
     self.cableButton:setDisabled(target == nil)
 
-    local isLicenceValid = RMS_DiagnosticTool.getIsLicenceValid(self.tool)
-    setText(self.licenceText, isLicenceValid and string.format(g_i18n:getText("rms_diagnostic_licence_days"), getLicenceDays(self.tool))
+    local licenceDays = RMS_DiagnosticTool.getLicenceDays(self.tool)
+    local isLicenceValid = licenceDays > 0
+    setText(self.licenceText, isLicenceValid and string.format(g_i18n:getText("rms_diagnostic_licence_days"), licenceDays)
         or g_i18n:getText("rms_diagnostic_licence_expired"))
     self.renewButton:setVisible(not isLicenceValid)
     setText(self.renewButton, string.format(g_i18n:getText("rms_diagnostic_licence_renew"),

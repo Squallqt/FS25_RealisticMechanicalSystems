@@ -26,6 +26,13 @@ local function getSpec(vehicle)
     return vehicle[RMS_DiagnosticTool.SPEC_TABLE_NAME]
 end
 
+---Starts a licence ending a year from today, on the same day of the month
+-- @param table spec diagnostic specialization
+local function startLicence(spec)
+    spec.licenceMonths = RMS_DiagnosticTool.LICENCE_MONTHS
+    spec.licenceDay = g_currentMission.environment.currentDayInPeriod
+end
+
 ---Lights the screen of the PC while it is plugged
 -- @param table spec diagnostic specialization
 local function updateScreen(spec)
@@ -55,6 +62,8 @@ function RMS_DiagnosticTool.initSpecialization()
         .. "#targetUniqueId", "Machine the PC is plugged into")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.INT, "vehicles.vehicle(?)." .. RMS_DiagnosticTool.SPEC_NAME
         .. "#licenceMonths", "Months left on the paid licence")
+    Vehicle.xmlSchemaSavegame:register(XMLValueType.INT, "vehicles.vehicle(?)." .. RMS_DiagnosticTool.SPEC_NAME
+        .. "#licenceDay", "Day of the month the licence ends on")
 end
 
 ---Registers the event listeners of the PC
@@ -74,7 +83,6 @@ function RMS_DiagnosticTool:onLoad(savegame)
     ObjectChangeUtil.updateObjectChanges(self.xmlFile, CONFIGURATION_KEY, option, self.components, self)
     spec.hasPc = option == RMS_DiagnosticTool.PC_OPTION
     spec.targetUniqueId = ""
-    spec.licenceMonths = RMS_DiagnosticTool.LICENCE_MONTHS
     spec.scanState = RMS_DiagnosticTool.SCAN.NONE
     spec.scanFaults = {}
     spec.scanCodes = {}
@@ -83,10 +91,15 @@ function RMS_DiagnosticTool:onLoad(savegame)
     spec.pcRoot = I3DUtil.indexToObject(self.components, "diagnosticPcRoot", self.i3dMappings)
     updateScreen(spec)
     spec.dirtyFlag = self:getNextDirtyFlag()
-    if savegame ~= nil and not savegame.resetVehicles then
+    if savegame ~= nil then
         local key = savegame.key .. "." .. RMS_DiagnosticTool.SPEC_NAME
-        spec.targetUniqueId = savegame.xmlFile:getValue(key .. "#targetUniqueId", "")
-        spec.licenceMonths = savegame.xmlFile:getValue(key .. "#licenceMonths", spec.licenceMonths)
+        if not savegame.resetVehicles then
+            spec.targetUniqueId = savegame.xmlFile:getValue(key .. "#targetUniqueId", "")
+        end
+        spec.licenceMonths = savegame.xmlFile:getValue(key .. "#licenceMonths", RMS_DiagnosticTool.LICENCE_MONTHS)
+        spec.licenceDay = savegame.xmlFile:getValue(key .. "#licenceDay", 1)
+    else
+        startLicence(spec)
     end
     if spec.targetUniqueId ~= "" then
         self:raiseActive()
@@ -1614,22 +1627,37 @@ function RMS_DiagnosticTool.getScanProgress(tool)
     return math.min((g_currentMission.time - spec.scanStartTime) / RMS_Config.DIAGNOSTIC.SCAN_DURATION_MS, 1)
 end
 
----Counts a month off every licence still running
+---Counts a month off every licence before its last month, and ends those whose last month is over
 function RMS_DiagnosticTool.advanceLicences()
     for _, tool in pairs(g_currentMission.vehicleSystem.vehicles) do
         local spec = getSpec(tool)
-        if spec ~= nil and spec.hasPc and spec.licenceMonths > 0 then
-            spec.licenceMonths = spec.licenceMonths - 1
-            tool:raiseDirtyFlags(spec.dirtyFlag)
+        if spec ~= nil and spec.hasPc then
+            if spec.licenceMonths > 0 then
+                spec.licenceMonths = spec.licenceMonths - 1
+                tool:raiseDirtyFlags(spec.dirtyFlag)
+            elseif spec.licenceDay > 1 then
+                spec.licenceDay = 1
+                tool:raiseDirtyFlags(spec.dirtyFlag)
+            end
         end
     end
+end
+
+---Returns the days of the game left to the licence of a PC
+-- @param table tool trolley
+-- @return integer days days left, 0 once expired
+function RMS_DiagnosticTool.getLicenceDays(tool)
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    local environment = g_currentMission.environment
+    local daysPerPeriod = environment.daysPerPeriod
+    return math.max(spec.licenceMonths * daysPerPeriod + math.min(spec.licenceDay, daysPerPeriod) - environment.currentDayInPeriod, 0)
 end
 
 ---Tells whether the licence of a PC still runs
 -- @param table tool trolley
 -- @return boolean isValid true while the licence runs
 function RMS_DiagnosticTool.getIsLicenceValid(tool)
-    return tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].licenceMonths > 0
+    return RMS_DiagnosticTool.getLicenceDays(tool) > 0
 end
 
 ---Returns the yearly licence price at the game's economic difficulty
@@ -1642,8 +1670,7 @@ end
 -- @param table tool trolley
 -- @return string result "ok" or "money"
 function RMS_DiagnosticTool.renewLicence(tool)
-    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
-    if spec.licenceMonths > 0 then
+    if RMS_DiagnosticTool.getIsLicenceValid(tool) then
         return "ok"
     end
     local price = RMS_DiagnosticTool.getLicencePrice()
@@ -1652,7 +1679,8 @@ function RMS_DiagnosticTool.renewLicence(tool)
         return "money"
     end
     g_currentMission:addMoney(-price, farmId, MoneyType.VEHICLE_RUNNING_COSTS, true)
-    spec.licenceMonths = RMS_DiagnosticTool.LICENCE_MONTHS
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    startLicence(spec)
     tool:raiseDirtyFlags(spec.dirtyFlag)
     return "ok"
 end
@@ -1664,6 +1692,7 @@ function RMS_DiagnosticTool:saveToXMLFile(xmlFile, key)
     local spec = self[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     xmlFile:setValue(key .. "#targetUniqueId", spec.target ~= nil and spec.targetUniqueId or "")
     xmlFile:setValue(key .. "#licenceMonths", spec.licenceMonths)
+    xmlFile:setValue(key .. "#licenceDay", spec.licenceDay)
 end
 
 ---Writes the plugged machine, the licence, the test of a component and the scan
@@ -1676,6 +1705,7 @@ local function writeState(spec, streamId)
         NetworkUtil.writeNodeObject(streamId, target)
     end
     streamWriteUIntN(streamId, spec.licenceMonths, 4)
+    streamWriteUIntN(streamId, spec.licenceDay, 5)
     streamWriteUIntN(streamId, spec.actuation ~= nil and spec.actuation.index or 0, 3)
     if spec.actuation ~= nil then
         streamWriteBool(streamId, spec.actuation.isOn)
@@ -1731,6 +1761,7 @@ local function readState(spec, streamId, tool, isUpdate)
         spec.targetObjectId = NetworkUtil.readNodeObjectId(streamId)
     end
     spec.licenceMonths = streamReadUIntN(streamId, 4)
+    spec.licenceDay = streamReadUIntN(streamId, 5)
     local previous = spec.actuation
     local index = streamReadUIntN(streamId, 3)
     setActuation(tool, index > 0 and { index = index, isOn = streamReadBool(streamId) } or nil)
