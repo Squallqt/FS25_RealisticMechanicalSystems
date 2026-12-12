@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Özel işlevler (kısayollar)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Manuel arıza tespiti"/>
         <text name="rms_diagnostic_system_hint" text="Listeden bir sistem seçin ve Bağla düğmesine tıklayın (Seçenekler: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Teknik veriler"/>
+        <text name="rms_diagnostic_special_hint" text="Listeden bir özel işlev seçin ve Bağla düğmesine tıklayın (Seçenekler: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Kapasite"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viskozite"/>
+        <text name="rms_diagnostic_data_quality" text="Kalite"/>
+        <text name="rms_diagnostic_data_low_ash" text="Düşük küllü (AdBlue veya partikül filtresi)"/>
+        <text name="rms_diagnostic_data_product" text="Ürün"/>
         <text name="rms_diagnostic_search" text="Ara..."/>
         <text name="rms_diagnostic_report" text="Rapor önizlemesi"/>
         <text name="rms_diagnostic_detecting" text="SİSTEMLER ALGILANIYOR..."/>

@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Funcții speciale (comenzi rapide)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Diagnoză manuală"/>
         <text name="rms_diagnostic_system_hint" text="Selectați un sistem din listă și faceți clic pe Conectează (Opțiuni: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Date tehnice"/>
+        <text name="rms_diagnostic_special_hint" text="Selectați o funcție specială din listă și faceți clic pe Conectează (Opțiuni: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Capacitate"/>
+        <text name="rms_diagnostic_data_viscosity" text="Vâscozitate"/>
+        <text name="rms_diagnostic_data_quality" text="Calitate"/>
+        <text name="rms_diagnostic_data_low_ash" text="Cu conținut redus de cenușă (AdBlue sau filtru de particule)"/>
+        <text name="rms_diagnostic_data_product" text="Produs"/>
         <text name="rms_diagnostic_search" text="Căutare..."/>
         <text name="rms_diagnostic_report" text="Previzualizare raport"/>
         <text name="rms_diagnostic_detecting" text="SE DETECTEAZĂ SISTEMELE..."/>

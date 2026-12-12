@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Sonderfunktionen (Verknüpfungen)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Manuelle Diagnose"/>
         <text name="rms_diagnostic_system_hint" text="Wählen Sie ein System aus der Liste und klicken Sie auf Verbinden (Optionen: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Technische Daten"/>
+        <text name="rms_diagnostic_special_hint" text="Wählen Sie eine Sonderfunktion aus der Liste und klicken Sie auf Verbinden (Optionen: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Füllmenge"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viskosität"/>
+        <text name="rms_diagnostic_data_quality" text="Qualität"/>
+        <text name="rms_diagnostic_data_low_ash" text="Aschearm (AdBlue oder Partikelfilter)"/>
+        <text name="rms_diagnostic_data_product" text="Produkt"/>
         <text name="rms_diagnostic_search" text="Suchen..."/>
         <text name="rms_diagnostic_report" text="Berichtsvorschau"/>
         <text name="rms_diagnostic_detecting" text="SYSTEME WERDEN ERKANNT..."/>

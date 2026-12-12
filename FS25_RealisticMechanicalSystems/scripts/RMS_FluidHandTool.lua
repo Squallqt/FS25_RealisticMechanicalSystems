@@ -771,7 +771,8 @@ function RMS_FluidHandTool.showPour(container, vehicle, circuit, isCompatible, i
         g_currentMission:addDrawable(RMS_FluidHandTool)
     end
 
-    local product = RMS_Fluids.PRODUCTS[container:getRMSFluidProductKey()]
+    local productKey = container:getRMSFluidProductKey()
+    local product = RMS_Fluids.PRODUCTS[productKey]
     RMS_FluidHandTool.display = {
         container = container,
         index = index,
@@ -782,7 +783,7 @@ function RMS_FluidHandTool.showPour(container, vehicle, circuit, isCompatible, i
         logo = RMS_FluidHandTool.logos[product.brand],
         circuitText = g_i18n:getText(RMS_Fluids.getCircuitTextKey(vehicle, circuit)),
         machineText = vehicle:getFullName(),
-        productText = g_brandManager:getBrandByName(product.brand).title .. " " .. product.name,
+        productText = RMS_Fluids.getProductTitle(productKey),
         containerLiters = container:getRMSFluidLiters(index),
         containerCapacity = container:getRMSFluidCapacity(index),
         containerFormat = container:getRMSFluidFormat()

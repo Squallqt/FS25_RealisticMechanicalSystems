@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Speciale functies (snelkoppelingen)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Handmatige diagnose"/>
         <text name="rms_diagnostic_system_hint" text="Selecteer een systeem uit de lijst en klik op Verbinden (Opties: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Technische gegevens"/>
+        <text name="rms_diagnostic_special_hint" text="Selecteer een speciale functie uit de lijst en klik op Verbinden (Opties: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Inhoud"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viscositeit"/>
+        <text name="rms_diagnostic_data_quality" text="Kwaliteit"/>
+        <text name="rms_diagnostic_data_low_ash" text="Asarm (AdBlue of roetfilter)"/>
+        <text name="rms_diagnostic_data_product" text="Product"/>
         <text name="rms_diagnostic_search" text="Zoeken..."/>
         <text name="rms_diagnostic_report" text="Rapportvoorbeeld"/>
         <text name="rms_diagnostic_detecting" text="SYSTEMEN DETECTEREN..."/>

@@ -871,12 +871,9 @@ function RMS_FluidContainer:getRMSFluidKindText()
     return g_i18n:getText(FLUID_KIND_TEXT_KEYS[getFluidKind(product)])
 end
 
----Titles the info box with the brand and the product
--- @param function superFunc original function
--- @return string title title
+---
 function RMS_FluidContainer:getInfoBoxTitle(superFunc)
-    local product = RMS_Fluids.PRODUCTS[self[RMS_FluidContainer.SPEC_TABLE_NAME].productKey]
-    return g_brandManager:getBrandByName(product.brand).title .. " " .. product.name
+    return RMS_Fluids.getProductTitle(self[RMS_FluidContainer.SPEC_TABLE_NAME].productKey)
 end
 
 ---Shows the fluid left in each container of the info box

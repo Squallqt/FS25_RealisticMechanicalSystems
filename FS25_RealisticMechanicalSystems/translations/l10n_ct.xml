@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="特殊功能（捷徑）"/>
         <text name="rms_diagnostic_manual_diagnosis" text="手動檢測"/>
         <text name="rms_diagnostic_system_hint" text="從清單中選擇系統並點擊連接（選項：%d/%d）"/>
+        <text name="rms_diagnostic_technical_data" text="技術資料"/>
+        <text name="rms_diagnostic_special_hint" text="從清單中選擇特殊功能並點擊連接（選項：%d/%d）"/>
+        <text name="rms_diagnostic_data_capacity" text="容量"/>
+        <text name="rms_diagnostic_data_viscosity" text="黏度"/>
+        <text name="rms_diagnostic_data_quality" text="品質"/>
+        <text name="rms_diagnostic_data_low_ash" text="低灰分（AdBlue 或微粒過濾器）"/>
+        <text name="rms_diagnostic_data_product" text="產品"/>
         <text name="rms_diagnostic_search" text="搜尋..."/>
         <text name="rms_diagnostic_report" text="報告預覽"/>
         <text name="rms_diagnostic_detecting" text="正在偵測系統..."/>

@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Специальные функции (быстрый доступ)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Ручная диагностика"/>
         <text name="rms_diagnostic_system_hint" text="Выберите систему из списка и нажмите Подключить (Варианты: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Технические данные"/>
+        <text name="rms_diagnostic_special_hint" text="Выберите специальную функцию из списка и нажмите Подключить (Варианты: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Объём"/>
+        <text name="rms_diagnostic_data_viscosity" text="Вязкость"/>
+        <text name="rms_diagnostic_data_quality" text="Качество"/>
+        <text name="rms_diagnostic_data_low_ash" text="Малозольное (AdBlue или сажевый фильтр)"/>
+        <text name="rms_diagnostic_data_product" text="Продукт"/>
         <text name="rms_diagnostic_search" text="Поиск..."/>
         <text name="rms_diagnostic_report" text="Предпросмотр отчёта"/>
         <text name="rms_diagnostic_detecting" text="ОБНАРУЖЕНИЕ СИСТЕМ..."/>

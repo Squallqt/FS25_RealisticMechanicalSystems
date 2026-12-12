@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Specialfunktioner (genvägar)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Manuell diagnos"/>
         <text name="rms_diagnostic_system_hint" text="Välj ett system i listan och klicka på Anslut (Alternativ: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Tekniska data"/>
+        <text name="rms_diagnostic_special_hint" text="Välj en specialfunktion i listan och klicka på Anslut (Alternativ: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Volym"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viskositet"/>
+        <text name="rms_diagnostic_data_quality" text="Kvalitet"/>
+        <text name="rms_diagnostic_data_low_ash" text="Lågaska (AdBlue eller partikelfilter)"/>
+        <text name="rms_diagnostic_data_product" text="Produkt"/>
         <text name="rms_diagnostic_search" text="Sök..."/>
         <text name="rms_diagnostic_report" text="Förhandsgranskning av rapport"/>
         <text name="rms_diagnostic_detecting" text="IDENTIFIERAR SYSTEM..."/>

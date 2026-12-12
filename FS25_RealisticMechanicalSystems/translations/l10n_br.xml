@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Funções especiais (atalhos)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Diagnóstico manual"/>
         <text name="rms_diagnostic_system_hint" text="Selecione um sistema da lista e clique em Conectar (Opções: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Dados técnicos"/>
+        <text name="rms_diagnostic_special_hint" text="Selecione uma função especial da lista e clique em Conectar (Opções: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Capacidade"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viscosidade"/>
+        <text name="rms_diagnostic_data_quality" text="Qualidade"/>
+        <text name="rms_diagnostic_data_low_ash" text="Baixo teor de cinzas (AdBlue ou filtro de partículas)"/>
+        <text name="rms_diagnostic_data_product" text="Produto"/>
         <text name="rms_diagnostic_search" text="Pesquisar..."/>
         <text name="rms_diagnostic_report" text="Pré-visualização do relatório"/>
         <text name="rms_diagnostic_detecting" text="DETECTANDO SISTEMAS..."/>

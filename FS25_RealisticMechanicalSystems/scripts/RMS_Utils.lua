@@ -1623,6 +1623,21 @@ function RMS_Utils.getAmbientTemperature()
     return g_currentMission.environment.weather:getCurrentTemperature()
 end
 
+---Formats whole hours and minutes
+-- @param integer hours hours
+-- @param integer minutes minutes
+-- @return string text duration, empty for none
+local function formatHoursAndMinutes(hours, minutes)
+    local hoursText = hours > 0 and string.format(g_i18n:getText("rms_spec_duration_format_hours"), hours,
+        getCountUnit(hours, "rms_spec_hour_one", "rms_spec_hour_s")) or nil
+    local minutesText = minutes > 0 and string.format(g_i18n:getText("rms_spec_duration_format_minutes"), minutes,
+        getCountUnit(minutes, "rms_spec_minute_one", "rms_spec_minute_s")) or nil
+    if hoursText ~= nil and minutesText ~= nil then
+        return string.format(g_i18n:getText("rms_spec_duration_format_combined"), hoursText, minutesText)
+    end
+    return hoursText or minutesText or ""
+end
+
 ---Formats a duration in days, hours and minutes
 -- @param float? duration duration in hours
 -- @return string text duration
@@ -1632,17 +1647,15 @@ function RMS_Utils.formatDuration(duration)
     end
     local hours, minutes = RMS_Utils.convertHoursToHoursAndMinutes(duration)
     local days = math.floor(hours / 24)
-    hours = hours - days * 24
-
     local text = days > 0 and string.format("%s %s ", days, getCountUnit(days, "rms_spec_day_one", "rms_spec_day_s")) or ""
-    local hoursText = hours > 0 and string.format(g_i18n:getText("rms_spec_duration_format_hours"), hours,
-        getCountUnit(hours, "rms_spec_hour_one", "rms_spec_hour_s")) or nil
-    local minutesText = minutes > 0 and string.format(g_i18n:getText("rms_spec_duration_format_minutes"), minutes,
-        getCountUnit(minutes, "rms_spec_minute_one", "rms_spec_minute_s")) or nil
-    if hoursText ~= nil and minutesText ~= nil then
-        return text .. string.format(g_i18n:getText("rms_spec_duration_format_combined"), hoursText, minutesText)
-    end
-    return text .. (hoursText or minutesText or "")
+    return text .. formatHoursAndMinutes(hours - days * 24, minutes)
+end
+
+---Formats labour hours in hours and minutes, a long job not counted in days
+-- @param float labourHours labour hours
+-- @return string text duration
+function RMS_Utils.formatLabourHours(labourHours)
+    return formatHoursAndMinutes(RMS_Utils.convertHoursToHoursAndMinutes(labourHours))
 end
 
 

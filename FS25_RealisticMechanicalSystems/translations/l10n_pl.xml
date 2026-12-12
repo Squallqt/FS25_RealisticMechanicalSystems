@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Funkcje specjalne (skróty)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Diagnostyka ręczna"/>
         <text name="rms_diagnostic_system_hint" text="Wybierz system z listy i kliknij Połącz (Opcje: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Dane techniczne"/>
+        <text name="rms_diagnostic_special_hint" text="Wybierz funkcję specjalną z listy i kliknij Połącz (Opcje: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Pojemność"/>
+        <text name="rms_diagnostic_data_viscosity" text="Lepkość"/>
+        <text name="rms_diagnostic_data_quality" text="Jakość"/>
+        <text name="rms_diagnostic_data_low_ash" text="Niskopopiołowy (AdBlue lub filtr cząstek stałych)"/>
+        <text name="rms_diagnostic_data_product" text="Produkt"/>
         <text name="rms_diagnostic_search" text="Szukaj..."/>
         <text name="rms_diagnostic_report" text="Podgląd raportu"/>
         <text name="rms_diagnostic_detecting" text="WYKRYWANIE SYSTEMÓW..."/>

@@ -1081,6 +1081,13 @@
         <text name="rms_diagnostic_special_functions" text="Special functions (shortcuts)"/>
         <text name="rms_diagnostic_manual_diagnosis" text="Manual diagnosis"/>
         <text name="rms_diagnostic_system_hint" text="Select a system from the list and click on Connect (Options: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Technical data"/>
+        <text name="rms_diagnostic_special_hint" text="Select a special function from the list and click on Connect (Options: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Capacity"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viscosity"/>
+        <text name="rms_diagnostic_data_quality" text="Quality"/>
+        <text name="rms_diagnostic_data_low_ash" text="Low ash (AdBlue or particulate filter)"/>
+        <text name="rms_diagnostic_data_product" text="Product"/>
         <text name="rms_diagnostic_search" text="Search..."/>
         <text name="rms_diagnostic_report" text="Report preview"/>
         <text name="rms_diagnostic_detecting" text="DETECTING SYSTEMS..."/>

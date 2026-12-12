@@ -1,9 +1,9 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Screen of the diagnostic PC: home, vehicle browser, system selection, scan, controller functions and their pages, service data and symptoms
+---Screen of the diagnostic PC of a trolley
 RMS_DiagnosticScreen = {}
 RMS_DiagnosticScreen.PAGE = { HOME = 1, BROWSER = 2, SYSTEMS = 3, SCAN = 4, FUNCTIONS = 5, CODES = 6, MEASUREMENTS = 7, ACTUATION = 8,
-    ECU_MAINTENANCE = 9, MAINTENANCE = 10, SYMPTOMS = 11, REPORT = 12 }
+    ECU_MAINTENANCE = 9, MAINTENANCE = 10, SYMPTOMS = 11, REPORT = 12, VEHICLE_DATA = 13, SPECIAL = 14 }
 
 local RMS_DiagnosticScreen_mt = Class(RMS_DiagnosticScreen, MessageDialog)
 local PAGE = RMS_DiagnosticScreen.PAGE
@@ -13,6 +13,7 @@ local PLUG_SYNC_MS = 2000
 local DETAIL_FIELDS = 6
 local TILE_COLUMNS = 3
 local DETAIL_TAB = { FREEZE = 1, HELP = 2, TROUBLESHOOTING = 3 }
+local DATA_TAB = { TECHNICAL = 1, REPAIR = 2 }
 local FREEZE_LABELS = { "rms_diagnostic_freeze_date", "rms_diagnostic_freeze_time", "rms_diagnostic_freeze_service_hours",
     "rms_diagnostic_freeze_engine_speed", "rms_diagnostic_freeze_engine_load", "rms_diagnostic_spn_110", "rms_diagnostic_freeze_speed",
     "rms_diagnostic_spn_100", "rms_diagnostic_spn_9119" }
@@ -25,7 +26,8 @@ local MEASUREMENT_GROUPS = { pressure = "pressure", temperature = "temperature",
     level = "level", speed = "speed", hours = "time" }
 local GROUP_ORDER = { "pressure", "temperature", "angular", "voltage", "percent", "level", "speed", "time" }
 local TARGET_PAGES = { [PAGE.SCAN] = true, [PAGE.FUNCTIONS] = true, [PAGE.CODES] = true, [PAGE.MEASUREMENTS] = true, [PAGE.ACTUATION] = true,
-    [PAGE.ECU_MAINTENANCE] = true, [PAGE.MAINTENANCE] = true, [PAGE.SYMPTOMS] = true, [PAGE.REPORT] = true }
+    [PAGE.ECU_MAINTENANCE] = true, [PAGE.MAINTENANCE] = true, [PAGE.SYMPTOMS] = true, [PAGE.REPORT] = true, [PAGE.VEHICLE_DATA] = true }
+local MENU_PAGES = { [PAGE.MAINTENANCE] = true, [PAGE.SYMPTOMS] = true, [PAGE.REPORT] = true, [PAGE.VEHICLE_DATA] = true }
 local FUNCTION_TILES = { { "tileReadButton", "rms_diagnostic_tile_read" }, { "tileClearButton", "rms_diagnostic_tile_clear" },
     { "tileMeasurementButton", "rms_diagnostic_menu_measurements" }, { "tileActuationButton", "rms_diagnostic_menu_actuation" },
     { "tileMaintenanceButton", "rms_diagnostic_menu_ecu_maintenance" } }
@@ -105,7 +107,7 @@ function RMS_DiagnosticScreen.new()
     return MessageDialog.new(nil, RMS_DiagnosticScreen_mt)
 end
 
----Opens the PC of a trolley on its home page; for the same plugged machine, as it was minimized, or on the scan it was closed during
+---Opens the PC of a trolley, as it was minimized or on the scan it was closed during
 -- @param table tool diagnostic trolley
 function RMS_DiagnosticScreen.show(tool)
     local screen = RMS_DiagnosticScreen.INSTANCE
@@ -127,7 +129,7 @@ local function getStoreItem(vehicle)
     return g_storeManager:getItemByXMLFilename(vehicle.configFileName)
 end
 
----Returns the family of machines the PC files a machine under: tractor, harvest equipment, or self-propelled and trailing implements
+---Returns the family of machines the PC files a machine under
 -- @param table vehicle vehicle
 -- @return string category "tractor", "harvest" or "implement"
 local function getCategory(vehicle)
@@ -192,22 +194,109 @@ local function getMachines(tool)
     return machines
 end
 
----Returns the operations of the PC written to the record of a machine since its last scan, the scan first
+---Returns the scans and clearings in the record of a machine, the newest first
 -- @param table target machine plugged into
--- @return table entries log entries of the scan and the clearings after it, none without a scan
+-- @return table entries log entries
 local function getReportEntries(target)
     local log = target.spec_RealisticMechanicalSystems.maintenanceLog
     local entries = {}
     for index = #log, 1, -1 do
         local entry = log[index]
-        if entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
-            table.insert(entries, 1, entry)
-        elseif entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
-            table.insert(entries, 1, entry)
-            return entries
+        if entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING or entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
+            table.insert(entries, entry)
         end
     end
-    return {}
+    return entries
+end
+
+---Tells whether a controller of a machine regenerates its particulate filter at the PC
+-- @param table vehicle machine
+-- @param string ecu controller
+-- @return boolean hasRegeneration true when it does
+local function getHasRegeneration(vehicle, ecu)
+    return ecu == "ENGINE" and vehicle.spec_RealisticMechanicalSystems.hasParticulateFilter == true
+end
+
+---Returns the special functions of a machine, controller by controller
+-- @param table vehicle machine
+-- @return table functions controller, name, icon and component of each function, no component for the regeneration
+local function getSpecialFunctions(vehicle)
+    local actuations = RMS_DiagnosticTool.getActuations(vehicle)
+    local functions = {}
+    for _, ecu in ipairs(RMS_DiagnosticTool.getControllers(vehicle)) do
+        local prefix = getEcuName(ecu) .. " - "
+        for _, actuation in ipairs(actuations) do
+            if actuation.ecu == ecu then
+                table.insert(functions, { ecu = ecu, actuation = actuation, icon = "rms_Diagnostic.monitor",
+                    name = prefix .. g_i18n:getText("rms_diagnostic_menu_actuation") .. " - "
+                        .. RMS_Utils.getBreakdownPartName(actuation.definition.breakdownId, vehicle) })
+            end
+        end
+        if getHasRegeneration(vehicle, ecu) then
+            table.insert(functions, { ecu = ecu, icon = "rms_Diagnostic.oilCan",
+                name = prefix .. g_i18n:getText("rms_diagnostic_menu_ecu_maintenance") .. " - " .. g_i18n:getText("rms_diagnostic_regeneration") })
+        end
+    end
+    return functions
+end
+
+---Returns the fluids of a machine with their capacity, grades and suited products
+-- @param table vehicle machine
+-- @return table types name and label and value rows of each fluid
+local function getTechnicalTypes(vehicle)
+    local productKeys = {}
+    for productKey in pairs(RMS_Fluids.PRODUCTS) do
+        table.insert(productKeys, productKey)
+    end
+    table.sort(productKeys)
+    local circuits = RMS_Fluids.getSumpCircuits(vehicle)
+    table.insert(circuits, "adBlue")
+    local types = {}
+    for _, circuit in ipairs(circuits) do
+        local capacity = RMS_Fluids.getCapacity(vehicle, circuit)
+        if capacity > 0 then
+            local rows = { { g_i18n:getText("rms_diagnostic_data_capacity"),
+                RMS_FluidWorkshop.formatLiters(capacity) .. " " .. g_i18n:getText("unit_literShort") } }
+            if circuit == "engineOil" then
+                table.insert(rows, { g_i18n:getText("rms_diagnostic_data_viscosity"), table.concat(RMS_Fluids.getEngineOilGrades(vehicle), " / ") })
+                if RMS_Fluids.getNeedsLowAshOil(vehicle) then
+                    table.insert(rows, { g_i18n:getText("rms_diagnostic_data_quality"), g_i18n:getText("rms_diagnostic_data_low_ash") })
+                end
+            end
+            for _, productKey in ipairs(productKeys) do
+                if RMS_Fluids.getIsProductCompatible(productKey, circuit) and RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit) then
+                    table.insert(rows, { g_i18n:getText("rms_diagnostic_data_product"), RMS_Fluids.getProductTitle(productKey) })
+                end
+            end
+            for _, row in ipairs(rows) do
+                row[1] = utf8ToUpper(row[1])
+            end
+            table.insert(types, { name = g_i18n:getText(RMS_Fluids.getCircuitTextKey(vehicle, circuit)), rows = rows })
+        end
+    end
+    return types
+end
+
+---Returns the systems of a machine with the standard repair hours of their parts
+-- @param table vehicle machine
+-- @return table types name and part and labour rows of each system
+local function getRepairTimeTypes(vehicle)
+    local operations = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS
+    local types = {}
+    for _, system in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
+        local rows = {}
+        for id, definition in pairs(RMS_Breakdowns.BreakdownRegistry) do
+            if definition.system == system and definition.isPartFault and operations[id] ~= nil and definition.isApplicable(vehicle) then
+                local hours = RealisticMechanicalSystems.getRepairLabourHours(vehicle, id, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM)
+                table.insert(rows, { RMS_Utils.getBreakdownPartName(id, vehicle), RMS_Utils.formatLabourHours(hours) })
+            end
+        end
+        if #rows > 0 then
+            table.sort(rows, function(a, b) return foldText(a[1]) < foldText(b[1]) end)
+            table.insert(types, { name = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, system)), rows = rows })
+        end
+    end
+    return types
 end
 
 ---Returns the parameter and failure mode of a code, as a sentence
@@ -220,7 +309,7 @@ local function getCodeText(entry)
     return string.format("%s. %s.", RMS_DiagnosticTool.getSpnName(entry.spn), g_i18n:getText("rms_diagnostic_fmi_" .. entry.fmi))
 end
 
----Returns the codes of each controller: those its memory keeps and, once scanned, the faults the scan found without a code
+---Returns the codes of each controller and the faults a scan found without a code
 -- @param table tool diagnostic trolley
 -- @param table target machine plugged into
 -- @param boolean? isScan true for the codes as the scan read them, a code stored since waiting for the next scan
@@ -236,7 +325,7 @@ local function getControllerEntries(tool, target, isScan)
         end
         memory = {}
         for _, code in ipairs(spec.scanCodes) do
-            -- a code cleared since the scan has left the controller
+            -- a code cleared since the scan is gone
             local entry = stored[string.format("%s %d %d", code.ecu, code.spn, code.fmi)]
             if entry ~= nil then
                 local scanned = {}
@@ -355,13 +444,13 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     local operation = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS[entry.breakdownId]
     local hours = RealisticMechanicalSystems.getRepairLabourHours(target, entry.breakdownId, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM)
     table.insert(fields, { g_i18n:getText("rms_diagnostic_part_label"), g_i18n:getText(RMS_Utils.getBreakdownPartKey(target, definition)) })
-    table.insert(fields, { g_i18n:getText("rms_diagnostic_repair_time_label"), RMS_Utils.formatDuration(hours) })
+    table.insert(fields, { g_i18n:getText("rms_diagnostic_repair_time_label"), RMS_Utils.formatLabourHours(hours) })
     table.insert(fields, { g_i18n:getText("rms_diagnostic_where_label"),
         g_i18n:getText(operation.category == "highVoltage" and "rms_diagnostic_where_high_voltage" or "rms_diagnostic_where_diagnostic") })
     return fields, nil
 end
 
----Returns the values a controller froze when a code last became active, in the order of their labels
+---Returns the values a controller froze when a code last became active
 -- @param table freeze frozen data of the code
 -- @return table values text of each value, the oil pressure and the pack temperature missing from a freeze without them
 local function getFreezeValues(freeze)
@@ -426,7 +515,7 @@ local function getVoltageText(target)
     return string.format(g_i18n:getText("rms_diagnostic_voltage"), g_i18n:formatNumber(RMS_Electrical.getCircuitVoltage(target), 1))
 end
 
----Returns why the controllers of a machine do not answer, as the header of the PC writes it
+---Returns why the controllers of a machine do not answer
 -- @param table target machine plugged into
 -- @return string text reason
 local function getPowerText(target)
@@ -510,7 +599,7 @@ function RMS_DiagnosticScreen:refreshBrowserPage(machines)
     table.sort(brands)
     table.insert(brands, 1, utf8ToUpper(g_i18n:getText("rms_diagnostic_all")))
     local brandSignature = table.concat(brands, "|")
-    -- the list keeps its row through a reload: the brand chosen is the screen's, and falls back to all once out of reach
+    -- a reload keeps the row of the list, the brand is kept by the screen
     local brand = self.brand
     if brandSignature ~= self.familiesSignature then
         self.familiesSignature, self.families = brandSignature, brands
@@ -577,12 +666,42 @@ function RMS_DiagnosticScreen:refreshSystemsPage(target)
     self:setHeader(string.format(g_i18n:getText("rms_diagnostic_system_hint"), #self.systems, #self.allSystems), value)
 end
 
----Writes the scan page: state, voltage, controllers and codes, and the progress window while it runs
+---Writes the special functions of the browsed machine
+-- @param table? target machine plugged into
+function RMS_DiagnosticScreen:refreshSpecialPage(target)
+    local vehicle = self.browsedVehicle
+    if self.specialVehicle ~= vehicle then
+        self.specialVehicle, self.specialFunctions = vehicle, getSpecialFunctions(vehicle)
+    end
+    local isMainOnly = self.systemsType == 2
+    local rows, names = {}, {}
+    for _, specialFunction in ipairs(self.specialFunctions) do
+        if (not isMainOnly or MAIN_SYSTEMS[specialFunction.ecu]) and self:getIsSearched(specialFunction.name) then
+            table.insert(rows, specialFunction)
+            table.insert(names, specialFunction.name)
+        end
+    end
+    local signature = tostring(vehicle) .. self.systemsType .. table.concat(names, "|")
+    if signature ~= self.specialSignature then
+        self.specialSignature, self.specialRows = signature, rows
+        self.specialList:reloadData()
+        self.specialTypeList:reloadData()
+    end
+    if self.specialTypeList.selectedIndex ~= self.systemsType then
+        self.specialTypeList:setSelectedItem(1, self.systemsType, false, true)
+    end
+    self.actionConnectButton:setDisabled(self:getSelectedSystem() == nil)
+    local value = target == vehicle and getVoltageText(target)
+        or string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_BatteryCharger.MAX_DISTANCE, 0) .. " m")
+    self:setHeader(string.format(g_i18n:getText("rms_diagnostic_special_hint"), #rows, #self.specialFunctions), value)
+end
+
+---Writes the scan page and its progress window
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshScanPage(target)
     local spec = self.tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local SCAN = RMS_DiagnosticTool.SCAN
-    -- a finished scan or a cleared memory reads again the controllers that answer
+    -- the controllers that answer change with the scan and the memory
     local memory = target.spec_RealisticMechanicalSystems.faultMemory
     if self.controllersTarget ~= target or self.controllersScanState ~= spec.scanState or self.controllersMemory ~= memory then
         self.controllersTarget, self.controllersScanState, self.controllersMemory = target, spec.scanState, memory
@@ -635,16 +754,19 @@ function RMS_DiagnosticScreen:refreshScanPage(target)
     end
 end
 
----Returns the controller of the selected row of the system selection or the scan
+---Returns the controller of the selected row of a selection page
 -- @return string? ecu controller
 function RMS_DiagnosticScreen:getSelectedSystem()
     if self.page == PAGE.SYSTEMS then
         return self.systems[self.systemList.selectedIndex]
-    elseif self.page == PAGE.SCAN then
-        local row = self.rows[self.codeList.selectedIndex]
-        return row ~= nil and row.ecu or nil
     end
-    return nil
+    local row
+    if self.page == PAGE.SCAN then
+        row = self.rows[self.codeList.selectedIndex]
+    elseif self.page == PAGE.SPECIAL then
+        row = self.specialRows[self.specialList.selectedIndex]
+    end
+    return row ~= nil and row.ecu or nil
 end
 
 ---Writes the function tiles of the connected controller, only those it has
@@ -655,8 +777,7 @@ function RMS_DiagnosticScreen:refreshFunctionsPage(target)
     for _, actuation in ipairs(self.actuations) do
         hasActuations = hasActuations or actuation.ecu == ecu
     end
-    local has = { true, true, #RMS_DiagnosticTool.getMeasurements(target, ecu) > 0, hasActuations,
-        ecu == "ENGINE" and target.spec_RealisticMechanicalSystems.hasParticulateFilter }
+    local has = { true, true, #RMS_DiagnosticTool.getMeasurements(target, ecu) > 0, hasActuations, getHasRegeneration(target, ecu) }
     local count = 0
     self.tiles = {}
     for index, tile in ipairs(FUNCTION_TILES) do
@@ -746,7 +867,7 @@ function RMS_DiagnosticScreen:updateDetail(target, entry)
     setText(self.detailNote, note or "")
 end
 
----Writes the fault code reading of the connected controller: its codes, or the detail of the chosen one
+---Writes the fault code reading of the connected controller
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshCodesPage(target)
     if not RMS_DiagnosticTool.getIsPowered(target) then
@@ -767,7 +888,7 @@ function RMS_DiagnosticScreen:refreshCodesPage(target)
         self.pendingCode = nil
         self.ecuRowsSignature, self.ecuRows = signature, rows
         self.ecuCodeList:reloadData()
-        -- the open code stays open when a reading adds or clears a code above it, and closes once cleared itself
+        -- the open code stays open while it is in memory
         if selected ~= nil then
             local found = nil
             for index, ecuRow in ipairs(rows) do
@@ -816,7 +937,7 @@ local function getMeasurementGroups(measurements)
     return groups
 end
 
----Writes the measurement page: the selection by groups, or the live values of the selected measurements
+---Writes the measurement selection or the live values
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshMeasurementPage(target)
     local measurements = RMS_DiagnosticTool.getMeasurements(target, self.ecu)
@@ -907,17 +1028,19 @@ function RMS_DiagnosticScreen:getControllerActuations()
     return actuations
 end
 
----Writes the actuation page: the components of the controller, or the test of the chosen one
+---Writes the components of the controller or the test of the chosen one
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshActuationPage(target)
     local actuations = self:getControllerActuations()
     if self.componentsEcu ~= self.ecu or #actuations ~= #self.controllerActuations then
         self.componentsEcu, self.controllerActuations = self.ecu, actuations
         self.componentList:reloadData()
-        if self.pendingComponent ~= nil then
-            self.componentList:setSelectedItem(1, self.pendingComponent, false, true)
-            self.pendingComponent = nil
+        for position, actuation in ipairs(actuations) do
+            if actuation.index == self.pendingComponent then
+                self.componentList:setSelectedItem(1, position, false, true)
+            end
         end
+        self.pendingComponent = nil
     end
     local actuation = self.isActuationOpen and self.controllerActuations[self.componentList.selectedIndex] or nil
     self.isActuationOpen = actuation ~= nil
@@ -948,7 +1071,7 @@ function RMS_DiagnosticScreen:refreshActuationPage(target)
     self.deactivateButton:setDisabled(not isPowered or not isTested)
 end
 
----Returns each value of a regeneration and whether it stops the start, as the engine controller shows them
+---Returns each value of a regeneration and whether it stops the start
 -- @param table target machine plugged into
 -- @return table values text and alarm slice of each value, nil for a value the machine does not have
 local function getRegenerationValues(target)
@@ -970,7 +1093,7 @@ local function getRegenerationValues(target)
     return values
 end
 
----Writes the controller maintenance page: its functions, or the regeneration of the particulate filter
+---Writes the controller maintenance page or the regeneration
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshEcuMaintenancePage(target)
     local isOpen = self.isRegenerationOpen
@@ -1021,7 +1144,7 @@ function RMS_DiagnosticScreen:refreshEcuMaintenancePage(target)
     self.actionCrossButton:setDisabled(not isPowered or state ~= "running")
 end
 
----Returns the maintenance levels of a machine, each with what is left to the oils it is the first to change
+---Returns the maintenance levels of a machine with their deadlines
 -- @param table target machine plugged into
 -- @param boolean isPowered true when the battery isolator is closed
 -- @param table? schedule next service, nil without power
@@ -1069,7 +1192,7 @@ local function getMaintenanceFields(target, level)
     return fields
 end
 
----Writes the vehicle service data: the maintenance sheets of the machine and what the selected one does
+---Writes the maintenance sheets of the machine and the selected one
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshMaintenancePage(target)
     local isPowered = RMS_DiagnosticTool.getIsPowered(target)
@@ -1141,7 +1264,46 @@ function RMS_DiagnosticScreen:refreshMaintenancePage(target)
     setText(self.maintenanceNote, table.concat(notes, "\n"))
 end
 
----Writes the symptom page: the symptoms of the machine and the steps of the selected one, read without power too
+---Writes the fluids or the repair times of the machine and of the selected type
+-- @param table target machine plugged into
+function RMS_DiagnosticScreen:refreshVehicleDataPage(target)
+    local isLicenceValid = RMS_DiagnosticTool.getIsLicenceValid(self.tool)
+    self:setHeader("", "")
+    self.technicalTab:setSelected(self.dataTab == DATA_TAB.TECHNICAL)
+    self.repairTimesTab:setSelected(self.dataTab == DATA_TAB.REPAIR)
+    setText(self.vehicleDataType, isLicenceValid and string.format(g_i18n:getText("rms_diagnostic_machine_type"), target:getFullName())
+        or g_i18n:getText("rms_diagnostic_licence_expired"))
+    self.dataTypeList:setVisible(isLicenceValid)
+    self.dataList:setVisible(isLicenceValid)
+    if not isLicenceValid then
+        return
+    end
+    local typesKey = tostring(target) .. self.dataTab
+    if typesKey ~= self.dataTypesKey then
+        self.dataTypesKey = typesKey
+        self.dataTypes = self.dataTab == DATA_TAB.TECHNICAL and getTechnicalTypes(target) or getRepairTimeTypes(target)
+        self.dataTypeList:reloadData()
+        if #self.dataTypes > 0 then
+            self.dataTypeList:setSelectedItem(1, math.min(self.pendingDataType or 1, #self.dataTypes), false, true)
+        end
+        self.pendingDataType = nil
+    end
+    local selected = self.dataTypes[self.dataTypeList.selectedIndex]
+    local rows, parts = {}, { tostring(selected) }
+    for _, row in ipairs(selected ~= nil and selected.rows or {}) do
+        if self:getIsSearched(row[1] .. " " .. row[2]) then
+            table.insert(rows, row)
+            table.insert(parts, row[1] .. row[2])
+        end
+    end
+    local signature = table.concat(parts, "|")
+    if signature ~= self.dataSignature then
+        self.dataSignature, self.dataRows = signature, rows
+        self.dataList:reloadData()
+    end
+end
+
+---Writes the symptoms of the machine and the steps of the selected one
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshSymptomPage(target)
     local isLicenceValid = RMS_DiagnosticTool.getIsLicenceValid(self.tool)
@@ -1192,12 +1354,12 @@ function RMS_DiagnosticScreen:refreshSymptomPage(target)
     end
 end
 
----Writes the report preview: the scan of the plugged machine and the clearings after it, as its record keeps them, one code a row
+---Writes the report preview, one code a row
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:refreshReportPage(target)
     self:setHeader(nil, nil, g_i18n:getText("rms_diagnostic_report"), "rms_Diagnostic.report")
     local entries = self.reportEntries
-    local signature = tostring(target) .. #entries .. tostring(entries[#entries].id)
+    local signature = tostring(target) .. #entries .. tostring(entries[1].id)
     if signature ~= self.reportSignature then
         local rows = {}
         for _, entry in ipairs(entries) do
@@ -1214,7 +1376,7 @@ function RMS_DiagnosticScreen:refreshReportPage(target)
     end
 end
 
----Returns the page the screen can show with the trolley as it is, the asked one when it can
+---Returns the page the screen can show, the asked one when it can
 -- @param table? target machine plugged into
 -- @return integer page page to show
 function RMS_DiagnosticScreen:getValidPage(target)
@@ -1222,7 +1384,8 @@ function RMS_DiagnosticScreen:getValidPage(target)
     if TARGET_PAGES[page] and (target == nil or self.plugVehicle ~= nil) then
         page = self.browsedVehicle ~= nil and PAGE.SYSTEMS or PAGE.HOME
     end
-    if (page == PAGE.SYSTEMS or page == PAGE.SCAN) and (self.browsedVehicle == nil or not RMS_BatteryCharger.getIsAlive(self.browsedVehicle)) then
+    if (page == PAGE.SYSTEMS or page == PAGE.SCAN or page == PAGE.SPECIAL)
+        and (self.browsedVehicle == nil or not RMS_BatteryCharger.getIsAlive(self.browsedVehicle)) then
         page = PAGE.HOME
     end
     if page == PAGE.BROWSER and self.category == nil then
@@ -1251,13 +1414,13 @@ function RMS_DiagnosticScreen:refresh()
     end
     if self.listsTarget ~= target then
         self.listsTarget = target
-        -- the components page reloads its list for the new machine, even for a controller of the same name
+        -- a controller of the same name on another machine has other components
         self.componentsEcu, self.symptomsSignature = nil, nil
         self.actuations = target ~= nil and RMS_DiagnosticTool.getActuations(target) or {}
         self.symptoms = target ~= nil and RMS_DiagnosticTool.getSymptoms(target) or {}
     end
     if self.measuresTarget ~= target then
-        -- the measurements start all ticked again with the sensors of the new machine
+        -- another machine has other sensors
         self.measuresTarget, self.measureSelection, self.groupUnticked = target, {}, {}
     end
     local log = target ~= nil and target.spec_RealisticMechanicalSystems.maintenanceLog or nil
@@ -1297,18 +1460,24 @@ function RMS_DiagnosticScreen:refresh()
         codesPage = page == PAGE.CODES and isTargetPage, measurementPage = page == PAGE.MEASUREMENTS and isTargetPage,
         actuationPage = page == PAGE.ACTUATION and isTargetPage, ecuMaintenancePage = page == PAGE.ECU_MAINTENANCE and isTargetPage,
         maintenancePage = page == PAGE.MAINTENANCE and isTargetPage, symptomPage = page == PAGE.SYMPTOMS and isTargetPage,
-        reportPage = page == PAGE.REPORT and isTargetPage }) do
+        reportPage = page == PAGE.REPORT and isTargetPage, vehicleDataPage = page == PAGE.VEHICLE_DATA and isTargetPage,
+        specialPage = page == PAGE.SPECIAL }) do
         self[name]:setVisible(shown)
     end
     self.menuPanel:setVisible(not isHome)
     self.actionBar:setVisible(not isHome)
     self.headerLine:setVisible(not isHome)
-    self.navColumn:setVisible(page == PAGE.SYSTEMS or page == PAGE.SCAN)
+    self.navColumn:setVisible(page == PAGE.SYSTEMS or page == PAGE.SCAN or page == PAGE.SPECIAL)
     self.navSystemsButton:setSelected(page == PAGE.SYSTEMS)
     self.navScanButton:setSelected(page == PAGE.SCAN)
+    self.navSpecialButton:setSelected(page == PAGE.SPECIAL)
     self.menuHeaderButton:setDisabled(isPlugging)
     self.menuMaintenanceButton:setDisabled(target == nil or isPlugging)
     self.menuMaintenanceButton:setSelected(page == PAGE.MAINTENANCE)
+    self.menuVehicleDataButton:setDisabled(target == nil or isPlugging)
+    self.menuVehicleDataButton:setSelected(page == PAGE.VEHICLE_DATA and self.dataTab == DATA_TAB.TECHNICAL)
+    self.menuRepairTimesButton:setDisabled(target == nil or isPlugging)
+    self.menuRepairTimesButton:setSelected(page == PAGE.VEHICLE_DATA and self.dataTab == DATA_TAB.REPAIR)
     self.menuSymptomButton:setDisabled(#self.symptoms == 0 or isPlugging)
     self.menuSymptomButton:setSelected(page == PAGE.SYMPTOMS)
     self.progressPanel:setVisible(false)
@@ -1327,6 +1496,9 @@ function RMS_DiagnosticScreen:refresh()
     elseif page == PAGE.SYSTEMS then
         self:refreshSystemsPage(target)
         actions = { self.actionBackButton }
+    elseif page == PAGE.SPECIAL then
+        self:refreshSpecialPage(target)
+        actions = { self.actionBackButton, self.actionConnectButton }
     elseif target == nil then
         self:setHeader("", "")
     elseif page == PAGE.SCAN then
@@ -1357,6 +1529,9 @@ function RMS_DiagnosticScreen:refresh()
     elseif page == PAGE.REPORT then
         actions = { self.actionBackButton }
         self:refreshReportPage(target)
+    elseif page == PAGE.VEHICLE_DATA then
+        actions = { self.actionBackButton }
+        self:refreshVehicleDataPage(target)
     end
     self:setActions(actions, hasHelp)
     local hasReport = #self.reportEntries > 0
@@ -1368,7 +1543,9 @@ function RMS_DiagnosticScreen:refresh()
     end
     updateColumnArrows(self.familyList, self.familyUpButton, self.familyDownButton)
     updateColumnArrows(self.typeList, self.typeUpButton, self.typeDownButton)
+    updateColumnArrows(self.specialTypeList, self.specialTypeUpButton, self.specialTypeDownButton)
     updateColumnArrows(self.groupList, self.groupUpButton, self.groupDownButton)
+    updateColumnArrows(self.dataTypeList, self.dataTypeUpButton, self.dataTypeDownButton)
 
     local pathEcu = (page == PAGE.FUNCTIONS or page == PAGE.CODES or page == PAGE.MEASUREMENTS or page == PAGE.ACTUATION
         or page == PAGE.ECU_MAINTENANCE) and self.ecu or nil
@@ -1405,7 +1582,8 @@ function RMS_DiagnosticScreen:refresh()
         tostring(hasReport), tostring(self.keyboardButton:getIsDisabled()), tostring(self.connectButton:getIsDisabled()),
         tostring(self.progressPanel:getIsVisible()),
         tostring(#self.models > 0), tostring(#self.systems > 0), tostring(#self.rows > 0), tostring(#self.measureRows > 0),
-        tostring(#self.maintenanceRows > 0), tostring(#self.symptomRows > 0) }
+        tostring(#self.maintenanceRows > 0), tostring(#self.symptomRows > 0), tostring(#self.dataTypes > 0), tostring(#self.dataRows > 0),
+        tostring(#self.specialRows > 0) }
     for _, button in ipairs(actions) do
         table.insert(focusParts, tostring(button))
     end
@@ -1413,6 +1591,16 @@ function RMS_DiagnosticScreen:refresh()
     if focusKey ~= self.focusKey then
         self.focusKey = focusKey
         self:updateFocusLinks()
+    end
+    self:hideButtonFocus()
+end
+
+---Hides the focus of a button the mouse does not point at, the focus manager keeping it for the keys
+function RMS_DiagnosticScreen:hideButtonFocus()
+    local focused = FocusManager:getFocusedElement()
+    if self.isMouseUsed and focused ~= nil and focused.typeName == "Button" and not focused.inputEntered
+        and not self.dialogPanel:getIsVisible() then
+        FocusManager:unsetFocus(focused)
     end
 end
 
@@ -1424,7 +1612,7 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         return
     end
     if self.progressPanel:getIsVisible() then
-        -- the detection window holds the controller as its shade holds the mouse, back closing the PC
+        -- the detection window holds the controller as its shade holds the mouse
         for _, direction in ipairs({ FocusManager.TOP, FocusManager.BOTTOM, FocusManager.LEFT, FocusManager.RIGHT }) do
             FocusManager:linkElements(self.progressShade, direction, self.progressShade)
         end
@@ -1440,15 +1628,14 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         preferred = self.categoryTractorButton
     else
         local menu = { { self.menuHeaderButton } }
-        if not self.menuMaintenanceButton:getIsDisabled() then
-            table.insert(menu, { self.menuMaintenanceButton })
-        end
-        if not self.menuSymptomButton:getIsDisabled() then
-            table.insert(menu, { self.menuSymptomButton })
+        for _, button in ipairs({ self.menuMaintenanceButton, self.menuVehicleDataButton, self.menuSymptomButton, self.menuRepairTimesButton }) do
+            if not button:getIsDisabled() then
+                table.insert(menu, { button })
+            end
         end
         table.insert(columns, menu)
-        if page == PAGE.SYSTEMS or page == PAGE.SCAN then
-            table.insert(columns, { { self.navSystemsButton }, { self.navScanButton } })
+        if page == PAGE.SYSTEMS or page == PAGE.SCAN or page == PAGE.SPECIAL then
+            table.insert(columns, { { self.navSystemsButton }, { self.navScanButton }, { self.navSpecialButton } })
         end
         local content = {}
         if page == PAGE.BROWSER then
@@ -1457,6 +1644,9 @@ function RMS_DiagnosticScreen:updateFocusLinks()
         elseif page == PAGE.SYSTEMS then
             table.insert(columns, { { self.typeList } })
             content, preferred = { { self.systemsSearch }, { self.systemList } }, self.systemList
+        elseif page == PAGE.SPECIAL then
+            table.insert(columns, { { self.specialTypeList } })
+            content, preferred = { { self.specialSearch }, { self.specialList } }, self.specialList
         elseif page == PAGE.SCAN then
             content, preferred = { { self.collapseButton, self.scanSearch }, { self.codeList } }, self.codeList
         elseif page == PAGE.FUNCTIONS then
@@ -1499,6 +1689,9 @@ function RMS_DiagnosticScreen:updateFocusLinks()
             content, preferred = { { self.guideList } }, self.symptomList
         elseif page == PAGE.REPORT then
             content, preferred = { { self.reportList } }, self.reportList
+        elseif page == PAGE.VEHICLE_DATA then
+            table.insert(columns, { { self.technicalTab }, { self.dataTypeList } })
+            content, preferred = { { self.repairTimesTab }, { self.vehicleDataSearch }, { self.dataList } }, self.dataTypeList
         end
         if #content > 0 then
             table.insert(columns, content)
@@ -1562,7 +1755,8 @@ function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
         [self.codeList] = #self.rows, [self.ecuCodeList] = #self.ecuRows, [self.groupList] = #self.groups,
         [self.measureList] = #self.measureRows, [self.componentList] = #self.controllerActuations, [self.actionList] = 1,
         [self.maintenanceList] = #self.maintenanceRows, [self.symptomList] = #self.symptomRows, [self.guideList] = #self.guideRows,
-        [self.reportList] = #self.reportRows
+        [self.reportList] = #self.reportRows, [self.dataTypeList] = #self.dataTypes, [self.dataList] = #self.dataRows,
+        [self.specialTypeList] = 2, [self.specialList] = #self.specialRows
     }
     return counts[list] or 0
 end
@@ -1581,7 +1775,8 @@ function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
         [self.familyList] = "familyRow", [self.modelList] = "modelRow", [self.typeList] = "typeRow", [self.systemList] = "systemSelectRow",
         [self.ecuCodeList] = "ecuCodeRow", [self.groupList] = "groupRow", [self.measureList] = "measureRow",
         [self.componentList] = "componentRow", [self.actionList] = "actionRow", [self.maintenanceList] = "maintenanceRow",
-        [self.symptomList] = "symptomRow", [self.guideList] = "guideLineRow", [self.reportList] = "reportRow"
+        [self.symptomList] = "symptomRow", [self.guideList] = "guideLineRow", [self.reportList] = "reportRow",
+        [self.dataTypeList] = "dataTypeRow", [self.dataList] = "dataRow", [self.specialTypeList] = "typeRow", [self.specialList] = "specialRow"
     }
     return cellTypes[list]
 end
@@ -1620,7 +1815,7 @@ end
 function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index, cell)
     local rowLine = cell:getAttribute("rowLine")
     if rowLine ~= nil then
-        -- a row covers the bottom edge of the row above, so each row draws its line at the top
+        -- a row covers the bottom edge of the row above
         rowLine:setVisible(index > 1)
     end
     cell:getAttribute("rowEndLine"):setVisible(index == self:getNumberOfItemsInSection(list, section))
@@ -1633,12 +1828,22 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
         local state = cell:getAttribute("machineState")
         state:setText(g_i18n:getText("rms_diagnostic_state_" .. machine.reason))
         state:setTextColor(unpack(getPaletteColor(MACHINE_STATE_COLORS[machine.reason] or "rms_diagColorTextGrey")))
-    elseif list == self.typeList then
+    elseif list == self.typeList or list == self.specialTypeList then
         cell:getAttribute("typeName"):setText(utf8ToUpper(g_i18n:getText(index == 1 and "rms_diagnostic_all" or "rms_diagnostic_main_systems")))
         cell:getAttribute("typeCheck"):setImageSlice(nil, index == self.systemsType and "rms_Diagnostic.checkboxOn"
             or "rms_Diagnostic.checkboxOff")
     elseif list == self.systemList then
         cell:getAttribute("systemSelectName"):setText(getEcuName(self.systems[index]))
+    elseif list == self.specialList then
+        local specialFunction = self.specialRows[index]
+        cell:getAttribute("specialIcon"):setImageSlice(nil, specialFunction.icon)
+        cell:getAttribute("specialName"):setText(specialFunction.name)
+    elseif list == self.dataTypeList then
+        cell:getAttribute("dataTypeName"):setText(self.dataTypes[index].name)
+    elseif list == self.dataList then
+        local row = self.dataRows[index]
+        cell:getAttribute("dataLabel"):setText(row[1])
+        cell:getAttribute("dataValue"):setText(row[2])
     elseif list == self.ecuCodeList then
         self:populateCodeRow(cell, self.ecuRows[index], true)
     elseif list == self.groupList then
@@ -1715,23 +1920,17 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
     end
 end
 
----Refreshes the page at once when a selection changes, the brand and the system type chosen kept by the screen
--- @param table list list whose selection changed
--- @param integer section section
--- @param integer index row selected
+---
 function RMS_DiagnosticScreen:onListSelectionChanged(list, section, index)
     if list == self.familyList then
         self.brand = index > 1 and self.families[index] or nil
-    elseif list == self.typeList then
+    elseif list == self.typeList or list == self.specialTypeList then
         self.systemsType = index
     end
     self.refreshTimer = 0
 end
 
----Opens the system selection of the plugged model, or asks before plugging the PC into the model clicked
--- @param table list model list
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickModel(list, section, index)
     local machine = self.models[index]
     if machine == nil then
@@ -1746,10 +1945,7 @@ function RMS_DiagnosticScreen:onClickModel(list, section, index)
     end
 end
 
----Opens the codes of a clicked code row; a clicked controller is only selected, its box folds its codes
--- @param table list code list of the scan
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickScanRow(list, section, index)
     local row = self.rows[index]
     if row ~= nil and row.entry ~= nil then
@@ -1757,10 +1953,7 @@ function RMS_DiagnosticScreen:onClickScanRow(list, section, index)
     end
 end
 
----Opens the detail of a clicked code of the fault code reading
--- @param table list code list of the controller
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickEcuCode(list, section, index)
     self.isCodeDetail = true
     self.refreshTimer = 0
@@ -1788,10 +1981,7 @@ function RMS_DiagnosticScreen:openCode(row, tab)
     end
 end
 
----Toggles a clicked measurement in the selection
--- @param table list measurement list
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickMeasureRow(list, section, index)
     local measurement = self.measureRows[index]
     if measurement ~= nil then
@@ -1801,10 +1991,7 @@ function RMS_DiagnosticScreen:onClickMeasureRow(list, section, index)
     end
 end
 
----Ticks or unticks a clicked group of measurements, all of them on the first row
--- @param table list group list
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickGroupRow(list, section, index)
     local unticked = self.groupUnticked[self.ecu]
     local group = self.groups[index]
@@ -1820,7 +2007,7 @@ function RMS_DiagnosticScreen:onClickGroupRow(list, section, index)
     self.refreshTimer = 0
 end
 
----Selects all the measurements of the controller, or none when all are selected
+---
 function RMS_DiagnosticScreen:onClickSelectAllMeasurements()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
     if target == nil then
@@ -1838,25 +2025,19 @@ function RMS_DiagnosticScreen:onClickSelectAllMeasurements()
     self.refreshTimer = 0
 end
 
----Shows the live values of the selected measurements
+---
 function RMS_DiagnosticScreen:onClickDisplayMeasurements()
     self.isMeasureDisplay = true
     self.refreshTimer = 0
 end
 
----Opens the test of a clicked component
--- @param table list component list
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickComponent(list, section, index)
     self.isActuationOpen = true
     self.refreshTimer = 0
 end
 
----Opens the regeneration of the particulate filter
--- @param table list function list of the controller maintenance
--- @param integer section section
--- @param integer index row clicked
+---
 function RMS_DiagnosticScreen:onClickRegenerationEntry(list, section, index)
     self.isRegenerationOpen = true
     self.refreshTimer = 0
@@ -1870,12 +2051,12 @@ function RMS_DiagnosticScreen:showPage(page)
     self.refreshTimer = 0
 end
 
----Gives up opening a page once the machine being plugged answers, called too when the server refuses the plugging
+---Gives up the page a plugging was to open
 function RMS_DiagnosticScreen:cancelPlugWait()
     self.plugVehicle, self.pendingPage, self.plugConfirmTime = nil, nil, nil
 end
 
----Called when the server has plugged the PC into the machine asked, the cable following within PLUG_SYNC_MS
+---Called when the server has plugged the PC into the machine asked
 function RMS_DiagnosticScreen:confirmPlug()
     if self.plugVehicle ~= nil then
         self.plugConfirmTime = g_currentMission.time
@@ -1905,7 +2086,7 @@ function RMS_DiagnosticScreen:onClickCategoryImplement()
     self:openCategory(CATEGORIES[3])
 end
 
----Plugs the PC into a machine and opens a page once the machine is plugged, the server starting the scan of a machine with current for the scan page
+---Plugs the PC into a machine and opens a page once it is plugged
 -- @param table vehicle machine
 -- @param integer page PAGE to open once plugged
 function RMS_DiagnosticScreen:plug(vehicle, page)
@@ -1932,7 +2113,7 @@ function RMS_DiagnosticScreen:askPlug(machine, page)
     end, true)
 end
 
----Opens the scan of the plugged machine, or asks before plugging the nearest machine ready, or says why the nearest may not be plugged
+---
 function RMS_DiagnosticScreen:onClickAuto()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
     if target ~= nil then
@@ -1955,11 +2136,11 @@ function RMS_DiagnosticScreen:onClickAuto()
     end
 end
 
----Connects to the selected controller of the plugged machine
+---
 function RMS_DiagnosticScreen:onClickConnectSystem()
     local ecu = self:getSelectedSystem()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
-    -- the scan shows the controllers of the machine plugged at the last refresh, which a cable moved since no longer is
+    -- the scan lists the machine plugged at the last refresh
     local vehicle = self.page == PAGE.SCAN and self.shownTarget or self.browsedVehicle
     if ecu == nil or vehicle == nil then
         return
@@ -1968,20 +2149,32 @@ function RMS_DiagnosticScreen:onClickConnectSystem()
         self:showMessage(g_i18n:getText("rms_diagnostic_error_unplugged"))
         return
     end
+    local specialFunction = self.page == PAGE.SPECIAL and self.specialRows[self.specialList.selectedIndex] or nil
+    if ecu ~= self.ecu or specialFunction ~= nil then
+        self:releaseActuation(specialFunction ~= nil and specialFunction.actuation ~= nil and specialFunction.actuation.index or nil)
+    end
     self.isCodeDetail, self.isMeasureDisplay, self.isActuationOpen, self.isRegenerationOpen = false, false, false, false
-    -- the back arrow of the functions returns to the page the controller was chosen on, the scan or the system selection
     self.functionsReturnPage = self.page
     self.ecuTarget, self.ecu = target, ecu
-    self:showPage(PAGE.FUNCTIONS)
+    if specialFunction == nil then
+        self:showPage(PAGE.FUNCTIONS)
+    elseif specialFunction.actuation ~= nil then
+        -- the shortcut before may have opened the same controller
+        self.componentsEcu, self.pendingComponent, self.isActuationOpen = nil, specialFunction.actuation.index, true
+        self:showPage(PAGE.ACTUATION)
+    else
+        self.isRegenerationOpen = true
+        self:showPage(PAGE.ECU_MAINTENANCE)
+    end
 end
 
----Tells whether the button of the navigation bar connects to a controller: on the system selection and on the scan
--- @return boolean isSelection true when it connects, false when it disconnects from the controller
+---Tells whether the button of the navigation bar connects to a controller
+-- @return boolean isSelection true when it connects, false when it disconnects
 function RMS_DiagnosticScreen:getIsSystemSelection()
-    return self.page == PAGE.SYSTEMS or self.page == PAGE.SCAN
+    return self.page == PAGE.SYSTEMS or self.page == PAGE.SCAN or self.page == PAGE.SPECIAL
 end
 
----Connects to the selected controller on the selection pages, disconnects from the controller on the others
+---
 function RMS_DiagnosticScreen:onClickConnect()
     if self:getIsSystemSelection() then
         self:onClickConnectSystem()
@@ -1990,29 +2183,33 @@ function RMS_DiagnosticScreen:onClickConnect()
     end
 end
 
----Ends the dialogue with the controller like the real PC, the cable staying plugged and the scan kept,
--- and goes back to the scan or the system selection it was chosen on
-function RMS_DiagnosticScreen:onClickDisconnectSystem()
+---Gives the component the PC is testing back to its controller, unless it is the one kept
+-- @param integer? keptIndex component whose test goes on
+function RMS_DiagnosticScreen:releaseActuation(keptIndex)
     local test = self.tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].actuation
-    if test ~= nil then
-        -- the controller takes back the component the PC was testing
-        for _, actuation in ipairs(self.actuations) do
-            if actuation.index == test.index then
-                RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.DEACTIVATE, actuation.definition.id)
-            end
+    if test == nil or test.index == keptIndex then
+        return
+    end
+    for _, actuation in ipairs(self.actuations) do
+        if actuation.index == test.index then
+            RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.DEACTIVATE, actuation.definition.id)
         end
     end
+end
+
+---Ends the dialogue with the connected controller, the cable staying plugged
+function RMS_DiagnosticScreen:onClickDisconnectSystem()
+    self:releaseActuation()
     local page = self.page
     self.ecu = nil
     self.isCodeDetail, self.isMeasureDisplay, self.isActuationOpen, self.isRegenerationOpen = false, false, false, false
-    -- the service data and the symptoms belong to the machine and stay open
     if page == PAGE.FUNCTIONS or page == PAGE.CODES or page == PAGE.MEASUREMENTS or page == PAGE.ACTUATION or page == PAGE.ECU_MAINTENANCE then
         self:showPage(self.functionsReturnPage or PAGE.SCAN)
     end
     self.refreshTimer = 0
 end
 
----Goes one step back
+---
 function RMS_DiagnosticScreen:onClickNavBack()
     self:cancelPlugWait()
     local page = self.page
@@ -2030,11 +2227,11 @@ function RMS_DiagnosticScreen:onClickNavBack()
         self.page = PAGE.FUNCTIONS
     elseif page == PAGE.FUNCTIONS then
         self.page = self.functionsReturnPage or PAGE.SYSTEMS
-    elseif page == PAGE.SCAN then
+    elseif page == PAGE.SCAN or page == PAGE.SPECIAL then
         self.page = PAGE.SYSTEMS
     elseif page == PAGE.SYSTEMS then
         self.page = PAGE.BROWSER
-    elseif page == PAGE.MAINTENANCE or page == PAGE.SYMPTOMS or page == PAGE.REPORT then
+    elseif MENU_PAGES[page] then
         self.page = self.returnPage or PAGE.SCAN
     else
         self.page = PAGE.HOME
@@ -2047,7 +2244,7 @@ function RMS_DiagnosticScreen:onClickHome()
     self:showPage(PAGE.HOME)
 end
 
----Opens the functions of the connected controller, or the system selection
+---
 function RMS_DiagnosticScreen:onClickMenuHeader()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
     self:showPage(self.ecu ~= nil and target ~= nil and PAGE.FUNCTIONS or self.browsedVehicle ~= nil and PAGE.SYSTEMS or PAGE.HOME)
@@ -2058,7 +2255,12 @@ function RMS_DiagnosticScreen:onClickSystemsPage()
     self:showPage(PAGE.SYSTEMS)
 end
 
----Opens the scan of the plugged machine
+---
+function RMS_DiagnosticScreen:onClickSpecialPage()
+    self:showPage(PAGE.SPECIAL)
+end
+
+---
 function RMS_DiagnosticScreen:onClickScanPage()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
     if self.browsedVehicle ~= nil and target ~= self.browsedVehicle then
@@ -2071,7 +2273,7 @@ function RMS_DiagnosticScreen:onClickScanPage()
     end
 end
 
----Starts the scan of the plugged machine when it never ran or was interrupted, a finished or running scan being kept
+---Starts the scan of the plugged machine when it never ran or was interrupted
 -- @param table target machine plugged into
 function RMS_DiagnosticScreen:startScanIfNeeded(target)
     local SCAN = RMS_DiagnosticTool.SCAN
@@ -2081,7 +2283,7 @@ function RMS_DiagnosticScreen:startScanIfNeeded(target)
     end
 end
 
----Folds the codes of every controller, or unfolds them all when some are folded
+---
 function RMS_DiagnosticScreen:onClickCollapseAll()
     if next(self.collapsed) ~= nil then
         self.collapsed = {}
@@ -2100,7 +2302,7 @@ function RMS_DiagnosticScreen:onClickTileRead()
     self:readMemory()
 end
 
----Asks the controllers for what they read now, as the real PC reads them on opening the fault code reading, the scan keeping what it read
+---Asks the controllers of the shown machine for what they read now
 function RMS_DiagnosticScreen:readMemory()
     if self.shownTarget ~= nil and RMS_DiagnosticTool.getIsPowered(self.shownTarget) then
         RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.READ)
@@ -2112,61 +2314,85 @@ function RMS_DiagnosticScreen:onClickTileClear()
     self:askClear(self.ecu)
 end
 
----Opens a page reached from the diagnostics menu or the report icons, back arrow returning to the last page it left that is none of them
+---Opens a page of the diagnostics menu, remembering the page it is opened from
 -- @param integer page PAGE to open
 function RMS_DiagnosticScreen:openMenuPage(page)
-    if self.page ~= PAGE.MAINTENANCE and self.page ~= PAGE.SYMPTOMS and self.page ~= PAGE.REPORT then
+    if not MENU_PAGES[self.page] then
         self.returnPage = self.page
     end
     self:showPage(page)
 end
 
----Shows the vehicle service data
+---
 function RMS_DiagnosticScreen:onClickMaintenancePage()
     self:openMenuPage(PAGE.MAINTENANCE)
 end
 
----Shows the troubleshooting by symptoms
+---Opens the vehicle data on one of its tabs
+-- @param integer tab DATA_TAB shown
+function RMS_DiagnosticScreen:openVehicleData(tab)
+    self.dataTab = tab
+    self:openMenuPage(PAGE.VEHICLE_DATA)
+end
+
+---
+function RMS_DiagnosticScreen:onClickVehicleDataPage()
+    self:openVehicleData(DATA_TAB.TECHNICAL)
+end
+
+---
+function RMS_DiagnosticScreen:onClickRepairTimesPage()
+    self:openVehicleData(DATA_TAB.REPAIR)
+end
+
+---
+function RMS_DiagnosticScreen:onClickTechnicalTab()
+    self.dataTab = DATA_TAB.TECHNICAL
+    self.refreshTimer = 0
+end
+
+---
+function RMS_DiagnosticScreen:onClickRepairTimesTab()
+    self.dataTab = DATA_TAB.REPAIR
+    self.refreshTimer = 0
+end
+
+---
 function RMS_DiagnosticScreen:onClickSymptomPage()
     self:openMenuPage(PAGE.SYMPTOMS)
 end
 
----Shows the measurement selection of the connected controller
+---
 function RMS_DiagnosticScreen:onClickMeasurementPage()
     self.isMeasureDisplay = false
     self:showPage(PAGE.MEASUREMENTS)
 end
 
----Shows the components of the connected controller
+---
 function RMS_DiagnosticScreen:onClickActuationPage()
     self.isActuationOpen = false
     self:showPage(PAGE.ACTUATION)
 end
 
----Shows the maintenance functions of the connected controller
+---
 function RMS_DiagnosticScreen:onClickEcuMaintenancePage()
     self.isRegenerationOpen = false
     self:showPage(PAGE.ECU_MAINTENANCE)
 end
 
----Renews the expired licence of the software, at its yearly price
+---
 function RMS_DiagnosticScreen:onClickRenew()
     RMS_DiagnosticRequestEvent.send(self.tool, nil, RMS_DiagnosticTool.ACTION.RENEW)
 end
 
----Starts a new scan of the machine the PC is plugged into
+---
 function RMS_DiagnosticScreen:onClickScan()
     RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.SCAN)
 end
 
----Asks before clearing the inactive codes: all of them on the scan, those of the controller on its fault code reading
+---
 function RMS_DiagnosticScreen:onClickClearAction()
     self:askClear(self.page == PAGE.CODES and self.ecu or nil)
-end
-
----Stops the regeneration of the particulate filter
-function RMS_DiagnosticScreen:onClickCrossAction()
-    self:onClickStopRegeneration()
 end
 
 ---
@@ -2187,7 +2413,7 @@ function RMS_DiagnosticScreen:onClickTroubleshootingTab()
     self.refreshTimer = 0
 end
 
----Shows the warning or the information window of the PC over the screen, with its answer buttons
+---Shows the warning or the information window of the PC
 -- @param string text text of the window
 -- @param function? action what ACCEPT does, nil for a plain message
 -- @param boolean? isInformation true for an information instead of a warning
@@ -2228,7 +2454,7 @@ end
 ---
 function RMS_DiagnosticScreen:onClickDialogAccept()
     local action, target = self.dialogAction, self.dialogTarget
-    -- the window closes before the request leaves, the reply of the server opening its own window
+    -- the reply of the server opens its own window
     self:onClickDialogCancel()
     if action ~= nil and RMS_DiagnosticTool.getTarget(self.tool) == target then
         action()
@@ -2237,7 +2463,7 @@ end
 
 ---
 function RMS_DiagnosticScreen:onClickDialogShade()
-    -- a button without a click callback lets the clicks through to the screen under the window
+    -- a button without a callback lets the clicks through
 end
 
 ---
@@ -2260,32 +2486,32 @@ function RMS_DiagnosticScreen:sendActuation(isOn)
     end
 end
 
----Switches the open component on
+---
 function RMS_DiagnosticScreen:onClickActivate()
     self:sendActuation(true)
 end
 
----Switches the open component off
+---
 function RMS_DiagnosticScreen:onClickDeactivate()
     self:sendActuation(false)
 end
 
----Starts the regeneration of the particulate filter of the plugged machine
+---
 function RMS_DiagnosticScreen:onClickStartRegeneration()
     RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.REGENERATE)
 end
 
----Stops the regeneration of the particulate filter of the plugged machine
+---
 function RMS_DiagnosticScreen:onClickStopRegeneration()
     RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.STOP_REGENERATION)
 end
 
----Opens the report preview of the plugged machine
+---
 function RMS_DiagnosticScreen:onClickReport()
     self:openMenuPage(PAGE.REPORT)
 end
 
----Puts the typing into the search field of the page, the game opening its own on-screen keyboard where it has one
+---
 function RMS_DiagnosticScreen:onClickKeyboard()
     local field = self.searchFields[self.page]
     if field ~= nil and field:getIsVisible() then
@@ -2294,7 +2520,7 @@ function RMS_DiagnosticScreen:onClickKeyboard()
     end
 end
 
----Filters the list of the page as the search is typed
+---
 function RMS_DiagnosticScreen:onSearchChanged()
     self.refreshTimer = 0
 end
@@ -2320,6 +2546,26 @@ function RMS_DiagnosticScreen:onClickTypeDown()
 end
 
 ---
+function RMS_DiagnosticScreen:onClickSpecialTypeUp()
+    scrollColumn(self.specialTypeList, -1)
+end
+
+---
+function RMS_DiagnosticScreen:onClickSpecialTypeDown()
+    scrollColumn(self.specialTypeList, 1)
+end
+
+---
+function RMS_DiagnosticScreen:onClickDataTypeUp()
+    scrollColumn(self.dataTypeList, -1)
+end
+
+---
+function RMS_DiagnosticScreen:onClickDataTypeDown()
+    scrollColumn(self.dataTypeList, 1)
+end
+
+---
 function RMS_DiagnosticScreen:onClickGroupUp()
     scrollColumn(self.groupList, -1)
 end
@@ -2329,16 +2575,18 @@ function RMS_DiagnosticScreen:onClickGroupDown()
     scrollColumn(self.groupList, 1)
 end
 
----Closes the PC like a minimized window: opened again from the same trolley on the same machine, it comes back as it was
+---
 function RMS_DiagnosticScreen:onClickMinimize()
     local searchField = self.searchFields[self.page]
+    local actuation = self.isActuationOpen and self.controllerActuations[self.componentList.selectedIndex] or nil
     self.minimized[self.tool] = { target = self.shownTarget, page = self.page, ecu = self.ecu, browsedVehicle = self.browsedVehicle,
         category = self.category, code = self.isCodeDetail and self.ecuRows[self.ecuCodeList.selectedIndex] or nil,
         detailTab = self.detailTab, isMeasureDisplay = self.isMeasureDisplay, measureSelection = self.measureSelection,
-        groupUnticked = self.groupUnticked, component = self.isActuationOpen and self.componentList.selectedIndex or nil,
+        groupUnticked = self.groupUnticked, component = actuation ~= nil and actuation.index or nil,
         isRegenerationOpen = self.isRegenerationOpen, symptom = self.page == PAGE.SYMPTOMS and self.symptomList.selectedIndex or nil,
         maintenance = self.page == PAGE.MAINTENANCE and self.maintenanceList.selectedIndex or nil, returnPage = self.returnPage,
-        brand = self.brand, systemsType = self.systemsType,
+        brand = self.brand, systemsType = self.systemsType, dataTab = self.dataTab,
+        dataType = self.page == PAGE.VEHICLE_DATA and self.dataTypeList.selectedIndex or nil,
         codeReturnPage = self.codeReturnPage, functionsReturnPage = self.functionsReturnPage, collapsed = self.collapsed,
         searchText = searchField ~= nil and searchField.text or "" }
     self:close()
@@ -2367,13 +2615,40 @@ function RMS_DiagnosticScreen:inputEvent(action, value, eventUsed)
         end
         return true
     end
+    -- the axes report every frame, at rest too
+    if math.abs(value) > math.max(g_analogStickHTolerance, g_analogStickVTolerance) then
+        self.isMouseUsed = false
+        local focused = FocusManager:getFocusedElement()
+        if focused ~= nil and not focused:getIsFocused() and focused:canReceiveFocus() then
+            focused:onFocusEnter()
+        end
+    end
     return RMS_DiagnosticScreen:superClass().inputEvent(self, action, value, eventUsed)
 end
 
 ---
+function RMS_DiagnosticScreen:mouseEvent(posX, posY, isDown, isUp, button, eventUsed)
+    eventUsed = RMS_DiagnosticScreen:superClass().mouseEvent(self, posX, posY, isDown, isUp, button, eventUsed)
+    -- the first position may come from the cursor being shown
+    if self.mouseX ~= nil and (posX ~= self.mouseX or posY ~= self.mouseY) then
+        self.isMouseUsed = true
+        self:hideButtonFocus()
+    end
+    self.mouseX, self.mouseY = posX, posY
+    return eventUsed
+end
+
+---Returns the lists of the screen
+-- @return table lists lists
+function RMS_DiagnosticScreen:getLists()
+    return { self.familyList, self.modelList, self.typeList, self.systemList, self.specialTypeList, self.specialList, self.codeList,
+        self.ecuCodeList, self.groupList, self.measureList, self.componentList, self.actionList, self.maintenanceList, self.dataTypeList,
+        self.dataList, self.symptomList, self.guideList, self.reportList }
+end
+
+---
 function RMS_DiagnosticScreen:onCreate()
-    for _, list in ipairs({ self.familyList, self.modelList, self.typeList, self.systemList, self.codeList, self.ecuCodeList, self.groupList, self.measureList,
-        self.componentList, self.actionList, self.maintenanceList, self.symptomList, self.guideList, self.reportList }) do
+    for _, list in ipairs(self:getLists()) do
         list:setDataSource(self)
         list:setDelegate(self)
     end
@@ -2381,15 +2656,15 @@ function RMS_DiagnosticScreen:onCreate()
     self.closedOnScan = setmetatable({}, { __mode = "k" })
     self.searchFields = { [PAGE.BROWSER] = self.browserSearch, [PAGE.SYSTEMS] = self.systemsSearch, [PAGE.SCAN] = self.scanSearch,
         [PAGE.FUNCTIONS] = self.functionsSearch, [PAGE.MEASUREMENTS] = self.measureSearch, [PAGE.MAINTENANCE] = self.maintenanceSearch,
-        [PAGE.SYMPTOMS] = self.symptomSearch }
+        [PAGE.SYMPTOMS] = self.symptomSearch, [PAGE.VEHICLE_DATA] = self.vehicleDataSearch, [PAGE.SPECIAL] = self.specialSearch }
     self.searchHints = {}
     for _, field in pairs(self.searchFields) do
         self.searchHints[field] = self[field.id .. "Hint"]
     end
     self.actionButtons = { self.actionBackButton, self.actionRefreshButton, self.actionTrashButton, self.actionConnectButton,
         self.actionDisplayButton, self.actionCheckButton, self.actionCrossButton }
-    for _, button in ipairs({ self.menuSystemDataButton, self.menuDiagramsButton, self.menuVehicleDataButton, self.menuReleasesButton,
-        self.menuGuidesButton, self.menuRepairTimesButton, self.navSpecialButton, self.navManualButton, self.categoryIsobusButton }) do
+    for _, button in ipairs({ self.menuSystemDataButton, self.menuDiagramsButton, self.menuReleasesButton, self.menuGuidesButton,
+        self.navManualButton, self.categoryIsobusButton }) do
         button:setDisabled(true)
     end
     self.tileSlots = {}
@@ -2430,6 +2705,9 @@ function RMS_DiagnosticScreen:onOpen()
     self.families, self.models, self.systems, self.allSystems, self.rows, self.ecuRows = {}, {}, {}, {}, {}, {}
     self.groups, self.measureRows, self.controllerActuations, self.maintenanceRows = {}, {}, {}, {}
     self.guideRows, self.actuations, self.symptoms, self.symptomRows, self.reportRows, self.reportEntries = {}, {}, {}, {}, {}, {}
+    self.specialFunctions, self.specialRows, self.dataTypes, self.dataRows = {}, {}, {}, {}
+    self.specialVehicle, self.specialSignature, self.dataTypesKey, self.dataSignature, self.pendingDataType = nil, nil, nil, nil, nil
+    self.dataTab = DATA_TAB.TECHNICAL
     self.familiesSignature, self.modelsSignature, self.rowsSignature, self.ecuRowsSignature = nil, nil, nil, nil
     self.groupsSignature, self.measureSignature, self.maintenanceSignature, self.guideSignature = nil, nil, nil, nil
     self.systemsVehicle, self.systemsSignature, self.componentsEcu, self.guideSymptom, self.listsTarget = nil, nil, nil, nil, nil
@@ -2442,16 +2720,15 @@ function RMS_DiagnosticScreen:onOpen()
     self.functionsReturnPage = nil
     self.plugVehicle, self.pendingPage, self.plugConfirmTime, self.dialogTarget, self.ecuTarget = nil, nil, nil, nil, nil
     self.category = self.browsedVehicle ~= nil and getCategory(self.browsedVehicle) or nil
-    -- the lists reload before the brand and the system type are set, a reload reporting the row of a former selection
-    for _, list in ipairs({ self.familyList, self.modelList, self.typeList, self.systemList, self.ecuCodeList, self.groupList, self.measureList,
-        self.componentList, self.actionList, self.maintenanceList, self.symptomList, self.guideList, self.reportList }) do
+    -- a reload reports the row of the former selection
+    for _, list in ipairs(self:getLists()) do
         list:reloadData()
     end
     self.brand, self.systemsType = nil, 1
     local state = self.restored
     self.restored = nil
     if state ~= nil then
-        -- the controller, the measurement choices and the search are kept for the same machine, its lists read again
+        -- a minimized PC comes back on the same machine as it was
         self.page, self.ecu, self.ecuTarget, self.browsedVehicle, self.category = state.page, state.ecu, state.target, state.browsedVehicle, state.category
         self.isCodeDetail, self.pendingCode, self.detailTab = state.code ~= nil, state.code, state.detailTab
         self.isMeasureDisplay, self.measuresTarget, self.measureSelection, self.groupUnticked = state.isMeasureDisplay, state.target,
@@ -2460,6 +2737,7 @@ function RMS_DiagnosticScreen:onOpen()
         self.isRegenerationOpen, self.pendingSymptom, self.pendingMaintenance = state.isRegenerationOpen, state.symptom, state.maintenance
         self.returnPage, self.codeReturnPage, self.functionsReturnPage = state.returnPage, state.codeReturnPage, state.functionsReturnPage
         self.collapsed, self.searchPage, self.brand, self.systemsType = state.collapsed, state.page, state.brand, state.systemsType
+        self.dataTab, self.pendingDataType = state.dataTab, state.dataType
         local searchField = self.searchFields[state.page]
         if searchField ~= nil then
             searchField:setText(state.searchText)
@@ -2468,9 +2746,11 @@ function RMS_DiagnosticScreen:onOpen()
     self.dialogAction = nil
     self.dialogPanel:setVisible(false)
     self.progressPanel:setVisible(false)
+    self.mouseX, self.mouseY = nil, nil
     self.refreshTimer = REFRESH_MS
     self:refresh()
     FocusManager:setFocus(self.focusEntry)
+    self:hideButtonFocus()
 end
 
 ---Blurs the game behind the PC

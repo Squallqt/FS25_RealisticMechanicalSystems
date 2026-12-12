@@ -654,6 +654,14 @@ function RMS_Fluids.getIsProductCompatible(productKey, circuit)
     return RMS_Fluids.PRODUCTS[productKey].compatibleCircuits[circuit] == true
 end
 
+---Returns the brand and the name of a catalogue product, as the player reads them
+-- @param string productKey catalogue product
+-- @return string title brand and name
+function RMS_Fluids.getProductTitle(productKey)
+    local product = RMS_Fluids.PRODUCTS[productKey]
+    return g_brandManager:getBrandByName(product.brand).title .. " " .. product.name
+end
+
 ---Tells whether AdBlue or a particulate filter asks for low ash oil
 -- @param table vehicle vehicle
 -- @return boolean needsLowAsh true when low ash oil is needed
