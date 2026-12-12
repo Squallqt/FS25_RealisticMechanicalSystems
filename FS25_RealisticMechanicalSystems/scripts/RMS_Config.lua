@@ -1245,6 +1245,8 @@ RMS_Config = {
             PIPE_DIAMETER_MIN = 0.06,
             PIPE_DIAMETER_MAX = 0.16,
             SPRITE_GAS_RATIO = 1.65,
+            SEEN_EDGE = 0.62, -- share of a sprite's half-width where the smoke texture falls to half its peak
+            LIGHT_SHARE = 0.32, -- light a fully opaque sprite stops over its visible disc
             RADIUS_SHARE = 0.45,
             SIZE_MAX = 8.0,
             JET_SPREAD = 0.22,
@@ -1288,10 +1290,8 @@ RMS_Config = {
         },
 
         EGT = {
-            RISE_IDLE_K = 120,
-            RISE_FULL_K = 430,
-            OVERLOAD_K = 130,
-            REGENERATION_C = 600,
+            RISE_BY_LOAD = { { 0.135, 130 }, { 0.325, 270 }, { 1, 365 }, { 1.5, 435 } }, -- engine load, K over the air
+            REGENERATION_C = 550,
             LINE_TAU = 75000,
             LINE_COOLING_TAU = 390000,
             DILUTION_EXPONENT = 1.30
@@ -1304,7 +1304,9 @@ RMS_Config = {
             MIN_DEFLECTION = 1.25e-4,
             CONVECTION_SHARE = 0.5,
             SORT_DISTANCE = 20000,
-            SCROLL_PERIOD = 96,
+            TURN_MS = 125,
+            EDDY_SPREAD = 20, -- m
+            SEEN_EDGE = 0.78, -- share of a sprite's half-width where the shader's gas falls to half
             CLIP_DISTANCE = 80,
             POOL_MAX = 200
         },

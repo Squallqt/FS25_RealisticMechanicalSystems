@@ -18,7 +18,7 @@
       <Refractionmap type="planar" coeff="1" bumpScale="0.1"/>
       <Texture fileId="1"/>
       <CustomParameter name="heat" value="0 0 0 0"/>
-      <CustomParameter name="heatOutlet" value="0 0 0 0"/>
+      <CustomParameter name="heatEddies" value="0 0 0 0"/>
     </Material>
   </Materials>
 
