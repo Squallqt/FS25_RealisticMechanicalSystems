@@ -1926,10 +1926,13 @@
     <Profile name="rms_diagSliderBox" extends="fs25_listSliderBox" with="anchorTopLeft">
         <imageColor value="$preset_rms_diagColorLine"/>
         <startImageColor value="$preset_rms_diagColorLine"/>
+        <startImageSize value="4.4px 3px"/>
         <endImageColor value="$preset_rms_diagColorLine"/>
+        <endImageSize value="4.4px 3px"/>
     </Profile>
     <Profile name="rms_diagSlider" extends="fs25_listSlider">
         <hideParentWhenEmpty value="true"/>
+        <sliderSize value="4.4px 0"/>
         <sliderImageColor value="$preset_rms_diagColorTextGrey"/>
         <startImageColor value="$preset_rms_diagColorTextGrey"/>
         <endImageColor value="$preset_rms_diagColorTextGrey"/>

@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Atelier mobile 24 h/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Détermine si l'atelier mobile reste disponible à toute heure."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Restrictions des ateliers"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Détermine si l'équipement limite les ateliers mobile et personnel : l'électronique demande la valise de diagnostic branchée, et l'atelier mobile ne fait ni démontage lourd ni intervention haute tension. Les entretiens restent toujours possibles."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Détermine si l'équipement limite les ateliers mobile et personnel : l'électronique demande un chariot de diagnostic avec sa valise dans la zone de l'atelier, et l'atelier mobile ne fait ni démontage lourd ni intervention haute tension. Les entretiens restent toujours possibles."/>
         <text name="rms_ownWorkshopAvailable_label" text="Atelier personnel 24 h/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Détermine si votre atelier personnel reste ouvert à toute heure."/>
         <text name="rms_instantInspection_label" text="Inspection instantanée"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobile ne fait pas de peinture. Elle se fait chez le concessionnaire."/>
         <text name="rms_ws_reason_refill_dealer" text="Seul le concessionnaire fait l'appoint des fluides. Ailleurs, versez-les au bidon."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s : %s. Utilisez un atelier équipé."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s : %s. Branchez la valise de diagnostic d'un chariot sur la machine. Chariot de diagnostic : magasin, catégorie Entretien."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s : %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Amenez un chariot de diagnostic avec sa valise dans la zone de l'atelier. Chariot de diagnostic : magasin, catégorie Entretien."/>
+        <text name="rms_workshop_diagnostic_busy" text="Choisissez cette machine dans la valise, ou amenez un autre chariot de diagnostic."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnostic électronique requis"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Valise du chariot branchée sur une autre machine"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Démontage ou outillage spécialisé requis"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Technicien habilité haute tension requis"/>
         <text name="rms_ws_status_in_progress_format" text="%s en cours jusqu'à %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Pièce en cause :"/>
         <text name="rms_diagnostic_repair_time_label" text="Temps de réparation :"/>
         <text name="rms_diagnostic_where_label" text="Où la réparer :"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobile ou personnel, valise branchée, ou concessionnaire"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobile ou personnel avec un chariot de diagnostic, ou concessionnaire"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concessionnaire"/>
         <text name="rms_diagnostic_note_inspection" text="Ce code dit ce que mesure la machine, pas la pièce en cause : une inspection la trouve."/>
         <text name="rms_diagnostic_note_adblue" text="Ce code signale un réservoir d'AdBlue bas : le plein d'AdBlue l'efface."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Rapprochez le chariot à moins de 4 m de la machine."/>
         <text name="rms_diagnostic_error_electronics" text="Cette machine n'a pas de calculateur à lire."/>
         <text name="rms_diagnostic_error_busy" text="La valise d'un autre chariot est déjà branchée sur cette machine."/>
-        <text name="rms_diagnostic_error_unplugged" text="Branchez d'abord la valise sur une machine."/>
+        <text name="rms_diagnostic_error_unplugged" text="Le câble n'est plus branché sur cette machine."/>
+        <text name="rms_diagnostic_error_moved" text="Le câble a changé de machine entre-temps."/>
+        <text name="rms_diagnostic_plug_confirm" text="Brancher le câble de la valise sur : %s ?"/>
+        <text name="rms_diagnostic_plug_move" text="Le câble est branché sur : %s. Le brancher sur : %s ?"/>
         <text name="rms_diagnostic_error_player_distance" text="Approchez-vous du chariot à pied."/>
         <text name="rms_diagnostic_ecu_engine" text="Moteur"/>
         <text name="rms_diagnostic_ecu_inverter" text="Onduleur"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Couper la batterie"/>
         <text name="rms_battery_isolator_restore" text="Rétablir la batterie"/>
-        <text name="rms_battery_isolator_open" text="Batterie coupée. Rétablissez-la au coupe-batterie, à pied devant le véhicule."/>
+        <text name="rms_battery_isolator_open" text="Batterie coupée. Rétablissez-la au coupe-batterie, à pied, face au véhicule."/>
         <text name="rms_battery_isolator_engine_running" text="Arrêtez le moteur avant de manœuvrer le coupe-batterie."/>
         <text name="rms_battery_isolator_info" text="Batterie coupée"/>
         <text name="rms_diagnostic_spn_4217" text="Électrovanne de passage de transmission"/>

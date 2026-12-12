@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Xưởng lưu động mở 24/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Xác định xem xưởng lưu động có sẵn sàng vào mọi giờ hay không."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Hạn chế của các xưởng"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Xác định xem thiết bị có giới hạn xưởng lưu động và xưởng cá nhân hay không: công việc điện tử cần thiết bị chẩn đoán đã kết nối, còn xưởng lưu động không tháo dỡ nặng hay làm việc với điện áp cao. Luôn có thể bảo dưỡng."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Xác định xem thiết bị có giới hạn xưởng lưu động và xưởng cá nhân hay không: công việc điện tử cần một xe đẩy chẩn đoán có thiết bị trong khu vực xưởng, còn xưởng lưu động không tháo dỡ nặng hay làm việc với điện áp cao. Luôn có thể bảo dưỡng."/>
         <text name="rms_ownWorkshopAvailable_label" text="Xưởng cá nhân mở 24/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Xác định xem xưởng cá nhân của bạn có mở cửa vào mọi giờ hay không."/>
         <text name="rms_instantInspection_label" text="Kiểm tra tức thì"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Xưởng lưu động không sơn xe. Việc sơn xe được thực hiện tại đại lý."/>
         <text name="rms_ws_reason_refill_dealer" text="Chỉ đại lý mới bổ sung chất lỏng. Ở nơi khác, việc này được thực hiện bằng bình."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Hãy dùng xưởng có đủ thiết bị."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Hãy cắm thiết bị chẩn đoán của một xe đẩy vào máy. Xe đẩy chẩn đoán: cửa hàng, mục Bảo dưỡng."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Hãy đưa một xe đẩy chẩn đoán có thiết bị vào khu vực xưởng. Xe đẩy chẩn đoán: cửa hàng, mục Bảo dưỡng."/>
+        <text name="rms_workshop_diagnostic_busy" text="Hãy chọn máy này trong thiết bị chẩn đoán, hoặc đưa một xe đẩy chẩn đoán khác đến."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Cần chẩn đoán điện tử"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Thiết bị của xe đẩy đang cắm vào máy khác"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Cần tháo dỡ hoặc dụng cụ chuyên dụng"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Cần kỹ thuật viên có chứng chỉ điện áp cao"/>
         <text name="rms_ws_status_in_progress_format" text="Đang thực hiện %s đến %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Bộ phận liên quan:"/>
         <text name="rms_diagnostic_repair_time_label" text="Thời gian sửa chữa:"/>
         <text name="rms_diagnostic_where_label" text="Nơi sửa chữa:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Xưởng lưu động hoặc xưởng cá nhân có cắm thiết bị, hoặc đại lý"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Xưởng lưu động hoặc xưởng cá nhân có xe đẩy chẩn đoán, hoặc đại lý"/>
         <text name="rms_diagnostic_where_high_voltage" text="Đại lý"/>
         <text name="rms_diagnostic_note_inspection" text="Mã này cho biết máy đo được gì, không cho biết bộ phận nào hỏng: kiểm tra sẽ tìm ra bộ phận đó."/>
         <text name="rms_diagnostic_note_adblue" text="Mã này báo bình AdBlue thấp: châm AdBlue sẽ xóa mã."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Đưa xe đẩy đến gần máy trong phạm vi 4 m."/>
         <text name="rms_diagnostic_error_electronics" text="Máy này không có bộ điều khiển để đọc."/>
         <text name="rms_diagnostic_error_busy" text="Thiết bị của một xe đẩy khác đã được cắm vào máy này."/>
-        <text name="rms_diagnostic_error_unplugged" text="Hãy cắm thiết bị vào một máy trước."/>
+        <text name="rms_diagnostic_error_unplugged" text="Cáp không còn cắm vào máy này."/>
+        <text name="rms_diagnostic_error_moved" text="Trong lúc đó, cáp đã được cắm vào máy khác."/>
+        <text name="rms_diagnostic_plug_confirm" text="Cắm cáp của thiết bị vào: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Cáp đang cắm vào: %s. Cắm sang: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Đi bộ đến gần xe đẩy."/>
         <text name="rms_diagnostic_ecu_engine" text="Động cơ"/>
         <text name="rms_diagnostic_ecu_inverter" text="Bộ biến tần"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Ngắt ắc quy"/>
         <text name="rms_battery_isolator_restore" text="Nối lại ắc quy"/>
-        <text name="rms_battery_isolator_open" text="Ắc quy đã ngắt. Hãy nối lại bằng công tắc ngắt ắc quy khi đứng trước xe."/>
+        <text name="rms_battery_isolator_open" text="Ắc quy đã ngắt. Hãy nối lại bằng công tắc ngắt ắc quy khi đứng quay mặt về phía xe."/>
         <text name="rms_battery_isolator_engine_running" text="Tắt động cơ trước khi dùng công tắc ngắt ắc quy."/>
         <text name="rms_battery_isolator_info" text="Ắc quy đã ngắt"/>
         <text name="rms_diagnostic_spn_4217" text="Van điện từ chuyển số"/>

@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Mobil Atölye 7/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Mobil atölyenin her saatte kullanılabilir olup olmayacağını belirler."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Atölye Kısıtlamaları"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Ekipmanın mobil atölyeyi ve kendi atölyeni sınırlayıp sınırlamayacağını belirler: elektronik işler bağlı teşhis cihazı gerektirir, mobil atölye ağır söküm veya yüksek gerilim işi yapmaz. Bakım her zaman mümkündür."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Ekipmanın mobil atölyeyi ve kendi atölyeni sınırlayıp sınırlamayacağını belirler: elektronik işler atölye alanında teşhis cihazlı bir Teşhis Arabası gerektirir, mobil atölye ağır söküm veya yüksek gerilim işi yapmaz. Bakım her zaman mümkündür."/>
         <text name="rms_ownWorkshopAvailable_label" text="Kendi Atölyen 7/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Kendi atölyenin her saatte açık kalıp kalmayacağını belirler."/>
         <text name="rms_instantInspection_label" text="Anında Muayene"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Mobil atölye boyama yapmaz. Boyama bayide yapılır."/>
         <text name="rms_ws_reason_refill_dealer" text="Sıvı tamamlamayı yalnızca bayi yapar. Başka yerlerde bidonla yapılır."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Donanımlı bir atölye kullanın."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Bir arabanın teşhis cihazını makineye bağla. Teşhis Arabası: mağaza, Bakım kategorisi."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Teşhis cihazıyla birlikte bir Teşhis Arabasını atölye alanına getir. Teşhis Arabası: mağaza, Bakım kategorisi."/>
+        <text name="rms_workshop_diagnostic_busy" text="Teşhis cihazında bu makineyi seç veya başka bir Teşhis Arabası getir."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronik teşhis gerekli"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Arabanın cihazı başka bir makineye bağlı"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Söküm veya özel aletler gerekli"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Yüksek gerilim yetkili teknisyen gerekli"/>
         <text name="rms_ws_status_in_progress_format" text="%s devam ediyor; bitiş: %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Etkilenen Parça:"/>
         <text name="rms_diagnostic_repair_time_label" text="Onarım Süresi:"/>
         <text name="rms_diagnostic_where_label" text="Onarım Yeri:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Cihaz bağlıyken mobil atölye veya kendi atölyen ya da bayi"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Teşhis Arabasıyla mobil atölye veya kendi atölyen ya da bayi"/>
         <text name="rms_diagnostic_where_high_voltage" text="Bayi"/>
         <text name="rms_diagnostic_note_inspection" text="Bu kod, makinenin neyi ölçtüğünü söyler, hangi parçanın arızalı olduğunu değil: bir muayene onu bulur."/>
         <text name="rms_diagnostic_note_adblue" text="Bu kod, AdBlue tankının düşük olduğunu bildirir: AdBlue doldurmak onu siler."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Arabayı makineye 4 m’den daha yakına getir."/>
         <text name="rms_diagnostic_error_electronics" text="Bu makinede okunacak kontrol ünitesi yok."/>
         <text name="rms_diagnostic_error_busy" text="Bu makineye zaten başka bir arabanın cihazı bağlı."/>
-        <text name="rms_diagnostic_error_unplugged" text="Önce cihazı bir makineye bağla."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kablo artık bu makineye bağlı değil."/>
+        <text name="rms_diagnostic_error_moved" text="Bu arada kablo başka bir makineye bağlandı."/>
+        <text name="rms_diagnostic_plug_confirm" text="Cihazın kablosu şu makineye bağlansın mı: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kablo şu makineye bağlı: %s. Şu makineye bağlansın mı: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Arabaya yürüyerek yaklaş."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="İnvertör"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Aküyü devreden çıkar"/>
         <text name="rms_battery_isolator_restore" text="Aküyü devreye al"/>
-        <text name="rms_battery_isolator_open" text="Akü devre dışı. Aracın önünde, yaya olarak akü şalterinden yeniden devreye al."/>
+        <text name="rms_battery_isolator_open" text="Akü devre dışı. Araca dönük, yaya olarak akü şalterinden yeniden devreye al."/>
         <text name="rms_battery_isolator_engine_running" text="Akü şalterini kullanmadan önce motoru durdur."/>
         <text name="rms_battery_isolator_info" text="Akü devre dışı"/>
         <text name="rms_diagnostic_spn_4217" text="Şanzıman Vites Solenoid Valfi"/>

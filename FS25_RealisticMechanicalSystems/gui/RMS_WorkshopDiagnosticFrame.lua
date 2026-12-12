@@ -78,7 +78,8 @@ end
 function RMS_WorkshopDiagnosticFrame:updateEstimate()
     local R, vehicle, workshopType = RealisticMechanicalSystems, self.vehicle, self.workshopType
     local REPAIR, OEM = R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM
-    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, R.STATUS.REPAIR, workshopType, REPAIR, OEM)
+    local readsCodes = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, self.dialog.sellingPoint) == nil
+    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, R.STATUS.REPAIR, workshopType, REPAIR, OEM, readsCodes)
     local groups = RMS_FluidWorkshop.getQuoteGroups(vehicle, R.STATUS.REPAIR, REPAIR, OEM, invoice, workshopType)
     local height
     self.quoteLines, height = RMS_FluidWorkshop.getQuoteRows(groups)

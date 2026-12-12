@@ -29,14 +29,16 @@ end
 -- @param integer action RMS_DiagnosticTool.ACTION
 -- @param string? result reply of the server, "ok", a result of the clearing or an error code
 -- @param string? argument controller whose codes to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
+-- @param table? plugged machine the PC showed the cable in when asked to plug, nil for none
 -- @return table self instance of event
-function RMS_DiagnosticRequestEvent.new(tool, target, action, result, argument)
+function RMS_DiagnosticRequestEvent.new(tool, target, action, result, argument, plugged)
     local self = RMS_DiagnosticRequestEvent.emptyNew()
     self.tool = tool
     self.target = target
     self.action = action
     self.result = result or ""
     self.argument = argument or ""
+    self.plugged = plugged
     return self
 end
 
@@ -47,6 +49,9 @@ function RMS_DiagnosticRequestEvent:writeStream(streamId)
     streamWriteUIntN(streamId, self.action, 4)
     streamWriteString(streamId, self.result)
     streamWriteString(streamId, self.argument)
+    if self.action == RMS_DiagnosticTool.ACTION.PLUG then
+        NetworkUtil.writeNodeObject(streamId, self.plugged)
+    end
 end
 
 ---
@@ -56,6 +61,9 @@ function RMS_DiagnosticRequestEvent:readStream(streamId, connection)
     self.action = streamReadUIntN(streamId, 4)
     self.result = streamReadString(streamId)
     self.argument = streamReadString(streamId)
+    if self.action == RMS_DiagnosticTool.ACTION.PLUG then
+        self.plugged = NetworkUtil.readNodeObject(streamId)
+    end
     self:run(connection)
 end
 
@@ -65,6 +73,8 @@ function RMS_DiagnosticRequestEvent:run(connection)
     if connection:getIsServer() then
         if self.result == "cleared" or self.result == "empty" then
             RMS_DiagnosticScreen.INSTANCE:showMessage(g_i18n:getText("rms_diagnostic_clear_" .. self.result), true)
+        elseif self.result == "ok" and self.action == RMS_DiagnosticTool.ACTION.PLUG then
+            RMS_DiagnosticScreen.INSTANCE:confirmPlug()
         elseif self.result ~= "" and self.result ~= "ok" then
             if self.action == RMS_DiagnosticTool.ACTION.PLUG then
                 RMS_DiagnosticScreen.INSTANCE:cancelPlugWait()
@@ -90,9 +100,6 @@ function RMS_DiagnosticRequestEvent:run(connection)
             and self.target ~= RMS_DiagnosticTool.getTarget(self.tool) then
             -- a command acts only on the machine the player saw, another player may have plugged the PC elsewhere since
             result = "unplugged"
-        elseif self.action == action.UNPLUG then
-            RMS_DiagnosticTool.unplug(self.tool)
-            result = "ok"
         elseif self.action == action.SCAN then
             result = RMS_DiagnosticTool.startScan(self.tool, self.argument == RMS_DiagnosticTool.SCAN_IF_NEEDED)
         elseif self.action == action.RENEW then
@@ -107,6 +114,9 @@ function RMS_DiagnosticRequestEvent:run(connection)
             result = RMS_DiagnosticTool.stopRegeneration(self.tool)
         elseif self.action == action.ACTIVATE or self.action == action.DEACTIVATE then
             result = RMS_DiagnosticTool.actuate(self.tool, self.argument, self.action == action.ACTIVATE)
+        elseif self.action == action.PLUG and self.plugged ~= RMS_DiagnosticTool.getTarget(self.tool) then
+            -- the cable moved since the PC asked, another player having plugged it elsewhere
+            result = "moved"
         elseif self.target ~= nil and self.tool:getIsSynchronized() and self.target:getIsSynchronized() then
             local isPlugged = RMS_DiagnosticTool.getTarget(self.tool) == self.target
             result = RMS_DiagnosticTool.plug(self.tool, self.target)
@@ -124,6 +134,7 @@ end
 -- @param table? target machine to plug into
 -- @param integer action RMS_DiagnosticTool.ACTION
 -- @param string? argument controller whose codes to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
-function RMS_DiagnosticRequestEvent.send(tool, target, action, argument)
-    g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, argument))
+-- @param table? plugged machine the PC showed the cable in when asked to plug, nil for none
+function RMS_DiagnosticRequestEvent.send(tool, target, action, argument, plugged)
+    g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, argument, plugged))
 end

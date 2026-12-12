@@ -514,7 +514,7 @@ local function getSyncGroups()
     syncGroups = {
         { group = GROUP.STATE, watches = { watch("currentState") } },
         { group = GROUP.SERVICE_CONTEXT, watches = {
-            watch("serviceOptionOne"), watch("serviceOptionTwo"), watch("workshopType"),
+            watch("serviceOptionOne"), watch("serviceOptionTwo"), watch("workshopType"), watch("serviceReadsFaultCodes"),
             watch(function(_, spec) return RMS_Utils.serializeInvoice(spec.pendingServiceInvoice) end) } },
         { group = GROUP.TELEMETRY, watches = {
             watch("realOperatingTime", 60000.0), watch("_fuelUsageRaw", 0.3),
@@ -693,6 +693,7 @@ local SAVEGAME_ATTRIBUTES = {
     { "serviceOptionOne", "STRING", "First choice of the running service" },
     { "serviceOptionTwo", "STRING", "Second choice of the running service" },
     { "workshopType", "STRING", "Workshop doing the running service" },
+    { "serviceReadsFaultCodes", "BOOL", "Whether the workshop of the running service reads the fault codes" },
     { "pendingSelectedBreakdowns", "STRING", "Breakdowns the running service repairs" },
     { "pendingServicePrice", "FLOAT", "Price of the running service" },
     { "pendingServiceInvoice", "STRING", "Invoice lines of the running service" },

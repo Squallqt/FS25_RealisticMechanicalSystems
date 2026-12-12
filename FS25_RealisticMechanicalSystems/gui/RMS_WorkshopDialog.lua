@@ -23,6 +23,13 @@ local function getResaleValue(self)
     return RMS_Utils.getResaleValue(self.vehicle, self.workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER)
 end
 
+---Returns why the workshop of the dialog cannot read the controllers of the machine
+-- @param table self workshop dialog
+-- @return string? refusal RESULT of the missing PC, nil when it reads them
+local function getDiagnosticRefusal(self)
+    return RMS_FluidWorkshop.getDiagnosticToolRefusal(self.vehicle, self.workshopType, self.sellingPoint)
+end
+
 ---Creates the dialog
 -- @return table self instance of the dialog
 function RMS_WorkshopDialog.new()
@@ -103,7 +110,7 @@ function RMS_WorkshopDialog:update(dt)
     end
     if self.vehicle:getCurrentStatus() ~= self.observedStatus
         or self.vehicle.spec_RealisticMechanicalSystems.pendingServiceInvoice ~= self.observedInvoice
-        or isValueDue and getResaleValue(self) ~= self.observedResaleValue then
+        or isValueDue and (getResaleValue(self) ~= self.observedResaleValue or getDiagnosticRefusal(self) ~= self.observedDiagnosticRefusal) then
         self:refresh()
     end
 end
@@ -121,6 +128,7 @@ function RMS_WorkshopDialog:refresh()
     local spec = vehicle.spec_RealisticMechanicalSystems
     self.observedStatus = vehicle:getCurrentStatus()
     self.observedResaleValue = getResaleValue(self)
+    self.observedDiagnosticRefusal = getDiagnosticRefusal(self)
     self.valueTimerMs = RMS_WorkshopDialog.REFRESH_INTERVAL_MS
     -- a client may get the invoice of a started service after its status
     self.observedInvoice = spec.pendingServiceInvoice

@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Мобільна майстерня 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Визначає, чи залишається мобільна майстерня доступною будь-якої години."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Обмеження майстерень"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Визначає, чи обмежує обладнання мобільну та власну майстерню: електроніка потребує під’єднаного діагностичного обладнання, а мобільна майстерня не робить важкого розбирання або високовольтних робіт. Обслуговування завжди можливе."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Визначає, чи обмежує обладнання мобільну та власну майстерню: електроніка потребує діагностичного візка з обладнанням у зоні майстерні, а мобільна майстерня не робить важкого розбирання або високовольтних робіт. Обслуговування завжди можливе."/>
         <text name="rms_ownWorkshopAvailable_label" text="Власна майстерня 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Визначає, чи залишається ваша власна майстерня відкритою будь-якої години."/>
         <text name="rms_instantInspection_label" text="Миттєвий огляд"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Мобільна майстерня не виконує фарбування. Його виконують у дилера."/>
         <text name="rms_ws_reason_refill_dealer" text="Доливання рідин виконує лише дилер. В інших місцях доливають з каністри."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Скористайтеся обладнаною майстернею."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Під’єднайте до машини діагностичне обладнання візка. Діагностичний візок: магазин, категорія Обслуговування."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Поставте діагностичний візок з обладнанням у зону майстерні. Діагностичний візок: магазин, категорія Обслуговування."/>
+        <text name="rms_workshop_diagnostic_busy" text="Виберіть цю машину в діагностичному обладнанні або поставте інший діагностичний візок."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Потрібна електронна діагностика"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Обладнання візка під’єднано до іншої машини"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Потрібне розбирання або спеціальний інструмент"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Потрібен фахівець із допуском до високої напруги"/>
         <text name="rms_ws_status_in_progress_format" text="%s триває до %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Несправна деталь:"/>
         <text name="rms_diagnostic_repair_time_label" text="Час ремонту:"/>
         <text name="rms_diagnostic_where_label" text="Де ремонтувати:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Мобільна або власна майстерня з під’єднаним обладнанням чи дилер"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Мобільна або власна майстерня з діагностичним візком чи дилер"/>
         <text name="rms_diagnostic_where_high_voltage" text="Дилер"/>
         <text name="rms_diagnostic_note_inspection" text="Цей код говорить, що вимірює машина, а не яка деталь несправна: її знайде огляд."/>
         <text name="rms_diagnostic_note_adblue" text="Цей код повідомляє про низький рівень у баку AdBlue: заправка AdBlue його стирає."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Підсуньте візок ближче до машини, у радіус 4 м."/>
         <text name="rms_diagnostic_error_electronics" text="Ця машина не має блока керування для зчитування."/>
         <text name="rms_diagnostic_error_busy" text="До цієї машини вже під’єднано обладнання іншого візка."/>
-        <text name="rms_diagnostic_error_unplugged" text="Спершу під’єднайте обладнання до машини."/>
+        <text name="rms_diagnostic_error_unplugged" text="Кабель більше не під’єднано до цієї машини."/>
+        <text name="rms_diagnostic_error_moved" text="Тим часом кабель під’єднали до іншої машини."/>
+        <text name="rms_diagnostic_plug_confirm" text="Під’єднати кабель обладнання до машини: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Кабель під’єднано до машини: %s. Під’єднати його до машини: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Підійдіть до візка пішки."/>
         <text name="rms_diagnostic_ecu_engine" text="Двигун"/>
         <text name="rms_diagnostic_ecu_inverter" text="Інвертор"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Вимкнути масу"/>
         <text name="rms_battery_isolator_restore" text="Увімкнути масу"/>
-        <text name="rms_battery_isolator_open" text="Масу вимкнено. Увімкніть її вимикачем маси, стоячи перед транспортом."/>
+        <text name="rms_battery_isolator_open" text="Масу вимкнено. Увімкніть її вимикачем маси, стоячи обличчям до транспорту."/>
         <text name="rms_battery_isolator_engine_running" text="Вимкніть двигун перед використанням вимикача маси."/>
         <text name="rms_battery_isolator_info" text="Масу вимкнено"/>
         <text name="rms_diagnostic_spn_4217" text="Електроклапан перемикання передач"/>

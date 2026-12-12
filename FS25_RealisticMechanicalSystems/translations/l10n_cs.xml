@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="移动维修车间全天开放"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="设置移动维修车间是否全天可用。"/>
         <text name="rms_mobileWorkshopRestrictions_label" text="维修车间限制"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="设置设备是否限制移动维修车间和自有维修车间的工作：电子维修需要连接检测设备，移动维修车间不进行大型拆卸或高压作业。保养始终可进行。"/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="设置设备是否限制移动维修车间和自有维修车间的工作：电子维修需要维修车间区域内有检测推车，移动维修车间不进行大型拆卸或高压作业。保养始终可进行。"/>
         <text name="rms_ownWorkshopAvailable_label" text="自有维修车间全天开放"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="设置自有维修车间是否全天开放。"/>
         <text name="rms_instantInspection_label" text="即时检查"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="移动维修车间不做喷漆，喷漆在经销商处进行。"/>
         <text name="rms_ws_reason_refill_dealer" text="只有经销商提供油液补充。在其他地方，使用容器补充。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。请使用设备齐全的维修车间。"/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。请将推车的检测设备连接到机器上。检测推车：商店的保养类别。"/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。%s"/>
+        <text name="rms_workshop_diagnostic_missing" text="请将装有检测设备的检测推车放到维修车间区域内。检测推车：商店的保养类别。"/>
+        <text name="rms_workshop_diagnostic_busy" text="请在检测设备中选择这台机器，或放置另一台检测推车。"/>
         <text name="rms_mobile_workshop_diagnostic_required" text="需要电子检测"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="推车的检测设备已连接到另一台机器"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="需要拆卸或专用工具"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="需要具备高压资质的技师"/>
         <text name="rms_ws_status_in_progress_format" text="正在进行%s，结束时间为%s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="相关部件："/>
         <text name="rms_diagnostic_repair_time_label" text="维修时间："/>
         <text name="rms_diagnostic_where_label" text="维修地点："/>
-        <text name="rms_diagnostic_where_diagnostic" text="已连接检测设备的移动或自有维修车间，或经销商"/>
+        <text name="rms_diagnostic_where_diagnostic" text="有检测推车的移动或自有维修车间，或经销商"/>
         <text name="rms_diagnostic_where_high_voltage" text="经销商"/>
         <text name="rms_diagnostic_note_inspection" text="此故障码说明机器测得的内容，而不是哪个部件故障：检查才能找到它。"/>
         <text name="rms_diagnostic_note_adblue" text="此故障码表示车用尿素罐液位低：加注车用尿素后即清除。"/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="将推车移至机器4 m范围内。"/>
         <text name="rms_diagnostic_error_electronics" text="这台机器没有可读取的控制单元。"/>
         <text name="rms_diagnostic_error_busy" text="这台机器已连接另一辆推车的检测设备。"/>
-        <text name="rms_diagnostic_error_unplugged" text="请先将检测设备连接到机器上。"/>
+        <text name="rms_diagnostic_error_unplugged" text="电缆已不再连接到此机器。"/>
+        <text name="rms_diagnostic_error_moved" text="电缆已在此期间被连接到另一台机器。"/>
+        <text name="rms_diagnostic_plug_confirm" text="将检测设备的电缆连接到：%s？"/>
+        <text name="rms_diagnostic_plug_move" text="电缆已连接到：%s。改接到：%s？"/>
         <text name="rms_diagnostic_error_player_distance" text="下车并走近推车。"/>
         <text name="rms_diagnostic_ecu_engine" text="发动机"/>
         <text name="rms_diagnostic_ecu_inverter" text="逆变器"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="断开电池"/>
         <text name="rms_battery_isolator_restore" text="接通电池"/>
-        <text name="rms_battery_isolator_open" text="电池已断开。请步行到载具前，用电池总开关重新接通。"/>
+        <text name="rms_battery_isolator_open" text="电池已断开。请步行面向载具，用电池总开关重新接通。"/>
         <text name="rms_battery_isolator_engine_running" text="操作电池总开关前请关闭发动机。"/>
         <text name="rms_battery_isolator_info" text="电池已断开"/>
         <text name="rms_diagnostic_spn_4217" text="变速箱换挡电磁分配器"/>

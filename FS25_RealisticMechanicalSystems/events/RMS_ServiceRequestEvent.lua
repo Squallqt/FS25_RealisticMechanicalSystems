@@ -31,7 +31,7 @@ function RMS_ServiceRequestEvent.new(vehicle, serviceType, workshopType, optionO
     self.workshopType = workshopType
     self.optionOne = optionOne
     self.optionTwo = optionTwo
-    self.placeable = sellingPoint ~= nil and sellingPoint.owningPlaceable or nil
+    self.workshopObject = sellingPoint ~= nil and RMS_FluidWorkshop.getSellingPointObject(sellingPoint) or nil
     self.stockRequestId = stockRequestId
     return self
 end
@@ -46,8 +46,8 @@ function RMS_ServiceRequestEvent:writeStream(streamId, connection)
     streamWriteString(streamId, self.workshopType)
     streamWriteString(streamId, self.optionOne or "")
     streamWriteString(streamId, self.optionTwo or "")
-    if streamWriteBool(streamId, self.placeable ~= nil) then
-        networkUtil.writeNodeObject(streamId, self.placeable)
+    if streamWriteBool(streamId, self.workshopObject ~= nil) then
+        networkUtil.writeNodeObject(streamId, self.workshopObject)
     end
     if streamWriteBool(streamId, self.stockRequestId ~= nil) then
         streamWriteUInt32(streamId, self.stockRequestId)
@@ -65,7 +65,7 @@ function RMS_ServiceRequestEvent:readStream(streamId, connection)
     self.optionOne = streamReadString(streamId)
     self.optionTwo = streamReadString(streamId)
     if streamReadBool(streamId) then
-        self.placeable = networkUtil.readNodeObject(streamId)
+        self.workshopObject = networkUtil.readNodeObject(streamId)
     end
     if streamReadBool(streamId) then
         self.stockRequestId = streamReadUInt32(streamId)
@@ -89,8 +89,7 @@ function RMS_ServiceRequestEvent:run(connection)
             return
         end
 
-        local workshop = self.placeable ~= nil and self.placeable.spec_workshop or nil
-        local sellingPoint = workshop ~= nil and workshop.sellingPoint or nil
+        local sellingPoint = self.workshopObject ~= nil and RMS_FluidWorkshop.getObjectSellingPoint(self.workshopObject) or nil
         if self.stockRequestId ~= nil then
             local requirements = RMS_FluidWorkshop.getTransactionRequirements(self.vehicle,
                 self.serviceType, self.workshopType, self.optionOne, self.optionTwo)

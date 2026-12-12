@@ -6,6 +6,7 @@ RMS_FluidWorkshop = {}
 RMS_FluidWorkshop.RESULT = {
     OK = "OK",
     MOBILE_DIAGNOSTIC = "MOBILE_DIAGNOSTIC",
+    MOBILE_DIAGNOSTIC_BUSY = "MOBILE_DIAGNOSTIC_BUSY",
     MOBILE_HEAVY_WORK = "MOBILE_HEAVY_WORK",
     MOBILE_HIGH_VOLTAGE = "MOBILE_HIGH_VOLTAGE",
     INVALID = "INVALID",
@@ -32,6 +33,7 @@ RMS_FluidWorkshop.RESULT_TEXT_KEYS = {
     SERVICE_REFUSED = "rms_fluid_service_refused",
     CONSUMPTION_FAILED = "rms_fluid_service_consumption_failed",
     MOBILE_DIAGNOSTIC = "rms_mobile_workshop_diagnostic_required",
+    MOBILE_DIAGNOSTIC_BUSY = "rms_mobile_workshop_diagnostic_busy",
     MOBILE_HEAVY_WORK = "rms_mobile_workshop_heavy_work_required",
     MOBILE_HIGH_VOLTAGE = "rms_mobile_workshop_high_voltage_required",
     REMAP_TOP = "rms_remap_refusal_top",
@@ -113,10 +115,11 @@ end
 -- @param string? workshopType workshop
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo system of a partial overhaul
+-- @param string? diagnosticRefusal why the workshop cannot read the controllers, from getDiagnosticToolRefusal
 -- @return boolean isAllowed true when the workshop may run it
 -- @return string? reason requirement the workshop lacks
 -- @return string? operation option or part key the reason is about
-function RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne, optionTwo)
+function RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne, optionTwo, diagnosticRefusal)
     local workshops = RealisticMechanicalSystems.WORKSHOP
     if serviceType == RealisticMechanicalSystems.STATUS.REMAP then
         local isAllowed, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopType, optionOne)
@@ -128,7 +131,6 @@ function RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, worksho
         return true
     end
     local isMobile = workshopType == workshops.MOBILE
-    local lacksDiagnosticTool = RMS_DiagnosticTool.getHasControllers(vehicle) and RMS_DiagnosticTool.getConnectedTool(vehicle) == nil
     local states = RealisticMechanicalSystems.STATUS
     if serviceType == states.MAINTENANCE then return true end
     if serviceType == states.OVERHAUL then
@@ -138,22 +140,26 @@ function RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, worksho
     end
     if serviceType == states.INSPECTION then
         local types = RealisticMechanicalSystems.INSPECTION_TYPES
-        if lacksDiagnosticTool and (optionOne == types.STANDARD or optionOne == types.COMPLETE) then
-            return false, "MOBILE_DIAGNOSTIC", optionOne
+        if diagnosticRefusal ~= nil and (optionOne == types.STANDARD or optionOne == types.COMPLETE) then
+            return false, diagnosticRefusal, optionOne
         end
         return true
     end
     if serviceType == states.REPAIR then
         for _, id in ipairs(RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType)) do
             local requirement = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS[id].mobileRequirement
-            if requirement == "MOBILE_DIAGNOSTIC" and lacksDiagnosticTool or requirement == "MOBILE_HIGH_VOLTAGE"
-                or requirement ~= nil and requirement ~= "MOBILE_DIAGNOSTIC" and isMobile then
-                return false, requirement, RMS_Utils.getBreakdownPartKey(vehicle, RMS_Breakdowns.BreakdownRegistry[id])
+            local refusal = requirement == "MOBILE_DIAGNOSTIC" and diagnosticRefusal
+                or requirement ~= "MOBILE_DIAGNOSTIC" and (requirement == "MOBILE_HIGH_VOLTAGE" or requirement ~= nil and isMobile) and requirement
+                or nil
+            if refusal ~= nil then
+                return false, refusal, RMS_Utils.getBreakdownPartKey(vehicle, RMS_Breakdowns.BreakdownRegistry[id])
             end
         end
     end
     return true
 end
+
+local DIAGNOSTIC_ADVICE = { MOBILE_DIAGNOSTIC = "rms_workshop_diagnostic_missing", MOBILE_DIAGNOSTIC_BUSY = "rms_workshop_diagnostic_busy" }
 
 ---Returns the text of what a workshop lacks to run a service, empty when it may
 -- @param table vehicle vehicle
@@ -161,13 +167,16 @@ end
 -- @param string? workshopType workshop
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo second option of the service
+-- @param string? diagnosticRefusal why the workshop cannot read the controllers, from getDiagnosticToolRefusal
 -- @return string text restriction
-function RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceType, workshopType, optionOne, optionTwo)
+function RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceType, workshopType, optionOne, optionTwo, diagnosticRefusal)
     local allowed, reason, operation = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne,
-        optionTwo)
+        optionTwo, diagnosticRefusal)
     if allowed then return "" end
-    return string.format(g_i18n:getText(reason == "MOBILE_DIAGNOSTIC" and "rms_workshop_diagnostic_blocked" or "rms_mobile_workshop_operation_blocked"),
-        g_i18n:getText(operation or serviceType), g_i18n:getText(RMS_FluidWorkshop.RESULT_TEXT_KEYS[reason]))
+    local advice = DIAGNOSTIC_ADVICE[reason]
+    return string.format(g_i18n:getText(advice ~= nil and "rms_workshop_diagnostic_blocked" or "rms_mobile_workshop_operation_blocked"),
+        g_i18n:getText(operation or serviceType), g_i18n:getText(RMS_FluidWorkshop.RESULT_TEXT_KEYS[reason]),
+        advice ~= nil and g_i18n:getText(advice) or nil)
 end
 
 ---Returns the exact fluid requirements used by a workshop transaction
@@ -224,13 +233,18 @@ function RMS_FluidWorkshop.formatRequirement(vehicle, circuit, liters, mode, com
     )
 end
 
----Shows a localized service transaction failure
+---Shows a localized service transaction failure, with what to do when the workshop lacks a diagnostic PC
 -- @param string result RMS_FluidWorkshop.RESULT
 function RMS_FluidWorkshop.showResult(result)
     local key = RMS_FluidWorkshop.RESULT_TEXT_KEYS[result]
-    if key ~= nil then
-        InfoDialog.show(g_i18n:getText(key))
+    if key == nil then
+        return
     end
+    local text, advice = g_i18n:getText(key), DIAGNOSTIC_ADVICE[result]
+    if advice ~= nil then
+        text = text .. "\n" .. g_i18n:getText(advice)
+    end
+    InfoDialog.show(text)
 end
 
 ---Tells whether the mobile workshop runs from its screen, without a selling point
@@ -268,6 +282,29 @@ local function getObjectFromShape(shapeId)
             return object
         end
         shapeId = getParent(shapeId)
+    end
+    return nil
+end
+
+---Returns the object a workshop zone stands on: its building, or the vehicle carrying a mobile workshop
+-- @param table sellingPoint selling point of the workshop
+-- @return table? object placeable or vehicle
+function RMS_FluidWorkshop.getSellingPointObject(sellingPoint)
+    if sellingPoint.owningPlaceable ~= nil then
+        return sellingPoint.owningPlaceable
+    end
+    -- a workshop deleted while its screen is open has lost its zone
+    return sellingPoint.sellTriggerNode ~= nil and getObjectFromShape(sellingPoint.sellTriggerNode) or nil
+end
+
+---Returns the workshop zone standing on an object
+-- @param table object placeable or vehicle
+-- @return table? sellingPoint selling point of the workshop, nil without one
+function RMS_FluidWorkshop.getObjectSellingPoint(object)
+    for _, sellingPoint in ipairs(RMS_FluidWorkshop.sellingPoints) do
+        if RMS_FluidWorkshop.getSellingPointObject(sellingPoint) == object then
+            return sellingPoint
+        end
     end
     return nil
 end
@@ -321,6 +358,48 @@ function RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, preferred)
         end
     end
     return nil
+end
+
+---Returns why a workshop cannot read the controllers of a machine: no trolley carrying a PC in its zone, or in reach for a mobile workshop without a zone
+-- @param table vehicle machine
+-- @param string? workshopType workshop
+-- @param table? sellingPoint selling point of the workshop open, nil for the one the vehicle stands in
+-- @return string? refusal RESULT of the missing PC, nil when the workshop reads them
+function RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, sellingPoint)
+    local workshops = RealisticMechanicalSystems.WORKSHOP
+    if workshopType ~= workshops.MOBILE and workshopType ~= workshops.OWN
+        or not RMS_Config.WORKSHOP.MOBILE_WORKSHOP_RESTRICTIONS_ENABLED or not RMS_DiagnosticTool.getHasControllers(vehicle) then
+        return nil
+    end
+    local objects = {}
+    local zone = RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, sellingPoint)
+    if zone ~= nil then
+        for shapeId, inRange in pairs(zone.vehicleShapesInRange) do
+            local object = inRange and getObjectFromShape(shapeId) or nil
+            if object ~= nil then
+                objects[object] = true
+            end
+        end
+    elseif getIsScreenOnlyMobileWorkshop(workshopType) then
+        for _, object in pairs(g_currentMission.vehicleSystem.vehicles) do
+            if object[RMS_DiagnosticTool.SPEC_TABLE_NAME] ~= nil
+                and RMS_BatteryCharger.getDistanceToMachine(object, vehicle) <= RMS_BatteryCharger.MAX_DISTANCE then
+                objects[object] = true
+            end
+        end
+    end
+    local refusal = "MOBILE_DIAGNOSTIC"
+    for object in pairs(objects) do
+        local spec = object[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+        if spec ~= nil and spec.hasPc and object:getOwnerFarmId() == vehicle:getOwnerFarmId() and RMS_BatteryCharger.getIsAlive(object) then
+            local target = RMS_DiagnosticTool.getTarget(object)
+            if target == nil or target == vehicle then
+                return nil
+            end
+            refusal = "MOBILE_DIAGNOSTIC_BUSY"
+        end
+    end
+    return refusal
 end
 
 ---Collects the farm's containers in the native workshop vehicle zone
@@ -518,8 +597,10 @@ end
 -- @param float servicePrice price of the service, fluids left out
 -- @param table requirements fluid requirements
 -- @param boolean isFluidBilled true when the fluids are billed
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return table lines kind, key, mode, liters and price of each line
-function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo, servicePrice, requirements, isFluidBilled)
+function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo, servicePrice, requirements, isFluidBilled,
+    readsCodes)
     local lines = {}
 
     if serviceType == RealisticMechanicalSystems.STATUS.REPAIR then
@@ -532,7 +613,7 @@ function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, opti
                 kitParts = repairLine.kitParts, wornParts = repairLine.wornParts, months = repairLine.warrantyReason == "part"
                     and vehicle.spec_RealisticMechanicalSystems.partWarranty[repairLine.breakdownId] - vehicle.age or nil })
         end
-        if RealisticMechanicalSystems.getRepairClearsFaultCodes(vehicle, workshopType) then
+        if readsCodes and RMS_FaultMemory.hasEntries(vehicle) then
             table.insert(lines, { kind = "clearCodes", key = "", liters = 0, price = 0 })
         end
     elseif serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE then
@@ -599,8 +680,9 @@ function RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceType, workshopTyp
     local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
     if RMS_FluidWorkshop.getDealerFluidPrice(vehicle, requirements) == nil then return nil end
     local total = 0
+    -- only the dealer bills the fluids, and it reads the fault codes with its own tool
     for _, line in ipairs(RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo,
-        servicePrice, requirements, true)) do total = total + line.price end
+        servicePrice, requirements, true, true)) do total = total + line.price end
     return total
 end
 
@@ -610,15 +692,16 @@ end
 -- @param string? workshopType workshop
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo second option of the service
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return table? lines invoice lines, nil when the price is unknown
-function RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo)
+function RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo, readsCodes)
     local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
     local isFluidBilled = getIsFluidBilled(vehicle, serviceType, workshopType)
     if isFluidBilled and RMS_FluidWorkshop.getDealerFluidPrice(vehicle, requirements) == nil then
         return nil
     end
     return RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo,
-        getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo), requirements, isFluidBilled)
+        getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo), requirements, isFluidBilled, readsCodes)
 end
 
 local WARRANTY_STATUS = {
@@ -931,13 +1014,16 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
     end
 
-    local isAllowed, refusal = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne, optionTwo)
-    if not isAllowed then return false, RMS_FluidWorkshop.RESULT[refusal] end
-
     sellingPoint = RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, sellingPoint)
     if sellingPoint == nil and not getIsScreenOnlyMobileWorkshop(workshopType) then
         return false, RMS_FluidWorkshop.RESULT.WORKSHOP_NOT_FOUND
     end
+
+    local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, sellingPoint)
+    local readsCodes = diagnosticRefusal == nil
+    local isAllowed, refusal = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne, optionTwo,
+        diagnosticRefusal)
+    if not isAllowed then return false, RMS_FluidWorkshop.RESULT[refusal] end
 
     local farmId = vehicle:getOwnerFarmId()
     local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
@@ -961,7 +1047,7 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
     local servicePrice = getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo)
     local totalPrice = 0
     local invoice = RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo,
-        servicePrice, requirements, isFluidBilled)
+        servicePrice, requirements, isFluidBilled, readsCodes)
     for _, line in ipairs(invoice) do totalPrice = totalPrice + line.price end
     if totalPrice > 0 and g_currentMission:getMoney(farmId) < totalPrice then
         return false, RMS_FluidWorkshop.RESULT.NOT_ENOUGH_MONEY
@@ -975,7 +1061,7 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         end
     end
 
-    local started = vehicle:initService(serviceType, workshopType, optionOne, optionTwo)
+    local started = vehicle:initService(serviceType, workshopType, optionOne, optionTwo, readsCodes)
     if not started then
         for container in pairs(touched) do
             container:endRMSFluidTransaction(false)

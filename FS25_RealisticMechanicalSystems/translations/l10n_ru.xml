@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Мобильная мастерская 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Определяет, остаётся ли мобильная мастерская доступной в любое время."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Ограничения мастерских"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Определяет, ограничивает ли оборудование мобильную и собственную мастерскую: для электроники нужно подключённое диагностическое оборудование, а мобильная мастерская не делает тяжёлую разборку и высоковольтные работы. Обслуживание всегда возможно."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Определяет, ограничивает ли оборудование мобильную и собственную мастерскую: для электроники нужна диагностическая тележка с оборудованием в зоне мастерской, а мобильная мастерская не делает тяжёлую разборку и высоковольтные работы. Обслуживание всегда возможно."/>
         <text name="rms_ownWorkshopAvailable_label" text="Своя мастерская 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Определяет, остаётся ли ваша собственная мастерская открытой в любое время."/>
         <text name="rms_instantInspection_label" text="Мгновенный осмотр"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Мобильная мастерская не выполняет покраску. Её выполняют у дилера."/>
         <text name="rms_ws_reason_refill_dealer" text="Долив жидкостей выполняет только дилер. В других местах доливают из канистры."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Используйте оборудованную мастерскую."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Подключите к машине диагностическое оборудование тележки. Диагностическая тележка: магазин, категория Техобслуживание."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Поставьте диагностическую тележку с оборудованием в зону мастерской. Диагностическая тележка: магазин, категория Техобслуживание."/>
+        <text name="rms_workshop_diagnostic_busy" text="Выберите эту машину в диагностическом оборудовании или поставьте другую диагностическую тележку."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Требуется электронная диагностика"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Оборудование тележки подключено к другой машине"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Требуется разборка или специальный инструмент"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Требуется специалист с допуском к высокому напряжению"/>
         <text name="rms_ws_status_in_progress_format" text="%s в процессе до %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Неисправная деталь:"/>
         <text name="rms_diagnostic_repair_time_label" text="Время ремонта:"/>
         <text name="rms_diagnostic_where_label" text="Где ремонтировать:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Мобильная или собственная мастерская с подключённым оборудованием либо дилер"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Мобильная или собственная мастерская с диагностической тележкой либо дилер"/>
         <text name="rms_diagnostic_where_high_voltage" text="Дилер"/>
         <text name="rms_diagnostic_note_inspection" text="Этот код говорит, что измеряет машина, а не какая деталь неисправна: её найдёт осмотр."/>
         <text name="rms_diagnostic_note_adblue" text="Этот код сообщает о низком уровне в баке AdBlue: заправка AdBlue его стирает."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Подвиньте тележку ближе к машине, в радиус 4 м."/>
         <text name="rms_diagnostic_error_electronics" text="У этой машины нет блока управления для считывания."/>
         <text name="rms_diagnostic_error_busy" text="К этой машине уже подключено оборудование другой тележки."/>
-        <text name="rms_diagnostic_error_unplugged" text="Сначала подключите оборудование к машине."/>
+        <text name="rms_diagnostic_error_unplugged" text="Кабель больше не подключён к этой машине."/>
+        <text name="rms_diagnostic_error_moved" text="Тем временем кабель подключили к другой машине."/>
+        <text name="rms_diagnostic_plug_confirm" text="Подключить кабель оборудования к машине: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Кабель подключён к машине: %s. Подключить его к машине: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Подойдите к тележке пешком."/>
         <text name="rms_diagnostic_ecu_engine" text="Двигатель"/>
         <text name="rms_diagnostic_ecu_inverter" text="Инвертор"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Отключить массу"/>
         <text name="rms_battery_isolator_restore" text="Включить массу"/>
-        <text name="rms_battery_isolator_open" text="Масса отключена. Включите её выключателем массы, стоя перед машиной."/>
+        <text name="rms_battery_isolator_open" text="Масса отключена. Включите её выключателем массы, стоя лицом к машине."/>
         <text name="rms_battery_isolator_engine_running" text="Выключите двигатель перед использованием выключателя массы."/>
         <text name="rms_battery_isolator_info" text="Масса отключена"/>
         <text name="rms_diagnostic_spn_4217" text="Электроклапан переключения передач"/>

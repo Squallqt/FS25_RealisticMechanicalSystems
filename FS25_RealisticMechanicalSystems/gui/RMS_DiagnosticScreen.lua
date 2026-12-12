@@ -9,6 +9,7 @@ local RMS_DiagnosticScreen_mt = Class(RMS_DiagnosticScreen, MessageDialog)
 local PAGE = RMS_DiagnosticScreen.PAGE
 
 local REFRESH_MS = 250
+local PLUG_SYNC_MS = 2000
 local DETAIL_FIELDS = 6
 local TILE_COLUMNS = 3
 local DETAIL_TAB = { FREEZE = 1, HELP = 2, TROUBLESHOOTING = 3 }
@@ -422,7 +423,7 @@ end
 -- @param table target machine plugged into
 -- @return string text voltage
 local function getVoltageText(target)
-    return string.format(g_i18n:getText("rms_diagnostic_voltage"), g_i18n:formatNumber(target.spec_RealisticMechanicalSystems.systemVoltageV, 1))
+    return string.format(g_i18n:getText("rms_diagnostic_voltage"), g_i18n:formatNumber(RMS_Electrical.getCircuitVoltage(target), 1))
 end
 
 ---Returns why the controllers of a machine do not answer, as the header of the PC writes it
@@ -1264,12 +1265,16 @@ function RMS_DiagnosticScreen:refresh()
         self.reportLog, self.reportLogCount = log, log ~= nil and #log or nil
         self.reportEntries = target ~= nil and getReportEntries(target) or {}
     end
-    if self.plugVehicle ~= nil and target == self.plugVehicle then
+    local plugged = self.plugVehicle
+    if plugged ~= nil and target == plugged then
+        self.browsedVehicle, self.category, self.systemsVehicle = plugged, getCategory(plugged), nil
         self.page = self.pendingPage
-        self.ecu = self.pendingEcu
+        self:cancelPlugWait()
+    elseif plugged ~= nil and self.plugConfirmTime ~= nil and g_currentMission.time - self.plugConfirmTime >= PLUG_SYNC_MS then
+        -- the cable left the machine before the PC saw it there
         self:cancelPlugWait()
     end
-    if self.dialogEcu ~= nil and target ~= self.dialogTarget then
+    if self.dialogAction ~= nil and target ~= self.dialogTarget then
         self:onClickDialogCancel()
     end
     local isPlugging = self.plugVehicle ~= nil
@@ -1379,7 +1384,6 @@ function RMS_DiagnosticScreen:refresh()
     self.manualTag:setVisible(isHome)
     self.manualText:setVisible(isHome)
     self.cableIcon:setImageColor(nil, unpack(getPaletteColor(target ~= nil and "rms_diagColorGreen" or "rms_diagColorLine")))
-    self.cableButton:setDisabled(target == nil)
 
     local licenceDays = RMS_DiagnosticTool.getLicenceDays(self.tool)
     local isLicenceValid = licenceDays > 0
@@ -1517,11 +1521,6 @@ function RMS_DiagnosticScreen:updateFocusLinks()
     local top = page == PAGE.HOME and self.autoButton or self.connectButton:getIsVisible() and self.connectButton or self.homeButton
     self.focusEntry = RMS_Utils.linkFocusColumns(top, columns, preferred)
     FocusManager:linkElements(top, FocusManager.BOTTOM, self.focusEntry)
-    if top == self.connectButton then
-        FocusManager:linkElements(self.connectButton, FocusManager.LEFT, self.cableButton)
-        FocusManager:linkElements(self.cableButton, FocusManager.RIGHT, self.connectButton)
-        FocusManager:linkElements(self.cableButton, FocusManager.BOTTOM, self.focusEntry)
-    end
     local tools = {}
     for _, button in ipairs({ self.reportButton, self.keyboardButton, self.minimizeButton }) do
         if not button:getIsDisabled() then
@@ -1729,16 +1728,21 @@ function RMS_DiagnosticScreen:onListSelectionChanged(list, section, index)
     self.refreshTimer = 0
 end
 
----Opens the system selection of a model in reach
+---Opens the system selection of the plugged model, or asks before plugging the PC into the model clicked
 -- @param table list model list
 -- @param integer section section
 -- @param integer index row clicked
 function RMS_DiagnosticScreen:onClickModel(list, section, index)
     local machine = self.models[index]
-    if machine ~= nil then
+    if machine == nil then
+        return
+    end
+    if machine.reason == "plugged" then
         self.browsedVehicle = machine.vehicle
         self.systemsVehicle = nil
         self:showPage(PAGE.SYSTEMS)
+    else
+        self:askPlug(machine, PAGE.SYSTEMS)
     end
 end
 
@@ -1868,7 +1872,14 @@ end
 
 ---Gives up opening a page once the machine being plugged answers, called too when the server refuses the plugging
 function RMS_DiagnosticScreen:cancelPlugWait()
-    self.plugVehicle, self.pendingPage, self.pendingEcu = nil, nil, nil
+    self.plugVehicle, self.pendingPage, self.plugConfirmTime = nil, nil, nil
+end
+
+---Called when the server has plugged the PC into the machine asked, the cable following within PLUG_SYNC_MS
+function RMS_DiagnosticScreen:confirmPlug()
+    if self.plugVehicle ~= nil then
+        self.plugConfirmTime = g_currentMission.time
+    end
 end
 
 ---Opens the vehicle browser on a family of machines
@@ -1897,16 +1908,31 @@ end
 ---Plugs the PC into a machine and opens a page once the machine is plugged, the server starting the scan of a machine with current for the scan page
 -- @param table vehicle machine
 -- @param integer page PAGE to open once plugged
--- @param string? ecu controller to connect to once plugged
-function RMS_DiagnosticScreen:plug(vehicle, page, ecu)
-    self.browsedVehicle = vehicle
-    self.category = getCategory(vehicle)
-    self.plugVehicle, self.pendingPage, self.pendingEcu = vehicle, page, ecu
+function RMS_DiagnosticScreen:plug(vehicle, page)
+    self.plugVehicle, self.pendingPage = vehicle, page
     self.collapsed = {}
-    RMS_DiagnosticRequestEvent.send(self.tool, vehicle, RMS_DiagnosticTool.ACTION.PLUG, page == PAGE.SCAN and RMS_DiagnosticTool.PLUG_AND_SCAN or nil)
+    RMS_DiagnosticRequestEvent.send(self.tool, vehicle, RMS_DiagnosticTool.ACTION.PLUG, page == PAGE.SCAN and RMS_DiagnosticTool.PLUG_AND_SCAN or nil,
+        RMS_DiagnosticTool.getTarget(self.tool))
 end
 
----Opens the scan of the plugged machine, or plugs the nearest machine ready and opens its scan
+---Asks before plugging the PC into a machine in reach, or says why it may not be plugged
+-- @param table machine machine in reach, with why the PC can or cannot be plugged into it
+-- @param integer page PAGE to open once plugged
+function RMS_DiagnosticScreen:askPlug(machine, page)
+    local vehicle = machine.vehicle
+    if machine.reason ~= "ok" then
+        self:showMessage(vehicle:getFullName() .. "\n" .. g_i18n:getText("rms_diagnostic_state_" .. machine.reason), true)
+        return
+    end
+    local target = RMS_DiagnosticTool.getTarget(self.tool)
+    local text = target ~= nil and string.format(g_i18n:getText("rms_diagnostic_plug_move"), target:getFullName(), vehicle:getFullName())
+        or string.format(g_i18n:getText("rms_diagnostic_plug_confirm"), vehicle:getFullName())
+    self:showDialog(text, function()
+        self:plug(vehicle, page)
+    end, true)
+end
+
+---Opens the scan of the plugged machine, or asks before plugging the nearest machine ready, or says why the nearest may not be plugged
 function RMS_DiagnosticScreen:onClickAuto()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
     if target ~= nil then
@@ -1915,31 +1941,36 @@ function RMS_DiagnosticScreen:onClickAuto()
         self:startScanIfNeeded(target)
         return
     end
-    for _, machine in ipairs(getMachines(self.tool)) do
+    local machines = getMachines(self.tool)
+    for _, machine in ipairs(machines) do
         if machine.reason == "ok" then
-            self:plug(machine.vehicle, PAGE.SCAN)
+            self:askPlug(machine, PAGE.SCAN)
             return
         end
     end
-    self:showMessage(g_i18n:getText("rms_diagnostic_no_machine"), true)
+    if machines[1] ~= nil then
+        self:askPlug(machines[1], PAGE.SCAN)
+    else
+        self:showMessage(g_i18n:getText("rms_diagnostic_no_machine"), true)
+    end
 end
 
----Connects to the selected controller, plugging the PC into its machine first when it is not
+---Connects to the selected controller of the plugged machine
 function RMS_DiagnosticScreen:onClickConnectSystem()
     local ecu = self:getSelectedSystem()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
-    -- the scan shows the controllers of the machine plugged at the last refresh: a cable moved since waits for the next one
+    -- the scan shows the controllers of the machine plugged at the last refresh, which a cable moved since no longer is
     local vehicle = self.page == PAGE.SCAN and self.shownTarget or self.browsedVehicle
-    if ecu == nil or vehicle == nil or self.page == PAGE.SCAN and target ~= vehicle then
+    if ecu == nil or vehicle == nil then
+        return
+    end
+    if target ~= vehicle then
+        self:showMessage(g_i18n:getText("rms_diagnostic_error_unplugged"))
         return
     end
     self.isCodeDetail, self.isMeasureDisplay, self.isActuationOpen, self.isRegenerationOpen = false, false, false, false
     -- the back arrow of the functions returns to the page the controller was chosen on, the scan or the system selection
     self.functionsReturnPage = self.page
-    if target ~= vehicle then
-        self:plug(vehicle, PAGE.FUNCTIONS, ecu)
-        return
-    end
     self.ecuTarget, self.ecu = target, ecu
     self:showPage(PAGE.FUNCTIONS)
 end
@@ -1979,15 +2010,6 @@ function RMS_DiagnosticScreen:onClickDisconnectSystem()
         self:showPage(self.functionsReturnPage or PAGE.SCAN)
     end
     self.refreshTimer = 0
-end
-
----Unplugs the PC and goes back to the home page
-function RMS_DiagnosticScreen:onClickUnplug()
-    if RMS_DiagnosticTool.getTarget(self.tool) ~= nil then
-        RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.UNPLUG)
-    end
-    self.browsedVehicle, self.ecu = nil, nil
-    self:showPage(PAGE.HOME)
 end
 
 ---Goes one step back
@@ -2036,11 +2058,11 @@ function RMS_DiagnosticScreen:onClickSystemsPage()
     self:showPage(PAGE.SYSTEMS)
 end
 
----Opens the scan of the browsed machine, plugging the PC into it first when it is not
+---Opens the scan of the plugged machine
 function RMS_DiagnosticScreen:onClickScanPage()
     local target = RMS_DiagnosticTool.getTarget(self.tool)
     if self.browsedVehicle ~= nil and target ~= self.browsedVehicle then
-        self:plug(self.browsedVehicle, PAGE.SCAN)
+        self:showMessage(g_i18n:getText("rms_diagnostic_error_unplugged"))
         return
     end
     self:showPage(PAGE.SCAN)
@@ -2167,15 +2189,15 @@ end
 
 ---Shows the warning or the information window of the PC over the screen, with its answer buttons
 -- @param string text text of the window
--- @param string? ecu controller whose codes the warning clears, "" for all, nil for a plain message
+-- @param function? action what ACCEPT does, nil for a plain message
 -- @param boolean? isInformation true for an information instead of a warning
-function RMS_DiagnosticScreen:showDialog(text, ecu, isInformation)
-    self.dialogEcu = ecu
-    self.dialogTarget = self.shownTarget
+function RMS_DiagnosticScreen:showDialog(text, action, isInformation)
+    self.dialogAction = action
+    self.dialogTarget = RMS_DiagnosticTool.getTarget(self.tool)
     setText(self.dialogText, text)
     setText(self.dialogTitle, g_i18n:getText(isInformation and "rms_diagnostic_information" or "rms_diagnostic_warning"))
     self.dialogIcon:setImageSlice(nil, isInformation and "rms_Diagnostic.dialogInfo" or "rms_Diagnostic.dialogWarning")
-    self.dialogCancelButton:setVisible(ecu ~= nil)
+    self.dialogCancelButton:setVisible(action ~= nil)
     self.dialogButtons:invalidateLayout()
     self.progressPanel:setVisible(false)
     self.dialogPanel:setVisible(true)
@@ -2187,10 +2209,13 @@ end
 ---Asks before clearing the inactive codes of a controller, or of all
 -- @param string? ecu controller, nil for all
 function RMS_DiagnosticScreen:askClear(ecu)
-    if RMS_DiagnosticTool.getTarget(self.tool) ~= self.shownTarget then
+    local target = self.shownTarget
+    if RMS_DiagnosticTool.getTarget(self.tool) ~= target then
         return
     end
-    self:showDialog(g_i18n:getText(ecu ~= nil and "rms_diagnostic_clear_warning" or "rms_diagnostic_clear_warning_all"), ecu or "")
+    self:showDialog(g_i18n:getText(ecu ~= nil and "rms_diagnostic_clear_warning" or "rms_diagnostic_clear_warning_all"), function()
+        RMS_DiagnosticRequestEvent.send(self.tool, target, RMS_DiagnosticTool.ACTION.CLEAR, ecu)
+    end)
 end
 
 ---Shows a reply of the PC
@@ -2202,11 +2227,11 @@ end
 
 ---
 function RMS_DiagnosticScreen:onClickDialogAccept()
-    local ecu, target = self.dialogEcu, self.dialogTarget
-    -- the warning closes before the request leaves, the reply of the server opening its own window
+    local action, target = self.dialogAction, self.dialogTarget
+    -- the window closes before the request leaves, the reply of the server opening its own window
     self:onClickDialogCancel()
-    if ecu ~= nil and RMS_DiagnosticTool.getTarget(self.tool) == target then
-        RMS_DiagnosticRequestEvent.send(self.tool, target, RMS_DiagnosticTool.ACTION.CLEAR, ecu ~= "" and ecu or nil)
+    if action ~= nil and RMS_DiagnosticTool.getTarget(self.tool) == target then
+        action()
     end
 end
 
@@ -2217,7 +2242,7 @@ end
 
 ---
 function RMS_DiagnosticScreen:onClickDialogCancel()
-    self.dialogEcu = nil
+    self.dialogAction = nil
     self.dialogPanel:setVisible(false)
     self.focusKey = nil
     self:updateFocusLinks()
@@ -2415,7 +2440,7 @@ function RMS_DiagnosticScreen:onOpen()
     self.isCodeDetail, self.isMeasureDisplay, self.isActuationOpen, self.isRegenerationOpen = false, false, false, false
     self.collapsed, self.measureSelection, self.returnPage, self.codeReturnPage, self.tiles = {}, {}, nil, nil, nil
     self.functionsReturnPage = nil
-    self.plugVehicle, self.pendingPage, self.pendingEcu, self.dialogTarget, self.ecuTarget = nil, nil, nil, nil, nil
+    self.plugVehicle, self.pendingPage, self.plugConfirmTime, self.dialogTarget, self.ecuTarget = nil, nil, nil, nil, nil
     self.category = self.browsedVehicle ~= nil and getCategory(self.browsedVehicle) or nil
     -- the lists reload before the brand and the system type are set, a reload reporting the row of a former selection
     for _, list in ipairs({ self.familyList, self.modelList, self.typeList, self.systemList, self.ecuCodeList, self.groupList, self.measureList,
@@ -2440,7 +2465,7 @@ function RMS_DiagnosticScreen:onOpen()
             searchField:setText(state.searchText)
         end
     end
-    self.dialogEcu = nil
+    self.dialogAction = nil
     self.dialogPanel:setVisible(false)
     self.progressPanel:setVisible(false)
     self.refreshTimer = REFRESH_MS

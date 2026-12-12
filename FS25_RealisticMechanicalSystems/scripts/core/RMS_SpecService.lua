@@ -504,8 +504,9 @@ end
 -- @param string workshopType workshop
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo second option of the service
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return boolean isStarted true when the service runs
-function RealisticMechanicalSystems:initService(type, workshopType, optionOne, optionTwo)
+function RealisticMechanicalSystems:initService(type, workshopType, optionOne, optionTwo, readsCodes)
     local spec = self.spec_RealisticMechanicalSystems
     local states = RealisticMechanicalSystems.STATUS
     local vehicleState = self:getCurrentStatus()
@@ -534,10 +535,6 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
         return false
     end
 
-    if not RMS_FluidWorkshop.getWorkshopAvailability(self, type, workshopType, optionOne, optionTwo) then
-        return false
-    end
-
     local totalTimeMs = getServiceWorkDurationMs(self, type, optionOne, optionTwo, workshopType)
     if self:getIsOperating() then
         self:stopMotor()
@@ -545,6 +542,7 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
 
     spec.currentState = type
     spec.workshopType = workshopType
+    spec.serviceReadsFaultCodes = readsCodes
     spec.serviceOptionOne = optionOne
     spec.serviceOptionTwo = optionTwo
     if type == states.BODYWORK then
@@ -764,7 +762,7 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
                     if serviceType == states.INSPECTION then
                         inspectionDetectionMul = RealisticMechanicalSystems.getInspectionDetectionShare(optionOne,
                             RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(breakdownId))
-                    elseif not RealisticMechanicalSystems.getMaintenanceChecksBreakdown(self, breakdownId, breakdown, optionOne, spec.workshopType) then
+                    elseif not RealisticMechanicalSystems.getMaintenanceChecksBreakdown(breakdownId, breakdown, optionOne, spec.serviceReadsFaultCodes) then
                         inspectionDetectionMul = 0
                     end
                     local chance = RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage].detectionChance * inspectionDetectionMul
@@ -839,39 +837,21 @@ function RealisticMechanicalSystems.getInspectionFindsDormant(inspectionType)
     return inspectionType == RealisticMechanicalSystems.INSPECTION_TYPES.COMPLETE
 end
 
----Tells whether a maintenance reads the fault codes of a machine
--- @param table vehicle vehicle
--- @param string? workshopType workshop
--- @return boolean readsCodes true when the workshop reads them
-function RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
-    return RMS_FluidWorkshop.getWorkshopAvailability(vehicle, RealisticMechanicalSystems.STATUS.INSPECTION, workshopType,
-        RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD) == true
-end
-
 ---Tells whether a maintenance looks for a fault: by what it shows on foot, by what its level checks, or by its code
--- @param table vehicle vehicle
 -- @param string breakdownId breakdown
 -- @param table breakdown state of the breakdown
 -- @param string maintenanceType maintenance level
--- @param string? workshopType workshop
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return boolean isChecked true when the maintenance looks for it
-function RealisticMechanicalSystems.getMaintenanceChecksBreakdown(vehicle, breakdownId, breakdown, maintenanceType, workshopType)
+function RealisticMechanicalSystems.getMaintenanceChecksBreakdown(breakdownId, breakdown, maintenanceType, readsCodes)
     local R = RealisticMechanicalSystems
     if #R.getBreakdownFieldHints(breakdownId, breakdown) > 0 then
         return true
     elseif R.getBreakdownNeedsDiagnosticTool(breakdownId) then
-        return R.getMaintenanceReadsFaultCodes(vehicle, workshopType)
+        return readsCodes
     end
     return table.hasElement(R.SERVICE_CHECKS, breakdownId)
         or maintenanceType == R.MAINTENANCE_TYPES.PREVENTIVE and table.hasElement(R.MAJOR_SERVICE_CHECKS, breakdownId)
-end
-
----Tells whether a repair clears the fault codes the controllers of a machine store
--- @param table vehicle vehicle
--- @param string? workshopType workshop
--- @return boolean clearsCodes true when the workshop reads the codes and the machine stores some
-function RealisticMechanicalSystems.getRepairClearsFaultCodes(vehicle, workshopType)
-    return RMS_FaultMemory.hasEntries(vehicle) and RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
 end
 
 local TELLTALE_YEARS = { engine = 1990, transmission = 1990, brakes = 1980, battery = 1950, coolant = 1950, warning = 1990,
@@ -1090,8 +1070,8 @@ function RealisticMechanicalSystems:completeService()
             local breakdownId = repairQueue[spec.pendingProgressStepIndex]
             processPendingRepairStep(self, spec, breakdownId, optionOne, optionTwo)
         end
-        if RealisticMechanicalSystems.getRepairClearsFaultCodes(self, spec.workshopType) then
-            RMS_FaultMemory.update(self)
+        if spec.serviceReadsFaultCodes and RMS_FaultMemory.hasEntries(self) then
+            RMS_FaultMemory.update(self, true)
             RMS_FaultMemory.clearInactive(self, nil)
         end
         local preventive = {}

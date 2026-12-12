@@ -335,6 +335,7 @@ local function saveRunningService(spec, xmlFile, key)
     xmlFile:setValue(key .. "#serviceOptionOne", spec.serviceOptionOne or "")
     xmlFile:setValue(key .. "#serviceOptionTwo", spec.serviceOptionTwo or "")
     xmlFile:setValue(key .. "#workshopType", spec.workshopType)
+    xmlFile:setValue(key .. "#serviceReadsFaultCodes", spec.serviceReadsFaultCodes)
     xmlFile:setValue(key .. "#pendingSelectedBreakdowns", table.concat(spec.pendingSelectedBreakdowns, ","))
     xmlFile:setValue(key .. "#pendingServicePrice", RMS_Utils.encodeOptionalFloat(spec.pendingServicePrice))
     xmlFile:setValue(key .. "#pendingServiceInvoice", RMS_Utils.serializeInvoice(spec.pendingServiceInvoice))
@@ -733,6 +734,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     self.spec_RealisticMechanicalSystems.metaUpdateTimer = math.random() * RMS_Config.META_UPDATE_DELAY
     self.spec_RealisticMechanicalSystems.currentState = RealisticMechanicalSystems.STATUS.READY
     self.spec_RealisticMechanicalSystems.workshopType = RealisticMechanicalSystems.WORKSHOP.DEALER
+    self.spec_RealisticMechanicalSystems.serviceReadsFaultCodes = true
     self.spec_RealisticMechanicalSystems.serviceOptionOne = nil
     self.spec_RealisticMechanicalSystems.serviceOptionTwo = nil
     self.spec_RealisticMechanicalSystems.pendingSelectedBreakdowns = {}
@@ -893,6 +895,8 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, currentOperatingTi
         spec[name] = xmlFile:getValue(key .. "#" .. name, spec[name])
     end
     spec.workshopType = xmlFile:getValue(key .. "#workshopType", spec.workshopType)
+    -- missing, the dealer alone reads the codes, with its own tool
+    spec.serviceReadsFaultCodes = xmlFile:getValue(key .. "#serviceReadsFaultCodes", spec.workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER)
     spec.pendingServicePrice = RMS_Utils.decodeOptionalFloat(xmlFile:getValue(key .. "#pendingServicePrice", spec.pendingServicePrice))
     spec.pendingServiceInvoice = RMS_Utils.deserializeInvoice(xmlFile:getValue(key .. "#pendingServiceInvoice"))
     spec.pendingSelectedBreakdowns = splitSavedIds(xmlFile:getValue(key .. "#pendingSelectedBreakdowns", ""))

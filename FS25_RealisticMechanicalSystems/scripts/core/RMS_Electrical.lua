@@ -702,6 +702,14 @@ local function getVoltageNow(vehicle, isStarting)
     return node.voltageV
 end
 
+---Returns the voltage the circuit of a machine shows, on the server and on a client
+-- @param table vehicle vehicle
+-- @return float voltage voltage (V), 0 with the isolator open
+function RMS_Electrical.getCircuitVoltage(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    return spec.batteryIsolated and 0 or spec.systemVoltageV
+end
+
 ---Returns the voltage the circuit would hold if started now
 -- @param table vehicle vehicle
 -- @return float voltage voltage (V), 0 with the isolator open

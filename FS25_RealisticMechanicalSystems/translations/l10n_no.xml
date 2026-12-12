@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Døgnåpent mobilt verksted"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Angir hvorvidt det mobile verkstedet er tilgjengelig til alle tider."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Begrensninger for verksteder"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Angir hvorvidt utstyret begrenser det mobile og det egne verkstedet: elektronikk krever tilkoblet diagnoseutstyr, og det mobile verkstedet gjør verken tung demontering eller høyspenningsarbeid. Vedlikehold er alltid mulig."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Angir hvorvidt utstyret begrenser det mobile og det egne verkstedet: elektronikk krever en diagnosevogn med diagnoseutstyr i verkstedområdet, og det mobile verkstedet gjør verken tung demontering eller høyspenningsarbeid. Vedlikehold er alltid mulig."/>
         <text name="rms_ownWorkshopAvailable_label" text="Døgnåpent eget verksted"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Angir hvorvidt ditt eget verksted holder åpent til alle tider."/>
         <text name="rms_instantInspection_label" text="Øyeblikkelig inspeksjon"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Et mobilt verksted utfører ikke lakkering. Den utføres hos forhandleren."/>
         <text name="rms_ws_reason_refill_dealer" text="Bare forhandleren utfører påfylling av væsker. Andre steder gjøres det med kannen."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Bruk et utstyrt verksted."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Koble en vogns diagnoseutstyr til maskinen. Diagnosevogn: butikken, kategorien Vedlikehold."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Sett en diagnosevogn med diagnoseutstyr i verkstedområdet. Diagnosevogn: butikken, kategorien Vedlikehold."/>
+        <text name="rms_workshop_diagnostic_busy" text="Velg denne maskinen i diagnoseutstyret, eller sett en annen diagnosevogn."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronisk diagnose kreves"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Vognens diagnoseutstyr koblet til en annen maskin"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Demontering eller spesialverktøy kreves"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Høyspenningskvalifisert tekniker kreves"/>
         <text name="rms_ws_status_in_progress_format" text="%s pågår til %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Berørt del:"/>
         <text name="rms_diagnostic_repair_time_label" text="Reparasjonstid:"/>
         <text name="rms_diagnostic_where_label" text="Hvor den repareres:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Mobilt eller eget verksted med tilkoblet diagnoseutstyr, eller forhandler"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Mobilt eller eget verksted med diagnosevogn, eller forhandler"/>
         <text name="rms_diagnostic_where_high_voltage" text="Forhandler"/>
         <text name="rms_diagnostic_note_inspection" text="Denne koden sier hva maskinen måler, ikke hvilken del som er defekt: en inspeksjon finner den."/>
         <text name="rms_diagnostic_note_adblue" text="Denne koden melder lavt nivå i AdBlue-tanken: påfylling av AdBlue sletter den."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Flytt vognen innen 4 m fra maskinen."/>
         <text name="rms_diagnostic_error_electronics" text="Denne maskinen har ingen styreenhet å lese."/>
         <text name="rms_diagnostic_error_busy" text="Diagnoseutstyret til en annen vogn er allerede koblet til denne maskinen."/>
-        <text name="rms_diagnostic_error_unplugged" text="Koble først diagnoseutstyret til en maskin."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kabelen er ikke lenger koblet til denne maskinen."/>
+        <text name="rms_diagnostic_error_moved" text="Kabelen er i mellomtiden koblet til en annen maskin."/>
+        <text name="rms_diagnostic_plug_confirm" text="Koble diagnoseutstyrets kabel til: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kabelen er koblet til: %s. Koble den til: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Gå bort til vognen."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="Vekselretter"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Koble fra batteriet"/>
         <text name="rms_battery_isolator_restore" text="Koble til batteriet igjen"/>
-        <text name="rms_battery_isolator_open" text="Batteriet er frakoblet. Koble det til igjen med hovedstrømbryteren, til fots foran kjøretøyet."/>
+        <text name="rms_battery_isolator_open" text="Batteriet er frakoblet. Koble det til igjen med hovedstrømbryteren, til fots med ansiktet mot kjøretøyet."/>
         <text name="rms_battery_isolator_engine_running" text="Slå av motoren før hovedstrømbryteren betjenes."/>
         <text name="rms_battery_isolator_info" text="Batteriet er frakoblet"/>
         <text name="rms_diagnostic_spn_4217" text="Transmisjonens skiftemagnetventil"/>

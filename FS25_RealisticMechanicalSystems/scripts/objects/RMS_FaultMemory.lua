@@ -72,11 +72,12 @@ end
 
 ---Records the codes currently reported by the controllers on the server
 -- @param table vehicle machine
-function RMS_FaultMemory.update(vehicle)
+-- @param boolean? isWorkshop true for a workshop, which reads the controllers without current too
+function RMS_FaultMemory.update(vehicle, isWorkshop)
     if not vehicle.isServer or not RMS_DiagnosticTool.getHasControllers(vehicle) then
         return
     end
-    local codes = RMS_DiagnosticTool.readFaultCodes(vehicle)
+    local codes = RMS_DiagnosticTool.readFaultCodes(vehicle, isWorkshop)
     if codes == nil then
         return
     end
@@ -85,32 +86,34 @@ function RMS_FaultMemory.update(vehicle)
     local memory = spec.faultMemory
     local seen = {}
     local changed = false
+    -- without current, a workshop reclassifies the stored codes and stores none
+    local mayStore = not isWorkshop or RMS_DiagnosticTool.getIsPowered(vehicle)
     for _, code in ipairs(codes) do
-        if code.spn ~= nil then
+        local key = code.spn ~= nil and getKey(code.ecu, code.spn, code.fmi) or nil
+        local entry = key ~= nil and memory ~= nil and memory[key] or nil
+        if key ~= nil then
+            seen[key] = true
+        end
+        if key ~= nil and entry == nil and mayStore then
             if memory == nil then
                 memory = {}
                 spec.faultMemory = memory
             end
-            local key = getKey(code.ecu, code.spn, code.fmi)
-            seen[key] = true
-            local entry = memory[key]
-            if entry == nil then
-                memory[key] = {
-                    ecu = code.ecu, spn = code.spn, fmi = code.fmi, breakdownId = code.breakdownId,
-                    isCritical = code.isCritical, isActive = true, count = 1,
-                    freeze = captureFreeze(vehicle, spec)
-                }
-                changed = true
-            elseif not entry.isActive or entry.breakdownId ~= code.breakdownId or entry.isCritical ~= code.isCritical then
-                if not entry.isActive then
-                    entry.count = math.min(entry.count + 1, MAX_COUNT)
-                    entry.isActive = true
-                    entry.freeze = captureFreeze(vehicle, spec)
-                end
-                entry.breakdownId = code.breakdownId
-                entry.isCritical = code.isCritical
-                changed = true
+            memory[key] = {
+                ecu = code.ecu, spn = code.spn, fmi = code.fmi, breakdownId = code.breakdownId,
+                isCritical = code.isCritical, isActive = true, count = 1,
+                freeze = captureFreeze(vehicle, spec)
+            }
+            changed = true
+        elseif entry ~= nil and (not entry.isActive or entry.breakdownId ~= code.breakdownId or entry.isCritical ~= code.isCritical) then
+            if not entry.isActive then
+                entry.count = math.min(entry.count + 1, MAX_COUNT)
+                entry.isActive = true
+                entry.freeze = captureFreeze(vehicle, spec)
             end
+            entry.breakdownId = code.breakdownId
+            entry.isCritical = code.isCritical
+            changed = true
         end
     end
 

@@ -7,7 +7,7 @@ RMS_DiagnosticTool.SPEC_TABLE_NAME = "spec_" .. RMS_DiagnosticTool.SPEC_NAME
 RMS_DiagnosticTool.CONFIGURATION = "rmsDiagnosticPc"
 RMS_DiagnosticTool.PC_OPTION = 2
 RMS_DiagnosticTool.LICENCE_MONTHS = 12
-RMS_DiagnosticTool.ACTION = { PLUG = 1, UNPLUG = 2, SCAN = 3, RENEW = 4, CLEAR = 5, REGENERATE = 6, STOP_REGENERATION = 7,
+RMS_DiagnosticTool.ACTION = { PLUG = 1, SCAN = 3, RENEW = 4, CLEAR = 5, REGENERATE = 6, STOP_REGENERATION = 7,
     ACTIVATE = 8, DEACTIVATE = 9, READ = 10 }
 RMS_DiagnosticTool.SCAN = { NONE = 0, RUNNING = 1, DONE = 2, INTERRUPTED = 3 }
 RMS_DiagnosticTool.SCAN_IF_NEEDED = "ifNeeded"
@@ -1129,12 +1129,13 @@ local function addMeasuredCodes(target, codes, stored)
     end
 end
 
----Returns the codes the controllers of a machine hold, nil without power
+---Returns the codes the controllers of a machine hold, nil without power unless a workshop switches it on
 -- @param table target machine
+-- @param boolean? isWorkshop true for a workshop, which switches the current on
 -- @return table? codes fault entries, nil without power
 -- @return string? reason "power" or "current" without power
-function RMS_DiagnosticTool.readFaultCodes(target)
-    local fault = RMS_DiagnosticTool.getPowerFault(target)
+function RMS_DiagnosticTool.readFaultCodes(target, isWorkshop)
+    local fault = not isWorkshop and RMS_DiagnosticTool.getPowerFault(target) or nil
     if fault ~= nil then
         return nil, fault
     end

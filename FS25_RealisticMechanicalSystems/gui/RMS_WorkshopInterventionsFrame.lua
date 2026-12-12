@@ -456,7 +456,7 @@ function RMS_WorkshopInterventionsFrame:updateProgress()
         priceLabel = g_i18n:getText("rms_ws_label_committed_cost"), price = g_i18n:formatMoney(spec.pendingServicePrice, 0, true, false),
         finish = RMS_Utils.formatFinishTime(vehicle:getServiceFinishTime()),
         quote = self:getServiceQuote(spec.currentState, spec.serviceOptionOne, spec.serviceOptionTwo, spec.pendingServiceInvoice,
-            spec.workshopType) })
+            spec.workshopType, spec.serviceReadsFaultCodes) })
 end
 
 ---Draws the progress of the running intervention
@@ -486,6 +486,8 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
     self.choice, self.optionTwo = imposedChoice or self.choice, imposedQuality or self.optionTwo
     local optionTwo = self:getOptionTwo(self.choice)
     local hasTable = #self.choices > 0
+    local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, self.dialog.sellingPoint)
+    self.readsCodes = diagnosticRefusal == nil
 
     self.prompt:setVisible(order.promptKey ~= nil)
     self.prompt:setText(order.promptKey ~= nil and g_i18n:getText(order.promptKey) or "")
@@ -498,11 +500,11 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
     if order.footerKeys ~= nil then
         self.footer:setText(g_i18n:getText(order.footerKeys[1]) .. " " .. g_i18n:getText(order.footerKeys[2]))
     end
-    local isAllowed = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, self.choice, optionTwo)
+    local isAllowed = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, self.choice, optionTwo, diagnosticRefusal)
     local refusalKey = isAllowed and order.getRefusalKey ~= nil and order.getRefusalKey(vehicle, workshopType, self.choice) or nil
     self.restriction:setVisible(not isAllowed or refusalKey ~= nil)
     self.restriction:setText(not isAllowed
-        and RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceType, workshopType, self.choice, optionTwo)
+        and RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceType, workshopType, self.choice, optionTwo, diagnosticRefusal)
         or refusalKey ~= nil and g_i18n:getText(refusalKey) or "")
 
     self:updateSecondOption(order)
@@ -577,7 +579,7 @@ end
 function RMS_WorkshopInterventionsFrame:updateTable(order)
     local vehicle, choices = self.vehicle, self.choices
     local ux, uy = self.unitX, self.unitY
-    local rows = order.getRows(vehicle, self.workshopType, self.optionTwo)
+    local rows = order.getRows(vehicle, self.workshopType, self.optionTwo, self.readsCodes)
     local header = HEADER + (order.getFrequency ~= nil and FREQUENCY or 0)
     local height = header + #rows * ROW + BOTTOM
     self.optionTable:setSize(self.tableWidth * ux, height * uy)
@@ -975,8 +977,9 @@ end
 -- @param string? optionTwo second option of the service
 -- @param table? invoice bill of the service
 -- @param string? workshopType workshop
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return table groups label, price and lines of each group
-function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceType, choice, optionTwo, invoice, workshopType)
+function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceType, choice, optionTwo, invoice, workshopType, readsCodes)
     local vehicle = self.vehicle
     local groups = RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, choice, optionTwo, invoice, workshopType)
     if #groups > 0 or invoice == nil or invoice[1] == nil or invoice[1].kind ~= "service" then
@@ -990,7 +993,7 @@ function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceType, choice, opt
         table.insert(group.lines, { kind = "sub", label = RMS_FluidWorkshop.formatLabour(hours) })
     end
     local order = RMS_WorkshopOrders.ORDERS[serviceType]
-    for _, row in ipairs(order.getRows ~= nil and order.getRows(vehicle, workshopType, optionTwo) or {}) do
+    for _, row in ipairs(order.getRows ~= nil and order.getRows(vehicle, workshopType, optionTwo, readsCodes) or {}) do
         local text, level = row.getCell(choice)
         if level > 0 then
             table.insert(group.lines, { kind = "bullet", label = string.format("%s · %s", row.name ~= nil and g_i18n:getText(row.name)
@@ -1064,12 +1067,12 @@ end
 -- @return table groups label, price and lines of each group
 function RMS_WorkshopInterventionsFrame:getQuote(optionTwo, coverKey, requirements)
     local vehicle, serviceType, workshopType = self.vehicle, self.serviceType, self.workshopType
-    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceType, workshopType, self.choice, optionTwo)
+    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceType, workshopType, self.choice, optionTwo, self.readsCodes)
     local shortages = self:getQuoteShortages(optionTwo, requirements or {})
     self.isStockPending = shortages == nil
     shortages = shortages or {}
     self.hasStockShortage = next(shortages) ~= nil
-    local groups = self:getServiceQuote(serviceType, self.choice, optionTwo, invoice, workshopType)
+    local groups = self:getServiceQuote(serviceType, self.choice, optionTwo, invoice, workshopType, self.readsCodes)
     for _, group in ipairs(groups) do
         for index = #group.lines, 1, -1 do
             local circuit = group.lines[index].circuit

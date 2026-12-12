@@ -238,13 +238,13 @@ end
 
 ---Returns the table rows of the maintenance order
 -- @param table vehicle vehicle
--- @param string workshopType workshop
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return table rows rows of the order table
-local function getLevelRows(vehicle, workshopType)
+local function getLevelRows(vehicle, _, _, readsCodes)
     local rows = RMS_WorkshopOrders.getMaintenanceRows(vehicle)
     local cell, detail, level = "rms_ws_levels_visual_circuits", "rms_ws_levels_fault_search_circuits_detail", 2
     if RMS_DiagnosticTool.getHasControllers(vehicle) then
-        if RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType) then
+        if readsCodes then
             cell, detail = "rms_ws_levels_visual_codes", "rms_ws_levels_fault_search_detail"
         else
             cell, detail, level = "rms_ws_levels_visual", "rms_ws_levels_fault_search_no_tool_detail", 1

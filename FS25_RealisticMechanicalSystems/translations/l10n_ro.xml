@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Atelier mobil 24 h/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Stabilește dacă atelierul mobil rămâne disponibil la orice oră."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Restricțiile atelierelor"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilește dacă echipamentul limitează atelierul mobil și pe cel propriu: electronica necesită echipamentul de diagnoză conectat, iar atelierul mobil nu face demontări grele sau lucrări de înaltă tensiune. Întreținerea rămâne mereu posibilă."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilește dacă echipamentul limitează atelierul mobil și pe cel propriu: electronica necesită un cărucior de diagnoză cu echipamentul său în zona atelierului, iar atelierul mobil nu face demontări grele sau lucrări de înaltă tensiune. Întreținerea rămâne mereu posibilă."/>
         <text name="rms_ownWorkshopAvailable_label" text="Atelier propriu 24 h/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Stabilește dacă atelierul tău propriu rămâne deschis la orice oră."/>
         <text name="rms_instantInspection_label" text="Inspecție instantanee"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobil nu face vopsire. Aceasta se face la reprezentanță."/>
         <text name="rms_ws_reason_refill_dealer" text="Doar reprezentanța face completarea fluidelor. În altă parte, se face cu canistra."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Folosește un atelier echipat."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conectează la utilaj echipamentul de diagnoză al unui cărucior. Cărucior de diagnoză: magazin, categoria Întreținere."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Adu un cărucior de diagnoză cu echipamentul său în zona atelierului. Cărucior de diagnoză: magazin, categoria Întreținere."/>
+        <text name="rms_workshop_diagnostic_busy" text="Alege acest utilaj în echipamentul de diagnoză sau adu alt cărucior de diagnoză."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Este necesar un diagnostic electronic"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Echipamentul căruciorului conectat la alt utilaj"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Este necesară demontarea sau o unealtă specializată"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Este necesar un tehnician autorizat pentru înaltă tensiune"/>
         <text name="rms_ws_status_in_progress_format" text="%s în curs până la %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Piesa în cauză:"/>
         <text name="rms_diagnostic_repair_time_label" text="Timp de reparație:"/>
         <text name="rms_diagnostic_where_label" text="Unde se repară:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobil sau propriu cu echipamentul conectat, ori reprezentanță"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobil sau propriu cu un cărucior de diagnoză, ori reprezentanță"/>
         <text name="rms_diagnostic_where_high_voltage" text="Reprezentanță"/>
         <text name="rms_diagnostic_note_inspection" text="Acest cod arată ce măsoară utilajul, nu piesa în cauză: o inspecție o găsește."/>
         <text name="rms_diagnostic_note_adblue" text="Acest cod semnalează un rezervor de AdBlue scăzut: alimentarea cu AdBlue îl șterge."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Apropie căruciorul la mai puțin de 4 m de utilaj."/>
         <text name="rms_diagnostic_error_electronics" text="Acest utilaj nu are unitate de comandă de citit."/>
         <text name="rms_diagnostic_error_busy" text="Echipamentul altui cărucior este deja conectat la acest utilaj."/>
-        <text name="rms_diagnostic_error_unplugged" text="Conectează mai întâi echipamentul la un utilaj."/>
+        <text name="rms_diagnostic_error_unplugged" text="Cablul nu mai este conectat la acest utilaj."/>
+        <text name="rms_diagnostic_error_moved" text="Între timp, cablul a fost conectat la alt utilaj."/>
+        <text name="rms_diagnostic_plug_confirm" text="Conectezi cablul echipamentului la: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Cablul este conectat la: %s. Îl conectezi la: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Apropie-te de cărucior pe jos."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="Invertor"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Decuplează bateria"/>
         <text name="rms_battery_isolator_restore" text="Recuplează bateria"/>
-        <text name="rms_battery_isolator_open" text="Baterie decuplată. Recupleaz-o de la întrerupătorul general, pe jos, în fața vehiculului."/>
+        <text name="rms_battery_isolator_open" text="Baterie decuplată. Recupleaz-o de la întrerupătorul general, pe jos, cu fața spre vehicul."/>
         <text name="rms_battery_isolator_engine_running" text="Oprește motorul înainte de a acționa întrerupătorul general."/>
         <text name="rms_battery_isolator_info" text="Baterie decuplată"/>
         <text name="rms_diagnostic_spn_4217" text="Electrovalva de schimbare a transmisiei"/>

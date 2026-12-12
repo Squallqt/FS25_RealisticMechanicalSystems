@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="移動式ワークショップ24時間営業"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="移動式ワークショップを常時利用可能にするか設定します。"/>
         <text name="rms_mobileWorkshopRestrictions_label" text="ワークショップの制限"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="移動式・個人ワークショップの作業を設備で制限するか設定します。電子系には接続したスキャンツールが必要で、移動式では大規模な分解や高電圧作業は行えません。通常整備は常に可能です。"/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="移動式・個人ワークショップの作業を設備で制限するか設定します。電子系にはワークショップのエリアにスキャンツールカートが必要で、移動式では大規模な分解や高電圧作業は行えません。通常整備は常に可能です。"/>
         <text name="rms_ownWorkshopAvailable_label" text="個人ワークショップ24時間営業"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="個人ワークショップを常時営業にするか設定します。"/>
         <text name="rms_instantInspection_label" text="即時点検"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="移動式ワークショップでは塗装できません。ディーラーで行います。"/>
         <text name="rms_ws_reason_refill_dealer" text="油水類の補給はディーラーのみが行います。それ以外の場所では容器で補給します。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。設備のある整備工場をご利用ください。"/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。カートのスキャンツールを車両に接続してください。スキャンツールカート：ショップのメンテナンスカテゴリー。"/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。%s"/>
+        <text name="rms_workshop_diagnostic_missing" text="スキャンツールを載せたカートをワークショップのエリアに置いてください。スキャンツールカート：ショップのメンテナンスカテゴリー。"/>
+        <text name="rms_workshop_diagnostic_busy" text="スキャンツールでこの車両を選ぶか、別のスキャンツールカートを置いてください。"/>
         <text name="rms_mobile_workshop_diagnostic_required" text="電子系の故障判定が必要"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="カートのスキャンツールが別の車両に接続中"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="分解または専用工具が必要"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="高電圧の有資格整備士が必要"/>
         <text name="rms_ws_status_in_progress_format" text="%s：%sまで実施中"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="対象部品："/>
         <text name="rms_diagnostic_repair_time_label" text="修理時間："/>
         <text name="rms_diagnostic_where_label" text="修理場所："/>
-        <text name="rms_diagnostic_where_diagnostic" text="スキャンツール接続の移動式・個人ワークショップ、またはディーラー"/>
+        <text name="rms_diagnostic_where_diagnostic" text="スキャンツールカートのある移動式・個人ワークショップ、またはディーラー"/>
         <text name="rms_diagnostic_where_high_voltage" text="ディーラー"/>
         <text name="rms_diagnostic_note_inspection" text="このコードは車両が測定した内容を示し、故障部品は示しません：点検で特定します。"/>
         <text name="rms_diagnostic_note_adblue" text="このコードは尿素水タンクの残量低下を示します：尿素水を補給すると消えます。"/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="カートを車両から4 m以内に近づけてください。"/>
         <text name="rms_diagnostic_error_electronics" text="この車両には読み取る制御ユニットがありません。"/>
         <text name="rms_diagnostic_error_busy" text="この車両には別のカートのスキャンツールがすでに接続されています。"/>
-        <text name="rms_diagnostic_error_unplugged" text="まずスキャンツールを車両に接続してください。"/>
+        <text name="rms_diagnostic_error_unplugged" text="ケーブルはもうこの車両に接続されていません。"/>
+        <text name="rms_diagnostic_error_moved" text="その間にケーブルが別の車両に接続されました。"/>
+        <text name="rms_diagnostic_plug_confirm" text="%s にスキャンツールのケーブルを接続しますか？"/>
+        <text name="rms_diagnostic_plug_move" text="ケーブルは %s に接続されています。%s に接続しますか？"/>
         <text name="rms_diagnostic_error_player_distance" text="徒歩でカートに近づいてください。"/>
         <text name="rms_diagnostic_ecu_engine" text="エンジン"/>
         <text name="rms_diagnostic_ecu_inverter" text="インバーター"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="バッテリーを遮断"/>
         <text name="rms_battery_isolator_restore" text="バッテリーを接続"/>
-        <text name="rms_battery_isolator_open" text="バッテリーが遮断されています。車両の前に降りて、バッテリー遮断スイッチで接続してください。"/>
+        <text name="rms_battery_isolator_open" text="バッテリーが遮断されています。徒歩で車両の方を向き、バッテリー遮断スイッチで接続してください。"/>
         <text name="rms_battery_isolator_engine_running" text="バッテリー遮断スイッチを操作する前にエンジンを切ってください。"/>
         <text name="rms_battery_isolator_info" text="バッテリー遮断中"/>
         <text name="rms_diagnostic_spn_4217" text="変速機シフト電磁バルブ"/>

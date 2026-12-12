@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="이동식 정비소 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="이동식 정비소를 언제나 이용할 수 있게 할지 설정합니다."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="정비소 제한"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="장비에 따라 이동식 및 소유한 정비소의 작업을 제한할지 설정합니다. 전자 장치에는 연결된 진단 장비가 필요하며 이동식 정비소는 대규모 분해나 고전압 작업을 하지 않습니다. 유지보수는 항상 가능합니다."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="장비에 따라 이동식 및 소유한 정비소의 작업을 제한할지 설정합니다. 전자 장치에는 정비소 구역에 진단 카트가 필요하며 이동식 정비소는 대규모 분해나 고전압 작업을 하지 않습니다. 유지보수는 항상 가능합니다."/>
         <text name="rms_ownWorkshopAvailable_label" text="자가 정비소 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="소유한 정비소를 언제나 열어 둘지 설정합니다."/>
         <text name="rms_instantInspection_label" text="즉시 점검"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="이동식 정비소에서는 도장을 하지 않습니다. 대리점에서 합니다."/>
         <text name="rms_ws_reason_refill_dealer" text="유체 보충은 대리점에서만 합니다. 다른 곳에서는 용기로 보충합니다."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. 장비를 갖춘 정비소를 이용하세요."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. 카트의 진단 장비를 기계에 연결하세요. 진단 카트: 상점의 정비 카테고리."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="진단 장비가 실린 진단 카트를 정비소 구역에 두세요. 진단 카트: 상점의 정비 카테고리."/>
+        <text name="rms_workshop_diagnostic_busy" text="진단 장비에서 이 기계를 선택하거나 다른 진단 카트를 두세요."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="전자 진단 필요"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="카트의 진단 장비가 다른 기계에 연결됨"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="분해 또는 전문 공구 필요"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="고전압 자격 정비사 필요"/>
         <text name="rms_ws_status_in_progress_format" text="%s 진행 중 (완료 예정: %s)"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="해당 부품:"/>
         <text name="rms_diagnostic_repair_time_label" text="수리 시간:"/>
         <text name="rms_diagnostic_where_label" text="수리 장소:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="진단 장비를 연결한 이동식 또는 소유한 정비소, 또는 대리점"/>
+        <text name="rms_diagnostic_where_diagnostic" text="진단 카트가 있는 이동식 또는 소유한 정비소, 또는 대리점"/>
         <text name="rms_diagnostic_where_high_voltage" text="대리점"/>
         <text name="rms_diagnostic_note_inspection" text="이 코드는 기계가 측정한 내용을 알려 줄 뿐 고장 난 부품은 알려 주지 않습니다: 점검으로 찾습니다."/>
         <text name="rms_diagnostic_note_adblue" text="이 코드는 요소수 탱크 수위가 낮음을 알립니다: 요소수를 보충하면 지워집니다."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="카트를 기계에서 4 m 이내로 옮기십시오."/>
         <text name="rms_diagnostic_error_electronics" text="이 기계에는 판독할 제어 장치가 없습니다."/>
         <text name="rms_diagnostic_error_busy" text="이 기계에는 이미 다른 카트의 진단 장비가 연결되어 있습니다."/>
-        <text name="rms_diagnostic_error_unplugged" text="먼저 진단 장비를 기계에 연결하십시오."/>
+        <text name="rms_diagnostic_error_unplugged" text="케이블이 더 이상 이 기계에 연결되어 있지 않습니다."/>
+        <text name="rms_diagnostic_error_moved" text="그 사이에 케이블이 다른 기계에 연결되었습니다."/>
+        <text name="rms_diagnostic_plug_confirm" text="%s에 진단 장비 케이블을 연결하시겠습니까?"/>
+        <text name="rms_diagnostic_plug_move" text="케이블이 %s에 연결되어 있습니다. %s에 연결하시겠습니까?"/>
         <text name="rms_diagnostic_error_player_distance" text="걸어서 카트에 가까이 가십시오."/>
         <text name="rms_diagnostic_ecu_engine" text="엔진"/>
         <text name="rms_diagnostic_ecu_inverter" text="인버터"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="배터리 차단"/>
         <text name="rms_battery_isolator_restore" text="배터리 연결"/>
-        <text name="rms_battery_isolator_open" text="배터리가 차단되었습니다. 차량 앞에서 도보로 배터리 차단 스위치를 사용해 다시 연결하십시오."/>
+        <text name="rms_battery_isolator_open" text="배터리가 차단되었습니다. 도보로 차량을 바라보고 배터리 차단 스위치를 사용해 다시 연결하십시오."/>
         <text name="rms_battery_isolator_engine_running" text="배터리 차단 스위치를 조작하기 전에 엔진을 끄십시오."/>
         <text name="rms_battery_isolator_info" text="배터리 차단됨"/>
         <text name="rms_diagnostic_spn_4217" text="변속기 변속 솔레노이드 밸브"/>

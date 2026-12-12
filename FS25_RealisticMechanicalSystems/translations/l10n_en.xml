@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Mobile Workshop 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Sets whether the mobile workshop stays available at all hours."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Workshop Restrictions"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Sets whether equipment limits the mobile and personal workshops: electronics need the diagnostic tool connected, and the mobile workshop does no heavy dismantling or high-voltage work. Maintenance always remains possible."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Sets whether equipment limits the mobile and personal workshops: electronics need a Diagnostic Trolley with its tool in the workshop area, and the mobile workshop does no heavy dismantling or high-voltage work. Maintenance always remains possible."/>
         <text name="rms_ownWorkshopAvailable_label" text="Personal Workshop 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Sets whether your personal workshop stays open at all hours."/>
         <text name="rms_instantInspection_label" text="Instant Inspection"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="A mobile workshop does no repainting. It is done at the dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Only the dealer does fluid top-ups. Elsewhere, pour them from a container."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Use an equipped workshop."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Connect a trolley's diagnostic tool to the machine. Diagnostic Trolley: shop, Maintenance category."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Bring a Diagnostic Trolley with its diagnostic tool into the workshop area. Diagnostic Trolley: shop, Maintenance category."/>
+        <text name="rms_workshop_diagnostic_busy" text="Choose this machine in the diagnostic tool, or bring another Diagnostic Trolley."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Electronic diagnostics required"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Trolley's diagnostic tool plugged into another machine"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Dismantling or specialist equipment required"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Qualified high-voltage technician required"/>
         <text name="rms_ws_status_in_progress_format" text="%s in progress until %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Faulty part:"/>
         <text name="rms_diagnostic_repair_time_label" text="Repair time:"/>
         <text name="rms_diagnostic_where_label" text="Where to repair:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Mobile or personal workshop with the tool connected, or dealer"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Mobile or personal workshop with a Diagnostic Trolley, or dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
         <text name="rms_diagnostic_note_inspection" text="This code tells what the machine measures, not which part is at fault: an inspection finds it."/>
         <text name="rms_diagnostic_note_adblue" text="This code tells the AdBlue tank is low: refilling AdBlue clears it."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Move the trolley within 4 m of the machine."/>
         <text name="rms_diagnostic_error_electronics" text="This machine has no controller to read."/>
         <text name="rms_diagnostic_error_busy" text="Another trolley's tool is already connected to this machine."/>
-        <text name="rms_diagnostic_error_unplugged" text="Connect the tool to a machine first."/>
+        <text name="rms_diagnostic_error_unplugged" text="The cable is no longer plugged into this machine."/>
+        <text name="rms_diagnostic_error_moved" text="The cable moved to another machine in the meantime."/>
+        <text name="rms_diagnostic_plug_confirm" text="Plug the tool's cable into: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="The cable is plugged into: %s. Plug it into: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Approach the trolley on foot."/>
         <text name="rms_diagnostic_ecu_engine" text="Engine"/>
         <text name="rms_diagnostic_ecu_inverter" text="Inverter"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Disconnect the battery"/>
         <text name="rms_battery_isolator_restore" text="Reconnect the battery"/>
-        <text name="rms_battery_isolator_open" text="Battery disconnected. Reconnect it at the battery disconnect switch, on foot in front of the vehicle."/>
+        <text name="rms_battery_isolator_open" text="Battery disconnected. Reconnect it at the battery disconnect switch, on foot, facing the vehicle."/>
         <text name="rms_battery_isolator_engine_running" text="Stop the engine before operating the battery disconnect switch."/>
         <text name="rms_battery_isolator_info" text="Battery disconnected"/>
         <text name="rms_diagnostic_spn_4217" text="Transmission Shift Solenoid Valve"/>

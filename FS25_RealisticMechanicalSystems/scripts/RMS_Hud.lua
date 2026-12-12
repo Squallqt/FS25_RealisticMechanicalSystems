@@ -808,7 +808,7 @@ function RMS_Hud.getReading(vehicle, spec, id)
         local temperature = math.min(spec.transmissionTemperature, RMS_Config.THERMAL.OIL_GAUGE_MAX)
         return string.format("%.0f", g_i18n:getTemperature(temperature)), g_i18n:getTemperatureUnit()
     end
-    return formatTenths(spec.batteryIsolated and 0 or spec.systemVoltageV), "V"
+    return formatTenths(RMS_Electrical.getCircuitVoltage(vehicle)), "V"
 end
 
 ---Returns the water gauge's figure and unit

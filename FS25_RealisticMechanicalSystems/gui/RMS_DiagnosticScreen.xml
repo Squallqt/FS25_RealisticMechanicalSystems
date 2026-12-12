@@ -49,9 +49,7 @@
                 <Bitmap profile="rms_diagNavIcon" imageSliceId="rms_Diagnostic.home" />
             </Button>
             <Text profile="rms_diagPath" id="pathText" />
-            <Button profile="rms_diagNavIconButton" id="cableButton" position="1170px -56px" onClick="onClickUnplug">
-                <Bitmap profile="rms_diagNavIcon" id="cableIcon" imageSliceId="rms_Diagnostic.cable" />
-            </Button>
+            <Bitmap profile="rms_diagIconGrey" id="cableIcon" position="1176px -69px" size="28px 28px" imageSliceId="rms_Diagnostic.cable" />
             <Button profile="rms_diagConnectButton" id="connectButton" onClick="onClickConnect">
                 <Bitmap profile="rms_diagConnectButtonBg" />
                 <Bitmap profile="rms_diagConnectIcon" />

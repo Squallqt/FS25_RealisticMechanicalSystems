@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Liikkuva korjaamo 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Määrittää, onko liikkuva korjaamo käytettävissä kaikkina vuorokaudenaikoina."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Korjaamojen rajoitukset"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Määrittää, rajoittaako varustus liikkuvaa ja omaa korjaamoa: elektroniikka vaatii kytketyn vianmäärityslaitteen, eikä liikkuva korjaamo tee raskasta purkamista tai suurjännitetöitä. Huollot ovat aina mahdollisia."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Määrittää, rajoittaako varustus liikkuvaa ja omaa korjaamoa: elektroniikka vaatii vianmäärityskärryn laitteineen korjaamon alueella, eikä liikkuva korjaamo tee raskasta purkamista tai suurjännitetöitä. Huollot ovat aina mahdollisia."/>
         <text name="rms_ownWorkshopAvailable_label" text="Oma korjaamo 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Määrittää, onko oma korjaamosi auki kaikkina vuorokaudenaikoina."/>
         <text name="rms_instantInspection_label" text="Välitön tarkastus"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Liikkuva korjaamo ei tee maalausta. Se tehdään jälleenmyyjällä."/>
         <text name="rms_ws_reason_refill_dealer" text="Vain jälleenmyyjä tekee nesteiden täydennyksen. Muualla se tehdään kanisterilla."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Käytä varusteltua korjaamoa."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Kytke kärryn vianmäärityslaite koneeseen. Vianmäärityskärry: kaupan Huolto-luokka."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Tuo vianmäärityskärry ja sen laite korjaamon alueelle. Vianmäärityskärry: kaupan Huolto-luokka."/>
+        <text name="rms_workshop_diagnostic_busy" text="Valitse tämä kone vianmäärityslaitteessa tai tuo toinen vianmäärityskärry."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektroninen diagnostiikka vaaditaan"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Kärryn vianmäärityslaite kytketty toiseen koneeseen"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Purkaminen tai erikoistyökalut vaaditaan"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Suurjännitepätevä asentaja vaaditaan"/>
         <text name="rms_ws_status_in_progress_format" text="%s käynnissä %s asti"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Vikaantunut osa:"/>
         <text name="rms_diagnostic_repair_time_label" text="Korjausaika:"/>
         <text name="rms_diagnostic_where_label" text="Korjauspaikka:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Liikkuva tai oma korjaamo vianmäärityslaite kytkettynä, tai jälleenmyyjä"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Liikkuva tai oma korjaamo vianmäärityskärryn kanssa, tai jälleenmyyjä"/>
         <text name="rms_diagnostic_where_high_voltage" text="Jälleenmyyjä"/>
         <text name="rms_diagnostic_note_inspection" text="Tämä koodi kertoo, mitä kone mittaa, ei sitä, mikä osa on viallinen: tarkastus löytää sen."/>
         <text name="rms_diagnostic_note_adblue" text="Tämä koodi ilmoittaa AdBlue-säiliön matalasta pinnasta: AdBlue-tankkaus poistaa sen."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Siirrä kärry alle 4 m:n päähän koneesta."/>
         <text name="rms_diagnostic_error_electronics" text="Tässä koneessa ei ole luettavaa ohjausyksikköä."/>
         <text name="rms_diagnostic_error_busy" text="Toisen kärryn vianmäärityslaite on jo kytketty tähän koneeseen."/>
-        <text name="rms_diagnostic_error_unplugged" text="Kytke vianmäärityslaite ensin koneeseen."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kaapeli ei ole enää kytkettynä tähän koneeseen."/>
+        <text name="rms_diagnostic_error_moved" text="Kaapeli on sillä välin kytketty toiseen koneeseen."/>
+        <text name="rms_diagnostic_plug_confirm" text="Kytketäänkö vianmäärityslaitteen kaapeli koneeseen: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kaapeli on kytketty koneeseen: %s. Kytketäänkö se koneeseen: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Siirry kärryn luo jalan."/>
         <text name="rms_diagnostic_ecu_engine" text="Moottori"/>
         <text name="rms_diagnostic_ecu_inverter" text="Invertteri"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Katkaise akun virta"/>
         <text name="rms_battery_isolator_restore" text="Kytke akun virta"/>
-        <text name="rms_battery_isolator_open" text="Akun virta on katkaistu. Kytke se takaisin päävirtakytkimestä, jalan ajoneuvon edessä."/>
+        <text name="rms_battery_isolator_open" text="Akun virta on katkaistu. Kytke se takaisin päävirtakytkimestä jalan ja kasvot ajoneuvoon päin."/>
         <text name="rms_battery_isolator_engine_running" text="Sammuta moottori ennen päävirtakytkimen käyttöä."/>
         <text name="rms_battery_isolator_info" text="Akun virta katkaistu"/>
         <text name="rms_diagnostic_spn_4217" text="Vaihteiston vaihtomagneettiventtiili"/>

@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Officina mobile 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Stabilisce se l'officina mobile resta disponibile a qualsiasi ora."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Restrizioni delle officine"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilisce se le attrezzature limitano l'officina mobile e quella personale: l'elettronica richiede lo strumento di diagnosi collegato, e l'officina mobile non esegue smontaggi pesanti né lavori ad alta tensione. La manutenzione resta sempre possibile."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilisce se le attrezzature limitano l'officina mobile e quella personale: l'elettronica richiede un carrello di diagnosi con il suo strumento nell'area dell'officina, e l'officina mobile non esegue smontaggi pesanti né lavori ad alta tensione. La manutenzione resta sempre possibile."/>
         <text name="rms_ownWorkshopAvailable_label" text="Officina propria 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Stabilisce se la tua officina personale resta aperta a qualsiasi ora."/>
         <text name="rms_instantInspection_label" text="Ispezione istantanea"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Un'officina mobile non esegue verniciature. Si eseguono dal concessionario."/>
         <text name="rms_ws_reason_refill_dealer" text="Solo il concessionario esegue il rabbocco dei fluidi. Altrove si fa con la tanica."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Usa un'officina attrezzata."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Collega alla macchina lo strumento di diagnosi di un carrello. Carrello di diagnosi: negozio, categoria Manutenzione."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Porta nell'area dell'officina un carrello di diagnosi con il suo strumento. Carrello di diagnosi: negozio, categoria Manutenzione."/>
+        <text name="rms_workshop_diagnostic_busy" text="Scegli questa macchina nello strumento di diagnosi, oppure porta un altro carrello di diagnosi."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnosi elettronica necessaria"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Strumento del carrello collegato a un'altra macchina"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Smontaggio o attrezzatura specializzata necessari"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Tecnico abilitato all'alta tensione necessario"/>
         <text name="rms_ws_status_in_progress_format" text="%s in corso fino alle %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Componente coinvolto:"/>
         <text name="rms_diagnostic_repair_time_label" text="Tempo di riparazione:"/>
         <text name="rms_diagnostic_where_label" text="Dove ripararlo:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Officina mobile o propria con lo strumento collegato, oppure concessionario"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Officina mobile o propria con un carrello di diagnosi, oppure concessionario"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concessionario"/>
         <text name="rms_diagnostic_note_inspection" text="Questo codice dice cosa misura la macchina, non quale componente è guasto: un'ispezione lo trova."/>
         <text name="rms_diagnostic_note_adblue" text="Questo codice segnala il serbatoio AdBlue basso: il rifornimento di AdBlue lo cancella."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Avvicina il carrello entro 4 m dalla macchina."/>
         <text name="rms_diagnostic_error_electronics" text="Questa macchina non ha una centralina da leggere."/>
         <text name="rms_diagnostic_error_busy" text="Lo strumento di un altro carrello è già collegato a questa macchina."/>
-        <text name="rms_diagnostic_error_unplugged" text="Collega prima lo strumento a una macchina."/>
+        <text name="rms_diagnostic_error_unplugged" text="Il cavo non è più collegato a questa macchina."/>
+        <text name="rms_diagnostic_error_moved" text="Nel frattempo il cavo è stato collegato a un'altra macchina."/>
+        <text name="rms_diagnostic_plug_confirm" text="Collegare il cavo dello strumento a: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Il cavo è collegato a: %s. Collegarlo a: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Avvicinati al carrello a piedi."/>
         <text name="rms_diagnostic_ecu_engine" text="Motore"/>
         <text name="rms_diagnostic_ecu_inverter" text="Inverter"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Scollegare la batteria"/>
         <text name="rms_battery_isolator_restore" text="Ricollegare la batteria"/>
-        <text name="rms_battery_isolator_open" text="Batteria scollegata. Ricollegala con lo staccabatteria, a piedi davanti al veicolo."/>
+        <text name="rms_battery_isolator_open" text="Batteria scollegata. Ricollegala con lo staccabatteria, a piedi, rivolto verso il veicolo."/>
         <text name="rms_battery_isolator_engine_running" text="Spegni il motore prima di azionare lo staccabatteria."/>
         <text name="rms_battery_isolator_info" text="Batteria scollegata"/>
         <text name="rms_diagnostic_spn_4217" text="Elettrovalvola di cambio della trasmissione"/>

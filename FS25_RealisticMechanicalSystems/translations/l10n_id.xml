@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Bengkel Bergerak 24 Jam"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Mengatur apakah bengkel bergerak tetap tersedia setiap saat."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Pembatasan Bengkel"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Mengatur apakah peralatan membatasi bengkel bergerak dan pribadi: pekerjaan elektronik perlu alat diagnostik terhubung, dan bengkel bergerak tidak melakukan pembongkaran berat atau pekerjaan tegangan tinggi. Perawatan selalu dapat dilakukan."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Mengatur apakah peralatan membatasi bengkel bergerak dan pribadi: pekerjaan elektronik perlu Troli Diagnostik beserta alatnya di area bengkel, dan bengkel bergerak tidak melakukan pembongkaran berat atau pekerjaan tegangan tinggi. Perawatan selalu dapat dilakukan."/>
         <text name="rms_ownWorkshopAvailable_label" text="Bengkel Pribadi 24 Jam"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Mengatur apakah bengkel pribadimu tetap buka setiap saat."/>
         <text name="rms_instantInspection_label" text="Inspeksi Seketika"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Bengkel bergerak tidak melakukan pengecatan. Pengecatan dilakukan di dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Hanya dealer yang melakukan penambahan fluida. Di tempat lain, dilakukan dengan wadah."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gunakan bengkel yang lengkap."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Hubungkan alat diagnostik dari troli ke mesin. Troli Diagnostik: toko, kategori Perawatan."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Bawa Troli Diagnostik beserta alatnya ke area bengkel. Troli Diagnostik: toko, kategori Perawatan."/>
+        <text name="rms_workshop_diagnostic_busy" text="Pilih mesin ini di alat diagnostik, atau bawa Troli Diagnostik lain."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnosis elektronik diperlukan"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Alat troli terhubung ke mesin lain"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Pembongkaran atau alat khusus diperlukan"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Teknisi bersertifikat tegangan tinggi diperlukan"/>
         <text name="rms_ws_status_in_progress_format" text="%s berlangsung hingga %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Komponen Bermasalah:"/>
         <text name="rms_diagnostic_repair_time_label" text="Waktu Perbaikan:"/>
         <text name="rms_diagnostic_where_label" text="Tempat Perbaikan:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Bengkel bergerak atau pribadi dengan alat terhubung, atau dealer"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Bengkel bergerak atau pribadi dengan Troli Diagnostik, atau dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
         <text name="rms_diagnostic_note_inspection" text="Kode ini menunjukkan apa yang diukur mesin, bukan komponen yang rusak: inspeksi akan menemukannya."/>
         <text name="rms_diagnostic_note_adblue" text="Kode ini menandakan tangki AdBlue rendah: mengisi ulang AdBlue menghapusnya."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Dekatkan troli hingga kurang dari 4 m dari mesin."/>
         <text name="rms_diagnostic_error_electronics" text="Mesin ini tidak memiliki unit kontrol untuk dibaca."/>
         <text name="rms_diagnostic_error_busy" text="Alat dari troli lain sudah terhubung ke mesin ini."/>
-        <text name="rms_diagnostic_error_unplugged" text="Hubungkan alat ke mesin terlebih dahulu."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kabel tidak lagi terhubung ke mesin ini."/>
+        <text name="rms_diagnostic_error_moved" text="Sementara itu, kabel telah dihubungkan ke mesin lain."/>
+        <text name="rms_diagnostic_plug_confirm" text="Hubungkan kabel alat ke: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kabel terhubung ke: %s. Hubungkan ke: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Dekati troli dengan berjalan kaki."/>
         <text name="rms_diagnostic_ecu_engine" text="Mesin"/>
         <text name="rms_diagnostic_ecu_inverter" text="Inverter"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Putuskan baterai"/>
         <text name="rms_battery_isolator_restore" text="Sambungkan baterai"/>
-        <text name="rms_battery_isolator_open" text="Baterai terputus. Sambungkan kembali dengan sakelar pemutus baterai, dengan berjalan kaki di depan kendaraan."/>
+        <text name="rms_battery_isolator_open" text="Baterai terputus. Sambungkan kembali dengan sakelar pemutus baterai, dengan berjalan kaki dan menghadap kendaraan."/>
         <text name="rms_battery_isolator_engine_running" text="Matikan mesin sebelum menggunakan sakelar pemutus baterai."/>
         <text name="rms_battery_isolator_info" text="Baterai terputus"/>
         <text name="rms_diagnostic_spn_4217" text="Katup Solenoid Pemindah Transmisi"/>

@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Oficina móvel 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Define se a oficina móvel permanece disponível a qualquer hora."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Restrições das oficinas"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Define se o equipamento limita as oficinas móvel e própria: a eletrónica exige o equipamento de diagnóstico ligado, e a oficina móvel não faz desmontagens pesadas nem trabalhos de alta tensão. A manutenção é sempre possível."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Define se o equipamento limita as oficinas móvel e própria: a eletrónica exige um carrinho de diagnóstico com o seu equipamento na zona da oficina, e a oficina móvel não faz desmontagens pesadas nem trabalhos de alta tensão. A manutenção é sempre possível."/>
         <text name="rms_ownWorkshopAvailable_label" text="Oficina própria 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Define se a tua própria oficina permanece aberta a qualquer hora."/>
         <text name="rms_instantInspection_label" text="Inspeção instantânea"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Uma oficina móvel não faz pintura. Faz-se no concessionário."/>
         <text name="rms_ws_reason_refill_dealer" text="Só o concessionário faz o atesto de fluidos. Noutro local, faz-se com o bidão."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Utilize uma oficina equipada."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Liga o equipamento de diagnóstico de um carrinho à máquina. Carrinho de diagnóstico: loja, categoria Manutenção."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Leva um carrinho de diagnóstico com o seu equipamento para a zona da oficina. Carrinho de diagnóstico: loja, categoria Manutenção."/>
+        <text name="rms_workshop_diagnostic_busy" text="Escolhe esta máquina no equipamento de diagnóstico, ou leva outro carrinho de diagnóstico."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnóstico eletrónico necessário"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Equipamento do carrinho ligado a outra máquina"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Desmontagem ou ferramentas especializadas necessárias"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Técnico habilitado em alta tensão necessário"/>
         <text name="rms_ws_status_in_progress_format" text="%s em curso até %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Peça afetada:"/>
         <text name="rms_diagnostic_repair_time_label" text="Tempo de reparação:"/>
         <text name="rms_diagnostic_where_label" text="Onde reparar:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Oficina móvel ou própria com o equipamento ligado, ou concessionário"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Oficina móvel ou própria com um carrinho de diagnóstico, ou concessionário"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concessionário"/>
         <text name="rms_diagnostic_note_inspection" text="Este código indica o que a máquina mede, não a peça afetada: uma inspeção a encontra."/>
         <text name="rms_diagnostic_note_adblue" text="Este código indica depósito de AdBlue baixo: abastecer AdBlue apaga-o."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Aproxima o carrinho a menos de 4 m da máquina."/>
         <text name="rms_diagnostic_error_electronics" text="Esta máquina não tem unidade de controlo para ler."/>
         <text name="rms_diagnostic_error_busy" text="O equipamento de outro carrinho já está ligado a esta máquina."/>
-        <text name="rms_diagnostic_error_unplugged" text="Liga primeiro o equipamento a uma máquina."/>
+        <text name="rms_diagnostic_error_unplugged" text="O cabo já não está ligado a esta máquina."/>
+        <text name="rms_diagnostic_error_moved" text="Entretanto, o cabo foi ligado a outra máquina."/>
+        <text name="rms_diagnostic_plug_confirm" text="Ligar o cabo do equipamento a: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="O cabo está ligado a: %s. Ligá-lo a: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Aproxima-te do carrinho a pé."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="Inversor"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Desligar a bateria"/>
         <text name="rms_battery_isolator_restore" text="Voltar a ligar a bateria"/>
-        <text name="rms_battery_isolator_open" text="Bateria desligada. Volta a ligá-la no corta-corrente, a pé à frente do veículo."/>
+        <text name="rms_battery_isolator_open" text="Bateria desligada. Volta a ligá-la no corta-corrente, a pé, virado para o veículo."/>
         <text name="rms_battery_isolator_engine_running" text="Desliga o motor antes de acionar o corta-corrente."/>
         <text name="rms_battery_isolator_info" text="Bateria desligada"/>
         <text name="rms_diagnostic_spn_4217" text="Eletroválvula de mudança da transmissão"/>

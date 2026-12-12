@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Mobilny warsztat 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Określa, czy warsztat mobilny pozostaje dostępny o każdej porze."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Ograniczenia warsztatów"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Określa, czy wyposażenie ogranicza warsztat mobilny i własny: elektronika wymaga podłączonego urządzenia diagnostycznego, a warsztat mobilny nie wykonuje ciężkiego demontażu ani prac przy wysokim napięciu. Konserwacja jest zawsze możliwa."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Określa, czy wyposażenie ogranicza warsztat mobilny i własny: elektronika wymaga wózka diagnostycznego z urządzeniem w strefie warsztatu, a warsztat mobilny nie wykonuje ciężkiego demontażu ani prac przy wysokim napięciu. Konserwacja jest zawsze możliwa."/>
         <text name="rms_ownWorkshopAvailable_label" text="Własny warsztat 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Określa, czy twój własny warsztat pozostaje otwarty o każdej porze."/>
         <text name="rms_instantInspection_label" text="Natychmiastowy przegląd"/>
@@ -140,8 +140,11 @@
         <text name="rms_ws_reason_bodywork_mobile" text="Mobilny warsztat nie wykonuje lakierowania. Wykonuje je dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Tylko dealer uzupełnia płyny. Gdzie indziej robi się to kanistrem."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Skorzystaj z wyposażonego warsztatu."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Podłącz do maszyny urządzenie diagnostyczne wózka. Wózek diagnostyczny: sklep, kategoria Obsługa techniczna."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Ustaw wózek diagnostyczny z urządzeniem w strefie warsztatu. Wózek diagnostyczny: sklep, kategoria Obsługa techniczna."/>
+        <text name="rms_workshop_diagnostic_busy" text="Wybierz tę maszynę w urządzeniu diagnostycznym albo ustaw inny wózek diagnostyczny."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Wymagana diagnostyka elektroniczna"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Urządzenie wózka podłączone do innej maszyny"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Wymagany demontaż lub narzędzia specjalistyczne"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Wymagany technik z uprawnieniami do wysokiego napięcia"/>
         <text name="rms_ws_status_in_progress_format" text="Czynność %s trwa do %s"/>
@@ -1141,7 +1144,7 @@
         <text name="rms_diagnostic_part_label" text="Uszkodzona część:"/>
         <text name="rms_diagnostic_repair_time_label" text="Czas naprawy:"/>
         <text name="rms_diagnostic_where_label" text="Gdzie naprawić:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Warsztat mobilny lub własny z podłączonym urządzeniem diagnostycznym albo dealer"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Warsztat mobilny lub własny z wózkiem diagnostycznym albo dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
         <text name="rms_diagnostic_note_inspection" text="Ten kod mówi, co mierzy maszyna, a nie która część jest uszkodzona: znajdzie ją przegląd."/>
         <text name="rms_diagnostic_note_adblue" text="Ten kod zgłasza niski poziom w zbiorniku AdBlue: uzupełnienie AdBlue go kasuje."/>
@@ -1151,7 +1154,10 @@
         <text name="rms_diagnostic_error_distance" text="Przesuń wózek na odległość poniżej 4 m od maszyny."/>
         <text name="rms_diagnostic_error_electronics" text="Ta maszyna nie ma sterownika do odczytu."/>
         <text name="rms_diagnostic_error_busy" text="Do tej maszyny jest już podłączone urządzenie diagnostyczne innego wózka."/>
-        <text name="rms_diagnostic_error_unplugged" text="Najpierw podłącz urządzenie diagnostyczne do maszyny."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kabel nie jest już podłączony do tej maszyny."/>
+        <text name="rms_diagnostic_error_moved" text="W międzyczasie kabel został podłączony do innej maszyny."/>
+        <text name="rms_diagnostic_plug_confirm" text="Podłączyć kabel urządzenia diagnostycznego do: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kabel jest podłączony do: %s. Podłączyć go do: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Podejdź do wózka pieszo."/>
         <text name="rms_diagnostic_ecu_engine" text="Silnik"/>
         <text name="rms_diagnostic_ecu_inverter" text="Falownik"/>
@@ -1269,7 +1275,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Odłącz akumulator"/>
         <text name="rms_battery_isolator_restore" text="Podłącz akumulator"/>
-        <text name="rms_battery_isolator_open" text="Akumulator odłączony. Podłącz go odłącznikiem akumulatora, pieszo przed pojazdem."/>
+        <text name="rms_battery_isolator_open" text="Akumulator odłączony. Podłącz go odłącznikiem akumulatora, pieszo, przodem do pojazdu."/>
         <text name="rms_battery_isolator_engine_running" text="Wyłącz silnik przed użyciem odłącznika akumulatora."/>
         <text name="rms_battery_isolator_info" text="Akumulator odłączony"/>
         <text name="rms_diagnostic_spn_4217" text="Elektrozawór zmiany biegów"/>
