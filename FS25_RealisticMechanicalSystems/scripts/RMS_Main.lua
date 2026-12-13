@@ -608,6 +608,19 @@ function RMS_Main.onVehicleWillSell(saleSystem, superFunc, vehicle)
     end
 end
 
+---Prices a drawn used offer as RMS will value its machine, the game's margin added
+-- @param table saleSystem used vehicle sale system
+-- @param function superFunc original function
+-- @return table? item used offer
+function RMS_Main.generateRandomVehicle(saleSystem, superFunc)
+    local item = superFunc(saleSystem)
+    local value = item ~= nil and RMS_Utils.getOfferValue(item) or nil
+    if value ~= nil then
+        item.price = math.floor(value * VehicleSaleSystem.BUYPRICE_FACTOR)
+    end
+    return item
+end
+
 ---Returns the used offer a sales file entry stands for
 -- @param table saleSystem used vehicle sale system
 -- @param table xmlFile sales file
@@ -842,6 +855,7 @@ ShopConfigScreen.setConfigPrice = Utils.overwrittenFunction(ShopConfigScreen.set
 EconomyManager.getBuyPrice = Utils.overwrittenFunction(EconomyManager.getBuyPrice, RMS_Main.getBuyPaintPrice)
 BuyVehicleData.writeStream = Utils.overwrittenFunction(BuyVehicleData.writeStream, RMS_Main.writeBuyVehicleDataPrice)
 BuyVehicleData.readStream = Utils.overwrittenFunction(BuyVehicleData.readStream, RMS_Main.readBuyVehicleDataPrice)
+VehicleSaleSystem.generateRandomVehicle = Utils.overwrittenFunction(VehicleSaleSystem.generateRandomVehicle, RMS_Main.generateRandomVehicle)
 VehicleSaleSystem.onVehicleWillSell = Utils.overwrittenFunction(VehicleSaleSystem.onVehicleWillSell, RMS_Main.onVehicleWillSell)
 VehicleSaleSystem.saveToXMLFile = Utils.overwrittenFunction(VehicleSaleSystem.saveToXMLFile, RMS_Main.saveVehicleSales)
 VehicleSaleSystem.loadFromXMLFile = Utils.overwrittenFunction(VehicleSaleSystem.loadFromXMLFile, RMS_Main.loadVehicleSales)

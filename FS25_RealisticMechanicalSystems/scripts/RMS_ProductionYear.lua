@@ -17,6 +17,7 @@ RMS_ProductionYear.SERIES_NAMES = {
 }
 
 local resolved = {}
+local newestYear = nil
 
 ---Returns the key of a store item in the year table
 -- @param table storeItem store item
@@ -90,6 +91,19 @@ function RMS_ProductionYear.getYear(storeItem)
     end
 
     return entry.year, entry.source
+end
+
+---Returns the age of a model, counted from the newest one known
+-- @param table storeItem store item
+-- @return integer age age (years)
+function RMS_ProductionYear.getModelAge(storeItem)
+    if newestYear == nil then
+        newestYear = RMS_ProductionYear.DEFAULT_YEAR
+        for _, year in pairs(RMS_ProductionYearData) do
+            newestYear = math.max(newestYear, year)
+        end
+    end
+    return newestYear - RMS_ProductionYear.getYear(storeItem)
 end
 
 ---Returns the production year, raised to the SCR era with AdBlue

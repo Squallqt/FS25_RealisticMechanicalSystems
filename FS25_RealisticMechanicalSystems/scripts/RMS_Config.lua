@@ -308,14 +308,38 @@ RMS_Config = {
             },
             TRACTOR_MEDIUM_POWER = 80,
             TRACTOR_LARGE_POWER = 150,
+            LIFE_HOURS = {
+                HARVESTERS = 3000, FORAGEHARVESTERS = 4000, BEETHARVESTERS = 1500, BEETLOADING = 1500, POTATOHARVESTING = 2500,
+                COTTONHARVESTERS = 3000, VEGETABLEHARVESTERS = 3000, SPINACHHARVESTERS = 3000, RICEHARVESTERS = 3000,
+                RICEPLANTERS = 3000, PEAHARVESTERS = 3000, GREENBEANHARVESTERS = 3000, GRAPEHARVESTERS = 3000,
+                OLIVEHARVESTERS = 3000, SUGARCANEHARVESTERS = 3000, MOWERS = 3000, COMBINEWINDROWER = 3000,
+                BALERSROUND = 3000, BALERSSQUARE = 3000,
+            },
+            NEW_PRICE_POWER = 160,
+            NEW_PRICES = {
+                TRACTOR          = { price = 149668, exponent = 1.02, economicLife = 15 },
+                HARVESTER        = { price = 99716,  exponent = 1.27, economicLife = 12 },
+                FORAGE_HARVESTER = { price = 171065, exponent = 0.68, economicLife = 12 },
+                WHEEL_LOADER     = { price = 161877, exponent = 0.81, economicLife = 12 },
+                TELEHANDLER      = { price = 147966, exponent = 0.12, economicLife = 12 },
+                SPRAYER          = { price = 195918, exponent = 0.83, economicLife = 12 },
+                TRUCK            = { price = 25920,  exponent = 1.31, economicLife = 12 },
+                CAR              = { price = 35890,  exponent = 0.56, economicLife = 12 },
+            },
+            NEW_PRICE_CATEGORIES = {
+                TRACTORSS = "TRACTOR", TRACTORSM = "TRACTOR", TRACTORSL = "TRACTOR", HARVESTERS = "HARVESTER",
+                FORAGEHARVESTERS = "FORAGE_HARVESTER", FRONTLOADERVEHICLES = "WHEEL_LOADER", WHEELLOADERVEHICLES = "WHEEL_LOADER",
+                TELELOADERVEHICLES = "TELEHANDLER", SPRAYERS = "SPRAYER", TRUCKS = "TRUCK", CARS = "CAR",
+            },
             PROFILE_CLASSES = {
                 HARVESTER = "COMBINE", FORAGE_HARVESTER = "COMBINE", ROOT_HARVESTER = "COMBINE",
                 SPECIALTY_HARVESTER = "COMBINE", SUGARCANE_HARVESTER = "COMBINE", MOWER = "OTHER_HARVEST",
                 SPRAYER = "OTHER_VEHICLE", LOADER_COMPACT = "OTHER_VEHICLE", WHEEL_LOADER = "OTHER_VEHICLE",
                 TELEHANDLER = "OTHER_VEHICLE", FORESTRY = "OTHER_VEHICLE", ROAD_LIGHT = "OTHER_VEHICLE",
-                ROAD_HEAVY = "OTHER_VEHICLE",
+                ROAD_HEAVY = "OTHER_VEHICLE", ROAD = "OTHER_VEHICLE",
             },
             NEW_SHARE = 0.85,
+            MIN_SHARE = 0.03,
         },
 
         CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE = 15,
@@ -709,7 +733,7 @@ RMS_Config = {
 
         PARTS_PRICE_MULTIPLIERS = {
             OEM         = 1.0,
-            USED        = 0.33,
+            USED        = 0.5,
             AFTERMARKET = 0.66,
         },
         REFERENCE_POWER = 160,
@@ -731,7 +755,6 @@ RMS_Config = {
             PREVENTIVE = 700,
         },
         REPAIR_REFERENCE_VALUE = 163100,
-        OVERHAUL_REFERENCE_VALUE = 32500,
 
         REPAIR_PRICE_MULTIPLIERS = {
             LOW    = 0.2,
@@ -739,9 +762,13 @@ RMS_Config = {
             HIGH   = 1.0,
         },
         OVERHAUL_PRICE_MULTIPLIERS = {
-            STANDARD = 0.5,
-            PARTIAL  = 0.6,
-            FULL     = 0.8,
+            STANDARD = 0.625,
+            PARTIAL  = 0.75,
+            FULL     = 1.0,
+        },
+        OVERHAUL_ASSEMBLIES = {
+            ELECTRIC_MOTOR_BEARING_WEAR = "ELECTRIC_MOTOR_WINDING_FAULT",
+            PARTICULATE_FILTER_ASH      = "PARTICULATE_FILTER_FAILURE",
         },
         OVERHAUL_MAX_PRICE_RATIO = 1.0,
     },

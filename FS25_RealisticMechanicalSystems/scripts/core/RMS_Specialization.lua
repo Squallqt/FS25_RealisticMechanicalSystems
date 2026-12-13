@@ -1337,14 +1337,15 @@ end
 ---Returns the price of the parts worn beyond an average machine
 -- @param table vehicle vehicle
 -- @param float hours operating hours
+-- @param table repairedParts true by part a repair already renews
 -- @return float price price
-function RealisticMechanicalSystems.getCatchUpPrice(vehicle, hours)
+function RealisticMechanicalSystems.getCatchUpPrice(vehicle, hours, repairedParts)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local average = getAverageMachineWear(vehicle, hours, "irregular")
     local price = 0
     for partId, averageWear in pairs(average) do
         local ahead = spec.partWear[partId] - averageWear
-        if ahead > 0 and spec.activeBreakdowns[partId] == nil then
+        if ahead > 0 and spec.activeBreakdowns[partId] == nil and not repairedParts[partId] then
             price = price + RealisticMechanicalSystems.getPartReplacementPrice(vehicle, partId) * math.min(ahead, 1)
         end
     end

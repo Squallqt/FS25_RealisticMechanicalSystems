@@ -2892,42 +2892,89 @@ function RMS_Utils.getGamePrice(realPrice)
     return realPrice * (EconomyManager.getCostMultiplier() / EconomyManager.COST_MULTIPLIER[EconomicDifficulty.NORMAL])
 end
 
----Returns the share of its price a machine keeps at an age and hours of work
--- @param table vehicle vehicle
+---Returns the value of a machine in average condition at its age and hours
+-- @param table storeItem store item
+-- @param float price price of the machine new, options included
+-- @param float power engine power (hp)
 -- @param float age age (years)
--- @param float workHours hours of work of a real machine
--- @return float share share of the price
-function RMS_Utils.getRemainingValueShare(vehicle, age, workHours)
+-- @param float hours hours of the hour meter
+-- @return float value value
+function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
     local C = RMS_Config.CORE.RESALE
-    local className = C.PROFILE_CLASSES[RMS_Fluids.getProfileName(vehicle)]
-    if className == nil then
-        local power = RMS_Fluids.getEnginePower(vehicle)
-        className = power < C.TRACTOR_MEDIUM_POWER and "TRACTOR_SMALL" or power <= C.TRACTOR_LARGE_POWER and "TRACTOR_MEDIUM" or "TRACTOR_LARGE"
-    end
-    local class = C.CLASSES[className]
+    local categoryName = RMS_Fluids.getStoreCategory(storeItem)
+    local profileName = RMS_Fluids.CATEGORY_PROFILES[categoryName]
+    local class = C.CLASSES[C.PROFILE_CLASSES[profileName]
+        or power < C.TRACTOR_MEDIUM_POWER and "TRACTOR_SMALL" or power <= C.TRACTOR_LARGE_POWER and "TRACTOR_MEDIUM" or "TRACTOR_LARGE"]
+    -- the hour meter spends a whole life, shorter on a harvester
+    local workHours = hours * RMS_Config.CORE.BASE_SYSTEMS_WEAR * (C.LIFE_HOURS[categoryName] or RMS_Config.CORE.MACHINE_LIFE_HOURS)
     local years = math.max(age, workHours / class.hoursPerYear)
     local hoursPerYear = years > 0 and workHours / years or class.hoursPerYear
-    local root = math.max(class.c1 - class.c2 * math.sqrt(years) - class.c3 * math.sqrt(hoursPerYear), 0)
-    return math.min(root * root, C.NEW_SHARE)
+
+    -- the shop price of an old model already is a used one: it starts down the curve of its new equivalent
+    local newPrice, startYears = price, 0
+    local equivalent = C.NEW_PRICES[C.NEW_PRICE_CATEGORIES[categoryName]]
+    if equivalent ~= nil and RMS_ProductionYear.getModelAge(storeItem) > equivalent.economicLife then
+        local equivalentPrice = equivalent.price * (power / C.NEW_PRICE_POWER) ^ equivalent.exponent
+        local drop = class.c1 - class.c3 * math.sqrt(class.hoursPerYear) - math.sqrt(price / equivalentPrice)
+        if drop > 0 then
+            newPrice, startYears = equivalentPrice, (drop / class.c2) ^ 2
+        end
+    end
+
+    local root = math.max(class.c1 - class.c2 * math.sqrt(startYears + years) - class.c3 * math.sqrt(hoursPerYear), 0)
+    return math.min(newPrice * root * root, price * C.NEW_SHARE)
 end
 
----Returns the market value of a machine, its repairs and repaint taken off
+---Returns the market value of a machine, its repairs taken off
 -- @param table vehicle vehicle
 -- @return float value value
 function RMS_Utils.getMarketValue(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.CORE
     local R = RealisticMechanicalSystems
     local price = vehicle:getPrice()
-    local hours = spec.realOperatingTime / 3600000
-    local share = RMS_Utils.getRemainingValueShare(vehicle, vehicle.age / Environment.PERIODS_IN_YEAR,
-        hours * C.BASE_SYSTEMS_WEAR * C.MACHINE_LIFE_HOURS)
-    local repaintPrice = (RMS_Bodywork.getPrice(vehicle, RMS_Bodywork.FULL, R.WORKSHOP.DEALER) or 0)
-        * math.sqrt(vehicle:getWearTotalAmount())
-    local repairPrice = vehicle:getServicePrice(R.STATUS.REPAIR, R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM, R.WORKSHOP.DEALER, true)
-    local overhaulPrice = vehicle:getServicePrice(R.STATUS.OVERHAUL, R.OVERHAUL_TYPES.FULL, nil, R.WORKSHOP.DEALER)
-    local deduction = math.min(repairPrice + R.getCatchUpPrice(vehicle, hours), overhaulPrice)
-    return math.max(price * share - deduction - repaintPrice, price * 0.03)
+    local hours = vehicle.spec_RealisticMechanicalSystems.realOperatingTime / 3600000
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    local power = RMS_Fluids.getStorePower(storeItem, vehicle.configurations) or RMS_Fluids.getEnginePower(vehicle)
+    local value = RMS_Utils.getAverageValue(storeItem, price, power, vehicle.age / Environment.PERIODS_IN_YEAR, hours)
+
+    local deduction, repairedParts = 0, {}
+    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM, R.WORKSHOP.DEALER, true)) do
+        deduction = deduction + line.price
+        for _, partId in ipairs(line.ownParts) do
+            repairedParts[partId] = true
+        end
+    end
+    deduction = deduction + R.getCatchUpPrice(vehicle, hours, repairedParts)
+    if deduction > 0 then
+        deduction = math.min(deduction, vehicle:getServicePrice(R.STATUS.OVERHAUL, R.OVERHAUL_TYPES.FULL, nil, R.WORKSHOP.DEALER))
+    end
+    return math.max(value - deduction, price * RMS_Config.CORE.RESALE.MIN_SHARE)
+end
+
+---Returns the value of a used offer the game draws, its machine in average condition
+-- @param table item used offer
+-- @return float? value value, nil for a machine RMS will not track or without announced power
+function RMS_Utils.getOfferValue(item)
+    local storeItem = g_storeManager:getItemByXMLFilename(item.xmlFilename)
+    StoreItemUtil.loadSpecsFromXML(storeItem)
+    if not storeItem.specs.reliability then
+        return nil
+    end
+
+    local set = storeItem.configurationSets[item.configSetIndex]
+    local configurations = set ~= nil and RMS_Utils.shallowCopy(set.configurations) or {}
+    for name, ids in pairs(item.boughtConfigurations) do
+        configurations[name] = next(ids)
+    end
+    local data = VehicleLoadingData.new()
+    data:setStoreItem(storeItem)
+    data:setConfigurations(configurations)
+    configurations = data:getConfigurations(storeItem.xmlFilename)
+    local power = RMS_Fluids.getStorePower(storeItem, configurations)
+    if power == nil then
+        return nil
+    end
+    return RMS_Utils.getAverageValue(storeItem, StoreItemUtil.getDefaultPrice(storeItem, configurations), power,
+        item.age / Environment.PERIODS_IN_YEAR, item.operatingTime / 3600000)
 end
 
 ---Returns the resale payment of the menu or the dealer

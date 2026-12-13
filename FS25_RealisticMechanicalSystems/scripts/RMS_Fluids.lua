@@ -229,15 +229,10 @@ local function getSpecSumpCircuit(spec, circuit)
     return circuit
 end
 
----Returns the first known store category of a vehicle
--- @param table vehicle vehicle
+---Returns the first known category of a store item
+-- @param table storeItem store item
 -- @return string category store category, upper case
-function RMS_Fluids.getVehicleCategory(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    if storeItem == nil then
-        return ""
-    end
-
+function RMS_Fluids.getStoreCategory(storeItem)
     for _, categoryName in ipairs(storeItem.categoryNames) do
         if RMS_Fluids.CATEGORY_PROFILES[categoryName] ~= nil then
             return categoryName
@@ -245,6 +240,28 @@ function RMS_Fluids.getVehicleCategory(vehicle)
     end
 
     return storeItem.categoryName
+end
+
+---Returns the first known store category of a vehicle
+-- @param table vehicle vehicle
+-- @return string category store category, upper case
+function RMS_Fluids.getVehicleCategory(vehicle)
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    return storeItem ~= nil and RMS_Fluids.getStoreCategory(storeItem) or ""
+end
+
+---Returns the power the shop announces for a configuration
+-- @param table storeItem store item
+-- @param table configurations configuration index by name
+-- @return float? power power (hp), nil when the shop announces none
+function RMS_Fluids.getStorePower(storeItem, configurations)
+    local motorItems = storeItem.configurations ~= nil and storeItem.configurations.motor or nil
+    local motorItem = motorItems ~= nil and motorItems[configurations.motor] or nil
+    if motorItem ~= nil and motorItem.power ~= nil then
+        return motorItem.power
+    end
+    StoreItemUtil.loadSpecsFromXML(storeItem)
+    return storeItem.specs.power
 end
 
 ---Returns the advertised power of the engine fitted

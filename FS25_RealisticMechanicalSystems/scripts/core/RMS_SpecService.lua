@@ -49,10 +49,10 @@ end
 -- @param table vehicle vehicle
 -- @param string breakdownId breakdown
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
--- @param string optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 -- @param string? workshopType workshop
 -- @return string repairType RealisticMechanicalSystems.REPAIR_TYPES
--- @return string partType RealisticMechanicalSystems.PART_TYPES
+-- @return string? partType RealisticMechanicalSystems.PART_TYPES
 function RealisticMechanicalSystems.getFaultRepairOptions(vehicle, breakdownId, optionOne, optionTwo, workshopType)
     if not RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault or vehicle:isWarrantyRepairCovered(workshopType, breakdownId) then
         return RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM, RealisticMechanicalSystems.PART_TYPES.OEM
@@ -64,11 +64,13 @@ end
 -- @param table vehicle vehicle
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
 -- @param string? workshopType workshop
+-- @param boolean? allBreakdowns true to take every fault the workshop can repair, known and picked or not
 -- @return table ids breakdown ids
-function RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType)
+function RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType, allBreakdowns)
     local ids = {}
     for id in pairs(vehicle:getActiveBreakdowns()) do
-        if getIsFaultInRepair(vehicle, id, optionOne, workshopType) then
+        if getIsFaultInRepair(vehicle, id, optionOne, workshopType)
+            or allBreakdowns and RealisticMechanicalSystems.getCanRepairFault(vehicle, id) then
             table.insert(ids, id)
         end
     end
@@ -173,14 +175,15 @@ end
 ---Lists the parts a repair replaces beside each fault's own part
 -- @param table vehicle vehicle
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
--- @param string optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 -- @param string? workshopType workshop
+-- @param boolean? allBreakdowns true to repair every fault the workshop can
 -- @return table parts breakdown ids by the fault whose repair replaces them, each part listed once
-function RealisticMechanicalSystems.getRepairReplacedParts(vehicle, optionOne, optionTwo, workshopType)
+function RealisticMechanicalSystems.getRepairReplacedParts(vehicle, optionOne, optionTwo, workshopType, allBreakdowns)
     local R = RealisticMechanicalSystems
     local spec = vehicle.spec_RealisticMechanicalSystems
     local partWear, listed, replaced = RMS_Utils.shallowCopy(spec.partWear), {}, {}
-    local queue = R.getRepairQueue(vehicle, optionOne, workshopType)
+    local queue = R.getRepairQueue(vehicle, optionOne, workshopType, allBreakdowns)
     local waiting = {}
     for id in pairs(spec.activeBreakdowns) do
         waiting[id] = true
@@ -650,7 +653,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param string breakdownId breakdown
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
--- @param string optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, optionTwo)
     if vehicle:getActiveBreakdowns()[breakdownId] == nil then
         return
@@ -672,10 +675,22 @@ local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, o
         local serviceScale = RMS_Config.CORE.REFERENCE_SERVICE_WEAR / RMS_Config.CORE.BASE_SERVICE_WEAR
         vehicle:suspendBreakdown(breakdownId, RMS_Config.CORE.REPEAT_BREAKDOWN_TIME * serviceScale * (random + 0.5))
     else
+        local R = RealisticMechanicalSystems
         local fault = vehicle:getActiveBreakdowns()[breakdownId]
         local stage, donorHours = fault.stage, fault.usedPartHours
-        local isPaid = not (vehicle:isWarrantyRepairCovered(spec.workshopType, breakdownId)
-            or RealisticMechanicalSystems.getIsUsedPartWarrantyCovered(vehicle, breakdownId, optionOne, optionTwo))
+        -- as the quote bills it: a cover pays the fault's own part, the factory warranty also what the fault broke,
+        -- the farm pays the other parts its stage breaks that no cover of their own pays, and they get their cover
+        local isUsedCovered = R.getIsUsedPartWarrantyCovered(vehicle, breakdownId, optionOne, optionTwo)
+        local isCovered = isUsedCovered or vehicle:isWarrantyRepairCovered(spec.workshopType, breakdownId)
+        local isAllCovered = isCovered and not isUsedCovered and R.getIsWithinWarrantyLimits(vehicle)
+        ---Tells whether the farm pays a part this repair fits
+        -- @param string partId part
+        -- @return boolean isPaid true when the farm pays it
+        local function getIsPartPaid(partId)
+            if not isCovered then return true end
+            local expiry = spec.partWarranty[partId]
+            return not isAllCovered and partId ~= breakdownId and (expiry == nil or vehicle.age >= expiry)
+        end
         vehicle:removeBreakdown(breakdownId)
 
         local wear = 0
@@ -685,7 +700,7 @@ local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, o
         local renewedParts = RealisticMechanicalSystems.getRepairFittedParts(vehicle, breakdownId, stage, optionOne, spec.partWear,
             function(partId) return vehicle:hasBreakdown(partId) end)
         for _, partId in ipairs(renewedParts) do
-            RealisticMechanicalSystems.recordPartWarranty(vehicle, partId, optionTwo, isPaid, donorHours)
+            RealisticMechanicalSystems.recordPartWarranty(vehicle, partId, optionTwo, getIsPartPaid(partId), donorHours)
             RealisticMechanicalSystems.markFittedPart(vehicle, partId, optionTwo)
             if spec.partWear[partId] ~= nil then
                 RealisticMechanicalSystems.setFittedPartWear(spec, partId, wear)
@@ -2086,6 +2101,75 @@ local function getBreakdownLinePrice(vehicle, breakdownId, stage, repairType, pa
         + getLabourPrice(RealisticMechanicalSystems.getRepairLabourHours(vehicle, breakdownId, repairType), workshopType)
 end
 
+local NO_ORDER = { carriers = {}, fitted = {}, index = {}, types = {} }
+
+---Returns which fault of an order bills each part, a part several faults break being fitted once
+-- @param table vehicle vehicle
+-- @param table ids breakdowns of the order, in their order
+-- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? workshopType workshop
+-- @return table order carriers (fault by part), fitted (parts set by fault), index (place by fault) and types (repair by fault)
+local function getPartCarriers(vehicle, ids, optionOne, optionTwo, workshopType)
+    local R, spec = RealisticMechanicalSystems, vehicle.spec_RealisticMechanicalSystems
+    local isWithinFactoryWarranty = R.getIsWithinWarrantyLimits(vehicle)
+    local carriers, ranks, replaced, fitted, index, types = {}, {}, {}, {}, {}, {}
+    for position, id in ipairs(ids) do
+        types[id] = R.getFaultRepairOptions(vehicle, id, optionOne, optionTwo, workshopType)
+        replaced[id] = types[id] ~= R.REPAIR_TYPES.LOW
+        fitted[id], index[id] = {}, position
+    end
+    -- a broken part left out of the order waits for its own repair, which bills it
+    for id in pairs(spec.activeBreakdowns) do
+        if not replaced[id] then
+            carriers[id], ranks[id] = id, math.huge
+        end
+    end
+    for _, id in ipairs(ids) do
+        if replaced[id] then
+            local isFactoryCovered = isWithinFactoryWarranty and vehicle:isWarrantyRepairCovered(workshopType, id)
+            local stage = RMS_Breakdowns.BreakdownRegistry[id].stages[spec.activeBreakdowns[id].stage]
+            local parts = { id, unpack(stage.renews or {}) }
+            for _, partId in ipairs(parts) do
+                -- the factory warranty pays for what a covered fault breaks, else a part goes with its own fault
+                local rank = isFactoryCovered and 2 or partId == id and 1 or 0
+                if spec.partWear[partId] ~= nil then
+                    fitted[id][partId] = true
+                    if ranks[partId] == nil or rank > ranks[partId] then
+                        carriers[partId], ranks[partId] = id, rank
+                    end
+                end
+            end
+        end
+    end
+    return { carriers = carriers, fitted = fitted, index = index, types = types }
+end
+
+---Tells whether a fault later in the order leaves its part to a kit an earlier fault fits: its advanced repair uses that kit
+-- @param table order order of the repair
+-- @param string breakdownId fault that fits the kit
+-- @param table group kit fitted
+-- @param string carrierId fault that owns the part
+-- @return boolean isFittedWithKit true when the kit bills the part, false when the part's own fault bills it
+local function getIsFittedWithKit(order, breakdownId, group, carrierId)
+    local R = RealisticMechanicalSystems
+    local carrierGroup = R.getRenewalGroup(carrierId)
+    return order.index[carrierId] ~= nil and order.index[carrierId] > order.index[breakdownId]
+        and order.types[carrierId] == R.REPAIR_TYPES.HIGH and carrierGroup ~= nil
+        and (carrierGroup == group or table.hasElement(group.parts, carrierGroup.parts[1]))
+end
+
+---Tells whether a fault pays a part another fault of the order owns: both fit the same kit, the first one pays it
+-- @param table order order of the repair
+-- @param string breakdownId fault priced
+-- @param string carrierId fault that owns the part
+-- @return boolean isPaying true when the fault priced pays it
+local function getIsPayingSharedKit(order, breakdownId, carrierId)
+    local carriers, fitted, index = order.carriers, order.fitted, order.index
+    return carriers[breakdownId] == breakdownId and carriers[carrierId] == carrierId and fitted[carrierId] ~= nil
+        and fitted[carrierId][breakdownId] == true and index[breakdownId] < index[carrierId]
+end
+
 ---Returns the parts a repair fits, split in the fault's own, its kit and the worn ones
 -- @param string breakdownId breakdown
 -- @param integer stage stage of the breakdown
@@ -2116,25 +2200,77 @@ end
 -- @param string workshopType workshop
 -- @param table added parts its repair replaces beyond its own, as the quote lists them
 -- @param table rebuilt kits an earlier fault of the order already paid
--- @return table costs labourHours, labour, parts, kit, worn, ownParts, kitParts, wornParts, partType, repairType
-local function getBreakdownCosts(vehicle, breakdownId, stage, repairType, partType, workshopType, added, rebuilt)
+-- @param table order order of the repair, from getPartCarriers
+-- @return table costs labourHours, labour, parts, kit, worn, others, ownParts, kitParts, wornParts, partType, repairType
+local function getBreakdownCosts(vehicle, breakdownId, stage, repairType, partType, workshopType, added, rebuilt, order)
     local R = RealisticMechanicalSystems
     local hours = R.getRepairLabourHours(vehicle, breakdownId, repairType)
     local share = getStagePartsShare(vehicle, breakdownId, stage)
+    local carriers = order.carriers
+    ---Tells whether another fault of the order pays a part
+    -- @param string partId part
+    -- @return boolean isPaidElsewhere true when another fault pays it
+    local function getIsPaidElsewhere(partId)
+        local carrier = carriers[partId]
+        return carrier ~= nil and carrier ~= breakdownId and not getIsPayingSharedKit(order, breakdownId, carrier)
+    end
+    -- the parts its stage fits besides its own, those another part's cover leaves to pay
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local ownShare, othersShare, uncoveredShare = getStagePartsShare(vehicle, breakdownId, 1), 0, 0
+    -- a quick fix fits no part
+    if repairType ~= R.REPAIR_TYPES.LOW then
+        for _, partId in ipairs(RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[stage].renews or {}) do
+            if spec.partWear[partId] ~= nil and not getIsPaidElsewhere(partId) then
+                local expiry = spec.partWarranty[partId]
+                othersShare = othersShare + getStagePartsShare(vehicle, partId, 1)
+                if expiry == nil or vehicle.age >= expiry then
+                    uncoveredShare = uncoveredShare + getStagePartsShare(vehicle, partId, 1)
+                end
+            end
+        end
+        for _, partId in ipairs({ breakdownId, unpack(RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[stage].renews or {}) }) do
+            if getIsPaidElsewhere(partId) then
+                share = math.max(share - getStagePartsShare(vehicle, partId, 1), 0)
+            end
+        end
+    end
     local costs = { labourHours = hours, labour = getLabourPrice(hours, workshopType), kit = 0, worn = 0, partType = partType,
         repairType = repairType }
     costs.ownParts, costs.kitParts, costs.wornParts = getAddedParts(breakdownId, stage, added)
+    -- the stage price shared out between its parts, as their own prices weigh
+    local fittedShare = ownShare + othersShare
+    costs.others = getPartsPrice(vehicle, fittedShare > 0 and share * uncoveredShare / fittedShare or 0, repairType, partType, workshopType)
     if repairType ~= R.REPAIR_TYPES.HIGH then
         costs.parts = getPartsPrice(vehicle, share, repairType, partType, workshopType)
         return costs
     end
-    local group = R.getRenewalGroup(breakdownId)
     -- a kit an earlier fault paid only adds what this stage broke beyond it
+    local group = R.getRenewalGroup(breakdownId)
     local kitShare = group ~= nil and group.price or 0
     local partsShare = rebuilt[group] and math.max(share - kitShare, 0) or share
     costs.parts = getPartsPrice(vehicle, partsShare, repairType, partType, workshopType)
     if group ~= nil and not rebuilt[group] then
         rebuilt[group] = true
+        local paidInKit = {}
+        for _, other in ipairs(RMS_Config.CORE.RENEWAL_GROUPS) do
+            -- the engine kit holds the head kit
+            if other ~= group and table.hasElement(group.parts, other.parts[1]) then
+                if rebuilt[other] then
+                    kitShare = kitShare - other.price
+                    for _, partId in ipairs(other.parts) do
+                        paidInKit[partId] = true
+                    end
+                end
+                rebuilt[other] = true
+            end
+        end
+        -- a part another fault owns leaves the kit, unless that fault comes later and its advanced repair uses this kit:
+        -- a covered fault is repaired without the kit and bills its own part, which its cover pays
+        for _, partId in ipairs(group.parts) do
+            if not paidInKit[partId] and getIsPaidElsewhere(partId) and not getIsFittedWithKit(order, breakdownId, group, carriers[partId]) then
+                kitShare = kitShare - getStagePartsShare(vehicle, partId, 1)
+            end
+        end
         costs.kit = getPartsPrice(vehicle, math.max(kitShare - share, 0), repairType, partType, workshopType)
     end
     local wornShare = 0
@@ -2156,15 +2292,56 @@ end
 local function getPaidPrice(vehicle, breakdownId, costs, repairType, partType, workshopType)
     local R = RealisticMechanicalSystems
     if R.getIsUsedPartWarrantyCovered(vehicle, breakdownId, repairType, partType) then
-        return costs.labour
+        return costs.labour + costs.others
     end
     if vehicle:isWarrantyRepairCovered(workshopType, breakdownId) then
+        -- the cover of one fitted part pays that part alone, the factory warranty what the fault broke
+        local others = R.getIsWithinWarrantyLimits(vehicle) and 0 or costs.others
         if workshopType == R.WORKSHOP.MOBILE then
-            return math.max(costs.labour - getLabourPrice(costs.labourHours, R.WORKSHOP.DEALER), 0)
+            return math.max(costs.labour - getLabourPrice(costs.labourHours, R.WORKSHOP.DEALER), 0) + others
         end
-        return 0
+        return others
     end
     return costs.labour + costs.parts + costs.kit + costs.worn
+end
+
+---Returns the share of the reference value an overhaul's parts cost, each part and kit fitted once
+-- @param table vehicle vehicle
+-- @param string? systemName RealisticMechanicalSystems.SYSTEMS of a partial overhaul, nil for every system
+-- @return float share share of the reference value (%)
+local function getOverhaulPartsShare(vehicle, systemName)
+    local R, remaining, share = RealisticMechanicalSystems, {}, 0
+    local onlySystemKey = systemName ~= nil and RMS_Utils.getSystemKey(R.SYSTEMS, systemName) or nil
+    for systemKey, systemParts in pairs(vehicle.spec_RealisticMechanicalSystems.systemParts) do
+        if onlySystemKey == nil or systemKey == onlySystemKey then
+            for _, partId in ipairs(systemParts) do
+                remaining[partId] = true
+            end
+        end
+    end
+    -- the engine kit, last of the list, holds the parts of the head kit
+    local groups = RMS_Config.CORE.RENEWAL_GROUPS
+    for index = #groups, 1, -1 do
+        local isWhole = true
+        for _, partId in ipairs(groups[index].parts) do
+            isWhole = isWhole and remaining[partId] == true
+        end
+        if isWhole then
+            share = share + groups[index].price
+            for _, partId in ipairs(groups[index].parts) do
+                remaining[partId] = nil
+            end
+        end
+    end
+    for partId, assemblyId in pairs(RMS_Config.MAINTENANCE.OVERHAUL_ASSEMBLIES) do
+        if remaining[assemblyId] then
+            remaining[partId] = nil
+        end
+    end
+    for partId in pairs(remaining) do
+        share = share + getStagePartsShare(vehicle, partId, 1)
+    end
+    return share
 end
 
 ---Returns the price of a service
@@ -2172,7 +2349,7 @@ end
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo second option of the service
 -- @param string? workshopTypeOverride workshop, nil for the vehicle's
--- @param boolean? allBreakdowns true to price every breakdown a repair may pick
+-- @param boolean? allBreakdowns true to price every fault the workshop can repair, the preventive parts left out
 -- @return float price price
 function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, optionTwo, workshopTypeOverride, allBreakdowns)
     if not maintenanceType then
@@ -2194,8 +2371,6 @@ function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, 
     end
 
     local workshopType = workshopTypeOverride or spec.workshopType
-    local workshopKey = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.WORKSHOP, workshopType)
-    local ownWorkshopDiscount = RMS_Config.WORKSHOP.PRICE_MULTIPLIERS[workshopKey] or 1.0
 
     if maintenanceType == RealisticMechanicalSystems.STATUS.INSPECTION then
         return getLabourPrice(RealisticMechanicalSystems.getServiceWorkHours(self, maintenanceType, optionOne), workshopType)
@@ -2209,16 +2384,13 @@ function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, 
 
     elseif maintenanceType == RealisticMechanicalSystems.STATUS.OVERHAUL then
         local key = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.OVERHAUL_TYPES, optionOne)
-        local share = C.OVERHAUL_PRICE_MULTIPLIERS[key]
-        if optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-            local systemWeight = RMS_Utils.getEffectiveSystemWeight(self, optionTwo, RealisticMechanicalSystems.SYSTEMS)
-            if systemWeight <= 0 then
-                return 0
-            end
-            share = share * systemWeight
+        local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
+        local share = C.OVERHAUL_PRICE_MULTIPLIERS[key] * getOverhaulPartsShare(self, isPartial and optionTwo or nil)
+        if share <= 0 then
+            return 0
         end
-        local overhaulPrice = getBilledPrice(share * C.OVERHAUL_REFERENCE_VALUE * getSizeScale(self, C.PARTS_POWER_EXPONENT, "parts")
-            * ownWorkshopDiscount)
+        local overhaulPrice = getPartsPrice(self, share, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM,
+            RealisticMechanicalSystems.PART_TYPES.OEM, workshopType)
         overhaulPrice = overhaulPrice + getLabourPrice(
             RealisticMechanicalSystems.getServiceWorkHours(self, maintenanceType, optionOne, optionTwo), workshopType)
         return math.min(math.max(overhaulPrice, 100), price * C.OVERHAUL_MAX_PRICE_RATIO)
@@ -2263,20 +2435,14 @@ end
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
 -- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 -- @param string? workshopTypeOverride workshop, nil for the vehicle's
--- @param boolean? allBreakdowns true to price every breakdown a repair may pick
+-- @param boolean? allBreakdowns true to price every fault the workshop can repair, the preventive parts left out
 -- @return table lines costs of each repaired breakdown sorted by id, then of the preventive parts
 function RealisticMechanicalSystems:getRepairPriceLines(optionOne, optionTwo, workshopTypeOverride, allBreakdowns)
     local R = RealisticMechanicalSystems
     local workshopType = workshopTypeOverride or self.spec_RealisticMechanicalSystems.workshopType
-    local ids = {}
-    for id in pairs(self:getActiveBreakdowns()) do
-        if getIsFaultInRepair(self, id, optionOne, workshopType) or (allBreakdowns and R.getCanRepairFault(self, id)) then
-            table.insert(ids, id)
-        end
-    end
-    table.sort(ids)
-
-    local replaced, rebuilt, lines = R.getRepairReplacedParts(self, optionOne, optionTwo, workshopType), {}, {}
+    local ids = R.getRepairQueue(self, optionOne, workshopType, allBreakdowns)
+    local order = getPartCarriers(self, ids, optionOne, optionTwo, workshopType)
+    local replaced, rebuilt, lines = R.getRepairReplacedParts(self, optionOne, optionTwo, workshopType, allBreakdowns), {}, {}
     for _, id in ipairs(ids) do
         local repairType, partType = R.getFaultRepairOptions(self, id, optionOne, optionTwo, workshopType)
         local isCovered, reason = self:isWarrantyRepairCovered(workshopType, id)
@@ -2284,13 +2450,13 @@ function RealisticMechanicalSystems:getRepairPriceLines(optionOne, optionTwo, wo
             isCovered, reason = true, "used"
         end
         local costs = getBreakdownCosts(self, id, self:getActiveBreakdowns()[id].stage, repairType, partType, workshopType,
-            replaced[id] or {}, rebuilt)
+            replaced[id], rebuilt, order)
         costs.breakdownId, costs.warranty, costs.warrantyReason = id, isCovered, reason
         costs.gross = costs.labour + costs.parts + costs.kit + costs.worn
         costs.price = getPaidPrice(self, id, costs, repairType, partType, workshopType)
         table.insert(lines, costs)
     end
-    if optionOne ~= R.REPAIR_TYPES.LOW then
+    if optionOne ~= R.REPAIR_TYPES.LOW and not allBreakdowns then
         local fitted = {}
         for _, parts in pairs(replaced) do
             for _, partId in ipairs(parts) do
@@ -2299,7 +2465,7 @@ function RealisticMechanicalSystems:getRepairPriceLines(optionOne, optionTwo, wo
         end
         for _, id in ipairs(R.getPreventiveParts(self)) do
             if not fitted[id] then
-                local costs = getBreakdownCosts(self, id, 1, R.REPAIR_TYPES.MEDIUM, optionTwo, workshopType, {}, {})
+                local costs = getBreakdownCosts(self, id, 1, R.REPAIR_TYPES.MEDIUM, optionTwo, workshopType, {}, {}, NO_ORDER)
                 costs.breakdownId, costs.isPreventive, costs.warranty = id, true, false
                 costs.gross = costs.labour + costs.parts
                 costs.price = costs.gross
@@ -2323,7 +2489,7 @@ function RealisticMechanicalSystems:getBreakdownRepairPrice(breakdownId, breakdo
     local added = RealisticMechanicalSystems.getRepairFittedParts(self, breakdownId, breakdownStage, repairType,
         self.spec_RealisticMechanicalSystems.partWear, function(partId) return self:getActiveBreakdowns()[partId] ~= nil end)
     table.remove(added, 1)
-    local costs = getBreakdownCosts(self, breakdownId, breakdownStage, repairType, partType, workshopType, added, {})
+    local costs = getBreakdownCosts(self, breakdownId, breakdownStage, repairType, partType, workshopType, added, {}, NO_ORDER)
     return getPaidPrice(self, breakdownId, costs, repairType, partType, workshopType)
 end
 
