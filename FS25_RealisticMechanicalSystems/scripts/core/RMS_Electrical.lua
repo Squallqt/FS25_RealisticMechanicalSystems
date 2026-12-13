@@ -254,13 +254,6 @@ local function getLoads(vehicle, spec, isRunning, isCranking, ambientC)
     return loads
 end
 
----Tells whether a machine is being started at this instant
--- @param table vehicle vehicle
--- @return boolean isStarting true while the starter turns
-function RMS_Electrical.getIsStarting(vehicle)
-    return RMS_Start.getIsCranking(vehicle)
-end
-
 ---Returns the circuit of a machine at this instant
 -- @param table vehicle vehicle
 -- @param boolean? isStarting true while the starter turns
@@ -271,7 +264,7 @@ local function buildNode(vehicle, isStarting)
     local rating = spec.electricalRating
     local ambientC = RMS_Utils.getAmbientTemperature()
     local isRunning = vehicle:getIsMotorStarted()
-    local isCranking = not spec.isElectricVehicle and (isStarting or RMS_Electrical.getIsStarting(vehicle))
+    local isCranking = not spec.isElectricVehicle and (isStarting or RMS_Start.getIsCranking(vehicle))
     local capacityAh = math.max(rating.batteryCapacityAh * spec.batteryHealth, MIN_CAPACITY_AH)
 
     local node = {

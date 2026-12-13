@@ -231,8 +231,7 @@ RealisticMechanicalSystems.SAMPLE_NAMES = {
 -- @param table vehicle vehicle
 -- @return boolean isTruck true for a truck
 local function getIsTruck(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    return storeItem ~= nil and storeItem.categoryName == "TRUCKS"
+    return RMS_Drivetrain.getMainCategory(vehicle) == "TRUCKS"
 end
 
 
@@ -943,6 +942,7 @@ function RealisticMechanicalSystems:onPostLoad(savegame)
     local spec = self.spec_RealisticMechanicalSystems
     local currentOperatingTime = self:getOperatingTime()
     local savedKey = savegame ~= nil and RealisticMechanicalSystems.getSavegameKey(savegame) or nil
+    spec.isElectricVehicle = getIsElectricVehicle(self)
 
     spec.isExcludedByRule = getIsAuxiliaryMachine(self.xmlFile) or getIsTowedMachine(self)
     spec.isExcludedByUser = nil
@@ -978,7 +978,7 @@ function RealisticMechanicalSystems:onPostLoad(savegame)
     for _, name in ipairs(RealisticMechanicalSystems.SAMPLE_NAMES) do
         spec.samples[name] = soundManager:loadSampleFromXML(xmlSoundFile, "sounds", name, modDir, root, 1, AudioGroup.VEHICLE, i3d, self)
     end
-    if not getIsElectricVehicle(self) then
+    if not spec.isElectricVehicle then
         local name = "starter" .. RMS_Breakdowns.getStarterFamily(self)
         -- no target: a machine's volume factor balances its own sounds only
         spec.samples.starterIntro = soundManager:loadSampleFromXML(xmlSoundFile, "sounds", name .. "Intro", modDir, root, 1, AudioGroup.VEHICLE, i3d)
@@ -990,7 +990,6 @@ function RealisticMechanicalSystems:onPostLoad(savegame)
     RMS_Thermal.initializeEngineTemperature(self)
     spec.rawTransmissionTemperature = spec.transmissionTemperature
 
-    spec.isElectricVehicle = getIsElectricVehicle(self)
     spec.isDieselVehicle = RMS_Preheat.isDieselVehicle(self)
     spec.hydraulicsMoveAlphaCache = {}
     spec.hydraulicsLiftRatioCache = {}

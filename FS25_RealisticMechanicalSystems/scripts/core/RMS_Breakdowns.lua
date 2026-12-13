@@ -102,8 +102,7 @@ local STARTER_JOIN = 30
 -- @param table vehicle vehicle
 -- @return string family Car, Tractor4, Tractor6 or Heavy
 function RMS_Breakdowns.getStarterFamily(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    local category = storeItem ~= nil and storeItem.categoryName or ""
+    local category = RMS_Drivetrain.getMainCategory(vehicle) or ""
     if category == "CARS" then
         return "Car"
     elseif category == "TRUCKS" or category:sub(-10) == "HARVESTERS" then

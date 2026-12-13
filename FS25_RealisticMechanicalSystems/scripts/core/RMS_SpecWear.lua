@@ -963,12 +963,9 @@ end
 local function measureHarvestWork(vehicle, state, input, now)
     local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
     local spec_combine = vehicle.spec_combine
-    local motor, peak = vehicle:getMotor(), 0
+    local motor = vehicle:getMotor()
     local engineKw = math.max(motor.peakMotorPower, 1)
-    for rpm = motor.minRpm, motor.maxRpm, 50 do
-        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
-    end
-    local curveKw = peak * math.pi / 30
+    local curveKw = RMS_Utils.getCurvePeakPower(motor)
     state.enginePowerHp = curveKw * RMS_Fluids.KW_TO_HP
     local delivered = input.liters
     input.liters = 0

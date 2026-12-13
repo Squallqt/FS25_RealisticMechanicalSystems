@@ -233,13 +233,8 @@ end
 -- @param table storeItem store item
 -- @return string category store category, upper case
 function RMS_Fluids.getStoreCategory(storeItem)
-    for _, categoryName in ipairs(storeItem.categoryNames) do
-        if RMS_Fluids.CATEGORY_PROFILES[categoryName] ~= nil then
-            return categoryName
-        end
-    end
-
-    return storeItem.categoryName
+    local _, categoryName = RMS_Drivetrain.getStoreItemCategoryValue(storeItem, RMS_Fluids.CATEGORY_PROFILES)
+    return categoryName or storeItem.categoryName
 end
 
 ---Returns the first known store category of a vehicle

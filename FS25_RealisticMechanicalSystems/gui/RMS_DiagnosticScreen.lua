@@ -133,8 +133,7 @@ end
 -- @param table vehicle vehicle
 -- @return string category "tractor", "harvest" or "implement"
 local function getCategory(vehicle)
-    local storeItem = getStoreItem(vehicle)
-    local categoryName = storeItem ~= nil and storeItem.categoryName or nil
+    local categoryName = RMS_Drivetrain.getMainCategory(vehicle)
     if RMS_Fluids.TRACTOR_CATEGORIES[categoryName] then
         return "tractor"
     end

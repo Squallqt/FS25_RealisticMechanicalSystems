@@ -3318,6 +3318,25 @@ function RMS_Utils.getMotorRpm(vehicle)
     return vehicle:getMotor():getLastRealMotorRpm() - vehicle.spec_RealisticMechanicalSystems.rpmDrop
 end
 
+---Returns the player of this game who carries a hand tool
+-- @param table handTool hand tool
+-- @return table? player carrying player, nil when another player or nobody carries it
+function RMS_Utils.getLocalCarrier(handTool)
+    local player = handTool:getCarryingPlayer()
+    return player ~= nil and player.isOwner and player or nil
+end
+
+---Returns the peak power of the torque curve as the engine gives it now, read every 50 rpm
+-- @param table motor motor
+-- @return float power peak power (kW)
+function RMS_Utils.getCurvePeakPower(motor)
+    local peak = 0
+    for rpm = motor.minRpm, motor.maxRpm, 50 do
+        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
+    end
+    return peak * math.pi / 30
+end
+
 ---Returns the torque a combustion engine spends at a speed on its own friction and on its accessories
 -- @param table motor motor
 -- @param float rpm engine speed (rpm)
@@ -3453,7 +3472,7 @@ function RMS_Utils.getHeavyTrailerRatioLevels(vehicle)
     if vehicle.spec_RealisticMechanicalSystems.isTruck then
         return C.HEAVY_TRAILER_TRUCK_MASS_RATIO_THRESHOLD, C.HEAVY_TRAILER_TRUCK_MASS_RATIO_FULL_EFFECT
     end
-    local powerPerOwnMass = vehicle:getMotor().peakMotorPower * 1.36 / math.max(vehicle:getTotalMass(true), 0.01)
+    local powerPerOwnMass = vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP / math.max(vehicle:getTotalMass(true), 0.01)
     return powerPerOwnMass / C.HEAVY_TRAILER_MASS_RATIO_THRESHOLD, powerPerOwnMass / C.HEAVY_TRAILER_MASS_RATIO_FULL_EFFECT
 end
 

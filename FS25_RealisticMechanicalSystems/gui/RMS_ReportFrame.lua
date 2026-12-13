@@ -313,7 +313,7 @@ function RMS_ReportFrame.buildVehicleSpecs(vehicle, conditionData)
         table.insert(rows, { key = key, kind = "ratio", ratio = share, isPublic = isPublic, minPercent = minPercent })
     end
 
-    addFigure("rms_report_system_condition_power", vehicle:getMotor().peakMotorPower * 1.36,
+    addFigure("rms_report_system_condition_power", vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP,
         math.max(1 + (getRecorded(effects, "ENGINE_TORQUE_MODIFIER") or 0), 0), nil, true, RMS_ReportFrame.POWER_MIN_PERCENT)
     addShare("rms_report_system_condition_brakes", 1 + (getRecorded(effects, "BRAKE_FORCE_MODIFIER") or 0), true)
 

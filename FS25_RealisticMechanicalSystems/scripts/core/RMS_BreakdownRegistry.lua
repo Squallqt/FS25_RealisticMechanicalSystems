@@ -17,8 +17,14 @@ local db = RMS_Breakdowns.DASHBOARD
 -- the colour of several lamps sharing a slot is the highest of them
 RMS_Breakdowns.COLOR_PRIORITY = { [color.DEFAULT] = 0, [color.COOL] = 1, [color.WARNING] = 2, [color.CRITICAL] = 3 }
 
-local getIsElectricVehicle = RMS_Utils.getIsElectricVehicle
 local hasCVTAddon = RMS_Utils.hasCVTAddon
+
+---Tells whether the machine runs on electricity alone, as found on load
+-- @param table vehicle vehicle
+-- @return boolean isElectric true for an electric vehicle
+local function getIsElectricVehicle(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.isElectricVehicle
+end
 
 ---Tells whether a powershift gearbox or range applies
 -- @param table vehicle vehicle

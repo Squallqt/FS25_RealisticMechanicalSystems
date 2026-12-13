@@ -26,17 +26,6 @@ local function canDisconnect(spec)
     return spec.state == RMS_BatteryCharger.STATE.CHARGING or spec.state == RMS_BatteryCharger.STATE.FULL
 end
 
----Returns the distance between two objects
--- @param table a first object
--- @param table b second object
--- @return float distance distance (m)
-function RMS_BatteryCharger.getDistance(a, b)
-    local ax, ay, az = getWorldTranslation(a.rootNode)
-    local bx, by, bz = getWorldTranslation(b.rootNode)
-    return MathUtil.vector3Length(ax - bx, ay - by, az - bz)
-end
-local getDistance = RMS_BatteryCharger.getDistance
-
 ---Returns how far an object stands from the body of a machine, math.huge without a node
 -- @param table? object object
 -- @param table? machine machine
@@ -57,13 +46,6 @@ function RMS_BatteryCharger.getIsAlive(object)
         and object.markedForDeletion ~= true and object.rootNode ~= nil and entityExists(object.rootNode)
 end
 local getIsAlive = RMS_BatteryCharger.getIsAlive
-
----Tells whether the target is being started
--- @param table target machine
--- @return boolean isCranking true while it cranks
-local function getIsCranking(target)
-    return RMS_Electrical.getIsStarting(target)
-end
 
 ---Sets the push drive to automatic direction and gears
 -- @param table charger battery charger
@@ -317,7 +299,7 @@ function RMS_BatteryCharger.validate(charger, target, mode)
     local process = mode or spec.mode
     if process == RMS_BatteryCharger.MODE.START and targetSpec.electricalRating.seriesBatteries > 1 then return "voltage" end
     if (not connected or process ~= RMS_BatteryCharger.MODE.START)
-        and (target:getIsMotorStarted() or getIsCranking(target)) then return "motor" end
+        and (target:getIsMotorStarted() or RMS_Start.getIsCranking(target)) then return "motor" end
     if not connected and math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
         return "moving"
     end
@@ -499,7 +481,7 @@ function RMS_BatteryCharger:onUpdate()
     if self.isServer and spec.mode == RMS_BatteryCharger.MODE.START and canDisconnect(spec) then
         local target = RMS_Utils.getConnectedObject(spec)
         if getIsAlive(target) then
-            local cranking = getIsCranking(target) and not target:getIsMotorStarted()
+            local cranking = RMS_Start.getIsCranking(target) and not target:getIsMotorStarted()
             if spec.wasCranking and not cranking then
                 spec.cooldownUntilMs = g_currentMission.time + RMS_BatteryCharger.START_COOLDOWN_MS
                 publishState(self, spec)
@@ -686,7 +668,7 @@ function RMS_BatteryCharger:showInfo(superFunc, box)
         local target = RMS_Utils.getConnectedObject(spec)
         if getIsAlive(target) and target:getIsMotorStarted() then
             state = g_i18n:getText("rms_charger_start_running")
-        elseif getIsAlive(target) and getIsCranking(target) then
+        elseif getIsAlive(target) and RMS_Start.getIsCranking(target) then
             state = g_i18n:getText("rms_charger_start_active")
         elseif spec.cooldownUntilMs > g_currentMission.time then
             state = string.format(g_i18n:getText("rms_charger_start_countdown"),
@@ -839,7 +821,7 @@ function RMS_BatteryChargerActivatable:getIsActivatable()
     return getIsAlive(self.charger) and g_localPlayer ~= nil and not g_localPlayer:getIsInVehicle()
         and self.charger.isAddedToPhysics
         and g_currentMission.accessHandler:canPlayerAccess(self.charger)
-        and getDistance(self.charger, g_localPlayer) <= RMS_BatteryCharger.MAX_DISTANCE
+        and calcDistanceFrom(self.charger.rootNode, g_localPlayer.rootNode) <= RMS_BatteryCharger.MAX_DISTANCE
 end
 
 ---Picks the action and its text from what the player looks at

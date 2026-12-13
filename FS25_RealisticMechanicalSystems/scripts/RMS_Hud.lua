@@ -1939,17 +1939,22 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @return table dashboard dashboard
 function RMS_Hud:getVehicleDashboard(vehicle, spec)
-    local isRoad = RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
-    local isMachine = RMS_Drivetrain.getIsMachineCategory(vehicle)
-    local hasScreen = RMS_Hud.getHasScreen(vehicle)
+    local data = self.vehicleDashboard
+    local hasScreen
+    if data ~= nil then
+        hasScreen = data.hasScreen
+    else
+        hasScreen = RMS_Hud.getHasScreen(vehicle)
+    end
     local hasDrive = RMS_Drivetrain.getIsAvailable(vehicle)
     local hasCenterDiff = hasDrive and RMS_Drivetrain.getHasCenterDifferential(vehicle)
     local hasPark = RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
     local hasPto = hasScreen and RMS_Utils.getHasPtoDisplay(vehicle)
     local isFitted = RealisticMechanicalSystems.getIsTelltaleFitted
-    local data = self.vehicleDashboard
     if data == nil or data.hasDrive ~= hasDrive or data.hasCenterDiff ~= hasCenterDiff or data.hasPark ~= hasPark
         or data.hasPto ~= hasPto or data.filter ~= spec.hasParticulateFilter then
+        local isRoad = RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
+        local isMachine = RMS_Drivetrain.getIsMachineCategory(vehicle)
         local content = RMS_Hud.getDashboardContent(vehicle, isRoad)
         local leftId = spec.isElectricVehicle and "limitedPower" or "preheat"
         local rightId = spec.isElectricVehicle and "tractionBattery" or "oil"
@@ -2016,7 +2021,7 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
         end
         content.driveWindows, content.driveWindowStep = windows, step
 
-        data = { isRoad = isRoad, isMachine = isMachine, hasDrive = hasDrive, hasCenterDiff = hasCenterDiff, hasPark = hasPark,
+        data = { isRoad = isRoad, isMachine = isMachine, hasScreen = hasScreen, hasDrive = hasDrive, hasCenterDiff = hasCenterDiff, hasPark = hasPark,
             hasPto = hasPto, filter = spec.hasParticulateFilter, content = content, shown = shown, dialLamps = dialLamps,
             parts = { content.panel, content.dial, content.engine or false, content.driveGlass or false } }
         self.vehicleDashboard = data

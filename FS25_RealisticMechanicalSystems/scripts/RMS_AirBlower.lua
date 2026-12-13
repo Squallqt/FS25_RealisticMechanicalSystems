@@ -10,14 +10,6 @@ RMS_AirBlower.WARNING_DURATION = 2200
 RMS_AirBlower.DISTANCE_STEP = 0.05
 RMS_AirBlower.MIN_DUST_DISTANCE = 0.1
 
----Tells whether the local player carries the blower
--- @param table blower air blower
--- @return boolean isCarried true when the local player carries it
-local function getIsLocallyCarried(blower)
-    local player = blower:getCarryingPlayer()
-    return player ~= nil and player.isOwner
-end
-
 ---Returns the text key answering a blow at a machine, nil while there is dust to clear
 -- @param table machineSpec RMS specialization of the machine
 -- @return string? textKey l10n key of the answer
@@ -207,7 +199,7 @@ end
 ---Stops blowing once the blower leaves the hand
 function RMS_AirBlower:onHeldEnd()
     local spec = self[specName]
-    if getIsLocallyCarried(self) then
+    if RMS_Utils.getLocalCarrier(self) ~= nil then
         share(self, false, nil, 0)
     end
     spec.isActionDown = false
@@ -219,7 +211,7 @@ end
 -- @param float dt time since the last frame (ms)
 function RMS_AirBlower:onUpdate(dt)
     local spec = self[specName]
-    local isLocal = getIsLocallyCarried(self)
+    local isLocal = RMS_Utils.getLocalCarrier(self) ~= nil
     local isBlowing = isLocal and spec.isActionDown or not isLocal and spec.isBlowing
     if not isBlowing then
         spec.answer = nil

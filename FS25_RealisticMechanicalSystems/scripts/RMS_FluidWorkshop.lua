@@ -309,16 +309,6 @@ function RMS_FluidWorkshop.getObjectSellingPoint(object)
     return nil
 end
 
----Returns the distance between two vehicles
--- @param table objectA first vehicle
--- @param table objectB second vehicle
--- @return float distance distance (m)
-local function getDistance(objectA, objectB)
-    local ax, ay, az = getWorldTranslation(objectA.rootNode)
-    local bx, by, bz = getWorldTranslation(objectB.rootNode)
-    return MathUtil.vector3Length(ax - bx, ay - by, az - bz)
-end
-
 ---Tells whether a vehicle touches the native workshop vehicle zone
 -- @param table vehicle vehicle
 -- @param table sellingPoint selling point of the workshop
@@ -418,7 +408,7 @@ function RMS_FluidWorkshop.collectContainers(vehicle, sellingPoint, farmId)
             local spec = object[RMS_FluidContainer.SPEC_TABLE_NAME]
             if spec ~= nil and object:getOwnerFarmId() == farmId
                 and not object.isDeleted and not object.isDeleting and not object.markedForDeletion and not spec.isCarried then
-                local distance = getDistance(object, vehicle)
+                local distance = calcDistanceFrom(object.rootNode, vehicle.rootNode)
                 local productKey = object:getRMSFluidProductKey()
                 local networkId = NetworkUtil.getObjectId(object) or 0
                 for index = 1, object:getRMSFluidSlotCount() do

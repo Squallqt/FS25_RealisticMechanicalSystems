@@ -180,8 +180,8 @@ end
 -- @param float dt time since the last frame (ms)
 function RMS_DrumPump:onUpdate(dt)
     local spec = self[specName]
-    local player = self:getCarryingPlayer()
-    if player ~= nil and player.isOwner and self:getIsHeld() then
+    local player = RMS_Utils.getLocalCarrier(self)
+    if player ~= nil and self:getIsHeld() then
         spec.targetTimer = spec.targetTimer - dt
         if spec.targetTimer <= 0 then
             spec.targetTimer = RMS_DrumPump.TARGET_REFRESH_INTERVAL
@@ -222,8 +222,8 @@ end
 
 ---Lets the player aim at drums with the pump
 function RMS_DrumPump:onHeldStart()
-    local player = self:getCarryingPlayer()
-    if player ~= nil and player.isOwner then
+    local player = RMS_Utils.getLocalCarrier(self)
+    if player ~= nil then
         player.targeter:addTargetType(RMS_DrumPump, CollisionFlag.VEHICLE, 0, HandToolHands.PICKUP_DISTANCE)
         player.targeter:addFilterToTargetType(RMS_DrumPump, getIsContainerNode)
     end
@@ -231,8 +231,8 @@ end
 
 ---Stops aiming at drums once the pump leaves the hand
 function RMS_DrumPump:onHeldEnd()
-    local player = self:getCarryingPlayer()
-    if player ~= nil and player.isOwner then
+    local player = RMS_Utils.getLocalCarrier(self)
+    if player ~= nil then
         player.targeter:removeTargetType(RMS_DrumPump)
         self[specName].target = nil
     end

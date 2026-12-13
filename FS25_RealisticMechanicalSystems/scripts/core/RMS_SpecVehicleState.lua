@@ -690,7 +690,7 @@ local function updateChassisBrakingState(vehicle)
     local totalMass = vehicle:getTotalMass()
     local selfMass = vehicle:getTotalMass(true)
     local trailerMass = math.max(totalMass - selfMass, 0)
-    local horsepower = math.max(vehicle:getMotor().peakMotorPower * 1.36, 0.001)
+    local horsepower = math.max(vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP, 0.001)
     brakeState.trailerMass = trailerMass
     brakeState.hpTrailerMassRatio = horsepower / math.max(trailerMass, 0.01)
     brakeState.hpGrossMassRatio = horsepower / math.max(totalMass, 0.01)

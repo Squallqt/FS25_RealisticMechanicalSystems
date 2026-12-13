@@ -59,25 +59,54 @@ function RMS_Drivetrain.claimFromOtherMod()
     end
 end
 
+---Returns what a table gives the first store category of an item it names
+-- @param table storeItem store item
+-- @param table values value by upper case category name
+-- @return any? value value of that category, nil when the table names none
+-- @return string? categoryName that category
+function RMS_Drivetrain.getStoreItemCategoryValue(storeItem, values)
+    for _, categoryName in ipairs(storeItem.categoryNames) do
+        if values[categoryName] ~= nil then
+            return values[categoryName], categoryName
+        end
+    end
+    return nil
+end
+
+---Returns what a table gives the first store category of a vehicle it names
+-- @param table vehicle vehicle
+-- @param table values value by upper case category name
+-- @return any? value value of that category, nil when the table names none or without a store item
+function RMS_Drivetrain.getCategoryValue(vehicle, values)
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    if storeItem == nil then
+        return nil
+    end
+    return (RMS_Drivetrain.getStoreItemCategoryValue(storeItem, values))
+end
+
+---Returns the store categories of a vehicle
+-- @param table vehicle vehicle
+-- @return table names upper case category names, empty without a store item
+function RMS_Drivetrain.getStoreCategoryNames(vehicle)
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    return storeItem ~= nil and storeItem.categoryNames or {}
+end
+
+---Returns the main store category of a vehicle, the first the game lists
+-- @param table vehicle vehicle
+-- @return string? categoryName upper case category name, nil without a store item
+function RMS_Drivetrain.getMainCategory(vehicle)
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    return storeItem ~= nil and storeItem.categoryName or nil
+end
+
 ---Tells whether a store item sits in one of the store categories
 -- @param table storeItem store item
 -- @param table categories true by upper case category name
 -- @return boolean isInCategories true in one of them
 function RMS_Drivetrain.getIsStoreItemInCategories(storeItem, categories)
-    for _, categoryName in ipairs(storeItem.categoryNames) do
-        if categories[categoryName] then
-            return true
-        end
-    end
-    return false
-end
-
----Returns the store categories of a vehicle
--- @param table vehicle vehicle
--- @return table? names category names, nil without a store item
-local function getStoreCategoryNames(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    return storeItem ~= nil and storeItem.categoryNames or nil
+    return RMS_Drivetrain.getStoreItemCategoryValue(storeItem, categories) ~= nil
 end
 
 ---Tells whether the vehicle sits in one of the store categories
@@ -110,13 +139,7 @@ function RMS_Drivetrain.getHarvestKind(vehicle)
     if vehicle.spec_combine == nil or vehicle.spec_motorized == nil then
         return nil
     end
-    for _, categoryName in ipairs(getStoreCategoryNames(vehicle) or {}) do
-        local kind = RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS[categoryName]
-        if kind ~= nil then
-            return kind
-        end
-    end
-    return nil
+    return RMS_Drivetrain.getCategoryValue(vehicle, RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS)
 end
 
 ---Tells whether a wheel steers, on its rotation range or its rotation speed

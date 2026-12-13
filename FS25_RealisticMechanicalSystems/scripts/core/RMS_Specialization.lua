@@ -96,15 +96,6 @@ RealisticMechanicalSystems = {
     PARTIAL  = "rms_spec_overhaul_partial",
     FULL     = "rms_spec_overhaul_full",
     },
-
-    TRANSMISSION_TYPES = {
-    MANUAL      = "manual",
-    MANUAL_POWERSHIFT = "manual_powershift",
-    AUTOMATIC   = "automatic",
-    POWERSHIFT  = "powershift",
-    VARIABLE    = "variable",
-    UNKNOWN     = "unknown",
-    },
 }
 
 MessageType.RMS_VEHICLE_RESALE_CHANGED = nextMessageTypeId()
@@ -252,83 +243,6 @@ RealisticMechanicalSystems.FACTOR_STATS_KEYS = {}
 for _, alias in pairs(RealisticMechanicalSystems.FACTOR_STATS_ALIASES) do
     RealisticMechanicalSystems.FACTOR_STATS_KEYS[alias] = true
 end
-
----Tells whether a name contains one of the words
--- @param string name name
--- @param string ... words
--- @return boolean contains true when it contains one
-local function nameContains(name, ...)
-    for _, word in ipairs({ ... }) do
-        if string.find(name, word, 1, true) ~= nil then
-            return true
-        end
-    end
-    return false
-end
-
----Returns the transmission name of the motor configuration, XML first, then shop
--- @param table vehicle vehicle
--- @return string? name transmission name, nil without one
-local function getTransmissionNameFromXML(vehicle)
-    local index = vehicle.configurations.motor or 1
-
-    local xmlFile = vehicle.xmlFile
-    local path = "vehicle.motorized.motorConfigurations.motorConfiguration(%d).transmission"
-    local key = string.format(path, index - 1)
-    -- Motorized inherits transmission only if the selected block is absent
-    if not xmlFile:hasProperty(key) then
-        key = string.format(path, 0)
-    end
-    local name = xmlFile:getValue(key .. "#name", nil, vehicle.customEnvironment, false)
-    if name ~= nil then
-        return name
-    end
-
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    local names = storeItem ~= nil and storeItem.specs ~= nil and storeItem.specs.transmission or nil
-    if type(names) == "table" then
-        return names[index] or names[1]
-    end
-    return nil
-end
-
----Returns the kind of transmission, from its name, else from the game's gearbox
--- @param table vehicle vehicle
--- @return string type RealisticMechanicalSystems.TRANSMISSION_TYPES
-local function getTransmissionType(vehicle)
-    local TYPES = RealisticMechanicalSystems.TRANSMISSION_TYPES
-    local motor = vehicle:getMotor()
-
-    local name = getTransmissionNameFromXML(vehicle)
-    if name ~= nil then
-        name = string.lower(tostring(name))
-        local isPowershift = nameContains(name, "powershift", "power shift")
-        if isPowershift and nameContains(name, "manual") then
-            return TYPES.MANUAL_POWERSHIFT
-        elseif isPowershift then
-            return TYPES.POWERSHIFT
-        elseif nameContains(name, "variable", "cvt") then
-            return TYPES.VARIABLE
-        elseif nameContains(name, "auto") then
-            return TYPES.AUTOMATIC
-        elseif nameContains(name, "manual") then
-            return TYPES.MANUAL
-        end
-    end
-
-    local hasGears = motor.forwardGears ~= nil or motor.backwardGears ~= nil
-    if RMS_Utils.getIsPowershift(motor) then
-        return hasGears and TYPES.MANUAL_POWERSHIFT or TYPES.POWERSHIFT
-    elseif motor.minForwardGearRatio ~= nil then
-        return TYPES.VARIABLE
-    elseif hasGears then
-        return TYPES.MANUAL
-    end
-    return TYPES.UNKNOWN
-end
-
-RealisticMechanicalSystems.getTransmissionType = getTransmissionType
-RealisticMechanicalSystems.getTransmissionNameFromXML = getTransmissionNameFromXML
 
 local hasCVTAddon = RMS_Utils.hasCVTAddon
 
@@ -893,7 +807,6 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "updateSystemWear", RealisticMechanicalSystems.updateSystemWear)
     SpecializationUtil.registerFunction(vehicleType, "updateEngineSystem", RealisticMechanicalSystems.updateEngineSystem)
     SpecializationUtil.registerFunction(vehicleType, "updateTransmissionSystem", RealisticMechanicalSystems.updateTransmissionSystem)
-    SpecializationUtil.registerFunction(vehicleType, "getTransmissionType", RealisticMechanicalSystems.getTransmissionType)
     SpecializationUtil.registerFunction(vehicleType, "updateHydraulicsSystem", RealisticMechanicalSystems.updateHydraulicsSystem)
     SpecializationUtil.registerFunction(vehicleType, "updatePtoSystem", RealisticMechanicalSystems.updatePtoSystem)
     SpecializationUtil.registerFunction(vehicleType, "updateHarvestSystem", RealisticMechanicalSystems.updateHarvestSystem)

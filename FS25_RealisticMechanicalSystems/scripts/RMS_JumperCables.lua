@@ -9,14 +9,6 @@ local modDirectory = g_currentModDirectory
 RMS_JumperCables.WARNING_DURATION = 2200
 RMS_JumperCables.REFUSALS = { TOO_FAR = "jumperTooFar", ELECTRIC_DONOR = "jumperElectricDonor", VOLTAGE = "jumperVoltage" }
 
----Tells whether the local player carries the cables
--- @param table cables jumper cables
--- @return boolean isCarried true when the local player carries them
-local function getIsLocallyCarried(cables)
-    local player = cables:getCarryingPlayer()
-    return player ~= nil and player.isOwner
-end
-
 ---Returns the machine a machine is linked to by cables
 -- @param table machine machine
 -- @return table? linked machine linked, nil for none
@@ -221,7 +213,7 @@ end
 ---Warns the carrier when both machines are already clamped
 function RMS_JumperCables:onHeldStart()
     local spec = self[specName]
-    if getIsLocallyCarried(self) and spec.machineA ~= nil and spec.machineB ~= nil then
+    if RMS_Utils.getLocalCarrier(self) ~= nil and spec.machineA ~= nil and spec.machineB ~= nil then
         warn("rms_jumper_cables_both_already_connected", spec.machineA:getFullName(), spec.machineB:getFullName())
     end
 end
@@ -309,7 +301,7 @@ function RMS_JumperCables:setRMSJumperCablesState(state, target, machineA, machi
     elseif state == "jumperDisconnected" or state == "jumperAutoDisconnected" then
         RMS_SoundManager.playSample(spec.disconnectSample)
     end
-    if not getIsLocallyCarried(self) then
+    if RMS_Utils.getLocalCarrier(self) == nil then
         return
     end
 
@@ -347,7 +339,7 @@ function RMS_JumperCables:onUpdate(dt)
         end
     end
 
-    if getIsLocallyCarried(self) and spec.actionEventId ~= nil then
+    if RMS_Utils.getLocalCarrier(self) ~= nil and spec.actionEventId ~= nil then
         local machine = RMS_Utils.raycastMachine(spec.raycastNode)
         local textKey = machine == nil and "rms_jumper_cables_action"
             or (machine == spec.machineA or machine == spec.machineB) and "rms_jumper_cables_disconnect" or "rms_jumper_cables_connect"

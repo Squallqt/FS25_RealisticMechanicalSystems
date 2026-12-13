@@ -617,10 +617,8 @@ function RMS_Thermal.getTakesReversibleFan(xmlFile, storeItem)
     if not xmlFile:hasProperty("vehicle.enterable") then
         return false
     end
-    for _, categoryName in ipairs(storeItem.categoryNames) do
-        if RMS_Config.DRIVETRAIN.EXCLUDED_CATEGORIES[string.upper(categoryName)] then
-            return false
-        end
+    if RMS_Drivetrain.getIsStoreItemInCategories(storeItem, RMS_Config.DRIVETRAIN.EXCLUDED_CATEGORIES) then
+        return false
     end
     local burnsFuel, usesDef = false, false
     local configurationIndex = 0

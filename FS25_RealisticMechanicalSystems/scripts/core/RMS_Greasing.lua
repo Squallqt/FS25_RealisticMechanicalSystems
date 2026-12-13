@@ -186,7 +186,6 @@ end
 -- @return integer? rpm PTO rating, 540 or 1000, nil when it takes none
 -- @return string family implement family
 local function resolvePtoRating(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
     if vehicle.spec_baler ~= nil then
         if vehicle.spec_baleWrapper ~= nil or vehicle.typeName == "cuttingBaler" then
             return 1000, vehicle.spec_baleWrapper ~= nil and "balerWrapper" or "cuttingBaler"
@@ -200,9 +199,8 @@ local function resolvePtoRating(vehicle)
         end
         return 540, "roundBaler"
     end
-    local categories = storeItem ~= nil and storeItem.categoryNames or {}
-    for _, name in ipairs(categories) do
-        local category = string.upper(name)
+    local categories = RMS_Drivetrain.getStoreCategoryNames(vehicle)
+    for _, category in ipairs(categories) do
         if category == "AUGERWAGONS" then
             if vehicle.spec_forageWagon ~= nil and vehicle.spec_pickup ~= nil then
                 return 540, "forageOverloader"
@@ -374,20 +372,16 @@ local function getImplementFamily(vehicle)
     local powerConsumer = vehicle.spec_powerConsumer
     local isDriven = powerConsumer ~= nil and powerConsumer.ptoRpm > 0
     local wheels, arms = getChassisWheels(vehicle), getArmCount(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    for _, categoryName in ipairs(storeItem ~= nil and storeItem.categoryNames or {}) do
-        local entry = C.IMPLEMENT_CATEGORY_FAMILIES[string.upper(categoryName)]
-        if entry ~= nil then
-            local family = resolveFamily(vehicle, entry)
-            if family == false or family ~= nil and isDriven then
+    local entry = RMS_Drivetrain.getCategoryValue(vehicle, C.IMPLEMENT_CATEGORY_FAMILIES)
+    if entry ~= nil then
+        local family = resolveFamily(vehicle, entry)
+        if family == false or family ~= nil and isDriven then
+            return family
+        end
+        for _, tier in ipairs(family ~= nil and C.FAMILIES[family] or {}) do
+            if getOrganPoints(vehicle, tier, wheels, arms) > 0 then
                 return family
             end
-            for _, tier in ipairs(family ~= nil and C.FAMILIES[family] or {}) do
-                if getOrganPoints(vehicle, tier, wheels, arms) > 0 then
-                    return family
-                end
-            end
-            break
         end
     end
     if wheels > 0 then

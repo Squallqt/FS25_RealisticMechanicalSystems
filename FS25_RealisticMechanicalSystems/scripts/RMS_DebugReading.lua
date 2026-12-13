@@ -235,8 +235,20 @@ local function getSystemName(system, isElectric)
     return isElectric and system.electricName or system.name
 end
 
-local GEARBOXES = {manual = "manual gearbox", manual_powershift = "semi-powershift", automatic = "automatic gearbox",
-    powershift = "powershift", variable = "CVT"}
+---Returns the gearbox of a machine as the breakdowns and the diagnostic tool tell it
+-- @param table vehicle vehicle
+-- @return string? gearbox gearbox, nil without gears
+local function getGearbox(vehicle)
+    local motor = vehicle:getMotor()
+    if RMS_Utils.hasCVTAddon(vehicle) or RMS_Utils.hasCVTTransmission(vehicle) then
+        return "CVT"
+    elseif RMS_Utils.getIsPowershift(motor) then
+        return "powershift"
+    elseif motor.forwardGears ~= nil then
+        return "stepped gearbox"
+    end
+    return nil
+end
 
 ---Returns the year, family, gearbox and energy of a machine
 -- @param table vehicle vehicle
@@ -245,7 +257,7 @@ local GEARBOXES = {manual = "manual gearbox", manual_powershift = "semi-powershi
 local function getKind(vehicle, spec)
     local profile = RMS_Fluids.getProfileName(vehicle)
     local kind = {tostring(spec.year), profile:sub(1, 1) .. (profile:sub(2):lower():gsub("_", " "))}
-    local gearbox = GEARBOXES[vehicle:getTransmissionType()]
+    local gearbox = getGearbox(vehicle)
     if gearbox ~= nil and not spec.isElectricVehicle then
         table.insert(kind, gearbox)
     end
@@ -283,11 +295,7 @@ end
 -- @param table motor motor of the vehicle
 -- @return float share peak power now over the peak of its new torque curve
 local function getPowerShare(motor)
-    local peak = 0
-    for rpm = motor.minRpm, motor.maxRpm, 10 do
-        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
-    end
-    return peak * math.pi / 30 / motor.peakMotorPower
+    return RMS_Utils.getCurvePeakPower(motor) / motor.peakMotorPower
 end
 
 ---Returns the remap state text
