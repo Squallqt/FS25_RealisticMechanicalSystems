@@ -327,6 +327,10 @@ local function dressGameDrum(container, link)
     RMS_FluidContainer.collectNodesByName(link, "visual_lod", visuals)
     RMS_FluidContainer.applyDiffuseToNodes(visuals, getProductFilename(container, "drumDiffuse"))
     RMS_FluidContainer.applySpecularToNodes(visuals, getProductFilename(container, "drumSpecular"))
+    -- the game's snow ignores roofs
+    for _, node in ipairs(visuals) do
+        setShaderParameterRecursive(node, "snowScale", 0, nil, nil, nil, false)
+    end
     RMS_FluidContainer.loadPrints(container, link, container.xmlFile:getValue("vehicle.rmsFluidContainer#drumPrints"))
     return true
 end
