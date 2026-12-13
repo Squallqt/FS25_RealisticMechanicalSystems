@@ -4,6 +4,7 @@
 RMS_Breakdowns = {}
 
 local BRAKE_SOUND_SPEED_THRESHOLD = 15
+local RPM_CAP_RAMP = 50 -- rpm under a speed cap where the torque falls to zero
 
 source(g_currentModDirectory .. "scripts/core/RMS_BreakdownRegistry.lua")
 
@@ -902,8 +903,8 @@ function RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local share = RMS_Thermal.getEngineTorqueFactor(vehicle) * spec.engineTorqueCap * RMS_ElectricDrive.getTractionShare(vehicle)
     local rpmCap = spec.engineRpmCap
-    if rpmCap ~= nil and rpm > rpmCap - 50 then
-        share = share * math.clamp((rpmCap - rpm) / 50, 0, 1)
+    if rpmCap ~= nil and rpm > rpmCap - RPM_CAP_RAMP then
+        share = share * math.clamp((rpmCap - rpm) / RPM_CAP_RAMP, 0, 1)
     end
     return share
 end
@@ -922,9 +923,10 @@ PowerConsumer.getMaxPtoRpm = Utils.overwrittenFunction(PowerConsumer.getMaxPtoRp
         return superFunc(vehicle)
     end
     local motor = vehicle:getMotor()
-    -- the AdBlue speed cap stays, 50 rpm under it where the engine still has all its torque
+    -- the AdBlue speed cap stays, below its ramp where the engine still has all its torque
     local rpm = motor.maxRpm * RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_RPM_SHARE
-    return math.min(rpm, (vehicle.spec_RealisticMechanicalSystems.engineRpmCap or math.huge) - 50) / motor:getPtoMotorRpmRatio()
+    return math.min(rpm, (vehicle.spec_RealisticMechanicalSystems.engineRpmCap or math.huge) - RPM_CAP_RAMP)
+        / motor:getPtoMotorRpmRatio()
 end)
 
 ---
@@ -943,12 +945,42 @@ VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTor
 end)
 
 ---
-VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
-    function(self, superFunc, curGear, ...)
-        if getLoadedSpec(self.vehicle) ~= nil and RMS_ElectricDrive.getTractionShare(self.vehicle) == 0 then
-            return curGear
+VehicleMotor.getTorqueAndSpeedValues = Utils.overwrittenFunction(VehicleMotor.getTorqueAndSpeedValues, function(self, superFunc)
+    local torques, rotationSpeeds = superFunc(self)
+    local spec = getLoadedSpec(self.vehicle)
+    if spec == nil or spec.engineRpmCap == nil then
+        return torques, rotationSpeeds
+    end
+    -- the physics only joins the points it gets, the ramp of the speed cap needs its own two
+    for _, rpm in ipairs({ spec.engineRpmCap - RPM_CAP_RAMP, spec.engineRpmCap }) do
+        local rotationSpeed = rpm * math.pi / 30
+        local index = #rotationSpeeds + 1
+        for i, speed in ipairs(rotationSpeeds) do
+            if speed >= rotationSpeed then
+                index = i
+                break
+            end
         end
-        return superFunc(self, curGear, ...)
+        if rotationSpeeds[index] ~= rotationSpeed then
+            table.insert(rotationSpeeds, index, rotationSpeed)
+            table.insert(torques, index, self:getTorqueCurveValue(rpm))
+        end
+    end
+    return torques, rotationSpeeds
+end)
+
+---
+VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
+    function(self, superFunc, curGear, gears, gearSign, ...)
+        if getLoadedSpec(self.vehicle) ~= nil then
+            -- the game divides by the best power of the gears, none when the limit leaves nothing in the current one
+            local differentialRpm = math.max(self.differentialRotSpeed * gearSign, 0.0001) * 30 / math.pi
+            local clutchRpm = differentialRpm * math.abs(gears[curGear].ratio * self:getGearRatioMultiplier())
+            if RMS_Breakdowns.getTorqueLimit(self.vehicle, clutchRpm) == 0 then
+                return curGear
+            end
+        end
+        return superFunc(self, curGear, gears, gearSign, ...)
     end)
 
 RMS_Breakdowns.EffectApplicators.FUEL_CONSUMPTION_MODIFIER = {
