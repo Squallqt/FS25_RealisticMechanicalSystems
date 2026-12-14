@@ -27,21 +27,17 @@ end
 ---
 local function captureFreeze(vehicle, spec)
     local env = g_currentMission.environment
-    local load = 0
-    if vehicle:getMotorState() == MotorState.ON then
-        load = math.floor(math.clamp(RMS_Utils.getMotorLoad(vehicle), 0, 1) * 100 + 0.5)
-    end
     return {
         year = env.currentYear,
         period = env.currentPeriod,
         day = env.currentDayInPeriod,
         minute = env.currentHour * 60 + env.currentMinute,
         hours = RMS_Utils.getHourMeter(vehicle),
-        rpm = math.floor(math.max(0, vehicle:getMotorRpmReal()) + 0.5),
-        load = load,
+        rpm = math.floor(RMS_DiagnosticTool.getEngineSpeed(vehicle) + 0.5),
+        load = math.floor(RMS_DiagnosticTool.getEngineLoad(vehicle) * 100 + 0.5),
         coolant = spec.engineTemperature,
         speed = vehicle:getLastSpeed(),
-        oilPressure = RMS_Fluids.hasCircuit(vehicle, "engineOil") and spec.oilPressure or nil,
+        oilPressure = RMS_DiagnosticTool.getOilPressure(vehicle),
         battery = spec.isElectricVehicle and spec.tractionBatteryTempC or nil
     }
 end
@@ -76,11 +72,12 @@ end
 
 ---Records the codes currently reported by the controllers on the server
 -- @param table vehicle machine
-function RMS_FaultMemory.update(vehicle)
+-- @param boolean? isWorkshop true for a workshop, which reads the controllers without current too
+function RMS_FaultMemory.update(vehicle, isWorkshop)
     if not vehicle.isServer or not RMS_DiagnosticTool.getHasControllers(vehicle) then
         return
     end
-    local codes = RMS_DiagnosticTool.readFaultCodes(vehicle)
+    local codes = RMS_DiagnosticTool.readFaultCodes(vehicle, isWorkshop)
     if codes == nil then
         return
     end
@@ -89,32 +86,34 @@ function RMS_FaultMemory.update(vehicle)
     local memory = spec.faultMemory
     local seen = {}
     local changed = false
+    -- without current, a workshop reclassifies the stored codes and stores none
+    local mayStore = not isWorkshop or RMS_DiagnosticTool.getIsPowered(vehicle)
     for _, code in ipairs(codes) do
-        if code.spn ~= nil then
+        local key = code.spn ~= nil and getKey(code.ecu, code.spn, code.fmi) or nil
+        local entry = key ~= nil and memory ~= nil and memory[key] or nil
+        if key ~= nil then
+            seen[key] = true
+        end
+        if key ~= nil and entry == nil and mayStore then
             if memory == nil then
                 memory = {}
                 spec.faultMemory = memory
             end
-            local key = getKey(code.ecu, code.spn, code.fmi)
-            seen[key] = true
-            local entry = memory[key]
-            if entry == nil then
-                memory[key] = {
-                    ecu = code.ecu, spn = code.spn, fmi = code.fmi, breakdownId = code.breakdownId,
-                    isCritical = code.isCritical, isActive = true, count = 1,
-                    freeze = captureFreeze(vehicle, spec)
-                }
-                changed = true
-            elseif not entry.isActive or entry.breakdownId ~= code.breakdownId or entry.isCritical ~= code.isCritical then
-                if not entry.isActive then
-                    entry.count = math.min(entry.count + 1, MAX_COUNT)
-                    entry.isActive = true
-                    entry.freeze = captureFreeze(vehicle, spec)
-                end
-                entry.breakdownId = code.breakdownId
-                entry.isCritical = code.isCritical
-                changed = true
+            memory[key] = {
+                ecu = code.ecu, spn = code.spn, fmi = code.fmi, breakdownId = code.breakdownId,
+                isCritical = code.isCritical, isActive = true, count = 1,
+                freeze = captureFreeze(vehicle, spec)
+            }
+            changed = true
+        elseif entry ~= nil and (not entry.isActive or entry.breakdownId ~= code.breakdownId or entry.isCritical ~= code.isCritical) then
+            if not entry.isActive then
+                entry.count = math.min(entry.count + 1, MAX_COUNT)
+                entry.isActive = true
+                entry.freeze = captureFreeze(vehicle, spec)
             end
+            entry.breakdownId = code.breakdownId
+            entry.isCritical = code.isCritical
+            changed = true
         end
     end
 
@@ -171,18 +170,19 @@ function RMS_FaultMemory.clearInactive(vehicle, ecu)
     if not vehicle.isServer or memory == nil then
         return 0
     end
-    local count = 0
+    -- the kept codes go into a new memory, which tells its readers the memory changed
+    local count, kept = 0, {}
     for key, entry in pairs(memory) do
         if not entry.isActive and (ecu == nil or entry.ecu == ecu) then
-            memory[key] = nil
             count = count + 1
+        else
+            kept[key] = entry
         end
     end
     if count > 0 then
-        if next(memory) == nil then
-            spec.faultMemory = nil
-        end
+        spec.faultMemory = next(kept) ~= nil and kept or nil
         markDirty(vehicle)
+        RMS_DiagnosticTool.forgetClearedCodes(vehicle)
     end
     return count
 end

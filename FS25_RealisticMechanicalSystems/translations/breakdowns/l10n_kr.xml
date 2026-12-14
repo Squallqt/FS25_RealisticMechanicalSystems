@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="브레이크 작동 장치"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="트레일러 브레이크 밸브"/>
         <text name="rms_breakdowns_part_park_brake" text="주차 브레이크"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="주차 브레이크 제어"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="앞차축 높이 센서"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="앞차축 서스펜션 실린더"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="자동 조향 바퀴 각도 센서"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="밸브 레버 센서"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS 제어 장치"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="헤더 클러치"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="배출 오거 솔레노이드"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="허브 베어링과 오일 씰"/>
         <text name="rms_breakdowns_part_alternator" text="발전기"/>
         <text name="rms_breakdowns_part_starter" text="스타터"/>
@@ -228,6 +236,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="결함"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="시스템은 정상 작동 중이지만 점검에서 결함 부품이 발견되었습니다. 이 부품에는 더 이상 안전 여유가 없으므로 갑작스러운 고장을 방지하기 위해 예방적 교체를 권장합니다."/>
         <text name="rms_breakdowns_dead_battery_message" text="배터리 전력 부족"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="보조 배터리 전력 부족"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="시스템은 정상 작동 중이지만 전적으로 임시 수리에 의존하고 있습니다. 부하 시 고장을 방지하려면 가능한 한 빨리 부품을 완전히 교체하는 것이 좋습니다."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="터보차저 베어링이 마모되었습니다. 희미한 휘파람 소리가 들리며 고회전 영역에서 출력이 약간 떨어집니다."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="터보차저 씰에서 누출이 발생합니다. 확연한 출력 손실과 연료 소비 증가가 나타납니다."/>
@@ -337,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="주차 브레이크가 중간 정도로 오작동합니다. 해제한 뒤에도 확연하게 끌려 장비를 붙잡습니다."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="주차 브레이크가 심하게 오작동합니다. 해제한 뒤에도 절반 정도 체결된 상태로 남아 장비를 강하게 붙잡습니다."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="주차 브레이크가 완전히 고장 났습니다. 더 이상 해제되지 않으며 체결된 것처럼 장비를 붙잡습니다."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="주차 브레이크 제어 고장. 정지 시 브레이크가 더 이상 자동으로 걸리지 않지만 손으로는 걸립니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="앞차축 높이 센서 고장. 서스펜션이 잠기고 앞차축이 더 이상 작동하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="앞차축 서스펜션 실린더에 누유가 시작되었습니다. 기계가 서 있는 동안 앞부분이 내려앉습니다."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="앞차축 서스펜션 실린더 누유. 주행 중에도 앞부분이 스토퍼에 닿아 있습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="자동 조향 바퀴 각도 센서 고장. 자동 조향이 더 이상 켜지지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="밸브 레버 센서 고장. 유압 기능이 레버에 더 이상 반응하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS 제어 장치 고장. ISOBUS로 연결된 작업기가 더 이상 작동하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="헤더 클러치 고장. 헤더와 수확이 더 이상 작동하지 않습니다. 고장 코드가 저장되었습니다."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="배출 오거 솔레노이드 고장. 오거가 더 이상 펼쳐지지 않습니다. 고장 코드가 저장되었습니다."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="허브 베어링과 오일 씰이 약간 마모되었습니다. 기계적 저항이 조금 증가하고 비정상적인 작동 소음이 발생할 수 있습니다."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="허브 베어링과 오일 씰이 중간 정도로 마모되었습니다. 마찰이 확연히 증가하고 소음이 커지며 기계적 효율이 떨어집니다."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="허브 베어링과 오일 씰이 심하게 마모되었습니다. 마찰과 소음이 크며 부하 시 고착될 실제 위험이 있습니다."/>
@@ -820,7 +838,11 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="선별 팬과 체"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="엘리베이터와 컨베이어"/>
         <text name="rms_breakdowns_harvest_failure_message" text="수확 불가: 수확 부품이 고장 났습니다"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="자동 조향 사용 불가: 바퀴 각도 센서"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: 작업기와 통신 없음"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="헤더 클러치 고장"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="막힘: 수확이 멈췄습니다"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="금속 감지기 작동: 수확이 멈췄습니다"/>
         <text name="rms_breakdowns_chopper_failure_message" text="초퍼 고장: 짚이 줄지어 떨어집니다"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="구동 벨트의 초기 마모입니다. 부하가 걸리면 조금 미끄러집니다."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="구동 벨트가 중간 정도로 마모되었습니다. 부하가 걸리면 한 부품의 회전이 떨어지고 회전수 경보로 때때로 수확이 중단됩니다."/>
@@ -880,7 +902,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="공급 롤에 임계 고장이 발생했습니다. 기계에 아무것도 들어가지 않습니다: 수확할 수 없습니다."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="금속·돌 감지기에 초기 결함이 있습니다. 오경보로 때때로 공급이 중단됩니다."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="금속·돌 감지기에 중간 정도의 결함이 있습니다. 불필요한 정지가 계속됩니다."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="금속·돌 감지기가 고장 났습니다. 더 이상 아무것도 감지하지 못해 돌이 칼날에 닿아 훨씬 빨리 마모시킵니다."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="금속·돌 감지기가 고장 났습니다. 작동 상태로 남아 공급을 잠가 더 이상 수확할 수 없습니다."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="커터헤드의 초기 마모입니다. 약간 진동하고 동력을 조금 더 소모합니다."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="커터헤드가 중간 정도로 마모되었습니다. 로터의 균형이 깨져 동력을 더 소모합니다."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="커터헤드가 심하게 마모되었습니다. 칼날 홀더에 균열이 생겼습니다: 동력 증가와 막힘."/>

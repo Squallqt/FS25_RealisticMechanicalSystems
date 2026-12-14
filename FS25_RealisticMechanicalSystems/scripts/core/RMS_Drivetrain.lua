@@ -18,14 +18,9 @@ RMS_Drivetrain.PARK_KIND = {
 local PARK_THROTTLE_THRESHOLD = 0.2
 local PARK_STANDSTILL_KMH = 1.0
 
-local LOCKED_MIN_TORQUE_RATIO = 0.1
-local LOCKED_MAX_TORQUE_RATIO = 0.9
-local LOCKED_TORQUE_GAIN = 2 -- share/s per relative speed gap
-local LOCKED_GAP_CAP = 0.25
-local LOCKED_MIN_SPEED = 0.1389 -- m/s
 local DIRECTION_CHANGE_SPEED = 0.0003 -- m/ms, below which a pedal changes direction
 local TRACK_STEER_INPUT_EPSILON = 0.001
-local AXLE_RATIO_MIN_SPEED = 0.05
+local AXLE_RATIO_MIN_SPEED = 0.05 -- rad/s
 local AXLE_RATIO_MAX = 99
 local DIFF_LOCK_RELEASE_KMH = 10
 
@@ -59,12 +54,54 @@ function RMS_Drivetrain.claimFromOtherMod()
     end
 end
 
+---Returns what a table gives the first store category of an item it names
+-- @param table storeItem store item
+-- @param table values value by upper case category name
+-- @return any? value value of that category, nil when the table names none
+-- @return string? categoryName that category
+function RMS_Drivetrain.getStoreItemCategoryValue(storeItem, values)
+    for _, categoryName in ipairs(storeItem.categoryNames) do
+        if values[categoryName] ~= nil then
+            return values[categoryName], categoryName
+        end
+    end
+    return nil
+end
+
+---Returns what a table gives the first store category of a vehicle it names
+-- @param table vehicle vehicle
+-- @param table values value by upper case category name
+-- @return any? value value of that category, nil when the table names none or without a store item
+function RMS_Drivetrain.getCategoryValue(vehicle, values)
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    if storeItem == nil then
+        return nil
+    end
+    return (RMS_Drivetrain.getStoreItemCategoryValue(storeItem, values))
+end
+
 ---Returns the store categories of a vehicle
 -- @param table vehicle vehicle
--- @return table? names category names, nil without a store item
-local function getStoreCategoryNames(vehicle)
+-- @return table names upper case category names, empty without a store item
+function RMS_Drivetrain.getStoreCategoryNames(vehicle)
     local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    return storeItem ~= nil and storeItem.categoryNames or nil
+    return storeItem ~= nil and storeItem.categoryNames or {}
+end
+
+---Returns the main store category of a vehicle, the first the game lists
+-- @param table vehicle vehicle
+-- @return string? categoryName upper case category name, nil without a store item
+function RMS_Drivetrain.getMainCategory(vehicle)
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    return storeItem ~= nil and storeItem.categoryName or nil
+end
+
+---Tells whether a store item sits in one of the store categories
+-- @param table storeItem store item
+-- @param table categories true by upper case category name
+-- @return boolean isInCategories true in one of them
+function RMS_Drivetrain.getIsStoreItemInCategories(storeItem, categories)
+    return RMS_Drivetrain.getStoreItemCategoryValue(storeItem, categories) ~= nil
 end
 
 ---Tells whether the vehicle sits in one of the store categories
@@ -72,18 +109,8 @@ end
 -- @param table categories true by upper case category name
 -- @return boolean isInCategories true in one of them
 function RMS_Drivetrain.getIsInCategories(vehicle, categories)
-    local categoryNames = getStoreCategoryNames(vehicle)
-    if categoryNames == nil then
-        return false
-    end
-
-    for _, categoryName in ipairs(categoryNames) do
-        if categories[categoryName] then
-            return true
-        end
-    end
-
-    return false
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    return storeItem ~= nil and RMS_Drivetrain.getIsStoreItemInCategories(storeItem, categories)
 end
 
 ---Tells whether the vehicle sits in one of the excluded road categories
@@ -107,13 +134,7 @@ function RMS_Drivetrain.getHarvestKind(vehicle)
     if vehicle.spec_combine == nil or vehicle.spec_motorized == nil then
         return nil
     end
-    for _, categoryName in ipairs(getStoreCategoryNames(vehicle) or {}) do
-        local kind = RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS[categoryName]
-        if kind ~= nil then
-            return kind
-        end
-    end
-    return nil
+    return RMS_Drivetrain.getCategoryValue(vehicle, RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS)
 end
 
 ---Tells whether a wheel steers, on its rotation range or its rotation speed
@@ -166,6 +187,52 @@ local function collectWheelIndices(differentials, diffIndex0, wheelIndices, visi
     else
         collectWheelIndices(differentials, differential.diffIndex2, wheelIndices, visited)
     end
+end
+
+---Returns the wheels one output of a differential drives
+-- @param table differentials differentials of the vehicle
+-- @param integer outputIndex wheel, or differential counted from 0
+-- @param boolean outputIsWheel true for a wheel
+-- @return table wheelIndices wheels it drives
+local function getOutputWheelIndices(differentials, outputIndex, outputIsWheel)
+    local wheelIndices = {}
+    if outputIsWheel then
+        wheelIndices[1] = outputIndex
+    else
+        collectWheelIndices(differentials, outputIndex, wheelIndices, {})
+    end
+    return wheelIndices
+end
+
+---Returns the mean world position of wheels
+-- @param table vehicle vehicle
+-- @param table wheelIndices wheels
+-- @return float x world x
+-- @return float y world y
+-- @return float z world z
+local function getWheelsWorldPosition(vehicle, wheelIndices)
+    local x, y, z = 0, 0, 0
+    for _, wheelIndex in ipairs(wheelIndices) do
+        local wx, wy, wz = getWorldTranslation(vehicle:getWheelFromWheelIndex(wheelIndex).driveNode)
+        x, y, z = x + wx, y + wy, z + wz
+    end
+    local count = #wheelIndices
+    return x / count, y / count, z / count
+end
+
+---Tells whether the two outputs of a differential sit side by side, seen from the part carrying the first one
+-- @param table vehicle vehicle
+-- @param table wheels1 wheels of the first output
+-- @param table wheels2 wheels of the second output
+-- @return boolean isAcross true when one output is beside the other
+local function getIsAcross(vehicle, wheels1, wheels2)
+    if #wheels1 == 0 or #wheels2 == 0 then
+        return false
+    end
+    local x1, y1, z1 = getWheelsWorldPosition(vehicle, wheels1)
+    local x2, y2, z2 = getWheelsWorldPosition(vehicle, wheels2)
+    local dx, _, dz = worldDirectionToLocal(vehicle:getWheelFromWheelIndex(wheels1[1]).node, x2 - x1, y2 - y1, z2 - z1)
+    return math.abs(dx) > math.abs(dz)
 end
 
 ---Returns the share of steered wheels and the mean position of an axle
@@ -245,10 +312,10 @@ function RMS_Drivetrain.buildLayout(vehicle)
         isPermanentAllWheelDrive = false,
         originals = {},
         centerIdx0 = nil,
+        isCenterSharedByGrip = false,
         primaryIdx0 = nil,
         engageableWheelIndices = {},
-        primaryWheelIndices = {},
-        lockableIdx0 = {}
+        primaryWheelIndices = {}
     }
 
     local referencedAsChild = {}
@@ -261,17 +328,32 @@ function RMS_Drivetrain.buildLayout(vehicle)
         end
     end
 
+    local C = getConfig()
+    local lockedSpeedRatio = isTwinTrack and C.LOCKED_TWIN_TRACK_SPEED_RATIO or C.LOCKED_AXLE_SPEED_RATIO
     local rootCount = 0
     local mixedRootIdx0 = nil
     for i, differential in ipairs(differentials) do
         local idx0 = i - 1
+        local wheels1 = getOutputWheelIndices(differentials, differential.diffIndex1, differential.diffIndex1IsWheel)
+        local wheels2 = getOutputWheelIndices(differentials, differential.diffIndex2, differential.diffIndex2IsWheel)
+        local isLockable
+        if isTwinTrack then
+            -- on two tracks, the lock holds pairs of wheels only
+            isLockable = differential.diffIndex1IsWheel and differential.diffIndex2IsWheel
+        else
+            isLockable = getIsAcross(vehicle, wheels1, wheels2)
+        end
         layout.originals[idx0] = {
             torqueRatio = differential.torqueRatio,
             maxSpeedRatio = differential.maxSpeedRatio,
             diffIndex1 = differential.diffIndex1,
             diffIndex1IsWheel = differential.diffIndex1IsWheel,
             diffIndex2 = differential.diffIndex2,
-            diffIndex2IsWheel = differential.diffIndex2IsWheel
+            diffIndex2IsWheel = differential.diffIndex2IsWheel,
+            wheels1 = wheels1,
+            wheels2 = wheels2,
+            isLockable = isLockable,
+            lockedSpeedRatio = lockedSpeedRatio
         }
 
         local isInterAxle = not differential.diffIndex1IsWheel and not differential.diffIndex2IsWheel
@@ -294,13 +376,10 @@ function RMS_Drivetrain.buildLayout(vehicle)
         layout.isPermanentAllWheelDrive = true
         layout.centerIdx0 = nil
     elseif layout.centerIdx0 ~= nil then
-        local center = differentials[layout.centerIdx0 + 1]
-        local out1Idx0 = center.diffIndex1
-        local out2Idx0 = center.diffIndex2
-
-        local out1Wheels, out2Wheels = {}, {}
-        collectWheelIndices(differentials, out1Idx0, out1Wheels, {})
-        collectWheelIndices(differentials, out2Idx0, out2Wheels, {})
+        local center = layout.originals[layout.centerIdx0]
+        local out1Idx0, out2Idx0 = center.diffIndex1, center.diffIndex2
+        local out1Wheels, out2Wheels = center.wheels1, center.wheels2
+        layout.isCenterSharedByGrip = RMS_Drivetrain.getIsInCategories(vehicle, C.TRACTOR_CATEGORIES)
 
         local steer1, z1 = getAxleScore(vehicle, out1Wheels)
         local steer2, z2 = getAxleScore(vehicle, out2Wheels)
@@ -319,22 +398,14 @@ function RMS_Drivetrain.buildLayout(vehicle)
             layout.primaryIdx0 = out1Idx0
             layout.engageableWheelIndices, layout.primaryWheelIndices = out2Wheels, out1Wheels
         end
-
-        for i, differential in ipairs(differentials) do
-            if differential.diffIndex1IsWheel and differential.diffIndex2IsWheel then
-                layout.lockableIdx0[#layout.lockableIdx0 + 1] = i - 1
-            end
-        end
     else
-        for i, differential in ipairs(differentials) do
-            if differential.diffIndex1IsWheel and differential.diffIndex2IsWheel then
-                local idx0 = i - 1
+        for idx0 = 0, layout.differentialCount - 1 do
+            if layout.originals[idx0].isLockable then
                 layout.primaryIdx0 = layout.primaryIdx0 or idx0
-                layout.lockableIdx0[#layout.lockableIdx0 + 1] = idx0
                 collectWheelIndices(differentials, idx0, layout.primaryWheelIndices, {})
             end
         end
-        if #layout.lockableIdx0 == 0 then
+        if layout.primaryIdx0 == nil then
             return nil
         end
     end
@@ -362,11 +433,11 @@ function RMS_Drivetrain.initSpec(vehicle)
         windupActive = false,
         _windupDamageLatched = false,
         _appliedMode = nil,
-        _appliedLock = nil,
+        _appliedTorqueRatios = {},
+        _appliedSpeedRatios = {},
         _activeDifferentialIndices = nil,
         _activeFourWheelDrive = nil,
         _graphManaged = false,
-        _lockedTorqueRatios = {},
         _wasAddedToPhysics = false,
         _autoConditionTimer = 0,
         _windupWarningCooldown = 0,
@@ -434,13 +505,19 @@ local function ensureLayout(vehicle, state)
     return state.layout ~= nil
 end
 
+---Builds the drivetrain layout of a vehicle the physics did not build it for
+-- @param table vehicle vehicle
+function RMS_Drivetrain.analyzeLayout(vehicle)
+    ensureLayout(vehicle, RMS_Drivetrain.getState(vehicle))
+end
+
 ---Tells whether electronics run the front axle and diff lock
 -- @param table vehicle vehicle
 -- @return boolean hasDriveManagement true with electronics
 function RMS_Drivetrain.getHasDriveManagement(vehicle)
     local C = getConfig()
     return vehicle.spec_RealisticMechanicalSystems.year >= C.DRIVE_MANAGEMENT_MIN_YEAR
-        and RMS_Drivetrain.getIsInCategories(vehicle, C.DRIVE_MANAGEMENT_CATEGORIES)
+        and RMS_Drivetrain.getIsInCategories(vehicle, C.TRACTOR_CATEGORIES)
 end
 
 ---Tells whether the drive mode selector offers AUTO
@@ -465,6 +542,22 @@ end
 -- @return boolean isBraking true while the driver brakes
 local function getIsDriverBraking(vehicle)
     return RMS_Drivetrain.getState(vehicle).isDriverBraking
+end
+
+---Returns the brake pedal the driver of a towed machine presses, read as the game reads it with the engine off
+-- @param table vehicle towed vehicle
+-- @return float pedal brake pedal, 0 to 1
+local function getTowedDriverBrakePedal(vehicle)
+    if not vehicle:getIsControlled() then
+        return 0
+    end
+    local axisForward = vehicle.spec_drivable.axisForward
+    if vehicle:getIsManualDirectionChangeActive() then
+        return math.max(-axisForward, 0)
+    elseif vehicle.movingDirection ~= 0 and math.sign(axisForward) ~= vehicle.movingDirection then
+        return math.abs(axisForward)
+    end
+    return 0
 end
 
 ---Returns the steering angle of the machine
@@ -504,16 +597,20 @@ end
 ---Tells whether the front axle is driven, the faults counted
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
--- @return boolean isDriven true when driven
+-- @return boolean isDriven true when driven, or without an axle to engage
 local function getEffectiveFourWheelDrive(vehicle, state)
-    if state.layout == nil or state.layout.centerIdx0 == nil then
-        return true 
+    if not state.hasCenterDiff then
+        return true
     end
     local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
     if effects.FOUR_WD_STUCK_ENGAGED ~= nil then
         return true
     elseif effects.FOUR_WD_ENGAGE_FAILURE ~= nil then
         return false
+    end
+    local actuated = RMS_DiagnosticTool.getActuatedState(vehicle, "FRONT_DRIVE")
+    if actuated ~= nil then
+        return actuated
     end
     if state.diffLockEngaged and RMS_Drivetrain.getHasDriveManagement(vehicle) then
         return true
@@ -546,18 +643,16 @@ function RMS_Drivetrain.getIsWindupChosen(vehicle)
         and state.layout ~= nil and not state.layout.isPermanentAllWheelDrive
 end
 
----Returns the speed ratio a differential takes, an axle locked or open
+---Returns the speed ratio a differential takes, a lockable one locked or open
 -- @param table original differential as the game set it
 -- @param boolean lockEngaged true with the diff lock engaged
 -- @return float ratio maximum speed ratio
 local function getTargetSpeedRatio(original, lockEngaged)
-    local C = getConfig()
-
-    if original.diffIndex1IsWheel and original.diffIndex2IsWheel then
+    if original.isLockable then
         if lockEngaged then
-            return C.LOCKED_AXLE_SPEED_RATIO
+            return original.lockedSpeedRatio
         end
-        return math.max(original.maxSpeedRatio, C.OPEN_AXLE_SPEED_RATIO)
+        return math.max(original.maxSpeedRatio, getConfig().OPEN_AXLE_SPEED_RATIO)
     end
 
     return original.maxSpeedRatio
@@ -567,9 +662,10 @@ end
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
 -- @param boolean useFullGraph true to install every differential
+-- @param boolean isGameGraph true for the speed ratios the game set
 -- @return table? plan differentials to install, nil when one cannot be built
 -- @return table? sourceToNative installed differential by original one
-local function buildDifferentialPlan(vehicle, state, useFullGraph)
+local function buildDifferentialPlan(vehicle, state, useFullGraph, isGameGraph)
     local layout = state.layout
     local lockEngaged = state.diffLockEngaged
     local plan = {}
@@ -623,7 +719,7 @@ local function buildDifferentialPlan(vehicle, state, useFullGraph)
             output2 = output2,
             output2IsWheel = original.diffIndex2IsWheel,
             torqueRatio = original.torqueRatio,
-            maxSpeedRatio = getTargetSpeedRatio(original, lockEngaged)
+            maxSpeedRatio = isGameGraph and original.maxSpeedRatio or getTargetSpeedRatio(original, lockEngaged)
         }
         sourceToNative[sourceIdx0] = nativeIdx0
         visiting[sourceIdx0] = nil
@@ -647,14 +743,15 @@ end
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
 -- @param boolean useFullGraph true to install every differential
+-- @param boolean isGameGraph true for the speed ratios the game set
 -- @return boolean isInstalled true when installed
-local function installDifferentialGraph(vehicle, state, useFullGraph)
+local function installDifferentialGraph(vehicle, state, useFullGraph, isGameGraph)
     local spec_motorized = vehicle.spec_motorized
     if spec_motorized.motorizedNode == nil or not vehicle.isAddedToPhysics then
         return false
     end
 
-    local plan, sourceToNative = buildDifferentialPlan(vehicle, state, useFullGraph)
+    local plan, sourceToNative = buildDifferentialPlan(vehicle, state, useFullGraph, isGameGraph)
     if plan == nil then
         return false
     end
@@ -674,6 +771,11 @@ local function installDifferentialGraph(vehicle, state, useFullGraph)
     end
     vehicle:updateMotorProperties()
 
+    state._appliedTorqueRatios, state._appliedSpeedRatios = {}, {}
+    for sourceIdx0, nativeIdx0 in pairs(sourceToNative) do
+        state._appliedTorqueRatios[sourceIdx0] = plan[nativeIdx0 + 1].torqueRatio
+        state._appliedSpeedRatios[sourceIdx0] = plan[nativeIdx0 + 1].maxSpeedRatio
+    end
     state._activeDifferentialIndices = sourceToNative
     state._activeFourWheelDrive = useFullGraph or state.layout.centerIdx0 == nil
     state._graphManaged = true
@@ -689,7 +791,7 @@ local function restoreOriginalDifferentialGraph(vehicle, state)
         return true
     end
 
-    if vehicle.isAddedToPhysics and not installDifferentialGraph(vehicle, state, true) then
+    if vehicle.isAddedToPhysics and not installDifferentialGraph(vehicle, state, true, true) then
         return false
     end
 
@@ -722,12 +824,11 @@ function RMS_Drivetrain.applyState(vehicle, force)
         return
     end
 
-    if not installDifferentialGraph(vehicle, state, fourWheelDrive) then
+    if not installDifferentialGraph(vehicle, state, fourWheelDrive, false) then
         return
     end
 
     state._appliedMode = fourWheelDrive
-    state._appliedLock = nil
 end
 
 ---Hands the drivetrain back to the game, the machine parked
@@ -743,12 +844,11 @@ function RMS_Drivetrain.releaseControl(vehicle)
     end
     RMS_Drivetrain.refreshParkBrakePedal(vehicle)
 
-    if state._graphManaged or state._appliedMode ~= nil or state._appliedLock ~= nil then
+    if state._graphManaged or state._appliedMode ~= nil then
         state.autoEngaged = false
         state.diffLockEngaged = false
         if restoreOriginalDifferentialGraph(vehicle, state) then
             state._appliedMode = nil
-            state._appliedLock = nil
         end
     end
 
@@ -759,79 +859,60 @@ function RMS_Drivetrain.releaseControl(vehicle)
     RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.DRIVETRAIN)
 end
 
----Returns the torque ratio shifted to the slower wheel, a 1.0 speed ratio alone never locking
--- @param float torqueRatio torque ratio
--- @param float speed1 speed of the first wheel (m/s)
--- @param float speed2 speed of the second wheel (m/s)
--- @param float gearRatio gear ratio, below 0 in reverse
--- @param float dt time of the step (ms)
--- @return float torqueRatio torque ratio
-local function getLockedTorqueRatio(torqueRatio, speed1, speed2, gearRatio, dt)
-    if gearRatio < 0 then
-        speed1 = -speed1
-        speed2 = -speed2
-    end
-
-    local meanSpeed = (speed1 + speed2) * 0.5
-    if meanSpeed < LOCKED_MIN_SPEED then
-        return torqueRatio
-    end
-
-    local gap = math.clamp((speed2 - speed1) / meanSpeed, -LOCKED_GAP_CAP, LOCKED_GAP_CAP)
-    torqueRatio = torqueRatio + gap * LOCKED_TORQUE_GAIN * dt / 1000
-    return math.clamp(torqueRatio, LOCKED_MIN_TORQUE_RATIO, LOCKED_MAX_TORQUE_RATIO)
-end
-
----Returns the speed at the tread of a wheel
+---Returns the torque wheels can pass to the ground before they slip
 -- @param table vehicle vehicle
--- @param any wheelIndex wheel
--- @return float speed speed (m/s)
-local function getWheelPeripheralSpeed(vehicle, wheelIndex)
-    local wheel = vehicle:getWheelFromWheelIndex(wheelIndex)
-    local physics = wheel ~= nil and wheel.physics or nil
-    return physics ~= nil and getWheelAxleSpeed(wheel) * physics.radius or 0
+-- @param table wheelIndices wheels
+-- @return float torque load times grip times radius, summed
+local function getGripTorque(vehicle, wheelIndices)
+    local torque = 0
+    for _, wheelIndex in ipairs(wheelIndices) do
+        local physics = vehicle:getWheelFromWheelIndex(wheelIndex).physics
+        if physics.hasGroundContact then
+            torque = torque + math.max(physics:getTireLoad(), 0) * physics.frictionScale * physics.tireGroundFrictionCoeff * physics.radius
+        end
+    end
+    return torque
 end
 
----Updates the axle differentials, locked or open
+---Returns the torque share of the first output of a differential, by grip on the axle link of a tractor, as the game set it otherwise
+-- @param table vehicle vehicle
+-- @param table layout drivetrain layout
+-- @param integer sourceIdx0 differential, counted from 0
+-- @return float torqueRatio share of the first output
+local function getTargetTorqueRatio(vehicle, layout, sourceIdx0)
+    local original = layout.originals[sourceIdx0]
+    if sourceIdx0 ~= layout.centerIdx0 or not layout.isCenterSharedByGrip then
+        return original.torqueRatio
+    end
+    local grip1 = getGripTorque(vehicle, original.wheels1)
+    local grip2 = getGripTorque(vehicle, original.wheels2)
+    if grip1 + grip2 <= 0 then
+        return original.torqueRatio
+    end
+    return grip1 / (grip1 + grip2)
+end
+
+---Sends the physics the share and speed ratio each installed differential takes, when they changed
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
--- @param float dt time of the step (ms)
-local function applyDifferentialLock(vehicle, state, dt)
+local function applyDifferentialTargets(vehicle, state)
     local spec_motorized = vehicle.spec_motorized
     local activeIndices = state._activeDifferentialIndices
     if spec_motorized.motorizedNode == nil or activeIndices == nil or not vehicle.isAddedToPhysics then
         return
     end
 
-    local lockEngaged = state.diffLockEngaged
-    if not lockEngaged and state._appliedLock == false then
-        return
-    end
-
     local layout = state.layout
-    local gearRatio = spec_motorized.motor.gearRatio
-    if lockEngaged and state._appliedLock ~= true then
-        state._lockedTorqueRatios = {}
-    end
-
-    for sourceIdx0 = 0, layout.differentialCount - 1 do
-        local nativeIdx0 = activeIndices[sourceIdx0]
-        local original = layout.originals[sourceIdx0]
-        if nativeIdx0 ~= nil then
-            local torqueRatio = original.torqueRatio
-            if lockEngaged and original.diffIndex1IsWheel and original.diffIndex2IsWheel then
-                torqueRatio = getLockedTorqueRatio(state._lockedTorqueRatios[sourceIdx0] or torqueRatio,
-                    getWheelPeripheralSpeed(vehicle, original.diffIndex1),
-                    getWheelPeripheralSpeed(vehicle, original.diffIndex2),
-                    gearRatio, dt)
-                state._lockedTorqueRatios[sourceIdx0] = torqueRatio
-            end
-
-            updateDifferential(spec_motorized.motorizedNode, nativeIdx0, torqueRatio, getTargetSpeedRatio(original, lockEngaged))
+    local lockEngaged = state.diffLockEngaged
+    for sourceIdx0, nativeIdx0 in pairs(activeIndices) do
+        local torqueRatio = getTargetTorqueRatio(vehicle, layout, sourceIdx0)
+        local speedRatio = getTargetSpeedRatio(layout.originals[sourceIdx0], lockEngaged)
+        if torqueRatio ~= state._appliedTorqueRatios[sourceIdx0] or speedRatio ~= state._appliedSpeedRatios[sourceIdx0] then
+            updateDifferential(spec_motorized.motorizedNode, nativeIdx0, torqueRatio, speedRatio)
+            state._appliedTorqueRatios[sourceIdx0] = torqueRatio
+            state._appliedSpeedRatios[sourceIdx0] = speedRatio
         end
     end
-
-    state._appliedLock = lockEngaged
 end
 
 ---Reapplies the managed graph and brakes after the game rebuilds physics
@@ -855,7 +936,7 @@ function RMS_Drivetrain.addToPhysics(vehicle, superFunc)
         and ensureLayout(vehicle, state)
         and state.hasControl then
         RMS_Drivetrain.applyState(vehicle, true)
-        applyDifferentialLock(vehicle, state, 0)
+        applyDifferentialTargets(vehicle, state)
     end
 
     return true
@@ -890,9 +971,9 @@ end
 
 ---Tells whether the vehicle is towed
 -- @param table vehicle vehicle
--- @return boolean isTowed true when attached
+-- @return boolean isTowed true when attached or towed by a tow bar
 local function getIsTowed(vehicle)
-    return vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() ~= nil
+    return vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() ~= nil or RMS_TowBar.getTowingBar(vehicle) ~= nil
 end
 
 ---Tells whether RMS runs the park brake of this vehicle
@@ -939,6 +1020,23 @@ local function getHasClutchGearbox(motor)
     return motor.minForwardGearRatio == nil and motor.gearType ~= VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
 end
 
+---Tells whether a machine carries an automatic park brake: a field machine of its era whose gearbox has no clutch to hold it
+-- @param table vehicle vehicle
+-- @return boolean hasAutomatic true with one
+function RMS_Drivetrain.getHasAutomaticParkBrake(vehicle)
+    return not RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not getHasClutchGearbox(vehicle:getMotor())
+        and vehicle.spec_RealisticMechanicalSystems.year >= getConfig().PARKBRAKE_AUTO_MIN_YEAR
+end
+
+---Tells whether the park brake applies and releases itself, its control working
+-- @param table vehicle vehicle
+-- @param table state drivetrain state of the vehicle
+-- @return boolean isSelfActing true when it does
+local function getIsParkBrakeSelfActing(vehicle, state)
+    return state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
+        and vehicle.spec_RealisticMechanicalSystems.activeEffects.PARK_BRAKE_AUTO_FAILURE == nil
+end
+
 ---Tells whether a gear holds the machine with the engine off
 -- @param table vehicle vehicle
 -- @return boolean isHeld true when a gear holds it
@@ -953,8 +1051,7 @@ end
 -- @return boolean isRollingFree true when nothing holds it
 function RMS_Drivetrain.getIsRollingFree(vehicle)
     local state = getActingParkState(vehicle)
-    if state == nil or state.parkBrake or state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
-            or getIsHeldInGear(vehicle) then
+    if state == nil or state.parkBrake or getIsParkBrakeSelfActing(vehicle, state) or getIsHeldInGear(vehicle) then
         return false
     end
 
@@ -966,6 +1063,9 @@ end
 -- @param float brakePedal brake pedal the game asks for
 -- @return float pedal brake pedal
 function RMS_Drivetrain.getParkBrakePedal(vehicle, brakePedal)
+    if RMS_TowBar.getTowingBar(vehicle) ~= nil then
+        return math.max(getTowedDriverBrakePedal(vehicle), getConfig().PARKBRAKE_ROLLING_RESISTANCE)
+    end
     local state = getActingParkState(vehicle)
     if state == nil then
         return brakePedal
@@ -1082,7 +1182,7 @@ function RMS_Drivetrain.resolveParkBrakeKind(vehicle)
         if vehicle.spec_motorized.consumersByFillTypeName.AIR ~= nil then
             kind = RMS_Drivetrain.PARK_KIND.AIR_VALVE
         end
-    elseif not getHasClutchGearbox(vehicle:getMotor()) and spec.year >= getConfig().PARKBRAKE_AUTO_MIN_YEAR then
+    elseif RMS_Drivetrain.getHasAutomaticParkBrake(vehicle) then
         kind = RMS_Drivetrain.PARK_KIND.AUTOMATIC
     end
 
@@ -1102,7 +1202,7 @@ function RMS_Drivetrain.onDriverLeft(vehicle, wasEntered)
     end
 
     local state = RMS_Drivetrain.getState(vehicle)
-    local isAutomatic = state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
+    local isAutomatic = getIsParkBrakeSelfActing(vehicle, state)
     if vehicle.isServer then
         if isAutomatic and not state.parkBrake and vehicle:getLastSpeed() < PARK_STANDSTILL_KMH then
             RMS_Drivetrain.setParkBrake(vehicle, true)
@@ -1297,7 +1397,7 @@ end
 -- @param float dt time of the step (ms)
 local function updateWindupModel(vehicle, state, spec, dt)
     local C = getConfig()
-    local fourWheelDrive = state.layout ~= nil and state.layout.centerIdx0 ~= nil and getEffectiveFourWheelDrive(vehicle, state)
+    local fourWheelDrive = state.hasCenterDiff and getEffectiveFourWheelDrive(vehicle, state)
         and (state.driveMode ~= RMS_Drivetrain.MODE.AUTO or spec.activeEffects.FOUR_WD_STUCK_ENGAGED ~= nil)
     local windupFactor = 0
 
@@ -1384,7 +1484,7 @@ local function updateLocalNotifications(vehicle, state, dt)
 
     state._parkWarningCooldown = math.max(state._parkWarningCooldown - dt, 0)
     if state._parkWarningCooldown <= 0
-            and state.parkKind ~= RMS_Drivetrain.PARK_KIND.AUTOMATIC
+            and not getIsParkBrakeSelfActing(vehicle, state)
             and RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
             and getThrottle(vehicle) > PARK_THROTTLE_THRESHOLD then
         g_currentMission:showBlinkingWarning(g_i18n:getText("rms_drivetrain_warning_parkbrake"), 2000)
@@ -1426,12 +1526,14 @@ local function updateParkBrakeState(vehicle, state, dt)
     end
 
     local isControlled = vehicle:getIsControlled()
-    if wasAIActive and not isControlled and not state.parkBrake then
+    local isSelfActing = getIsParkBrakeSelfActing(vehicle, state)
+    if wasAIActive and not isControlled and not state.parkBrake
+            and (isSelfActing or state.parkKind ~= RMS_Drivetrain.PARK_KIND.AUTOMATIC) then
         RMS_Drivetrain.setParkBrake(vehicle, true)
         return
     end
 
-    if state.parkKind ~= RMS_Drivetrain.PARK_KIND.AUTOMATIC then
+    if not isSelfActing then
         return
     end
 
@@ -1458,9 +1560,21 @@ local function updateParkBrakeState(vehicle, state, dt)
     end
 end
 
----Returns the speed ratio and cap of each driven axle
+---Returns the mean axle speed of wheels
 -- @param table vehicle vehicle
--- @return table ratios list of {label, ratio, cap}, ratio nil while the axle barely turns
+-- @param table wheelIndices wheels
+-- @return float speed mean axle speed (rad/s)
+local function getWheelsAxleSpeed(vehicle, wheelIndices)
+    local speed = 0
+    for _, wheelIndex in ipairs(wheelIndices) do
+        speed = speed + math.abs(getWheelAxleSpeed(vehicle:getWheelFromWheelIndex(wheelIndex)))
+    end
+    return speed / #wheelIndices
+end
+
+---Returns the speed ratio of each lockable differential and of the axle link, with the cap and torque share the physics holds
+-- @param table vehicle vehicle
+-- @return table ratios list of {label, ratio, cap, share}, ratio nil while the outputs barely turn
 function RMS_Drivetrain.getAxleRatios(vehicle)
     local state = vehicle.spec_RealisticMechanicalSystems.drivetrain
     local layout = state.layout
@@ -1470,19 +1584,17 @@ function RMS_Drivetrain.getAxleRatios(vehicle)
         return entries
     end
 
-    local lockEngaged = state.diffLockEngaged
     for sourceIdx0 = 0, layout.differentialCount - 1 do
         local original = layout.originals[sourceIdx0]
-        if original.diffIndex1IsWheel and original.diffIndex2IsWheel and activeIndices[sourceIdx0] ~= nil then
-            local wheel1 = vehicle:getWheelFromWheelIndex(original.diffIndex1)
-            local wheel2 = vehicle:getWheelFromWheelIndex(original.diffIndex2)
-            local speed1 = math.abs(getWheelAxleSpeed(wheel1))
-            local speed2 = math.abs(getWheelAxleSpeed(wheel2))
+        if (original.isLockable or sourceIdx0 == layout.centerIdx0) and activeIndices[sourceIdx0] ~= nil then
+            local speed1 = getWheelsAxleSpeed(vehicle, original.wheels1)
+            local speed2 = getWheelsAxleSpeed(vehicle, original.wheels2)
             local fast, slow = math.max(speed1, speed2), math.min(speed1, speed2)
             table.insert(entries, {
-                label = string.format("wheels %d and %d", original.diffIndex1, original.diffIndex2),
+                label = string.format("wheels %s and %s", table.concat(original.wheels1, "+"), table.concat(original.wheels2, "+")),
                 ratio = fast >= AXLE_RATIO_MIN_SPEED and math.min(fast / math.max(slow, fast / AXLE_RATIO_MAX), AXLE_RATIO_MAX) or nil,
-                cap = getTargetSpeedRatio(original, lockEngaged)
+                cap = state._appliedSpeedRatios[sourceIdx0],
+                share = state._appliedTorqueRatios[sourceIdx0]
             })
         end
     end
@@ -1498,12 +1610,11 @@ local function updateManagedGraph(vehicle, state, spec, dt)
     if not ensureLayout(vehicle, state) then return end
 
     if not getConfig().ENABLED then
-        if state._graphManaged or state._appliedMode ~= nil or state._appliedLock ~= nil then
+        if state._graphManaged or state._appliedMode ~= nil then
             state.autoEngaged = false
             state.diffLockEngaged = false
             if restoreOriginalDifferentialGraph(vehicle, state) then
                 state._appliedMode = nil
-                state._appliedLock = nil
             end
         end
 
@@ -1531,7 +1642,7 @@ local function updateManagedGraph(vehicle, state, spec, dt)
     updateDiffLockState(vehicle, state)
     updateWindupModel(vehicle, state, spec, dt)
     RMS_Drivetrain.applyState(vehicle, physicsRestored)
-    applyDifferentialLock(vehicle, state, dt)
+    applyDifferentialTargets(vehicle, state)
 
     local windupQuantized = math.floor(state.windupStress * 255 + 0.5)
     local physicalStateChanged = prevAutoEngaged ~= state.autoEngaged
@@ -1565,7 +1676,7 @@ function RMS_Drivetrain.getWindupWearFactor(vehicle)
     return RMS_Drivetrain.getState(vehicle).windupWearFactor
 end
 
----Writes the drivetrain state
+---Writes the drivetrain state, with how far a slow leak has let the front axle sink
 -- @param table vehicle vehicle
 -- @param integer streamId stream ID
 function RMS_Drivetrain.writeStreamState(vehicle, streamId)
@@ -1580,9 +1691,10 @@ function RMS_Drivetrain.writeStreamState(vehicle, streamId)
     streamWriteUIntN(streamId, state.parkKind, 2)
     streamWriteBool(streamId, state.windupActive)
     streamWriteUInt8(streamId, math.floor(state.windupStress * 255 + 0.5))
+    streamWriteUInt8(streamId, math.floor(RMS_Breakdowns.getFrontAxleLeakShare(vehicle) * 255 + 0.5))
 end
 
----Reads the drivetrain state
+---Reads the drivetrain state, with how far a slow leak has let the front axle sink
 -- @param table vehicle vehicle
 -- @param integer streamId stream ID
 -- @param boolean? isArrival true on joining, playing no sound
@@ -1597,6 +1709,7 @@ function RMS_Drivetrain.readStreamState(vehicle, streamId, isArrival)
     local parkKind = streamReadUIntN(streamId, 2)
     local windupActive = streamReadBool(streamId)
     local windupStress = streamReadUInt8(streamId) / 255
+    local frontAxleLeakShare = streamReadUInt8(streamId) / 255
 
     local state = RMS_Drivetrain.getState(vehicle)
     local parkChanged = state.parkBrake ~= parkBrake
@@ -1614,6 +1727,7 @@ function RMS_Drivetrain.readStreamState(vehicle, streamId, isArrival)
     if parkChanged and not isArrival then
         playParkBrakeSound(vehicle, state)
     end
+    RMS_Breakdowns.setFrontAxleLeakShare(vehicle, frontAxleLeakShare)
 end
 
 ---Writes the drive mode and the lock request to the savegame
@@ -1715,9 +1829,10 @@ function RMS_Drivetrain.registerActionEvents(vehicle, isActiveForInputIgnoreSele
     end
 end
 
----Tells whether the park brake is engaged
+---Tells whether the park brake is engaged, a tow bar releasing that of the machine it tows
 -- @param table vehicle vehicle
 -- @return boolean isEngaged true when engaged
 function RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
     return RMS_Drivetrain.getIsParkBrakeManaged(vehicle) and RMS_Drivetrain.getState(vehicle).parkBrake
+        and RMS_TowBar.getTowingBar(vehicle) == nil
 end

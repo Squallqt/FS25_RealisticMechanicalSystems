@@ -84,6 +84,7 @@ end
 function RMS_Preheat.isHeating(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     return spec.startState == RMS_Start.STATE.PREHEATING and spec.preheatWasRequired
+        or RMS_DiagnosticTool.getIsActuationWorking(vehicle, "PREHEAT_RELAY")
 end
 
 ---Tells whether the dashboard lamp test is running

@@ -4122,6 +4122,7 @@ RMS_HudLayout = {
             serviceBook = "rms_Hud.picto_serviceBook",
             wrench = "rms_Hud.picto_wrench",
             transmissionTemperature = "rms_Hud.picto_transmissionTemperature",
+            transmissionFault = "rms_Hud.picto_transmissionFault",
             battery = "rms_Hud.picto_battery",
             coolantAgri = "rms_Hud.picto_coolantAgri",
             coolantRoad = "rms_Hud.picto_coolantRoad",
@@ -4226,6 +4227,7 @@ RMS_HudLayout = {
         serviceBook = { -8.9722, 8.9722, -5.2778, 5.5417 },
         wrench = { -7.9167, 7.9167, -7.3889, 7.3889 },
         transmissionTemperature = { -7.9167, 7.9167, -7.9167, 7.9167 },
+        transmissionFault = { -7.9167, 7.9167, -7.9167, 7.9167 },
         battery = { -7.9167, 8.1806, -6.0694, 5.5417 },
         coolantAgri = { -7.9167, 8.1806, -7.9167, 8.1806 },
         coolantRoad = { -7.9167, 7.9167, -6.8611, 6.8611 },
@@ -4596,6 +4598,9 @@ RMS_HudLayout = {
         ["rms_Hud.picto_transmissionTemperature"] = {
             box = { -10, -10, 10, 10 }
         },
+        ["rms_Hud.picto_transmissionFault"] = {
+            box = { -10, -10, 10, 10 }
+        },
         ["rms_Hud.picto_battery"] = {
             box = { -10, -10, 10, 10 }
         },
@@ -4727,6 +4732,7 @@ RMS_HudLayout = {
         ["rms_Hud.picto_serviceBook"] = { 0.5167, 0.492 },
         ["rms_Hud.picto_wrench"] = { 0.481, 0.5228 },
         ["rms_Hud.picto_transmissionTemperature"] = { 0.5038, 0.5005 },
+        ["rms_Hud.picto_transmissionFault"] = { 0.4999, 0.5019 },
         ["rms_Hud.picto_battery"] = { 0.5063, 0.4792 },
         ["rms_Hud.picto_coolantAgri"] = { 0.5421, 0.4793 },
         ["rms_Hud.picto_coolantRoad"] = { 0.5204, 0.4275 },

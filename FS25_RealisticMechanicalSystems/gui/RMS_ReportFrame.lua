@@ -11,7 +11,7 @@ local WEAR_CAUSES_SHOWN = 3
 local ASSESSMENT_ROWS = 3
 local SPEC_ROWS = 9
 local SUMMARY_FIGURES = {
-    { label = "rms_report_overall_assessment_condition", figure = "condition" },
+    { label = "rms_ws_label_condition", figure = "condition" },
     { label = "rms_ws_label_service", figure = "service" },
     { label = "rms_report_detected_breakdowns_title", figure = "breakdowns" }
 }
@@ -21,13 +21,11 @@ local WEAR_CAUSE_TEXTS = {
     aicf = "rms_report_wear_air_filter",
     cmf = "rms_report_wear_cold_engine",
     csf = "rms_report_wear_cold_engine",
-    flf = "rms_report_wear_fluid_level",
     hmf = "rms_report_wear_engine_overheat",
     ohf = "rms_report_wear_engine_overheat",
     hcf = "rms_report_wear_engine_overheat",
     lf = "rms_report_wear_lugging",
     pof = "rms_report_wear_pull_overload",
-    htf = "rms_report_wear_pull_overload",
     wsf = "rms_report_wear_wheel_slip",
     dwf = "rms_report_wear_drivetrain_windup",
     ctf = "rms_report_wear_cold_oil",
@@ -40,7 +38,6 @@ local WEAR_CAUSE_TEXTS = {
     hfbf = "rms_report_wear_hydraulic_filter_bypass",
     tfbf = "rms_report_wear_transmission_filter_bypass",
     wef = "rms_report_wear_wet_weather",
-    ltf = "rms_report_wear_lights",
     crf = "rms_report_wear_cranking",
     shf = "rms_report_wear_starter_heat",
     slf = "rms_report_wear_steering",
@@ -52,7 +49,6 @@ local WEAR_CAUSE_TEXTS = {
     idf = "rms_report_wear_idle_deposit",
     hpf = "rms_report_wear_full_injection",
     ddf = "rms_report_wear_deep_discharge",
-    hdf = "rms_report_wear_high_draw",
     bhf = "rms_report_wear_battery_heat",
     lubf = "rms_report_wear_lubrication",
     plf = "rms_report_wear_pto_overload",
@@ -166,7 +162,7 @@ local function readGearbox(activeEffects)
     if value ~= nil then
         return value <= 0.1 and failed or "rms_report_transmission_cvt_pressure_instability", value / 2
     end
-    return "rms_report_state_optimal", 1
+    return RealisticMechanicalSystems.STATES.EXCELLENT, 1
 end
 
 ---Writes the advice of a report, in the order the player acts on it
@@ -188,12 +184,12 @@ function RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, is
         table.insert(advice, text)
     end
 
-    local service, condition = conditionData.service, conditionData.condition
+    local condition = conditionData.condition
     local overhaul = 1 - RMS_ReportFrame.OVERHAUL_HOURS / RMS_Config.CORE.MACHINE_LIFE_HOURS
-    local serviceState = RMS_Utils.getServiceState(service)
+    local serviceState = RMS_Utils.getServiceState(conditionData.serviceProgress)
     if serviceState == "OVERDUE" then
         advise("rms_report_recommendation_service_urgent")
-    elseif serviceState == "REQUIRED" then
+    elseif serviceState == "DUE_SOON" then
         advise("rms_report_recommendation_service_due")
     end
     if findings.activeCount > 0 then
@@ -317,7 +313,7 @@ function RMS_ReportFrame.buildVehicleSpecs(vehicle, conditionData)
         table.insert(rows, { key = key, kind = "ratio", ratio = share, isPublic = isPublic, minPercent = minPercent })
     end
 
-    addFigure("rms_report_system_condition_power", vehicle:getMotor().peakMotorPower * 1.36,
+    addFigure("rms_report_system_condition_power", vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP,
         math.max(1 + (getRecorded(effects, "ENGINE_TORQUE_MODIFIER") or 0), 0), nil, true, RMS_ReportFrame.POWER_MIN_PERCENT)
     addShare("rms_report_system_condition_brakes", 1 + (getRecorded(effects, "BRAKE_FORCE_MODIFIER") or 0), true)
 
@@ -418,15 +414,15 @@ function RMS_ReportFrame:updateScreen()
             RMS_Utils.formatServiceOption(vehicle, entry.type, entry.optionOne)),
         g_i18n:getText(entry.location),
         string.format("%d %s", conditionData.age, g_i18n:getText("rms_ws_age_unit")),
-        RMS_Utils.formatHours(math.floor(conditionData.operatingHours * 10) / 10),
+        RMS_Utils.formatLogHours(conditionData),
         "ODO " .. RMS_Utils.formatOdometerKilometers(conditionData.odometerKilometers)
     }, " · "), nil, nil, true)
 
     local figures = self.summaryFigures
     figures.condition:setText(RMS_Utils.formatCondition(conditionData.condition, self.isCompleteInspection))
     figures.condition:setTextColor(RMS_Utils.getConditionColor(conditionData.condition, self.isCompleteInspection))
-    figures.service:setText(RMS_Utils.formatService(conditionData.service, self.isCompleteInspection))
-    figures.service:setTextColor(RMS_Utils.getServiceColor(conditionData.service, self.isCompleteInspection))
+    figures.service:setText(RMS_Utils.formatService(conditionData.serviceProgress, self.isCompleteInspection))
+    figures.service:setTextColor(RMS_Utils.getServiceColor(conditionData.serviceProgress, self.isCompleteInspection))
 
     local riskTier
     for systemKey in pairs(conditionData.systems) do
@@ -628,9 +624,8 @@ end
 function RMS_ReportFrame:renderSpecRows()
     local isComplete = self.isCompleteInspection
     local stateTexts = {}
-    for index, key in ipairs({ "rms_report_state_optimal", "rms_report_state_normal", "rms_report_state_degraded",
-            "rms_report_state_impaired", "rms_report_state_critical" }) do
-        stateTexts[index] = g_i18n:getText(key)
+    for tier, name in ipairs(RMS_Utils.CONDITION_STATE_NAMES) do
+        stateTexts[tier] = g_i18n:getText(RealisticMechanicalSystems.STATES[name])
     end
 
     for index, row in ipairs(self.specRows) do

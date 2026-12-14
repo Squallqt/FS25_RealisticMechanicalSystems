@@ -3,7 +3,6 @@
 ---Fluid catalogue, capacities and mixtures
 RMS_Fluids = {}
 
-RMS_Fluids.CAPACITY_VERSION = 3
 RMS_Fluids.EPSILON = 0.0001
 
 RMS_Fluids.CIRCUIT_ORDER = {
@@ -118,13 +117,13 @@ RMS_Fluids.COMMON_SUMP_TEXT_KEY = "rms_fluid_circuit_transmissionHydraulic"
 
 RMS_Fluids.PRODUCTS = {
     MOTOREX_FARMER_PRO_10W40 = {
-        brand = "MOTOREX", name = "Farmer Pro SAE 10W/40",
+        brand = "MOTOREX", name = "Farmer Pro SAE 10W/40", grade = "10W-40",
         storePrices = { [5] = 47, [20] = 123, [200] = 1076 },
         isLowAsh = true,
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_FARMER_UNI_15W40 = {
-        brand = "MOTOREX", name = "Farmer UNI SAE 15W/40",
+        brand = "MOTOREX", name = "Farmer UNI SAE 15W/40", grade = "15W-40",
         storePrices = { [5] = 37, [20] = 96, [200] = 836 },
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 200 }
     },
@@ -139,12 +138,12 @@ RMS_Fluids.PRODUCTS = {
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 200 }
     },
     MOTUL_AGRI_TEKNO_15W40 = {
-        brand = "MOTUL", name = "AGRI TEKNO 15W-40",
+        brand = "MOTUL", name = "AGRI TEKNO 15W-40", grade = "15W-40",
         storePrices = { [5] = 29, [20] = 91, [208] = 827 },
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_AGRI_TEKNO_LA_10W40 = {
-        brand = "MOTUL", name = "AGRI TEKNO LA 10W-40",
+        brand = "MOTUL", name = "AGRI TEKNO LA 10W-40", grade = "10W-40",
         storePrices = { [5] = 43, [20] = 134, [208] = 1217 },
         isLowAsh = true,
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 208 }
@@ -160,13 +159,13 @@ RMS_Fluids.PRODUCTS = {
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 208 }
     },
     FUCHS_AGRIFARM_MOT_XLA_10W40 = {
-        brand = "FUCHS", name = "Agrifarm MOT X-LA 10W40",
+        brand = "FUCHS", name = "Agrifarm MOT X-LA 10W40", grade = "10W-40",
         storePrices = { [5] = 35, [20] = 109, [205] = 973 },
         isLowAsh = true,
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_AGRIFARM_MOT_15W40 = {
-        brand = "FUCHS", name = "Agrifarm MOT 15W-40",
+        brand = "FUCHS", name = "Agrifarm MOT 15W-40", grade = "15W-40",
         storePrices = { [5] = 25, [20] = 95, [205] = 834 },
         compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 205 }
     },
@@ -230,22 +229,34 @@ local function getSpecSumpCircuit(spec, circuit)
     return circuit
 end
 
+---Returns the first known category of a store item
+-- @param table storeItem store item
+-- @return string category store category, upper case
+function RMS_Fluids.getStoreCategory(storeItem)
+    local _, categoryName = RMS_Drivetrain.getStoreItemCategoryValue(storeItem, RMS_Fluids.CATEGORY_PROFILES)
+    return categoryName or storeItem.categoryName
+end
+
 ---Returns the first known store category of a vehicle
 -- @param table vehicle vehicle
 -- @return string category store category, upper case
 function RMS_Fluids.getVehicleCategory(vehicle)
     local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    if storeItem == nil then
-        return ""
-    end
+    return storeItem ~= nil and RMS_Fluids.getStoreCategory(storeItem) or ""
+end
 
-    for _, categoryName in ipairs(storeItem.categoryNames) do
-        if RMS_Fluids.CATEGORY_PROFILES[categoryName] ~= nil then
-            return categoryName
-        end
+---Returns the power the shop announces for a configuration
+-- @param table storeItem store item
+-- @param table configurations configuration index by name
+-- @return float? power power (hp), nil when the shop announces none
+function RMS_Fluids.getStorePower(storeItem, configurations)
+    local motorItems = storeItem.configurations ~= nil and storeItem.configurations.motor or nil
+    local motorItem = motorItems ~= nil and motorItems[configurations.motor] or nil
+    if motorItem ~= nil and motorItem.power ~= nil then
+        return motorItem.power
     end
-
-    return storeItem.categoryName
+    StoreItemUtil.loadSpecsFromXML(storeItem)
+    return storeItem.specs.power
 end
 
 ---Returns the advertised power of the engine fitted
@@ -391,12 +402,11 @@ function RMS_Fluids.resolveCapacities(vehicle)
     return capacities
 end
 
----Initializes or restores a vehicle's physical fluid data
+---Sets the fluid capacities of a vehicle, 0 for a circuit it lacks
 -- @param table vehicle vehicle
 function RMS_Fluids.initializeVehicle(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local resolved = RMS_Fluids.resolveCapacities(vehicle)
-    local hasCurrentSavedCapacities = spec.fluidCapacityVersion == RMS_Fluids.CAPACITY_VERSION
     spec.hasCommonSump = RMS_Fluids.getHasCommonSump(vehicle)
     if spec.hasCommonSump then
         if spec.systems.hydraulics.enabled then
@@ -404,21 +414,13 @@ function RMS_Fluids.initializeVehicle(vehicle)
         end
         resolved.hydraulicFluid = 0
     end
+    -- a new table: the service clocks are rebuilt on it
+    spec.fluidCapacities = {}
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
-        local definition = RMS_Fluids.CIRCUITS[circuit]
-        local enabled = spec.systems[definition.systemKey].enabled
-        local oldCapacity = spec.fluidCapacities[circuit] or 0
-        local newCapacity = enabled and resolved[circuit] or 0
-
-        -- Capacity zero marks an absent circuit; preserve its saved level
-        if not hasCurrentSavedCapacities or oldCapacity <= 0 then
-            spec.fluidCapacities[circuit] = newCapacity
-        elseif not enabled then
-            spec.fluidCapacities[circuit] = 0
-        end
+        local isPresent = spec.systems[RMS_Fluids.CIRCUITS[circuit].systemKey].enabled
+        spec.fluidCapacities[circuit] = isPresent and resolved[circuit] or 0
     end
 
-    spec.fluidCapacityVersion = RMS_Fluids.CAPACITY_VERSION
     RMS_Fluids.updateEffects(vehicle)
 end
 
@@ -664,6 +666,14 @@ function RMS_Fluids.getIsProductCompatible(productKey, circuit)
     return RMS_Fluids.PRODUCTS[productKey].compatibleCircuits[circuit] == true
 end
 
+---Returns the brand and the name of a catalogue product, as the player reads them
+-- @param string productKey catalogue product
+-- @return string title brand and name
+function RMS_Fluids.getProductTitle(productKey)
+    local product = RMS_Fluids.PRODUCTS[productKey]
+    return g_brandManager:getBrandByName(product.brand).title .. " " .. product.name
+end
+
 ---Tells whether AdBlue or a particulate filter asks for low ash oil
 -- @param table vehicle vehicle
 -- @return boolean needsLowAsh true when low ash oil is needed
@@ -679,6 +689,21 @@ end
 -- @return boolean isSuited true when it suits
 function RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit)
     return circuit ~= "engineOil" or RMS_Fluids.PRODUCTS[productKey].isLowAsh == true or not RMS_Fluids.getNeedsLowAshOil(vehicle)
+end
+
+---Returns the grades of the engine oils that suit a machine
+-- @param table vehicle vehicle
+-- @return table grades grades, in order
+function RMS_Fluids.getEngineOilGrades(vehicle)
+    local grades = {}
+    for productKey, product in pairs(RMS_Fluids.PRODUCTS) do
+        if product.grade ~= nil and RMS_Fluids.getIsProductSuited(vehicle, productKey, "engineOil")
+            and not table.hasElement(grades, product.grade) then
+            table.insert(grades, product.grade)
+        end
+    end
+    table.sort(grades)
+    return grades
 end
 
 ---Returns the share of its oil interval the oil in an engine keeps

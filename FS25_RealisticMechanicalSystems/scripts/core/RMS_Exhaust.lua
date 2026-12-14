@@ -233,7 +233,7 @@ function RMS_Exhaust.calculateWetStackingLevel(input)
 end
 
 ---Returns the soot of the particulate filter, the regeneration time and whether it regenerates
--- @param table input level, ash, Stage V, blocking, load, step, coolant temperature and regeneration time of a running engine
+-- @param table input level, ash, Stage V, blocking, forcing, load, step, coolant temperature and regeneration time of a running engine
 -- @return float level soot level, 1 being the load that calls a regeneration
 -- @return float regenerationMs time of the regeneration under way (ms)
 -- @return boolean isRegenerating true while it regenerates
@@ -244,18 +244,21 @@ function RMS_Exhaust.calculateParticulateFilterLoad(input)
     end
 
     local level = input.currentLevel
-    if input.isBlocked or level >= config.SERVICE_LEVEL then
+    if input.isBlocked or level >= config.SERVICE_LEVEL and not input.isForced then
         return config.SERVICE_LEVEL, 0, false
     end
 
     local dt = input.dt
-    if level >= 1 and input.coolantTemperature >= config.REGENERATION_COOLANT then
+    local isWarm = input.isForced and input.coolantTemperature > config.FORCED_REGENERATION_COOLANT
+        or input.coolantTemperature >= config.REGENERATION_COOLANT
+    if (level >= 1 or input.regenerationMs > 0) and isWarm then
         local regenerationMs = input.regenerationMs + dt
         if regenerationMs >= config.REGENERATION_MS then
             -- the ash stays: the filter fills again sooner
             return input.ash, 0, false
         end
-        return level, regenerationMs, true
+        -- the soot burns down to the ash over what is left of the regeneration
+        return level - (level - input.ash) * dt / (config.REGENERATION_MS - input.regenerationMs), regenerationMs, true
     end
 
     local load = getNumber(input.load, 0, 0, 1)
@@ -316,9 +319,8 @@ function RMS_Exhaust.calculateTargets(input)
     end
     sootContinuous = sootContinuous + math.min(cloggingCurve, 1) * sootConfig.AIR_FILTER_MAX * fuelDelivery
 
-    local serviceLoss = 1 - input.serviceLevel
     sootContinuous = sootContinuous
-        + getRamp(serviceLoss, sootConfig.SERVICE_THRESHOLD, 1) * sootConfig.SERVICE_MAX * fuelDelivery
+        + getRamp(input.serviceProgress, sootConfig.SERVICE_THRESHOLD, sootConfig.SERVICE_FULL) * sootConfig.SERVICE_MAX * fuelDelivery
 
     local breakdownFactor = math.max(eraFactor, config.ERA_BREAKDOWN_FLOOR)
     local sootBreakdown = input.sootEffect * sootConfig.BREAKDOWN_MAX
@@ -477,20 +479,35 @@ local function getPeakPowerKw(vehicle)
     return getNumber(vehicle:getMotor().peakMotorPower, 0, 0)
 end
 
----Returns the service level of the engine oil, the worse of its hours and its months
+---Returns how far the engine oil has run, the furthest of its hours and its months
 -- @param table vehicle vehicle
--- @return float level service level
-local function getEngineOilServiceLevel(vehicle)
+-- @return float progress intervals run
+local function getEngineOilServiceProgress(vehicle)
     -- a combustion engine's first clock is its engine oil's
-    return vehicle:getServiceClockLevel(vehicle:getServiceClocks()[1])
+    return vehicle:readServiceClock(vehicle:getServiceClocks()[1]).progress
+end
+
+---Tells whether the combustion engine of a machine falls under Stage IV
+-- @param table vehicle vehicle
+-- @return boolean isStageIV true when it does
+function RMS_Exhaust.getIsVehicleStageIV(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    return not spec.isElectricVehicle and RMS_Exhaust.getIsStageIV(spec.year, getPeakPowerKw(vehicle))
+end
+
+---Tells whether the combustion engine of a machine falls under Stage V
+-- @param table vehicle vehicle
+-- @return boolean isStageV true when it does
+function RMS_Exhaust.getIsVehicleStageV(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    return not spec.isElectricVehicle and RMS_Exhaust.getIsStageV(spec.year, getPeakPowerKw(vehicle))
 end
 
 ---Tells whether a Stage V diesel carries a particulate filter
 -- @param table vehicle vehicle
 -- @return boolean hasFilter true for such a diesel
 function RMS_Exhaust.getHasParticulateFilter(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    return spec.isDieselVehicle and RMS_Exhaust.getIsStageV(spec.year, getPeakPowerKw(vehicle))
+    return vehicle.spec_RealisticMechanicalSystems.isDieselVehicle and RMS_Exhaust.getIsVehicleStageV(vehicle)
 end
 
 ---Resolves once the turbo, the AdBlue and the methane of the engine
@@ -551,8 +568,7 @@ end
 -- @return float temperature temperature (deg C)
 function RMS_Exhaust.getLineInletTemperature(load, ambientC, isRegenerating)
     local config = RMS_Config.EXHAUST.EGT
-    local temperature = ambientC + lerp(config.RISE_IDLE_K, config.RISE_FULL_K, math.min(load, 1))
-        + config.OVERLOAD_K * math.max(load - 1, 0)
+    local temperature = ambientC + RMS_Utils.interpolate(config.RISE_BY_LOAD, load)
     if isRegenerating then
         temperature = math.max(temperature, config.REGENERATION_C)
     end
@@ -603,13 +619,20 @@ function RMS_Exhaust.getTurbulenceVelocity(x, y, z, timeSeconds, amplitude)
     return velocityX * scale, velocityY * scale * config.VERTICAL_SHARE, velocityZ * scale
 end
 
----Returns the sprite size of a puff at its age
+---Returns the width of the sprite a puff has in the plume at its age
 -- @param table puff puff
--- @return float size size (m)
-local function getPuffSize(puff)
+-- @return float size width (m)
+local function getPlumeSize(puff)
     local age = clamp(puff.age, 0, puff.lifespan)
 
     return math.max(puff.sizeStart + puff.sizeGain * age, 0)
+end
+
+---Returns the width of the sprite a puff is drawn with, held near the outlet
+-- @param table puff puff
+-- @return float size width (m)
+local function getPuffSize(puff)
+    return puff.heldSize or getPlumeSize(puff)
 end
 
 ---Returns the width the shared plume schedule gives a puff at its age
@@ -628,7 +651,7 @@ end
 local function getSpreadSize(puff)
     local profile = puff.spacing.jetProfile
     if puff.spriteRatio == nil then
-        return getPuffSize(puff)
+        return getPlumeSize(puff)
     end
 
     local age = clamp(puff.age, 0, puff.lifespan)
@@ -637,7 +660,7 @@ local function getSpreadSize(puff)
     local widths = profile.widths
     local width = widths[index] + (widths[index + 1] - widths[index]) * math.min(position - index, 1)
 
-    return math.max(width * puff.spriteRatio, getPuffSize(puff))
+    return math.max(width * puff.spriteRatio, getPlumeSize(puff))
 end
 
 ---Returns the bounding-sphere radius of one camera-facing puff
@@ -645,6 +668,35 @@ end
 -- @return float radius radius (m)
 function RMS_Exhaust.getPuffRadius(puff)
     return getPuffSize(puff) * RMS_Config.EXHAUST.PUFF.RADIUS_SHARE
+end
+
+---Returns the sprite width a puff is held at near the outlet, its visible edge reaching no farther than the rim of
+-- the pipe seen from the puff
+-- @param table plume plume of the puff
+-- @param table puff puff
+-- @param float x x of the puff
+-- @param float y y of the puff
+-- @param float z z of the puff
+-- @return float? size width (m), nil when the plume width fits
+local function getHeldSize(plume, puff, x, y, z)
+    local seenEdge = puff.seenEdge
+    if seenEdge == nil then
+        return nil
+    end
+
+    local pipeRadius = puff.jetStart * 0.5
+    -- puffs leave half a pipe and 5 mm past the outlet node
+    local lip = pipeRadius + 0.005
+    local offsetX = x - plume.lastPipeX - plume.axisX * lip
+    local offsetY = y - plume.lastPipeY - plume.axisY * lip
+    local offsetZ = z - plume.lastPipeZ - plume.axisZ * lip
+    local reachSquared = offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ + pipeRadius * pipeRadius
+    local edge = getPlumeSize(puff) * 0.5 * seenEdge
+    if reachSquared >= edge * edge then
+        return nil
+    end
+
+    return 2 * math.sqrt(reachSquared) / seenEdge
 end
 
 ---Returns the optical depths of the smoke and the vapour of one puff
@@ -665,10 +717,11 @@ end
 
 ---Returns the alpha a puff is drawn with
 -- @param table puff puff
+-- @param float smoke optical depth of the smoke
+-- @param float vapour optical depth of the vapour
 -- @return float alpha alpha, 0 to 1
-function RMS_Exhaust.getPuffRenderAlpha(puff)
+function RMS_Exhaust.getPuffRenderAlpha(puff, smoke, vapour)
     local puffConfig = RMS_Config.EXHAUST.PUFF
-    local smoke, vapour = RMS_Exhaust.getPuffOpticalDepths(puff)
     local alpha = clamp((1 - math.exp(-(smoke + vapour))) * puffConfig.SPRITE_ALPHA_GAIN, 0, 1)
     if puff.fadesOut then
         alpha = alpha * clamp((puff.lifespan - puff.age) / puffConfig.FADE_OUT_MS, 0, 1)
@@ -677,6 +730,13 @@ function RMS_Exhaust.getPuffRenderAlpha(puff)
     local surfaceTravel = puff.surfaceTravel
     if contactRadius > 0 and surfaceTravel > 0 then
         alpha = alpha * ((contactRadius / (contactRadius + surfaceTravel)) ^ 0.57)
+    end
+    local heldSize = puff.heldSize
+    if heldSize ~= nil then
+        -- fewer puffs cover a point of the narrower plume: each lets through the light of the ones it stands for
+        local narrowing = getPlumeSize(puff) / heldSize
+        local lightShare = puffConfig.LIGHT_SHARE
+        alpha = math.min((1 - (1 - lightShare * alpha) ^ narrowing) / lightShare, 1)
     end
 
     return alpha
@@ -704,11 +764,12 @@ end
 
 ---Returns the colour a puff is drawn with
 -- @param table puff puff
+-- @param float smoke optical depth of the smoke
+-- @param float vapour optical depth of the vapour
 -- @return float red red
 -- @return float green green
 -- @return float blue blue
-function RMS_Exhaust.getPuffRenderColour(puff)
-    local smoke, vapour = RMS_Exhaust.getPuffOpticalDepths(puff)
+function RMS_Exhaust.getPuffRenderColour(puff, smoke, vapour)
     if vapour <= 0 then
         return puff.red, puff.green, puff.blue
     end
@@ -792,11 +853,12 @@ local function getJetStep(width, relativeSpeed, stepSeconds)
     return widened, (widened - width) / spread
 end
 
----Advances one puff through entrainment, wind, eddies, buoyancy and contacts
+---Moves one puff through entrainment, wind, eddies, buoyancy and contacts, its age already set
 -- @param table puff puff
--- @param float dt time to advance (ms)
+-- @param float dt time to move for (ms)
 -- @param table environment wind, air temperature, eddies and contact tests
-function RMS_Exhaust.advancePuff(puff, dt, environment)
+-- @param table plume plume of the puff
+function RMS_Exhaust.advancePuff(puff, dt, environment, plume)
     local puffConfig = RMS_Config.EXHAUST.PUFF
     local turbulenceConfig = RMS_Config.EXHAUST.TURBULENCE
     local dilutionExponent = RMS_Config.EXHAUST.EGT.DILUTION_EXPONENT
@@ -804,14 +866,12 @@ function RMS_Exhaust.advancePuff(puff, dt, environment)
     local windSpeed = environment.windSpeed
     local remainingMs = dt
 
-    while remainingMs > 0 and puff.age < puff.lifespan do
+    while remainingMs > 0 do
         local stepMs = math.min(remainingMs, 50)
         local stepSeconds = stepMs / 1000
         remainingMs = remainingMs - stepMs
-        puff.age = math.min(puff.age + stepMs, puff.lifespan)
-        local radius = RMS_Exhaust.getPuffRadius(puff)
 
-        if puff.contact ~= nil and not environment.hasContact(puff, puff.contact, radius) then
+        if puff.contact ~= nil and not environment.hasContact(puff, puff.contact, puff.radius) then
             puff.contact = nil
         end
 
@@ -878,6 +938,10 @@ function RMS_Exhaust.advancePuff(puff, dt, environment)
         local nextX = puff.x + travelX
         local nextY = puff.y + travelY
         local nextZ = puff.z + travelZ
+        -- the width at the point the step aims at is the one that meets a surface
+        puff.heldSize = getHeldSize(plume, puff, nextX, nextY, nextZ)
+        local radius = RMS_Exhaust.getPuffRadius(puff)
+        puff.radius = radius
         local hit = environment.trace(puff, puff.x, puff.y, puff.z, nextX, nextY, nextZ, radius)
 
         local pushLimit = puffConfig.SURFACE_PUSH_SPEED * stepSeconds
@@ -927,6 +991,13 @@ function RMS_Exhaust.advancePuff(puff, dt, environment)
             local tangentZ = moveZ - normalMove * contact.nz
             puff.surfaceTravel = puff.surfaceTravel
                 + math.sqrt(tangentX * tangentX + tangentY * tangentY + tangentZ * tangentZ)
+
+            -- a surface can bring the puff back to the outlet
+            local heldSize = getHeldSize(plume, puff, nextX, nextY, nextZ)
+            if heldSize ~= nil then
+                puff.heldSize = math.min(puff.heldSize or heldSize, heldSize)
+                puff.radius = RMS_Exhaust.getPuffRadius(puff)
+            end
         end
 
         puff.x, puff.y, puff.z = nextX, nextY, nextZ
@@ -1712,6 +1783,11 @@ local function createPuffSlot(isHeat)
     setParticleSystemNormalSpeed(geometry, 0)
     setParticleSystemTangentSpeed(geometry, 0)
     setEmitterShapeVelocityScale(geometry, 0)
+    if sources.canSetSize then
+        -- the engine grows each sprite by an uneven amount: its width is given every frame instead
+        setParticleSystemSpriteScaleXGain(geometry, 0)
+        setParticleSystemSpriteScaleYGain(geometry, 0)
+    end
     setVisibility(root, false)
 
     return {
@@ -1804,8 +1880,7 @@ local function createPlumes(vehicle, state, effects)
             pipeVelocityZ = 0
         })
         if RMS_Exhaust.plumeSources.heatNode ~= nil then
-            -- outlet and eddy travel along the camera right and up axes (m)
-            plume.heat = newPuffLayer({isHeat = true, outletX = 0, outletY = 0, scrollX = 0, scrollY = 0})
+            plume.heat = newPuffLayer({isHeat = true, turnShare = 0, eddies = {{}, {}}})
         end
         table.insert(plumes, plume)
     end
@@ -1825,9 +1900,9 @@ local function ensurePlumes(vehicle, state, effects)
     end
 end
 
----Returns the outlet position and updates its velocity
+---Returns the outlet position and updates its velocity, kept while the machine has not moved on
 -- @param table plume plume
--- @param float dt time since the last frame (ms)
+-- @param float dt time the machine moved for (ms)
 -- @return float x x of the outlet
 -- @return float y y of the outlet
 -- @return float z z of the outlet
@@ -1838,10 +1913,6 @@ local function updatePipeVelocity(plume, dt)
         plume.pipeVelocityX = (x - plume.lastPipeX) / seconds
         plume.pipeVelocityY = (y - plume.lastPipeY) / seconds
         plume.pipeVelocityZ = (z - plume.lastPipeZ) / seconds
-    else
-        plume.pipeVelocityX = 0
-        plume.pipeVelocityY = 0
-        plume.pipeVelocityZ = 0
     end
     plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ = x, y, z
 
@@ -1872,6 +1943,24 @@ local function getPuffSlot(layer)
     return slot
 end
 
+---Returns where a puff has carried a set of eddies, along the camera right and up axes
+-- @param table state smoke state
+-- @param table puff heat puff
+-- @param table eddies set of eddies
+-- @param table start point the puff took the eddies at
+-- @return float x x of the eddies (m)
+-- @return float y y of the eddies (m)
+local function getCarriedEddies(state, puff, eddies, start)
+    if start.turn ~= eddies.turn then
+        start.turn = eddies.turn
+        start.x, start.y, start.z = puff.x, puff.y, puff.z
+    end
+    local travelX, travelY, travelZ = puff.x - start.x, puff.y - start.y, puff.z - start.z
+
+    return eddies.planeX + dotProduct(travelX, travelY, travelZ, state.cameraRightX, state.cameraRightY, state.cameraRightZ),
+        eddies.planeY + dotProduct(travelX, travelY, travelZ, state.cameraUpX, state.cameraUpY, state.cameraUpZ)
+end
+
 ---Draws a heat puff, its deflection on screen and its sort distance
 -- @param table state smoke state
 -- @param table heat heat layer
@@ -1879,9 +1968,10 @@ end
 local function drawHeatPuff(state, heat, slot)
     local puff = slot.puff
     local shape = slot.renderer.shape
-    setShaderParameterRecursive(shape, "heat", state.heatScreenPerRad * RMS_Exhaust.getPuffHeatDeflection(puff), heat.scrollX, heat.scrollY, 0,
-        false)
-    setShaderParameterRecursive(shape, "heatOutlet", heat.outletX, heat.outletY, 0, 0, false)
+    setShaderParameterRecursive(shape, "heat", state.heatScreenPerRad * RMS_Exhaust.getPuffHeatDeflection(puff), heat.turnShare, 0, 0, false)
+    local firstX, firstY = getCarriedEddies(state, puff, heat.eddies[1], puff.eddyStarts[1])
+    local secondX, secondY = getCarriedEddies(state, puff, heat.eddies[2], puff.eddyStarts[2])
+    setShaderParameterRecursive(shape, "heatEddies", firstX, firstY, secondX, secondY, false)
 
     -- farthest bounding sphere centre draws first: heat before the rest
     local distance = RMS_Config.EXHAUST.HEAT.SORT_DISTANCE
@@ -1890,7 +1980,20 @@ local function drawHeatPuff(state, heat, slot)
         distance + RMS_Config.EXHAUST.PUFF.SIZE_MAX)
 end
 
----Spawns a puff at the outlet, its sprite set for its life
+---Gives the sprite of a puff its width, the asset one when the engine ignores it
+-- @param entityId geometry particle geometry of the slot
+-- @param table puff puff
+local function setSpriteSize(geometry, puff)
+    if puff.seenEdge == nil then
+        return
+    end
+
+    local size = getPuffSize(puff)
+    setParticleSystemSpriteScaleX(geometry, size)
+    setParticleSystemSpriteScaleY(geometry, size)
+end
+
+---Spawns a puff at the outlet
 -- @param table state smoke state
 -- @param table plume plume
 -- @param table layer puff layer
@@ -1934,6 +2037,7 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
         sizeStart = sources.assetSize
         sizeGain = sources.assetSizeGain
     end
+    local edges = layer.isHeat and RMS_Config.EXHAUST.HEAT or puffConfig
 
     local puff = {
         level = level,
@@ -1955,6 +2059,7 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
         lifespan = lifespan,
         sizeStart = sizeStart,
         sizeGain = sizeGain,
+        seenEdge = sources.canSetSize and edges.SEEN_EDGE or nil,
         width = emission.jetStart,
         spriteRatio = sources.canSetSize and puffConfig.SPRITE_GAS_RATIO or nil,
         ambientGrowth = emission.ambientGrowth,
@@ -1978,24 +2083,15 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
     local offset = clamp(ageOffset, 0, lifespan * 0.5)
     puff.age = puff.age + offset
     local offsetSeconds = offset / 1000
-    local jetStart = emission.jetStart
-    local jetWidth = math.sqrt(jetStart * jetStart + 2 * puffConfig.JET_SPREAD * initialSpeed * jetStart * offsetSeconds)
-    local jetDistance = (jetWidth - jetStart) / puffConfig.JET_SPREAD
-    local jetSlowdown = jetStart / jetWidth
-    puff.width = jetWidth
-    puff.vx = directionX * initialSpeed * jetSlowdown + spreadX * lateralSpeed + plume.pipeVelocityX
-    puff.vy = directionY * initialSpeed * jetSlowdown + spreadY * lateralSpeed + plume.pipeVelocityY
-    puff.vz = directionZ * initialSpeed * jetSlowdown + spreadZ * lateralSpeed + plume.pipeVelocityZ
-    local carriedX = (spreadX * lateralSpeed + plume.pipeVelocityX) * offsetSeconds
-    local carriedY = (spreadY * lateralSpeed + plume.pipeVelocityY) * offsetSeconds
-    local carriedZ = (spreadZ * lateralSpeed + plume.pipeVelocityZ) * offsetSeconds
+    local clearance = emission.jetStart * 0.5 + 0.005
     local originX, originY, originZ = getWorldTranslation(plume.linkNode)
-    local outletJitter = jetWidth * 0.25 * (getDeterministicValue(serial, 8) * 2 - 1)
-    local clearance = jetWidth * 0.5 + 0.005
-    puff.x = originX + directionX * (clearance + jetDistance) + spreadX * outletJitter + carriedX
-    puff.y = originY + directionY * (clearance + jetDistance) + spreadY * outletJitter + carriedY
-    puff.z = originZ + directionZ * (clearance + jetDistance) + spreadZ * outletJitter + carriedZ
+    -- the puff left the outlet where the machine was then
+    puff.x = originX + directionX * clearance - plume.pipeVelocityX * offsetSeconds
+    puff.y = originY + directionY * clearance - plume.pipeVelocityY * offsetSeconds
+    puff.z = originZ + directionZ * clearance - plume.pipeVelocityZ * offsetSeconds
     puff.selfIgnoreUntil = clamp(clearance / math.max(initialSpeed, 0.1) * 2000, 25, 250)
+    puff.heldSize = getHeldSize(plume, puff, puff.x, puff.y, puff.z)
+    RMS_Exhaust.advancePuff(puff, offset, state.environment, plume)
 
     -- Expire the previous sprite before reusing its slot
     local geometry = slot.geometry
@@ -2003,16 +2099,10 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
     addParticleSystemSimulationTime(geometry, sources.flushMs)
 
     local spriteLifespan = math.max(lifespan - offset, 1)
-    local spriteSize = sizeStart + sizeGain * offset
     if sources.canSetLifespan then
         setParticleSystemLifespan(geometry, spriteLifespan, false)
     end
-    if sources.canSetSize then
-        setParticleSystemSpriteScaleX(geometry, spriteSize)
-        setParticleSystemSpriteScaleY(geometry, spriteSize)
-        setParticleSystemSpriteScaleXGain(geometry, sizeGain)
-        setParticleSystemSpriteScaleYGain(geometry, sizeGain)
-    end
+    setSpriteSize(geometry, puff)
 
     -- the slot is reused only once this sprite has died
     slot.puff = puff
@@ -2023,10 +2113,17 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
     setVisibility(slot.root, true)
     slot.isShown = true
     if layer.isHeat then
+        -- the gas had been coming at its exit speed since the eddies started
+        puff.eddyStarts = {}
+        for index, eddies in ipairs(layer.eddies) do
+            local seconds = (layer.turnShare + (index - 1) * 0.5) % 1 * RMS_Config.EXHAUST.HEAT.TURN_MS / 1000
+            puff.eddyStarts[index] = {turn = eddies.turn, x = puff.x - puff.vx * seconds, y = puff.y - puff.vy * seconds, z = puff.z - puff.vz * seconds}
+        end
         drawHeatPuff(state, layer, slot)
     else
-        local red, green, blue = RMS_Exhaust.getPuffRenderColour(puff)
-        local alpha = RMS_Exhaust.getPuffRenderAlpha(puff)
+        local smoke, vapour = RMS_Exhaust.getPuffOpticalDepths(puff)
+        local red, green, blue = RMS_Exhaust.getPuffRenderColour(puff, smoke, vapour)
+        local alpha = RMS_Exhaust.getPuffRenderAlpha(puff, smoke, vapour)
         puff.lastRenderedAlpha = alpha
         puff.lastRenderedRed = red
         setShaderParameterRecursive(slot.renderer.shape, "colorAlpha", red, green, blue, alpha, false)
@@ -2045,10 +2142,11 @@ end
 -- @param table state smoke state
 -- @param table plume plume
 -- @param table layer puff layer
--- @param float dt time since the last frame (ms)
+-- @param float dt time since the last frame (ms), the age of the puffs
+-- @param float motionMs time the machine moved for (ms), their motion
 -- @param table environment wind, air temperature, eddies and contact tests
 -- @return integer active puffs still alive
-local function updatePuffLayer(vehicle, state, plume, layer, dt, environment)
+local function updatePuffLayer(vehicle, state, plume, layer, dt, motionMs, environment)
     local puffConfig = RMS_Config.EXHAUST.PUFF
     local active = 0
     for _, slot in ipairs(layer.pool) do
@@ -2063,17 +2161,20 @@ local function updatePuffLayer(vehicle, state, plume, layer, dt, environment)
                     puff.shelterTimer = puffConfig.SHELTER_CHECK_MS
                 end
 
-                RMS_Exhaust.advancePuff(puff, math.min(dt, puff.lifespan - puff.age), environment)
+                puff.age = math.min(puff.age + dt, puff.lifespan)
+                RMS_Exhaust.advancePuff(puff, motionMs, environment, plume)
                 puff.weight = RMS_Exhaust.getThinningWeight(puff, getScheduleSize(puff))
                 if puff.weight <= 0 then
                     puff.lifespan = puff.age
                 else
                     setWorldTranslation(slot.root, puff.x, puff.y, puff.z)
+                    setSpriteSize(slot.geometry, puff)
                     if layer.isHeat then
                         drawHeatPuff(state, layer, slot)
                     else
-                        local alpha = RMS_Exhaust.getPuffRenderAlpha(puff)
-                        local red, green, blue = RMS_Exhaust.getPuffRenderColour(puff)
+                        local smoke, vapour = RMS_Exhaust.getPuffOpticalDepths(puff)
+                        local alpha = RMS_Exhaust.getPuffRenderAlpha(puff, smoke, vapour)
+                        local red, green, blue = RMS_Exhaust.getPuffRenderColour(puff, smoke, vapour)
                         local threshold = puffConfig.ALPHA_EPSILON * math.max(alpha, puff.lastRenderedAlpha) + 0.0002
                         if math.abs(alpha - puff.lastRenderedAlpha) >= threshold
                                 or math.abs(red - puff.lastRenderedRed) >= puffConfig.ALPHA_EPSILON * 0.3 then
@@ -2104,11 +2205,37 @@ local function updatePuffLayer(vehicle, state, plume, layer, dt, environment)
     return active
 end
 
+---Lays out the two sets of eddies of a heat layer, each starting again from the outlet while the other shows
+-- @param table heat heat layer
+-- @param entityId camera camera
+-- @param float x x of the outlet
+-- @param float y y of the outlet
+-- @param float z z of the outlet
+local function updateHeatEddies(heat, camera, x, y, z)
+    local heatConfig = RMS_Config.EXHAUST.HEAT
+    local time = g_time / heatConfig.TURN_MS
+    heat.turnShare = time % 1
+    for index, eddies in ipairs(heat.eddies) do
+        local turn = math.floor(time + (index - 1) * 0.5)
+        if eddies.turn ~= turn then
+            -- the start stays where the outlet was: only the gas carries the eddies, not the machine
+            eddies.turn = turn
+            eddies.x, eddies.y, eddies.z = x, y, z
+            eddies.offsetX = getDeterministicValue(turn, index) * heatConfig.EDDY_SPREAD
+            eddies.offsetY = getDeterministicValue(turn, index + 2) * heatConfig.EDDY_SPREAD
+        end
+        -- along the camera right and up axes (m)
+        local planeX, planeY = worldToLocal(camera, eddies.x, eddies.y, eddies.z)
+        eddies.planeX, eddies.planeY = planeX - eddies.offsetX, planeY - eddies.offsetY
+    end
+end
+
 ---Advances the smoke and heat puffs of every plume
 -- @param table vehicle vehicle
 -- @param table state smoke state
 -- @param float dt time since the last frame (ms)
-local function updatePuffPools(vehicle, state, dt)
+-- @param float motionMs time the machine moved for (ms)
+local function updatePuffPools(vehicle, state, dt, motionMs)
     if state.plumes == nil then
         state.activePuffs = 0
         state.activeHeatPuffs = 0
@@ -2138,31 +2265,37 @@ local function updatePuffPools(vehicle, state, dt)
             return probePuffAbove(vehicle, puff, x, y, z, radius)
         end
     }
+    state.environment = environment
 
-    local heatConfig = RMS_Config.EXHAUST.HEAT
     local camera = getCamera()
     -- from rad of deflection to screen heights, at the screen centre
-    state.heatScreenPerRad = heatConfig.GAIN / (2 * math.tan(getFovY(camera) * 0.5))
+    state.heatScreenPerRad = RMS_Config.EXHAUST.HEAT.GAIN / (2 * math.tan(getFovY(camera) * 0.5))
     state.cameraX, state.cameraY, state.cameraZ = getWorldTranslation(camera)
+    state.cameraRightX, state.cameraRightY, state.cameraRightZ = localDirectionToWorld(camera, 1, 0, 0)
+    state.cameraUpX, state.cameraUpY, state.cameraUpZ = localDirectionToWorld(camera, 0, 1, 0)
 
-    local activePuffs, activeHeatPuffs = 0, 0
+    local activePuffs, activeHeatPuffs, visibleOutlets = 0, 0, 0
     for _, plume in ipairs(state.plumes) do
-        local pipeX, pipeY, pipeZ = updatePipeVelocity(plume, dt)
-        activePuffs = activePuffs + updatePuffLayer(vehicle, state, plume, plume, dt, environment)
+        -- a configuration hides the variants of its outlet
+        plume.isVisible = getEffectiveVisibility(plume.linkNode)
+        if plume.isVisible then
+            visibleOutlets = visibleOutlets + 1
+        end
+        local pipeX, pipeY, pipeZ = updatePipeVelocity(plume, motionMs)
+        local axisX, axisY, axisZ = localDirectionToWorld(plume.linkNode, 0, 1, 0)
+        plume.axisX, plume.axisY, plume.axisZ = normalizeVector(axisX, axisY, axisZ, 0, 1, 0)
+        activePuffs = activePuffs + updatePuffLayer(vehicle, state, plume, plume, dt, motionMs, environment)
 
         local heat = plume.heat
         if heat ~= nil then
-            heat.outletX, heat.outletY = worldToLocal(camera, pipeX, pipeY, pipeZ)
-            local directionX, directionY = worldDirectionToLocal(camera, localDirectionToWorld(plume.linkNode, 0, 1, 0))
-            local travel = state.heatEmission.speed * dt / 1000
-            heat.scrollX = (heat.scrollX + directionX * travel) % heatConfig.SCROLL_PERIOD
-            heat.scrollY = (heat.scrollY + directionY * travel) % heatConfig.SCROLL_PERIOD
-            activeHeatPuffs = activeHeatPuffs + updatePuffLayer(vehicle, state, plume, heat, dt, environment)
+            updateHeatEddies(heat, camera, pipeX, pipeY, pipeZ)
+            activeHeatPuffs = activeHeatPuffs + updatePuffLayer(vehicle, state, plume, heat, dt, motionMs, environment)
         end
     end
 
     state.activePuffs = activePuffs
     state.activeHeatPuffs = activeHeatPuffs
+    state.visibleOutlets = math.max(visibleOutlets, 1)
 end
 
 local BURST_DRIVERS = {"boost", "unburnt", "wetStacking", "preheat", "fault"}
@@ -2204,7 +2337,7 @@ local function resetState(state)
     state.tuneTimer = 0
     state.isActive = false
     state.emission = {}
-    state.heatEmission = {speed = 0}
+    state.heatEmission = {}
 
     state.drivers = state.drivers or {}
     state.slowDrivers = state.slowDrivers or {}
@@ -2285,7 +2418,7 @@ function RMS_Exhaust.update(vehicle)
         hasTurbo = state.hasTurbo,
         boost = getBoost(vehicle, state),
         airFilterClogging = spec.airFilterClogging,
-        serviceLevel = getEngineOilServiceLevel(vehicle),
+        serviceProgress = getEngineOilServiceProgress(vehicle),
         engineTemperature = engineTemperature,
         isStarting = motorState == MotorState.STARTING,
         preheatSeverity = preheatSeverity,
@@ -2387,13 +2520,14 @@ local function updatePuffDensity(emission)
         * math.exp(referenceAge / emission.evaporationMs)
 end
 
----Returns the outlet diameter by the engine power
+---Returns the diameter of an outlet by its share of the engine power
 -- @param table vehicle vehicle
+-- @param table state smoke state
 -- @return float diameter diameter (m)
-local function getPipeDiameter(vehicle)
+local function getPipeDiameter(vehicle, state)
     local puffConfig = RMS_Config.EXHAUST.PUFF
 
-    return clamp(puffConfig.PIPE_DIAMETER_PER_SQRT_KW * math.sqrt(getPeakPowerKw(vehicle)),
+    return clamp(puffConfig.PIPE_DIAMETER_PER_SQRT_KW * math.sqrt(getPeakPowerKw(vehicle) / state.visibleOutlets),
         puffConfig.PIPE_DIAMETER_MIN, puffConfig.PIPE_DIAMETER_MAX)
 end
 
@@ -2412,6 +2546,10 @@ local function updateJet(vehicle, state, emission, exitSpeed, deltaT, dt)
     state.leeTimer = state.leeTimer - dt
     if state.leeTimer <= 0 then
         updateLee(state, plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ)
+        -- the server keeps the roof of its own machines for the wear
+        if not vehicle.isServer then
+            vehicle.spec_RealisticMechanicalSystems.isUnderRoof = vehicle:isUnderRoof()
+        end
         state.leeTimer = puffConfig.SHELTER_CHECK_MS
     end
     local shelterTarget = getShelterTarget(vehicle, plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ, plume.lastPipeX,
@@ -2421,7 +2559,7 @@ local function updateJet(vehicle, state, emission, exitSpeed, deltaT, dt)
     local windX, _, windZ = getWindVelocity()
     local windSpeed = getVectorLength(windX, 0, windZ) * lerp(1, puffConfig.SHELTER_WIND_SHARE, state.pipeShelter)
 
-    local jetStart = getPipeDiameter(vehicle)
+    local jetStart = getPipeDiameter(vehicle, state)
     emission.speed = exitSpeed
     emission.jetStart = jetStart
     emission.sizeStart = jetStart * puffConfig.SPRITE_GAS_RATIO
@@ -2486,7 +2624,7 @@ local function updateEmission(vehicle, state, opacity, vapour, flow, burst, dt)
 
     local deltaT = math.max(state.gasTemperature - state.ambientC, 0)
     local gasKelvin = getNumber(state.ambientC, 15, -80, 80) + 273.15 + deltaT
-    local fullKelvin = 293.15 + config.EGT.RISE_FULL_K
+    local fullKelvin = 293.15 + RMS_Utils.interpolate(config.EGT.RISE_BY_LOAD, 1)
     local exitSpeed = math.max(puffConfig.EXIT_SPEED_MIN, puffConfig.EXIT_SPEED_FULL * flow * gasKelvin / fullKelvin)
         * (1 + burst * config.BURST_SPEED_GAIN)
     updateJet(vehicle, state, emission, exitSpeed, deltaT, dt)
@@ -2574,10 +2712,10 @@ end
 -- @param table plume plume
 -- @param table layer puff layer
 -- @param table emission emission of the layer
--- @param float dt time since the last frame (ms)
+-- @param float dt time the machine moved for (ms)
 -- @return integer spawned puffs spawned
 local function emitPuffs(state, plume, layer, emission, dt)
-    local shouldEmit = emission.isVisible and getEffectiveVisibility(plume.linkNode)
+    local shouldEmit = emission.isVisible and plume.isVisible
     if layer.isEmitting ~= shouldEmit then
         layer.isEmitting = shouldEmit
         layer.emissionAccumulator = shouldEmit and math.max(layer.emissionAccumulator, 1) or 0
@@ -2607,7 +2745,7 @@ end
 
 ---Emits the heat puffs of every plume
 -- @param table state smoke state
--- @param float dt time since the last frame (ms)
+-- @param float dt time the machine moved for (ms)
 local function emitHeat(state, dt)
     updateHeatEmission(state)
     for _, plume in ipairs(state.plumes) do
@@ -2691,8 +2829,9 @@ end
 -- @param table vehicle vehicle
 -- @param table state smoke state
 -- @param float dt time since the last frame (ms)
+-- @param float motionMs time the machine moved for (ms)
 -- @return boolean isVisible true while the heat shows
-local function emitConvection(vehicle, state, dt)
+local function emitConvection(vehicle, state, dt, motionMs)
     local deltaT = getConvectionRise(state, state.gasTemperature)
     state.heatDeflection = RMS_Exhaust.getHeatDeflection(deltaT, state.ambientC)
     if not (state.heatDeflection > RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION and getIsHeatInSight(state)) then
@@ -2700,9 +2839,9 @@ local function emitConvection(vehicle, state, dt)
     end
 
     -- speed the lighter air gains while it rises by one pipe diameter
-    local speed = math.sqrt(9.81 * deltaT / (state.ambientC + 273.15 + deltaT) * getPipeDiameter(vehicle))
+    local speed = math.sqrt(9.81 * deltaT / (state.ambientC + 273.15 + deltaT) * getPipeDiameter(vehicle, state))
     updateJet(vehicle, state, state.emission, speed, deltaT, dt)
-    emitHeat(state, dt)
+    emitHeat(state, motionMs)
 
     return state.heatEmission.isVisible
 end
@@ -2713,7 +2852,9 @@ end
 function RMS_Exhaust.applyShader(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local state = spec.exhaustSmoke
-    updatePuffPools(vehicle, state, dt)
+    -- the server moves the machine by the physics time, a client by the frame time: the smoke follows the same clock
+    local motionMs = vehicle.isServer and g_physicsDt or dt
+    updatePuffPools(vehicle, state, dt, motionMs)
 
     if state.plumes == nil then
         return
@@ -2725,7 +2866,7 @@ function RMS_Exhaust.applyShader(vehicle, dt)
     local flowScale = isSmoking and getFlow(vehicle, state) or 0
     updateLineTemperature(vehicle, state, dt, isSmoking, flowScale)
 
-    local isConvecting = not isSmoking and hasHeat and emitConvection(vehicle, state, dt)
+    local isConvecting = not isSmoking and hasHeat and emitConvection(vehicle, state, dt, motionMs)
     if (isSmoking or isConvecting or state.activePuffs > 0 or state.activeHeatPuffs > 0) then
         vehicle:raiseActive()
     end
@@ -2764,11 +2905,11 @@ function RMS_Exhaust.applyShader(vehicle, dt)
     local burst = state.burst * opacity
     local emission = updateEmission(vehicle, state, opacity, vapour, flowScale, burst, dt)
     for _, plume in ipairs(state.plumes) do
-        state.activePuffs = state.activePuffs + emitPuffs(state, plume, plume, emission, dt)
+        state.activePuffs = state.activePuffs + emitPuffs(state, plume, plume, emission, motionMs)
     end
 
     if hasHeat then
-        emitHeat(state, dt)
+        emitHeat(state, motionMs)
     end
 
     state.vapourOpacity = 1 - math.exp(-vapour)

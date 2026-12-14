@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="移動維修廠全天開放"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="設定移動維修廠是否全天可用。"/>
         <text name="rms_mobileWorkshopRestrictions_label" text="維修廠限制"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="設定設備是否限制移動維修廠和自有維修廠的工作：電子維修需要連接檢測設備，移動維修廠不進行大型拆卸或高壓作業。保養始終可進行。"/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="設定設備是否限制移動維修廠和自有維修廠的工作：電子維修需要維修廠區域內有檢測推車，移動維修廠不進行大型拆卸或高壓作業。保養始終可進行。"/>
         <text name="rms_ownWorkshopAvailable_label" text="自有維修廠全天開放"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="設定自有維修廠是否全天開放。"/>
         <text name="rms_instantInspection_label" text="即時檢查"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="完成時間"/>
         <text name="rms_ws_label_total_estimate" text="報價總額"/>
         <text name="rms_ws_button_configure_repair" text="設定修理"/>
-        <text name="rms_ws_info_inspection_reveals" text="檢查或保養可能確認更多故障。"/>
+        <text name="rms_ws_info_inspection_reveals" text="檢查可能確認更多故障。"/>
         <text name="rms_ws_status_ready_title" text="維修廠已就緒"/>
         <text name="rms_ws_status_ready_hint" text="請選擇一項作業。選項、零組件和價格將在開始前確認。"/>
         <text name="rms_ws_status_closed_hint" text="作業受理時間為%s至%s。"/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="工作小時"/>
         <text name="rms_odometer_label" text="行駛里程"/>
         <text name="rms_odometer_not_recorded" text="未記錄"/>
-        <text name="rms_ws_label_service" text="保養水準"/>
+        <text name="rms_ws_label_service" text="保養"/>
         <text name="rms_ws_label_condition" text="狀況"/>
         <text name="rms_ws_label_reliability" text="可靠性"/>
         <text name="rms_reliability_average" text="一般"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="上市年份不詳"/>
         <text name="rms_shop_category_maintenance" text="保養"/>
         <text name="rms_owner_care_careful" text="精心保養"/>
-        <text name="rms_owner_care_regular" text="定期保養"/>
+        <text name="rms_owner_care_irregular" text="不定期保養"/>
         <text name="rms_owner_care_neglected" text="疏於保養"/>
         <text name="rms_ws_label_maintenance_count" text="保養次數"/>
         <text name="rms_ws_label_overhaul_count" text="大修次數"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="上次保養"/>
         <text name="rms_ws_task_inspection" text="檢查"/>
         <text name="rms_ws_task_overhaul" text="大修"/>
-        <text name="rms_ws_info_no_breakdowns" text="沒有已確認的故障。檢查或保養可以確認機具尚未表現出來的故障。"/>
-        <text name="rms_ws_info_warning_unidentified" text="警告燈亮起：有待確認的故障。檢查或保養確認後即可修理。"/>
+        <text name="rms_ws_info_no_breakdowns" text="沒有已確認的故障。檢查可以確認機具尚未表現出來的故障。"/>
+        <text name="rms_ws_info_warning_unidentified" text="警告燈亮起：有待確認的故障。檢查確認後即可修理。"/>
         <text name="rms_ws_faults_none_title" text="沒有已確認的故障"/>
-        <text name="rms_ws_faults_none_hint" text="檢查或保養可以確認機具尚未表現出來的故障。"/>
+        <text name="rms_ws_faults_none_hint" text="檢查可以確認機具尚未表現出來的故障。"/>
         <text name="rms_ws_faults_warning_title" text="有待確認的故障"/>
-        <text name="rms_ws_faults_warning_hint" text="警告燈亮起。檢查或保養確認故障後即可修理。"/>
+        <text name="rms_ws_faults_warning_hint" text="警告燈亮起。檢查確認故障後即可修理。"/>
         <text name="rms_ws_reason_repair_unselected" text="未勾選任何故障。請在「檢測與報價」中勾選要修理的故障。"/>
         <text name="rms_ws_reason_overhaul_none" text="機械大修用於修復狀態低於50%的系統，這台機具沒有此類系統。"/>
         <text name="rms_ws_reason_bodywork_mobile" text="移動維修廠不做噴漆，噴漆在經銷商處進行。"/>
         <text name="rms_ws_reason_refill_dealer" text="只有經銷商提供油液補充。在其他地方，使用容器補充。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。請使用設備齊全的維修車間。"/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。請將推車的檢測設備連接到機器上。"/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。%s"/>
+        <text name="rms_workshop_diagnostic_missing" text="請將裝有檢測設備的檢測推車放到維修廠區域內。檢測推車：商店的保養類別。"/>
+        <text name="rms_workshop_diagnostic_busy" text="請在檢測設備中選擇這台機器，或放置另一台檢測推車。"/>
         <text name="rms_mobile_workshop_diagnostic_required" text="需要電子檢測"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="推車的檢測設備已連接到另一台機器"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="需要拆卸或專用工具"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="需要具備高壓資格的技師"/>
         <text name="rms_ws_status_in_progress_format" text="正在進行%s，結束時間為%s"/>
@@ -253,19 +256,18 @@
         <text name="rms_spec_state_repair" text="修理"/>
         <text name="rms_spec_state_refill" text="補充"/>
         <text name="rms_spec_state_recommended" text="建議"/>
-        <text name="rms_spec_state_required" text="需要"/>
+        <text name="rms_spec_state_due_soon" text="即將到期"/>
         <text name="rms_spec_state_inspection" text="檢查"/>
         <text name="rms_spec_state_maintenance" text="保養"/>
         <text name="rms_spec_state_overhaul" text="大修"/>
         <text name="rms_spec_state_bodywork" text="噴漆"/>
         <text name="rms_spec_state_remap" text="發動機電腦調校"/>
         <text name="rms_spec_state_overdue" text="逾期"/>
-        <text name="rms_spec_state_optimal" text="最佳"/>
+        <text name="rms_spec_state_up_to_date" text="未到期"/>
         <text name="rms_spec_state_bad" text="差"/>
         <text name="rms_spec_state_excellent" text="極佳"/>
         <text name="rms_spec_state_good" text="良好"/>
-        <text name="rms_spec_state_service_good" text="良好"/>
-        <text name="rms_spec_state_normal" text="正常"/>
+        <text name="rms_spec_state_fair" text="一般"/>
         <text name="rms_spec_state_terrible" text="極差"/>
         <text name="rms_spec_state_unknown" text="未知"/>
         <text name="rms_spec_part_types_used" text="二手"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="氣門、噴油器、節溫器"/>
         <text name="rms_ws_levels_checks_done" text="已完成"/>
         <text name="rms_ws_levels_fault_search" text="故障排查"/>
-        <text name="rms_ws_levels_fault_search_detail" text="同標準檢查"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="不讀取故障碼"/>
-        <text name="rms_ws_levels_included" text="包含"/>
+        <text name="rms_ws_levels_fault_search_detail" text="可見的問題和故障碼"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="可見的問題，不讀故障碼"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="可見的問題和電路"/>
+        <text name="rms_ws_levels_visual_codes" text="目視和故障碼"/>
+        <text name="rms_ws_levels_visual" text="目視"/>
+        <text name="rms_ws_levels_visual_circuits" text="目視和電路"/>
         <text name="rms_ws_quote_included" text="包含"/>
-        <text name="rms_ws_levels_mechanical" text="機械類"/>
         <text name="rms_ws_levels_every_level" text="每個級別：清潔散熱器並加注黃油。"/>
         <text name="rms_ws_quality_part_wear" text="零件磨損"/>
         <text name="rms_ws_quality_factory_kept" text="保留原廠保固"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="評級"/>
         <text name="rms_ws_inspection_measures" text="量測值"/>
         <text name="rms_ws_inspection_assessed" text="已評定"/>
-        <text name="rms_ws_inspection_maintenance_note" text="保養也會像標準檢查一樣進行這項故障排查。"/>
+        <text name="rms_ws_inspection_maintenance_note" text="保養只能確認可見的問題和其檢查的項目。"/>
         <text name="rms_ws_quote_title" text="報價明細"/>
         <text name="rms_ws_quote_empty_title" text="報價將顯示在這裡"/>
         <text name="rms_ws_quote_empty_text" text="請從列表中選擇一項作業"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · 調整：%s"/>
         <text name="rms_report_worn_part_replace" text="%s · 在維修廠預防性更換"/>
         <text name="rms_report_overall_assessment_title" text="總體狀況評定"/>
-        <text name="rms_report_overall_assessment_condition" text="狀況水準"/>
         <text name="rms_report_recommendations_title" text="結論與建議"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="檢測到現有故障。建議對所有這些故障進行標準修理。"/>
         <text name="rms_report_recommendation_repeat_maintenance" text="檢測到有品質問題的耗材。請重新進行保養以更換這些耗材。"/>
         <text name="rms_report_recommendation_defective_parts" text="檢測到有品質問題的替換零件：%s。建議預防性更換，以避免突然失效。"/>
         <text name="rms_report_recommendation_quick_fix" text="檢測到臨時修理：%s。建議盡快進行標準更換。"/>
-        <text name="rms_report_recommendation_service_due" text="已達到保養間隔限值。請進行保養。"/>
+        <text name="rms_report_recommendation_service_due" text="保養即將到期。請提前安排保養。"/>
         <text name="rms_report_recommendation_service_urgent" text="保養間隔已超期。請立即進行保養。"/>
         <text name="rms_report_recommendation_system_overhaul" text="檢測到嚴重退化的系統：%s。請進行部分大修。"/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="故障風險升高的系統：%s。%s保養會重新調整該系統並降低風險。"/>
         <text name="rms_report_recommendation_overhaul" text="檢測到主要零組件退化。請進行大修。"/>
-        <text name="rms_report_recommendation_operating_conditions" text="檢測到使用強度過大的跡象。請改善運作條件。"/>
+        <text name="rms_report_recommendation_operating_conditions" text="機具磨損快於正常水準。請查看本報告中的原因。"/>
         <text name="rms_report_recommendation_all_ok" text="沒有特別建議。機具處於正常工作狀態。"/>
-        <text name="rms_report_state_optimal" text="最佳"/>
-        <text name="rms_report_state_normal" text="正常"/>
         <text name="rms_report_state_not_available" text="不適用"/>
-        <text name="rms_report_state_degraded" text="退化"/>
-        <text name="rms_report_state_impaired" text="受損"/>
-        <text name="rms_report_state_critical" text="極重度"/>
         <text name="rms_report_risk_low" text="低"/>
         <text name="rms_report_risk_moderate" text="中等"/>
         <text name="rms_report_risk_high" text="高"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="震動"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="液壓濾清器堵塞"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="變速箱濾清器堵塞"/>
-        <text name="rms_report_wear_lights" text="燈光開啟"/>
         <text name="rms_report_wear_braking" text="重載煞車"/>
         <text name="rms_report_wear_terrain_impact" text="地面衝擊"/>
         <text name="rms_report_wear_cold_fuel" text="燃油溫度低"/>
         <text name="rms_report_wear_full_injection" text="滿負荷噴油"/>
         <text name="rms_report_wear_deep_discharge" text="電池深度放電"/>
-        <text name="rms_report_wear_high_draw" text="電池高負荷"/>
         <text name="rms_report_wear_battery_heat" text="電池過熱"/>
         <text name="rms_report_wear_lubrication" text="加注黃油逾期"/>
         <text name="rms_report_wear_pto_overload" text="動力輸出軸過載"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="保養間隔已超期"/>
         <text name="rms_report_wear_engine_overload" text="發動機過載"/>
         <text name="rms_report_wear_cold_engine" text="發動機溫度低"/>
-        <text name="rms_report_wear_fluid_level" text="油液液位過低"/>
         <text name="rms_report_wear_engine_overheat" text="發動機過熱"/>
         <text name="rms_report_wear_lugging" text="發動機低轉速重負荷"/>
         <text name="rms_report_wear_wheel_slip" text="車輪打滑"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="已打黃油"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="巴"/>
+        <text name="rms_unit_rpm" text="rpm"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="壓縮空氣吹氣器"/>
         <text name="rms_air_blower_no_vehicle" text="清潔範圍內沒有機具"/>
         <text name="rms_air_blower_function" text="用於清潔散熱器和空氣濾清器"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s不需要清潔"/>
         <text name="rms_jumper_cables_name" text="跨接電線"/>
         <text name="rms_jumper_cables_function" text="用於連接兩顆電池，並啟動電池電量耗盡的機具"/>
+        <text name="rms_tow_bar_name" text="牽引桿"/>
+        <text name="rms_tow_bar_function" text="牽引桿用於拖走故障車輛。"/>
         <text name="rms_jumper_cables_action" text="跨接電線"/>
         <text name="rms_jumper_cables_connect" text="連接電線"/>
         <text name="rms_jumper_cables_disconnect" text="斷開電線"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="清洗"/>
         <text name="rms_sell_dialog_deposit_refund" text="押金退還"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，機器會像真實機器一樣磨損和故障。只需遵守三條規則，就能避免故障接連不斷：&#10;&#10;1. 按時保養。遊戲選單中的機械儀表板會顯示每台機器的下次保養。&#10;2. 每天做好機器準備。在機器附近長按%s，即可檢查油液液位、散熱器、空氣濾清器和打黃油情況。請用壓縮空氣吹氣器清潔散熱器和空氣濾清器，並用黃油加注器為機器打黃油。農具和拖車也需要打黃油：機械儀表板會列出需要打黃油的設備。壓縮空氣吹氣器、黃油加注器和黃油筒可在商店的保養類別中購買。&#10;3. 愛護機器：過載、過熱、發動機冷車作業和車輪打滑都會造成磨損。&#10;&#10;如果覺得遊戲太難，請在機械儀表板的RMS設定分頁中延長機具使用期限和保養間隔。"/>
+        <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，機器會像真實機器一樣磨損和故障。只需遵守三條規則，就能避免故障接連不斷：&#10;&#10;1. 按時保養。遊戲選單中的機械儀表板會顯示每台機器的下次保養。&#10;2. 每天做好機器準備。在機器附近長按%s，即可檢查油液液位、散熱器、空氣濾清器和打黃油情況。請用壓縮空氣吹氣器清潔散熱器和空氣濾清器，並用黃油加注器為機器打黃油。農具和拖車也需要打黃油：機械儀表板會列出需要打黃油的設備。壓縮空氣吹氣器、黃油加注器、黃油筒以及可選配檢測設備的檢測推車可在商店的保養類別中購買。&#10;3. 愛護機器：過載、過熱、發動機冷車作業和車輪打滑都會造成磨損。&#10;&#10;如果覺得遊戲太難，請在機械儀表板的RMS設定分頁中延長機具使用期限和保養間隔。"/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="檢測推車"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="推車式Telwin充電器，12 V時為150 A，24 V時為80 A。在機具附近連接，可按電池能接受的電流充電，或提供啟動輔助（START，12 V時為200 A）。充電隨遊戲時間流速進行。"/>
+        <text name="rms_charger_function" text="具啟動輔助功能的12 V和24 V Doctor Charge 155 Connect充電器。可選配Jaltest檢測設備。"/>
         <text name="rms_diagnostic_configuration" text="檢測設備"/>
         <text name="rms_configuration_reversibleFan" text="可逆風扇"/>
         <text name="rms_diagnostic_open" text="使用檢測設備"/>
         <text name="rms_diagnostic_menu" text="檢測選單"/>
-        <text name="rms_diagnostic_menu_connection" text="連接"/>
         <text name="rms_diagnostic_menu_scan" text="全系統掃描"/>
+        <text name="rms_diagnostic_menu_measurements" text="測量值"/>
+        <text name="rms_diagnostic_menu_maintenance" text="保養數據"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="使用 AdBlue 或裝有微粒過濾器的發動機必須使用 %s 機油。"/>
         <text name="rms_diagnostic_connect" text="連接"/>
         <text name="rms_diagnostic_disconnect" text="中斷連接"/>
-        <text name="rms_diagnostic_licence_end" text="授權到期：%s，第%d年"/>
         <text name="rms_diagnostic_licence_expired" text="授權已過期"/>
         <text name="rms_diagnostic_licence_renew" text="續期授權（%s）"/>
         <text name="rms_diagnostic_note_no_licence" text="授權已過期：此代碼的技術資訊已不可用。續期授權即可恢復。"/>
-        <text name="rms_diagnostic_connection_hint" text="從清單中選擇一台機器，然後點擊「連接」"/>
         <text name="rms_diagnostic_reach" text="連接範圍：%s"/>
         <text name="rms_diagnostic_no_machine" text="推車4 m範圍內沒有本農場的機器"/>
         <text name="rms_diagnostic_state_ok" text="可以連接"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="正在移動：停下機器後才能連接"/>
         <text name="rms_diagnostic_state_electronics" text="無控制單元：這台機器沒有可讀取的內容"/>
         <text name="rms_diagnostic_state_busy" text="已連接另一輛推車的檢測設備"/>
-        <text name="rms_diagnostic_plug_title" text="連接：檢測插座"/>
-        <text name="rms_diagnostic_plug_socket_label" text="插座："/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9針，J1939網路"/>
-        <text name="rms_diagnostic_plug_machine_label" text="機器："/>
-        <text name="rms_diagnostic_plug_machine" text="停止"/>
-        <text name="rms_diagnostic_plug_reading_label" text="讀取："/>
-        <text name="rms_diagnostic_plug_reading" text="點火開關接通"/>
-        <text name="rms_diagnostic_plug_note_moving" text="請勿將檢測設備連接到行駛中的機器。"/>
-        <text name="rms_diagnostic_plug_note_power" text="發動機可保持停止運轉：只需機器的電池未斷開。"/>
         <text name="rms_diagnostic_scan_idle" text="開始掃描以讀取機器的控制單元。"/>
+        <text name="rms_diagnostic_no_current" text="沒有控制單元回應：無電流。"/>
+        <text name="rms_diagnostic_battery_empty" text="沒有控制單元回應：電池電量耗盡。"/>
         <text name="rms_diagnostic_scan_running" text="正在掃描：%d / %d個系統"/>
-        <text name="rms_diagnostic_scan_done" text="系統掃描完成。"/>
-        <text name="rms_diagnostic_scan_interrupted" text="掃描中斷：電池已斷開。"/>
+        <text name="rms_diagnostic_scan_interrupted" text="掃描中斷：機器斷電。"/>
         <text name="rms_diagnostic_detected" text="偵測到的系統：(%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="電壓：%s V"/>
         <text name="rms_diagnostic_no_fault" text="無故障碼"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="歷史故障碼"/>
         <text name="rms_diagnostic_legend_system_active" text="有目前故障碼"/>
         <text name="rms_diagnostic_legend_system_inactive" text="無目前故障碼"/>
-        <text name="rms_diagnostic_clear_button" text="清除故障碼"/>
         <text name="rms_diagnostic_warning" text="警告"/>
         <text name="rms_diagnostic_clear_warning" text="將從控制單元的記憶體中清除所有故障碼。"/>
         <text name="rms_diagnostic_clear_warning_all" text="將從所有控制單元的記憶體中清除所有故障碼。"/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="已清除的故障碼"/>
         <text name="rms_diagnostic_log_inactive" text="%s（歷史）"/>
         <text name="rms_diagnostic_no_scan" text="未掃描"/>
-        <text name="rms_diagnostic_scan_start" text="開始掃描"/>
-        <text name="rms_diagnostic_scan_again" text="重新掃描"/>
         <text name="rms_diagnostic_freeze" text="定格資料"/>
         <text name="rms_diagnostic_freeze_date" text="日期（最近一次發生）"/>
         <text name="rms_diagnostic_freeze_time" text="時間（最近一次發生）"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="引擎負載"/>
         <text name="rms_diagnostic_freeze_speed" text="車速"/>
         <text name="rms_diagnostic_help" text="故障碼說明與相關部件"/>
+        <text name="rms_diagnostic_troubleshooting" text="故障碼排查"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="已找到故障"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="車燈"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="關閉"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="電池充電"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="等待冷卻"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="維護"/>
+        <text name="rms_diagnostic_regeneration" text="微粒過濾器再生"/>
+        <text name="rms_diagnostic_regeneration_progress" text="再生進度"/>
+        <text name="rms_diagnostic_regeneration_ash" text="微粒過濾器灰分含量"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="機器停止"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="變速箱處於空檔"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="引擎運轉"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷卻液溫度高於 %s"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="無需再生。"/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="自動再生：引擎自行完成。"/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="微粒過濾器已飽和：請開始再生。"/>
+        <text name="rms_diagnostic_regeneration_state_running" text="正在再生。"/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="需要清潔或更換過濾器。"/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="請發動引擎以進行再生。"/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="請將變速箱置於空檔以進行再生。"/>
+        <text name="rms_diagnostic_menu_actuation" text="部件啟動"/>
+        <text name="rms_diagnostic_actuation_instruction" text="按下按鈕控制該部件，並檢查其是否正常運作。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="條件：引擎關閉，機器停止。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="條件：引擎運轉，機器停止。"/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="條件：機器停止。"/>
+        <text name="rms_diagnostic_actuation_test_state" text="測試狀態"/>
+        <text name="rms_diagnostic_actuation_on" text="已啟動"/>
+        <text name="rms_diagnostic_actuation_off" text="已停用"/>
+        <text name="rms_diagnostic_actuation_activate" text="啟動"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="停用"/>
+        <text name="rms_diagnostic_menu_symptoms" text="依故障現象排查"/>
+        <text name="rms_diagnostic_menu_system_data" text="系統技術資料"/>
+        <text name="rms_diagnostic_menu_diagrams" text="電路圖"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="車輛技術資料"/>
+        <text name="rms_diagnostic_menu_releases" text="技術通告與程序"/>
+        <text name="rms_diagnostic_menu_guides" text="零件更換指南"/>
+        <text name="rms_diagnostic_menu_repair_times" text="維修工時"/>
+        <text name="rms_diagnostic_licence_days" text="授權剩餘天數：%d"/>
+        <text name="rms_diagnostic_category_tractor" text="曳引機"/>
+        <text name="rms_diagnostic_category_harvest" text="收穫機械"/>
+        <text name="rms_diagnostic_category_implement" text="自走式與拖曳式農具"/>
+        <text name="rms_diagnostic_manual" text="手動"/>
+        <text name="rms_diagnostic_families" text="系列"/>
+        <text name="rms_diagnostic_all" text="全部"/>
+        <text name="rms_diagnostic_model_hint" text="從清單中選擇車型（選項：%d/%d）"/>
+        <text name="rms_diagnostic_system_selection" text="系統選擇"/>
+        <text name="rms_diagnostic_types" text="類型"/>
+        <text name="rms_diagnostic_main_systems" text="主要系統"/>
+        <text name="rms_diagnostic_special_functions" text="特殊功能（捷徑）"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="手動檢測"/>
+        <text name="rms_diagnostic_system_hint" text="從清單中選擇系統並點擊連接（選項：%d/%d）"/>
+        <text name="rms_diagnostic_technical_data" text="技術資料"/>
+        <text name="rms_diagnostic_special_hint" text="從清單中選擇特殊功能並點擊連接（選項：%d/%d）"/>
+        <text name="rms_diagnostic_data_capacity" text="容量"/>
+        <text name="rms_diagnostic_data_viscosity" text="黏度"/>
+        <text name="rms_diagnostic_data_quality" text="品質"/>
+        <text name="rms_diagnostic_data_low_ash" text="低灰分（AdBlue 或微粒過濾器）"/>
+        <text name="rms_diagnostic_data_product" text="產品"/>
+        <text name="rms_diagnostic_search" text="搜尋..."/>
+        <text name="rms_diagnostic_report" text="報告預覽"/>
+        <text name="rms_diagnostic_detecting" text="正在偵測系統..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="系統掃描完成。選擇一個系統並按連接以繼續。"/>
+        <text name="rms_diagnostic_collapse_all" text="摺疊所有故障碼"/>
+        <text name="rms_diagnostic_expand_all" text="展開所有故障碼"/>
+        <text name="rms_diagnostic_action_hint" text="選擇所需操作"/>
+        <text name="rms_diagnostic_tile_read" text="讀取故障碼"/>
+        <text name="rms_diagnostic_tile_clear" text="清除故障碼"/>
+        <text name="rms_diagnostic_diagnosis" text="檢測"/>
+        <text name="rms_diagnostic_codes_stored" text="記憶體中的故障碼：%d"/>
+        <text name="rms_diagnostic_measurement_selection" text="測量值選擇"/>
+        <text name="rms_diagnostic_measurement_hint" text="選擇要顯示的測量值（總計：%d / 已選：%d）"/>
+        <text name="rms_diagnostic_select_all_measurements" text="選擇所有測量值"/>
+        <text name="rms_diagnostic_groups" text="群組"/>
+        <text name="rms_diagnostic_group_pressure" text="壓力"/>
+        <text name="rms_diagnostic_group_temperature" text="溫度"/>
+        <text name="rms_diagnostic_group_angular" text="角速度"/>
+        <text name="rms_diagnostic_group_voltage" text="電壓"/>
+        <text name="rms_diagnostic_group_percent" text="百分比"/>
+        <text name="rms_diagnostic_group_level" text="液位"/>
+        <text name="rms_diagnostic_group_speed" text="速度"/>
+        <text name="rms_diagnostic_group_time" text="時間"/>
+        <text name="rms_diagnostic_initial_conditions" text="初始條件："/>
+        <text name="rms_diagnostic_gear_position" text="變速箱位置"/>
+        <text name="rms_diagnostic_gear_neutral" text="空檔"/>
+        <text name="rms_diagnostic_gear_engaged" text="已入檔"/>
+        <text name="rms_diagnostic_machine_type" text="車輛類型：%s"/>
+        <text name="rms_diagnostic_other_engine" text="選擇其他引擎類型"/>
+        <text name="rms_diagnostic_technical_release" text="顯示技術通告"/>
+        <text name="rms_diagnostic_select_all_services" text="選擇所有保養"/>
+        <text name="rms_diagnostic_next_service" text="下次保養：%s，剩餘 %s"/>
+        <text name="rms_diagnostic_step" text="第 %d 步：%s"/>
+        <text name="rms_diagnostic_information" text="資訊"/>
+        <text name="rms_diagnostic_symptoms_hint" text="從清單中選擇一個故障現象，查看應在何處尋找原因"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="發動機啟動困難或無法啟動"/>
+        <text name="rms_diagnostic_symptom_irregular" text="發動機運轉不穩或停機"/>
+        <text name="rms_diagnostic_symptom_power" text="發動機動力不足"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="發動機冒白煙"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="發動機冒黑煙或灰煙"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="機油消耗過多"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="燃油消耗過多"/>
+        <text name="rms_diagnostic_symptom_knock" text="發動機有撞擊聲"/>
+        <text name="rms_diagnostic_symptom_overheat" text="發動機過熱"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="機油壓力低"/>
+        <text name="rms_diagnostic_symptom_starter" text="起動機不轉或轉動緩慢"/>
+        <text name="rms_diagnostic_symptom_charging" text="電池不充電"/>
+        <text name="rms_diagnostic_symptom_slip" text="傳動系統打滑或無驅動"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="變速箱油過熱"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="液壓系統緩慢或不運作"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="液壓油過熱"/>
+        <text name="rms_diagnostic_symptom_hitch" text="提升機構不升或上升緩慢"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="請關閉引擎以進行此測試。"/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="請發動引擎以進行此測試。"/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue壓力"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="請讓引擎暖機：冷卻液溫度尚不夠高。"/>
         <text name="rms_diagnostic_ecu_label" text="控制單元："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="相關部件："/>
         <text name="rms_diagnostic_repair_time_label" text="維修時間："/>
         <text name="rms_diagnostic_where_label" text="維修地點："/>
-        <text name="rms_diagnostic_where_diagnostic" text="已連接檢測設備的移動或自有維修廠，或經銷商"/>
+        <text name="rms_diagnostic_where_diagnostic" text="有檢測推車的移動或自有維修廠，或經銷商"/>
         <text name="rms_diagnostic_where_high_voltage" text="經銷商"/>
         <text name="rms_diagnostic_note_inspection" text="此故障碼說明機器測得的內容，而不是哪個部件故障：檢查才能找到它。"/>
         <text name="rms_diagnostic_note_adblue" text="此故障碼表示車用尿素罐液位低：加注車用尿素後即清除。"/>
         <text name="rms_diagnostic_note_uncoded" text="檢查機器即可找到相關部件。"/>
-        <text name="rms_diagnostic_uncoded" text="警告燈亮起但未記錄故障碼。沒有感測器檢測相關部件。"/>
+        <text name="rms_diagnostic_uncoded" text="警告燈亮起但未記錄故障碼。"/>
         <text name="rms_diagnostic_uncoded_title" text="無故障碼的警告燈"/>
         <text name="rms_diagnostic_error_distance" text="將推車移至機器4 m範圍內。"/>
         <text name="rms_diagnostic_error_electronics" text="這台機器沒有可讀取的控制單元。"/>
         <text name="rms_diagnostic_error_busy" text="這台機器已連接另一輛推車的檢測設備。"/>
-        <text name="rms_diagnostic_error_unplugged" text="請先將檢測設備連接到機器上。"/>
+        <text name="rms_diagnostic_error_unplugged" text="連接線已不再接到此機器。"/>
+        <text name="rms_diagnostic_error_moved" text="連接線已在此期間被接到另一台機器。"/>
+        <text name="rms_diagnostic_plug_confirm" text="將檢測設備的連接線接到：%s？"/>
+        <text name="rms_diagnostic_plug_move" text="連接線已接到：%s。改接到：%s？"/>
         <text name="rms_diagnostic_error_player_distance" text="下車並走近推車。"/>
         <text name="rms_diagnostic_ecu_engine" text="發動機"/>
         <text name="rms_diagnostic_ecu_inverter" text="逆變器"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="車載充電機"/>
         <text name="rms_diagnostic_ecu_transmission" text="變速箱"/>
         <text name="rms_diagnostic_ecu_tractor" text="中央電腦"/>
+        <text name="rms_diagnostic_ecu_hitch" text="提升機構控制"/>
+        <text name="rms_diagnostic_ecu_valves" text="液壓分配器"/>
         <text name="rms_diagnostic_ecu_dashboard" text="儀表板"/>
+        <text name="rms_diagnostic_ecu_header" text="割台控制"/>
+        <text name="rms_diagnostic_ecu_brakes" text="制動器"/>
+        <text name="rms_diagnostic_ecu_suspension" text="前橋懸吊"/>
+        <text name="rms_diagnostic_ecu_steering" text="轉向"/>
+        <text name="rms_diagnostic_ecu_lighting" text="照明"/>
+        <text name="rms_diagnostic_ecu_armrest" text="扶手"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="金屬探測器"/>
         <text name="rms_diagnostic_spn_523612" text="發動機ECU"/>
         <text name="rms_diagnostic_spn_102" text="增壓壓力"/>
         <text name="rms_diagnostic_spn_100" text="機油壓力"/>
-        <text name="rms_diagnostic_spn_101" text="引擎曲軸箱壓力"/>
+        <text name="rms_diagnostic_spn_107" text="引擎空氣濾清器壓差"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d缸失火"/>
         <text name="rms_diagnostic_spn_94" text="燃油供給壓力"/>
         <text name="rms_diagnostic_spn_110" text="冷卻液溫度"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="車用尿素計量噴射器"/>
         <text name="rms_diagnostic_spn_3216" text="上游NOx感測器"/>
         <text name="rms_diagnostic_spn_3251" text="微粒過濾器壓差"/>
+        <text name="rms_diagnostic_spn_523470" text="共軌限壓活門"/>
         <text name="rms_diagnostic_spn_524135" text="微粒過濾器碳煙負載"/>
         <text name="rms_diagnostic_spn_127" text="變速箱油壓"/>
         <text name="rms_diagnostic_spn_191" text="變速箱輸出軸速度"/>
         <text name="rms_diagnostic_spn_526" text="實際傳動比"/>
         <text name="rms_diagnostic_spn_177" text="變速箱油溫"/>
-        <text name="rms_diagnostic_spn_124" text="變速箱油位"/>
         <text name="rms_diagnostic_spn_1762" text="液壓壓力"/>
         <text name="rms_diagnostic_spn_2602" text="液壓油油位"/>
         <text name="rms_diagnostic_spn_1638" text="液壓油溫度"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="逆變器相電流不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="驅動馬達溫度"/>
         <text name="rms_diagnostic_spn_9119" text="高壓電池溫度"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="高壓電池荷電狀態"/>
         <text name="rms_diagnostic_spn_5873" text="混合動力或電動系統過熱指示"/>
         <text name="rms_diagnostic_spn_9067" text="驅動馬達轉速感測器"/>
         <text name="rms_diagnostic_spn_8585" text="電壓轉換器輸出電壓"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="斷開電池"/>
         <text name="rms_battery_isolator_restore" text="接通電池"/>
-        <text name="rms_battery_isolator_open" text="電池已斷開。請步行到機具前，用電池總開關重新接通。"/>
+        <text name="rms_battery_isolator_open" text="電池已斷開。請步行面向機具，用電池總開關重新接通。"/>
         <text name="rms_battery_isolator_engine_running" text="操作電池總開關前請關閉發動機。"/>
         <text name="rms_battery_isolator_info" text="電池已斷開"/>
         <text name="rms_diagnostic_spn_4217" text="變速箱換檔電磁分配器"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="後橋差速鎖狀態"/>
         <text name="rms_diagnostic_spn_4084" text="分配器滑動件"/>
         <text name="rms_diagnostic_spn_1873" text="後提升機構位置"/>
+        <text name="rms_diagnostic_spn_1639" text="風扇轉速"/>
+        <text name="rms_diagnostic_spn_1894" text="後動力輸出軸接合指令"/>
+        <text name="rms_diagnostic_spn_4334" text="車用尿素計量器壓力"/>
+        <text name="rms_diagnostic_spn_1390" text="燃料活門進口壓力"/>
+        <text name="rms_diagnostic_spn_632" text="燃料切斷活門"/>
+        <text name="rms_diagnostic_spn_1058" text="拖車制動壓力"/>
+        <text name="rms_diagnostic_spn_619" text="駐車制動控制"/>
+        <text name="rms_diagnostic_spn_1721" text="前橋高度"/>
+        <text name="rms_diagnostic_spn_523902" text="懸吊升起指令"/>
+        <text name="rms_diagnostic_spn_523822" text="自動導航輪角感測器"/>
+        <text name="rms_diagnostic_spn_524105" text="分配器手柄感測器"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS控制單元"/>
+        <text name="rms_diagnostic_spn_2350" text="近光燈"/>
+        <text name="rms_diagnostic_spn_2348" text="遠光燈"/>
+        <text name="rms_diagnostic_spn_2354" text="前工作燈"/>
+        <text name="rms_diagnostic_spn_2362" text="後工作燈"/>
+        <text name="rms_diagnostic_spn_2386" text="旋轉警示燈"/>
+        <text name="rms_diagnostic_spn_2368" text="方向燈"/>
+        <text name="rms_diagnostic_spn_300502" text="金屬探測器感測器"/>
+        <text name="rms_diagnostic_spn_1498" text="割台離合器"/>
+        <text name="rms_diagnostic_spn_3102" text="卸糧筒展開電磁線圈"/>
+        <text name="rms_diagnostic_spn_1519" text="割台升起電磁線圈"/>
+        <text name="rms_diagnostic_spn_1534" text="割台高度感測器"/>
     </texts>
 </l10n>

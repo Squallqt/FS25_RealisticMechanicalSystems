@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Døgnåpent mobilt verksted"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Angir hvorvidt det mobile verkstedet er tilgjengelig til alle tider."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Begrensninger for verksteder"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Angir hvorvidt utstyret begrenser det mobile og det egne verkstedet: elektronikk krever tilkoblet diagnoseutstyr, og det mobile verkstedet gjør verken tung demontering eller høyspenningsarbeid. Vedlikehold er alltid mulig."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Angir hvorvidt utstyret begrenser det mobile og det egne verkstedet: elektronikk krever en diagnosevogn med diagnoseutstyr i verkstedområdet, og det mobile verkstedet gjør verken tung demontering eller høyspenningsarbeid. Vedlikehold er alltid mulig."/>
         <text name="rms_ownWorkshopAvailable_label" text="Døgnåpent eget verksted"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Angir hvorvidt ditt eget verksted holder åpent til alle tider."/>
         <text name="rms_instantInspection_label" text="Øyeblikkelig inspeksjon"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Sluttidspunkt"/>
         <text name="rms_ws_label_total_estimate" text="Anslått totalt"/>
         <text name="rms_ws_button_configure_repair" text="Sett opp reparasjonen"/>
-        <text name="rms_ws_info_inspection_reveals" text="En inspeksjon eller en service kan fastslå flere feil."/>
+        <text name="rms_ws_info_inspection_reveals" text="En inspeksjon kan fastslå flere feil."/>
         <text name="rms_ws_status_ready_title" text="Verkstedet er klart"/>
         <text name="rms_ws_status_ready_hint" text="Velg en prosedyre. Tillegg, deler og pris bekreftes før den starter."/>
         <text name="rms_ws_status_closed_hint" text="Prosedyrer kan bestilles fra %s til %s."/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Driftstimer"/>
         <text name="rms_odometer_label" text="Kilometerstand"/>
         <text name="rms_odometer_not_recorded" text="Ikke registrert"/>
-        <text name="rms_ws_label_service" text="Vedlikeholdsnivå"/>
+        <text name="rms_ws_label_service" text="Vedlikehold"/>
         <text name="rms_ws_label_condition" text="Tilstand"/>
         <text name="rms_ws_label_reliability" text="Pålitelighet"/>
         <text name="rms_reliability_average" text="Middels"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Lanseringsår ukjent"/>
         <text name="rms_shop_category_maintenance" text="Vedlikehold"/>
         <text name="rms_owner_care_careful" text="Nøye vedlikehold"/>
-        <text name="rms_owner_care_regular" text="Jevnlig vedlikehold"/>
+        <text name="rms_owner_care_irregular" text="Ujevnt vedlikehold"/>
         <text name="rms_owner_care_neglected" text="Forsømt vedlikehold"/>
         <text name="rms_ws_label_maintenance_count" text="Utførte vedlikehold"/>
         <text name="rms_ws_label_overhaul_count" text="Utførte overhalinger"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="Siste vedlikehold"/>
         <text name="rms_ws_task_inspection" text="Inspeksjon"/>
         <text name="rms_ws_task_overhaul" text="Overhaling"/>
-        <text name="rms_ws_info_no_breakdowns" text="Ingen fastslåtte feil. En inspeksjon eller en service fastslår dem maskinen ennå ikke viser."/>
-        <text name="rms_ws_info_warning_unidentified" text="Varsellampe tent: feil må fastslås. En inspeksjon eller en service fastslår den, deretter kan den repareres."/>
+        <text name="rms_ws_info_no_breakdowns" text="Ingen fastslåtte feil. En inspeksjon fastslår dem maskinen ennå ikke viser."/>
+        <text name="rms_ws_info_warning_unidentified" text="Varsellampe tent: feil må fastslås. En inspeksjon fastslår den, deretter kan den repareres."/>
         <text name="rms_ws_faults_none_title" text="Ingen fastslåtte feil"/>
-        <text name="rms_ws_faults_none_hint" text="En inspeksjon eller en service fastslår de feilene maskinen ennå ikke viser."/>
+        <text name="rms_ws_faults_none_hint" text="En inspeksjon fastslår de feilene maskinen ennå ikke viser."/>
         <text name="rms_ws_faults_warning_title" text="Feil må fastslås"/>
-        <text name="rms_ws_faults_warning_hint" text="En varsellampe er tent. En inspeksjon eller en service fastslår feilen, deretter kan den repareres."/>
+        <text name="rms_ws_faults_warning_hint" text="En varsellampe er tent. En inspeksjon fastslår feilen, deretter kan den repareres."/>
         <text name="rms_ws_reason_repair_unselected" text="Ingen feil krysset av. Kryss av feilene som skal repareres under Diagnose og prisoverslag."/>
         <text name="rms_ws_reason_overhaul_none" text="En mekanisk overhaling setter i stand systemer under 50 % tilstand. Denne maskinen har ingen."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Et mobilt verksted utfører ikke lakkering. Den utføres hos forhandleren."/>
         <text name="rms_ws_reason_refill_dealer" text="Bare forhandleren utfører påfylling av væsker. Andre steder gjøres det med kannen."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Bruk et utstyrt verksted."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Koble en vogns diagnoseutstyr til maskinen."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Sett en diagnosevogn med diagnoseutstyr i verkstedområdet. Diagnosevogn: butikken, kategorien Vedlikehold."/>
+        <text name="rms_workshop_diagnostic_busy" text="Velg denne maskinen i diagnoseutstyret, eller sett en annen diagnosevogn."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronisk diagnose kreves"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Vognens diagnoseutstyr koblet til en annen maskin"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Demontering eller spesialverktøy kreves"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Høyspenningskvalifisert tekniker kreves"/>
         <text name="rms_ws_status_in_progress_format" text="%s pågår til %s"/>
@@ -253,19 +256,18 @@
         <text name="rms_spec_state_repair" text="Reparasjon"/>
         <text name="rms_spec_state_refill" text="Påfylling"/>
         <text name="rms_spec_state_recommended" text="Anbefalt"/>
-        <text name="rms_spec_state_required" text="Påkrevd"/>
+        <text name="rms_spec_state_due_soon" text="Snart"/>
         <text name="rms_spec_state_inspection" text="Inspeksjon"/>
         <text name="rms_spec_state_maintenance" text="Vedlikehold"/>
         <text name="rms_spec_state_overhaul" text="Overhaling"/>
         <text name="rms_spec_state_bodywork" text="Lakkering"/>
         <text name="rms_spec_state_remap" text="Motoroptimalisering"/>
         <text name="rms_spec_state_overdue" text="Overskredet"/>
-        <text name="rms_spec_state_optimal" text="Optimal"/>
+        <text name="rms_spec_state_up_to_date" text="I orden"/>
         <text name="rms_spec_state_bad" text="Dårlig"/>
         <text name="rms_spec_state_excellent" text="Utmerket"/>
         <text name="rms_spec_state_good" text="God"/>
-        <text name="rms_spec_state_service_good" text="God"/>
-        <text name="rms_spec_state_normal" text="Normal"/>
+        <text name="rms_spec_state_fair" text="Middels"/>
         <text name="rms_spec_state_terrible" text="Svært dårlig"/>
         <text name="rms_spec_state_unknown" text="Ukjent"/>
         <text name="rms_spec_part_types_used" text="Brukt"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="Ventiler, dyser, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Utført"/>
         <text name="rms_ws_levels_fault_search" text="Feilsøking"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Som en standardinspeksjon"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Uten avlesing av feilkoder"/>
-        <text name="rms_ws_levels_included" text="Inkludert"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Det som kan ses, og feilkodene"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Det som kan ses, uten feilkodene"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Det som kan ses, og de elektriske kretsene"/>
+        <text name="rms_ws_levels_visual_codes" text="Visuell og koder"/>
+        <text name="rms_ws_levels_visual" text="Visuell"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visuell og kretser"/>
         <text name="rms_ws_quote_included" text="Inkludert"/>
-        <text name="rms_ws_levels_mechanical" text="Mekaniske"/>
         <text name="rms_ws_levels_every_level" text="På hvert nivå: kjøler renset og smøring."/>
         <text name="rms_ws_quality_part_wear" text="Delens slitasje"/>
         <text name="rms_ws_quality_factory_kept" text="Fabrikkgarantien beholdes"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="Vurderinger"/>
         <text name="rms_ws_inspection_measures" text="Målinger"/>
         <text name="rms_ws_inspection_assessed" text="Vurdert"/>
-        <text name="rms_ws_inspection_maintenance_note" text="En service gjør også denne feilsøkingen, som standardinspeksjonen."/>
+        <text name="rms_ws_inspection_maintenance_note" text="En service fastslår bare det som kan ses, og det den kontrollerer."/>
         <text name="rms_ws_quote_title" text="Tilbudsdetaljer"/>
         <text name="rms_ws_quote_empty_title" text="Tilbudet ditt vises her"/>
         <text name="rms_ws_quote_empty_text" text="Velg et inngrep fra listen"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Justering: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Forebyggende utskifting på verkstedet"/>
         <text name="rms_report_overall_assessment_title" text="Samlet vurdering av tilstanden"/>
-        <text name="rms_report_overall_assessment_condition" text="Tilstandsnivå"/>
         <text name="rms_report_recommendations_title" text="Konklusjon og anbefalinger"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Det er funnet aktive feil. En standardreparasjon av dem alle anbefales."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Det er funnet defekt forbruksmateriell. Gjenta vedlikeholdet for å skifte det."/>
         <text name="rms_report_recommendation_defective_parts" text="Det er funnet defekte reservedeler: %s. En forebyggende utskifting anbefales for å unngå en plutselig svikt."/>
         <text name="rms_report_recommendation_quick_fix" text="Det er funnet nødreparasjoner: %s. En standardreparasjon anbefales så snart som mulig."/>
-        <text name="rms_report_recommendation_service_due" text="Grensen for vedlikeholdsintervallet er nådd. Utfør vedlikeholdet."/>
+        <text name="rms_report_recommendation_service_due" text="Vedlikeholdet nærmer seg. Planlegg det."/>
         <text name="rms_report_recommendation_service_urgent" text="Vedlikeholdsintervallet er ikke overholdt. Utfør vedlikeholdet uten å nøle."/>
         <text name="rms_report_recommendation_system_overhaul" text="Det er funnet kritisk forringelse i dette systemet: %s. Utfør en delvis overhaling."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Økt fare for feil i dette systemet: %s. Service %s justerer det på nytt og senker faren."/>
         <text name="rms_report_recommendation_overhaul" text="Det er funnet forringelse av hovedkomponentene. Utfør en overhaling."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Det er funnet tegn på for hard bruk. Bedre driftsforholdene."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Maskinen er slitt raskere enn normalt. Se årsakene i denne rapporten."/>
         <text name="rms_report_recommendation_all_ok" text="Ingen særskilte anbefalinger. Kjøretøyet er i driftsklar stand."/>
-        <text name="rms_report_state_optimal" text="Optimal"/>
-        <text name="rms_report_state_normal" text="Normal"/>
         <text name="rms_report_state_not_available" text="Ikke tilgjengelig"/>
-        <text name="rms_report_state_degraded" text="Forringet"/>
-        <text name="rms_report_state_impaired" text="Svekket"/>
-        <text name="rms_report_state_critical" text="Kritisk"/>
         <text name="rms_report_risk_low" text="Lav"/>
         <text name="rms_report_risk_moderate" text="Moderat"/>
         <text name="rms_report_risk_high" text="Høy"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="Vibrasjoner"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tett hydraulikkfilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tett transmisjonsfilter"/>
-        <text name="rms_report_wear_lights" text="Lys på"/>
         <text name="rms_report_wear_braking" text="Bremsing med tung last"/>
         <text name="rms_report_wear_terrain_impact" text="Støt fra terrenget"/>
         <text name="rms_report_wear_cold_fuel" text="Kaldt drivstoff"/>
         <text name="rms_report_wear_full_injection" text="Innsprøytning ved full last"/>
         <text name="rms_report_wear_deep_discharge" text="Dyputladet batteri"/>
-        <text name="rms_report_wear_high_draw" text="Hardt belastet batteri"/>
         <text name="rms_report_wear_battery_heat" text="Batteriet overopphetes"/>
         <text name="rms_report_wear_lubrication" text="Forsinket smøring"/>
         <text name="rms_report_wear_pto_overload" text="Kraftuttak overbelastet"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="Vedlikeholdsintervall overskredet"/>
         <text name="rms_report_wear_engine_overload" text="Motoren er overbelastet"/>
         <text name="rms_report_wear_cold_engine" text="Kald motor"/>
-        <text name="rms_report_wear_fluid_level" text="Lavt væskenivå"/>
         <text name="rms_report_wear_engine_overheat" text="Motoren overopphetes"/>
         <text name="rms_report_wear_lugging" text="Motor på for lavt turtall"/>
         <text name="rms_report_wear_wheel_slip" text="Hjulspinn"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="Smurt"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Trykkluftblåser"/>
         <text name="rms_air_blower_no_vehicle" text="Ingen kjøretøy innen rengjøringsavstand"/>
         <text name="rms_air_blower_function" text="Brukes til å rense kjølere og luftfiltre"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s trenger ikke rengjøring"/>
         <text name="rms_jumper_cables_name" text="Startkabler"/>
         <text name="rms_jumper_cables_function" text="Brukes til å koble sammen to batterier og starte et kjøretøy med utladet batteri"/>
+        <text name="rms_tow_bar_name" text="Slepestang"/>
+        <text name="rms_tow_bar_function" text="En slepestang brukes til å slepe et kjøretøy som har stoppet."/>
         <text name="rms_jumper_cables_action" text="Startkabler"/>
         <text name="rms_jumper_cables_connect" text="Koble til kablene"/>
         <text name="rms_jumper_cables_disconnect" text="Koble fra kablene"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="Vask"/>
         <text name="rms_sell_dialog_deposit_refund" text="Tilbakebetalt depositum"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slites maskinene dine og bryter sammen som ekte maskiner. Tre regler er nok til å spille uten stadige havarier:&#10;&#10;1. Utfør service i tide. Mekanisk oversikt i spillmenyen viser neste service for hver maskin.&#10;2. Gjør maskinene dine klare hver dag. Hold %s inne ved en maskin for å kontrollere den: væskenivåer, kjøler, luftfilter, smøring. Rens kjøler og luftfilter med trykkluftblåseren, og smør maskinene med fettpressen. Redskapene og hengerne dine må også smøres: Mekanisk oversikt viser dem som står for tur. Trykkluftblåser, fettpresse og fettpatroner finnes i butikken under kategorien Vedlikehold.&#10;3. Skån maskinene dine: overbelastning, overoppheting, arbeid med kald motor og hjulspinn sliter på dem.&#10;&#10;Hvis spillet føles for vanskelig, øk Kjøretøyets levetid og Avstand mellom service under fanen RMS-INNSTILLINGER i Mekanisk oversikt."/>
+        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slites maskinene dine og bryter sammen som ekte maskiner. Tre regler er nok til å spille uten stadige havarier:&#10;&#10;1. Utfør service i tide. Mekanisk oversikt i spillmenyen viser neste service for hver maskin.&#10;2. Gjør maskinene dine klare hver dag. Hold %s inne ved en maskin for å kontrollere den: væskenivåer, kjøler, luftfilter, smøring. Rens kjøler og luftfilter med trykkluftblåseren, og smør maskinene med fettpressen. Redskapene og hengerne dine må også smøres: Mekanisk oversikt viser dem som står for tur. Trykkluftblåser, fettpresse, fettpatroner og diagnosevognen med diagnoseutstyr som tilvalg finnes i butikken under kategorien Vedlikehold.&#10;3. Skån maskinene dine: overbelastning, overoppheting, arbeid med kald motor og hjulspinn sliter på dem.&#10;&#10;Hvis spillet føles for vanskelig, øk Kjøretøyets levetid og Avstand mellom service under fanen RMS-INNSTILLINGER i Mekanisk oversikt."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Diagnosevogn"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Telwin-lader på vogn, 150 A ved 12 V, 80 A ved 24 V. Koble den til nær kjøretøyet for å lade batteriet med strømmen det kan ta imot, eller for å gi starthjelp (START, 200 A ved 12 V). Ladingen følger spillets tidshastighet."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect-lader for 12 og 24 V med starthjelp. Jaltest-diagnoseutstyr som tilvalg."/>
         <text name="rms_diagnostic_configuration" text="Diagnoseutstyr"/>
         <text name="rms_configuration_reversibleFan" text="Reverserbar vifte"/>
         <text name="rms_diagnostic_open" text="Bruk diagnoseutstyret"/>
         <text name="rms_diagnostic_menu" text="Diagnosemeny"/>
-        <text name="rms_diagnostic_menu_connection" text="Tilkobling"/>
         <text name="rms_diagnostic_menu_scan" text="Skanning av alle systemer"/>
+        <text name="rms_diagnostic_menu_measurements" text="Målinger"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Vedlikeholdsdata"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Med AdBlue eller partikkelfilter kreves motorolje %s."/>
         <text name="rms_diagnostic_connect" text="Koble til"/>
         <text name="rms_diagnostic_disconnect" text="Koble fra"/>
-        <text name="rms_diagnostic_licence_end" text="Lisensen utløper: %s, år %d"/>
         <text name="rms_diagnostic_licence_expired" text="Lisensen er utløpt"/>
         <text name="rms_diagnostic_licence_renew" text="Forny lisensen (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisensen er utløpt: den tekniske informasjonen om denne koden er ikke lenger tilgjengelig. Forny lisensen for å få den tilbake."/>
-        <text name="rms_diagnostic_connection_hint" text="Velg en maskin i listen og klikk på Koble til"/>
         <text name="rms_diagnostic_reach" text="Rekkevidde: %s"/>
         <text name="rms_diagnostic_no_machine" text="Ingen av gårdens maskiner innenfor 4 m fra vognen"/>
         <text name="rms_diagnostic_state_ok" text="Klar til tilkobling"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="I bevegelse: stopp maskinen for å koble den til"/>
         <text name="rms_diagnostic_state_electronics" text="Ingen styreenhet: ingenting å lese på denne maskinen"/>
         <text name="rms_diagnostic_state_busy" text="Diagnoseutstyret til en annen vogn er tilkoblet"/>
-        <text name="rms_diagnostic_plug_title" text="Tilkobling: diagnosekontakt"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Kontakt:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9-polet, J1939-nett"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Maskin:"/>
-        <text name="rms_diagnostic_plug_machine" text="Stillestående"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Avlesing:"/>
-        <text name="rms_diagnostic_plug_reading" text="Tenningen på"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Ikke koble diagnoseutstyret til en maskin i bevegelse."/>
-        <text name="rms_diagnostic_plug_note_power" text="Motoren kan stå av: bare maskinens batteri må ikke være frakoblet."/>
         <text name="rms_diagnostic_scan_idle" text="Start skanningen for å lese maskinens styreenheter."/>
+        <text name="rms_diagnostic_no_current" text="Ingen styreenhet svarer: ingen strøm."/>
+        <text name="rms_diagnostic_battery_empty" text="Ingen styreenhet svarer: batteriet er utladet."/>
         <text name="rms_diagnostic_scan_running" text="Skanning pågår: %d av %d systemer"/>
-        <text name="rms_diagnostic_scan_done" text="Systemskanning fullført."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Skanning avbrutt: batteriet ble koblet fra."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Skanning avbrutt: maskinen mistet strømmen."/>
         <text name="rms_diagnostic_detected" text="Funne systemer: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Spenning: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Ingen feilkode"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Inaktiv feilkode"/>
         <text name="rms_diagnostic_legend_system_active" text="Med aktive feilkoder"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Uten aktive feilkoder"/>
-        <text name="rms_diagnostic_clear_button" text="Slett koder"/>
         <text name="rms_diagnostic_warning" text="ADVARSEL"/>
         <text name="rms_diagnostic_clear_warning" text="Alle feilkoder slettes fra minnet i styreenheten."/>
         <text name="rms_diagnostic_clear_warning_all" text="Alle feilkoder slettes fra minnet i alle styreenhetene."/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Slettede koder"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inaktiv"/>
         <text name="rms_diagnostic_no_scan" text="Ingen skanning"/>
-        <text name="rms_diagnostic_scan_start" text="Start skanning"/>
-        <text name="rms_diagnostic_scan_again" text="Skann på nytt"/>
         <text name="rms_diagnostic_freeze" text="Fryserammedata"/>
         <text name="rms_diagnostic_freeze_date" text="Dato (siste forekomst)"/>
         <text name="rms_diagnostic_freeze_time" text="Klokkeslett (siste forekomst)"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Motorbelastning"/>
         <text name="rms_diagnostic_freeze_speed" text="Kjøretøyets hastighet"/>
         <text name="rms_diagnostic_help" text="Hjelp og komponenter for feilkoden"/>
+        <text name="rms_diagnostic_troubleshooting" text="Feilsøking for feilkoden"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Feil funnet"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Lys"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Slå av"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Lading av batteriet"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="La avkjøles"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Vedlikehold"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerering av partikkelfilteret"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Fremdrift for regenereringen"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Askeinnhold i partikkelfilteret"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Maskinen står stille"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Girkasse i fri"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motoren går"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Kjølevæske over %s"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerering ikke nødvendig."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automatisk regenerering: motoren utfører den selv."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Partikkelfilteret er mettet: start regenereringen."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerering pågår."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filteret må rengjøres eller skiftes."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Start motoren for å utføre regenereringen."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Sett girkassen i fri for å utføre regenereringen."/>
+        <text name="rms_diagnostic_menu_actuation" text="Aktivering av komponenter"/>
+        <text name="rms_diagnostic_actuation_instruction" text="Trykk på knappene for å styre komponenten, og kontroller at den fungerer riktig."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Betingelse: motoren av, maskinen står stille."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Betingelse: motoren går, maskinen står stille."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Betingelse: maskinen står stille."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Teststatus"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktivert"/>
+        <text name="rms_diagnostic_actuation_off" text="Deaktivert"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktiver"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Deaktiver"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Feilsøking etter symptomer"/>
+        <text name="rms_diagnostic_menu_system_data" text="Tekniske systemdata"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Koblingsskjemaer"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Tekniske kjøretøydata"/>
+        <text name="rms_diagnostic_menu_releases" text="Tekniske meldinger og prosedyrer"/>
+        <text name="rms_diagnostic_menu_guides" text="Veiledninger for komponentbytte"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Reparasjonstider"/>
+        <text name="rms_diagnostic_licence_days" text="Lisensdager: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktor"/>
+        <text name="rms_diagnostic_category_harvest" text="Høstemaskiner"/>
+        <text name="rms_diagnostic_category_implement" text="Selvgående og slepte redskaper"/>
+        <text name="rms_diagnostic_manual" text="MANUELL"/>
+        <text name="rms_diagnostic_families" text="Familier"/>
+        <text name="rms_diagnostic_all" text="ALLE"/>
+        <text name="rms_diagnostic_model_hint" text="Velg en modell fra listen (Alternativer: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Systemvalg"/>
+        <text name="rms_diagnostic_types" text="Typer"/>
+        <text name="rms_diagnostic_main_systems" text="HOVEDSYSTEMER"/>
+        <text name="rms_diagnostic_special_functions" text="Spesialfunksjoner (snarveier)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Manuell diagnose"/>
+        <text name="rms_diagnostic_system_hint" text="Velg et system fra listen og klikk på Koble til (Alternativer: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Tekniske data"/>
+        <text name="rms_diagnostic_special_hint" text="Velg en spesialfunksjon fra listen og klikk på Koble til (Alternativer: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Kapasitet"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viskositet"/>
+        <text name="rms_diagnostic_data_quality" text="Kvalitet"/>
+        <text name="rms_diagnostic_data_low_ash" text="Lavaske (AdBlue eller partikkelfilter)"/>
+        <text name="rms_diagnostic_data_product" text="Produkt"/>
+        <text name="rms_diagnostic_search" text="Søk..."/>
+        <text name="rms_diagnostic_report" text="Forhåndsvisning av rapport"/>
+        <text name="rms_diagnostic_detecting" text="OPPDAGER SYSTEMER..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Systemskanning fullført. Velg et system og trykk på Koble til for å fortsette."/>
+        <text name="rms_diagnostic_collapse_all" text="Skjul alle feilkoder"/>
+        <text name="rms_diagnostic_expand_all" text="Vis alle feilkoder"/>
+        <text name="rms_diagnostic_action_hint" text="Velg ønsket handling"/>
+        <text name="rms_diagnostic_tile_read" text="Lesing av feilkoder"/>
+        <text name="rms_diagnostic_tile_clear" text="Sletting av feilkoder"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnose"/>
+        <text name="rms_diagnostic_codes_stored" text="Feilkode(r) i minnet: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Valg av målinger"/>
+        <text name="rms_diagnostic_measurement_hint" text="Velg målingene som skal vises (Totalt: %d / Valgt: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Velg alle målinger"/>
+        <text name="rms_diagnostic_groups" text="Grupper"/>
+        <text name="rms_diagnostic_group_pressure" text="Trykk"/>
+        <text name="rms_diagnostic_group_temperature" text="Temperatur"/>
+        <text name="rms_diagnostic_group_angular" text="Vinkelhastighet"/>
+        <text name="rms_diagnostic_group_voltage" text="Spenning"/>
+        <text name="rms_diagnostic_group_percent" text="Prosent"/>
+        <text name="rms_diagnostic_group_level" text="Nivå"/>
+        <text name="rms_diagnostic_group_speed" text="Hastighet"/>
+        <text name="rms_diagnostic_group_time" text="Tid"/>
+        <text name="rms_diagnostic_initial_conditions" text="Startbetingelser:"/>
+        <text name="rms_diagnostic_gear_position" text="Girkassens stilling"/>
+        <text name="rms_diagnostic_gear_neutral" text="Fri"/>
+        <text name="rms_diagnostic_gear_engaged" text="I gir"/>
+        <text name="rms_diagnostic_machine_type" text="Kjøretøytype: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Velg en annen motortype"/>
+        <text name="rms_diagnostic_technical_release" text="Vis teknisk melding"/>
+        <text name="rms_diagnostic_select_all_services" text="Velg alle servicer"/>
+        <text name="rms_diagnostic_next_service" text="Neste service: %s, om %s"/>
+        <text name="rms_diagnostic_step" text="Trinn %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMASJON"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Velg et symptom i listen for å se hvor årsaken skal letes etter"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Motoren starter tungt eller ikke i det hele tatt"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Motoren går ujevnt eller stopper"/>
+        <text name="rms_diagnostic_symptom_power" text="Motoren mangler effekt"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Motoren ryker hvitt"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Motoren ryker svart eller grått"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Høyt motoroljeforbruk"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Høyt drivstofforbruk"/>
+        <text name="rms_diagnostic_symptom_knock" text="Motoren banker"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Motoren blir overopphetet"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Lavt motoroljetrykk"/>
+        <text name="rms_diagnostic_symptom_starter" text="Startmotoren drar ikke rundt eller drar sakte"/>
+        <text name="rms_diagnostic_symptom_charging" text="Batteriet lades ikke"/>
+        <text name="rms_diagnostic_symptom_slip" text="Transmisjonen slurer eller driver ikke"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Transmisjonsoljen blir overopphetet"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hydraulikken er treg eller virker ikke"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hydraulikkoljen blir overopphetet"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Løftet løfter ikke eller løfter sakte"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Stopp motoren for denne testen."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Start motoren for denne testen."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-trykk"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="La motoren varmes opp: kjølevæsken er ennå ikke varm nok."/>
         <text name="rms_diagnostic_ecu_label" text="Styreenhet:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="Berørt del:"/>
         <text name="rms_diagnostic_repair_time_label" text="Reparasjonstid:"/>
         <text name="rms_diagnostic_where_label" text="Hvor den repareres:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Mobilt eller eget verksted med tilkoblet diagnoseutstyr, eller forhandler"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Mobilt eller eget verksted med diagnosevogn, eller forhandler"/>
         <text name="rms_diagnostic_where_high_voltage" text="Forhandler"/>
         <text name="rms_diagnostic_note_inspection" text="Denne koden sier hva maskinen måler, ikke hvilken del som er defekt: en inspeksjon finner den."/>
         <text name="rms_diagnostic_note_adblue" text="Denne koden melder lavt nivå i AdBlue-tanken: påfylling av AdBlue sletter den."/>
         <text name="rms_diagnostic_note_uncoded" text="En inspeksjon av maskinen finner den berørte delen."/>
-        <text name="rms_diagnostic_uncoded" text="Varsellampe tent uten lagret kode. Ingen sensor overvåker den berørte delen."/>
+        <text name="rms_diagnostic_uncoded" text="Varsellampe tent uten lagret kode."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampe uten kode"/>
         <text name="rms_diagnostic_error_distance" text="Flytt vognen innen 4 m fra maskinen."/>
         <text name="rms_diagnostic_error_electronics" text="Denne maskinen har ingen styreenhet å lese."/>
         <text name="rms_diagnostic_error_busy" text="Diagnoseutstyret til en annen vogn er allerede koblet til denne maskinen."/>
-        <text name="rms_diagnostic_error_unplugged" text="Koble først diagnoseutstyret til en maskin."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kabelen er ikke lenger koblet til denne maskinen."/>
+        <text name="rms_diagnostic_error_moved" text="Kabelen er i mellomtiden koblet til en annen maskin."/>
+        <text name="rms_diagnostic_plug_confirm" text="Koble diagnoseutstyrets kabel til: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kabelen er koblet til: %s. Koble den til: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Gå bort til vognen."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="Vekselretter"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="Ombordlader"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmisjon"/>
         <text name="rms_diagnostic_ecu_tractor" text="Sentraldatamaskin"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Løftestyring"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hydraulikkventiler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Instrumentpanel"/>
+        <text name="rms_diagnostic_ecu_header" text="Kuttebordstyring"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Bremser"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Forakselfjæring"/>
+        <text name="rms_diagnostic_ecu_steering" text="Styring"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Belysning"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Armlene"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metalldetektor"/>
         <text name="rms_diagnostic_spn_523612" text="Motor-ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ladetrykk"/>
         <text name="rms_diagnostic_spn_100" text="Motoroljetrykk"/>
-        <text name="rms_diagnostic_spn_101" text="Trykk i veivhuset"/>
+        <text name="rms_diagnostic_spn_107" text="Differansetrykk over motorens luftfilter"/>
         <text name="rms_diagnostic_spn_cylinder" text="Feiltenning i sylinder %d"/>
         <text name="rms_diagnostic_spn_94" text="Drivstofftilførselstrykk"/>
         <text name="rms_diagnostic_spn_110" text="Kjølevæsketemperatur"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue-doseringsdyse"/>
         <text name="rms_diagnostic_spn_3216" text="NOx-sensor før katalysatoren"/>
         <text name="rms_diagnostic_spn_3251" text="Differansetrykk over partikkelfilteret"/>
+        <text name="rms_diagnostic_spn_523470" text="Railtrykkbegrensningsventil"/>
         <text name="rms_diagnostic_spn_524135" text="Sotbelastning i partikkelfilteret"/>
         <text name="rms_diagnostic_spn_127" text="Transmisjonsoljetrykk"/>
         <text name="rms_diagnostic_spn_191" text="Transmisjonsutgangsakselens turtall"/>
         <text name="rms_diagnostic_spn_526" text="Faktisk girutveksling"/>
         <text name="rms_diagnostic_spn_177" text="Transmisjonsoljetemperatur"/>
-        <text name="rms_diagnostic_spn_124" text="Transmisjonsoljenivå"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulisk trykk"/>
         <text name="rms_diagnostic_spn_2602" text="Hydraulikkoljenivå"/>
         <text name="rms_diagnostic_spn_1638" text="Hydraulikkoljetemperatur"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="Ubalanse i vekselretterens fasestrømmer"/>
         <text name="rms_diagnostic_spn_9059" text="Drivmotorens temperatur"/>
         <text name="rms_diagnostic_spn_9119" text="Høyspenningsbatteriets temperatur"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Høyspenningsbatteriets ladetilstand"/>
         <text name="rms_diagnostic_spn_5873" text="Overopphetingsindikator for hybrid- eller elsystemet"/>
         <text name="rms_diagnostic_spn_9067" text="Drivmotorens hastighetssensorer"/>
         <text name="rms_diagnostic_spn_8585" text="Spenningsomformerens utgangsspenning"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Koble fra batteriet"/>
         <text name="rms_battery_isolator_restore" text="Koble til batteriet igjen"/>
-        <text name="rms_battery_isolator_open" text="Batteriet er frakoblet. Koble det til igjen med hovedstrømbryteren, til fots foran kjøretøyet."/>
+        <text name="rms_battery_isolator_open" text="Batteriet er frakoblet. Koble det til igjen med hovedstrømbryteren, til fots med ansiktet mot kjøretøyet."/>
         <text name="rms_battery_isolator_engine_running" text="Slå av motoren før hovedstrømbryteren betjenes."/>
         <text name="rms_battery_isolator_info" text="Batteriet er frakoblet"/>
         <text name="rms_diagnostic_spn_4217" text="Transmisjonens skiftemagnetventil"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="Status for bakakselens differensialsperre"/>
         <text name="rms_diagnostic_spn_4084" text="Ventilsleide"/>
         <text name="rms_diagnostic_spn_1873" text="Bakløftets posisjon"/>
+        <text name="rms_diagnostic_spn_1639" text="Viftehastighet"/>
+        <text name="rms_diagnostic_spn_1894" text="Innkoblingskommando for bakre kraftuttak"/>
+        <text name="rms_diagnostic_spn_4334" text="Trykk i AdBlue-doseringsenheten"/>
+        <text name="rms_diagnostic_spn_1390" text="Inngangstrykk ved drivstoffventilen"/>
+        <text name="rms_diagnostic_spn_632" text="Drivstoffstengeventil"/>
+        <text name="rms_diagnostic_spn_1058" text="Hengerbremsetrykk"/>
+        <text name="rms_diagnostic_spn_619" text="Parkeringsbremsestyring"/>
+        <text name="rms_diagnostic_spn_1721" text="Forakselhøyde"/>
+        <text name="rms_diagnostic_spn_523902" text="Fjæring hev-kommando"/>
+        <text name="rms_diagnostic_spn_523822" text="Hjulvinkelsensor for autostyring"/>
+        <text name="rms_diagnostic_spn_524105" text="Sensor i ventilspak"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-styreenhet"/>
+        <text name="rms_diagnostic_spn_2350" text="Nærlys"/>
+        <text name="rms_diagnostic_spn_2348" text="Fjernlys"/>
+        <text name="rms_diagnostic_spn_2354" text="Arbeidslys foran"/>
+        <text name="rms_diagnostic_spn_2362" text="Arbeidslys bak"/>
+        <text name="rms_diagnostic_spn_2386" text="Varsellys"/>
+        <text name="rms_diagnostic_spn_2368" text="Blinklys"/>
+        <text name="rms_diagnostic_spn_300502" text="Metalldetektorsensor"/>
+        <text name="rms_diagnostic_spn_1498" text="Kuttebordkobling"/>
+        <text name="rms_diagnostic_spn_3102" text="Magnetventil for utsving av tømmerør"/>
+        <text name="rms_diagnostic_spn_1519" text="Magnetventil for løft av kuttebord"/>
+        <text name="rms_diagnostic_spn_1534" text="Kuttebordhøydesensor"/>
     </texts>
 </l10n>

@@ -26,8 +26,9 @@ function RealisticMechanicalSystems.getIsPickedForRepair(vehicle, breakdownId, o
         return false
     end
     if optionOne == R.REPAIR_TYPES.LOW then
-        -- a state has no part to patch up
-        return breakdown.isActive and RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault
+        -- a state has no part to patch up, and another mod keeps the symptoms of its own wear
+        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+        return breakdown.isActive and definition.isPartFault and definition.isCanQuickFix
     end
     return optionOne == R.REPAIR_TYPES.MEDIUM or optionOne == R.REPAIR_TYPES.HIGH
 end
@@ -48,10 +49,10 @@ end
 -- @param table vehicle vehicle
 -- @param string breakdownId breakdown
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
--- @param string optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 -- @param string? workshopType workshop
 -- @return string repairType RealisticMechanicalSystems.REPAIR_TYPES
--- @return string partType RealisticMechanicalSystems.PART_TYPES
+-- @return string? partType RealisticMechanicalSystems.PART_TYPES
 function RealisticMechanicalSystems.getFaultRepairOptions(vehicle, breakdownId, optionOne, optionTwo, workshopType)
     if not RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault or vehicle:isWarrantyRepairCovered(workshopType, breakdownId) then
         return RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM, RealisticMechanicalSystems.PART_TYPES.OEM
@@ -63,11 +64,13 @@ end
 -- @param table vehicle vehicle
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
 -- @param string? workshopType workshop
+-- @param boolean? allBreakdowns true to take every fault the workshop can repair, known and picked or not
 -- @return table ids breakdown ids
-function RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType)
+function RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType, allBreakdowns)
     local ids = {}
     for id in pairs(vehicle:getActiveBreakdowns()) do
-        if getIsFaultInRepair(vehicle, id, optionOne, workshopType) then
+        if getIsFaultInRepair(vehicle, id, optionOne, workshopType)
+            or allBreakdowns and RealisticMechanicalSystems.getCanRepairFault(vehicle, id) then
             table.insert(ids, id)
         end
     end
@@ -172,14 +175,15 @@ end
 ---Lists the parts a repair replaces beside each fault's own part
 -- @param table vehicle vehicle
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
--- @param string optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 -- @param string? workshopType workshop
+-- @param boolean? allBreakdowns true to repair every fault the workshop can
 -- @return table parts breakdown ids by the fault whose repair replaces them, each part listed once
-function RealisticMechanicalSystems.getRepairReplacedParts(vehicle, optionOne, optionTwo, workshopType)
+function RealisticMechanicalSystems.getRepairReplacedParts(vehicle, optionOne, optionTwo, workshopType, allBreakdowns)
     local R = RealisticMechanicalSystems
     local spec = vehicle.spec_RealisticMechanicalSystems
     local partWear, listed, replaced = RMS_Utils.shallowCopy(spec.partWear), {}, {}
-    local queue = R.getRepairQueue(vehicle, optionOne, workshopType)
+    local queue = R.getRepairQueue(vehicle, optionOne, workshopType, allBreakdowns)
     local waiting = {}
     for id in pairs(spec.activeBreakdowns) do
         waiting[id] = true
@@ -392,6 +396,14 @@ local function resetPendingServiceProgress(spec)
     spec.pendingProgressStepIndex, spec.pendingProgressTotalTime, spec.pendingProgressElapsedTime = 0, 0, 0
 end
 
+---Returns the time the running service still takes
+-- @param table spec RMS specialization of the vehicle
+-- @return float timeLeft time left (ms)
+local function getServiceTimeLeft(spec)
+    return spec.pendingProgressTotalTime - spec.pendingProgressElapsedTime
+end
+RealisticMechanicalSystems.getServiceTimeLeft = getServiceTimeLeft
+
 ---Returns the sumps a service clock covers
 -- @param table vehicle vehicle
 -- @param table clock service clock
@@ -431,7 +443,7 @@ local function collectServiceClockTargets(vehicle, requirements)
 
         if isChanged then
             startLevels[clock.key] = spec[clock.levelKey]
-            targetLevels[clock.key] = spec.baseServiceLevel
+            targetLevels[clock.key] = 1 -- fresh oil
         end
     end
 
@@ -495,15 +507,16 @@ end
 -- @param string workshopType workshop
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo second option of the service
+-- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return boolean isStarted true when the service runs
-function RealisticMechanicalSystems:initService(type, workshopType, optionOne, optionTwo)
+function RealisticMechanicalSystems:initService(type, workshopType, optionOne, optionTwo, readsCodes)
     local spec = self.spec_RealisticMechanicalSystems
     local states = RealisticMechanicalSystems.STATUS
     local vehicleState = self:getCurrentStatus()
     local C = RMS_Config.MAINTENANCE
     local repairPrice = nil
 
-    if vehicleState ~= states.READY or spec.maintenanceTimer ~= 0 then
+    if vehicleState ~= states.READY then
         return false
     end
 
@@ -525,10 +538,6 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
         return false
     end
 
-    if not RMS_FluidWorkshop.getWorkshopAvailability(self, type, workshopType, optionOne, optionTwo) then
-        return false
-    end
-
     local totalTimeMs = getServiceWorkDurationMs(self, type, optionOne, optionTwo, workshopType)
     if self:getIsOperating() then
         self:stopMotor()
@@ -536,6 +545,7 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
 
     spec.currentState = type
     spec.workshopType = workshopType
+    spec.serviceReadsFaultCodes = readsCodes
     spec.serviceOptionOne = optionOne
     spec.serviceOptionTwo = optionTwo
     if type == states.BODYWORK then
@@ -616,15 +626,13 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
     spec.pendingServicePrice = repairPrice
 
     if totalTimeMs > 0 then
-        spec.maintenanceTimer = totalTimeMs
-        spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
+        spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
         spec.pendingProgressTotalTime, spec.pendingProgressElapsedTime, spec.pendingProgressStepIndex = totalTimeMs, 0, 0
         log_dbg(string.format(
-            '%s initiated for %s, will take %.2f seconds (%.2f seconds booked)',
+            '%s initiated for %s, will take %.2f seconds',
             spec.currentState,
             self:getFullName(),
-            totalTimeMs / 1000,
-            spec.maintenanceTimer / 1000
+            totalTimeMs / 1000
         ))
     else
         spec.currentState = states.READY
@@ -637,7 +645,7 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
     if type == states.BODYWORK then
         RMS_Bodywork.syncPreview(self)
     end
-    return spec.currentState == type and spec.maintenanceTimer > 0
+    return spec.currentState == type
 end
 
 ---Repairs one fault of the queue: fits its parts, or puts a state back to new by removing its fault
@@ -645,7 +653,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param string breakdownId breakdown
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
--- @param string optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, optionTwo)
     if vehicle:getActiveBreakdowns()[breakdownId] == nil then
         return
@@ -667,10 +675,22 @@ local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, o
         local serviceScale = RMS_Config.CORE.REFERENCE_SERVICE_WEAR / RMS_Config.CORE.BASE_SERVICE_WEAR
         vehicle:suspendBreakdown(breakdownId, RMS_Config.CORE.REPEAT_BREAKDOWN_TIME * serviceScale * (random + 0.5))
     else
+        local R = RealisticMechanicalSystems
         local fault = vehicle:getActiveBreakdowns()[breakdownId]
         local stage, donorHours = fault.stage, fault.usedPartHours
-        local isPaid = not (vehicle:isWarrantyRepairCovered(spec.workshopType, breakdownId)
-            or RealisticMechanicalSystems.getIsUsedPartWarrantyCovered(vehicle, breakdownId, optionOne, optionTwo))
+        -- as the quote bills it: a cover pays the fault's own part, the factory warranty also what the fault broke,
+        -- the farm pays the other parts its stage breaks that no cover of their own pays, and they get their cover
+        local isUsedCovered = R.getIsUsedPartWarrantyCovered(vehicle, breakdownId, optionOne, optionTwo)
+        local isCovered = isUsedCovered or vehicle:isWarrantyRepairCovered(spec.workshopType, breakdownId)
+        local isAllCovered = isCovered and not isUsedCovered and R.getIsWithinWarrantyLimits(vehicle)
+        ---Tells whether the farm pays a part this repair fits
+        -- @param string partId part
+        -- @return boolean isPaid true when the farm pays it
+        local function getIsPartPaid(partId)
+            if not isCovered then return true end
+            local expiry = spec.partWarranty[partId]
+            return not isAllCovered and partId ~= breakdownId and (expiry == nil or vehicle.age >= expiry)
+        end
         vehicle:removeBreakdown(breakdownId)
 
         local wear = 0
@@ -680,11 +700,10 @@ local function processPendingRepairStep(vehicle, spec, breakdownId, optionOne, o
         local renewedParts = RealisticMechanicalSystems.getRepairFittedParts(vehicle, breakdownId, stage, optionOne, spec.partWear,
             function(partId) return vehicle:hasBreakdown(partId) end)
         for _, partId in ipairs(renewedParts) do
-            RealisticMechanicalSystems.recordPartWarranty(vehicle, partId, optionTwo, isPaid, donorHours)
+            RealisticMechanicalSystems.recordPartWarranty(vehicle, partId, optionTwo, getIsPartPaid(partId), donorHours)
             RealisticMechanicalSystems.markFittedPart(vehicle, partId, optionTwo)
             if spec.partWear[partId] ~= nil then
-                -- its failures draw from its own wear, not across the old part's
-                spec.partWear[partId], spec.partDrawnWear[partId] = wear, wear
+                RealisticMechanicalSystems.setFittedPartWear(spec, partId, wear)
             end
         end
         RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
@@ -714,7 +733,7 @@ local function fitPreventivePart(vehicle, spec, partId, partType, donorHours)
     R.recordPartWarranty(vehicle, partId, partType, true, donor)
     R.markFittedPart(vehicle, partId, partType)
     if spec.partWear[partId] ~= nil then
-        spec.partWear[partId], spec.partDrawnWear[partId] = wear, wear
+        R.setFittedPartWear(spec, partId, wear)
     end
     R.refreshSystemCondition(spec, RMS_Utils.getSystemKey(R.SYSTEMS, RMS_Breakdowns.BreakdownRegistry[partId].system))
     if RMS_Consumables.getFilterOfBreakdown(partId) ~= nil then
@@ -737,15 +756,8 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
         return
     end
 
-    local timeScale = getSafeMissionTimeScale()
-    local prevTimer = spec.maintenanceTimer
-    spec.maintenanceTimer = spec.maintenanceTimer - dt * timeScale
-    spec.maintenanceTimerTime = RMS_Thermal.getWorldTimeMS()
-    local progressed = prevTimer - math.max(spec.maintenanceTimer, 0)
-
-    if spec.pendingProgressTotalTime > 0 then
-        spec.pendingProgressElapsedTime = math.min(spec.pendingProgressElapsedTime + progressed, spec.pendingProgressTotalTime)
-    end
+    spec.pendingProgressElapsedTime = math.min(spec.pendingProgressElapsedTime + dt * getSafeMissionTimeScale(), spec.pendingProgressTotalTime)
+    spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
 
     local serviceType = spec.currentState
     local optionOne = spec.serviceOptionOne
@@ -761,11 +773,11 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
                 local breakdownId = spec.pendingInspectionQueue[spec.pendingProgressStepIndex]
                 local breakdown = self:getActiveBreakdowns()[breakdownId]
                 if breakdown ~= nil and not breakdown.isVisible then
-                    local needsTool = RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(breakdownId)
                     local inspectionDetectionMul = 1.0
                     if serviceType == states.INSPECTION then
-                        inspectionDetectionMul = RealisticMechanicalSystems.getInspectionDetectionShare(optionOne, needsTool)
-                    elseif needsTool and not RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(self, spec.workshopType) then
+                        inspectionDetectionMul = RealisticMechanicalSystems.getInspectionDetectionShare(optionOne,
+                            RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(breakdownId))
+                    elseif not RealisticMechanicalSystems.getMaintenanceChecksBreakdown(breakdownId, breakdown, optionOne, spec.serviceReadsFaultCodes) then
                         inspectionDetectionMul = 0
                     end
                     local chance = RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage].detectionChance * inspectionDetectionMul
@@ -808,8 +820,7 @@ function RealisticMechanicalSystems:processService(dt, ignoreWorkshopHours)
         self:updateConditionLevel()
     end
 
-    if spec.maintenanceTimer <= 0 then
-        spec.maintenanceTimer = 0
+    if getServiceTimeLeft(spec) <= 0 then
         self:completeService()
     end
 end
@@ -841,25 +852,36 @@ function RealisticMechanicalSystems.getInspectionFindsDormant(inspectionType)
     return inspectionType == RealisticMechanicalSystems.INSPECTION_TYPES.COMPLETE
 end
 
----Tells whether a maintenance reads the fault codes of a machine
--- @param table vehicle vehicle
--- @param string? workshopType workshop
--- @return boolean readsCodes true when the workshop reads them
-function RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
-    return RMS_FluidWorkshop.getWorkshopAvailability(vehicle, RealisticMechanicalSystems.STATUS.INSPECTION, workshopType,
-        RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD) == true
-end
-
----Tells whether a repair clears the fault codes the controllers of a machine store
--- @param table vehicle vehicle
--- @param string? workshopType workshop
--- @return boolean clearsCodes true when the workshop reads the codes and the machine stores some
-function RealisticMechanicalSystems.getRepairClearsFaultCodes(vehicle, workshopType)
-    return RMS_FaultMemory.hasEntries(vehicle) and RealisticMechanicalSystems.getMaintenanceReadsFaultCodes(vehicle, workshopType)
+---Tells whether a maintenance looks for a fault: by what it shows on foot, by what its level checks, or by its code
+-- @param string breakdownId breakdown
+-- @param table breakdown state of the breakdown
+-- @param string maintenanceType maintenance level
+-- @param boolean readsCodes true when the workshop reads the fault codes
+-- @return boolean isChecked true when the maintenance looks for it
+function RealisticMechanicalSystems.getMaintenanceChecksBreakdown(breakdownId, breakdown, maintenanceType, readsCodes)
+    local R = RealisticMechanicalSystems
+    if #R.getBreakdownFieldHints(breakdownId, breakdown) > 0 then
+        return true
+    elseif R.getBreakdownNeedsDiagnosticTool(breakdownId) then
+        return readsCodes
+    end
+    return table.hasElement(R.SERVICE_CHECKS, breakdownId)
+        or maintenanceType == R.MAINTENANCE_TYPES.PREVENTIVE and table.hasElement(R.MAJOR_SERVICE_CHECKS, breakdownId)
 end
 
 local TELLTALE_YEARS = { engine = 1990, transmission = 1990, brakes = 1980, battery = 1950, coolant = 1950, warning = 1990,
     service = 1970, oil = 0, coolantLevel = 1981 }
+local POWERSHIFT_OIL_LAMP_YEAR = 1969
+
+---Tells whether every gear and range of a machine shifts under load, a truck's robotised gearbox left out
+-- @param table vehicle vehicle
+-- @return boolean isFullPowershift true for such a gearbox
+local function getIsFullPowershift(vehicle)
+    local POWERSHIFT = VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+    local motor = vehicle:getMotor()
+    return motor.gearType == POWERSHIFT and (motor.gearGroups == nil or motor.groupType == POWERSHIFT)
+        and not vehicle.spec_RealisticMechanicalSystems.isTruck
+end
 
 ---Tells whether the dashboard of a machine carries a telltale
 -- @param table vehicle vehicle
@@ -875,12 +897,36 @@ function RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId)
         return spec.isElectricVehicle
     elseif indicatorId == "fanReversal" then
         return spec.hasReversibleFan
+    elseif indicatorId == "gearbox" then
+        return RMS_Utils.getHasDashboardScreen(vehicle) and RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "transmission")
+    elseif indicatorId == "pto" then
+        return RMS_Utils.getHasDashboardScreen(vehicle) and RMS_Utils.getHasPtoDisplay(vehicle)
+    elseif indicatorId == "diffLock" or indicatorId == "frontDrive" then
+        return RMS_Utils.getHasDashboardScreen(vehicle) and RMS_Drivetrain.getIsAvailable(vehicle)
+            and (indicatorId == "diffLock" or RMS_Drivetrain.getHasCenterDifferential(vehicle))
     elseif indicatorId == "oil" and RMS_Fluids.getCapacity(vehicle, "engineOil") <= 0 then
         return false
-    elseif indicatorId == "transmission" and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not spec.isTruck then
-        return false
+    elseif indicatorId == "transmission" then
+        if RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and not spec.isTruck then
+            return false
+        elseif spec.year >= POWERSHIFT_OIL_LAMP_YEAR and getIsFullPowershift(vehicle) then
+            return true
+        end
     end
     return TELLTALE_YEARS[indicatorId] <= spec.year
+end
+
+---Returns the telltale a fault lights, the warning when the dashboard has no other for it
+-- @param table vehicle vehicle
+-- @param string indicatorId telltale the fault declares
+-- @return string indicatorId telltale it lights
+function RealisticMechanicalSystems.getFaultTelltale(vehicle, indicatorId)
+    -- the transmission telltale shows its oil temperature alone
+    if indicatorId == "transmission"
+        or RMS_Breakdowns.FAULT_SYMBOLS[indicatorId] and not RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, indicatorId) then
+        return "warning"
+    end
+    return indicatorId
 end
 
 ---Tells whether the coolant level sensor of a machine reads a low level
@@ -891,16 +937,57 @@ function RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle)
         and vehicle.spec_RealisticMechanicalSystems.coolantLevel <= 1 - RMS_Config.THERMAL.COOLANT_RESERVE
 end
 
+---Tells whether the gearbox oil is hot enough to light its lamp
+-- @param table vehicle vehicle
+-- @return boolean isHot true when it is
+function RealisticMechanicalSystems.getIsGearboxOilHot(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.transmissionTemperature > RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OIL_LAMP_TEMP
+end
+
+---Tells whether a hydraulic oil apart from the gearbox's is hot enough to warn the driver
+-- @param table vehicle vehicle
+-- @return boolean isHot true when it is
+function RealisticMechanicalSystems.getIsHydraulicOilHot(vehicle)
+    local temperature = vehicle.spec_RealisticMechanicalSystems.hydraulicTemperature
+    return temperature ~= nil and temperature > RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.HOT_OIL_THRESHOLD
+end
+
+---Tells whether the controllers of a machine read a low hydraulic oil level
+-- @param table vehicle vehicle
+-- @return boolean isLow true under the minimum mark
+function RealisticMechanicalSystems.getIsHydraulicOilLow(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.systems.hydraulics.enabled
+        and RMS_Fluids.getLevel(vehicle, "hydraulicFluid") < RMS_Config.FLUIDS.LEVEL_MIN_MARK
+        and RMS_DiagnosticTool.getHasControllers(vehicle)
+end
+
+---Tells whether the controllers saw a breakdown: seeing it now, or its code kept in their memory
+-- @param table vehicle vehicle
+-- @param string breakdownId breakdown
+-- @return boolean isSeen true when they saw it
+local function getIsSeenByControllers(vehicle, breakdownId)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if spec.seenBreakdowns[breakdownId] then
+        return true
+    end
+    for _, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
+        if entry.breakdownId == breakdownId then
+            return true
+        end
+    end
+    return false
+end
+
 ---Tells whether a machine lights a telltale for an unidentified fault
 -- @param table vehicle vehicle
 -- @return boolean hasWarning true when it lights one
 function RealisticMechanicalSystems.getHasUnidentifiedWarning(vehicle)
     for breakdownId, breakdown in pairs(vehicle:getActiveBreakdowns()) do
         local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        if definition.isPartFault and breakdown.isActive and not breakdown.isVisible then
+        if definition.isPartFault and breakdown.isActive and not breakdown.isVisible
+            and (definition.seenBy == nil or getIsSeenByControllers(vehicle, breakdownId)) then
             for _, indicator in ipairs(RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown)) do
-                -- A gearbox fault lights the warning, not the oil temperature lamp
-                local lampId = indicator.id == "transmission" and "warning" or indicator.id
+                local lampId = RealisticMechanicalSystems.getFaultTelltale(vehicle, indicator.id)
                 if RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, lampId) then
                     return true
                 end
@@ -938,7 +1025,7 @@ function RealisticMechanicalSystems:completeService()
             for _, partId in ipairs(RealisticMechanicalSystems.MAJOR_SERVICE_CHECKS) do
                 local definition = RMS_Breakdowns.BreakdownRegistry[partId]
                 if definition.isApplicable(self) and RMS_Utils.getIsPartWorn(partId, spec.partWear[partId]) then
-                    spec.partWear[partId] = 0
+                    RealisticMechanicalSystems.setFittedPartWear(spec, partId, 0)
                     RealisticMechanicalSystems.markFittedPart(self, partId, optionTwo == RealisticMechanicalSystems.PART_TYPES.OEM
                         and optionTwo or RealisticMechanicalSystems.PART_TYPES.AFTERMARKET)
                     RealisticMechanicalSystems.recordPartWarranty(self, partId, optionTwo,
@@ -998,8 +1085,8 @@ function RealisticMechanicalSystems:completeService()
             local breakdownId = repairQueue[spec.pendingProgressStepIndex]
             processPendingRepairStep(self, spec, breakdownId, optionOne, optionTwo)
         end
-        if RealisticMechanicalSystems.getRepairClearsFaultCodes(self, spec.workshopType) then
-            RMS_FaultMemory.update(self)
+        if spec.serviceReadsFaultCodes and RMS_FaultMemory.hasEntries(self) then
+            RMS_FaultMemory.update(self, true)
             RMS_FaultMemory.clearInactive(self, nil)
         end
         local preventive = {}
@@ -1083,7 +1170,6 @@ function RealisticMechanicalSystems:completeService()
     end
 
 
-    spec.maintenanceTimer = 0
     resetPendingServiceProgress(spec)
     spec.serviceOptionOne = nil
     spec.serviceOptionTwo = nil
@@ -1134,7 +1220,6 @@ function RealisticMechanicalSystems:cancelService()
 
     RMS_LogEntrySyncEvent.sendToClients(self, lastEntry)
 
-    spec.maintenanceTimer = 0
     spec.currentState = states.READY
     resetPendingServiceProgress(spec)
     spec.serviceOptionOne = nil
@@ -1160,13 +1245,13 @@ end
 RealisticMechanicalSystems.getRealOperatingHours = getRealOperatingHours
 
 ---Returns the wear beyond the normal rate and its share by cause
--- @param table spec RMS specialization of the vehicle
+-- @param table factorStats wear statistics by system
 -- @return float? excess wear beyond the normal rate, nil without normal wear
 -- @return table causes share by cause alias
-local function getWearExcess(spec)
+local function getWearExcess(factorStats)
     local normal, causes = 0, {}
     for systemKey, weight in pairs(RMS_Config.CORE.SYSTEM_WEIGHTS) do
-        local stats = spec.factorStats[systemKey]
+        local stats = factorStats[systemKey]
         normal = normal + weight * stats.total
         for alias in pairs(RealisticMechanicalSystems.FACTOR_STATS_KEYS) do
             local wear = weight * (stats[alias] or 0)
@@ -1185,6 +1270,7 @@ local function getWearExcess(spec)
     end
     return excess, causes
 end
+RealisticMechanicalSystems.getWearExcess = getWearExcess
 
 ---Appends a log entry: options, price and condition snapshot
 -- @param string maintenanceType RealisticMechanicalSystems.STATUS of the service
@@ -1200,7 +1286,7 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
     local selectedBreakdowns = RMS_Utils.shallowCopy(spec.pendingSelectedBreakdowns)
     local systemsSnapshot = RMS_Utils.createSystemsSnapshot(spec.systems)
     local realHours = getRealOperatingHours(self)
-    local wearExcess, wearCauses = getWearExcess(spec)
+    local wearExcess, wearCauses = getWearExcess(spec.factorStats)
 
     local entry = {
         id = entryId,                     
@@ -1220,20 +1306,17 @@ function RealisticMechanicalSystems:addEntryToMaintenanceLog(maintenanceType, op
         invoice = RMS_Utils.deepCopy(invoice),
 
         conditionData = {
-            year = spec.year,
             operatingHours = realHours,
             odometerKilometers = RMS_Utils.getOdometerKilometers(self),
             age = self.age,
             condition = self:getConditionLevel(),
-            service = self:getServiceLevel(),
+            serviceProgress = self:getServiceProgress(),
             systems = systemsSnapshot,
             partWear = RMS_Utils.shallowCopy(spec.partWear),
             batterySoc = spec.batterySoc,
             activeBreakdowns = RMS_Utils.deepCopy(self:getActiveBreakdowns()),
             selectedBreakdowns = selectedBreakdowns,
             activeEffects = RMS_Utils.shallowCopy(spec.activeEffects),
-            activeIndicators = RMS_Utils.shallowCopy(spec.activeIndicators),
-            reliability = spec.reliability,
             wearExcess = wearExcess,
             wearCauses = wearCauses
         }
@@ -1336,19 +1419,15 @@ function RealisticMechanicalSystems:getLastInspectedCondition()
     return 1.0
 end
 
----Returns the service level the reference report recorded
--- @return float service service level, 0 without a log, 1 without a report
--- @return boolean? isComplete true from a complete report
+---Returns how far the services had run when the reference report was made
+-- @return float? progress intervals the most advanced service clock had run, nil without a report
+-- @return boolean? isComplete true from a complete report, nil without a report
 function RealisticMechanicalSystems:getLastInspectedService()
-    if #self.spec_RealisticMechanicalSystems.maintenanceLog == 0 then
-        return 0
-    end
-
     local report = RealisticMechanicalSystems.getReferenceReport(self, true)
     if report ~= nil then
-        return report.conditionData.service, RealisticMechanicalSystems.getIsCompleteReport(report)
+        return report.conditionData.serviceProgress, RealisticMechanicalSystems.getIsCompleteReport(report)
     end
-    return 1.0
+    return nil, nil
 end
 
 ---Tells how old the newest inspection report is, and whether it still holds
@@ -1379,8 +1458,7 @@ end
 ---Returns the service reference interval the player selected
 -- @return float hours interval in hour meter units
 function RealisticMechanicalSystems:getServiceReferenceInterval()
-    local spec = self.spec_RealisticMechanicalSystems
-    return (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD) / RMS_Config.CORE.BASE_SERVICE_WEAR
+    return (1 - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD) / RMS_Config.CORE.BASE_SERVICE_WEAR
 end
 
 ---Returns the programmed hours of a clock, engine oil by its year
@@ -1397,13 +1475,26 @@ function RealisticMechanicalSystems.getServiceProgramHours(vehicle, key)
     return RMS_Config.SERVICE_PROGRAM[key].hours
 end
 
+---Returns the progress past which an overdue clock starts wearing a system it serves
+-- @param table clock service clock
+-- @return float progress intervals run, the lowest start of wear among its systems
+local function getNeglectedProgress(clock)
+    local progress = math.huge
+    for _, systemKey in ipairs(clock.systems) do
+        local knee = RMS_Config.CORE.SERVICE_EXPIRED_KNEE[systemKey]
+        if knee ~= nil then
+            progress = math.min(progress, knee[1])
+        end
+    end
+    return progress
+end
+
 ---Returns the service clocks of the circuits present, a common sump once
 -- @return table clocks service clocks
 function RealisticMechanicalSystems:getServiceClocks()
     local spec = self.spec_RealisticMechanicalSystems
     local engineHours = RealisticMechanicalSystems.getServiceProgramHours(self, "engine")
-    if spec.fluidCapacityVersion ~= nil and spec.serviceClocks ~= nil and spec.serviceClocksCapacityVersion == spec.fluidCapacityVersion
-        and spec.serviceClocksCapacities == spec.fluidCapacities and spec.serviceClocksEngineHours == engineHours
+    if spec.serviceClocks ~= nil and spec.serviceClocksCapacities == spec.fluidCapacities and spec.serviceClocksEngineHours == engineHours
         and spec.serviceClocksFilename == self.configFileName then return spec.serviceClocks end
     local referenceHours = RMS_Config.SERVICE_REFERENCE_HOURS
     local clocks, bySump = {}, {}
@@ -1428,10 +1519,11 @@ function RealisticMechanicalSystems:getServiceClocks()
         end
     end
     for _, clock in ipairs(clocks) do
-        -- A missing calendar date must not reset hourly progress
+        clock.neglectedProgress = getNeglectedProgress(clock)
+        -- a missing calendar date must not reset hourly progress
         if spec.serviceCalendar[clock.key] == nil then spec.serviceCalendar[clock.key] = self.age end
     end
-    spec.serviceClocks, spec.serviceClocksCapacityVersion = clocks, spec.fluidCapacityVersion
+    spec.serviceClocks = clocks
     spec.serviceClocksFilename = self.configFileName
     spec.serviceClocksCapacities = spec.fluidCapacities
     spec.serviceClocksEngineHours = engineHours
@@ -1445,30 +1537,31 @@ end
 function RealisticMechanicalSystems:getServiceClockHours(clock)
     local spec = self.spec_RealisticMechanicalSystems
     local interval = self:getServiceReferenceInterval() * clock.intervalFactor
-    local share = (spec.baseServiceLevel - spec[clock.levelKey])
-        / (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD)
+    local share = (1 - spec[clock.levelKey]) / (1 - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD)
     return share * interval, interval
 end
 
 ---Reads where a clock stands, the furthest of its hours and its months
 -- @param table clock service clock
--- @return table reading clock, hours run and interval, months run and limit, progress, overdue, months leading
+-- @return table reading clock, hours run and interval, months run and limit, progress, overdue, neglected past the wear, months leading
 function RealisticMechanicalSystems:readServiceClock(clock)
     local used, interval = self:getServiceClockHours(clock)
     local monthsRun = math.max(self.age - self.spec_RealisticMechanicalSystems.serviceCalendar[clock.key], 0)
     local hourlyShare, calendarShare = used / interval, monthsRun / clock.months
     local progress = math.max(hourlyShare, calendarShare)
     return {clock = clock, used = used, interval = interval, monthsRun = monthsRun, months = clock.months,
-        progress = progress, overdue = progress >= 1, isCalendarLeading = calendarShare > hourlyShare}
+        progress = progress, overdue = progress >= 1, isNeglected = progress > clock.neglectedProgress,
+        isCalendarLeading = calendarShare > hourlyShare}
 end
 
----Returns the level of a clock, the worse of its hours and its calendar
--- @param table clock service clock
--- @return float level service level
-function RealisticMechanicalSystems:getServiceClockLevel(clock)
-    local spec = self.spec_RealisticMechanicalSystems
-    local progress = self:readServiceClock(clock).progress
-    return math.max(spec.baseServiceLevel - progress * (spec.baseServiceLevel - RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD), 0)
+---Returns how far the most advanced service clock has run
+-- @return float progress intervals run, 1 at the due date, 0 without a clock
+function RealisticMechanicalSystems:getServiceProgress()
+    local progress = 0
+    for _, clock in ipairs(self:getServiceClocks()) do
+        progress = math.max(progress, self:readServiceClock(clock).progress)
+    end
+    return progress
 end
 
 ---Tells whether another clock falls due first, sooner in hours or months and not later in the other
@@ -1576,6 +1669,22 @@ function RealisticMechanicalSystems:getMaintenanceLevelInterval(maintenanceType)
         / RMS_Config.SERVICE_REFERENCE_HOURS
 end
 
+---Reads the clock a maintenance level is the first to change, the furthest along of them
+-- @param string maintenanceType RealisticMechanicalSystems.MAINTENANCE_TYPES
+-- @return table? reading clock reading, nil without a clock of this level
+function RealisticMechanicalSystems:readMaintenanceLevel(maintenanceType)
+    local result = nil
+    for _, clock in ipairs(self:getServiceClocks()) do
+        if RealisticMechanicalSystems.MAINTENANCE_TYPES[clock.maintenanceType] == maintenanceType then
+            local reading = self:readServiceClock(clock)
+            if result == nil or reading.progress > result.progress then
+                result = reading
+            end
+        end
+    end
+    return result
+end
+
 ---Returns the options of the newest service
 -- @return string? optionOne first option of the service
 -- @return string? optionTwo second option of the service
@@ -1634,9 +1743,9 @@ function RealisticMechanicalSystems.getIsWithinWarrantyLimits(vehicle)
     return vehicle.age < months and RealisticMechanicalSystems.getRealOperatingHours(vehicle) < hours
 end
 
----Tells whether the service or the greasing of a fault's part is overdue
+---Tells whether the greasing of a fault's part is late or its service neglected, overdue past the wear it starts
 -- @param string breakdownId breakdown
--- @return boolean isOverdue true when overdue
+-- @return boolean isOverdue true when late or neglected
 function RealisticMechanicalSystems:getIsWarrantyServiceOverdue(breakdownId)
     local entry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
     local causes = entry.causes
@@ -1652,7 +1761,7 @@ function RealisticMechanicalSystems:getIsWarrantyServiceOverdue(breakdownId)
     end
     local system = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, entry.system)
     for _, clock in ipairs(self:getServiceClocks()) do
-        if table.hasElement(clock.systems, system) and self:readServiceClock(clock).overdue then
+        if table.hasElement(clock.systems, system) and self:readServiceClock(clock).isNeglected then
             return true
         end
     end
@@ -1992,6 +2101,75 @@ local function getBreakdownLinePrice(vehicle, breakdownId, stage, repairType, pa
         + getLabourPrice(RealisticMechanicalSystems.getRepairLabourHours(vehicle, breakdownId, repairType), workshopType)
 end
 
+local NO_ORDER = { carriers = {}, fitted = {}, index = {}, types = {} }
+
+---Returns which fault of an order bills each part, a part several faults break being fitted once
+-- @param table vehicle vehicle
+-- @param table ids breakdowns of the order, in their order
+-- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
+-- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
+-- @param string? workshopType workshop
+-- @return table order carriers (fault by part), fitted (parts set by fault), index (place by fault) and types (repair by fault)
+local function getPartCarriers(vehicle, ids, optionOne, optionTwo, workshopType)
+    local R, spec = RealisticMechanicalSystems, vehicle.spec_RealisticMechanicalSystems
+    local isWithinFactoryWarranty = R.getIsWithinWarrantyLimits(vehicle)
+    local carriers, ranks, replaced, fitted, index, types = {}, {}, {}, {}, {}, {}
+    for position, id in ipairs(ids) do
+        types[id] = R.getFaultRepairOptions(vehicle, id, optionOne, optionTwo, workshopType)
+        replaced[id] = types[id] ~= R.REPAIR_TYPES.LOW
+        fitted[id], index[id] = {}, position
+    end
+    -- a broken part left out of the order waits for its own repair, which bills it
+    for id in pairs(spec.activeBreakdowns) do
+        if not replaced[id] then
+            carriers[id], ranks[id] = id, math.huge
+        end
+    end
+    for _, id in ipairs(ids) do
+        if replaced[id] then
+            local isFactoryCovered = isWithinFactoryWarranty and vehicle:isWarrantyRepairCovered(workshopType, id)
+            local stage = RMS_Breakdowns.BreakdownRegistry[id].stages[spec.activeBreakdowns[id].stage]
+            local parts = { id, unpack(stage.renews or {}) }
+            for _, partId in ipairs(parts) do
+                -- the factory warranty pays for what a covered fault breaks, else a part goes with its own fault
+                local rank = isFactoryCovered and 2 or partId == id and 1 or 0
+                if spec.partWear[partId] ~= nil then
+                    fitted[id][partId] = true
+                    if ranks[partId] == nil or rank > ranks[partId] then
+                        carriers[partId], ranks[partId] = id, rank
+                    end
+                end
+            end
+        end
+    end
+    return { carriers = carriers, fitted = fitted, index = index, types = types }
+end
+
+---Tells whether a fault later in the order leaves its part to a kit an earlier fault fits: its advanced repair uses that kit
+-- @param table order order of the repair
+-- @param string breakdownId fault that fits the kit
+-- @param table group kit fitted
+-- @param string carrierId fault that owns the part
+-- @return boolean isFittedWithKit true when the kit bills the part, false when the part's own fault bills it
+local function getIsFittedWithKit(order, breakdownId, group, carrierId)
+    local R = RealisticMechanicalSystems
+    local carrierGroup = R.getRenewalGroup(carrierId)
+    return order.index[carrierId] ~= nil and order.index[carrierId] > order.index[breakdownId]
+        and order.types[carrierId] == R.REPAIR_TYPES.HIGH and carrierGroup ~= nil
+        and (carrierGroup == group or table.hasElement(group.parts, carrierGroup.parts[1]))
+end
+
+---Tells whether a fault pays a part another fault of the order owns: both fit the same kit, the first one pays it
+-- @param table order order of the repair
+-- @param string breakdownId fault priced
+-- @param string carrierId fault that owns the part
+-- @return boolean isPaying true when the fault priced pays it
+local function getIsPayingSharedKit(order, breakdownId, carrierId)
+    local carriers, fitted, index = order.carriers, order.fitted, order.index
+    return carriers[breakdownId] == breakdownId and carriers[carrierId] == carrierId and fitted[carrierId] ~= nil
+        and fitted[carrierId][breakdownId] == true and index[breakdownId] < index[carrierId]
+end
+
 ---Returns the parts a repair fits, split in the fault's own, its kit and the worn ones
 -- @param string breakdownId breakdown
 -- @param integer stage stage of the breakdown
@@ -2022,25 +2200,77 @@ end
 -- @param string workshopType workshop
 -- @param table added parts its repair replaces beyond its own, as the quote lists them
 -- @param table rebuilt kits an earlier fault of the order already paid
--- @return table costs labourHours, labour, parts, kit, worn, ownParts, kitParts, wornParts, partType, repairType
-local function getBreakdownCosts(vehicle, breakdownId, stage, repairType, partType, workshopType, added, rebuilt)
+-- @param table order order of the repair, from getPartCarriers
+-- @return table costs labourHours, labour, parts, kit, worn, others, ownParts, kitParts, wornParts, partType, repairType
+local function getBreakdownCosts(vehicle, breakdownId, stage, repairType, partType, workshopType, added, rebuilt, order)
     local R = RealisticMechanicalSystems
     local hours = R.getRepairLabourHours(vehicle, breakdownId, repairType)
     local share = getStagePartsShare(vehicle, breakdownId, stage)
+    local carriers = order.carriers
+    ---Tells whether another fault of the order pays a part
+    -- @param string partId part
+    -- @return boolean isPaidElsewhere true when another fault pays it
+    local function getIsPaidElsewhere(partId)
+        local carrier = carriers[partId]
+        return carrier ~= nil and carrier ~= breakdownId and not getIsPayingSharedKit(order, breakdownId, carrier)
+    end
+    -- the parts its stage fits besides its own, those another part's cover leaves to pay
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local ownShare, othersShare, uncoveredShare = getStagePartsShare(vehicle, breakdownId, 1), 0, 0
+    -- a quick fix fits no part
+    if repairType ~= R.REPAIR_TYPES.LOW then
+        for _, partId in ipairs(RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[stage].renews or {}) do
+            if spec.partWear[partId] ~= nil and not getIsPaidElsewhere(partId) then
+                local expiry = spec.partWarranty[partId]
+                othersShare = othersShare + getStagePartsShare(vehicle, partId, 1)
+                if expiry == nil or vehicle.age >= expiry then
+                    uncoveredShare = uncoveredShare + getStagePartsShare(vehicle, partId, 1)
+                end
+            end
+        end
+        for _, partId in ipairs({ breakdownId, unpack(RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[stage].renews or {}) }) do
+            if getIsPaidElsewhere(partId) then
+                share = math.max(share - getStagePartsShare(vehicle, partId, 1), 0)
+            end
+        end
+    end
     local costs = { labourHours = hours, labour = getLabourPrice(hours, workshopType), kit = 0, worn = 0, partType = partType,
         repairType = repairType }
     costs.ownParts, costs.kitParts, costs.wornParts = getAddedParts(breakdownId, stage, added)
+    -- the stage price shared out between its parts, as their own prices weigh
+    local fittedShare = ownShare + othersShare
+    costs.others = getPartsPrice(vehicle, fittedShare > 0 and share * uncoveredShare / fittedShare or 0, repairType, partType, workshopType)
     if repairType ~= R.REPAIR_TYPES.HIGH then
         costs.parts = getPartsPrice(vehicle, share, repairType, partType, workshopType)
         return costs
     end
-    local group = R.getRenewalGroup(breakdownId)
     -- a kit an earlier fault paid only adds what this stage broke beyond it
+    local group = R.getRenewalGroup(breakdownId)
     local kitShare = group ~= nil and group.price or 0
     local partsShare = rebuilt[group] and math.max(share - kitShare, 0) or share
     costs.parts = getPartsPrice(vehicle, partsShare, repairType, partType, workshopType)
     if group ~= nil and not rebuilt[group] then
         rebuilt[group] = true
+        local paidInKit = {}
+        for _, other in ipairs(RMS_Config.CORE.RENEWAL_GROUPS) do
+            -- the engine kit holds the head kit
+            if other ~= group and table.hasElement(group.parts, other.parts[1]) then
+                if rebuilt[other] then
+                    kitShare = kitShare - other.price
+                    for _, partId in ipairs(other.parts) do
+                        paidInKit[partId] = true
+                    end
+                end
+                rebuilt[other] = true
+            end
+        end
+        -- a part another fault owns leaves the kit, unless that fault comes later and its advanced repair uses this kit:
+        -- a covered fault is repaired without the kit and bills its own part, which its cover pays
+        for _, partId in ipairs(group.parts) do
+            if not paidInKit[partId] and getIsPaidElsewhere(partId) and not getIsFittedWithKit(order, breakdownId, group, carriers[partId]) then
+                kitShare = kitShare - getStagePartsShare(vehicle, partId, 1)
+            end
+        end
         costs.kit = getPartsPrice(vehicle, math.max(kitShare - share, 0), repairType, partType, workshopType)
     end
     local wornShare = 0
@@ -2062,15 +2292,56 @@ end
 local function getPaidPrice(vehicle, breakdownId, costs, repairType, partType, workshopType)
     local R = RealisticMechanicalSystems
     if R.getIsUsedPartWarrantyCovered(vehicle, breakdownId, repairType, partType) then
-        return costs.labour
+        return costs.labour + costs.others
     end
     if vehicle:isWarrantyRepairCovered(workshopType, breakdownId) then
+        -- the cover of one fitted part pays that part alone, the factory warranty what the fault broke
+        local others = R.getIsWithinWarrantyLimits(vehicle) and 0 or costs.others
         if workshopType == R.WORKSHOP.MOBILE then
-            return math.max(costs.labour - getLabourPrice(costs.labourHours, R.WORKSHOP.DEALER), 0)
+            return math.max(costs.labour - getLabourPrice(costs.labourHours, R.WORKSHOP.DEALER), 0) + others
         end
-        return 0
+        return others
     end
     return costs.labour + costs.parts + costs.kit + costs.worn
+end
+
+---Returns the share of the reference value an overhaul's parts cost, each part and kit fitted once
+-- @param table vehicle vehicle
+-- @param string? systemName RealisticMechanicalSystems.SYSTEMS of a partial overhaul, nil for every system
+-- @return float share share of the reference value (%)
+local function getOverhaulPartsShare(vehicle, systemName)
+    local R, remaining, share = RealisticMechanicalSystems, {}, 0
+    local onlySystemKey = systemName ~= nil and RMS_Utils.getSystemKey(R.SYSTEMS, systemName) or nil
+    for systemKey, systemParts in pairs(vehicle.spec_RealisticMechanicalSystems.systemParts) do
+        if onlySystemKey == nil or systemKey == onlySystemKey then
+            for _, partId in ipairs(systemParts) do
+                remaining[partId] = true
+            end
+        end
+    end
+    -- the engine kit, last of the list, holds the parts of the head kit
+    local groups = RMS_Config.CORE.RENEWAL_GROUPS
+    for index = #groups, 1, -1 do
+        local isWhole = true
+        for _, partId in ipairs(groups[index].parts) do
+            isWhole = isWhole and remaining[partId] == true
+        end
+        if isWhole then
+            share = share + groups[index].price
+            for _, partId in ipairs(groups[index].parts) do
+                remaining[partId] = nil
+            end
+        end
+    end
+    for partId, assemblyId in pairs(RMS_Config.MAINTENANCE.OVERHAUL_ASSEMBLIES) do
+        if remaining[assemblyId] then
+            remaining[partId] = nil
+        end
+    end
+    for partId in pairs(remaining) do
+        share = share + getStagePartsShare(vehicle, partId, 1)
+    end
+    return share
 end
 
 ---Returns the price of a service
@@ -2078,7 +2349,7 @@ end
 -- @param string? optionOne first option of the service
 -- @param string? optionTwo second option of the service
 -- @param string? workshopTypeOverride workshop, nil for the vehicle's
--- @param boolean? allBreakdowns true to price every breakdown a repair may pick
+-- @param boolean? allBreakdowns true to price every fault the workshop can repair, the preventive parts left out
 -- @return float price price
 function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, optionTwo, workshopTypeOverride, allBreakdowns)
     if not maintenanceType then
@@ -2100,8 +2371,6 @@ function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, 
     end
 
     local workshopType = workshopTypeOverride or spec.workshopType
-    local workshopKey = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.WORKSHOP, workshopType)
-    local ownWorkshopDiscount = RMS_Config.WORKSHOP.PRICE_MULTIPLIERS[workshopKey] or 1.0
 
     if maintenanceType == RealisticMechanicalSystems.STATUS.INSPECTION then
         return getLabourPrice(RealisticMechanicalSystems.getServiceWorkHours(self, maintenanceType, optionOne), workshopType)
@@ -2115,16 +2384,13 @@ function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, 
 
     elseif maintenanceType == RealisticMechanicalSystems.STATUS.OVERHAUL then
         local key = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.OVERHAUL_TYPES, optionOne)
-        local share = C.OVERHAUL_PRICE_MULTIPLIERS[key]
-        if optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-            local systemWeight = RMS_Utils.getEffectiveSystemWeight(self, optionTwo, RealisticMechanicalSystems.SYSTEMS)
-            if systemWeight <= 0 then
-                return 0
-            end
-            share = share * systemWeight
+        local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
+        local share = C.OVERHAUL_PRICE_MULTIPLIERS[key] * getOverhaulPartsShare(self, isPartial and optionTwo or nil)
+        if share <= 0 then
+            return 0
         end
-        local overhaulPrice = getBilledPrice(share * C.OVERHAUL_REFERENCE_VALUE * getSizeScale(self, C.PARTS_POWER_EXPONENT, "parts")
-            * ownWorkshopDiscount)
+        local overhaulPrice = getPartsPrice(self, share, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM,
+            RealisticMechanicalSystems.PART_TYPES.OEM, workshopType)
         overhaulPrice = overhaulPrice + getLabourPrice(
             RealisticMechanicalSystems.getServiceWorkHours(self, maintenanceType, optionOne, optionTwo), workshopType)
         return math.min(math.max(overhaulPrice, 100), price * C.OVERHAUL_MAX_PRICE_RATIO)
@@ -2169,20 +2435,14 @@ end
 -- @param string optionOne RealisticMechanicalSystems.REPAIR_TYPES
 -- @param string? optionTwo RealisticMechanicalSystems.PART_TYPES
 -- @param string? workshopTypeOverride workshop, nil for the vehicle's
--- @param boolean? allBreakdowns true to price every breakdown a repair may pick
+-- @param boolean? allBreakdowns true to price every fault the workshop can repair, the preventive parts left out
 -- @return table lines costs of each repaired breakdown sorted by id, then of the preventive parts
 function RealisticMechanicalSystems:getRepairPriceLines(optionOne, optionTwo, workshopTypeOverride, allBreakdowns)
     local R = RealisticMechanicalSystems
     local workshopType = workshopTypeOverride or self.spec_RealisticMechanicalSystems.workshopType
-    local ids = {}
-    for id in pairs(self:getActiveBreakdowns()) do
-        if getIsFaultInRepair(self, id, optionOne, workshopType) or (allBreakdowns and R.getCanRepairFault(self, id)) then
-            table.insert(ids, id)
-        end
-    end
-    table.sort(ids)
-
-    local replaced, rebuilt, lines = R.getRepairReplacedParts(self, optionOne, optionTwo, workshopType), {}, {}
+    local ids = R.getRepairQueue(self, optionOne, workshopType, allBreakdowns)
+    local order = getPartCarriers(self, ids, optionOne, optionTwo, workshopType)
+    local replaced, rebuilt, lines = R.getRepairReplacedParts(self, optionOne, optionTwo, workshopType, allBreakdowns), {}, {}
     for _, id in ipairs(ids) do
         local repairType, partType = R.getFaultRepairOptions(self, id, optionOne, optionTwo, workshopType)
         local isCovered, reason = self:isWarrantyRepairCovered(workshopType, id)
@@ -2190,13 +2450,13 @@ function RealisticMechanicalSystems:getRepairPriceLines(optionOne, optionTwo, wo
             isCovered, reason = true, "used"
         end
         local costs = getBreakdownCosts(self, id, self:getActiveBreakdowns()[id].stage, repairType, partType, workshopType,
-            replaced[id] or {}, rebuilt)
+            replaced[id], rebuilt, order)
         costs.breakdownId, costs.warranty, costs.warrantyReason = id, isCovered, reason
         costs.gross = costs.labour + costs.parts + costs.kit + costs.worn
         costs.price = getPaidPrice(self, id, costs, repairType, partType, workshopType)
         table.insert(lines, costs)
     end
-    if optionOne ~= R.REPAIR_TYPES.LOW then
+    if optionOne ~= R.REPAIR_TYPES.LOW and not allBreakdowns then
         local fitted = {}
         for _, parts in pairs(replaced) do
             for _, partId in ipairs(parts) do
@@ -2205,7 +2465,7 @@ function RealisticMechanicalSystems:getRepairPriceLines(optionOne, optionTwo, wo
         end
         for _, id in ipairs(R.getPreventiveParts(self)) do
             if not fitted[id] then
-                local costs = getBreakdownCosts(self, id, 1, R.REPAIR_TYPES.MEDIUM, optionTwo, workshopType, {}, {})
+                local costs = getBreakdownCosts(self, id, 1, R.REPAIR_TYPES.MEDIUM, optionTwo, workshopType, {}, {}, NO_ORDER)
                 costs.breakdownId, costs.isPreventive, costs.warranty = id, true, false
                 costs.gross = costs.labour + costs.parts
                 costs.price = costs.gross
@@ -2229,7 +2489,7 @@ function RealisticMechanicalSystems:getBreakdownRepairPrice(breakdownId, breakdo
     local added = RealisticMechanicalSystems.getRepairFittedParts(self, breakdownId, breakdownStage, repairType,
         self.spec_RealisticMechanicalSystems.partWear, function(partId) return self:getActiveBreakdowns()[partId] ~= nil end)
     table.remove(added, 1)
-    local costs = getBreakdownCosts(self, breakdownId, breakdownStage, repairType, partType, workshopType, added, {})
+    local costs = getBreakdownCosts(self, breakdownId, breakdownStage, repairType, partType, workshopType, added, {}, NO_ORDER)
     return getPaidPrice(self, breakdownId, costs, repairType, partType, workshopType)
 end
 
@@ -2241,12 +2501,12 @@ function RealisticMechanicalSystems:getPartReplacementPrice(partId)
         RealisticMechanicalSystems.WORKSHOP.DEALER)
 end
 
----Returns the time a service duration counts from, the last step of a running timer
+---Returns the time a service duration counts from, the last step of a running service
 -- @param table spec RMS specialization of the vehicle
 -- @return float time world time (ms)
 local function getServiceCountStart(spec)
     if spec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
-        return spec.maintenanceTimerTime
+        return spec.serviceStepTime
     end
     return RMS_Thermal.getWorldTimeMS()
 end
@@ -2270,7 +2530,7 @@ function RealisticMechanicalSystems:getServiceDuration(maintenanceType, optionOn
     local workDurationHours = 0
 
     if spec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
-        workDurationHours = spec.maintenanceTimer / 3600000
+        workDurationHours = getServiceTimeLeft(spec) / 3600000
     else
         local totalDurationMs = getServiceWorkDurationMs(self, maintenanceType, optionOne, optionTwo, workshopType)
         workDurationHours = totalDurationMs / 3600000

@@ -699,8 +699,7 @@ end
 -- @return boolean isAllowed true when it may be ordered
 function RMS_Bodywork.isAllowed(vehicle, workshopType, mode, encoded)
     local rmsSpec = vehicle.spec_RealisticMechanicalSystems
-    if rmsSpec.isExcludedVehicle or rmsSpec.currentState ~= RealisticMechanicalSystems.STATUS.READY
-        or rmsSpec.maintenanceTimer ~= 0 then
+    if rmsSpec.isExcludedVehicle or rmsSpec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
         return false
     end
     local wear = RMS_Bodywork.getWear(vehicle)

@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Sterowanie hamulcami"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Zawór hamulcowy przyczepy"/>
         <text name="rms_breakdowns_part_park_brake" text="Hamulec postojowy"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Sterowanie hamulcem postojowym"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Czujnik wysokości osi przedniej"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Siłownik amortyzacji osi przedniej"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Czujnik kąta skrętu kół prowadzenia"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Czujnik dźwigni rozdzielacza"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Sterownik ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Sprzęgło zespołu żniwnego"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Elektrozawór rury wyładowczej"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Łożysko i uszczelniacz piasty"/>
         <text name="rms_breakdowns_part_alternator" text="Alternator"/>
         <text name="rms_breakdowns_part_starter" text="Rozrusznik"/>
@@ -228,6 +236,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Wada"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Układ działa normalnie, ale przegląd wykazał wadliwą część. Część nie zapewnia już żadnego marginesu bezpieczeństwa, dlatego zaleca się jej profilaktyczną wymianę, aby uniknąć nagłej awarii."/>
         <text name="rms_breakdowns_dead_battery_message" text="Akumulator zbyt słaby"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Akumulator pomocniczy zbyt słaby"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Układ działa normalnie, ale opiera się wyłącznie na naprawie tymczasowej. Aby uniknąć awarii pod obciążeniem, zaleca się jak najszybszą pełną wymianę części."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Zużyte łożyska turbosprężarki. Słychać lekki świst, a przy wysokich obrotach pojawia się niewielka utrata mocy."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Nieszczelne uszczelnienia turbosprężarki. Wyraźna utrata mocy i zwiększone zużycie paliwa."/>
@@ -337,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Umiarkowane uszkodzenie hamulca postojowego. Po zwolnieniu wyraźnie ociera i przyhamowuje maszynę."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Poważne uszkodzenie hamulca postojowego. Po zwolnieniu pozostaje do połowy zaciągnięty i mocno hamuje maszynę."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Całkowita awaria hamulca postojowego. Nie daje się już zwolnić i trzyma maszynę, jakby był zaciągnięty."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Usterka sterowania hamulcem postojowym. Hamulec nie włącza się już sam po zatrzymaniu; nadal można go włączyć ręcznie. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Usterka czujnika wysokości osi przedniej. Amortyzacja blokuje się, a oś przednia przestaje pracować. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Początek wycieku z siłownika amortyzacji osi przedniej. Przód opada, gdy maszyna stoi."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Wyciek z siłownika amortyzacji osi przedniej. Przód pozostaje na odbojach nawet w jeździe. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Usterka czujnika kąta skrętu kół prowadzenia. Automatyczne prowadzenie nie włącza się. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Usterka czujnika dźwigni rozdzielacza. Funkcja hydrauliczna nie reaguje na swoją dźwignię. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Usterka sterownika ISOBUS. Maszyna podłączona przez ISOBUS nie uruchamia się. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Usterka sprzęgła zespołu żniwnego. Zespół żniwny, a z nim zbiór, nie uruchamia się. Zapisano kod usterki."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Usterka elektrozaworu rury wyładowczej. Rura nie wysuwa się. Zapisano kod usterki."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Lekkie zużycie łożyska i uszczelniacza piasty. Opór mechaniczny nieznacznie wzrasta i może pojawić się nietypowy hałas pracy."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Umiarkowane zużycie łożyska i uszczelniacza piasty. Tarcie wyraźnie wzrasta, hałas staje się bardziej wyczuwalny, a sprawność mechaniczna spada."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Poważne zużycie łożyska i uszczelniacza piasty. Tarcie jest wysokie, hałas jest znaczny i istnieje realne ryzyko zatarcia pod obciążeniem."/>
@@ -820,7 +838,11 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Wentylator i sita czyszczące"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Elewatory i przenośniki"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Zbiór niemożliwy: zespół żniwny jest uszkodzony"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Prowadzenie niedostępne: czujnik kąta skrętu kół"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: brak łączności z maszyną"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Usterka sprzęgła zespołu żniwnego"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Zapchanie: zbiór został zatrzymany"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Zadziałał detektor metali: zbiór został zatrzymany"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Rozdrabniacz uszkodzony: słoma spada w pokos"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Początkowe zużycie pasów napędowych. Lekko ślizgają się pod obciążeniem."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Umiarkowane zużycie pasów napędowych. Zespół zwalnia pod obciążeniem, a alarm obrotów czasem zatrzymuje zbiór."/>
@@ -880,7 +902,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Krytyczna awaria walców podających. Nic już nie wchodzi do maszyny: zbiór jest niemożliwy."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Początkowa usterka detektora metali i kamieni. Fałszywe alarmy czasem zatrzymują podawanie."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Umiarkowana usterka detektora metali i kamieni. Zbędne postoje wciąż się powtarzają."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Awaria detektora metali i kamieni. Nic już nie wykrywa: kamienie docierają do noży i zużywają je znacznie szybciej."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Awaria detektora metali i kamieni. Pozostaje zadziałany i blokuje podawanie: maszyna już nie zbiera."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Początkowe zużycie bębna tnącego. Lekko drga i pobiera trochę więcej mocy."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Umiarkowane zużycie bębna tnącego. Wirnik jest niewyważony i pobiera więcej mocy."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Poważne zużycie bębna tnącego. Uchwyt noża jest pęknięty: większy pobór mocy i zapchania."/>

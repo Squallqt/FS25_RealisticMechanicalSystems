@@ -44,14 +44,6 @@ local function getIsCartridgeNode(node)
     return object ~= nil and object.takeRMSGreaseCartridge ~= nil
 end
 
----Tells whether the local player carries the gun
--- @param table handTool grease gun
--- @return boolean isCarried true when the local player carries it
-local function getIsLocallyCarried(handTool)
-    local player = handTool:getCarryingPlayer()
-    return player ~= nil and player.isOwner
-end
-
 ---Shows a warning to the local player
 -- @param string textKey l10n key of the warning
 -- @param any ... values of the format of the warning
@@ -251,8 +243,8 @@ end
 -- @param float dt time since the last frame (ms)
 function RMS_GreaseGun:onUpdate(dt)
     local spec = self[specName]
-    local player = self:getCarryingPlayer()
-    if player == nil or not player.isOwner or not self:getIsHeld() then
+    local player = RMS_Utils.getLocalCarrier(self)
+    if player == nil or not self:getIsHeld() then
         return
     end
 
@@ -539,7 +531,7 @@ end
 
 ---Lets the player aim at machines and cartridges with the gun
 function RMS_GreaseGun:onHeldStart()
-    if getIsLocallyCarried(self) then
+    if RMS_Utils.getLocalCarrier(self) ~= nil then
         local targeter = self:getCarryingPlayer().targeter
         targeter:addTargetType(RMS_GreaseGun, CollisionFlag.VEHICLE, 0, RMS_FluidTransfer.MAX_DISTANCE)
         targeter:addFilterToTargetType(RMS_GreaseGun, getIsMachineNode)
@@ -553,7 +545,7 @@ function RMS_GreaseGun:onHeldEnd()
     local spec = self[specName]
     spec.isActionDown = false
     spec.target, spec.cartridge = nil, nil
-    if getIsLocallyCarried(self) then
+    if RMS_Utils.getLocalCarrier(self) ~= nil then
         local targeter = self:getCarryingPlayer().targeter
         targeter:removeTargetType(RMS_GreaseGun)
         targeter:removeTargetType(RMS_GreaseCartridge)

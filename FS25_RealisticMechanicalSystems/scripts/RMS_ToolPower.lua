@@ -47,9 +47,7 @@ function RMS_ToolPower:onLoad(savegame)
     spec.isSeedTank = RMS_Drivetrain.getIsInCategories(self, SEED_TANK_CATEGORIES)
     spec.hasSeedFan = self.spec_sowingMachine ~= nil and not spec.isRotor and not RMS_Drivetrain.getIsInCategories(self, RICE_PLANTER_CATEGORIES)
     local storeItem = g_storeManager:getItemByXMLFilename(self.configFileName)
-    for _, name in ipairs(storeItem ~= nil and storeItem.categoryNames or {}) do
-        spec.seedingKind = spec.seedingKind or SEEDING_KINDS[name]
-    end
+    spec.seedingKind = RMS_Drivetrain.getCategoryValue(self, SEEDING_KINDS)
     local neededPower = storeItem ~= nil and storeItem.specs.neededPower or nil
     spec.shopPowerHp = neededPower ~= nil and (neededPower.config[self.configurations.powerConsumer or 1] or neededPower.base) or nil
     spec.depths = {}

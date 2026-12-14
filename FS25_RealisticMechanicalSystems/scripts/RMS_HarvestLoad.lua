@@ -36,7 +36,8 @@ function RMS_HarvestLoad.getPropulsionPower(vehicle)
     local direction = vehicle.movingDirection
     local resistance = C.FIELD_RESISTANCE + (C.ROAD_RESISTANCE - C.FIELD_RESISTANCE) * hard
     local force = vehicle:getTotalMass() * (9.81 * (resistance + slope * direction) + vehicle.lastSpeedAcceleration * 1000000 * direction)
-    local wheelPower = math.max(force * math.abs(vehicle.lastSpeedReal) * 1000, 0) + RealisticMechanicalSystems.getDrivenWheelSlipPower(vehicle)
+    local wheelSpeed, slipPower = RealisticMechanicalSystems.getDrivenWheelMotion(vehicle)
+    local wheelPower = math.max(force * math.min(math.abs(vehicle.lastSpeedReal) * 1000, wheelSpeed), 0) + slipPower
     if wheelPower == 0 then
         return 0
     end
@@ -85,7 +86,6 @@ end
 -- @param table harvester harvester
 -- @return float? load harvest load, 0 while the harvesting mod counts nothing, nil to keep no harvest load
 -- @return boolean? isFromMod true for the figure of the harvesting mod, which smooths it itself
--- @return float? motionLoad load of moving the machine, 0 when the harvest load holds it
 function RMS_HarvestLoad.getHarvestLoad(harvester)
     local rootSpec = harvester.rootVehicle.spec_RealisticMechanicalSystems
     if rootSpec == nil or rootSpec.isExcludedVehicle then
@@ -97,11 +97,10 @@ function RMS_HarvestLoad.getHarvestLoad(harvester)
     end
     local spec = harvester.spec_RealisticMechanicalSystems
     local state = spec ~= nil and spec.harvestState or nil
-    if state == nil or state.powerKw == nil then
+    if state == nil or state.powerKw == nil or state.enginePowerHp <= 0 then
         return nil
     end
-    local motion = state.isWholeMachine and 0 or RMS_HarvestLoad.getPropulsionPower(harvester)
-    return state.powerKw * RMS_Fluids.KW_TO_HP / state.enginePowerHp, false, motion * RMS_Fluids.KW_TO_HP / state.enginePowerHp
+    return state.powerKw * RMS_Fluids.KW_TO_HP / state.enginePowerHp, false
 end
 
 ---Follows the harvest load: the figure of the harvesting mod, else the machine filling and emptying with the crop
@@ -109,9 +108,9 @@ end
 -- @param float dt time since the last tick (ms)
 local function updateHarvestLoad(harvester, dt)
     local spec = harvester.spec_rmsHarvestLoad
-    local load, isFromMod, motionLoad = RMS_HarvestLoad.getHarvestLoad(harvester)
+    local load, isFromMod = RMS_HarvestLoad.getHarvestLoad(harvester)
     if load == nil or not harvester:getIsTurnedOn() then
-        spec.measuredLoad, spec.cropLoad, spec.askedLoad = nil, nil, nil
+        spec.measuredLoad, spec.cropLoad = nil, nil
         return
     end
     local state = harvester.spec_RealisticMechanicalSystems ~= nil and harvester.spec_RealisticMechanicalSystems.harvestState or nil
@@ -120,17 +119,15 @@ local function updateHarvestLoad(harvester, dt)
     local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
     local step = dt * 0.001 / C.FILL_TIME
     if isFromMod and load > 0 then
-        spec.measuredLoad, spec.cropLoad, spec.askedLoad = nil, load, load
+        spec.measuredLoad, spec.cropLoad = nil, load
         return
     end
     if not isFromMod then
         spec.measuredLoad = (spec.measuredLoad or 0) * (1 - C.LOAD_TICK_SHARE) + load * C.LOAD_TICK_SHARE
     end
-    -- the crop fills and empties the machine, moving it costs at once
     local crop = spec.cropLoad or 0
     crop = crop + math.clamp((spec.measuredLoad or 0) - crop, -step, step)
     spec.cropLoad = crop > 0 and crop or nil
-    spec.askedLoad = spec.cropLoad ~= nil and spec.cropLoad + (motionLoad or 0) or nil
 end
 
 ---Called on update tick
@@ -139,21 +136,24 @@ function RMS_HarvestLoad:onUpdateTick(dt)
     updateHarvestLoad(self, dt)
 end
 
----Returns the harvest load of an engine, its harvesters' together
+---Returns the harvest power on an engine, its harvesters' together
 -- @param table vehicle motorized vehicle
--- @return float? load harvest load over the rated engine power, nil while no harvest loads the engine
--- @return boolean holdsAccessories true when the load holds the engine's accessories
--- @return boolean holdsMotion true when the load holds moving the machine
-function RMS_HarvestLoad.getEngineLoad(vehicle)
-    local load, holdsAccessories, holdsMotion = nil, true, true
+-- @return float? power harvest power (kW), nil while no harvest loads the engine
+-- @return boolean holdsAccessories true when the power holds the engine's accessories
+-- @return boolean holdsMotion true when the power holds moving the machine
+function RMS_HarvestLoad.getEnginePower(vehicle)
+    local power, holdsAccessories, holdsMotion = nil, true, true
     for _, child in ipairs(vehicle.childVehicles) do
         local spec = child.spec_rmsHarvestLoad
-        if spec ~= nil and spec.askedLoad ~= nil then
+        if spec ~= nil and spec.cropLoad ~= nil then
             local isMotionApart = child == vehicle and spec.isMotionApart
-            load = (load or 0) + (isMotionApart and spec.cropLoad or spec.askedLoad)
+            local state = child.spec_RealisticMechanicalSystems ~= nil and child.spec_RealisticMechanicalSystems.harvestState or nil
+            local ratedKw = state ~= nil and state.enginePowerHp ~= nil and state.enginePowerHp / RMS_Fluids.KW_TO_HP
+                or vehicle:getMotor().peakMotorPower
+            power = (power or 0) + spec.cropLoad * ratedKw
             holdsAccessories = holdsAccessories and spec.holdsAccessories
             holdsMotion = holdsMotion and not isMotionApart
         end
     end
-    return load, holdsAccessories, holdsMotion
+    return power, holdsAccessories, holdsMotion
 end

@@ -1362,6 +1362,16 @@ function RMS_InGameMenuFrame:getSelectedVehicle()
     return row ~= nil and row.vehicle or nil
 end
 
+---Returns the specialization holding the exclusion of a machine or of an implement with grease points
+-- @param table vehicle vehicle
+-- @return table? spec specialization, nil when RMS has nothing to leave out
+local function getExclusionSpec(vehicle)
+    if vehicle.spec_rmsImplementGreasing ~= nil and RMS_Greasing.getTiers(vehicle) == nil then
+        return nil
+    end
+    return RMS_Greasing.getSpec(vehicle)
+end
+
 ---Builds the footer buttons for the selected machine
 function RMS_InGameMenuFrame:updateActionButtons()
     local buttons = {self:getIsNestedView() and self.levelUpButtonInfo or self.backButtonInfo,
@@ -1374,16 +1384,20 @@ function RMS_InGameMenuFrame:updateActionButtons()
         local isServicing = isTracked and vehicle:isUnderService()
 
         if not isServicing then
-            self.enterVehicleButtonInfo.disabled = not (vehicle.getIsEnterableFromMenu ~= nil and vehicle:getIsEnterableFromMenu())
+            -- only an enterable machine has the method
+            if vehicle.getIsEnterableFromMenu ~= nil then
+                self.enterVehicleButtonInfo.disabled = not vehicle:getIsEnterableFromMenu()
+                table.insert(buttons, self.enterVehicleButtonInfo)
+            end
             self.sellVehicleButtonInfo.text = g_i18n:getText(vehicle.propertyState == VehiclePropertyState.LEASED and "ui_returnThis" or "ui_sellItem")
-            table.insert(buttons, self.enterVehicleButtonInfo)
             table.insert(buttons, self.sellVehicleButtonInfo)
         end
         if isTracked then
             table.insert(buttons, self.maintenanceLogButtonInfo)
         end
-        if spec ~= nil then
-            local isExcluding = not spec.isExcludedVehicle
+        local exclusionSpec = getExclusionSpec(vehicle)
+        if exclusionSpec ~= nil then
+            local isExcluding = not exclusionSpec.isExcludedVehicle
             self.exclusionButtonInfo.text = g_i18n:getText(isExcluding and "rms_ingame_menu_exclude" or "rms_ingame_menu_include")
             self.exclusionButtonInfo.disabled = not RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, isExcluding)
             table.insert(buttons, self.exclusionButtonInfo)
@@ -1394,10 +1408,10 @@ function RMS_InGameMenuFrame:updateActionButtons()
     self:setMenuButtonInfoDirty()
 end
 
----Includes the selected machine in RMS or excludes it, through the server
+---Includes the selected machine or implement in RMS or excludes it, through the server
 function RMS_InGameMenuFrame:onToggleExclusion()
     local vehicle = self:getSelectedVehicle()
-    local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
+    local spec = vehicle ~= nil and getExclusionSpec(vehicle) or nil
     if spec == nil or not RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, not spec.isExcludedVehicle) then
         return
     end

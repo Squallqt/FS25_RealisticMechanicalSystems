@@ -489,6 +489,7 @@
                         </Button>
                         <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_drivetrainParkBrakeEnabled_label"/>
                     </Bitmap>
+                    <Text profile="fs25_settingsSectionHeader" name="sectionHeader" text=""/>
                 </ScrollingLayout>
                 <Bitmap profile="fs25_settingsTooltipSeparator" id="settingsTooltipSeparator"/>
                 <ThreePartBitmap profile="rms_menuSettingsDockedSliderBg" id="settingsSliderBox">

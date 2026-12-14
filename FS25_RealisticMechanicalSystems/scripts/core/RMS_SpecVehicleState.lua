@@ -63,25 +63,33 @@ local function updateActiveDraftStats(vehicle)
     spec.activeDraftEffectiveForceCap = result.effectiveForceCap
 end
 
+---Returns the engine speed the harvest power turns into torque at, never under the speed its parts are made for
+-- @param table motor motor
+-- @param float rotSpeed engine speed (rad/s)
+-- @return float rotSpeed engine speed of the harvesting parts (rad/s)
+local function getHarvestRotSpeed(motor, rotSpeed)
+    local heldRpm = motor:getRequiredMotorRpmRange()
+    local workRotSpeed = heldRpm > motor.minRpm and heldRpm * math.pi / 30 or motor.peakMotorPowerRotSpeed
+    return math.max(rotSpeed, workRotSpeed)
+end
+
 ---Returns the torque the engine turns besides its friction
 -- @param table vehicle vehicle
 -- @param table motor motor
 -- @param float rotSpeed engine speed (rad/s)
+-- @param float? organTorque torque of the harvesting parts out of the crop (kNm), nil on a machine RMS has no measure for
 -- @return float torque torque (kNm)
--- @return boolean isHarvester true on a harvester RMS measures
--- @return boolean hasAccessories true when the torque holds the engine's accessories
 -- @return float motionTorque torque of moving a harvester (kNm), 0 on other machines
-local function getWorkTorque(vehicle, motor, rotSpeed)
-    local organPower, hasAccessories = RMS_HarvestLoad.getOrganPower(vehicle)
+local function getWorkTorque(vehicle, motor, rotSpeed, organTorque)
     local skipped = {}
     local torque, motionTorque = 0, 0
-    if organPower ~= nil then
+    if organTorque ~= nil then
         skipped[vehicle] = true
         for cutter in pairs(vehicle.spec_combine.attachedCutters) do
             skipped[cutter] = true
         end
         motionTorque = RMS_HarvestLoad.getPropulsionPower(vehicle) / rotSpeed
-        torque = organPower / rotSpeed + motionTorque
+        torque = organTorque + motionTorque
     elseif not getIsSleeping(vehicle.rootNode) then
         local pedal = math.abs(motor.lastAcceleratorPedal)
         local damping = (motor:getDampingRateFullThrottle() * pedal + motor:getDampingRateZeroThrottleClutchEngaged() * (1 - pedal))
@@ -95,7 +103,7 @@ local function getWorkTorque(vehicle, motor, rotSpeed)
             ptoTorque = ptoTorque + childTorque * multiplier
         end
     end
-    return torque + ptoTorque / motor:getPtoMotorRpmRatio(), organPower ~= nil, hasAccessories, motionTorque
+    return torque + ptoTorque / motor:getPtoMotorRpmRatio(), motionTorque
 end
 
 ---Stores the engine load with its friction and accessories, the work of the engine and the load at stock power
@@ -108,26 +116,32 @@ local function updateDynamicMotorLoad(vehicle, dt)
     local load = 0
     spec.workMotorLoad = 0
     if vehicle:getIsMotorStarted() and rpm > 0 then
-        local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
         local rotSpeed = rpm * math.pi / 30
         local curve = motor:getTorqueCurveValue(rpm)
-        local torque, isHarvester, hasAccessories, motionTorque = getWorkTorque(vehicle, motor, rotSpeed)
-        local harvestLoad, harvestHoldsAccessories, harvestHoldsMotion = RMS_HarvestLoad.getEngineLoad(vehicle)
-        local harvestTorque = harvestLoad ~= nil and harvestLoad * motor.peakMotorPower / rotSpeed + (harvestHoldsMotion and 0 or motionTorque) or 0
-        local work = math.max(torque, harvestTorque)
+        local organPower, hasAccessories = RMS_HarvestLoad.getOrganPower(vehicle)
+        local harvestPower, harvestHoldsAccessories, harvestHoldsMotion = RMS_HarvestLoad.getEnginePower(vehicle)
+        local isHarvester = organPower ~= nil
+        local harvestRotSpeed = (isHarvester or harvestPower ~= nil) and getHarvestRotSpeed(motor, rotSpeed) or nil
+        local torque, motionTorque = getWorkTorque(vehicle, motor, rotSpeed, isHarvester and organPower / harvestRotSpeed or nil)
+        local harvestTorque = harvestPower ~= nil and harvestPower / harvestRotSpeed or 0
+        local harvestMotion = harvestPower ~= nil and not harvestHoldsMotion and motionTorque or 0
+        local work = math.max(torque, harvestTorque + harvestMotion)
         spec.workMotorLoad = curve > 0 and work / curve or 0
         if motor.rawLoadPercentage == -1 and (not isHarvester or work <= 0) then
             load = 0
         elseif spec.isElectricVehicle then
-            load = curve > 0 and work / curve or (work > 0 and 1 or 0)
+            -- the ground drive of a harvester takes at most what the engine has left, only the crop pulls it down
+            local driven = isHarvester and math.max(math.min(work, curve), torque - motionTorque, harvestTorque) or work
+            load = curve > 0 and driven / curve or (work > 0 and 1 or 0)
         else
-            local friction = RMS_Utils.interpolate(C.FRICTION_TORQUE, rpm) * motor:getPeakTorque()
-            local accessoryTorque = C.ACCESSORY_TORQUE * motor:getPeakTorque()
+            local friction, accessoryTorque = RMS_Utils.getEngineLossTorque(motor, rpm)
             local accessories = hasAccessories and 0 or accessoryTorque
             local harvestAccessories = harvestHoldsAccessories and 0 or accessoryTorque
             local machineLoad = (torque + accessories + friction) / (curve + friction)
-            load = math.max(isHarvester and machineLoad or math.min(machineLoad, 1),
-                (harvestTorque + harvestAccessories + friction) / (curve + friction))
+            local harvestLoad = (harvestTorque + harvestMotion + harvestAccessories + friction) / (curve + friction)
+            -- the ground drive takes at most what the engine has left, only the crop pulls it down
+            local cropTorque = math.max(isHarvester and torque - motionTorque + accessories or 0, harvestTorque + harvestAccessories)
+            load = math.max(math.min(math.max(machineLoad, harvestLoad), 1), (cropTorque + friction) / (curve + friction))
         end
     end
     local tau = load == 0 and RMS_Config.CORE.HARVEST_FACTOR_DATA.SHOWN_LOAD_STOP_TAU or RMS_Config.CORE.ENGINE_FACTOR_DATA.SHOWN_LOAD_TAU
@@ -239,23 +253,25 @@ local function updateWheelSlip(vehicle)
         - math.max(longitudinalSlipIntensity, previousSlip, olderSlip)
 end
 
----Returns the power the driven tyres spend slipping
+---Returns the ground speed of the driven wheels and the power their tyres spend slipping
 -- @param table vehicle vehicle
--- @return float power power (kW)
-function RealisticMechanicalSystems.getDrivenWheelSlipPower(vehicle)
+-- @return float speed mean ground speed of the driven wheels (m/s)
+-- @return float slipPower power (kW)
+function RealisticMechanicalSystems.getDrivenWheelMotion(vehicle)
     local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
     local T = C.GROSS_TRACTION
     local mobility = C.FIELD_MOBILITY + (C.HARD_MOBILITY - C.FIELD_MOBILITY) * vehicle.spec_RealisticMechanicalSystems.avgGroundSurfaceFactor
     local groundSpeed = math.abs(vehicle.lastSpeedReal * 1000)
-    local power = 0
+    local speedSum, wheelCount, slipPower = 0, 0, 0
     forEachDrivenWheel(vehicle, function(physicsWheel, speed)
+        speedSum, wheelCount = speedSum + speed, wheelCount + 1
         local slipSpeed = speed - groundSpeed
         if slipSpeed > 0 then
             local traction = T.scale * (1 - math.exp(-T.mobility * mobility)) * (1 - math.exp(-T.slip * slipSpeed / speed)) + T.base
-            power = power + traction * physicsWheel:getTireLoad() * 9.81 * slipSpeed
+            slipPower = slipPower + traction * physicsWheel:getTireLoad() * 9.81 * slipSpeed
         end
     end)
-    return power
+    return wheelCount > 0 and speedSum / wheelCount or 0, slipPower
 end
 
 ---Stores the tyre friction and the share of hard ground under the wheels
@@ -389,7 +405,6 @@ local function updateImplementChainState(vehicle, dt)
     spec.isHydraulicActive = false
     spec.isHydraulicLiftMoving = false
     spec.hydraulicLiftMassByJoint = {}
-    spec.hydraulicActiveTargetCount = 0
 
     local nextMoveAlphaCache = {}
     local nextLiftRatioCache = {}
@@ -506,7 +521,6 @@ local function updateImplementChainState(vehicle, dt)
         end
         if impl.isMoving or impl.isCylinderedMoving or impl.isAttacherJointControlMoving or impl.isHydraulicHammerActive then
             spec.isHydraulicActive = true
-            spec.hydraulicActiveTargetCount = spec.hydraulicActiveTargetCount + 1
         end
         if impl.isMoving then
             spec.isHydraulicLiftMoving = true
@@ -676,7 +690,7 @@ local function updateChassisBrakingState(vehicle)
     local totalMass = vehicle:getTotalMass()
     local selfMass = vehicle:getTotalMass(true)
     local trailerMass = math.max(totalMass - selfMass, 0)
-    local horsepower = math.max(vehicle:getMotor().peakMotorPower * 1.36, 0.001)
+    local horsepower = math.max(vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP, 0.001)
     brakeState.trailerMass = trailerMass
     brakeState.hpTrailerMassRatio = horsepower / math.max(trailerMass, 0.01)
     brakeState.hpGrossMassRatio = horsepower / math.max(totalMass, 0.01)
@@ -827,16 +841,20 @@ local function updateFuelState(vehicle, dt)
                 ash = fuelState.particulateFilterAsh,
                 isStageV = spec.hasParticulateFilter == true,
                 isBlocked = spec.activeEffects.PARTICULATE_FILTER_BLOCKED ~= nil,
+                isForced = fuelState.isForcedRegeneration,
                 load = motorLoad,
                 coolantTemperature = spec.rawEngineTemperature,
                 dt = dt
             })
+        -- a forced regeneration ends with the regeneration, finished or stopped by a cold engine
+        fuelState.isForcedRegeneration = fuelState.isForcedRegeneration and fuelState.isParticulateFilterRegenerating
     else
         fuelState.currentUsageRatio = 0
         fuelState.temperature = 0
         fuelState.idleTimer = 0
         fuelState.particulateFilterRegenerationMs = 0
         fuelState.isParticulateFilterRegenerating = false
+        fuelState.isForcedRegeneration = false
     end
 end
 
@@ -855,8 +873,8 @@ local function updatePtoState(vehicle)
         spec.frontPtoShaftLimit = spec.ptoShaftLimit
         spec.ptoShaftWear = 0
         spec.isPtoShaftBent = false
-        if next(spec.ptoPreviousActiveLinks) ~= nil then
-            spec.ptoPreviousActiveLinks = {}
+        for _, side in pairs(spec.ptoSides) do
+            side.isTurning = false
         end
         return
     end
@@ -869,19 +887,18 @@ local function updatePtoState(vehicle)
     spec.ptoPower = math.max(ptoData.power, 0)
     spec.ptoUtilization = RMS_Utils.getPtoNativeCapacityData(vehicle, spec.ptoTorque)
 
-    local previousActiveLinks = spec.ptoPreviousActiveLinks
-    local newEngagementCount = RMS_Utils.getPtoEngagementTransitionCount(ptoData.activeLinks, previousActiveLinks)
-    if newEngagementCount > 0 then
-        spec.ptoEngagementCount = spec.ptoEngagementCount + newEngagementCount
-        local rpmShare = vehicle:getIsAIActive() and 0 or spec.ptoLastRpmShare
-        local damage, isShock = RMS_Utils.getPtoEngagementDamage(vehicle, ptoData.engagementTorques, previousActiveLinks, rpmShare)
-        spec.ptoEngagementDamage = spec.ptoEngagementDamage + damage
-        if isShock then
-            spec.isPtoEngagementShock = true
-        end
-    end
-    spec.ptoPreviousActiveLinks = ptoData.activeLinks
     local isAIActive = vehicle:getIsAIActive()
+    for name, driven in pairs(ptoData.sides) do
+        local side = spec.ptoSides[name]
+        -- an implement started on a PTO already turning engages no clutch
+        if driven.wearsClutch and not side.isTurning then
+            local wear, isShock = RMS_Utils.getPtoEngagementWear(vehicle, name, driven.torque, isAIActive and 0 or spec.ptoLastRpmShare)
+            side.engagementCount = side.engagementCount + 1
+            side.engagementWear = side.engagementWear + wear
+            side.isShock = side.isShock or isShock
+        end
+        side.isTurning = driven.isTurning
+    end
     spec.ptoShaftAngle = isAIActive and 0 or ptoData.rearShaft.angle
     spec.ptoShaftLimit = ptoData.rearShaft.limit
     spec.frontPtoShaftAngle = isAIActive and 0 or ptoData.frontShaft.angle
@@ -892,7 +909,7 @@ local function updatePtoState(vehicle)
 
     local motor = vehicle:getMotor()
     spec.ptoLastRpmShare = math.max(RMS_Utils.getMotorRpmShareAboveIdle(vehicle)
-        - (motor:getRequiredMotorRpmRange() - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0)
+        - (RMS_Breakdowns.getImplementHeldRpm(vehicle) - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0)
 end
 
 ---Returns the speed where the torque curve gives the torque asked, at the lowest the speed where it reaches its peak

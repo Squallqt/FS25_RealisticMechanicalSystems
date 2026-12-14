@@ -107,19 +107,19 @@ local function itemsRow(label, items)
     return {label = label, kind = ROW.ITEMS, items = items}
 end
 
----Returns the level of the service clock covering a system
+---Returns how far the service clock covering a system has run
 -- @param table vehicle vehicle
 -- @param string systemKey key of the system
--- @return float level service level, 1 without a clock
-local function getServiceLevel(vehicle, systemKey)
+-- @return float progress intervals run, 0 without a clock
+local function getServiceProgress(vehicle, systemKey)
     for _, clock in ipairs(vehicle:getServiceClocks()) do
         for _, covered in ipairs(clock.systems) do
             if covered == systemKey then
-                return vehicle:getServiceClockLevel(clock)
+                return vehicle:readServiceClock(clock).progress
             end
         end
     end
-    return 1
+    return 0
 end
 
 ---Returns the name of the current weather
@@ -138,9 +138,20 @@ local function getHydraulicOilTemperature(spec)
     return spec.rawTransmissionTemperature
 end
 
+---Returns the engagements each PTO clutch took since it was fitted
+-- @param table spec RMS specialization of the vehicle
+-- @return string text engagements
+local function getPtoEngagements(spec)
+    local text = string.format("%d rear", spec.ptoSides.rear.engagementCount)
+    if spec.partWear[RealisticMechanicalSystems.PTO_CLUTCHES.front] ~= nil then
+        text = string.format("%s, %d front", text, spec.ptoSides.front.engagementCount)
+    end
+    return text .. " since fitted"
+end
+
 -- alias={name, short name, measure(factors, spec, vehicle, system)}
 local CAUSES = {
-    sf = {"Service overdue", "service", function(_, _, vehicle, systemKey) return "service " .. pct(getServiceLevel(vehicle, systemKey)) end},
+    sf = {"Service overdue", "service", function(_, _, vehicle, systemKey) return string.format("service %.2f intervals", getServiceProgress(vehicle, systemKey)) end},
     mlf = {"Engine load", "load", function(f) return pct(f.dynamicMotorLoad) .. " load" end},
     aicf = {"Air filter", "air filter", function(_, spec) return pct(spec.airFilterClogging) .. " clogged" end},
     cmf = {"Cold engine worked", "cold", function(f) return string.format("%.0f °C engine", f.engineTemperature) end},
@@ -175,7 +186,7 @@ local CAUSES = {
     ddf = {"Deep discharge", "discharge", function(f) return pct(f.fuelLevel) .. " charge" end},
     bhf = {"Pack heat", "pack heat", function(_, spec) return string.format("%.0f °C pack", spec.tractionBatteryTempC) end},
     plf = {"PTO load", "PTO load", function(_, spec) return pct(spec.ptoUtilization) .. " of its power" end},
-    pef = {"PTO engagements", "engagements", function(_, spec) return string.format("%d engagements", spec.ptoEngagementCount) end},
+    pef = {"PTO engagements", "engagements", function(_, spec) return getPtoEngagements(spec) end},
     prf = {"PTO shaft angle", "shaft angle", function(_, spec)
         local warning = spec.isPtoShaftBent and ", too bent" or ""
         if spec.frontPtoShaftAngle / spec.frontPtoShaftLimit > spec.ptoShaftAngle / spec.ptoShaftLimit then
@@ -224,8 +235,20 @@ local function getSystemName(system, isElectric)
     return isElectric and system.electricName or system.name
 end
 
-local GEARBOXES = {manual = "manual gearbox", manual_powershift = "semi-powershift", automatic = "automatic gearbox",
-    powershift = "powershift", variable = "CVT"}
+---Returns the gearbox of a machine as the breakdowns and the diagnostic tool tell it
+-- @param table vehicle vehicle
+-- @return string? gearbox gearbox, nil without gears
+local function getGearbox(vehicle)
+    local motor = vehicle:getMotor()
+    if RMS_Utils.hasCVTAddon(vehicle) or RMS_Utils.hasCVTTransmission(vehicle) then
+        return "CVT"
+    elseif RMS_Utils.getIsPowershift(motor) then
+        return "powershift"
+    elseif motor.forwardGears ~= nil then
+        return "stepped gearbox"
+    end
+    return nil
+end
 
 ---Returns the year, family, gearbox and energy of a machine
 -- @param table vehicle vehicle
@@ -234,14 +257,15 @@ local GEARBOXES = {manual = "manual gearbox", manual_powershift = "semi-powershi
 local function getKind(vehicle, spec)
     local profile = RMS_Fluids.getProfileName(vehicle)
     local kind = {tostring(spec.year), profile:sub(1, 1) .. (profile:sub(2):lower():gsub("_", " "))}
-    local gearbox = GEARBOXES[vehicle:getTransmissionType()]
+    local gearbox = getGearbox(vehicle)
     if gearbox ~= nil and not spec.isElectricVehicle then
         table.insert(kind, gearbox)
     end
     if spec.isElectricVehicle then
         table.insert(kind, "electric")
     else
-        local energy = vehicle.spec_motorized.consumersByFillTypeName.METHANE ~= nil and "methane" or "diesel"
+        local energy = vehicle.spec_motorized.consumersByFillTypeName.METHANE ~= nil and "methane"
+            or spec.isDieselVehicle and "diesel" or "petrol"
         table.insert(kind, energy .. (spec.hasParticulateFilter and " Stage V" or ""))
     end
     return kind
@@ -271,11 +295,7 @@ end
 -- @param table motor motor of the vehicle
 -- @return float share peak power now over the peak of its new torque curve
 local function getPowerShare(motor)
-    local peak = 0
-    for rpm = motor.minRpm, motor.maxRpm, 10 do
-        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
-    end
-    return peak * math.pi / 30 / motor.peakMotorPower
+    return RMS_Utils.getCurvePeakPower(motor) / motor.peakMotorPower
 end
 
 ---Returns the remap state text
@@ -284,7 +304,7 @@ end
 -- @return string text remap state
 local function getRemapText(vehicle, spec)
     if not RMS_EngineRemap.getIsEligible(vehicle) and not RMS_EngineRemap.getIsRemapped(vehicle) then
-        return "not offered (no engine control unit, not owned)"
+        return RMS_Utils.getUsesEngineECUProfile(vehicle) and "not offered (not owned)" or "not offered (no engine control unit)"
     end
     local stockHp = RMS_EngineRemap.getStockPeaks(vehicle)
     local gain = RMS_EngineRemap.getGain(vehicle)
@@ -335,12 +355,14 @@ local function readService(vehicle, spec, groups)
     local R = RealisticMechanicalSystems
     local rows = {}
     local names = {engine = "Engine oil", transmission = "Transmission", hydraulic = "Hydraulic", coolant = "Coolant"}
-    local due = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
     for _, clock in ipairs(vehicle:getServiceClocks()) do
         local reading = vehicle:readServiceClock(clock)
-        local left = string.format("%.1f h or %d months", reading.interval - reading.used, reading.months - reading.monthsRun)
-        table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, level = vehicle:getServiceClockLevel(clock), due = due,
-            overdue = reading.overdue, left = reading.overdue and "overdue" or left .. " left"})
+        local left = string.format("%.1f h or %d months left", reading.interval - reading.used, reading.months - reading.monthsRun)
+        if reading.overdue then
+            left = string.format("overdue by %.2f intervals%s", reading.progress - 1, reading.isNeglected and ", neglected" or "")
+        end
+        table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, remaining = RMS_Utils.getServiceIntervalRemainingRatio(reading.progress),
+            overdue = reading.overdue, left = left})
     end
     if spec.isVehicleNeedLubricate then
         table.insert(rows, itemsRow("Greasing", {item("points due", tostring(spec.greasingDuePoints or 0)),
@@ -369,6 +391,14 @@ local function readService(vehicle, spec, groups)
         table.insert(built, item("engine oil every", string.format("%d h", R.getServiceProgramHours(vehicle, "engine"))))
     end
     table.insert(rows, itemsRow("Built", built))
+    local controllers = {}
+    for _, ecu in ipairs(RMS_DiagnosticTool.getControllers(vehicle)) do
+        table.insert(controllers, (ecu:lower():gsub("_", " ")))
+    end
+    table.insert(rows, itemsRow("Controllers", {item("scanned", #controllers > 0 and table.concat(controllers, ", ") or "none"),
+        item("full bus", yesNo(RMS_DiagnosticTool.getHasFullBus(vehicle))),
+        item("ISOBUS socket", yesNo(RMS_DiagnosticTool.getHasIsobusSocket(vehicle))),
+        item("front axle", RMS_Breakdowns.getFrontAxleState(vehicle))}))
 
     local report = R.getReferenceReport(vehicle)
     if report ~= nil then
@@ -378,7 +408,7 @@ local function readService(vehicle, spec, groups)
     else
         table.insert(rows, itemsRow("Report", {item("", "none")}))
     end
-    groups["Service"] = {rows = rows, note = string.format("white mark: due at %s", pct(due))}
+    groups["Service"] = {rows = rows}
 end
 
 ---Returns the shares of normal wear and of each cause in a system
@@ -553,6 +583,28 @@ local ABUSE_READINGS = {
     oil = "unsuited engine oil", header_engagement = "header started above idle", oil_pressure = "oil pressure too low",
 }
 
+---Returns what the controllers make of a breakdown they see
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @param string breakdownId breakdown
+-- @param table breakdown state of the breakdown
+-- @param table definition definition of the breakdown
+-- @return string text reading
+local function getControllerReading(vehicle, spec, breakdownId, breakdown, definition)
+    if not RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
+        return "no controller sees it on this machine: no lamp, no code"
+    end
+    local isEvent = definition.seenBy == "event"
+    if spec.seenBreakdowns[breakdownId] then
+        return isEvent and "its controller saw it happen: lamp and code until the engine stops"
+            or "its controller sees it: lamp and code"
+    end
+    if #RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown) == 0 then
+        return "its controller does not see it at this severity"
+    end
+    return isEvent and "its controller waits to see it happen" or "its controller does not see it now"
+end
+
 ---Reads the faults, lamps, codes and effects
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
@@ -582,6 +634,9 @@ local function readFaults(vehicle, spec, reading)
         end
         table.insert(flags, breakdown.isVisible and "seen" or "hidden")
         table.insert(flags, SOURCES[breakdown.source])
+        if definition.seenBy ~= nil then
+            table.insert(notes, getControllerReading(vehicle, spec, breakdownId, breakdown, definition))
+        end
         table.insert(flags, breakdown.isSelectedForRepair and "selected for repair" or "not selected")
 
         local progress = R.getStageProgress(definition, breakdown)
@@ -624,14 +679,22 @@ local function readFaults(vehicle, spec, reading)
             table.insert(lamps, {text = (id:gsub("(%l)(%u)", "%1 %2"):lower()), color = lampOf[RMS_Hud.getLitLampColor(id, lampColors[id], vehicle)]})
         end
     end
-    local readCodes = RMS_DiagnosticTool.readFaultCodes(vehicle)
+    local readCodes, powerFault = RMS_DiagnosticTool.readFaultCodes(vehicle)
     local codes = {}
     if readCodes == nil then
-        table.insert(codes, "unreadable, battery cut off")
+        table.insert(codes, ({ power = "unreadable, battery cut off", current = "unreadable, wiring cut", battery = "unreadable, battery empty" })[powerFault])
+    end
+    for _, definition in ipairs(RMS_DiagnosticTool.ACTUATIONS) do
+        local isOn = RMS_DiagnosticTool.getActuatedState(vehicle, definition.id)
+        if isOn ~= nil then
+            table.insert(codes, string.format("PC test, %s %s%s", definition.id:lower():gsub("_", " "), isOn and "on" or "off",
+                RMS_DiagnosticTool.getActuationAnswers(vehicle, definition) and "" or ", not answering"))
+        end
     end
     for _, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
         local breakdown = spec.activeBreakdowns[entry.breakdownId]
-        table.insert(codes, string.format("SPN %d FMI %d, %s x%d%s", entry.spn, entry.fmi, entry.isActive and "active" or "inactive", entry.count,
+        table.insert(codes, string.format("%s SPN %d FMI %d, %s x%d%s", entry.ecu:lower():gsub("_", " "), entry.spn, entry.fmi,
+            entry.isActive and "active" or "inactive", entry.count,
             (breakdown == nil or breakdown.isVisible) and "" or " (hidden)"))
     end
     for _, entry in ipairs(readCodes or {}) do
@@ -988,6 +1051,8 @@ local function readExhaust(vehicle, spec, groups)
     if spec.hasParticulateFilter then
         table.insert(rows, itemsRow("DPF", {item("soot", pct(spec.fuelState.particulateFilterLevel)),
             item("ash", pct(spec.fuelState.particulateFilterAsh)), item("regenerating", yesNo(spec.fuelState.isParticulateFilterRegenerating)),
+            item("forced", yesNo(spec.fuelState.isForcedRegeneration)),
+            item("progress", pct(RMS_DiagnosticTool.getRegenerationProgress(vehicle))),
             item("derated", yesNo(spec.isEngineDerated))}))
     end
     local defIndex = vehicle:getConsumerFillUnitIndex(FillType.DEF)
@@ -1112,7 +1177,7 @@ local function getGear(motor)
     return string.format("%s%s, %s", motor:getGearToDisplay(false), hasGroups and " in range " .. group or "", shifting)
 end
 
----Reads the motor, load, drive train, axles, traction, chassis and overload
+---Reads the motor, load, drive train, tow bar, axles, traction, chassis and overload
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table groups groups of the machine view by title
@@ -1142,12 +1207,25 @@ local function readDrive(vehicle, spec, groups)
     end
     local kinds = {[RMS_Drivetrain.PARK_KIND.LEVER] = "lever", [RMS_Drivetrain.PARK_KIND.AUTOMATIC] = "automatic",
         [RMS_Drivetrain.PARK_KIND.AIR_VALVE] = "air"}
+    local parkBrake = not drive.parkBrake and "off" or RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and "on" or "released by the bar"
     table.insert(rows, itemsRow("Park brake", RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
-        and {item("brake", drive.parkBrake and "on" or "off"), item("kind", kinds[drive.parkKind])} or {item("", "left to the game, option off")}))
+        and {item("brake", parkBrake), item("kind", kinds[drive.parkKind])} or {item("", "left to the game, option off")}))
+    local bar = RMS_TowBar.getLinkingBar(vehicle)
+    if bar ~= nil then
+        local barSpec = bar[RMS_TowBar.SPEC_TABLE_NAME]
+        local other = bar:getRootVehicle()
+        if other == vehicle then
+            other = barSpec.link.vehicle:getRootVehicle()
+        end
+        table.insert(rows, itemsRow("Tow bar", {item("other end", other:getFullName()),
+            item("towed", barSpec.towedVehicle ~= nil and barSpec.towedVehicle:getFullName() or "nobody"),
+            item("bar", string.format("%.0f kg", getMass(bar.rootNode) * 1000))}))
+    end
     local axles = {}
     for _, axle in ipairs(RMS_Drivetrain.getAxleRatios(vehicle)) do
-        table.insert(axles, item(axle.label, string.format("%s, up to %.2f", axle.ratio ~= nil and string.format("%.2f to 1", axle.ratio) or "standing",
-            axle.cap)))
+        table.insert(axles, item(axle.label, string.format("%s, %s, torque %.0f/%.0f %%",
+            axle.ratio ~= nil and string.format("%.2f to 1", axle.ratio) or "standing",
+            axle.cap > 0 and string.format("up to %.2f", axle.cap) or "held", axle.share * 100, (1 - axle.share) * 100)))
     end
     if #axles > 0 then
         table.insert(rows, itemsRow("Axles", axles))
@@ -1161,16 +1239,8 @@ local function readDrive(vehicle, spec, groups)
         or string.format("%d, last -%.1f km/h", impacts, spec.terrainImpacts.lastSpeedLoss)),
         item("steering play", string.format("%.1f°", chassis.steerPlay or 0)), item("pull", string.format("%.1f°", chassis.steerPull or 0))}))
 
-    local wearScale = RMS_Config.CORE.BASE_SYSTEMS_WEAR / RMS_Config.CORE.REFERENCE_SYSTEMS_WEAR
-    local warning = RMS_Config.CORE.AVG_STRESS_WARNING_THRESHOLD * wearScale
-    local overloads = {}
-    for _, system in ipairs(SYSTEMS) do
-        local stats = spec.factorStats[system.key]
-        if stats ~= nil and stats._avgStress ~= nil and stats._avgStress > 0 then
-            table.insert(overloads, item(getSystemName(system, spec.isElectricVehicle):lower(), pct(stats._avgStress / warning) .. " of the warning"))
-        end
-    end
-    table.insert(rows, itemsRow("Overload", #overloads > 0 and overloads or {item("", "none")}))
+    table.insert(rows, itemsRow("Overload", {item("", spec.overloadLevel > 0
+        and pct(spec.overloadLevel / RMS_Config.CORE.AI_WORKER.SLOW_DOWN_LEVEL) .. " of what slows a helper" or "none")}))
     groups["Drive"] = {rows = rows}
 end
 
@@ -1185,7 +1255,10 @@ local function readWorkRows(vehicle, spec, groups)
         local effect = spec.activeEffects.HARVEST_GRAIN_LOSS
         local loss = math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.CORE.HARVEST_FACTOR_DATA.MAX_GRAIN_LOSS)
         local harvestLoad = vehicle.spec_rmsHarvestLoad
-        local load = harvestLoad ~= nil and harvestLoad.askedLoad or nil
+        local load = harvestLoad ~= nil and harvestLoad.cropLoad or nil
+        if load ~= nil and harvestLoad.isMotionApart then
+            load = load + RMS_HarvestLoad.getPropulsionPower(vehicle) * RMS_Fluids.KW_TO_HP / state.enginePowerHp
+        end
         local items = {item("kind", state.kind or RMS_Drivetrain.getHarvestKind(vehicle)),
             item("measured by", state.source == "rh" and "Realistic Harvesting" or "RMS"),
             item("engine carries", load ~= nil and pct(load) or "no harvest")}
@@ -1209,7 +1282,7 @@ local function readWorkRows(vehicle, spec, groups)
         if header ~= nil then
             table.insert(items, item("driven", drive.isTurning and string.format("%.0f kW", drive.powerW / 1000) or "stopped"))
         end
-        table.insert(items, item("starts", tostring(drive.starts)))
+        table.insert(items, item("starts", string.format("%d since the slip clutch was fitted", drive.starts)))
         if drive.starts > 0 then
             table.insert(items, item("last start", string.format("%s speed, %.0f kJ", pct(drive.lastStartShare), drive.lastStartJ / 1000)))
         end
@@ -1224,7 +1297,7 @@ local function readWorkRows(vehicle, spec, groups)
         if spec.systems.pto.enabled then
             table.insert(items, item("power", string.format("%.0f kW", spec.ptoPower)))
             table.insert(items, item("used", pct(spec.ptoUtilization)))
-            table.insert(items, item("engagements", tostring(spec.ptoEngagementCount)))
+            table.insert(items, item("engagements", getPtoEngagements(spec)))
         end
         table.insert(rows, itemsRow("PTO", items))
     end
@@ -1338,7 +1411,7 @@ local function readMachine(vehicle, spec, reading, readCodes)
     for _, group in ipairs(RMS_DebugReading.GROUPS) do
         local read = groups[group.title]
         if read ~= nil then
-            table.insert(reading.machine, {title = group.title, column = group.column, note = read.note or "", rows = read.rows})
+            table.insert(reading.machine, {title = group.title, column = group.column, rows = read.rows})
         end
     end
 end
@@ -1422,11 +1495,11 @@ local SCHEMA = {fields = {
         {"progressText", "string"}, {"repairs", STRINGS}, {"inspections", STRINGS},
         {"renewed", {list = {fields = {{"name", "string"}, {"from", "float"}, {"to", "float"}}}}},
         {"serviceTo", {list = {fields = {{"name", "string"}, {"from", "float"}, {"to", "float"}}}}}}}},
-    {"machine", {list = {fields = {{"title", "string"}, {"column", "byte"}, {"note", "string"},
+    {"machine", {list = {fields = {{"title", "string"}, {"column", "byte"},
         {"rows", {list = {fields = {{"label", "string"}, {"kind", "byte"}, {"items", ITEMS}, {"net", "float"}, {"unit", "string"},
         {"flows", {list = {fields = {{"name", "string"}, {"value", "float"}}}}},
         {"gauges", {list = {fields = {{"label", "string"}, {"share", "float"}, {"value", "string"}, {"note", "string"}, {"alert", "bool"}}}}},
-        {"caption", "string"}, {"level", "float"}, {"due", "float"}, {"left", "string"}, {"overdue", "bool"}}}}}}}}}
+        {"caption", "string"}, {"remaining", "float"}, {"left", "string"}, {"overdue", "bool"}}}}}}}}}
 }}
 
 local EMPTY = {string = "", float = 0, byte = 0}

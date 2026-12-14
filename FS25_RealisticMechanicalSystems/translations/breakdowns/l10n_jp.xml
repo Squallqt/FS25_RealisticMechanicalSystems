@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="ブレーキ操作機構"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="トレーラーブレーキバルブ"/>
         <text name="rms_breakdowns_part_park_brake" text="駐車ブレーキ"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="パーキングブレーキ制御"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="フロントアクスル高さセンサー"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="フロントアクスルサスペンションシリンダー"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="自動操舵の車輪角センサー"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="バルブレバーセンサー"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="ISOBUS制御ユニット"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="ヘッダークラッチ"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="排出オーガーソレノイド"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="ハブベアリングとオイルシール"/>
         <text name="rms_breakdowns_part_alternator" text="オルタネーター"/>
         <text name="rms_breakdowns_part_starter" text="スターター"/>
@@ -228,6 +236,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="不良"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="システムは正常に作動していますが、点検で不良部品が見つかりました。この部品には安全上の余裕が残っていないため、突然の故障を避けるには予防交換を推奨します。"/>
         <text name="rms_breakdowns_dead_battery_message" text="バッテリー電力不足"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="補機バッテリー電力不足"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="システムは正常に作動していますが、応急修理だけに依存しています。負荷時の故障を避けるため、できるだけ早く部品を完全に交換することを推奨します。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="ターボチャージャーのベアリングが摩耗しています。かすかなヒューという音が聞こえ、高回転時にわずかな出力低下が生じます。"/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="ターボチャージャーのシールからもれています。明らかな出力低下と燃料消費量の増加が生じます。"/>
@@ -337,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="駐車ブレーキに中度の不具合が発生しています。解除後もはっきりと引きずり、機械の動きを妨げます。"/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="駐車ブレーキに重度の不具合が発生しています。解除後も半分作動したままになり、機械の動きを強く妨げます。"/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="駐車ブレーキが完全に故障しています。解除できなくなり、作動中と同じように機械を止めたままにします。"/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="パーキングブレーキ制御の故障。停止時にブレーキが自動でかからなくなりましたが、手動ではかかります。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="フロントアクスル高さセンサーの故障。サスペンションがロックし、前輪が動かなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="フロントアクスルサスペンションシリンダーの漏れが始まっています。停車中に前部が沈みます。"/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="フロントアクスルサスペンションシリンダーの漏れ。走行中も前部がストッパーに当たったままです。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="自動操舵の車輪角センサーの故障。自動操舵が作動しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="バルブレバーセンサーの故障。油圧機能がレバーに反応しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="ISOBUS制御ユニットの故障。ISOBUSで接続した作業機が始動しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="ヘッダークラッチの故障。ヘッダーと収穫が始動しなくなりました。故障コードが記録されました。"/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="排出オーガーソレノイドの故障。オーガーが展開しなくなりました。故障コードが記録されました。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="ハブベアリングとオイルシールが軽度に摩耗しています。機械抵抗がわずかに増え、通常とは異なる作動音が生じる場合があります。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="ハブベアリングとオイルシールが中度に摩耗しています。まさつが明らかに増え、異音が大きくなり、機械効率が低下します。"/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="ハブベアリングとオイルシールが重度に摩耗しています。まさつと異音が大きく、負荷時に実際に焼き付くおそれがあります。"/>
@@ -820,7 +838,11 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="清選ファンとシーブ"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="エレベーターとコンベヤー"/>
         <text name="rms_breakdowns_harvest_failure_message" text="収穫不能：収穫部品が壊れています"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="自動操舵は使用できません：車輪角センサー"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS：作業機と通信できません"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="ヘッダークラッチ故障"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="詰まり：収穫が停止しました"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="金属探知機が作動：収穫が停止しました"/>
         <text name="rms_breakdowns_chopper_failure_message" text="チョッパー故障：わらが列状に落ちます"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="駆動ベルトが摩耗し始めています。負荷がかかると少し滑ります。"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="駆動ベルトが中度に摩耗しています。負荷で回転が落ちる部品があり、回転数警報でときどき収穫が止まります。"/>
@@ -880,7 +902,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="フィードロールに重大な不具合が発生しています。機械に何も入りません：収穫できません。"/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="金属・石探知機に初期の不具合があります。誤警報でときどき送り込みが止まります。"/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="金属・石探知機に中度の不具合があります。不要な停止が続きます。"/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="金属・石探知機が故障しています。何も検知しなくなり、石がナイフに届いて摩耗がはるかに速くなります。"/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="金属・石探知機が故障しています。作動したままになり送り込みを固定するため、収穫できません。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="カッターヘッドが摩耗し始めています。わずかに揺れ、必要動力が少し増えます。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="カッターヘッドが中度に摩耗しています。ローターのバランスが崩れ、必要動力が増えます。"/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="カッターヘッドが重度に摩耗しています。ナイフ取付部にひびがあります：必要動力の増加と詰まり。"/>

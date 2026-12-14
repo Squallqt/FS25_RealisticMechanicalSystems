@@ -4,8 +4,8 @@
     <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
 
     <Parameters>
-        <Parameter name="heat" target="heat" type="float4" group="base" defaultValue="0.0 0.0 0.0 0.0" minValue="0.0 0.0 0.0 0.0" maxValue="1.0 100000.0 100000.0 0.0" description="X - rms image shift of a far background, in screen heights\nY, Z - how far the gas has carried the eddies along the camera right and up axes (m)"/>
-        <Parameter name="heatOutlet" target="heatOutlet" type="float4" group="base" defaultValue="0.0 0.0 0.0 0.0" minValue="-100000.0 -100000.0 0.0 0.0" maxValue="100000.0 100000.0 0.0 0.0" description="X, Y - outlet the eddies stay on, along the camera right and up axes (m)"/>
+        <Parameter name="heat" target="heat" type="float4" group="base" defaultValue="0.0 0.0 0.0 0.0" minValue="0.0 0.0 0.0 0.0" maxValue="1.0 1.0 0.0 0.0" description="X - rms image shift of a far background, in screen heights\nY - share of the turn of the first set of eddies gone by, the second half a turn away"/>
+        <Parameter name="heatEddies" target="heatEddies" type="float4" group="base" defaultValue="0.0 0.0 0.0 0.0" minValue="-100000.0 -100000.0 -100000.0 -100000.0" maxValue="100000.0 100000.0 100000.0 100000.0" description="X, Y - where the gas has carried the first set of eddies, along the camera right and up axes (m)\nZ, W - the second set"/>
     </Parameters>
     <UvUsages/>
     <LodLevel startDistance="0">
@@ -14,11 +14,11 @@
 <![CDATA[
 /*
     heat.x - rms image shift of a far background, in screen heights
-    heat.yz - how far the gas has carried the eddies along the camera right and up axes (m)
-    heatOutlet.xy - outlet the eddies stay on, along the camera right and up axes (m)
+    heat.y - share of the turn of the first set of eddies gone by, the second half a turn away
+    heatEddies.xy, heatEddies.zw - where the gas has carried each set of eddies, along the camera right and up axes (m)
 */
     float4 heat;
-    float4 heatOutlet;
+    float4 heatEddies;
 ]]>
             </CodeInjection>
             <CodeInjection position="LIB_FUNCTION_FS">
@@ -35,6 +35,14 @@ float getHeatEddy(float2 position){
     float c = frac(sin(dot(cell + float2(0.0, 1.0), float2(12.9898, 78.233))) * 43758.5453);
     float d = frac(sin(dot(cell + float2(1.0, 1.0), float2(12.9898, 78.233))) * 43758.5453);
     return lerp(lerp(a, b, blend.x), lerp(c, d, blend.x), blend.y) - 0.5;
+}
+
+// direction the eddies of 2.5 cm and 7.5 cm bend light in
+float2 getHeatDirection(float2 plane){
+    float2 fine = plane * 40.0;
+    float2 coarse = plane * 13.333333;
+    return float2(getHeatEddy(fine) + getHeatEddy(coarse + float2(37.2, 11.7)),
+                  getHeatEddy(fine + float2(19.4, 53.1)) + getHeatEddy(coarse + float2(71.9, 5.3)));
 }
 
 // share of the gas in front of what is drawn at this screen position: none before the sprite, all of it past the blob
@@ -66,12 +74,12 @@ float getHeatBehind(float2 coord, float ownEyeZ, float halfDepth){
     float3 mPosition = getWorldPosition(In);
     float2 mPlane = float2(dot(mPosition, float3(invViewMatrix[0][0], invViewMatrix[1][0], invViewMatrix[2][0])),
                            dot(mPosition, float3(invViewMatrix[0][1], invViewMatrix[1][1], invViewMatrix[2][1])));
-    // eddies of 2.5 cm, and of 7.5 cm drifting at 0.6 of the gas speed
-    mPlane -= object.heatOutlet.xy;
-    float2 mFine = (mPlane - object.heat.yz) * 40.0;
-    float2 mCoarse = (mPlane - 0.6 * object.heat.yz) * 13.333333;
-    float2 mDirection = float2(getHeatEddy(mFine) + getHeatEddy(mCoarse + float2(37.2, 11.7)),
-                               getHeatEddy(mFine + float2(19.4, 53.1)) + getHeatEddy(mCoarse + float2(71.9, 5.3)));
+
+    // two sets of eddies ride the gas, each hidden by the other when it starts again
+    float mOther = abs(2.0 * object.heat.y - 1.0);
+    float2 mDirection = (1.0 - mOther) * getHeatDirection(mPlane - object.heatEddies.xy) + mOther * getHeatDirection(mPlane - object.heatEddies.zw);
+    // the blend keeps the strength of one set
+    mDirection /= sqrt((1.0 - mOther) * (1.0 - mOther) + mOther * mOther);
 
     // 3.2 brings the rms of the two layers to 1
     float2 mScreen = float2(viewportSize.x, viewportSize.y);

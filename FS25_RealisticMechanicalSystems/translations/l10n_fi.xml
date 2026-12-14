@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Liikkuva korjaamo 24/7"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Määrittää, onko liikkuva korjaamo käytettävissä kaikkina vuorokaudenaikoina."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Korjaamojen rajoitukset"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Määrittää, rajoittaako varustus liikkuvaa ja omaa korjaamoa: elektroniikka vaatii kytketyn vianmäärityslaitteen, eikä liikkuva korjaamo tee raskasta purkamista tai suurjännitetöitä. Huollot ovat aina mahdollisia."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Määrittää, rajoittaako varustus liikkuvaa ja omaa korjaamoa: elektroniikka vaatii vianmäärityskärryn laitteineen korjaamon alueella, eikä liikkuva korjaamo tee raskasta purkamista tai suurjännitetöitä. Huollot ovat aina mahdollisia."/>
         <text name="rms_ownWorkshopAvailable_label" text="Oma korjaamo 24/7"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Määrittää, onko oma korjaamosi auki kaikkina vuorokaudenaikoina."/>
         <text name="rms_instantInspection_label" text="Välitön tarkastus"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Valmistumisaika"/>
         <text name="rms_ws_label_total_estimate" text="Arvioitu yhteensä"/>
         <text name="rms_ws_button_configure_repair" text="Määritä korjaus"/>
-        <text name="rms_ws_info_inspection_reveals" text="Tarkastus tai huolto voi todeta lisää vikoja."/>
+        <text name="rms_ws_info_inspection_reveals" text="Tarkastus voi todeta lisää vikoja."/>
         <text name="rms_ws_status_ready_title" text="Korjaamo valmis"/>
         <text name="rms_ws_status_ready_hint" text="Valitse toimenpide. Vaihtoehdot, osat ja hinta vahvistetaan ennen aloitusta."/>
         <text name="rms_ws_status_closed_hint" text="Toimenpiteitä voi tilata klo %s ja %s välillä."/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Käyttötunnit"/>
         <text name="rms_odometer_label" text="Matkamittarilukema"/>
         <text name="rms_odometer_not_recorded" text="Ei kirjattu"/>
-        <text name="rms_ws_label_service" text="Huoltotaso"/>
+        <text name="rms_ws_label_service" text="Huolto"/>
         <text name="rms_ws_label_condition" text="Kunto"/>
         <text name="rms_ws_label_reliability" text="Luotettavuus"/>
         <text name="rms_reliability_average" text="Keskitasoinen"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Lanseerausvuosi tuntematon"/>
         <text name="rms_shop_category_maintenance" text="Huolto"/>
         <text name="rms_owner_care_careful" text="Huolellinen huolto"/>
-        <text name="rms_owner_care_regular" text="Säännöllinen huolto"/>
+        <text name="rms_owner_care_irregular" text="Epäsäännöllinen huolto"/>
         <text name="rms_owner_care_neglected" text="Laiminlyöty huolto"/>
         <text name="rms_ws_label_maintenance_count" text="Tehdyt huollot"/>
         <text name="rms_ws_label_overhaul_count" text="Tehdyt peruskorjaukset"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="Viimeisin huolto"/>
         <text name="rms_ws_task_inspection" text="Tarkastus"/>
         <text name="rms_ws_task_overhaul" text="Peruskorjaus"/>
-        <text name="rms_ws_info_no_breakdowns" text="Ei todettuja vikoja. Tarkastus tai huolto toteaa viat, joita kone ei vielä näytä."/>
-        <text name="rms_ws_info_warning_unidentified" text="Varoitusvalo palaa: vika on todettava. Tarkastus tai huolto toteaa sen, minkä jälkeen sen voi korjata."/>
+        <text name="rms_ws_info_no_breakdowns" text="Ei todettuja vikoja. Tarkastus toteaa viat, joita kone ei vielä näytä."/>
+        <text name="rms_ws_info_warning_unidentified" text="Varoitusvalo palaa: vika on todettava. Tarkastus toteaa sen, minkä jälkeen sen voi korjata."/>
         <text name="rms_ws_faults_none_title" text="Ei todettuja vikoja"/>
-        <text name="rms_ws_faults_none_hint" text="Tarkastus tai huolto toteaa viat, joita kone ei vielä näytä."/>
+        <text name="rms_ws_faults_none_hint" text="Tarkastus toteaa viat, joita kone ei vielä näytä."/>
         <text name="rms_ws_faults_warning_title" text="Vika on todettava"/>
-        <text name="rms_ws_faults_warning_hint" text="Varoitusvalo palaa. Tarkastus tai huolto toteaa vian, minkä jälkeen sen voi korjata."/>
+        <text name="rms_ws_faults_warning_hint" text="Varoitusvalo palaa. Tarkastus toteaa vian, minkä jälkeen sen voi korjata."/>
         <text name="rms_ws_reason_repair_unselected" text="Yhtään vikaa ei ole valittu. Valitse korjattavat viat kohdassa Vianmääritys ja arvio."/>
         <text name="rms_ws_reason_overhaul_none" text="Mekaaninen peruskorjaus kunnostaa alle 50 % kunnossa olevat järjestelmät. Tässä koneessa ei ole yhtään."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Liikkuva korjaamo ei tee maalausta. Se tehdään jälleenmyyjällä."/>
         <text name="rms_ws_reason_refill_dealer" text="Vain jälleenmyyjä tekee nesteiden täydennyksen. Muualla se tehdään kanisterilla."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Käytä varusteltua korjaamoa."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Kytke kärryn vianmäärityslaite koneeseen."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Tuo vianmäärityskärry ja sen laite korjaamon alueelle. Vianmäärityskärry: kaupan Huolto-luokka."/>
+        <text name="rms_workshop_diagnostic_busy" text="Valitse tämä kone vianmäärityslaitteessa tai tuo toinen vianmäärityskärry."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektroninen diagnostiikka vaaditaan"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Kärryn vianmäärityslaite kytketty toiseen koneeseen"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Purkaminen tai erikoistyökalut vaaditaan"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Suurjännitepätevä asentaja vaaditaan"/>
         <text name="rms_ws_status_in_progress_format" text="%s käynnissä %s asti"/>
@@ -253,20 +256,19 @@
         <text name="rms_spec_state_repair" text="Korjaus"/>
         <text name="rms_spec_state_refill" text="Täydennys"/>
         <text name="rms_spec_state_recommended" text="Suositeltu"/>
-        <text name="rms_spec_state_required" text="Vaadittu"/>
+        <text name="rms_spec_state_due_soon" text="Pian"/>
         <text name="rms_spec_state_inspection" text="Tarkastus"/>
         <text name="rms_spec_state_maintenance" text="Huolto"/>
         <text name="rms_spec_state_overhaul" text="Peruskorjaus"/>
         <text name="rms_spec_state_bodywork" text="Maalaus"/>
         <text name="rms_spec_state_remap" text="Moottoriohjelmointi"/>
         <text name="rms_spec_state_overdue" text="Myöhässä"/>
-        <text name="rms_spec_state_optimal" text="Optimaalinen"/>
+        <text name="rms_spec_state_up_to_date" text="Ajan tasalla"/>
         <text name="rms_spec_state_bad" text="Huono"/>
         <text name="rms_spec_state_excellent" text="Erinomainen"/>
         <text name="rms_spec_state_good" text="Hyvä"/>
-        <text name="rms_spec_state_service_good" text="Hyvä"/>
-        <text name="rms_spec_state_normal" text="Normaali"/>
-        <text name="rms_spec_state_terrible" text="Surkea"/>
+        <text name="rms_spec_state_fair" text="Kohtalainen"/>
+        <text name="rms_spec_state_terrible" text="Erittäin huono"/>
         <text name="rms_spec_state_unknown" text="Tuntematon"/>
         <text name="rms_spec_part_types_used" text="Käytetty"/>
         <text name="rms_spec_part_types_aftermarket" text="Tarvike"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="Venttiilit, ruiskut, termostaatti"/>
         <text name="rms_ws_levels_checks_done" text="Tehty"/>
         <text name="rms_ws_levels_fault_search" text="Vianetsintä"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Kuten vakiotarkastus"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ilman vikakoodien lukua"/>
-        <text name="rms_ws_levels_included" text="Sisältyy"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Näkyvät viat ja vikakoodit"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Näkyvät viat ilman vikakoodeja"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Näkyvät viat ja sähköpiirit"/>
+        <text name="rms_ws_levels_visual_codes" text="Silmin ja koodit"/>
+        <text name="rms_ws_levels_visual" text="Silmin"/>
+        <text name="rms_ws_levels_visual_circuits" text="Silmin ja piirit"/>
         <text name="rms_ws_quote_included" text="Sisältyy"/>
-        <text name="rms_ws_levels_mechanical" text="Mekaaniset"/>
         <text name="rms_ws_levels_every_level" text="Joka tasolla: jäähdyttimen puhdistus ja voitelu."/>
         <text name="rms_ws_quality_part_wear" text="Osan kuluminen"/>
         <text name="rms_ws_quality_factory_kept" text="Tehdastakuu säilyy"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="Arviot"/>
         <text name="rms_ws_inspection_measures" text="Mittaukset"/>
         <text name="rms_ws_inspection_assessed" text="Arvioitu"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Myös huolto tekee tämän vianetsinnän, kuten vakiotarkastus."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Huolto toteaa vain sen, mikä näkyy, ja sen, mitä se tarkastaa."/>
         <text name="rms_ws_quote_title" text="Tarjouksen erittely"/>
         <text name="rms_ws_quote_empty_title" text="Tarjouksesi näkyy tässä"/>
         <text name="rms_ws_quote_empty_text" text="Valitse toimenpide luettelosta"/>
@@ -469,7 +473,7 @@
         <text name="rms_ws_diag_worn_title" text="Kuluneet osat · viimeisin täysi tarkastus"/>
         <text name="rms_ws_quote_oil_filter" text="Öljynsuodatin"/>
         <text name="rms_bodywork_touchup" text="Maalin paikkaukset"/>
-        <text name="rms_bodywork_full" text="Täysi uudelleenmaalaus"/>
+        <text name="rms_bodywork_full" text="Kokomaalaus"/>
         <text name="rms_bodywork_colors_title" text="Ajoneuvon värit"/>
         <text name="rms_bodywork_wear" text="Maalivauriot"/>
         <text name="rms_bodywork_unavailable" text="Ei käytettävissä"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Säätö: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Ennakoiva vaihto korjaamolla"/>
         <text name="rms_report_overall_assessment_title" text="Kokonaiskunnon arviointi"/>
-        <text name="rms_report_overall_assessment_condition" text="Kuntotaso"/>
         <text name="rms_report_recommendations_title" text="Johtopäätökset ja suositukset"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Aktiiviset viat havaittu. Kaikkien aktiivisten vikojen standardikorjaus on suositeltavaa."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Viallisia kulutustarvikkeita havaittu. Toista huolto niiden vaihtamiseksi."/>
         <text name="rms_report_recommendation_defective_parts" text="Viallisia vaihto-osia havaittu: %s. Ennaltaehkäisevä vaihto on suositeltavaa äkillisen vian välttämiseksi."/>
         <text name="rms_report_recommendation_quick_fix" text="Tilapäiskorjauksia havaittu: %s. Vakiovaihto suositellaan tekemään mahdollisimman pian."/>
-        <text name="rms_report_recommendation_service_due" text="Huoltovälin raja saavutettu. Suorita huolto."/>
+        <text name="rms_report_recommendation_service_due" text="Huolto lähestyy. Varaudu siihen."/>
         <text name="rms_report_recommendation_service_urgent" text="Huoltoväli on ylitetty. Suorita huolto kiireellisesti!"/>
         <text name="rms_report_recommendation_system_overhaul" text="Järjestelmä %s: kriittistä heikkenemistä havaittu. Suorita osittainen peruskorjaus."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Järjestelmä %s: vikaantumisriski on kohonnut. %s huolto säätää sen uudelleen ja pienentää riskiä."/>
         <text name="rms_report_recommendation_overhaul" text="Pääkomponenttien heikkenemistä havaittu. Suorita peruskorjaus."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Liian kuormittavan käytön merkkejä havaittu. Paranna käyttöolosuhteita."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Kone on kulunut tavallista nopeammin. Syyt ovat tässä raportissa."/>
         <text name="rms_report_recommendation_all_ok" text="Ei erityisiä suosituksia. Ajoneuvo on käyttökunnossa."/>
-        <text name="rms_report_state_optimal" text="Optimaalinen"/>
-        <text name="rms_report_state_normal" text="Normaali"/>
         <text name="rms_report_state_not_available" text="Ei saatavilla"/>
-        <text name="rms_report_state_degraded" text="Heikentynyt"/>
-        <text name="rms_report_state_impaired" text="Vahingoittunut"/>
-        <text name="rms_report_state_critical" text="Kriittinen"/>
         <text name="rms_report_risk_low" text="Alhainen"/>
         <text name="rms_report_risk_moderate" text="Kohtalainen"/>
         <text name="rms_report_risk_high" text="Korkea"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="Tärinä"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tukkeutunut hydraulisuodatin"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tukkeutunut vaihteistosuodatin"/>
-        <text name="rms_report_wear_lights" text="Valot päällä"/>
         <text name="rms_report_wear_braking" text="Jarrutus raskaalla kuormalla"/>
         <text name="rms_report_wear_terrain_impact" text="Maaston iskut"/>
         <text name="rms_report_wear_cold_fuel" text="Kylmä polttoaine"/>
         <text name="rms_report_wear_full_injection" text="Ruiskutus täydellä kuormalla"/>
         <text name="rms_report_wear_deep_discharge" text="Syväpurkautunut akku"/>
-        <text name="rms_report_wear_high_draw" text="Akku kovalla kuormituksella"/>
         <text name="rms_report_wear_battery_heat" text="Akku ylikuumenee"/>
         <text name="rms_report_wear_lubrication" text="Voitelu myöhässä"/>
         <text name="rms_report_wear_pto_overload" text="Voimanoton ylikuormitus"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="Huoltoväli ylitetty"/>
         <text name="rms_report_wear_engine_overload" text="Moottorin ylikuormitus"/>
         <text name="rms_report_wear_cold_engine" text="Kylmä moottori"/>
-        <text name="rms_report_wear_fluid_level" text="Nestetaso alhaalla"/>
         <text name="rms_report_wear_engine_overheat" text="Moottorin ylikuumeneminen"/>
         <text name="rms_report_wear_lugging" text="Moottorin alikierrosrasitus"/>
         <text name="rms_report_wear_wheel_slip" text="Pyörän luistaminen"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="Rasvattu"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Paineilmapuhallin"/>
         <text name="rms_air_blower_no_vehicle" text="Ei ajoneuvoa puhdistusalueella"/>
         <text name="rms_air_blower_function" text="Käytetään jäähdyttimien ja ilmansuodattimien puhdistukseen"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s ei tarvitse puhdistusta"/>
         <text name="rms_jumper_cables_name" text="Käynnistyskaapelit"/>
         <text name="rms_jumper_cables_function" text="Käytetään kahden akun yhdistämiseen ja ajoneuvon käynnistämiseen tyhjällä akulla"/>
+        <text name="rms_tow_bar_name" text="Hinaustanko"/>
+        <text name="rms_tow_bar_function" text="Hinaustangolla voidaan hinata rikkoutunut ajoneuvo."/>
         <text name="rms_jumper_cables_action" text="Käynnistyskaapelit"/>
         <text name="rms_jumper_cables_connect" text="Kytke kaapelit"/>
         <text name="rms_jumper_cables_disconnect" text="Irrota kaapelit"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="Pesu"/>
         <text name="rms_sell_dialog_deposit_refund" text="Vakuuden palautus"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systems -modissa koneesi kuluvat ja hajoavat kuten oikeat koneet. Kolme sääntöä riittää, jotta voit pelata ilman jatkuvia vikoja:&#10;&#10;1. Huolla ajallaan. Pelivalikon Koneiden hallintapaneeli näyttää jokaisen koneen seuraavan huollon.&#10;2. Valmistele koneesi joka päivä. Pidä %s painettuna koneen lähellä tarkistaaksesi sen: nestetasot, jäähdytin, ilmasuodatin, rasvaus. Puhdista jäähdytin ja ilmasuodatin paineilmapuhaltimella ja rasvaa koneet rasvaruiskulla. Myös työkoneet ja perävaunut täytyy rasvata: Koneiden hallintapaneeli näyttää, mitkä ovat vuorossa. Paineilmapuhallin, rasvaruisku ja rasvapatruunat löytyvät kaupan Huolto-luokasta.&#10;3. Säästä koneitasi: ylikuormitus, ylikuumeneminen, työskentely kylmällä moottorilla ja pyörien luisto kuluttavat niitä.&#10;&#10;Jos peli tuntuu liian vaikealta, kasvata Ajoneuvon käyttöikä- ja Huoltojen väli -asetuksia Koneiden hallintapaneelin RMS-ASETUKSET-välilehdellä."/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systems -modissa koneesi kuluvat ja hajoavat kuten oikeat koneet. Kolme sääntöä riittää, jotta voit pelata ilman jatkuvia vikoja:&#10;&#10;1. Huolla ajallaan. Pelivalikon Koneiden hallintapaneeli näyttää jokaisen koneen seuraavan huollon.&#10;2. Valmistele koneesi joka päivä. Pidä %s painettuna koneen lähellä tarkistaaksesi sen: nestetasot, jäähdytin, ilmasuodatin, rasvaus. Puhdista jäähdytin ja ilmasuodatin paineilmapuhaltimella ja rasvaa koneet rasvaruiskulla. Myös työkoneet ja perävaunut täytyy rasvata: Koneiden hallintapaneeli näyttää, mitkä ovat vuorossa. Paineilmapuhallin, rasvaruisku, rasvapatruunat ja vianmäärityskärry, jonka lisävarusteena on vianmäärityslaite, löytyvät kaupan Huolto-luokasta.&#10;3. Säästä koneitasi: ylikuormitus, ylikuumeneminen, työskentely kylmällä moottorilla ja pyörien luisto kuluttavat niitä.&#10;&#10;Jos peli tuntuu liian vaikealta, kasvata Ajoneuvon käyttöikä- ja Huoltojen väli -asetuksia Koneiden hallintapaneelin RMS-ASETUKSET-välilehdellä."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Vianmäärityskärry"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Telwin-laturi vaunussa, 150 A 12 V:n ja 80 A 24 V:n jännitteellä. Kytke se ajoneuvon lähelle ladataksesi akkua sen vastaanottamalla virralla tai antaaksesi käynnistysapua (START, 200 A 12 V:n jännitteellä). Lataus seuraa pelin ajan nopeutta."/>
+        <text name="rms_charger_function" text="Doctor Charge 155 Connect -laturi 12 ja 24 V:n akuille, käynnistysavulla. Lisävarusteena Jaltest-vianmäärityslaite."/>
         <text name="rms_diagnostic_configuration" text="Vianmäärityslaite"/>
         <text name="rms_configuration_reversibleFan" text="Suunnanvaihtotuuletin"/>
         <text name="rms_diagnostic_open" text="Käytä vianmäärityslaitetta"/>
         <text name="rms_diagnostic_menu" text="Vianmääritysvalikko"/>
-        <text name="rms_diagnostic_menu_connection" text="Kytkentä"/>
         <text name="rms_diagnostic_menu_scan" text="Kaikkien järjestelmien skannaus"/>
+        <text name="rms_diagnostic_menu_measurements" text="Mittaukset"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Huoltotiedot"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBluen tai hiukkassuodattimen kanssa tarvitaan %s-moottoriöljyä."/>
         <text name="rms_diagnostic_connect" text="Yhdistä"/>
         <text name="rms_diagnostic_disconnect" text="Katkaise"/>
-        <text name="rms_diagnostic_licence_end" text="Lisenssi päättyy: %s, vuosi %d"/>
         <text name="rms_diagnostic_licence_expired" text="Lisenssi vanhentunut"/>
         <text name="rms_diagnostic_licence_renew" text="Uusi lisenssi (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisenssi vanhentunut: tämän koodin tekniset tiedot eivät ole enää saatavilla. Uusi lisenssi saadaksesi ne takaisin."/>
-        <text name="rms_diagnostic_connection_hint" text="Valitse kone luettelosta ja napsauta Yhdistä"/>
         <text name="rms_diagnostic_reach" text="Ulottuvuus: %s"/>
         <text name="rms_diagnostic_no_machine" text="Ei tilan konetta 4 m:n säteellä kärrystä"/>
         <text name="rms_diagnostic_state_ok" text="Valmis kytkettäväksi"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="Liikkeessä: pysäytä kone kytkeäksesi sen"/>
         <text name="rms_diagnostic_state_electronics" text="Ei ohjausyksikköä: tästä koneesta ei ole mitään luettavaa"/>
         <text name="rms_diagnostic_state_busy" text="Toisen kärryn vianmäärityslaite on kytketty"/>
-        <text name="rms_diagnostic_plug_title" text="Kytkentä: vianmäärityspistoke"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Pistoke:"/>
-        <text name="rms_diagnostic_plug_socket" text="9-napainen Deutsch, J1939-verkko"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Kone:"/>
-        <text name="rms_diagnostic_plug_machine" text="Pysäytettynä"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Luku:"/>
-        <text name="rms_diagnostic_plug_reading" text="Sytytysvirta päällä"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Älä kytke vianmäärityslaitetta liikkuvaan koneeseen."/>
-        <text name="rms_diagnostic_plug_note_power" text="Moottori voi olla sammutettuna: vain koneen akun virtaa ei saa olla katkaistu."/>
         <text name="rms_diagnostic_scan_idle" text="Aloita skannaus lukeaksesi koneen ohjausyksiköt."/>
+        <text name="rms_diagnostic_no_current" text="Mikään ohjausyksikkö ei vastaa: ei virtaa."/>
+        <text name="rms_diagnostic_battery_empty" text="Mikään ohjausyksikkö ei vastaa: akku on tyhjä."/>
         <text name="rms_diagnostic_scan_running" text="Skannaus käynnissä: %d/%d järjestelmää"/>
-        <text name="rms_diagnostic_scan_done" text="Järjestelmien skannaus valmis."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Skannaus keskeytyi: akun virta katkaistiin."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Skannaus keskeytyi: koneesta katkesi virta."/>
         <text name="rms_diagnostic_detected" text="Havaitut järjestelmät: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Jännite: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Ei vikakoodia"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Ei-aktiivinen vikakoodi"/>
         <text name="rms_diagnostic_legend_system_active" text="Aktiivisia vikakoodeja"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Ei aktiivisia vikakoodeja"/>
-        <text name="rms_diagnostic_clear_button" text="Poista koodit"/>
         <text name="rms_diagnostic_warning" text="VAROITUS"/>
         <text name="rms_diagnostic_clear_warning" text="Kaikki vikakoodit poistetaan ohjausyksikön muistista."/>
         <text name="rms_diagnostic_clear_warning_all" text="Kaikki vikakoodit poistetaan kaikkien ohjausyksiköiden muistista."/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Poistetut koodit"/>
         <text name="rms_diagnostic_log_inactive" text="%s, ei-aktiivinen"/>
         <text name="rms_diagnostic_no_scan" text="Ei skannausta"/>
-        <text name="rms_diagnostic_scan_start" text="Aloita skannaus"/>
-        <text name="rms_diagnostic_scan_again" text="Skannaa uudelleen"/>
         <text name="rms_diagnostic_freeze" text="Pysäytyskuvatiedot"/>
         <text name="rms_diagnostic_freeze_date" text="Päivämäärä (viimeisin esiintyminen)"/>
         <text name="rms_diagnostic_freeze_time" text="Kellonaika (viimeisin esiintyminen)"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Moottorin kuormitus"/>
         <text name="rms_diagnostic_freeze_speed" text="Ajoneuvon nopeus"/>
         <text name="rms_diagnostic_help" text="Vikakoodin ohje ja osat"/>
+        <text name="rms_diagnostic_troubleshooting" text="Vikakoodin vianetsintä"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Vika löydetty"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Valot"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Sammuta"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Akun lataus"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Anna jäähtyä"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Huolto"/>
+        <text name="rms_diagnostic_regeneration" text="Hiukkassuodattimen regenerointi"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Regeneroinnin edistyminen"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Hiukkassuodattimen tuhkapitoisuus"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Kone pysäytettynä"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Vaihteisto vapaalla"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Moottori käynnissä"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Jäähdytysnesteen lämpötila yli %s"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerointia ei tarvita."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Automaattinen regenerointi: moottori suorittaa sen itse."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Hiukkassuodatin on täynnä: käynnistä regenerointi."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerointi käynnissä."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Suodatin on puhdistettava tai vaihdettava."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Käynnistä moottori regeneroinnin suorittamiseksi."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Kytke vaihteisto vapaalle regeneroinnin suorittamiseksi."/>
+        <text name="rms_diagnostic_menu_actuation" text="Komponenttien ohjaus"/>
+        <text name="rms_diagnostic_actuation_instruction" text="Paina painikkeita ohjataksesi komponenttia ja tarkista, että se toimii oikein."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Ehto: moottori sammutettuna, kone pysäytettynä."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Ehto: moottori käynnissä, kone pysäytettynä."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Ehto: kone pysäytettynä."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Testin tila"/>
+        <text name="rms_diagnostic_actuation_on" text="Aktivoitu"/>
+        <text name="rms_diagnostic_actuation_off" text="Ei aktiivinen"/>
+        <text name="rms_diagnostic_actuation_activate" text="Aktivoi"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Poista käytöstä"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Vianetsintä oireiden mukaan"/>
+        <text name="rms_diagnostic_menu_system_data" text="Järjestelmän tekniset tiedot"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Kytkentäkaaviot"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Ajoneuvon tekniset tiedot"/>
+        <text name="rms_diagnostic_menu_releases" text="Tekniset tiedotteet ja menettelyt"/>
+        <text name="rms_diagnostic_menu_guides" text="Osien vaihto-ohjeet"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Korjausajat"/>
+        <text name="rms_diagnostic_licence_days" text="Lisenssipäiviä: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktori"/>
+        <text name="rms_diagnostic_category_harvest" text="Korjuukoneet"/>
+        <text name="rms_diagnostic_category_implement" text="Itsekulkevat ja hinattavat työkoneet"/>
+        <text name="rms_diagnostic_manual" text="MANUAALINEN"/>
+        <text name="rms_diagnostic_families" text="Sarjat"/>
+        <text name="rms_diagnostic_all" text="KAIKKI"/>
+        <text name="rms_diagnostic_model_hint" text="Valitse malli luettelosta (Vaihtoehdot: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Järjestelmän valinta"/>
+        <text name="rms_diagnostic_types" text="Tyypit"/>
+        <text name="rms_diagnostic_main_systems" text="PÄÄJÄRJESTELMÄT"/>
+        <text name="rms_diagnostic_special_functions" text="Erikoistoiminnot (pikavalinnat)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Manuaalinen diagnoosi"/>
+        <text name="rms_diagnostic_system_hint" text="Valitse järjestelmä luettelosta ja napsauta Yhdistä (Vaihtoehdot: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Tekniset tiedot"/>
+        <text name="rms_diagnostic_special_hint" text="Valitse erikoistoiminto luettelosta ja napsauta Yhdistä (Vaihtoehdot: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Tilavuus"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viskositeetti"/>
+        <text name="rms_diagnostic_data_quality" text="Laatu"/>
+        <text name="rms_diagnostic_data_low_ash" text="Vähätuhkainen (AdBlue tai hiukkassuodatin)"/>
+        <text name="rms_diagnostic_data_product" text="Tuote"/>
+        <text name="rms_diagnostic_search" text="Hae..."/>
+        <text name="rms_diagnostic_report" text="Raportin esikatselu"/>
+        <text name="rms_diagnostic_detecting" text="JÄRJESTELMIÄ TUNNISTETAAN..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Järjestelmien skannaus valmis. Valitse järjestelmä ja jatka painamalla Yhdistä."/>
+        <text name="rms_diagnostic_collapse_all" text="Kutista kaikki vikakoodit"/>
+        <text name="rms_diagnostic_expand_all" text="Laajenna kaikki vikakoodit"/>
+        <text name="rms_diagnostic_action_hint" text="Valitse haluamasi toiminto"/>
+        <text name="rms_diagnostic_tile_read" text="Vikakoodien luku"/>
+        <text name="rms_diagnostic_tile_clear" text="Vikakoodien poisto"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnoosi"/>
+        <text name="rms_diagnostic_codes_stored" text="Muistiin tallennetut vikakoodit: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Mittausten valinta"/>
+        <text name="rms_diagnostic_measurement_hint" text="Valitse näytettävät mittaukset (Yhteensä: %d / Valittu: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Valitse kaikki mittaukset"/>
+        <text name="rms_diagnostic_groups" text="Ryhmät"/>
+        <text name="rms_diagnostic_group_pressure" text="Paine"/>
+        <text name="rms_diagnostic_group_temperature" text="Lämpötila"/>
+        <text name="rms_diagnostic_group_angular" text="Kulmanopeus"/>
+        <text name="rms_diagnostic_group_voltage" text="Jännite"/>
+        <text name="rms_diagnostic_group_percent" text="Prosentti"/>
+        <text name="rms_diagnostic_group_level" text="Taso"/>
+        <text name="rms_diagnostic_group_speed" text="Nopeus"/>
+        <text name="rms_diagnostic_group_time" text="Aika"/>
+        <text name="rms_diagnostic_initial_conditions" text="Lähtöehdot:"/>
+        <text name="rms_diagnostic_gear_position" text="Vaihteiston asento"/>
+        <text name="rms_diagnostic_gear_neutral" text="Vapaa"/>
+        <text name="rms_diagnostic_gear_engaged" text="Vaihde päällä"/>
+        <text name="rms_diagnostic_machine_type" text="Ajoneuvotyyppi: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Valitse toinen moottorityyppi"/>
+        <text name="rms_diagnostic_technical_release" text="Näytä tekninen tiedote"/>
+        <text name="rms_diagnostic_select_all_services" text="Valitse kaikki huollot"/>
+        <text name="rms_diagnostic_next_service" text="Seuraava huolto: %s, %s kuluttua"/>
+        <text name="rms_diagnostic_step" text="Vaihe %d: %s"/>
+        <text name="rms_diagnostic_information" text="TIEDOT"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Valitse oire luettelosta nähdäksesi, mistä sen syytä etsitään"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Moottori käynnistyy huonosti tai ei käynnisty"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Moottori käy epätasaisesti tai sammuu"/>
+        <text name="rms_diagnostic_symptom_power" text="Moottorista puuttuu tehoa"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Moottori savuttaa valkoista"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Moottori savuttaa mustaa tai harmaata"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Moottoriöljyn kulutus on suuri"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Polttoaineen kulutus on suuri"/>
+        <text name="rms_diagnostic_symptom_knock" text="Moottori nakuttaa"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Moottori ylikuumenee"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Moottoriöljyn paine on matala"/>
+        <text name="rms_diagnostic_symptom_starter" text="Käynnistinmoottori ei pyöritä tai pyörittää hitaasti"/>
+        <text name="rms_diagnostic_symptom_charging" text="Akku ei lataudu"/>
+        <text name="rms_diagnostic_symptom_slip" text="Voimansiirto luistaa tai ei vedä"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Voimansiirtoöljy ylikuumenee"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hydrauliikka on hidas tai ei toimi"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hydrauliöljy ylikuumenee"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Nostolaite ei nosta tai nostaa hitaasti"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Sammuta moottori tätä testiä varten."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Käynnistä moottori tätä testiä varten."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue-paine"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Anna moottorin lämmetä: jäähdytysneste ei ole vielä tarpeeksi lämmintä."/>
         <text name="rms_diagnostic_ecu_label" text="Ohjausyksikkö:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="Vikaantunut osa:"/>
         <text name="rms_diagnostic_repair_time_label" text="Korjausaika:"/>
         <text name="rms_diagnostic_where_label" text="Korjauspaikka:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Liikkuva tai oma korjaamo vianmäärityslaite kytkettynä, tai jälleenmyyjä"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Liikkuva tai oma korjaamo vianmäärityskärryn kanssa, tai jälleenmyyjä"/>
         <text name="rms_diagnostic_where_high_voltage" text="Jälleenmyyjä"/>
         <text name="rms_diagnostic_note_inspection" text="Tämä koodi kertoo, mitä kone mittaa, ei sitä, mikä osa on viallinen: tarkastus löytää sen."/>
         <text name="rms_diagnostic_note_adblue" text="Tämä koodi ilmoittaa AdBlue-säiliön matalasta pinnasta: AdBlue-tankkaus poistaa sen."/>
         <text name="rms_diagnostic_note_uncoded" text="Koneen tarkastus löytää vikaantuneen osan."/>
-        <text name="rms_diagnostic_uncoded" text="Varoitusvalo palaa ilman tallennettua koodia. Mikään anturi ei valvo vikaantunutta osaa."/>
+        <text name="rms_diagnostic_uncoded" text="Varoitusvalo palaa ilman tallennettua koodia."/>
         <text name="rms_diagnostic_uncoded_title" text="Valo ilman koodia"/>
         <text name="rms_diagnostic_error_distance" text="Siirrä kärry alle 4 m:n päähän koneesta."/>
         <text name="rms_diagnostic_error_electronics" text="Tässä koneessa ei ole luettavaa ohjausyksikköä."/>
         <text name="rms_diagnostic_error_busy" text="Toisen kärryn vianmäärityslaite on jo kytketty tähän koneeseen."/>
-        <text name="rms_diagnostic_error_unplugged" text="Kytke vianmäärityslaite ensin koneeseen."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kaapeli ei ole enää kytkettynä tähän koneeseen."/>
+        <text name="rms_diagnostic_error_moved" text="Kaapeli on sillä välin kytketty toiseen koneeseen."/>
+        <text name="rms_diagnostic_plug_confirm" text="Kytketäänkö vianmäärityslaitteen kaapeli koneeseen: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kaapeli on kytketty koneeseen: %s. Kytketäänkö se koneeseen: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Siirry kärryn luo jalan."/>
         <text name="rms_diagnostic_ecu_engine" text="Moottori"/>
         <text name="rms_diagnostic_ecu_inverter" text="Invertteri"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="Sisäinen laturi"/>
         <text name="rms_diagnostic_ecu_transmission" text="Vaihteisto"/>
         <text name="rms_diagnostic_ecu_tractor" text="Keskustietokone"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Nostolaitteen ohjaus"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hydrauliventtiilit"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Kojelauta"/>
+        <text name="rms_diagnostic_ecu_header" text="Leikkuupöydän ohjaus"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Jarrut"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Etuakselin jousitus"/>
+        <text name="rms_diagnostic_ecu_steering" text="Ohjaus"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Valaistus"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Käsinoja"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metallinilmaisin"/>
         <text name="rms_diagnostic_spn_523612" text="Moottorin ECU"/>
         <text name="rms_diagnostic_spn_102" text="Ahtopaine"/>
         <text name="rms_diagnostic_spn_100" text="Moottoriöljyn paine"/>
-        <text name="rms_diagnostic_spn_101" text="Moottorin kampikammion paine"/>
+        <text name="rms_diagnostic_spn_107" text="Moottorin ilmasuodattimen paine-ero"/>
         <text name="rms_diagnostic_spn_cylinder" text="Sytytyskatko sylinterissä %d"/>
         <text name="rms_diagnostic_spn_94" text="Polttoaineen syöttöpaine"/>
         <text name="rms_diagnostic_spn_110" text="Jäähdytysnesteen lämpötila"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue-annostelusuutin"/>
         <text name="rms_diagnostic_spn_3216" text="NOx-anturi ennen katalysaattoria"/>
         <text name="rms_diagnostic_spn_3251" text="Hiukkassuodattimen paine-ero"/>
+        <text name="rms_diagnostic_spn_523470" text="Yhteispaineruiskutuksen paineenrajoitusventtiili"/>
         <text name="rms_diagnostic_spn_524135" text="Hiukkassuodattimen nokikuormitus"/>
         <text name="rms_diagnostic_spn_127" text="Vaihteistoöljyn paine"/>
         <text name="rms_diagnostic_spn_191" text="Voimansiirron ulostuloakselin pyörimisnopeus"/>
         <text name="rms_diagnostic_spn_526" text="Todellinen välityssuhde"/>
         <text name="rms_diagnostic_spn_177" text="Vaihteistoöljyn lämpötila"/>
-        <text name="rms_diagnostic_spn_124" text="Vaihteistoöljyn määrä"/>
         <text name="rms_diagnostic_spn_1762" text="Hydraulipaine"/>
         <text name="rms_diagnostic_spn_2602" text="Hydrauliöljyn määrä"/>
         <text name="rms_diagnostic_spn_1638" text="Hydrauliöljyn lämpötila"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="Invertterin vaihevirtojen epätasapaino"/>
         <text name="rms_diagnostic_spn_9059" text="Ajomoottorin lämpötila"/>
         <text name="rms_diagnostic_spn_9119" text="Suurjänniteakun lämpötila"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Suurjänniteakun varaustila"/>
         <text name="rms_diagnostic_spn_5873" text="Hybridi- tai sähköjärjestelmän ylikuumenemisen merkkivalo"/>
         <text name="rms_diagnostic_spn_9067" text="Ajomoottorin nopeusanturit"/>
         <text name="rms_diagnostic_spn_8585" text="Jännitemuuntimen lähtöjännite"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Katkaise akun virta"/>
         <text name="rms_battery_isolator_restore" text="Kytke akun virta"/>
-        <text name="rms_battery_isolator_open" text="Akun virta on katkaistu. Kytke se takaisin päävirtakytkimestä, jalan ajoneuvon edessä."/>
+        <text name="rms_battery_isolator_open" text="Akun virta on katkaistu. Kytke se takaisin päävirtakytkimestä jalan ja kasvot ajoneuvoon päin."/>
         <text name="rms_battery_isolator_engine_running" text="Sammuta moottori ennen päävirtakytkimen käyttöä."/>
         <text name="rms_battery_isolator_info" text="Akun virta katkaistu"/>
         <text name="rms_diagnostic_spn_4217" text="Vaihteiston vaihtomagneettiventtiili"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="Taka-akselin tasauspyörästön lukon tila"/>
         <text name="rms_diagnostic_spn_4084" text="Venttiilin kara"/>
         <text name="rms_diagnostic_spn_1873" text="Takanostolaitteen asento"/>
+        <text name="rms_diagnostic_spn_1639" text="Puhaltimen nopeus"/>
+        <text name="rms_diagnostic_spn_1894" text="Takavoimanoton kytkentäkomento"/>
+        <text name="rms_diagnostic_spn_4334" text="AdBlue-annostelijan paine"/>
+        <text name="rms_diagnostic_spn_1390" text="Polttoaineventtiilin tulopaine"/>
+        <text name="rms_diagnostic_spn_632" text="Polttoaineen sulkuventtiili"/>
+        <text name="rms_diagnostic_spn_1058" text="Perävaunun jarrupaine"/>
+        <text name="rms_diagnostic_spn_619" text="Seisontajarrun ohjaus"/>
+        <text name="rms_diagnostic_spn_1721" text="Etuakselin korkeus"/>
+        <text name="rms_diagnostic_spn_523902" text="Jousituksen nostokomento"/>
+        <text name="rms_diagnostic_spn_523822" text="Automaattiohjauksen pyöränkulma-anturi"/>
+        <text name="rms_diagnostic_spn_524105" text="Venttiilivivun anturi"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS-ohjainyksikkö"/>
+        <text name="rms_diagnostic_spn_2350" text="Lähivalot"/>
+        <text name="rms_diagnostic_spn_2348" text="Kaukovalot"/>
+        <text name="rms_diagnostic_spn_2354" text="Etutyövalot"/>
+        <text name="rms_diagnostic_spn_2362" text="Takatyövalot"/>
+        <text name="rms_diagnostic_spn_2386" text="Vilkkumajakka"/>
+        <text name="rms_diagnostic_spn_2368" text="Suuntavilkut"/>
+        <text name="rms_diagnostic_spn_300502" text="Metallinilmaisimen anturi"/>
+        <text name="rms_diagnostic_spn_1498" text="Leikkuupöydän kytkin"/>
+        <text name="rms_diagnostic_spn_3102" text="Purkuputken ulosoton magneettiventtiili"/>
+        <text name="rms_diagnostic_spn_1519" text="Leikkuupöydän noston magneettiventtiili"/>
+        <text name="rms_diagnostic_spn_1534" text="Leikkuupöydän korkeusanturi"/>
     </texts>
 </l10n>

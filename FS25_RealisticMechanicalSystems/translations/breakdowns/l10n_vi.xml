@@ -121,6 +121,14 @@
         <text name="rms_breakdowns_part_brake_control" text="Cơ cấu điều khiển phanh"/>
         <text name="rms_breakdowns_part_trailer_brake_valve" text="Van phanh rơ moóc"/>
         <text name="rms_breakdowns_part_park_brake" text="Phanh đỗ"/>
+        <text name="rms_breakdowns_part_park_brake_control" text="Điều khiển phanh đỗ"/>
+        <text name="rms_breakdowns_part_front_suspension_sensor" text="Cảm biến độ cao cầu trước"/>
+        <text name="rms_breakdowns_part_front_suspension_cylinder" text="Xi lanh hệ treo cầu trước"/>
+        <text name="rms_breakdowns_part_guidance_angle_sensor" text="Cảm biến góc bánh xe dẫn hướng tự động"/>
+        <text name="rms_breakdowns_part_armrest_lever_sensor" text="Cảm biến cần van"/>
+        <text name="rms_breakdowns_part_isobus_controller" text="Bộ điều khiển ISOBUS"/>
+        <text name="rms_breakdowns_part_header_engage_clutch" text="Ly hợp bàn cắt"/>
+        <text name="rms_breakdowns_part_unloading_auger_solenoid" text="Van điện từ vít xả"/>
         <text name="rms_breakdowns_part_wheel_hub_bearing" text="Vòng bi và phớt moay-ơ"/>
         <text name="rms_breakdowns_part_alternator" text="Máy phát điện"/>
         <text name="rms_breakdowns_part_starter" text="Bộ đề"/>
@@ -228,6 +236,7 @@
         <text name="rms_breakdowns_defected_parts_stage" text="Lỗi"/>
         <text name="rms_breakdowns_defected_parts_detected_description" text="Hệ thống hoạt động bình thường, nhưng đã phát hiện một linh kiện bị lỗi trong quá trình kiểm tra. Linh kiện này không còn biên độ an toàn, vì vậy nên thay thế phòng ngừa để tránh hỏng hóc đột ngột."/>
         <text name="rms_breakdowns_dead_battery_message" text="Ắc quy quá yếu"/>
+        <text name="rms_breakdowns_dead_auxiliary_battery_message" text="Ắc quy phụ quá yếu"/>
         <text name="rms_breakdowns_temporarily_repaired_description" text="Hệ thống hoạt động bình thường nhưng phụ thuộc hoàn toàn vào một sửa chữa tạm thời. Để tránh hỏng hóc khi có tải, nên thay thế toàn bộ linh kiện càng sớm càng tốt."/>
         <text name="rms_breakdowns_turbocharger_wear_stage1_description" text="Vòng bi bộ tăng áp bị mòn. Có thể nghe thấy tiếng rít nhẹ và công suất giảm nhẹ ở vòng tua động cơ cao."/>
         <text name="rms_breakdowns_turbocharger_wear_stage2_description" text="Phớt bộ tăng áp bị rò rỉ. Công suất giảm rõ rệt và mức tiêu thụ nhiên liệu tăng."/>
@@ -337,6 +346,15 @@
         <text name="rms_breakdowns_park_brake_malfunction_stage2_description" text="Phanh đỗ hư hỏng ở mức trung bình. Sau khi nhả, phanh cọ rõ rệt và giữ máy lại."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage3_description" text="Phanh đỗ hư hỏng nặng. Sau khi nhả, phanh vẫn kéo một nửa và giữ máy lại mạnh."/>
         <text name="rms_breakdowns_park_brake_malfunction_stage4_description" text="Phanh đỗ hỏng hoàn toàn. Phanh không còn nhả ra và giữ máy như đang được kéo."/>
+        <text name="rms_breakdowns_park_brake_control_failure_stage1_description" text="Hỏng bộ điều khiển phanh đỗ. Phanh không còn tự đóng khi dừng; vẫn đóng được bằng tay. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_front_suspension_sensor_failure_stage1_description" text="Hỏng cảm biến độ cao cầu trước. Hệ treo bị khóa và cầu trước không còn làm việc. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage1_description" text="Xi lanh hệ treo cầu trước bắt đầu rò rỉ. Phần đầu bị lún khi máy đứng yên."/>
+        <text name="rms_breakdowns_front_suspension_cylinder_leak_stage2_description" text="Xi lanh hệ treo cầu trước rò rỉ. Phần đầu nằm trên chặn kể cả khi đang chạy. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_guidance_angle_sensor_failure_stage1_description" text="Hỏng cảm biến góc bánh xe dẫn hướng tự động. Lái tự động không còn bật được. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_armrest_lever_failure_stage1_description" text="Hỏng cảm biến cần van. Một chức năng thủy lực không còn đáp ứng cần của nó. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_isobus_controller_failure_stage1_description" text="Hỏng bộ điều khiển ISOBUS. Nông cụ nối qua ISOBUS không còn khởi động. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_header_engage_failure_stage1_description" text="Hỏng ly hợp bàn cắt. Bàn cắt, và cùng với nó việc thu hoạch, không còn khởi động. Mã lỗi được lưu."/>
+        <text name="rms_breakdowns_unloading_auger_solenoid_failure_stage1_description" text="Hỏng van điện từ vít xả. Vít xả không còn mở ra. Mã lỗi được lưu."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage1_description" text="Vòng bi và phớt moay-ơ bị mòn nhẹ. Lực cản cơ học tăng nhẹ và có thể xuất hiện tiếng động bất thường khi hoạt động."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage2_description" text="Vòng bi và phớt moay-ơ bị mòn ở mức trung bình. Ma sát tăng rõ rệt, tiếng ồn lớn hơn và hiệu suất cơ học giảm."/>
         <text name="rms_breakdowns_wheel_hub_bearing_wear_stage3_description" text="Vòng bi và phớt moay-ơ bị mòn nặng. Ma sát cao, tiếng ồn lớn và có nguy cơ thực sự bị bó kẹt khi có tải."/>
@@ -820,7 +838,11 @@
         <text name="rms_breakdowns_part_vegetable_cleaning" text="Quạt và sàng làm sạch"/>
         <text name="rms_breakdowns_part_vegetable_elevators" text="Băng tải và gầu tải"/>
         <text name="rms_breakdowns_harvest_failure_message" text="Không thể thu hoạch: một bộ phận thu hoạch bị hỏng"/>
+        <text name="rms_breakdowns_guidance_blocked_message" text="Lái tự động không khả dụng: cảm biến góc bánh xe"/>
+        <text name="rms_breakdowns_isobus_blocked_message" text="ISOBUS: mất liên lạc với nông cụ"/>
+        <text name="rms_breakdowns_header_engage_blocked_message" text="Lỗi ly hợp bàn cắt"/>
         <text name="rms_breakdowns_harvest_blockage_message" text="Tắc nghẽn: việc thu hoạch đã dừng"/>
+        <text name="rms_breakdowns_metal_detector_trip_message" text="Bộ dò kim loại đã kích hoạt: việc thu hoạch đã dừng"/>
         <text name="rms_breakdowns_chopper_failure_message" text="Máy băm rơm hỏng: rơm rơi thành hàng"/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage1_description" text="Dây đai truyền động bắt đầu mòn. Dây đai hơi trượt khi chịu tải."/>
         <text name="rms_breakdowns_harvest_drive_belt_wear_stage2_description" text="Dây đai truyền động bị mòn ở mức trung bình. Một bộ phận chậm lại khi chịu tải và cảnh báo vòng quay đôi khi dừng việc thu hoạch."/>
@@ -880,7 +902,7 @@
         <text name="rms_breakdowns_feed_roll_wear_stage4_description" text="Trục cuốn tiếp liệu hư hỏng nghiêm trọng. Không còn gì vào được máy: không thể thu hoạch."/>
         <text name="rms_breakdowns_metal_detector_failure_stage1_description" text="Bộ dò kim loại và đá bắt đầu trục trặc. Báo động giả đôi khi dừng việc cấp liệu."/>
         <text name="rms_breakdowns_metal_detector_failure_stage2_description" text="Bộ dò kim loại và đá trục trặc ở mức trung bình. Các lần dừng không cần thiết cứ lặp lại."/>
-        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Bộ dò kim loại và đá bị hỏng. Nó không còn phát hiện gì: đá lọt tới dao và làm dao mòn nhanh hơn nhiều."/>
+        <text name="rms_breakdowns_metal_detector_failure_stage3_description" text="Bộ dò kim loại và đá bị hỏng. Nó luôn ở trạng thái kích hoạt và khóa việc cấp liệu: máy không còn thu hoạch."/>
         <text name="rms_breakdowns_cutterhead_wear_stage1_description" text="Trống cắt bắt đầu mòn. Trống rung nhẹ và tốn thêm chút công suất."/>
         <text name="rms_breakdowns_cutterhead_wear_stage2_description" text="Trống cắt bị mòn ở mức trung bình. Rôto mất cân bằng và tốn nhiều công suất hơn."/>
         <text name="rms_breakdowns_cutterhead_wear_stage3_description" text="Trống cắt bị mòn nặng. Một giá dao bị nứt: tốn thêm công suất và tắc nghẽn."/>

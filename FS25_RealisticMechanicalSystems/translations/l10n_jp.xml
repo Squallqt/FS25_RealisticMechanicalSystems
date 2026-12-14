@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="移動式ワークショップ24時間営業"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="移動式ワークショップを常時利用可能にするか設定します。"/>
         <text name="rms_mobileWorkshopRestrictions_label" text="ワークショップの制限"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="移動式・個人ワークショップの作業を設備で制限するか設定します。電子系には接続したスキャンツールが必要で、移動式では大規模な分解や高電圧作業は行えません。通常整備は常に可能です。"/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="移動式・個人ワークショップの作業を設備で制限するか設定します。電子系にはワークショップのエリアにスキャンツールカートが必要で、移動式では大規模な分解や高電圧作業は行えません。通常整備は常に可能です。"/>
         <text name="rms_ownWorkshopAvailable_label" text="個人ワークショップ24時間営業"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="個人ワークショップを常時営業にするか設定します。"/>
         <text name="rms_instantInspection_label" text="即時点検"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="完了時刻"/>
         <text name="rms_ws_label_total_estimate" text="見積り合計"/>
         <text name="rms_ws_button_configure_repair" text="修理を設定"/>
-        <text name="rms_ws_info_inspection_reveals" text="点検またはメンテナンスで、ほかの故障を特定できる場合があります。"/>
+        <text name="rms_ws_info_inspection_reveals" text="点検で、ほかの故障を特定できる場合があります。"/>
         <text name="rms_ws_status_ready_title" text="ワークショップ準備完了"/>
         <text name="rms_ws_status_ready_hint" text="作業を選択してください。オプション、部品、料金は開始前に確定されます。"/>
         <text name="rms_ws_status_closed_hint" text="作業の受付時間は%sから%sまでです。"/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="稼働時間"/>
         <text name="rms_odometer_label" text="走行距離"/>
         <text name="rms_odometer_not_recorded" text="記録なし"/>
-        <text name="rms_ws_label_service" text="メンテナンスレベル"/>
+        <text name="rms_ws_label_service" text="メンテナンス"/>
         <text name="rms_ws_label_condition" text="状態"/>
         <text name="rms_ws_label_reliability" text="信頼性"/>
         <text name="rms_reliability_average" text="平均的"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="発売年不明"/>
         <text name="rms_shop_category_maintenance" text="メンテナンス"/>
         <text name="rms_owner_care_careful" text="入念なメンテナンス"/>
-        <text name="rms_owner_care_regular" text="定期的なメンテナンス"/>
+        <text name="rms_owner_care_irregular" text="不定期なメンテナンス"/>
         <text name="rms_owner_care_neglected" text="不十分なメンテナンス"/>
         <text name="rms_ws_label_maintenance_count" text="メンテナンス回数"/>
         <text name="rms_ws_label_overhaul_count" text="オーバーホール回数"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="前回のメンテナンス"/>
         <text name="rms_ws_task_inspection" text="点検"/>
         <text name="rms_ws_task_overhaul" text="オーバーホール"/>
-        <text name="rms_ws_info_no_breakdowns" text="特定された故障はありません。未発現の故障は点検かメンテナンスで特定します。"/>
-        <text name="rms_ws_info_warning_unidentified" text="警告灯点灯：要特定の故障です。点検かメンテナンスで特定後に修理できます。"/>
+        <text name="rms_ws_info_no_breakdowns" text="特定された故障はありません。未発現の故障は点検で特定します。"/>
+        <text name="rms_ws_info_warning_unidentified" text="警告灯点灯：要特定の故障です。点検で特定後に修理できます。"/>
         <text name="rms_ws_faults_none_title" text="特定された故障なし"/>
-        <text name="rms_ws_faults_none_hint" text="未発現の故障は点検かメンテナンスで特定します。"/>
+        <text name="rms_ws_faults_none_hint" text="未発現の故障は点検で特定します。"/>
         <text name="rms_ws_faults_warning_title" text="要特定の故障"/>
-        <text name="rms_ws_faults_warning_hint" text="警告灯が点灯中です。点検かメンテナンスで故障を特定後に修理できます。"/>
+        <text name="rms_ws_faults_warning_hint" text="警告灯が点灯中です。点検で故障を特定後に修理できます。"/>
         <text name="rms_ws_reason_repair_unselected" text="故障が選択されていません。「故障判定と見積り」で修理する故障を選択してください。"/>
         <text name="rms_ws_reason_overhaul_none" text="機械オーバーホールは状態50%未満のシステムを整備します。この車両には該当がありません。"/>
         <text name="rms_ws_reason_bodywork_mobile" text="移動式ワークショップでは塗装できません。ディーラーで行います。"/>
         <text name="rms_ws_reason_refill_dealer" text="油水類の補給はディーラーのみが行います。それ以外の場所では容器で補給します。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。設備のある整備工場をご利用ください。"/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。カートのスキャンツールを車両に接続してください。"/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s：%s。%s"/>
+        <text name="rms_workshop_diagnostic_missing" text="スキャンツールを載せたカートをワークショップのエリアに置いてください。スキャンツールカート：ショップのメンテナンスカテゴリー。"/>
+        <text name="rms_workshop_diagnostic_busy" text="スキャンツールでこの車両を選ぶか、別のスキャンツールカートを置いてください。"/>
         <text name="rms_mobile_workshop_diagnostic_required" text="電子系の故障判定が必要"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="カートのスキャンツールが別の車両に接続中"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="分解または専用工具が必要"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="高電圧の有資格整備士が必要"/>
         <text name="rms_ws_status_in_progress_format" text="%s：%sまで実施中"/>
@@ -253,19 +256,18 @@
         <text name="rms_spec_state_repair" text="修理"/>
         <text name="rms_spec_state_refill" text="補給"/>
         <text name="rms_spec_state_recommended" text="推奨"/>
-        <text name="rms_spec_state_required" text="必要"/>
+        <text name="rms_spec_state_due_soon" text="期限間近"/>
         <text name="rms_spec_state_inspection" text="点検"/>
         <text name="rms_spec_state_maintenance" text="メンテナンス"/>
         <text name="rms_spec_state_overhaul" text="オーバーホール"/>
         <text name="rms_spec_state_bodywork" text="塗装"/>
         <text name="rms_spec_state_remap" text="エンジン書き換え"/>
         <text name="rms_spec_state_overdue" text="期限超過"/>
-        <text name="rms_spec_state_optimal" text="最適"/>
+        <text name="rms_spec_state_up_to_date" text="実施済み"/>
         <text name="rms_spec_state_bad" text="不良"/>
         <text name="rms_spec_state_excellent" text="非常に良好"/>
         <text name="rms_spec_state_good" text="良好"/>
-        <text name="rms_spec_state_service_good" text="良好"/>
-        <text name="rms_spec_state_normal" text="普通"/>
+        <text name="rms_spec_state_fair" text="普通"/>
         <text name="rms_spec_state_terrible" text="非常に不良"/>
         <text name="rms_spec_state_unknown" text="不明"/>
         <text name="rms_spec_part_types_used" text="中古"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="バルブ、インジェクタ、サーモスタット"/>
         <text name="rms_ws_levels_checks_done" text="実施"/>
         <text name="rms_ws_levels_fault_search" text="故障探索"/>
-        <text name="rms_ws_levels_fault_search_detail" text="標準点検と同じ"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="故障コードの読み取りなし"/>
-        <text name="rms_ws_levels_included" text="含む"/>
+        <text name="rms_ws_levels_fault_search_detail" text="目に見えるものと故障コード"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="目に見えるもののみ、故障コードなし"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="目に見えるものと電気回路"/>
+        <text name="rms_ws_levels_visual_codes" text="目視とコード"/>
+        <text name="rms_ws_levels_visual" text="目視"/>
+        <text name="rms_ws_levels_visual_circuits" text="目視と回路"/>
         <text name="rms_ws_quote_included" text="含む"/>
-        <text name="rms_ws_levels_mechanical" text="機械系"/>
         <text name="rms_ws_levels_every_level" text="どのレベルでも：ラジエーター清掃とグリース補給。"/>
         <text name="rms_ws_quality_part_wear" text="部品の摩耗"/>
         <text name="rms_ws_quality_factory_kept" text="工場保証を維持"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="評価"/>
         <text name="rms_ws_inspection_measures" text="測定値"/>
         <text name="rms_ws_inspection_assessed" text="算定"/>
-        <text name="rms_ws_inspection_maintenance_note" text="メンテナンスでも、標準点検と同じくこの故障探索を行います。"/>
+        <text name="rms_ws_inspection_maintenance_note" text="メンテナンスで特定できるのは、目に見えるものと点検する項目だけです。"/>
         <text name="rms_ws_quote_title" text="見積明細"/>
         <text name="rms_ws_quote_empty_title" text="見積もりはここに表示されます"/>
         <text name="rms_ws_quote_empty_text" text="リストから作業を選んでください"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · 調整：%s"/>
         <text name="rms_report_worn_part_replace" text="%s · 整備工場で予防交換"/>
         <text name="rms_report_overall_assessment_title" text="総合状態評価"/>
-        <text name="rms_report_overall_assessment_condition" text="状態レベル"/>
         <text name="rms_report_recommendations_title" text="結論と推奨事項"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="発生中の故障が検出されました。すべての故障に対する標準修理を推奨します。"/>
         <text name="rms_report_recommendation_repeat_maintenance" text="不良な消耗品が検出されました。交換するためにメンテナンスをやり直してください。"/>
         <text name="rms_report_recommendation_defective_parts" text="不良な交換部品が検出されました：%s。突然の故障を避けるため、予防交換を推奨します。"/>
         <text name="rms_report_recommendation_quick_fix" text="応急修理が検出されました：%s。できるだけ早く標準交換を行うことを推奨します。"/>
-        <text name="rms_report_recommendation_service_due" text="メンテナンス間隔のしきい値に達しました。メンテナンスを実施してください。"/>
+        <text name="rms_report_recommendation_service_due" text="メンテナンスの時期が近づいています。メンテナンスを計画してください。"/>
         <text name="rms_report_recommendation_service_urgent" text="メンテナンス間隔を超過しています。直ちにメンテナンスを実施してください。"/>
         <text name="rms_report_recommendation_system_overhaul" text="重大な劣化が検出されたシステム：%s。部分オーバーホールを実施してください。"/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="故障リスクが上昇しているシステム：%s。%s整備で再調整され、リスクが下がります。"/>
         <text name="rms_report_recommendation_overhaul" text="主要部品の劣化が検出されました。オーバーホールを実施してください。"/>
-        <text name="rms_report_recommendation_operating_conditions" text="過度に厳しい使用のきざしが検出されました。運転条件を改善してください。"/>
+        <text name="rms_report_recommendation_operating_conditions" text="機械の摩耗が通常より早く進んでいます。この報告書で原因を確認してください。"/>
         <text name="rms_report_recommendation_all_ok" text="特別な推奨事項はありません。車両は正常に作動します。"/>
-        <text name="rms_report_state_optimal" text="最適"/>
-        <text name="rms_report_state_normal" text="正常"/>
         <text name="rms_report_state_not_available" text="該当なし"/>
-        <text name="rms_report_state_degraded" text="劣化"/>
-        <text name="rms_report_state_impaired" text="損傷"/>
-        <text name="rms_report_state_critical" text="重大"/>
         <text name="rms_report_risk_low" text="低"/>
         <text name="rms_report_risk_moderate" text="中"/>
         <text name="rms_report_risk_high" text="高い"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="しんどう"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="油圧フィルターの目詰まり"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="変速機フィルターの目詰まり"/>
-        <text name="rms_report_wear_lights" text="ライト点灯"/>
         <text name="rms_report_wear_braking" text="高負荷での制動"/>
         <text name="rms_report_wear_terrain_impact" text="地形によるショック"/>
         <text name="rms_report_wear_cold_fuel" text="冷えた燃料"/>
         <text name="rms_report_wear_full_injection" text="全負荷での噴射"/>
         <text name="rms_report_wear_deep_discharge" text="バッテリーの深放電"/>
-        <text name="rms_report_wear_high_draw" text="バッテリーの高負荷"/>
         <text name="rms_report_wear_battery_heat" text="バッテリーの過熱"/>
         <text name="rms_report_wear_lubrication" text="グリース補給の遅れ"/>
         <text name="rms_report_wear_pto_overload" text="PTOの過負荷"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="メンテナンス間隔超過"/>
         <text name="rms_report_wear_engine_overload" text="エンジン過負荷"/>
         <text name="rms_report_wear_cold_engine" text="冷えたエンジン"/>
-        <text name="rms_report_wear_fluid_level" text="油水類の残量低下"/>
         <text name="rms_report_wear_engine_overheat" text="エンジン過熱"/>
         <text name="rms_report_wear_lugging" text="低回転高負荷運転"/>
         <text name="rms_report_wear_wheel_slip" text="ホイールスリップ"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="グリース済み"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="エアブロワー"/>
         <text name="rms_air_blower_no_vehicle" text="清掃範囲内に車両がありません"/>
         <text name="rms_air_blower_function" text="ラジエーターとエアフィルターの清掃に使用します"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s：清掃は不要です"/>
         <text name="rms_jumper_cables_name" text="ブースターケーブル"/>
         <text name="rms_jumper_cables_function" text="二台のバッテリーを接続し、バッテリーが上がった車両を始動するために使用します"/>
+        <text name="rms_tow_bar_name" text="牽引バー"/>
+        <text name="rms_tow_bar_function" text="牽引バーは故障した車両の牽引に使用します。"/>
         <text name="rms_jumper_cables_action" text="ブースターケーブル"/>
         <text name="rms_jumper_cables_connect" text="ケーブルを接続"/>
         <text name="rms_jumper_cables_disconnect" text="ケーブルを外す"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="洗車"/>
         <text name="rms_sell_dialog_deposit_refund" text="保証金の返還"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systemsでは、機械は本物と同じように摩耗し、故障します。次の3つのルールを守れば、故障続きにならずにプレイできます。&#10;&#10;1. 整備は時間どおりに行ってください。ゲームメニューの機械ダッシュボードに、各機械の次の整備が表示されます。&#10;2. 毎日、機械を準備してください。機械の近くで%sを長押しすると、液量、ラジエーター、エアフィルター、グリースを点検できます。ラジエーターとエアフィルターはエアブロワーで清掃し、機械にはグリースガンでグリースを注入してください。作業機とトレーラーにもグリースが必要です。機械ダッシュボードに、グリースが必要なものが表示されます。エアブロワー、グリースガン、グリースカートリッジは、ショップのメンテナンスカテゴリーにあります。&#10;3. 機械を大切に扱ってください。過負荷、オーバーヒート、エンジンが冷えたままの作業、ホイールスリップは摩耗の原因になります。&#10;&#10;難しすぎると感じたら、機械ダッシュボードのRMS設定タブで、車両耐用期間と整備の間隔を長くしてください。"/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systemsでは、機械は本物と同じように摩耗し、故障します。次の3つのルールを守れば、故障続きにならずにプレイできます。&#10;&#10;1. 整備は時間どおりに行ってください。ゲームメニューの機械ダッシュボードに、各機械の次の整備が表示されます。&#10;2. 毎日、機械を準備してください。機械の近くで%sを長押しすると、液量、ラジエーター、エアフィルター、グリースを点検できます。ラジエーターとエアフィルターはエアブロワーで清掃し、機械にはグリースガンでグリースを注入してください。作業機とトレーラーにもグリースが必要です。機械ダッシュボードに、グリースが必要なものが表示されます。エアブロワー、グリースガン、グリースカートリッジ、スキャンツールカート（スキャンツールはオプション）は、ショップのメンテナンスカテゴリーにあります。&#10;3. 機械を大切に扱ってください。過負荷、オーバーヒート、エンジンが冷えたままの作業、ホイールスリップは摩耗の原因になります。&#10;&#10;難しすぎると感じたら、機械ダッシュボードのRMS設定タブで、車両耐用期間と整備の間隔を長くしてください。"/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="スキャンツールカート"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="台車式Telwin充電器。12 Vで150 A、24 Vで80 A。車両の近くで接続し、バッテリーが受け入れられる電流で充電するか、始動を補助します（START、12 Vで200 A）。充電はゲーム内の時間速度に従います。"/>
+        <text name="rms_charger_function" text="12 Vと24 Vに対応した始動補助付きのDoctor Charge 155 Connect充電器。Jaltestスキャンツールはオプションです。"/>
         <text name="rms_diagnostic_configuration" text="スキャンツール"/>
         <text name="rms_configuration_reversibleFan" text="リバーシブルファン"/>
         <text name="rms_diagnostic_open" text="スキャンツールを使う"/>
         <text name="rms_diagnostic_menu" text="故障判定メニュー"/>
-        <text name="rms_diagnostic_menu_connection" text="接続"/>
         <text name="rms_diagnostic_menu_scan" text="全システムスキャン"/>
+        <text name="rms_diagnostic_menu_measurements" text="測定値"/>
+        <text name="rms_diagnostic_menu_maintenance" text="メンテナンスデータ"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlueまたは粒子状物質フィルター付きのエンジンには、%sのエンジンオイルが必要です。"/>
         <text name="rms_diagnostic_connect" text="接続"/>
         <text name="rms_diagnostic_disconnect" text="切断"/>
-        <text name="rms_diagnostic_licence_end" text="ライセンス期限：%s（%d年目）"/>
         <text name="rms_diagnostic_licence_expired" text="ライセンス期限切れ"/>
         <text name="rms_diagnostic_licence_renew" text="ライセンスを更新（%s）"/>
         <text name="rms_diagnostic_note_no_licence" text="ライセンス期限切れ：このコードの技術情報は利用できません。ライセンスを更新すると再び表示されます。"/>
-        <text name="rms_diagnostic_connection_hint" text="リストから車両を選び、「接続」をクリックしてください"/>
         <text name="rms_diagnostic_reach" text="接続範囲：%s"/>
         <text name="rms_diagnostic_no_machine" text="カートから4 m以内に農場の車両がありません"/>
         <text name="rms_diagnostic_state_ok" text="接続可能"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="移動中：接続するには車両を停止してください"/>
         <text name="rms_diagnostic_state_electronics" text="制御ユニットなし：この車両には読み取る対象がありません"/>
         <text name="rms_diagnostic_state_busy" text="別のカートのスキャンツールが接続されています"/>
-        <text name="rms_diagnostic_plug_title" text="接続：スキャンツールのソケット"/>
-        <text name="rms_diagnostic_plug_socket_label" text="ソケット："/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9ピン、J1939ネットワーク"/>
-        <text name="rms_diagnostic_plug_machine_label" text="車両："/>
-        <text name="rms_diagnostic_plug_machine" text="停止中"/>
-        <text name="rms_diagnostic_plug_reading_label" text="読み取り："/>
-        <text name="rms_diagnostic_plug_reading" text="イグニッションON"/>
-        <text name="rms_diagnostic_plug_note_moving" text="動いている車両にスキャンツールを接続しないでください。"/>
-        <text name="rms_diagnostic_plug_note_power" text="エンジンは停止したままで構いません：車両のバッテリーを遮断しないでください。"/>
         <text name="rms_diagnostic_scan_idle" text="スキャンを開始して車両の制御ユニットを読み取ってください。"/>
+        <text name="rms_diagnostic_no_current" text="制御ユニットが応答しません：電流がありません。"/>
+        <text name="rms_diagnostic_battery_empty" text="制御ユニットが応答しません：バッテリーが上がっています。"/>
         <text name="rms_diagnostic_scan_running" text="スキャン中：%d / %d システム"/>
-        <text name="rms_diagnostic_scan_done" text="システムスキャンが完了しました。"/>
-        <text name="rms_diagnostic_scan_interrupted" text="スキャン中断：バッテリーが遮断されました。"/>
+        <text name="rms_diagnostic_scan_interrupted" text="スキャン中断：機械の電源が失われました。"/>
         <text name="rms_diagnostic_detected" text="検出されたシステム：(%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="電圧：%s V"/>
         <text name="rms_diagnostic_no_fault" text="故障コードなし"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="過去の故障コード"/>
         <text name="rms_diagnostic_legend_system_active" text="現在の故障コードあり"/>
         <text name="rms_diagnostic_legend_system_inactive" text="現在の故障コードなし"/>
-        <text name="rms_diagnostic_clear_button" text="コード消去"/>
         <text name="rms_diagnostic_warning" text="警告"/>
         <text name="rms_diagnostic_clear_warning" text="制御ユニットのメモリから、故障コードがすべて消去されます。"/>
         <text name="rms_diagnostic_clear_warning_all" text="全制御ユニットのメモリから、故障コードがすべて消去されます。"/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="消去したコード"/>
         <text name="rms_diagnostic_log_inactive" text="%s（過去）"/>
         <text name="rms_diagnostic_no_scan" text="スキャンなし"/>
-        <text name="rms_diagnostic_scan_start" text="スキャンを開始"/>
-        <text name="rms_diagnostic_scan_again" text="再スキャン"/>
         <text name="rms_diagnostic_freeze" text="フリーズフレームデータ"/>
         <text name="rms_diagnostic_freeze_date" text="日付（最終発生）"/>
         <text name="rms_diagnostic_freeze_time" text="時刻（最終発生）"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="エンジン負荷"/>
         <text name="rms_diagnostic_freeze_speed" text="車速"/>
         <text name="rms_diagnostic_help" text="コードのヘルプと構成部品"/>
+        <text name="rms_diagnostic_troubleshooting" text="コードのトラブルシューティング"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="故障を特定済み"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="ライト"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="消灯する"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="バッテリーの充電"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="冷めるまで待つ"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="メンテナンス"/>
+        <text name="rms_diagnostic_regeneration" text="粒子状物質フィルターの再生"/>
+        <text name="rms_diagnostic_regeneration_progress" text="再生の進行状況"/>
+        <text name="rms_diagnostic_regeneration_ash" text="粒子状物質フィルターの灰の量"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="機械停止"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="変速機がニュートラル"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="エンジン作動中"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="冷却水温 %s より高い"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="再生は不要です。"/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="自動再生：エンジンが自ら行います。"/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="粒子状物質フィルターが飽和しています：再生を開始してください。"/>
+        <text name="rms_diagnostic_regeneration_state_running" text="再生中です。"/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="フィルターの清掃または交換が必要です。"/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="再生を行うにはエンジンを始動してください。"/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="再生を行うには変速機をニュートラルにしてください。"/>
+        <text name="rms_diagnostic_menu_actuation" text="部品の作動"/>
+        <text name="rms_diagnostic_actuation_instruction" text="ボタンを押して部品を制御し、正しく作動するか確認してください。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="条件：エンジン停止、機械停止。"/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="条件：エンジン始動中、機械停止。"/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="条件：機械停止。"/>
+        <text name="rms_diagnostic_actuation_test_state" text="テスト状態"/>
+        <text name="rms_diagnostic_actuation_on" text="作動中"/>
+        <text name="rms_diagnostic_actuation_off" text="停止中"/>
+        <text name="rms_diagnostic_actuation_activate" text="作動"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="停止"/>
+        <text name="rms_diagnostic_menu_symptoms" text="現象別トラブルシューティング"/>
+        <text name="rms_diagnostic_menu_system_data" text="システム技術データ"/>
+        <text name="rms_diagnostic_menu_diagrams" text="配線図"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="車両技術データ"/>
+        <text name="rms_diagnostic_menu_releases" text="技術通報と手順"/>
+        <text name="rms_diagnostic_menu_guides" text="部品交換ガイド"/>
+        <text name="rms_diagnostic_menu_repair_times" text="修理時間"/>
+        <text name="rms_diagnostic_licence_days" text="ライセンス残日数：%d"/>
+        <text name="rms_diagnostic_category_tractor" text="トラクター"/>
+        <text name="rms_diagnostic_category_harvest" text="収穫機"/>
+        <text name="rms_diagnostic_category_implement" text="自走式・けん引式作業機"/>
+        <text name="rms_diagnostic_manual" text="手動"/>
+        <text name="rms_diagnostic_families" text="シリーズ"/>
+        <text name="rms_diagnostic_all" text="すべて"/>
+        <text name="rms_diagnostic_model_hint" text="リストからモデルを選択してください（選択肢：%d/%d）"/>
+        <text name="rms_diagnostic_system_selection" text="システム選択"/>
+        <text name="rms_diagnostic_types" text="タイプ"/>
+        <text name="rms_diagnostic_main_systems" text="主要システム"/>
+        <text name="rms_diagnostic_special_functions" text="特殊機能（ショートカット）"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="手動故障判定"/>
+        <text name="rms_diagnostic_system_hint" text="リストからシステムを選択し、接続をクリックしてください（選択肢：%d/%d）"/>
+        <text name="rms_diagnostic_technical_data" text="技術データ"/>
+        <text name="rms_diagnostic_special_hint" text="リストから特殊機能を選択し、接続をクリックしてください（選択肢：%d/%d）"/>
+        <text name="rms_diagnostic_data_capacity" text="容量"/>
+        <text name="rms_diagnostic_data_viscosity" text="粘度"/>
+        <text name="rms_diagnostic_data_quality" text="品質"/>
+        <text name="rms_diagnostic_data_low_ash" text="低灰分（AdBlue または粒子状物質フィルター）"/>
+        <text name="rms_diagnostic_data_product" text="製品"/>
+        <text name="rms_diagnostic_search" text="検索..."/>
+        <text name="rms_diagnostic_report" text="報告書のプレビュー"/>
+        <text name="rms_diagnostic_detecting" text="システムを検出中..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="システムスキャンが完了しました。システムを選択し、接続を押して続行してください。"/>
+        <text name="rms_diagnostic_collapse_all" text="すべての故障コードを折りたたむ"/>
+        <text name="rms_diagnostic_expand_all" text="すべての故障コードを展開"/>
+        <text name="rms_diagnostic_action_hint" text="実行する操作を選択してください"/>
+        <text name="rms_diagnostic_tile_read" text="故障コードの読み取り"/>
+        <text name="rms_diagnostic_tile_clear" text="故障コードの消去"/>
+        <text name="rms_diagnostic_diagnosis" text="故障判定"/>
+        <text name="rms_diagnostic_codes_stored" text="メモリ内の故障コード：%d"/>
+        <text name="rms_diagnostic_measurement_selection" text="測定値の選択"/>
+        <text name="rms_diagnostic_measurement_hint" text="表示する測定値を選択してください（合計：%d / 選択：%d）"/>
+        <text name="rms_diagnostic_select_all_measurements" text="すべての測定値を選択"/>
+        <text name="rms_diagnostic_groups" text="グループ"/>
+        <text name="rms_diagnostic_group_pressure" text="圧力"/>
+        <text name="rms_diagnostic_group_temperature" text="温度"/>
+        <text name="rms_diagnostic_group_angular" text="角速度"/>
+        <text name="rms_diagnostic_group_voltage" text="電圧"/>
+        <text name="rms_diagnostic_group_percent" text="パーセント"/>
+        <text name="rms_diagnostic_group_level" text="レベル"/>
+        <text name="rms_diagnostic_group_speed" text="速度"/>
+        <text name="rms_diagnostic_group_time" text="時間"/>
+        <text name="rms_diagnostic_initial_conditions" text="初期条件："/>
+        <text name="rms_diagnostic_gear_position" text="トランスミッション位置"/>
+        <text name="rms_diagnostic_gear_neutral" text="ニュートラル"/>
+        <text name="rms_diagnostic_gear_engaged" text="ギア入り"/>
+        <text name="rms_diagnostic_machine_type" text="車両タイプ：%s"/>
+        <text name="rms_diagnostic_other_engine" text="別のエンジンタイプを選択"/>
+        <text name="rms_diagnostic_technical_release" text="技術通報を表示"/>
+        <text name="rms_diagnostic_select_all_services" text="すべての整備を選択"/>
+        <text name="rms_diagnostic_next_service" text="次回整備：%s（あと %s）"/>
+        <text name="rms_diagnostic_step" text="ステップ %d：%s"/>
+        <text name="rms_diagnostic_information" text="情報"/>
+        <text name="rms_diagnostic_symptoms_hint" text="リストから現象を選び、原因を探す場所を確認してください"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="エンジンがかかりにくい、またはかからない"/>
+        <text name="rms_diagnostic_symptom_irregular" text="エンジンの回転が不安定、またはエンストする"/>
+        <text name="rms_diagnostic_symptom_power" text="エンジンの出力不足"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="エンジンから白煙が出る"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="エンジンから黒煙または灰色の煙が出る"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="エンジンオイルの消費が多い"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="燃料の消費が多い"/>
+        <text name="rms_diagnostic_symptom_knock" text="エンジンがノッキングする"/>
+        <text name="rms_diagnostic_symptom_overheat" text="エンジンがオーバーヒートする"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="エンジンオイル圧が低い"/>
+        <text name="rms_diagnostic_symptom_starter" text="スターターが回らない、または回りが遅い"/>
+        <text name="rms_diagnostic_symptom_charging" text="バッテリーが充電されない"/>
+        <text name="rms_diagnostic_symptom_slip" text="トランスミッションが滑る、または駆動しない"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="トランスミッションオイルが過熱する"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="油圧が遅い、または作動しない"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="作動油が過熱する"/>
+        <text name="rms_diagnostic_symptom_hitch" text="リフトが上がらない、または上がりが遅い"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="このテストのためにエンジンを停止してください。"/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="このテストのためにエンジンを始動してください。"/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue圧力"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="エンジンを暖機してください：冷却水がまだ十分に温まっていません。"/>
         <text name="rms_diagnostic_ecu_label" text="制御ユニット："/>
         <text name="rms_diagnostic_spn_label" text="SPN %d："/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d："/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="対象部品："/>
         <text name="rms_diagnostic_repair_time_label" text="修理時間："/>
         <text name="rms_diagnostic_where_label" text="修理場所："/>
-        <text name="rms_diagnostic_where_diagnostic" text="スキャンツール接続の移動式・個人ワークショップ、またはディーラー"/>
+        <text name="rms_diagnostic_where_diagnostic" text="スキャンツールカートのある移動式・個人ワークショップ、またはディーラー"/>
         <text name="rms_diagnostic_where_high_voltage" text="ディーラー"/>
         <text name="rms_diagnostic_note_inspection" text="このコードは車両が測定した内容を示し、故障部品は示しません：点検で特定します。"/>
         <text name="rms_diagnostic_note_adblue" text="このコードは尿素水タンクの残量低下を示します：尿素水を補給すると消えます。"/>
         <text name="rms_diagnostic_note_uncoded" text="車両の点検で対象部品を特定します。"/>
-        <text name="rms_diagnostic_uncoded" text="警告灯が点灯、コード記録なし。対象部品の状態を確認するセンサーはありません。"/>
+        <text name="rms_diagnostic_uncoded" text="警告灯が点灯、コード記録なし。"/>
         <text name="rms_diagnostic_uncoded_title" text="コードなしの警告灯"/>
         <text name="rms_diagnostic_error_distance" text="カートを車両から4 m以内に近づけてください。"/>
         <text name="rms_diagnostic_error_electronics" text="この車両には読み取る制御ユニットがありません。"/>
         <text name="rms_diagnostic_error_busy" text="この車両には別のカートのスキャンツールがすでに接続されています。"/>
-        <text name="rms_diagnostic_error_unplugged" text="まずスキャンツールを車両に接続してください。"/>
+        <text name="rms_diagnostic_error_unplugged" text="ケーブルはもうこの車両に接続されていません。"/>
+        <text name="rms_diagnostic_error_moved" text="その間にケーブルが別の車両に接続されました。"/>
+        <text name="rms_diagnostic_plug_confirm" text="%s にスキャンツールのケーブルを接続しますか？"/>
+        <text name="rms_diagnostic_plug_move" text="ケーブルは %s に接続されています。%s に接続しますか？"/>
         <text name="rms_diagnostic_error_player_distance" text="徒歩でカートに近づいてください。"/>
         <text name="rms_diagnostic_ecu_engine" text="エンジン"/>
         <text name="rms_diagnostic_ecu_inverter" text="インバーター"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="車載充電器"/>
         <text name="rms_diagnostic_ecu_transmission" text="ミッション"/>
         <text name="rms_diagnostic_ecu_tractor" text="中央コンピューター"/>
+        <text name="rms_diagnostic_ecu_hitch" text="リフト制御"/>
+        <text name="rms_diagnostic_ecu_valves" text="油圧バルブ"/>
         <text name="rms_diagnostic_ecu_dashboard" text="ダッシュボード"/>
+        <text name="rms_diagnostic_ecu_header" text="ヘッダー制御"/>
+        <text name="rms_diagnostic_ecu_brakes" text="ブレーキ"/>
+        <text name="rms_diagnostic_ecu_suspension" text="フロントアクスルサスペンション"/>
+        <text name="rms_diagnostic_ecu_steering" text="ステアリング"/>
+        <text name="rms_diagnostic_ecu_lighting" text="ライト"/>
+        <text name="rms_diagnostic_ecu_armrest" text="アームレスト"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="金属探知機"/>
         <text name="rms_diagnostic_spn_523612" text="エンジンECU"/>
         <text name="rms_diagnostic_spn_102" text="過給圧"/>
         <text name="rms_diagnostic_spn_100" text="エンジンオイル圧"/>
-        <text name="rms_diagnostic_spn_101" text="クランクケース内圧力"/>
+        <text name="rms_diagnostic_spn_107" text="エンジンエアフィルター差圧"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d番気筒の失火"/>
         <text name="rms_diagnostic_spn_94" text="燃料供給圧"/>
         <text name="rms_diagnostic_spn_110" text="冷却水温"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="尿素水定量噴射インジェクター"/>
         <text name="rms_diagnostic_spn_3216" text="上流側NOxセンサー"/>
         <text name="rms_diagnostic_spn_3251" text="粒子状物質フィルター差圧"/>
+        <text name="rms_diagnostic_spn_523470" text="コモンレール圧力制限バルブ"/>
         <text name="rms_diagnostic_spn_524135" text="粒子状物質フィルターすす堆積量"/>
         <text name="rms_diagnostic_spn_127" text="ミッションオイル圧"/>
         <text name="rms_diagnostic_spn_191" text="変速機出力軸の速度"/>
         <text name="rms_diagnostic_spn_526" text="実際の変速比"/>
         <text name="rms_diagnostic_spn_177" text="ミッションオイル温度"/>
-        <text name="rms_diagnostic_spn_124" text="ミッションオイル量"/>
         <text name="rms_diagnostic_spn_1762" text="油圧"/>
         <text name="rms_diagnostic_spn_2602" text="作動油量"/>
         <text name="rms_diagnostic_spn_1638" text="作動油温度"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="インバーターの相電流の不平衡"/>
         <text name="rms_diagnostic_spn_9059" text="走行モーター温度"/>
         <text name="rms_diagnostic_spn_9119" text="高電圧バッテリー温度"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="高電圧バッテリー充電状態"/>
         <text name="rms_diagnostic_spn_5873" text="ハイブリッドまたはEVシステム過熱表示"/>
         <text name="rms_diagnostic_spn_9067" text="走行モーターの回転センサー"/>
         <text name="rms_diagnostic_spn_8585" text="電圧コンバーターの出力電圧"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="バッテリーを遮断"/>
         <text name="rms_battery_isolator_restore" text="バッテリーを接続"/>
-        <text name="rms_battery_isolator_open" text="バッテリーが遮断されています。車両の前に降りて、バッテリー遮断スイッチで接続してください。"/>
+        <text name="rms_battery_isolator_open" text="バッテリーが遮断されています。徒歩で車両の方を向き、バッテリー遮断スイッチで接続してください。"/>
         <text name="rms_battery_isolator_engine_running" text="バッテリー遮断スイッチを操作する前にエンジンを切ってください。"/>
         <text name="rms_battery_isolator_info" text="バッテリー遮断中"/>
         <text name="rms_diagnostic_spn_4217" text="変速機シフト電磁バルブ"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="後車軸デフロック状態"/>
         <text name="rms_diagnostic_spn_4084" text="バルブスプール"/>
         <text name="rms_diagnostic_spn_1873" text="後部リフト位置"/>
+        <text name="rms_diagnostic_spn_1639" text="ファン回転数"/>
+        <text name="rms_diagnostic_spn_1894" text="リアPTO接続指令"/>
+        <text name="rms_diagnostic_spn_4334" text="尿素水定量噴射装置の圧力"/>
+        <text name="rms_diagnostic_spn_1390" text="燃料バルブ入口圧"/>
+        <text name="rms_diagnostic_spn_632" text="燃料遮断バルブ"/>
+        <text name="rms_diagnostic_spn_1058" text="トレーラーブレーキ圧"/>
+        <text name="rms_diagnostic_spn_619" text="パーキングブレーキ制御"/>
+        <text name="rms_diagnostic_spn_1721" text="フロントアクスル高さ"/>
+        <text name="rms_diagnostic_spn_523902" text="サスペンション上昇指令"/>
+        <text name="rms_diagnostic_spn_523822" text="自動操舵の車輪角センサー"/>
+        <text name="rms_diagnostic_spn_524105" text="バルブレバーセンサー"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS制御ユニット"/>
+        <text name="rms_diagnostic_spn_2350" text="ロービーム"/>
+        <text name="rms_diagnostic_spn_2348" text="ハイビーム"/>
+        <text name="rms_diagnostic_spn_2354" text="前部作業灯"/>
+        <text name="rms_diagnostic_spn_2362" text="後部作業灯"/>
+        <text name="rms_diagnostic_spn_2386" text="回転灯"/>
+        <text name="rms_diagnostic_spn_2368" text="ウインカー"/>
+        <text name="rms_diagnostic_spn_300502" text="金属探知機センサー"/>
+        <text name="rms_diagnostic_spn_1498" text="ヘッダークラッチ"/>
+        <text name="rms_diagnostic_spn_3102" text="排出オーガー展開ソレノイド"/>
+        <text name="rms_diagnostic_spn_1519" text="ヘッダー上昇ソレノイド"/>
+        <text name="rms_diagnostic_spn_1534" text="ヘッダー高さセンサー"/>
     </texts>
 </l10n>

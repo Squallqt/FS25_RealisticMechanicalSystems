@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Atelier mobile 24 h/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Détermine si l'atelier mobile reste disponible à toute heure."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Restrictions des ateliers"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Détermine si l'équipement limite les ateliers mobile et personnel : l'électronique demande la valise de diagnostic branchée, et l'atelier mobile ne fait ni démontage lourd ni intervention haute tension. Les entretiens restent toujours possibles."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Détermine si l'équipement limite les ateliers mobile et personnel : l'électronique demande un chariot de diagnostic avec sa valise dans la zone de l'atelier, et l'atelier mobile ne fait ni démontage lourd ni intervention haute tension. Les entretiens restent toujours possibles."/>
         <text name="rms_ownWorkshopAvailable_label" text="Atelier personnel 24 h/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Détermine si votre atelier personnel reste ouvert à toute heure."/>
         <text name="rms_instantInspection_label" text="Inspection instantanée"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Heure de fin"/>
         <text name="rms_ws_label_total_estimate" text="Total estimé"/>
         <text name="rms_ws_button_configure_repair" text="Configurer la réparation"/>
-        <text name="rms_ws_info_inspection_reveals" text="Une inspection ou un entretien peut identifier d'autres pannes."/>
+        <text name="rms_ws_info_inspection_reveals" text="Une inspection peut identifier d'autres pannes."/>
         <text name="rms_ws_status_ready_title" text="Atelier prêt"/>
         <text name="rms_ws_status_ready_hint" text="Sélectionnez une intervention. Les options, les pièces et le prix seront confirmés avant le démarrage."/>
         <text name="rms_ws_status_closed_hint" text="Les interventions se commandent de %s à %s."/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Heures de fonctionnement"/>
         <text name="rms_odometer_label" text="Kilométrage"/>
         <text name="rms_odometer_not_recorded" text="Non relevé"/>
-        <text name="rms_ws_label_service" text="Niveau d'entretien"/>
+        <text name="rms_ws_label_service" text="Entretien"/>
         <text name="rms_ws_label_condition" text="État"/>
         <text name="rms_ws_label_reliability" text="Fiabilité"/>
         <text name="rms_reliability_average" text="Moyenne"/>
@@ -120,8 +120,8 @@
         <text name="rms_shop_launch_year" text="Modèle lancé en %d"/>
         <text name="rms_shop_launch_year_unknown" text="Année de lancement inconnue"/>
         <text name="rms_shop_category_maintenance" text="Entretien"/>
-        <text name="rms_owner_care_careful" text="Entretien soigné"/>
-        <text name="rms_owner_care_regular" text="Entretien régulier"/>
+        <text name="rms_owner_care_careful" text="Entretien suivi"/>
+        <text name="rms_owner_care_irregular" text="Entretien irrégulier"/>
         <text name="rms_owner_care_neglected" text="Entretien négligé"/>
         <text name="rms_ws_label_maintenance_count" text="Entretiens effectués"/>
         <text name="rms_ws_label_overhaul_count" text="Révisions effectuées"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="Dernier entretien"/>
         <text name="rms_ws_task_inspection" text="Inspection"/>
         <text name="rms_ws_task_overhaul" text="Révision"/>
-        <text name="rms_ws_info_no_breakdowns" text="Aucune panne identifiée. Une inspection ou un entretien identifie celles que la machine ne montre pas encore."/>
-        <text name="rms_ws_info_warning_unidentified" text="Voyant allumé : panne à identifier. Une inspection ou un entretien l'identifie. Sa réparation se commande ensuite."/>
+        <text name="rms_ws_info_no_breakdowns" text="Aucune panne identifiée. Une inspection identifie celles que la machine ne montre pas encore."/>
+        <text name="rms_ws_info_warning_unidentified" text="Voyant allumé : panne à identifier. Une inspection l'identifie. Sa réparation se commande ensuite."/>
         <text name="rms_ws_faults_none_title" text="Aucune panne identifiée"/>
-        <text name="rms_ws_faults_none_hint" text="Une inspection ou un entretien identifie les pannes que la machine ne montre pas encore."/>
+        <text name="rms_ws_faults_none_hint" text="Une inspection identifie les pannes que la machine ne montre pas encore."/>
         <text name="rms_ws_faults_warning_title" text="Panne à identifier"/>
-        <text name="rms_ws_faults_warning_hint" text="Un voyant est allumé. Une inspection ou un entretien identifie la panne. Sa réparation se commande ensuite."/>
+        <text name="rms_ws_faults_warning_hint" text="Un voyant est allumé. Une inspection identifie la panne. Sa réparation se commande ensuite."/>
         <text name="rms_ws_reason_repair_unselected" text="Aucune panne cochée. Cochez dans Diagnostic et estimation les pannes à réparer."/>
         <text name="rms_ws_reason_overhaul_none" text="Une révision mécanique remet en état les systèmes sous 50 % d'état. Aucun ne l'est sur cette machine."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobile ne fait pas de peinture. Elle se fait chez le concessionnaire."/>
         <text name="rms_ws_reason_refill_dealer" text="Seul le concessionnaire fait l'appoint des fluides. Ailleurs, versez-les au bidon."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s : %s. Utilisez un atelier équipé."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s : %s. Branchez la valise de diagnostic d'un chariot sur la machine."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s : %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Amenez un chariot de diagnostic avec sa valise dans la zone de l'atelier. Chariot de diagnostic : magasin, catégorie Entretien."/>
+        <text name="rms_workshop_diagnostic_busy" text="Choisissez cette machine dans la valise, ou amenez un autre chariot de diagnostic."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Diagnostic électronique requis"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Valise du chariot branchée sur une autre machine"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Démontage ou outillage spécialisé requis"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Technicien habilité haute tension requis"/>
         <text name="rms_ws_status_in_progress_format" text="%s en cours jusqu'à %s"/>
@@ -253,19 +256,18 @@
         <text name="rms_spec_state_repair" text="Réparation"/>
         <text name="rms_spec_state_refill" text="Appoint"/>
         <text name="rms_spec_state_recommended" text="Recommandé"/>
-        <text name="rms_spec_state_required" text="Nécessaire"/>
+        <text name="rms_spec_state_due_soon" text="À prévoir"/>
         <text name="rms_spec_state_inspection" text="Inspection"/>
         <text name="rms_spec_state_maintenance" text="Entretien"/>
         <text name="rms_spec_state_overhaul" text="Révision"/>
         <text name="rms_spec_state_bodywork" text="Peinture"/>
         <text name="rms_spec_state_remap" text="Reprogrammation moteur"/>
         <text name="rms_spec_state_overdue" text="En retard"/>
-        <text name="rms_spec_state_optimal" text="Optimal"/>
+        <text name="rms_spec_state_up_to_date" text="À jour"/>
         <text name="rms_spec_state_bad" text="Mauvais"/>
         <text name="rms_spec_state_excellent" text="Excellent"/>
         <text name="rms_spec_state_good" text="Bon"/>
-        <text name="rms_spec_state_service_good" text="Bon"/>
-        <text name="rms_spec_state_normal" text="Normal"/>
+        <text name="rms_spec_state_fair" text="Moyen"/>
         <text name="rms_spec_state_terrible" text="Très mauvais"/>
         <text name="rms_spec_state_unknown" text="Inconnu"/>
         <text name="rms_spec_part_types_used" text="Usagée"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="Soupapes, injecteurs, thermostat"/>
         <text name="rms_ws_levels_checks_done" text="Faits"/>
         <text name="rms_ws_levels_fault_search" text="Recherche de pannes"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Comme une inspection standard"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Sans lecture des codes défaut"/>
-        <text name="rms_ws_levels_included" text="Incluse"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Ce qui se voit et les codes défaut"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ce qui se voit, sans les codes défaut"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ce qui se voit et les circuits électriques"/>
+        <text name="rms_ws_levels_visual_codes" text="Visuelle et codes"/>
+        <text name="rms_ws_levels_visual" text="Visuelle"/>
+        <text name="rms_ws_levels_visual_circuits" text="Visuelle et circuits"/>
         <text name="rms_ws_quote_included" text="Inclus"/>
-        <text name="rms_ws_levels_mechanical" text="Mécaniques"/>
         <text name="rms_ws_levels_every_level" text="À chaque niveau : radiateur nettoyé et graissage."/>
         <text name="rms_ws_quality_part_wear" text="Usure de la pièce"/>
         <text name="rms_ws_quality_factory_kept" text="Garantie usine gardée"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="Appréciations"/>
         <text name="rms_ws_inspection_measures" text="Mesures"/>
         <text name="rms_ws_inspection_assessed" text="Évalué"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Un entretien fait aussi cette recherche de pannes, comme l'inspection standard."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Un entretien n'identifie que ce qui se voit et ce qu'il contrôle."/>
         <text name="rms_ws_quote_title" text="Détail du devis"/>
         <text name="rms_ws_quote_empty_title" text="Votre devis s'affichera ici"/>
         <text name="rms_ws_quote_empty_text" text="Choisissez une intervention dans la liste"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Réglage : %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Remplacement préventif à l'atelier"/>
         <text name="rms_report_overall_assessment_title" text="Évaluation générale de l'état"/>
-        <text name="rms_report_overall_assessment_condition" text="Niveau d'état"/>
         <text name="rms_report_recommendations_title" text="Conclusion et recommandations"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Des pannes actives ont été détectées. Une réparation standard de toutes ces pannes est recommandée."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Consommables défectueux détectés. Répétez l'entretien pour les remplacer."/>
         <text name="rms_report_recommendation_defective_parts" text="Pièces de rechange défectueuses détectées : %s. Un remplacement préventif est recommandé pour éviter une panne soudaine."/>
         <text name="rms_report_recommendation_quick_fix" text="Réparations de fortune détectées : %s. Un remplacement standard est recommandé dès que possible."/>
-        <text name="rms_report_recommendation_service_due" text="Seuil d'intervalle d'entretien atteint. Effectuez l'entretien."/>
+        <text name="rms_report_recommendation_service_due" text="L'entretien approche, prévoyez-le."/>
         <text name="rms_report_recommendation_service_urgent" text="L'intervalle d'entretien n'a pas été respecté. Effectuez l'entretien sans tarder."/>
         <text name="rms_report_recommendation_system_overhaul" text="Dégradation critique détectée sur ce système : %s. Effectuez une révision partielle."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Risque de panne accru sur ce système : %s. La révision %s en refait les réglages et le réduit."/>
         <text name="rms_report_recommendation_overhaul" text="Dégradation des composants principaux détectée. Effectuez une révision."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Signes d'une utilisation trop intensive détectés. Améliorez les conditions d'exploitation."/>
+        <text name="rms_report_recommendation_operating_conditions" text="La machine s'use plus vite que la normale, voyez les causes dans ce rapport."/>
         <text name="rms_report_recommendation_all_ok" text="Aucune recommandation particulière. Le véhicule est en état de fonctionnement."/>
-        <text name="rms_report_state_optimal" text="Optimal"/>
-        <text name="rms_report_state_normal" text="Normal"/>
         <text name="rms_report_state_not_available" text="N/D"/>
-        <text name="rms_report_state_degraded" text="Dégradé"/>
-        <text name="rms_report_state_impaired" text="Altéré"/>
-        <text name="rms_report_state_critical" text="Critique"/>
         <text name="rms_report_risk_low" text="Faible"/>
         <text name="rms_report_risk_moderate" text="Modéré"/>
         <text name="rms_report_risk_high" text="Élevé"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="Vibrations"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtre hydraulique colmaté"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtre de transmission colmaté"/>
-        <text name="rms_report_wear_lights" text="Éclairage allumé"/>
         <text name="rms_report_wear_braking" text="Freinage sous forte charge"/>
         <text name="rms_report_wear_terrain_impact" text="Chocs du terrain"/>
         <text name="rms_report_wear_cold_fuel" text="Carburant froid"/>
         <text name="rms_report_wear_full_injection" text="Injection à pleine charge"/>
         <text name="rms_report_wear_deep_discharge" text="Batterie déchargée à fond"/>
-        <text name="rms_report_wear_high_draw" text="Batterie très sollicitée"/>
         <text name="rms_report_wear_battery_heat" text="Batterie en surchauffe"/>
         <text name="rms_report_wear_lubrication" text="Graissage en retard"/>
         <text name="rms_report_wear_pto_overload" text="PDF en surcharge"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="Intervalle d'entretien dépassé"/>
         <text name="rms_report_wear_engine_overload" text="Surcharge moteur"/>
         <text name="rms_report_wear_cold_engine" text="Moteur froid"/>
-        <text name="rms_report_wear_fluid_level" text="Niveau de fluide bas"/>
         <text name="rms_report_wear_engine_overheat" text="Surchauffe moteur"/>
         <text name="rms_report_wear_lugging" text="Moteur en sous-régime"/>
         <text name="rms_report_wear_wheel_slip" text="Patinage des roues"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="Graissés"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="tr/min"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Souffleur d'air comprimé"/>
         <text name="rms_air_blower_no_vehicle" text="Aucun véhicule à portée de nettoyage"/>
         <text name="rms_air_blower_function" text="Utilisé pour nettoyer les radiateurs et les filtres à air"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s ne nécessite pas de nettoyage"/>
         <text name="rms_jumper_cables_name" text="Câbles de survoltage"/>
         <text name="rms_jumper_cables_function" text="Utilisés pour relier deux batteries et démarrer un véhicule dont la batterie est déchargée"/>
+        <text name="rms_tow_bar_name" text="Barre de remorquage"/>
+        <text name="rms_tow_bar_function" text="La barre de remorquage permet de remorquer un véhicule en panne."/>
         <text name="rms_jumper_cables_action" text="Câbles de survoltage"/>
         <text name="rms_jumper_cables_connect" text="Brancher les câbles"/>
         <text name="rms_jumper_cables_disconnect" text="Débrancher les câbles"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="Lavage"/>
         <text name="rms_sell_dialog_deposit_refund" text="Dépôt remboursé"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Avec Realistic Mechanical Systems, vos machines s'usent et tombent en panne comme les vraies. Trois règles suffisent pour jouer sans pannes à répétition :&#10;&#10;1. Faites l'entretien à l'heure. Le Tableau de bord mécanique, dans le menu du jeu, montre le prochain entretien de chaque machine.&#10;2. Préparez vos machines chaque jour. Maintenez %s près d'une machine pour la contrôler : niveaux, radiateur, filtre à air, graissage. Nettoyez leur radiateur et leur filtre à air au souffleur d'air comprimé, graissez-les au pistolet à graisse. Vos outils et remorques se graissent aussi : le Tableau de bord mécanique liste ceux qui sont à graisser. Souffleur, pistolet et cartouches de graisse sont au magasin, catégorie Entretien.&#10;3. Ménagez vos machines : la surcharge, la surchauffe, le travail moteur froid et le patinage les usent.&#10;&#10;Si la partie vous paraît trop dure, allongez la durée de vie du véhicule et l'espacement des entretiens dans l'onglet PARAMÈTRES RMS du Tableau de bord mécanique."/>
+        <text name="rms_welcome_message" text="Avec Realistic Mechanical Systems, vos machines s'usent et tombent en panne comme les vraies. Trois règles suffisent pour jouer sans pannes à répétition :&#10;&#10;1. Faites l'entretien à l'heure. Le Tableau de bord mécanique, dans le menu du jeu, montre le prochain entretien de chaque machine.&#10;2. Préparez vos machines chaque jour. Maintenez %s près d'une machine pour la contrôler : niveaux, radiateur, filtre à air, graissage. Nettoyez leur radiateur et leur filtre à air au souffleur d'air comprimé, graissez-les au pistolet à graisse. Vos outils et remorques se graissent aussi : le Tableau de bord mécanique liste ceux qui sont à graisser. Souffleur, pistolet, cartouches de graisse et chariot de diagnostic, avec sa valise en option, sont au magasin, catégorie Entretien.&#10;3. Ménagez vos machines : la surcharge, la surchauffe, le travail moteur froid et le patinage les usent.&#10;&#10;Si la partie vous paraît trop dure, allongez la durée de vie du véhicule et l'espacement des entretiens dans l'onglet PARAMÈTRES RMS du Tableau de bord mécanique."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Chariot de diagnostic"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Chargeur Telwin sur chariot, 150 A en 12 V, 80 A en 24 V. Branchez-le près du véhicule pour recharger sa batterie au courant qu'elle accepte, ou pour l'aide au démarrage (START, 200 A en 12 V). La recharge suit la vitesse du temps de la partie."/>
+        <text name="rms_charger_function" text="Chargeur Doctor Charge 155 Connect 12 et 24 V, avec aide au démarrage. Valise de diagnostic Jaltest en option."/>
         <text name="rms_diagnostic_configuration" text="Valise de diagnostic"/>
         <text name="rms_configuration_reversibleFan" text="Ventilateur réversible"/>
         <text name="rms_diagnostic_open" text="Utiliser la valise de diagnostic"/>
         <text name="rms_diagnostic_menu" text="Menu de diagnostic"/>
-        <text name="rms_diagnostic_menu_connection" text="Branchement"/>
         <text name="rms_diagnostic_menu_scan" text="Balayage de tous les systèmes"/>
+        <text name="rms_diagnostic_menu_measurements" text="Mesures"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Données d'entretien"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Avec l'AdBlue ou un filtre à particules, il faut de l'huile moteur %s."/>
         <text name="rms_diagnostic_connect" text="Connecter"/>
         <text name="rms_diagnostic_disconnect" text="Déconnecter"/>
-        <text name="rms_diagnostic_licence_end" text="Fin de licence : %s, année %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licence expirée"/>
         <text name="rms_diagnostic_licence_renew" text="Renouveler la licence (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licence expirée : les informations techniques de ce code ne sont plus disponibles. Renouvelez la licence pour les retrouver."/>
-        <text name="rms_diagnostic_connection_hint" text="Choisissez une machine dans la liste et cliquez sur Connecter"/>
         <text name="rms_diagnostic_reach" text="Portée : %s"/>
         <text name="rms_diagnostic_no_machine" text="Aucune machine de la ferme à moins de 4 m du chariot"/>
         <text name="rms_diagnostic_state_ok" text="Prête à brancher"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="En mouvement : arrêtez la machine pour la brancher"/>
         <text name="rms_diagnostic_state_electronics" text="Sans calculateur : rien à lire sur cette machine"/>
         <text name="rms_diagnostic_state_busy" text="La valise d'un autre chariot y est branchée"/>
-        <text name="rms_diagnostic_plug_title" text="Branchement : prise de diagnostic"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Prise :"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch 9 broches, réseau J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Machine :"/>
-        <text name="rms_diagnostic_plug_machine" text="À l'arrêt"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Lecture :"/>
-        <text name="rms_diagnostic_plug_reading" text="Contact mis"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Ne branchez pas la valise sur une machine qui roule."/>
-        <text name="rms_diagnostic_plug_note_power" text="Le moteur peut rester arrêté : seule la batterie de la machine ne doit pas être coupée."/>
         <text name="rms_diagnostic_scan_idle" text="Lancez le balayage pour lire les calculateurs de la machine."/>
+        <text name="rms_diagnostic_no_current" text="Aucun calculateur ne répond : pas de courant."/>
+        <text name="rms_diagnostic_battery_empty" text="Aucun calculateur ne répond : batterie vide."/>
         <text name="rms_diagnostic_scan_running" text="Balayage en cours : %d systèmes sur %d"/>
-        <text name="rms_diagnostic_scan_done" text="Balayage terminé."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Balayage interrompu : la batterie a été coupée."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Balayage interrompu : la machine a perdu le courant."/>
         <text name="rms_diagnostic_detected" text="Systèmes détectés : (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tension : %s V"/>
         <text name="rms_diagnostic_no_fault" text="Aucun code défaut"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Code défaut inactif"/>
         <text name="rms_diagnostic_legend_system_active" text="Avec codes défaut actifs"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Sans code défaut actif"/>
-        <text name="rms_diagnostic_clear_button" text="Effacer les codes"/>
         <text name="rms_diagnostic_warning" text="AVERTISSEMENT"/>
         <text name="rms_diagnostic_clear_warning" text="Tous les codes défaut seront effacés de la mémoire du calculateur."/>
         <text name="rms_diagnostic_clear_warning_all" text="Tous les codes défaut seront effacés de la mémoire de tous les calculateurs."/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Codes effacés"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inactif"/>
         <text name="rms_diagnostic_no_scan" text="Aucun balayage"/>
-        <text name="rms_diagnostic_scan_start" text="Lancer le balayage"/>
-        <text name="rms_diagnostic_scan_again" text="Relancer le balayage"/>
         <text name="rms_diagnostic_freeze" text="Données figées"/>
         <text name="rms_diagnostic_freeze_date" text="Date (dernière apparition)"/>
         <text name="rms_diagnostic_freeze_time" text="Heure (dernière apparition)"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Charge moteur"/>
         <text name="rms_diagnostic_freeze_speed" text="Vitesse du véhicule"/>
         <text name="rms_diagnostic_help" text="Aide et composants du code"/>
+        <text name="rms_diagnostic_troubleshooting" text="Dépannage du code"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Panne trouvée"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Feux"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="À éteindre"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Recharge de la batterie"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Laisser refroidir"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Maintenance"/>
+        <text name="rms_diagnostic_regeneration" text="Régénération du filtre à particules"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Progression de la régénération"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Teneur en cendres du filtre à particules"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Machine à l'arrêt"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Boîte de vitesses au neutre"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Moteur en marche"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Liquide de refroidissement à plus de %s"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Régénération non nécessaire."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Régénération automatique : le moteur la fait de lui-même."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filtre à particules saturé : lancez la régénération."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Régénération en cours."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtre à nettoyer ou à remplacer."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Démarrez le moteur pour lancer la régénération."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Mettez la boîte de vitesses au neutre pour lancer la régénération."/>
+        <text name="rms_diagnostic_menu_actuation" text="Activation de composants"/>
+        <text name="rms_diagnostic_actuation_instruction" text="Appuyez sur les boutons pour commander le composant et vérifiez qu'il fonctionne correctement."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Condition : moteur arrêté, machine à l'arrêt."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Condition : moteur en marche, machine à l'arrêt."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Condition : machine à l'arrêt."/>
+        <text name="rms_diagnostic_actuation_test_state" text="État du test"/>
+        <text name="rms_diagnostic_actuation_on" text="Activé"/>
+        <text name="rms_diagnostic_actuation_off" text="Désactivé"/>
+        <text name="rms_diagnostic_actuation_activate" text="Activer"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Désactiver"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Dépannage par symptômes"/>
+        <text name="rms_diagnostic_menu_system_data" text="Données techniques du système"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Schémas"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Données techniques du véhicule"/>
+        <text name="rms_diagnostic_menu_releases" text="Notes techniques et procédures"/>
+        <text name="rms_diagnostic_menu_guides" text="Guides de remplacement des composants"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Temps de réparation"/>
+        <text name="rms_diagnostic_licence_days" text="Jours de licence : %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Tracteur"/>
+        <text name="rms_diagnostic_category_harvest" text="Matériel de récolte"/>
+        <text name="rms_diagnostic_category_implement" text="Automoteurs et outils traînés"/>
+        <text name="rms_diagnostic_manual" text="MANUEL"/>
+        <text name="rms_diagnostic_families" text="Familles"/>
+        <text name="rms_diagnostic_all" text="TOUS"/>
+        <text name="rms_diagnostic_model_hint" text="Sélectionnez un modèle dans la liste (Options : %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Sélection du système"/>
+        <text name="rms_diagnostic_types" text="Types"/>
+        <text name="rms_diagnostic_main_systems" text="SYSTÈMES PRINCIPAUX"/>
+        <text name="rms_diagnostic_special_functions" text="Fonctions spéciales (raccourcis)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Diagnostic manuel"/>
+        <text name="rms_diagnostic_system_hint" text="Sélectionnez un système dans la liste et cliquez sur Connecter (Options : %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Données techniques"/>
+        <text name="rms_diagnostic_special_hint" text="Sélectionnez une fonction spéciale dans la liste et cliquez sur Connecter (Options : %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Capacité"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viscosité"/>
+        <text name="rms_diagnostic_data_quality" text="Qualité"/>
+        <text name="rms_diagnostic_data_low_ash" text="Pauvre en cendres (AdBlue ou filtre à particules)"/>
+        <text name="rms_diagnostic_data_product" text="Produit"/>
+        <text name="rms_diagnostic_search" text="Rechercher..."/>
+        <text name="rms_diagnostic_report" text="Aperçu du rapport"/>
+        <text name="rms_diagnostic_detecting" text="DÉTECTION DES SYSTÈMES..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Balayage des systèmes terminé. Sélectionnez un système et appuyez sur Connecter pour continuer."/>
+        <text name="rms_diagnostic_collapse_all" text="Réduire tous les codes défaut"/>
+        <text name="rms_diagnostic_expand_all" text="Développer tous les codes défaut"/>
+        <text name="rms_diagnostic_action_hint" text="Sélectionnez l'action souhaitée"/>
+        <text name="rms_diagnostic_tile_read" text="Lecture des codes défaut"/>
+        <text name="rms_diagnostic_tile_clear" text="Effacement des codes défaut"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnostic"/>
+        <text name="rms_diagnostic_codes_stored" text="Code(s) défaut en mémoire : %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Sélection des mesures"/>
+        <text name="rms_diagnostic_measurement_hint" text="Sélectionnez les mesures à afficher (Total : %d / Sélectionnées : %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Sélectionner toutes les mesures"/>
+        <text name="rms_diagnostic_groups" text="Groupes"/>
+        <text name="rms_diagnostic_group_pressure" text="Pression"/>
+        <text name="rms_diagnostic_group_temperature" text="Température"/>
+        <text name="rms_diagnostic_group_angular" text="Vitesse angulaire"/>
+        <text name="rms_diagnostic_group_voltage" text="Tension"/>
+        <text name="rms_diagnostic_group_percent" text="Pourcentage"/>
+        <text name="rms_diagnostic_group_level" text="Niveau"/>
+        <text name="rms_diagnostic_group_speed" text="Vitesse"/>
+        <text name="rms_diagnostic_group_time" text="Temps"/>
+        <text name="rms_diagnostic_initial_conditions" text="Conditions initiales :"/>
+        <text name="rms_diagnostic_gear_position" text="Position de la boîte"/>
+        <text name="rms_diagnostic_gear_neutral" text="Point mort"/>
+        <text name="rms_diagnostic_gear_engaged" text="En prise"/>
+        <text name="rms_diagnostic_machine_type" text="Type de véhicule : %s"/>
+        <text name="rms_diagnostic_other_engine" text="Sélectionner un autre type de moteur"/>
+        <text name="rms_diagnostic_technical_release" text="Afficher la note technique"/>
+        <text name="rms_diagnostic_select_all_services" text="Sélectionner tous les entretiens"/>
+        <text name="rms_diagnostic_next_service" text="Prochain entretien : %s, dans %s"/>
+        <text name="rms_diagnostic_step" text="Étape %d : %s"/>
+        <text name="rms_diagnostic_information" text="INFORMATION"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Choisissez un symptôme dans la liste pour voir où chercher sa cause"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Le moteur démarre difficilement ou ne démarre pas"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Le moteur tourne irrégulièrement ou cale"/>
+        <text name="rms_diagnostic_symptom_power" text="Le moteur manque de puissance"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Le moteur fume blanc"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Le moteur fume noir ou gris"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Le moteur consomme trop d'huile"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Le moteur consomme trop de carburant"/>
+        <text name="rms_diagnostic_symptom_knock" text="Le moteur cogne"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Le moteur chauffe"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Pression d'huile moteur basse"/>
+        <text name="rms_diagnostic_symptom_starter" text="Le démarreur ne tourne pas ou tourne lentement"/>
+        <text name="rms_diagnostic_symptom_charging" text="La batterie ne se charge pas"/>
+        <text name="rms_diagnostic_symptom_slip" text="La transmission patine ou n'entraîne plus"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="L'huile de transmission chauffe"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="L'hydraulique est lente ou ne fonctionne plus"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="L'huile hydraulique chauffe"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Le relevage ne monte pas ou monte lentement"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Arrêtez le moteur pour cet essai."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Démarrez le moteur pour cet essai."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Pression d'AdBlue"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Laissez chauffer le moteur : le liquide de refroidissement n'est pas encore assez chaud."/>
         <text name="rms_diagnostic_ecu_label" text="Calculateur :"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d :"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d :"/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="Pièce en cause :"/>
         <text name="rms_diagnostic_repair_time_label" text="Temps de réparation :"/>
         <text name="rms_diagnostic_where_label" text="Où la réparer :"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobile ou personnel, valise branchée, ou concessionnaire"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobile ou personnel avec un chariot de diagnostic, ou concessionnaire"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concessionnaire"/>
         <text name="rms_diagnostic_note_inspection" text="Ce code dit ce que mesure la machine, pas la pièce en cause : une inspection la trouve."/>
         <text name="rms_diagnostic_note_adblue" text="Ce code signale un réservoir d'AdBlue bas : le plein d'AdBlue l'efface."/>
         <text name="rms_diagnostic_note_uncoded" text="Une inspection de la machine trouve la pièce en cause."/>
-        <text name="rms_diagnostic_uncoded" text="Voyant allumé sans code enregistré. Aucun capteur ne surveille la pièce en cause."/>
+        <text name="rms_diagnostic_uncoded" text="Voyant allumé sans code enregistré."/>
         <text name="rms_diagnostic_uncoded_title" text="Voyant sans code"/>
         <text name="rms_diagnostic_error_distance" text="Rapprochez le chariot à moins de 4 m de la machine."/>
         <text name="rms_diagnostic_error_electronics" text="Cette machine n'a pas de calculateur à lire."/>
         <text name="rms_diagnostic_error_busy" text="La valise d'un autre chariot est déjà branchée sur cette machine."/>
-        <text name="rms_diagnostic_error_unplugged" text="Branchez d'abord la valise sur une machine."/>
+        <text name="rms_diagnostic_error_unplugged" text="Le câble n'est plus branché sur cette machine."/>
+        <text name="rms_diagnostic_error_moved" text="Le câble a changé de machine entre-temps."/>
+        <text name="rms_diagnostic_plug_confirm" text="Brancher le câble de la valise sur : %s ?"/>
+        <text name="rms_diagnostic_plug_move" text="Le câble est branché sur : %s. Le brancher sur : %s ?"/>
         <text name="rms_diagnostic_error_player_distance" text="Approchez-vous du chariot à pied."/>
         <text name="rms_diagnostic_ecu_engine" text="Moteur"/>
         <text name="rms_diagnostic_ecu_inverter" text="Onduleur"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="Chargeur embarqué"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmission"/>
         <text name="rms_diagnostic_ecu_tractor" text="Calculateur central"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Commande du relevage"/>
+        <text name="rms_diagnostic_ecu_valves" text="Distributeurs"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Tableau de bord"/>
+        <text name="rms_diagnostic_ecu_header" text="Commande de la coupe"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Freins"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Suspension du pont avant"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direction"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Éclairage"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Accoudoir"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Détecteur de métaux"/>
         <text name="rms_diagnostic_spn_523612" text="ECU du moteur"/>
         <text name="rms_diagnostic_spn_102" text="Pression de suralimentation"/>
         <text name="rms_diagnostic_spn_100" text="Pression d'huile moteur"/>
-        <text name="rms_diagnostic_spn_101" text="Pression des gaz du carter moteur"/>
+        <text name="rms_diagnostic_spn_107" text="Pression différentielle du filtre à air moteur"/>
         <text name="rms_diagnostic_spn_cylinder" text="Raté de combustion du cylindre %d"/>
         <text name="rms_diagnostic_spn_94" text="Pression d'alimentation en carburant"/>
         <text name="rms_diagnostic_spn_110" text="Température du liquide de refroidissement"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="Injecteur doseur d'AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Capteur NOx en amont"/>
         <text name="rms_diagnostic_spn_3251" text="Pression différentielle du filtre à particules"/>
+        <text name="rms_diagnostic_spn_523470" text="Limiteur de pression de rampe"/>
         <text name="rms_diagnostic_spn_524135" text="Charge de suie du filtre à particules"/>
         <text name="rms_diagnostic_spn_127" text="Pression d'huile de transmission"/>
         <text name="rms_diagnostic_spn_191" text="Vitesse de l'arbre de sortie de transmission"/>
         <text name="rms_diagnostic_spn_526" text="Rapport de transmission réel"/>
         <text name="rms_diagnostic_spn_177" text="Température d'huile de transmission"/>
-        <text name="rms_diagnostic_spn_124" text="Niveau d'huile de transmission"/>
         <text name="rms_diagnostic_spn_1762" text="Pression hydraulique"/>
         <text name="rms_diagnostic_spn_2602" text="Niveau d'huile hydraulique"/>
         <text name="rms_diagnostic_spn_1638" text="Température d'huile hydraulique"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="Déséquilibre des courants de phase de l'onduleur"/>
         <text name="rms_diagnostic_spn_9059" text="Température du moteur de traction"/>
         <text name="rms_diagnostic_spn_9119" text="Température de la batterie haute tension"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="État de charge de la batterie haute tension"/>
         <text name="rms_diagnostic_spn_5873" text="Indicateur de surchauffe du système hybride ou électrique"/>
         <text name="rms_diagnostic_spn_9067" text="Capteurs de vitesse du moteur de traction"/>
         <text name="rms_diagnostic_spn_8585" text="Tension de sortie du convertisseur de tension"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Couper la batterie"/>
         <text name="rms_battery_isolator_restore" text="Rétablir la batterie"/>
-        <text name="rms_battery_isolator_open" text="Batterie coupée. Rétablissez-la au coupe-batterie, à pied devant le véhicule."/>
+        <text name="rms_battery_isolator_open" text="Batterie coupée. Rétablissez-la au coupe-batterie, à pied, face au véhicule."/>
         <text name="rms_battery_isolator_engine_running" text="Arrêtez le moteur avant de manœuvrer le coupe-batterie."/>
         <text name="rms_battery_isolator_info" text="Batterie coupée"/>
         <text name="rms_diagnostic_spn_4217" text="Électrovanne de passage de transmission"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="État du blocage de différentiel arrière"/>
         <text name="rms_diagnostic_spn_4084" text="Tiroir de valve"/>
         <text name="rms_diagnostic_spn_1873" text="Position du relevage arrière"/>
+        <text name="rms_diagnostic_spn_1639" text="Vitesse du ventilateur"/>
+        <text name="rms_diagnostic_spn_1894" text="Commande d'engagement de la prise de force arrière"/>
+        <text name="rms_diagnostic_spn_4334" text="Pression du doseur d'AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Pression d'entrée de la valve de carburant"/>
+        <text name="rms_diagnostic_spn_632" text="Électrovanne d'arrêt de carburant"/>
+        <text name="rms_diagnostic_spn_1058" text="Pression de freinage de remorque"/>
+        <text name="rms_diagnostic_spn_619" text="Commande du frein de stationnement"/>
+        <text name="rms_diagnostic_spn_1721" text="Hauteur du pont avant"/>
+        <text name="rms_diagnostic_spn_523902" text="Commande de montée de la suspension"/>
+        <text name="rms_diagnostic_spn_523822" text="Capteur d'angle de roue du guidage"/>
+        <text name="rms_diagnostic_spn_524105" text="Capteur du levier de distributeur"/>
+        <text name="rms_diagnostic_spn_629" text="Calculateur ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Feux de croisement"/>
+        <text name="rms_diagnostic_spn_2348" text="Feux de route"/>
+        <text name="rms_diagnostic_spn_2354" text="Phares de travail avant"/>
+        <text name="rms_diagnostic_spn_2362" text="Phares de travail arrière"/>
+        <text name="rms_diagnostic_spn_2386" text="Gyrophare"/>
+        <text name="rms_diagnostic_spn_2368" text="Clignotants"/>
+        <text name="rms_diagnostic_spn_300502" text="Capteur du détecteur de métaux"/>
+        <text name="rms_diagnostic_spn_1498" text="Embrayage de la coupe"/>
+        <text name="rms_diagnostic_spn_3102" text="Électrovanne de sortie de la vis"/>
+        <text name="rms_diagnostic_spn_1519" text="Électrovanne de montée de la coupe"/>
+        <text name="rms_diagnostic_spn_1534" text="Capteur de hauteur de coupe"/>
     </texts>
 </l10n>

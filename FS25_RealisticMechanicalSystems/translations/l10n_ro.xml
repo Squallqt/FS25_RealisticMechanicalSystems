@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Atelier mobil 24 h/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Stabilește dacă atelierul mobil rămâne disponibil la orice oră."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Restricțiile atelierelor"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilește dacă echipamentul limitează atelierul mobil și pe cel propriu: electronica necesită echipamentul de diagnoză conectat, iar atelierul mobil nu face demontări grele sau lucrări de înaltă tensiune. Întreținerea rămâne mereu posibilă."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilește dacă echipamentul limitează atelierul mobil și pe cel propriu: electronica necesită un cărucior de diagnoză cu echipamentul său în zona atelierului, iar atelierul mobil nu face demontări grele sau lucrări de înaltă tensiune. Întreținerea rămâne mereu posibilă."/>
         <text name="rms_ownWorkshopAvailable_label" text="Atelier propriu 24 h/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Stabilește dacă atelierul tău propriu rămâne deschis la orice oră."/>
         <text name="rms_instantInspection_label" text="Inspecție instantanee"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Ora finalizării"/>
         <text name="rms_ws_label_total_estimate" text="Total estimat"/>
         <text name="rms_ws_button_configure_repair" text="Configurează reparația"/>
-        <text name="rms_ws_info_inspection_reveals" text="O inspecție sau o întreținere poate identifica alte avarii."/>
+        <text name="rms_ws_info_inspection_reveals" text="O inspecție poate identifica alte avarii."/>
         <text name="rms_ws_status_ready_title" text="Atelier pregătit"/>
         <text name="rms_ws_status_ready_hint" text="Selectează o intervenție. Opțiunile, piesele și prețul vor fi confirmate înainte de începere."/>
         <text name="rms_ws_status_closed_hint" text="Intervențiile se comandă între %s și %s."/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Ore de funcționare"/>
         <text name="rms_odometer_label" text="Kilometraj"/>
         <text name="rms_odometer_not_recorded" text="Neînregistrat"/>
-        <text name="rms_ws_label_service" text="Nivel de întreținere"/>
+        <text name="rms_ws_label_service" text="Întreținere"/>
         <text name="rms_ws_label_condition" text="Stare"/>
         <text name="rms_ws_label_reliability" text="Fiabilitate"/>
         <text name="rms_reliability_average" text="Medie"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="An de lansare necunoscut"/>
         <text name="rms_shop_category_maintenance" text="Întreținere"/>
         <text name="rms_owner_care_careful" text="Întreținere atentă"/>
-        <text name="rms_owner_care_regular" text="Întreținere regulată"/>
+        <text name="rms_owner_care_irregular" text="Întreținere neregulată"/>
         <text name="rms_owner_care_neglected" text="Întreținere neglijată"/>
         <text name="rms_ws_label_maintenance_count" text="Întrețineri efectuate"/>
         <text name="rms_ws_label_overhaul_count" text="Recondiționări efectuate"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="Ultima întreținere"/>
         <text name="rms_ws_task_inspection" text="Inspecție"/>
         <text name="rms_ws_task_overhaul" text="Recondiționare"/>
-        <text name="rms_ws_info_no_breakdowns" text="Nicio avarie identificată. O inspecție sau o întreținere le identifică pe cele pe care utilajul nu le arată încă."/>
-        <text name="rms_ws_info_warning_unidentified" text="Martor aprins: avarie de identificat. O inspecție sau o întreținere o identifică, apoi se poate repara."/>
+        <text name="rms_ws_info_no_breakdowns" text="Nicio avarie identificată. O inspecție le identifică pe cele pe care utilajul nu le arată încă."/>
+        <text name="rms_ws_info_warning_unidentified" text="Martor aprins: avarie de identificat. O inspecție o identifică, apoi se poate repara."/>
         <text name="rms_ws_faults_none_title" text="Nicio avarie identificată"/>
-        <text name="rms_ws_faults_none_hint" text="O inspecție sau o întreținere identifică avariile pe care utilajul nu le arată încă."/>
+        <text name="rms_ws_faults_none_hint" text="O inspecție identifică avariile pe care utilajul nu le arată încă."/>
         <text name="rms_ws_faults_warning_title" text="Avarie de identificat"/>
-        <text name="rms_ws_faults_warning_hint" text="Un martor este aprins. O inspecție sau o întreținere identifică avaria, apoi se poate repara."/>
+        <text name="rms_ws_faults_warning_hint" text="Un martor este aprins. O inspecție identifică avaria, apoi se poate repara."/>
         <text name="rms_ws_reason_repair_unselected" text="Nicio avarie bifată. Bifează în Diagnostic și deviz avariile de reparat."/>
         <text name="rms_ws_reason_overhaul_none" text="O recondiționare mecanică repune în stare sistemele sub 50% stare. Acest utilaj nu are niciunul."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobil nu face vopsire. Aceasta se face la reprezentanță."/>
         <text name="rms_ws_reason_refill_dealer" text="Doar reprezentanța face completarea fluidelor. În altă parte, se face cu canistra."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Folosește un atelier echipat."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Conectează la utilaj echipamentul de diagnoză al unui cărucior."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Adu un cărucior de diagnoză cu echipamentul său în zona atelierului. Cărucior de diagnoză: magazin, categoria Întreținere."/>
+        <text name="rms_workshop_diagnostic_busy" text="Alege acest utilaj în echipamentul de diagnoză sau adu alt cărucior de diagnoză."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Este necesar un diagnostic electronic"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Echipamentul căruciorului conectat la alt utilaj"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Este necesară demontarea sau o unealtă specializată"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Este necesar un tehnician autorizat pentru înaltă tensiune"/>
         <text name="rms_ws_status_in_progress_format" text="%s în curs până la %s"/>
@@ -253,19 +256,18 @@
         <text name="rms_spec_state_repair" text="Reparație"/>
         <text name="rms_spec_state_refill" text="Completare"/>
         <text name="rms_spec_state_recommended" text="Recomandat"/>
-        <text name="rms_spec_state_required" text="Necesar"/>
+        <text name="rms_spec_state_due_soon" text="În curând"/>
         <text name="rms_spec_state_inspection" text="Inspecție"/>
         <text name="rms_spec_state_maintenance" text="Întreținere"/>
         <text name="rms_spec_state_overhaul" text="Recondiționare"/>
         <text name="rms_spec_state_bodywork" text="Vopsire"/>
         <text name="rms_spec_state_remap" text="Resoftare motor"/>
-        <text name="rms_spec_state_overdue" text="Restant"/>
-        <text name="rms_spec_state_optimal" text="Optim"/>
+        <text name="rms_spec_state_overdue" text="Restantă"/>
+        <text name="rms_spec_state_up_to_date" text="La zi"/>
         <text name="rms_spec_state_bad" text="Slabă"/>
         <text name="rms_spec_state_excellent" text="Excelentă"/>
         <text name="rms_spec_state_good" text="Bună"/>
-        <text name="rms_spec_state_service_good" text="Bun"/>
-        <text name="rms_spec_state_normal" text="Normală"/>
+        <text name="rms_spec_state_fair" text="Medie"/>
         <text name="rms_spec_state_terrible" text="Foarte slabă"/>
         <text name="rms_spec_state_unknown" text="Necunoscut"/>
         <text name="rms_spec_part_types_used" text="Folosită"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="Supape, injectoare, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Efectuate"/>
         <text name="rms_ws_levels_fault_search" text="Căutarea avariilor"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Ca o inspecție standard"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Fără citirea codurilor de eroare"/>
-        <text name="rms_ws_levels_included" text="Inclusă"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Ce se vede și codurile de eroare"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ce se vede, fără codurile de eroare"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ce se vede și circuitele electrice"/>
+        <text name="rms_ws_levels_visual_codes" text="Vizuală și coduri"/>
+        <text name="rms_ws_levels_visual" text="Vizuală"/>
+        <text name="rms_ws_levels_visual_circuits" text="Vizuală și circuite"/>
         <text name="rms_ws_quote_included" text="Inclusă"/>
-        <text name="rms_ws_levels_mechanical" text="Mecanice"/>
         <text name="rms_ws_levels_every_level" text="La fiecare nivel: radiator curățat și lubrifiere."/>
         <text name="rms_ws_quality_part_wear" text="Uzura piesei"/>
         <text name="rms_ws_quality_factory_kept" text="Păstrează garanția de fabrică"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="Aprecieri"/>
         <text name="rms_ws_inspection_measures" text="Măsurători"/>
         <text name="rms_ws_inspection_assessed" text="Evaluat"/>
-        <text name="rms_ws_inspection_maintenance_note" text="O întreținere face și această căutare a avariilor, ca inspecția standard."/>
+        <text name="rms_ws_inspection_maintenance_note" text="O întreținere identifică doar ce se vede și ce verifică."/>
         <text name="rms_ws_quote_title" text="Detaliile devizului"/>
         <text name="rms_ws_quote_empty_title" text="Devizul tău va apărea aici"/>
         <text name="rms_ws_quote_empty_text" text="Alege o intervenție din listă"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Reglaj: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Înlocuire preventivă în atelier"/>
         <text name="rms_report_overall_assessment_title" text="Evaluarea generală a stării"/>
-        <text name="rms_report_overall_assessment_condition" text="Nivelul stării"/>
         <text name="rms_report_recommendations_title" text="Concluzie și recomandări"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Au fost detectate avarii active. Se recomandă repararea standard a tuturor acestor avarii."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Au fost detectate consumabile defecte. Repetă întreținerea pentru a le înlocui."/>
         <text name="rms_report_recommendation_defective_parts" text="Au fost detectate piese de schimb defecte: %s. Se recomandă înlocuirea preventivă pentru a evita o avarie bruscă."/>
         <text name="rms_report_recommendation_quick_fix" text="Au fost detectate reparații provizorii: %s. Se recomandă o înlocuire standard cât mai curând posibil."/>
-        <text name="rms_report_recommendation_service_due" text="Pragul intervalului de întreținere a fost atins. Efectuează întreținerea."/>
+        <text name="rms_report_recommendation_service_due" text="Se apropie întreținerea. Planific-o."/>
         <text name="rms_report_recommendation_service_urgent" text="Intervalul de întreținere a fost depășit. Efectuează fără întârziere întreținerea."/>
         <text name="rms_report_recommendation_system_overhaul" text="A fost detectată o degradare critică la acest sistem: %s. Efectuează o recondiționare parțială."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Risc crescut de avarie la acest sistem: %s. Revizia %s îi reface reglajele și reduce riscul."/>
         <text name="rms_report_recommendation_overhaul" text="A fost detectată degradarea componentelor principale. Efectuează o recondiționare."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Au fost detectate semne ale unei utilizări prea intense. Îmbunătățește condițiile de exploatare."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Utilajul s-a uzat mai repede decât normal. Vezi cauzele în acest raport."/>
         <text name="rms_report_recommendation_all_ok" text="Nicio recomandare specială. Vehiculul este în stare de funcționare."/>
-        <text name="rms_report_state_optimal" text="Optimă"/>
-        <text name="rms_report_state_normal" text="Normală"/>
         <text name="rms_report_state_not_available" text="Indisponibil"/>
-        <text name="rms_report_state_degraded" text="Degradată"/>
-        <text name="rms_report_state_impaired" text="Afectată"/>
-        <text name="rms_report_state_critical" text="Critică"/>
         <text name="rms_report_risk_low" text="Scăzută"/>
         <text name="rms_report_risk_moderate" text="Moderată"/>
         <text name="rms_report_risk_high" text="Ridicată"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="Vibrații"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtru hidraulic înfundat"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtrul transmisiei înfundat"/>
-        <text name="rms_report_wear_lights" text="Lumini aprinse"/>
         <text name="rms_report_wear_braking" text="Frânare sub sarcină mare"/>
         <text name="rms_report_wear_terrain_impact" text="Șocuri de teren"/>
         <text name="rms_report_wear_cold_fuel" text="Combustibil rece"/>
         <text name="rms_report_wear_full_injection" text="Injecție la sarcină maximă"/>
         <text name="rms_report_wear_deep_discharge" text="Baterie descărcată complet"/>
-        <text name="rms_report_wear_high_draw" text="Baterie foarte solicitată"/>
         <text name="rms_report_wear_battery_heat" text="Supraîncălzirea bateriei"/>
         <text name="rms_report_wear_lubrication" text="Lubrifiere întârziată"/>
         <text name="rms_report_wear_pto_overload" text="Suprasolicitarea prizei de putere"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="Interval de întreținere depășit"/>
         <text name="rms_report_wear_engine_overload" text="Suprasolicitarea motorului"/>
         <text name="rms_report_wear_cold_engine" text="Motor rece"/>
-        <text name="rms_report_wear_fluid_level" text="Nivel scăzut al fluidului"/>
         <text name="rms_report_wear_engine_overheat" text="Supraîncălzirea motorului"/>
         <text name="rms_report_wear_lugging" text="Motor subturat"/>
         <text name="rms_report_wear_wheel_slip" text="Patinarea roților"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="Gresate"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="rpm"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Suflantă cu aer comprimat"/>
         <text name="rms_air_blower_no_vehicle" text="Niciun vehicul în raza de curățare"/>
         <text name="rms_air_blower_function" text="Folosită pentru curățarea radiatoarelor și a filtrelor de aer"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="%s nu necesită curățare"/>
         <text name="rms_jumper_cables_name" text="Cabluri de pornire"/>
         <text name="rms_jumper_cables_function" text="Folosite pentru conectarea a două baterii și pornirea unui vehicul cu bateria descărcată"/>
+        <text name="rms_tow_bar_name" text="Bară de remorcare"/>
+        <text name="rms_tow_bar_function" text="Bara de remorcare permite remorcarea unui vehicul defect."/>
         <text name="rms_jumper_cables_action" text="Cabluri de pornire"/>
         <text name="rms_jumper_cables_connect" text="Conectează cablurile"/>
         <text name="rms_jumper_cables_disconnect" text="Deconectează cablurile"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="Spălare"/>
         <text name="rms_sell_dialog_deposit_refund" text="Depozit returnat"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Cu Realistic Mechanical Systems, utilajele tale se uzează și se defectează ca cele reale. Trei reguli sunt de ajuns ca să joci fără defecțiuni repetate:&#10;&#10;1. Fă întreținerea la timp. Pagina Panou mecanic din meniul jocului arată următoarea întreținere a fiecărui utilaj.&#10;2. Pregătește-ți utilajele în fiecare zi. Ține apăsat %s lângă un utilaj ca să-l verifici: niveluri, radiator, filtru de aer, gresare. Curăță radiatorul și filtrul de aer cu suflanta cu aer comprimat și gresează utilajele cu pistolul de gresat. Echipamentele atașate și remorcile tale trebuie și ele gresate: pagina Panou mecanic le arată pe cele scadente. Suflanta, pistolul de gresat și cartușele de vaselină se găsesc în magazin, la categoria Întreținere.&#10;3. Cruță-ți utilajele: suprasarcina, supraîncălzirea, lucrul cu motorul rece și patinarea roților le uzează.&#10;&#10;Dacă jocul ți se pare prea greu, mărește Durata de viață a vehiculului și Distanța dintre întrețineri în fila SETĂRI RMS a paginii Panou mecanic."/>
+        <text name="rms_welcome_message" text="Cu Realistic Mechanical Systems, utilajele tale se uzează și se defectează ca cele reale. Trei reguli sunt de ajuns ca să joci fără defecțiuni repetate:&#10;&#10;1. Fă întreținerea la timp. Pagina Panou mecanic din meniul jocului arată următoarea întreținere a fiecărui utilaj.&#10;2. Pregătește-ți utilajele în fiecare zi. Ține apăsat %s lângă un utilaj ca să-l verifici: niveluri, radiator, filtru de aer, gresare. Curăță radiatorul și filtrul de aer cu suflanta cu aer comprimat și gresează utilajele cu pistolul de gresat. Echipamentele atașate și remorcile tale trebuie și ele gresate: pagina Panou mecanic le arată pe cele scadente. Suflanta, pistolul de gresat, cartușele de vaselină și căruciorul de diagnoză, cu echipamentul de diagnoză opțional, se găsesc în magazin, la categoria Întreținere.&#10;3. Cruță-ți utilajele: suprasarcina, supraîncălzirea, lucrul cu motorul rece și patinarea roților le uzează.&#10;&#10;Dacă jocul ți se pare prea greu, mărește Durata de viață a vehiculului și Distanța dintre întrețineri în fila SETĂRI RMS a paginii Panou mecanic."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Cărucior de diagnoză"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Încărcător Telwin pe cărucior, 150 A la 12 V, 80 A la 24 V. Conectează-l lângă vehicul pentru a-i reîncărca bateria la curentul acceptat sau pentru asistență la pornire (START, 200 A la 12 V). Încărcarea urmează viteza timpului din joc."/>
+        <text name="rms_charger_function" text="Încărcător Doctor Charge 155 Connect de 12 și 24 V, cu asistență la pornire. Echipament de diagnoză Jaltest opțional."/>
         <text name="rms_diagnostic_configuration" text="Echipament de diagnoză"/>
         <text name="rms_configuration_reversibleFan" text="Ventilator reversibil"/>
         <text name="rms_diagnostic_open" text="Folosește echipamentul de diagnoză"/>
         <text name="rms_diagnostic_menu" text="Meniu de diagnoză"/>
-        <text name="rms_diagnostic_menu_connection" text="Conectare"/>
         <text name="rms_diagnostic_menu_scan" text="Scanarea tuturor sistemelor"/>
+        <text name="rms_diagnostic_menu_measurements" text="Măsurători"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Date de întreținere"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="Cu AdBlue sau filtru de particule, este nevoie de ulei de motor %s."/>
         <text name="rms_diagnostic_connect" text="Conectează"/>
         <text name="rms_diagnostic_disconnect" text="Deconectează"/>
-        <text name="rms_diagnostic_licence_end" text="Sfârșitul licenței: %s, anul %d"/>
         <text name="rms_diagnostic_licence_expired" text="Licență expirată"/>
         <text name="rms_diagnostic_licence_renew" text="Reînnoiește licența (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licență expirată: informațiile tehnice ale acestui cod nu mai sunt disponibile. Reînnoiește licența pentru a le recupera."/>
-        <text name="rms_diagnostic_connection_hint" text="Alege un utilaj din listă și apasă pe Conectează"/>
         <text name="rms_diagnostic_reach" text="Rază: %s"/>
         <text name="rms_diagnostic_no_machine" text="Niciun utilaj al fermei la mai puțin de 4 m de cărucior"/>
         <text name="rms_diagnostic_state_ok" text="Gata de conectare"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="În mișcare: oprește utilajul pentru a-l conecta"/>
         <text name="rms_diagnostic_state_electronics" text="Fără unitate de comandă: nimic de citit pe acest utilaj"/>
         <text name="rms_diagnostic_state_busy" text="Echipamentul altui cărucior este conectat la el"/>
-        <text name="rms_diagnostic_plug_title" text="Conectare: priză de diagnoză"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Priză:"/>
-        <text name="rms_diagnostic_plug_socket" text="Deutsch cu 9 pini, rețea J1939"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Utilaj:"/>
-        <text name="rms_diagnostic_plug_machine" text="Oprit"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Citire:"/>
-        <text name="rms_diagnostic_plug_reading" text="Contact pus"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Nu conecta echipamentul la un utilaj în mișcare."/>
-        <text name="rms_diagnostic_plug_note_power" text="Motorul poate rămâne oprit: doar bateria utilajului nu trebuie să fie decuplată."/>
         <text name="rms_diagnostic_scan_idle" text="Pornește scanarea pentru a citi unitățile de comandă ale utilajului."/>
+        <text name="rms_diagnostic_no_current" text="Nicio unitate de comandă nu răspunde: lipsă curent."/>
+        <text name="rms_diagnostic_battery_empty" text="Nicio unitate de comandă nu răspunde: baterie descărcată."/>
         <text name="rms_diagnostic_scan_running" text="Scanare în curs: %d sisteme din %d"/>
-        <text name="rms_diagnostic_scan_done" text="Scanare încheiată."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Scanare întreruptă: bateria a fost decuplată."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Scanare întreruptă: utilajul a rămas fără curent."/>
         <text name="rms_diagnostic_detected" text="Sisteme detectate: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Tensiune: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Niciun cod de eroare"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Cod de eroare inactiv"/>
         <text name="rms_diagnostic_legend_system_active" text="Cu coduri active"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Fără coduri active"/>
-        <text name="rms_diagnostic_clear_button" text="Șterge codurile"/>
         <text name="rms_diagnostic_warning" text="AVERTISMENT"/>
         <text name="rms_diagnostic_clear_warning" text="Toate codurile de eroare vor fi șterse din memoria unității de comandă."/>
         <text name="rms_diagnostic_clear_warning_all" text="Toate codurile de eroare vor fi șterse din memoria tuturor unităților de comandă."/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Coduri șterse"/>
         <text name="rms_diagnostic_log_inactive" text="%s, inactiv"/>
         <text name="rms_diagnostic_no_scan" text="Nicio scanare"/>
-        <text name="rms_diagnostic_scan_start" text="Pornește scanarea"/>
-        <text name="rms_diagnostic_scan_again" text="Reia scanarea"/>
         <text name="rms_diagnostic_freeze" text="Date din cadrul înghețat"/>
         <text name="rms_diagnostic_freeze_date" text="Dată (ultima apariție)"/>
         <text name="rms_diagnostic_freeze_time" text="Oră (ultima apariție)"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="Sarcina motorului"/>
         <text name="rms_diagnostic_freeze_speed" text="Viteza vehiculului"/>
         <text name="rms_diagnostic_help" text="Ajutor și componente ale codului"/>
+        <text name="rms_diagnostic_troubleshooting" text="Depanarea codului"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Defecțiune găsită"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Lumini"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="De stins"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Încărcarea bateriei"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Lăsați să se răcească"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Întreținere"/>
+        <text name="rms_diagnostic_regeneration" text="Regenerarea filtrului de particule"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Progresul regenerării"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Conținutul de cenușă al filtrului de particule"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Mașina oprită"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Cutia de viteze în neutru"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motorul pornit"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Lichid de răcire peste %s"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Regenerarea nu este necesară."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Regenerare automată: motorul o face singur."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Filtrul de particule este saturat: porniți regenerarea."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Regenerare în curs."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtrul trebuie curățat sau înlocuit."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Porniți motorul pentru a face regenerarea."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Puneți cutia de viteze în neutru pentru a face regenerarea."/>
+        <text name="rms_diagnostic_menu_actuation" text="Activarea componentelor"/>
+        <text name="rms_diagnostic_actuation_instruction" text="Apasă butoanele pentru a comanda componenta și verifică dacă funcționează corect."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Condiție: motor oprit, mașina oprită."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Condiție: motor pornit, mașina oprită."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Condiție: mașina oprită."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Starea testului"/>
+        <text name="rms_diagnostic_actuation_on" text="Activat"/>
+        <text name="rms_diagnostic_actuation_off" text="Dezactivat"/>
+        <text name="rms_diagnostic_actuation_activate" text="Activează"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Dezactivează"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Depanare după simptome"/>
+        <text name="rms_diagnostic_menu_system_data" text="Date tehnice ale sistemului"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Scheme"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Date tehnice ale vehiculului"/>
+        <text name="rms_diagnostic_menu_releases" text="Buletine tehnice și proceduri"/>
+        <text name="rms_diagnostic_menu_guides" text="Ghiduri de înlocuire a componentelor"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Timpi de reparație"/>
+        <text name="rms_diagnostic_licence_days" text="Zile de licență: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Tractor"/>
+        <text name="rms_diagnostic_category_harvest" text="Echipamente de recoltare"/>
+        <text name="rms_diagnostic_category_implement" text="Autopropulsate și utilaje tractate"/>
+        <text name="rms_diagnostic_manual" text="MANUAL"/>
+        <text name="rms_diagnostic_families" text="Familii"/>
+        <text name="rms_diagnostic_all" text="TOATE"/>
+        <text name="rms_diagnostic_model_hint" text="Selectați un model din listă (Opțiuni: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Selectarea sistemului"/>
+        <text name="rms_diagnostic_types" text="Tipuri"/>
+        <text name="rms_diagnostic_main_systems" text="SISTEME PRINCIPALE"/>
+        <text name="rms_diagnostic_special_functions" text="Funcții speciale (comenzi rapide)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Diagnoză manuală"/>
+        <text name="rms_diagnostic_system_hint" text="Selectați un sistem din listă și faceți clic pe Conectează (Opțiuni: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Date tehnice"/>
+        <text name="rms_diagnostic_special_hint" text="Selectați o funcție specială din listă și faceți clic pe Conectează (Opțiuni: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Capacitate"/>
+        <text name="rms_diagnostic_data_viscosity" text="Vâscozitate"/>
+        <text name="rms_diagnostic_data_quality" text="Calitate"/>
+        <text name="rms_diagnostic_data_low_ash" text="Cu conținut redus de cenușă (AdBlue sau filtru de particule)"/>
+        <text name="rms_diagnostic_data_product" text="Produs"/>
+        <text name="rms_diagnostic_search" text="Căutare..."/>
+        <text name="rms_diagnostic_report" text="Previzualizare raport"/>
+        <text name="rms_diagnostic_detecting" text="SE DETECTEAZĂ SISTEMELE..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Scanarea sistemelor s-a încheiat. Selectați un sistem și apăsați Conectează pentru a continua."/>
+        <text name="rms_diagnostic_collapse_all" text="Restrânge toate codurile de eroare"/>
+        <text name="rms_diagnostic_expand_all" text="Extinde toate codurile de eroare"/>
+        <text name="rms_diagnostic_action_hint" text="Selectați acțiunea dorită"/>
+        <text name="rms_diagnostic_tile_read" text="Citirea codurilor de eroare"/>
+        <text name="rms_diagnostic_tile_clear" text="Ștergerea codurilor de eroare"/>
+        <text name="rms_diagnostic_diagnosis" text="Diagnoză"/>
+        <text name="rms_diagnostic_codes_stored" text="Coduri de eroare în memorie: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Selectarea măsurătorilor"/>
+        <text name="rms_diagnostic_measurement_hint" text="Selectați măsurătorile de afișat (Total: %d / Selectate: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Selectează toate măsurătorile"/>
+        <text name="rms_diagnostic_groups" text="Grupuri"/>
+        <text name="rms_diagnostic_group_pressure" text="Presiune"/>
+        <text name="rms_diagnostic_group_temperature" text="Temperatură"/>
+        <text name="rms_diagnostic_group_angular" text="Viteză unghiulară"/>
+        <text name="rms_diagnostic_group_voltage" text="Tensiune"/>
+        <text name="rms_diagnostic_group_percent" text="Procent"/>
+        <text name="rms_diagnostic_group_level" text="Nivel"/>
+        <text name="rms_diagnostic_group_speed" text="Viteză"/>
+        <text name="rms_diagnostic_group_time" text="Timp"/>
+        <text name="rms_diagnostic_initial_conditions" text="Condiții inițiale:"/>
+        <text name="rms_diagnostic_gear_position" text="Poziția cutiei de viteze"/>
+        <text name="rms_diagnostic_gear_neutral" text="Punct mort"/>
+        <text name="rms_diagnostic_gear_engaged" text="Treaptă cuplată"/>
+        <text name="rms_diagnostic_machine_type" text="Tip de vehicul: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Selectează alt tip de motor"/>
+        <text name="rms_diagnostic_technical_release" text="Afișează buletinul tehnic"/>
+        <text name="rms_diagnostic_select_all_services" text="Selectează toate reviziile"/>
+        <text name="rms_diagnostic_next_service" text="Următoarea revizie: %s, peste %s"/>
+        <text name="rms_diagnostic_step" text="Pasul %d: %s"/>
+        <text name="rms_diagnostic_information" text="INFORMAȚII"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Alege un simptom din listă pentru a vedea unde să cauți cauza"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Motorul pornește greu sau nu pornește"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Motorul merge neregulat sau se oprește"/>
+        <text name="rms_diagnostic_symptom_power" text="Motorul nu are putere"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Motorul scoate fum alb"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Motorul scoate fum negru sau gri"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Consum mare de ulei de motor"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Consum mare de combustibil"/>
+        <text name="rms_diagnostic_symptom_knock" text="Motorul bate"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Motorul se supraîncălzește"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Presiune scăzută a uleiului de motor"/>
+        <text name="rms_diagnostic_symptom_starter" text="Demarorul nu se învârte sau se învârte încet"/>
+        <text name="rms_diagnostic_symptom_charging" text="Bateria nu se încarcă"/>
+        <text name="rms_diagnostic_symptom_slip" text="Transmisia patinează sau nu mai antrenează"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Uleiul transmisiei se supraîncălzește"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hidraulica este lentă sau nu funcționează"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Uleiul hidraulic se supraîncălzește"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Ridicătorul nu urcă sau urcă încet"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Opriți motorul pentru acest test."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Porniți motorul pentru acest test."/>
+        <text name="rms_diagnostic_adblue_pressure" text="Presiune AdBlue"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Lăsați motorul să se încălzească: lichidul de răcire nu este încă suficient de cald."/>
         <text name="rms_diagnostic_ecu_label" text="Unitate de comandă:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="Piesa în cauză:"/>
         <text name="rms_diagnostic_repair_time_label" text="Timp de reparație:"/>
         <text name="rms_diagnostic_where_label" text="Unde se repară:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobil sau propriu cu echipamentul conectat, ori reprezentanță"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Atelier mobil sau propriu cu un cărucior de diagnoză, ori reprezentanță"/>
         <text name="rms_diagnostic_where_high_voltage" text="Reprezentanță"/>
         <text name="rms_diagnostic_note_inspection" text="Acest cod arată ce măsoară utilajul, nu piesa în cauză: o inspecție o găsește."/>
         <text name="rms_diagnostic_note_adblue" text="Acest cod semnalează un rezervor de AdBlue scăzut: alimentarea cu AdBlue îl șterge."/>
         <text name="rms_diagnostic_note_uncoded" text="O inspecție a utilajului găsește piesa în cauză."/>
-        <text name="rms_diagnostic_uncoded" text="Martor aprins fără cod înregistrat. Niciun senzor nu supraveghează piesa în cauză."/>
+        <text name="rms_diagnostic_uncoded" text="Martor aprins fără cod înregistrat."/>
         <text name="rms_diagnostic_uncoded_title" text="Martor fără cod"/>
         <text name="rms_diagnostic_error_distance" text="Apropie căruciorul la mai puțin de 4 m de utilaj."/>
         <text name="rms_diagnostic_error_electronics" text="Acest utilaj nu are unitate de comandă de citit."/>
         <text name="rms_diagnostic_error_busy" text="Echipamentul altui cărucior este deja conectat la acest utilaj."/>
-        <text name="rms_diagnostic_error_unplugged" text="Conectează mai întâi echipamentul la un utilaj."/>
+        <text name="rms_diagnostic_error_unplugged" text="Cablul nu mai este conectat la acest utilaj."/>
+        <text name="rms_diagnostic_error_moved" text="Între timp, cablul a fost conectat la alt utilaj."/>
+        <text name="rms_diagnostic_plug_confirm" text="Conectezi cablul echipamentului la: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Cablul este conectat la: %s. Îl conectezi la: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Apropie-te de cărucior pe jos."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="Invertor"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="Încărcător de bord"/>
         <text name="rms_diagnostic_ecu_transmission" text="Transmisie"/>
         <text name="rms_diagnostic_ecu_tractor" text="Calculator central"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Comanda ridicătorului"/>
+        <text name="rms_diagnostic_ecu_valves" text="Distribuitoare hidraulice"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Tablou de bord"/>
+        <text name="rms_diagnostic_ecu_header" text="Comanda hederului"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Frâne"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Suspensia punții față"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direcție"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Iluminare"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Cotieră"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Detector de metale"/>
         <text name="rms_diagnostic_spn_523612" text="ECU a motorului"/>
         <text name="rms_diagnostic_spn_102" text="Presiune de supraalimentare"/>
         <text name="rms_diagnostic_spn_100" text="Presiunea uleiului de motor"/>
-        <text name="rms_diagnostic_spn_101" text="Presiunea carterului motorului"/>
+        <text name="rms_diagnostic_spn_107" text="Presiunea diferențială a filtrului de aer al motorului"/>
         <text name="rms_diagnostic_spn_cylinder" text="Rateu la cilindrul %d"/>
         <text name="rms_diagnostic_spn_94" text="Presiunea de alimentare cu combustibil"/>
         <text name="rms_diagnostic_spn_110" text="Temperatura lichidului de răcire"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="Injector de dozare AdBlue"/>
         <text name="rms_diagnostic_spn_3216" text="Senzor NOx în amonte"/>
         <text name="rms_diagnostic_spn_3251" text="Presiune diferențială a filtrului de particule"/>
+        <text name="rms_diagnostic_spn_523470" text="Limitator de presiune în rampa de injecție"/>
         <text name="rms_diagnostic_spn_524135" text="Încărcare cu funingine a filtrului de particule"/>
         <text name="rms_diagnostic_spn_127" text="Presiunea uleiului de transmisie"/>
         <text name="rms_diagnostic_spn_191" text="Turația arborelui de ieșire al transmisiei"/>
         <text name="rms_diagnostic_spn_526" text="Raportul de transmisie real"/>
         <text name="rms_diagnostic_spn_177" text="Temperatura uleiului de transmisie"/>
-        <text name="rms_diagnostic_spn_124" text="Nivelul uleiului de transmisie"/>
         <text name="rms_diagnostic_spn_1762" text="Presiune hidraulică"/>
         <text name="rms_diagnostic_spn_2602" text="Nivelul uleiului hidraulic"/>
         <text name="rms_diagnostic_spn_1638" text="Temperatura uleiului hidraulic"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="Dezechilibrul curenților de fază ai invertorului"/>
         <text name="rms_diagnostic_spn_9059" text="Temperatura motorului de tracțiune"/>
         <text name="rms_diagnostic_spn_9119" text="Temperatura bateriei de înaltă tensiune"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Starea de încărcare a bateriei de înaltă tensiune"/>
         <text name="rms_diagnostic_spn_5873" text="Indicator de supraîncălzire a sistemului hibrid sau electric"/>
         <text name="rms_diagnostic_spn_9067" text="Senzorii de turație ai motorului de tracțiune"/>
         <text name="rms_diagnostic_spn_8585" text="Tensiunea de ieșire a convertorului de tensiune"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Decuplează bateria"/>
         <text name="rms_battery_isolator_restore" text="Recuplează bateria"/>
-        <text name="rms_battery_isolator_open" text="Baterie decuplată. Recupleaz-o de la întrerupătorul general, pe jos, în fața vehiculului."/>
+        <text name="rms_battery_isolator_open" text="Baterie decuplată. Recupleaz-o de la întrerupătorul general, pe jos, cu fața spre vehicul."/>
         <text name="rms_battery_isolator_engine_running" text="Oprește motorul înainte de a acționa întrerupătorul general."/>
         <text name="rms_battery_isolator_info" text="Baterie decuplată"/>
         <text name="rms_diagnostic_spn_4217" text="Electrovalva de schimbare a transmisiei"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="Starea blocării diferențialului spate"/>
         <text name="rms_diagnostic_spn_4084" text="Sertarul supapei"/>
         <text name="rms_diagnostic_spn_1873" text="Poziția ridicătorului spate"/>
+        <text name="rms_diagnostic_spn_1639" text="Turația ventilatorului"/>
+        <text name="rms_diagnostic_spn_1894" text="Comanda de cuplare a prizei de putere spate"/>
+        <text name="rms_diagnostic_spn_4334" text="Presiunea dozatorului AdBlue"/>
+        <text name="rms_diagnostic_spn_1390" text="Presiunea la intrarea supapei de combustibil"/>
+        <text name="rms_diagnostic_spn_632" text="Supapa de întrerupere a combustibilului"/>
+        <text name="rms_diagnostic_spn_1058" text="Presiunea de frânare a remorcii"/>
+        <text name="rms_diagnostic_spn_619" text="Comanda frânei de parcare"/>
+        <text name="rms_diagnostic_spn_1721" text="Înălțimea punții față"/>
+        <text name="rms_diagnostic_spn_523902" text="Comanda de ridicare a suspensiei"/>
+        <text name="rms_diagnostic_spn_523822" text="Senzorul de unghi al roții ghidării"/>
+        <text name="rms_diagnostic_spn_524105" text="Senzorul manetei distribuitorului"/>
+        <text name="rms_diagnostic_spn_629" text="Calculator ISOBUS"/>
+        <text name="rms_diagnostic_spn_2350" text="Faza scurtă"/>
+        <text name="rms_diagnostic_spn_2348" text="Faza lungă"/>
+        <text name="rms_diagnostic_spn_2354" text="Proiectoare de lucru față"/>
+        <text name="rms_diagnostic_spn_2362" text="Proiectoare de lucru spate"/>
+        <text name="rms_diagnostic_spn_2386" text="Girofar"/>
+        <text name="rms_diagnostic_spn_2368" text="Semnalizatoare"/>
+        <text name="rms_diagnostic_spn_300502" text="Senzorul detectorului de metale"/>
+        <text name="rms_diagnostic_spn_1498" text="Cuplajul hederului"/>
+        <text name="rms_diagnostic_spn_3102" text="Electrovalva de scoatere a melcului"/>
+        <text name="rms_diagnostic_spn_1519" text="Electrovalva de ridicare a hederului"/>
+        <text name="rms_diagnostic_spn_1534" text="Senzorul de înălțime a hederului"/>
     </texts>
 </l10n>

@@ -26,17 +26,6 @@ local function canDisconnect(spec)
     return spec.state == RMS_BatteryCharger.STATE.CHARGING or spec.state == RMS_BatteryCharger.STATE.FULL
 end
 
----Returns the distance between two objects
--- @param table a first object
--- @param table b second object
--- @return float distance distance (m)
-function RMS_BatteryCharger.getDistance(a, b)
-    local ax, ay, az = getWorldTranslation(a.rootNode)
-    local bx, by, bz = getWorldTranslation(b.rootNode)
-    return MathUtil.vector3Length(ax - bx, ay - by, az - bz)
-end
-local getDistance = RMS_BatteryCharger.getDistance
-
 ---Returns how far an object stands from the body of a machine, math.huge without a node
 -- @param table? object object
 -- @param table? machine machine
@@ -57,13 +46,6 @@ function RMS_BatteryCharger.getIsAlive(object)
         and object.markedForDeletion ~= true and object.rootNode ~= nil and entityExists(object.rootNode)
 end
 local getIsAlive = RMS_BatteryCharger.getIsAlive
-
----Tells whether the target is being started
--- @param table target machine
--- @return boolean isCranking true while it cranks
-local function getIsCranking(target)
-    return RMS_Electrical.getIsStarting(target)
-end
 
 ---Sets the push drive to automatic direction and gears
 -- @param table charger battery charger
@@ -183,7 +165,6 @@ function RMS_BatteryCharger.initSpecialization()
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, saveKey .. "#targetUniqueId", "Persistent target vehicle id")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, saveKey .. "#reason", "Last interruption reason")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#soc", "Last measured state of charge", 0)
-    Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#voltage", "Last measured circuit voltage", 0)
 end
 
 ---Registers the overwritten functions of the charger
@@ -256,11 +237,10 @@ function RMS_BatteryCharger:onLoad(savegame)
         spec.targetUniqueId = savegame.xmlFile:getValue(key .. "#targetUniqueId", "")
         spec.reason = savegame.xmlFile:getValue(key .. "#reason", "")
         spec.soc = math.clamp(savegame.xmlFile:getValue(key .. "#soc", 0), 0, 1)
-        spec.voltage = savegame.xmlFile:getValue(key .. "#voltage", 0)
         spec.pendingResume = spec.state == RMS_BatteryCharger.STATE.CHARGING
         spec.pendingTarget = spec.state == RMS_BatteryCharger.STATE.FULL and spec.targetUniqueId ~= ""
         if spec.state == RMS_BatteryCharger.STATE.INTERRUPTED then
-            spec.targetUniqueId, spec.soc, spec.voltage = "", 0, 0
+            spec.targetUniqueId, spec.soc = "", 0
         end
     end
     if self.isClient then
@@ -319,7 +299,7 @@ function RMS_BatteryCharger.validate(charger, target, mode)
     local process = mode or spec.mode
     if process == RMS_BatteryCharger.MODE.START and targetSpec.electricalRating.seriesBatteries > 1 then return "voltage" end
     if (not connected or process ~= RMS_BatteryCharger.MODE.START)
-        and (target:getIsMotorStarted() or getIsCranking(target)) then return "motor" end
+        and (target:getIsMotorStarted() or RMS_Start.getIsCranking(target)) then return "motor" end
     if not connected and math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
         return "moving"
     end
@@ -397,18 +377,27 @@ function RMS_BatteryCharger.tryStart(charger, target, requester, restoring, mode
     return "ok"
 end
 
+---Tells whether a charger feeds the circuit of its target, on the server and on a client
+-- @param table? charger charger connected to the target, nil for none
+-- @param table target machine
+-- @return boolean isSupplying true while it gives current
+function RMS_BatteryCharger.getIsSupplying(charger, target)
+    local spec = getSpec(charger)
+    return spec ~= nil and spec.state == RMS_BatteryCharger.STATE.CHARGING
+        and (spec.mode ~= RMS_BatteryCharger.MODE.START or not target:getIsMotorStarted())
+end
+
 ---Returns the current the charger gives its target
 -- @param table target machine
 -- @param boolean isCranking true while the machine cranks
 -- @return float current current (A)
 function RMS_BatteryCharger.getAvailableCurrent(target, isCranking)
     local charger = target.spec_RealisticMechanicalSystems.batteryCharger
-    local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
-    if spec.state ~= RMS_BatteryCharger.STATE.CHARGING then return 0 end
+    if not RMS_BatteryCharger.getIsSupplying(charger, target) then return 0 end
     -- A pending disconnect must supply no current
     if RMS_BatteryCharger.validate(charger, target) ~= "ok" then return 0 end
+    local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
     if spec.mode == RMS_BatteryCharger.MODE.START then
-        if target:getIsMotorStarted() then return 0 end
         return isCranking and RMS_BatteryCharger.START_CURRENT_A or spec.maxCurrent
     end
     local rating = target.spec_RealisticMechanicalSystems.electricalRating
@@ -492,7 +481,7 @@ function RMS_BatteryCharger:onUpdate()
     if self.isServer and spec.mode == RMS_BatteryCharger.MODE.START and canDisconnect(spec) then
         local target = RMS_Utils.getConnectedObject(spec)
         if getIsAlive(target) then
-            local cranking = getIsCranking(target) and not target:getIsMotorStarted()
+            local cranking = RMS_Start.getIsCranking(target) and not target:getIsMotorStarted()
             if spec.wasCranking and not cranking then
                 spec.cooldownUntilMs = g_currentMission.time + RMS_BatteryCharger.START_COOLDOWN_MS
                 publishState(self, spec)
@@ -589,7 +578,6 @@ function RMS_BatteryCharger:saveToXMLFile(xmlFile, key)
     xmlFile:setValue(key .. "#targetUniqueId", spec.targetUniqueId)
     xmlFile:setValue(key .. "#reason", spec.reason)
     xmlFile:setValue(key .. "#soc", spec.soc)
-    xmlFile:setValue(key .. "#voltage", spec.voltage)
 end
 
 ---Writes the state of the charger
@@ -680,7 +668,7 @@ function RMS_BatteryCharger:showInfo(superFunc, box)
         local target = RMS_Utils.getConnectedObject(spec)
         if getIsAlive(target) and target:getIsMotorStarted() then
             state = g_i18n:getText("rms_charger_start_running")
-        elseif getIsAlive(target) and getIsCranking(target) then
+        elseif getIsAlive(target) and RMS_Start.getIsCranking(target) then
             state = g_i18n:getText("rms_charger_start_active")
         elseif spec.cooldownUntilMs > g_currentMission.time then
             state = string.format(g_i18n:getText("rms_charger_start_countdown"),
@@ -833,7 +821,7 @@ function RMS_BatteryChargerActivatable:getIsActivatable()
     return getIsAlive(self.charger) and g_localPlayer ~= nil and not g_localPlayer:getIsInVehicle()
         and self.charger.isAddedToPhysics
         and g_currentMission.accessHandler:canPlayerAccess(self.charger)
-        and getDistance(self.charger, g_localPlayer) <= RMS_BatteryCharger.MAX_DISTANCE
+        and calcDistanceFrom(self.charger.rootNode, g_localPlayer.rootNode) <= RMS_BatteryCharger.MAX_DISTANCE
 end
 
 ---Picks the action and its text from what the player looks at

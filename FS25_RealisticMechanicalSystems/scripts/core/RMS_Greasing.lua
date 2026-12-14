@@ -186,7 +186,6 @@ end
 -- @return integer? rpm PTO rating, 540 or 1000, nil when it takes none
 -- @return string family implement family
 local function resolvePtoRating(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
     if vehicle.spec_baler ~= nil then
         if vehicle.spec_baleWrapper ~= nil or vehicle.typeName == "cuttingBaler" then
             return 1000, vehicle.spec_baleWrapper ~= nil and "balerWrapper" or "cuttingBaler"
@@ -200,9 +199,8 @@ local function resolvePtoRating(vehicle)
         end
         return 540, "roundBaler"
     end
-    local categories = storeItem ~= nil and storeItem.categoryNames or {}
-    for _, name in ipairs(categories) do
-        local category = string.upper(name)
+    local categories = RMS_Drivetrain.getStoreCategoryNames(vehicle)
+    for _, category in ipairs(categories) do
         if category == "AUGERWAGONS" then
             if vehicle.spec_forageWagon ~= nil and vehicle.spec_pickup ~= nil then
                 return 540, "forageOverloader"
@@ -374,20 +372,16 @@ local function getImplementFamily(vehicle)
     local powerConsumer = vehicle.spec_powerConsumer
     local isDriven = powerConsumer ~= nil and powerConsumer.ptoRpm > 0
     local wheels, arms = getChassisWheels(vehicle), getArmCount(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    for _, categoryName in ipairs(storeItem ~= nil and storeItem.categoryNames or {}) do
-        local entry = C.IMPLEMENT_CATEGORY_FAMILIES[string.upper(categoryName)]
-        if entry ~= nil then
-            local family = resolveFamily(vehicle, entry)
-            if family == false or family ~= nil and isDriven then
+    local entry = RMS_Drivetrain.getCategoryValue(vehicle, C.IMPLEMENT_CATEGORY_FAMILIES)
+    if entry ~= nil then
+        local family = resolveFamily(vehicle, entry)
+        if family == false or family ~= nil and isDriven then
+            return family
+        end
+        for _, tier in ipairs(family ~= nil and C.FAMILIES[family] or {}) do
+            if getOrganPoints(vehicle, tier, wheels, arms) > 0 then
                 return family
             end
-            for _, tier in ipairs(family ~= nil and C.FAMILIES[family] or {}) do
-                if getOrganPoints(vehicle, tier, wheels, arms) > 0 then
-                    return family
-                end
-            end
-            break
         end
     end
     if wheels > 0 then
@@ -499,7 +493,7 @@ end
 -- @param boolean? isCounted true once a day, month or bale counted, or a service
 local function refresh(vehicle, isCounted)
     local spec = RMS_Greasing.getSpec(vehicle)
-    local state, tiers = getState(vehicle), RMS_Greasing.getTiers(vehicle) or {}
+    local state, tiers = getState(vehicle), spec.isVehicleNeedLubricate and RMS_Greasing.getTiers(vehicle) or {}
     local duePoints, totalPoints, lateShare, dryPoints = 0, 0, 0, 0
     for index, tier in ipairs(tiers) do
         duePoints = duePoints + state.due[index]
@@ -524,11 +518,12 @@ local function refresh(vehicle, isCounted)
     end
 end
 
----Sets up the greasing state once the machine's category is known
+---Sets up the greasing once the machine's category or the implement's exclusion is known
 -- @param table vehicle machine or implement
 function RMS_Greasing.initialize(vehicle)
-    local spec = RMS_Greasing.getSpec(vehicle)
-    spec.isVehicleNeedLubricate = RMS_Greasing.getTiers(vehicle) ~= nil
+    local implementSpec = vehicle.spec_rmsImplementGreasing
+    local isExcluded = implementSpec ~= nil and implementSpec.isExcludedVehicle
+    RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate = RMS_Greasing.getTiers(vehicle) ~= nil and not isExcluded
     refresh(vehicle)
 end
 
@@ -555,13 +550,12 @@ end
 -- @param string unit day, months or bales
 -- @param float amount amount counted
 local function advance(vehicle, unit, amount)
-    local tiers = RMS_Greasing.getTiers(vehicle)
-    if tiers == nil or amount <= 0 then
+    if not RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate then
         return
     end
 
     local state = getState(vehicle)
-    for index, tier in ipairs(tiers) do
+    for index, tier in ipairs(RMS_Greasing.getTiers(vehicle)) do
         local tierUnit = RMS_Greasing.getUnit(tier)
         if state.due[index] > 0 then
             if tierUnit == unit then
@@ -583,7 +577,7 @@ end
 -- @param table vehicle machine or implement
 -- @param float operatingDt running time since last call in ms
 function RMS_Greasing.update(vehicle, operatingDt)
-    if RMS_Greasing.getTiers(vehicle) ~= nil and operatingDt > 0 and not getState(vehicle).workedToday then
+    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and operatingDt > 0 and not getState(vehicle).workedToday then
         getState(vehicle).workedToday = true
         refresh(vehicle, true)
     end
@@ -680,10 +674,7 @@ end
 ---Notes the hour a header turned, its slip clutch kept free
 -- @param table header header
 function RMS_Greasing.onHeaderTurned(header)
-    local spec = RMS_Greasing.getSpec(header)
-    if spec ~= nil then
-        spec.headerTurnedHour = getGameHour()
-    end
+    RMS_Greasing.getSpec(header).headerTurnedHour = getGameHour()
 end
 
 ---Tells whether a header stood long enough to seize its slip clutch
@@ -691,7 +682,7 @@ end
 -- @return boolean isSeized true once seized
 function RMS_Greasing.getIsLimiterSeized(header)
     local spec = RMS_Greasing.getSpec(header)
-    return spec ~= nil and spec.isLimiterSeized == true
+    return spec ~= nil and spec.isVehicleNeedLubricate and spec.isLimiterSeized == true
 end
 
 ---Returns how many times faster a header wears for its greasing
@@ -706,7 +697,7 @@ end
 -- @param table vehicle implement
 function RMS_Greasing.onHourChanged(vehicle)
     local spec, index = RMS_Greasing.getSpec(vehicle), getDrivelineTier(vehicle)
-    if index == nil or spec.isLimiterSeized or spec.headerTurnedHour == nil then
+    if not spec.isVehicleNeedLubricate or index == nil or spec.isLimiterSeized or spec.headerTurnedHour == nil then
         return
     end
     -- SEIZE_DAYS of the calendar, a month lasting the days set per period
@@ -733,7 +724,7 @@ end
 -- @param table vehicle machine or implement
 function RMS_Greasing.onDayChanged(vehicle)
     local state = getState(vehicle)
-    if state.workedToday then
+    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and state.workedToday then
         state.workedToday = false
         advance(vehicle, "day", 1)
     end

@@ -4,7 +4,9 @@
 
 RMS_Breakdowns.DASHBOARD = { ENGINE = "engine", WARNING = "warning", TRANSMISSION = "transmission", BRAKES = "brakes", BATTERY = "battery",
     COOLANT = "coolant", SERVICE = "service", OIL = "oil", PREHEAT = "preheat", TRACTION_BATTERY = "tractionBattery",
-    LIMITED_POWER = "limitedPower", DPF = "dpf" }
+    LIMITED_POWER = "limitedPower", DPF = "dpf", GEARBOX = "gearbox", PTO = "pto", FRONT_DRIVE = "frontDrive", DIFF_LOCK = "diffLock" }
+
+RMS_Breakdowns.FAULT_SYMBOLS = { gearbox = true, pto = true, frontDrive = true, diffLock = true }
 
 RMS_Breakdowns.COLORS = { DEFAULT = Dashboard.COLORS.GREY, COOL = { 0.0097, 0.4287, 0.6445, 1 }, WARNING = { 1, 0.4287, 0.0006, 1 },
     CRITICAL = { 0.8069, 0.0097, 0.0097, 1 } }
@@ -15,17 +17,20 @@ local db = RMS_Breakdowns.DASHBOARD
 -- the colour of several lamps sharing a slot is the highest of them
 RMS_Breakdowns.COLOR_PRIORITY = { [color.DEFAULT] = 0, [color.COOL] = 1, [color.WARNING] = 2, [color.CRITICAL] = 3 }
 
-local getIsElectricVehicle = RMS_Utils.getIsElectricVehicle
 local hasCVTAddon = RMS_Utils.hasCVTAddon
+
+---Tells whether the machine runs on electricity alone, as found on load
+-- @param table vehicle vehicle
+-- @return boolean isElectric true for an electric vehicle
+local function getIsElectricVehicle(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.isElectricVehicle
+end
 
 ---Tells whether a powershift gearbox or range applies
 -- @param table vehicle vehicle
 -- @return boolean isApplicable true when it applies
 local function isPowershiftBreakdownApplicable(vehicle)
-    if hasCVTAddon(vehicle) or getIsElectricVehicle(vehicle) then return false end
-    local motor = vehicle:getMotor()
-    return motor.gearType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
-        or motor.groupType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+    return not hasCVTAddon(vehicle) and not getIsElectricVehicle(vehicle) and RMS_Utils.getIsPowershift(vehicle:getMotor())
 end
 
 ---Tells whether powershift clutches apply, a truck's robotised gearbox the game shifts alike left out
@@ -206,9 +211,7 @@ local function isTransmissionFilterApplicable(vehicle)
     if getIsElectricVehicle(vehicle) or RMS_Fluids.getSumpCircuit(vehicle, "hydraulicFluid") == "transmissionOil" then
         return false
     end
-    local motor = vehicle:getMotor()
-    return motor.gearType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
-        or motor.groupType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT or RMS_Utils.hasCVTTransmission(vehicle)
+    return RMS_Utils.getIsPowershift(vehicle:getMotor()) or RMS_Utils.hasCVTTransmission(vehicle)
 end
 
 local systems = RealisticMechanicalSystems.SYSTEMS
@@ -302,6 +305,14 @@ RMS_Breakdowns.PARTS = {
     TRAILER_BRAKE_VALVE = "rms_breakdowns_part_trailer_brake_valve",
     BRAKE_DISCS = "rms_breakdowns_part_brake_discs",
     PARK_BRAKE = "rms_breakdowns_part_park_brake",
+    PARK_BRAKE_CONTROL = "rms_breakdowns_part_park_brake_control",
+    FRONT_SUSPENSION_SENSOR = "rms_breakdowns_part_front_suspension_sensor",
+    FRONT_SUSPENSION_CYLINDER = "rms_breakdowns_part_front_suspension_cylinder",
+    GUIDANCE_ANGLE_SENSOR = "rms_breakdowns_part_guidance_angle_sensor",
+    ARMREST_LEVER_SENSOR = "rms_breakdowns_part_armrest_lever_sensor",
+    ISOBUS_CONTROLLER = "rms_breakdowns_part_isobus_controller",
+    HEADER_ENGAGE_CLUTCH = "rms_breakdowns_part_header_engage_clutch",
+    UNLOADING_AUGER_SOLENOID = "rms_breakdowns_part_unloading_auger_solenoid",
     WHEEL_BEARING = "rms_breakdowns_part_wheel_hub_bearing",
     STEERING_LINKAGE = "rms_breakdowns_part_steering_linkage",
     STEERING_KNUCKLE_PIVOT = "rms_breakdowns_part_steering_knuckle_pivot",
@@ -478,6 +489,14 @@ local stagePartPrices = {
     BRAKE_CONTROL_FAILURE = { { 0.08516, 0.001883 }, { 0.08516, 0.001883 }, { 0.08516, 1.124 }, { 0.08516, 1.124 } },
     TRAILER_BRAKE_VALVE_FAILURE = { 0.2023, 0.2023, 0.2023, 0.2023 },
     PARK_BRAKE_MALFUNCTION = { 0.05056, 0.05056, 0.05056, 0.05056 },
+    PARK_BRAKE_CONTROL_FAILURE = { 0.1427 },
+    FRONT_SUSPENSION_SENSOR_FAILURE = { 0.07243 },
+    FRONT_SUSPENSION_CYLINDER_LEAK = { 0.08889, 0.08889 },
+    GUIDANCE_ANGLE_SENSOR_FAILURE = { 0.07243 },
+    ARMREST_LEVER_FAILURE = { 0.004688 },
+    ISOBUS_CONTROLLER_FAILURE = { 0.1427 },
+    HEADER_ENGAGE_FAILURE = { 0.1427 },
+    UNLOADING_AUGER_SOLENOID_FAILURE = { 0.1427 },
     WHEEL_HUB_BEARING_WEAR = { 0.06082, 0.06082, 0.06082, 0.3099 },
     STEERING_LINKAGE_WEAR = { 0.126, 0.126, 0.2436, 0.2436 },
     STEERING_KNUCKLE_PIVOT_WEAR = { 0.02471, 0.02471, 0.1459, 0.8786 },
@@ -627,6 +646,66 @@ local function isPtoBreakdownApplicable(vehicle)
     return RMS_Utils.getHasWearablePto(vehicle)
 end
 
+---Tells whether a tractor applies its park brake itself
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function getHasAutomaticParkBrake(vehicle)
+    return RMS_Drivetrain.getIsInCategories(vehicle, RMS_Fluids.TRACTOR_CATEGORIES) and RMS_Drivetrain.getHasAutomaticParkBrake(vehicle)
+end
+
+---Tells whether a tractor of a full bus rides on a front axle suspension that steers
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true on one
+local function isFrontSuspensionApplicable(vehicle)
+    return RMS_DiagnosticTool.getHasFullBus(vehicle) and RMS_Drivetrain.getIsInCategories(vehicle, RMS_Fluids.TRACTOR_CATEGORIES)
+        and not getIsArticulated(vehicle) and getHasSteeredRoadWheel(vehicle)
+end
+
+---Tells whether a machine of a full bus steers on the guidance of the game
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isGuidanceApplicable(vehicle)
+    return vehicle.spec_aiAutomaticSteering ~= nil and RMS_DiagnosticTool.getHasFullBus(vehicle)
+end
+
+---Tells whether a tractor of a full bus commands its hydraulic functions from the levers of its armrest
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isArmrestLeverApplicable(vehicle)
+    return RMS_DiagnosticTool.getHasFullBus(vehicle) and RMS_Drivetrain.getIsInCategories(vehicle, RMS_Fluids.TRACTOR_CATEGORIES)
+        and isHydraulicActuatorBreakdownApplicable(vehicle)
+end
+
+---Tells whether the machine offers an ISOBUS socket to its implements
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true with one
+local function isIsobusApplicable(vehicle)
+    return RMS_DiagnosticTool.getHasIsobusSocket(vehicle)
+end
+
+---Tells whether a harvester with controllers engages a header
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isHeaderEngageApplicable(vehicle)
+    if RMS_Drivetrain.getHarvestKind(vehicle) == nil or not RMS_DiagnosticTool.getHasControllers(vehicle) then
+        return false
+    end
+    for _, jointDesc in pairs(vehicle.spec_attacherJoints ~= nil and vehicle.spec_attacherJoints.attacherJoints or {}) do
+        if jointDesc.jointType == AttacherJoints.JOINTTYPE_CUTTER or jointDesc.jointType == AttacherJoints.JOINTTYPE_CUTTERHARVESTER then
+            return true
+        end
+    end
+    return false
+end
+
+---Tells whether a combine with controllers swings out an unloading auger
+-- @param table vehicle vehicle
+-- @return boolean isApplicable true when it does
+local function isUnloadingAugerApplicable(vehicle)
+    return vehicle.spec_pipe ~= nil and RMS_Drivetrain.getHarvestKind(vehicle) == "grain"
+        and RMS_DiagnosticTool.getHasControllers(vehicle)
+end
+
 ---Tells whether an electric machine drives through a reducer
 -- @param table vehicle vehicle
 -- @return boolean isApplicable true through a reducer
@@ -661,7 +740,7 @@ local function getHasEngineBelt(vehicle) return getHasEngine(vehicle) and vehicl
 local function getHasParkBrake(vehicle) return vehicle.spec_motorbike == nil end
 ---Tells whether the engine has an ECU
 -- @param table vehicle vehicle
--- @return boolean? hasEcu true with one, nil when its profile is unknown
+-- @return boolean hasEcu true with one
 local function getHasEcu(vehicle) return RMS_Utils.getUsesEngineECUProfile(vehicle) end
 ---Tells whether the engine is a diesel
 -- @param table vehicle vehicle
@@ -697,6 +776,13 @@ end
 local function getHasFanClutch(vehicle)
     local drive = RMS_Utils.getFanDrive(vehicle)
     return vehicle.spec_motorbike == nil and (drive == "VISCOUS" or drive == "ELECTRONIC")
+end
+
+---Tells whether the engine controller drives the fan
+-- @param table vehicle vehicle
+-- @return boolean isPiloted true when it drives it
+local function getHasPilotedFan(vehicle)
+    return RMS_Utils.getFanDrive(vehicle) == "ELECTRONIC"
 end
 
 ---Tells whether the lights run through a power distribution unit
@@ -788,25 +874,18 @@ local function isAdBlueApplicable(vehicle) return getBurnsFuel(vehicle, "DEF") e
 local function getHasDieselFuelSystem(vehicle) return getIsDiesel(vehicle) and not getBurnsMethane(vehicle) end
 ---Tells whether a diesel injects by common rail
 -- @param table vehicle vehicle
--- @return boolean? hasCommonRail true by common rail
+-- @return boolean hasCommonRail true by common rail
 local function getHasCommonRail(vehicle) return getIsDiesel(vehicle) and getHasEcu(vehicle) end
 ---Tells whether a diesel injects by a mechanical pump
 -- @param table vehicle vehicle
 -- @return boolean hasPump true by a mechanical pump
 local function getHasInjectionPump(vehicle) return getHasDieselFuelSystem(vehicle) and not getHasEcu(vehicle) end
 
----Tells whether a diesel has a high pressure pump, one of unknown ECU profile keeping it
+---Tells whether a diesel has a high pressure pump
 -- @param table vehicle vehicle
 -- @return boolean hasPump true with one
 local function getHasHighPressurePump(vehicle)
-    return getHasDieselFuelSystem(vehicle) and RMS_Utils.getUsesEngineECUProfile(vehicle) ~= false
-end
-
----Tells whether a motor shifts its gears or ranges under load
--- @param table motor motor
--- @return boolean isPowershift true under load
-local function getIsPowershift(motor)
-    return motor.gearType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT or motor.groupType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+    return getHasDieselFuelSystem(vehicle) and getHasEcu(vehicle)
 end
 
 ---Tells whether an engine drives a gearbox RMS manages
@@ -821,7 +900,7 @@ end
 -- @return boolean hasPump true with one
 local function getHasTransmissionPump(vehicle)
     local motor = getHasGearbox(vehicle) and vehicle:getMotor()
-    return motor and (motor.minForwardGearRatio ~= nil or getIsPowershift(motor))
+    return motor and (motor.minForwardGearRatio ~= nil or RMS_Utils.getIsPowershift(motor))
 end
 
 ---Tells whether a powershift gearbox carries shift sensors
@@ -829,7 +908,7 @@ end
 -- @return boolean hasSensors true with them
 local function getHasShiftSensors(vehicle)
     local motor = getHasGearbox(vehicle) and getHasEcu(vehicle) and vehicle:getMotor()
-    return motor and getIsPowershift(motor)
+    return motor and RMS_Utils.getIsPowershift(motor)
 end
 
 ---Tells whether the machine has a clutch pedal
@@ -848,11 +927,11 @@ local function getHasSynchronizers(vehicle)
     return motor and motor.gearType ~= VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
 end
 
----Tells whether a variator carries sensors
+---Tells whether a variator carries sensors, read by its controller
 -- @param table vehicle vehicle
--- @return boolean? isApplicable true with them
+-- @return boolean isApplicable true with them
 local function isVariatorSensorApplicable(vehicle)
-    return isVariatorBreakdownApplicable(vehicle) and getHasEngine(vehicle) and getHasEcu(vehicle)
+    return isVariatorBreakdownApplicable(vehicle) and RMS_DiagnosticTool.getHasControllers(vehicle)
 end
 
 ---Tells whether the front axle may be engaged
@@ -901,6 +980,11 @@ local function getIsRolling(vehicle) return vehicle:getLastSpeed() > 0.01 end
 -- @param table vehicle vehicle
 -- @return boolean isStarted true while it runs
 local function getIsMotorStarted(vehicle) return vehicle:getIsMotorStarted() end
+
+---Tells whether the engine is stopped
+-- @param table vehicle vehicle
+-- @return boolean isStopped true when it is
+local function getIsMotorStopped(vehicle) return not vehicle:getIsMotorStarted() end
 ---Tells whether the PTO turns
 -- @param table vehicle vehicle
 -- @return boolean isTurning true while it turns
@@ -953,33 +1037,33 @@ for aggregation, effectIds in pairs({
         "CHARGE_ACCEPTANCE_MODIFIER", "CVT_PRESSURE_DROP_CHANCE", "ENGINE_HESITATION_CHANCE", "ENGINE_LIMP_EFFECT",
         "ENGINE_STALLS_CHANCE", "ENGINE_THERMAL_TORQUE_LIMIT", "FAN_CLUTCH_MODIFIER", "FRONT_PTO_AUTO_DISENGAGE_CHANCE",
         "GEAR_REJECTION_CHANCE", "HARVEST_BLOCKAGE_CHANCE", "HYDRAULIC_FUNCTION_ERRATIC_EFFECT", "HYDRAULIC_SPEED_MODIFIER",
-        "LIGHTS_FLICKER_CHANCE", "LOADER_CONTROL_EFFECT", "PTO_AUTO_DISENGAGE_CHANCE", "RADIATOR_HEALTH_MODIFIER",
+        "LIGHTS_FLICKER_CHANCE", "LOADER_CONTROL_EFFECT", "METAL_DETECTOR_TRIP_CHANCE", "PTO_AUTO_DISENGAGE_CHANCE", "RADIATOR_HEALTH_MODIFIER",
         "STARTER_HEALTH_MODIFIER", "THERMOSTAT_HEALTH_MODIFIER", "THERMOSTAT_STUCK_EFFECT", "TRAILER_BRAKE_FAILURE" },
     max = { "BELT_SQUEAL_NOISE_EFFECT", "BRAKE_PULL_EFFECT", "CAB_DAMPER_NOISE_EFFECT", "COOLANT_LEAK_RATE",
         "COOLANT_STEAM_NOISE_EFFECT", "CVT_MAX_RATIO_MODIFIER", "CVT_SLIP_EFFECT", "DRIVE_LOSS_EFFECT",
         "ELECTRICAL_CONTACT_RESISTANCE_EFFECT", "ELECTRIC_MOTOR_BEARING_NOISE_EFFECT", "ENGINE_HARD_START_MODIFIER",
         "ENGINE_KNOCKING_NOISE_EFFECT", "EXHAUST_OIL", "EXHAUST_SOOT", "EXHAUST_UNBURNT", "FAN_BLADE_NOISE_EFFECT",
-        "FAN_CLUTCH_NOISE_EFFECT", "FRONT_AXLE_SHAFT_NOISE_EFFECT", "GAS_LEAK_NOISE_EFFECT", "GEARBOX_BEARING_NOISE_EFFECT",
+        "FAN_CLUTCH_NOISE_EFFECT", "FRONT_AXLE_SHAFT_NOISE_EFFECT", "FRONT_SUSPENSION_LOCKED", "FRONT_SUSPENSION_SETTLED", "GAS_LEAK_NOISE_EFFECT", "GEARBOX_BEARING_NOISE_EFFECT",
         "GEAR_SHIFT_FAILURE_CHANCE", "GEAR_WHINE_NOISE_EFFECT", "GLOW_PLUG_COLD_IDLE_EFFECT", "GLOW_PLUG_FAILURE",
-        "GLOW_PLUG_HARD_START_MODIFIER", "HARVEST_BEARING_NOISE_EFFECT", "HARVEST_THROUGHPUT_LIMIT", "HEADER_BELT_SQUEAL_NOISE_EFFECT",
+        "GLOW_PLUG_HARD_START_MODIFIER", "GUIDANCE_BLOCKED", "HARVEST_BEARING_NOISE_EFFECT", "HARVEST_THROUGHPUT_LIMIT", "HEADER_BELT_SQUEAL_NOISE_EFFECT", "HEADER_ENGAGE_BLOCKED",
         "HEADER_SHAFT_BREAK_NOISE_EFFECT", "HIGH_PRESSURE_PUMP_NOISE_EFFECT", "HOSE_BURST_NOISE_EFFECT", "HYDRAULIC_FLUID_LEAK_RATE",
         "HYDRAULIC_HOLD_DRIFT_EFFECT", "HYDRAULIC_PUMP_NOISE_EFFECT", "HYDROSTATIC_WHINE_NOISE_EFFECT", "IDLE_HUNTING_EFFECT",
-        "INJECTOR_KNOCK_NOISE_EFFECT", "LOADER_PINS_NOISE_EFFECT", "MAX_SPEED_MODIFIER", "PARK_BRAKE_DRAG_EFFECT",
+        "INJECTOR_KNOCK_NOISE_EFFECT", "ISOBUS_IMPLEMENT_BLOCKED", "LOADER_PINS_NOISE_EFFECT", "MAX_SPEED_MODIFIER", "PARK_BRAKE_AUTO_FAILURE", "PARK_BRAKE_DRAG_EFFECT",
         "PARK_BRAKE_DRAG_NOISE_EFFECT", "PISTON_SLAP_NOISE_EFFECT", "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT",
         "PTO_BEARING_NOISE_EFFECT", "PTO_ENGAGEMENT_BLOCKED_CHANCE", "PTO_SHAFT_BREAK_NOISE_EFFECT", "PTO_SPLINES_NOISE_EFFECT",
         "PTO_STUCK_ENGAGED_CHANCE", "STEERING_KNUCKLE_NOISE_EFFECT", "STEERING_LINKAGE_NOISE_EFFECT",
         "STEERING_ORBITROL_NOISE_EFFECT", "STEERING_PLAY_EFFECT", "STEERING_STATIC_BIAS_EFFECT", "STEERING_WHEEL_FREE_EFFECT",
         "TRACK_CLATTER_NOISE_EFFECT", "TRACK_ROLLER_NOISE_EFFECT", "TRANSMISSION_OIL_LEAK_RATE",
-        "TRANSMISSION_PUMP_NOISE_EFFECT", "TRANSMISSION_SLIP_EFFECT", "TURBO_WHISTLE_NOISE_EFFECT", "VALVE_TRAIN_NOISE_EFFECT",
+        "TRANSMISSION_PUMP_NOISE_EFFECT", "TRANSMISSION_SLIP_EFFECT", "TURBO_WHISTLE_NOISE_EFFECT", "UNLOADING_AUGER_BLOCKED", "VALVE_TRAIN_NOISE_EFFECT",
         "WATER_PUMP_BEARING_NOISE_EFFECT", "WHEEL_HUB_BEARING_NOISE_EFFECT", "WHEEL_SEIZURE_EFFECT",
         "WHEEL_SEIZURE_GRIND_NOISE_EFFECT" },
     sum = { "ELECTRICAL_LEAKAGE_EFFECT", "ENGINE_HEAT_MODIFIER", "ENGINE_TORQUE_MODIFIER",
         "FUEL_CONSUMPTION_MODIFIER", "HARVEST_GRAIN_LOSS", "HARVEST_POWER_DEMAND", "HYDRAULIC_HEAT_MODIFIER",
         "OIL_PRESSURE_LOSS", "TRACTION_BATTERY_CAPACITY_MODIFIER", "TRANSMISSION_HEAT_MODIFIER" },
-    boolean_or = { "BEACON_LIGHTS_FAILURE", "CHOPPER_FAILURE", "DIFF_LOCK_ENGAGE_FAILURE", "DIFF_LOCK_STUCK_ENGAGED",
-        "EMPTY_EFFECT", "ENGINE_FAILURE", "FOUR_WD_ENGAGE_FAILURE", "FOUR_WD_STUCK_ENGAGED", "FRONT_PTO_FAILURE",
+    boolean_or = { "ARMREST_FUNCTION_BLOCKED", "BEACON_LIGHTS_FAILURE", "CHOPPER_FAILURE", "DIFF_LOCK_ENGAGE_FAILURE", "DIFF_LOCK_STUCK_ENGAGED",
+        "ENGINE_FAILURE", "FOUR_WD_ENGAGE_FAILURE", "FOUR_WD_STUCK_ENGAGED", "FRONT_PTO_FAILURE",
         "FRONT_WORK_LIGHTS_FAILURE", "HARVEST_FAILURE", "HIGH_BEAM_FAILURE", "HYDRAULIC_FUNCTION_BLOCKED_EFFECT",
-        "LIFT_CONTROL_FAILURE", "LIGHTS_FAILURE", "LOW_BEAM_FAILURE", "METAL_DETECTOR_OFF", "NOX_MONITORING_FAILURE",
+        "LIFT_CONTROL_FAILURE", "LIGHTS_FAILURE", "LOW_BEAM_FAILURE", "NOX_MONITORING_FAILURE",
         "PARTICULATE_FILTER_BLOCKED", "PTO_FAILURE", "REAR_WORK_LIGHTS_FAILURE", "SCR_DOSING_FAILURE",
         "TURN_LIGHTS_FAILURE" }
 }) do
@@ -988,7 +1072,7 @@ for aggregation, effectIds in pairs({
     end
 end
 
----Returns an engine failure effect, extraData {starter, disableAi, message}
+---Returns an engine failure effect, extraData {starter, disableAi}
 -- @param table? extraData fields over the default ones
 -- @return table effect effect of the stage
 local function stopEngine(extraData)
@@ -1121,6 +1205,7 @@ local function addBreakdown(id, def, stages)
         isApplicable = def.system ~= nil and getIsApplicableInSystem(def.system, def.isApplicable) or def.isApplicable,
         isCanProgress = def.isCanProgress,
         isCanRepair = def.isCanRepair,
+        isCanQuickFix = def.isCanQuickFix ~= false,
         rampSteps = def.rampSteps,
         causes = def.causes,
         component = def.component,
@@ -1130,6 +1215,7 @@ local function addBreakdown(id, def, stages)
         wearsWhile = def.wearsWhile,
         wearsWhileDriven = def.wearsWhileDriven,
         wearsByCausesOnly = def.wearsByCausesOnly,
+        seenBy = def.seenBy,
         stages = {}
     }
     local shape = {
@@ -1158,12 +1244,17 @@ addBreakdown("COLD_ENGINE", {
 -- way 2: an injection pump stopped by its cable keeps running
 local deadBatteryStop = stopEngine()
 deadBatteryStop.branch = 1
+-- the key still reaches the start, where the starter finds too little voltage
+local weakBatteryStop = stopEngine({ starter = true })
+weakBatteryStop.branch = 1
 
+-- stage 1 too weak to crank, stage 2 nothing feeds the circuit
 addBreakdown("DEAD_BATTERY", {
     isPartFault = false, system = systems.ELECTRICAL, part = parts.BATTERY, isApplicable = always, isCanProgress = never,
         branches = 2
 }, {
-    { deadBatteryStop, { "LIGHTS_FAILURE", 1.0, { message = "rms_breakdowns_dead_battery_message" } }, severity = PERMANENT,
+    { weakBatteryStop, severity = PERMANENT, lamps = { { db.BATTERY, color.CRITICAL } } },
+    { deadBatteryStop, { "LIGHTS_FAILURE", 1.0 }, severity = PERMANENT,
         lamps = { { db.BATTERY, color.CRITICAL } } }
 })
 
@@ -1184,16 +1275,10 @@ addBreakdown("AIRFILTER_CLOGGING", {
     isPartFault = false, system = systems.ENGINE, part = parts.VEHICLE, isApplicable = getHasAirFilter,
         isCanProgress = never
 }, {
-    { { "ENGINE_TORQUE_MODIFIER", -0.03 }, { "FUEL_CONSUMPTION_MODIFIER", 0.03 } },
-    { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.06 } },
-    { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "ENGINE_HEAT_MODIFIER", 0.05 } }
-})
-
-addBreakdown("STRESS_OVERLOAD", {
-    isPartFault = false, part = parts.VEHICLE, isApplicable = always, isCanProgress = never
-}, {
-    { lamps = { { db.WARNING, color.WARNING } } },
-    { { "EMPTY_EFFECT", 1.0 }, severity = CRITICAL, lamps = { { db.WARNING, color.CRITICAL } } }
+    { { "ENGINE_TORQUE_MODIFIER", -0.03 }, { "FUEL_CONSUMPTION_MODIFIER", 0.03 }, lamps = { { db.ENGINE, color.WARNING } } },
+    { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.06 }, lamps = { { db.ENGINE, color.WARNING } } },
+    { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "ENGINE_HEAT_MODIFIER", 0.05 },
+        lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 -- its way is the defectBranch of the defective filter
@@ -1215,7 +1300,7 @@ addBreakdown("ENGINE_THERMAL_PROTECTION", {
 
 addBreakdown("ECU_MALFUNCTION", {
     system = systems.ELECTRICAL, part = parts.ECU, isApplicable = getHasEcu,
-        causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "SOLID_STATE_CONTROLLER"
+        causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "SOLID_STATE_CONTROLLER", seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "EXHAUST_SOOT", 0.25 },
         lamps = { { db.ENGINE, color.WARNING, getIsAtFullLoad, getIsBelowHalfLoad } } },
@@ -1252,7 +1337,7 @@ addBreakdown("STARTER_RELAY_FAILURE", {
 
 addBreakdown("PREHEAT_RELAY_FAILURE", {
     system = systems.ELECTRICAL, part = parts.PREHEAT_RELAY, isApplicable = getIsDiesel,
-        causes = { primary = { "crf" }, secondary = {} }, component = "ELECTRO_MECHANICAL"
+        causes = { primary = { "crf" }, secondary = {} }, component = "ELECTRO_MECHANICAL", seenBy = "measure"
 }, {
     { { "GLOW_PLUG_FAILURE", 4 }, { "GLOW_PLUG_HARD_START_MODIFIER", 8, { blockStart = true } },
         { "GLOW_PLUG_COLD_IDLE_EFFECT", 0.1, { period = 1500 } }, severity = MAJOR,
@@ -1262,50 +1347,57 @@ addBreakdown("PREHEAT_RELAY_FAILURE", {
 addBreakdown("LOW_BEAM_FAILURE", {
     system = systems.ELECTRICAL, part = parts.LOW_BEAM_BULBS, isApplicable = getCarriesBulbs("LOW_BEAM_FAILURE"),
         wearsWhile = getIsCircuitLit("LOW_BEAM_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H7"
+        component = "HALOGEN_H7", seenBy = "measure"
 }, {
-    { { "LOW_BEAM_FAILURE", 1 }, severity = MAJOR }
+    { { "LOW_BEAM_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("HIGH_BEAM_FAILURE", {
     system = systems.ELECTRICAL, part = parts.HIGH_BEAM_BULBS, isApplicable = getCarriesBulbs("HIGH_BEAM_FAILURE"),
         wearsWhile = getIsCircuitLit("HIGH_BEAM_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H7"
+        component = "HALOGEN_H7", seenBy = "measure"
 }, {
-    { { "HIGH_BEAM_FAILURE", 1 }, severity = MAJOR }
+    { { "HIGH_BEAM_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("FRONT_WORK_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.FRONT_WORK_LIGHT_BULBS,
         isApplicable = getCarriesBulbs("FRONT_WORK_LIGHTS_FAILURE"),
         wearsWhile = getIsCircuitLit("FRONT_WORK_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H3"
+        component = "HALOGEN_H3", seenBy = "measure"
 }, {
-    { { "FRONT_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "FRONT_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("REAR_WORK_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.REAR_WORK_LIGHT_BULBS,
         isApplicable = getCarriesBulbs("REAR_WORK_LIGHTS_FAILURE"),
         wearsWhile = getIsCircuitLit("REAR_WORK_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H3"
+        component = "HALOGEN_H3", seenBy = "measure"
 }, {
-    { { "REAR_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "REAR_WORK_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("BEACON_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.BEACON_BULB, isApplicable = getCarriesBulbs("BEACON_LIGHTS_FAILURE"),
         wearsWhile = getIsCircuitLit("BEACON_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} },
-        component = "HALOGEN_H1"
+        component = "HALOGEN_H1", seenBy = "measure"
 }, {
-    { { "BEACON_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "BEACON_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("TURN_LIGHTS_FAILURE", {
     system = systems.ELECTRICAL, part = parts.TURN_SIGNAL_BULBS, isApplicable = getCarriesBulbs("TURN_LIGHTS_FAILURE"),
-        wearsWhile = getIsCircuitLit("TURN_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} }, component = "P21W"
+        wearsWhile = getIsCircuitLit("TURN_LIGHTS_FAILURE"), causes = { primary = {}, secondary = {} }, component = "P21W", seenBy = "measure"
 }, {
-    { { "TURN_LIGHTS_FAILURE", 1 }, severity = MAJOR }
+    { { "TURN_LIGHTS_FAILURE", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
+addBreakdown("ISOBUS_CONTROLLER_FAILURE", {
+    system = systems.ELECTRICAL, part = parts.ISOBUS_CONTROLLER, isApplicable = isIsobusApplicable,
+        causes = { primary = {}, secondary = {} }, component = "SOLID_STATE_CONTROLLER", seenBy = "measure"
+}, {
+    { { "ISOBUS_IMPLEMENT_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
 })
 
 addBreakdown("BATTERY_SULFATION", {
@@ -1355,7 +1447,7 @@ addBreakdown("STARTER_FAILURE", {
 
 addBreakdown("INVERTER_MALFUNCTION", {
     system = systems.ELECTRICAL, part = parts.INVERTER, isApplicable = getIsElectricVehicle,
-        causes = { primary = { "ohf" }, secondary = { "wef", "vf" } }, component = "SOLID_STATE_CONTROLLER"
+        causes = { primary = { "ohf" }, secondary = { "wef", "vf" } }, component = "SOLID_STATE_CONTROLLER", seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.1 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.2 }, { "FUEL_CONSUMPTION_MODIFIER", 0.1 }, lamps = { { db.ENGINE, color.WARNING } } },
@@ -1376,7 +1468,8 @@ addBreakdown("DCDC_CONVERTER_FAILURE", {
 
 addBreakdown("ONBOARD_CHARGER_FAILURE", {
     system = systems.ELECTRICAL, part = parts.ONBOARD_CHARGER, isApplicable = getIsElectricVehicle,
-        causes = { primary = { "wef" }, secondary = {} }, component = "SOLID_STATE_CONTROLLER", progress = 1.1
+        causes = { primary = { "wef" }, secondary = {} }, component = "SOLID_STATE_CONTROLLER", progress = 1.1,
+        seenBy = "measure"
 }, {
     { { "CHARGE_ACCEPTANCE_MODIFIER", -0.35 } },
     { { "CHARGE_ACCEPTANCE_MODIFIER", -0.65 }, lamps = { { db.TRACTION_BATTERY, color.WARNING } } },
@@ -1386,7 +1479,7 @@ addBreakdown("ONBOARD_CHARGER_FAILURE", {
 
 addBreakdown("HV_INSULATION_LOSS", {
     system = systems.ELECTRICAL, part = parts.HV_WIRING, isApplicable = getIsElectricVehicle,
-        causes = { primary = { "wef" }, secondary = { "vf" } }, component = "TRANSFORMER", progress = 0.9
+        causes = { primary = { "wef" }, secondary = { "vf" } }, component = "TRANSFORMER", progress = 0.9, seenBy = "measure"
 }, {
     { lamps = { { db.WARNING, color.WARNING } } },
     { { "ENGINE_TORQUE_MODIFIER", -0.15 }, lamps = { { db.WARNING, color.WARNING } } },
@@ -1397,7 +1490,7 @@ addBreakdown("HV_INSULATION_LOSS", {
 addBreakdown("TURBOCHARGER_MALFUNCTION", {
     system = systems.ENGINE, part = parts.TURBOCHARGER, isApplicable = getHasTurbocharger,
         causes = { primary = { "hmf", "mlf" }, secondary = { "aicf", "sf", "cmf" } },
-        component = "CENTRIFUGAL_COMPRESSOR", texts = "turbocharger_wear", progress = 1.1
+        component = "CENTRIFUGAL_COMPRESSOR", texts = "turbocharger_wear", progress = 1.1, seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.1 }, { "TURBO_WHISTLE_NOISE_EFFECT", 0.25 }, { "EXHAUST_SOOT", 0.2 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.22 }, { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "TURBO_WHISTLE_NOISE_EFFECT", 0.35 },
@@ -1431,9 +1524,9 @@ addBreakdown("PISTONS", {
         { "EXHAUST_OIL", 0.2 }, { "PISTON_SLAP_NOISE_EFFECT", 0.5 } },
     { renews = { "CYLINDER_LINERS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "EXHAUST_OIL", 0.4 }, { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "ENGINE_HARD_START_MODIFIER", 3 },
-        { "PISTON_SLAP_NOISE_EFFECT", 0.8 }, lamps = { { db.ENGINE, color.WARNING } } },
+        { "PISTON_SLAP_NOISE_EFFECT", 0.8 } },
     { renews = { "CYLINDER_LINERS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET", "MAIN_BEARINGS", "CONROD_BEARINGS" },
-        stopEngine({ starter = true }), lamps = { { db.ENGINE, color.CRITICAL } } }
+        stopEngine({ starter = true }) }
 })
 
 addBreakdown("PISTON_RINGS", {
@@ -1451,14 +1544,12 @@ addBreakdown("PISTON_RINGS", {
         { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 }, { "ENGINE_HARD_START_MODIFIER", 6, branch = 1 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.1, branch = 1 }, { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 3 },
         { "ENGINE_HARD_START_MODIFIER", 6, branch = 3 }, { "FUEL_CONSUMPTION_MODIFIER", 0.1, branch = 3 },
-        { "EXHAUST_OIL", 0.4, branch = 2 },
-        lamps = { { db.ENGINE, color.WARNING, branch = 1 }, { db.ENGINE, color.WARNING, branch = 3 } } },
+        { "EXHAUST_OIL", 0.4, branch = 2 } },
     { renews = { "PISTONS", "CYLINDER_LINERS", "CYLINDER_HEAD_GASKET" },
         { "ENGINE_TORQUE_MODIFIER", -0.22, branch = 1 }, { "ENGINE_HARD_START_MODIFIER", 9, branch = 1 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.2, branch = 1 }, { "ENGINE_TORQUE_MODIFIER", -0.22, branch = 3 },
         { "ENGINE_HARD_START_MODIFIER", 9, branch = 3 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2, branch = 3 },
-        { "EXHAUST_OIL", 0.65, branch = 2 }, { "EXHAUST_OIL", 0.65, branch = 3 },
-        lamps = { { db.ENGINE, color.CRITICAL, branch = 1 }, { db.ENGINE, color.CRITICAL, branch = 3 } } }
+        { "EXHAUST_OIL", 0.65, branch = 2 }, { "EXHAUST_OIL", 0.65, branch = 3 } }
 })
 
 addBreakdown("CYLINDER_LINERS", {
@@ -1473,12 +1564,10 @@ addBreakdown("CYLINDER_LINERS", {
     { renews = { "PISTONS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "EXHAUST_OIL", 0.5, branch = 1 }, { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.25, branch = 2 }, { "EXHAUST_UNBURNT", 0.3, branch = 2 },
-        { "PISTON_SLAP_NOISE_EFFECT", 0.8, branch = 1 },
-        lamps = { { db.ENGINE, color.WARNING, branch = 1 } }, hint = true },
+        { "PISTON_SLAP_NOISE_EFFECT", 0.8, branch = 1 }, hint = true },
     { renews = { "PISTONS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "ENGINE_FAILURE", 1.0, { disableAi = true, starter = true }, branch = 1 },
-        { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, { "EXHAUST_UNBURNT", 0.5, branch = 2 },
-        lamps = { { db.ENGINE, color.CRITICAL, branch = 1 } }, hint = true }
+        { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, { "EXHAUST_UNBURNT", 0.5, branch = 2 }, hint = true }
 })
 
 addBreakdown("INLET_VALVES", {
@@ -1490,18 +1579,16 @@ addBreakdown("INLET_VALVES", {
         { "ENGINE_TORQUE_MODIFIER", -0.04 }, { "FUEL_CONSUMPTION_MODIFIER", 0.05 } },
     { renews = { "CYLINDER_HEAD_GASKET" },
         { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.1 },
-        { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 } },
-        lamps = { { db.ENGINE, color.WARNING } } },
+        { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 } } },
     { renews = { "CYLINDER_HEAD_GASKET" },
         { "ENGINE_TORQUE_MODIFIER", -0.22 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2 },
         { "ENGINE_HESITATION_CHANCE", 0.15, { amplitude = 1.0, duration = 500, motorLoad = 0.5 } },
-        { "ENGINE_STALLS_CHANCE", 10.0 }, lamps = { { db.ENGINE, color.CRITICAL } } },
+        { "ENGINE_STALLS_CHANCE", 10.0 } },
     { renews = { "CYLINDER_HEAD_GASKET", "PISTONS", "CYLINDER_LINERS", "PISTON_RINGS", "CYLINDER_HEAD" },
         { "ENGINE_TORQUE_MODIFIER", -0.22, branch = 1 },
         { "ENGINE_HESITATION_CHANCE", 0.15, { amplitude = 1.0, duration = 500, motorLoad = 0.5 }, branch = 1 },
         { "ENGINE_STALLS_CHANCE", 10.0, branch = 1 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2, branch = 1 },
-        { "ENGINE_FAILURE", 1.0, { disableAi = true, starter = true }, branch = 2 },
-        lamps = { { db.ENGINE, color.CRITICAL } } }
+        { "ENGINE_FAILURE", 1.0, { disableAi = true, starter = true }, branch = 2 } }
 })
 
 addBreakdown("EXHAUST_VALVES", {
@@ -1513,18 +1600,16 @@ addBreakdown("EXHAUST_VALVES", {
         { "ENGINE_TORQUE_MODIFIER", -0.04 }, { "FUEL_CONSUMPTION_MODIFIER", 0.05 } },
     { renews = { "CYLINDER_HEAD_GASKET" },
         { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.1 },
-        { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 } },
-        lamps = { { db.ENGINE, color.WARNING } } },
+        { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 } } },
     { renews = { "CYLINDER_HEAD_GASKET" },
         { "ENGINE_TORQUE_MODIFIER", -0.22 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2 },
         { "ENGINE_HESITATION_CHANCE", 0.15, { amplitude = 1.0, duration = 500, motorLoad = 0.5 } },
-        { "ENGINE_STALLS_CHANCE", 10.0 }, lamps = { { db.ENGINE, color.CRITICAL } } },
+        { "ENGINE_STALLS_CHANCE", 10.0 } },
     { renews = { "CYLINDER_HEAD_GASKET", "PISTONS", "CYLINDER_LINERS", "PISTON_RINGS", "CYLINDER_HEAD" },
         { "ENGINE_TORQUE_MODIFIER", -0.22, branch = 1 },
         { "ENGINE_HESITATION_CHANCE", 0.15, { amplitude = 1.0, duration = 500, motorLoad = 0.5 }, branch = 1 },
         { "ENGINE_STALLS_CHANCE", 10.0, branch = 1 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2, branch = 1 },
-        { "ENGINE_FAILURE", 1.0, { disableAi = true, starter = true }, branch = 2 },
-        lamps = { { db.ENGINE, color.CRITICAL } } }
+        { "ENGINE_FAILURE", 1.0, { disableAi = true, starter = true }, branch = 2 } }
 })
 
 addBreakdown("VALVE_GUIDES_SEALS", {
@@ -1539,11 +1624,11 @@ addBreakdown("VALVE_GUIDES_SEALS", {
     { renews = { "CYLINDER_HEAD_GASKET" },
         { "VALVE_TRAIN_NOISE_EFFECT", 1.0, branch = 1 }, { "EXHAUST_OIL", 0.65 },
         { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 }, branch = 1 },
-        { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 }, lamps = { { db.ENGINE, color.CRITICAL, branch = 1 } } },
+        { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 } },
     { renews = { "CYLINDER_HEAD_GASKET" },
         { "VALVE_TRAIN_NOISE_EFFECT", 1.0, branch = 1 }, { "EXHAUST_OIL", 0.65 },
         { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 }, branch = 1 },
-        { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 }, lamps = { { db.ENGINE, color.CRITICAL, branch = 1 } } }
+        { "ENGINE_TORQUE_MODIFIER", -0.09, branch = 1 } }
 })
 
 addBreakdown("CYLINDER_HEAD", {
@@ -1605,19 +1690,19 @@ addBreakdown("CONROD_BEARINGS", {
 
 addBreakdown("ELECTRIC_MOTOR_BEARING_WEAR", {
     system = systems.ENGINE, part = parts.ELECTRIC_MOTOR_BEARINGS, isApplicable = getIsElectricVehicle,
-        causes = { primary = {}, secondary = { "hmf" } }, component = "BALL_BEARING", progress = 1.2
+        causes = { primary = {}, secondary = { "hmf" } }, component = "BALL_BEARING", progress = 1.2, seenBy = "measure"
 }, {
     { { "ELECTRIC_MOTOR_BEARING_NOISE_EFFECT", 1.0 }, { "FUEL_CONSUMPTION_MODIFIER", 0.03 } },
     { { "ELECTRIC_MOTOR_BEARING_NOISE_EFFECT", 1.5 }, { "FUEL_CONSUMPTION_MODIFIER", 0.06 },
-        { "ENGINE_TORQUE_MODIFIER", -0.05 }, lamps = { { db.ENGINE, color.WARNING } } },
+        { "ENGINE_TORQUE_MODIFIER", -0.05 } },
     { { "ELECTRIC_MOTOR_BEARING_NOISE_EFFECT", 2.0 }, { "FUEL_CONSUMPTION_MODIFIER", 0.1 },
-        { "ENGINE_TORQUE_MODIFIER", -0.12 }, { "ENGINE_HEAT_MODIFIER", 0.1 }, lamps = { { db.ENGINE, color.CRITICAL } } },
+        { "ENGINE_TORQUE_MODIFIER", -0.12 }, { "ENGINE_HEAT_MODIFIER", 0.1 } },
     { stopEngine(), lamps = { { db.ENGINE, color.CRITICAL }, { db.WARNING, color.CRITICAL } } }
 })
 
 addBreakdown("ELECTRIC_MOTOR_WINDING_FAULT", {
     system = systems.ENGINE, part = parts.ELECTRIC_MOTOR_WINDINGS, isApplicable = getIsElectricVehicle,
-        causes = { primary = { "hmf" }, secondary = { "mlf" } }, component = "AC_MOTOR", progress = 1.3
+        causes = { primary = { "hmf" }, secondary = { "mlf" } }, component = "AC_MOTOR", progress = 1.3, seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.08 }, { "ENGINE_HEAT_MODIFIER", 0.05 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.18 }, { "FUEL_CONSUMPTION_MODIFIER", 0.08 }, { "ENGINE_HEAT_MODIFIER", 0.1 },
@@ -1629,7 +1714,7 @@ addBreakdown("ELECTRIC_MOTOR_WINDING_FAULT", {
 
 addBreakdown("MOTOR_POSITION_SENSOR_FAULT", {
     system = systems.ENGINE, part = parts.MOTOR_POSITION_SENSOR, isApplicable = getIsElectricVehicle,
-        causes = { primary = { "hmf" }, secondary = {} }, component = "TRANSDUCER"
+        causes = { primary = { "hmf" }, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
 }, {
     { { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.4, duration = 300, motorLoad = 0.2 } } },
     { { "ENGINE_HESITATION_CHANCE", 0.2, { amplitude = 0.6, duration = 400, motorLoad = 0.2 } },
@@ -1650,17 +1735,15 @@ addBreakdown("MANUAL_TRANSMISSION_CLUTCH_WEAR", {
         branchDescriptions = { "rms_breakdowns_transmission_slip_stage1_description", "rms_breakdowns_manual_transmission_clutch_wear_branch2_stage1_description" } },
     { { "TRANSMISSION_SLIP_EFFECT", 0.4, branch = 1 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 0.2, { duration = 1800 }, branch = 2 },
-        description = "rms_breakdowns_transmission_slip_stage2_description", lamps = { { db.TRANSMISSION, color.WARNING } },
+        description = "rms_breakdowns_transmission_slip_stage2_description",
         branchDescriptions = { "rms_breakdowns_transmission_slip_stage2_description", "rms_breakdowns_manual_transmission_clutch_wear_branch2_stage2_description" } },
     { { "TRANSMISSION_SLIP_EFFECT", 0.6, branch = 1 }, { "FUEL_CONSUMPTION_MODIFIER", 0.5, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 0.5, { duration = 2200 }, branch = 2 },
         description = "rms_breakdowns_transmission_slip_stage3_description",
-        lamps = { { db.TRANSMISSION, color.CRITICAL } },
         branchDescriptions = { "rms_breakdowns_transmission_slip_stage3_description", "rms_breakdowns_manual_transmission_clutch_wear_branch2_stage3_description" } },
     { { "TRANSMISSION_SLIP_EFFECT", 1.0, { disableAi = true }, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 1.0, { disableAi = true, duration = 2200 }, branch = 2 },
         description = "rms_breakdowns_transmission_slip_stage4_description",
-        lamps = { { db.TRANSMISSION, color.CRITICAL } },
         branchDescriptions = { "rms_breakdowns_transmission_slip_stage4_description", "rms_breakdowns_manual_transmission_clutch_wear_branch2_stage4_description" } }
 })
 
@@ -1672,13 +1755,10 @@ addBreakdown("MANUAL_TRANSMISSION_SYNCHRONIZER_MALFUNCTION", {
     { { "GEAR_SHIFT_FAILURE_CHANCE", 0.1, { duration = 1500 } },
         { "GEAR_REJECTION_CHANCE", 20.0, { duration = 2000 } } },
     { { "GEAR_SHIFT_FAILURE_CHANCE", 0.2, { duration = 1800 } },
-        { "GEAR_REJECTION_CHANCE", 10.0, { duration = 2000 } },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+        { "GEAR_REJECTION_CHANCE", 10.0, { duration = 2000 } } },
     { { "GEAR_SHIFT_FAILURE_CHANCE", 0.5, { duration = 2200 } },
-        { "GEAR_REJECTION_CHANCE", 3.0, { duration = 2000 } },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } },
-    { { "GEAR_SHIFT_FAILURE_CHANCE", 1.0, { disableAi = true, duration = 2200 } },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        { "GEAR_REJECTION_CHANCE", 3.0, { duration = 2000 } } },
+    { { "GEAR_SHIFT_FAILURE_CHANCE", 1.0, { disableAi = true, duration = 2200 } } }
 })
 
 addBreakdown("GEARBOX_BEARING_FAILURE", {
@@ -1695,134 +1775,134 @@ addBreakdown("GEARBOX_BEARING_FAILURE", {
 addBreakdown("POWERSHIFT_CLUTCH_FAILURE", {
     system = systems.TRANSMISSION, part = parts.POWERSHIFT_CLUTCHES, isApplicable = isPowershiftClutchBreakdownApplicable,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = { "pof", "sf", "ctf", "hfbf" } },
-        component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1
+        component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1, seenBy = "event"
 }, {
     { { "TRANSMISSION_SLIP_EFFECT", 0.2, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.2, branch = 2 } },
     { { "TRANSMISSION_SLIP_EFFECT", 0.4, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.5, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+        lamps = { { db.GEARBOX, color.WARNING } } },
     { { "TRANSMISSION_SLIP_EFFECT", 0.6, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.99, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } },
+        lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "TRANSMISSION_SLIP_EFFECT", 1.0, { disableAi = true }, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 1.0, { disableAi = true }, branch = 2 },
-        { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("POWERSHIFT_REVERSER_FAILURE", {
     system = systems.TRANSMISSION, part = parts.POWERSHIFT_REVERSER, isApplicable = isPowershiftClutchBreakdownApplicable,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = { "pof", "sf", "ctf", "hfbf" } },
-        component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1
+        component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1, seenBy = "event"
 }, {
     { { "TRANSMISSION_SLIP_EFFECT", 0.2, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.2, branch = 2 } },
     { { "TRANSMISSION_SLIP_EFFECT", 0.4, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.5, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+        lamps = { { db.GEARBOX, color.WARNING } } },
     { { "TRANSMISSION_SLIP_EFFECT", 0.6, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.99, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } },
+        lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "TRANSMISSION_SLIP_EFFECT", 1.0, { disableAi = true }, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 1.0, { disableAi = true }, branch = 2 },
-        { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("TRANSMISSION_CONTROL_FAILURE", {
     system = systems.TRANSMISSION, part = parts.TRANSMISSION_CONTROL, isApplicable = isPowershiftBreakdownApplicable,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = { "pof", "sf", "ctf", "hfbf" } },
-        component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1
+        component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1, seenBy = "event"
 }, {
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.2, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 0.1, { duration = 1500 }, branch = 2 } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.5, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 0.2, { duration = 1800 }, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+        lamps = { { db.GEARBOX, color.WARNING } } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.99, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 0.5, { duration = 2200 }, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } },
+        lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 1.0, { disableAi = true }, branch = 1 },
         { "GEAR_SHIFT_FAILURE_CHANCE", 1.0, { disableAi = true, duration = 2200 }, branch = 2 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("TRANSMISSION_SENSOR_FAILURE", {
     system = systems.TRANSMISSION, part = parts.TRANSMISSION_SENSORS, isApplicable = getHasShiftSensors,
         isCanProgress = getIsRolling, causes = { primary = { "hotf" }, secondary = { "ctf" } }, component = "TRANSDUCER",
-        branches = 2
+        branches = 2, seenBy = "measure"
 }, {
     { { "GEAR_SHIFT_FAILURE_CHANCE", 0.2, { duration = 1800 }, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.5, branch = 2 },
-        severity = MODERATE, lamps = { { db.TRANSMISSION, color.WARNING } } },
+        severity = MODERATE, lamps = { { db.GEARBOX, color.WARNING } } },
     { { "GEAR_SHIFT_FAILURE_CHANCE", 0.5, { duration = 2200 }, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.99, branch = 2 },
-        severity = CRITICAL, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        severity = CRITICAL, lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("CVT_SENSOR_FAILURE", {
     system = systems.TRANSMISSION, part = parts.TRANSMISSION_SENSORS, isApplicable = isVariatorSensorApplicable,
         isCanProgress = getIsRolling, causes = { primary = { "hotf" }, secondary = { "ctf" } }, component = "TRANSDUCER",
-        branches = 2
+        branches = 2, seenBy = "measure"
 }, {
-    { { "CVT_MAX_RATIO_MODIFIER", 0.4 }, severity = MODERATE, lamps = { { db.TRANSMISSION, color.WARNING } } },
-    { { "CVT_MAX_RATIO_MODIFIER", 0.8 }, severity = CRITICAL, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+    { { "CVT_MAX_RATIO_MODIFIER", 0.4 }, severity = MODERATE, lamps = { { db.GEARBOX, color.WARNING } } },
+    { { "CVT_MAX_RATIO_MODIFIER", 0.8 }, severity = CRITICAL, lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("TRANSMISSION_PUMP_MALFUNCTION", {
     system = systems.TRANSMISSION, part = parts.TRANSMISSION_PUMP, isApplicable = getHasTransmissionPump,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = { "pof", "sf", "ctf", "hfbf" } },
-        component = "POWERSHIFT_REPLACEMENT_BUDGET", progress = 1.1
+        component = "POWERSHIFT_REPLACEMENT_BUDGET", progress = 1.1, seenBy = "measure"
 }, {
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.2 },
         { "CVT_PRESSURE_DROP_CHANCE", 2.0, { duration = 200 } },
         { "TRANSMISSION_PUMP_NOISE_EFFECT", 0.3 } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.5 },
         { "CVT_PRESSURE_DROP_CHANCE", 1.0, { duration = 250 } },
-        { "TRANSMISSION_PUMP_NOISE_EFFECT", 0.5 }, lamps = { { db.TRANSMISSION, color.WARNING } } },
+        { "TRANSMISSION_PUMP_NOISE_EFFECT", 0.5 }, lamps = { { db.GEARBOX, color.WARNING } } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 0.99 },
         { "CVT_PRESSURE_DROP_CHANCE", 0.5, { duration = 300 } },
-        { "TRANSMISSION_PUMP_NOISE_EFFECT", 0.8 }, lamps = { { db.TRANSMISSION, color.CRITICAL } } },
+        { "TRANSMISSION_PUMP_NOISE_EFFECT", 0.8 }, lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", 1.0, { disableAi = true } },
         { "CVT_PRESSURE_DROP_CHANCE", 0.1, { duration = 300 } },
         { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, { "TRANSMISSION_PUMP_NOISE_EFFECT", 1.0 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("HYDROSTATIC_UNIT_MALFUNCTION", {
     system = systems.TRANSMISSION, part = parts.HYDROSTATIC_UNIT, isApplicable = isVariatorBreakdownApplicable,
         isCanProgress = getIsRolling, causes = { primary = { "lf" }, secondary = { "hotf", "pof" } },
-        component = "CVT_REPLACEMENT_BUDGET", progress = 1.2
+        component = "CVT_REPLACEMENT_BUDGET", progress = 1.2, seenBy = "event"
 }, {
     { { "CVT_SLIP_EFFECT", 0.1 }, { "TRANSMISSION_HEAT_MODIFIER", 0.05 }, { "CVT_MAX_RATIO_MODIFIER", 0.3 },
         { "HYDROSTATIC_WHINE_NOISE_EFFECT", 0.3 } },
     { { "CVT_SLIP_EFFECT", 0.2 }, { "FUEL_CONSUMPTION_MODIFIER", 0.2 }, { "TRANSMISSION_HEAT_MODIFIER", 0.1 },
         { "CVT_MAX_RATIO_MODIFIER", 0.4 }, { "HYDROSTATIC_WHINE_NOISE_EFFECT", 0.5 },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+        lamps = { { db.GEARBOX, color.WARNING } } },
     { { "CVT_SLIP_EFFECT", 0.5 }, { "FUEL_CONSUMPTION_MODIFIER", 0.25 }, { "TRANSMISSION_HEAT_MODIFIER", 0.15 },
         { "CVT_MAX_RATIO_MODIFIER", 0.5 }, { "HYDROSTATIC_WHINE_NOISE_EFFECT", 0.8 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } },
+        lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "CVT_SLIP_EFFECT", 1.0, { disableAi = true } }, { "CVT_MAX_RATIO_MODIFIER", 0.8 },
         { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, { "HYDROSTATIC_WHINE_NOISE_EFFECT", 1.0 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("CVT_HYDRAULIC_CONTROL_VALVE_MALFUNCTION", {
     system = systems.TRANSMISSION, part = parts.CVT_HYDRAULIC_CONTROL_VALVE, isApplicable = isVariatorBreakdownApplicable,
         isCanProgress = getIsRolling, causes = { primary = { "hotf" }, secondary = { "ctf", "sf", "hfbf" } },
-        component = "CVT_REPLACEMENT_BUDGET", texts = "hydraulic_control_valve_malfunction", progress = 1.1
+        component = "CVT_REPLACEMENT_BUDGET", texts = "hydraulic_control_valve_malfunction", progress = 1.1, seenBy = "event"
 }, {
     { { "CVT_PRESSURE_DROP_CHANCE", 2.0, { duration = 200 } },
         { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "CVT_MAX_RATIO_MODIFIER", 0.3 } },
     { { "CVT_PRESSURE_DROP_CHANCE", 1.0, { duration = 250 } },
         { "ENGINE_TORQUE_MODIFIER", -0.1 }, { "TRANSMISSION_HEAT_MODIFIER", 0.05 }, { "CVT_MAX_RATIO_MODIFIER", 0.4 },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+        lamps = { { db.GEARBOX, color.WARNING } } },
     { { "CVT_PRESSURE_DROP_CHANCE", 0.5, { duration = 300 } },
         { "ENGINE_TORQUE_MODIFIER", -0.2 }, { "TRANSMISSION_HEAT_MODIFIER", 0.1 }, { "CVT_MAX_RATIO_MODIFIER", 0.5 },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } },
+        lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "CVT_MAX_RATIO_MODIFIER", 0.8 }, { "TRANSMISSION_HEAT_MODIFIER", 0.15 }, { "ENGINE_TORQUE_MODIFIER", -0.3 },
         { "CVT_PRESSURE_DROP_CHANCE", 0.1, { duration = 300 } },
         { "ENGINE_LIMP_EFFECT", -0.2, { disableAi = true } },
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("TRANSMISSION_OIL_LEAK", {
@@ -1830,9 +1910,9 @@ addBreakdown("TRANSMISSION_OIL_LEAK", {
         causes = { primary = { "hotf", "ctf" }, secondary = {} }, component = "O_RING", progress = 0.8
 }, {
     { { "TRANSMISSION_OIL_LEAK_RATE", 0.02 }, hint = true },
-    { { "TRANSMISSION_OIL_LEAK_RATE", 0.08 }, lamps = { { db.WARNING, color.WARNING } }, hint = true },
-    { { "TRANSMISSION_OIL_LEAK_RATE", 0.25 }, lamps = { { db.TRANSMISSION, color.CRITICAL } }, hint = true },
-    { { "TRANSMISSION_OIL_LEAK_RATE", 0.8 }, lamps = { { db.TRANSMISSION, color.CRITICAL } }, hint = true }
+    { { "TRANSMISSION_OIL_LEAK_RATE", 0.08 }, hint = true },
+    { { "TRANSMISSION_OIL_LEAK_RATE", 0.25 }, hint = true },
+    { { "TRANSMISSION_OIL_LEAK_RATE", 0.8 }, hint = true }
 })
 
 addBreakdown("TRANSMISSION_OIL_COOLER_MALFUNCTION", {
@@ -1841,9 +1921,9 @@ addBreakdown("TRANSMISSION_OIL_COOLER_MALFUNCTION", {
         progress = 1.3
 }, {
     { { "TRANSMISSION_HEAT_MODIFIER", 0.05 } },
-    { { "TRANSMISSION_HEAT_MODIFIER", 0.1 }, lamps = { { db.WARNING, color.WARNING } } },
-    { { "TRANSMISSION_HEAT_MODIFIER", 0.15 }, lamps = { { db.TRANSMISSION, color.WARNING } } },
-    { { "TRANSMISSION_HEAT_MODIFIER", 0.2 }, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+    { { "TRANSMISSION_HEAT_MODIFIER", 0.1 } },
+    { { "TRANSMISSION_HEAT_MODIFIER", 0.15 } },
+    { { "TRANSMISSION_HEAT_MODIFIER", 0.2 } }
 })
 
 addBreakdown("TRANSMISSION_FILTER_CLOGGING", {
@@ -1909,18 +1989,20 @@ addBreakdown("AXLE_BEARING_WEAR", {
 
 addBreakdown("DIFF_LOCK_CONTROL_FAILURE", {
     system = systems.TRANSMISSION, part = parts.DIFF_LOCK_CONTROL, isApplicable = getHasDrivetrain,
-        causes = { primary = { "hotf" }, secondary = { "ctf", "sf", "hfbf" } }, component = "SOLENOID_VALVE", branches = 2
+        causes = { primary = { "hotf" }, secondary = { "ctf", "sf", "hfbf" } }, component = "SOLENOID_VALVE", branches = 2,
+        seenBy = "measure"
 }, {
     { { "DIFF_LOCK_ENGAGE_FAILURE", 1, branch = 1 }, { "DIFF_LOCK_STUCK_ENGAGED", 1, branch = 2 }, severity = MAJOR,
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        lamps = { { db.DIFF_LOCK, color.CRITICAL } } }
 })
 
 addBreakdown("FOUR_WD_CONTROL_FAILURE", {
     system = systems.TRANSMISSION, part = parts.FOUR_WD_CONTROL, isApplicable = getHasFrontDrive,
-        causes = { primary = { "hotf" }, secondary = { "ctf", "sf", "hfbf" } }, component = "SOLENOID_VALVE", branches = 2
+        causes = { primary = { "hotf" }, secondary = { "ctf", "sf", "hfbf" } }, component = "SOLENOID_VALVE", branches = 2,
+        seenBy = "measure"
 }, {
     { { "FOUR_WD_ENGAGE_FAILURE", 1, branch = 1 }, { "FOUR_WD_STUCK_ENGAGED", 1, branch = 2 }, severity = MAJOR,
-        lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        lamps = { { db.FRONT_DRIVE, color.CRITICAL } } }
 })
 
 addBreakdown("REDUCER_GEAR_WEAR", {
@@ -1928,51 +2010,51 @@ addBreakdown("REDUCER_GEAR_WEAR", {
         causes = { primary = { "pof" }, secondary = { "sf", "hfbf" } }, component = "GEAR", progress = 1.2
 }, {
     { { "GEAR_WHINE_NOISE_EFFECT", 1.0 } },
-    { { "GEAR_WHINE_NOISE_EFFECT", 1.5 }, { "FUEL_CONSUMPTION_MODIFIER", 0.05 }, { "TRANSMISSION_HEAT_MODIFIER", 0.05 },
-        lamps = { { db.TRANSMISSION, color.WARNING } } },
+    { { "GEAR_WHINE_NOISE_EFFECT", 1.5 }, { "FUEL_CONSUMPTION_MODIFIER", 0.05 }, { "TRANSMISSION_HEAT_MODIFIER", 0.05 } },
     { { "GEAR_WHINE_NOISE_EFFECT", 2.0 }, { "FUEL_CONSUMPTION_MODIFIER", 0.1 }, { "ENGINE_TORQUE_MODIFIER", -0.1 },
-        { "TRANSMISSION_HEAT_MODIFIER", 0.15 }, lamps = { { db.TRANSMISSION, color.CRITICAL } } },
-    { { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } }, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+        { "TRANSMISSION_HEAT_MODIFIER", 0.15 } },
+    { { "DRIVE_LOSS_EFFECT", 1, { disableAi = true } } }
 })
 
 addBreakdown("CVT_ADDON_MALFUNCTION", {
-    system = systems.TRANSMISSION, part = parts.CVT, isApplicable = hasCVTAddon, isCanProgress = never, progress = 1.4
+    system = systems.TRANSMISSION, part = parts.CVT, isApplicable = hasCVTAddon, isCanProgress = never, isCanQuickFix = false,
+        progress = 1.4
 }, {
     { },
-    { lamps = { { db.TRANSMISSION, color.WARNING } } },
-    { lamps = { { db.TRANSMISSION, color.CRITICAL } } },
-    { { "CVT_SLIP_EFFECT", 1.0, { disableAi = true } }, lamps = { { db.TRANSMISSION, color.CRITICAL } } }
+    { lamps = { { db.GEARBOX, color.WARNING } } },
+    { lamps = { { db.GEARBOX, color.CRITICAL } } },
+    { { "CVT_SLIP_EFFECT", 1.0, { disableAi = true } }, lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
 addBreakdown("HYDRAULIC_PUMP_MALFUNCTION", {
     system = systems.HYDRAULICS, part = parts.HYDRAULIC_PUMP, isApplicable = isHydraulicBreakdownApplicable,
         isCanProgress = getWearsWhileFlowing("HYDRAULIC_PUMP_MALFUNCTION"),
         causes = { primary = { "cof", "hof", "sf" }, secondary = { "hfbf" } }, component = "CENTRIFUGAL_PUMP",
-        branches = 2, progress = 1.1
+        branches = 2, progress = 1.1, seenBy = "measure"
 }, {
     { { "HYDRAULIC_SPEED_MODIFIER", -0.15, branch = 1 },
         { "HYDRAULIC_SPEED_MODIFIER", -1.0, { disableAi = true }, branch = 2 },
         { "HYDRAULIC_PUMP_NOISE_EFFECT", 0.3, branch = 1 },
         description = "rms_breakdowns_hydraulic_pump_malfunction_stage1_description",
-        lamps = { { db.WARNING, color.CRITICAL, branch = 2 } },
+        lamps = { { db.WARNING, color.CRITICAL, getIsMotorStarted, getIsMotorStopped, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_pump_malfunction_stage1_description", "rms_breakdowns_hydraulic_pump_malfunction_branch2_stage1_description" } },
     { { "HYDRAULIC_SPEED_MODIFIER", -0.3, branch = 1 },
         { "HYDRAULIC_SPEED_MODIFIER", -1.0, { disableAi = true }, branch = 2 },
         { "HYDRAULIC_PUMP_NOISE_EFFECT", 0.5, branch = 1 },
         description = "rms_breakdowns_hydraulic_pump_malfunction_stage2_description",
-        lamps = { { db.WARNING, color.WARNING, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
+        lamps = { { db.WARNING, color.CRITICAL, getIsMotorStarted, getIsMotorStopped, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_pump_malfunction_stage2_description", "rms_breakdowns_hydraulic_pump_malfunction_branch2_stage1_description" } },
     { { "HYDRAULIC_SPEED_MODIFIER", -0.75, branch = 1 },
         { "HYDRAULIC_SPEED_MODIFIER", -1.0, { disableAi = true }, branch = 2 },
         { "HYDRAULIC_PUMP_NOISE_EFFECT", 0.8, branch = 1 },
         description = "rms_breakdowns_hydraulic_pump_malfunction_stage3_description",
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
+        lamps = { { db.WARNING, color.CRITICAL, getIsMotorStarted, getIsMotorStopped, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_pump_malfunction_stage3_description", "rms_breakdowns_hydraulic_pump_malfunction_branch2_stage1_description" } },
     { { "HYDRAULIC_SPEED_MODIFIER", -1.0, { disableAi = true }, branch = 1 },
         { "HYDRAULIC_SPEED_MODIFIER", -1.0, { disableAi = true }, branch = 2 },
         { "HYDRAULIC_PUMP_NOISE_EFFECT", 1.0, branch = 1 },
         description = "rms_breakdowns_hydraulic_pump_malfunction_stage4_description",
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
+        lamps = { { db.WARNING, color.CRITICAL, getIsMotorStarted, getIsMotorStopped } },
         branchDescriptions = { "rms_breakdowns_hydraulic_pump_malfunction_stage4_description", "rms_breakdowns_hydraulic_pump_malfunction_branch2_stage1_description" } }
 })
 
@@ -1980,7 +2062,7 @@ addBreakdown("HYDRAULIC_SPOOL_VALVE_MALFUNCTION", {
     system = systems.HYDRAULICS, part = parts.HYDRAULIC_SPOOL_VALVE, isApplicable = isHydraulicActuatorBreakdownApplicable,
         isCanProgress = getWearsWhileFlowing("HYDRAULIC_SPOOL_VALVE_MALFUNCTION"),
         causes = { primary = { "of", "sf" }, secondary = { "hfbf" } }, component = "CONTROL_VALVE", branches = 2,
-        texts = "hydraulic_spool_valve", progress = 1.1
+        texts = "hydraulic_spool_valve", progress = 1.1, seenBy = "event"
 }, {
     { { "HYDRAULIC_FUNCTION_ERRATIC_EFFECT", -0.1, branch = 1 },
         { "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", 1, branch = 2 },
@@ -2000,10 +2082,18 @@ addBreakdown("HYDRAULIC_SPOOL_VALVE_MALFUNCTION", {
         branchDescriptions = { "rms_breakdowns_hydraulic_spool_valve_stage4_description", "rms_breakdowns_hydraulic_spool_valve_malfunction_branch2_stage1_description" } }
 })
 
+addBreakdown("ARMREST_LEVER_FAILURE", {
+    system = systems.HYDRAULICS, part = parts.ARMREST_LEVER_SENSOR, isApplicable = isArmrestLeverApplicable,
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
+}, {
+    { { "ARMREST_FUNCTION_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
 addBreakdown("LIFT_VALVE_FAILURE", {
     system = systems.HYDRAULICS, part = parts.LIFT_VALVE, isApplicable = isHitchLiftBreakdownApplicable,
         getNameVariant = getLiftVariant, variantParts = { header = parts.HEADER_LIFT_VALVE },
-        causes = { primary = { "of", "sf" }, secondary = { "hfbf" } }, component = "SOLENOID_VALVE", branches = 2
+        causes = { primary = { "of", "sf" }, secondary = { "hfbf" } }, component = "SOLENOID_VALVE", branches = 2,
+        seenBy = "measure"
 }, {
     { { "HYDRAULIC_HOLD_DRIFT_EFFECT", 0.05, branch = 1 },
         { "LIFT_CONTROL_FAILURE", 1, branch = 2 }, severity = MAJOR, lamps = { { db.WARNING, color.CRITICAL } } }
@@ -2012,7 +2102,7 @@ addBreakdown("LIFT_VALVE_FAILURE", {
 addBreakdown("LIFT_POSITION_SENSOR_FAILURE", {
     system = systems.HYDRAULICS, part = parts.LIFT_POSITION_SENSOR, isApplicable = getHasLiftSensor,
         getNameVariant = getLiftVariant, variantParts = { header = parts.HEADER_HEIGHT_SENSOR },
-        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER"
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
 }, {
     { { "HYDRAULIC_HOLD_DRIFT_EFFECT", 0.05 }, severity = MAJOR,
         lamps = { { db.WARNING, color.CRITICAL } } }
@@ -2022,7 +2112,8 @@ addBreakdown("LOADER_CONTROL_FAILURE", {
     system = systems.HYDRAULICS, part = parts.LOADER_CONTROL, isApplicable = isFrontLoaderPivotBreakdownApplicable,
         isCanProgress = getIsMotorStarted, getNameVariant = getLoaderVariant,
         variantParts = { arm = parts.MILLING_ARM_CONTROL, blade = parts.BLADE_ARM_CONTROL, boom = parts.BOOM_CONTROL, mast = parts.MAST_CONTROL },
-        causes = { primary = { "of" }, secondary = { "vf" } }, component = "ELECTRO_MECHANICAL", progress = 1.1
+        causes = { primary = { "of" }, secondary = { "vf" } }, component = "ELECTRO_MECHANICAL", progress = 1.1,
+        seenBy = "measure"
 }, {
     { { "LOADER_CONTROL_EFFECT", -0.25 } },
     { { "LOADER_CONTROL_EFFECT", -0.5 }, lamps = { { db.WARNING, color.WARNING } } },
@@ -2042,17 +2133,14 @@ addBreakdown("HYDRAULIC_CYLINDER_INTERNAL_LEAK", {
     { { "HYDRAULIC_HOLD_DRIFT_EFFECT", 0.03, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 },
         description = "rms_breakdowns_hydraulic_cylinder_internal_leak_stage2_description",
-        lamps = { { db.WARNING, color.WARNING, branch = 1 }, { db.WARNING, color.WARNING, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_cylinder_internal_leak_stage2_description", "rms_breakdowns_hydraulic_cylinder_internal_leak_branch2_stage2_description" } },
     { { "HYDRAULIC_HOLD_DRIFT_EFFECT", 0.05, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 },
         description = "rms_breakdowns_hydraulic_cylinder_internal_leak_stage3_description",
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_cylinder_internal_leak_stage3_description", "rms_breakdowns_hydraulic_cylinder_internal_leak_branch2_stage3_description" } },
     { { "HYDRAULIC_HOLD_DRIFT_EFFECT", 1.0, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 },
         description = "rms_breakdowns_hydraulic_cylinder_internal_leak_stage4_description",
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_cylinder_internal_leak_stage4_description", "rms_breakdowns_hydraulic_cylinder_internal_leak_branch2_stage4_description" } }
 })
 
@@ -2064,13 +2152,10 @@ addBreakdown("HYDRAULIC_QUICK_COUPLER_FAILURE", {
 }, {
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", 1, branch = 2 } },
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", 1, branch = 2 },
-        lamps = { { db.WARNING, color.WARNING, branch = 1 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_quick_coupler_failure_branch1_stage2_description", "rms_breakdowns_hydraulic_quick_coupler_failure_branch2_stage1_description" } },
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", 1, branch = 2 },
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_quick_coupler_failure_branch1_stage3_description", "rms_breakdowns_hydraulic_quick_coupler_failure_branch2_stage1_description" } },
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", 1, branch = 2 },
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_quick_coupler_failure_branch1_stage4_description", "rms_breakdowns_hydraulic_quick_coupler_failure_branch2_stage1_description" } }
 })
 
@@ -2080,12 +2165,10 @@ addBreakdown("HYDRAULIC_HOSE_EXTERNAL_LEAK", {
         component = "RUBBER_DIAPHRAGM", progress = 0.8
 }, {
     { { "HYDRAULIC_SPEED_MODIFIER", -0.05 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.02 }, hint = true },
-    { { "HYDRAULIC_SPEED_MODIFIER", -0.1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08 },
-        lamps = { { db.WARNING, color.WARNING } }, hint = true },
-    { { "HYDRAULIC_SPEED_MODIFIER", -0.2 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25 },
-        lamps = { { db.WARNING, color.CRITICAL } }, hint = true },
+    { { "HYDRAULIC_SPEED_MODIFIER", -0.1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08 }, hint = true },
+    { { "HYDRAULIC_SPEED_MODIFIER", -0.2 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25 }, hint = true },
     { { "HYDRAULIC_SPEED_MODIFIER", -0.35 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8 }, { "HOSE_BURST_NOISE_EFFECT", 1.0 },
-        lamps = { { db.WARNING, color.CRITICAL } }, hint = true }
+        hint = true }
 })
 
 addBreakdown("HYDRAULIC_FILTER_CLOGGING", {
@@ -2107,36 +2190,34 @@ addBreakdown("HYDRAULIC_OIL_COOLER_MALFUNCTION", {
         branchDescriptions = { "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage1_description", "rms_breakdowns_hydraulic_oil_cooler_malfunction_branch2_stage1_description" } },
     { { "HYDRAULIC_HEAT_MODIFIER", 0.1, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 },
         description = "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage2_description",
-        lamps = { { db.WARNING, color.WARNING, branch = 1 }, { db.WARNING, color.WARNING, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage2_description", "rms_breakdowns_hydraulic_oil_cooler_malfunction_branch2_stage2_description" } },
     { { "HYDRAULIC_HEAT_MODIFIER", 0.15, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 },
         description = "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage3_description",
-        lamps = { { db.WARNING, color.WARNING, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage3_description", "rms_breakdowns_hydraulic_oil_cooler_malfunction_branch2_stage3_description" } },
     { { "HYDRAULIC_HEAT_MODIFIER", 0.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 },
         description = "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage4_description",
-        lamps = { { db.WARNING, color.CRITICAL, branch = 1 }, { db.WARNING, color.CRITICAL, branch = 2 } },
         branchDescriptions = { "rms_breakdowns_hydraulic_oil_cooler_malfunction_stage4_description", "rms_breakdowns_hydraulic_oil_cooler_malfunction_branch2_stage4_description" } }
 })
 
 addBreakdown("PTO_CLUTCH_WEAR", {
     system = systems.PTO, part = parts.PTO_CLUTCH, isApplicable = isPtoBreakdownApplicable, isCanProgress = getIsPtoTurning,
         causes = { primary = { "plf", "pef" }, secondary = { "sf" } }, component = "FRICTION_CLUTCH", branches = 2,
-        hints = { [2] = "pto_clutch_wear_branch2" }
+        hints = { [2] = "pto_clutch_wear_branch2" }, seenBy = "event"
 }, {
     { { "PTO_AUTO_DISENGAGE_CHANCE", 40, branch = 1 },
-        description = "rms_breakdowns_pto_clutch_wear_stage1_description", hint = true,
+        description = "rms_breakdowns_pto_clutch_wear_stage1_description",
+        lamps = { { db.PTO, color.WARNING, branch = 1 } }, hint = true,
         branchDescriptions = { "rms_breakdowns_pto_clutch_wear_stage1_description", "rms_breakdowns_pto_clutch_wear_branch2_stage1_description" } },
     { { "PTO_AUTO_DISENGAGE_CHANCE", 20, branch = 1 },
         description = "rms_breakdowns_pto_clutch_wear_stage2_description",
-        lamps = { { db.WARNING, color.WARNING, branch = 1 } }, hint = true,
+        lamps = { { db.PTO, color.WARNING, branch = 1 } }, hint = true,
         branchDescriptions = { "rms_breakdowns_pto_clutch_wear_stage2_description", "rms_breakdowns_pto_clutch_wear_branch2_stage2_description" } },
     { { "PTO_AUTO_DISENGAGE_CHANCE", 10, branch = 1 }, { "PTO_STUCK_ENGAGED_CHANCE", 0.5, branch = 2 },
-        description = "rms_breakdowns_pto_clutch_wear_stage3_description", lamps = { { db.WARNING, color.CRITICAL } },
+        description = "rms_breakdowns_pto_clutch_wear_stage3_description", lamps = { { db.PTO, color.CRITICAL } },
         branchDescriptions = { "rms_breakdowns_pto_clutch_wear_stage3_description", "rms_breakdowns_pto_clutch_wear_branch2_stage3_description" } },
     { { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 1 },
         { "PTO_STUCK_ENGAGED_CHANCE", 1.0, { disableAi = true }, branch = 2 },
-        description = "rms_breakdowns_pto_clutch_wear_stage4_description", lamps = { { db.WARNING, color.CRITICAL } },
+        description = "rms_breakdowns_pto_clutch_wear_stage4_description", lamps = { { db.PTO, color.CRITICAL } },
         branchDescriptions = { "rms_breakdowns_pto_clutch_wear_stage4_description", "rms_breakdowns_pto_clutch_wear_branch2_stage4_description" } }
 })
 
@@ -2146,9 +2227,9 @@ addBreakdown("PTO_OUTPUT_BEARING_WEAR", {
         component = "PTO_OUTPUT_SHARED_BUDGET", progress = 1.2
 }, {
     { { "PTO_BEARING_NOISE_EFFECT", 0.7 } },
-    { { "PTO_BEARING_NOISE_EFFECT", 1.2 }, lamps = { { db.WARNING, color.WARNING } } },
-    { { "PTO_BEARING_NOISE_EFFECT", 1.7 }, lamps = { { db.WARNING, color.CRITICAL } } },
-    { { "PTO_BEARING_NOISE_EFFECT", 1.7 }, lamps = { { db.WARNING, color.CRITICAL } } }
+    { { "PTO_BEARING_NOISE_EFFECT", 1.2 } },
+    { { "PTO_BEARING_NOISE_EFFECT", 1.7 } },
+    { { "PTO_BEARING_NOISE_EFFECT", 1.7 } }
 })
 
 addBreakdown("PTO_OUTPUT_SEAL_LEAK", {
@@ -2157,73 +2238,74 @@ addBreakdown("PTO_OUTPUT_SEAL_LEAK", {
         component = "MECHANICAL_SEAL", progress = 0.8
 }, {
     { { "TRANSMISSION_OIL_LEAK_RATE", 0.01 }, hint = true },
-    { { "TRANSMISSION_OIL_LEAK_RATE", 0.04 }, lamps = { { db.WARNING, color.WARNING } }, hint = true },
-    { { "TRANSMISSION_OIL_LEAK_RATE", 0.12 }, lamps = { { db.TRANSMISSION, color.CRITICAL } }, hint = true },
-    { { "TRANSMISSION_OIL_LEAK_RATE", 0.4 }, lamps = { { db.TRANSMISSION, color.CRITICAL } }, hint = true }
+    { { "TRANSMISSION_OIL_LEAK_RATE", 0.04 }, hint = true },
+    { { "TRANSMISSION_OIL_LEAK_RATE", 0.12 }, hint = true },
+    { { "TRANSMISSION_OIL_LEAK_RATE", 0.4 }, hint = true }
 })
 
 addBreakdown("PTO_ENGAGEMENT_SOLENOID_FAILURE", {
     system = systems.PTO, part = parts.PTO_ENGAGEMENT_SOLENOID, isApplicable = getHasElectricPtoEngagement,
         isCanProgress = getIsMotorStarted, causes = { primary = { "sf" }, secondary = {} },
-        component = "PTO_CONTROL_SHARED_BUDGET", branches = 2, progress = 1.1
+        component = "PTO_CONTROL_SHARED_BUDGET", branches = 2, progress = 1.1, seenBy = "event"
 }, {
     { { "PTO_AUTO_DISENGAGE_CHANCE", 40, branch = 1 },
-        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.1, branch = 2 } },
+        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.1, branch = 2 }, lamps = { { db.PTO, color.WARNING } } },
     { { "PTO_AUTO_DISENGAGE_CHANCE", 20, branch = 1 },
-        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.3, branch = 2 }, lamps = { { db.WARNING, color.WARNING } } },
+        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.3, branch = 2 }, lamps = { { db.PTO, color.WARNING } } },
     { { "PTO_AUTO_DISENGAGE_CHANCE", 10, branch = 1 },
-        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.6, branch = 2 }, lamps = { { db.WARNING, color.CRITICAL } } },
+        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.6, branch = 2 }, lamps = { { db.PTO, color.CRITICAL } } },
     { { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 1 }, { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 2 },
-        lamps = { { db.WARNING, color.CRITICAL } } }
+        lamps = { { db.PTO, color.CRITICAL } } }
 })
 
 addBreakdown("PTO_ENGAGEMENT_SWITCH_FAILURE", {
     system = systems.PTO, part = parts.PTO_ENGAGEMENT_SWITCH, isApplicable = getHasElectricPtoEngagement,
         isCanProgress = getIsMotorStarted, causes = { primary = { "sf" }, secondary = {} },
-        component = "PTO_CONTROL_SHARED_BUDGET", branches = 2, progress = 1.1
+        component = "PTO_CONTROL_SHARED_BUDGET", branches = 2, progress = 1.1, seenBy = "event"
 }, {
     { { "PTO_AUTO_DISENGAGE_CHANCE", 40, branch = 1 },
-        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.1, branch = 2 } },
+        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.1, branch = 2 }, lamps = { { db.PTO, color.WARNING } } },
     { { "PTO_AUTO_DISENGAGE_CHANCE", 20, branch = 1 },
-        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.3, branch = 2 }, lamps = { { db.WARNING, color.WARNING } } },
+        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.3, branch = 2 }, lamps = { { db.PTO, color.WARNING } } },
     { { "PTO_AUTO_DISENGAGE_CHANCE", 10, branch = 1 },
-        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.6, branch = 2 }, lamps = { { db.WARNING, color.CRITICAL } } },
+        { "PTO_ENGAGEMENT_BLOCKED_CHANCE", 0.6, branch = 2 }, lamps = { { db.PTO, color.CRITICAL } } },
     { { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 1 }, { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 2 },
-        lamps = { { db.WARNING, color.CRITICAL } } }
+        lamps = { { db.PTO, color.CRITICAL } } }
 })
 
 addBreakdown("PTO_OUTPUT_SHAFT_FAILURE", {
     system = systems.PTO, part = parts.PTO_OUTPUT_SHAFT, isApplicable = isPtoBreakdownApplicable,
-        causes = { primary = { "plf", "sf", "prf" }, secondary = { "pef" } }, component = "PTO_OUTPUT_SHARED_BUDGET", branches = 2
+        causes = { primary = { "plf", "sf", "prf" }, secondary = { "pef" } }, component = "PTO_OUTPUT_SHARED_BUDGET", branches = 2,
+        seenBy = "event"
 }, {
     { { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 1 }, { "PTO_FAILURE", 1.0, { disableAi = true }, branch = 2 },
         { "PTO_SPLINES_NOISE_EFFECT", 1.0, branch = 1 }, { "PTO_SHAFT_BREAK_NOISE_EFFECT", 1.0, branch = 2 },
-        severity = CRITICAL, lamps = { { db.WARNING, color.CRITICAL } } }
+        severity = CRITICAL, lamps = { { db.PTO, color.CRITICAL } } }
 })
 
 addBreakdown("PTO_SPEED_SENSOR_FAILURE", {
     system = systems.PTO, part = parts.PTO_SPEED_SENSOR, isApplicable = getHasPtoSpeedSensor,
-        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER"
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
 }, {
-    { { "PTO_FAILURE", 1.0, { disableAi = true } }, severity = CRITICAL, lamps = { { db.WARNING, color.CRITICAL } } }
+    { { "PTO_FAILURE", 1.0, { disableAi = true } }, severity = CRITICAL, lamps = { { db.PTO, color.CRITICAL } } }
 })
 
 addBreakdown("PTO_BRAKE_FAILURE", {
     system = systems.PTO, part = parts.PTO_BRAKE, isApplicable = isPtoBreakdownApplicable,
-        causes = { primary = {}, secondary = {} }, component = "PTO_BRAKE_SERVICE_PROXY"
+        causes = { primary = {}, secondary = {} }, component = "PTO_BRAKE_SERVICE_PROXY", seenBy = "event"
 }, {
-    { { "PTO_FAILURE", 1.0, { disableAi = true } }, severity = CRITICAL, lamps = { { db.WARNING, color.CRITICAL } } }
+    { { "PTO_FAILURE", 1.0, { disableAi = true } }, severity = CRITICAL, lamps = { { db.PTO, color.CRITICAL } } }
 })
 
 addBreakdown("FRONT_PTO_CLUTCH_FAILURE", {
     system = systems.PTO, part = parts.FRONT_PTO_CLUTCH, isApplicable = getHasFrontPto,
         isCanProgress = getIsFrontPtoTurning, causes = { primary = { "pef" }, secondary = { "plf", "sf" } },
-        component = "FRICTION_CLUTCH"
+        component = "FRICTION_CLUTCH", seenBy = "event"
 }, {
-    { { "FRONT_PTO_AUTO_DISENGAGE_CHANCE", 40 } },
-    { { "FRONT_PTO_AUTO_DISENGAGE_CHANCE", 20 }, lamps = { { db.WARNING, color.WARNING } } },
-    { { "FRONT_PTO_AUTO_DISENGAGE_CHANCE", 10 }, lamps = { { db.WARNING, color.CRITICAL } } },
-    { { "FRONT_PTO_FAILURE", 1.0, { disableAi = true } }, lamps = { { db.WARNING, color.CRITICAL } } }
+    { { "FRONT_PTO_AUTO_DISENGAGE_CHANCE", 40 }, lamps = { { db.PTO, color.WARNING } } },
+    { { "FRONT_PTO_AUTO_DISENGAGE_CHANCE", 20 }, lamps = { { db.PTO, color.WARNING } } },
+    { { "FRONT_PTO_AUTO_DISENGAGE_CHANCE", 10 }, lamps = { { db.PTO, color.CRITICAL } } },
+    { { "FRONT_PTO_FAILURE", 1.0, { disableAi = true } }, lamps = { { db.PTO, color.CRITICAL } } }
 })
 
 addBreakdown("BRAKE_DISC_WEAR", {
@@ -2244,7 +2326,7 @@ addBreakdown("BRAKE_CONTROL_FAILURE", {
 }, {
     { { "BRAKE_PULL_EFFECT", 0.2, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -0.29, branch = 2 }, hint = true },
     { { "BRAKE_PULL_EFFECT", 0.5, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -0.5, branch = 2 },
-        lamps = { { db.BRAKES, color.WARNING, branch = 2 } }, hint = true },
+        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
     { { "BRAKE_PULL_EFFECT", 1.2, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -0.56, branch = 2 },
         lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
     { { "BRAKE_PULL_EFFECT", 1.2, branch = 1 }, { "BRAKE_FORCE_MODIFIER", -1.0, { disableAi = true }, branch = 2 },
@@ -2254,12 +2336,12 @@ addBreakdown("BRAKE_CONTROL_FAILURE", {
 addBreakdown("TRAILER_BRAKE_VALVE_FAILURE", {
     system = systems.CHASSIS, part = parts.TRAILER_BRAKE_VALVE, isApplicable = isTrailerBrakeValveApplicable,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = {} }, component = "TRAILER_BRAKE_VALVE",
-        progress = 0.9
+        progress = 0.9, seenBy = "measure"
 }, {
     { { "TRAILER_BRAKE_FAILURE", -0.29 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -0.5 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -0.56 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -1.0 }, hint = true }
+    { { "TRAILER_BRAKE_FAILURE", -0.5 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true },
+    { { "TRAILER_BRAKE_FAILURE", -0.56 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true },
+    { { "TRAILER_BRAKE_FAILURE", -1.0 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true }
 })
 
 addBreakdown("PARK_BRAKE_MALFUNCTION", {
@@ -2268,9 +2350,15 @@ addBreakdown("PARK_BRAKE_MALFUNCTION", {
 }, {
     { { "PARK_BRAKE_DRAG_EFFECT", 0.1 }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 0.3 } },
     { { "PARK_BRAKE_DRAG_EFFECT", 0.25 }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 0.5 } },
-    { { "PARK_BRAKE_DRAG_EFFECT", 0.5 }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 0.8 }, lamps = { { db.BRAKES, color.WARNING } } },
-    { { "PARK_BRAKE_DRAG_EFFECT", 1.0, { disableAi = true } }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 1.0 },
-        lamps = { { db.BRAKES, color.CRITICAL } } }
+    { { "PARK_BRAKE_DRAG_EFFECT", 0.5 }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 0.8 } },
+    { { "PARK_BRAKE_DRAG_EFFECT", 1.0, { disableAi = true } }, { "PARK_BRAKE_DRAG_NOISE_EFFECT", 1.0 } }
+})
+
+addBreakdown("PARK_BRAKE_CONTROL_FAILURE", {
+    system = systems.CHASSIS, part = parts.PARK_BRAKE_CONTROL, isApplicable = getHasAutomaticParkBrake,
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", seenBy = "measure"
+}, {
+    { { "PARK_BRAKE_AUTO_FAILURE", 1 }, severity = MAJOR, lamps = { { db.BRAKES, color.WARNING } } }
 })
 
 addBreakdown("WHEEL_HUB_BEARING_WEAR", {
@@ -2281,8 +2369,7 @@ addBreakdown("WHEEL_HUB_BEARING_WEAR", {
     { { "WHEEL_HUB_BEARING_NOISE_EFFECT", 1.5 }, { "MAX_SPEED_MODIFIER", 0.1 }, { "ENGINE_TORQUE_MODIFIER", -0.05 } },
     { { "WHEEL_HUB_BEARING_NOISE_EFFECT", 2.0 }, { "MAX_SPEED_MODIFIER", 0.2 }, { "ENGINE_TORQUE_MODIFIER", -0.07 },
         { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 0.3 } },
-    { { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 2.5 }, { "WHEEL_SEIZURE_EFFECT", 1.0, { disableAi = true } },
-        lamps = { { db.BRAKES, color.CRITICAL } } }
+    { { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 2.5 }, { "WHEEL_SEIZURE_EFFECT", 1.0, { disableAi = true } } }
 })
 
 addBreakdown("STEERING_LINKAGE_WEAR", {
@@ -2331,6 +2418,13 @@ addBreakdown("STEERING_CYLINDER_LEAK", {
     { { "STEERING_STATIC_BIAS_EFFECT", 1.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 }, hint = true }
 })
 
+addBreakdown("GUIDANCE_ANGLE_SENSOR_FAILURE", {
+    system = systems.CHASSIS, part = parts.GUIDANCE_ANGLE_SENSOR, isApplicable = isGuidanceApplicable,
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
+}, {
+    { { "GUIDANCE_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
 addBreakdown("LOADER_PIVOT_PIN_WEAR", {
     system = systems.CHASSIS, part = parts.LOADER_PINS_AND_BUSHINGS, isApplicable = isFrontLoaderPivotBreakdownApplicable,
         isCanProgress = getIsRolling, getNameVariant = getLoaderVariant,
@@ -2354,6 +2448,22 @@ addBreakdown("CAB_SUSPENSION_DAMPER_LEAK", {
     { { "CAB_DAMPING_MODIFIER", -0.95 }, { "CAB_DAMPER_NOISE_EFFECT", 1.0 }, hint = true }
 })
 
+addBreakdown("FRONT_SUSPENSION_SENSOR_FAILURE", {
+    system = systems.CHASSIS, part = parts.FRONT_SUSPENSION_SENSOR, isApplicable = isFrontSuspensionApplicable,
+        causes = { primary = {}, secondary = {} }, component = "TRANSDUCER", seenBy = "measure"
+}, {
+    { { "FRONT_SUSPENSION_LOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
+addBreakdown("FRONT_SUSPENSION_CYLINDER_LEAK", {
+    system = systems.CHASSIS, part = parts.FRONT_SUSPENSION_CYLINDER, isApplicable = isFrontSuspensionApplicable,
+        isCanProgress = getIsRolling, causes = { primary = { "vf" }, secondary = { "tif" } }, component = "MECHANICAL_SEAL",
+        progress = 1.2, seenBy = "measure"
+}, {
+    { { "FRONT_SUSPENSION_SETTLED", 1, { whileParked = true } } },
+    { { "FRONT_SUSPENSION_SETTLED", 1 }, lamps = { { db.WARNING, color.WARNING } } }
+})
+
 addBreakdown("TRACK_ROLLER_BEARING_WEAR", {
     system = systems.CHASSIS, part = parts.TRACK_ROLLERS, isApplicable = isCrawlerBreakdownApplicable,
         isCanProgress = getIsRolling, causes = { primary = {}, secondary = {} }, component = "ROLLER_BEARING",
@@ -2364,7 +2474,7 @@ addBreakdown("TRACK_ROLLER_BEARING_WEAR", {
     { { "TRACK_ROLLER_NOISE_EFFECT", 2.0 }, { "MAX_SPEED_MODIFIER", 0.2 }, { "ENGINE_TORQUE_MODIFIER", -0.07 },
         { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 0.3 }, hint = true },
     { { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 2.5 }, { "WHEEL_SEIZURE_EFFECT", 1.0, { disableAi = true } },
-        lamps = { { db.BRAKES, color.CRITICAL } }, hint = true }
+        hint = true }
 })
 
 addBreakdown("TRACK_TENSIONER_MALFUNCTION", {
@@ -2380,10 +2490,9 @@ addBreakdown("TRACK_TENSIONER_MALFUNCTION", {
     { { "STEERING_STATIC_BIAS_EFFECT", 1.5 },
         { "ENGINE_HESITATION_CHANCE", 0.1, { amplitude = 0.6, duration = 500, motorLoad = 0.2 } },
         { "ENGINE_TORQUE_MODIFIER", -0.1 }, { "TRACK_CLATTER_NOISE_EFFECT", 2.0 },
-        { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 2.0 }, { "MAX_SPEED_MODIFIER", 0.15 },
-        lamps = { { db.BRAKES, color.WARNING } }, hint = true },
+        { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 2.0 }, { "MAX_SPEED_MODIFIER", 0.15 }, hint = true },
     { { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", 2.5 }, { "WHEEL_SEIZURE_EFFECT", 1.0, { disableAi = true } },
-        lamps = { { db.BRAKES, color.CRITICAL } }, hint = true }
+        hint = true }
 })
 
 addBreakdown("THERMOSTAT_MALFUNCTION", {
@@ -2458,12 +2567,15 @@ addBreakdown("ELECTRIC_COOLING_FAN_FAILURE", {
 
 addBreakdown("FAN_CLUTCH_FAILURE", {
     system = systems.COOLING, part = parts.FAN_CLUTCH, isApplicable = getHasFanClutch,
-        causes = { primary = { "hcf" }, secondary = { "ohf", "sf" } }, component = "MAGNETIC_CLUTCH", progress = 0.9
+        causes = { primary = { "hcf" }, secondary = { "ohf", "sf" } }, component = "MAGNETIC_CLUTCH", progress = 0.9,
+        seenBy = "measure"
 }, {
     { { "FAN_CLUTCH_MODIFIER", -0.1 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.6 } },
-    { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.8 } },
-    { { "FAN_CLUTCH_MODIFIER", -0.3 }, { "FAN_CLUTCH_NOISE_EFFECT", 1.0 } },
-    { { "FAN_CLUTCH_MODIFIER", -0.5 } }
+    { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.8 },
+        lamps = { { db.ENGINE, color.WARNING, getHasPilotedFan } } },
+    { { "FAN_CLUTCH_MODIFIER", -0.3 }, { "FAN_CLUTCH_NOISE_EFFECT", 1.0 },
+        lamps = { { db.ENGINE, color.WARNING, getHasPilotedFan } } },
+    { { "FAN_CLUTCH_MODIFIER", -0.5 }, lamps = { { db.ENGINE, color.CRITICAL, getHasPilotedFan } } }
 })
 
 addBreakdown("COOLANT_PUMP_FAILURE", {
@@ -2504,7 +2616,7 @@ addBreakdown("RADIATOR_CORE", {
 
 addBreakdown("FUEL_PUMP_MALFUNCTION", {
     system = systems.FUEL, part = parts.FUEL_PUMP, isApplicable = getHasDieselFuelSystem,
-        causes = { primary = {}, secondary = { "sf" } }, component = "CENTRIFUGAL_PUMP", progress = 1.1
+        causes = { primary = {}, secondary = { "sf" } }, component = "CENTRIFUGAL_PUMP", progress = 1.1, seenBy = "measure"
 }, {
     { { "IDLE_HUNTING_EFFECT", 0.05, { period = 1800 } }, { "ENGINE_TORQUE_MODIFIER", -0.05 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 },
@@ -2524,7 +2636,7 @@ addBreakdown("FUEL_PUMP_MALFUNCTION", {
 
 addBreakdown("FUEL_INJECTOR_MALFUNCTION", {
     system = systems.FUEL, part = parts.FUEL_INJECTORS, isApplicable = getHasDieselFuelSystem,
-        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", progress = 1.1
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", progress = 1.1, seenBy = "measure"
 }, {
     { { "IDLE_HUNTING_EFFECT", 0.05, { period = 1800 } }, { "ENGINE_TORQUE_MODIFIER", -0.09 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "EXHAUST_SOOT", 0.2 }, { "EXHAUST_UNBURNT", 0.15 },
@@ -2545,7 +2657,8 @@ addBreakdown("FUEL_INJECTOR_MALFUNCTION", {
 
 addBreakdown("HIGH_PRESSURE_PUMP_MALFUNCTION", {
     system = systems.FUEL, part = parts.HIGH_PRESSURE_PUMP, isApplicable = getHasHighPressurePump,
-        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1
+        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1,
+        seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 }, { "HIGH_PRESSURE_PUMP_NOISE_EFFECT", 0.3 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_HARD_START_MODIFIER", 4 },
@@ -2602,7 +2715,8 @@ addBreakdown("MECHANICAL_INJECTION_PUMP_MALFUNCTION", {
 
 addBreakdown("FUEL_METERING_VALVE_FAILURE", {
     system = systems.FUEL, part = parts.FUEL_METERING_VALVE, isApplicable = getHasCommonRail,
-        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1
+        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1,
+        seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_HARD_START_MODIFIER", 4 },
@@ -2616,7 +2730,8 @@ addBreakdown("FUEL_METERING_VALVE_FAILURE", {
 
 addBreakdown("RAIL_PRESSURE_SENSOR_FAILURE", {
     system = systems.FUEL, part = parts.RAIL_PRESSURE_SENSOR, isApplicable = getHasCommonRail,
-        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1
+        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1,
+        seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_HARD_START_MODIFIER", 4 },
@@ -2632,7 +2747,7 @@ addBreakdown("RAIL_PRESSURE_SENSOR_FAILURE", {
 
 addBreakdown("RAIL_PRESSURE_LIMITER_FAILURE", {
     system = systems.FUEL, part = parts.RAIL_PRESSURE_LIMITER, isApplicable = getHasCommonRail,
-        causes = { primary = { "sf" }, secondary = {} }, component = "RELIEF_VALVE", progress = 1.1
+        causes = { primary = { "sf" }, secondary = {} }, component = "RELIEF_VALVE", progress = 1.1, seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_HARD_START_MODIFIER", 4 },
@@ -2646,7 +2761,7 @@ addBreakdown("RAIL_PRESSURE_LIMITER_FAILURE", {
 
 addBreakdown("GAS_PRESSURE_REGULATOR_FAILURE", {
     system = systems.FUEL, part = parts.GAS_PRESSURE_REGULATOR, isApplicable = getBurnsMethane,
-        causes = { primary = { "sf" }, secondary = {} }, component = "RUBBER_DIAPHRAGM", progress = 1.1
+        causes = { primary = { "sf" }, secondary = {} }, component = "RUBBER_DIAPHRAGM", progress = 1.1, seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_HARD_START_MODIFIER", 4 },
@@ -2660,7 +2775,7 @@ addBreakdown("GAS_PRESSURE_REGULATOR_FAILURE", {
 
 addBreakdown("GAS_SHUTOFF_SOLENOID_FAILURE", {
     system = systems.FUEL, part = parts.GAS_SHUTOFF_SOLENOID, isApplicable = getBurnsMethane,
-        causes = { primary = {}, secondary = { "sf" } }, component = "SOLENOID_VALVE", progress = 1.1
+        causes = { primary = {}, secondary = { "sf" } }, component = "SOLENOID_VALVE", progress = 1.1, seenBy = "measure"
 }, {
     { { "ENGINE_HARD_START_MODIFIER", 2 },
         { "ENGINE_HESITATION_CHANCE", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.8 } } },
@@ -2703,7 +2818,7 @@ addBreakdown("GAS_LINE_LEAK", {
 
 addBreakdown("GAS_INJECTOR_MALFUNCTION", {
     system = systems.FUEL, part = parts.GAS_INJECTORS, isApplicable = getBurnsMethane,
-        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", progress = 1.1
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", progress = 1.1, seenBy = "measure"
 }, {
     { { "IDLE_HUNTING_EFFECT", 0.05, { period = 1800 } }, { "ENGINE_TORQUE_MODIFIER", -0.09 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "EXHAUST_SOOT", 0.2 }, { "EXHAUST_UNBURNT", 0.15 },
@@ -2722,7 +2837,7 @@ addBreakdown("GAS_INJECTOR_MALFUNCTION", {
 })
 
 addBreakdown("SPARK_PLUG_WEAR", {
-    system = systems.ELECTRICAL, part = parts.SPARK_PLUGS, isApplicable = getBurnsMethane
+    system = systems.ELECTRICAL, part = parts.SPARK_PLUGS, isApplicable = getBurnsMethane, seenBy = "measure"
 }, {
     { { "IDLE_HUNTING_EFFECT", 0.05, { period = 1800 } }, { "ENGINE_TORQUE_MODIFIER", -0.09 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "EXHAUST_UNBURNT", 0.15 },
@@ -2745,20 +2860,20 @@ addBreakdown("SPARK_PLUG_WEAR", {
 
 addBreakdown("ADBLUE_PUMP_FAILURE", {
     system = systems.FUEL, part = parts.ADBLUE_PUMP, isApplicable = isAdBlueApplicable,
-        causes = { primary = {}, secondary = { "sf" } }, component = "ADBLUE_MODULE_SERVICE_PROXY"
+        causes = { primary = {}, secondary = { "sf" } }, component = "ADBLUE_MODULE_SERVICE_PROXY", seenBy = "measure"
 }, {
     { { "SCR_DOSING_FAILURE", 1 }, progressMultiplier = 2.0, lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 addBreakdown("ADBLUE_DOSER_FAILURE", {
     system = systems.FUEL, part = parts.ADBLUE_DOSER, isApplicable = isAdBlueApplicable,
-        causes = { primary = {}, secondary = {} }, component = "ADBLUE_DOSER_SERVICE_PROXY"
+        causes = { primary = {}, secondary = {} }, component = "ADBLUE_DOSER_SERVICE_PROXY", seenBy = "measure"
 }, {
     { { "SCR_DOSING_FAILURE", 1 }, progressMultiplier = 2.0, lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 addBreakdown("ADBLUE_FILTER_CLOGGING", {
-    system = systems.FUEL, part = parts.ADBLUE_FILTER, isApplicable = isAdBlueApplicable
+    system = systems.FUEL, part = parts.ADBLUE_FILTER, isApplicable = isAdBlueApplicable, seenBy = "measure"
 }, {
     { progressMultiplier = 0 },
     { progressMultiplier = 0, lamps = { { db.ENGINE, color.WARNING } } },
@@ -2768,14 +2883,14 @@ addBreakdown("ADBLUE_FILTER_CLOGGING", {
 
 addBreakdown("NOX_SENSOR_FAILURE", {
     system = systems.FUEL, part = parts.NOX_SENSOR, isApplicable = isAdBlueApplicable,
-        causes = { primary = { "sf" }, secondary = {} }, component = "NOX_TRANSDUCER_PROXY"
+        causes = { primary = { "sf" }, secondary = {} }, component = "NOX_TRANSDUCER_PROXY", seenBy = "measure"
 }, {
     { { "NOX_MONITORING_FAILURE", 1 }, progressMultiplier = 2.0, lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 addBreakdown("PARTICULATE_FILTER_FAILURE", {
     system = systems.FUEL, part = parts.PARTICULATE_FILTER, isApplicable = getHasParticulateFilter,
-        causes = { primary = {}, secondary = {} }, component = "DPF_FILTER_STRAINER_PROXY", branches = 2
+        causes = { primary = {}, secondary = {} }, component = "DPF_FILTER_STRAINER_PROXY", branches = 2, seenBy = "measure"
 }, {
     { { "EXHAUST_SOOT", 0.2, branch = 1 } },
     { { "EXHAUST_SOOT", 0.4, branch = 1 }, lamps = { { db.DPF, color.WARNING } } },
@@ -2804,7 +2919,8 @@ addBreakdown("PARTICULATE_FILTER_ASH", {
 
 addBreakdown("TRACTION_BATTERY_CELL_FAULT", {
     system = systems.FUEL, part = parts.TRACTION_BATTERY, isApplicable = getIsElectricVehicle,
-        causes = { primary = { "ddf", "bhf" }, secondary = {} }, component = "TRACTION_BATTERY", progress = 1.4
+        causes = { primary = { "ddf", "bhf" }, secondary = {} }, component = "TRACTION_BATTERY", progress = 1.4,
+        seenBy = "measure"
 }, {
     { { "TRACTION_BATTERY_CAPACITY_MODIFIER", -0.05 } },
     { { "TRACTION_BATTERY_CAPACITY_MODIFIER", -0.12 }, { "ENGINE_TORQUE_MODIFIER", -0.1 },
@@ -2817,7 +2933,7 @@ addBreakdown("TRACTION_BATTERY_CELL_FAULT", {
 
 addBreakdown("HV_CONTACTOR_FAILURE", {
     system = systems.FUEL, part = parts.HV_CONTACTOR, isApplicable = getIsElectricVehicle,
-        causes = { primary = {}, secondary = {} }, component = "CIRCUIT_BREAKER", progress = 1.1
+        causes = { primary = {}, secondary = {} }, component = "CIRCUIT_BREAKER", progress = 1.1, seenBy = "measure"
 }, {
     { { "ENGINE_STALLS_CHANCE", 60.0 } },
     { { "ENGINE_STALLS_CHANCE", 30.0 }, lamps = { { db.TRACTION_BATTERY, color.WARNING } } },
@@ -2935,7 +3051,7 @@ local function getHarvestSymptoms(profile)
     local function bearingNoise(value) return { "HARVEST_BEARING_NOISE_EFFECT", value } end
     ---Returns the effect stopping the harvest
     -- @return table effect effect
-    local function stop() return { "HARVEST_FAILURE", 1.0, { disableAi = true } } end
+    local function stop() return { "HARVEST_FAILURE", 1.0 } end
 
     if profile == "feed" then
         return { { throughput(0.10) }, { throughput(0.15), blockage(30) }, { throughput(0.25), blockage(10) }, { stop() } }
@@ -2959,7 +3075,7 @@ local function getHarvestSymptoms(profile)
         local bang = { "HEADER_SHAFT_BREAK_NOISE_EFFECT", 1.0 }
         return { { bearingNoise(0.7) }, { bearingNoise(1.2) }, { bearingNoise(1.7) }, { bearingNoise(1.7), stop(), bang } }
     elseif profile == "detector" then
-        return { { blockage(30) }, { blockage(10) }, { { "METAL_DETECTOR_OFF", 1.0 } } }
+        return { { { "METAL_DETECTOR_TRIP_CHANCE", 30 } }, { { "METAL_DETECTOR_TRIP_CHANCE", 10 } }, { stop() } }
     end
     -- the shares profile
     return { { grainLoss(0.01) }, { grainLoss(0.02), powerDemand(0.05) }, { grainLoss(0.04), powerDemand(0.10) }, { stop() } }
@@ -2970,12 +3086,13 @@ end
 -- @param table def definition
 local function addHarvestOrgan(id, def)
     local stages = getHarvestSymptoms(def.symptoms)
-    for index = 2, #stages do
-        stages[index].lamps = { { db.WARNING, index == 2 and color.WARNING or color.CRITICAL } }
+    for _, stage in ipairs(def.lamps ~= nil and stages or {}) do
+        stage.lamps = def.lamps
     end
     addBreakdown(id, { system = systems.HARVEST, part = def.part, isApplicable = def.isApplicable,
         isCanProgress = def.isCanProgress or isHarvestRunning, causes = def.causes, component = def.component, texts = def.texts,
-        progress = def.progress, wearsWhileDriven = def.wearsWhileDriven, wearsByCausesOnly = def.wearsByCausesOnly }, stages)
+        progress = def.progress, wearsWhileDriven = def.wearsWhileDriven, wearsByCausesOnly = def.wearsByCausesOnly,
+        seenBy = def.seenBy }, stages)
 end
 
 ---Returns the causes of a harvest organ, harvest effort first
@@ -3023,7 +3140,22 @@ addHarvestOrgan("STRAW_CHOPPER_WEAR", { part = parts.STRAW_CHOPPER, isApplicable
 addHarvestOrgan("FEED_ROLL_WEAR", { part = parts.FEED_ROLLS, isApplicable = isForageHarvester, component = "FEED_ROLLS",
     causes = causes({ "hstf" }), symptoms = "feed", texts = "feed_roll_wear" })
 addHarvestOrgan("METAL_DETECTOR_FAILURE", { part = parts.METAL_DETECTOR, isApplicable = isForageHarvester, component = "TRANSDUCER",
-    causes = causes({}), symptoms = "detector", texts = "metal_detector_failure" })
+    causes = causes({}), symptoms = "detector", texts = "metal_detector_failure", seenBy = "measure",
+    lamps = { { db.WARNING, color.WARNING } } })
+
+addBreakdown("HEADER_ENGAGE_FAILURE", {
+    system = systems.HARVEST, part = parts.HEADER_ENGAGE_CLUTCH, isApplicable = isHeaderEngageApplicable,
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", seenBy = "measure"
+}, {
+    { { "HEADER_ENGAGE_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
+
+addBreakdown("UNLOADING_AUGER_SOLENOID_FAILURE", {
+    system = systems.HARVEST, part = parts.UNLOADING_AUGER_SOLENOID, isApplicable = isUnloadingAugerApplicable,
+        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", seenBy = "measure"
+}, {
+    { { "UNLOADING_AUGER_BLOCKED", 1 }, severity = MAJOR, lamps = { { db.WARNING, color.WARNING } } }
+})
 addHarvestOrgan("CUTTERHEAD_WEAR", { part = parts.CUTTERHEAD, isApplicable = isForageHarvester, component = "CUTTERHEAD",
     causes = causes({ "hstf" }), symptoms = "cutting", texts = "cutterhead_wear" })
 addHarvestOrgan("FORAGE_KNIFE_WEAR", { part = parts.FORAGE_KNIVES, isApplicable = isForageHarvester, component = "FORAGE_KNIVES",

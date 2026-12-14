@@ -53,9 +53,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean hasInducement true when it derates
 function RMS_AdBlue.getHasInducement(vehicle)
-    local year = vehicle.spec_RealisticMechanicalSystems.year
-    local power = vehicle:getMotor().peakMotorPower
-    return RMS_Exhaust.getIsStageIV(year, power) or RMS_Exhaust.getIsStageV(year, power)
+    return RMS_Exhaust.getIsVehicleStageIV(vehicle) or RMS_Exhaust.getIsVehicleStageV(vehicle)
 end
 
 ---Returns the inducement the tank calls for: nil, "LOW" or "SEVERE"

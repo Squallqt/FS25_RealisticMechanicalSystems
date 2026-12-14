@@ -43,7 +43,7 @@
         <text name="rms_mobileWorkshopAvailable_label" text="Mobil Atölye 7/24"/>
         <text name="rms_mobileWorkshopAvailable_tooltip" text="Mobil atölyenin her saatte kullanılabilir olup olmayacağını belirler."/>
         <text name="rms_mobileWorkshopRestrictions_label" text="Atölye Kısıtlamaları"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Ekipmanın mobil atölyeyi ve kendi atölyeni sınırlayıp sınırlamayacağını belirler: elektronik işler bağlı teşhis cihazı gerektirir, mobil atölye ağır söküm veya yüksek gerilim işi yapmaz. Bakım her zaman mümkündür."/>
+        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Ekipmanın mobil atölyeyi ve kendi atölyeni sınırlayıp sınırlamayacağını belirler: elektronik işler atölye alanında teşhis cihazlı bir Teşhis Arabası gerektirir, mobil atölye ağır söküm veya yüksek gerilim işi yapmaz. Bakım her zaman mümkündür."/>
         <text name="rms_ownWorkshopAvailable_label" text="Kendi Atölyen 7/24"/>
         <text name="rms_ownWorkshopAvailable_tooltip" text="Kendi atölyenin her saatte açık kalıp kalmayacağını belirler."/>
         <text name="rms_instantInspection_label" text="Anında Muayene"/>
@@ -90,7 +90,7 @@
         <text name="rms_ws_label_finish_time" text="Bitiş Saati"/>
         <text name="rms_ws_label_total_estimate" text="Tahmini Toplam"/>
         <text name="rms_ws_button_configure_repair" text="Onarımı yapılandır"/>
-        <text name="rms_ws_info_inspection_reveals" text="Muayene ya da bakım başka arızaları tespit edebilir."/>
+        <text name="rms_ws_info_inspection_reveals" text="Muayene başka arızaları tespit edebilir."/>
         <text name="rms_ws_status_ready_title" text="Atölye Hazır"/>
         <text name="rms_ws_status_ready_hint" text="Bir işlem seç. Seçenekler, parçalar ve fiyat başlamadan önce onaylanır."/>
         <text name="rms_ws_status_closed_hint" text="İşlemler %s ile %s arasında kabul edilir."/>
@@ -99,7 +99,7 @@
         <text name="rms_ws_label_operating_hours" text="Çalışma Saatleri"/>
         <text name="rms_odometer_label" text="Kilometre sayacı"/>
         <text name="rms_odometer_not_recorded" text="Kaydedilmedi"/>
-        <text name="rms_ws_label_service" text="Bakım Seviyesi"/>
+        <text name="rms_ws_label_service" text="Bakım"/>
         <text name="rms_ws_label_condition" text="Durum"/>
         <text name="rms_ws_label_reliability" text="Güvenilirlik"/>
         <text name="rms_reliability_average" text="Ortalama"/>
@@ -121,7 +121,7 @@
         <text name="rms_shop_launch_year_unknown" text="Piyasaya Çıkış Yılı Bilinmiyor"/>
         <text name="rms_shop_category_maintenance" text="Bakım"/>
         <text name="rms_owner_care_careful" text="Özenli bakım"/>
-        <text name="rms_owner_care_regular" text="Düzenli bakım"/>
+        <text name="rms_owner_care_irregular" text="Düzensiz bakım"/>
         <text name="rms_owner_care_neglected" text="İhmal edilmiş bakım"/>
         <text name="rms_ws_label_maintenance_count" text="Yapılan Bakımlar"/>
         <text name="rms_ws_label_overhaul_count" text="Yapılan Revizyonlar"/>
@@ -129,19 +129,22 @@
         <text name="rms_ws_label_last_maintenance" text="Son Bakım"/>
         <text name="rms_ws_task_inspection" text="Muayene"/>
         <text name="rms_ws_task_overhaul" text="Revizyon"/>
-        <text name="rms_ws_info_no_breakdowns" text="Tespit edilmiş arıza yok. Muayene ya da bakım, makinenin henüz göstermediği arızaları tespit eder."/>
-        <text name="rms_ws_info_warning_unidentified" text="Uyarı lambası yanıyor: tespit edilecek arıza. Muayene ya da bakım onu tespit eder, ardından onarılabilir."/>
+        <text name="rms_ws_info_no_breakdowns" text="Tespit edilmiş arıza yok. Muayene, makinenin henüz göstermediği arızaları tespit eder."/>
+        <text name="rms_ws_info_warning_unidentified" text="Uyarı lambası yanıyor: tespit edilecek arıza. Muayene onu tespit eder, ardından onarılabilir."/>
         <text name="rms_ws_faults_none_title" text="Tespit Edilmiş Arıza Yok"/>
-        <text name="rms_ws_faults_none_hint" text="Muayene ya da bakım, makinenin henüz göstermediği arızaları tespit eder."/>
+        <text name="rms_ws_faults_none_hint" text="Muayene, makinenin henüz göstermediği arızaları tespit eder."/>
         <text name="rms_ws_faults_warning_title" text="Tespit Edilecek Arıza"/>
-        <text name="rms_ws_faults_warning_hint" text="Uyarı lambası yanıyor. Muayene ya da bakım arızayı tespit eder, ardından onarılabilir."/>
+        <text name="rms_ws_faults_warning_hint" text="Uyarı lambası yanıyor. Muayene arızayı tespit eder, ardından onarılabilir."/>
         <text name="rms_ws_reason_repair_unselected" text="İşaretli arıza yok. Onarılacak arızaları Teşhis ve Teklif bölümünde işaretle."/>
         <text name="rms_ws_reason_overhaul_none" text="Mekanik revizyon, durumu %50'nin altındaki sistemleri yeniler. Bu makinede böyle bir sistem yok."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Mobil atölye boyama yapmaz. Boyama bayide yapılır."/>
         <text name="rms_ws_reason_refill_dealer" text="Sıvı tamamlamayı yalnızca bayi yapar. Başka yerlerde bidonla yapılır."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Donanımlı bir atölye kullanın."/>
-        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. Bir arabanın teşhis cihazını makineye bağla."/>
+        <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
+        <text name="rms_workshop_diagnostic_missing" text="Teşhis cihazıyla birlikte bir Teşhis Arabasını atölye alanına getir. Teşhis Arabası: mağaza, Bakım kategorisi."/>
+        <text name="rms_workshop_diagnostic_busy" text="Teşhis cihazında bu makineyi seç veya başka bir Teşhis Arabası getir."/>
         <text name="rms_mobile_workshop_diagnostic_required" text="Elektronik teşhis gerekli"/>
+        <text name="rms_mobile_workshop_diagnostic_busy" text="Arabanın cihazı başka bir makineye bağlı"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Söküm veya özel aletler gerekli"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Yüksek gerilim yetkili teknisyen gerekli"/>
         <text name="rms_ws_status_in_progress_format" text="%s devam ediyor; bitiş: %s"/>
@@ -253,20 +256,19 @@
         <text name="rms_spec_state_repair" text="Onarım"/>
         <text name="rms_spec_state_refill" text="Tamamlama"/>
         <text name="rms_spec_state_recommended" text="Önerilen"/>
-        <text name="rms_spec_state_required" text="Zorunlu"/>
+        <text name="rms_spec_state_due_soon" text="Yaklaşıyor"/>
         <text name="rms_spec_state_inspection" text="Muayene"/>
         <text name="rms_spec_state_maintenance" text="Bakım"/>
         <text name="rms_spec_state_overhaul" text="Revizyon"/>
         <text name="rms_spec_state_bodywork" text="Boyama"/>
         <text name="rms_spec_state_remap" text="Motor Yazılımı"/>
         <text name="rms_spec_state_overdue" text="Vadesi Geçmiş"/>
-        <text name="rms_spec_state_optimal" text="Optimal"/>
+        <text name="rms_spec_state_up_to_date" text="Güncel"/>
         <text name="rms_spec_state_bad" text="Kötü"/>
         <text name="rms_spec_state_excellent" text="Mükemmel"/>
         <text name="rms_spec_state_good" text="İyi"/>
-        <text name="rms_spec_state_service_good" text="İyi"/>
-        <text name="rms_spec_state_normal" text="Normal"/>
-        <text name="rms_spec_state_terrible" text="Korkunç"/>
+        <text name="rms_spec_state_fair" text="Orta"/>
+        <text name="rms_spec_state_terrible" text="Çok Kötü"/>
         <text name="rms_spec_state_unknown" text="Bilinmiyor"/>
         <text name="rms_spec_part_types_used" text="Kullanılmış"/>
         <text name="rms_spec_part_types_aftermarket" text="Yan Sanayi"/>
@@ -320,11 +322,13 @@
         <text name="rms_ws_levels_checks_detail" text="Valfler, enjektörler, termostat"/>
         <text name="rms_ws_levels_checks_done" text="Yapıldı"/>
         <text name="rms_ws_levels_fault_search" text="Arıza arama"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Standart muayene gibi"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Arıza kodları okunmadan"/>
-        <text name="rms_ws_levels_included" text="Dahil"/>
+        <text name="rms_ws_levels_fault_search_detail" text="Görülenler ve arıza kodları"/>
+        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Görülenler, arıza kodları olmadan"/>
+        <text name="rms_ws_levels_fault_search_circuits_detail" text="Görülenler ve elektrik devreleri"/>
+        <text name="rms_ws_levels_visual_codes" text="Görsel ve kodlar"/>
+        <text name="rms_ws_levels_visual" text="Görsel"/>
+        <text name="rms_ws_levels_visual_circuits" text="Görsel ve devreler"/>
         <text name="rms_ws_quote_included" text="Dahil"/>
-        <text name="rms_ws_levels_mechanical" text="Mekanik"/>
         <text name="rms_ws_levels_every_level" text="Her seviyede: radyatör temizliği ve gresleme."/>
         <text name="rms_ws_quality_part_wear" text="Parça aşınması"/>
         <text name="rms_ws_quality_factory_kept" text="Fabrika Garantisi Korunur"/>
@@ -443,7 +447,7 @@
         <text name="rms_ws_inspection_ratings" text="Değerlendirme"/>
         <text name="rms_ws_inspection_measures" text="Ölçümler"/>
         <text name="rms_ws_inspection_assessed" text="Belirlendi"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Bakım da standart muayene gibi bu arıza aramasını yapar."/>
+        <text name="rms_ws_inspection_maintenance_note" text="Bakım yalnızca görüleni ve kontrol ettiğini tespit eder."/>
         <text name="rms_ws_quote_title" text="Teklif Ayrıntıları"/>
         <text name="rms_ws_quote_empty_title" text="Teklifiniz burada görünecek"/>
         <text name="rms_ws_quote_empty_text" text="Listeden bir işlem seçin"/>
@@ -536,25 +540,19 @@
         <text name="rms_report_worn_part_adjust" text="%s · Ayar: %s"/>
         <text name="rms_report_worn_part_replace" text="%s · Atölyede önleyici değişim"/>
         <text name="rms_report_overall_assessment_title" text="Genel Durum Değerlendirmesi"/>
-        <text name="rms_report_overall_assessment_condition" text="Durum Seviyesi"/>
         <text name="rms_report_recommendations_title" text="Sonuç ve Öneriler"/>
         <text name="rms_report_recommendation_repair_active_breakdowns" text="Etkin arızalar tespit edildi. Tümünün standart biçimde onarılması önerilir."/>
         <text name="rms_report_recommendation_repeat_maintenance" text="Kusurlu sarf malzemeleri tespit edildi. Bunları değiştirmek için bakımı tekrarla."/>
         <text name="rms_report_recommendation_defective_parts" text="Kusurlu yedek parçalar tespit edildi: %s. Ani arızayı önlemek için önleyici değişim önerilir."/>
         <text name="rms_report_recommendation_quick_fix" text="Geçici onarımlar tespit edildi: %s. En kısa sürede standart değişim önerilir."/>
-        <text name="rms_report_recommendation_service_due" text="Bakım aralığı eşiğine ulaşıldı. Bakımı yap."/>
+        <text name="rms_report_recommendation_service_due" text="Bakım zamanı yaklaşıyor. Bakımı planla."/>
         <text name="rms_report_recommendation_service_urgent" text="Bakım aralığına uyulmadı. Bakımı gecikmeden yap."/>
         <text name="rms_report_recommendation_system_overhaul" text="%s: Bu sistemde kritik bozulma tespit edildi. Kısmi revizyon yap."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="%s: Bu sistemde arıza riski arttı. %s bakımı ayarlarını yeniden yapar ve riski azaltır."/>
         <text name="rms_report_recommendation_overhaul" text="Ana bileşenlerde bozulma tespit edildi. Revizyon yap."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Aşırı yoğun kullanım belirtileri tespit edildi. Çalışma koşullarını iyileştir."/>
+        <text name="rms_report_recommendation_operating_conditions" text="Makine normalden hızlı aşındı. Nedenleri bu raporda gör."/>
         <text name="rms_report_recommendation_all_ok" text="Özel bir öneri bulunmamaktadır. Araç, kullanıma uygun durumdadır."/>
-        <text name="rms_report_state_optimal" text="Optimal"/>
-        <text name="rms_report_state_normal" text="Normal"/>
         <text name="rms_report_state_not_available" text="Yok"/>
-        <text name="rms_report_state_degraded" text="Aşınmış"/>
-        <text name="rms_report_state_impaired" text="Bozuk"/>
-        <text name="rms_report_state_critical" text="Kritik"/>
         <text name="rms_report_risk_low" text="Düşük"/>
         <text name="rms_report_risk_moderate" text="Orta"/>
         <text name="rms_report_risk_high" text="Yüksek"/>
@@ -573,13 +571,11 @@
         <text name="rms_report_wear_vibration" text="Titreşimler"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tıkalı Hidrolik Filtre"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tıkalı Şanzıman Filtresi"/>
-        <text name="rms_report_wear_lights" text="Açık Işıklar"/>
         <text name="rms_report_wear_braking" text="Ağır Yükle Frenleme"/>
         <text name="rms_report_wear_terrain_impact" text="Arazi Darbeleri"/>
         <text name="rms_report_wear_cold_fuel" text="Soğuk Yakıt"/>
         <text name="rms_report_wear_full_injection" text="Tam Yükte Enjeksiyon"/>
         <text name="rms_report_wear_deep_discharge" text="Akünün Derin Deşarjı"/>
-        <text name="rms_report_wear_high_draw" text="Akünün Yoğun Kullanımı"/>
         <text name="rms_report_wear_battery_heat" text="Akünün Aşırı Isınması"/>
         <text name="rms_report_wear_lubrication" text="Geciken Gresleme"/>
         <text name="rms_report_wear_pto_overload" text="Kuyruk Milinin Aşırı Yüklenmesi"/>
@@ -594,7 +590,6 @@
         <text name="rms_report_wear_service_overdue" text="Bakım Aralığı Aşıldı"/>
         <text name="rms_report_wear_engine_overload" text="Motorun Aşırı Yüklenmesi"/>
         <text name="rms_report_wear_cold_engine" text="Soğuk Motor"/>
-        <text name="rms_report_wear_fluid_level" text="Sıvı Seviyesi Düşük"/>
         <text name="rms_report_wear_engine_overheat" text="Motorun Aşırı Isınması"/>
         <text name="rms_report_wear_lugging" text="Düşük Devirde Zorlanma"/>
         <text name="rms_report_wear_wheel_slip" text="Tekerlek Patinajı"/>
@@ -645,6 +640,8 @@
         <text name="rms_grease_hud_greased" text="Greslenen"/>
         <text name="rms_unit_milliliterShort" text="ml"/>
         <text name="rms_unit_bar" text="bar"/>
+        <text name="rms_unit_rpm" text="r/min"/>
+        <text name="rms_unit_volt" text="V"/>
         <text name="rms_air_blower_name" text="Hava Üfleyici"/>
         <text name="rms_air_blower_no_vehicle" text="Temizlik alanında hiçbir araç yok"/>
         <text name="rms_air_blower_function" text="Radyatörleri ve hava filtrelerini temizlemek için kullanılır"/>
@@ -657,6 +654,8 @@
         <text name="rms_air_blower_cleaning_not_require" text="Bu %s temizlik gerektirmiyor"/>
         <text name="rms_jumper_cables_name" text="Akü Takviye Kabloları"/>
         <text name="rms_jumper_cables_function" text="İki aküyü bağlayıp aküsü boş bir aracı çalıştırmak için kullanılır"/>
+        <text name="rms_tow_bar_name" text="Çeki demiri"/>
+        <text name="rms_tow_bar_function" text="Çeki demiri, arızalı bir aracı çekmek için kullanılır."/>
         <text name="rms_jumper_cables_action" text="Akü takviye kabloları"/>
         <text name="rms_jumper_cables_connect" text="Kabloları bağla"/>
         <text name="rms_jumper_cables_disconnect" text="Kabloları çıkar"/>
@@ -897,7 +896,7 @@
         <text name="rms_inspection_radiator" text="Radyatör"/>
         <text name="rms_inspection_air_filter" text="Hava Filtresi"/>
         <text name="rms_inspection_no_suspicious_symptoms" text="Şüpheli herhangi bir belirti tespit edilmedi"/>
-        <text name="rms_inspection_ok" text="Tamam"/>
+        <text name="rms_inspection_ok" text="OK"/>
         <!-- In-Game Menu -->
         <text name="rms_ingame_menu_title" text="Mekanik gösterge paneli"/>
         <text name="rms_ingame_menu_section_active" text="Makine parkı"/>
@@ -973,23 +972,24 @@
         <text name="rms_sell_dialog_washing_penalty" text="Yıkama"/>
         <text name="rms_sell_dialog_deposit_refund" text="Depozito iadesi"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systems ile makinelerin gerçekleri gibi aşınır ve arızalanır. Sık sık arıza yaşamadan oynamak için üç kural yeterli:&#10;&#10;1. Bakımı zamanında yap. Oyun menüsündeki Mekanik gösterge paneli, her makinenin bir sonraki bakımını gösterir.&#10;2. Makinelerini her gün hazırla. Kontrol etmek için bir makinenin yanında %s tuşunu basılı tut: sıvı seviyeleri, radyatör, hava filtresi, gresleme. Radyatörü ve hava filtresini hava üfleyiciyle temizle, makineleri gres tabancasıyla gresle. Ekipmanların ve römorkların da greslenmeli: Mekanik gösterge paneli zamanı gelenleri listeler. Hava üfleyici, gres tabancası ve gres kartuşları mağazada, Bakım kategorisinde.&#10;3. Makinelerine iyi bak: aşırı yük, aşırı ısınma, soğuk motorla çalışma ve patinaj onları aşındırır.&#10;&#10;Oyun sana fazla zor geliyorsa Mekanik gösterge panelinin RMS AYARLARI sekmesinden Aracın Kullanım Ömrü ve Bakımlar arası süre ayarlarını artır."/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systems ile makinelerin gerçekleri gibi aşınır ve arızalanır. Sık sık arıza yaşamadan oynamak için üç kural yeterli:&#10;&#10;1. Bakımı zamanında yap. Oyun menüsündeki Mekanik gösterge paneli, her makinenin bir sonraki bakımını gösterir.&#10;2. Makinelerini her gün hazırla. Kontrol etmek için bir makinenin yanında %s tuşunu basılı tut: sıvı seviyeleri, radyatör, hava filtresi, gresleme. Radyatörü ve hava filtresini hava üfleyiciyle temizle, makineleri gres tabancasıyla gresle. Ekipmanların ve römorkların da greslenmeli: Mekanik gösterge paneli zamanı gelenleri listeler. Hava üfleyici, gres tabancası, gres kartuşları ve isteğe bağlı teşhis cihazıyla teşhis arabası mağazada, Bakım kategorisinde.&#10;3. Makinelerine iyi bak: aşırı yük, aşırı ısınma, soğuk motorla çalışma ve patinaj onları aşındırır.&#10;&#10;Oyun sana fazla zor geliyorsa Mekanik gösterge panelinin RMS AYARLARI sekmesinden Aracın Kullanım Ömrü ve Bakımlar arası süre ayarlarını artır."/>
         <!-- Charger and diagnostic -->
+        <text name="rms_trolley_name" text="Teşhis Arabası"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
-        <text name="rms_charger_function" text="Tekerlekli Telwin şarj cihazı, 12 V’ta 150 A, 24 V’ta 80 A. Aküyü kabul ettiği akımla şarj etmek veya marş desteği sağlamak için aracın yakınına bağla (START, 12 V’ta 200 A). Şarj, oyunun zaman hızını izler."/>
+        <text name="rms_charger_function" text="Marş destekli 12 ve 24 V Doctor Charge 155 Connect şarj cihazı. İsteğe bağlı Jaltest teşhis cihazı."/>
         <text name="rms_diagnostic_configuration" text="Teşhis Cihazı"/>
         <text name="rms_configuration_reversibleFan" text="Ters Dönebilen Fan"/>
         <text name="rms_diagnostic_open" text="Teşhis cihazını kullan"/>
         <text name="rms_diagnostic_menu" text="Teşhis Menüsü"/>
-        <text name="rms_diagnostic_menu_connection" text="Bağlantı"/>
         <text name="rms_diagnostic_menu_scan" text="Tüm Sistemlerin Taranması"/>
+        <text name="rms_diagnostic_menu_measurements" text="Ölçümler"/>
+        <text name="rms_diagnostic_menu_maintenance" text="Bakım Verileri"/>
+        <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue veya partikül filtresi olan motorda %s motor yağı gerekir."/>
         <text name="rms_diagnostic_connect" text="Bağla"/>
         <text name="rms_diagnostic_disconnect" text="Bağlantıyı Kes"/>
-        <text name="rms_diagnostic_licence_end" text="Lisans bitişi: %s, %d. yıl"/>
         <text name="rms_diagnostic_licence_expired" text="Lisans süresi doldu"/>
         <text name="rms_diagnostic_licence_renew" text="Lisansı yenile (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisans süresi doldu: bu koda ait teknik bilgiler artık kullanılamıyor. Geri almak için lisansı yenile."/>
-        <text name="rms_diagnostic_connection_hint" text="Listeden bir makine seç ve Bağla’ya tıkla"/>
         <text name="rms_diagnostic_reach" text="Erişim: %s"/>
         <text name="rms_diagnostic_no_machine" text="Arabanın 4 m yakınında çiftliğe ait makine yok"/>
         <text name="rms_diagnostic_state_ok" text="Bağlanmaya Hazır"/>
@@ -997,19 +997,11 @@
         <text name="rms_diagnostic_state_moving" text="Hareket ediyor: bağlamak için makineyi durdur"/>
         <text name="rms_diagnostic_state_electronics" text="Kontrol ünitesi yok: bu makinede okunacak bir şey yok"/>
         <text name="rms_diagnostic_state_busy" text="Başka bir arabanın cihazı bağlı"/>
-        <text name="rms_diagnostic_plug_title" text="Bağlantı: Teşhis Soketi"/>
-        <text name="rms_diagnostic_plug_socket_label" text="Soket:"/>
-        <text name="rms_diagnostic_plug_socket" text="9 Pinli Deutsch, J1939 Ağı"/>
-        <text name="rms_diagnostic_plug_machine_label" text="Makine:"/>
-        <text name="rms_diagnostic_plug_machine" text="Duruyor"/>
-        <text name="rms_diagnostic_plug_reading_label" text="Okuma:"/>
-        <text name="rms_diagnostic_plug_reading" text="Kontak Açıkken"/>
-        <text name="rms_diagnostic_plug_note_moving" text="Cihazı hareket hâlindeki bir makineye bağlama."/>
-        <text name="rms_diagnostic_plug_note_power" text="Motor kapalı kalabilir: yalnızca makinenin aküsü devre dışı olmamalı."/>
         <text name="rms_diagnostic_scan_idle" text="Makinenin kontrol ünitelerini okumak için taramayı başlat."/>
+        <text name="rms_diagnostic_no_current" text="Hiçbir kontrol ünitesi yanıt vermiyor: akım yok."/>
+        <text name="rms_diagnostic_battery_empty" text="Hiçbir kontrol ünitesi yanıt vermiyor: akü boş."/>
         <text name="rms_diagnostic_scan_running" text="Tarama sürüyor: %d / %d sistem"/>
-        <text name="rms_diagnostic_scan_done" text="Sistem taraması tamamlandı."/>
-        <text name="rms_diagnostic_scan_interrupted" text="Tarama kesildi: akü devre dışı bırakıldı."/>
+        <text name="rms_diagnostic_scan_interrupted" text="Tarama kesildi: makinenin akımı kesildi."/>
         <text name="rms_diagnostic_detected" text="Algılanan Sistemler: (%d/%d)"/>
         <text name="rms_diagnostic_voltage" text="Gerilim: %s V"/>
         <text name="rms_diagnostic_no_fault" text="Arıza Kodu Yok"/>
@@ -1019,7 +1011,6 @@
         <text name="rms_diagnostic_legend_inactive" text="Pasif Arıza Kodu"/>
         <text name="rms_diagnostic_legend_system_active" text="Etkin Arıza Kodu Var"/>
         <text name="rms_diagnostic_legend_system_inactive" text="Etkin Arıza Kodu Yok"/>
-        <text name="rms_diagnostic_clear_button" text="Kodları sil"/>
         <text name="rms_diagnostic_warning" text="UYARI"/>
         <text name="rms_diagnostic_clear_warning" text="Tüm arıza kodları, kontrol ünitesinin belleğinden silinecek."/>
         <text name="rms_diagnostic_clear_warning_all" text="Tüm arıza kodları, tüm kontrol ünitelerinin belleğinden silinecek."/>
@@ -1031,8 +1022,6 @@
         <text name="rms_diagnostic_clear_log_codes" text="Silinen Kodlar"/>
         <text name="rms_diagnostic_log_inactive" text="%s, pasif"/>
         <text name="rms_diagnostic_no_scan" text="Tarama Yok"/>
-        <text name="rms_diagnostic_scan_start" text="Taramayı başlat"/>
-        <text name="rms_diagnostic_scan_again" text="Yeniden tara"/>
         <text name="rms_diagnostic_freeze" text="Donmuş kare verileri"/>
         <text name="rms_diagnostic_freeze_date" text="TARİH (SON GÖRÜLME)"/>
         <text name="rms_diagnostic_freeze_time" text="SAAT (SON GÖRÜLME)"/>
@@ -1041,6 +1030,121 @@
         <text name="rms_diagnostic_freeze_engine_load" text="MOTOR YÜKÜ"/>
         <text name="rms_diagnostic_freeze_speed" text="ARAÇ HIZI"/>
         <text name="rms_diagnostic_help" text="Kodun Yardımı ve Bileşenleri"/>
+        <text name="rms_diagnostic_troubleshooting" text="Arıza Kodu Sorun Giderme"/>
+        <text name="rms_diagnostic_troubleshooting_found" text="Arıza bulundu"/>
+        <text name="rms_diagnostic_troubleshooting_lights" text="Işıklar"/>
+        <text name="rms_diagnostic_troubleshooting_switch_off" text="Kapatın"/>
+        <text name="rms_diagnostic_troubleshooting_charging" text="Batarya şarjı"/>
+        <text name="rms_diagnostic_troubleshooting_cool_down" text="Soğumaya bırakın"/>
+        <text name="rms_diagnostic_menu_ecu_maintenance" text="Bakım"/>
+        <text name="rms_diagnostic_regeneration" text="Partikül filtresi rejenerasyonu"/>
+        <text name="rms_diagnostic_regeneration_progress" text="Rejenerasyon ilerlemesi"/>
+        <text name="rms_diagnostic_regeneration_ash" text="Partikül filtresi kül içeriği"/>
+        <text name="rms_diagnostic_regeneration_step_stop" text="Makine duruyor"/>
+        <text name="rms_diagnostic_regeneration_step_neutral" text="Şanzıman boşta"/>
+        <text name="rms_diagnostic_regeneration_step_engine" text="Motor çalışıyor"/>
+        <text name="rms_diagnostic_regeneration_step_coolant" text="Soğutma sıvısı %s üzerinde"/>
+        <text name="rms_diagnostic_regeneration_state_not_needed" text="Rejenerasyon gerekmiyor."/>
+        <text name="rms_diagnostic_regeneration_state_automatic" text="Otomatik rejenerasyon: motor bunu kendisi yapıyor."/>
+        <text name="rms_diagnostic_regeneration_state_ready" text="Partikül filtresi doldu: rejenerasyonu başlatın."/>
+        <text name="rms_diagnostic_regeneration_state_running" text="Rejenerasyon sürüyor."/>
+        <text name="rms_diagnostic_regeneration_state_blocked" text="Filtrenin temizlenmesi veya değiştirilmesi gerekiyor."/>
+        <text name="rms_diagnostic_error_regeneration_engine" text="Rejenerasyonu yapmak için motoru çalıştırın."/>
+        <text name="rms_diagnostic_error_regeneration_gear" text="Rejenerasyonu yapmak için şanzımanı boşa alın."/>
+        <text name="rms_diagnostic_menu_actuation" text="Bileşen etkinleştirme"/>
+        <text name="rms_diagnostic_actuation_instruction" text="Bileşeni kontrol etmek için düğmelere bas ve doğru çalışıp çalışmadığını kontrol et."/>
+        <text name="rms_diagnostic_actuation_condition_engine_off" text="Koşul: motor kapalı, makine duruyor."/>
+        <text name="rms_diagnostic_actuation_condition_engine_on" text="Koşul: motor çalışıyor, makine duruyor."/>
+        <text name="rms_diagnostic_actuation_condition_stopped" text="Koşul: makine duruyor."/>
+        <text name="rms_diagnostic_actuation_test_state" text="Test durumu"/>
+        <text name="rms_diagnostic_actuation_on" text="Etkin"/>
+        <text name="rms_diagnostic_actuation_off" text="Devre dışı"/>
+        <text name="rms_diagnostic_actuation_activate" text="Etkinleştir"/>
+        <text name="rms_diagnostic_actuation_deactivate" text="Devre dışı bırak"/>
+        <text name="rms_diagnostic_menu_symptoms" text="Belirtilere göre sorun giderme"/>
+        <text name="rms_diagnostic_menu_system_data" text="Sistem teknik verileri"/>
+        <text name="rms_diagnostic_menu_diagrams" text="Şemalar"/>
+        <text name="rms_diagnostic_menu_vehicle_data" text="Araç teknik verileri"/>
+        <text name="rms_diagnostic_menu_releases" text="Teknik bültenler ve prosedürler"/>
+        <text name="rms_diagnostic_menu_guides" text="Parça değiştirme kılavuzları"/>
+        <text name="rms_diagnostic_menu_repair_times" text="Onarım süreleri"/>
+        <text name="rms_diagnostic_licence_days" text="Lisans günleri: %d"/>
+        <text name="rms_diagnostic_category_tractor" text="Traktör"/>
+        <text name="rms_diagnostic_category_harvest" text="Hasat ekipmanları"/>
+        <text name="rms_diagnostic_category_implement" text="Kendinden yürür ve çekilir ekipmanlar"/>
+        <text name="rms_diagnostic_manual" text="MANUEL"/>
+        <text name="rms_diagnostic_families" text="Aileler"/>
+        <text name="rms_diagnostic_all" text="TÜMÜ"/>
+        <text name="rms_diagnostic_model_hint" text="Listeden bir model seçin (Seçenekler: %d/%d)"/>
+        <text name="rms_diagnostic_system_selection" text="Sistem seçimi"/>
+        <text name="rms_diagnostic_types" text="Türler"/>
+        <text name="rms_diagnostic_main_systems" text="ANA SİSTEMLER"/>
+        <text name="rms_diagnostic_special_functions" text="Özel işlevler (kısayollar)"/>
+        <text name="rms_diagnostic_manual_diagnosis" text="Manuel arıza tespiti"/>
+        <text name="rms_diagnostic_system_hint" text="Listeden bir sistem seçin ve Bağla düğmesine tıklayın (Seçenekler: %d/%d)"/>
+        <text name="rms_diagnostic_technical_data" text="Teknik veriler"/>
+        <text name="rms_diagnostic_special_hint" text="Listeden bir özel işlev seçin ve Bağla düğmesine tıklayın (Seçenekler: %d/%d)"/>
+        <text name="rms_diagnostic_data_capacity" text="Kapasite"/>
+        <text name="rms_diagnostic_data_viscosity" text="Viskozite"/>
+        <text name="rms_diagnostic_data_quality" text="Kalite"/>
+        <text name="rms_diagnostic_data_low_ash" text="Düşük küllü (AdBlue veya partikül filtresi)"/>
+        <text name="rms_diagnostic_data_product" text="Ürün"/>
+        <text name="rms_diagnostic_search" text="Ara..."/>
+        <text name="rms_diagnostic_report" text="Rapor önizlemesi"/>
+        <text name="rms_diagnostic_detecting" text="SİSTEMLER ALGILANIYOR..."/>
+        <text name="rms_diagnostic_scan_done_hint" text="Sistem taraması tamamlandı. Devam etmek için bir sistem seçin ve Bağla düğmesine basın."/>
+        <text name="rms_diagnostic_collapse_all" text="Tüm arıza kodlarını daralt"/>
+        <text name="rms_diagnostic_expand_all" text="Tüm arıza kodlarını genişlet"/>
+        <text name="rms_diagnostic_action_hint" text="İstenen işlemi seçin"/>
+        <text name="rms_diagnostic_tile_read" text="Arıza kodu okuma"/>
+        <text name="rms_diagnostic_tile_clear" text="Arıza kodu silme"/>
+        <text name="rms_diagnostic_diagnosis" text="Arıza tespiti"/>
+        <text name="rms_diagnostic_codes_stored" text="Bellekteki arıza kodu sayısı: %d"/>
+        <text name="rms_diagnostic_measurement_selection" text="Ölçüm seçimi"/>
+        <text name="rms_diagnostic_measurement_hint" text="Görüntülenecek ölçümleri seçin (Toplam: %d / Seçili: %d)"/>
+        <text name="rms_diagnostic_select_all_measurements" text="Tüm ölçümleri seç"/>
+        <text name="rms_diagnostic_groups" text="Gruplar"/>
+        <text name="rms_diagnostic_group_pressure" text="Basınç"/>
+        <text name="rms_diagnostic_group_temperature" text="Sıcaklık"/>
+        <text name="rms_diagnostic_group_angular" text="Açısal hız"/>
+        <text name="rms_diagnostic_group_voltage" text="Gerilim"/>
+        <text name="rms_diagnostic_group_percent" text="Yüzde"/>
+        <text name="rms_diagnostic_group_level" text="Seviye"/>
+        <text name="rms_diagnostic_group_speed" text="Hız"/>
+        <text name="rms_diagnostic_group_time" text="Süre"/>
+        <text name="rms_diagnostic_initial_conditions" text="Başlangıç koşulları:"/>
+        <text name="rms_diagnostic_gear_position" text="Şanzıman konumu"/>
+        <text name="rms_diagnostic_gear_neutral" text="Boş"/>
+        <text name="rms_diagnostic_gear_engaged" text="Viteste"/>
+        <text name="rms_diagnostic_machine_type" text="Araç tipi: %s"/>
+        <text name="rms_diagnostic_other_engine" text="Başka bir motor tipi seç"/>
+        <text name="rms_diagnostic_technical_release" text="Teknik bülteni göster"/>
+        <text name="rms_diagnostic_select_all_services" text="Tüm bakımları seç"/>
+        <text name="rms_diagnostic_next_service" text="Sonraki bakım: %s, %s sonra"/>
+        <text name="rms_diagnostic_step" text="Adım %d: %s"/>
+        <text name="rms_diagnostic_information" text="BİLGİ"/>
+        <text name="rms_diagnostic_symptoms_hint" text="Nedenini nerede arayacağını görmek için listeden bir belirti seç"/>
+        <text name="rms_diagnostic_symptom_hard_start" text="Motor zor çalışıyor veya hiç çalışmıyor"/>
+        <text name="rms_diagnostic_symptom_irregular" text="Motor düzensiz çalışıyor veya stop ediyor"/>
+        <text name="rms_diagnostic_symptom_power" text="Motorda güç kaybı var"/>
+        <text name="rms_diagnostic_symptom_white_smoke" text="Motor beyaz duman atıyor"/>
+        <text name="rms_diagnostic_symptom_black_smoke" text="Motor siyah veya gri duman atıyor"/>
+        <text name="rms_diagnostic_symptom_oil_consumption" text="Motor yağı tüketimi yüksek"/>
+        <text name="rms_diagnostic_symptom_fuel_consumption" text="Yakıt tüketimi yüksek"/>
+        <text name="rms_diagnostic_symptom_knock" text="Motor vuruntu yapıyor"/>
+        <text name="rms_diagnostic_symptom_overheat" text="Motor aşırı ısınıyor"/>
+        <text name="rms_diagnostic_symptom_oil_pressure" text="Motor yağı basıncı düşük"/>
+        <text name="rms_diagnostic_symptom_starter" text="Marş motoru çevirmiyor veya yavaş çeviriyor"/>
+        <text name="rms_diagnostic_symptom_charging" text="Akü şarj olmuyor"/>
+        <text name="rms_diagnostic_symptom_slip" text="Şanzıman kaydırıyor veya çekiş vermiyor"/>
+        <text name="rms_diagnostic_symptom_transmission_hot" text="Şanzıman yağı aşırı ısınıyor"/>
+        <text name="rms_diagnostic_symptom_hydraulics" text="Hidrolik yavaş çalışıyor veya hiç çalışmıyor"/>
+        <text name="rms_diagnostic_symptom_hydraulic_hot" text="Hidrolik yağı aşırı ısınıyor"/>
+        <text name="rms_diagnostic_symptom_hitch" text="Kaldırıcı kalkmıyor veya yavaş kalkıyor"/>
+        <text name="rms_diagnostic_error_actuation_engine_running" text="Bu test için motoru durdurun."/>
+        <text name="rms_diagnostic_error_actuation_engine_off" text="Bu test için motoru çalıştırın."/>
+        <text name="rms_diagnostic_adblue_pressure" text="AdBlue basıncı"/>
+        <text name="rms_diagnostic_error_regeneration_cold" text="Motorun ısınmasını bekleyin: soğutma sıvısı henüz yeterince sıcak değil."/>
         <text name="rms_diagnostic_ecu_label" text="Kontrol Ünitesi:"/>
         <text name="rms_diagnostic_spn_label" text="SPN %d:"/>
         <text name="rms_diagnostic_fmi_label" text="FMI %d:"/>
@@ -1048,17 +1152,20 @@
         <text name="rms_diagnostic_part_label" text="Etkilenen Parça:"/>
         <text name="rms_diagnostic_repair_time_label" text="Onarım Süresi:"/>
         <text name="rms_diagnostic_where_label" text="Onarım Yeri:"/>
-        <text name="rms_diagnostic_where_diagnostic" text="Cihaz bağlıyken mobil atölye veya kendi atölyen ya da bayi"/>
+        <text name="rms_diagnostic_where_diagnostic" text="Teşhis Arabasıyla mobil atölye veya kendi atölyen ya da bayi"/>
         <text name="rms_diagnostic_where_high_voltage" text="Bayi"/>
         <text name="rms_diagnostic_note_inspection" text="Bu kod, makinenin neyi ölçtüğünü söyler, hangi parçanın arızalı olduğunu değil: bir muayene onu bulur."/>
         <text name="rms_diagnostic_note_adblue" text="Bu kod, AdBlue tankının düşük olduğunu bildirir: AdBlue doldurmak onu siler."/>
         <text name="rms_diagnostic_note_uncoded" text="Makinenin muayenesi etkilenen parçayı bulur."/>
-        <text name="rms_diagnostic_uncoded" text="Uyarı lambası kayıtlı kod olmadan yanıyor. Hiçbir sensör etkilenen parçayı izlemiyor."/>
+        <text name="rms_diagnostic_uncoded" text="Uyarı lambası kayıtlı kod olmadan yanıyor."/>
         <text name="rms_diagnostic_uncoded_title" text="Kodsuz Lamba"/>
         <text name="rms_diagnostic_error_distance" text="Arabayı makineye 4 m’den daha yakına getir."/>
         <text name="rms_diagnostic_error_electronics" text="Bu makinede okunacak kontrol ünitesi yok."/>
         <text name="rms_diagnostic_error_busy" text="Bu makineye zaten başka bir arabanın cihazı bağlı."/>
-        <text name="rms_diagnostic_error_unplugged" text="Önce cihazı bir makineye bağla."/>
+        <text name="rms_diagnostic_error_unplugged" text="Kablo artık bu makineye bağlı değil."/>
+        <text name="rms_diagnostic_error_moved" text="Bu arada kablo başka bir makineye bağlandı."/>
+        <text name="rms_diagnostic_plug_confirm" text="Cihazın kablosu şu makineye bağlansın mı: %s?"/>
+        <text name="rms_diagnostic_plug_move" text="Kablo şu makineye bağlı: %s. Şu makineye bağlansın mı: %s?"/>
         <text name="rms_diagnostic_error_player_distance" text="Arabaya yürüyerek yaklaş."/>
         <text name="rms_diagnostic_ecu_engine" text="Motor"/>
         <text name="rms_diagnostic_ecu_inverter" text="İnvertör"/>
@@ -1067,11 +1174,21 @@
         <text name="rms_diagnostic_ecu_charger" text="Araç Üstü Şarj Cihazı"/>
         <text name="rms_diagnostic_ecu_transmission" text="Şanzıman"/>
         <text name="rms_diagnostic_ecu_tractor" text="Merkezi Bilgisayar"/>
+        <text name="rms_diagnostic_ecu_hitch" text="Kaldırıcı Kontrolü"/>
+        <text name="rms_diagnostic_ecu_valves" text="Hidrolik Valfler"/>
         <text name="rms_diagnostic_ecu_dashboard" text="Gösterge Paneli"/>
+        <text name="rms_diagnostic_ecu_header" text="Tabla Kontrolü"/>
+        <text name="rms_diagnostic_ecu_brakes" text="Frenler"/>
+        <text name="rms_diagnostic_ecu_suspension" text="Ön Aks Süspansiyonu"/>
+        <text name="rms_diagnostic_ecu_steering" text="Direksiyon"/>
+        <text name="rms_diagnostic_ecu_lighting" text="Aydınlatma"/>
+        <text name="rms_diagnostic_ecu_armrest" text="Kolçak"/>
+        <text name="rms_diagnostic_ecu_isobus" text="ISOBUS"/>
+        <text name="rms_diagnostic_ecu_metal_detector" text="Metal Dedektörü"/>
         <text name="rms_diagnostic_spn_523612" text="Motor ECU’su"/>
         <text name="rms_diagnostic_spn_102" text="Turbo Basıncı"/>
         <text name="rms_diagnostic_spn_100" text="Motor Yağı Basıncı"/>
-        <text name="rms_diagnostic_spn_101" text="Motor Karter Basıncı"/>
+        <text name="rms_diagnostic_spn_107" text="Motor hava filtresi fark basıncı"/>
         <text name="rms_diagnostic_spn_cylinder" text="%d. Silindirde Ateşleme Kaçırma"/>
         <text name="rms_diagnostic_spn_94" text="Yakıt Besleme Basıncı"/>
         <text name="rms_diagnostic_spn_110" text="Soğutma Sıvısı Sıcaklığı"/>
@@ -1085,12 +1202,12 @@
         <text name="rms_diagnostic_spn_3361" text="AdBlue Dozaj Enjektörü"/>
         <text name="rms_diagnostic_spn_3216" text="Katalizör Öncesi NOx Sensörü"/>
         <text name="rms_diagnostic_spn_3251" text="Partikül Filtresi Fark Basıncı"/>
+        <text name="rms_diagnostic_spn_523470" text="Yakıt Rampası Basınç Sınırlayıcısı"/>
         <text name="rms_diagnostic_spn_524135" text="Partikül Filtresi Kurum Yükü"/>
         <text name="rms_diagnostic_spn_127" text="Şanzıman Yağı Basıncı"/>
         <text name="rms_diagnostic_spn_191" text="Güç Aktarma Çıkış Milinin Hızı"/>
         <text name="rms_diagnostic_spn_526" text="Gerçek Dişli Oranı"/>
         <text name="rms_diagnostic_spn_177" text="Şanzıman Yağı Sıcaklığı"/>
-        <text name="rms_diagnostic_spn_124" text="Şanzıman Yağı Seviyesi"/>
         <text name="rms_diagnostic_spn_1762" text="Hidrolik Basınç"/>
         <text name="rms_diagnostic_spn_2602" text="Hidrolik Yağı Seviyesi"/>
         <text name="rms_diagnostic_spn_1638" text="Hidrolik Yağı Sıcaklığı"/>
@@ -1104,6 +1221,7 @@
         <text name="rms_diagnostic_spn_9115" text="İnvertör Faz Akımlarında Dengesizlik"/>
         <text name="rms_diagnostic_spn_9059" text="Çekiş Motoru Sıcaklığı"/>
         <text name="rms_diagnostic_spn_9119" text="Yüksek Gerilim Bataryası Sıcaklığı"/>
+        <text name="rms_diagnostic_traction_battery_charge" text="Yüksek Gerilim Bataryası Şarj Durumu"/>
         <text name="rms_diagnostic_spn_5873" text="Hibrit veya Elektrikli Sistem Aşırı Isınma Göstergesi"/>
         <text name="rms_diagnostic_spn_9067" text="Çekiş Motoru Devir Sensörleri"/>
         <text name="rms_diagnostic_spn_8585" text="Gerilim Dönüştürücünün Çıkış Gerilimi"/>
@@ -1165,7 +1283,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Aküyü devreden çıkar"/>
         <text name="rms_battery_isolator_restore" text="Aküyü devreye al"/>
-        <text name="rms_battery_isolator_open" text="Akü devre dışı. Aracın önünde, yaya olarak akü şalterinden yeniden devreye al."/>
+        <text name="rms_battery_isolator_open" text="Akü devre dışı. Araca dönük, yaya olarak akü şalterinden yeniden devreye al."/>
         <text name="rms_battery_isolator_engine_running" text="Akü şalterini kullanmadan önce motoru durdur."/>
         <text name="rms_battery_isolator_info" text="Akü devre dışı"/>
         <text name="rms_diagnostic_spn_4217" text="Şanzıman Vites Solenoid Valfi"/>
@@ -1173,5 +1291,28 @@
         <text name="rms_diagnostic_spn_569" text="Arka Diferansiyel Kilit Durumu"/>
         <text name="rms_diagnostic_spn_4084" text="Valf Sürgüsü"/>
         <text name="rms_diagnostic_spn_1873" text="Arka Kaldırıcı Konumu"/>
+        <text name="rms_diagnostic_spn_1639" text="Fan Hızı"/>
+        <text name="rms_diagnostic_spn_1894" text="Arka Kuyruk Mili Devreye Alma Komutu"/>
+        <text name="rms_diagnostic_spn_4334" text="AdBlue Dozaj Basıncı"/>
+        <text name="rms_diagnostic_spn_1390" text="Yakıt Valfi Giriş Basıncı"/>
+        <text name="rms_diagnostic_spn_632" text="Yakıt Kesme Valfi"/>
+        <text name="rms_diagnostic_spn_1058" text="Römork fren basıncı"/>
+        <text name="rms_diagnostic_spn_619" text="Park freni kontrolü"/>
+        <text name="rms_diagnostic_spn_1721" text="Ön aks yüksekliği"/>
+        <text name="rms_diagnostic_spn_523902" text="Süspansiyon kaldırma komutu"/>
+        <text name="rms_diagnostic_spn_523822" text="Otomatik dümenleme tekerlek açısı sensörü"/>
+        <text name="rms_diagnostic_spn_524105" text="Valf kolu sensörü"/>
+        <text name="rms_diagnostic_spn_629" text="ISOBUS kontrol ünitesi"/>
+        <text name="rms_diagnostic_spn_2350" text="Kısa farlar"/>
+        <text name="rms_diagnostic_spn_2348" text="Uzun farlar"/>
+        <text name="rms_diagnostic_spn_2354" text="Ön çalışma lambaları"/>
+        <text name="rms_diagnostic_spn_2362" text="Arka çalışma lambaları"/>
+        <text name="rms_diagnostic_spn_2386" text="Tepe lambası"/>
+        <text name="rms_diagnostic_spn_2368" text="Sinyal lambaları"/>
+        <text name="rms_diagnostic_spn_300502" text="Metal dedektörü sensörü"/>
+        <text name="rms_diagnostic_spn_1498" text="Tabla kavraması"/>
+        <text name="rms_diagnostic_spn_3102" text="Boşaltma helezonu açma solenoidi"/>
+        <text name="rms_diagnostic_spn_1519" text="Tabla kaldırma solenoidi"/>
+        <text name="rms_diagnostic_spn_1534" text="Tabla yükseklik sensörü"/>
     </texts>
 </l10n>

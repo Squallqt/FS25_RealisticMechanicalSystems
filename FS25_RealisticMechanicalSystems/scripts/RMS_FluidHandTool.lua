@@ -19,8 +19,8 @@ RMS_FluidHandTool.CARRY_DISTANCE = 1.2
 RMS_FluidHandTool.CARRY_MIN_DISTANCE = 0.3
 RMS_FluidHandTool.CARRY_CLEARANCE = 0.35
 RMS_FluidHandTool.CARRY_DROP = 0.15
-RMS_FluidHandTool.CARRY_MASK = CollisionFlag.TERRAIN + CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING + CollisionFlag.ROAD
-    + CollisionFlag.VEHICLE + CollisionFlag.DYNAMIC_OBJECT
+RMS_FluidHandTool.CARRY_MASK = CollisionFlag.TERRAIN + CollisionFlag.TERRAIN_DELTA + CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING
+    + CollisionFlag.ROAD + CollisionFlag.VEHICLE + CollisionFlag.DYNAMIC_OBJECT
 RMS_FluidHandTool.POUR_TILT = math.rad(80)
 RMS_FluidHandTool.TILT_DURATION = 350
 RMS_FluidHandTool.LEVEL_TOLERANCE = 0.01
@@ -68,14 +68,6 @@ function RMS_FluidHandTool.registerEventListeners(handToolType)
         "onHeldEnd", "onHandToolHolderChanged", "onCarryingPlayerEnteredVehicle", "onRegisterActionEvents" }) do
         SpecializationUtil.registerEventListener(handToolType, name, RMS_FluidHandTool)
     end
-end
-
----Tells whether the local player carries the hand tool
--- @param table handTool fluid hand tool
--- @return boolean isCarried true when the local player carries it
-local function getIsLocallyCarried(handTool)
-    local player = handTool:getCarryingPlayer()
-    return player ~= nil and player.isOwner
 end
 
 ---Registers the brand logos and the gauge hatching, once per mission
@@ -207,8 +199,8 @@ HandToolHands.onRegisterActionEvents = Utils.appendedFunction(HandToolHands.onRe
 ---Picks the can back up once carried, and offers the take and pump keys
 -- @param table hands hands of the player
 local function onHandsUpdate(hands)
-    local player = hands:getCarryingPlayer()
-    if player == nil or not player.isOwner or not hands:getIsHeld() then
+    local player = RMS_Utils.getLocalCarrier(hands)
+    if player == nil or not hands:getIsHeld() then
         return
     end
 
@@ -531,6 +523,7 @@ function RMS_FluidHandTool:onUpdate(dt)
     end
 
     local player = self:getCarryingPlayer()
+    local isCarriedHere = RMS_Utils.getLocalCarrier(self) ~= nil
     if self.isServer and player ~= nil and not spec.isNozzle then
         spec.followTimer = spec.followTimer - dt
         if spec.followTimer <= 0 then
@@ -549,7 +542,7 @@ function RMS_FluidHandTool:onUpdate(dt)
     if isPouring ~= spec.isPouring then
         spec.isPouring = isPouring
         RMS_SoundManager.setSamplePlaying(spec.samples.pour, isPouring)
-        if getIsLocallyCarried(self) then
+        if isCarriedHere then
             if isPouring then
                 RMS_FluidHandTool.showPour(container, spec.pourVehicle, spec.pourCircuit, spec.pourIsCompatible, spec.index)
             else
@@ -558,7 +551,7 @@ function RMS_FluidHandTool:onUpdate(dt)
         end
     end
 
-    if spec.isNozzle and player ~= nil and player.isOwner and not spec.isSetDown then
+    if spec.isNozzle and isCarriedHere and not spec.isSetDown then
         local length, span = RMS_FluidTransfer.HOSE_LENGTH, container:getRMSFluidHoseSpan(player, spec.index)
         if span > length then
             RMS_FluidHandTool.onCarryAction(self)
@@ -575,7 +568,7 @@ function RMS_FluidHandTool:onUpdate(dt)
         setRotation(self.graphicalNode, spec.tilt * RMS_FluidHandTool.POUR_TILT, 0, 0)
     end
 
-    if player ~= nil and player.isOwner and self:getIsHeld() then
+    if isCarriedHere and self:getIsHeld() then
         spec.targetTimer = spec.targetTimer - dt
         if spec.targetTimer <= 0 then
             spec.targetTimer = RMS_FluidHandTool.TARGET_REFRESH_INTERVAL
@@ -699,7 +692,7 @@ end
 
 ---Lets the player aim at machines with the can
 function RMS_FluidHandTool:onHeldStart()
-    if getIsLocallyCarried(self) then
+    if RMS_Utils.getLocalCarrier(self) ~= nil then
         local targeter = self:getCarryingPlayer().targeter
         targeter:addTargetType(RMS_FluidHandTool, CollisionFlag.VEHICLE, 0, RMS_FluidTransfer.MAX_DISTANCE)
         targeter:addFilterToTargetType(RMS_FluidHandTool, RMS_FluidHandTool.getIsMachineNode)
@@ -708,7 +701,7 @@ end
 
 ---Sets the can down once it leaves the hand, never put away like a tool
 function RMS_FluidHandTool:onHeldEnd()
-    if getIsLocallyCarried(self) then
+    if RMS_Utils.getLocalCarrier(self) ~= nil then
         local spec = self[specName]
         local player = self:getCarryingPlayer()
         local x, y, z = getWorldTranslation(player.rootNode)
@@ -771,7 +764,8 @@ function RMS_FluidHandTool.showPour(container, vehicle, circuit, isCompatible, i
         g_currentMission:addDrawable(RMS_FluidHandTool)
     end
 
-    local product = RMS_Fluids.PRODUCTS[container:getRMSFluidProductKey()]
+    local productKey = container:getRMSFluidProductKey()
+    local product = RMS_Fluids.PRODUCTS[productKey]
     RMS_FluidHandTool.display = {
         container = container,
         index = index,
@@ -782,7 +776,7 @@ function RMS_FluidHandTool.showPour(container, vehicle, circuit, isCompatible, i
         logo = RMS_FluidHandTool.logos[product.brand],
         circuitText = g_i18n:getText(RMS_Fluids.getCircuitTextKey(vehicle, circuit)),
         machineText = vehicle:getFullName(),
-        productText = g_brandManager:getBrandByName(product.brand).title .. " " .. product.name,
+        productText = RMS_Fluids.getProductTitle(productKey),
         containerLiters = container:getRMSFluidLiters(index),
         containerCapacity = container:getRMSFluidCapacity(index),
         containerFormat = container:getRMSFluidFormat()

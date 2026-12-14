@@ -64,8 +64,7 @@ end
 -- @return float cost cost
 local function getOverdueServiceCost(vehicle)
     local rms = RealisticMechanicalSystems
-    local threshold = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    local overdue = math.max(threshold - vehicle:getServiceLevel(), 0) / threshold
+    local overdue = math.clamp(vehicle:getServiceProgress() - 1, 0, 1)
     if overdue == 0 then
         return 0
     end

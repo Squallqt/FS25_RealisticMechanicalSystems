@@ -157,7 +157,6 @@ source(g_currentModDirectory .. "scripts/RMS_HudLayout.lua")
 source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
 source(g_currentModDirectory .. "scripts/RMS_PlayerInput.lua")
 source(g_currentModDirectory .. "events/RMS_VehicleChangeStatusEvent.lua")
-source(g_currentModDirectory .. "events/RMS_WorkshopChangeStatusEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceRequestEvent.lua")
 source(g_currentModDirectory .. "events/RMS_RepairPickEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BodyworkColorEvent.lua")
@@ -176,6 +175,7 @@ source(g_currentModDirectory .. "events/RMS_StartEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FieldInspectionEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BatteryIsolatorEvent.lua")
 source(g_currentModDirectory .. "events/RMS_AirBlowerEvent.lua")
+source(g_currentModDirectory .. "events/RMS_TowBarEvent.lua")
 source(g_currentModDirectory .. "events/RMS_JumperCablesEvent.lua")
 source(g_currentModDirectory .. "events/RMS_DrivetrainEvent.lua")
 source(g_currentModDirectory .. "events/RMS_TripResetEvent.lua")
@@ -502,7 +502,7 @@ end
 -- @param table storeItem store item
 -- @param table? vehicle owned machine, nil in the shop
 function RMS_Main.updateShopConfigPaintPrices(screen, storeItem, vehicle)
-    if vehicle ~= nil then
+    if vehicle ~= nil or storeItem.configurations == nil then
         return
     end
     for index, option in ipairs(screen.colorPickers) do
@@ -606,6 +606,19 @@ function RMS_Main.onVehicleWillSell(saleSystem, superFunc, vehicle)
     if #items > count then
         items[#items].rmsState = RealisticMechanicalSystems.saveStateToMemory(vehicle)
     end
+end
+
+---Prices a drawn used offer as RMS will value its machine, the game's margin added
+-- @param table saleSystem used vehicle sale system
+-- @param function superFunc original function
+-- @return table? item used offer
+function RMS_Main.generateRandomVehicle(saleSystem, superFunc)
+    local item = superFunc(saleSystem)
+    local value = item ~= nil and RMS_Utils.getOfferValue(item) or nil
+    if value ~= nil then
+        item.price = math.floor(value * VehicleSaleSystem.BUYPRICE_FACTOR)
+    end
+    return item
 end
 
 ---Returns the used offer a sales file entry stands for
@@ -842,9 +855,32 @@ ShopConfigScreen.setConfigPrice = Utils.overwrittenFunction(ShopConfigScreen.set
 EconomyManager.getBuyPrice = Utils.overwrittenFunction(EconomyManager.getBuyPrice, RMS_Main.getBuyPaintPrice)
 BuyVehicleData.writeStream = Utils.overwrittenFunction(BuyVehicleData.writeStream, RMS_Main.writeBuyVehicleDataPrice)
 BuyVehicleData.readStream = Utils.overwrittenFunction(BuyVehicleData.readStream, RMS_Main.readBuyVehicleDataPrice)
+VehicleSaleSystem.generateRandomVehicle = Utils.overwrittenFunction(VehicleSaleSystem.generateRandomVehicle, RMS_Main.generateRandomVehicle)
 VehicleSaleSystem.onVehicleWillSell = Utils.overwrittenFunction(VehicleSaleSystem.onVehicleWillSell, RMS_Main.onVehicleWillSell)
 VehicleSaleSystem.saveToXMLFile = Utils.overwrittenFunction(VehicleSaleSystem.saveToXMLFile, RMS_Main.saveVehicleSales)
 VehicleSaleSystem.loadFromXMLFile = Utils.overwrittenFunction(VehicleSaleSystem.loadFromXMLFile, RMS_Main.loadVehicleSales)
+AttacherJoints.attachImplementFromInfo = Utils.overwrittenFunction(AttacherJoints.attachImplementFromInfo, function(vehicle, superFunc, info)
+    return RMS_TowBar.attachImplementFromInfo(vehicle, superFunc, info)
+end)
+AttacherJoints.addToPhysics = Utils.overwrittenFunction(AttacherJoints.addToPhysics, function(vehicle, nativeFunc, superFunc)
+    return RMS_TowBar.addHolderToPhysics(vehicle, nativeFunc, superFunc)
+end)
+AttacherJoints.removeFromPhysics = Utils.overwrittenFunction(AttacherJoints.removeFromPhysics, function(vehicle, nativeFunc, superFunc)
+    return RMS_TowBar.removeHolderFromPhysics(vehicle, nativeFunc, superFunc)
+end)
+AttacherJoints.onPreDelete = Utils.prependedFunction(AttacherJoints.onPreDelete, function(vehicle)
+    RMS_TowBar.onHolderPreDelete(vehicle)
+end)
+AttacherJoints.getTotalMass = Utils.overwrittenFunction(AttacherJoints.getTotalMass, function(vehicle, nativeFunc, superFunc, onlyGivenVehicle)
+    local mass = nativeFunc(vehicle, superFunc, onlyGivenVehicle)
+    if not onlyGivenVehicle then
+        mass = mass + RMS_TowBar.getHolderTowedMass(vehicle)
+    end
+    return mass
+end)
+Attachable.isDetachAllowed = Utils.overwrittenFunction(Attachable.isDetachAllowed, function(vehicle, superFunc)
+    return RMS_TowBar.isDetachAllowed(vehicle, superFunc)
+end)
 
 
 RMS_Main.initSpec()
@@ -875,6 +911,7 @@ RMS_Main.numVehicles = 0
 RMS_Main.updateAlphaTimer = 0
 RMS_Main.workshopCheckTimer = 0
 RMS_Main.isWorkshopOpen = true
+MessageType.RMS_WORKSHOP_CHANGE_STATUS = nextMessageTypeId()
 RMS_Main.currentWeather = WeatherType.SUN
 
 ---Tells whether the time of day falls within the opening hours
@@ -912,17 +949,14 @@ function RMS_Main:isWorkshopTypeOpen(workshopType)
 end
 
 
----Recomputes the workshop state at once and replicates it
--- @param boolean? forceNotify true to send the state even unchanged
+---Recomputes the workshop state at once and tells the windows
+-- @param boolean? forceNotify true to tell them even unchanged
 function RMS_Main:forceWorkshopUpdate(forceNotify)
     local isOpen = self:evaluateWorkshopState()
     if isOpen == self.isWorkshopOpen and not forceNotify then
         return
     end
     self.isWorkshopOpen = isOpen
-    if g_currentMission:getIsServer() then
-        RMS_WorkshopChangeStatusEvent.send(isOpen)
-    end
     g_messageCenter:publish(MessageType.RMS_WORKSHOP_CHANGE_STATUS, isOpen)
 end
 

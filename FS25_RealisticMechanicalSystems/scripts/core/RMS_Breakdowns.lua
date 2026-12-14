@@ -4,6 +4,7 @@
 RMS_Breakdowns = {}
 
 local BRAKE_SOUND_SPEED_THRESHOLD = 15
+local RPM_CAP_RAMP = 50 -- rpm under a speed cap where the torque falls to zero
 
 source(g_currentModDirectory .. "scripts/core/RMS_BreakdownRegistry.lua")
 
@@ -101,8 +102,7 @@ local STARTER_JOIN = 30
 -- @param table vehicle vehicle
 -- @return string family Car, Tractor4, Tractor6 or Heavy
 function RMS_Breakdowns.getStarterFamily(vehicle)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    local category = storeItem ~= nil and storeItem.categoryName or ""
+    local category = RMS_Drivetrain.getMainCategory(vehicle) or ""
     if category == "CARS" then
         return "Car"
     elseif category == "TRUCKS" or category:sub(-10) == "HARVESTERS" then
@@ -228,7 +228,11 @@ RMS_Breakdowns.EffectApplicators.ENGINE_HARD_START_MODIFIER = {}
 RMS_Breakdowns.EffectApplicators.GLOW_PLUG_HARD_START_MODIFIER = {}
 
 RMS_Breakdowns.EffectApplicators.LIGHTS_FAILURE = {
-    apply = function(vehicle) RMS_Electrical.switchOffAllLights(vehicle, true) end
+    apply = function(vehicle)
+        if RMS_Electrical.getIsUnpowered(vehicle) then
+            RMS_Electrical.switchOffAllLights(vehicle, not vehicle.isServer)
+        end
+    end
 }
 
 local LIGHT_CIRCUITS = {
@@ -650,6 +654,109 @@ RMS_Breakdowns.EffectApplicators.DRIVE_LOSS_EFFECT = {
 
 RMS_Breakdowns.EffectApplicators.TRAILER_BRAKE_FAILURE = {
 }
+RMS_Breakdowns.EffectApplicators.PARK_BRAKE_AUTO_FAILURE = {}
+RMS_Breakdowns.EffectApplicators.ISOBUS_IMPLEMENT_BLOCKED = {}
+RMS_Breakdowns.EffectApplicators.HEADER_ENGAGE_BLOCKED = {}
+RMS_Breakdowns.EffectApplicators.UNLOADING_AUGER_BLOCKED = {}
+RMS_Breakdowns.EffectApplicators.GUIDANCE_BLOCKED = {
+    apply = function(vehicle)
+        local spec = vehicle.spec_aiAutomaticSteering
+        if spec ~= nil and spec.steeringEnabled then
+            vehicle:setAIAutomaticSteeringEnabled(false, nil, nil, true)
+        end
+    end
+}
+
+---Refuses the guidance of the game while its wheel angle sensor has failed
+-- @param table vehicle vehicle
+-- @param function superFunc original function
+-- @param boolean? isEnabled true to engage, nil to toggle
+-- @param integer? segmentIndex segment of the course
+-- @param boolean? segmentIsLeft side of the segment
+-- @param boolean? noEventSend true when the change came over the network
+-- @return any ... what the game's function returns
+function RMS_Breakdowns.setAIAutomaticSteeringEnabled(vehicle, superFunc, isEnabled, segmentIndex, segmentIsLeft, noEventSend)
+    local spec = getLoadedSpec(vehicle)
+    local isEngaging = isEnabled or isEnabled == nil and not vehicle.spec_aiAutomaticSteering.steeringEnabled
+    if isEngaging and spec ~= nil and spec.activeEffects.GUIDANCE_BLOCKED ~= nil then
+        showWarning(vehicle, "rms_breakdowns_guidance_blocked_message", 3000)
+        return
+    end
+    return superFunc(vehicle, isEnabled, segmentIndex, segmentIsLeft, noEventSend)
+end
+
+---Refuses on the server, before passing it on to the other players, the guidance a player engages while its wheel angle
+-- sensor has failed: the player who did not know the fault yet disengages it again
+-- @param table event guidance state event of the game
+-- @param function superFunc original function
+-- @param table connection connection the event came from
+-- @return any ... what the game's function returns
+function RMS_Breakdowns.runAutomaticSteeringStateEvent(event, superFunc, connection)
+    local vehicle = event.vehicle
+    local spec = vehicle ~= nil and getLoadedSpec(vehicle) or nil
+    if not connection:getIsServer() and event.state and spec ~= nil and spec.activeEffects.GUIDANCE_BLOCKED ~= nil then
+        g_server:broadcastEvent(AIAutomaticSteeringStateEvent.new(vehicle, false), nil, nil, vehicle)
+        return
+    end
+    return superFunc(event, connection)
+end
+
+AIAutomaticSteeringStateEvent.run = Utils.overwrittenFunction(AIAutomaticSteeringStateEvent.run, RMS_Breakdowns.runAutomaticSteeringStateEvent)
+AIAutomaticSteering.setAIAutomaticSteeringEnabled = Utils.overwrittenFunction(AIAutomaticSteering.setAIAutomaticSteeringEnabled,
+    RMS_Breakdowns.setAIAutomaticSteeringEnabled)
+
+---Tells whether a pipe state swings the unloading auger out, which a failed swing-out solenoid refuses
+-- @param table vehicle vehicle
+-- @param integer pipeState pipe state asked for
+-- @return boolean isRefused true when refused
+local function getIsAugerSwingRefused(vehicle, pipeState)
+    local spec = getLoadedSpec(vehicle)
+    return spec ~= nil and spec.activeEffects.UNLOADING_AUGER_BLOCKED ~= nil and pipeState > 1
+        and vehicle.spec_pipe.targetState ~= pipeState
+end
+
+---Refuses to swing the unloading auger out to the driver
+-- @param table vehicle vehicle
+-- @param function superFunc original function
+-- @param integer pipeState pipe state asked for
+-- @return boolean isAllowed true when allowed
+function RMS_Breakdowns.getIsPipeStateChangeAllowed(vehicle, superFunc, pipeState)
+    if getIsAugerSwingRefused(vehicle, pipeState) then
+        return false
+    end
+    return superFunc(vehicle, pipeState)
+end
+
+---Refuses to swing the unloading auger out on the server, the worker included, a joining player still told its state
+-- @param table vehicle vehicle
+-- @param function superFunc original function
+-- @param integer pipeState pipe state asked for
+-- @param boolean? noEventSend true when the change came over the network
+-- @return any ... what the game's function returns
+function RMS_Breakdowns.setPipeState(vehicle, superFunc, pipeState, noEventSend)
+    if vehicle.isServer and getIsAugerSwingRefused(vehicle, pipeState) then
+        return
+    end
+    return superFunc(vehicle, pipeState, noEventSend)
+end
+
+---Answers a swing-out the server refuses with the state the auger keeps, instead of passing it on to the other players
+-- @param table event pipe state event
+-- @param function superFunc original function
+-- @param table connection connection the event came from
+-- @return any ... what the game's function returns
+function RMS_Breakdowns.runSetPipeStateEvent(event, superFunc, connection)
+    local vehicle = event.object
+    if not connection:getIsServer() and vehicle ~= nil and getIsAugerSwingRefused(vehicle, event.pipeState) then
+        g_server:broadcastEvent(SetPipeStateEvent.new(vehicle, vehicle.spec_pipe.targetState), nil, nil, vehicle)
+        return
+    end
+    return superFunc(event, connection)
+end
+
+Pipe.getIsPipeStateChangeAllowed = Utils.overwrittenFunction(Pipe.getIsPipeStateChangeAllowed, RMS_Breakdowns.getIsPipeStateChangeAllowed)
+Pipe.setPipeState = Utils.overwrittenFunction(Pipe.setPipeState, RMS_Breakdowns.setPipeState)
+SetPipeStateEvent.run = Utils.overwrittenFunction(SetPipeStateEvent.run, RMS_Breakdowns.runSetPipeStateEvent)
 
 AttacherJoints.onBrake = Utils.overwrittenFunction(AttacherJoints.onBrake, function(self, superFunc, brakePedal)
     local spec = getLoadedSpec(self)
@@ -732,7 +839,18 @@ function RMS_Breakdowns.updateParticulateFilterOverload(vehicle)
     fuelState.isFilterOut = isOut
 end
 
----Sets the torque and speed caps of the AdBlue inducement and the full filter
+local getImplementPtoRpm = PowerConsumer.getMaxPtoRpm
+
+---Tells whether the engine runs itself up for a regeneration at the diagnostic tool, no implement turning
+-- @param table vehicle vehicle
+-- @return boolean isRunningUp true while it does
+local function getIsRunningUp(vehicle)
+    local spec = getLoadedSpec(vehicle)
+    return spec ~= nil and spec.fuelState.isForcedRegeneration and getImplementPtoRpm(vehicle) == 0
+end
+
+---Sets the torque and speed caps of the AdBlue inducement and the full filter, the filter's lifted while the engine runs itself
+-- up for a regeneration at the diagnostic tool
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
@@ -765,7 +883,7 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     local torqueCap = spec.engineTorqueCap
     spec.engineTorqueCap = targetTorque < torqueCap and math.max(torqueCap - torqueStep, targetTorque) or targetTorque
 
-    if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL then
+    if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL and not getIsRunningUp(vehicle) then
         rpmCap = math.min(rpmCap or math.huge, config.PARTICULATE_FILTER.DERATE_RPM)
     end
     local isChanged = spec.engineTorqueCap ~= torqueCap or rpmCap ~= spec.engineRpmCap
@@ -784,11 +902,31 @@ function RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local share = RMS_Thermal.getEngineTorqueFactor(vehicle) * spec.engineTorqueCap * RMS_ElectricDrive.getTractionShare(vehicle)
     local rpmCap = spec.engineRpmCap
-    if rpmCap ~= nil and rpm > rpmCap - 50 then
-        share = share * math.clamp((rpmCap - rpm) / 50, 0, 1)
+    if rpmCap ~= nil and rpm > rpmCap - RPM_CAP_RAMP then
+        share = share * math.clamp((rpmCap - rpm) / RPM_CAP_RAMP, 0, 1)
     end
     return share
 end
+
+---Returns the engine speed the turning implements hold, the run-up of a regeneration left out
+-- @param table vehicle vehicle
+-- @return float rpm engine speed (rpm)
+function RMS_Breakdowns.getImplementHeldRpm(vehicle)
+    local motor = vehicle:getMotor()
+    return getIsRunningUp(vehicle) and motor.minRpm or motor:getRequiredMotorRpmRange()
+end
+
+---
+PowerConsumer.getMaxPtoRpm = Utils.overwrittenFunction(PowerConsumer.getMaxPtoRpm, function(vehicle, superFunc)
+    if not getIsRunningUp(vehicle) then
+        return superFunc(vehicle)
+    end
+    local motor = vehicle:getMotor()
+    -- the AdBlue speed cap stays, below its ramp where the engine still has all its torque
+    local rpm = motor.maxRpm * RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_RPM_SHARE
+    return math.min(rpm, (vehicle.spec_RealisticMechanicalSystems.engineRpmCap or math.huge) - RPM_CAP_RAMP)
+        / motor:getPtoMotorRpmRatio()
+end)
 
 ---
 VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTorqueCurveValue, function(self, superFunc, rpm)
@@ -806,12 +944,42 @@ VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTor
 end)
 
 ---
-VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
-    function(self, superFunc, curGear, ...)
-        if getLoadedSpec(self.vehicle) ~= nil and RMS_ElectricDrive.getTractionShare(self.vehicle) == 0 then
-            return curGear
+VehicleMotor.getTorqueAndSpeedValues = Utils.overwrittenFunction(VehicleMotor.getTorqueAndSpeedValues, function(self, superFunc)
+    local torques, rotationSpeeds = superFunc(self)
+    local spec = getLoadedSpec(self.vehicle)
+    if spec == nil or spec.engineRpmCap == nil then
+        return torques, rotationSpeeds
+    end
+    -- the physics only joins the points it gets, the ramp of the speed cap needs its own two
+    for _, rpm in ipairs({ spec.engineRpmCap - RPM_CAP_RAMP, spec.engineRpmCap }) do
+        local rotationSpeed = rpm * math.pi / 30
+        local index = #rotationSpeeds + 1
+        for i, speed in ipairs(rotationSpeeds) do
+            if speed >= rotationSpeed then
+                index = i
+                break
+            end
         end
-        return superFunc(self, curGear, ...)
+        if rotationSpeeds[index] ~= rotationSpeed then
+            table.insert(rotationSpeeds, index, rotationSpeed)
+            table.insert(torques, index, self:getTorqueCurveValue(rpm))
+        end
+    end
+    return torques, rotationSpeeds
+end)
+
+---
+VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
+    function(self, superFunc, curGear, gears, gearSign, ...)
+        if getLoadedSpec(self.vehicle) ~= nil then
+            -- the game divides by the best power of the gears, none when the limit leaves nothing in the current one
+            local differentialRpm = math.max(self.differentialRotSpeed * gearSign, 0.0001) * 30 / math.pi
+            local clutchRpm = differentialRpm * math.abs(gears[curGear].ratio * self:getGearRatioMultiplier())
+            if RMS_Breakdowns.getTorqueLimit(self.vehicle, clutchRpm) == 0 then
+                return curGear
+            end
+        end
+        return superFunc(self, curGear, gears, gearSign, ...)
     end)
 
 RMS_Breakdowns.EffectApplicators.FUEL_CONSUMPTION_MODIFIER = {
@@ -972,18 +1140,27 @@ end
 -- a ratio a hundred times longer leaves the wheels no drive at all
 VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinMaxGearRatio, function(self, superFunc)
     local minRatio, maxRatio = superFunc(self)
-    local spec = getLoadedSpec(self.vehicle)
+    local vehicle = self.vehicle
+    local spec = getLoadedSpec(vehicle)
     if spec == nil then
         return minRatio, maxRatio
     end
     local effects = spec.activeEffects
 
+    local isDriven = vehicle.isServer and self.lastAcceleratorPedal ~= 0
     local clutchSlip = effects.TRANSMISSION_SLIP_EFFECT
     if clutchSlip ~= nil then
         if clutchSlip.value >= 1 then
+            if isDriven then
+                RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_EFFECT")
+            end
             return minRatio * 100, maxRatio * 100
         end
         local slip = getClutchSlip(self, spec, clutchSlip.value, minRatio)
+        -- the ratio the wheels get against the one asked, below its limit
+        if isDriven and 1 / (1 + slip) < RMS_Config.DIAGNOSTIC.SLIP_LIMIT_RATIO then
+            RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_EFFECT")
+        end
         minRatio, maxRatio = minRatio * (1 + slip), maxRatio * (1 + slip)
     end
 
@@ -991,13 +1168,19 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
     local variatorSlip = effects.CVT_SLIP_EFFECT
     if variatorSlip ~= nil and self.minForwardGearRatio ~= nil then
         if variatorSlip.value >= 1 then
+            if isDriven then
+                RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_EFFECT")
+            end
             return minRatio * 100, maxRatio * 100
         end
         minRatio, isVariatorSlipping = getVariatorSlip(self, spec, variatorSlip.value, minRatio, maxRatio)
+        if isVariatorSlipping and isDriven then
+            RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_EFFECT")
+        end
     end
 
     local longRatio = effects.CVT_MAX_RATIO_MODIFIER
-    local speedFactor = math.min(self.vehicle:getLastSpeed() / (self:getMaximumForwardSpeed() * 3.6 / 2), 1)
+    local speedFactor = math.min(vehicle:getLastSpeed() / (self:getMaximumForwardSpeed() * 3.6 / 2), 1)
     if longRatio ~= nil and self.minForwardGearRatio ~= nil and not isVariatorSlipping and speedFactor > 0.5 then
         minRatio = minRatio + minRatio * longRatio.value * speedFactor
     end
@@ -1007,7 +1190,7 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
         minRatio = minRatio * 1.5
     end
 
-    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(self.vehicle) then
+    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(vehicle) then
         return getDroopRatio(self, spec, minRatio, maxRatio)
     end
     return minRatio, maxRatio
@@ -1048,7 +1231,11 @@ VehicleMotor.applyTargetGear = Utils.overwrittenFunction(VehicleMotor.applyTarge
     local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
     if engagement.status == "ENGAGING" then
         return superFunc(self)
-    elseif effect.value >= 1 then
+    end
+    if vehicle.isServer then
+        RMS_Breakdowns.setEffectSeen(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
+    end
+    if effect.value >= 1 then
         self.targetGear = self.previousGear
         return superFunc(self)
     end
@@ -1112,6 +1299,29 @@ function RMS_Breakdowns.getBreakdownCarryingEffect(spec, effectId)
     return nil
 end
 
+---Marks the breakdowns carrying an effect as seen by their controller, from the stage their lamp lights, on the server
+-- @param table vehicle root vehicle
+-- @param string effectId effect that happened
+function RMS_Breakdowns.setEffectSeen(vehicle, effectId)
+    if vehicle:getMotorState() == MotorState.OFF then
+        return
+    end
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
+        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+        local stage = definition.stages[breakdown.stage]
+        if definition.seenBy == "event" and breakdown.isActive and not spec.seenBreakdowns[breakdownId]
+            and #RMS_Utils.getBranchItems(stage.indicators, breakdown) > 0
+            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
+            for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
+                if effect.id == effectId then
+                    spec.seenBreakdowns[breakdownId] = true
+                end
+            end
+        end
+    end
+end
+
 ---Finds the function a valve fault hits, drawn once and found again on a new chain
 -- @param table vehicle vehicle
 -- @param string effectName effect
@@ -1167,6 +1377,7 @@ RMS_Breakdowns.EffectApplicators.LOADER_CONTROL_EFFECT = {}
 RMS_Breakdowns.EffectApplicators.LIFT_CONTROL_FAILURE = {}
 RMS_Breakdowns.EffectApplicators.HYDRAULIC_FUNCTION_ERRATIC_EFFECT = createHydraulicTargetApplicator("HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
 RMS_Breakdowns.EffectApplicators.HYDRAULIC_FUNCTION_BLOCKED_EFFECT = createHydraulicTargetApplicator("HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
+RMS_Breakdowns.EffectApplicators.ARMREST_FUNCTION_BLOCKED = createHydraulicTargetApplicator("ARMREST_FUNCTION_BLOCKED")
 
 ---Scales the damping of the cab, suspensionParameters[axis] being {spring, damping}
 -- @param table vehicle vehicle
@@ -1186,6 +1397,189 @@ end
 RMS_Breakdowns.EffectApplicators.CAB_DAMPING_MODIFIER = {
     apply = function(vehicle, effect) setCabDamping(vehicle, 1 + effect.value) end,
     remove = function(vehicle) setCabDamping(vehicle, 1) end
+}
+
+---Returns the middle between the foremost and the rearmost wheels: the front axle ahead of it, the rear one behind,
+-- whichever steer (a four wheel steered tractor steers both)
+-- @param table vehicle vehicle
+-- @return float middleZ position along the machine
+local function getAxlesMiddle(vehicle)
+    local front, rear = -math.huge, math.huge
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        front, rear = math.max(front, wheel.physics.positionZ), math.min(rear, wheel.physics.positionZ)
+    end
+    return (front + rear) / 2
+end
+
+---Returns the rear wheels as the front ones ride on them locked: their shortest travel and their spring for their load
+-- @param table vehicle vehicle
+-- @return float? travel shortest travel (m), nil without a rear wheel
+-- @return float stiffness mean spring for the rest load
+local function getRearSuspension(vehicle)
+    local travel, stiffness, count = nil, 0, 0
+    local middleZ = getAxlesMiddle(vehicle)
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        local physics = wheel.physics
+        if physics.positionZ < middleZ and physics.restLoad > 0 then
+            travel = math.min(travel or physics.suspTravel, physics.suspTravel)
+            stiffness = stiffness + physics.spring / physics.restLoad
+            count = count + 1
+        end
+    end
+    return travel, count > 0 and stiffness / count or 0
+end
+
+---Returns how far a front axle fault has let the front axle sink towards its stops
+-- @param table vehicle vehicle
+-- @return float share 0 level, 1 on its stops
+local function getFrontAxleSettleShare(vehicle)
+    local settled = vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_SETTLED
+    if settled == nil then
+        return 0
+    elseif settled.extraData == nil or not settled.extraData.whileParked then
+        return 1
+    end
+    return getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED").appliedShare or 0
+end
+
+---Returns how a front axle fault holds the front axle: free, locked as the rear axle, or sunk towards its stops
+-- @param table vehicle vehicle
+-- @return string state "free", "locked" or how far settled
+function RMS_Breakdowns.getFrontAxleState(vehicle)
+    local share = getFrontAxleSettleShare(vehicle)
+    if share > 0 then
+        return string.format("settled %.0f%%", share * 100)
+    end
+    return vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_LOCKED ~= nil and "locked" or "free"
+end
+
+---Gives the front wheels the suspension of a front axle fault: locked as the rear axle, or settled on its stops
+-- @param table vehicle vehicle
+local function refreshFrontSuspension(vehicle)
+    local isLocked = vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_LOCKED ~= nil
+    local settleShare = getFrontAxleSettleShare(vehicle)
+    local rearTravel, rearStiffness = getRearSuspension(vehicle)
+    local middleZ = getAxlesMiddle(vehicle)
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        local physics = wheel.physics
+        if physics.positionZ > middleZ then
+            physics.rmsSuspTravel = physics.rmsSuspTravel or physics.suspTravel
+            physics.rmsDeltaY = physics.rmsDeltaY or physics.deltaYOriginal
+            local travel, springMultiplier, offset = physics.rmsSuspTravel, 1, physics.rmsDeltaY
+            -- compression at rest (m), the wheel offset keeping the axle at its height
+            local restCompression = physics.rmsSuspTravel - physics.rmsDeltaY
+            if isLocked and rearTravel ~= nil and physics.spring > 0 then
+                travel = math.min(travel, rearTravel)
+                springMultiplier = math.max(1, rearStiffness * physics.restLoad / physics.spring)
+                offset = travel - restCompression / springMultiplier
+            end
+            -- settling, the rest load presses the wheel down its travel by the share, the axle sinking with it
+            if settleShare > 0 then
+                travel = physics.rmsSuspTravel
+                springMultiplier = restCompression / (restCompression + settleShare * (physics.rmsSuspTravel - restCompression))
+                offset = physics.rmsDeltaY
+            end
+            physics.suspTravel = travel
+            physics.deltaYOriginal = offset
+            physics.deltaY = offset + physics.sink
+            physics.rmsSpringFactor = springMultiplier
+            physics:setSuspensionMultipliers(physics.rmsGameSpringMultiplier or 1, physics.dampingMultiplier)
+        end
+    end
+end
+
+---Keeps the spring a front axle fault gives a wheel under the load multiplier of the game
+-- @param table self wheel physics
+-- @param function superFunc original function
+-- @param float? springMultiplier spring multiplier of the game
+-- @param float? dampingMultiplier damping multiplier of the game
+function RMS_Breakdowns.setSuspensionMultipliers(self, superFunc, springMultiplier, dampingMultiplier)
+    self.rmsGameSpringMultiplier = springMultiplier
+    superFunc(self, (springMultiplier or 1) * (self.rmsSpringFactor or 1), dampingMultiplier)
+end
+
+WheelPhysics.setSuspensionMultipliers = Utils.overwrittenFunction(WheelPhysics.setSuspensionMultipliers,
+    RMS_Breakdowns.setSuspensionMultipliers)
+
+local FRONT_AXLE_SHARE_STEP = 0.05
+
+---Returns how far a slow leak has let the front axle sink, as the server sends it to the players
+-- @param table vehicle vehicle
+-- @return float share 0 level, 1 on its stops
+function RMS_Breakdowns.getFrontAxleLeakShare(vehicle)
+    local states = vehicle.spec_RealisticMechanicalSystems.effectStates
+    local state = states ~= nil and states.FRONT_SUSPENSION_SETTLED or nil
+    return state ~= nil and state.appliedShare or 0
+end
+
+---Takes the front axle share the server computed, the front wheels of a player following it
+-- @param table vehicle vehicle
+-- @param float share 0 level, 1 on its stops
+function RMS_Breakdowns.setFrontAxleLeakShare(vehicle, share)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    spec.frontAxleLeakShare = share
+    if spec.activeEffects ~= nil and spec.activeEffects.FRONT_SUSPENSION_SETTLED ~= nil then
+        local state = getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED")
+        if state.appliedShare ~= share then
+            state.appliedShare = share
+            refreshFrontSuspension(vehicle)
+        end
+    end
+end
+
+---Sends the front axle share to the players, from the server
+-- @param table vehicle vehicle
+local function sendFrontAxleLeakShare(vehicle)
+    RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.DRIVETRAIN)
+end
+
+---Lets a slowly leaking front axle sink once the engine and its pump stop, and the pump level it again once the brake releases, on the server
+-- @param table vehicle vehicle
+-- @param float dt time of the step (ms)
+local function updateSettledFrontAxle(vehicle, dt)
+    local settled = vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_SETTLED
+    -- past the slow leak the axle stays on its stops: nothing more to compute
+    if not vehicle.isServer or settled == nil or settled.extraData == nil or not settled.extraData.whileParked then
+        return
+    end
+    local state = getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED")
+    local config = RMS_Config.DRIVETRAIN
+    local share = state.settleShare or 0
+    if not vehicle:getIsMotorStarted() then
+        share = math.min(share + dt / config.FRONT_SUSPENSION_SETTLE_MS, 1)
+    elseif not RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) then
+        share = math.max(share - dt / config.FRONT_SUSPENSION_LEVEL_MS, 0)
+    end
+    state.settleShare = share
+    -- the wheel is set again by steps, as the game does for its axles
+    local applied = state.appliedShare or 0
+    if math.abs(share - applied) >= FRONT_AXLE_SHARE_STEP or share ~= applied and (share == 0 or share == 1) then
+        state.appliedShare = share
+        refreshFrontSuspension(vehicle)
+        sendFrontAxleLeakShare(vehicle)
+    end
+end
+
+RMS_Breakdowns.EffectApplicators.FRONT_SUSPENSION_LOCKED = { apply = refreshFrontSuspension, remove = refreshFrontSuspension }
+RMS_Breakdowns.EffectApplicators.FRONT_SUSPENSION_SETTLED = {
+    apply = function(vehicle, _, _, noSideNotifications)
+        local state = getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED")
+        if not vehicle.isServer then
+            -- a player follows the share the server sent
+            state.appliedShare = vehicle.spec_RealisticMechanicalSystems.frontAxleLeakShare
+        elseif state.settleShare == nil and noSideNotifications and not vehicle:getIsMotorStarted() then
+            -- a machine loads with its engine off, its pump stopped long since: its front axle already sits low
+            state.settleShare, state.appliedShare = 1, 1
+        end
+        startFrameUpdate(vehicle, "FRONT_SUSPENSION_SETTLED", updateSettledFrontAxle)
+        refreshFrontSuspension(vehicle)
+        sendFrontAxleLeakShare(vehicle)
+    end,
+    remove = function(vehicle)
+        stopFrameUpdate(vehicle, "FRONT_SUSPENSION_SETTLED")
+        refreshFrontSuspension(vehicle)
+        sendFrontAxleLeakShare(vehicle)
+    end
 }
 
 ---Tells whether an implement is folded on its transport locks
@@ -1291,12 +1685,22 @@ local function getErraticShare(effect)
     return isFlowing and 1 + effect.value or 0
 end
 
+---Marks the valve fault of a function as seen when the function is worked, on the server
+-- @param table rootVehicle root vehicle
+-- @param boolean isWorked true while the function hit is worked
+-- @param string effectId effect of the valve fault
+local function setHydraulicTargetSeen(rootVehicle, isWorked, effectId)
+    if isWorked and rootVehicle.isServer then
+        RMS_Breakdowns.setEffectSeen(rootVehicle, effectId)
+    end
+end
+
 ---Returns the share of its speed a lift joint moves at under the faults
 -- @param table joint attacher joint
 -- @param table faults hydraulic faults of the machine
 -- @return float share share of the speed
 local function getLiftJointShare(joint, faults)
-    if faults.isLiftFailed or joint == faults.blocked then
+    if faults.isLiftFailed or joint == faults.blocked or joint == faults.armrestBlocked then
         return 0
     end
     local share = joint.moveDown and 1 or faults.raise
@@ -1322,6 +1726,7 @@ function RMS_Breakdowns.applyHydraulicDamageToAttacher(self, superFunc, dt, ...)
     local effects = spec.activeEffects
     local faults = { raise = getHydraulicSpeedShare(rootVehicle, effects),
         isLiftFailed = effects.LIFT_CONTROL_FAILURE ~= nil, blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT"),
+        armrestBlocked = getHydraulicTarget(spec, "ARMREST_FUNCTION_BLOCKED"),
         erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT"),
         erraticShare = getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT) }
 
@@ -1355,6 +1760,26 @@ function RMS_Breakdowns.applyHydraulicDamageToAttacher(self, superFunc, dt, ...)
     return result
 end
 
+---Marks the valve fault of a lift as seen when the driver works the lift
+-- @param table self vehicle
+-- @param function superFunc original function
+-- @param integer jointDescIndex attacher joint
+-- @param boolean moveDown true to lower it
+-- @param any ... further arguments of the game's function
+-- @return boolean success what the game's function returns
+function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDown, ...)
+    local rootVehicle = self:getRootVehicle()
+    local spec = getLoadedSpec(rootVehicle)
+    local joint = self.spec_attacherJoints.attacherJoints[jointDescIndex]
+    if spec ~= nil and joint ~= nil then
+        local isWorked = joint.allowsLowering and joint.moveDown ~= moveDown
+        for _, effectId in ipairs({ "HYDRAULIC_FUNCTION_ERRATIC_EFFECT", "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", "ARMREST_FUNCTION_BLOCKED" }) do
+            setHydraulicTargetSeen(rootVehicle, isWorked and joint == getHydraulicTarget(spec, effectId), effectId)
+        end
+    end
+    return superFunc(self, jointDescIndex, moveDown, ...)
+end
+
 ---Slows or stops the hydraulic cylinders by the faults of the machine
 -- @param table self vehicle
 -- @param function superFunc original function
@@ -1372,6 +1797,7 @@ function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ..
     local speed = getHydraulicSpeedShare(rootVehicle, effects)
     local erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
     local blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
+    local armrestBlocked = getHydraulicTarget(spec, "ARMREST_FUNCTION_BLOCKED")
     local loader = effects.LOADER_CONTROL_EFFECT
     local stockSpeeds = {}
     for _, tool in ipairs(self.spec_cylindered.movingTools) do
@@ -1379,8 +1805,13 @@ function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ..
             local share = speed
             if tool == erratic then
                 share = share * getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT)
+                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
             end
             if tool == blocked then
+                share = 0
+                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
+            end
+            if tool == armrestBlocked then
                 share = 0
             end
             if loader ~= nil and RMS_Utils.getIsLoaderMovingTool(tool) then
@@ -1403,7 +1834,9 @@ function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ..
     return result
 end
 
----Slows the attacher joint an implement steers by the pump faults
+---Slows the attacher joint an implement steers by the pump faults; gives the joint, before the game divides by them, a
+-- range and a time to move in: an implement whose raised and lowered heights are equal leaves the joint a time of zero
+-- (AttacherJoints.lua:1060), which the height of the next one divides by (AttacherJointControl.lua:279-280)
 -- @param table self vehicle
 -- @param function superFunc original function
 -- @param float dt time since the last call (ms)
@@ -1412,7 +1845,18 @@ end
 function RMS_Breakdowns.applyHydraulicDamageToAttacherJointControl(self, superFunc, dt, ...)
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
-    local joint = self.spec_attacherJointControl.jointDesc
+    local controlSpec = self.spec_attacherJointControl
+    local joint = controlSpec.jointDesc
+    if joint ~= nil and controlSpec.heightTargetAlpha ~= -1 then
+        local range = math.abs(joint.upperAlpha - joint.lowerAlpha)
+        if range == 0 then
+            -- no height left to move to
+            controlSpec.heightTargetAlpha = -1
+        elseif not (joint.moveTime > 0) then
+            -- the time the game gives the joint for this implement
+            joint.moveTime = joint.moveDefaultTime * range
+        end
+    end
     local share = spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.activeEffects) or 1
     if share == 1 or joint == nil then
         return superFunc(self, dt, ...)
@@ -1449,6 +1893,7 @@ function RMS_Breakdowns.applyHydraulicDamageToHammer(self, superFunc, ...)
 end
 
 AttacherJoints.onUpdateTick = Utils.overwrittenFunction(AttacherJoints.onUpdateTick, RMS_Breakdowns.applyHydraulicDamageToAttacher)
+AttacherJoints.setJointMoveDown = Utils.overwrittenFunction(AttacherJoints.setJointMoveDown, RMS_Breakdowns.setJointMoveDown)
 Cylindered.onUpdate = Utils.overwrittenFunction(Cylindered.onUpdate, RMS_Breakdowns.applyHydraulicDamageToCylindered)
 AttacherJointControl.onUpdate = Utils.overwrittenFunction(AttacherJointControl.onUpdate,
     RMS_Breakdowns.applyHydraulicDamageToAttacherJointControl)
@@ -1698,11 +2143,12 @@ end
 -- @return boolean isTakenUp true while they take it up
 local function getIsFrontDriveTakenUp(vehicle, noise, dt)
     local direction = vehicle:getLastSpeed() > 0.5 and vehicle.movingDirection or 0
-    if direction ~= 0 and direction ~= (noise.direction or 0) and RMS_Drivetrain.getIsFrontAxleDriven(vehicle) then
+    local isDriven = RMS_Drivetrain.getIsFrontAxleDriven(vehicle)
+    if direction ~= 0 and direction ~= (noise.direction or 0) and isDriven then
         noise.loadedFor = CLUNK_LOAD_MS
     end
     noise.direction = direction
-    noise.loadedFor = math.max((noise.loadedFor or 0) - dt, 0)
+    noise.loadedFor = isDriven and math.max((noise.loadedFor or 0) - dt, 0) or 0
     return noise.loadedFor > 0
 end
 
@@ -1833,12 +2279,8 @@ local function createEngineNoiseEffectApplicator(effectName, sampleName, gateNam
             return
         end
 
-        local crankRpm = 0
-        if not spec.isElectricVehicle then
-            crankRpm = crankSpeed * RMS_Config.ELECTRICAL.CRANKING_RPM
-        end
         local motor = vehicle:getMotor()
-        local reading = readNoiseCause(vehicle, motor, gateName, crankRpm, dt)
+        local reading = readNoiseCause(vehicle, motor, gateName, RMS_Electrical.getCrankingRpm(vehicle, crankSpeed), dt)
         local volume = math.clamp(spec.activeEffects[effectName].value, 0, 2)
         local gate = 1
         if gateName ~= nil then
@@ -2011,6 +2453,7 @@ local function updatePressureDrop(vehicle, dt)
         drop.timer = math.max(drop.timer - dt, 0)
     elseif vehicle.isServer and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value) then
         drop.timer = math.max(effect.extraData.duration - dt, 0)
+        RMS_Breakdowns.setEffectSeen(vehicle, "CVT_PRESSURE_DROP_CHANCE")
     end
 end
 
@@ -2048,13 +2491,15 @@ RMS_Breakdowns.WORK_STOP_MESSAGES = {
     PTO_AUTO_DISENGAGE_CHANCE = "rms_breakdowns_pto_auto_disengage_message",
     FRONT_PTO_AUTO_DISENGAGE_CHANCE = "rms_breakdowns_front_pto_auto_disengage_message",
     HARVEST_BLOCKAGE_CHANCE = "rms_breakdowns_harvest_blockage_message",
+    METAL_DETECTOR_TRIP_CHANCE = "rms_breakdowns_metal_detector_trip_message",
     HARVEST_FAILURE = "rms_breakdowns_harvest_failure_message"
 }
 
--- the shaft monitor of a harvester sounds as an organ stops or slows
-RMS_Breakdowns.SHAFT_ALARMS = { HARVEST_BLOCKAGE_CHANCE = true, HARVEST_FAILURE = true, CHOPPER_FAILURE = true }
+-- a harvester sounds as an organ stops or slows
+RMS_Breakdowns.SHAFT_ALARMS = { HARVEST_BLOCKAGE_CHANCE = true, METAL_DETECTOR_TRIP_CHANCE = true, HARVEST_FAILURE = true,
+    CHOPPER_FAILURE = true }
 
----Sounds the shaft speed alarm in the cab of a harvester
+---Sounds the alarm in the cab of a harvester
 -- @param table vehicle vehicle
 function RMS_Breakdowns.soundShaftAlarm(vehicle)
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.alarm)
@@ -2074,6 +2519,7 @@ local function createPtoDropApplicator(effectName, side)
         if vehicle.isServer and spec.year >= PTO_DROP_FIRST_YEAR and RMS_Utils.getConnectedPtoData(vehicle, side).isActive
             and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value / 60) then
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
+            RMS_Breakdowns.setEffectSeen(vehicle, effectName)
             showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectName], 4000)
             RMS_EffectSyncEvent.send(vehicle, effectName, "DISENGAGED")
         end
@@ -2093,6 +2539,10 @@ local function createPtoFailureApplicator(effectName, side)
     -- @param table vehicle vehicle
     local function update(vehicle)
         if vehicle.isServer then
+            -- the shaft asked to turn stays still
+            if RMS_Utils.getConnectedPtoData(vehicle, side).isActive then
+                RMS_Breakdowns.setEffectSeen(vehicle, effectName)
+            end
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
         end
     end
@@ -2129,26 +2579,36 @@ RMS_Breakdowns.EffectApplicators.HARVEST_GRAIN_LOSS = {
     remove = function(vehicle) setThreshingLoss(vehicle, 0) end
 }
 
----Blocks the harvest by chance while crop feeds the machine, the effect value a mean time in minutes
--- @param table vehicle vehicle
--- @param float dt time of the step (ms)
-local function updateHarvestBlockage(vehicle, dt)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local state = spec.harvestState
-    if vehicle.isServer and vehicle:getIsTurnedOn() and state ~= nil and (state.tonPerHour or 0) > 0
-        and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, spec.activeEffects.HARVEST_BLOCKAGE_CHANCE.value) then
-        vehicle:setIsTurnedOn(false)
-        RealisticMechanicalSystems.onHeaderBlocked(vehicle)
-        RMS_Breakdowns.soundShaftAlarm(vehicle)
-        showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES.HARVEST_BLOCKAGE_CHANCE, 4000)
-        RMS_EffectSyncEvent.send(vehicle, "HARVEST_BLOCKAGE_CHANCE", "BLOCKED")
+---Creates the applicator stopping the harvest by chance while crop feeds the machine, the effect value a mean time in minutes
+-- @param string effectName effect
+-- @param boolean isBlockage true when the crop blocks the machine
+-- @return table applicator apply and remove
+local function createHarvestStopApplicator(effectName, isBlockage)
+    ---Stops the harvest by chance
+    -- @param table vehicle vehicle
+    -- @param float dt time of the step (ms)
+    local function update(vehicle, dt)
+        local spec = vehicle.spec_RealisticMechanicalSystems
+        local state = spec.harvestState
+        if vehicle.isServer and vehicle:getIsTurnedOn() and state ~= nil and (state.tonPerHour or 0) > 0
+            and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, spec.activeEffects[effectName].value) then
+            vehicle:setIsTurnedOn(false)
+            if isBlockage then
+                RealisticMechanicalSystems.onHeaderBlocked(vehicle)
+            end
+            RMS_Breakdowns.soundShaftAlarm(vehicle)
+            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectName], 4000)
+            RMS_EffectSyncEvent.send(vehicle, effectName, "STOPPED")
+        end
     end
+    return {
+        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+    }
 end
 
-RMS_Breakdowns.EffectApplicators.HARVEST_BLOCKAGE_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "HARVEST_BLOCKAGE_CHANCE", updateHarvestBlockage) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "HARVEST_BLOCKAGE_CHANCE") end
-}
+RMS_Breakdowns.EffectApplicators.HARVEST_BLOCKAGE_CHANCE = createHarvestStopApplicator("HARVEST_BLOCKAGE_CHANCE", true)
+RMS_Breakdowns.EffectApplicators.METAL_DETECTOR_TRIP_CHANCE = createHarvestStopApplicator("METAL_DETECTOR_TRIP_CHANCE", false)
 
 ---Stops the harvest on the alarm as the organ breaks
 -- @param table vehicle vehicle
@@ -2274,15 +2734,105 @@ end
 
 Combine.actionEventToggleChopper = Utils.overwrittenFunction(Combine.actionEventToggleChopper, RMS_Breakdowns.actionEventToggleChopper)
 
----Returns why a turn on is refused: a broken harvest or a PTO engagement that slips
+---Tells whether a vehicle is on the ISOBUS of the machine that tows it: its ISOBUS cable plugged into a socket of that machine, into the socket of an implement on that bus, or laid along other implements whose own cables go on towards one of them
+-- @param table vehicle vehicle
+-- @param table rootVehicle machine that tows it
+-- @param table? followed vehicles already followed, against a loop
+-- @return boolean isOnBus true when it is
+local function getIsOnIsobus(vehicle, rootVehicle, followed)
+    if vehicle == rootVehicle then
+        return true
+    end
+    followed = followed or {}
+    local spec = vehicle.spec_connectionHoses
+    if spec == nil or followed[vehicle] then
+        return false
+    end
+    followed[vehicle] = true
+    for _, hose in ipairs(spec.hoseNodes) do
+        if hose.type ~= nil and string.lower(hose.type) == "isobus" then
+            local target, owner, laid = hose.targetHose, hose.connectedObject, {}
+            -- a cable laid along an implement goes on with the hose that implement lays towards its own machine
+            while target ~= nil and target.isSkipNode and not laid[target] do
+                laid[target] = true
+                local laidHose = target.parentHose
+                target = laidHose ~= nil and laidHose.targetHose or nil
+                owner = laidHose ~= nil and laidHose.connectedObject or nil
+            end
+            if target ~= nil and not target.isSkipNode and owner ~= nil and getIsOnIsobus(owner, rootVehicle, followed) then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+---Tells whether a vehicle carries an ISOBUS cable, plugged or not
+-- @param table vehicle vehicle
+-- @return boolean hasCable true when it does
+local function getHasIsobusCable(vehicle)
+    local spec = vehicle.spec_connectionHoses
+    for _, hose in ipairs(spec ~= nil and spec.hoseNodes or {}) do
+        if hose.type ~= nil and string.lower(hose.type) == "isobus" then
+            return true
+        end
+    end
+    return false
+end
+
+---Returns why a machine may not be turned on, whatever asks for it: a broken harvest, a dead ISOBUS it is on, or a failed
+-- header clutch
+-- @param table vehicle vehicle turned on
+-- @param table rootVehicle root vehicle
+-- @param table effects active effects of the root vehicle
+-- @return string? reason l10n key, nil when not blocked
+local function getTurnOnBlock(vehicle, rootVehicle, effects)
+    if vehicle == rootVehicle then
+        if effects.HARVEST_FAILURE ~= nil then
+            return "rms_breakdowns_harvest_failure_message"
+        end
+        -- the game threshes only with its header turning: a failed header clutch holds the harvester too
+        local combine = vehicle.spec_combine
+        if effects.HEADER_ENGAGE_BLOCKED ~= nil and combine ~= nil then
+            for cutter, _ in pairs(combine.attachedCutters) do
+                if cutter ~= vehicle and cutter.spec_cutter ~= nil then
+                    return "rms_breakdowns_header_engage_blocked_message"
+                end
+            end
+        end
+        return nil
+    end
+    if effects.ISOBUS_IMPLEMENT_BLOCKED ~= nil and getIsOnIsobus(vehicle, rootVehicle) then
+        return "rms_breakdowns_isobus_blocked_message"
+    end
+    if effects.HEADER_ENGAGE_BLOCKED ~= nil and vehicle.spec_cutter ~= nil then
+        return "rms_breakdowns_header_engage_blocked_message"
+    end
+    return nil
+end
+
+---Warns the driver who asked for a turn on that it is refused, once a request
+-- @param table rootVehicle root vehicle
+-- @param table spec RMS specialization of the root vehicle
+-- @param string refusal l10n key
+local function warnTurnOnRefusal(rootVehicle, spec, refusal)
+    local attempt = spec.turnOnAttempt
+    if attempt ~= nil and not attempt.isWarned then
+        attempt.isWarned = true
+        showWarning(rootVehicle, refusal, 4000)
+    end
+end
+
+---Returns why a turn on is refused: a broken harvest, a dead ISOBUS, a failed header clutch or a PTO engagement that slips
 -- @param table vehicle vehicle turned on
 -- @param table rootVehicle root vehicle
 -- @param table spec RMS specialization of the root vehicle
 -- @return string? reason l10n key, nil when not refused
 local function getTurnOnRefusal(vehicle, rootVehicle, spec)
     local effects = spec.activeEffects
-    if vehicle == rootVehicle and effects.HARVEST_FAILURE ~= nil then
-        return "rms_breakdowns_harvest_failure_message"
+    local block = getTurnOnBlock(vehicle, rootVehicle, effects)
+    if block ~= nil then
+        return block
     end
     local attempt, engagement = spec.turnOnAttempt, effects.PTO_ENGAGEMENT_BLOCKED_CHANCE
     if engagement == nil or attempt == nil or not RMS_Utils.getConnectedPtoData(rootVehicle, "rear").connectedVehicles[vehicle] then
@@ -2290,6 +2840,9 @@ local function getTurnOnRefusal(vehicle, rootVehicle, spec)
     end
     if attempt.isRefused == nil then
         attempt.isRefused = math.random() < engagement.value
+        if attempt.isRefused then
+            RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_ENGAGEMENT_BLOCKED_CHANCE")
+        end
     end
     return attempt.isRefused and "rms_breakdowns_pto_engagement_blocked_message" or nil
 end
@@ -2310,11 +2863,7 @@ function RMS_Breakdowns.getCanBeTurnedOn(vehicle, superFunc)
     if refusal == nil then
         return canBeTurnedOn, warning
     end
-    local attempt = spec.turnOnAttempt
-    if attempt ~= nil and not attempt.isWarned then
-        attempt.isWarned = true
-        showWarning(rootVehicle, refusal, 4000)
-    end
+    warnTurnOnRefusal(rootVehicle, spec, refusal)
     return false, warning
 end
 
@@ -2354,25 +2903,226 @@ function RMS_Breakdowns.actionControllerTurnOnEvent(vehicle, superFunc, directio
     return withTurnOnAttempt(vehicle, function() return superFunc(vehicle, direction) end)
 end
 
----Keeps a PTO turning when its worn clutch does not release
+-- the machine whose turn on the network event under way carries
+local networkTurnOnVehicle = nil
+
+---Returns the machine an implement, or the implement carrying it, is being hitched to, from the first step of the hitch
+-- until its cables are plugged
+-- @param table vehicle vehicle
+-- @return table? hitchRoot root vehicle of the machine it is hitched to, nil when no hitch is under way
+local function getHitchRoot(vehicle)
+    if vehicle.rmsHitchRoot ~= nil then
+        return vehicle.rmsHitchRoot
+    end
+    local attacherVehicle = vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() or nil
+    return attacherVehicle ~= nil and getHitchRoot(attacherVehicle) or nil
+end
+
+---Tells whether a turn on asked during a hitch waits for its end: a machine that a dead ISOBUS or a failed header clutch of
+-- the machine it is hitched to may block, its cables not yet plugged
+-- @param table vehicle vehicle
+-- @return boolean isHeld true when it waits
+local function getIsTurnOnHeld(vehicle)
+    local canBeBlocked = vehicle.spec_cutter ~= nil or getHasIsobusCable(vehicle)
+    local hitchRoot = canBeBlocked and getHitchRoot(vehicle) or nil
+    local spec = hitchRoot ~= nil and getLoadedSpec(hitchRoot) or nil
+    return spec ~= nil and (spec.activeEffects.ISOBUS_IMPLEMENT_BLOCKED ~= nil or spec.activeEffects.HEADER_ENGAGE_BLOCKED ~= nil)
+end
+
+---Refuses the turn on of a machine blocked by a dead ISOBUS or a failed header clutch, whatever asks for it (the driver,
+-- the machine that drives it, a seeder its tank): the server judges every order, a player every order of its own and
+-- obeys the server's; keeps a PTO turning when its worn clutch does not release
 -- @param table vehicle vehicle
 -- @param function superFunc original function
 -- @param boolean isTurnedOn new state
--- @param boolean? noEventSend true when the change came over the network
+-- @param boolean? noEventSend true when the change came over the network or from the machine that drives it
 -- @return any ... what the game's function returns
 function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSend)
+    if not isTurnedOn then
+        -- an order to stop cancels a turn on still waiting for the end of the hitch
+        vehicle.rmsHeldTurnOn = nil
+    end
     local rootVehicle = vehicle.rootVehicle
     local spec = getLoadedSpec(rootVehicle)
+    local isStart = isTurnedOn and spec ~= nil and not vehicle:getIsTurnedOn()
+    local block = isStart and getTurnOnBlock(vehicle, rootVehicle, spec.activeEffects) or nil
+    if block ~= nil and (vehicle.isServer or vehicle ~= networkTurnOnVehicle) then
+        warnTurnOnRefusal(rootVehicle, spec, block)
+        if vehicle.isServer and noEventSend then
+            -- players who did not know the fault yet turned it on already: they turn it off again
+            g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, false), nil, nil, vehicle)
+        end
+        return
+    end
+    if isTurnedOn and not vehicle:getIsTurnedOn() and (vehicle.isServer or vehicle ~= networkTurnOnVehicle) and getIsTurnOnHeld(vehicle) then
+        -- asked during its hitch, before its cable is plugged: it waits for the end of the hitch, and starts only if allowed
+        vehicle.rmsHeldTurnOn = { noEventSend = noEventSend, isAsked = spec ~= nil and spec.turnOnAttempt ~= nil }
+        return
+    end
     local stuck = spec ~= nil and spec.activeEffects.PTO_STUCK_ENGAGED_CHANCE or nil
     if stuck ~= nil and not isTurnedOn and not noEventSend and vehicle:getIsTurnedOn() and rootVehicle:getIsMotorStarted()
         and RMS_Utils.getConnectedPtoData(rootVehicle, "rear").connectedVehicles[vehicle] and math.random() < stuck.value then
+        RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_STUCK_ENGAGED_CHANCE")
         showWarning(rootVehicle, "rms_breakdowns_pto_stuck_engaged_message", 4000)
         return
     end
-    return superFunc(vehicle, isTurnedOn, noEventSend)
+    local result = superFunc(vehicle, isTurnedOn, noEventSend)
+    if isStart and vehicle ~= rootVehicle and vehicle.isServer and noEventSend and vehicle ~= networkTurnOnVehicle and vehicle:getIsTurnedOn()
+        and (vehicle.spec_cutter ~= nil or getIsOnIsobus(vehicle, rootVehicle)) then
+        -- players who still knew a fault just repaired refused it from their machine that drives it: they turn it on
+        g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, true), nil, nil, vehicle)
+    end
+    return result
 end
 
+---Refuses on the server, before passing it on to the other players, the turn on a player asks for a blocked machine; tells
+-- the turn on which machine a network event carries while it runs: a player obeys the order the server sent
+-- @param table event turn on event of the game
+-- @param function superFunc original function
+-- @param table connection connection the event came from
+-- @return any ... what the game's function returns
+function RMS_Breakdowns.runSetTurnedOnEvent(event, superFunc, connection)
+    local vehicle = event.object
+    if not connection:getIsServer() and event.isTurnedOn and vehicle ~= nil and not vehicle:getIsTurnedOn() then
+        local rootVehicle = vehicle.rootVehicle
+        local spec = getLoadedSpec(rootVehicle)
+        if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.activeEffects) ~= nil then
+            g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, false), nil, nil, vehicle)
+            return
+        end
+    end
+    local previous = networkTurnOnVehicle
+    networkTurnOnVehicle = event.object
+    local result = superFunc(event, connection)
+    networkTurnOnVehicle = previous
+    return result
+end
+
+---Lets the turn ons held during a hitch through the turn on, the cables now plugged, or drops them when the hitch ends
+-- @param table vehicle vehicle
+-- @param boolean isReleased true to let them through, false to drop them
+local function releaseHeldTurnOns(vehicle, isReleased)
+    local held = vehicle.rmsHeldTurnOn
+    vehicle.rmsHeldTurnOn = nil
+    if held ~= nil and isReleased and not vehicle:getIsTurnedOn() then
+        local function turnOn() return vehicle:setIsTurnedOn(true, held.noEventSend) end
+        -- a turn on the driver asked is still his request: a refusal tells him why
+        if held.isAsked then
+            withTurnOnAttempt(vehicle, turnOn)
+        else
+            turnOn()
+        end
+    end
+    for _, attached in ipairs(vehicle.getAttachedImplements ~= nil and vehicle:getAttachedImplements() or {}) do
+        if attached.object ~= nil then
+            releaseHeldTurnOns(attached.object, isReleased)
+        end
+    end
+end
+
+---Turns off a machine and the implements it carries that a dead ISOBUS or a failed header clutch blocks, on each machine
+-- of the game; the server sends the state it keeps
+-- @param table vehicle vehicle
+-- @param table rootVehicle root vehicle
+-- @param table effects active effects of the root vehicle
+local function settleAttachedTurnOn(vehicle, rootVehicle, effects)
+    if vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn() then
+        if getTurnOnBlock(vehicle, rootVehicle, effects) ~= nil then
+            -- turned off as the game does it, past a stuck PTO, which only holds against the driver
+            vehicle:setIsTurnedOn(false, true)
+            if vehicle.isServer then
+                g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, false), nil, nil, vehicle)
+            end
+        elseif vehicle.isServer and (vehicle.spec_cutter ~= nil or getIsOnIsobus(vehicle, rootVehicle)) then
+            -- players who still knew a fault just repaired turned it off: they turn it on again
+            g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, true), nil, nil, vehicle)
+        end
+    end
+    for _, attached in ipairs(vehicle.getAttachedImplements ~= nil and vehicle:getAttachedImplements() or {}) do
+        if attached.object ~= nil then
+            settleAttachedTurnOn(attached.object, rootVehicle, effects)
+        end
+    end
+end
+
+---Marks an implement as being hitched from the first step of its hitch: a turn on asked before its cables are plugged waits
+-- @param table vehicle implement hitched
+-- @param function superFunc original function
+-- @param table attacherVehicle machine it is hitched to
+-- @param integer inputJointDescIndex input attacher joint of the implement
+-- @param integer jointDescIndex attacher joint of the machine
+-- @param boolean? loadFromSavegame true when attached by the loading of a game
+-- @return any result what the game's function returns
+function RMS_Breakdowns.preAttach(vehicle, superFunc, attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
+    vehicle.rmsHitchRoot = attacherVehicle.rootVehicle
+    return superFunc(vehicle, attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
+end
+
+---Ends the hitch, its cables plugged: lets the turn ons held through the turn on, which refuses a blocked implement without
+-- it starting even for a moment; as a last guard turns off a blocked machine of the combination still running, which the
+-- game turned off when it was detached
+-- @param table vehicle machine the implement is attached to
+-- @param function superFunc original function
+-- @param table implement attached implement of the game
+-- @return any result what the game's function returns
+function RMS_Breakdowns.postAttachImplement(vehicle, superFunc, implement)
+    local isDone, result = pcall(superFunc, vehicle, implement)
+    local object = implement.object
+    if object ~= nil then
+        object.rmsHitchRoot = nil
+        releaseHeldTurnOns(object, true)
+        local rootVehicle = vehicle.rootVehicle
+        local spec = getLoadedSpec(rootVehicle)
+        if spec ~= nil and not implement.loadFromSavegame then
+            settleAttachedTurnOn(object, rootVehicle, spec.activeEffects)
+        end
+    end
+    if not isDone then
+        error(result, 0)
+    end
+    return result
+end
+
+---Ends a hitch the detach interrupts, its held turn ons dropped: a detached implement stays off
+-- @param table vehicle implement detached
+-- @param function superFunc original function
+-- @param table attacherVehicle machine it was attached to
+-- @param table implement attached implement of the game
+-- @return any result what the game's function returns
+function RMS_Breakdowns.preDetach(vehicle, superFunc, attacherVehicle, implement)
+    vehicle.rmsHitchRoot = nil
+    releaseHeldTurnOns(vehicle, false)
+    return superFunc(vehicle, attacherVehicle, implement)
+end
+
+---Stops a helper at field work whose machine must run and may not: a broken harvest, a dead ISOBUS or a failed header clutch, instead of
+-- driving the field without working (TurnOnVehicle lets it go on when the implement may not be turned on)
+-- @param table vehicle vehicle
+-- @param function superFunc original function
+-- @param boolean isTurning true while the helper turns
+-- @return boolean canContinue true when the helper may go on
+-- @return boolean? stopAI true to stop the helper
+-- @return table? stopReason message of the stop
+function RMS_Breakdowns.getCanAIImplementContinueWork(vehicle, superFunc, isTurning)
+    local canContinue, stopAI, stopReason = superFunc(vehicle, isTurning)
+    if not canContinue or not vehicle:getAIRequiresTurnOn() or not vehicle:getIsAIImplementInLine() or vehicle:getIsTurnedOn() then
+        return canContinue, stopAI, stopReason
+    end
+    local rootVehicle = vehicle.rootVehicle
+    local spec = getLoadedSpec(rootVehicle)
+    if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.activeEffects) ~= nil then
+        return false, true, AIMessageErrorVehicleBroken.new()
+    end
+    return canContinue, stopAI, stopReason
+end
+
+TurnOnVehicle.getCanAIImplementContinueWork = Utils.overwrittenFunction(TurnOnVehicle.getCanAIImplementContinueWork,
+    RMS_Breakdowns.getCanAIImplementContinueWork)
+Attachable.preAttach = Utils.overwrittenFunction(Attachable.preAttach, RMS_Breakdowns.preAttach)
+AttacherJoints.postAttachImplement = Utils.overwrittenFunction(AttacherJoints.postAttachImplement, RMS_Breakdowns.postAttachImplement)
+Attachable.preDetach = Utils.overwrittenFunction(Attachable.preDetach, RMS_Breakdowns.preDetach)
 TurnOnVehicle.getCanBeTurnedOn = Utils.overwrittenFunction(TurnOnVehicle.getCanBeTurnedOn, RMS_Breakdowns.getCanBeTurnedOn)
+SetTurnedOnEvent.run = Utils.overwrittenFunction(SetTurnedOnEvent.run, RMS_Breakdowns.runSetTurnedOnEvent)
 TurnOnVehicle.setIsTurnedOn = Utils.overwrittenFunction(TurnOnVehicle.setIsTurnedOn, RMS_Breakdowns.setIsTurnedOn)
 TurnOnVehicle.actionEventTurnOn = Utils.overwrittenFunction(TurnOnVehicle.actionEventTurnOn, RMS_Breakdowns.actionEventTurnOn)
 TurnOnVehicle.actionEventTurnOnAll = Utils.overwrittenFunction(TurnOnVehicle.actionEventTurnOnAll, RMS_Breakdowns.actionEventTurnOn)
@@ -2443,6 +3193,7 @@ end
 -- @param float duration duration sent to the clients (ms)
 local function startShiftGrind(vehicle, grind, duration)
     grind.status, grind.timer = "FAILED", 0
+    RMS_Breakdowns.setEffectSeen(vehicle, "GEAR_SHIFT_FAILURE_CHANCE")
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.transmissionShiftFailed)
     RMS_EffectSyncEvent.send(vehicle, "GEAR_SHIFT_FAILURE_CHANCE", "FAILED", duration)
 end
@@ -2572,8 +3323,6 @@ RMS_Breakdowns.EffectApplicators.LIGHTS_FLICKER_CHANCE = {
     remove = function(vehicle) stopFrameUpdate(vehicle, "LIGHTS_FLICKER_CHANCE") end
 }
 
-RMS_Breakdowns.EffectApplicators.EMPTY_EFFECT = {}
-
 ---Returns the text refusing a start
 -- @param table vehicle vehicle
 -- @return string? reason text key, nil when nothing of the kind stands in the way
@@ -2598,15 +3347,12 @@ function RMS_Breakdowns.getMotorNotAllowedWarning(self, superFunc)
     local reason = nil
     -- warnings stack; the run check shows the service one
     if spec.isExcludedVehicle or not self:isUnderService() then
-        reason = RMS_Breakdowns.getStartBlockReason(self)
+        reason = RMS_Breakdowns.getStartBlockReason(self) or RMS_Electrical.getDeadBatteryWarning(self)
     end
     return reason ~= nil and g_i18n:getText(reason) or RMS_AdBlue.callWithoutTank(self, superFunc)
 end
 
----Tells whether the engine may run, the key handing its start to RMS
--- @param table self vehicle
--- @param function superFunc original function
--- @return boolean canRun true when it may run
+---
 function RMS_Breakdowns.getCanMotorRun(self, superFunc)
     local spec = self.spec_RealisticMechanicalSystems
     if spec.isExcludedVehicle then
@@ -2618,14 +3364,8 @@ function RMS_Breakdowns.getCanMotorRun(self, superFunc)
         end
         return false
     end
-    if RMS_Breakdowns.getStartBlockReason(self) ~= nil then
-        return false
-    end
-
     local failure = spec.activeEffects.ENGINE_FAILURE
-    if failure ~= nil and not failure.extraData.starter then
-        return false
-    end
-
-    return RMS_AdBlue.callWithoutTank(self, superFunc) and not RMS_Start.takeKeyStart(self)
+    local canRun = RMS_Breakdowns.getStartBlockReason(self) == nil and (failure == nil or failure.extraData.starter == true)
+        and RMS_AdBlue.callWithoutTank(self, superFunc)
+    return RMS_Start.takeKeyStart(self, canRun)
 end

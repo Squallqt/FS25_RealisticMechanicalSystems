@@ -1137,8 +1137,8 @@ local function drawRow(row, x, y, w)
     label(x, y + LINE / 2, row.label, 15, COLOR.text, {bold = true, box = LABEL_W - 8})
     local cy = y + LINE / 2
     if row.kind == ROW.CLOCK then
-        bar(vx, cy - 3, vw - 56, 6, row.level, row.overdue and COLOR.red or COLOR.bar, row.due)
-        label(vx + vw, cy, pct(row.level), 15, COLOR.text, {bold = true, align = RenderText.ALIGN_RIGHT})
+        bar(vx, cy - 3, vw - 56, 6, row.remaining, row.overdue and COLOR.red or COLOR.bar)
+        label(vx + vw, cy, pct(row.remaining), 15, COLOR.text, {bold = true, align = RenderText.ALIGN_RIGHT})
         label(vx, cy + LINE - 2, row.left, 14, row.overdue and COLOR.red or COLOR.label, {box = vw})
         return 2 * LINE - 2
     elseif row.kind == ROW.CHART then
@@ -1224,7 +1224,7 @@ local function drawMachine(reading, area)
                     hairline(x, y - GROUP_GAP / 2, iw, COLOR.track)
                 end
                 if isDrawn then
-                    title(x, y - 2, iw, group.title, group.note)
+                    title(x, y - 2, iw, group.title)
                 end
                 y = y + GROUP_TITLE
                 for _, row in ipairs(group.rows) do

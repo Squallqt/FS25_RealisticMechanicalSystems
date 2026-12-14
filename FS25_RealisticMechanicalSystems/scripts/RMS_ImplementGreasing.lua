@@ -11,7 +11,7 @@ function RMS_ImplementGreasing.prerequisitesPresent(specializations)
         and SpecializationUtil.hasSpecialization(Wearable, specializations)
 end
 
----Registers the saved greasing state
+---
 function RMS_ImplementGreasing.initSpecialization()
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, "vehicles.vehicle(?).rmsImplementGreasing#greasing",
         "Grease points due, hours run and delay per interval")
@@ -19,6 +19,13 @@ function RMS_ImplementGreasing.initSpecialization()
         "Hour of play a header last turned")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.BOOL, "vehicles.vehicle(?).rmsImplementGreasing#limiterSeized",
         "Slip clutch of a header seized by standing")
+    Vehicle.xmlSchemaSavegame:register(XMLValueType.BOOL, "vehicles.vehicle(?).rmsImplementGreasing#userExclusion",
+        "Implement a player left out of RMS")
+end
+
+---
+function RMS_ImplementGreasing.registerFunctions(vehicleType)
+    SpecializationUtil.registerFunction(vehicleType, "setRMSUserExcluded", RMS_ImplementGreasing.setRMSUserExcluded)
 end
 
 ---Registers the overwritten functions of the greasing
@@ -43,10 +50,12 @@ function RMS_ImplementGreasing.registerEventListeners(vehicleType)
     end
 end
 
----Called on loading
--- @param table? savegame savegame
+---
 function RMS_ImplementGreasing:onLoad(savegame)
-    self.spec_rmsImplementGreasing.dirtyFlag = self:getNextDirtyFlag()
+    local spec = self.spec_rmsImplementGreasing
+    spec.dirtyFlag = self:getNextDirtyFlag()
+    spec.isExcludedVehicle = savegame ~= nil
+        and savegame.xmlFile:getValue(savegame.key .. ".rmsImplementGreasing#userExclusion", false)
 end
 
 ---Called after loading, reading the saved greasing
@@ -64,10 +73,7 @@ function RMS_ImplementGreasing:onPostLoad(savegame)
     end
 end
 
----Saves the greasing of an implement that has grease points
--- @param table xmlFile savegame file
--- @param string key key of the specialization
--- @param table usedModNames mods used
+---
 function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
     if RMS_Greasing.getTiers(self) ~= nil then
         local spec = self.spec_rmsImplementGreasing
@@ -78,20 +84,22 @@ function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
         if spec.isLimiterSeized then
             xmlFile:setValue(key .. "#limiterSeized", true)
         end
+        if spec.isExcludedVehicle then
+            xmlFile:setValue(key .. "#userExclusion", true)
+        end
     end
 end
 
----Called on client side on join
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_ImplementGreasing:onReadStream(streamId, connection)
+    self.spec_rmsImplementGreasing.isExcludedVehicle = streamReadBool(streamId)
+    RMS_Greasing.initialize(self)
     RMS_Greasing.deserialize(self, streamReadString(streamId))
 end
 
----Called on server side on join
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_ImplementGreasing:onWriteStream(streamId, connection)
+    streamWriteBool(streamId, self.spec_rmsImplementGreasing.isExcludedVehicle)
     streamWriteString(streamId, RMS_Greasing.serialize(self))
 end
 
@@ -116,13 +124,34 @@ function RMS_ImplementGreasing:onWriteUpdateStream(streamId, connection, dirtyMa
     end
 end
 
----Marks the day worked when the implement works, carried idle not
--- @param function superFunc original function
--- @param float operatingTime operating time (ms)
--- @param boolean? isLoading true while loading
+---Leaves the implement out of RMS or takes it back, on the server
+-- @param boolean isExcluded true to leave it out
+function RMS_ImplementGreasing:setRMSUserExcluded(isExcluded)
+    local spec = self.spec_rmsImplementGreasing
+    spec.isExcludedVehicle = isExcluded
+    RMS_Greasing.initialize(self)
+    self:raiseDirtyFlags(spec.dirtyFlag)
+end
+
+---Tells whether the implement is a header turning on its harvester
+-- @param table vehicle implement
+-- @return boolean isTurning true while it turns
+local function getIsTurningHeader(vehicle)
+    local harvester = vehicle:getAttacherVehicle()
+    local spec = harvester ~= nil and harvester.spec_RealisticMechanicalSystems or nil
+    return spec ~= nil and spec.headerDrive ~= nil and harvester.spec_combine.attachedCutters[vehicle] ~= nil
+        and vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn()
+end
+
+---
 function RMS_ImplementGreasing:setOperatingTime(superFunc, operatingTime, isLoading)
-    if self.isServer and not isLoading and self.propertyState ~= VehiclePropertyState.MISSION and RMS_Greasing.getIsWorking(self) then
-        RMS_Greasing.update(self, operatingTime - self.operatingTime)
+    if self.isServer and not isLoading then
+        if getIsTurningHeader(self) then
+            RMS_Greasing.onHeaderTurned(self)
+        end
+        if self.propertyState ~= VehiclePropertyState.MISSION and RMS_Greasing.getIsWorking(self) then
+            RMS_Greasing.update(self, operatingTime - self.operatingTime)
+        end
     end
     self.spec_rmsImplementGreasing.isFeeding = false
     superFunc(self, operatingTime, isLoading)

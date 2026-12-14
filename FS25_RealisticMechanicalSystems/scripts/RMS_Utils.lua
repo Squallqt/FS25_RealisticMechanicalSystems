@@ -148,7 +148,7 @@ local function conditionEncoded(key, serialize, deserialize)
     }
 end
 
--- fields of a maintenance log entry, in their saved order
+-- fields of a maintenance log entry, in their sent order
 local LOG_ENTRY_FIELDS = {
     entryNumber("id", 0),
     {
@@ -165,14 +165,10 @@ local LOG_ENTRY_FIELDS = {
     entryText("optionTwo", "NONE"),
     entryFlag("isVisible", true),
     entryFlag("isCompleted", true),
-    conditionNumber("year", 0),
     conditionNumber("operatingHours", 0),
     conditionNumber("age", 0),
     conditionNumber("condition", 1),
-    conditionNumber("service", 1),
-    conditionNumber("reliability", 1),
-    -- Kept empty, older saves wrote here
-    { write = function() return "" end },
+    conditionNumber("serviceProgress", 0),
     conditionEncoded("systems",
         function(systems) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(systems)) end,
         function(text) return RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(text)) end),
@@ -186,22 +182,6 @@ local LOG_ENTRY_FIELDS = {
     conditionEncoded("selectedBreakdowns",
         function(ids) return table.concat(ids, ",") end,
         function(text) return RMS_Utils.parseCsvList(text) end),
-    conditionEncoded("activeIndicators",
-        function(indicators)
-            local ids = {}
-            for id in pairs(indicators) do
-                table.insert(ids, tostring(id))
-            end
-            table.sort(ids)
-            return table.concat(ids, ",")
-        end,
-        function(text)
-            local indicators = {}
-            for _, id in ipairs(RMS_Utils.parseCsvList(text)) do
-                indicators[id] = true
-            end
-            return indicators
-        end),
     {
         write = function(entry) return RMS_Utils.encodeDelimitedString(RMS_Utils.serializeInvoice(entry.invoice)) end,
         read = function(entry, _, raw) entry.invoice = RMS_Utils.deserializeInvoice(RMS_Utils.decodeDelimitedString(raw)) end
@@ -319,7 +299,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean hasScreen true with a screen
 function RMS_Utils.getHasDashboardScreen(vehicle)
-    return vehicle.spec_RealisticMechanicalSystems.isElectricVehicle or RMS_Utils.getUsesEngineECUProfile(vehicle)
+    return RMS_DiagnosticTool.getHasControllers(vehicle)
 end
 
 ---Returns the attached combine module that drives a header
@@ -686,43 +666,29 @@ function RMS_Utils.getMotorRpmShareAboveIdle(vehicle)
     return math.clamp((motor:getLastModulatedMotorRpm() - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0, 1)
 end
 
----Returns the condition new PTO engagements take
--- @param table vehicle vehicle
--- @param table engagementTorques torque of each link
--- @param table previousActiveLinks links active at the previous frame
--- @param float rpmShare engine speed above the speed held for what already turns, 0 to 1 of the range above idle
--- @return float damage condition taken
--- @return boolean isShock true for an engagement at speed
-function RMS_Utils.getPtoEngagementDamage(vehicle, engagementTorques, previousActiveLinks, rpmShare)
-    local config = RMS_Config.CORE.PTO_FACTOR_DATA
-    local rpmFactor = RMS_Utils.calculateQuadraticMultiplier(math.clamp(tonumber(rpmShare) or 0, 0, 1),
-        config.ENGAGEMENT_SHOCK_RPM_THRESHOLD, false)
-    local damage = 0
-    local isShock = false
-
-    for consumer, ratedTorque in pairs(engagementTorques or {}) do
-        if previousActiveLinks == nil or previousActiveLinks[consumer] ~= true then
-            local size = math.clamp(RMS_Utils.getPtoNativeCapacityData(vehicle, ratedTorque), config.ENGAGEMENT_SHOCK_MIN_SIZE, 1)
-            damage = damage + config.ENGAGEMENT_CLUTCH_DAMAGE + config.ENGAGEMENT_SHOCK_DAMAGE * rpmFactor * size
-            isShock = isShock or rpmFactor > 0
-        end
-    end
-
-    return damage, isShock
+---Returns the wear of an engagement on a clutch, as the energy it absorbs
+-- @param string clutchId part
+-- @param float speedShare engine speed as a share of the maximum
+-- @param float size share of the clutch capacity put in motion
+-- @return float wear wear of the part
+function RMS_Utils.getClutchEngagementWear(clutchId, speedShare, size)
+    return RMS_Utils.getPartB10Wear(clutchId) / RMS_Config.CORE.CLUTCH_B10_ENGAGEMENTS * speedShare ^ 2 * size
 end
 
----Counts the PTO links that became active since the previous frame
--- @param table activeLinks links active now
--- @param table previousActiveLinks links active at the previous frame
--- @return integer count links that became active
-function RMS_Utils.getPtoEngagementTransitionCount(activeLinks, previousActiveLinks)
-    local count = 0
-    for consumer, _ in pairs(activeLinks or {}) do
-        if previousActiveLinks == nil or previousActiveLinks[consumer] ~= true then
-            count = count + 1
-        end
-    end
-    return count
+---Returns the wear of a PTO engagement on the clutch of its side
+-- @param table vehicle vehicle
+-- @param string side "front" or "rear"
+-- @param float ratedTorque torque the implements it starts are built for
+-- @param float rpmShare engine speed above the speed held for what already turns, 0 to 1 of the range above idle
+-- @return float wear wear of the clutch
+-- @return boolean isShock true for an engagement at speed
+function RMS_Utils.getPtoEngagementWear(vehicle, side, ratedTorque, rpmShare)
+    local config = RMS_Config.CORE.PTO_FACTOR_DATA
+    local motor = vehicle:getMotor()
+    local speedShare = (motor.minRpm + rpmShare * (motor.maxRpm - motor.minRpm)) / motor.maxRpm
+    local size = math.clamp(RMS_Utils.getPtoNativeCapacityData(vehicle, ratedTorque), config.ENGAGEMENT_MIN_SIZE, 1)
+    return RMS_Utils.getClutchEngagementWear(RealisticMechanicalSystems.PTO_CLUTCHES[side], speedShare, size),
+        rpmShare > config.ENGAGEMENT_SHOCK_RPM_THRESHOLD
 end
 
 ---Tells whether a moving tool is a front loader arm or tool
@@ -934,12 +900,14 @@ local function collectConnectedPtoData(vehicleObj, data, visited, isOutputCounte
                 local ratedTorque = configuredRpm > 0 and neededMaxPower / (configuredRpm * math.pi / 30) or 0
                 local torqueShare = ratedTorque > 0 and math.clamp(torque / ratedTorque, 0, 1) or 0
                 if isEngaged then
-                    data.activeLinks[consumer] = true
                     if vehicleObj.spec_combine == nil then
                         addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, data)
                     end
+                    local side = data.sides[shaft == data.frontShaft and "front" or "rear"]
+                    side.isTurning = true
                     if consumer.spec_sprayer == nil then
-                        data.engagementTorques[consumer] = ratedTorque
+                        side.wearsClutch = true
+                        side.torque = side.torque + ratedTorque
                     end
                 end
             end
@@ -952,7 +920,7 @@ end
 ---Returns what the PTO drives, on one side or both
 -- @param table vehicle vehicle
 -- @param string? side "front", "rear", or nil for all outputs
--- @return table data PTO torque, rpm, power, active state and links
+-- @return table data PTO torque, rpm, power, active state and what each side drives
 function RMS_Utils.getConnectedPtoData(vehicle, side)
     local data = {
         isActive = false,
@@ -960,8 +928,7 @@ function RMS_Utils.getConnectedPtoData(vehicle, side)
         rpm = 0,
         power = 0,
         connectedVehicles = {},
-        activeLinks = {},
-        engagementTorques = {},
+        sides = { rear = { isTurning = false, wearsClutch = false, torque = 0 }, front = { isTurning = false, wearsClutch = false, torque = 0 } },
         rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         shaftWear = 0
@@ -1656,6 +1623,21 @@ function RMS_Utils.getAmbientTemperature()
     return g_currentMission.environment.weather:getCurrentTemperature()
 end
 
+---Formats whole hours and minutes
+-- @param integer hours hours
+-- @param integer minutes minutes
+-- @return string text duration, empty for none
+local function formatHoursAndMinutes(hours, minutes)
+    local hoursText = hours > 0 and string.format(g_i18n:getText("rms_spec_duration_format_hours"), hours,
+        getCountUnit(hours, "rms_spec_hour_one", "rms_spec_hour_s")) or nil
+    local minutesText = minutes > 0 and string.format(g_i18n:getText("rms_spec_duration_format_minutes"), minutes,
+        getCountUnit(minutes, "rms_spec_minute_one", "rms_spec_minute_s")) or nil
+    if hoursText ~= nil and minutesText ~= nil then
+        return string.format(g_i18n:getText("rms_spec_duration_format_combined"), hoursText, minutesText)
+    end
+    return hoursText or minutesText or ""
+end
+
 ---Formats a duration in days, hours and minutes
 -- @param float? duration duration in hours
 -- @return string text duration
@@ -1665,27 +1647,25 @@ function RMS_Utils.formatDuration(duration)
     end
     local hours, minutes = RMS_Utils.convertHoursToHoursAndMinutes(duration)
     local days = math.floor(hours / 24)
-    hours = hours - days * 24
-
     local text = days > 0 and string.format("%s %s ", days, getCountUnit(days, "rms_spec_day_one", "rms_spec_day_s")) or ""
-    local hoursText = hours > 0 and string.format(g_i18n:getText("rms_spec_duration_format_hours"), hours,
-        getCountUnit(hours, "rms_spec_hour_one", "rms_spec_hour_s")) or nil
-    local minutesText = minutes > 0 and string.format(g_i18n:getText("rms_spec_duration_format_minutes"), minutes,
-        getCountUnit(minutes, "rms_spec_minute_one", "rms_spec_minute_s")) or nil
-    if hoursText ~= nil and minutesText ~= nil then
-        return text .. string.format(g_i18n:getText("rms_spec_duration_format_combined"), hoursText, minutesText)
-    end
-    return text .. (hoursText or minutesText or "")
+    return text .. formatHoursAndMinutes(hours - days * 24, minutes)
+end
+
+---Formats labour hours in hours and minutes, a long job not counted in days
+-- @param float labourHours labour hours
+-- @return string text duration
+function RMS_Utils.formatLabourHours(labourHours)
+    return formatHoursAndMinutes(RMS_Utils.convertHoursToHoursAndMinutes(labourHours))
 end
 
 
 RMS_Utils.CONDITION_LEVELS = {0.8, 0.6, 0.4, 0.2}
 
-local CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "NORMAL", "BAD", "TERRIBLE"}
+RMS_Utils.CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "FAIR", "BAD", "TERRIBLE"}
 
-local SERVICE_TIER_PROGRESS = {0.2, 0.6, RMS_Config.CORE.DUE_SOON_RATIO, 1}
+local SERVICE_TIER_PROGRESS = {RMS_Config.CORE.DUE_SOON_RATIO, 1}
 
-local SERVICE_STATE_NAMES = {"OPTIMAL", "SERVICE_GOOD", "RECOMMENDED", "REQUIRED", "OVERDUE"}
+local SERVICE_STATE_NAMES = {"UP_TO_DATE", "DUE_SOON", "OVERDUE"}
 
 ---Returns the tier a condition falls in, 1 being the best
 -- @param float condition condition, 0 to 1
@@ -1709,40 +1689,37 @@ function RMS_Utils.formatCondition(condition, isCompleteInspection)
     if isCompleteInspection == nil then
         return g_i18n:getText(STATES.UNKNOWN)
     elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[CONDITION_STATE_NAMES[RMS_Utils.getConditionTier(condition)]])
+        return g_i18n:getText(STATES[RMS_Utils.CONDITION_STATE_NAMES[RMS_Utils.getConditionTier(condition)]])
     end
     return formatPercent(condition)
 end
 
 ---Returns the share of the service interval still to run
--- @param float? service service level
+-- @param float progress intervals run
 -- @return float share share, 0 to 1
-function RMS_Utils.getServiceIntervalRemainingRatio(service)
-    local threshold = RMS_Config.CORE.SERVICE_EXPIRED_THRESHOLD
-    local left = ((tonumber(service) or 0.0) - threshold) / (1.0 - threshold)
-    return math.clamp(left, 0.0, 1.0)
+function RMS_Utils.getServiceIntervalRemainingRatio(progress)
+    return math.clamp(1 - progress, 0, 1)
 end
 
----Formats a service level, exact after a complete inspection
--- @param float? service service level
--- @param boolean isCompleteInspection true after a complete inspection
--- @return string text service level
-function RMS_Utils.formatService(service, isCompleteInspection)
+---Formats how far the services have run, exact after a complete inspection
+-- @param float? progress intervals run, nil without a report
+-- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
+-- @return string text service state
+function RMS_Utils.formatService(progress, isCompleteInspection)
     local STATES = RealisticMechanicalSystems.STATES
-    if isCompleteInspection == nil then
+    if progress == nil then
         return g_i18n:getText(STATES.UNKNOWN)
     elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[RMS_Utils.getServiceState(service)])
+        return g_i18n:getText(STATES[RMS_Utils.getServiceState(progress)])
     end
-    return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(service))
+    return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(progress))
 end
 
 
----Returns the tier a service level falls in, 1 being the best
--- @param float service service level
+---Returns the tier a service progress falls in, 1 being the best
+-- @param float progress intervals run
 -- @return integer tier tier
-function RMS_Utils.getServiceTier(service)
-    local progress = 1 - RMS_Utils.getServiceIntervalRemainingRatio(service)
+function RMS_Utils.getServiceTier(progress)
     for tier, limit in ipairs(SERVICE_TIER_PROGRESS) do
         if progress < limit then
             return tier
@@ -1751,11 +1728,11 @@ function RMS_Utils.getServiceTier(service)
     return #SERVICE_TIER_PROGRESS + 1
 end
 
----Returns the state a service level reads as
--- @param float service service level
--- @return string state key of RealisticMechanicalSystems.STATES, OVERDUE once due
-function RMS_Utils.getServiceState(service)
-    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(service)]
+---Returns the state a service progress reads as
+-- @param float progress intervals run
+-- @return string state key of RealisticMechanicalSystems.STATES
+function RMS_Utils.getServiceState(progress)
+    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(progress)]
 end
 
 
@@ -1783,17 +1760,17 @@ end
 
 
 ---Returns the service ring ratio, exact after a complete inspection
--- @param float? service service level
--- @param boolean isCompleteInspection true after a complete inspection
+-- @param float? progress intervals run, nil without a report
+-- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
 -- @return float ratio ratio, 0 to 1
-function RMS_Utils.getServiceRingRatio(service, isCompleteInspection)
-    if isCompleteInspection == nil then
+function RMS_Utils.getServiceRingRatio(progress, isCompleteInspection)
+    if progress == nil then
         return 0.0
     elseif not isCompleteInspection then
-        local tier = RMS_Utils.getServiceTier(service)
+        local tier = RMS_Utils.getServiceTier(progress)
         return tier > 1 and 1 - SERVICE_TIER_PROGRESS[tier - 1] or 1
     end
-    return RMS_Utils.getServiceIntervalRemainingRatio(service)
+    return RMS_Utils.getServiceIntervalRemainingRatio(progress)
 end
 
 
@@ -1848,57 +1825,58 @@ end
 
 ---Returns the care of an owner by the damage of a used offer
 -- @param float damage damage of the offer
--- @return string care "careful", "regular" or "neglected"
+-- @return string care "careful", "irregular" or "neglected"
 function RMS_Utils.getOwnerCare(damage)
     local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
     local share = (damage - history.DAMAGE_MIN) / (history.DAMAGE_MAX - history.DAMAGE_MIN)
     if share < 1 / 3 then
         return "careful"
     elseif share < 2 / 3 then
-        return "regular"
+        return "irregular"
     end
     return "neglected"
 end
 
 ---Returns the damage a used offer shows for a care
--- @param string care "careful", "regular" or "neglected"
+-- @param string care "careful", "irregular" or "neglected"
 -- @return float damage damage
 function RMS_Utils.getOwnerCareDamage(care)
     local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
-    local third = ({ careful = 0, regular = 1, neglected = 2 })[care]
+    local third = ({ careful = 0, irregular = 1, neglected = 2 })[care]
     return history.DAMAGE_MIN + (third + 0.5) / 3 * (history.DAMAGE_MAX - history.DAMAGE_MIN)
 end
 
----Returns the care a machine was sold in
--- @param table vehicle vehicle
--- @return string care "careful", "regular" or "neglected"
-function RMS_Utils.getSellerCare(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local R = RealisticMechanicalSystems
-    for breakdownId in pairs(spec.activeBreakdowns) do
-        if RMS_Breakdowns.BreakdownRegistry[breakdownId].isPartFault then
-            return "neglected"
-        end
+-- overdue service, clogged air filter, late greasing of the machine and of its header
+local NEGLECT_CAUSES = { "sf", "aicf", "lubf", "hdlf" }
+
+---Returns the wear a lack of maintenance adds to the normal wear
+-- @param table factorStats wear statistics by system
+-- @return float share share of the normal wear
+local function getNeglectShare(factorStats)
+    local _, causes = RealisticMechanicalSystems.getWearExcess(factorStats)
+    local share = 0
+    for _, alias in ipairs(NEGLECT_CAUSES) do
+        share = share + (causes[alias] or 0)
     end
-    for _, clock in ipairs(vehicle:getServiceClocks()) do
-        if vehicle:readServiceClock(clock).overdue then
-            return "neglected"
-        end
-    end
-    -- worn nearer a neglected owner's machine of the same hours than a regular one's
-    local hours = spec.realOperatingTime / 3600000
-    local regular = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "regular"))
-    local neglected = R.getWeightedCondition(spec, R.getAverageMachineWear(vehicle, hours, "neglected"))
-    if vehicle:getConditionLevel() < (regular + neglected) / 2 then
-        return "neglected"
-    end
-    if spec.airFilterClogging > RMS_Config.FIELD_CARE.AIR_FILTER_BREAKDOWN_THRESHOLD or RMS_Greasing.getStatus(vehicle) == "late" then
-        return "regular"
-    end
-    return "careful"
+    return share
 end
 
-local OWNER_CARE_LABELS = { careful = "rms_owner_care_careful", regular = "rms_owner_care_regular", neglected = "rms_owner_care_neglected" }
+---Returns the care of the owner whose machine wears the nearest to one sold, the best one when even
+-- @param table vehicle vehicle
+-- @return string care "careful", "irregular" or "neglected"
+function RMS_Utils.getSellerCare(vehicle)
+    local share = getNeglectShare(vehicle.spec_RealisticMechanicalSystems.factorStats)
+    local sellerCare, smallestGap = "careful", math.huge
+    for _, care in ipairs({ "careful", "irregular", "neglected" }) do
+        local gap = math.abs(getNeglectShare(RealisticMechanicalSystems.getHistoryStats(vehicle, care, 1)) - share)
+        if gap < smallestGap then
+            sellerCare, smallestGap = care, gap
+        end
+    end
+    return sellerCare
+end
+
+local OWNER_CARE_LABELS = { careful = "rms_owner_care_careful", irregular = "rms_owner_care_irregular", neglected = "rms_owner_care_neglected" }
 
 ---Formats how the previous owner of a used offer looked after it
 -- @param float damage damage of the offer
@@ -2133,6 +2111,32 @@ local function getStoreConsumerFillTypes(storeItem, configurations)
     return fillTypes
 end
 
+local storeVariators = {}
+
+---Tells whether a shop configuration is a tractor with a continuously variable transmission, read as the game loads its motor
+-- @param table storeItem store item
+-- @param table? configurations configurations picked
+-- @return boolean isCVTTractor true for one
+local function getIsStoreCVTTractor(storeItem, configurations)
+    if not RMS_Drivetrain.getIsStoreItemInCategories(storeItem, RMS_Fluids.TRACTOR_CATEGORIES) then
+        return false
+    end
+    local motor = configurations ~= nil and configurations.motor or nil
+    local cacheKey = storeItem.xmlFilename .. "|" .. tostring(motor)
+    if storeVariators[cacheKey] == nil then
+        local xmlFile = XMLFile.load("RMS_StoreTransmission", storeItem.xmlFilename)
+        local key = ConfigurationUtil.getXMLConfigurationKey(xmlFile, motor, "vehicle.motorized.motorConfigurations.motorConfiguration",
+            "vehicle.motorized", "motor") .. ".transmission"
+        if not xmlFile:hasProperty(key) then
+            key = "vehicle.motorized.motorConfigurations.motorConfiguration(0).transmission"
+        end
+        storeVariators[cacheKey] = xmlFile:getString(key .. "#minForwardGearRatio") ~= nil
+            and xmlFile:getString(key .. "#maxForwardGearRatio") ~= nil
+        xmlFile:delete()
+    end
+    return storeVariators[cacheKey]
+end
+
 ---Returns the ease of service class of an owned machine or of a shop configuration
 -- @param table? vehicle owned machine
 -- @param table? storeItem store item
@@ -2147,8 +2151,8 @@ function RMS_Utils.getServiceAccessKey(vehicle, storeItem, configurations)
         local fillTypes = getStoreConsumerFillTypes(storeItem, configurations)
         local year, source = RMS_ProductionYear.getYear(storeItem)
         isElectric = fillTypes.ELECTRICCHARGE == true and fillTypes.DIESEL == nil and fillTypes.METHANE == nil
-        hasControllers = isElectric
-            or RMS_Utils.getHasEngineECU(fillTypes.DEF == true, year, source ~= RMS_ProductionYear.SOURCE.UNKNOWN)
+        hasControllers = RMS_Utils.getHasControllers(isElectric, fillTypes.DEF == true, year,
+            source ~= RMS_ProductionYear.SOURCE.UNKNOWN, getIsStoreCVTTractor, storeItem, configurations)
     end
     return isElectric and "COMPLEX" or hasControllers and "STANDARD" or "SIMPLE"
 end
@@ -2255,6 +2259,13 @@ function RMS_Utils.getResolvedBreakdownsCount(log)
     return count
 end
 
+---Returns the hour meter a maintenance log entry or report kept, cut to the tenth as every screen writes it
+-- @param table conditionData condition data of the entry
+-- @return string text hours
+function RMS_Utils.formatLogHours(conditionData)
+    return RMS_Utils.formatHours(math.floor(conditionData.operatingHours * 10) / 10)
+end
+
 ---Formats a maintenance log date in the same compact form as the report screen
 -- @param table entry log entry
 -- @return string text date
@@ -2348,7 +2359,10 @@ end
 local SCALE_BEST = {0.12, 0.88, 0.0, 1.0}
 local SCALE_GOOD = {0.3, 0.7, 0.0, 1.0}
 
+-- share of the interval left at each colour, by its figure and by its word
 local SERVICE_COLOR_LEVELS = {0.9, 0.5, 0.2, 0.001}
+local DUE_SOON_SHARE = 1 - RMS_Config.CORE.DUE_SOON_RATIO
+local SERVICE_STATE_COLOR_LEVELS = {DUE_SOON_SHARE, DUE_SOON_SHARE, DUE_SOON_SHARE, 0.001}
 
 -- colours of a value scale, best band first
 local TEXT_SCALE = { SCALE_BEST, SCALE_GOOD, RMS_Utils.COLOR.STAGE[2], RMS_Utils.COLOR.STAGE[3], RMS_Utils.COLOR.STAGE[4] }
@@ -2653,20 +2667,20 @@ function RMS_Utils.reloadListTemplates(list)
     list:reloadData()
 end
 
----Returns the colour of a service level, grey while the inspection is incomplete
--- @param float? service service level
--- @param boolean isCompleteInspection true after a complete inspection
+---Returns the colour of a service progress, grey without a report
+-- @param float? progress intervals run, nil without a report
+-- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
 -- @return float r red
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getServiceColor(service, isCompleteInspection)
-    if isCompleteInspection == nil then
+function RMS_Utils.getServiceColor(progress, isCompleteInspection)
+    if progress == nil then
         return unpack(RMS_Utils.COLOR.TEXT_DIM)
     end
 
-    local ideal, high, mid, low = unpack(SERVICE_COLOR_LEVELS)
-    return RMS_Utils.getValueColor(RMS_Utils.getServiceIntervalRemainingRatio(service), ideal, high, mid, low, isCompleteInspection)
+    local ideal, high, mid, low = unpack(isCompleteInspection and SERVICE_COLOR_LEVELS or SERVICE_STATE_COLOR_LEVELS)
+    return RMS_Utils.getValueColor(RMS_Utils.getServiceIntervalRemainingRatio(progress), ideal, high, mid, low, isCompleteInspection)
 end
 
 ---Returns the colour of a value against four ascending thresholds
@@ -2878,42 +2892,89 @@ function RMS_Utils.getGamePrice(realPrice)
     return realPrice * (EconomyManager.getCostMultiplier() / EconomyManager.COST_MULTIPLIER[EconomicDifficulty.NORMAL])
 end
 
----Returns the share of its price a machine keeps at an age and hours of work
--- @param table vehicle vehicle
+---Returns the value of a machine in average condition at its age and hours
+-- @param table storeItem store item
+-- @param float price price of the machine new, options included
+-- @param float power engine power (hp)
 -- @param float age age (years)
--- @param float workHours hours of work of a real machine
--- @return float share share of the price
-function RMS_Utils.getRemainingValueShare(vehicle, age, workHours)
+-- @param float hours hours of the hour meter
+-- @return float value value
+function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
     local C = RMS_Config.CORE.RESALE
-    local className = C.PROFILE_CLASSES[RMS_Fluids.getProfileName(vehicle)]
-    if className == nil then
-        local power = RMS_Fluids.getEnginePower(vehicle)
-        className = power < C.TRACTOR_MEDIUM_POWER and "TRACTOR_SMALL" or power <= C.TRACTOR_LARGE_POWER and "TRACTOR_MEDIUM" or "TRACTOR_LARGE"
-    end
-    local class = C.CLASSES[className]
+    local categoryName = RMS_Fluids.getStoreCategory(storeItem)
+    local profileName = RMS_Fluids.CATEGORY_PROFILES[categoryName]
+    local class = C.CLASSES[C.PROFILE_CLASSES[profileName]
+        or power < C.TRACTOR_MEDIUM_POWER and "TRACTOR_SMALL" or power <= C.TRACTOR_LARGE_POWER and "TRACTOR_MEDIUM" or "TRACTOR_LARGE"]
+    -- the hour meter spends a whole life, shorter on a harvester
+    local workHours = hours * RMS_Config.CORE.BASE_SYSTEMS_WEAR * (C.LIFE_HOURS[categoryName] or RMS_Config.CORE.MACHINE_LIFE_HOURS)
     local years = math.max(age, workHours / class.hoursPerYear)
     local hoursPerYear = years > 0 and workHours / years or class.hoursPerYear
-    local root = math.max(class.c1 - class.c2 * math.sqrt(years) - class.c3 * math.sqrt(hoursPerYear), 0)
-    return math.min(root * root, C.NEW_SHARE)
+
+    -- the shop price of an old model already is a used one: it starts down the curve of its new equivalent
+    local newPrice, startYears = price, 0
+    local equivalent = C.NEW_PRICES[C.NEW_PRICE_CATEGORIES[categoryName]]
+    if equivalent ~= nil and RMS_ProductionYear.getModelAge(storeItem) > equivalent.economicLife then
+        local equivalentPrice = equivalent.price * (power / C.NEW_PRICE_POWER) ^ equivalent.exponent
+        local drop = class.c1 - class.c3 * math.sqrt(class.hoursPerYear) - math.sqrt(price / equivalentPrice)
+        if drop > 0 then
+            newPrice, startYears = equivalentPrice, (drop / class.c2) ^ 2
+        end
+    end
+
+    local root = math.max(class.c1 - class.c2 * math.sqrt(startYears + years) - class.c3 * math.sqrt(hoursPerYear), 0)
+    return math.min(newPrice * root * root, price * C.NEW_SHARE)
 end
 
----Returns the market value of a machine, its repairs and repaint taken off
+---Returns the market value of a machine, its repairs taken off
 -- @param table vehicle vehicle
 -- @return float value value
 function RMS_Utils.getMarketValue(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.CORE
     local R = RealisticMechanicalSystems
     local price = vehicle:getPrice()
-    local hours = spec.realOperatingTime / 3600000
-    local share = RMS_Utils.getRemainingValueShare(vehicle, vehicle.age / Environment.PERIODS_IN_YEAR,
-        hours * C.BASE_SYSTEMS_WEAR * C.MACHINE_LIFE_HOURS)
-    local repaintPrice = (RMS_Bodywork.getPrice(vehicle, RMS_Bodywork.FULL, R.WORKSHOP.DEALER) or 0)
-        * math.sqrt(vehicle:getWearTotalAmount())
-    local repairPrice = vehicle:getServicePrice(R.STATUS.REPAIR, R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM, R.WORKSHOP.DEALER, true)
-    local overhaulPrice = vehicle:getServicePrice(R.STATUS.OVERHAUL, R.OVERHAUL_TYPES.FULL, nil, R.WORKSHOP.DEALER)
-    local deduction = math.min(repairPrice + R.getCatchUpPrice(vehicle, hours), overhaulPrice)
-    return math.max(price * share - deduction - repaintPrice, price * 0.03)
+    local hours = vehicle.spec_RealisticMechanicalSystems.realOperatingTime / 3600000
+    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    local power = RMS_Fluids.getStorePower(storeItem, vehicle.configurations) or RMS_Fluids.getEnginePower(vehicle)
+    local value = RMS_Utils.getAverageValue(storeItem, price, power, vehicle.age / Environment.PERIODS_IN_YEAR, hours)
+
+    local deduction, repairedParts = 0, {}
+    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM, R.WORKSHOP.DEALER, true)) do
+        deduction = deduction + line.price
+        for _, partId in ipairs(line.ownParts) do
+            repairedParts[partId] = true
+        end
+    end
+    deduction = deduction + R.getCatchUpPrice(vehicle, hours, repairedParts)
+    if deduction > 0 then
+        deduction = math.min(deduction, vehicle:getServicePrice(R.STATUS.OVERHAUL, R.OVERHAUL_TYPES.FULL, nil, R.WORKSHOP.DEALER))
+    end
+    return math.max(value - deduction, price * RMS_Config.CORE.RESALE.MIN_SHARE)
+end
+
+---Returns the value of a used offer the game draws, its machine in average condition
+-- @param table item used offer
+-- @return float? value value, nil for a machine RMS will not track or without announced power
+function RMS_Utils.getOfferValue(item)
+    local storeItem = g_storeManager:getItemByXMLFilename(item.xmlFilename)
+    StoreItemUtil.loadSpecsFromXML(storeItem)
+    if not storeItem.specs.reliability then
+        return nil
+    end
+
+    local set = storeItem.configurationSets[item.configSetIndex]
+    local configurations = set ~= nil and RMS_Utils.shallowCopy(set.configurations) or {}
+    for name, ids in pairs(item.boughtConfigurations) do
+        configurations[name] = next(ids)
+    end
+    local data = VehicleLoadingData.new()
+    data:setStoreItem(storeItem)
+    data:setConfigurations(configurations)
+    configurations = data:getConfigurations(storeItem.xmlFilename)
+    local power = RMS_Fluids.getStorePower(storeItem, configurations)
+    if power == nil then
+        return nil
+    end
+    return RMS_Utils.getAverageValue(storeItem, StoreItemUtil.getDefaultPrice(storeItem, configurations), power,
+        item.age / Environment.PERIODS_IN_YEAR, item.operatingTime / 3600000)
 end
 
 ---Returns the resale payment of the menu or the dealer
@@ -3257,6 +3318,36 @@ function RMS_Utils.getMotorRpm(vehicle)
     return vehicle:getMotor():getLastRealMotorRpm() - vehicle.spec_RealisticMechanicalSystems.rpmDrop
 end
 
+---Returns the player of this game who carries a hand tool
+-- @param table handTool hand tool
+-- @return table? player carrying player, nil when another player or nobody carries it
+function RMS_Utils.getLocalCarrier(handTool)
+    local player = handTool:getCarryingPlayer()
+    return player ~= nil and player.isOwner and player or nil
+end
+
+---Returns the peak power of the torque curve as the engine gives it now, read every 50 rpm
+-- @param table motor motor
+-- @return float power peak power (kW)
+function RMS_Utils.getCurvePeakPower(motor)
+    local peak = 0
+    for rpm = motor.minRpm, motor.maxRpm, 50 do
+        peak = math.max(peak, motor:getTorqueCurveValue(rpm) * rpm)
+    end
+    return peak * math.pi / 30
+end
+
+---Returns the torque a combustion engine spends at a speed on its own friction and on its accessories
+-- @param table motor motor
+-- @param float rpm engine speed (rpm)
+-- @return float friction friction torque (kNm)
+-- @return float accessories accessory torque (kNm)
+function RMS_Utils.getEngineLossTorque(motor, rpm)
+    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local peakTorque = motor:getPeakTorque()
+    return RMS_Utils.interpolate(C.FRICTION_TORQUE, rpm) * peakTorque, C.ACCESSORY_TORQUE * peakTorque
+end
+
 ---Returns the interface of the harvesting mod, kept in its own mod table
 -- @return table? api interface, nil without the mod
 function RMS_Utils.getHarvestModApi()
@@ -3271,12 +3362,6 @@ function RMS_Utils.getIsHarvestModArcade()
     return modEnv.g_realisticHarvestManager.settings.difficultyMotor == modEnv.RHMSettings.DIFFICULTY_ARCADE
 end
 
----Returns the share of the engine in the power the harvesting mod reads
--- @return float share engine power over the power it reads
-function RMS_Utils.getHarvestModEngineShare()
-    return 1 / (1 + 0.01 * _G.FS25_RealisticHarvesting.g_realisticHarvestManager.settings:getPowerBoost())
-end
-
 ---Tells whether the CVT addon mod drives the transmission of this vehicle
 -- @param table? vehicle vehicle
 -- @return boolean hasAddon true when it does
@@ -3288,6 +3373,14 @@ function RMS_Utils.hasCVTAddon(vehicle)
     -- 0 and 8: the addon leaves the transmission alone
     local config = tonumber(addon.CVTconfig) or 0
     return config ~= 0 and config ~= 8
+end
+
+---Tells whether a motor shifts its gears or ranges under load
+-- @param table motor motor
+-- @return boolean isPowershift true under load
+function RMS_Utils.getIsPowershift(motor)
+    local POWERSHIFT = VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+    return motor.gearType == POWERSHIFT or motor.groupType == POWERSHIFT
 end
 
 ---Tells whether the vehicle runs a continuously variable transmission
@@ -3324,6 +3417,19 @@ end
 -- @return boolean hasECU true with an ECU
 function RMS_Utils.getHasEngineECU(usesDef, year, isYearKnown)
     return usesDef or isYearKnown and (tonumber(year) or 0) >= 2000
+end
+
+---Tells whether a machine carries controllers, by its drive, its AdBlue and its year
+-- @param boolean isElectric true for an electric machine
+-- @param boolean usesDef true when it burns AdBlue
+-- @param integer year production year
+-- @param boolean isYearKnown true when the year is known
+-- @param function getIsCVTTractor tells whether it is a tractor with a continuously variable transmission
+-- @param any ... arguments of that function
+-- @return boolean hasControllers true with controllers
+function RMS_Utils.getHasControllers(isElectric, usesDef, year, isYearKnown, getIsCVTTractor, ...)
+    return isElectric or RMS_Utils.getHasEngineECU(usesDef, year, isYearKnown)
+        or isYearKnown and year >= RMS_Config.DIAGNOSTIC.CVT_CONTROLLERS_YEAR and getIsCVTTractor(...)
 end
 
 ---Tells whether an engine uses the shared ECU profile
@@ -3366,7 +3472,7 @@ function RMS_Utils.getHeavyTrailerRatioLevels(vehicle)
     if vehicle.spec_RealisticMechanicalSystems.isTruck then
         return C.HEAVY_TRAILER_TRUCK_MASS_RATIO_THRESHOLD, C.HEAVY_TRAILER_TRUCK_MASS_RATIO_FULL_EFFECT
     end
-    local powerPerOwnMass = vehicle:getMotor().peakMotorPower * 1.36 / math.max(vehicle:getTotalMass(true), 0.01)
+    local powerPerOwnMass = vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP / math.max(vehicle:getTotalMass(true), 0.01)
     return powerPerOwnMass / C.HEAVY_TRAILER_MASS_RATIO_THRESHOLD, powerPerOwnMass / C.HEAVY_TRAILER_MASS_RATIO_FULL_EFFECT
 end
 
@@ -3731,14 +3837,14 @@ end
 -- @return table reading texts, colours and ratios of the reading
 function RMS_Utils.getInspectionReading(vehicle)
     local reportHours, isOutdated = vehicle:getInspectionReportAge()
-    local service, isServiceComplete = vehicle:getLastInspectedService()
+    local serviceProgress, isServiceComplete = vehicle:getLastInspectedService()
     local condition, isConditionComplete = vehicle:getLastInspectedCondition()
     return {
         isOutdated = isOutdated,
         ageText = RMS_Utils.formatReportAge(reportHours),
-        serviceText = RMS_Utils.formatService(service, isServiceComplete),
-        serviceColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getServiceColor(service, isServiceComplete) },
-        serviceRatio = RMS_Utils.getServiceRingRatio(service, isServiceComplete),
+        serviceText = RMS_Utils.formatService(serviceProgress, isServiceComplete),
+        serviceColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getServiceColor(serviceProgress, isServiceComplete) },
+        serviceRatio = RMS_Utils.getServiceRingRatio(serviceProgress, isServiceComplete),
         conditionText = RMS_Utils.formatCondition(condition, isConditionComplete),
         conditionColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getConditionColor(condition, isConditionComplete) },
         conditionRatio = RMS_Utils.getConditionRingRatio(condition, isConditionComplete)
