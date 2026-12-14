@@ -437,36 +437,38 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 
 #### New Features
 
-- Added dashboard fault symbols for the gearbox, PTO, front-wheel drive and diff lock
-- Added live readings, maintenance data and fault troubleshooting to the diagnostic tool
-- Added particulate filter regeneration to the diagnostic tool
-- Added dashboard warnings for a clogged air filter, a worn fan clutch and low hydraulic oil
+- Diagnostic tool: live readings, maintenance and vehicle data, repair times and a full report
+- Diagnostic tool: troubleshooting by fault code or symptom, component tests, filter regeneration
+- Diagnostic tool: ten more controllers and their faults, Jaltest screens, licence in game days
+- Added dashboard lamps for gearbox, PTO, 4WD, diff lock, brake, air filter, fan and hydraulic faults
 - Added a dashboard screen to 1996-1999 CVT tractors and a gearbox oil lamp to older powershifts
-- Added the option to exclude implements with grease points from RMS
+- Fleet page: implements with grease points can be excluded from RMS, no Enter button on implements
 
 #### New Shop Items
 
-- Added a tow bar
+- Added a tow bar, and the diagnostic trolley to the shop's Maintenance category
 
 #### Changes
 
 - Changed dashboard lamps to light only for detected faults and removed the overload lamp
-- Changed a dead metal detector to stop the forage harvester instead of letting stones through
-- Changed the diagnostic tool to find electronic faults without an inspection
-- Adjusted the wear of harvesting parts, clutches and impacts
-- Used machines: fewer faults after neglect, reports show what wore them
-- Improved the words rating condition, service and used machine maintenance
-- Removed the Enter button of implements and trailers from the fleet page
+- Harvesters: engine load and header slip clutch fixed, a dead metal detector stops forage harvesters
+- Workshop: a maintenance finds only what it sees or checks, electronic faults read by the tool
+- Adjusted resale values, used offers, workshop quotes, overhauls, used part and tool prices
+- Used machines: fewer faults after neglect, resale judged on care, clearer condition words
+- Wear: harvesting parts, clutches and impacts adjusted, kept on loading, true causes in reports
+- Starting: a too weak battery refuses each try and says so, the dashboard still lights up
+- Temperatures: coolant warm at idle, gearbox oil warmer at work, viscous fan 1992, electronic 2006
+- Improved exhaust smoke: leaves the pipe at its size, bends with the wind, no ball or jitter
+- Improved the diff lock and 4WD: wheels of an axle kept close, each axle driven by its grip
 
 #### Fixes
 
-- Fixed the engine load of harvesters and a header slip clutch seizing
-- Fixed an error when opening shop items without options
-- Fixed wrong or missing fault codes, and faults announced too early at the workshop
-- Fixed parts losing their wear on loading and wrong wear causes in reports
-- Fixed a barely overdue service refusing the warranty
-- Fixed resold machines showing neglected maintenance despite good care
-- Fixed cans and grease cartridges falling through heaps
+- Fixed wrong fault codes, faults found too early, and a barely late service refusing the warranty
+- Fixed a physical ignition key stopping a running engine or retrying the start endlessly
+- Fixed derated engines revving past their cap and losing the brakes with an automatic gearbox
+- Fixed cans and cartridges falling through heaps, the AdBlue drum whitening in snow, a shop error
+- Fixed exhaust smoke of joined players ignoring roofs or staying sheltered outside
+- Fixed texts cut or shrunk in their boxes in several languages
 
 ### v1.0.0.0-beta.4
 

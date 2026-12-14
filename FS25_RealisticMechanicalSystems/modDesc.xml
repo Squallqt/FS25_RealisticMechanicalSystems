@@ -87,27 +87,29 @@ Mod for Farming Simulator
 Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog 1.0.0.0-beta.5:
-- Added dashboard fault symbols for the gearbox, PTO, front-wheel drive and diff lock
-- Added live readings, maintenance data and fault troubleshooting to the diagnostic tool
-- Added particulate filter regeneration to the diagnostic tool
-- Added dashboard warnings for a clogged air filter, a worn fan clutch and low hydraulic oil
+- Diagnostic tool: live readings, maintenance and vehicle data, repair times and a full report
+- Diagnostic tool: troubleshooting by fault code or symptom, component tests, filter regeneration
+- Diagnostic tool: ten more controllers and their faults, Jaltest screens, licence in game days
+- Added dashboard lamps for gearbox, PTO, 4WD, diff lock, brake, air filter, fan and hydraulic faults
 - Added a dashboard screen to 1996-1999 CVT tractors and a gearbox oil lamp to older powershifts
-- Added the option to exclude implements with grease points from RMS
-- Added a tow bar
+- Fleet page: implements with grease points can be excluded from RMS, no Enter button on implements
+- Added a tow bar, and the diagnostic trolley to the shop's Maintenance category
 - Changed dashboard lamps to light only for detected faults and removed the overload lamp
-- Changed a dead metal detector to stop the forage harvester instead of letting stones through
-- Changed the diagnostic tool to find electronic faults without an inspection
-- Adjusted the wear of harvesting parts, clutches and impacts
-- Used machines: fewer faults after neglect, reports show what wore them
-- Improved the words rating condition, service and used machine maintenance
-- Removed the Enter button of implements and trailers from the fleet page
-- Fixed the engine load of harvesters and a header slip clutch seizing
-- Fixed an error when opening shop items without options
-- Fixed wrong or missing fault codes, and faults announced too early at the workshop
-- Fixed parts losing their wear on loading and wrong wear causes in reports
-- Fixed a barely overdue service refusing the warranty
-- Fixed resold machines showing neglected maintenance despite good care
-- Fixed cans and grease cartridges falling through heaps
+- Harvesters: engine load and header slip clutch fixed, a dead metal detector stops forage harvesters
+- Workshop: a maintenance finds only what it sees or checks, electronic faults read by the tool
+- Adjusted resale values, used offers, workshop quotes, overhauls, used part and tool prices
+- Used machines: fewer faults after neglect, resale judged on care, clearer condition words
+- Wear: harvesting parts, clutches and impacts adjusted, kept on loading, true causes in reports
+- Starting: a too weak battery refuses each try and says so, the dashboard still lights up
+- Temperatures: coolant warm at idle, gearbox oil warmer at work, viscous fan 1992, electronic 2006
+- Improved exhaust smoke: leaves the pipe at its size, bends with the wind, no ball or jitter
+- Improved the diff lock and 4WD: wheels of an axle kept close, each axle driven by its grip
+- Fixed wrong fault codes, faults found too early, and a barely late service refusing the warranty
+- Fixed a physical ignition key stopping a running engine or retrying the start endlessly
+- Fixed derated engines revving past their cap and losing the brakes with an automatic gearbox
+- Fixed cans and cartridges falling through heaps, the AdBlue drum whitening in snow, a shop error
+- Fixed exhaust smoke of joined players ignoring roofs or staying sheltered outside
+- Fixed texts cut or shrunk in their boxes in several languages
 ]]></en>
 
         <de><![CDATA[Ihre Maschinen verschleißen endlich wie echte.
@@ -189,27 +191,29 @@ Mod for Farming Simulator
 Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog 1.0.0.0-beta.5:
-- Fehlersymbole für Getriebe, Zapfwelle, Allradantrieb und Differenzialsperre im Armaturenbrett hinzugefügt
-- Live-Messwerte, Wartungsdaten und Fehlersuche im Diagnosegerät hinzugefügt
-- Partikelfilter-Regeneration im Diagnosegerät hinzugefügt
-- Warnungen bei verstopftem Luftfilter, verschlissener Lüfterkupplung und niedrigem Hydraulikölstand hinzugefügt
+- Diagnosegerät: Live-Messwerte, Wartungs- und Fahrzeugdaten, Reparaturzeiten und ein vollständiger Bericht
+- Diagnosegerät: Fehlersuche nach Fehlercode oder Symptom, Komponententests, Filterregeneration
+- Diagnosegerät: zehn weitere Steuergeräte und ihre Defekte, Jaltest-Bildschirme, Lizenz in Spieltagen
+- Kontrollleuchten für Defekte an Getriebe, Zapfwelle, Allrad, Differenzialsperre, Bremse, Luftfilter, Lüfter und Hydraulik hinzugefügt
 - Anzeigebildschirm für stufenlose Traktoren von 1996 bis 1999 und Getriebeölleuchte für ältere Lastschaltgetriebe hinzugefügt
-- Option hinzugefügt, Geräte mit Schmierstellen aus RMS auszuschließen
-- Abschleppstange hinzugefügt
+- Fuhrpark-Seite: Geräte mit Schmierstellen lassen sich aus RMS ausschließen, keine Einsteigen-Taste bei Geräten
+- Abschleppstange hinzugefügt, Diagnosewagen im Shop in der Kategorie Wartung
 - Kontrollleuchten geändert: Sie leuchten nur bei erkannten Fehlern, die Überlastungswarnleuchte entfällt
-- Ausgefallener Metalldetektor geändert: Er stoppt den Feldhäcksler, statt Steine durchzulassen
-- Diagnosegerät geändert: Es findet elektronische Fehler ohne Inspektion
-- Verschleiß von Erntetechnik und Kupplungen sowie durch Aufpralle angepasst
-- Gebrauchtmaschinen: weniger Schäden nach vernachlässigter Wartung, Berichte zeigen die Verschleißursachen
-- Bezeichnungen für Zustand, Wartung und Pflege gebrauchter Maschinen verbessert
-- Einsteigen-Taste von Geräten und Anhängern auf der Fuhrpark-Seite entfernt
-- Falsche Motorlast von Erntemaschinen und festsitzende Rutschkupplung des Vorsatzes behoben
-- Fehler beim Öffnen von Shop-Artikeln ohne Optionen behoben
-- Falsche oder fehlende Fehlercodes und zu früh gemeldete Fehler in der Werkstatt behoben
-- Verlorenen Teileverschleiß beim Laden und falsche Verschleißursachen in Berichten behoben
-- Knapp überfällige Wartung, die die Garantie verweigerte, behoben
-- Fehler behoben, durch den gut gewartete Maschinen beim Weiterverkauf als vernachlässigt galten
-- Durch Haufen fallende Kanister und Fettkartuschen behoben
+- Erntemaschinen: Motorlast und Rutschkupplung des Vorsatzes korrigiert, ausgefallener Metalldetektor stoppt Feldhäcksler
+- Werkstatt: Eine Wartung findet nur, was sie sieht oder prüft, elektronische Fehler liest das Diagnosegerät
+- Wiederverkaufswerte, Gebrauchtangebote, Kostenvoranschläge der Werkstatt, Überholungen sowie Preise gebrauchter Teile und Werkzeuge angepasst
+- Gebrauchtmaschinen: weniger Defekte nach vernachlässigter Wartung, Wiederverkauf nach Pflege bewertet, klarere Zustandsbezeichnungen
+- Verschleiß: Erntetechnik, Kupplungen und Aufpralle angepasst, beim Laden erhalten, echte Ursachen in Berichten
+- Starten: Eine zu schwache Batterie verweigert jeden Versuch und meldet es, das Armaturenbrett leuchtet weiterhin
+- Temperaturen: Kühlmittel warm im Leerlauf, Getriebeöl wärmer bei der Arbeit, Visco-Lüfter 1992, elektronischer 2006
+- Abgasrauch verbessert: tritt in Rohrgröße aus, neigt sich mit dem Wind, ohne Kugel oder Zittern
+- Differenzialsperre und Allrad verbessert: Räder einer Achse bleiben gleichauf, jede Achse zieht nach ihrer Haftung
+- Falsche Fehlercodes, zu früh gefundene Defekte und eine knapp überfällige Wartung, die die Garantie verweigerte, behoben
+- Physischer Zündschlüssel, der den laufenden Motor abstellte oder den Start endlos wiederholte, behoben
+- Gedrosselte Motoren, die über ihre Drehzahlgrenze drehten und mit Automatikgetriebe die Bremse verloren, behoben
+- Durch Haufen fallende Kanister und Kartuschen, im Schnee weiß werdendes AdBlue-Fass und ein Shop-Fehler behoben
+- Abgasrauch beigetretener Spieler, der Dächer ignorierte oder draußen geschützt blieb, behoben
+- In ihren Feldern abgeschnittene oder verkleinerte Texte in mehreren Sprachen behoben
 ]]></de>
 
         <fr><![CDATA[Vos machines s'usent enfin comme les vraies.
@@ -291,27 +295,29 @@ Mod for Farming Simulator
 Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog 1.0.0.0-beta.5 :
-- Ajout de symboles de défaut au tableau de bord pour la boîte, la prise de force, le pont avant et le blocage
-- Ajout des mesures en direct, des données d'entretien et du dépannage des codes à la valise de diagnostic
-- Ajout de la régénération du filtre à particules à la valise de diagnostic
-- Ajout d'alertes au tableau de bord : filtre à air colmaté, embrayage de ventilateur usé, huile hydraulique basse
+- Valise de diagnostic : mesures en direct, données d'entretien et du véhicule, temps de réparation et rapport complet
+- Valise de diagnostic : dépannage par code défaut ou par symptôme, essais de composants, régénération du filtre
+- Valise de diagnostic : dix calculateurs de plus et leurs pannes, écrans Jaltest, licence en jours du jeu
+- Ajout de voyants au tableau de bord pour les pannes de boîte, prise de force, 4RM, blocage, freins, filtre à air, ventilateur et hydraulique
 - Ajout d'un écran de bord aux tracteurs à variation continue de 1996 à 1999 et du voyant d'huile de boîte aux anciens powershifts
-- Ajout de l'option d'exclure de RMS les outils munis de graisseurs
-- Ajout d'une barre de remorquage
+- Parc de matériel : les outils munis de graisseurs peuvent être exclus de RMS, plus de bouton Monter sur les outils
+- Ajout d'une barre de remorquage, et du chariot de diagnostic au magasin, catégorie Entretien
 - Modification des voyants : ils ne signalent que les défauts détectés, et le voyant de surcharge disparaît
-- Modification du détecteur de métaux mort : il arrête l'ensileuse au lieu de laisser passer les pierres
-- Modification de la valise de diagnostic : elle trouve les pannes électroniques sans inspection
-- Ajustement de l'usure des organes de récolte, des embrayages et des chocs
-- Occasions : moins de pannes après un entretien négligé, rapports montrant ce qui les a usées
-- Amélioration des mots d'état, d'entretien et d'étiquette des occasions
-- Suppression du bouton Monter des outils et des remorques dans le parc de matériel
-- Correction de la charge du moteur des machines de récolte et du limiteur de coupe qui grippait
-- Correction d'une erreur à l'ouverture des articles du magasin sans option
-- Correction de codes défaut faux ou manquants, et de pannes annoncées trop tôt à l'atelier
-- Correction de pièces qui perdaient leur usure au chargement et de causes d'usure fausses dans les rapports
-- Correction d'un entretien à peine dépassé qui refusait la garantie
-- Correction des machines revendues avec un entretien négligé malgré un bon suivi
-- Correction des bidons et cartouches de graisse qui passaient à travers les tas
+- Machines de récolte : charge du moteur et limiteur de la coupe corrigés, un détecteur de métaux mort arrête les ensileuses
+- Atelier : un entretien ne trouve que ce qu'il voit ou contrôle, les pannes électroniques sont lues par la valise
+- Ajustement des valeurs de revente, des offres d'occasion, des devis d'atelier, des révisions et des prix des pièces d'occasion et des outils
+- Occasions : moins de pannes après un entretien négligé, revente jugée sur l'entretien, mots d'état plus clairs
+- Usure : organes de récolte, embrayages et chocs ajustés, usure gardée au chargement, vraies causes dans les rapports
+- Démarrage : une batterie trop faible refuse chaque essai et le dit, le tableau de bord s'allume encore
+- Températures : liquide de refroidissement chaud au ralenti, huile de boîte plus chaude au travail, ventilateur visqueux 1992, électronique 2006
+- Amélioration de la fumée d'échappement : elle sort à la taille du pot, se couche avec le vent, sans boule ni tremblement
+- Amélioration du blocage et de la 4RM : les roues d'un essieu restent proches, chaque pont tire selon son adhérence
+- Correction de codes défaut faux, de pannes trouvées trop tôt et d'un entretien à peine en retard qui refusait la garantie
+- Correction de la clé de contact physique qui coupait le moteur lancé ou relançait le démarrage sans fin
+- Correction des moteurs bridés qui dépassaient leur plafond de régime et perdaient les freins avec une boîte automatique
+- Correction des bidons et cartouches qui passaient à travers les tas, du fût d'AdBlue blanchi par la neige et d'une erreur au magasin
+- Correction de la fumée des joueurs ayant rejoint la partie, qui ignorait les toits ou restait abritée dehors
+- Correction des textes coupés ou rapetissés dans leur case dans plusieurs langues
 ]]></fr>
 
     </description>
