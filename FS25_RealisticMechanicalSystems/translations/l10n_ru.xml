@@ -126,7 +126,7 @@
         <text name="rms_ws_label_maintenance_count" text="Выполнено техобслуживаний"/>
         <text name="rms_ws_label_overhaul_count" text="Выполнено капремонтов"/>
         <text name="rms_ws_label_maintenance_log" text="Журнал техобслуживания"/>
-        <text name="rms_ws_label_last_maintenance" text="Последнее техобслуживание"/>
+        <text name="rms_ws_label_last_maintenance" text="Последнее ТО"/>
         <text name="rms_ws_task_inspection" text="Осмотр"/>
         <text name="rms_ws_task_overhaul" text="Капитальный ремонт"/>
         <text name="rms_ws_info_no_breakdowns" text="Выявленных неисправностей нет. Осмотр выявит те, что техника ещё не показывает."/>
@@ -617,7 +617,7 @@
         <text name="rms_report_transmission_shift_delay" text="Задержка переключения передач"/>
         <text name="rms_report_transmission_gear_rejection" text="Выбивание передачи"/>
         <text name="rms_report_transmission_cvt_slipping" text="Неэффективная передача тяги"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Передаточное отношение ограничено"/>
+        <text name="rms_report_transmission_cvt_ratio_limited" text="Передаточное число ограничено"/>
         <text name="rms_report_transmission_cvt_pressure_instability" text="Неравномерная передача тяги"/>
         <text name="rms_report_transmission_failed" text="Неисправна"/>
         <!-- Hand tools -->
@@ -967,7 +967,7 @@
         <text name="rms_sell_dialog_section_vehicle" text="Техника"/>
         <text name="rms_sell_dialog_section_penalties" text="Штрафы при возврате"/>
         <text name="rms_sell_dialog_total" text="Итого"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Просроченное техобслуживание"/>
+        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Просроченное ТО"/>
         <text name="rms_sell_dialog_repair_penalty" text="Ремонт"/>
         <text name="rms_sell_dialog_washing_penalty" text="Мойка"/>
         <text name="rms_sell_dialog_deposit_refund" text="Возврат залога"/>
@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Подключено оборудование другой тележки"/>
         <text name="rms_diagnostic_scan_idle" text="Запустите сканирование, чтобы считать блоки управления машины."/>
         <text name="rms_diagnostic_no_current" text="Ни один блок управления не отвечает: нет тока."/>
+        <text name="rms_diagnostic_battery_empty" text="Ни один блок управления не отвечает: аккумулятор разряжен."/>
         <text name="rms_diagnostic_scan_running" text="Идёт сканирование: %d из %d систем"/>
         <text name="rms_diagnostic_scan_interrupted" text="Сканирование прервано: машина осталась без тока."/>
         <text name="rms_diagnostic_detected" text="Обнаружено систем: (%d/%d)"/>

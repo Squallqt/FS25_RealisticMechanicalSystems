@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Thiết bị của một xe đẩy khác đang được cắm"/>
         <text name="rms_diagnostic_scan_idle" text="Bắt đầu quét để đọc các bộ điều khiển của máy."/>
         <text name="rms_diagnostic_no_current" text="Không có bộ điều khiển nào phản hồi: không có dòng điện."/>
+        <text name="rms_diagnostic_battery_empty" text="Không có bộ điều khiển nào phản hồi: ắc quy hết điện."/>
         <text name="rms_diagnostic_scan_running" text="Đang quét: %d trên %d hệ thống"/>
         <text name="rms_diagnostic_scan_interrupted" text="Quét bị gián đoạn: máy bị mất điện."/>
         <text name="rms_diagnostic_detected" text="Hệ thống phát hiện: (%d/%d)"/>

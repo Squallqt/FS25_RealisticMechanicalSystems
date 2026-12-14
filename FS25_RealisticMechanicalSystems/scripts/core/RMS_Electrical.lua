@@ -9,6 +9,8 @@ local MIN_CAPACITY_AH = 0.01
 -- Substep linked batteries to limit charge-transfer overshoot
 local PAIR_STEP_MS = 30000
 local PAIR_MAX_STEPS = 120
+local WEAK_BATTERY_STAGE = 1
+local EMPTY_BATTERY_STAGE = 2
 
 local interpolate = RMS_Utils.interpolate
 
@@ -796,10 +798,10 @@ function RMS_Electrical.getIsStarterOverheated(vehicle)
     return vehicle.spec_RealisticMechanicalSystems.starterHeatK > C.STARTER_PERMISSIBLE_RISE_K / (1 - math.exp(-cycleS / coolingS))
 end
 
----Tells whether a fault other than a battery too weak to crank cuts the current to the lamps
+---Tells whether a fault other than the battery cuts the current to the lamps, on the server and on a client
 -- @param table vehicle vehicle
 -- @return boolean isCut true when one does
-local function getIsWiringCut(vehicle)
+function RMS_Electrical.getIsWiringCut(vehicle)
     local registry = RMS_Breakdowns.BreakdownRegistry
     for breakdownId, breakdown in pairs(vehicle:getActiveBreakdowns()) do
         if breakdownId ~= "DEAD_BATTERY" and breakdown.isActive then
@@ -825,7 +827,7 @@ function RMS_Electrical.getIsUnpowered(vehicle)
         return false
     end
     -- a charger feeding the circuit lights it whatever the battery can crank
-    return not RMS_BatteryCharger.getIsSupplying(RMS_BatteryCharger.getConnectedCharger(vehicle), vehicle) or getIsWiringCut(vehicle)
+    return not RMS_BatteryCharger.getIsSupplying(RMS_BatteryCharger.getConnectedCharger(vehicle), vehicle) or RMS_Electrical.getIsWiringCut(vehicle)
 end
 
 ---Tells whether the lights of a machine stay off whatever asks for them
@@ -908,30 +910,53 @@ function RMS_Electrical.playBatteryIsolatorSound(vehicle)
     end
 end
 
----Adds or removes the dead battery breakdown
+---Tells whether nothing feeds the circuit of a stopped machine: no charge its battery can give, no alternator, charger or cable partner
+-- @param table vehicle vehicle
+-- @return boolean isDead true when nothing does
+local function getIsCircuitDead(vehicle)
+    local node = buildNode(vehicle)
+    if node.generatorA > 0 or node.chargerA > 0 then
+        return false
+    end
+    local partner = vehicle.spec_RealisticMechanicalSystems.externalPowerConnection
+    if partner ~= nil then
+        local partnerNode = buildNode(partner)
+        -- the partner feeds the pair as solvePair counts it
+        if partnerNode.soc > partnerNode.floorSoc or partnerNode.generatorA > 0 then
+            return false
+        end
+    end
+    return node.soc <= node.floorSoc
+end
+
+---Adds, moves or removes the dead battery breakdown: too weak to crank, or nothing feeding the circuit
 function RMS_Electrical:syncDeadBatteryEffect()
     local spec = self.spec_RealisticMechanicalSystems
-    if not self.isServer then
+    if not self.isServer or spec.isExcludedVehicle then
         return
     end
 
-    local isDead = false
+    local stage
     if spec.batteryIsolated then
-        isDead = false
+        stage = nil
     elseif self:getIsMotorStarted() then
         -- solved now: the last step may date from the starter's turn
-        isDead = getVoltageNow(self) <= 0
-    else
-        isDead = not RMS_Electrical.getCanStart(self)
+        stage = getVoltageNow(self) <= 0 and EMPTY_BATTERY_STAGE or nil
+    elseif getIsCircuitDead(self) then
+        stage = EMPTY_BATTERY_STAGE
+    elseif not RMS_Electrical.getCanStart(self) then
+        stage = WEAK_BATTERY_STAGE
     end
-    if self:hasBreakdown("DEAD_BATTERY") == isDead then
-        return
-    end
-    if isDead then
-        local stopsByCable = not spec.electricalRating.hasCalculators and spec.year < RMS_Config.ELECTRICAL.CABLE_STOP_BEFORE_YEAR
-        self:addBreakdown("DEAD_BATTERY", { branch = stopsByCable and 2 or 1 })
-    else
+    local breakdown = self:getActiveBreakdowns().DEAD_BATTERY
+    if breakdown == nil then
+        if stage ~= nil then
+            local stopsByCable = not spec.electricalRating.hasCalculators and spec.year < RMS_Config.ELECTRICAL.CABLE_STOP_BEFORE_YEAR
+            self:addBreakdown("DEAD_BATTERY", { stage = stage, branch = stopsByCable and 2 or 1 })
+        end
+    elseif stage == nil then
         self:removeBreakdown("DEAD_BATTERY")
+    elseif breakdown.stage ~= stage then
+        self:changeBreakdownStage("DEAD_BATTERY", stage)
     end
 end
 
@@ -985,13 +1010,17 @@ function RMS_Electrical.isValidPowerPair(vehicleA, vehicleB)
     return not isElectricDonor, isElectricDonor and "ELECTRIC_DONOR" or nil
 end
 
----Links or unlinks two machines on both ends
+---Links or unlinks two machines on both ends, their dead battery state settled at once
 -- @param table vehicle vehicle
 -- @param table partner other machine
 -- @param boolean isLinked true to link them
 local function setCableLink(vehicle, partner, isLinked)
     vehicle.spec_RealisticMechanicalSystems.externalPowerConnection = isLinked and partner or nil
     partner.spec_RealisticMechanicalSystems.externalPowerConnection = isLinked and vehicle or nil
+    for _, machine in ipairs({ vehicle, partner }) do
+        machine:syncDeadBatteryEffect()
+        machine:raiseActive()
+    end
 end
 
 ---Records the jumper cable link toward another vehicle

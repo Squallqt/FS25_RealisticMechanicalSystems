@@ -155,7 +155,7 @@
         <text name="rms_breakdowns_part_pto_output_bearing" text="Výstupní ložiska vývodového hřídele"/>
         <text name="rms_breakdowns_part_pto_output_seal" text="Těsnění výstupu vývodového hřídele"/>
         <text name="rms_breakdowns_part_pto_output_shaft" text="Vývodový hřídel"/>
-        <text name="rms_breakdowns_part_pto_engagement_solenoid" text="Elektromagnetický ventil zapínání vývodového hřídele"/>
+        <text name="rms_breakdowns_part_pto_engagement_solenoid" text="Elektroventil zapínání vývodového hřídele"/>
         <text name="rms_breakdowns_part_pto_engagement_switch" text="Ovládací spínač vývodového hřídele"/>
         <text name="rms_breakdowns_part_pto_speed_sensor" text="Snímač otáček vývodového hřídele"/>
         <text name="rms_breakdowns_part_pto_brake" text="Brzda vývodového hřídele"/>

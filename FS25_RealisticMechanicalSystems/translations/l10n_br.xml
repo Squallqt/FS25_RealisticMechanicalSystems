@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="O equipamento de outro carrinho está conectado a ela"/>
         <text name="rms_diagnostic_scan_idle" text="Inicie a varredura para ler as unidades de controle da máquina."/>
         <text name="rms_diagnostic_no_current" text="Nenhuma unidade de controle responde: sem corrente."/>
+        <text name="rms_diagnostic_battery_empty" text="Nenhuma unidade de controle responde: bateria descarregada."/>
         <text name="rms_diagnostic_scan_running" text="Varredura em andamento: %d de %d sistemas"/>
         <text name="rms_diagnostic_scan_interrupted" text="Varredura interrompida: a máquina ficou sem corrente."/>
         <text name="rms_diagnostic_detected" text="Sistemas detectados: (%d/%d)"/>

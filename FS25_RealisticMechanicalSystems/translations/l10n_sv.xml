@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="En annan vagns diagnosutrustning är ansluten"/>
         <text name="rms_diagnostic_scan_idle" text="Starta skanningen för att läsa av maskinens styrenheter."/>
         <text name="rms_diagnostic_no_current" text="Ingen styrenhet svarar: ingen ström."/>
+        <text name="rms_diagnostic_battery_empty" text="Ingen styrenhet svarar: batteriet är urladdat."/>
         <text name="rms_diagnostic_scan_running" text="Skanning pågår: %d av %d system"/>
         <text name="rms_diagnostic_scan_interrupted" text="Skanning avbruten: maskinen tappade strömmen."/>
         <text name="rms_diagnostic_detected" text="Hittade system: (%d/%d)"/>

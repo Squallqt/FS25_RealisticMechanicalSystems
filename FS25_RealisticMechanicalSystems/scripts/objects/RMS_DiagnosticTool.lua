@@ -354,12 +354,15 @@ end
 
 ---Returns why the controllers of a machine do not answer, on the server and on a client
 -- @param table target machine
--- @return string? reason "power" with the battery isolator open, "current" without current, nil when they answer
+-- @return string? reason "power" with the battery isolator open, "current" with the wiring cut, "battery" with nothing else feeding, nil when they answer
 function RMS_DiagnosticTool.getPowerFault(target)
     if target.spec_RealisticMechanicalSystems.batteryIsolated then
         return "power"
     end
-    return RMS_Electrical.getIsUnpowered(target) and "current" or nil
+    if not RMS_Electrical.getIsUnpowered(target) then
+        return nil
+    end
+    return RMS_Electrical.getIsWiringCut(target) and "current" or "battery"
 end
 
 ---Tells whether the controllers of a machine answer the PC
@@ -1133,7 +1136,7 @@ end
 -- @param table target machine
 -- @param boolean? isWorkshop true for a workshop, which switches the current on
 -- @return table? codes fault entries, nil without power
--- @return string? reason "power" or "current" without power
+-- @return string? reason "power", "current" or "battery" without power
 function RMS_DiagnosticTool.readFaultCodes(target, isWorkshop)
     local fault = not isWorkshop and RMS_DiagnosticTool.getPowerFault(target) or nil
     if fault ~= nil then

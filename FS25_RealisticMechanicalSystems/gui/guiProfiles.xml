@@ -336,7 +336,6 @@
         <size value="731px 226px"/>
     </Profile>
     <Profile name="rms_workshopReportPillValue" extends="rms_workshopPillValue">
-        <textLayoutMode value="truncate"/>
     </Profile>
     <Profile name="rms_workshopReportKpiRow" extends="rms_workshopBlock">
         <size value="575px 84px"/>
@@ -358,7 +357,6 @@
     <Profile name="rms_workshopReportRowLabel" extends="rms_workshopDetail">
         <textSize value="14px"/>
         <textMaxNumLines value="1"/>
-        <textLayoutMode value="truncate"/>
     </Profile>
     <Profile name="rms_workshopReportCauseLabel" extends="rms_workshopReportRowLabel">
         <textSize value="13px"/>

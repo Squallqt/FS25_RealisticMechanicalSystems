@@ -10,6 +10,7 @@ local SHARED_ERRORS = {
     moving = "rms_charger_error_moving",
     power = "rms_battery_isolator_open",
     current = "rms_diagnostic_no_current",
+    battery = "rms_diagnostic_battery_empty",
     money = "shop_messageNotEnoughMoneyToBuy",
     regeneration_not_needed = "rms_diagnostic_regeneration_state_not_needed",
     regeneration_automatic = "rms_diagnostic_regeneration_state_automatic",

@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="已連接另一輛推車的檢測設備"/>
         <text name="rms_diagnostic_scan_idle" text="開始掃描以讀取機器的控制單元。"/>
         <text name="rms_diagnostic_no_current" text="沒有控制單元回應：無電流。"/>
+        <text name="rms_diagnostic_battery_empty" text="沒有控制單元回應：電池電量耗盡。"/>
         <text name="rms_diagnostic_scan_running" text="正在掃描：%d / %d個系統"/>
         <text name="rms_diagnostic_scan_interrupted" text="掃描中斷：機器斷電。"/>
         <text name="rms_diagnostic_detected" text="偵測到的系統：(%d/%d)"/>

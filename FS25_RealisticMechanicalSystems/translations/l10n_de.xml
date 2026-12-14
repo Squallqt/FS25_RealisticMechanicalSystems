@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Das Diagnosegerät eines anderen Wagens ist angeschlossen"/>
         <text name="rms_diagnostic_scan_idle" text="Starte den Scan, um die Steuergeräte der Maschine auszulesen."/>
         <text name="rms_diagnostic_no_current" text="Kein Steuergerät antwortet: kein Strom."/>
+        <text name="rms_diagnostic_battery_empty" text="Kein Steuergerät antwortet: Batterie leer."/>
         <text name="rms_diagnostic_scan_running" text="Scan läuft: %d von %d Systemen"/>
         <text name="rms_diagnostic_scan_interrupted" text="Scan unterbrochen: Die Maschine hat keinen Strom mehr."/>
         <text name="rms_diagnostic_detected" text="Erkannte Systeme: (%d/%d)"/>

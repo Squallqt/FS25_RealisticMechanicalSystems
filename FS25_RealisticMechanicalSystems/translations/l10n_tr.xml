@@ -896,7 +896,7 @@
         <text name="rms_inspection_radiator" text="Radyatör"/>
         <text name="rms_inspection_air_filter" text="Hava Filtresi"/>
         <text name="rms_inspection_no_suspicious_symptoms" text="Şüpheli herhangi bir belirti tespit edilmedi"/>
-        <text name="rms_inspection_ok" text="Tamam"/>
+        <text name="rms_inspection_ok" text="OK"/>
         <!-- In-Game Menu -->
         <text name="rms_ingame_menu_title" text="Mekanik gösterge paneli"/>
         <text name="rms_ingame_menu_section_active" text="Makine parkı"/>
@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Başka bir arabanın cihazı bağlı"/>
         <text name="rms_diagnostic_scan_idle" text="Makinenin kontrol ünitelerini okumak için taramayı başlat."/>
         <text name="rms_diagnostic_no_current" text="Hiçbir kontrol ünitesi yanıt vermiyor: akım yok."/>
+        <text name="rms_diagnostic_battery_empty" text="Hiçbir kontrol ünitesi yanıt vermiyor: akü boş."/>
         <text name="rms_diagnostic_scan_running" text="Tarama sürüyor: %d / %d sistem"/>
         <text name="rms_diagnostic_scan_interrupted" text="Tarama kesildi: makinenin akımı kesildi."/>
         <text name="rms_diagnostic_detected" text="Algılanan Sistemler: (%d/%d)"/>

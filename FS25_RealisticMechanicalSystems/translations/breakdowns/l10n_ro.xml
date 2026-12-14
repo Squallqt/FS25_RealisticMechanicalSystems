@@ -656,7 +656,7 @@
         <text name="rms_breakdowns_part_final_drives" text="Reductoare finale"/>
         <text name="rms_breakdowns_part_differential" text="Angrenajele diferențialului"/>
         <text name="rms_breakdowns_part_four_wd_control" text="Cuplarea tracțiunii 4x4"/>
-        <text name="rms_breakdowns_part_front_axle_shaft" text="Arborele de antrenare al punții față și crucile cardanice"/>
+        <text name="rms_breakdowns_part_front_axle_shaft" text="Arborele cardanic al punții față"/>
         <text name="rms_breakdowns_part_axle_bearings" text="Rulmenții punții"/>
         <text name="rms_breakdowns_part_transmission_sensors" text="Senzorii cutiei de viteze"/>
         <text name="rms_breakdowns_part_transmission_filter" text="Filtrul transmisiei"/>

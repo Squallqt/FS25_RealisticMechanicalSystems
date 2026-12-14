@@ -473,7 +473,7 @@
         <text name="rms_ws_diag_worn_title" text="Kuluneet osat · viimeisin täysi tarkastus"/>
         <text name="rms_ws_quote_oil_filter" text="Öljynsuodatin"/>
         <text name="rms_bodywork_touchup" text="Maalin paikkaukset"/>
-        <text name="rms_bodywork_full" text="Täysi uudelleenmaalaus"/>
+        <text name="rms_bodywork_full" text="Kokomaalaus"/>
         <text name="rms_bodywork_colors_title" text="Ajoneuvon värit"/>
         <text name="rms_bodywork_wear" text="Maalivauriot"/>
         <text name="rms_bodywork_unavailable" text="Ei käytettävissä"/>
@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Toisen kärryn vianmäärityslaite on kytketty"/>
         <text name="rms_diagnostic_scan_idle" text="Aloita skannaus lukeaksesi koneen ohjausyksiköt."/>
         <text name="rms_diagnostic_no_current" text="Mikään ohjausyksikkö ei vastaa: ei virtaa."/>
+        <text name="rms_diagnostic_battery_empty" text="Mikään ohjausyksikkö ei vastaa: akku on tyhjä."/>
         <text name="rms_diagnostic_scan_running" text="Skannaus käynnissä: %d/%d järjestelmää"/>
         <text name="rms_diagnostic_scan_interrupted" text="Skannaus keskeytyi: koneesta katkesi virta."/>
         <text name="rms_diagnostic_detected" text="Havaitut järjestelmät: (%d/%d)"/>

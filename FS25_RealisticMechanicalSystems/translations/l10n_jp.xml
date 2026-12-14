@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="別のカートのスキャンツールが接続されています"/>
         <text name="rms_diagnostic_scan_idle" text="スキャンを開始して車両の制御ユニットを読み取ってください。"/>
         <text name="rms_diagnostic_no_current" text="制御ユニットが応答しません：電流がありません。"/>
+        <text name="rms_diagnostic_battery_empty" text="制御ユニットが応答しません：バッテリーが上がっています。"/>
         <text name="rms_diagnostic_scan_running" text="スキャン中：%d / %d システム"/>
         <text name="rms_diagnostic_scan_interrupted" text="スキャン中断：機械の電源が失われました。"/>
         <text name="rms_diagnostic_detected" text="検出されたシステム：(%d/%d)"/>

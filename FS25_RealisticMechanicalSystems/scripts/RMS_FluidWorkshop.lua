@@ -829,14 +829,15 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
     for _, line in ipairs(invoice or {}) do
         local price = line.price
         if (line.kind == "repair" or line.kind == "preventive") and serviceType == R.STATUS.REPAIR then
-            local label = RMS_Utils.getBreakdownPartName(line.key, vehicle)
+            local group = { label = RMS_Utils.getBreakdownPartName(line.key, vehicle), price = price, lines = {} }
+            -- the terms the warranty imposes go under the part, its name keeps the whole head
             if hasCovered and hasPaid and COVERING[line.warrantyReason] then
-                label = string.format("%s · %s", label, g_i18n:getText(R.REPAIR_TYPES.MEDIUM))
+                local terms = g_i18n:getText(R.REPAIR_TYPES.MEDIUM)
                 if RMS_Breakdowns.BreakdownRegistry[line.key].isPartFault then
-                    label = string.format("%s · %s", label, g_i18n:getText(R.PART_TYPES.OEM))
+                    terms = string.format("%s · %s", terms, g_i18n:getText(R.PART_TYPES.OEM))
                 end
+                table.insert(group.lines, { kind = "note", label = terms })
             end
-            local group = { label = label, price = price, lines = {} }
             table.insert(groups, group)
             addRepairLines(vehicle, group, line, price, workshopType)
         elseif line.kind == "labour" or line.kind == "filters" or line.kind == "repair" then

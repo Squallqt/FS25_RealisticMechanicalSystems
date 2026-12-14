@@ -514,11 +514,13 @@ local function getVoltageText(target)
     return string.format(g_i18n:getText("rms_diagnostic_voltage"), g_i18n:formatNumber(RMS_Electrical.getCircuitVoltage(target), 1))
 end
 
+local POWER_FAULT_TEXTS = { power = "rms_battery_isolator_open", current = "rms_diagnostic_no_current", battery = "rms_diagnostic_battery_empty" }
+
 ---Returns why the controllers of a machine do not answer
 -- @param table target machine plugged into
 -- @return string text reason
 local function getPowerText(target)
-    return g_i18n:getText(RMS_DiagnosticTool.getPowerFault(target) == "power" and "rms_battery_isolator_open" or "rms_diagnostic_no_current")
+    return g_i18n:getText(POWER_FAULT_TEXTS[RMS_DiagnosticTool.getPowerFault(target)])
 end
 
 ---Shows the header line or the title of a page

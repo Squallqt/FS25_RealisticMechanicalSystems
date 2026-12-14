@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Diagnoseutstyret til en annen vogn er tilkoblet"/>
         <text name="rms_diagnostic_scan_idle" text="Start skanningen for å lese maskinens styreenheter."/>
         <text name="rms_diagnostic_no_current" text="Ingen styreenhet svarer: ingen strøm."/>
+        <text name="rms_diagnostic_battery_empty" text="Ingen styreenhet svarer: batteriet er utladet."/>
         <text name="rms_diagnostic_scan_running" text="Skanning pågår: %d av %d systemer"/>
         <text name="rms_diagnostic_scan_interrupted" text="Skanning avbrutt: maskinen mistet strømmen."/>
         <text name="rms_diagnostic_detected" text="Funne systemer: (%d/%d)"/>

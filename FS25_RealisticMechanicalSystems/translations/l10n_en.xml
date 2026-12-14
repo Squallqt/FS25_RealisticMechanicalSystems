@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Another trolley's tool is connected to it"/>
         <text name="rms_diagnostic_scan_idle" text="Start the scan to read the machine's controllers."/>
         <text name="rms_diagnostic_no_current" text="No controller answers: no current."/>
+        <text name="rms_diagnostic_battery_empty" text="No controller answers: battery empty."/>
         <text name="rms_diagnostic_scan_running" text="Scan in progress: %d of %d systems"/>
         <text name="rms_diagnostic_scan_interrupted" text="Scan interrupted: the machine lost its current."/>
         <text name="rms_diagnostic_detected" text="Detected systems: (%d/%d)"/>

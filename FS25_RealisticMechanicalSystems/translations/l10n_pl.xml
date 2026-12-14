@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Podłączone jest urządzenie diagnostyczne innego wózka"/>
         <text name="rms_diagnostic_scan_idle" text="Uruchom skanowanie, aby odczytać sterowniki maszyny."/>
         <text name="rms_diagnostic_no_current" text="Żaden sterownik nie odpowiada: brak prądu."/>
+        <text name="rms_diagnostic_battery_empty" text="Żaden sterownik nie odpowiada: akumulator rozładowany."/>
         <text name="rms_diagnostic_scan_running" text="Skanowanie w toku: %d z %d systemów"/>
         <text name="rms_diagnostic_scan_interrupted" text="Skanowanie przerwane: maszyna straciła zasilanie."/>
         <text name="rms_diagnostic_detected" text="Wykryte systemy: (%d/%d)"/>

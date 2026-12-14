@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Egy másik kocsi diagnosztikai eszköze van rácsatlakoztatva"/>
         <text name="rms_diagnostic_scan_idle" text="Indítsd el az átvizsgálást a gép vezérlőegységeinek kiolvasásához."/>
         <text name="rms_diagnostic_no_current" text="Egyik vezérlőegység sem válaszol: nincs áram."/>
+        <text name="rms_diagnostic_battery_empty" text="Egyik vezérlőegység sem válaszol: az akkumulátor lemerült."/>
         <text name="rms_diagnostic_scan_running" text="Átvizsgálás folyamatban: %d/%d rendszer"/>
         <text name="rms_diagnostic_scan_interrupted" text="Az átvizsgálás megszakadt: a gép áram nélkül maradt."/>
         <text name="rms_diagnostic_detected" text="Észlelt rendszerek: (%d/%d)"/>

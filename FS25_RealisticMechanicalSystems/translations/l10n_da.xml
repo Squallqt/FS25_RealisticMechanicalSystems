@@ -183,7 +183,7 @@
         <text name="rms_log_cancelled_desc" text="Procedure annulleret"/>
         <text name="rms_log_ownership_months_title" text="Ejertid"/>
         <text name="rms_log_average_breakdowns_interval_title" text="Gennemsnitligt fejlinterval"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Gennemsnitligt vedligeholdelsesinterval"/>
+        <text name="rms_log_average_maintenance_interval_title" text="Gennemsnitligt serviceinterval"/>
         <text name="rms_log_performed" text="Procedure udført: %s (%s)"/>
         <text name="rms_log_price" text="Omkostning"/>
         <text name="rms_log_inspection_desc_no_breakdowns" text="Ingen fejl fundet"/>
@@ -967,7 +967,7 @@
         <text name="rms_sell_dialog_section_vehicle" text="Køretøj"/>
         <text name="rms_sell_dialog_section_penalties" text="Fradrag ved aflevering"/>
         <text name="rms_sell_dialog_total" text="I alt"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Overskredet vedligeholdelse"/>
+        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Forsinket vedligeholdelse"/>
         <text name="rms_sell_dialog_repair_penalty" text="Reparation"/>
         <text name="rms_sell_dialog_washing_penalty" text="Vask"/>
         <text name="rms_sell_dialog_deposit_refund" text="Tilbagebetalt depositum"/>
@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="En anden vogns diagnoseudstyr er tilsluttet"/>
         <text name="rms_diagnostic_scan_idle" text="Start scanningen for at aflæse maskinens styreenheder."/>
         <text name="rms_diagnostic_no_current" text="Ingen styreenhed svarer: ingen strøm."/>
+        <text name="rms_diagnostic_battery_empty" text="Ingen styreenhed svarer: batteriet er afladet."/>
         <text name="rms_diagnostic_scan_running" text="Scanning i gang: %d af %d systemer"/>
         <text name="rms_diagnostic_scan_interrupted" text="Scanning afbrudt: maskinen mistede strømmen."/>
         <text name="rms_diagnostic_detected" text="Fundne systemer: (%d/%d)"/>

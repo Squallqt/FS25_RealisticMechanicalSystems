@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="El equipo de otro carro está conectado a ella"/>
         <text name="rms_diagnostic_scan_idle" text="Inicia el escaneo para leer las unidades de control de la máquina."/>
         <text name="rms_diagnostic_no_current" text="Ninguna unidad de control responde: no hay corriente."/>
+        <text name="rms_diagnostic_battery_empty" text="Ninguna unidad de control responde: batería descargada."/>
         <text name="rms_diagnostic_scan_running" text="Escaneo en curso: %d sistemas de %d"/>
         <text name="rms_diagnostic_scan_interrupted" text="Escaneo interrumpido: la máquina se quedó sin corriente."/>
         <text name="rms_diagnostic_detected" text="Sistemas detectados: (%d/%d)"/>

@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="È collegato lo strumento di un altro carrello"/>
         <text name="rms_diagnostic_scan_idle" text="Avvia la scansione per leggere le centraline della macchina."/>
         <text name="rms_diagnostic_no_current" text="Nessuna centralina risponde: manca la corrente."/>
+        <text name="rms_diagnostic_battery_empty" text="Nessuna centralina risponde: batteria scarica."/>
         <text name="rms_diagnostic_scan_running" text="Scansione in corso: %d sistemi su %d"/>
         <text name="rms_diagnostic_scan_interrupted" text="Scansione interrotta: la macchina è rimasta senza corrente."/>
         <text name="rms_diagnostic_detected" text="Sistemi rilevati: (%d/%d)"/>

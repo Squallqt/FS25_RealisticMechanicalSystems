@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="De diagnoseapparatuur van een andere kar is aangesloten"/>
         <text name="rms_diagnostic_scan_idle" text="Start de scan om de regeleenheden van de machine uit te lezen."/>
         <text name="rms_diagnostic_no_current" text="Geen enkele regeleenheid reageert: geen stroom."/>
+        <text name="rms_diagnostic_battery_empty" text="Geen enkele regeleenheid reageert: accu leeg."/>
         <text name="rms_diagnostic_scan_running" text="Scan bezig: %d van %d systemen"/>
         <text name="rms_diagnostic_scan_interrupted" text="Scan onderbroken: de machine heeft geen stroom meer."/>
         <text name="rms_diagnostic_detected" text="Gevonden systemen: (%d/%d)"/>

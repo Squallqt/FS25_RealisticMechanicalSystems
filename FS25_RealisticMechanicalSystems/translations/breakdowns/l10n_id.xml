@@ -656,7 +656,7 @@
         <text name="rms_breakdowns_part_final_drives" text="Penggerak Akhir"/>
         <text name="rms_breakdowns_part_differential" text="Roda Gigi Diferensial"/>
         <text name="rms_breakdowns_part_four_wd_control" text="Pengaktifan 4WD"/>
-        <text name="rms_breakdowns_part_front_axle_shaft" text="Poros Penggerak Gandar Depan dan Sambungan Universal"/>
+        <text name="rms_breakdowns_part_front_axle_shaft" text="Poros Kardan Gandar Depan"/>
         <text name="rms_breakdowns_part_axle_bearings" text="Bantalan Gandar"/>
         <text name="rms_breakdowns_part_transmission_sensors" text="Sensor Transmisi"/>
         <text name="rms_breakdowns_part_transmission_filter" text="Filter Transmisi"/>

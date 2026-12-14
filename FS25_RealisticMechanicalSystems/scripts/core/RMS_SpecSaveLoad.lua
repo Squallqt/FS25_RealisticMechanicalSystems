@@ -1050,6 +1050,8 @@ function RealisticMechanicalSystems:onPostLoad(savegame)
     RMS_Electrical.initializeVehicle(self)
 
     self:recalculateAndApplyEffects(true)
+    -- after the effects, which set the battery health
+    self:syncDeadBatteryEffect()
 end
 
 local SALE_STATE_KEY = "vehicles.vehicle(0)"

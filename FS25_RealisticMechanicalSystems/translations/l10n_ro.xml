@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Echipamentul altui cărucior este conectat la el"/>
         <text name="rms_diagnostic_scan_idle" text="Pornește scanarea pentru a citi unitățile de comandă ale utilajului."/>
         <text name="rms_diagnostic_no_current" text="Nicio unitate de comandă nu răspunde: lipsă curent."/>
+        <text name="rms_diagnostic_battery_empty" text="Nicio unitate de comandă nu răspunde: baterie descărcată."/>
         <text name="rms_diagnostic_scan_running" text="Scanare în curs: %d sisteme din %d"/>
         <text name="rms_diagnostic_scan_interrupted" text="Scanare întreruptă: utilajul a rămas fără curent."/>
         <text name="rms_diagnostic_detected" text="Sisteme detectate: (%d/%d)"/>

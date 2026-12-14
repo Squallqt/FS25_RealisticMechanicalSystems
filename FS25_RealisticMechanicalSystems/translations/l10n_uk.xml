@@ -126,7 +126,7 @@
         <text name="rms_ws_label_maintenance_count" text="Виконано обслуговувань"/>
         <text name="rms_ws_label_overhaul_count" text="Виконано капітальних ремонтів"/>
         <text name="rms_ws_label_maintenance_log" text="Журнал обслуговування"/>
-        <text name="rms_ws_label_last_maintenance" text="Останнє обслуговування"/>
+        <text name="rms_ws_label_last_maintenance" text="Останнє ТО"/>
         <text name="rms_ws_task_inspection" text="Огляд"/>
         <text name="rms_ws_task_overhaul" text="Капітальний ремонт"/>
         <text name="rms_ws_info_no_breakdowns" text="Виявлених несправностей немає. Огляд виявить ті, яких техніка ще не показує."/>
@@ -473,7 +473,7 @@
         <text name="rms_ws_diag_worn_title" text="Зношені деталі · останній повний огляд"/>
         <text name="rms_ws_quote_oil_filter" text="Оливний фільтр"/>
         <text name="rms_bodywork_touchup" text="Підфарбування"/>
-        <text name="rms_bodywork_full" text="Повне перефарбування"/>
+        <text name="rms_bodywork_full" text="Повне фарбування"/>
         <text name="rms_bodywork_colors_title" text="Кольори машини"/>
         <text name="rms_bodywork_wear" text="Пошкодження фарби"/>
         <text name="rms_bodywork_unavailable" text="Недоступно"/>
@@ -959,7 +959,7 @@
         <text name="rms_fleet_wear_condition" text="Стан машини"/>
         <text name="rms_fleet_wear_working" text="Знос під час роботи"/>
         <text name="rms_fleet_wear_after_greasing" text="Після змащування"/>
-        <text name="rms_fleet_wear_normal" text="Нормальне зношення"/>
+        <text name="rms_fleet_wear_normal" text="Нормальний знос"/>
         <text name="rms_fleet_wear_extra" text="до зношення"/>
         <text name="rms_fleet_wear_repair" text="Ремонт у майстерні, змащування включено"/>
         <!-- Sell Dialog -->
@@ -967,7 +967,7 @@
         <text name="rms_sell_dialog_section_vehicle" text="Техніка"/>
         <text name="rms_sell_dialog_section_penalties" text="Штрафи за повернення"/>
         <text name="rms_sell_dialog_total" text="Разом"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Прострочене обслуговування"/>
+        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Прострочене ТО"/>
         <text name="rms_sell_dialog_repair_penalty" text="Ремонт"/>
         <text name="rms_sell_dialog_washing_penalty" text="Мийка"/>
         <text name="rms_sell_dialog_deposit_refund" text="Повернення застави"/>
@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Під’єднано обладнання іншого візка"/>
         <text name="rms_diagnostic_scan_idle" text="Запустіть сканування, щоб зчитати блоки керування машини."/>
         <text name="rms_diagnostic_no_current" text="Жоден блок керування не відповідає: немає струму."/>
+        <text name="rms_diagnostic_battery_empty" text="Жоден блок керування не відповідає: акумулятор розряджений."/>
         <text name="rms_diagnostic_scan_running" text="Триває сканування: %d з %d систем"/>
         <text name="rms_diagnostic_scan_interrupted" text="Сканування перервано: машина залишилася без струму."/>
         <text name="rms_diagnostic_detected" text="Виявлено систем: (%d/%d)"/>

@@ -85,7 +85,7 @@
         <text name="rms_breakdowns_part_conrod_bearings" text="Шатунные вкладыши"/>
         <text name="rms_breakdowns_part_consumables" text="Расходные материалы"/>
         <text name="rms_breakdowns_part_clutch" text="Сцепление"/>
-        <text name="rms_breakdowns_part_cvt_hydraulic_control_valve" text="Управление передаточным отношением"/>
+        <text name="rms_breakdowns_part_cvt_hydraulic_control_valve" text="Управление передаточным числом"/>
         <text name="rms_breakdowns_part_cvt" text="CVT"/>
         <text name="rms_breakdowns_part_engine" text="Двигатель"/>
         <text name="rms_breakdowns_part_ecu" text="ЭБУ"/>
@@ -111,7 +111,7 @@
         <text name="rms_breakdowns_part_coolant_pump" text="Насос охлаждающей жидкости"/>
         <text name="rms_breakdowns_part_thermal_water_pump" text="Водяной насос"/>
         <text name="rms_breakdowns_part_radiator_core" text="Сердцевина радиатора"/>
-        <text name="rms_breakdowns_part_coolant_hoses" text="Шланги и соединения охлаждающей жидкости"/>
+        <text name="rms_breakdowns_part_coolant_hoses" text="Шланги и штуцеры охлаждения"/>
         <text name="rms_breakdowns_part_expansion_tank" text="Расширительный бачок"/>
         <text name="rms_breakdowns_part_accessory_belt_kit" text="Ремень привода и натяжитель"/>
         <text name="rms_breakdowns_part_fan_blade" text="Лопасть вентилятора"/>
@@ -656,7 +656,7 @@
         <text name="rms_breakdowns_part_final_drives" text="Бортовые редукторы"/>
         <text name="rms_breakdowns_part_differential" text="Шестерни дифференциала"/>
         <text name="rms_breakdowns_part_four_wd_control" text="Включение полного привода"/>
-        <text name="rms_breakdowns_part_front_axle_shaft" text="Карданный вал переднего моста и крестовины"/>
+        <text name="rms_breakdowns_part_front_axle_shaft" text="Карданный вал переднего моста"/>
         <text name="rms_breakdowns_part_axle_bearings" text="Подшипники моста"/>
         <text name="rms_breakdowns_part_transmission_sensors" text="Датчики коробки передач"/>
         <text name="rms_breakdowns_part_transmission_filter" text="Фильтр трансмиссии"/>

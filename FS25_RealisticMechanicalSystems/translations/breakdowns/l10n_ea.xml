@@ -140,7 +140,7 @@
         <text name="rms_breakdowns_part_oil_pump" text="Bomba de aceite"/>
         <text name="rms_breakdowns_part_synchronizer" text="Sincronizador"/>
         <text name="rms_breakdowns_part_steering_linkage" text="Rótulas y barras de dirección"/>
-        <text name="rms_breakdowns_part_loader_pins_and_bushings" text="Bulones y casquillos de las articulaciones del cargador"/>
+        <text name="rms_breakdowns_part_loader_pins_and_bushings" text="Bulones y casquillos del cargador"/>
         <text name="rms_breakdowns_part_mast_pins_and_bushings" text="Bulones y casquillos del mástil"/>
         <text name="rms_breakdowns_part_boom_pins_and_bushings" text="Bulones y casquillos de la grúa"/>
         <text name="rms_breakdowns_part_milling_arm_pins_and_bushings" text="Bulones y casquillos del brazo desensilador"/>

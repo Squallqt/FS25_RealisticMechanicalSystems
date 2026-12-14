@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="La valise d'un autre chariot y est branchée"/>
         <text name="rms_diagnostic_scan_idle" text="Lancez le balayage pour lire les calculateurs de la machine."/>
         <text name="rms_diagnostic_no_current" text="Aucun calculateur ne répond : pas de courant."/>
+        <text name="rms_diagnostic_battery_empty" text="Aucun calculateur ne répond : batterie vide."/>
         <text name="rms_diagnostic_scan_running" text="Balayage en cours : %d systèmes sur %d"/>
         <text name="rms_diagnostic_scan_interrupted" text="Balayage interrompu : la machine a perdu le courant."/>
         <text name="rms_diagnostic_detected" text="Systèmes détectés : (%d/%d)"/>

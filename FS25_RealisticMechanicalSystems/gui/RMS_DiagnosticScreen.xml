@@ -612,7 +612,7 @@
                     <Bitmap profile="rms_diagInfoIcon" position="24px -66px" />
                     <Text profile="rms_diagConditionTitle" id="conditionTitle" text="$l10n_rms_diagnostic_initial_conditions" />
                     <Bitmap profile="rms_diagUnderline" id="conditionUnderline" />
-                    <Text profile="rms_diagNoteDark" id="regenerationSteps" position="64px -88px" size="1030px 110px" textMaxNumLines="5" />
+                    <Text profile="rms_diagNoteDark" id="regenerationSteps" position="64px -88px" size="1030px 110px" textMaxNumLines="8" />
                     <Bitmap profile="rms_diagLine" position="0px -204px" size="1120px 1px" />
                     <BoxLayout profile="rms_workshopStack" position="0px -205px" size="1106px 380px">
                         <GuiElement profile="rms_workshopBlock" id="regenerationRowTemplate" size="1106px 54px">

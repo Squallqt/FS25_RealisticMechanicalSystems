@@ -1766,6 +1766,8 @@ function RealisticMechanicalSystems:rmsUpdate(dt)
 
     self:updateThermalSystems(dt)
     self:updateBatteryChargingModel(dt)
+    -- the battery runs down here while the machine sleeps
+    self:syncDeadBatteryEffect()
 
     if self:isUnderService() then
         self:processService(dt)

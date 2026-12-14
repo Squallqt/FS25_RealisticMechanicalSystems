@@ -656,7 +656,7 @@
         <text name="rms_breakdowns_part_final_drives" text="Бортові редуктори"/>
         <text name="rms_breakdowns_part_differential" text="Шестерні диференціала"/>
         <text name="rms_breakdowns_part_four_wd_control" text="Увімкнення повного привода"/>
-        <text name="rms_breakdowns_part_front_axle_shaft" text="Карданний вал переднього моста та хрестовини"/>
+        <text name="rms_breakdowns_part_front_axle_shaft" text="Карданний вал переднього моста"/>
         <text name="rms_breakdowns_part_axle_bearings" text="Підшипники моста"/>
         <text name="rms_breakdowns_part_transmission_sensors" text="Датчики коробки передач"/>
         <text name="rms_breakdowns_part_transmission_filter" text="Фільтр трансмісії"/>
@@ -817,7 +817,7 @@
         <text name="rms_breakdowns_part_lifting_shares" text="Копачі"/>
         <text name="rms_breakdowns_part_beet_cleaning" text="Очисні турбіни"/>
         <text name="rms_breakdowns_part_root_elevator" text="Елеватор буряків"/>
-        <text name="rms_breakdowns_part_hopper_floor" text="Рухоме дно та вивантажувальний транспортер"/>
+        <text name="rms_breakdowns_part_hopper_floor" text="Рухоме дно та транспортер"/>
         <text name="rms_breakdowns_part_sieve_webs" text="Просівні транспортери"/>
         <text name="rms_breakdowns_part_haulm_separator" text="Гичковідокремлювач і вальці"/>
         <text name="rms_breakdowns_part_picking_units" text="Збиральні апарати"/>

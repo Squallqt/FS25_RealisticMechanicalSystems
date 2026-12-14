@@ -682,7 +682,7 @@ local function readFaults(vehicle, spec, reading)
     local readCodes, powerFault = RMS_DiagnosticTool.readFaultCodes(vehicle)
     local codes = {}
     if readCodes == nil then
-        table.insert(codes, powerFault == "power" and "unreadable, battery cut off" or "unreadable, no current")
+        table.insert(codes, ({ power = "unreadable, battery cut off", current = "unreadable, wiring cut", battery = "unreadable, battery empty" })[powerFault])
     end
     for _, definition in ipairs(RMS_DiagnosticTool.ACTUATIONS) do
         local isOn = RMS_DiagnosticTool.getActuatedState(vehicle, definition.id)

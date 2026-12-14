@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="다른 카트의 진단 장비가 연결되어 있습니다"/>
         <text name="rms_diagnostic_scan_idle" text="스캔을 시작하여 기계의 제어 장치를 판독하십시오."/>
         <text name="rms_diagnostic_no_current" text="응답하는 제어 장치가 없습니다: 전류가 없습니다."/>
+        <text name="rms_diagnostic_battery_empty" text="응답하는 제어 장치가 없습니다: 배터리가 방전되었습니다."/>
         <text name="rms_diagnostic_scan_running" text="스캔 중: %d/%d 시스템"/>
         <text name="rms_diagnostic_scan_interrupted" text="스캔 중단: 기계의 전원이 끊겼습니다."/>
         <text name="rms_diagnostic_detected" text="감지된 시스템: (%d/%d)"/>

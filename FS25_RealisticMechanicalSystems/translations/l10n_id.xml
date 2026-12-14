@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Alat dari troli lain sedang terhubung"/>
         <text name="rms_diagnostic_scan_idle" text="Mulai pemindaian untuk membaca unit kontrol mesin."/>
         <text name="rms_diagnostic_no_current" text="Tidak ada unit kontrol yang merespons: tidak ada arus listrik."/>
+        <text name="rms_diagnostic_battery_empty" text="Tidak ada unit kontrol yang merespons: baterai habis."/>
         <text name="rms_diagnostic_scan_running" text="Pemindaian berlangsung: %d dari %d sistem"/>
         <text name="rms_diagnostic_scan_interrupted" text="Pemindaian terhenti: mesin kehilangan arus listrik."/>
         <text name="rms_diagnostic_detected" text="Sistem Terdeteksi: (%d/%d)"/>

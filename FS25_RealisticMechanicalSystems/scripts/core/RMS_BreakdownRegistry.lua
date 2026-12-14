@@ -1244,11 +1244,16 @@ addBreakdown("COLD_ENGINE", {
 -- way 2: an injection pump stopped by its cable keeps running
 local deadBatteryStop = stopEngine()
 deadBatteryStop.branch = 1
+-- the key still reaches the start, where the starter finds too little voltage
+local weakBatteryStop = stopEngine({ starter = true })
+weakBatteryStop.branch = 1
 
+-- stage 1 too weak to crank, stage 2 nothing feeds the circuit
 addBreakdown("DEAD_BATTERY", {
     isPartFault = false, system = systems.ELECTRICAL, part = parts.BATTERY, isApplicable = always, isCanProgress = never,
         branches = 2
 }, {
+    { weakBatteryStop, severity = PERMANENT, lamps = { { db.BATTERY, color.CRITICAL } } },
     { deadBatteryStop, { "LIGHTS_FAILURE", 1.0 }, severity = PERMANENT,
         lamps = { { db.BATTERY, color.CRITICAL } } }
 })

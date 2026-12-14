@@ -452,13 +452,17 @@ end
 -- @param table cvtFaultColor rgba color of the gearbox fault CVT Addon reports
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
+-- @param boolean? isUnpowered no current in the circuit, read when nil
 -- @return table lampColors colors by lamp
 -- @return table isRoutine routine lamps by lamp
-function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine)
+function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine, isUnpowered)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
     local priority = RMS_Breakdowns.COLOR_PRIORITY
-    local isOff = motorState == MotorState.OFF
+    if isUnpowered == nil then
+        isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
+    end
+    local isOff = motorState == MotorState.OFF or isUnpowered
 
     -- a routine lamp is a check or a normal operation: no blink, no beep
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
@@ -593,7 +597,7 @@ end
 
 ---Updates the figure of the power gauge, its squares and its warning
 -- @param table vehicle vehicle
--- @param boolean isRunning engine running
+-- @param boolean isRunning engine running and dashboard powered
 -- @return integer squares squares lit
 -- @return string figure whole percent
 -- @return boolean isWarning true while the engine is overloaded
@@ -2043,15 +2047,18 @@ function RMS_Hud:drawDashboard()
     local isMotorOn = motorState == MotorState.ON
     local dashboard = self:getVehicleDashboard(vehicle, spec)
     local content, isRoadVehicle, isMachine = dashboard.content, dashboard.isRoad, dashboard.isMachine
+    local isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
     local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle),
-        self.lampColors, self.routineLamps)
+        self.lampColors, self.routineLamps, isUnpowered)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)
     local posX, posY = speedMeter.speedBg:getPosition()
     posX, posY = posX + speedMeter.speedGaugeCenterOffsetX, posY + speedMeter.speedGaugeCenterOffsetY
+    -- the gauges and the screen are powered from the ignition on, while the circuit has current
+    local isPowered = motorState ~= MotorState.OFF and not isUnpowered
     local lamp = self:resolveLampColors(spec, lampColors, isRoutine, dashboard.shown, isMotorOn)
     if content.hasParkBrake then
-        lamp.parkBrake = RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and colors.CRITICAL or colors.DEFAULT
+        lamp.parkBrake = isPowered and RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and colors.CRITICAL or colors.DEFAULT
     end
 
     local white = FIGURE_COLOR
@@ -2070,8 +2077,6 @@ function RMS_Hud:drawDashboard()
         end
     end
 
-    -- the gauges and the screen are powered from the ignition on
-    local isPowered = motorState ~= MotorState.OFF
     local symbol = isPowered and white or colors.DEFAULT
     local lamps = self.dashboardLamps
     lamps.count = 0
@@ -2082,7 +2087,7 @@ function RMS_Hud:drawDashboard()
         self:drawPod(posX, posY, content.pod, picto, lamp.coolant, value, unit, getFigureColor(lamp.coolant), isPowered, lamps)
     end
     if content.hasScreen then
-        local squares, figure, isWarning = self:updatePowerReading(vehicle, isMotorOn)
+        local squares, figure, isWarning = self:updatePowerReading(vehicle, isMotorOn and isPowered)
         self:drawPowerGauge(posX, posY, squares, isWarning)
         self:drawPod(posX, posY, "power", "enginePower", symbol, figure, "%", isWarning and colors.WARNING or white, isPowered, lamps)
     end
@@ -2091,7 +2096,10 @@ function RMS_Hud:drawDashboard()
     self:drawDashboardLamps(lamps)
     self:drawDialLamps(posX, posY, dashboard.dialLamps, lamp)
 
-    self:drawOdometer()
+    -- the odometer is a figure of the powered screen
+    if isPowered then
+        self:drawOdometer()
+    end
 end
 
 ---Returns a pod's centre and half size on screen

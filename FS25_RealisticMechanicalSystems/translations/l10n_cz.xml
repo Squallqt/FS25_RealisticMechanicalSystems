@@ -999,6 +999,7 @@
         <text name="rms_diagnostic_state_busy" text="Je připojeno diagnostické zařízení jiného vozíku"/>
         <text name="rms_diagnostic_scan_idle" text="Spusť skenování a načti řídicí jednotky stroje."/>
         <text name="rms_diagnostic_no_current" text="Žádná řídicí jednotka neodpovídá: chybí proud."/>
+        <text name="rms_diagnostic_battery_empty" text="Žádná řídicí jednotka neodpovídá: baterie je vybitá."/>
         <text name="rms_diagnostic_scan_running" text="Probíhá skenování: %d z %d systémů"/>
         <text name="rms_diagnostic_scan_interrupted" text="Skenování přerušeno: stroj ztratil proud."/>
         <text name="rms_diagnostic_detected" text="Zjištěné systémy: (%d/%d)"/>
