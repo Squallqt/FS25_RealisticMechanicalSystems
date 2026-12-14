@@ -1223,8 +1223,9 @@ local function readDrive(vehicle, spec, groups)
     end
     local axles = {}
     for _, axle in ipairs(RMS_Drivetrain.getAxleRatios(vehicle)) do
-        table.insert(axles, item(axle.label, string.format("%s, up to %.2f", axle.ratio ~= nil and string.format("%.2f to 1", axle.ratio) or "standing",
-            axle.cap)))
+        table.insert(axles, item(axle.label, string.format("%s, %s, torque %.0f/%.0f %%",
+            axle.ratio ~= nil and string.format("%.2f to 1", axle.ratio) or "standing",
+            axle.cap > 0 and string.format("up to %.2f", axle.cap) or "held", axle.share * 100, (1 - axle.share) * 100)))
     end
     if #axles > 0 then
         table.insert(rows, itemsRow("Axles", axles))

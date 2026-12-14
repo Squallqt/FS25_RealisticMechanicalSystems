@@ -1181,10 +1181,11 @@ RMS_Config = {
         ENABLED = true,
 
         OPEN_AXLE_SPEED_RATIO = 4.0,
-        LOCKED_AXLE_SPEED_RATIO = 1.0,
+        LOCKED_AXLE_SPEED_RATIO = 0,
+        LOCKED_TWIN_TRACK_SPEED_RATIO = 1.0,
 
         DRIVE_MANAGEMENT_MIN_YEAR = 1993,
-        DRIVE_MANAGEMENT_CATEGORIES = {
+        TRACTOR_CATEGORIES = {
             TRACTORSS = true,
             TRACTORSM = true,
             TRACTORSL = true
