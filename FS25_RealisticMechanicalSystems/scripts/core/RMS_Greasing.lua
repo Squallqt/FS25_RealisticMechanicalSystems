@@ -89,6 +89,54 @@ local function getArmCount(vehicle)
     return count
 end
 
+---Returns the larger of the arms and the rams of an implement
+-- @param table vehicle implement
+-- @return integer arms arms or rams
+local function getHydraulicArmCount(vehicle)
+    local rams = 0
+    for _, part in ipairs(vehicle.spec_cylindered ~= nil and vehicle.spec_cylindered.movingParts or {}) do
+        if (part.numTranslatingParts or 0) > 0 then
+            rams = rams + 1
+        end
+    end
+    return math.max(getArmCount(vehicle), rams)
+end
+
+local LOADER_JOINTS = { "frontloader", "telehandler", "wheelLoader", "skidSteer" }
+
+---Tells whether every hitch of the implement is a loader's
+-- @param table vehicle implement
+-- @return boolean isLoaderMounted true with loader hitches only
+local function getIsLoaderMounted(vehicle)
+    local joints = vehicle.spec_attachable.inputAttacherJoints
+    for _, joint in ipairs(joints) do
+        local isLoaderJoint = false
+        for _, name in ipairs(LOADER_JOINTS) do
+            isLoaderJoint = isLoaderJoint or joint.jointType == AttacherJoints.jointTypeNameToInt[name]
+        end
+        if not isLoaderJoint then
+            return false
+        end
+    end
+    return #joints > 0
+end
+
+---Tells whether the implement asks a PTO speed and hitches to something else than a loader
+-- @param table vehicle implement
+-- @return boolean hasCardan true when it does
+local function getHasCardan(vehicle)
+    local powerConsumer = vehicle.spec_powerConsumer
+    return powerConsumer ~= nil and powerConsumer.ptoRpm > 0 and not getIsLoaderMounted(vehicle)
+end
+
+---Tells whether the implement has a turning animation once turned on and no cardan
+-- @param table vehicle implement
+-- @return boolean isRotor true when it does
+local function getIsHydraulicRotor(vehicle)
+    return vehicle.spec_turnOnVehicle ~= nil and not getHasCardan(vehicle)
+        and vehicle.xmlFile:hasProperty("vehicle.turnOnVehicle.animationNodes.animationNode(0)")
+end
+
 ---Tells whether a trailer tips to the left and the right as well as to the rear
 -- @param table vehicle trailer
 -- @return boolean isThreeWay true for a three-way tipper
@@ -181,13 +229,20 @@ local function getIsBeetChopper(vehicle)
     return false
 end
 
+---Returns the name of the vehicle type without the mod or DLC it comes from
+-- @param table vehicle implement
+-- @return string typeName vehicle type
+local function getTypeName(vehicle)
+    return (string.gsub(vehicle.typeName, "^.*%.", ""))
+end
+
 ---Returns the rating and the implement family
 -- @param table vehicle implement
 -- @return integer? rpm PTO rating, 540 or 1000, nil when it takes none
 -- @return string family implement family
 local function resolvePtoRating(vehicle)
     if vehicle.spec_baler ~= nil then
-        if vehicle.spec_baleWrapper ~= nil or vehicle.typeName == "cuttingBaler" then
+        if vehicle.spec_baleWrapper ~= nil or getTypeName(vehicle) == "cuttingBaler" then
             return 1000, vehicle.spec_baleWrapper ~= nil and "balerWrapper" or "cuttingBaler"
         end
         local baleTypes = vehicle.spec_baler.baleTypes
@@ -242,14 +297,14 @@ local function resolvePtoRating(vehicle)
         elseif category == "BIGBAGS" then
             return nil, "grainBag"
         elseif category == "ONIONHARVESTING" then
-            if vehicle.typeName == "attachableDropHarvester" then
+            if getTypeName(vehicle) == "attachableDropHarvester" then
                 return 1000, "onionTopper"
             elseif vehicle.spec_combine ~= nil and vehicle.spec_fruitPreparer ~= nil then
                 return 1000, "rowCropHarvester"
-            elseif vehicle.typeName == "tedderExtended" then
+            elseif getTypeName(vehicle) == "tedderExtended" then
                 return 540, "onionLifter"
             end
-        elseif category == "BELTS" and vehicle.typeName == "conveyorBeltUnpowered" then
+        elseif category == "BELTS" and getTypeName(vehicle) == "conveyorBeltUnpowered" then
             return 540, "auger"
         elseif category == "BALINGMISC" and getIsPelletHarvester(vehicle) then
             return 1000, "pelletHarvester"
@@ -315,6 +370,15 @@ local function resolveFamily(vehicle, entry)
         return getIsSmallBaler(vehicle) and entry.smallBales or entry.bigBales
     elseif entry.belts ~= nil then
         return entry[getRakeBuild(vehicle) or "rotors"]
+    elseif entry.pellets ~= nil and getIsPelletHarvester(vehicle) then
+        return entry.pellets
+    elseif entry.byPto ~= nil then
+        local _, family = resolvePtoRating(vehicle)
+        return entry.byPto[family]
+    elseif entry.rotor ~= nil and getIsHydraulicRotor(vehicle) then
+        return entry.rotor
+    elseif entry.hydraulic ~= nil then
+        return resolveFamily(vehicle, getHydraulicArmCount(vehicle) > 0 and entry.hydraulic or entry.fixed)
     end
     return resolveFamily(vehicle, getArmCount(vehicle) > 0 and entry.moving or entry.fixed)
 end
@@ -335,7 +399,7 @@ end
 -- @param table vehicle implement
 -- @param table tier interval of the family
 -- @param integer wheels wheels of its chassis
--- @param integer arms arms its cylinders move
+-- @param integer arms arms or rams of its cylinders
 -- @return integer points of the organs the implement carries
 local function getOrganPoints(vehicle, tier, wheels, arms)
     if tier.organ == "chassis" and wheels == 0 or tier.organ == "tandem" and wheels < 4 then
@@ -369,9 +433,8 @@ end
 -- @return string|boolean? family greasing family, false or nil for none
 local function getImplementFamily(vehicle)
     local C = RMS_Config.GREASING
-    local powerConsumer = vehicle.spec_powerConsumer
-    local isDriven = powerConsumer ~= nil and powerConsumer.ptoRpm > 0
-    local wheels, arms = getChassisWheels(vehicle), getArmCount(vehicle)
+    local isDriven = getHasCardan(vehicle)
+    local wheels, arms = getChassisWheels(vehicle), getHydraulicArmCount(vehicle)
     local entry = RMS_Drivetrain.getCategoryValue(vehicle, C.IMPLEMENT_CATEGORY_FAMILIES)
     if entry ~= nil then
         local family = resolveFamily(vehicle, entry)
@@ -384,7 +447,14 @@ local function getImplementFamily(vehicle)
             end
         end
     end
-    if wheels > 0 then
+    for specName, family in pairs(C.SPECIALIZATION_FAMILIES) do
+        if vehicle[specName] ~= nil then
+            return family
+        end
+    end
+    if getIsHydraulicRotor(vehicle) then
+        return "IMP_ROTOR_FEEDER"
+    elseif wheels > 0 then
         return "IMP_TRAILER"
     elseif arms > 0 then
         return "IMP_LOADER_TOOL"
@@ -413,7 +483,7 @@ end
 local function getImplementTiers(vehicle)
     local C = RMS_Config.GREASING
     local family = getImplementFamily(vehicle)
-    local wheels, arms = getChassisWheels(vehicle), getArmCount(vehicle)
+    local wheels, arms = getChassisWheels(vehicle), getHydraulicArmCount(vehicle)
     local tiers = {}
     for _, tier in ipairs(family and C.FAMILIES[family] or {}) do
         local points = getOrganPoints(vehicle, tier, wheels, arms)
@@ -421,8 +491,7 @@ local function getImplementTiers(vehicle)
             addTier(tiers, { points = points, hours = tier.hours, months = tier.months, bales = tier.bales, isDriveline = tier.isDriveline })
         end
     end
-    local powerConsumer = vehicle.spec_powerConsumer
-    if family and powerConsumer ~= nil and powerConsumer.ptoRpm > 0 and not C.CARDAN_INCLUDED[family] then
+    if family and getHasCardan(vehicle) and not C.CARDAN_INCLUDED[family] then
         for _, cardanTier in ipairs(C.CARDAN) do
             local merged = false
             for index, tier in ipairs(tiers) do
@@ -575,9 +644,8 @@ end
 
 ---Marks the day worked, telling the clients once a day
 -- @param table vehicle machine or implement
--- @param float operatingDt running time since last call in ms
-function RMS_Greasing.update(vehicle, operatingDt)
-    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and operatingDt > 0 and not getState(vehicle).workedToday then
+function RMS_Greasing.setWorkedToday(vehicle)
+    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and not getState(vehicle).workedToday then
         getState(vehicle).workedToday = true
         refresh(vehicle, true)
     end
@@ -636,7 +704,7 @@ end
 -- @param float operatingDt running time since last call in ms
 function RMS_Greasing.updateMachine(vehicle, operatingDt)
     if operatingDt > 0 and RMS_Greasing.getTiers(vehicle) ~= nil and not getState(vehicle).workedToday and getIsMachineWorking(vehicle) then
-        RMS_Greasing.update(vehicle, operatingDt)
+        RMS_Greasing.setWorkedToday(vehicle)
     end
 end
 

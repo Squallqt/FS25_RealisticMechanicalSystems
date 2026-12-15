@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Keine nicht erfassten Maschinen"/>
         <text name="rms_ingame_menu_empty_active" text="Keine erfassten Maschinen"/>
         <text name="rms_ingame_menu_empty_service" text="Keine Arbeiten im Gange"/>
-        <text name="rms_ingame_menu_reason_implement" text="Gerät oder Anhänger"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nichts zu schmieren"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Nicht unterstützt"/>
         <text name="rms_ingame_menu_reason_towed" text="Gerät mit eigenem Motor"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Hilfsmaschine"/>

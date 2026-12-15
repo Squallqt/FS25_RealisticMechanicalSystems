@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Ei seurannan ulkopuolisia koneita"/>
         <text name="rms_ingame_menu_empty_active" text="Ei seurattavia koneita"/>
         <text name="rms_ingame_menu_empty_service" text="Ei käynnissä olevia toimenpiteitä"/>
-        <text name="rms_ingame_menu_reason_implement" text="Työkone tai perävaunu"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Ei rasvattavaa"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Ei tuettu"/>
         <text name="rms_ingame_menu_reason_towed" text="Työkone omalla moottorilla"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Apukone"/>

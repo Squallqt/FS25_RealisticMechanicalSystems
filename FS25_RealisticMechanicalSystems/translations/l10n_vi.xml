@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Không có máy ngoài theo dõi"/>
         <text name="rms_ingame_menu_empty_active" text="Không có máy được theo dõi"/>
         <text name="rms_ingame_menu_empty_service" text="Không có công việc đang diễn ra"/>
-        <text name="rms_ingame_menu_reason_implement" text="Nông cụ hoặc rơ-moóc"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Không có gì cần bơm mỡ"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Không hỗ trợ"/>
         <text name="rms_ingame_menu_reason_towed" text="Nông cụ có động cơ"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Máy phụ trợ"/>

@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Ingen maskiner uden opfølgning"/>
         <text name="rms_ingame_menu_empty_active" text="Ingen maskiner med opfølgning"/>
         <text name="rms_ingame_menu_empty_service" text="Ingen igangværende indgreb"/>
-        <text name="rms_ingame_menu_reason_implement" text="Redskab eller påhæng"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Intet at smøre"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Understøttes ikke"/>
         <text name="rms_ingame_menu_reason_towed" text="Redskab med egen motor"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Hjælpemaskine"/>

@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Нет техники без учёта"/>
         <text name="rms_ingame_menu_empty_active" text="Нет учитываемой техники"/>
         <text name="rms_ingame_menu_empty_service" text="Нет выполняемых работ"/>
-        <text name="rms_ingame_menu_reason_implement" text="Орудие или прицеп"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Нечего смазывать"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Не поддерживается"/>
         <text name="rms_ingame_menu_reason_towed" text="Орудие с собственным двигателем"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Вспомогательная машина"/>

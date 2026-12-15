@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="管理対象外の機械はありません"/>
         <text name="rms_ingame_menu_empty_active" text="管理中の機械はありません"/>
         <text name="rms_ingame_menu_empty_service" text="実施中の整備はありません"/>
-        <text name="rms_ingame_menu_reason_implement" text="作業機またはトレーラー"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="グリース補給なし"/>
         <text name="rms_ingame_menu_reason_unsupported" text="非対応"/>
         <text name="rms_ingame_menu_reason_towed" text="エンジン付き作業機"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="補助機械"/>

@@ -42,10 +42,10 @@ function RMS_ImplementGreasing.registerOverwrittenFunctions(vehicleType)
     end
 end
 
----Registers the event listeners of the greasing
--- @param table vehicleType vehicle type
+---
 function RMS_ImplementGreasing.registerEventListeners(vehicleType)
-    for _, name in ipairs({ "onLoad", "onPostLoad", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream" }) do
+    for _, name in ipairs({ "onLoad", "onPostLoad", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream",
+        "onFoldStateChanged" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_ImplementGreasing)
     end
 end
@@ -124,6 +124,14 @@ function RMS_ImplementGreasing:onWriteUpdateStream(streamId, connection, dirtyMa
     end
 end
 
+---
+function RMS_ImplementGreasing:onFoldStateChanged(direction)
+    -- attaching a saved implement folds it while the game loads
+    if self.isServer and direction ~= 0 and g_currentMission.isMissionStarted and self.propertyState ~= VehiclePropertyState.MISSION then
+        RMS_Greasing.setWorkedToday(self)
+    end
+end
+
 ---Leaves the implement out of RMS or takes it back, on the server
 -- @param boolean isExcluded true to leave it out
 function RMS_ImplementGreasing:setRMSUserExcluded(isExcluded)
@@ -149,8 +157,8 @@ function RMS_ImplementGreasing:setOperatingTime(superFunc, operatingTime, isLoad
         if getIsTurningHeader(self) then
             RMS_Greasing.onHeaderTurned(self)
         end
-        if self.propertyState ~= VehiclePropertyState.MISSION and RMS_Greasing.getIsWorking(self) then
-            RMS_Greasing.update(self, operatingTime - self.operatingTime)
+        if self.propertyState ~= VehiclePropertyState.MISSION and operatingTime > self.operatingTime and RMS_Greasing.getIsWorking(self) then
+            RMS_Greasing.setWorkedToday(self)
         end
     end
     self.spec_rmsImplementGreasing.isFeeding = false

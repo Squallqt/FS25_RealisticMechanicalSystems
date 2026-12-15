@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Takip edilmeyen makine yok"/>
         <text name="rms_ingame_menu_empty_active" text="Takip edilen makine yok"/>
         <text name="rms_ingame_menu_empty_service" text="Devam eden işlem yok"/>
-        <text name="rms_ingame_menu_reason_implement" text="Ekipman veya Römork"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Greslenecek Bir Şey Yok"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Desteklenmiyor"/>
         <text name="rms_ingame_menu_reason_towed" text="Motorlu Ekipman"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Yardımcı Makine"/>

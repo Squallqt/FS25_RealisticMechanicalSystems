@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Niciun utilaj nemonitorizat"/>
         <text name="rms_ingame_menu_empty_active" text="Niciun utilaj monitorizat"/>
         <text name="rms_ingame_menu_empty_service" text="Nicio intervenție în curs"/>
-        <text name="rms_ingame_menu_reason_implement" text="Utilaj sau remorcă"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nimic de gresat"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Neacceptat"/>
         <text name="rms_ingame_menu_reason_towed" text="Utilaj cu motor propriu"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Mașină auxiliară"/>

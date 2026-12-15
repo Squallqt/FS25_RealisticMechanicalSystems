@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Geen niet gevolgde machines"/>
         <text name="rms_ingame_menu_empty_active" text="Geen gevolgde machines"/>
         <text name="rms_ingame_menu_empty_service" text="Geen werkzaamheden bezig"/>
-        <text name="rms_ingame_menu_reason_implement" text="Werktuig of aanhanger"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Niets te smeren"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Niet ondersteund"/>
         <text name="rms_ingame_menu_reason_towed" text="Werktuig met eigen motor"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Hulpmachine"/>

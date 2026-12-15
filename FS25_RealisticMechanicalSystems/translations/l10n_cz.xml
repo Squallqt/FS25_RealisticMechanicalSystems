@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Žádné nesledované stroje"/>
         <text name="rms_ingame_menu_empty_active" text="Žádné sledované stroje"/>
         <text name="rms_ingame_menu_empty_service" text="Žádný probíhající zásah"/>
-        <text name="rms_ingame_menu_reason_implement" text="Nářadí nebo přívěs"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nic k mazání"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Nepodporováno"/>
         <text name="rms_ingame_menu_reason_towed" text="Nářadí s vlastním motorem"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Pomocný stroj"/>

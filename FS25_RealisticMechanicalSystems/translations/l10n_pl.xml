@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Brak maszyn bez monitorowania"/>
         <text name="rms_ingame_menu_empty_active" text="Brak monitorowanych maszyn"/>
         <text name="rms_ingame_menu_empty_service" text="Brak trwających prac serwisowych"/>
-        <text name="rms_ingame_menu_reason_implement" text="Narzędzie lub przyczepa"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nic do smarowania"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Nieobsługiwany"/>
         <text name="rms_ingame_menu_reason_towed" text="Narzędzie z własnym silnikiem"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Maszyna pomocnicza"/>

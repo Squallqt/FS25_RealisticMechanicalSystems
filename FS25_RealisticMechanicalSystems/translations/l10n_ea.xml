@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="No hay maquinaria sin seguimiento"/>
         <text name="rms_ingame_menu_empty_active" text="No hay maquinaria con seguimiento"/>
         <text name="rms_ingame_menu_empty_service" text="No hay intervenciones en curso"/>
-        <text name="rms_ingame_menu_reason_implement" text="Implemento o remolque"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nada que engrasar"/>
         <text name="rms_ingame_menu_reason_unsupported" text="No compatible"/>
         <text name="rms_ingame_menu_reason_towed" text="Implemento motorizado"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Máquina auxiliar"/>

@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="관리되지 않는 장비 없음"/>
         <text name="rms_ingame_menu_empty_active" text="관리 중인 장비 없음"/>
         <text name="rms_ingame_menu_empty_service" text="진행 중인 정비 없음"/>
-        <text name="rms_ingame_menu_reason_implement" text="장비 또는 트레일러"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="그리스 주입 불필요"/>
         <text name="rms_ingame_menu_reason_unsupported" text="지원되지 않음"/>
         <text name="rms_ingame_menu_reason_towed" text="엔진 장착 장비"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="보조 기계"/>

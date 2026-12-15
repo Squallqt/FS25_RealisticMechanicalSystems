@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Nenhum equipamento não acompanhado"/>
         <text name="rms_ingame_menu_empty_active" text="Nenhum equipamento acompanhado"/>
         <text name="rms_ingame_menu_empty_service" text="Nenhuma intervenção em curso"/>
-        <text name="rms_ingame_menu_reason_implement" text="Alfaia ou atrelado"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nada a lubrificar"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Não suportado"/>
         <text name="rms_ingame_menu_reason_towed" text="Alfaia motorizada"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Máquina auxiliar"/>

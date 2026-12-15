@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="没有未跟踪的设备"/>
         <text name="rms_ingame_menu_empty_active" text="没有跟踪的设备"/>
         <text name="rms_ingame_menu_empty_service" text="没有进行中的作业"/>
-        <text name="rms_ingame_menu_reason_implement" text="农具或挂车"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="无需打黄油"/>
         <text name="rms_ingame_menu_reason_unsupported" text="不支持"/>
         <text name="rms_ingame_menu_reason_towed" text="自带发动机的农具"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="辅助机械"/>

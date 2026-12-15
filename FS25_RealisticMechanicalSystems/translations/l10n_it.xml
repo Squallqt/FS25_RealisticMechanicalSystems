@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Nessuna macchina non monitorata"/>
         <text name="rms_ingame_menu_empty_active" text="Nessuna macchina monitorata"/>
         <text name="rms_ingame_menu_empty_service" text="Nessun intervento in corso"/>
-        <text name="rms_ingame_menu_reason_implement" text="Attrezzo o rimorchio"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Niente da ingrassare"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Non supportato"/>
         <text name="rms_ingame_menu_reason_towed" text="Attrezzo con motore proprio"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Macchina ausiliaria"/>

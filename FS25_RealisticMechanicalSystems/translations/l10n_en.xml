@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="No untracked equipment"/>
         <text name="rms_ingame_menu_empty_active" text="No tracked equipment"/>
         <text name="rms_ingame_menu_empty_service" text="No intervention in progress"/>
-        <text name="rms_ingame_menu_reason_implement" text="Implement or Trailer"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nothing to Grease"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Not Supported"/>
         <text name="rms_ingame_menu_reason_towed" text="Powered Implement"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Auxiliary Machine"/>

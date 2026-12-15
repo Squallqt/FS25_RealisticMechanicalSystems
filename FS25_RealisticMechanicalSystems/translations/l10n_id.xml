@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Tidak ada peralatan tanpa pemantauan"/>
         <text name="rms_ingame_menu_empty_active" text="Tidak ada peralatan dipantau"/>
         <text name="rms_ingame_menu_empty_service" text="Tidak ada pekerjaan berlangsung"/>
-        <text name="rms_ingame_menu_reason_implement" text="Implemen atau Trailer"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Tidak Ada yang Dilumasi"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Tidak Didukung"/>
         <text name="rms_ingame_menu_reason_towed" text="Implemen Bermesin"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Mesin Bantu"/>

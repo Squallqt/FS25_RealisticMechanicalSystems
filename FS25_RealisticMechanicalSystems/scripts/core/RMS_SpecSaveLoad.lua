@@ -181,12 +181,10 @@ function RealisticMechanicalSystems.getExclusionReason(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if spec == nil then
         local implementSpec = vehicle.spec_rmsImplementGreasing
-        if implementSpec ~= nil and implementSpec.isExcludedVehicle then
-            return "rms_ingame_menu_reason_user"
-        elseif vehicle.spec_motorized == nil then
-            return "rms_ingame_menu_reason_implement"
+        if implementSpec == nil then
+            return "rms_ingame_menu_reason_unsupported"
         end
-        return "rms_ingame_menu_reason_unsupported"
+        return implementSpec.isExcludedVehicle and "rms_ingame_menu_reason_user" or "rms_ingame_menu_reason_ungreased"
     end
 
     if not spec.isExcludedVehicle then

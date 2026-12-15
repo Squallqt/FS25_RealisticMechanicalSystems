@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Nincsenek nem követett gépek"/>
         <text name="rms_ingame_menu_empty_active" text="Nincsenek követett gépek"/>
         <text name="rms_ingame_menu_empty_service" text="Nincs folyamatban lévő munka"/>
-        <text name="rms_ingame_menu_reason_implement" text="Eszköz vagy pótkocsi"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Nincs mit zsírozni"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Nem támogatott"/>
         <text name="rms_ingame_menu_reason_towed" text="Saját motoros eszköz"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Segédgép"/>

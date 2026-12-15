@@ -910,7 +910,7 @@
         <text name="rms_ingame_menu_empty_other" text="Aucun matériel non suivi"/>
         <text name="rms_ingame_menu_empty_active" text="Aucun matériel suivi"/>
         <text name="rms_ingame_menu_empty_service" text="Aucune intervention en cours"/>
-        <text name="rms_ingame_menu_reason_implement" text="Outil ou remorque"/>
+        <text name="rms_ingame_menu_reason_ungreased" text="Rien à graisser"/>
         <text name="rms_ingame_menu_reason_unsupported" text="Non pris en charge"/>
         <text name="rms_ingame_menu_reason_towed" text="Outil attelé motorisé"/>
         <text name="rms_ingame_menu_reason_auxiliary" text="Machine auxiliaire"/>
