@@ -8,6 +8,7 @@ local VIEW_NAMES = {"Overview", "Parts", "Machine"}
 local REFRESH_MS = 500
 local READING_LIFE_MS = 2 * REFRESH_MS
 local SEP = "  ·  "
+local VERSIONS = g_modManager:getModByName(g_currentModName).version .. SEP .. "Game " .. g_gameVersionDisplay .. g_gameVersionDisplayExtra
 
 -- pixels of a 2560 x 1440 screen at interface scale 1
 local SCREEN_W, SCREEN_H = 2560, 1440
@@ -527,7 +528,8 @@ local function drawSidebar(reading, isMouse)
         window.sideScroll, isMouse) or nil
 
     hairline(x, ny - 10, w, COLOR.track)
-    label(x, ny + 12, "RMS DEBUG", 15, HUD.COLOR.ACTIVE, {bold = true})
+    local titleW = label(x, ny + 12, "RMS DEBUG", 15, HUD.COLOR.ACTIVE, {bold = true})
+    label(x + titleW + 14, ny + 12, VERSIONS, 14, COLOR.label)
     if isMouse then
         local isHover = RMS_DebugWindow.hover == "close"
         local closeW = label(x + w, ny + 12, "Close  ×", 14, isHover and COLOR.text or COLOR.label, {align = RenderText.ALIGN_RIGHT}) or 0
