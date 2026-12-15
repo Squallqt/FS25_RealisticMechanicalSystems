@@ -289,7 +289,7 @@ function RMS_Start.update(vehicle, dt)
 
     local motorState = vehicle:getMotorState()
     if spec.preheatColdStartFaultSeverity > 0 and (motorState == MotorState.OFF or motorState == MotorState.ON
-        and RMS_Preheat.getEngineTemperatureC(vehicle) >= RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD) then
+        and RMS_Preheat.getEngineTemperatureC(vehicle) >= RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE) then
         spec.preheatColdStartFaultSeverity = 0
     end
 

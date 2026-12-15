@@ -181,7 +181,6 @@ function RMS_Electrical.initializeVehicle(vehicle)
     spec.electricalRating = RMS_Electrical.resolveRating(vehicle)
 
     local restingV = getRestingVoltage(spec.electricalRating, spec.batterySoc)
-    spec.rawSystemVoltageV = restingV
     spec.systemVoltageV = restingV
 end
 
@@ -475,7 +474,7 @@ local function getElapsed(spec, dt, isWorking)
     spec._electricalWorldTime = worldTime
 
     local worldElapsedMs = previousTime ~= nil and math.max(worldTime - previousTime, 0) or 0
-    local days = worldElapsedMs / DAY_MS * RMS_Config.CORE.DAYS_PER_MONTH / g_currentMission.environment.daysPerPeriod
+    local days = worldElapsedMs / DAY_MS * RMS_Config.MACHINE.DAYS_PER_MONTH / g_currentMission.environment.daysPerPeriod
 
     return isWorking and dt or worldElapsedMs, days
 end
@@ -501,7 +500,7 @@ local function applyCalendarLosses(node, spec, days)
 
     local C = RMS_Config.ELECTRICAL
     local warmth = (node.ambientC - C.SELF_DISCHARGE_REFERENCE_TEMP_C) / C.SELF_DISCHARGE_DOUBLING_C
-    local yearShare = days / (12 * RMS_Config.CORE.DAYS_PER_MONTH)
+    local yearShare = days / (12 * RMS_Config.MACHINE.DAYS_PER_MONTH)
     node.soc = math.max(node.soc - C.SELF_DISCHARGE_PER_YEAR * 2 ^ warmth * yearShare / spec.batteryHealth, 0)
 
     if not node.isRunning and not spec.batteryIsolated and node.soc > node.floorSoc then
@@ -557,7 +556,7 @@ local function updateSulfation(vehicle, spec, node, days)
     local stage = math.min(1 + wholeStages, lastStage)
     local breakdown = spec.activeBreakdowns[id]
     if breakdown == nil then
-        vehicle:addBreakdown(id, { stage = stage, ignorePartLimit = true })
+        vehicle:addBreakdown(id, stage)
     elseif stage > breakdown.stage then
         breakdown.progressTimer, breakdown.rampStep = 0, 0
         vehicle:changeBreakdownStage(id, stage)
@@ -598,7 +597,7 @@ function RMS_Electrical.updateWarnings(vehicle, node, dt)
     end
 end
 
----Stores the charge, eases the voltmeter and updates the battery state and warnings
+---Stores the charge and the voltage and updates the battery state and warnings
 -- @param table vehicle vehicle
 -- @param table node circuit
 -- @param table spec RMS specialization of the vehicle
@@ -607,10 +606,7 @@ end
 local function commitNode(vehicle, node, spec, dt, days)
     updateSulfation(vehicle, spec, node, days)
     spec.batterySoc = spec.batteryHealth > 0 and node.soc or 0
-    spec.rawSystemVoltageV = node.voltageV
-
-    local alpha = dt / (RMS_Config.ELECTRICAL.SYSTEM_VOLTAGE_TAU_MS + dt)
-    spec.systemVoltageV = spec.systemVoltageV + alpha * (node.voltageV - spec.systemVoltageV)
+    spec.systemVoltageV = node.voltageV
     spec.electricalBalance = node
     RMS_Electrical.updateWarnings(vehicle, node, dt)
     -- a charger that stops feeding a battery too weak to crank leaves the lamps dark
@@ -766,7 +762,7 @@ end
 local function getStarterHeatTimes(vehicle)
     local C = RMS_Config.ELECTRICAL
     local limitS = C.STARTER_HEAT_LIMIT_S[RMS_Breakdowns.getStarterFamily(vehicle)]
-    return limitS, limitS * C.STARTER_REST_PER_CRANK / math.log(C.STARTER_PERMISSIBLE_RISE_K / RMS_Config.CORE.HEAT_HALVING_K)
+    return limitS, limitS * C.STARTER_REST_PER_CRANK / math.log(C.STARTER_PERMISSIBLE_RISE_K / RMS_Config.MACHINE.HEAT_HALVING_K)
 end
 
 ---Heats the starter while it turns, cools it at rest, and tells when its manual gives up the start
@@ -978,6 +974,57 @@ function RMS_Electrical.getDeadBatteryWarning(vehicle)
         or "rms_breakdowns_dead_battery_message"
 end
 
+local OUTLINE_SIDES = { { 1, 1 }, { 1, -1 }, { -1, -1 }, { -1, 1 } } -- width and length sides, around the outline
+
+---Returns the corners of the ground outline of a machine
+-- @param table vehicle vehicle
+-- @return table corners world x and z of each corner, around the outline
+local function getOutlineCorners(vehicle)
+    local size = vehicle.size
+    local corners = {}
+    for _, side in ipairs(OUTLINE_SIDES) do
+        local x, _, z = localToWorld(vehicle.rootNode, size.widthOffset + side[1] * size.width / 2, 0,
+            size.lengthOffset + side[2] * size.length / 2)
+        table.insert(corners, { x, z })
+    end
+    return corners
+end
+
+---Returns the gap between a point and a ground outline
+-- @param table outline corners of the outline
+-- @param table point world x and z
+-- @return float gap gap (m)
+local function getPointGap(outline, point)
+    local gap = math.huge
+    for index, start in ipairs(outline) do
+        local finish = outline[index % #outline + 1]
+        gap = math.min(gap, MathUtil.getDistanceToLineSegment2D(start[1], start[2], finish[1], finish[2], point[1], point[2]))
+    end
+    return gap
+end
+
+---Returns the length left on jumper cables held at a point from a clamped machine
+-- @param table machine clamped machine
+-- @param float x world x
+-- @param float z world z
+-- @return float left length left (m), negative past their end
+function RMS_Electrical.getCableLeft(machine, x, z)
+    return RMS_Config.UPKEEP.JUMPER_CABLE_LENGTH - getPointGap(getOutlineCorners(machine:getRootVehicle()), { x, z })
+end
+
+---Returns the gap between the ground outlines of two machines
+-- @param table vehicleA first machine
+-- @param table vehicleB second machine
+-- @return float gap gap (m)
+local function getOutlineGap(vehicleA, vehicleB)
+    local cornersA, cornersB = getOutlineCorners(vehicleA), getOutlineCorners(vehicleB)
+    local gap = math.huge
+    for index, corner in ipairs(cornersA) do
+        gap = math.min(gap, getPointGap(cornersB, corner), getPointGap(cornersA, cornersB[index]))
+    end
+    return gap
+end
+
 ---Tells whether two vehicles may be linked by jumper cables
 -- @param table vehicleA first vehicle
 -- @param table vehicleB second vehicle
@@ -995,7 +1042,7 @@ function RMS_Electrical.isValidPowerPair(vehicleA, vehicleB)
     elseif specA.externalPowerConnection ~= nil and specA.externalPowerConnection ~= vehicleB
         or specB.externalPowerConnection ~= nil and specB.externalPowerConnection ~= vehicleA then
         return false, "BUSY"
-    elseif calcDistanceFrom(vehicleA.rootNode, vehicleB.rootNode) > RMS_Config.FIELD_CARE.JUMPER_CABLES_MAX_CONNECTION_DISTANCE then
+    elseif getOutlineGap(vehicleA, vehicleB) > RMS_Config.UPKEEP.JUMPER_CABLE_LENGTH then
         return false, "TOO_FAR"
     elseif specA.electricalRating.seriesBatteries ~= specB.electricalRating.seriesBatteries then
         return false, "VOLTAGE"

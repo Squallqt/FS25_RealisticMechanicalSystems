@@ -140,7 +140,7 @@ end
 -- @param float dt time since the last frame (ms)
 -- @return float offset offset in the play (rad)
 local function updatePlay(partState, command, kick, play, speed, dt)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local speedShare = math.min(speed / C.STEER_PLAY_FULL_SPEED, 1)
     local offset = partState.offset - (command - partState.command) + kick * C.STEER_PLAY_KICK_GAIN * speedShare * play
     local trailed = -math.clamp(command, -play, play)
@@ -156,7 +156,7 @@ end
 -- @param float speed speed (km/h)
 -- @return float shimmy angle added (rad)
 local function getShimmy(play, speed)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     if play < C.STEER_SHIMMY_MIN_PLAY * DEG then
         return 0
     end
@@ -177,7 +177,7 @@ end
 -- @return float share share kept, 0 to 1
 local function getStopShare(command, rotMin, rotMax)
     local margin = math.min(rotMax - command, command - rotMin)
-    return math.clamp(margin / (RMS_Config.CORE.CHASSIS_FACTOR_DATA.STEER_STOP_BLEND * DEG), 0, 1)
+    return math.clamp(margin / (RMS_Config.SYSTEMS.CHASSIS.STEER_STOP_BLEND * DEG), 0, 1)
 end
 
 ---Returns the angle of a wheel trailing freely, fluttering at speed
@@ -189,7 +189,7 @@ end
 -- @param float dt time since the last frame (ms)
 -- @return float angle angle of the wheel (rad)
 local function getFreeWheelAngle(vehicle, wheel, partState, command, speed, dt)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local physics = wheel.physics
 
     if vehicle.isServer then
@@ -274,7 +274,7 @@ function RMS_Steering.updateArticulatedAxisRotation(vehicle, superFunc, steering
 
     local play, pull, isFree = getFaults(vehicle, spec)
     if isFree then
-        play = RMS_Config.CORE.CHASSIS_FACTOR_DATA.STEER_FREE_ARTICULATION_PLAY * DEG
+        play = RMS_Config.SYSTEMS.CHASSIS.STEER_FREE_ARTICULATION_PLAY * DEG
     end
 
     local wheels = vehicle.spec_wheels.wheels
@@ -324,7 +324,7 @@ end
 -- @param table vehicle vehicle
 -- @param float speedLoss speed lost (km/h)
 local function applyImpact(vehicle, speedLoss)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local spec = vehicle.spec_RealisticMechanicalSystems
     local damage = math.min(speedLoss * C.TERRAIN_IMPACT_DAMAGE_PER_KMH, C.TERRAIN_IMPACT_MAX_DAMAGE)
 
@@ -342,7 +342,7 @@ function RMS_Steering.updateTerrainImpacts(vehicle, dt)
         return
     end
 
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local impacts = spec.terrainImpacts
 
     local velocityX, _, velocityZ = getLocalLinearVelocity(vehicle.components[1].node)

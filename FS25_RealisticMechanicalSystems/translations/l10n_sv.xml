@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Fel att fastställa"/>
         <text name="rms_ws_faults_warning_hint" text="En varningslampa är tänd. En inspektion fastställer felet, sedan kan det repareras."/>
         <text name="rms_ws_reason_repair_unselected" text="Inget fel markerat. Markera felen som ska repareras under Diagnos och prisförslag."/>
-        <text name="rms_ws_reason_overhaul_none" text="En mekanisk renovering återställer system under 50 % skick. Den här maskinen har inga."/>
+        <text name="rms_ws_reason_overhaul_none" text="En mekanisk renovering åtgärdar fel och slitna delar. Den här maskinen har varken fel eller slitna delar: den är som ny."/>
         <text name="rms_ws_reason_bodywork_mobile" text="En mobil verkstad utför ingen lackering. Den utförs hos återförsäljaren."/>
         <text name="rms_ws_reason_refill_dealer" text="Endast återförsäljaren utför påfyllning av vätskor. På andra ställen görs det med dunken."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Använd en utrustad verkstad."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Reparation täcks inte vid hyra"/>
         <text name="rms_warranty_overdue" text="försenat underhåll"/>
         <text name="rms_warranty_impact" text="stötskada"/>
-        <text name="rms_warranty_mobile" text="Du betalar extra arbetskostnad för mobil verkstad"/>
         <text name="rms_warranty_remapped" text="Garanti upphörd: motor optimerad"/>
         <text name="rms_warranty_heat" text="överhettning"/>
         <text name="rms_warranty_low_level" text="för låg oljenivå"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Bränsle"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Bränsle, transmission och hydraulik"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Bränsle och transmission"/>
-        <text name="rms_ws_overhaul_worn" text="System under 50 % skick"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Redan uppnått"/>
         <text name="rms_ws_paint_row_extent" text="Åtgärdade lackskador"/>
         <text name="rms_ws_paint_row_extent_detail" text="Andel av lacken skadad"/>
         <text name="rms_ws_paint_extent_up_to" text="Upp till %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d bytta"/>
         <text name="rms_ws_repair_around_none" text="Inga"/>
         <text name="rms_ws_quote_labour" text="Arbete · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Framkörning"/>
         <text name="rms_ws_quote_parts_fault" text="Delar för felet · %s"/>
         <text name="rms_ws_quote_preventive" text="Förebyggande byte · %s"/>
-        <text name="rms_ws_quote_supplies" text="Förbrukning"/>
         <text name="rms_ws_quote_rebuild_engine" text="Motorrenovering · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Topplocksrenovering · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Slitna delar · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normal"/>
         <text name="rms_report_wear_no_cause" text="Ingen tydlig orsak"/>
         <text name="rms_report_wear_percent" text="+%s %%"/>
-        <text name="rms_report_wear_air_filter" text="Igensatt luftfilter"/>
         <text name="rms_report_wear_pull_overload" text="Överbelastad dragkraft"/>
         <text name="rms_report_wear_heavy_lift" text="Lyft av tunga laster"/>
         <text name="rms_report_wear_hydraulic_use" text="Hydraulik i drift"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hydrauloljan överhettas"/>
         <text name="rms_report_wear_vibration" text="Vibrationer"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Igensatt hydraulfilter"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Igensatt bränslefilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Igensatt transmissionsfilter"/>
         <text name="rms_report_wear_braking" text="Inbromsning med tung last"/>
         <text name="rms_report_wear_terrain_impact" text="Stötar från terrängen"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Kall motor"/>
         <text name="rms_report_wear_engine_overheat" text="Motorn överhettas"/>
         <text name="rms_report_wear_lugging" text="Motor på för lågt varvtal"/>
-        <text name="rms_report_wear_wheel_slip" text="Hjulspinn"/>
         <text name="rms_report_wear_drivetrain_windup" text="Belastning i drivlinan"/>
         <text name="rms_report_wear_cold_oil" text="Kall transmissionsolja"/>
         <text name="rms_report_wear_transmission_overheat" text="Transmissionen överhettas"/>
         <text name="rms_report_wear_wet_weather" text="Fuktigt väder"/>
-        <text name="rms_report_wear_cranking" text="Täta starter"/>
         <text name="rms_report_wear_starter_heat" text="Startmotorn överhettas"/>
         <text name="rms_report_wear_steering" text="Styrning vid stillastående"/>
         <text name="rms_report_wear_park_brake" text="Parkeringsbroms"/>
         <text name="rms_report_wear_low_fuel" text="Bränslereserv"/>
-        <text name="rms_report_wear_idle_deposit" text="Långvarig tomgång"/>
         <text name="rms_report_wear_pto_engagement" text="Inkoppling av kraftuttag"/>
         <text name="rms_report_component_title" text="Komponent"/>
         <text name="rms_report_system_condition_transmission" text="Transmission"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Startkablarna är inkopplade till %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Fordonet lämpar sig inte för inkoppling av startkablar"/>
         <text name="rms_jumper_cables_is_too_far" text="%s är för långt från %s"/>
+        <text name="rms_jumper_cables_reach" text="Startkablar: %.1f m kvar"/>
         <text name="rms_jumper_cables_electric_donor" text="Ett elfordon kan inte ge starthjälp åt en förbränningsmotor"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Ett 12 V-fordon kan inte kopplas till ett 24 V-fordon"/>
         <text name="rms_jumper_cables_both_already_connected" text="Startkablarna är redan inkopplade till %s och %s"/>

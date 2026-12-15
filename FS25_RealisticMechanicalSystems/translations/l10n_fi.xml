@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Vika on todettava"/>
         <text name="rms_ws_faults_warning_hint" text="Varoitusvalo palaa. Tarkastus toteaa vian, minkä jälkeen sen voi korjata."/>
         <text name="rms_ws_reason_repair_unselected" text="Yhtään vikaa ei ole valittu. Valitse korjattavat viat kohdassa Vianmääritys ja arvio."/>
-        <text name="rms_ws_reason_overhaul_none" text="Mekaaninen peruskorjaus kunnostaa alle 50 % kunnossa olevat järjestelmät. Tässä koneessa ei ole yhtään."/>
+        <text name="rms_ws_reason_overhaul_none" text="Mekaaninen peruskorjaus korjaa viat ja kuluneet osat. Tässä koneessa ei ole kumpaakaan: se on kuin uusi."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Liikkuva korjaamo ei tee maalausta. Se tehdään jälleenmyyjällä."/>
         <text name="rms_ws_reason_refill_dealer" text="Vain jälleenmyyjä tekee nesteiden täydennyksen. Muualla se tehdään kanisterilla."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Käytä varusteltua korjaamoa."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Korjausta ei kateta vuokrattaessa"/>
         <text name="rms_warranty_overdue" text="huolto myöhässä"/>
         <text name="rms_warranty_impact" text="iskuvaurio"/>
-        <text name="rms_warranty_mobile" text="Maksat liikkuvan korjaamon lisätyökulut"/>
         <text name="rms_warranty_remapped" text="Takuu menetetty: moottori ohjelmoitu"/>
         <text name="rms_warranty_heat" text="ylikuumeneminen"/>
         <text name="rms_warranty_low_level" text="öljytaso liian alhainen"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Polttoaine"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Polttoaine, vaihteisto ja hydrauliikka"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Polttoaine ja vaihteisto"/>
-        <text name="rms_ws_overhaul_worn" text="Alle 50 % kunnon järjestelmät"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Jo saavutettu"/>
         <text name="rms_ws_paint_row_extent" text="Korjatut maalivauriot"/>
         <text name="rms_ws_paint_row_extent_detail" text="Vaurioitunut osuus maalista"/>
         <text name="rms_ws_paint_extent_up_to" text="Enintään %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d vaihdettu"/>
         <text name="rms_ws_repair_around_none" text="Ei yhtään"/>
         <text name="rms_ws_quote_labour" text="Työ · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Matkakulut"/>
         <text name="rms_ws_quote_parts_fault" text="Vian osat · %s"/>
         <text name="rms_ws_quote_preventive" text="Ennakoiva vaihto · %s"/>
-        <text name="rms_ws_quote_supplies" text="Tarvikkeet"/>
         <text name="rms_ws_quote_rebuild_engine" text="Moottorin kunnostus · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Sylinterikannen kunnostus · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Kuluneet osat · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normaali"/>
         <text name="rms_report_wear_no_cause" text="Ei merkittävää syytä"/>
         <text name="rms_report_wear_percent" text="+%s %%"/>
-        <text name="rms_report_wear_air_filter" text="Tukkeutunut ilmasuodatin"/>
         <text name="rms_report_wear_pull_overload" text="Vetovoiman ylikuormitus"/>
         <text name="rms_report_wear_heavy_lift" text="Raskaiden kuormien nostaminen"/>
         <text name="rms_report_wear_hydraulic_use" text="Hydrauliikka käytössä"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hydrauliöljy ylikuumenee"/>
         <text name="rms_report_wear_vibration" text="Tärinä"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tukkeutunut hydraulisuodatin"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Tukkeutunut polttoainesuodatin"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tukkeutunut vaihteistosuodatin"/>
         <text name="rms_report_wear_braking" text="Jarrutus raskaalla kuormalla"/>
         <text name="rms_report_wear_terrain_impact" text="Maaston iskut"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Kylmä moottori"/>
         <text name="rms_report_wear_engine_overheat" text="Moottorin ylikuumeneminen"/>
         <text name="rms_report_wear_lugging" text="Moottorin alikierrosrasitus"/>
-        <text name="rms_report_wear_wheel_slip" text="Pyörän luistaminen"/>
         <text name="rms_report_wear_drivetrain_windup" text="Voimansiirron rasitus"/>
         <text name="rms_report_wear_cold_oil" text="Kylmä voimansiirtoöljy"/>
         <text name="rms_report_wear_transmission_overheat" text="Vaihteisto ylikuumenee"/>
         <text name="rms_report_wear_wet_weather" text="Kostea sää"/>
-        <text name="rms_report_wear_cranking" text="Toistuva käynnistäminen"/>
         <text name="rms_report_wear_starter_heat" text="Käynnistimen ylikuumeneminen"/>
         <text name="rms_report_wear_steering" text="Ohjaaminen paikallaan"/>
         <text name="rms_report_wear_park_brake" text="Seisontajarru"/>
         <text name="rms_report_wear_low_fuel" text="Vähän polttoainetta"/>
-        <text name="rms_report_wear_idle_deposit" text="Pitkä joutokäynti"/>
         <text name="rms_report_wear_pto_engagement" text="Voimanottoakselin kytkentä"/>
         <text name="rms_report_component_title" text="Komponentti"/>
         <text name="rms_report_system_condition_transmission" text="Vaihteisto"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Käynnistyskaapelit yhdistetty kohteeseen %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Ajoneuvo ei sovellu käynnistyskaapeleiden kytkemiseen"/>
         <text name="rms_jumper_cables_is_too_far" text="%s on liian kaukana kohteesta %s"/>
+        <text name="rms_jumper_cables_reach" text="Käynnistyskaapelit: %.1f m jäljellä"/>
         <text name="rms_jumper_cables_electric_donor" text="Sähköajoneuvolla ei voi antaa käynnistysapua polttomoottorille"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="12 V:n ajoneuvoa ei voi kytkeä 24 V:n ajoneuvoon"/>
         <text name="rms_jumper_cables_both_already_connected" text="Käynnistyskaapelit on jo yhdistetty kohteisiin %s ja %s"/>

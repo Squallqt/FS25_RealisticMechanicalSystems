@@ -1116,7 +1116,7 @@ end
 -- @return float minRatio lowest gear ratio
 -- @return float maxRatio highest gear ratio
 local function getDroopRatio(motor, spec, minRatio, maxRatio)
-    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.ENGINE
     local vehicle = motor.vehicle
     local seconds = getSlipSeconds(spec, "droopLastUpdateMs")
     local isFullLoad = motor.lastMotorAppliedTorque >= C.VARIATOR_DROOP_LOAD * motor.lastMotorAvailableTorque
@@ -1674,14 +1674,16 @@ local function getHydraulicSpeedShare(vehicle, effects)
     return math.max(1 + RMS_Fluids.getHydraulicSpeedModifier(vehicle, pump ~= nil and pump.value or 0), 0)
 end
 
----Returns the speed share of a function on a sticking spool valve, moving one update in two
+local STICKING_SPOOL_MS = 1000 -- ms moving, then as long held
+
+---Returns the speed share of a function on a sticking spool valve, moving a while then held as long
 -- @param table? effect erratic function effect
 -- @return float share share of the speed
 local function getErraticShare(effect)
-    local isFlowing = math.floor(g_currentMission.time / RMS_Config.CORE_UPDATE_DELAY) % 2 == 0
     if effect == nil then
         return 1
     end
+    local isFlowing = math.floor(g_currentMission.time / STICKING_SPOOL_MS) % 2 == 0
     return isFlowing and 1 + effect.value or 0
 end
 
@@ -2038,7 +2040,7 @@ local function updateGlowPlugColdIdle(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local swing = getEffectState(vehicle, "GLOW_PLUG_COLD_IDLE_EFFECT")
     local isHunting = spec.activeEffects.IDLE_HUNTING_EFFECT ~= nil
-    if spec.preheatColdStartFaultSeverity >= 2 and spec.rawEngineTemperature < RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD
+    if spec.preheatColdStartFaultSeverity >= 2 and spec.rawEngineTemperature < RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
         and vehicle:getIsMotorStarted() and vehicle:getLastSpeed() < 0.01 and not isHunting then
         swingIdle(vehicle, swing, spec.activeEffects.GLOW_PLUG_COLD_IDLE_EFFECT, dt)
         return
@@ -2109,14 +2111,11 @@ local BUMP_STROKE_MS = 500
 ---Tells whether the steering moves
 -- @param table vehicle vehicle
 -- @param table noise state of the noise
--- @param float dt time of the step (ms)
 -- @return boolean isMoving true while it moves
-local function getIsSteeringMoving(vehicle, noise, dt)
-    local lock = vehicle.rotatedTime >= 0 and vehicle.maxRotTime or -vehicle.minRotTime
-    local position = lock > 0 and vehicle.rotatedTime / lock or 0
-    local lastPosition = noise.steering or position
-    noise.steering = position
-    return math.abs(position - lastPosition) / (dt * 0.001) > RMS_Config.CORE.CHASSIS_FACTOR_DATA.STEER_LOAD_RATE_DEADZONE
+local function getIsSteeringMoving(vehicle, noise)
+    local lastRotatedTime = noise.rotatedTime or vehicle.rotatedTime
+    noise.rotatedTime = vehicle.rotatedTime
+    return vehicle.rotatedTime ~= lastRotatedTime
 end
 
 ---Tells whether a loader arm moves
@@ -2205,7 +2204,7 @@ local NOISE_GATES = {
     speed = function(_, _, reading) return math.clamp((reading.speed - 0.2) / 1.8, 0, 1) end,
     pto = function(_, _, reading) return reading.pto.isActive and reading.pto.rpm > 0 and 1 or 0 end,
     harvest = function(vehicle) return vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn() and 1 or 0 end,
-    steer = function(vehicle, noise, reading) return getIsSteeringMoving(vehicle, noise, reading.dt) and 1 or 0 end,
+    steer = function(vehicle, noise) return getIsSteeringMoving(vehicle, noise) and 1 or 0 end,
     hot = function(_, _, reading) return reading.hot end
 }
 
@@ -2574,7 +2573,7 @@ end
 
 RMS_Breakdowns.EffectApplicators.HARVEST_GRAIN_LOSS = {
     apply = function(vehicle, effect)
-        setThreshingLoss(vehicle, math.clamp(effect.value, 0, RMS_Config.CORE.HARVEST_FACTOR_DATA.MAX_GRAIN_LOSS))
+        setThreshingLoss(vehicle, math.clamp(effect.value, 0, RMS_Config.SYSTEMS.HARVEST.MAX_GRAIN_LOSS))
     end,
     remove = function(vehicle) setThreshingLoss(vehicle, 0) end
 }

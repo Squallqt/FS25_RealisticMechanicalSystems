@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Неисправность нужно выявить"/>
         <text name="rms_ws_faults_warning_hint" text="Горит индикатор. Осмотр выявит неисправность, затем её можно отремонтировать."/>
         <text name="rms_ws_reason_repair_unselected" text="Ни одна неисправность не отмечена. Отметьте в разделе «Диагностика и смета» неисправности для ремонта."/>
-        <text name="rms_ws_reason_overhaul_none" text="Капитальный ремонт восстанавливает системы с состоянием ниже 50%. У этой техники таких нет."/>
+        <text name="rms_ws_reason_overhaul_none" text="Капитальный ремонт устраняет неисправности и восстанавливает изношенные детали. У этой техники нет ни неисправностей, ни изношенных деталей: она как новая."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Мобильная мастерская не выполняет покраску. Её выполняют у дилера."/>
         <text name="rms_ws_reason_refill_dealer" text="Долив жидкостей выполняет только дилер. В других местах доливают из канистры."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Используйте оборудованную мастерскую."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Ремонт не покрывается при аренде"/>
         <text name="rms_warranty_overdue" text="просрочено техобслуживание"/>
         <text name="rms_warranty_impact" text="повреждение от удара"/>
-        <text name="rms_warranty_mobile" text="К оплате: доплата за работу мобильной мастерской"/>
         <text name="rms_warranty_remapped" text="Гарантия утрачена: чип-тюнинг двигателя"/>
         <text name="rms_warranty_heat" text="перегрев"/>
         <text name="rms_warranty_low_level" text="слишком низкий уровень масла"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Топливный"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Топливо, коробка и гидравлика"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Топливо и коробка"/>
-        <text name="rms_ws_overhaul_worn" text="Системы ниже 50% состояния"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Уже достигнуто"/>
         <text name="rms_ws_paint_row_extent" text="Устраняемые повреждения"/>
         <text name="rms_ws_paint_row_extent_detail" text="Доля повреждённой краски"/>
         <text name="rms_ws_paint_extent_up_to" text="До %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="Заменено: %d"/>
         <text name="rms_ws_repair_around_none" text="Нет"/>
         <text name="rms_ws_quote_labour" text="Работа · %s ч"/>
+        <text name="rms_ws_quote_call_out" text="Выезд"/>
         <text name="rms_ws_quote_parts_fault" text="Детали неисправности · %s"/>
         <text name="rms_ws_quote_preventive" text="Профилактическая замена · %s"/>
-        <text name="rms_ws_quote_supplies" text="Расходные материалы"/>
         <text name="rms_ws_quote_rebuild_engine" text="Капремонт двигателя · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Ремонт ГБЦ · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Изношенные детали · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="В норме"/>
         <text name="rms_report_wear_no_cause" text="Нет заметных причин"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Засорённый воздушный фильтр"/>
         <text name="rms_report_wear_pull_overload" text="Перегрузка по тяге"/>
         <text name="rms_report_wear_heavy_lift" text="Подъём тяжёлых грузов"/>
         <text name="rms_report_wear_hydraulic_use" text="Работа гидравлики"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Перегрев гидравлического масла"/>
         <text name="rms_report_wear_vibration" text="Вибрации"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Засорённый гидравлический фильтр"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Засорённый топливный фильтр"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Забитый фильтр трансмиссии"/>
         <text name="rms_report_wear_braking" text="Торможение под большой нагрузкой"/>
         <text name="rms_report_wear_terrain_impact" text="Удары о неровности"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Холодный двигатель"/>
         <text name="rms_report_wear_engine_overheat" text="Перегрев двигателя"/>
         <text name="rms_report_wear_lugging" text="Работа двигателя внатяг"/>
-        <text name="rms_report_wear_wheel_slip" text="Пробуксовка колёс"/>
         <text name="rms_report_wear_drivetrain_windup" text="Нагрузка на трансмиссию"/>
         <text name="rms_report_wear_cold_oil" text="Холодное трансмиссионное масло"/>
         <text name="rms_report_wear_transmission_overheat" text="Перегрев трансмиссии"/>
         <text name="rms_report_wear_wet_weather" text="Сырая погода"/>
-        <text name="rms_report_wear_cranking" text="Частый запуск"/>
         <text name="rms_report_wear_starter_heat" text="Перегрев стартера"/>
         <text name="rms_report_wear_steering" text="Руление на месте"/>
         <text name="rms_report_wear_park_brake" text="Стояночный тормоз"/>
         <text name="rms_report_wear_low_fuel" text="Мало топлива"/>
-        <text name="rms_report_wear_idle_deposit" text="Долгий холостой ход"/>
         <text name="rms_report_wear_pto_engagement" text="Включение ВОМ"/>
         <text name="rms_report_component_title" text="Компонент"/>
         <text name="rms_report_system_condition_transmission" text="Трансмиссия"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Пусковые провода подключены к %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Данная техника не подходит для подключения пусковых проводов"/>
         <text name="rms_jumper_cables_is_too_far" text="%s находится слишком далеко от %s"/>
+        <text name="rms_jumper_cables_reach" text="Пусковые провода: осталось %.1f м"/>
         <text name="rms_jumper_cables_electric_donor" text="Электрическую технику нельзя использовать для пуска двигателя внутреннего сгорания"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Технику 12 В нельзя соединить с техникой 24 В"/>
         <text name="rms_jumper_cables_both_already_connected" text="Пусковые провода уже подключены к %s и %s"/>

@@ -403,24 +403,24 @@ function RMS_Thermal:updateThermalSystems(dt)
         spec.radiatorClogging, previousOilAmbient, inputs)
 end
 
----Mirrors the native engine state and eases the oil gauges
+---Mirrors the native engine state and moves the oil gauges, the whole scale in a second as the game's gauge
 -- @param float dt time since the last frame (ms)
 function RMS_Thermal:getSmoothedTemperature(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    local alpha = dt / (RMS_Config.THERMAL.TAU + dt)
+    local step = RMS_Config.THERMAL.OIL_GAUGE_MAX * dt / 1000
     local ambient = RMS_Utils.getAmbientTemperature()
-    ---Eases a shown temperature toward its raw value, a jump of 5 deg C at once
+    ---Moves a shown temperature toward its raw value, a step at most
     -- @param string rawKey field of the raw temperature
     -- @param string displayKey field of the shown temperature
-    local function smooth(rawKey, displayKey)
+    local function follow(rawKey, displayKey)
         local raw = getTemperature(spec[rawKey], ambient)
         local displayed = getTemperature(spec[displayKey], raw)
-        spec[displayKey] = math.abs(raw - displayed) >= 5 and raw or displayed + alpha * (raw - displayed)
+        spec[displayKey] = displayed + math.clamp(raw - displayed, -step, step)
     end
     RMS_Thermal.getEngineTemperature(self)
-    smooth("rawTransmissionTemperature", "transmissionTemperature")
+    follow("rawTransmissionTemperature", "transmissionTemperature")
     if RMS_Thermal.getHasSeparateHydraulicCircuit(spec) and isFinite(spec.rawHydraulicTemperature) then
-        smooth("rawHydraulicTemperature", "hydraulicTemperature")
+        follow("rawHydraulicTemperature", "hydraulicTemperature")
     end
 end
 
@@ -831,6 +831,6 @@ function RMS_Thermal:updateFanReversal(dt)
         return
     end
     RMS_Thermal.setFanReversalTime(self, math.max(spec.fanReversalTime - dt, 0))
-    spec.radiatorClogging = math.max(spec.radiatorClogging - RMS_Config.FIELD_CARE.CLEANING_SPEED / 1000 * dt, 0)
+    spec.radiatorClogging = math.max(spec.radiatorClogging - RMS_Consumables.getBlownShare(dt), 0)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end

@@ -769,8 +769,8 @@ function RMS_Greasing.onHourChanged(vehicle)
         return
     end
     -- SEIZE_DAYS of the calendar, a month lasting the days set per period
-    local C = RMS_Config.CORE.HEADER_DRIVE
-    if getGameHour() - spec.headerTurnedHour > C.SEIZE_DAYS / RMS_Config.CORE.DAYS_PER_MONTH * g_currentMission.environment.daysPerPeriod * 24 then
+    local C = RMS_Config.MACHINE.HEADER_DRIVE
+    if getGameHour() - spec.headerTurnedHour > C.SEIZE_DAYS / RMS_Config.MACHINE.DAYS_PER_MONTH * g_currentMission.environment.daysPerPeriod * 24 then
         spec.isLimiterSeized = true
         local state = getState(vehicle)
         state.due[index], state.late[index] = RMS_Greasing.getTiers(vehicle)[index].points, 0

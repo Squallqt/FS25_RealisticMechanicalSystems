@@ -153,12 +153,10 @@ end
 local CAUSES = {
     sf = {"Service overdue", "service", function(_, _, vehicle, systemKey) return string.format("service %.2f intervals", getServiceProgress(vehicle, systemKey)) end},
     mlf = {"Engine load", "load", function(f) return pct(f.dynamicMotorLoad) .. " load" end},
-    aicf = {"Air filter", "air filter", function(_, spec) return pct(spec.airFilterClogging) .. " clogged" end},
     cmf = {"Cold engine worked", "cold", function(f) return string.format("%.0f °C engine", f.engineTemperature) end},
     hmf = {"Engine overheating", "overheating", function(f) return string.format("%.0f °C engine", f.engineTemperature) end},
     pof = {"Pull overload", "pull", function(f) return pct(f.driveTorqueRatio) .. " of rated torque" end},
     lf = {"Lugging", "lugging", function(_, _, vehicle) return string.format("%.0f rpm", RMS_Utils.getMotorRpm(vehicle)) end},
-    wsf = {"Wheel slip", "slip", function(_, spec) return string.format("ground grip %.2f", spec.avgTireGroundFrictionCoeff) end},
     dwf = {"Driveline windup", "windup", function(_, spec) return pct(spec.drivetrain.windupStress) .. " windup" end},
     ctf = {"Cold transmission oil", "cold oil", function(_, spec) return string.format("%.0f °C oil", spec.transmissionTemperature) end},
     hotf = {"Hot transmission oil", "hot oil", function(_, spec) return string.format("%.0f °C oil", spec.transmissionTemperature) end},
@@ -168,21 +166,18 @@ local CAUSES = {
     hof = {"Hot hydraulic oil", "hot oil", function(_, spec) return string.format("%.0f °C oil", getHydraulicOilTemperature(spec)) end},
     hfbf = {"Hydraulic filter bypass", "filter bypass", function(_, spec) return "filter " .. pct(spec.hydraulicFilterClogging) end},
     tfbf = {"Gearbox filter bypass", "filter bypass", function(_, spec) return "filter " .. pct(spec.transmissionFilterClogging) end},
-    hcf = {"High cooling demand", "cooling demand", function(_, spec) return "thermostat " .. pct(spec.thermostatState) end},
     ohf = {"Overheating", "overheating", function(_, spec) return string.format("%.0f °C engine", spec.engineTemperature) end},
-    csf = {"Cold shock", "cold shock", function(_, spec) return string.format("%.0f °C engine", spec.engineTemperature) end},
     wef = {"Weather exposure", "weather", function() return "weather " .. getWeatherName() end},
-    crf = {"Cranking", "cranking", function(f) return string.format("%.1f s cranking", f.crankingTimer / 1000) end},
     shf = {"Starter heat", "starter heat", function(_, spec) return string.format("%.0f K over rest", spec.starterHeatK) end},
     lubf = {"Greasing late", "greasing", function(_, spec) return pct(1 - spec.lubricationLevel) .. " of an interval late" end},
     slf = {"Steering load", "steering", function(f) return pct(f.steerTravelRate) .. " of the lock a second" end},
     tif = {"Impacts", "impacts", function(f) return string.format("%d %s", f.impactCount, f.impactCount == 1 and "impact" or "impacts") end},
     bmf = {"Braking mass", "braking", function(f) return getPowerToMass(f.brakeMassRatio, f.brakeMassBasis) end},
     pbf = {"Driving on the park brake", "park brake", function(_, _, vehicle) return string.format("%.1f km/h", vehicle:getLastSpeed()) end},
-    lff = {"Low fuel", "low fuel", function(f) return pct(f.fuelLevel) .. " fuel" end},
+    fdf = {"Dirty fuel", "fuel dirt", function(f) return pct(f.fuelLevel) .. " fuel" end},
+    ffbf = {"Fuel filter bypass", "filter bypass", function(_, spec) return "filter " .. pct(spec.fuelFilterClogging) end},
     cff = {"Cold fuel", "cold fuel", function(f) return string.format("%.0f °C fuel", f.fuelTemperature) end},
-    idf = {"Idling deposits", "idling", function(f) return string.format("%.0f s idling", f.idleTimer) end},
-    hpf = {"High injection pressure", "injection", function(f) return "fuel " .. pct(f.currentFuelUsageRatio) .. " of full power" end},
+    hpf = {"High injection pressure", "injection", function(f) return "fuel " .. pct(f.dynamicMotorLoad) .. " of the stock full delivery" end},
     ddf = {"Deep discharge", "discharge", function(f) return pct(f.fuelLevel) .. " charge" end},
     bhf = {"Pack heat", "pack heat", function(_, spec) return string.format("%.0f °C pack", spec.tractionBatteryTempC) end},
     plf = {"PTO load", "PTO load", function(_, spec) return pct(spec.ptoUtilization) .. " of its power" end},
@@ -325,7 +320,7 @@ local function readHeader(vehicle, spec, reading)
     reading.name = vehicle:getFullName()
     reading.kind = getKind(vehicle, spec)
 
-    local lifeUsed = R.getRealOperatingHours(vehicle) * RMS_Config.CORE.BASE_SYSTEMS_WEAR
+    local lifeUsed = R.getRealOperatingHours(vehicle) / RMS_Config.MACHINE.LIFE_METER_HOURS
     local isTractor = string.find(RMS_Fluids.getVehicleCategory(vehicle), "^TRACTORS") ~= nil
     reading.vitals = {
         condition = pct(vehicle:getConditionLevel()),
@@ -340,7 +335,7 @@ local function readHeader(vehicle, spec, reading)
     local share = getPowerShare(vehicle:getMotor())
     reading.facts = {
         {"Hour meter", string.format("%.1f h of play = %s h of work", vehicle:getFormattedOperatingTime(),
-            grouped(lifeUsed * RMS_Config.CORE.MACHINE_LIFE_HOURS))},
+            grouped(lifeUsed * RMS_Config.MACHINE.MACHINE_LIFE_HOURS))},
         {"Power", string.format("new %.0f hp = %.0f kW" .. SEP .. "now %.0f hp = %.0f kW (%s)", power, power / RMS_Fluids.KW_TO_HP,
             power * share, power * share / RMS_Fluids.KW_TO_HP, pct(share))},
         {"Remap", getRemapText(vehicle, spec)}
@@ -481,7 +476,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param table reading reading being built
 local function readSystems(vehicle, spec, reading)
-    local rateScale = RMS_Config.CORE.BASE_SYSTEMS_WEAR * 100
+    local rateScale = 100 / RMS_Config.MACHINE.LIFE_METER_HOURS
     reading.systems, reading.wearNow = {}, {}
     for _, system in ipairs(SYSTEMS) do
         local parts = spec.systemParts[system.key]
@@ -546,7 +541,7 @@ local function readSystems(vehicle, spec, reading)
         end
     end
     local normal = rateScale / spec.reliability
-    reading.legend = {fullAfter = 100 / normal, horizon = RMS_Config.CORE.RISK_HORIZON_WEAR * 100 / normal}
+    reading.legend = {fullAfter = 100 / normal, horizon = RMS_Config.MACHINE.RISK_HORIZON_WEAR * 100 / normal}
 end
 
 ---Returns the name of a fault
@@ -1177,6 +1172,32 @@ local function getGear(motor)
     return string.format("%s%s, %s", motor:getGearToDisplay(false), hasGroups and " in range " .. group or "", shifting)
 end
 
+---Returns the draft force of the implements pulling in the ground behind a vehicle
+-- @param table vehicle vehicle the implements hang on
+-- @return float maxForce draft force at full power (kN)
+-- @return float force draft force at the power multiplier (kN)
+local function getActiveDraft(vehicle)
+    local maxForce, force = 0, 0
+    if vehicle.getAttachedImplements == nil then
+        return maxForce, force
+    end
+    for _, implement in pairs(vehicle:getAttachedImplements()) do
+        local object = implement.object
+        local powerConsumer = object.spec_powerConsumer
+        if powerConsumer ~= nil and powerConsumer.maxForce > 0 and powerConsumer.forceNode ~= nil
+            and object.movingDirection == powerConsumer.forceDir and math.abs(object.lastSpeedReal) > 0.0001 then
+            local multiplier = object:getPowerMultiplier()
+            if multiplier > 0.001 then
+                maxForce = maxForce + powerConsumer.maxForce
+                force = force + powerConsumer.maxForce * multiplier
+            end
+        end
+        local childMaxForce, childForce = getActiveDraft(object)
+        maxForce, force = maxForce + childMaxForce, force + childForce
+    end
+    return maxForce, force
+end
+
 ---Reads the motor, load, drive train, tow bar, axles, traction, chassis and overload
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
@@ -1230,8 +1251,9 @@ local function readDrive(vehicle, spec, groups)
     if #axles > 0 then
         table.insert(rows, itemsRow("Axles", axles))
     end
-    table.insert(rows, itemsRow("Traction", {item("tool draft", spec.activeDraftMaxForce > 0
-        and string.format("%.1f of %.1f kN", spec.activeDraftEffectiveForceCap, spec.activeDraftMaxForce) or "no tool pulling"),
+    local draftMaxForce, draftForce = getActiveDraft(vehicle)
+    table.insert(rows, itemsRow("Traction", {item("tool draft", draftMaxForce > 0
+        and string.format("%.1f of %.1f kN", draftForce, draftMaxForce) or "no tool pulling"),
         item("slip", pct(spec.wheelSlipIntensity)), item("ground grip", string.format("%.2f", spec.avgTireGroundFrictionCoeff))}))
     local chassis = spec.systemWearNow.chassis or {}
     local impacts = spec.terrainImpacts.count
@@ -1240,7 +1262,7 @@ local function readDrive(vehicle, spec, groups)
         item("steering play", string.format("%.1f°", chassis.steerPlay or 0)), item("pull", string.format("%.1f°", chassis.steerPull or 0))}))
 
     table.insert(rows, itemsRow("Overload", {item("", spec.overloadLevel > 0
-        and pct(spec.overloadLevel / RMS_Config.CORE.AI_WORKER.SLOW_DOWN_LEVEL) .. " of what slows a helper" or "none")}))
+        and pct(spec.overloadLevel / RMS_Config.MACHINE.AI_WORKER.SLOW_DOWN_LEVEL) .. " of what slows a helper" or "none")}))
     groups["Drive"] = {rows = rows}
 end
 
@@ -1253,7 +1275,7 @@ local function readWorkRows(vehicle, spec, groups)
     if spec.systems.harvest.enabled and not RMS_Utils.getIsSelfPropelledMower(vehicle) then
         local state = spec.harvestState or {}
         local effect = spec.activeEffects.HARVEST_GRAIN_LOSS
-        local loss = math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.CORE.HARVEST_FACTOR_DATA.MAX_GRAIN_LOSS)
+        local loss = math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.SYSTEMS.HARVEST.MAX_GRAIN_LOSS)
         local harvestLoad = vehicle.spec_rmsHarvestLoad
         local load = harvestLoad ~= nil and harvestLoad.cropLoad or nil
         if load ~= nil and harvestLoad.isMotionApart then
@@ -1319,7 +1341,7 @@ local function readWorkRows(vehicle, spec, groups)
     if vehicle:getIsAIActive() then
         table.insert(rows, itemsRow("Worker", {item("overload", string.format("%.2f", spec.aiWorkerOverload)),
             item("speed limit", spec.aiWorkerSpeedLimit ~= nil and string.format("%.1f km/h", spec.aiWorkerSpeedLimit) or "none"),
-            item("throttle without moving", string.format("%.0f of %d s", spec.aiWorkerBlockedMs / 1000, RMS_Config.CORE.AI_WORKER.BLOCKED_SECONDS))}))
+            item("throttle without moving", string.format("%.0f of %d s", spec.aiWorkerBlockedMs / 1000, RMS_Config.MACHINE.AI_WORKER.BLOCKED_SECONDS))}))
     end
     local addon = vehicle.spec_CVTaddon
     if RMS_Utils.hasCVTAddon(vehicle) then

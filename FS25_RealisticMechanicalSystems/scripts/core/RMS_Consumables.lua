@@ -5,7 +5,7 @@ RMS_Consumables = {}
 
 local POOR_CONSUMABLES = "MAINTENANCE_WITH_POOR_QUALITY_CONSUMABLES"
 local OIL_SMOKE_OF_WORN_ENGINE
-for _, symptom in ipairs(RMS_Config.CORE.WORN_PART_SYMPTOMS) do
+for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
     if symptom.effect == "EXHAUST_OIL" then
         OIL_SMOKE_OF_WORN_ENGINE = symptom.amplitude
     end
@@ -29,7 +29,7 @@ end
 function RMS_Consumables:setFieldInspectionPlayerActive(player, isActive)
     local spec = self.spec_RealisticMechanicalSystems
     if isActive then
-        spec.fieldInspectionActivePlayers[player] = g_time + RMS_Config.FIELD_CARE.VISUAL_INSPECTION_DURATION
+        spec.fieldInspectionActivePlayers[player] = g_time + RMS_Config.UPKEEP.WALK_AROUND_MS
     else
         spec.fieldInspectionActivePlayers[player] = nil
     end
@@ -114,29 +114,33 @@ function RMS_Consumables:updateAirFilterClogging(dt)
         local load = (dt / 3600000) * AIR_FILTER_DUST.cloggingPerHour * rate
         spec.airFilterCloggingRate = rate
         spec.airFilterClogging = math.min(spec.airFilterClogging + load, 1)
-        spec.airFilterResidue = math.min(spec.airFilterResidue + load * RMS_Config.FIELD_CARE.AIR_FILTER_BLOWOUT_RESIDUE_SHARE,
+        spec.airFilterResidue = math.min(spec.airFilterResidue + load * RMS_Config.UPKEEP.AIR_FILTER_BLOWOUT_RESIDUE_SHARE,
             spec.airFilterClogging)
     end
+end
+
+---Returns the share of a full clogging a blow of air clears
+-- @param float dt time of the blow (ms)
+-- @return float share share cleared
+function RMS_Consumables.getBlownShare(dt)
+    return dt / (RMS_Config.UPKEEP.BLOW_OUT_SECONDS * 1000)
 end
 
 ---Blows the radiator clean and the air filter down to its embedded dust
 -- @param float dt time of the blow (ms)
 function RMS_Consumables:cleanRadiatorAndAirFilter(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    local cleared = RMS_Config.FIELD_CARE.CLEANING_SPEED / 1000 * dt
+    local cleared = RMS_Consumables.getBlownShare(dt)
     spec.radiatorClogging = math.max(spec.radiatorClogging - cleared, 0)
     spec.airFilterClogging = math.max(spec.airFilterClogging - cleared, spec.airFilterResidue)
-
-    if self.isServer then
-        RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
-    end
+    RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end
 
 ---Tells whether a blow out can no longer clear the air filter
 -- @param table spec RMS specialization of the vehicle
 -- @return boolean isWornOut true when it can no longer
 function RMS_Consumables.getIsAirFilterWornOut(spec)
-    return spec.airFilterResidue >= RMS_Config.FIELD_CARE.AIR_FILTER_REPLACEMENT_RESIDUE
+    return spec.airFilterResidue >= RMS_Config.UPKEEP.AIR_FILTER_REPLACEMENT_RESIDUE
 end
 
 ---Returns the loose dust of the air filter, the share a blow out removes
@@ -161,22 +165,28 @@ function RMS_Consumables.getAirFilterBlowOutStage(spec)
     return 1
 end
 
+---Returns the dirt of the fuel the pump draws against the mean of a tank, dirtier as the tank empties
+-- @param table spec RMS specialization of the vehicle
+-- @return float share dirt against the mean of a tank run from full to empty
+function RMS_Consumables.getFuelDirtShare(spec)
+    local C = RMS_Config.SYSTEMS.FUEL
+    local dirt = C.DIRT_EMPTY + (C.DIRT_FULL - C.DIRT_EMPTY) * math.clamp(spec.fuelState.level, 0, 1)
+    return dirt / ((C.DIRT_FULL + C.DIRT_EMPTY) / 2)
+end
+
 RMS_Consumables.FILTERS = {
     {
         stateKey = "fuelFilterClogging",
         systemKey = "fuel",
         breakdownId = "FUEL_FILTER_CLOGGING",
-        getCloggingMultiplier = function(spec)
-            return spec.fuelState.level < RMS_Config.CORE.FUEL_FACTOR_DATA.LOW_FUEL_THRESHOLD
-                and RMS_Config.FIELD_CARE.FUEL_FILTER_LOW_FUEL_MULTIPLIER or 1
-        end
+        getCloggingMultiplier = RMS_Consumables.getFuelDirtShare
     },
     {
         stateKey = "hydraulicFilterClogging",
         systemKey = "hydraulics",
         breakdownId = "HYDRAULIC_FILTER_CLOGGING",
         getCloggingMultiplier = function(spec)
-            return spec.isHydraulicActive and RMS_Config.FIELD_CARE.HYDRAULIC_FILTER_ACTIVE_MULTIPLIER or 1
+            return spec.isHydraulicActive and RMS_Config.UPKEEP.HYDRAULIC_FILTER_ACTIVE_MULTIPLIER or 1
         end,
         -- way of the poor consumables breakdown naming this filter
         defectBranch = 1
@@ -195,7 +205,7 @@ RMS_Consumables.FILTERS = {
         systemKey = "fuel",
         breakdownId = "ADBLUE_FILTER_CLOGGING",
         getCloggingMultiplier = function(spec)
-            return 1 / RMS_Config.FIELD_CARE.ADBLUE_FILTER_SERVICE_INTERVALS
+            return 1 / RMS_Config.UPKEEP.ADBLUE_FILTER_SERVICE_INTERVALS
         end,
         maintenanceType = "PREVENTIVE"
     },
@@ -203,9 +213,9 @@ RMS_Consumables.FILTERS = {
         stateKey = "sparkPlugWear",
         systemKey = "electrical",
         breakdownId = "SPARK_PLUG_WEAR",
-        hours = RMS_Config.FIELD_CARE.SPARK_PLUG_HOURS,
+        hours = RMS_Config.UPKEEP.SPARK_PLUG_HOURS,
         getCloggingMultiplier = function()
-            return RMS_Config.SERVICE_REFERENCE_HOURS / RMS_Config.FIELD_CARE.SPARK_PLUG_HOURS
+            return RMS_Config.SERVICE_REFERENCE_HOURS / RMS_Config.UPKEEP.SPARK_PLUG_HOURS
         end
     }
 }
@@ -248,7 +258,7 @@ end
 -- @return integer stage stage, 0 for none
 function RMS_Consumables.getFilterStage(clogging)
     local stage = 0
-    for index, threshold in ipairs(RMS_Config.FIELD_CARE.FILTER_STAGE_THRESHOLDS) do
+    for index, threshold in ipairs(RMS_Config.UPKEEP.FILTER_STAGE_THRESHOLDS) do
         if clogging >= threshold then
             stage = index
         end
@@ -261,7 +271,7 @@ end
 function RMS_Consumables:updateFilterClogging(operatingDt)
     local spec = self.spec_RealisticMechanicalSystems
     local intervals = operatingDt / (60 * 60 * 1000) / self:getServiceReferenceInterval()
-    local thresholds = RMS_Config.FIELD_CARE.FILTER_STAGE_THRESHOLDS
+    local thresholds = RMS_Config.UPKEEP.FILTER_STAGE_THRESHOLDS
 
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
         if RMS_Consumables.getHasFilter(self, filter) then
@@ -426,7 +436,7 @@ function RMS_Consumables:startFieldVisualInspectionProcess()
     end
 
     spec.fieldInspection.elapsedTime = 0
-    spec.fieldInspection.duration = RMS_Config.FIELD_CARE.VISUAL_INSPECTION_DURATION
+    spec.fieldInspection.duration = RMS_Config.UPKEEP.WALK_AROUND_MS
     RMS_FieldInspectionEvent.send(self, true)
     return true
 end

@@ -96,7 +96,7 @@ function RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceType,
             return g_i18n:getText("rms_ws_reason_repair_unselected"), false
         end
         return RMS_WorkshopInterventionsFrame.getFaultStateText(vehicle)
-    elseif serviceType == STATUS.OVERHAUL and #RMS_Utils.getEligibleOverhaulSystems(vehicle) == 0 then
+    elseif serviceType == STATUS.OVERHAUL and RMS_WorkshopOrders.getDefaultOverhaul(vehicle) == nil then
         return g_i18n:getText("rms_ws_reason_overhaul_none"), false
     elseif serviceType == STATUS.BODYWORK and workshopType == RealisticMechanicalSystems.WORKSHOP.MOBILE then
         return g_i18n:getText("rms_ws_reason_bodywork_mobile"), false
@@ -324,7 +324,7 @@ function RMS_WorkshopInterventionsFrame:selectService(serviceType)
     self.choice = order.getDefaultChoice ~= nil and order.getDefaultChoice(vehicle, workshopType) or nil
     self.bodyworkColors = {}
     if serviceType == STATUS.OVERHAUL then
-        self.optionTwo = RMS_Utils.getEligibleOverhaulSystems(vehicle)[1]
+        self.optionTwo = RMS_Utils.getEligibleOverhaulSystems(vehicle, RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL)[1]
     elseif serviceType == STATUS.MAINTENANCE or serviceType == STATUS.REPAIR then
         self.optionTwo = RealisticMechanicalSystems.PART_TYPES.OEM
     else
@@ -426,8 +426,8 @@ function RMS_WorkshopInterventionsFrame:updateReady()
         and RMS_WorkshopInterventionsFrame.getIsRefusedHere(self.vehicle, self.refusedService, self.workshopType)
     local isClosed = self.refusedService == nil and not self.state.isOpen
     if isClosed then
-        text = string.format(g_i18n:getText("rms_ws_status_closed_hint"), RMS_Utils.formatFinishTime(RMS_Config.WORKSHOP.OPEN_HOUR),
-            RMS_Utils.formatFinishTime(RMS_Config.WORKSHOP.CLOSE_HOUR))
+        text = string.format(g_i18n:getText("rms_ws_status_closed_hint"), RMS_Utils.formatFinishTime(RMS_Config.WORKSHOPS.OPENING_HOUR),
+            RMS_Utils.formatFinishTime(RMS_Config.WORKSHOPS.CLOSING_HOUR))
     end
     self.readyIcon:setImageColor(nil, unpack((isRefusedHere or isClosed) and RMS_Utils.COLOR.DISABLED or RMS_Utils.COLOR.HIGHLIGHT))
     self.readyTitle:setText(g_i18n:getText(titleKeys[self.refusedService] or isClosed and "rms_ws_status_closed" or "rms_ws_status_ready_title"))
@@ -687,7 +687,7 @@ function RMS_WorkshopInterventionsFrame:updateSecondOption(order)
     self.qualityRow:setVisible(hasQualities)
 
     if isPartial then
-        local systems = RMS_Utils.getEligibleOverhaulSystems(vehicle)
+        local systems = RMS_Utils.getEligibleOverhaulSystems(vehicle, RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL)
         self.systemValues = systems
         local rowCount = math.ceil(#systems / SYSTEMS_PER_ROW)
         for index, card in ipairs(self.systemCards) do
@@ -727,7 +727,7 @@ local function getQualityPartInfo(frame, quality)
     if quality == R.PART_TYPES.USED then
         info.origin = minimum == maximum and string.format(g_i18n:getText("rms_ws_quality_donor"), minimum)
             or string.format(g_i18n:getText("rms_ws_quality_donors"), minimum, maximum)
-        info.wear = maximum * RMS_Config.CORE.BASE_SYSTEMS_WEAR
+        info.wear = maximum / RMS_Config.MACHINE.LIFE_METER_HOURS
         if guaranteed == count then
             info.warranty, info.isCovered = "rms_ws_quality_used_warranty", true
         elseif guaranteed > 0 then
@@ -982,7 +982,10 @@ end
 function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceType, choice, optionTwo, invoice, workshopType, readsCodes)
     local vehicle = self.vehicle
     local groups = RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, choice, optionTwo, invoice, workshopType)
-    if #groups > 0 or invoice == nil or invoice[1] == nil or invoice[1].kind ~= "service" then
+    -- a flat rate is described, alone or with the call-out that comes with it
+    local isFlatRate = invoice ~= nil and invoice[1] ~= nil and invoice[1].kind == "service"
+        and (invoice[2] == nil or invoice[2].kind == "callOut" and invoice[3] == nil)
+    if not isFlatRate then
         return groups
     end
     local option = RMS_Utils.formatServiceOption(vehicle, serviceType, choice, workshopType)
@@ -1000,7 +1003,7 @@ function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceType, choice, opt
                 or row.text, text) })
         end
     end
-    return { group }
+    return { group, unpack(groups, 2) }
 end
 
 ---Asks for the current stock of the open order

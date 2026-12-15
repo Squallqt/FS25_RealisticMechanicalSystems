@@ -90,7 +90,7 @@ local function getSoilFamily(vehicle)
     elseif spec.seedingKind == "drill" and vehicle.spec_powerConsumer.ptoRpm > 0 then
         return "pneumaticDrill"
     elseif spec.seedingKind ~= nil then
-        local widths = RMS_Config.CORE.TOOL_POWER.DRILL_WIDTHS
+        local widths = RMS_Config.MACHINE.TOOL_POWER.DRILL_WIDTHS
         return spec.seedingKind .. (spec.width < widths[1] and "Narrow" or spec.width <= widths[2] and "Medium" or "Wide")
     end
     return nil
@@ -112,7 +112,7 @@ local function getDepth(vehicle, name)
     local spec = vehicle.spec_rmsToolPower
     local depth = spec.depths[name]
     if depth == nil then
-        local C = RMS_Config.CORE.TOOL_POWER
+        local C = RMS_Config.MACHINE.TOOL_POWER
         local family = C.SOIL[name]
         depth = family.depth
         if spec.shopPowerHp ~= nil and spec.shopPowerHp > 0 and family.depth > 1 then
@@ -172,7 +172,7 @@ end
 -- @param table vehicle vehicle
 -- @return float? power power (kW), nil for a crop without a figure
 local function getBalerPower(vehicle)
-    local C = RMS_Config.CORE.TOOL_POWER
+    local C = RMS_Config.MACHINE.TOOL_POWER
     local spec = vehicle.spec_rmsToolPower
     local baler = vehicle.spec_baler
     local fillTypeIndex = vehicle:getFillUnitFillType(baler.fillUnitIndex)
@@ -217,9 +217,9 @@ end
 -- @param table vehicle vehicle
 -- @return float? power power (kW), nil for a crop without a figure
 local function getForageWagonPower(vehicle)
-    local F = RMS_Config.CORE.TOOL_POWER.FORAGE_WAGON
+    local F = RMS_Config.MACHINE.TOOL_POWER.FORAGE_WAGON
     local forageWagon = vehicle.spec_forageWagon
-    local rate = getIntakeRate(vehicle, forageWagon.fillUnitIndex, RMS_Config.CORE.TOOL_POWER.INTAKE_WINDOW)
+    local rate = getIntakeRate(vehicle, forageWagon.fillUnitIndex, RMS_Config.MACHINE.TOOL_POWER.INTAKE_WINDOW)
     if vehicle.getDischargeState ~= nil and vehicle:getDischargeState() ~= Dischargeable.DISCHARGE_STATE_OFF then
         return F.UNLOADING
     elseif rate <= 0 then
@@ -229,7 +229,7 @@ local function getForageWagonPower(vehicle)
     if fillTypeIndex == FillType.UNKNOWN then
         fillTypeIndex = vehicle:getFillUnitFillType(forageWagon.fillUnitIndex)
     end
-    local dryMatter = RMS_Config.CORE.TOOL_POWER.DRY_MATTER[g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)]
+    local dryMatter = RMS_Config.MACHINE.TOOL_POWER.DRY_MATTER[g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)]
     if dryMatter == nil then
         return nil
     end
@@ -240,7 +240,7 @@ end
 -- @param table vehicle vehicle
 -- @return float power power (kW)
 local function getSprayerPower(vehicle)
-    local C = RMS_Config.CORE.TOOL_POWER
+    local C = RMS_Config.MACHINE.TOOL_POWER
     local kind = vehicle.spec_rmsToolPower.sprayerKind
     local litersPerMinute = vehicle.spec_sprayer.workAreaParameters.usagePerMin
     if kind == "liquid" then
@@ -258,7 +258,7 @@ end
 -- @param table vehicle vehicle
 -- @return float? power power (kW)
 local function getPtoPower(vehicle)
-    local C = RMS_Config.CORE.TOOL_POWER
+    local C = RMS_Config.MACHINE.TOOL_POWER
     local spec = vehicle.spec_rmsToolPower
     if vehicle.spec_baler ~= nil then
         return getBalerPower(vehicle)
@@ -304,7 +304,7 @@ function RMS_ToolPower:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSele
     if name ~= nil and spec.width > 0 and powerConsumer.forceNode ~= nil then
         local multiplier = self:getPowerMultiplier()
         if multiplier > 0 then
-            local family = RMS_Config.CORE.TOOL_POWER.SOIL[name]
+            local family = RMS_Config.MACHINE.TOOL_POWER.SOIL[name]
             local speed = math.abs(self:getLastSpeed())
             local draft = family.F * (family.A + family.B * speed + family.C * speed * speed) * getUnits(family, spec.width)
                 * getDepth(self, name) / 1000

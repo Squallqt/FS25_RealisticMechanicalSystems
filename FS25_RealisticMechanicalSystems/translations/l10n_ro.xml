@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Avarie de identificat"/>
         <text name="rms_ws_faults_warning_hint" text="Un martor este aprins. O inspecție identifică avaria, apoi se poate repara."/>
         <text name="rms_ws_reason_repair_unselected" text="Nicio avarie bifată. Bifează în Diagnostic și deviz avariile de reparat."/>
-        <text name="rms_ws_reason_overhaul_none" text="O recondiționare mecanică repune în stare sistemele sub 50% stare. Acest utilaj nu are niciunul."/>
+        <text name="rms_ws_reason_overhaul_none" text="O recondiționare mecanică repară avariile și piesele uzate. Acest utilaj nu are nici avarii, nici piese uzate: este ca nou."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un atelier mobil nu face vopsire. Aceasta se face la reprezentanță."/>
         <text name="rms_ws_reason_refill_dealer" text="Doar reprezentanța face completarea fluidelor. În altă parte, se face cu canistra."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Folosește un atelier echipat."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Reparație neacoperită la închiriere"/>
         <text name="rms_warranty_overdue" text="întreținere întârziată"/>
         <text name="rms_warranty_impact" text="daune din impact"/>
-        <text name="rms_warranty_mobile" text="Plătești manopera suplimentară a atelierului mobil"/>
         <text name="rms_warranty_remapped" text="Garanție pierdută: motor resoftat"/>
         <text name="rms_warranty_heat" text="supraîncălzire"/>
         <text name="rms_warranty_low_level" text="nivel de ulei prea scăzut"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Combustibil"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Combustibil, transmisie și hidraulic"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Combustibil și transmisie"/>
-        <text name="rms_ws_overhaul_worn" text="Sisteme sub 50% stare"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Deja atinsă"/>
         <text name="rms_ws_paint_row_extent" text="Deteriorări reparate"/>
         <text name="rms_ws_paint_row_extent_detail" text="Partea de vopsea deteriorată"/>
         <text name="rms_ws_paint_extent_up_to" text="Până la %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d înlocuite"/>
         <text name="rms_ws_repair_around_none" text="Niciuna"/>
         <text name="rms_ws_quote_labour" text="Manoperă · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Deplasare"/>
         <text name="rms_ws_quote_parts_fault" text="Piesele defecțiunii · %s"/>
         <text name="rms_ws_quote_preventive" text="Înlocuire preventivă · %s"/>
-        <text name="rms_ws_quote_supplies" text="Consumabile"/>
         <text name="rms_ws_quote_rebuild_engine" text="Recondiționarea motorului · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Recondiționarea chiulasei · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Piese uzate · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normală"/>
         <text name="rms_report_wear_no_cause" text="Nicio cauză importantă"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Filtru de aer înfundat"/>
         <text name="rms_report_wear_pull_overload" text="Suprasolicitare la tracțiune"/>
         <text name="rms_report_wear_heavy_lift" text="Ridicarea sarcinilor grele"/>
         <text name="rms_report_wear_hydraulic_use" text="Hidraulica în funcțiune"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Supraîncălzirea uleiului hidraulic"/>
         <text name="rms_report_wear_vibration" text="Vibrații"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtru hidraulic înfundat"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Filtru de combustibil înfundat"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtrul transmisiei înfundat"/>
         <text name="rms_report_wear_braking" text="Frânare sub sarcină mare"/>
         <text name="rms_report_wear_terrain_impact" text="Șocuri de teren"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Motor rece"/>
         <text name="rms_report_wear_engine_overheat" text="Supraîncălzirea motorului"/>
         <text name="rms_report_wear_lugging" text="Motor subturat"/>
-        <text name="rms_report_wear_wheel_slip" text="Patinarea roților"/>
         <text name="rms_report_wear_drivetrain_windup" text="Solicitarea transmisiei"/>
         <text name="rms_report_wear_cold_oil" text="Ulei de transmisie rece"/>
         <text name="rms_report_wear_transmission_overheat" text="Supraîncălzirea transmisiei"/>
         <text name="rms_report_wear_wet_weather" text="Vreme umedă"/>
-        <text name="rms_report_wear_cranking" text="Porniri frecvente"/>
         <text name="rms_report_wear_starter_heat" text="Supraîncălzirea demarorului"/>
         <text name="rms_report_wear_steering" text="Virare pe loc"/>
         <text name="rms_report_wear_park_brake" text="Frână de parcare"/>
         <text name="rms_report_wear_low_fuel" text="Rezervă de combustibil"/>
-        <text name="rms_report_wear_idle_deposit" text="Ralanti prelungit"/>
         <text name="rms_report_wear_pto_engagement" text="Cuplarea prizei de putere"/>
         <text name="rms_report_component_title" text="Componentă"/>
         <text name="rms_report_system_condition_transmission" text="Transmisie"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Cabluri de pornire conectate la %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Vehiculul nu permite conectarea cablurilor de pornire"/>
         <text name="rms_jumper_cables_is_too_far" text="%s este prea departe de %s"/>
+        <text name="rms_jumper_cables_reach" text="Cabluri de pornire: au mai rămas %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Un vehicul electric nu poate fi folosit pentru a porni un motor termic"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Un vehicul de 12 V nu poate fi legat la unul de 24 V"/>
         <text name="rms_jumper_cables_both_already_connected" text="Cablurile de pornire sunt deja conectate la %s și %s"/>

@@ -282,7 +282,7 @@ end
 RMS_Main.loadHandToolTypes()
 
 
----Builds the mod state once the mission is running
+---
 function RMS_Main:onStartMission()
     RMS_Gui.loadScreens()
 
@@ -305,6 +305,9 @@ function RMS_Main:onStartMission()
         return RMS_Main.getShopCondition(storeItem, realItem, saleItem)
             or getGameCondition(storeItem, realItem, configurations, saleItem)
     end
+
+    RMS_Main:forceWorkshopUpdate()
+    RMS_Main:onMinuteChanged()
 end
 
 
@@ -826,7 +829,7 @@ function RMS_Main.saveTrolleyToolHolder(handTool, xmlFile, key)
 end
 
 FSBaseMission.onStartMission = Utils.prependedFunction(FSBaseMission.onStartMission, RMS_Main.onStartMission)
-FSBaseMission.saveSavegame = Utils.appendedFunction(FSBaseMission.saveSavegame, RMS_Config.saveToXMLFile)
+VehicleSystem.save = Utils.prependedFunction(VehicleSystem.save, RMS_Config.saveToXMLFile)
 Mission00.loadMission00Finished = Utils.appendedFunction(Mission00.loadMission00Finished, function()
     if g_currentMission:getIsServer() then
         RMS_Drivetrain.claimFromOtherMod()
@@ -908,8 +911,7 @@ source(g_currentModDirectory .. "gui/RMS_Gui.lua")
 
 RMS_Main.vehicles = {}
 RMS_Main.numVehicles = 0
-RMS_Main.updateAlphaTimer = 0
-RMS_Main.workshopCheckTimer = 0
+RMS_Main.roundTime = 0
 RMS_Main.isWorkshopOpen = true
 MessageType.RMS_WORKSHOP_CHANGE_STATUS = nextMessageTypeId()
 RMS_Main.currentWeather = WeatherType.SUN
@@ -918,24 +920,40 @@ RMS_Main.currentWeather = WeatherType.SUN
 -- @return boolean isOpen true within the opening hours
 function RMS_Main:evaluateWorkshopState()
     local hour = g_currentMission.environment.dayTime / 3600000
-    local hours = RMS_Config.WORKSHOP
-    return hour >= hours.OPEN_HOUR and hour < hours.CLOSE_HOUR
+    local hours = RMS_Config.WORKSHOPS
+    return hour >= hours.OPENING_HOUR and hour < hours.CLOSING_HOUR
+end
+
+---Returns how much of a stretch of game time falls within the opening hours
+-- @param float endTime world time the stretch ends at (ms)
+-- @param float duration length of the stretch (ms)
+-- @return float openTime time within the opening hours (ms)
+function RMS_Main.getWorkshopOpenTime(endTime, duration)
+    local dayMs, hourMs = 24 * 3600000, 3600000
+    local startTime = endTime - duration
+    local openTime = 0
+    for day = math.floor(startTime / dayMs), math.floor(endTime / dayMs) do
+        local dayStart = day * dayMs
+        local opening, closing = dayStart + RMS_Config.WORKSHOPS.OPENING_HOUR * hourMs, dayStart + RMS_Config.WORKSHOPS.CLOSING_HOUR * hourMs
+        openTime = openTime + math.max(math.min(endTime, closing) - math.max(startTime, opening), 0)
+    end
+    return openTime
 end
 
 -- setting keeping each workshop type open around the clock
-RMS_Main.ALWAYS_AVAILABLE_SETTINGS = {
-    DEALER = "DEALER_ALWAYS_AVAILABLE",
-    MOBILE = "MOBILE_ALWAYS_AVAILABLE",
-    OWN = "OWN_ALWAYS_AVAILABLE"
+RMS_Main.ALWAYS_OPEN_SETTINGS = {
+    DEALER = "DEALER_ALWAYS_OPEN",
+    MOBILE = "MOBILE_ALWAYS_OPEN",
+    OWN = "OWN_ALWAYS_OPEN"
 }
 
 ---Tells whether a workshop type ignores the opening hours
 -- @param string? workshopType workshop
 -- @return boolean isAlwaysAvailable true when it ignores them
 function RMS_Main:isWorkshopTypeAlwaysAvailable(workshopType)
-    for name, setting in pairs(RMS_Main.ALWAYS_AVAILABLE_SETTINGS) do
+    for name, setting in pairs(RMS_Main.ALWAYS_OPEN_SETTINGS) do
         if RealisticMechanicalSystems.WORKSHOP[name] == workshopType then
-            return RMS_Config.WORKSHOP[setting]
+            return RMS_Config.WORKSHOPS[setting]
         end
     end
     return false
@@ -960,7 +978,7 @@ function RMS_Main:forceWorkshopUpdate(forceNotify)
     g_messageCenter:publish(MessageType.RMS_WORKSHOP_CHANGE_STATUS, isOpen)
 end
 
----Advances the diagnostic tool licences and the monthly greasing
+---
 function RMS_Main:onPeriodChanged()
     RMS_DiagnosticTool.advanceLicences()
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
@@ -970,7 +988,7 @@ function RMS_Main:onPeriodChanged()
     end
 end
 
----Makes the daily grease points of what worked that day due
+---
 function RMS_Main:onDayChanged()
     for _, vehicle in pairs(self.vehicles) do
         if not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle then
@@ -984,37 +1002,39 @@ function RMS_Main:onDayChanged()
     end
 end
 
----Seizes the slip clutch of the headers left standing
+---
 function RMS_Main:onHourChanged()
+    self:forceWorkshopUpdate()
+    if not g_currentMission:getIsServer() then
+        return
+    end
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         if vehicle.spec_rmsImplementGreasing ~= nil then
             RMS_Greasing.onHourChanged(vehicle)
         end
     end
+    for _, vehicle in pairs(self.vehicles) do
+        local spec = vehicle.spec_RealisticMechanicalSystems
+        if not spec.isExcludedVehicle and not vehicle:getIsOperating() then
+            spec.isUnderRoof = vehicle:isUnderRoof()
+        end
+    end
 end
 
----Reads the current weather
-function RMS_Main.updateWeather()
-    RMS_Main.currentWeather = g_currentMission.environment.weather:getCurrentWeatherType()
+---
+function RMS_Main:onMinuteChanged()
+    self.currentWeather = g_currentMission.environment.weather:getCurrentWeatherType()
 end
 
----Steps a tracked machine, its weather and shelter on the meta interval
+---Steps a tracked machine by the time since its last step
 -- @param table vehicle vehicle
 function RMS_Main:stepVehicle(vehicle)
-    local step = RMS_Config.CORE_UPDATE_DELAY
-    vehicle:rmsUpdate(step)
-
     local spec = vehicle.spec_RealisticMechanicalSystems
-    spec.metaUpdateTimer = spec.metaUpdateTimer + step
-    if spec.metaUpdateTimer <= RMS_Config.META_UPDATE_DELAY then
-        return
+    local dt = self.roundTime - spec.roundStepTime
+    spec.roundStepTime = self.roundTime
+    if not spec.isExcludedVehicle then
+        vehicle:rmsUpdate(dt)
     end
-    spec.metaUpdateTimer = spec.metaUpdateTimer - RMS_Config.META_UPDATE_DELAY
-    RMS_Main.updateWeather()
-    if vehicle:getIsOperating() then
-        return
-    end
-    spec.isUnderRoof = vehicle:isUnderRoof()
 end
 
 ---Returns the next tracked machine of the round, the first after the last
@@ -1028,20 +1048,10 @@ function RMS_Main:getNextRoundVehicle()
     return vehicle
 end
 
----Runs the mod update: workshop hours and the simulation step of every vehicle
--- @param float dt time since the last frame (ms)
+---
 function RMS_Main:update(dt)
     if g_currentMission:getIsClient() then
         RMS_DebugWindow.update()
-    end
-
-    self.workshopCheckTimer = self.workshopCheckTimer + dt
-    if self.workshopFirstEval == nil or self.workshopCheckTimer >= RMS_Config.CORE_UPDATE_DELAY then
-        self.workshopFirstEval = true
-        self:forceWorkshopUpdate()
-        if self.workshopCheckTimer >= RMS_Config.CORE_UPDATE_DELAY then
-            self.workshopCheckTimer = self.workshopCheckTimer % RMS_Config.CORE_UPDATE_DELAY
-        end
     end
 
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
@@ -1059,24 +1069,16 @@ function RMS_Main:update(dt)
         end
     end
 
-    local isStepping = g_currentMission:getIsServer() and self.numVehicles > 0
-    if not isStepping then
-        self.previousKey = nil
+    if not g_currentMission:getIsServer() then
         return
     end
-    local interval = RMS_Config.CORE_UPDATE_DELAY / self.numVehicles
-    local elapsed = self.updateAlphaTimer + dt
-    local count = math.floor(elapsed / interval)
-    self.updateAlphaTimer = elapsed - count * interval
-    for _ = 1, count do
-        local vehicle = self:getNextRoundVehicle()
-        if not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle then
-            self:stepVehicle(vehicle)
-        end
+    self.roundTime = self.roundTime + dt
+    for _ = 1, math.min(RMS_Config.ROUND_VEHICLES_PER_FRAME, self.numVehicles) do
+        self:stepVehicle(self:getNextRoundVehicle())
     end
 end
 
----Loads the RMS map state and GUI registrations
+---
 function RMS_Main:loadMap()
     RMS_Gui.loadResources()
     RMS_Gui.loadFrames()
@@ -1084,10 +1086,11 @@ function RMS_Main:loadMap()
     RMS_Config.loadPlayerSettings()
     self:registerShopMenuPage()
 
+    g_messageCenter:subscribe(MessageType.HOUR_CHANGED, self.onHourChanged, self)
+    g_messageCenter:subscribe(MessageType.MINUTE_CHANGED, self.onMinuteChanged, self)
     if g_currentMission:getIsServer() then
         g_messageCenter:subscribe(MessageType.PERIOD_CHANGED, self.onPeriodChanged, self)
         g_messageCenter:subscribe(MessageType.DAY_CHANGED, self.onDayChanged, self)
-        g_messageCenter:subscribe(MessageType.HOUR_CHANGED, self.onHourChanged, self)
     end
     local harvestApi = RMS_Utils.getHarvestModApi()
     if harvestApi ~= nil and harvestApi.registerWearProvider ~= nil then
@@ -1101,11 +1104,12 @@ function RMS_Main:loadMap()
     delete(soundsXmlFile)
 end
 
----Called on deleting the map
+---
 function RMS_Main:deleteMap()
     g_messageCenter:unsubscribe(MessageType.PERIOD_CHANGED, self)
     g_messageCenter:unsubscribe(MessageType.DAY_CHANGED, self)
     g_messageCenter:unsubscribe(MessageType.HOUR_CHANGED, self)
+    g_messageCenter:unsubscribe(MessageType.MINUTE_CHANGED, self)
     RMS_Gui.deleteScreens()
     g_soundManager:deleteSamples(self.samples)
 end

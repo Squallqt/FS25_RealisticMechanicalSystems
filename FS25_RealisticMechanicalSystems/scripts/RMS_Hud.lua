@@ -582,19 +582,6 @@ function RMS_Hud.getCvtFaultColor(vehicle)
     return colors.DEFAULT
 end
 
----Returns the engine speed of the peak torque
--- @param table motor motor
--- @return float rpm engine speed (rpm)
-local function getPeakTorqueRpm(motor)
-    local rpm, torque = 0, 0
-    for _, keyframe in ipairs(motor:getTorqueCurve().keyframes) do
-        if keyframe[1] > torque then
-            rpm, torque = keyframe.time, keyframe[1]
-        end
-    end
-    return rpm
-end
-
 ---Updates the figure of the power gauge, its squares and its warning
 -- @param table vehicle vehicle
 -- @param boolean isRunning engine running and dashboard powered
@@ -621,7 +608,7 @@ function RMS_Hud:updatePowerReading(vehicle, isRunning)
         reading.time, reading.figure = 0, figure
     end
     local isOverloaded = vehicle.spec_RealisticMechanicalSystems.motorDemand > 1
-        or reading.figure == 100 and RMS_Utils.getMotorRpm(vehicle) < getPeakTorqueRpm(vehicle:getMotor())
+        or reading.figure == 100 and RMS_Utils.getMotorRpm(vehicle) < RMS_Utils.getPeakTorqueRpm(vehicle:getMotor())
     return math.floor(reading.figure * RMS_HudLayout.gauges.power.count / 100), string.format("%d", reading.figure), isOverloaded
 end
 
@@ -2297,7 +2284,7 @@ end
 function RMS_Hud:drawWaterGauge(posX, posY, spec, isPowered)
     local scale = RMS_Hud.DASHBOARD.WATER_SCALE
     local hot = RMS_Thermal.getDriveValues(spec).TELLTALE.WARNING
-    local cold = not spec.isElectricVehicle and RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD or nil
+    local cold = not spec.isElectricVehicle and RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE or nil
     local water = self.gaugeGeometry.water
     if water == nil or water.hot ~= hot or water.cold ~= cold then
         water = self:buildWaterGauge(hot, cold)

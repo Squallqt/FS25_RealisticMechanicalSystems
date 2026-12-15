@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="要特定の故障"/>
         <text name="rms_ws_faults_warning_hint" text="警告灯が点灯中です。点検で故障を特定後に修理できます。"/>
         <text name="rms_ws_reason_repair_unselected" text="故障が選択されていません。「故障判定と見積り」で修理する故障を選択してください。"/>
-        <text name="rms_ws_reason_overhaul_none" text="機械オーバーホールは状態50%未満のシステムを整備します。この車両には該当がありません。"/>
+        <text name="rms_ws_reason_overhaul_none" text="機械オーバーホールは故障と摩耗した部品を整備します。この車両にはどちらもありません。新品同様です。"/>
         <text name="rms_ws_reason_bodywork_mobile" text="移動式ワークショップでは塗装できません。ディーラーで行います。"/>
         <text name="rms_ws_reason_refill_dealer" text="油水類の補給はディーラーのみが行います。それ以外の場所では容器で補給します。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。設備のある整備工場をご利用ください。"/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="リース車両の修理は保証対象外"/>
         <text name="rms_warranty_overdue" text="メンテナンス期限超過"/>
         <text name="rms_warranty_impact" text="衝突による損傷"/>
-        <text name="rms_warranty_mobile" text="移動式ワークショップの追加工賃は自己負担"/>
         <text name="rms_warranty_remapped" text="保証失効：エンジン書き換え済み"/>
         <text name="rms_warranty_heat" text="オーバーヒート"/>
         <text name="rms_warranty_low_level" text="オイル量不足"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="燃料"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="燃料、変速機、油圧"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="燃料と変速機"/>
-        <text name="rms_ws_overhaul_worn" text="状態50%未満のシステム"/>
+        <text name="rms_ws_overhaul_condition_reached" text="達成済み"/>
         <text name="rms_ws_paint_row_extent" text="補修する損傷"/>
         <text name="rms_ws_paint_row_extent_detail" text="損傷した塗装の割合"/>
         <text name="rms_ws_paint_extent_up_to" text="%sまで"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d 点交換"/>
         <text name="rms_ws_repair_around_none" text="なし"/>
         <text name="rms_ws_quote_labour" text="工賃 · %s時間"/>
+        <text name="rms_ws_quote_call_out" text="出張費"/>
         <text name="rms_ws_quote_parts_fault" text="故障部品 · %s"/>
         <text name="rms_ws_quote_preventive" text="予防交換 · %s"/>
-        <text name="rms_ws_quote_supplies" text="消耗資材"/>
         <text name="rms_ws_quote_rebuild_engine" text="エンジンオーバーホール · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="シリンダーヘッドオーバーホール · %s"/>
         <text name="rms_ws_quote_worn_parts" text="摩耗部品 · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="正常"/>
         <text name="rms_report_wear_no_cause" text="目立つ原因なし"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="エアフィルターの目詰まり"/>
         <text name="rms_report_wear_pull_overload" text="けん引の過負荷"/>
         <text name="rms_report_wear_heavy_lift" text="重量物の持ち上げ"/>
         <text name="rms_report_wear_hydraulic_use" text="油圧の使用"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="作動油の過熱"/>
         <text name="rms_report_wear_vibration" text="しんどう"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="油圧フィルターの目詰まり"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="燃料フィルターの目詰まり"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="変速機フィルターの目詰まり"/>
         <text name="rms_report_wear_braking" text="高負荷での制動"/>
         <text name="rms_report_wear_terrain_impact" text="地形によるショック"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="冷えたエンジン"/>
         <text name="rms_report_wear_engine_overheat" text="エンジン過熱"/>
         <text name="rms_report_wear_lugging" text="低回転高負荷運転"/>
-        <text name="rms_report_wear_wheel_slip" text="ホイールスリップ"/>
         <text name="rms_report_wear_drivetrain_windup" text="駆動系応力"/>
         <text name="rms_report_wear_cold_oil" text="冷えたミッションオイル"/>
         <text name="rms_report_wear_transmission_overheat" text="ミッション過熱"/>
         <text name="rms_report_wear_wet_weather" text="多湿な天候"/>
-        <text name="rms_report_wear_cranking" text="頻繁な始動"/>
         <text name="rms_report_wear_starter_heat" text="スターター過熱"/>
         <text name="rms_report_wear_steering" text="停止状態での操舵"/>
         <text name="rms_report_wear_park_brake" text="駐車ブレーキ"/>
         <text name="rms_report_wear_low_fuel" text="燃料残量低下"/>
-        <text name="rms_report_wear_idle_deposit" text="長時間のアイドリング"/>
         <text name="rms_report_wear_pto_engagement" text="PTOの接続"/>
         <text name="rms_report_component_title" text="部品"/>
         <text name="rms_report_system_condition_transmission" text="ミッション"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="ブースターケーブルを%sに接続しました"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="この車両にはブースターケーブルを接続できません"/>
         <text name="rms_jumper_cables_is_too_far" text="%sと%sの距離が遠すぎます"/>
+        <text name="rms_jumper_cables_reach" text="ブースターケーブルの残り%.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="電動車両からエンジン車両へのジャンプスタートはできません"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="12 V車両と24 V車両はつなげません"/>
         <text name="rms_jumper_cables_both_already_connected" text="ブースターケーブルはすでに%sと%sに接続されています"/>

@@ -246,14 +246,13 @@ local function readPartWear(streamId)
     return partWear
 end
 
----Writes the service levels, warranty, remap, condition and part wear
+---Writes the service clocks, warranty, remap, condition and part wear
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function writeWearState(spec, streamId)
-    streamWriteFloat32(streamId, spec.serviceLevel)
-    streamWriteFloat32(streamId, spec.transmissionServiceLevel)
-    streamWriteFloat32(streamId, spec.coolantServiceLevel)
-    streamWriteFloat32(streamId, spec.hydraulicServiceLevel)
+    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
+        streamWriteFloat32(streamId, spec[clock.progressKey])
+    end
     streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.serviceCalendar))
     streamWriteUInt8(streamId, spec.warrantyPlan)
     streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.partWarranty))
@@ -267,14 +266,13 @@ local function writeWearState(spec, streamId)
     writePartWear(streamId, spec.partWear)
 end
 
----Reads the service levels, warranty, remap, condition and part wear
+---Reads the service clocks, warranty, remap, condition and part wear
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function readWearState(spec, streamId)
-    spec.serviceLevel = streamReadFloat32(streamId)
-    spec.transmissionServiceLevel = streamReadFloat32(streamId)
-    spec.coolantServiceLevel = streamReadFloat32(streamId)
-    spec.hydraulicServiceLevel = streamReadFloat32(streamId)
+    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
+        spec[clock.progressKey] = streamReadFloat32(streamId)
+    end
     spec.serviceCalendar = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
     spec.warrantyPlan = streamReadUInt8(streamId)
     spec.partWarranty = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
@@ -346,7 +344,6 @@ local function readElectricalState(spec, streamId)
     spec.batterySoc = streamReadFloat32(streamId)
     spec.batteryIsolated = streamReadBool(streamId)
     spec.systemVoltageV = streamReadFloat32(streamId)
-    spec.rawSystemVoltageV = spec.systemVoltageV
     spec.startState = streamReadUInt8(streamId)
     spec.preheatLampTestActive = streamReadBool(streamId)
     spec.preheatWasRequired = streamReadBool(streamId)

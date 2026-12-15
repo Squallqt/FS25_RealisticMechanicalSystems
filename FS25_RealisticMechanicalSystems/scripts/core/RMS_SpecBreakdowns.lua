@@ -23,7 +23,7 @@ end
 -- @param float wear wear of the part
 -- @return float value value of the effect
 local function getWornPartEffect(symptom, wear)
-    local start = symptom.rampStart or RMS_Config.CORE.WORN_PART_RAMP_START
+    local start = symptom.rampStart or RMS_Config.MACHINE.WORN_PART_RAMP_START
     local exponent = symptom.exponent
     wear = math.min(wear, 0.999)
     return symptom.amplitude * math.max(0, (wear ^ exponent - start ^ exponent) / (1 - start ^ exponent))
@@ -50,7 +50,7 @@ end
 -- @param string effectId effect
 -- @return table? symptom worn part symptom
 local function getCarriedSymptom(spec, partId, effectId)
-    for _, symptom in ipairs(RMS_Config.CORE.WORN_PART_SYMPTOMS) do
+    for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
         if symptom.effect == effectId then
             local carriers = getSymptomCarriers(spec, symptom)
             if carriers ~= nil then
@@ -72,7 +72,7 @@ end
 local function getWornPartEffects(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local effects = {}
-    for _, symptom in ipairs(RMS_Config.CORE.WORN_PART_SYMPTOMS) do
+    for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
         local carriers = getSymptomCarriers(spec, symptom)
         if carriers ~= nil then
             local wear = 0
@@ -135,19 +135,6 @@ function RealisticMechanicalSystems:getRandomBreakdown()
     return candidates[math.random(#candidates)]
 end
 
----Returns the breakdowns under way, suspended ones left out
--- @param table spec RMS specialization of the vehicle
--- @return integer count breakdowns under way
-local function countActiveBreakdowns(spec)
-    local count = 0
-    for _, breakdown in pairs(spec.activeBreakdowns) do
-        if breakdown.isActive then
-            count = count + 1
-        end
-    end
-    return count
-end
-
 ---Adds a breakdown at a stage, rolling its detection and reapplying the effects
 -- @param string breakdownId breakdown
 -- @param integer|table|nil stageOrOptions stage, or options of the breakdown
@@ -166,18 +153,12 @@ function RealisticMechanicalSystems:addBreakdown(breakdownId, stageOrOptions)
     end
 
     local registryEntry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-    local isFull = registryEntry.isPartFault and not options.ignorePartLimit
-        and countActiveBreakdowns(spec) >= RMS_Config.CORE.CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE
-    if isFull or self:hasBreakdown(breakdownId) then
+    if self:hasBreakdown(breakdownId) then
         return
     end
 
     local isActive = options.isActive ~= false
-    local resumeTimer = 0
-    if not isActive then
-        local serviceScale = RMS_Config.CORE.REFERENCE_SERVICE_WEAR / RMS_Config.CORE.BASE_SERVICE_WEAR
-        resumeTimer = RMS_Config.CORE.REPEAT_BREAKDOWN_TIME * serviceScale * (math.random() + 0.5)
-    end
+    local resumeTimer = isActive and 0 or RealisticMechanicalSystems.drawWorkDelay(RMS_Config.MACHINE.DEFECTIVE_PART_HOURS)
 
     spec.activeBreakdowns[breakdownId] = {
         stage = math.clamp(math.floor(options.stage or 1), 1, #registryEntry.stages),
@@ -309,15 +290,21 @@ end
 
 local RAMP_STEPS = 20
 
----Returns the duration of a stage in ms, nil when it does not progress
+---Returns a delay drawn between two spans of work, on the hour meter of the machine
+-- @param table hours shortest and longest span of work (h)
+-- @return float delay delay (ms)
+function RealisticMechanicalSystems.drawWorkDelay(hours)
+    return RMS_Utils.getMeterHours(hours[1] + (hours[2] - hours[1]) * math.random()) * 3600000
+end
+
+---Returns the duration of a stage on the hour meter, nil when it does not progress
 -- @param table stageData stage of the breakdown
 -- @return float? duration duration (ms)
 local function getStageDuration(stageData)
     if stageData.progressMultiplier <= 0 then
         return nil
     end
-    local C = RMS_Config.CORE
-    return C.BASE_BREAKDOWN_PROGRESS_TIME * stageData.progressMultiplier * C.REFERENCE_SERVICE_WEAR / C.BASE_SERVICE_WEAR
+    return RMS_Utils.getMeterHours(RMS_Config.MACHINE.FIRST_SIGN_TO_FAILURE_HOURS * stageData.progressMultiplier) * 3600000
 end
 RealisticMechanicalSystems.getStageDuration = getStageDuration
 
@@ -361,37 +348,30 @@ function RealisticMechanicalSystems:processBreakdowns(dt)
             end
         else
             local stageData = registryEntry.stages[breakdown.stage]
-            
-            if stageData.progressMultiplier > 0 then
-                
-                local canProgress = true
-                if registryEntry.isCanProgress ~= nil then
-                    canProgress = registryEntry.isCanProgress(self)
+            local canProgress = stageData.progressMultiplier > 0 and (registryEntry.isCanProgress == nil or registryEntry.isCanProgress(self))
+            if canProgress then
+                breakdown.progressTimer = breakdown.progressTimer + dt * (1 + (spec.partStrain[id] or 0))
+                local lastStage = #registryEntry.stages
+                local duration = getStageDuration(stageData)
+                -- the time past the end of a stage runs on in the next
+                while breakdown.stage < lastStage and breakdown.progressTimer >= duration do
+                    breakdown.stage = breakdown.stage + 1
+                    breakdown.progressTimer = breakdown.progressTimer - duration
+                    effectsNeedRecalculation = true
+                    if breakdown.stage == lastStage and registryEntry.stages[breakdown.stage].detectionChance > 0 then
+                        breakdown.isVisible = true
+                    end
+                    duration = getStageDuration(registryEntry.stages[breakdown.stage])
+                    if duration == nil then
+                        breakdown.progressTimer = 0
+                        break
+                    end
                 end
 
-                if canProgress then
-                    breakdown.progressTimer = breakdown.progressTimer + dt * (1 + (spec.partStrain[id] or 0))
-
-                    local stageDuration = getStageDuration(stageData)
-                    local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * (registryEntry.rampSteps or RAMP_STEPS))
-                    if rampStep ~= breakdown.rampStep then
-                        breakdown.rampStep = rampStep
-                        effectsNeedRecalculation = true
-                    end
-
-                    if breakdown.progressTimer >= stageDuration then
-                        local maxStages = #registryEntry.stages
-                        
-                        if breakdown.stage < maxStages then
-                            breakdown.stage = breakdown.stage + 1
-                            breakdown.progressTimer = 0
-                            effectsNeedRecalculation = true
-
-                            if breakdown.stage == maxStages and registryEntry.stages[breakdown.stage].detectionChance > 0 then
-                                breakdown.isVisible = true
-                            end
-                        end
-                    end
+                local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * (registryEntry.rampSteps or RAMP_STEPS))
+                if rampStep ~= breakdown.rampStep then
+                    breakdown.rampStep = rampStep
+                    effectsNeedRecalculation = true
                 end
             end
         end

@@ -27,25 +27,25 @@ end
 
 local SETTINGS = {
     { row = "rmsDebugWindow", key = "debugWindow", isPersonal = true },
-    { row = "rmsDebugLog", key = "debugLog", field = "DEBUG" },
-    { row = "rmsServiceWear", key = "baseServiceWear", group = "CORE", field = "BASE_SERVICE_WEAR", intervalWear = 0.5,
+    { row = "rmsDebugLog", key = "debugLog", field = "DETAILED_LOG" },
+    { row = "rmsServiceWear", key = "serviceIntervalHours", group = "MACHINE", field = "SERVICE_INTERVAL_HOURS",
         hours = listHours({ { 1, 20, 1 }, { 22, 50, 2 }, { 55, 100, 5 }, { 200, 1000, 100 } }) },
-    { row = "rmsConditionWear", key = "baseSystemsWear", group = "CORE", field = "BASE_SYSTEMS_WEAR", intervalWear = 1,
+    { row = "rmsConditionWear", key = "lifeMeterHours", group = "MACHINE", field = "LIFE_METER_HOURS",
         hours = listHours({ { 40, 200, 10 }, { 220, 500, 20 }, { 550, 1000, 50 }, { 2000, 10000, 1000 }, { 20000, 50000, 10000 } }) },
     { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },
-    { row = "rmsInstantInspection", key = "instantInspection", group = "MAINTENANCE", field = "INSTANT_INSPECTION" },
-    { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "MAINTENANCE", field = "INSTANT_MAINTENANCE_REPAIR" },
-    { row = "rmsInstantBodywork", key = "instantBodywork", group = "MAINTENANCE", field = "INSTANT_BODYWORK" },
-    { row = "rmsInstantOverhaul", key = "instantOverhaul", group = "MAINTENANCE", field = "INSTANT_OVERHAUL" },
-    { row = "rmsInstantRemap", key = "instantRemap", group = "MAINTENANCE", field = "INSTANT_REMAP" },
-    { row = "rmsMobileWorkshopRestrictions", key = "mobileWorkshopRestrictionsEnabled", group = "WORKSHOP",
-        field = "MOBILE_WORKSHOP_RESTRICTIONS_ENABLED" },
-    { row = "rmsDealerWorkshopAvailable", key = "dealerAlwaysAvailable", group = "WORKSHOP", field = "DEALER_ALWAYS_AVAILABLE" },
-    { row = "rmsMobileWorkshopAvailable", key = "mobileAlwaysAvailable", group = "WORKSHOP", field = "MOBILE_ALWAYS_AVAILABLE" },
-    { row = "rmsOwnWorkshopAvailable", key = "ownAlwaysAvailable", group = "WORKSHOP", field = "OWN_ALWAYS_AVAILABLE" },
-    { row = "rmsWorkshopOpenHour", key = "openHour", group = "WORKSHOP", field = "OPEN_HOUR", hours = CLOCK_HOURS,
+    { row = "rmsInstantInspection", key = "instantInspection", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
+    { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
+    { row = "rmsInstantBodywork", key = "instantBodywork", group = "SERVICES", field = "IMMEDIATE_BODYWORK" },
+    { row = "rmsInstantOverhaul", key = "instantOverhaul", group = "SERVICES", field = "IMMEDIATE_OVERHAUL" },
+    { row = "rmsInstantRemap", key = "instantRemap", group = "SERVICES", field = "IMMEDIATE_REMAP" },
+    { row = "rmsMobileWorkshopRestrictions", key = "mobileWorkshopRestrictionsEnabled", group = "WORKSHOPS",
+        field = "MOBILE_LIMITS_ENABLED" },
+    { row = "rmsDealerWorkshopAvailable", key = "dealerAlwaysAvailable", group = "WORKSHOPS", field = "DEALER_ALWAYS_OPEN" },
+    { row = "rmsMobileWorkshopAvailable", key = "mobileAlwaysAvailable", group = "WORKSHOPS", field = "MOBILE_ALWAYS_OPEN" },
+    { row = "rmsOwnWorkshopAvailable", key = "ownAlwaysAvailable", group = "WORKSHOPS", field = "OWN_ALWAYS_OPEN" },
+    { row = "rmsWorkshopOpenHour", key = "openHour", group = "WORKSHOPS", field = "OPENING_HOUR", hours = CLOCK_HOURS, isClock = true,
         isNeeded = hasWorkshopHours, lockReason = "rms_workshopHours_locked" },
-    { row = "rmsWorkshopCloseHour", key = "closeHour", group = "WORKSHOP", field = "CLOSE_HOUR", hours = CLOCK_HOURS,
+    { row = "rmsWorkshopCloseHour", key = "closeHour", group = "WORKSHOPS", field = "CLOSING_HOUR", hours = CLOCK_HOURS, isClock = true,
         isNeeded = hasWorkshopHours, lockReason = "rms_workshopHours_locked" },
     { row = "rmsDrivetrainEnabled", key = "drivetrainEnabled", group = "DRIVETRAIN", field = "ENABLED" },
     { row = "rmsDrivetrainParkBrakeEnabled", key = "drivetrainParkBrakeEnabled", group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED" }
@@ -68,8 +68,7 @@ end
 -- @param integer state step of the row
 -- @return float value setting value
 local function getStepValue(setting, state)
-    local hours = setting.hours[state]
-    return setting.intervalWear ~= nil and setting.intervalWear / hours or hours
+    return setting.hours[state]
 end
 
 ---Returns the step of a row nearest to a setting value
@@ -128,7 +127,7 @@ end
 -- @param table page settings frame
 local function updateServiceTooltip(page)
     local option = page.rmsServiceWear
-    local hours = page.rmsSettings[option].intervalWear / RMS_SettingsPage.pending.baseServiceWear
+    local hours = RMS_SettingsPage.pending.serviceIntervalHours
     local eraHours = {}
     -- eras run oldest first, the text lists them newest first
     local eras = RMS_Config.ENGINE_OIL_HOURS_BY_YEAR
@@ -169,7 +168,7 @@ function RMS_SettingsPage.initializeControls(page)
         if setting.hours ~= nil then
             local texts = {}
             for state, hours in ipairs(setting.hours) do
-                texts[state] = setting.intervalWear ~= nil and RMS_Utils.formatHours(hours) or string.format("%02d:00", hours)
+                texts[state] = setting.isClock and string.format("%02d:00", hours) or RMS_Utils.formatHours(hours)
             end
             option:setTexts(texts)
         end
@@ -236,10 +235,10 @@ function RMS_SettingsPage.applyChanges()
     if changed.debugWindow then
         RMS_DebugWindow.setOpen(pending.debugWindow, true)
     end
-    if changed.MAINTENANCE then
+    if changed.SERVICES then
         RealisticMechanicalSystems.finishInstantServices()
     end
-    if changed.WORKSHOP then
+    if changed.WORKSHOPS then
         RMS_Main:forceWorkshopUpdate(true)
     end
     if changed.DRIVETRAIN then
@@ -266,7 +265,7 @@ function RMS_InGameMenuFrame:onClickRmsOption(state, option)
 
     if setting.key == "openHour" or setting.key == "closeHour" then
         keepWorkshopHoursOrdered(self, setting.key)
-    elseif setting.key == "baseServiceWear" then
+    elseif setting.key == "serviceIntervalHours" then
         updateServiceTooltip(self)
     end
     updateRowLocks(self)

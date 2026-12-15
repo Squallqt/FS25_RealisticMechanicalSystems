@@ -198,24 +198,24 @@ function RMS_Exhaust.calculateWetStackingLevel(input)
         return 0
     end
 
-    local fuelConfig = RMS_Config.CORE.FUEL_FACTOR_DATA
+    local fuelConfig = RMS_Config.SYSTEMS.FUEL
     local idleTimer = input.idleTimer
     local load = getNumber(input.load, 0, 0, 1.5)
     local dt = input.dt
-    local coldTemperature = RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD
-    local operatingTemperature = RMS_Config.THERMAL.PID_TARGET_TEMP
+    local coldTemperature = RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
+    local operatingTemperature = RMS_Config.THERMAL.PROFILES.diesel.regulatedMin
     local engineTemperature = input.engineTemperature
 
     if input.isIdle then
-        if idleTimer < fuelConfig.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD then
+        if idleTimer < fuelConfig.IDLE_DEPOSIT_START_S then
             return currentLevel
         end
 
         local coldRisk = 1 - getRamp(engineTemperature, coldTemperature, operatingTemperature)
         local coldMultiplier = 1 + coldRisk
         local idleStep = dt / 1000
-        local threshold = fuelConfig.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD
-        local buildupDuration = fuelConfig.IDLE_DEPOSIT_FACTOR_MAX_TIMER - threshold
+        local threshold = fuelConfig.IDLE_DEPOSIT_START_S
+        local buildupDuration = fuelConfig.IDLE_DEPOSIT_BUILD_S
         local previousIdleTimer = math.max(idleTimer - idleStep, 0)
         local buildupStart = math.max(previousIdleTimer, threshold)
         local buildupSeconds = math.max(idleTimer - buildupStart, 0)
@@ -224,9 +224,9 @@ function RMS_Exhaust.calculateWetStackingLevel(input)
         return clamp(currentLevel + buildup, 0, 1)
     end
 
-    local loadFactor = getRamp(load, fuelConfig.IDLE_DEPOSIT_LOAD_THRESHOLD, 1)
+    local loadFactor = getRamp(load, RMS_Config.SYSTEMS.ENGINE.IDLE_LOAD, 1)
     local temperatureFactor = getRamp(engineTemperature, coldTemperature, operatingTemperature)
-    local cleanupDuration = fuelConfig.IDLE_DEPOSIT_FACTOR_MAX_TIMER - fuelConfig.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD
+    local cleanupDuration = fuelConfig.IDLE_DEPOSIT_BUILD_S
     local cleanup = (dt / 1000) / cleanupDuration * loadFactor * temperatureFactor
 
     return clamp(currentLevel - cleanup, 0, 1)
@@ -279,8 +279,7 @@ function RMS_Exhaust.calculateParticulateFilterAsh(input)
         return ash, oilAsh
     end
 
-    local C = RMS_Config.CORE
-    local workHours = input.dt / (60 * 60 * 1000) * C.BASE_SYSTEMS_WEAR * C.MACHINE_LIFE_HOURS
+    local workHours = RMS_Utils.getWorkHours(input.dt / (60 * 60 * 1000))
     local base = workHours / config.ASH_CLEANING_HOURS
     local extra = base * (1 - input.suitedShare) * (config.UNSUITED_OIL_ASH - 1)
 
@@ -312,12 +311,7 @@ function RMS_Exhaust.calculateTargets(input)
             + getRamp(boostDeficit, sootConfig.BOOST_DEFICIT_THRESHOLD, sootConfig.BOOST_DEFICIT_FULL) * sootConfig.TRANSIENT_MAX
     end
 
-    local clogging = input.airFilterClogging
-    local cloggingCurve = clogging * clogging
-    if clogging > sootConfig.AIR_FILTER_KNEE then
-        cloggingCurve = cloggingCurve + (clogging - sootConfig.AIR_FILTER_KNEE)
-    end
-    sootContinuous = sootContinuous + math.min(cloggingCurve, 1) * sootConfig.AIR_FILTER_MAX * fuelDelivery
+    sootContinuous = sootContinuous + input.airFilterClogging * sootConfig.AIR_FILTER_MAX * fuelDelivery
 
     sootContinuous = sootContinuous
         + getRamp(input.serviceProgress, sootConfig.SERVICE_THRESHOLD, sootConfig.SERVICE_FULL) * sootConfig.SERVICE_MAX * fuelDelivery
@@ -348,7 +342,7 @@ function RMS_Exhaust.calculateTargets(input)
     end
     local oil = clamp(oilBreakdown * breakdownFactor, 0, 1)
 
-    local cold = 1 - getRamp(input.engineTemperature, unburntConfig.COLD_FULL_C, unburntConfig.COLD_THRESHOLD_C)
+    local cold = 1 - getRamp(input.engineTemperature, unburntConfig.COLD_FULL_C, RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE)
     local unburntContinuous = cold * unburntConfig.COLD_MAX
     if input.isStarting then
         unburntContinuous = unburntContinuous * unburntConfig.CRANKING_BOOST
@@ -518,7 +512,7 @@ local function resolveEmissionProfile(vehicle, state)
         return
     end
 
-    state.hasTurbo = getPeakPowerKw(vehicle) >= RMS_Config.CORE.TURBO_MIN_POWER_KW
+    state.hasTurbo = getPeakPowerKw(vehicle) >= RMS_Config.MACHINE.TURBO_MIN_POWER_KW
 
     local consumers = vehicle.spec_motorized.consumersByFillTypeName
     state.hasDEF = consumers["DEF"] ~= nil
@@ -554,8 +548,8 @@ function RMS_Exhaust.calculateVapourTarget(input)
 
     local humidity = clamp(config.HUMIDITY_BASE + config.HUMIDITY_WEATHER * input.wetness, 0, 1)
     local fuel = lerp(config.IDLE_SHARE, 1, clamp(input.load, 0, 1))
-    local coldTemperature = RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD
-    local operatingTemperature = RMS_Config.THERMAL.PID_TARGET_TEMP
+    local coldTemperature = RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
+    local operatingTemperature = RMS_Config.THERMAL.PROFILES.diesel.regulatedMin
     local coldEngine = 1 - getRamp(input.engineTemperature, coldTemperature, operatingTemperature)
 
     return config.K * coldness * humidity * fuel * (1 + config.COLD_ENGINE_BOOST * coldEngine), coldness

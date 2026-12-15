@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Guasto da identificare"/>
         <text name="rms_ws_faults_warning_hint" text="Una spia è accesa. Un'ispezione identifica il guasto, poi si può riparare."/>
         <text name="rms_ws_reason_repair_unselected" text="Nessun guasto spuntato. Spunta in Diagnosi e preventivo i guasti da riparare."/>
-        <text name="rms_ws_reason_overhaul_none" text="Una revisione meccanica ripristina i sistemi sotto il 50% di stato. Questa macchina non ne ha."/>
+        <text name="rms_ws_reason_overhaul_none" text="Una revisione meccanica ripara i guasti e i componenti usurati. Questa macchina non ne ha: è come nuova."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un'officina mobile non esegue verniciature. Si eseguono dal concessionario."/>
         <text name="rms_ws_reason_refill_dealer" text="Solo il concessionario esegue il rabbocco dei fluidi. Altrove si fa con la tanica."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Usa un'officina attrezzata."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Riparazione non coperta nel noleggio"/>
         <text name="rms_warranty_overdue" text="manutenzione in ritardo"/>
         <text name="rms_warranty_impact" text="danno da urto"/>
-        <text name="rms_warranty_mobile" text="Paghi la manodopera extra dell'officina mobile"/>
         <text name="rms_warranty_remapped" text="Garanzia persa: motore rimappato"/>
         <text name="rms_warranty_heat" text="surriscaldamento"/>
         <text name="rms_warranty_low_level" text="livello dell'olio troppo basso"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Carburante"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Carburante, trasmissione e idraulico"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Carburante e trasmissione"/>
-        <text name="rms_ws_overhaul_worn" text="Sistemi sotto il 50% di stato"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Già raggiunto"/>
         <text name="rms_ws_paint_row_extent" text="Danni riparati"/>
         <text name="rms_ws_paint_row_extent_detail" text="Parte della vernice danneggiata"/>
         <text name="rms_ws_paint_extent_up_to" text="Fino al %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d sostituiti"/>
         <text name="rms_ws_repair_around_none" text="Nessuno"/>
         <text name="rms_ws_quote_labour" text="Manodopera · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Diritto di uscita"/>
         <text name="rms_ws_quote_parts_fault" text="Ricambi del guasto · %s"/>
         <text name="rms_ws_quote_preventive" text="Sostituzione preventiva · %s"/>
-        <text name="rms_ws_quote_supplies" text="Materiali di consumo"/>
         <text name="rms_ws_quote_rebuild_engine" text="Revisione del motore · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Revisione della testata · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Pezzi usurati · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normale"/>
         <text name="rms_report_wear_no_cause" text="Nessuna causa rilevante"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Filtro dell'aria intasato"/>
         <text name="rms_report_wear_pull_overload" text="Sovraccarico di trazione"/>
         <text name="rms_report_wear_heavy_lift" text="Sollevamento di carichi pesanti"/>
         <text name="rms_report_wear_hydraulic_use" text="Idraulica in funzione"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Surriscaldamento dell'olio idraulico"/>
         <text name="rms_report_wear_vibration" text="Vibrazioni"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtro idraulico intasato"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Filtro del carburante intasato"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtro della trasmissione ostruito"/>
         <text name="rms_report_wear_braking" text="Frenata a pieno carico"/>
         <text name="rms_report_wear_terrain_impact" text="Urti del terreno"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Motore freddo"/>
         <text name="rms_report_wear_engine_overheat" text="Surriscaldamento del motore"/>
         <text name="rms_report_wear_lugging" text="Motore sotto sforzo a basso regime"/>
-        <text name="rms_report_wear_wheel_slip" text="Slittamento delle ruote"/>
         <text name="rms_report_wear_drivetrain_windup" text="Sollecitazione della trasmissione"/>
         <text name="rms_report_wear_cold_oil" text="Olio della trasmissione freddo"/>
         <text name="rms_report_wear_transmission_overheat" text="Surriscaldamento della trasmissione"/>
         <text name="rms_report_wear_wet_weather" text="Tempo umido"/>
-        <text name="rms_report_wear_cranking" text="Avviamenti frequenti"/>
         <text name="rms_report_wear_starter_heat" text="Motorino d'avviamento surriscaldato"/>
         <text name="rms_report_wear_steering" text="Sterzare da fermo"/>
         <text name="rms_report_wear_park_brake" text="Freno di stazionamento"/>
         <text name="rms_report_wear_low_fuel" text="Riserva di carburante"/>
-        <text name="rms_report_wear_idle_deposit" text="Minimo prolungato"/>
         <text name="rms_report_wear_pto_engagement" text="Innesto della PTO"/>
         <text name="rms_report_component_title" text="Componente"/>
         <text name="rms_report_system_condition_transmission" text="Trasmissione"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Cavi di avviamento collegati a %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Il veicolo non è adatto al collegamento dei cavi di avviamento"/>
         <text name="rms_jumper_cables_is_too_far" text="Distanza eccessiva tra %s e %s"/>
+        <text name="rms_jumper_cables_reach" text="Cavi di avviamento: ancora %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Un veicolo elettrico non può essere usato per avviare un motore a combustione"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Un veicolo a 12 V non si collega a un veicolo a 24 V"/>
         <text name="rms_jumper_cables_both_already_connected" text="Cavi di avviamento già collegati a %s e %s"/>

@@ -234,7 +234,7 @@ local function getGreasingUrgency(greasing)
     if greasing.due > 0 then
         return greasing.state == "late" and URGENCY.OVERDUE or URGENCY.SOON
     end
-    return greasing.progress >= RMS_Config.CORE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
+    return greasing.progress >= RMS_Config.MACHINE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
 end
 
 ---Fills a row from a greasing
@@ -254,7 +254,7 @@ end
 -- @param table schedule service schedule
 local function showService(row, schedule)
     row.urgency = schedule.overdue and URGENCY.OVERDUE
-        or schedule.progress >= RMS_Config.CORE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
+        or schedule.progress >= RMS_Config.MACHINE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
     row.status = formatServiceProgress(schedule)
     row.deadlineKind = DEADLINE.DAYS
     row.deadline = math.min((schedule.interval - schedule.used) / RMS_Config.GREASING.DAY_HOURS,

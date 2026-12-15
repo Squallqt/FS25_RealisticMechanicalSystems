@@ -18,15 +18,11 @@ local SUMMARY_FIGURES = {
 local WEAR_CAUSE_TEXTS = {
     sf = "rms_report_wear_service_overdue",
     mlf = "rms_report_wear_engine_overload",
-    aicf = "rms_report_wear_air_filter",
     cmf = "rms_report_wear_cold_engine",
-    csf = "rms_report_wear_cold_engine",
     hmf = "rms_report_wear_engine_overheat",
     ohf = "rms_report_wear_engine_overheat",
-    hcf = "rms_report_wear_engine_overheat",
     lf = "rms_report_wear_lugging",
     pof = "rms_report_wear_pull_overload",
-    wsf = "rms_report_wear_wheel_slip",
     dwf = "rms_report_wear_drivetrain_windup",
     ctf = "rms_report_wear_cold_oil",
     hotf = "rms_report_wear_transmission_overheat",
@@ -38,15 +34,14 @@ local WEAR_CAUSE_TEXTS = {
     hfbf = "rms_report_wear_hydraulic_filter_bypass",
     tfbf = "rms_report_wear_transmission_filter_bypass",
     wef = "rms_report_wear_wet_weather",
-    crf = "rms_report_wear_cranking",
     shf = "rms_report_wear_starter_heat",
     slf = "rms_report_wear_steering",
     bmf = "rms_report_wear_braking",
     pbf = "rms_report_wear_park_brake",
     tif = "rms_report_wear_terrain_impact",
-    lff = "rms_report_wear_low_fuel",
+    fdf = "rms_report_wear_low_fuel",
+    ffbf = "rms_report_wear_fuel_filter_bypass",
     cff = "rms_report_wear_cold_fuel",
-    idf = "rms_report_wear_idle_deposit",
     hpf = "rms_report_wear_full_injection",
     ddf = "rms_report_wear_deep_discharge",
     bhf = "rms_report_wear_battery_heat",
@@ -185,7 +180,7 @@ function RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, is
     end
 
     local condition = conditionData.condition
-    local overhaul = 1 - RMS_ReportFrame.OVERHAUL_HOURS / RMS_Config.CORE.MACHINE_LIFE_HOURS
+    local overhaul = 1 - RMS_ReportFrame.OVERHAUL_HOURS / RMS_Config.MACHINE.MACHINE_LIFE_HOURS
     local serviceState = RMS_Utils.getServiceState(conditionData.serviceProgress)
     if serviceState == "OVERDUE" then
         advise("rms_report_recommendation_service_urgent")

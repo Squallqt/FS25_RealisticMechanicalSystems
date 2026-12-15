@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Schaden festzustellen"/>
         <text name="rms_ws_faults_warning_hint" text="Eine Warnleuchte ist an. Eine Inspektion stellt den Schaden fest, danach kann er repariert werden."/>
         <text name="rms_ws_reason_repair_unselected" text="Kein Schaden angehakt. Hake die zu reparierenden Schäden in Diagnose und Kostenvoranschlag an."/>
-        <text name="rms_ws_reason_overhaul_none" text="Eine mechanische Überholung setzt die Systeme unter 50 % Zustand instand. An dieser Maschine ist keines darunter."/>
+        <text name="rms_ws_reason_overhaul_none" text="Eine mechanische Überholung behebt Schäden und setzt verschlissene Teile instand. Diese Maschine hat weder Schäden noch verschlissene Teile: Sie ist wie neu."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Eine mobile Werkstatt lackiert nicht. Die Lackierung erfolgt beim Händler."/>
         <text name="rms_ws_reason_refill_dealer" text="Nur der Händler füllt Flüssigkeiten nach. Anderswo wird mit dem Kanister nachgefüllt."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Eine ausgerüstete Werkstatt nutzen."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Reparatur bei Miete nicht gedeckt"/>
         <text name="rms_warranty_overdue" text="Wartung überfällig"/>
         <text name="rms_warranty_impact" text="Aufprallschaden"/>
-        <text name="rms_warranty_mobile" text="Mehrkosten der mobilen Werkstatt für Arbeit zahlst du"/>
         <text name="rms_warranty_remapped" text="Garantie erloschen: Motor optimiert"/>
         <text name="rms_warranty_heat" text="Überhitzung"/>
         <text name="rms_warranty_low_level" text="Ölstand zu niedrig"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Kraftstoff"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Kraftstoff, Getriebe und Hydraulik"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Kraftstoff und Getriebe"/>
-        <text name="rms_ws_overhaul_worn" text="Systeme unter 50 % Zustand"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Bereits erreicht"/>
         <text name="rms_ws_paint_row_extent" text="Behobene Lackschäden"/>
         <text name="rms_ws_paint_row_extent_detail" text="Anteil des beschädigten Lacks"/>
         <text name="rms_ws_paint_extent_up_to" text="Bis %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d ersetzt"/>
         <text name="rms_ws_repair_around_none" text="Keine"/>
         <text name="rms_ws_quote_labour" text="Arbeitslohn · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Anfahrt"/>
         <text name="rms_ws_quote_parts_fault" text="Teile des Schadens · %s"/>
         <text name="rms_ws_quote_preventive" text="Vorbeugender Austausch · %s"/>
-        <text name="rms_ws_quote_supplies" text="Material"/>
         <text name="rms_ws_quote_rebuild_engine" text="Motorinstandsetzung · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Zylinderkopf-Instandsetzung · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Verschlissene Teile · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normal"/>
         <text name="rms_report_wear_no_cause" text="Keine nennenswerte Ursache"/>
         <text name="rms_report_wear_percent" text="+%s %%"/>
-        <text name="rms_report_wear_air_filter" text="Verschmutzter Luftfilter"/>
         <text name="rms_report_wear_pull_overload" text="Zugkraftüberlastung"/>
         <text name="rms_report_wear_heavy_lift" text="Heben schwerer Lasten"/>
         <text name="rms_report_wear_hydraulic_use" text="Hydraulik in Betrieb"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hydrauliköl überhitzt"/>
         <text name="rms_report_wear_vibration" text="Vibrationen"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Verstopfter Hydraulikfilter"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Verstopfter Kraftstofffilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Verstopfter Getriebefilter"/>
         <text name="rms_report_wear_braking" text="Bremsen unter hoher Last"/>
         <text name="rms_report_wear_terrain_impact" text="Geländestöße"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Kalter Motor"/>
         <text name="rms_report_wear_engine_overheat" text="Motor überhitzt"/>
         <text name="rms_report_wear_lugging" text="Untertouriger Betrieb"/>
-        <text name="rms_report_wear_wheel_slip" text="Radschlupf"/>
         <text name="rms_report_wear_drivetrain_windup" text="Antriebsstrangbelastung"/>
         <text name="rms_report_wear_cold_oil" text="Kaltes Getriebeöl"/>
         <text name="rms_report_wear_transmission_overheat" text="Getriebe überhitzt"/>
         <text name="rms_report_wear_wet_weather" text="Nasses Wetter"/>
-        <text name="rms_report_wear_cranking" text="Häufiges Starten"/>
         <text name="rms_report_wear_starter_heat" text="Anlasser überhitzt"/>
         <text name="rms_report_wear_steering" text="Lenken im Stand"/>
         <text name="rms_report_wear_park_brake" text="Feststellbremse"/>
         <text name="rms_report_wear_low_fuel" text="Wenig Kraftstoff"/>
-        <text name="rms_report_wear_idle_deposit" text="Zu langer Leerlauf"/>
         <text name="rms_report_wear_pto_engagement" text="Zapfwelle einkuppeln"/>
         <text name="rms_report_component_title" text="Komponente"/>
         <text name="rms_report_system_condition_transmission" text="Getriebe"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Starthilfekabel mit %s verbunden"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Dieses Fahrzeug ist nicht für den Anschluss von Starthilfekabeln geeignet"/>
         <text name="rms_jumper_cables_is_too_far" text="%s ist zu weit von %s entfernt"/>
+        <text name="rms_jumper_cables_reach" text="Starthilfekabel: noch %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Ein Elektrofahrzeug kann einem Verbrennungsmotor keine Starthilfe geben"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Ein 12-V-Fahrzeug lässt sich nicht mit einem 24-V-Fahrzeug verbinden"/>
         <text name="rms_jumper_cables_both_already_connected" text="Starthilfekabel bereits mit %s und %s verbunden"/>

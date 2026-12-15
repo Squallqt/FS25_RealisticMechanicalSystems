@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="확인할 고장 있음"/>
         <text name="rms_ws_faults_warning_hint" text="경고등이 켜져 있습니다. 점검으로 고장을 확인한 뒤 수리할 수 있습니다."/>
         <text name="rms_ws_reason_repair_unselected" text="선택한 고장이 없습니다. 진단 및 견적에서 수리할 고장을 선택하십시오."/>
-        <text name="rms_ws_reason_overhaul_none" text="기계 오버홀은 상태가 50% 미만인 시스템을 복원합니다. 이 차량에는 해당 시스템이 없습니다."/>
+        <text name="rms_ws_reason_overhaul_none" text="기계 오버홀은 고장과 마모된 부품을 수리합니다. 이 차량에는 둘 다 없습니다. 새것과 같은 상태입니다."/>
         <text name="rms_ws_reason_bodywork_mobile" text="이동식 정비소에서는 도장을 하지 않습니다. 대리점에서 합니다."/>
         <text name="rms_ws_reason_refill_dealer" text="유체 보충은 대리점에서만 합니다. 다른 곳에서는 용기로 보충합니다."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. 장비를 갖춘 정비소를 이용하세요."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="임대 차량 수리는 보증 미적용"/>
         <text name="rms_warranty_overdue" text="정비 기한 초과"/>
         <text name="rms_warranty_impact" text="충격 손상"/>
-        <text name="rms_warranty_mobile" text="이동식 정비소의 추가 공임은 본인 부담"/>
         <text name="rms_warranty_remapped" text="보증 상실: 엔진 맵핑됨"/>
         <text name="rms_warranty_heat" text="과열"/>
         <text name="rms_warranty_low_level" text="오일 수위 부족"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="연료"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="연료, 변속기 및 유압"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="연료 및 변속기"/>
-        <text name="rms_ws_overhaul_worn" text="상태 50% 미만 시스템"/>
+        <text name="rms_ws_overhaul_condition_reached" text="이미 도달"/>
         <text name="rms_ws_paint_row_extent" text="보수하는 손상"/>
         <text name="rms_ws_paint_row_extent_detail" text="손상된 도장 비율"/>
         <text name="rms_ws_paint_extent_up_to" text="%s까지"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d개 교체"/>
         <text name="rms_ws_repair_around_none" text="없음"/>
         <text name="rms_ws_quote_labour" text="공임 · %s시간"/>
+        <text name="rms_ws_quote_call_out" text="출장비"/>
         <text name="rms_ws_quote_parts_fault" text="고장 부품 · %s"/>
         <text name="rms_ws_quote_preventive" text="예방 교체 · %s"/>
-        <text name="rms_ws_quote_supplies" text="소모품"/>
         <text name="rms_ws_quote_rebuild_engine" text="엔진 오버홀 · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="실린더 헤드 오버홀 · %s"/>
         <text name="rms_ws_quote_worn_parts" text="마모 부품 · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="정상"/>
         <text name="rms_report_wear_no_cause" text="확연한 원인 없음"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="에어 필터 막힘"/>
         <text name="rms_report_wear_pull_overload" text="견인 과부하"/>
         <text name="rms_report_wear_heavy_lift" text="중량물 들어 올리기"/>
         <text name="rms_report_wear_hydraulic_use" text="유압 사용"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="유압유 과열"/>
         <text name="rms_report_wear_vibration" text="진동"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="유압 필터 막힘"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="연료 필터 막힘"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="변속기 필터 막힘"/>
         <text name="rms_report_wear_braking" text="고하중 제동"/>
         <text name="rms_report_wear_terrain_impact" text="지형 충격"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="차가운 엔진"/>
         <text name="rms_report_wear_engine_overheat" text="엔진 과열"/>
         <text name="rms_report_wear_lugging" text="저회전 고부하 운전"/>
-        <text name="rms_report_wear_wheel_slip" text="휠 슬립"/>
         <text name="rms_report_wear_drivetrain_windup" text="구동계 응력"/>
         <text name="rms_report_wear_cold_oil" text="차가운 변속기 오일"/>
         <text name="rms_report_wear_transmission_overheat" text="변속기 과열"/>
         <text name="rms_report_wear_wet_weather" text="습한 날씨"/>
-        <text name="rms_report_wear_cranking" text="빈번한 시동"/>
         <text name="rms_report_wear_starter_heat" text="시동 모터 과열"/>
         <text name="rms_report_wear_steering" text="정지 상태 조향"/>
         <text name="rms_report_wear_park_brake" text="주차 브레이크"/>
         <text name="rms_report_wear_low_fuel" text="연료 부족"/>
-        <text name="rms_report_wear_idle_deposit" text="장시간 공회전"/>
         <text name="rms_report_wear_pto_engagement" text="PTO 연결"/>
         <text name="rms_report_component_title" text="부품"/>
         <text name="rms_report_system_condition_transmission" text="변속기"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="점프 케이블이 %s에 연결되었습니다"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="점프 케이블을 연결하기에 적합하지 않은 차량입니다"/>
         <text name="rms_jumper_cables_is_too_far" text="%s와(과) %s 사이가 너무 멉니다"/>
+        <text name="rms_jumper_cables_reach" text="점프 케이블 %.1f m 남음"/>
         <text name="rms_jumper_cables_electric_donor" text="전기 차량으로는 내연기관 차량을 점프 시동할 수 없습니다"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="12 V 차량은 24 V 차량과 연결할 수 없습니다"/>
         <text name="rms_jumper_cables_both_already_connected" text="점프 케이블이 이미 %s와(과) %s에 연결되어 있습니다"/>

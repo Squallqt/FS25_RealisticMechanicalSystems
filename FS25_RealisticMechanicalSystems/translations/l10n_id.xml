@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Kerusakan perlu diidentifikasi"/>
         <text name="rms_ws_faults_warning_hint" text="Lampu peringatan menyala. Inspeksi mengidentifikasi kerusakan, lalu kerusakan dapat diperbaiki."/>
         <text name="rms_ws_reason_repair_unselected" text="Tidak ada kerusakan yang dicentang. Centang kerusakan yang akan diperbaiki di Diagnostik dan Perkiraan."/>
-        <text name="rms_ws_reason_overhaul_none" text="Rekondisi mekanis memulihkan sistem di bawah 50% kondisi. Mesin ini tidak memilikinya."/>
+        <text name="rms_ws_reason_overhaul_none" text="Rekondisi mekanis memperbaiki kerusakan dan suku cadang yang aus. Mesin ini tidak memiliki kerusakan maupun suku cadang yang aus: kondisinya seperti baru."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Bengkel bergerak tidak melakukan pengecatan. Pengecatan dilakukan di dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Hanya dealer yang melakukan penambahan fluida. Di tempat lain, dilakukan dengan wadah."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gunakan bengkel yang lengkap."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Perbaikan tidak ditanggung saat sewa"/>
         <text name="rms_warranty_overdue" text="perawatan terlambat"/>
         <text name="rms_warranty_impact" text="kerusakan akibat benturan"/>
-        <text name="rms_warranty_mobile" text="Kamu bayar tambahan upah kerja bengkel bergerak"/>
         <text name="rms_warranty_remapped" text="Garansi hilang: mesin diremap"/>
         <text name="rms_warranty_heat" text="panas berlebih"/>
         <text name="rms_warranty_low_level" text="level oli terlalu rendah"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Bahan bakar"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Bahan bakar, transmisi, dan hidraulis"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Bahan bakar dan transmisi"/>
-        <text name="rms_ws_overhaul_worn" text="Sistem di Bawah 50% Kondisi"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Sudah tercapai"/>
         <text name="rms_ws_paint_row_extent" text="Kerusakan Cat yang Diperbaiki"/>
         <text name="rms_ws_paint_row_extent_detail" text="Bagian cat yang rusak"/>
         <text name="rms_ws_paint_extent_up_to" text="Hingga %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d diganti"/>
         <text name="rms_ws_repair_around_none" text="Tidak ada"/>
         <text name="rms_ws_quote_labour" text="Upah kerja · %s j"/>
+        <text name="rms_ws_quote_call_out" text="Biaya kunjungan"/>
         <text name="rms_ws_quote_parts_fault" text="Suku cadang kerusakan · %s"/>
         <text name="rms_ws_quote_preventive" text="Penggantian preventif · %s"/>
-        <text name="rms_ws_quote_supplies" text="Bahan habis pakai"/>
         <text name="rms_ws_quote_rebuild_engine" text="Overhaul mesin · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Overhaul kepala silinder · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Komponen aus · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normal"/>
         <text name="rms_report_wear_no_cause" text="Tidak Ada Penyebab Berarti"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Filter Udara Tersumbat"/>
         <text name="rms_report_wear_pull_overload" text="Beban Tarik Berlebih"/>
         <text name="rms_report_wear_heavy_lift" text="Mengangkat Beban Berat"/>
         <text name="rms_report_wear_hydraulic_use" text="Hidraulis Digunakan"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Panas Berlebih pada Oli Hidraulis"/>
         <text name="rms_report_wear_vibration" text="Getaran"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filter Hidraulis Tersumbat"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Filter Bahan Bakar Tersumbat"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filter Transmisi Tersumbat"/>
         <text name="rms_report_wear_braking" text="Pengereman dengan Beban Berat"/>
         <text name="rms_report_wear_terrain_impact" text="Benturan Medan"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Mesin Dingin"/>
         <text name="rms_report_wear_engine_overheat" text="Panas Berlebih pada Mesin"/>
         <text name="rms_report_wear_lugging" text="Mesin Terbebani pada Putaran Rendah"/>
-        <text name="rms_report_wear_wheel_slip" text="Roda Selip"/>
         <text name="rms_report_wear_drivetrain_windup" text="Tegangan Sistem Penggerak"/>
         <text name="rms_report_wear_cold_oil" text="Oli Transmisi Dingin"/>
         <text name="rms_report_wear_transmission_overheat" text="Panas Berlebih pada Transmisi"/>
         <text name="rms_report_wear_wet_weather" text="Cuaca Basah"/>
-        <text name="rms_report_wear_cranking" text="Penyalaan Terlalu Sering"/>
         <text name="rms_report_wear_starter_heat" text="Panas Berlebih pada Starter"/>
         <text name="rms_report_wear_steering" text="Memutar Kemudi saat Berhenti"/>
         <text name="rms_report_wear_park_brake" text="Rem Parkir"/>
         <text name="rms_report_wear_low_fuel" text="Cadangan Bahan Bakar"/>
-        <text name="rms_report_wear_idle_deposit" text="Langsam Berkepanjangan"/>
         <text name="rms_report_wear_pto_engagement" text="Pengaktifan PTO"/>
         <text name="rms_report_component_title" text="Komponen"/>
         <text name="rms_report_system_condition_transmission" text="Transmisi"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Kabel starter terhubung ke %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Kendaraan tidak cocok untuk dihubungkan dengan kabel starter"/>
         <text name="rms_jumper_cables_is_too_far" text="%s terlalu jauh dari %s"/>
+        <text name="rms_jumper_cables_reach" text="Kabel starter: sisa %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Kendaraan listrik tidak dapat digunakan untuk menyalakan mesin pembakaran"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Kendaraan 12 V tidak dapat dihubungkan ke kendaraan 24 V"/>
         <text name="rms_jumper_cables_both_already_connected" text="Kabel starter sudah terhubung ke %s dan %s"/>

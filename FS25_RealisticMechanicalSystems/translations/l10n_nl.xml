@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Storing vast te stellen"/>
         <text name="rms_ws_faults_warning_hint" text="Er brandt een waarschuwingslampje. Een inspectie stelt de storing vast, daarna kan hij worden gerepareerd."/>
         <text name="rms_ws_reason_repair_unselected" text="Geen storing aangevinkt. Vink in Diagnose en offerte de storingen aan die gerepareerd moeten worden."/>
-        <text name="rms_ws_reason_overhaul_none" text="Een mechanische revisie herstelt de systemen onder 50% conditie. Deze machine heeft er geen."/>
+        <text name="rms_ws_reason_overhaul_none" text="Een mechanische revisie verhelpt storingen en herstelt versleten onderdelen. Deze machine heeft geen van beide: ze is als nieuw."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Een mobiele werkplaats doet geen spuitwerk. Dat gebeurt bij de dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Alleen de dealer vult vloeistoffen bij. Elders gebeurt dat met de kan."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gebruik een uitgeruste werkplaats."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Reparatie niet gedekt bij huur"/>
         <text name="rms_warranty_overdue" text="onderhoud achterstallig"/>
         <text name="rms_warranty_impact" text="botsschade"/>
-        <text name="rms_warranty_mobile" text="Je betaalt het extra arbeidsloon van de mobiele werkplaats"/>
         <text name="rms_warranty_remapped" text="Garantie vervallen: motor getuned"/>
         <text name="rms_warranty_heat" text="oververhitting"/>
         <text name="rms_warranty_low_level" text="oliepeil te laag"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Brandstof"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Brandstof, transmissie en hydrauliek"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Brandstof en transmissie"/>
-        <text name="rms_ws_overhaul_worn" text="Systemen onder 50% conditie"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Al bereikt"/>
         <text name="rms_ws_paint_row_extent" text="Herstelde lakschade"/>
         <text name="rms_ws_paint_row_extent_detail" text="Deel van de lak beschadigd"/>
         <text name="rms_ws_paint_extent_up_to" text="Tot %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d vervangen"/>
         <text name="rms_ws_repair_around_none" text="Geen"/>
         <text name="rms_ws_quote_labour" text="Arbeidsloon · %s u"/>
+        <text name="rms_ws_quote_call_out" text="Voorrijkosten"/>
         <text name="rms_ws_quote_parts_fault" text="Onderdelen van de storing · %s"/>
         <text name="rms_ws_quote_preventive" text="Preventieve vervanging · %s"/>
-        <text name="rms_ws_quote_supplies" text="Materialen"/>
         <text name="rms_ws_quote_rebuild_engine" text="Motorrevisie · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Cilinderkoprevisie · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Versleten onderdelen · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normaal"/>
         <text name="rms_report_wear_no_cause" text="Geen duidelijke oorzaak"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Vervuild luchtfilter"/>
         <text name="rms_report_wear_pull_overload" text="Trekkrachtoverbelasting"/>
         <text name="rms_report_wear_heavy_lift" text="Zware lasten heffen"/>
         <text name="rms_report_wear_hydraulic_use" text="Hydrauliek in gebruik"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hydrauliekolie oververhit"/>
         <text name="rms_report_wear_vibration" text="Trillingen"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Verstopt hydrauliekfilter"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Verstopt brandstoffilter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Verstopt transmissiefilter"/>
         <text name="rms_report_wear_braking" text="Remmen onder zware last"/>
         <text name="rms_report_wear_terrain_impact" text="Terreinschokken"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Koude motor"/>
         <text name="rms_report_wear_engine_overheat" text="Motor oververhit"/>
         <text name="rms_report_wear_lugging" text="Motor op te laag toerental"/>
-        <text name="rms_report_wear_wheel_slip" text="Wielslip"/>
         <text name="rms_report_wear_drivetrain_windup" text="Spanning in aandrijflijn"/>
         <text name="rms_report_wear_cold_oil" text="Koude transmissieolie"/>
         <text name="rms_report_wear_transmission_overheat" text="Transmissie oververhit"/>
         <text name="rms_report_wear_wet_weather" text="Nat weer"/>
-        <text name="rms_report_wear_cranking" text="Veelvuldig starten"/>
         <text name="rms_report_wear_starter_heat" text="Startmotor oververhit"/>
         <text name="rms_report_wear_steering" text="Sturen bij stilstand"/>
         <text name="rms_report_wear_park_brake" text="Parkeerrem"/>
         <text name="rms_report_wear_low_fuel" text="Brandstofreserve"/>
-        <text name="rms_report_wear_idle_deposit" text="Lang stationair draaien"/>
         <text name="rms_report_wear_pto_engagement" text="Aftakas inschakelen"/>
         <text name="rms_report_component_title" text="Component"/>
         <text name="rms_report_system_condition_transmission" text="Transmissie"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Startkabels aangesloten op %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Dit voertuig is niet geschikt voor het aansluiten van startkabels"/>
         <text name="rms_jumper_cables_is_too_far" text="%s bevindt zich te ver van %s"/>
+        <text name="rms_jumper_cables_reach" text="Startkabels: nog %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Een elektrisch voertuig kan geen starthulp geven aan een verbrandingsmotor"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Een 12 V-voertuig kan niet met een 24 V-voertuig worden verbonden"/>
         <text name="rms_jumper_cables_both_already_connected" text="Startkabels zijn al aangesloten op %s en %s"/>

@@ -7,6 +7,8 @@ local specName = "spec_" .. g_currentModName .. ".rmsJumperCables"
 local modDirectory = g_currentModDirectory
 
 RMS_JumperCables.WARNING_DURATION = 2200
+RMS_JumperCables.REACH_WARNING = 2 -- m left
+RMS_JumperCables.REACH_WARNING_DURATION = 100
 RMS_JumperCables.REFUSALS = { TOO_FAR = "jumperTooFar", ELECTRIC_DONOR = "jumperElectricDonor", VOLTAGE = "jumperVoltage" }
 
 ---Returns the machine a machine is linked to by cables
@@ -71,6 +73,27 @@ local function unclamp(cables)
         spec.machineA:getRootVehicle():clearExternalPowerConnection(spec.machineB)
     end
     spec.machineA, spec.machineB = nil, nil
+end
+
+---Warns the carrier of the length left on cables clamped to one machine, the clamps coming off past their end
+-- @param table cables jumper cables, held
+-- @param table machine clamped machine
+local function updateReach(cables, machine)
+    local left = -1
+    if not machine.isDeleted then
+        local x, _, z = cables:getCarryingPlayer():getPosition()
+        left = RMS_Electrical.getCableLeft(machine, x, z)
+    end
+
+    if left < 0 then
+        if cables.isServer then
+            unclamp(cables)
+            tell(cables, "jumperDisconnected", not machine.isDeleted and machine or nil)
+        end
+    elseif left < RMS_JumperCables.REACH_WARNING and RMS_Utils.getLocalCarrier(cables) ~= nil and not g_gui:getIsGuiVisible() then
+        g_currentMission:showBlinkingWarning(string.format(g_i18n:getText("rms_jumper_cables_reach"), left),
+            RMS_JumperCables.REACH_WARNING_DURATION, "rmsJumperCablesReach")
+    end
 end
 
 ---Checks if all prerequisite specializations are loaded
@@ -324,8 +347,7 @@ function RMS_JumperCables:setRMSJumperCablesState(state, target, machineA, machi
     end
 end
 
----Names the action after the machine aimed at, drops a broken link
--- @param float dt time since the last frame (ms)
+---
 function RMS_JumperCables:onUpdate(dt)
     local spec = self[specName]
     for side, objectId in pairs(spec.pendingIds) do
@@ -349,5 +371,11 @@ function RMS_JumperCables:onUpdate(dt)
     if self.isServer and spec.machineA ~= nil and spec.machineB ~= nil and not getAreLinked(spec.machineA, spec.machineB) then
         spec.machineA, spec.machineB = nil, nil
         tell(self, "jumperAutoDisconnected", nil)
+    end
+
+    local machine = spec.machineA or spec.machineB
+    if machine ~= nil and (spec.machineA == nil or spec.machineB == nil) and self:getIsHeld()
+        and (self.isServer or RMS_Utils.getLocalCarrier(self) ~= nil) then
+        updateReach(self, machine)
     end
 end

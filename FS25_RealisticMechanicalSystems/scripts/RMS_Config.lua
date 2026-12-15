@@ -4,157 +4,34 @@ local LAMP_LIFE_FACTOR = 2
 
 ---Configuration of the mod: tuned values and the settings the savegame keeps
 RMS_Config = {
-    CONFIG_VERSION = 1,
+    DETAILED_LOG = false,
 
-    DEBUG = false,
+    UPDATE_STEP_MS = 100,
 
-    ON_UPDATE_DELAY = 100,
-
-    UPDATE_VEHICLE_STATE_DELAY_ONE = 50,
-    UPDATE_VEHICLE_STATE_DELAY_TWO = 200,
-    UPDATE_VEHICLE_STATE_DELAY_THREE = 500,
     ROOF_RAYCAST_INTERVAL = 5000,
     ROOF_RAYCAST_DISTANCE = 40,
     ROOF_RAYCAST_START_OFFSET = 1,
     ROOF_STATIONARY_SPEED_LIMIT = 0.5,
-    
-    CORE_UPDATE_DELAY = 250,
-    META_UPDATE_DELAY = 30000,
+    ROUND_VEHICLES_PER_FRAME = 3,
 
-    CORE = {
-        REFERENCE_SERVICE_WEAR = 0.1,
+    MACHINE = {
         REFERENCE_SYSTEMS_WEAR = 0.01,
-        BASE_SERVICE_WEAR = 0.05,
-        BASE_SYSTEMS_WEAR = 0.01,
+        SERVICE_INTERVAL_HOURS = 10,
+        LIFE_METER_HOURS = 100,
 
-        SERVICE_EXPIRED_THRESHOLD = 0.5,
         DUE_SOON_RATIO = 0.8,
-        SERVICE_EXPIRED_KNEE = { engine = { 1.3, 1.7 }, transmission = { 1.3, 1.7 }, hydraulics = { 1.3, 1.7 },
+        OVERDUE_SERVICE_KNEE = { engine = { 1.3, 1.7 }, transmission = { 1.3, 1.7 }, hydraulics = { 1.3, 1.7 },
             cooling = { 1.3, 1.7 } },
-        SERVICE_EXPIRED_DOUBLING = 0.4,
+        OVERDUE_SERVICE_DOUBLING = 0.4,
         OUTDOOR_LIFE_SHARE_PER_YEAR = { TRACTOR = 0.0149, COMBINE = 0.087 },
 
-        SYSTEM_WEIGHTS = { engine = 0.22, transmission = 0.16, hydraulics = 0.12, cooling = 0.12, electrical = 0.10, chassis = 0.10,
-            fuel = 0.08, pto = 0.06, harvest = 0.13 },
+        CONDITION_SHARES = { engine = 0.25, transmission = 0.17, hydraulics = 0.09, cooling = 0.05, electrical = 0.10, chassis = 0.09,
+            fuel = 0.10, pto = 0.06, harvest = 0.13 },
 
         OVERLOAD_WEAR_RATE = 0.048,
 
         HEAT_HALVING_K = 10,
         DAYS_PER_MONTH = 30.4,
-
-        LUGGING_RPM_RANGE_THRESHOLD = 0.25,
-
-        ENGINE_FACTOR_DATA = {
-            MOTOR_IDLING_MULTIPLIER = 0.5,
-            SERVICE_EXPIRED_MULTIPLIER = 1.0,
-            SERVICE_EXPIRED_MAX = 6,
-            MOTOR_IDLING_THRESHOLD = 0.05,
-            MOTOR_OVERLOADED_THRESHOLD = 1.0,
-            SHOWN_LOAD_TAU = 0.45,
-            FRICTION_TORQUE = { { 850, 0.06 }, { 1000, 0.07 }, { 1200, 0.07 }, { 1300, 0.08 }, { 1500, 0.08 }, { 1600, 0.09 },
-                { 1700, 0.09 }, { 1800, 0.10 }, { 1900, 0.10 }, { 2000, 0.11 }, { 2100, 0.12 } }, -- rpm, share of the peak torque
-            ACCESSORY_TORQUE = 0.07,
-            VARIATOR_DROOP = 0.04,
-            VARIATOR_DROOP_RATE = 2,
-            VARIATOR_DROOP_LOAD = 0.97,
-            VARIATOR_DROOP_RELEASE_TIME = 1,
-            VARIATOR_DROOP_SPEED_MARGIN = 0.3,
-            VARIATOR_DROOP_MIN_SPEED = 2,
-            TORQUE_LIFE_EXPONENT = 10 / 3,
-            LUGGING_MULTIPLIER = 3.0,
-            LUGGING_MOTORLOAD_THRESHOLD = 0.80,
-            COLD_MOTOR_TEMP_THRESHOLD = 55,
-            COLD_MOTOR_WEAR_SLOPE = 0.032,
-            COLD_MOTOR_MEASURED_MIN = 18,
-            OVERHEAT_MOTOR_THRESHOLD = 94,
-            OVERHEAT_MOTOR_WARNING = 105,
-            OVERHEAT_MOTOR_WARNING_LOAD = 0.3,
-            AIR_FILTER_CLOGGING_MULTIPLIER = 0.8,
-            AIR_FILTER_CLOGGING_THRESHOLD = 0.5
-        },
-
-        TRANSMISSION_FACTOR_DATA = {
-            TRANSMISSION_IDLING_MULTIPLIER = 0.5,
-            SERVICE_EXPIRED_MULTIPLIER = 1.0,
-            SERVICE_EXPIRED_MAX = 4,
-            TORQUE_LIFE_EXPONENT = 4,
-            LUGGING_MULTIPLIER = 10.0,
-            LUGGING_MOTORLOAD_THRESHOLD = 0.80,
-            WHEEL_SLIP_MULTIPLIER = 10.0,
-            WHEEL_SLIP_THRESHOLD = 0.12,
-            COLD_TRANSMISSION_THRESHOLD = 10,
-            OVERHEAT_TRANSMISSION_THRESHOLD = 93,
-            OVERHEAT_TRANSMISSION_WARNING = 95,
-            OIL_LAMP_TEMP = 105,
-        },
-
-        HYDRAULICS_FACTOR_DATA = {
-            SERVICE_EXPIRED_MULTIPLIER = 1.0,
-            SERVICE_EXPIRED_MAX = 3,
-            PUMP_WEAR_RATE = 0.5,
-            COLD_OIL_THRESHOLD = -5,
-            HOT_OIL_THRESHOLD = 82,
-            VIB_FULL_LIFT_MASS_RATIO = 0.33,
-            FILTER_BYPASS_STAGE = 2,
-            FILTER_BYPASS_MULTIPLIER = 1.6
-        },
-
-        PTO_FACTOR_DATA = {
-            SERVICE_EXPIRED_MULTIPLIER = 0.28,
-            SERVICE_EXPIRED_MAX = 0.73,
-            LOAD_FACTOR_THRESHOLD = 0.60,
-            LOAD_FACTOR_FULL_EFFECT = 0.90,
-            LOAD_FACTOR_MULTIPLIER = 2.9,
-            OVERLOAD_FACTOR_FULL_EFFECT = 1.20,
-            OVERLOAD_FACTOR_MULTIPLIER = 6.1,
-            SHAFT_ANGLE_REFERENCE = 5,
-            SHAFT_CONTINUOUS_ANGLE = 25,
-            SHAFT_CROSS_LIFE = { { 3, 422 }, { 5, 300 }, { 7, 221 }, { 10, 150 }, { 12, 121 },
-                { 15, 90 }, { 17, 74 }, { 20, 53 }, { 22, 41 }, { 25, 27 } },
-            SHAFT_TORQUE_EXPONENT = 3,
-            SHAFT_WIDE_BOTH_ENDS = { walterscheidWWZ = true, walterscheidW_SC25 = true },
-            ENGAGEMENT_SHOCK_RPM_THRESHOLD = 0.25,
-            ENGAGEMENT_MIN_SIZE = 0.25
-        },
-
-        HARVEST_FACTOR_DATA = {
-            BASE_RATE = 1 / 0.65,
-            CHOPPER_SHARE = 0.20,
-            SMALL_GRAIN = { a = 20, c = 3.6 },
-            ENGINE_MOG_ENERGY = 7.8,
-            THRESHING_SHARE = 0.20,
-            THRESHING_HEADER_SHARE = 0.104,
-            UNLOADING_SHARE = 0.18,
-            MAIZE = { a = 35, c = 1.6 },
-            FORAGE = { a = 6, c = 3.3 },
-            WILTED_FORAGE = { a = 6, c = 4.0 },
-            WIDTH_POWER = { beet = { b = 4.2, draft = 5.6 }, potato = { b = 10.7, draft = 11.6 }, cotton = { b = 9.3, draft = 0 } },
-            MOG_PER_GRAIN = { WHEAT = 1.23, BARLEY = 1.24, OAT = 1.24, CANOLA = 1.40, SOYBEAN = 1.0, SORGHUM = 0.6, RICE = 1.7,
-                RICELONGGRAIN = 1.7 },
-            FORAGE_DRY_MATTER = 0.35,
-            WHOLE_PLANT_STRAW_RATIO = 0.5,
-            STONE_CUT_HEIGHT = 0.20,
-            CHOPPER_ENERGY = 1.75,
-            WET_MULTIPLIER = 1.0,
-            RICE_MULTIPLIER = 0.5,
-            MAX_GRAIN_LOSS = 0.15,
-            MIN_CUTTING_SPEED = 0.5,
-            LOAD_TICK_SHARE = 0.05,
-            FILL_TIME = 7,
-            SHOWN_LOAD_STOP_TAU = 0.2,
-            FIELD_RESISTANCE = 0.085,
-            ROAD_RESISTANCE = 0.020,
-            FIELD_DRIVE_EFFICIENCY = { { 0.034, 0.33 }, { 0.068, 0.41 }, { 0.108, 0.47 }, { 0.149, 0.50 }, { 0.189, 0.52 } }, -- share of the engine
-            ROAD_DRIVE_EFFICIENCY = { { 0.047, 0.26 }, { 0.068, 0.32 }, { 0.108, 0.37 }, { 0.162, 0.40 }, { 0.230, 0.44 }, { 0.324, 0.47 } },
-            HEADER_POWER = 1.0,
-            KINDS = {
-                HARVESTERS = "grain", RICEHARVESTERS = "grain", FORAGEHARVESTERS = "forage",
-                BEETHARVESTERS = "beet", POTATOHARVESTING = "potato", COTTONHARVESTERS = "cotton",
-                SUGARCANEHARVESTERS = "sugarcane", GRAPEHARVESTERS = "grape", OLIVEHARVESTERS = "grape",
-                VEGETABLEHARVESTERS = "vegetable", GREENBEANHARVESTERS = "vegetable", PEAHARVESTERS = "vegetable",
-                SPINACHHARVESTERS = "vegetable"
-            }
-        },
 
         TOOL_POWER = {
             SOIL = {
@@ -202,79 +79,6 @@ RMS_Config = {
             SEIZE_DAYS = 14
         },
 
-        COOLING_FACTOR_DATA = {
-            COOLING_IDLING_MULTIPLIER = 0.5,
-            SERVICE_EXPIRED_MULTIPLIER = 1.0,
-            SERVICE_EXPIRED_MAX = 4,
-            HIGH_COOLING_FACTOR_MULTIPLIER = 1.5,
-            HIGH_COOLING_FACTOR_THRESHOLD = 0.95,
-            HIGH_COOLING_TEMP_MARGIN = 3,
-            OVERHEAT_FACTOR_THRESHOLD = 100,
-            ELECTRIC_OVERHEAT_MULTIPLIER = 50.0,
-            COLD_SHOCK_FACTOR_MULTIPLIER = 30.0,
-            COLD_SHOCK_FACTOR_THRESHOLD = 50
-        },
-
-        ELECTRICAL_FACTOR_DATA = {
-            CRANKING_STRESS_MULTIPLIER = 5.0,
-            VIB_FACTOR_THRESHOLD = 0.03,
-            VIB_FACTOR_MAX_SIGNAL = 0.07,
-            VIB_FACTOR_MULTIPLIER = 0.25
-        },
-
-        CHASSIS_FACTOR_DATA = {
-            GROSS_TRACTION = { scale = 0.88, mobility = 0.1, slip = 7.5, base = 0.04 },
-            FIELD_MOBILITY = 55,
-            HARD_MOBILITY = 80,
-            CHASSIS_IDLING_MULTIPLIER = 0.5,
-            VIB_FACTOR_THRESHOLD = 0.03,
-            VIB_FACTOR_MAX_SIGNAL = 0.07,
-            VIB_FACTOR_MULTIPLIER = 1.0,
-            VIB_FATIGUE_EXPONENT = 3,
-            STEER_LOAD_FACTOR_MULTIPLIER = 1.33,
-            STEER_LOCK_MULTIPLIER = 1.0,
-            STEER_LOAD_SPEED_THRESHOLD = 4.0,
-            STEER_LOAD_RATE_DEADZONE = 0.02,
-            STEER_LOAD_AXLE_RATIO_MAX = 3.0,
-            STEER_PLAY_KICK_GAIN = 3.0,
-            STEER_PLAY_FULL_SPEED = 30.0,
-            STEER_PLAY_RECENTER_TIME = 0.6,
-            STEER_STOP_BLEND = 4.0,
-            STEER_SHIMMY_MIN_PLAY = 2.0,
-            STEER_SHIMMY_SPEED_MIN = 25.0,
-            STEER_SHIMMY_SPEED_PEAK = 35.0,
-            STEER_SHIMMY_SPEED_MAX = 45.0,
-            STEER_SHIMMY_FREQUENCY = 6.0,
-            STEER_SHIMMY_SHARE = 0.4,
-            STEER_FREE_FLUTTER_ANGLE = 12.0,
-            STEER_FREE_FLUTTER_SPEED_MIN = 8.0,
-            STEER_FREE_FLUTTER_SPEED_MAX = 25.0,
-            STEER_FREE_ARTICULATION_PLAY = 6.0,
-            TERRAIN_IMPACT_MIN_SPEED_LOSS = 10.0,
-            TERRAIN_IMPACT_DAMAGE_PER_KMH = 1 / 120000,
-            TERRAIN_IMPACT_MAX_DAMAGE = 1 / 2400,
-            BRAKE_MASS_FACTOR_MULTIPLIER = 4.5,
-            BRAKE_MASS_SPEED_THRESHOLD = 2.0,
-            BRAKE_PEDAL_THRESHOLD = 0.15,
-            HEAVY_TRAILER_MASS_RATIO_THRESHOLD = 4.5,
-            HEAVY_TRAILER_MASS_RATIO_FULL_EFFECT = 6,
-            HEAVY_TRAILER_TRUCK_MASS_RATIO_THRESHOLD = 6.0,
-            HEAVY_TRAILER_TRUCK_MASS_RATIO_FULL_EFFECT = 3.0,
-        },
-
-        FUEL_FACTOR_DATA = {
-            LOW_FUEL_FACTOR_MULTIPLIER = 4.0,
-            LOW_FUEL_THRESHOLD = 0.20,
-            COLD_FUEL_THRESHOLD = 5,
-            IDLE_DEPOSIT_SPEED_THRESHOLD = 0.5,
-            IDLE_DEPOSIT_LOAD_THRESHOLD = 0.3,
-            IDLE_DEPOSIT_FACTOR_MULTIPLIER = 0.8,
-            IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD = 60,
-            IDLE_DEPOSIT_FACTOR_MAX_TIMER = 360,
-            HIGH_PRESSURE_FACTOR_MULTIPLIER = 1.0,
-            HIGH_PRESSURE_FACTOR_THRESHOLD = 0.8,
-        },
-
         DIRECT_FAILURES = {
             ENGINE_HEAT = { limit = 115, release = 105 },
             TRANSMISSION_HEAT = { limit = 110, release = 95 },
@@ -284,7 +88,8 @@ RMS_Config = {
             PTO_SHAFT_ANGLE_WIDE = { limit = 80, release = 25 },
         },
 
-        REPEAT_BREAKDOWN_TIME = 1.3 * 3600000,
+        QUICK_FIX_HOURS = { 20, 120 },
+        DEFECTIVE_PART_HOURS = { 133, 400 },
         USED_VEHICLE_HISTORY = {
             DAMAGE_MIN = 0.2,
             DAMAGE_MAX = 0.6,
@@ -292,9 +97,9 @@ RMS_Config = {
             BASE_RATES = { engine = 1, transmission = 1, hydraulics = 0.5, cooling = 1, electrical = 1, chassis = 1, fuel = 1, pto = 1, harvest = 1 },
             WORK_CAUSES = { hydraulics = { of = 0.5 }, pto = { plf = 0.24 } },
             OWNERS = {
-                careful = { serviceIntervals = 1, airFilterWear = 0, greasingWear = 0 },
-                irregular = { serviceIntervals = 1, airFilterWear = 0.064, greasingWear = 0.14 },
-                neglected = { serviceIntervals = 2, airFilterWear = 0.419, greasingWear = 1.333 },
+                careful = { serviceIntervals = 1, greasingWear = 0 },
+                irregular = { serviceIntervals = 1, greasingWear = 0.14 },
+                neglected = { serviceIntervals = 2, greasingWear = 1.333 },
             },
         },
         RESALE = {
@@ -341,8 +146,6 @@ RMS_Config = {
             NEW_SHARE = 0.85,
             MIN_SHARE = 0.03,
         },
-
-        CONCURRENT_BREAKDOWN_LIMIT_PER_VEHICLE = 15,
 
         AI_WORKER = {
             MIN_SPEED = 5,
@@ -408,7 +211,7 @@ RMS_Config = {
         TURBO_MIN_POWER_KW = 56,
         PETROL_ABOVE_MAX_RPM = 5500,
 
-        BASE_BREAKDOWN_PROGRESS_TIME = 1 * 3600000,
+        FIRST_SIGN_TO_FAILURE_HOURS = 800,
         SECONDARY_CAUSE_SHARE = 0.35,
 
         MACHINE_LIFE_HOURS = 12000,
@@ -490,40 +293,193 @@ RMS_Config = {
         WORN_PART_FAILED_SHARE = 0.1,
     },
 
-    WORKSHOP = {
-        DEALER_ALWAYS_AVAILABLE = false,
-        MOBILE_ALWAYS_AVAILABLE = true,
-        OWN_ALWAYS_AVAILABLE = true,
-        OPEN_HOUR = 8,  
-        CLOSE_HOUR = 19, 
-        PRICE_MULTIPLIERS = {
-            DEALER = 1.0,
-            MOBILE = 1.2,
-            OWN    = 0.8,
+    SYSTEMS = {
+        ENGINE = {
+            OVERDUE_SERVICE_WEAR = 1.0,
+            OVERDUE_SERVICE_WEAR_MAX = 4.8,
+            IDLE_LOAD = 0.05,
+            FULL_LOAD = 1.0,
+            SHOWN_LOAD_TAU = 0.45,
+            FRICTION_TORQUE = { { 850, 0.06 }, { 1000, 0.07 }, { 1200, 0.07 }, { 1300, 0.08 }, { 1500, 0.08 }, { 1600, 0.09 },
+                { 1700, 0.09 }, { 1800, 0.10 }, { 1900, 0.10 }, { 2000, 0.11 }, { 2100, 0.12 } }, -- rpm, share of the peak torque
+            ACCESSORY_TORQUE = 0.07,
+            VARIATOR_DROOP = 0.04,
+            VARIATOR_DROOP_RATE = 2,
+            VARIATOR_DROOP_LOAD = 0.97,
+            VARIATOR_DROOP_RELEASE_TIME = 1,
+            VARIATOR_DROOP_SPEED_MARGIN = 0.3,
+            VARIATOR_DROOP_MIN_SPEED = 2,
+            TORQUE_LIFE_EXPONENT = 10 / 3,
+            COLD_TEMPERATURE = 55,
+            COLD_WEAR_SLOPE = 0.032,
+            COLD_MEASURED_MIN = 18,
+            HOT_TEMPERATURE = 94,
+            HOT_WARNING = 105,
+            HOT_WARNING_LOAD = 0.3
         },
 
-        MOBILE_WORKSHOP_RESTRICTIONS_ENABLED = true,
+        TRANSMISSION = {
+            OVERDUE_SERVICE_WEAR = 1.0,
+            OVERDUE_SERVICE_WEAR_MAX = 4.8,
+            TORQUE_LIFE_EXPONENT = 4,
+            COLD_TEMPERATURE = 10,
+            HOT_TEMPERATURE = 93,
+            HOT_WARNING = 95,
+            OIL_LAMP_TEMP = 105,
+        },
 
+        HYDRAULICS = {
+            OVERDUE_SERVICE_WEAR = 1.0,
+            OVERDUE_SERVICE_WEAR_MAX = 4.8,
+            PUMP_WEAR_RATE = 0.5,
+            COLD_TEMPERATURE = -5,
+            HOT_TEMPERATURE = 82,
+            VIBRATION_FULL_LIFT_RATIO = 0.33,
+            FILTER_BYPASS_STAGE = 2,
+            FILTER_BYPASS_MULTIPLIER = 1.6
+        },
+
+        PTO = {
+            OVERDUE_SERVICE_WEAR = 0.28,
+            OVERDUE_SERVICE_WEAR_MAX = 0.73,
+            LOAD_FACTOR_THRESHOLD = 0.60,
+            LOAD_FACTOR_FULL_EFFECT = 0.90,
+            LOAD_FACTOR_MULTIPLIER = 2.9,
+            OVERLOAD_FACTOR_FULL_EFFECT = 1.20,
+            OVERLOAD_FACTOR_MULTIPLIER = 6.1,
+            SHAFT_ANGLE_REFERENCE = 5,
+            SHAFT_CONTINUOUS_ANGLE = 25,
+            SHAFT_CROSS_LIFE = { { 3, 422 }, { 5, 300 }, { 7, 221 }, { 10, 150 }, { 12, 121 },
+                { 15, 90 }, { 17, 74 }, { 20, 53 }, { 22, 41 }, { 25, 27 } },
+            SHAFT_TORQUE_EXPONENT = 3,
+            SHAFT_WIDE_BOTH_ENDS = { walterscheidWWZ = true, walterscheidW_SC25 = true },
+            ENGAGEMENT_SHOCK_RPM_THRESHOLD = 0.25,
+            ENGAGEMENT_MIN_SIZE = 0.25
+        },
+
+        HARVEST = {
+            BASE_RATE = 1 / 0.65,
+            CHOPPER_SHARE = 0.20,
+            SMALL_GRAIN = { a = 20, c = 3.6 },
+            ENGINE_MOG_ENERGY = 7.8,
+            THRESHING_SHARE = 0.20,
+            THRESHING_HEADER_SHARE = 0.104,
+            UNLOADING_SHARE = 0.18,
+            MAIZE = { a = 35, c = 1.6 },
+            FORAGE = { a = 6, c = 3.3 },
+            WILTED_FORAGE = { a = 6, c = 4.0 },
+            WIDTH_POWER = { beet = { b = 4.2, draft = 5.6 }, potato = { b = 10.7, draft = 11.6 }, cotton = { b = 9.3, draft = 0 } },
+            MOG_PER_GRAIN = { WHEAT = 1.23, BARLEY = 1.24, OAT = 1.24, CANOLA = 1.40, SOYBEAN = 1.0, SORGHUM = 0.6, RICE = 1.7,
+                RICELONGGRAIN = 1.7 },
+            FORAGE_DRY_MATTER = 0.35,
+            WHOLE_PLANT_STRAW_RATIO = 0.5,
+            STONE_CUT_HEIGHT = 0.20,
+            CHOPPER_ENERGY = 1.75,
+            WET_MULTIPLIER = 1.0,
+            RICE_MULTIPLIER = 0.5,
+            MAX_GRAIN_LOSS = 0.15,
+            MIN_CUTTING_SPEED = 0.5,
+            LOAD_TICK_SHARE = 0.05,
+            FILL_TIME = 7,
+            SHOWN_LOAD_STOP_TAU = 0.2,
+            FIELD_RESISTANCE = 0.085,
+            ROAD_RESISTANCE = 0.020,
+            FIELD_DRIVE_EFFICIENCY = { { 0.034, 0.33 }, { 0.068, 0.41 }, { 0.108, 0.47 }, { 0.149, 0.50 }, { 0.189, 0.52 } }, -- share of the engine
+            ROAD_DRIVE_EFFICIENCY = { { 0.047, 0.26 }, { 0.068, 0.32 }, { 0.108, 0.37 }, { 0.162, 0.40 }, { 0.230, 0.44 }, { 0.324, 0.47 } },
+            HEADER_POWER = 1.0,
+            KINDS = {
+                HARVESTERS = "grain", RICEHARVESTERS = "grain", FORAGEHARVESTERS = "forage",
+                BEETHARVESTERS = "beet", POTATOHARVESTING = "potato", COTTONHARVESTERS = "cotton",
+                SUGARCANEHARVESTERS = "sugarcane", GRAPEHARVESTERS = "grape", OLIVEHARVESTERS = "grape",
+                VEGETABLEHARVESTERS = "vegetable", GREENBEANHARVESTERS = "vegetable", PEAHARVESTERS = "vegetable",
+                SPINACHHARVESTERS = "vegetable"
+            }
+        },
+
+        COOLING = {
+            OVERDUE_SERVICE_WEAR = 1.0,
+            OVERDUE_SERVICE_WEAR_MAX = 4.8,
+            HOT_TEMPERATURE = 100
+        },
+
+        ELECTRICAL = {
+            VIBRATION_START = 0.15,
+            VIBRATION_MAX = 0.35,
+            VIBRATION_WEAR = 0.25
+        },
+
+        CHASSIS = {
+            GROSS_TRACTION = { scale = 0.88, mobility = 0.1, slip = 7.5, base = 0.04 },
+            FIELD_MOBILITY = 55,
+            HARD_MOBILITY = 80,
+            VIBRATION_START = 0.15,
+            VIBRATION_MAX = 0.35,
+            VIBRATION_WEAR = 1.0,
+            VIBRATION_FATIGUE_EXPONENT = 3,
+            STEER_LOAD_WEAR = 1.33,
+            STEER_LOCK_MULTIPLIER = 1.0,
+            STEER_LOAD_AXLE_RATIO_MAX = 3.0,
+            STEER_PLAY_KICK_GAIN = 3.0,
+            STEER_PLAY_FULL_SPEED = 30.0,
+            STEER_PLAY_RECENTER_TIME = 0.6,
+            STEER_STOP_BLEND = 4.0,
+            STEER_SHIMMY_MIN_PLAY = 2.0,
+            STEER_SHIMMY_SPEED_MIN = 25.0,
+            STEER_SHIMMY_SPEED_PEAK = 35.0,
+            STEER_SHIMMY_SPEED_MAX = 45.0,
+            STEER_SHIMMY_FREQUENCY = 6.0,
+            STEER_SHIMMY_SHARE = 0.4,
+            STEER_FREE_FLUTTER_ANGLE = 12.0,
+            STEER_FREE_FLUTTER_SPEED_MIN = 8.0,
+            STEER_FREE_FLUTTER_SPEED_MAX = 25.0,
+            STEER_FREE_ARTICULATION_PLAY = 6.0,
+            TERRAIN_IMPACT_MIN_SPEED_LOSS = 10.0,
+            TERRAIN_IMPACT_DAMAGE_PER_KMH = 1 / 120000,
+            TERRAIN_IMPACT_MAX_DAMAGE = 1 / 2400,
+            HEAVY_LOAD_BRAKE_WEAR = 4.5,
+            HEAVY_LOAD_START = 4.5,
+            HEAVY_LOAD_FULL = 6,
+            TRUCK_HEAVY_LOAD_START = 6.0,
+            TRUCK_HEAVY_LOAD_FULL = 3.0,
+        },
+
+        FUEL = {
+            DIRT_FULL = 0.0091,
+            DIRT_EMPTY = 0.026,
+            FILTER_BYPASS_WEAR = 1.5,
+            COLD_TEMPERATURE = 5,
+            IDLE_DEPOSIT_START_S = 300,
+            IDLE_DEPOSIT_BUILD_S = 300,
+        }
     },
-    MAINTENANCE = {
-        INSTANT_INSPECTION = false,
-        INSTANT_MAINTENANCE_REPAIR = false,
-        INSTANT_BODYWORK = false,
-        INSTANT_OVERHAUL = false,
-        INSTANT_REMAP = false,
+
+    WORKSHOPS = {
+        DEALER_ALWAYS_OPEN = false,
+        MOBILE_ALWAYS_OPEN = true,
+        OWN_ALWAYS_OPEN = true,
+        OPENING_HOUR = 8,
+        CLOSING_HOUR = 19,
+        LONGEST_MONTH_DAYS = 28,
+        OWN_LABOUR_SHARE = 0.25,
+
+        MOBILE_LIMITS_ENABLED = true
+    },
+
+    SERVICES = {
+        IMMEDIATE_INSPECTION = false,
+        IMMEDIATE_MAINTENANCE_REPAIR = false,
+        IMMEDIATE_BODYWORK = false,
+        IMMEDIATE_OVERHAUL = false,
+        IMMEDIATE_REMAP = false,
 
         REFILL_TIME = 0.25 * 3600000,
-        INSPECTION_TIME = 1 * 3600000,
-        INSPECTION_TIME_MULTIPLIERS = {
-            STANDARD = 1.0,
-            VISUAL   = 0.1,
-            COMPLETE = 4.0,
+        INSPECTION_HOURS = {
+            STANDARD = 3.5,
+            VISUAL   = 0.5,
+            COMPLETE = 5.75,
         },
-        REPAIR_TIME_MULTIPLIERS = {
-            LOW    = 0.2,
-            MEDIUM = 1.0,
-            HIGH   = 2.0,
-        },
+        QUICK_FIX_LABOUR_HOURS = 0.8,
+        MOBILE_CALL_OUT_HOURS = 1.2,
         REPAIR_OPERATIONS = {
             ECU_MALFUNCTION = {hours = 1.5, category = "diagnostic", mobileRequirement = "MOBILE_DIAGNOSTIC"},
             POWER_CABLE_CONNECTION_FAILURE = {hours = 1.1, category = "diagnostic"},
@@ -701,18 +657,17 @@ RMS_Config = {
             LOADER_CONTROL_FAILURE = {hours = 1.5, category = "diagnostic", mobileRequirement = "MOBILE_DIAGNOSTIC"},
             HYDRAULIC_QUICK_COUPLER_FAILURE = {hours = 0.5, category = "external"},
         },
-        OVERHAUL_TIME = 24 * 3600000,
-        OVERHAUL_TIME_MULTIPLIERS = {
-            STANDARD = 1.0,
-            PARTIAL  = 1.2,
-            FULL     = 2.0,
+        JOINT_WORKS = {
+            { parts = { "CYLINDER_HEAD_GASKET", "CYLINDER_HEAD" } },
+            { parts = { "INLET_VALVES", "EXHAUST_VALVES", "VALVE_GUIDES_SEALS" }, opening = "CYLINDER_HEAD_GASKET" },
+            { parts = { "PISTONS", "PISTON_RINGS", "CYLINDER_LINERS", "MAIN_BEARINGS", "CONROD_BEARINGS" },
+                opening = "CYLINDER_HEAD_GASKET" },
+            { parts = { "MANUAL_TRANSMISSION_CLUTCH_WEAR", "MANUAL_TRANSMISSION_SYNCHRONIZER_MALFUNCTION",
+                "GEARBOX_BEARING_FAILURE", "POWERSHIFT_CLUTCH_FAILURE", "POWERSHIFT_REVERSER_FAILURE" } },
+            { parts = { "REAR_BEVEL_GEAR_FAILURE", "DIFFERENTIAL_FAILURE" } },
+            { parts = { "PTO_CLUTCH_WEAR", "PTO_OUTPUT_SHAFT_FAILURE" } },
         },
 
-        INSPECTION_DETECTION_CHANCE_MULTIPLIERS = {
-            STANDARD = 1.0,
-            VISUAL   = 0.8,
-            COMPLETE = 1.0,
-        },
         INSPECTION_TOOL_CATEGORIES = { diagnostic = true, highVoltage = true },
 
         OVERHAUL_CONDITION_TARGETS = {
@@ -721,7 +676,7 @@ RMS_Config = {
             FULL     = 1.0,
         },
 
-        PARTS_BREAKDOWN_CHANCES = {
+        DEFECTIVE_PART_CHANCES = {
             OEM         = 0.0,
             USED        = 0.06,
             AFTERMARKET = 0.03,
@@ -731,7 +686,7 @@ RMS_Config = {
             2000, 2192, 2200, 4422, 6120, 6273, 6483, 6494, 6766, 6956, 8000, 8025, 8200, 10156, 10477, 11700, 12480
         },
 
-        PARTS_PRICE_MULTIPLIERS = {
+        PART_PRICE_FACTORS = {
             OEM         = 1.0,
             USED        = 0.5,
             AFTERMARKET = 0.66,
@@ -756,12 +711,7 @@ RMS_Config = {
         },
         REPAIR_REFERENCE_VALUE = 163100,
 
-        REPAIR_PRICE_MULTIPLIERS = {
-            LOW    = 0.2,
-            MEDIUM = 1.0,
-            HIGH   = 1.0,
-        },
-        OVERHAUL_PRICE_MULTIPLIERS = {
+        OVERHAUL_SHARES = {
             STANDARD = 0.625,
             PARTIAL  = 0.75,
             FULL     = 1.0,
@@ -770,11 +720,9 @@ RMS_Config = {
             ELECTRIC_MOTOR_BEARING_WEAR = "ELECTRIC_MOTOR_WINDING_FAULT",
             PARTICULATE_FILTER_ASH      = "PARTICULATE_FILTER_FAILURE",
         },
-        OVERHAUL_MAX_PRICE_RATIO = 1.0,
     },
+
     THERMAL = {
-        TAU = 5000,
-        PID_TARGET_TEMP = 90,
         TELLTALE = { WARNING = 99, CRITICAL = 110 },
         COOLANT_RESERVE = 0.11,
         OIL_GAUGE_MAX = 150,
@@ -786,6 +734,7 @@ RMS_Config = {
         },
         FAN_AIRFLOW_EXPONENT = 0.39,
         FAN_DRIVE_YEARS = { VISCOUS = 1992, ELECTRONIC = 2006 },
+        FULL_COOLING_OPENING = 0.95,
         REVERSIBLE_FAN = { KIT_PRICE = 2176, REVERSAL_MS = 15000, AUTO_INTERVAL_MS = 1200000, MIN_YEAR = 2007, AUTO_MIN_YEAR = 2008,
             DUST_CATEGORIES = { TRACTORSS = true, TRACTORSM = true, TRACTORSL = true }, DUST_EMIT_SCALE = 0.2, DUST_VELOCITY_SCALE = 0,
             DUST_FACE_STEP = 0.05, DUST_FACE_ALIGNMENT = 0.9 },
@@ -905,19 +854,18 @@ RMS_Config = {
         }
     },
 
-    FIELD_CARE = {
-        CLEANING_SPEED = 0.05,
-        AIR_FILTER_BREAKDOWN_THRESHOLD = 0.5,
+    UPKEEP = {
+        BLOW_OUT_SECONDS = 10,
+        AIR_FILTER_STAGES = { 0.31, 0.61, 0.94 },
         AIR_FILTER_BLOWOUT_RESIDUE_SHARE = 0.25,
         AIR_FILTER_REPLACEMENT_RESIDUE = 0.35,
         FILTER_STAGE_THRESHOLDS = { 1.0, 4 / 3, 5 / 3, 2.0 },
-        FUEL_FILTER_LOW_FUEL_MULTIPLIER = 3.0,
         HYDRAULIC_FILTER_ACTIVE_MULTIPLIER = 2.0,
         ADBLUE_FILTER_SERVICE_INTERVALS = 6,
         SPARK_PLUG_HOURS = 900,
-        VISUAL_INSPECTION_DURATION = 5000,
-        RAYCAST_DISTANCE = 5.0,
-        JUMPER_CABLES_MAX_CONNECTION_DISTANCE = 12.0,
+        WALK_AROUND_MS = 5000,
+        REACH = 5.0,
+        JUMPER_CABLE_LENGTH = 5,
     },
 
     GREASING = {
@@ -1485,7 +1433,6 @@ RMS_Config = {
             BOOST_DEFICIT_THRESHOLD = 0.45,
             BOOST_DEFICIT_FULL = 0.75,
             TRANSIENT_MAX = 0.50,
-            AIR_FILTER_KNEE = 0.50,
             AIR_FILTER_MAX = 0.30,
             SERVICE_THRESHOLD = 1.0,
             SERVICE_FULL = 2.0,
@@ -1500,7 +1447,6 @@ RMS_Config = {
         },
 
         UNBURNT = {
-            COLD_THRESHOLD_C = 50,
             COLD_FULL_C = -10,
             COLD_MAX = 0.50,
             CRANKING_BOOST = 2.00,
@@ -1600,8 +1546,7 @@ RMS_Config = {
         VOLTAGE_WARNING_IDLE_V = 11.2,
         VOLTAGE_WARNING_HIGH_V = 12.5,
         VOLTAGE_WARNING_24V = 24,
-        VOLTAGE_WARNING_DELAY_MS = 5000,
-        SYSTEM_VOLTAGE_TAU_MS = 250
+        VOLTAGE_WARNING_DELAY_MS = 5000
     },
 
     DIAGNOSTIC = {
@@ -1805,9 +1750,6 @@ RMS_Config = {
         BATTERY_HEAT_FACTOR = 4.53,
 
         THERMAL = {
-            PID_TARGET_TEMP = 60,
-            OVERHEAT_THRESHOLD = 70,
-            OVERHEAT_FULL_EFFECT = 100,
             TELLTALE = { WARNING = 75, CRITICAL = 80 },
             DERATE = { START = 80, CUT = 100 }
         },
@@ -1819,61 +1761,19 @@ RMS_Config = {
         CHARGE_SLICE = 0.001
     },
 
-    BRANDS = {
-        FENDT = 1.2,
-        JOHNDEERE = 1.2,
-        VOLVO = 1.1,
-        KOMATSU = 1.1,
-        PONSSE = 1.1,
-        ROTTNE = 1.1,
-        CATERPILLAR = 1.1,
-        KENWORTH = 1.1,
-        PETERBILT = 1.1,
-        SCHLUETER = 1.1,
-        CLAAS = 1.1,
-        ROPA = 1.1,
-        HOLMER = 1.1,
-        MACK = 1.1,
-        KRONE = 1.1,
-        KUBOTA = 1.1,
-        MAN = 1.1,
-        CHALLENGER = 1.1,
-        AGCO = 1.1,
-        MERCEDES = 1.1,
-        MERCEDESBENZ = 1.1,
-        MERCEDESBENZTRUCKS = 1.1,
-        KRAMER = 1.1,
-        VALTRA = 1.2,
-        LINDNER = 1.1,
-        GMC = 1.1,
-        CASEIH = 1.1,
-        NEWHOLLAND = 1.1,
-        SDF = 1.1,
-        MASSEYFERGUSON = 1.2,
-        JCB = 1.1,
-        DEUTZFAHR = 1.1,
-        STEYR = 1.1,
-        VERSATILE = 1.1,
-        INTERNATIONAL = 1.1,
-        FORD = 1.1,
-        RENAULT = 1.1,
-        INTERNATIONALHARVESTER = 1.1,
-        FIAT = 1.1,
-        LANDINI = 1.1,
-        SAME = 1.1,
-        MCCORMICK = 1.1,
-        ARMATRAC = 1.1,
-        MAHINDRA = 1.1,
-        STARA = 1.1,
-        PTZKIROWEC = 1.1,
-        MTZ = 1.1,
-        SKODA = 1.1,
-        BUEHRER = 1.1,
-        LTZ = 1.1,
-        PORSCHEDIESEL = 1.1,
-        OLIVER = 1.1,
-        ALLISCHALMERS = 1.1,
+    BRAND_RELIABILITY = {
+        VALTRA = 0.87,
+        JOHNDEERE = 0.86,
+        FENDT = 0.85,
+        CLAAS = 0.83,
+        MASSEYFERGUSON = 0.81,
+        NEWHOLLAND = 0.79,
+        CASEIH = 0.79,
+        DEUTZFAHR = 0.78,
+        ZETOR = 0.72,
+        MTZ = 0.64
     },
+    BRAND_RELIABILITY_MEAN = 0.77,
 
     SERVICE_REFERENCE_HOURS = 500,
     SERVICE_ACCESS_PROFILES = {
@@ -1895,42 +1795,33 @@ RMS_Config = {
     }
 }
 
-RMS_Config.savegameFile = "realisticMechanicalSystems.xml"
-
----Prints a settings file message while debugging
--- @param string text format of the message
--- @param any ... values of the format
-local function logSettingsDebug(text, ...)
-    if RMS_Config.DEBUG then
-        print("[RMS_CFG] " .. string.format(text, ...))
-    end
-end
+local SETTINGS_ROOT = "realisticMechanicalSystems"
+local SAVEGAME_FILE = "/realisticMechanicalSystems.xml"
+local PLAYER_DIRECTORY = g_currentModSettingsDirectory
+local PLAYER_FILE = "player.xml"
 
 RMS_Config.SHARED_SETTINGS = {
-    { group = "CORE", field = "BASE_SERVICE_WEAR", isFloat = true },
-    { group = "CORE", field = "BASE_SYSTEMS_WEAR", isFloat = true },
-    { group = "MAINTENANCE", field = "INSTANT_INSPECTION" },
-    { group = "MAINTENANCE", field = "INSTANT_MAINTENANCE_REPAIR" },
-    { group = "MAINTENANCE", field = "INSTANT_BODYWORK" },
-    { group = "MAINTENANCE", field = "INSTANT_OVERHAUL" },
-    { group = "MAINTENANCE", field = "INSTANT_REMAP" },
-    { group = "WORKSHOP", field = "DEALER_ALWAYS_AVAILABLE" },
-    { group = "WORKSHOP", field = "MOBILE_ALWAYS_AVAILABLE" },
-    { group = "WORKSHOP", field = "OWN_ALWAYS_AVAILABLE" },
-    { group = "WORKSHOP", field = "MOBILE_WORKSHOP_RESTRICTIONS_ENABLED" },
-    { group = "WORKSHOP", field = "OPEN_HOUR", isFloat = true },
-    { group = "WORKSHOP", field = "CLOSE_HOUR", isFloat = true },
-    { group = "DRIVETRAIN", field = "ENABLED", element = "DRIVETRAIN_ENABLED" },
-    { group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED", element = "DRIVETRAIN_PARKBRAKE_ENABLED" },
-    { field = "DEBUG", element = "DEBUG_MODE" }
+    { name = "serviceIntervalHours", group = "MACHINE", field = "SERVICE_INTERVAL_HOURS", isFloat = true },
+    { name = "lifeMeterHours", group = "MACHINE", field = "LIFE_METER_HOURS", isFloat = true },
+    { name = "immediateInspection", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
+    { name = "immediateMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
+    { name = "immediateBodywork", group = "SERVICES", field = "IMMEDIATE_BODYWORK" },
+    { name = "immediateOverhaul", group = "SERVICES", field = "IMMEDIATE_OVERHAUL" },
+    { name = "immediateRemap", group = "SERVICES", field = "IMMEDIATE_REMAP" },
+    { name = "dealerAlwaysOpen", group = "WORKSHOPS", field = "DEALER_ALWAYS_OPEN" },
+    { name = "mobileAlwaysOpen", group = "WORKSHOPS", field = "MOBILE_ALWAYS_OPEN" },
+    { name = "ownAlwaysOpen", group = "WORKSHOPS", field = "OWN_ALWAYS_OPEN" },
+    { name = "mobileLimitsEnabled", group = "WORKSHOPS", field = "MOBILE_LIMITS_ENABLED" },
+    { name = "openingHour", group = "WORKSHOPS", field = "OPENING_HOUR", isFloat = true },
+    { name = "closingHour", group = "WORKSHOPS", field = "CLOSING_HOUR", isFloat = true },
+    { name = "drivetrainEnabled", group = "DRIVETRAIN", field = "ENABLED" },
+    { name = "parkBrakeEnabled", group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED" },
+    { name = "detailedLog", field = "DETAILED_LOG" }
 }
 
 RMS_Config.PLAYER_SETTINGS = {
-    { group = "EXHAUST", field = "ENABLED", element = "EXHAUST_SMOKE_ENABLED" }
+    { name = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED" }
 }
-RMS_Config.playerFile = "player.xml"
-
-local modName = g_currentModName
 
 ---Returns the table of the configuration holding a setting
 -- @param table setting entry of RMS_Config.SHARED_SETTINGS or RMS_Config.PLAYER_SETTINGS
@@ -1939,32 +1830,39 @@ function RMS_Config.getSettingTable(setting)
     return setting.group ~= nil and RMS_Config[setting.group] or RMS_Config
 end
 
----Writes settings under the root of a settings file
--- @param integer xmlFile settings file
--- @param string root root of the file
--- @param table settings settings to write
-local function writeSettings(xmlFile, root, settings)
+---Creates a settings file, left to the caller to save and delete
+-- @param string filename path of the file
+-- @param table settings settings the file holds
+-- @return XMLFile? xmlFile settings file, nil when the game cannot create it
+local function createSettingsFile(filename, settings)
+    local xmlFile = XMLFile.create("rmsSettings", filename, SETTINGS_ROOT)
+    if xmlFile == nil then
+        return nil
+    end
+
     for _, setting in ipairs(settings) do
-        local key, value = root .. "." .. (setting.element or setting.field), RMS_Config.getSettingTable(setting)[setting.field]
+        local key = SETTINGS_ROOT .. "." .. setting.name
+        local value = RMS_Config.getSettingTable(setting)[setting.field]
         if setting.isFloat then
-            setXMLFloat(xmlFile, key, value)
+            xmlFile:setFloat(key, value)
         else
-            setXMLBool(xmlFile, key, value)
+            xmlFile:setBool(key, value)
         end
     end
+    return xmlFile
 end
 
----Reads settings under the root of a settings file, a missing one keeping its value
--- @param integer xmlFile settings file
--- @param string root root of the file
+---Reads settings from a settings file, a missing one keeps its value
+-- @param XMLFile xmlFile settings file
 -- @param table settings settings to read
-local function readSettings(xmlFile, root, settings)
+local function readSettings(xmlFile, settings)
     for _, setting in ipairs(settings) do
-        local key, value = root .. "." .. (setting.element or setting.field), nil
+        local key = SETTINGS_ROOT .. "." .. setting.name
+        local value
         if setting.isFloat then
-            value = getXMLFloat(xmlFile, key)
+            value = xmlFile:getFloat(key)
         else
-            value = getXMLBool(xmlFile, key)
+            value = xmlFile:getBool(key)
         end
         if value ~= nil then
             RMS_Config.getSettingTable(setting)[setting.field] = value
@@ -1972,111 +1870,52 @@ local function readSettings(xmlFile, root, settings)
     end
 end
 
----Writes the settings file
--- @param string xmlFileName path of the file
-local function writeConfigFile(xmlFileName)
-    local xmlFile = createXMLFile("realisticMechanicalSystems", xmlFileName, "realisticMechanicalSystems")
-    if xmlFile == 0 then
-        logSettingsDebug("SAVE ERROR - createXMLFile failed")
-        return
-    end
-
-    local root = "realisticMechanicalSystems"
-    setXMLInt(xmlFile, root .. "#saveVersion", RMS_Config.CONFIG_VERSION)
-    writeSettings(xmlFile, root, RMS_Config.SHARED_SETTINGS)
-    RMS_Welcome.saveToXMLFile(xmlFile, root .. ".welcome")
-
-    saveXMLFile(xmlFile)
-    delete(xmlFile)
-end
-
----Writes the savegame settings file, on the server
+---Writes the settings file of the savegame, on the server
 function RMS_Config.saveToXMLFile()
-    if not g_currentMission:getIsServer() then
+    local directory = g_currentMission.missionInfo.savegameDirectory
+    -- a new game has no folder before its first save
+    if directory == nil then
         return
     end
 
-    local savegameFolderPath = g_currentMission.missionInfo.savegameDirectory
-    if savegameFolderPath == nil then
-        savegameFolderPath = ('%ssavegame%d'):format(getUserProfileAppPath(), g_currentMission.missionInfo.savegameIndex)
+    local xmlFile = createSettingsFile(directory .. SAVEGAME_FILE, RMS_Config.SHARED_SETTINGS)
+    if xmlFile ~= nil then
+        RMS_Welcome.saveToXMLFile(xmlFile, SETTINGS_ROOT .. ".welcome")
+        xmlFile:save()
+        xmlFile:delete()
     end
-
-    writeConfigFile(savegameFolderPath .. "/" .. RMS_Config.savegameFile)
 end
 
----Reads the savegame settings file
+---Reads the settings file of the savegame, on the server
 function RMS_Config.loadFromXMLFile()
-    local savegameFolderPath = g_currentMission.missionInfo.savegameDirectory
-    if savegameFolderPath == nil then
-        savegameFolderPath = ('%ssavegame%d'):format(getUserProfileAppPath(), g_currentMission.missionInfo.savegameIndex)
-    end
-
-    local xmlFileName = savegameFolderPath .. "/" .. RMS_Config.savegameFile
-    if not fileExists(xmlFileName) then
+    local directory = g_currentMission.missionInfo.savegameDirectory
+    if not g_currentMission:getIsServer() or directory == nil then
         return
     end
 
-    local xmlFile = loadXMLFile("realisticMechanicalSystems", xmlFileName)
-    if xmlFile == 0 then
-        logSettingsDebug("LOAD ERROR - loadXMLFile failed")
-        return
+    local xmlFile = XMLFile.loadIfExists("rmsSettings", directory .. SAVEGAME_FILE)
+    if xmlFile ~= nil then
+        readSettings(xmlFile, RMS_Config.SHARED_SETTINGS)
+        RMS_Welcome.loadFromXMLFile(xmlFile, SETTINGS_ROOT .. ".welcome")
+        xmlFile:delete()
     end
-
-    local root = "realisticMechanicalSystems"
-    RMS_Config.loadedConfigVersion = getXMLInt(xmlFile, root .. "#saveVersion") or 0
-    logSettingsDebug("LOAD VERSION %s CURRENT %s", RMS_Config.loadedConfigVersion, RMS_Config.CONFIG_VERSION)
-    readSettings(xmlFile, root, RMS_Config.SHARED_SETTINGS)
-
-    if g_currentMission:getIsServer() then
-        RMS_Welcome.loadFromXMLFile(xmlFile, root .. ".welcome")
-    end
-
-    RMS_Config.applyLoadedVersion()
-    delete(xmlFile)
 end
 
 ---Writes the settings of the local player in his profile
 function RMS_Config.savePlayerSettings()
-    local folder = getUserProfileAppPath() .. "modSettings"
-    if not fileExists(folder) then
-        createFolder(folder)
+    createFolder(PLAYER_DIRECTORY)
+    local xmlFile = createSettingsFile(PLAYER_DIRECTORY .. PLAYER_FILE, RMS_Config.PLAYER_SETTINGS)
+    if xmlFile ~= nil then
+        xmlFile:save()
+        xmlFile:delete()
     end
-    folder = folder .. "/" .. modName
-    if not fileExists(folder) then
-        createFolder(folder)
-    end
-
-    local xmlFile = createXMLFile("realisticMechanicalSystems", folder .. "/" .. RMS_Config.playerFile, "realisticMechanicalSystems")
-    if xmlFile == 0 then
-        logSettingsDebug("SAVE ERROR - createXMLFile failed for the player settings")
-        return
-    end
-    writeSettings(xmlFile, "realisticMechanicalSystems", RMS_Config.PLAYER_SETTINGS)
-    saveXMLFile(xmlFile)
-    delete(xmlFile)
 end
 
 ---Reads the settings of the local player from his profile
 function RMS_Config.loadPlayerSettings()
-    local xmlFileName = getUserProfileAppPath() .. "modSettings/" .. modName .. "/" .. RMS_Config.playerFile
-    if not fileExists(xmlFileName) then
-        return
-    end
-
-    local xmlFile = loadXMLFile("realisticMechanicalSystems", xmlFileName)
-    if xmlFile == 0 then
-        logSettingsDebug("LOAD ERROR - loadXMLFile failed for the player settings")
-        return
-    end
-    readSettings(xmlFile, "realisticMechanicalSystems", RMS_Config.PLAYER_SETTINGS)
-    delete(xmlFile)
-end
-
----Compares a loaded settings file with the current configuration format
-function RMS_Config.applyLoadedVersion()
-    local loadedVersion = RMS_Config.loadedConfigVersion
-    local currentVersion = RMS_Config.CONFIG_VERSION
-    if loadedVersion > currentVersion then
-        Logging.warning("RMS: settings file version %d is newer than supported %d", loadedVersion, currentVersion)
+    local xmlFile = XMLFile.loadIfExists("rmsSettings", PLAYER_DIRECTORY .. PLAYER_FILE)
+    if xmlFile ~= nil then
+        readSettings(xmlFile, RMS_Config.PLAYER_SETTINGS)
+        xmlFile:delete()
     end
 end

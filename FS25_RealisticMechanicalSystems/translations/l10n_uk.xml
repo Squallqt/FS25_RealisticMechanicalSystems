@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Несправність потрібно виявити"/>
         <text name="rms_ws_faults_warning_hint" text="Світиться індикатор. Огляд виявить несправність, потім її можна відремонтувати."/>
         <text name="rms_ws_reason_repair_unselected" text="Жодну несправність не позначено. Позначте в розділі «Діагностика та кошторис» несправності для ремонту."/>
-        <text name="rms_ws_reason_overhaul_none" text="Механічний капітальний ремонт відновлює системи зі станом нижче 50%. У цієї техніки таких немає."/>
+        <text name="rms_ws_reason_overhaul_none" text="Механічний капітальний ремонт усуває несправності й відновлює зношені деталі. У цієї техніки немає ні несправностей, ні зношених деталей: вона як нова."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Мобільна майстерня не виконує фарбування. Його виконують у дилера."/>
         <text name="rms_ws_reason_refill_dealer" text="Доливання рідин виконує лише дилер. В інших місцях доливають з каністри."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Скористайтеся обладнаною майстернею."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Ремонт не покривається під час оренди"/>
         <text name="rms_warranty_overdue" text="прострочене обслуговування"/>
         <text name="rms_warranty_impact" text="пошкодження від удару"/>
-        <text name="rms_warranty_mobile" text="До сплати: доплата за роботу мобільної майстерні"/>
         <text name="rms_warranty_remapped" text="Гарантію втрачено: чип-тюнінг двигуна"/>
         <text name="rms_warranty_heat" text="перегрів"/>
         <text name="rms_warranty_low_level" text="надто низький рівень оливи"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Паливний"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Паливний, трансмісійний і гідравлічний"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Паливний і трансмісійний"/>
-        <text name="rms_ws_overhaul_worn" text="Системи нижче 50% стану"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Уже досягнуто"/>
         <text name="rms_ws_paint_row_extent" text="Усунені пошкодження"/>
         <text name="rms_ws_paint_row_extent_detail" text="Частка пошкодженої фарби"/>
         <text name="rms_ws_paint_extent_up_to" text="До %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="Замінено: %d"/>
         <text name="rms_ws_repair_around_none" text="Немає"/>
         <text name="rms_ws_quote_labour" text="Робота · %s год"/>
+        <text name="rms_ws_quote_call_out" text="Виїзд"/>
         <text name="rms_ws_quote_parts_fault" text="Деталі несправності · %s"/>
         <text name="rms_ws_quote_preventive" text="Профілактична заміна · %s"/>
-        <text name="rms_ws_quote_supplies" text="Витратні матеріали"/>
         <text name="rms_ws_quote_rebuild_engine" text="Капремонт двигуна · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Ремонт ГБЦ · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Зношені деталі · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="У нормі"/>
         <text name="rms_report_wear_no_cause" text="Немає помітних причин"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Забитий повітряний фільтр"/>
         <text name="rms_report_wear_pull_overload" text="Перевантаження за тягою"/>
         <text name="rms_report_wear_heavy_lift" text="Підйом важких вантажів"/>
         <text name="rms_report_wear_hydraulic_use" text="Робота гідравліки"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Перегрів гідравлічної оливи"/>
         <text name="rms_report_wear_vibration" text="Вібрації"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Забитий гідравлічний фільтр"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Забитий паливний фільтр"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Забитий фільтр трансмісії"/>
         <text name="rms_report_wear_braking" text="Гальмування з важким вантажем"/>
         <text name="rms_report_wear_terrain_impact" text="Удари об нерівності"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Холодний двигун"/>
         <text name="rms_report_wear_engine_overheat" text="Перегрів двигуна"/>
         <text name="rms_report_wear_lugging" text="Двигун на низьких обертах"/>
-        <text name="rms_report_wear_wheel_slip" text="Пробуксовування"/>
         <text name="rms_report_wear_drivetrain_windup" text="Напруження трансмісії"/>
         <text name="rms_report_wear_cold_oil" text="Холодна трансмісійна олива"/>
         <text name="rms_report_wear_transmission_overheat" text="Перегрів трансмісії"/>
         <text name="rms_report_wear_wet_weather" text="Волога погода"/>
-        <text name="rms_report_wear_cranking" text="Часті запуски"/>
         <text name="rms_report_wear_starter_heat" text="Перегрів стартера"/>
         <text name="rms_report_wear_steering" text="Поворот коліс на місці"/>
         <text name="rms_report_wear_park_brake" text="Стоянкове гальмо"/>
         <text name="rms_report_wear_low_fuel" text="Мало палива"/>
-        <text name="rms_report_wear_idle_deposit" text="Тривалий холостий хід"/>
         <text name="rms_report_wear_pto_engagement" text="Увімкнення ВВП"/>
         <text name="rms_report_component_title" text="Вузол"/>
         <text name="rms_report_system_condition_transmission" text="Трансмісія"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Пускові дроти під’єднано до %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Техніка не підходить для під’єднання пускових дротів"/>
         <text name="rms_jumper_cables_is_too_far" text="%s занадто далеко від %s"/>
+        <text name="rms_jumper_cables_reach" text="Пускові дроти: залишилося %.1f м"/>
         <text name="rms_jumper_cables_electric_donor" text="Електричну техніку не можна використовувати для запуску двигуна внутрішнього згоряння"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Техніку 12 В не можна з’єднати з технікою 24 В"/>
         <text name="rms_jumper_cables_both_already_connected" text="Пускові дроти вже з’єднують %s та %s"/>

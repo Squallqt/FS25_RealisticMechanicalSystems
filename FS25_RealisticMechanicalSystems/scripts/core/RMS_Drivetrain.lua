@@ -134,7 +134,7 @@ function RMS_Drivetrain.getHarvestKind(vehicle)
     if vehicle.spec_combine == nil or vehicle.spec_motorized == nil then
         return nil
     end
-    return RMS_Drivetrain.getCategoryValue(vehicle, RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS)
+    return RMS_Drivetrain.getCategoryValue(vehicle, RMS_Config.SYSTEMS.HARVEST.KINDS)
 end
 
 ---Tells whether a wheel steers, on its rotation range or its rotation speed
@@ -537,12 +537,13 @@ function RMS_Drivetrain.onVehiclePhysicsUpdate(vehicle, brakePedal, automaticBra
         and math.abs(currentSpeed) > DIRECTION_CHANGE_SPEED
 end
 
----Tells whether the driver brakes the machine
+---Tells whether the driver brakes the machine, as the game lights its brake lights
 -- @param table vehicle vehicle
 -- @return boolean isBraking true while the driver brakes
-local function getIsDriverBraking(vehicle)
-    return RMS_Drivetrain.getState(vehicle).isDriverBraking
+function RMS_Drivetrain.getIsDriverBraking(vehicle)
+    return RMS_Drivetrain.getState(vehicle).isDriverBraking == true
 end
+local getIsDriverBraking = RMS_Drivetrain.getIsDriverBraking
 
 ---Returns the brake pedal the driver of a towed machine presses, read as the game reads it with the engine off
 -- @param table vehicle towed vehicle

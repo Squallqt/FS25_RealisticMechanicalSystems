@@ -52,8 +52,8 @@
         <text name="rms_instantMaintenanceRepair_tooltip" text="Define se a manutenção e as reparações na oficina terminam instantaneamente, incluindo as que estão em curso."/>
         <text name="rms_instantBodywork_label" text="Pintura instantânea"/>
         <text name="rms_instantBodywork_tooltip" text="Define se a pintura na oficina termina instantaneamente, incluindo a que está em curso."/>
-        <text name="rms_instantOverhaul_label" text="Revisão mecânica instantânea"/>
-        <text name="rms_instantOverhaul_tooltip" text="Define se as revisões mecânicas na oficina terminam instantaneamente, incluindo as que estão em curso."/>
+        <text name="rms_instantOverhaul_label" text="Recondicionamento instantâneo"/>
+        <text name="rms_instantOverhaul_tooltip" text="Define se os recondicionamentos na oficina terminam instantaneamente, incluindo os que estão em curso."/>
         <text name="rms_instantRemap_label" text="Reprogramação do motor instantânea"/>
         <text name="rms_instantRemap_tooltip" text="Define se a reprogramação do motor e a reposição de origem terminam instantaneamente, incluindo as que estão em curso."/>
         <text name="rms_debugWindow_label" text="Janela de depuração"/>
@@ -124,11 +124,11 @@
         <text name="rms_owner_care_irregular" text="Manutenção irregular"/>
         <text name="rms_owner_care_neglected" text="Manutenção negligenciada"/>
         <text name="rms_ws_label_maintenance_count" text="Manutenções efetuadas"/>
-        <text name="rms_ws_label_overhaul_count" text="Revisões efetuadas"/>
+        <text name="rms_ws_label_overhaul_count" text="Recondicionamentos efetuados"/>
         <text name="rms_ws_label_maintenance_log" text="Registo de manutenção"/>
         <text name="rms_ws_label_last_maintenance" text="Última manutenção"/>
         <text name="rms_ws_task_inspection" text="Inspeção"/>
-        <text name="rms_ws_task_overhaul" text="Revisão"/>
+        <text name="rms_ws_task_overhaul" text="Recondicionamento"/>
         <text name="rms_ws_info_no_breakdowns" text="Nenhuma avaria identificada. Uma inspeção identifica as que a máquina ainda não mostra."/>
         <text name="rms_ws_info_warning_unidentified" text="Luz de aviso acesa: avaria por identificar. Uma inspeção identifica-a e depois pode ser reparada."/>
         <text name="rms_ws_faults_none_title" text="Nenhuma avaria identificada"/>
@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Avaria por identificar"/>
         <text name="rms_ws_faults_warning_hint" text="Há uma luz de aviso acesa. Uma inspeção identifica a avaria e depois pode ser reparada."/>
         <text name="rms_ws_reason_repair_unselected" text="Nenhuma avaria assinalada. Assinala em Diagnóstico e orçamento as avarias a reparar."/>
-        <text name="rms_ws_reason_overhaul_none" text="Uma revisão mecânica recupera os sistemas abaixo de 50% de estado. Esta máquina não tem nenhum."/>
+        <text name="rms_ws_reason_overhaul_none" text="Um recondicionamento repara as avarias e as peças gastas. Esta máquina não tem nenhuma: está como nova."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Uma oficina móvel não faz pintura. Faz-se no concessionário."/>
         <text name="rms_ws_reason_refill_dealer" text="Só o concessionário faz o atesto de fluidos. Noutro local, faz-se com o bidão."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Utilize uma oficina equipada."/>
@@ -153,12 +153,12 @@
         <text name="rms_ws_action_inspection" text="Inspeção"/>
         <text name="rms_ws_action_maintenance" text="Manutenção"/>
         <text name="rms_ws_action_repair" text="Reparação"/>
-        <text name="rms_ws_action_overhaul" text="Revisão"/>
+        <text name="rms_ws_action_overhaul" text="Recondicionamento"/>
         <text name="rms_ws_action_refill" text="Atesto"/>
         <text name="rms_ws_action_choice_inspection" text="Inspeção do veículo"/>
         <text name="rms_ws_action_choice_maintenance" text="Manutenção periódica"/>
         <text name="rms_ws_action_choice_repair" text="Reparação de avaria"/>
-        <text name="rms_ws_action_choice_overhaul" text="Revisão mecânica"/>
+        <text name="rms_ws_action_choice_overhaul" text="Recondicionamento"/>
         <text name="rms_ws_action_choice_refill" text="Atesto de fluidos"/>
         <text name="rms_ws_action_choice_bodywork" text="Pintura do veículo"/>
         <text name="rms_ws_action_choice_remap" text="Reprogramação"/>
@@ -204,8 +204,8 @@
         <text name="rms_start_overcranked_message" text="Motor de arranque sobrecarregado: interrompa o arranque e deixe-o arrefecer."/>
         <text name="rms_pto_shaft_bent_message" text="Ângulo do cardã excessivo: vire menos ou desligue a TDF."/>
         <text name="rms_spec_overhaul_partial" text="Parcial"/>
-        <text name="rms_spec_overhaul_standard" text="Padrão"/>
-        <text name="rms_spec_overhaul_full" text="Completa"/>
+        <text name="rms_spec_overhaul_standard" text="Geral"/>
+        <text name="rms_spec_overhaul_full" text="Como novo"/>
         <text name="rms_spec_op_hours_short" text="h"/>
         <text name="rms_spec_this_month" text="Este mês"/>
         <text name="rms_spec_tomorrow_at" text="amanhã às "/>
@@ -259,7 +259,7 @@
         <text name="rms_spec_state_due_soon" text="Em breve"/>
         <text name="rms_spec_state_inspection" text="Inspeção"/>
         <text name="rms_spec_state_maintenance" text="Manutenção"/>
-        <text name="rms_spec_state_overhaul" text="Revisão"/>
+        <text name="rms_spec_state_overhaul" text="Recondicionamento"/>
         <text name="rms_spec_state_bodywork" text="Pintura"/>
         <text name="rms_spec_state_remap" text="Reprogramação do motor"/>
         <text name="rms_spec_state_overdue" text="Atrasada"/>
@@ -283,10 +283,10 @@
         <text name="rms_option_menu_option_one_title_inspection" text="Tipo de inspeção"/>
         <text name="rms_option_menu_option_one_title_maintenance" text="Nível de manutenção"/>
         <text name="rms_option_menu_option_one_title_repair" text="Método de reparação"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Extensão da revisão"/>
+        <text name="rms_option_menu_option_one_title_overhaul" text="Extensão do recondicionamento"/>
         <text name="rms_option_menu_option_two_title_maintenance" text="Qualidade dos consumíveis"/>
         <text name="rms_option_menu_option_two_title_repair" text="Qualidade das peças de substituição"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Sistema a rever"/>
+        <text name="rms_option_menu_option_two_title_overhaul" text="Sistema a recondicionar"/>
         <text name="rms_option_menu_price_text" text="Preço"/>
         <text name="rms_option_menu_warranty_repair_text" text="Reparação ao abrigo da garantia"/>
         <text name="rms_option_menu_lease_service_text" text="Incluído no aluguer"/>
@@ -301,8 +301,8 @@
         <text name="rms_service_program_estimated" text="Programa estimado"/>
         <text name="rms_ws_levels_recommended_for" text="Recomendado para esta máquina"/>
         <text name="rms_ws_levels_interval" text="A cada %s"/>
-        <text name="rms_ws_levels_every_service" text="Em cada revisão"/>
-        <text name="rms_ws_levels_one_service_in" text="1 revisão em cada %d"/>
+        <text name="rms_ws_levels_every_service" text="Em cada manutenção"/>
+        <text name="rms_ws_levels_one_service_in" text="1 manutenção em cada %d"/>
         <text name="rms_ws_levels_duration" text="%s h %s min"/>
         <text name="rms_ws_levels_duration_hours" text="%s h"/>
         <text name="rms_ws_levels_duration_minutes" text="%s min"/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Reparação não coberta no aluguer"/>
         <text name="rms_warranty_overdue" text="manutenção em atraso"/>
         <text name="rms_warranty_impact" text="dano por impacto"/>
-        <text name="rms_warranty_mobile" text="A pagar: mão de obra extra da oficina móvel"/>
         <text name="rms_warranty_remapped" text="Garantia perdida: motor reprogramado"/>
         <text name="rms_warranty_heat" text="sobreaquecimento"/>
         <text name="rms_warranty_low_level" text="nível de óleo demasiado baixo"/>
@@ -409,7 +408,7 @@
         <text name="rms_ws_overhaul_row_systems_detail" text="Recuperados"/>
         <text name="rms_ws_overhaul_systems_one" text="Um à escolha"/>
         <text name="rms_ws_overhaul_systems_all" text="Todos"/>
-        <text name="rms_ws_overhaul_row_condition" text="Estado após a revisão"/>
+        <text name="rms_ws_overhaul_row_condition" text="Estado obtido"/>
         <text name="rms_ws_overhaul_row_condition_detail" text="No mínimo"/>
         <text name="rms_ws_overhaul_row_faults" text="Avarias"/>
         <text name="rms_ws_overhaul_row_faults_detail" text="Identificadas ou não"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Combustível"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Combustível, transmissão e hidráulico"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Combustível e transmissão"/>
-        <text name="rms_ws_overhaul_worn" text="Sistemas abaixo de 50% de estado"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Já atingido"/>
         <text name="rms_ws_paint_row_extent" text="Danos reparados"/>
         <text name="rms_ws_paint_row_extent_detail" text="Parte da pintura danificada"/>
         <text name="rms_ws_paint_extent_up_to" text="Até %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d substituídas"/>
         <text name="rms_ws_repair_around_none" text="Nenhuma"/>
         <text name="rms_ws_quote_labour" text="Mão de obra · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Deslocação"/>
         <text name="rms_ws_quote_parts_fault" text="Peças da avaria · %s"/>
         <text name="rms_ws_quote_preventive" text="Substituição preventiva · %s"/>
-        <text name="rms_ws_quote_supplies" text="Materiais"/>
         <text name="rms_ws_quote_rebuild_engine" text="Recondicionamento do motor · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Recondicionamento da cabeça · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Peças desgastadas · %s"/>
@@ -510,7 +509,7 @@
         <text name="rms_remap_warranty_not_back" text="Não regressa com o software de origem"/>
         <text name="rms_remap_free" text="Gratuito"/>
         <text name="rms_remap_unavailable" text="Reprogramação indisponível"/>
-        <text name="rms_ws_overhaul_unavailable" text="Revisão mecânica indisponível"/>
+        <text name="rms_ws_overhaul_unavailable" text="Recondicionamento indisponível"/>
         <text name="rms_remap_refusal_top" text="Já é o motor mais potente da gama: só um preparador vai além, na oficina da quinta ou móvel."/>
         <text name="rms_remap_refusal_restore_tuner" text="Reprogramado por um preparador: só ele o repõe de origem, na oficina da quinta ou móvel."/>
         <text name="rms_remap_refusal_restore_dealer" text="Reprogramado pelo concessionário: só ele o repõe de origem."/>
@@ -547,9 +546,9 @@
         <text name="rms_report_recommendation_quick_fix" text="Reparações provisórias detetadas: %s. Recomenda-se uma substituição padrão o mais depressa possível."/>
         <text name="rms_report_recommendation_service_due" text="A manutenção aproxima-se. Planeia-a."/>
         <text name="rms_report_recommendation_service_urgent" text="O intervalo de manutenção não foi cumprido. Realiza a manutenção sem demora."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Degradação crítica detetada neste sistema: %s. Realiza uma revisão parcial deste sistema."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Risco de avaria aumentado neste sistema: %s. A revisão %s refaz as suas afinações e reduz esse risco."/>
-        <text name="rms_report_recommendation_overhaul" text="Degradação dos componentes principais detetada. Realiza uma revisão."/>
+        <text name="rms_report_recommendation_system_overhaul" text="Degradação crítica detetada neste sistema: %s. Realiza um recondicionamento parcial deste sistema."/>
+        <text name="rms_report_recommendation_system_preventive_maintenance" text="Risco de avaria aumentado neste sistema: %s. A manutenção %s refaz as suas afinações e reduz esse risco."/>
+        <text name="rms_report_recommendation_overhaul" text="Degradação dos componentes principais detetada. Realiza um recondicionamento."/>
         <text name="rms_report_recommendation_operating_conditions" text="A máquina desgastou-se mais depressa do que o normal. Vê as causas neste relatório."/>
         <text name="rms_report_recommendation_all_ok" text="Nenhuma recomendação especial. O veículo está em condições de funcionamento."/>
         <text name="rms_report_state_not_available" text="N/D"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normal"/>
         <text name="rms_report_wear_no_cause" text="Nenhuma causa relevante"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Filtro de ar entupido"/>
         <text name="rms_report_wear_pull_overload" text="Sobrecarga de tração"/>
         <text name="rms_report_wear_heavy_lift" text="Elevação de cargas pesadas"/>
         <text name="rms_report_wear_hydraulic_use" text="Hidráulica em funcionamento"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Sobreaquecimento do óleo hidráulico"/>
         <text name="rms_report_wear_vibration" text="Vibrações"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtro hidráulico entupido"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Filtro de combustível entupido"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Filtro da transmissão obstruído"/>
         <text name="rms_report_wear_braking" text="Travagem com carga elevada"/>
         <text name="rms_report_wear_terrain_impact" text="Pancadas do terreno"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Motor frio"/>
         <text name="rms_report_wear_engine_overheat" text="Sobreaquecimento do motor"/>
         <text name="rms_report_wear_lugging" text="Motor a forçar em baixa rotação"/>
-        <text name="rms_report_wear_wheel_slip" text="Patinagem das rodas"/>
         <text name="rms_report_wear_drivetrain_windup" text="Tensão na transmissão"/>
         <text name="rms_report_wear_cold_oil" text="Óleo da transmissão frio"/>
         <text name="rms_report_wear_transmission_overheat" text="Sobreaquecimento da transmissão"/>
         <text name="rms_report_wear_wet_weather" text="Tempo húmido"/>
-        <text name="rms_report_wear_cranking" text="Arranques frequentes"/>
         <text name="rms_report_wear_starter_heat" text="Sobreaquecimento do motor de arranque"/>
         <text name="rms_report_wear_steering" text="Viragem com a máquina parada"/>
         <text name="rms_report_wear_park_brake" text="Travão de estacionamento"/>
         <text name="rms_report_wear_low_fuel" text="Pouco combustível"/>
-        <text name="rms_report_wear_idle_deposit" text="Ralenti prolongado"/>
         <text name="rms_report_wear_pto_engagement" text="Engate da TDF"/>
         <text name="rms_report_component_title" text="Componente"/>
         <text name="rms_report_system_condition_transmission" text="Transmissão"/>
@@ -650,7 +646,7 @@
         <text name="rms_air_blower_action_air_filter" text="Limpar o filtro de ar."/>
         <text name="rms_air_blower_action_short" text="Soprar"/>
         <text name="rms_air_blower_already_clean" text="%s: o radiador e o filtro de ar já estão limpos"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: o radiador está limpo. O filtro de ar atingiu o limite da limpeza por sopro. A oficina substitui-o a partir da revisão %s"/>
+        <text name="rms_air_blower_filter_requires_maintenance" text="%s: o radiador está limpo. O filtro de ar atingiu o limite da limpeza por sopro. A oficina substitui-o a partir da manutenção %s"/>
         <text name="rms_air_blower_cleaning_not_require" text="%s não requer limpeza"/>
         <text name="rms_jumper_cables_name" text="Cabos de arranque"/>
         <text name="rms_jumper_cables_function" text="Utilizados para ligar as baterias dos veículos e auxiliar o arranque de motores com a bateria descarregada"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Cabos de arranque ligados a %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="O veículo não é adequado para ligar cabos de arranque"/>
         <text name="rms_jumper_cables_is_too_far" text="%s está muito longe de %s"/>
+        <text name="rms_jumper_cables_reach" text="Cabos de arranque: restam %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Um veículo elétrico não pode ser usado para auxiliar o arranque de um motor de combustão"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Um veículo de 12 V não pode ser ligado a um de 24 V"/>
         <text name="rms_jumper_cables_both_already_connected" text="Os cabos de arranque já estão ligados a %s e %s"/>
@@ -748,7 +745,7 @@
         <text name="rms_inspection_verdict_ok_message" text="Nada a assinalar, a máquina pode sair."/>
         <text name="rms_inspection_verdict_watch_title" text="A vigiar"/>
         <text name="rms_inspection_verdict_watch_message" text="Um ou mais pontos precisam de atenção. A máquina pode continuar a trabalhar; trata deles hoje."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="A máquina pode trabalhar. A oficina substitui o filtro de ar a partir da revisão %s."/>
+        <text name="rms_inspection_verdict_air_filter_service_message" text="A máquina pode trabalhar. A oficina substitui o filtro de ar a partir da manutenção %s."/>
         <text name="rms_inspection_verdict_stop_title" text="Não utilizar"/>
         <text name="rms_inspection_verdict_stop_message" text="Um ponto tem de ser resolvido antes de qualquer utilização. Não ponhas esta máquina a trabalhar neste estado."/>
         <text name="rms_inspection_service_due_in" text="%s em %s"/>
@@ -802,7 +799,7 @@
         <text name="rms_inspection_hint_air_filter_clogging_stage1" text="O filtro de ar está ligeiramente entupido."/>
         <text name="rms_inspection_hint_air_filter_clogging_stage2" text="O filtro de ar está visivelmente entupido."/>
         <text name="rms_inspection_hint_air_filter_clogging_stage3" text="O filtro de ar está fortemente entupido por poeira e detritos."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="O filtro de ar atingiu o limite da limpeza por sopro. A oficina substitui-o a partir da revisão %s."/>
+        <text name="rms_inspection_hint_air_filter_blowout_limit" text="O filtro de ar atingiu o limite da limpeza por sopro. A oficina substitui-o a partir da manutenção %s."/>
         <text name="rms_inspection_hint_unidentified" text="Sintoma de uma avaria não identificada: a oficina identifica-a com uma inspeção ou uma manutenção."/>
         <text name="rms_inspection_hint_alternator_stage3" text="Vestígios de sobreaquecimento e escurecimento de algumas conexões são visíveis perto do alternador."/>
         <text name="rms_inspection_hint_alternator_stage4" text="Vestígios pronunciados de sobreaquecimento e conectores escurecidos são visíveis perto do alternador e dos seus cabos."/>
@@ -889,10 +886,10 @@
         <text name="rms_inspection_hint_fluid_low" text="Abaixo da marca MIN: %s."/>
         <text name="rms_inspection_hint_fluid_very_low" text="Nível muito baixo: %s."/>
         <text name="rms_inspection_hint_fluid_top_up" text="Fazer o atesto com o bidão, ou no concessionário."/>
-        <text name="rms_inspection_hint_service_engine" text="A mudança de óleo do motor está atrasada: o óleo gasto acelera o desgaste do motor e da injeção. Qualquer revisão faz a mudança com os seus filtros."/>
-        <text name="rms_inspection_hint_service_transmission" text="A mudança de óleo da transmissão está atrasada: o óleo gasto acelera o desgaste de tudo o que lubrifica. A revisão recomendada na oficina faz a mudança com o seu filtro."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="A mudança de óleo hidráulico está atrasada: o óleo gasto acelera o desgaste do sistema hidráulico. A revisão recomendada na oficina faz a mudança com o seu filtro."/>
-        <text name="rms_inspection_hint_service_coolant" text="O líquido de arrefecimento tem de ser mudado: gasto, acelera o desgaste do sistema de arrefecimento. A revisão recomendada na oficina substitui-o."/>
+        <text name="rms_inspection_hint_service_engine" text="A mudança de óleo do motor está atrasada: o óleo gasto acelera o desgaste do motor e da injeção. Qualquer manutenção faz a mudança com os seus filtros."/>
+        <text name="rms_inspection_hint_service_transmission" text="A mudança de óleo da transmissão está atrasada: o óleo gasto acelera o desgaste de tudo o que lubrifica. A manutenção recomendada na oficina faz a mudança com o seu filtro."/>
+        <text name="rms_inspection_hint_service_hydraulic" text="A mudança de óleo hidráulico está atrasada: o óleo gasto acelera o desgaste do sistema hidráulico. A manutenção recomendada na oficina faz a mudança com o seu filtro."/>
+        <text name="rms_inspection_hint_service_coolant" text="O líquido de arrefecimento tem de ser mudado: gasto, acelera o desgaste do sistema de arrefecimento. A manutenção recomendada na oficina substitui-o."/>
         <text name="rms_inspection_radiator" text="Radiador"/>
         <text name="rms_inspection_air_filter" text="Filtro de ar"/>
         <text name="rms_inspection_no_suspicious_symptoms" text="Nenhum sintoma suspeito detetado"/>

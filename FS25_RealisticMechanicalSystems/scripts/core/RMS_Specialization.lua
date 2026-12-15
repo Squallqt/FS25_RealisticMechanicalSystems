@@ -113,10 +113,10 @@ RealisticMechanicalSystems.SYSTEMS_ORDER = {
 }
 
 RealisticMechanicalSystems.SERVICE_CLOCKS = {
-    { key = "engine", levelKey = "serviceLevel", intervalFactor = 1, maintenanceType = "STANDARD", circuits = { "engineOil" }, systems = { "engine", "fuel" } },
-    { key = "transmission", levelKey = "transmissionServiceLevel", intervalFactor = 2, maintenanceType = "EXTENDED", circuits = { "transmissionOil" }, systems = { "transmission", "pto" } },
-    { key = "hydraulic", levelKey = "hydraulicServiceLevel", intervalFactor = 2, maintenanceType = "EXTENDED", circuits = { "hydraulicFluid" }, systems = { "hydraulics" } },
-    { key = "coolant", levelKey = "coolantServiceLevel", intervalFactor = 4, maintenanceType = "PREVENTIVE", circuits = { "coolant" }, systems = { "cooling" } }
+    { key = "engine", progressKey = "engineServiceIntervals", intervalFactor = 1, maintenanceType = "STANDARD", circuits = { "engineOil" }, systems = { "engine", "fuel" } },
+    { key = "transmission", progressKey = "transmissionServiceIntervals", intervalFactor = 2, maintenanceType = "EXTENDED", circuits = { "transmissionOil" }, systems = { "transmission", "pto" } },
+    { key = "hydraulic", progressKey = "hydraulicServiceIntervals", intervalFactor = 2, maintenanceType = "EXTENDED", circuits = { "hydraulicFluid" }, systems = { "hydraulics" } },
+    { key = "coolant", progressKey = "coolantServiceIntervals", intervalFactor = 4, maintenanceType = "PREVENTIVE", circuits = { "coolant" }, systems = { "cooling" } }
 }
 
 RealisticMechanicalSystems.SERVICE_CHECKS = { "ACCESSORY_BELT_FAILURE", "HARVEST_DRIVE_BELT_WEAR", "HEADER_DRIVE_BELT_WEAR",
@@ -205,15 +205,15 @@ source(g_currentModDirectory .. "scripts/core/RMS_ElectricDrive.lua")
 -- the short name each wear cause is saved under, system by system
 RealisticMechanicalSystems.FACTOR_STATS_ALIASES = {
     expiredServiceFactor = "sf",
-    motorLoadFactor = "mlf", airFilterCloggingFactor = "aicf", coldMotorFactor = "cmf", hotMotorFactor = "hmf",
-    pullOverloadFactor = "pof", luggingFactor = "lf", wheelSlipFactor = "wsf",
+    motorLoadFactor = "mlf", coldMotorFactor = "cmf", hotMotorFactor = "hmf",
+    pullOverloadFactor = "pof", luggingFactor = "lf",
     drivetrainWindupFactor = "dwf", coldTransFactor = "ctf", hotTransFactor = "hotf",
     heavyLiftFactor = "hlf", operatingFactor = "of", coldOilFactor = "cof", hotOilFactor = "hof", vibFactor = "vf",
     filterBypassFactor = "hfbf", transmissionFilterBypassFactor = "tfbf",
-    highCoolingFactor = "hcf", overheatFactor = "ohf", coldShockFactor = "csf",
-    weatherExposureFactor = "wef", crankingStressFactor = "crf", starterHeatFactor = "shf",
+    overheatFactor = "ohf",
+    weatherExposureFactor = "wef", starterHeatFactor = "shf",
     steerLoadFactor = "slf", brakeMassFactor = "bmf", parkBrakeDragFactor = "pbf", terrainImpactFactor = "tif", lubricationFactor = "lubf",
-    lowFuelStarvationFactor = "lff", coldFuelFactor = "cff", idleDepositFactor = "idf", highPressureFactor = "hpf",
+    fuelDirtFactor = "fdf", fuelFilterBypassFactor = "ffbf", coldFuelFactor = "cff", highPressureFactor = "hpf",
     deepDischargeFactor = "ddf", batteryHeatFactor = "bhf",
     ptoLoadFactor = "plf", ptoEngagementFactor = "pef", ptoRaisedFactor = "prf",
     harvestEffortFactor = "hef", harvestGrainFactor = "hgf", harvestStrawFactor = "hsf", harvestStoneFactor = "hstf",
@@ -319,7 +319,7 @@ RealisticMechanicalSystems.getSafeMissionTimeScale = getSafeMissionTimeScale
 local SYSTEM_SYNC_EPSILON = 0.001
 local OVERLOAD_FACTOR_ALIASES_BY_SYSTEM = {
     engine = { "mlf", "hmf", "lf" },
-    transmission = { "pof", "lf", "wsf", "hotf" },
+    transmission = { "pof", "lf", "hotf" },
     harvest = { "hef" }
 }
 
@@ -448,8 +448,8 @@ local function getSyncGroups()
             watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity"), watch("isStarterHot") } },
         { group = GROUP.FIELDCARE, watches = fieldcare },
         { group = GROUP.WEAR, watches = {
-            watch("serviceLevel", 0.001), watch("transmissionServiceLevel", 0.001), watch("coolantServiceLevel", 0.001),
-            watch("hydraulicServiceLevel", 0.001), mapText("serviceCalendar"), mapText("partWarranty"), mapText("usedPartWarranty"),
+            watch("engineServiceIntervals", 0.001), watch("transmissionServiceIntervals", 0.001), watch("coolantServiceIntervals", 0.001),
+            watch("hydraulicServiceIntervals", 0.001), mapText("serviceCalendar"), mapText("partWarranty"), mapText("usedPartWarranty"),
             watch("warrantyPlan"), watch("warrantyVoided"), watch("remapMotor"), watch("remapAge"), watch("remapByDealer"), watch("conditionLevel", 0.001),
             watch("isHeaderSlipping"), watch("isPtoShaftBent"),
             { read = readSystemsSync, hasMoved = haveSystemsMoved } } },
@@ -558,10 +558,10 @@ end
 -- savegame attributes of a vehicle: name, type, content, default
 local SAVEGAME_ATTRIBUTES = {
     { "userExclusion", "BOOL", "User decision overriding the automatic exclusion, absent when the user has no opinion" },
-    { "service", "FLOAT", "Engine oil service clock, 1 just serviced" },
-    { "transmissionService", "FLOAT", "Transmission and hydraulic oil service level" },
-    { "coolantService", "FLOAT", "Coolant service level" },
-    { "hydraulicService", "FLOAT", "Separate hydraulic oil service level" },
+    { "engineServiceIntervals", "FLOAT", "Intervals the engine oil clock has run, 0 just serviced" },
+    { "transmissionServiceIntervals", "FLOAT", "Intervals the transmission oil clock has run" },
+    { "coolantServiceIntervals", "FLOAT", "Intervals the coolant clock has run" },
+    { "hydraulicServiceIntervals", "FLOAT", "Intervals the separate hydraulic oil clock has run" },
     { "serviceCalendar", "STRING", "Calendar start ages by service circuit" },
     { "warrantyPlan", "INT", "Factory warranty plan" },
     { "partWarranty", "STRING", "Dealer part warranty expiry ages" },
@@ -617,8 +617,8 @@ local SAVEGAME_ATTRIBUTES = {
     { "pendingProgressStepIndex", "INT", "Step the running service is at" },
     { "pendingProgressTotalTime", "FLOAT", "Length of the running service, in ms" },
     { "pendingProgressElapsedTime", "FLOAT", "Time the running service has run, in ms" },
-    { "pendingServiceClockStart", "STRING", "Service clock levels at the start of the running service" },
-    { "pendingServiceClockTarget", "STRING", "Service clock levels the running service restores" },
+    { "pendingServiceIntervalsStart", "STRING", "Intervals of the service clocks at the start of the running service" },
+    { "pendingServiceIntervalsTarget", "STRING", "Intervals of the service clocks the running service restores" },
     { "partWear", "STRING", "Wear of each part" },
     { "partCauses", "STRING", "Wear each cause put on each part since it was fitted" },
     { "partAbuse", "STRING", "Abuse that last wore each part, refusing its warranty" },
@@ -658,7 +658,6 @@ local LOG_CONDITION_ATTRIBUTES = {
     { "odometerKilometers", "FLOAT", "Odometer Reading (km)" },
     { "age", "FLOAT", "Age of the machine in months" },
     { "condition", "FLOAT", "Overall condition" },
-    { "service", "FLOAT", "Service level of a log without serviceProgress, read once" },
     { "serviceProgress", "FLOAT", "Intervals the most advanced service clock had run" },
     { "activeBreakdowns", "STRING", "Breakdowns on the machine, encoded" },
     { "selectedBreakdowns", "STRING", "Breakdowns chosen for repair" },
@@ -720,6 +719,7 @@ function RealisticMechanicalSystems.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLeaveVehicle", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onDeactivate", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onUpdate", RealisticMechanicalSystems)
+    SpecializationUtil.registerEventListener(vehicleType, "onUpdateTick", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onPostUpdate", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onStartMotor", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onStopMotor", RealisticMechanicalSystems)
@@ -772,7 +772,6 @@ end
 -- @param table vehicleType vehicle type
 function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "rmsUpdate", RealisticMechanicalSystems.rmsUpdate)
-    SpecializationUtil.registerFunction(vehicleType, "updateVehicleStateSnapshot", RealisticMechanicalSystems.updateVehicleStateSnapshot)
     SpecializationUtil.registerFunction(vehicleType, "setRMSUserExcluded", RealisticMechanicalSystems.setRMSUserExcluded)
 
     -- only crab steering registers the articulation hook
@@ -979,15 +978,15 @@ function RealisticMechanicalSystems.resetTripMeter(vehicle, noEventSend)
     RMS_TripResetEvent.sendEvent(vehicle, noEventSend)
 end
 
----Returns the hours an owner of a care runs a clock between services, and its drop per hour
+---Returns the hours an owner of a care runs a clock between services, and the hours of its interval
 -- @param table clock service clock
 -- @param string care care of the owner
 -- @return float period hours between services
--- @return float drop drop of the clock per hour
+-- @return float interval hours of an interval of the clock
 local function getOwnerServicePeriod(clock, care)
-    local C = RMS_Config.CORE
-    local drop = C.BASE_SERVICE_WEAR / clock.intervalFactor
-    return C.USED_VEHICLE_HISTORY.OWNERS[care].serviceIntervals * (1 - C.SERVICE_EXPIRED_THRESHOLD) / drop, drop
+    local C = RMS_Config.MACHINE
+    local interval = C.SERVICE_INTERVAL_HOURS * clock.intervalFactor
+    return C.USED_VEHICLE_HISTORY.OWNERS[care].serviceIntervals * interval, interval
 end
 
 ---Returns the causes that wear a machine beyond the normal rate under an owner of a care
@@ -995,7 +994,7 @@ end
 -- @param string care care of the owner
 -- @return table causes wear rate by cause alias, by system
 local function getHistoryCauses(vehicle, care)
-    local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
+    local history = RMS_Config.MACHINE.USED_VEHICLE_HISTORY
     local owner = history.OWNERS[care]
     local causes = {}
     for systemKey in pairs(history.BASE_RATES) do
@@ -1003,9 +1002,6 @@ local function getHistoryCauses(vehicle, care)
         for alias, value in pairs(history.WORK_CAUSES[systemKey] or {}) do
             causes[systemKey][alias] = value
         end
-    end
-    if RMS_Breakdowns.BreakdownRegistry.AIRFILTER_CLOGGING.isApplicable(vehicle) then
-        causes.engine.aicf = owner.airFilterWear
     end
     if vehicle.spec_RealisticMechanicalSystems.isVehicleNeedLubricate then
         causes.chassis.lubf = owner.greasingWear
@@ -1026,8 +1022,8 @@ end
 -- @param float hours operating hours
 -- @return table factorStats wear statistics by system
 function RealisticMechanicalSystems.getHistoryStats(vehicle, care, hours)
-    local C, spec = RMS_Config.CORE, vehicle.spec_RealisticMechanicalSystems
-    local scale = hours * C.BASE_SYSTEMS_WEAR / spec.reliability
+    local C, spec = RMS_Config.MACHINE, vehicle.spec_RealisticMechanicalSystems
+    local scale = hours / C.LIFE_METER_HOURS / spec.reliability
     local factorStats = {}
     for systemKey, causes in pairs(getHistoryCauses(vehicle, care)) do
         local stats = { total = 0 }
@@ -1051,7 +1047,7 @@ end
 -- @param string partId part
 -- @return float rate wear per hour
 local function getHistoryWearRate(spec, causes, systemKey, index, partId)
-    local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
+    local history = RMS_Config.MACHINE.USED_VEHICLE_HISTORY
     local entry = RMS_Breakdowns.BreakdownRegistry[partId]
     local baseShare = 1
     if entry.wearsByCausesOnly then
@@ -1064,14 +1060,14 @@ local function getHistoryWearRate(spec, causes, systemKey, index, partId)
     for alias, value in pairs(causes[systemKey]) do
         rate = rate + value * (shares[alias] ~= nil and shares[alias][index] or baseShare)
     end
-    return rate * RMS_Config.CORE.BASE_SYSTEMS_WEAR / spec.reliability
+    return rate / RMS_Config.MACHINE.LIFE_METER_HOURS / spec.reliability
 end
 
 ---Draws the life of a part from its component law
 -- @param string partId part
 -- @return float life life in part wear
 local function drawPartLife(partId)
-    local C = RMS_Config.CORE
+    local C = RMS_Config.MACHINE
     local life = C.COMPONENT_LIVES[RMS_Breakdowns.BreakdownRegistry[partId].component]
     return life.scale / C.MACHINE_LIFE_HOURS * (-math.log(1 - math.random())) ^ (1 / life.shape)
 end
@@ -1094,8 +1090,8 @@ end
 -- @param string partId part
 -- @return float wear wear since its last failure
 function RealisticMechanicalSystems.getUnrecordedLitPartWear(vehicle, partId)
-    local C = RMS_Config.CORE
-    local wear = vehicle:getOperatingTime() / 3600000 * C.USED_VEHICLE_HISTORY.LIT_SHARE * C.BASE_SYSTEMS_WEAR
+    local C = RMS_Config.MACHINE
+    local wear = vehicle:getOperatingTime() / 3600000 * C.USED_VEHICLE_HISTORY.LIT_SHARE / C.LIFE_METER_HOURS
         / vehicle.spec_RealisticMechanicalSystems.reliability
     local life = drawPartLife(partId)
     while wear > life do
@@ -1128,14 +1124,14 @@ end
 -- @param boolean withBreakdowns false for a contract machine, lent in working order
 function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBreakdowns)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.CORE
+    local C = RMS_Config.MACHINE
     local hours = vehicle:getOperatingTime() / 3600000
 
     local sinceService, preventivePeriod = hours, math.huge
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        local period, drop = getOwnerServicePeriod(clock, care)
+        local period, interval = getOwnerServicePeriod(clock, care)
         local since = hours % period
-        spec[clock.levelKey] = 1 - drop * since
+        spec[clock.progressKey] = since / interval
         if clock.key == "engine" then
             sinceService = since
         end
@@ -1363,6 +1359,7 @@ local function registerVehicle(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     RMS_Main.vehicles[vehicle.uniqueId] = vehicle
     RMS_Main.numVehicles = RMS_Main.numVehicles + 1
+    spec.roundStepTime = RMS_Main.roundTime
     spec.reliability = RealisticMechanicalSystems.getBrandReliability(vehicle)
 
     local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
@@ -1398,18 +1395,17 @@ local function syncColdEngineEffect(vehicle)
     setBreakdownPresent(vehicle, "COLD_ENGINE", spec.rawEngineTemperature <= -10)
 end
 
----Stages the air filter breakdown, a third of the threshold apart
+---Stages the air filter breakdown by its clogging
 -- @param table vehicle vehicle
 local function syncAirFilterCloggingEffect(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if not vehicle.isServer then
         return
     end
-    local threshold = RMS_Config.FIELD_CARE.AIR_FILTER_BREAKDOWN_THRESHOLD
     local stage = 0
-    for step = 0, 2 do
-        if spec.airFilterClogging > threshold + threshold / 3 * step then
-            stage = step + 1
+    for index, clogging in ipairs(RMS_Config.UPKEEP.AIR_FILTER_STAGES) do
+        if spec.airFilterClogging >= clogging then
+            stage = index
         end
     end
     setBreakdownStage(vehicle, "AIRFILTER_CLOGGING", stage)
@@ -1449,16 +1445,16 @@ end
 -- @return float stress extra wear, 0 when warm, stopped or driven by a helper
 local function getColdEngineStress(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.ENGINE
     local engineTemperature = spec.rawEngineTemperature
 
     if not vehicle:getIsMotorStarted()
             or vehicle:getIsAIActive()
-            or engineTemperature >= C.COLD_MOTOR_TEMP_THRESHOLD then
+            or engineTemperature >= C.COLD_TEMPERATURE then
         return 0
     end
-    local below = C.COLD_MOTOR_TEMP_THRESHOLD - math.max(engineTemperature, C.COLD_MOTOR_MEASURED_MIN)
-    return math.exp(C.COLD_MOTOR_WEAR_SLOPE * below) - 1
+    local below = C.COLD_TEMPERATURE - math.max(engineTemperature, C.COLD_MEASURED_MIN)
+    return math.exp(C.COLD_WEAR_SLOPE * below) - 1
 end
 RealisticMechanicalSystems.getColdEngineStress = getColdEngineStress
 
@@ -1470,12 +1466,12 @@ local BLINKING_WARNING_REPEAT_MS = 180000
 -- @param table spec RMS specialization of the vehicle
 -- @return string? message l10n key, nil without a warning
 local function getThermalWarning(vehicle, spec)
-    local ENGINE = RMS_Config.CORE.ENGINE_FACTOR_DATA
-    if spec.engineTemperature >= ENGINE.OVERHEAT_MOTOR_WARNING and RMS_Utils.getMotorLoad(vehicle) > ENGINE.OVERHEAT_MOTOR_WARNING_LOAD then
+    local ENGINE = RMS_Config.SYSTEMS.ENGINE
+    if spec.engineTemperature >= ENGINE.HOT_WARNING and RMS_Utils.getMotorLoad(vehicle) > ENGINE.HOT_WARNING_LOAD then
         return "rms_spec_overheat_engine_message"
     end
     -- the first gearbox alert, before its oil lamp
-    if spec.transmissionTemperature >= RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING then
+    if spec.transmissionTemperature >= RMS_Config.SYSTEMS.TRANSMISSION.HOT_WARNING then
         return "rms_spec_overheat_transmission_message"
     end
     return RealisticMechanicalSystems.getIsHydraulicOilHot(vehicle) and "rms_spec_overheat_hydraulic_message" or nil
@@ -1564,7 +1560,7 @@ end
 -- @param float dt time of the step (ms)
 local function updateOverloadLevel(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local CORE = RMS_Config.CORE
+    local CORE = RMS_Config.MACHINE
     local isRunning = vehicle:getIsMotorStarted()
     local lastStress = spec.lastOverloadStress
 
@@ -1581,7 +1577,7 @@ local function updateOverloadLevel(vehicle, dt)
         end
         lastStress[systemName] = stress
     end
-    spec.overloadLevel = highestRate / (CORE.OVERLOAD_WEAR_RATE * CORE.BASE_SYSTEMS_WEAR / CORE.REFERENCE_SYSTEMS_WEAR)
+    spec.overloadLevel = highestRate * CORE.LIFE_METER_HOURS * CORE.REFERENCE_SYSTEMS_WEAR / CORE.OVERLOAD_WEAR_RATE
 end
 
 ---
@@ -1596,7 +1592,9 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     RMS_Thermal.shareEngineTemperature(self)
     RMS_Bodywork.syncPreview(self)
 
-    self:updateVehicleStateSnapshot(dt)
+    if self.isServer then
+        RealisticMechanicalSystems.updateDynamicMotorLoad(self, dt)
+    end
     RealisticMechanicalSystems.updateEngineLugging(self)
     if self.isServer then
         RMS_Steering.updateTerrainImpacts(self, dt)
@@ -1605,7 +1603,7 @@ function RealisticMechanicalSystems:onUpdate(dt, ...)
     RMS_Start.update(self, dt)
     RMS_Breakdowns.updateStarter(self, dt)
 
-    local updateDelay = RMS_Config.ON_UPDATE_DELAY
+    local updateDelay = RMS_Config.UPDATE_STEP_MS
     spec.onUpdateTimer = spec.onUpdateTimer + dt
 
     if spec.onUpdateTimer < updateDelay then
@@ -1958,7 +1956,8 @@ end
 -- @return float reliability multiplier, 1 for a brand without one
 function RealisticMechanicalSystems.getBrandReliability(vehicle, storeItem)
     local brandIndex = vehicle ~= nil and vehicle:getBrand() or storeItem.brandIndex
-    return RMS_Config.BRANDS[g_brandManager:getBrandByIndex(brandIndex).name] or 1.0
+    local index = RMS_Config.BRAND_RELIABILITY[g_brandManager:getBrandByIndex(brandIndex).name]
+    return index ~= nil and index / RMS_Config.BRAND_RELIABILITY_MEAN or 1
 end
 
 source(g_currentModDirectory .. "scripts/core/RMS_SpecSaveLoad.lua")

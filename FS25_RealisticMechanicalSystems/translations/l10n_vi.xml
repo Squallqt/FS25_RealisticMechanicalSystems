@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Cần xác định hỏng hóc"/>
         <text name="rms_ws_faults_warning_hint" text="Đèn cảnh báo đang sáng. Kiểm tra sẽ xác định hỏng hóc, sau đó có thể sửa chữa."/>
         <text name="rms_ws_reason_repair_unselected" text="Chưa đánh dấu hỏng hóc nào. Hãy đánh dấu các hỏng hóc cần sửa trong Chẩn đoán và báo giá."/>
-        <text name="rms_ws_reason_overhaul_none" text="Đại tu cơ khí phục hồi các hệ thống dưới 50% tình trạng. Máy này không có hệ thống nào như vậy."/>
+        <text name="rms_ws_reason_overhaul_none" text="Đại tu cơ khí sửa các hỏng hóc và bộ phận bị mòn. Máy này không có hỏng hóc hay bộ phận bị mòn nào: tình trạng như mới."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Xưởng lưu động không sơn xe. Việc sơn xe được thực hiện tại đại lý."/>
         <text name="rms_ws_reason_refill_dealer" text="Chỉ đại lý mới bổ sung chất lỏng. Ở nơi khác, việc này được thực hiện bằng bình."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Hãy dùng xưởng có đủ thiết bị."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Không bảo hành sửa chữa xe thuê"/>
         <text name="rms_warranty_overdue" text="bảo dưỡng quá hạn"/>
         <text name="rms_warranty_impact" text="hư hỏng do va chạm"/>
-        <text name="rms_warranty_mobile" text="Bạn trả thêm chi phí nhân công của xưởng lưu động"/>
         <text name="rms_warranty_remapped" text="Mất bảo hành: động cơ đã tinh chỉnh"/>
         <text name="rms_warranty_heat" text="quá nhiệt"/>
         <text name="rms_warranty_low_level" text="mức dầu quá thấp"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Nhiên liệu"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Nhiên liệu, truyền động và thủy lực"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Nhiên liệu và truyền động"/>
-        <text name="rms_ws_overhaul_worn" text="Hệ thống dưới 50% tình trạng"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Đã đạt"/>
         <text name="rms_ws_paint_row_extent" text="Hư hại sơn được sửa"/>
         <text name="rms_ws_paint_row_extent_detail" text="Phần sơn bị hư hại"/>
         <text name="rms_ws_paint_extent_up_to" text="Tối đa %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="Đã thay %d"/>
         <text name="rms_ws_repair_around_none" text="Không có"/>
         <text name="rms_ws_quote_labour" text="Nhân công · %s giờ"/>
+        <text name="rms_ws_quote_call_out" text="Phí di chuyển"/>
         <text name="rms_ws_quote_parts_fault" text="Phụ tùng của hỏng hóc · %s"/>
         <text name="rms_ws_quote_preventive" text="Thay thế phòng ngừa · %s"/>
-        <text name="rms_ws_quote_supplies" text="Vật tư"/>
         <text name="rms_ws_quote_rebuild_engine" text="Đại tu động cơ · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Đại tu nắp quy lát · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Bộ phận hao mòn · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Bình thường"/>
         <text name="rms_report_wear_no_cause" text="Không có nguyên nhân đáng kể"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Bộ lọc không khí bị tắc"/>
         <text name="rms_report_wear_pull_overload" text="Quá tải lực kéo"/>
         <text name="rms_report_wear_heavy_lift" text="Nâng tải nặng"/>
         <text name="rms_report_wear_hydraulic_use" text="Thủy lực đang hoạt động"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Dầu thủy lực quá nhiệt"/>
         <text name="rms_report_wear_vibration" text="Rung động"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Bộ lọc thủy lực bị tắc"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Bộ lọc nhiên liệu bị tắc"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Bộ lọc truyền động bị tắc"/>
         <text name="rms_report_wear_braking" text="Phanh khi chở nặng"/>
         <text name="rms_report_wear_terrain_impact" text="Va đập địa hình"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Động cơ nguội"/>
         <text name="rms_report_wear_engine_overheat" text="Động cơ quá nhiệt"/>
         <text name="rms_report_wear_lugging" text="Động cơ ì ở vòng tua thấp"/>
-        <text name="rms_report_wear_wheel_slip" text="Trượt bánh"/>
         <text name="rms_report_wear_drivetrain_windup" text="Ứng suất hệ truyền động"/>
         <text name="rms_report_wear_cold_oil" text="Dầu hộp số nguội"/>
         <text name="rms_report_wear_transmission_overheat" text="Hộp số quá nhiệt"/>
         <text name="rms_report_wear_wet_weather" text="Thời tiết ẩm ướt"/>
-        <text name="rms_report_wear_cranking" text="Khởi động thường xuyên"/>
         <text name="rms_report_wear_starter_heat" text="Máy khởi động quá nhiệt"/>
         <text name="rms_report_wear_steering" text="Đánh lái khi đứng yên"/>
         <text name="rms_report_wear_park_brake" text="Phanh đỗ"/>
         <text name="rms_report_wear_low_fuel" text="Nhiên liệu dự trữ"/>
-        <text name="rms_report_wear_idle_deposit" text="Chạy không tải kéo dài"/>
         <text name="rms_report_wear_pto_engagement" text="Gài PTO"/>
         <text name="rms_report_component_title" text="Bộ phận"/>
         <text name="rms_report_system_condition_transmission" text="Hộp số"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Cáp kích bình đã kết nối với %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Xe không phù hợp để kết nối cáp kích bình"/>
         <text name="rms_jumper_cables_is_too_far" text="%s ở quá xa %s"/>
+        <text name="rms_jumper_cables_reach" text="Cáp kích bình: còn %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Xe điện không thể dùng để khởi động động cơ đốt trong"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Không thể nối xe 12 V với xe 24 V"/>
         <text name="rms_jumper_cables_both_already_connected" text="Cáp kích bình đã kết nối với %s và %s"/>

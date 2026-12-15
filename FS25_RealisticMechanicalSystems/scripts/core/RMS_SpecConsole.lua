@@ -179,7 +179,7 @@ function RealisticMechanicalSystems.ConsoleCommands:addBreakdown(rawArgs, rawArg
 
     local filter = RMS_Consumables.getFilterOfBreakdown(breakdownId)
     if filter ~= nil then
-        vehicle.spec_RealisticMechanicalSystems[filter.stateKey] = RMS_Config.FIELD_CARE.FILTER_STAGE_THRESHOLDS[stage]
+        vehicle.spec_RealisticMechanicalSystems[filter.stateKey] = RMS_Config.UPKEEP.FILTER_STAGE_THRESHOLDS[stage]
         RMS_Consumables.syncFilterBreakdowns(vehicle)
     else
         vehicle:addBreakdown(breakdownId, { stage = stage, branch = branch })
@@ -380,7 +380,7 @@ function RealisticMechanicalSystems.ConsoleCommands:setPartWear(rawArgs, rawArgT
         value, RMS_Utils.getPartRiskRatio(partId, value)))
 end
 
----Sets the service clocks, usage rms_setService [0-1] [clock]
+---Sets the intervals the service clocks have run, usage rms_setService [intervals] [clock]
 -- @param string? rawArgs level
 -- @param string? rawArgTwo clock
 function RealisticMechanicalSystems.ConsoleCommands:setService(rawArgs, rawArgTwo)
@@ -390,9 +390,9 @@ function RealisticMechanicalSystems.ConsoleCommands:setService(rawArgs, rawArgTw
     end
     local args = parseArguments(rawArgs, rawArgTwo)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local value = args[1] == nil and 1.0 or tonumber(args[1])
-    if value == nil or value < 0 or value > 1 then
-        print("RMS Error: Invalid value. Please provide a number between 0.0 and 1.0.")
+    local value = args[1] == nil and 0 or tonumber(args[1])
+    if value == nil or value < 0 then
+        print("RMS Error: Invalid value. Please provide the intervals run, 0 or more.")
         return
     end
 
@@ -400,7 +400,7 @@ function RealisticMechanicalSystems.ConsoleCommands:setService(rawArgs, rawArgTw
     local setClockKeys = {}
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         if clockKey == nil or clock.key == clockKey then
-            spec[clock.levelKey] = value
+            spec[clock.progressKey] = value
             table.insert(setClockKeys, clock.key)
         end
     end
@@ -471,7 +471,7 @@ function RealisticMechanicalSystems.ConsoleCommands:setClogging(rawArgs, rawArgT
     end
     if spec.isVehicleNeedBlowOut and not spec.isElectricVehicle and part ~= "radiator" then
         spec.airFilterClogging = value
-        spec.airFilterResidue = value * RMS_Config.FIELD_CARE.AIR_FILTER_BLOWOUT_RESIDUE_SHARE
+        spec.airFilterResidue = value * RMS_Config.UPKEEP.AIR_FILTER_BLOWOUT_RESIDUE_SHARE
         table.insert(names, "air filter")
     end
     if #names == 0 then
@@ -514,7 +514,7 @@ addConsoleCommand("rms_advanceBreakdown", "Changes breakdown stages. Usage: rms_
 addConsoleCommand("rms_setCondition", "Sets condition for all enabled systems. Usage: rms_setCondition [0.0-1.0]", "setCondition", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_setPartWear", "Sets the wear of one part, 1.0 being the life of the machine. Usage: rms_setPartWear [breakdown id] [wear]", "setPartWear",
     RealisticMechanicalSystems.ConsoleCommands)
-addConsoleCommand("rms_setService", "Sets vehicle service clocks. Usage: rms_setService [0.0-1.0] [engine|transmission|hydraulic|coolant]",
+addConsoleCommand("rms_setService", "Sets the intervals vehicle service clocks have run. Usage: rms_setService [intervals] [engine|transmission|hydraulic|coolant]",
     "setService", RealisticMechanicalSystems.ConsoleCommands)
 addConsoleCommand("rms_setGreasing", "Sets the greasing interval left of the vehicle and its implements, 0 making every grease point due. Usage: rms_setGreasing [0.0-1.0]", "setGreasing",
     RealisticMechanicalSystems.ConsoleCommands)

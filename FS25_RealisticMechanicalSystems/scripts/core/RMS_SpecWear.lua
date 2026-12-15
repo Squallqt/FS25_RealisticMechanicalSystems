@@ -35,7 +35,7 @@ RealisticMechanicalSystems.refreshSystemCondition = refreshSystemCondition
 -- @param table spec RMS specialization of the vehicle
 -- @return float condition condition
 function RealisticMechanicalSystems.getWeightedCondition(spec)
-    local weights = RMS_Config.CORE.SYSTEM_WEIGHTS
+    local weights = RMS_Config.MACHINE.CONDITION_SHARES
     local weighted, totalWeight = 0, 0
     for systemKey, system in pairs(spec.systems) do
         if system.enabled then
@@ -93,7 +93,7 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle, isLoading)
             end
             for _, alias in ipairs(causes.secondary) do
                 weights[alias] = weights[alias] or {}
-                weights[alias][index] = RMS_Config.CORE.SECONDARY_CAUSE_SHARE
+                weights[alias][index] = RMS_Config.MACHINE.SECONDARY_CAUSE_SHARE
             end
             spec.partWear[partId] = recordedWear[partId]
             if spec.partWear[partId] == nil then
@@ -135,13 +135,13 @@ local function getServiceWear(systemKey, intervals, C)
     if intervals <= 1 then
         return 0
     end
-    local knee = RMS_Config.CORE.SERVICE_EXPIRED_KNEE[systemKey]
+    local knee = RMS_Config.MACHINE.OVERDUE_SERVICE_KNEE[systemKey]
     if knee == nil then
-        return math.min((intervals - 1) * C.SERVICE_EXPIRED_MULTIPLIER, C.SERVICE_EXPIRED_MAX)
+        return math.min((intervals - 1) * C.OVERDUE_SERVICE_WEAR, C.OVERDUE_SERVICE_WEAR_MAX)
     end
     local severity = math.clamp((intervals - knee[1]) / (knee[2] - knee[1]), 0, 1)
-    local doublings = math.max(intervals - knee[2], 0) / RMS_Config.CORE.SERVICE_EXPIRED_DOUBLING
-    return math.min(severity * C.SERVICE_EXPIRED_MULTIPLIER * 2 ^ doublings, C.SERVICE_EXPIRED_MAX)
+    local doublings = math.max(intervals - knee[2], 0) / RMS_Config.MACHINE.OVERDUE_SERVICE_DOUBLING
+    return math.min(severity * C.OVERDUE_SERVICE_WEAR * 2 ^ doublings, C.OVERDUE_SERVICE_WEAR_MAX)
 end
 
 ---Returns the wear an overdue service adds to a system
@@ -167,8 +167,8 @@ local MEAN_SERVICE_STEPS = 100
 -- @param float intervals intervals run at each service
 -- @return float factor extra wear, 0 for a system its service does not wear
 function RealisticMechanicalSystems.getMeanServiceWear(systemKey, intervals)
-    local C = RMS_Config.CORE[string.upper(systemKey) .. "_FACTOR_DATA"]
-    if C.SERVICE_EXPIRED_MULTIPLIER == nil then
+    local C = RMS_Config.SYSTEMS[string.upper(systemKey)]
+    if C.OVERDUE_SERVICE_WEAR == nil then
         return 0
     end
     local total = 0
@@ -183,7 +183,7 @@ end
 -- @param string stateKey field of the clogging of the filter
 -- @return boolean isBypassed true past its bypass
 local function getIsFilterBypassed(spec, stateKey)
-    return RMS_Consumables.getFilterStage(spec[stateKey]) >= RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.FILTER_BYPASS_STAGE
+    return RMS_Consumables.getFilterStage(spec[stateKey]) >= RMS_Config.SYSTEMS.HYDRAULICS.FILTER_BYPASS_STAGE
 end
 
 ---Returns the wear a filter bypass adds: a clogged filter opens it, a defective one lets dirt pass
@@ -198,21 +198,21 @@ local function getFilterBypassFactor(vehicle, wearRate, stateKey)
         and (defective == nil or defective.stateKey ~= stateKey) then
         return 0
     end
-    return wearRate * RMS_Config.CORE.HYDRAULICS_FACTOR_DATA.FILTER_BYPASS_MULTIPLIER
+    return wearRate * RMS_Config.SYSTEMS.HYDRAULICS.FILTER_BYPASS_MULTIPLIER
 end
 
----Runs the hourly service clocks down while the engine runs
+---Runs the hourly service clocks while the engine runs, past their due date as far as they run
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateServiceLevel(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    if isMissionVehicle(self) then
+    if isMissionVehicle(self) or not self:getIsMotorStarted() then
         return
     end
 
-    local hourlyWear = self:getIsMotorStarted() and RMS_Config.CORE.BASE_SERVICE_WEAR or 0
+    local hours = dt / 3600000
     for _, clock in ipairs(self:getServiceClocks()) do
         local oilShare = clock.key == "engine" and RMS_Fluids.getEngineOilIntervalShare(self) or 1
-        spec[clock.levelKey] = math.max(spec[clock.levelKey] - hourlyWear / clock.intervalFactor / oilShare / 3600000 * dt, 0)
+        spec[clock.progressKey] = spec[clock.progressKey] + hours / (RMS_Config.MACHINE.SERVICE_INTERVAL_HOURS * clock.intervalFactor * oilShare)
     end
 end
 
@@ -235,24 +235,24 @@ local CAUSE_ABUSES = {
     hmf = getHeatAbuse,
     ohf = getHeatAbuse,
     hotf = function(_, spec)
-        return spec.transmissionTemperature >= RMS_Config.CORE.TRANSMISSION_FACTOR_DATA.OVERHEAT_TRANSMISSION_WARNING
+        return spec.transmissionTemperature >= RMS_Config.SYSTEMS.TRANSMISSION.HOT_WARNING
             and "heat" or nil
     end,
     pbf = function() return "park_brake" end,
     shf = function(vehicle) return RMS_Electrical.getIsStarterOverheated(vehicle) and "starter" or nil end,
     hstf = function() return "stones" end,
     dwf = function(vehicle) return RMS_Drivetrain.getIsWindupChosen(vehicle) and "windup" or nil end,
-    aicf = function() return "filter" end,
     -- a defective filter wears unwarned: only a clogged one is abuse
     hfbf = function(_, spec) return getIsFilterBypassed(spec, "hydraulicFilterClogging") and "filter" or nil end,
     tfbf = function(_, spec) return getIsFilterBypassed(spec, "transmissionFilterClogging") and "filter" or nil end,
+    ffbf = function() return "filter" end,
     bmf = function() return "trailer" end,
 }
 
 ---Marks the parts a cause wears with an abuse, refusing their warranty
 -- @param table vehicle vehicle
 -- @param string systemKey key of the system
--- @param string alias cause
+-- @param string? alias cause, nil for every part the system wears
 -- @param string abuse one of WARRANTY_ABUSES
 function RealisticMechanicalSystems.markCauseAbuse(vehicle, systemKey, alias, abuse)
     local spec = vehicle.spec_RealisticMechanicalSystems
@@ -363,7 +363,7 @@ end
 function RealisticMechanicalSystems:updateSystemWear(dt, systemKey, wearRate, factors)
     local spec = self.spec_RealisticMechanicalSystems
     local reliability = spec.reliability
-    local dtMultiplier = RMS_Config.CORE.BASE_SYSTEMS_WEAR / (60 * 60 * 1000) * dt
+    local dtMultiplier = dt / (60 * 60 * 1000) / RMS_Config.MACHINE.LIFE_METER_HOURS
     local isLent = isMissionVehicle(self)
     -- a lent machine does not wear; helpers ease off on its causes
     local scale = isLent and 0 or RMS_Fluids.getSystemWearMultiplier(self, systemKey) / reliability * dtMultiplier
@@ -442,7 +442,7 @@ function RealisticMechanicalSystems:applyInstantDamageToSystem(system, damageAmo
     local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, system)
     local alias = RealisticMechanicalSystems.FACTOR_STATS_ALIASES[factorName]
     local shares = spec.partCauseShares[systemKey][alias]
-    local damage = damageAmount * RMS_Config.CORE.BASE_SYSTEMS_WEAR * RMS_Config.CORE.MACHINE_LIFE_HOURS
+    local damage = damageAmount * RMS_Utils.getWorkHours(1)
 
     local parts, totalDamage = spec.systemParts[systemKey], 0
     for index, partId in ipairs(parts) do
@@ -504,6 +504,21 @@ local function scaleWear(wear, multiplier)
     end
 end
 
+---Returns the value of a cause that wears the parts it reaches most at a rate
+-- @param table spec RMS specialization of the vehicle
+-- @param string systemKey key of the system
+-- @param string name cause
+-- @param float rate wear rate of the parts it reaches most
+-- @return float value value of the cause, 0 when it reaches no part
+local function getCauseValue(spec, systemKey, name, rate)
+    local shares = spec.partCauseShares[systemKey][RealisticMechanicalSystems.FACTOR_STATS_ALIASES[name]]
+    local maxShare = 0
+    for _, share in pairs(shares or {}) do
+        maxShare = math.max(maxShare, share)
+    end
+    return maxShare > 0 and rate / maxShare or 0
+end
+
 ---Applies the wear of a system with its readings
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
@@ -528,18 +543,29 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isIdling true while it idles
 local function getIsIdling(vehicle)
-    return vehicle.spec_RealisticMechanicalSystems.workMotorLoad < RMS_Config.CORE.ENGINE_FACTOR_DATA.MOTOR_IDLING_THRESHOLD
+    return vehicle.spec_RealisticMechanicalSystems.workMotorLoad < RMS_Config.SYSTEMS.ENGINE.IDLE_LOAD
         and vehicle:getLastSpeed() < 0.003
+end
+RealisticMechanicalSystems.getIsIdling = getIsIdling
+
+---Scales the wear of an engine idling on a machine standing still to its turns, against its turns at rated speed
+-- @param table vehicle vehicle
+-- @param table wear wear of the update
+local function scaleIdleWear(vehicle, wear)
+    if getIsIdling(vehicle) then
+        local ratedRpm = vehicle:getMotor().peakMotorPowerRotSpeed * 30 / math.pi
+        scaleWear(wear, math.min(RMS_Utils.getMotorRpm(vehicle) / ratedRpm, 1))
+    end
 end
 
 ---Returns the wear rate of a machine standing outdoors, in game hours
 -- @param table vehicle vehicle
 -- @return float rate wear rate
 local function getOutdoorWearRate(vehicle)
-    local C = RMS_Config.CORE
+    local C = RMS_Config.MACHINE
     local class = C.RESALE.PROFILE_CLASSES[RMS_Fluids.getProfileName(vehicle)]
     local hoursPerYear = 12 * g_currentMission.environment.daysPerPeriod * 24
-    return C.OUTDOOR_LIFE_SHARE_PER_YEAR[class == "COMBINE" and "COMBINE" or "TRACTOR"] / hoursPerYear / C.BASE_SYSTEMS_WEAR
+    return C.OUTDOOR_LIFE_SHARE_PER_YEAR[class == "COMBINE" and "COMBINE" or "TRACTOR"] / hoursPerYear * C.LIFE_METER_HOURS
         * g_currentMission:getEffectiveTimeScale()
 end
 
@@ -551,7 +577,7 @@ local function wearStopped(wear, vehicle)
     wear.rate = spec.isUnderRoof and 0 or getOutdoorWearRate(vehicle)
 end
 
----Adds the wear of torque and of lugging
+---Adds the wear of the torque past rated: overload when asked more than the full load, else lugging
 -- @param table vehicle vehicle
 -- @param table wear wear of the update
 -- @param float load engine load
@@ -559,20 +585,12 @@ end
 -- @param table C wear configuration of the system
 -- @param string overloadName cause of the overload
 local function addTorqueWear(vehicle, wear, load, askedLoad, C, overloadName)
-    local isElectric = vehicle.spec_RealisticMechanicalSystems.isElectricVehicle
-    local torque = RMS_Utils.getRatedTorqueRatio(vehicle, load)
-    local rated = RMS_Config.CORE.ENGINE_FACTOR_DATA.MOTOR_OVERLOADED_THRESHOLD * RMS_EngineRemap.getOverloadRatio(vehicle)
-    local lawWear = RMS_Utils.getLifeLawFactor(torque, C.TORQUE_LIFE_EXPONENT)
-    -- the curve falls at very low revs, the strain on the block does not
-    local lowRevWear = 0
-    if not isElectric and load > C.LUGGING_MOTORLOAD_THRESHOLD and vehicle:getLastSpeed() > 0.5 then
-        lowRevWear = RMS_Utils.getEngineLuggingSeverity(vehicle, load, C.LUGGING_MOTORLOAD_THRESHOLD) * C.LUGGING_MULTIPLIER
-    end
-    if askedLoad > rated or isElectric then
+    local lawWear = RMS_Utils.getLifeLawFactor(RMS_Utils.getRatedTorqueRatio(vehicle, load), C.TORQUE_LIFE_EXPONENT)
+    local rated = RMS_Config.SYSTEMS.ENGINE.FULL_LOAD * RMS_EngineRemap.getOverloadRatio(vehicle)
+    if askedLoad > rated or vehicle.spec_RealisticMechanicalSystems.isElectricVehicle then
         addCause(wear, overloadName, lawWear)
-        addCause(wear, "luggingFactor", lowRevWear)
     else
-        addCause(wear, "luggingFactor", lawWear + lowRevWear)
+        addCause(wear, "luggingFactor", lawWear)
     end
 end
 
@@ -583,7 +601,7 @@ local function getNormalTop(spec)
     if spec.isElectricVehicle then
         return RMS_Config.THERMAL.PROFILES.evDrive.regulatedMax
     end
-    return RMS_Config.CORE.ENGINE_FACTOR_DATA.OVERHEAT_MOTOR_THRESHOLD
+    return RMS_Config.SYSTEMS.ENGINE.HOT_TEMPERATURE
 end
 
 ---Wears the electric motor on load and heat
@@ -611,10 +629,9 @@ local function updateElectricMotorSystem(vehicle, dt, systemKey)
     finishWear(vehicle, dt, systemKey, wear, { dynamicMotorLoad = spec.dynamicMotorLoad, engineTemperature = temperature })
 end
 
-local ENGINE_CAUSES = { "motorLoadFactor", "luggingFactor", "airFilterCloggingFactor", "expiredServiceFactor",
-    "coldMotorFactor", "hotMotorFactor" }
+local ENGINE_CAUSES = { "motorLoadFactor", "luggingFactor", "expiredServiceFactor", "coldMotorFactor", "hotMotorFactor" }
 
----Wears the engine on load, lugging, clogging, temperature and service
+---Wears the engine on load, lugging, temperature and service
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateEngineSystem(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -628,23 +645,16 @@ function RealisticMechanicalSystems:updateEngineSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.ENGINE
     local wear = startWear(1.0, ENGINE_CAUSES)
     local temperature = getEngineTemperature(spec)
     if self:getIsMotorStarted() then
         addTorqueWear(self, wear, spec.dynamicMotorLoad, RMS_EngineRemap.getStockLoad(self, spec.motorDemand), C, "motorLoadFactor")
 
-        if spec.airFilterClogging > C.AIR_FILTER_CLOGGING_THRESHOLD then
-            addCause(wear, "airFilterCloggingFactor", RMS_Utils.calculateQuadraticMultiplier(spec.airFilterClogging, C.AIR_FILTER_CLOGGING_THRESHOLD, false)
-                * C.AIR_FILTER_CLOGGING_MULTIPLIER)
-        end
-
         addCause(wear, "coldMotorFactor", getColdEngineStress(self))
-        addCause(wear, "hotMotorFactor", RMS_Utils.getHeatWearFactor(temperature, C.OVERHEAT_MOTOR_THRESHOLD))
+        addCause(wear, "hotMotorFactor", RMS_Utils.getHeatWearFactor(temperature, C.HOT_TEMPERATURE))
 
-        if getIsIdling(self) then
-            scaleWear(wear, C.MOTOR_IDLING_MULTIPLIER)
-        end
+        scaleIdleWear(self, wear)
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "engine", C))
     else
         wearStopped(wear, self)
@@ -654,7 +664,7 @@ function RealisticMechanicalSystems:updateEngineSystem(dt)
 end
 
 local TRANSMISSION_CAUSES = { "expiredServiceFactor", "pullOverloadFactor", "filterBypassFactor",
-    "transmissionFilterBypassFactor", "luggingFactor", "wheelSlipFactor", "drivetrainWindupFactor",
+    "transmissionFilterBypassFactor", "luggingFactor", "drivetrainWindupFactor",
     "coldTransFactor", "hotTransFactor" }
 
 ---Adds the wear of the driven work of the transmission
@@ -663,33 +673,21 @@ local TRANSMISSION_CAUSES = { "expiredServiceFactor", "pullOverloadFactor", "fil
 -- @param float driveLoad load of the drive
 -- @param float transTemp oil temperature (deg C)
 local function addTransmissionWork(vehicle, wear, driveLoad, transTemp)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.CORE.TRANSMISSION_FACTOR_DATA
-    local motorLoad, speed = RMS_Utils.getMotorLoad(vehicle), vehicle:getLastSpeed()
-
+    local C = RMS_Config.SYSTEMS.TRANSMISSION
     addTorqueWear(vehicle, wear, driveLoad, driveLoad, C, "pullOverloadFactor")
-
-    local isSlipping = not RMS_Drivetrain.getIsTurning(vehicle) and spec.wheelSlipIntensity > C.WHEEL_SLIP_THRESHOLD and speed < 20
-        and motorLoad > 0.5 and (speed > 0.5 or not vehicle:getIsAIActive())
-    if isSlipping then
-        local slip = RMS_Utils.calculateQuadraticMultiplier(spec.wheelSlipIntensity, C.WHEEL_SLIP_THRESHOLD, false)
-        addCause(wear, "wheelSlipFactor", math.max(slip * C.WHEEL_SLIP_MULTIPLIER * (spec.avgTireGroundFrictionCoeff ^ 2) * motorLoad, 0))
-    end
 
     local windup = RMS_Drivetrain.getWindupWearFactor(vehicle)
     if windup > 0 then
         addCause(wear, "drivetrainWindupFactor", windup)
     end
 
-    addCause(wear, "hotTransFactor", RMS_Utils.getHeatWearFactor(transTemp, C.OVERHEAT_TRANSMISSION_THRESHOLD))
+    addCause(wear, "hotTransFactor", RMS_Utils.getHeatWearFactor(transTemp, C.HOT_TEMPERATURE))
 
-    if getIsIdling(vehicle) then
-        scaleWear(wear, C.TRANSMISSION_IDLING_MULTIPLIER)
-    end
+    scaleIdleWear(vehicle, wear)
     addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(vehicle, "transmission", C))
 end
 
----Wears the transmission on pull, lugging, slip, windup and oil
+---Wears the transmission on pull, lugging, windup and oil
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateTransmissionSystem(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -698,7 +696,7 @@ function RealisticMechanicalSystems:updateTransmissionSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.TRANSMISSION_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.TRANSMISSION
     local motor = self.spec_motorized.motor
     -- other consumers load the engine, not the drive
     local applied = sanitizeNumber(motor:getMotorAppliedTorque(), 0, 0)
@@ -710,14 +708,12 @@ function RealisticMechanicalSystems:updateTransmissionSystem(dt)
     local wear = startWear(1.0, TRANSMISSION_CAUSES)
 
     if isRunning and not self:getIsAIActive() then
-        addCause(wear, "coldTransFactor", RMS_Utils.getColdWearFactor(transTemp, C.COLD_TRANSMISSION_THRESHOLD))
+        addCause(wear, "coldTransFactor", RMS_Utils.getColdWearFactor(transTemp, C.COLD_TEMPERATURE))
     end
 
     -- the transmission addon owns the wear of its gearbox
     if hasCVTAddon(self) and isRunning then
-        if getIsIdling(self) then
-            scaleWear(wear, C.TRANSMISSION_IDLING_MULTIPLIER)
-        end
+        scaleIdleWear(self, wear)
     elseif isRunning then
         addTransmissionWork(self, wear, driveLoad, transTemp)
     else
@@ -754,8 +750,8 @@ end
 -- @param float multiplier multiplier of the cause
 -- @return float wear fatigue wear
 local function getVibrationWear(signal, C, multiplier)
-    local ratio = math.min(signal, C.VIB_FACTOR_MAX_SIGNAL) / C.VIB_FACTOR_THRESHOLD
-    return math.max(ratio ^ RMS_Config.CORE.CHASSIS_FACTOR_DATA.VIB_FATIGUE_EXPONENT - 1, 0) * multiplier
+    local ratio = math.min(signal, C.VIBRATION_MAX) / C.VIBRATION_START
+    return math.max(ratio ^ RMS_Config.SYSTEMS.CHASSIS.VIBRATION_FATIGUE_EXPONENT - 1, 0) * multiplier
 end
 
 ---Wears the hydraulics on pump, lift load, vibration, cylinders and oil
@@ -767,8 +763,8 @@ function RealisticMechanicalSystems:updateHydraulicsSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.HYDRAULICS_FACTOR_DATA
-    local vibration = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.HYDRAULICS
+    local vibration = RMS_Config.SYSTEMS.CHASSIS
     local mass = self:getTotalMass(true)
     local liftRatio = mass > 0 and math.max(spec.liftedMass, 0) / mass or 0
     local vibSignal = spec.chassisVibState.smoothed
@@ -780,8 +776,8 @@ function RealisticMechanicalSystems:updateHydraulicsSystem(dt)
         addCause(wear, "heavyLiftFactor", mass > 0 and math.min(spec.raisingMass / mass, 1) or 0)
     end
 
-    if isRunning and spec.isImplementLifted and self:getLastSpeed() > 0.003 and vibSignal > vibration.VIB_FACTOR_THRESHOLD then
-        local vibMultiplier = vibration.VIB_FACTOR_MULTIPLIER * math.min(liftRatio / C.VIB_FULL_LIFT_MASS_RATIO, 1)
+    if isRunning and spec.isImplementLifted and self:getLastSpeed() > 0.003 and vibSignal > vibration.VIBRATION_START then
+        local vibMultiplier = vibration.VIBRATION_WEAR * math.min(liftRatio / C.VIBRATION_FULL_LIFT_RATIO, 1)
         addCause(wear, "vibFactor", getVibrationWear(vibSignal, vibration, vibMultiplier))
     end
 
@@ -789,9 +785,9 @@ function RealisticMechanicalSystems:updateHydraulicsSystem(dt)
         addCause(wear, "operatingFactor", math.max(1 - C.PUMP_WEAR_RATE, 0))
         local oilTemperature = getHydraulicOilTemperature(spec)
         if not self:getIsAIActive() then
-            addCause(wear, "coldOilFactor", RMS_Utils.getColdWearFactor(oilTemperature, C.COLD_OIL_THRESHOLD))
+            addCause(wear, "coldOilFactor", RMS_Utils.getColdWearFactor(oilTemperature, C.COLD_TEMPERATURE))
         end
-        addCause(wear, "hotOilFactor", RMS_Utils.getHeatWearFactor(oilTemperature, C.HOT_OIL_THRESHOLD))
+        addCause(wear, "hotOilFactor", RMS_Utils.getHeatWearFactor(oilTemperature, C.HOT_TEMPERATURE))
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "hydraulics", C))
     end
 
@@ -832,7 +828,7 @@ function RealisticMechanicalSystems:updatePtoSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.PTO_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.PTO
     local wear = startWear(0, { "expiredServiceFactor", "ptoLoadFactor", "ptoRaisedFactor" })
 
     if self:getIsMotorStarted() and spec.isPtoActive then
@@ -869,7 +865,7 @@ local function getAttachedCutterData(spec_combine)
     for cutter in pairs(spec_combine.attachedCutters) do
         local spec_cutter = cutter.spec_cutter
         local isAtGround = spec_cutter == nil or spec_cutter.useWindrow == true
-            or (spec_cutter.currentCutHeight or 0) <= RMS_Config.CORE.HARVEST_FACTOR_DATA.STONE_CUT_HEIGHT
+            or (spec_cutter.currentCutHeight or 0) <= RMS_Config.SYSTEMS.HARVEST.STONE_CUT_HEIGHT
         if cutter.getCutterStoneMultiplier ~= nil and isAtGround then
             stone = math.max(stone, cutter:getCutterStoneMultiplier())
         end
@@ -915,7 +911,7 @@ end
 -- @param table fruitDesc crop
 -- @return float? mogPerGrain material other than grain (t per t), nil without straw
 local function getMogPerGrain(fruitDesc)
-    local mogPerGrain = RMS_Config.CORE.HARVEST_FACTOR_DATA.MOG_PER_GRAIN
+    local mogPerGrain = RMS_Config.SYSTEMS.HARVEST.MOG_PER_GRAIN
     return mogPerGrain[fruitDesc.name] or fruitDesc.windrowLiterPerSqm ~= nil and mogPerGrain.WHEAT or nil
 end
 
@@ -961,7 +957,7 @@ end
 -- @param table input crop counted
 -- @param float now time of the measure (ms)
 local function measureHarvestWork(vehicle, state, input, now)
-    local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.HARVEST
     local spec_combine = vehicle.spec_combine
     local motor = vehicle:getMotor()
     local engineKw = math.max(motor.peakMotorPower, 1)
@@ -1108,7 +1104,7 @@ end
 -- @param table drive header drive
 -- @param string systemKey key of the system
 local function startHeader(vehicle, spec, drive, systemKey)
-    local C = RMS_Config.CORE.HEADER_DRIVE
+    local C = RMS_Config.MACHINE.HEADER_DRIVE
     local motor = vehicle:getMotor()
     local rpm = vehicle:getIsAIActive() and motor.minRpm or drive.lastRpm
     local speedShare = math.clamp(rpm / motor.maxRpm, 0, 1)
@@ -1159,7 +1155,7 @@ function RealisticMechanicalSystems:updateHarvestSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.HARVEST
     local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemData.name)
     if RMS_Utils.getIsSelfPropelledMower(self) then
         local isTurning = self:getIsMotorStarted() and self:getIsTurnedOn()
@@ -1205,12 +1201,7 @@ function RealisticMechanicalSystems:updateHarvestSystem(dt)
         }
         wearRate = C.BASE_RATE * math.min(state.effort, 1)
         for key, rate in pairs(rates) do
-            local shares = spec.partCauseShares[systemKey][RealisticMechanicalSystems.FACTOR_STATS_ALIASES[key]]
-            local maxShare = 0
-            for _, share in pairs(shares or {}) do
-                maxShare = math.max(maxShare, share)
-            end
-            factors[key] = maxShare > 0 and rate / maxShare or 0
+            factors[key] = getCauseValue(spec, systemKey, key, rate)
             wearRate = wearRate + factors[key]
         end
         factors.harvestEffort, factors.harvestGrain, factors.harvestChopper = state.effort, state.grain, state.chopper
@@ -1244,7 +1235,7 @@ RealisticMechanicalSystems.HARVEST_WEAR_PROVIDER = {
             return nil
         end
         local effect = spec.activeEffects.HARVEST_GRAIN_LOSS
-        return math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.CORE.HARVEST_FACTOR_DATA.MAX_GRAIN_LOSS) * 100
+        return math.clamp(effect ~= nil and effect.value or 0, 0, RMS_Config.SYSTEMS.HARVEST.MAX_GRAIN_LOSS) * 100
     end,
     getEnginePowerHp = function(vehicle)
         local spec = getHarvestSpec(vehicle)
@@ -1260,7 +1251,7 @@ RealisticMechanicalSystems.HARVEST_WEAR_PROVIDER = {
     end
 }
 
----Wears the cooling on high cooling, overheating, cold shock and service
+---Wears the cooling on overheating and service
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateCoolingSystem(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -1269,38 +1260,14 @@ function RealisticMechanicalSystems:updateCoolingSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.COOLING_FACTOR_DATA
-    local wear = startWear(1.0, { "expiredServiceFactor", "highCoolingFactor", "overheatFactor", "coldShockFactor" })
+    local C = RMS_Config.SYSTEMS.COOLING
+    local wear = startWear(1.0, { "expiredServiceFactor", "overheatFactor" })
     local temperature = getEngineTemperature(spec)
     if self:getIsMotorStarted() then
-        local motor = self.spec_motorized.motor
-        local rpmLoad = motor:getLastModulatedMotorRpm() / motor.maxRpm
+        local top = spec.isElectricVehicle and RMS_Config.THERMAL.PROFILES.evDrive.regulatedMax or C.HOT_TEMPERATURE
+        addCause(wear, "overheatFactor", RMS_Utils.getHeatWearFactor(temperature, top))
 
-        if temperature > RMS_Thermal.getDriveValues(spec).PID_TARGET_TEMP + C.HIGH_COOLING_TEMP_MARGIN
-            and spec.thermostatState > C.HIGH_COOLING_FACTOR_THRESHOLD then
-            local cooling = RMS_Utils.calculateQuadraticMultiplier(spec.thermostatState, C.HIGH_COOLING_FACTOR_THRESHOLD, false)
-                * C.HIGH_COOLING_FACTOR_MULTIPLIER
-            addCause(wear, "highCoolingFactor", math.min(cooling, C.HIGH_COOLING_FACTOR_MULTIPLIER))
-        end
-
-        if spec.isElectricVehicle then
-            local T = RMS_Config.ELECTRIC_DRIVE.THERMAL
-            local heat = RMS_Utils.calculateQuadraticMultiplier(temperature, T.OVERHEAT_THRESHOLD, false, T.OVERHEAT_FULL_EFFECT)
-                * C.ELECTRIC_OVERHEAT_MULTIPLIER
-            addCause(wear, "overheatFactor", math.min(heat, C.ELECTRIC_OVERHEAT_MULTIPLIER))
-        else
-            addCause(wear, "overheatFactor", RMS_Utils.getHeatWearFactor(temperature, C.OVERHEAT_FACTOR_THRESHOLD))
-        end
-
-        if not spec.isElectricVehicle and temperature < C.COLD_SHOCK_FACTOR_THRESHOLD and rpmLoad > 0.75 and not self:getIsAIActive() then
-            local shock = RMS_Utils.calculateQuadraticMultiplier(temperature, C.COLD_SHOCK_FACTOR_THRESHOLD, true) * C.COLD_SHOCK_FACTOR_MULTIPLIER
-                * RMS_Utils.calculateQuadraticMultiplier(rpmLoad, 0.75, false)
-            addCause(wear, "coldShockFactor", math.min(shock, C.COLD_SHOCK_FACTOR_MULTIPLIER))
-        end
-
-        if spec.thermostatState == 0 and wear.factors.overheatFactor == 0 and wear.factors.coldShockFactor == 0 then
-            scaleWear(wear, C.COOLING_IDLING_MULTIPLIER)
-        end
+        scaleIdleWear(self, wear)
         addCause(wear, "expiredServiceFactor", getExpiredServiceFactor(self, "cooling", C))
     else
         wearStopped(wear, self)
@@ -1311,7 +1278,7 @@ end
 
 local WET_WEATHERS = { "RAIN", "SNOW", "HAIL" }
 
----Wears the electrics on cranking, starter heat, weather, lights, engine heat and vibration
+---Wears the electrics on starter heat, weather, lights, engine heat and vibration
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateElectricalSystem(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -1320,11 +1287,10 @@ function RealisticMechanicalSystems:updateElectricalSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.ELECTRICAL_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.ELECTRICAL
     local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, system.name)
     local vibState = spec.chassisVibState
-    local wear = startWear(1.0, { "crankingStressFactor", "starterHeatFactor", "weatherExposureFactor", "overheatFactor",
-        "vibFactor" })
+    local wear = startWear(1.0, { "starterHeatFactor", "weatherExposureFactor", "overheatFactor", "vibFactor" })
 
     if not spec.isUnderRoof then
         for _, name in ipairs(WET_WEATHERS) do
@@ -1334,36 +1300,25 @@ function RealisticMechanicalSystems:updateElectricalSystem(dt)
         end
     end
 
-    system.crankingTimer = system.crankingTimer or 0
-    if spec.isCranking then
-        system.crankingTimer = math.min(system.crankingTimer + dt, 10000)
-        if system.crankingTimer > 3500 then
-            addCause(wear, "crankingStressFactor", C.CRANKING_STRESS_MULTIPLIER)
-        end
-    else
-        system.crankingTimer = math.max(system.crankingTimer - dt / 100, 0)
-    end
-
     if self:getIsMotorStarted() then
         addCause(wear, "overheatFactor", RMS_Utils.getHeatWearFactor(getEngineTemperature(spec), getNormalTop(spec)))
-        if vibState.smoothed > C.VIB_FACTOR_THRESHOLD then
-            addCause(wear, "vibFactor", getVibrationWear(vibState.smoothed, C, C.VIB_FACTOR_MULTIPLIER))
+        if vibState.smoothed > C.VIBRATION_START then
+            addCause(wear, "vibFactor", getVibrationWear(vibState.smoothed, C, C.VIBRATION_WEAR))
         end
-    elseif wear.factors.crankingStressFactor == 0 then
+    else
         wearStopped(wear, self)
     end
 
     if spec.isElectricVehicle or not RMS_Start.getIsCranking(self) then
         RMS_Electrical.updateStarterHeat(self, dt, false)
     end
-    addCause(wear, "starterHeatFactor", RMS_Utils.getHeatWearFactor(spec.starterHeatK, RMS_Config.ELECTRICAL.STARTER_PERMISSIBLE_RISE_K)
-        / #spec.systemParts[systemKey])
+    addCause(wear, "starterHeatFactor", getCauseValue(spec, systemKey, "starterHeatFactor",
+        RMS_Utils.getHeatWearFactor(spec.starterHeatK, RMS_Config.ELECTRICAL.STARTER_PERMISSIBLE_RISE_K)))
 
-    finishWear(self, dt, systemKey, wear, { crankingTimer = system.crankingTimer, vibSignal = vibState.signal })
+    finishWear(self, dt, systemKey, wear, { vibSignal = vibState.signal })
 end
 
-local CHASSIS_CAUSES = { "lubricationFactor", "vibFactor", "steerLoadFactor", "steerLowSpeedFactor", "brakeMassFactor",
-    "parkBrakeDragFactor" }
+local CHASSIS_CAUSES = { "lubricationFactor", "vibFactor", "steerLoadFactor", "brakeMassFactor", "parkBrakeDragFactor" }
 
 ---Returns the brake wear of a trailer braked by a light machine, by the pedal
 -- @param table vehicle vehicle
@@ -1377,11 +1332,11 @@ local function getBrakeMassWear(vehicle, spec, C)
     if ratio >= threshold then
         return 0
     end
-    local wear = RMS_Utils.calculateQuadraticMultiplier(ratio, threshold, true, fullEffect) * brakeState.pedal * C.BRAKE_MASS_FACTOR_MULTIPLIER
-    return math.min(wear, C.BRAKE_MASS_FACTOR_MULTIPLIER)
+    local wear = RMS_Utils.calculateQuadraticMultiplier(ratio, threshold, true, fullEffect) * brakeState.pedal * C.HEAVY_LOAD_BRAKE_WEAR
+    return math.min(wear, C.HEAVY_LOAD_BRAKE_WEAR)
 end
 
----Wears the chassis on vibration, steering, braking and lubrication
+---Wears the chassis on vibration, steering, braking and lubrication, a standing machine ageing as a stopped one
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateChassisSystem(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -1390,37 +1345,32 @@ function RealisticMechanicalSystems:updateChassisSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local vibState, steerState, brakeState = spec.chassisVibState, spec.chassisSteerState, spec.chassisBrakeState
     local speed = self:getLastSpeed()
+    local isRolling = speed > 0.003
     local wear = startWear(1.0, CHASSIS_CAUSES)
 
-    if self:getIsMotorStarted() then
+    if not self:getIsMotorStarted() or not isRolling then
+        wearStopped(wear, self)
+    else
         if spec.isVehicleNeedLubricate then
             addCause(wear, "lubricationFactor", RMS_Greasing.getWearFactor(self) - 1)
         end
-
-        if speed > 0.003 then
-            if vibState.smoothed > C.VIB_FACTOR_THRESHOLD then
-                addCause(wear, "vibFactor", getVibrationWear(vibState.smoothed, C, C.VIB_FACTOR_MULTIPLIER))
-            end
-            if brakeState.trailerMass > 0.1 and brakeState.isBraking and speed > C.BRAKE_MASS_SPEED_THRESHOLD then
-                addCause(wear, "brakeMassFactor", getBrakeMassWear(self, spec, C))
-            end
-            addCause(wear, "parkBrakeDragFactor", RMS_Drivetrain.getParkBrakeDragFactor(self))
-        else
-            scaleWear(wear, C.CHASSIS_IDLING_MULTIPLIER)
+        if vibState.smoothed > C.VIBRATION_START then
+            addCause(wear, "vibFactor", getVibrationWear(vibState.smoothed, C, C.VIBRATION_WEAR))
         end
-
-        if steerState.groundContact > 0 and not self:getIsAIActive() then
-            local lowSpeed = RMS_Utils.calculateQuadraticMultiplier(speed, C.STEER_LOAD_SPEED_THRESHOLD, true)
-            wear.factors.steerLowSpeedFactor = lowSpeed
-            local isHeldOnLock = math.abs(steerState.position) >= 1 and steerState.inputMagnitude > 0
-            addCause(wear, "steerLoadFactor", C.STEER_LOAD_FACTOR_MULTIPLIER * steerState.travelRate * lowSpeed
-                * spec.avgTireGroundFrictionCoeff * steerState.axleLoadRatio + (isHeldOnLock and C.STEER_LOCK_MULTIPLIER or 0))
+        if brakeState.trailerMass > 0.1 and brakeState.isBraking then
+            addCause(wear, "brakeMassFactor", getBrakeMassWear(self, spec, C))
         end
-    else
-        wearStopped(wear, self)
+        addCause(wear, "parkBrakeDragFactor", RMS_Drivetrain.getParkBrakeDragFactor(self))
+    end
+
+    if self:getIsMotorStarted() and steerState.groundContact > 0 and not self:getIsAIActive() then
+        local isHeldOnLock = math.abs(steerState.position) >= 1 and steerState.inputMagnitude > 0
+        local standingLoad = isRolling and 0
+            or C.STEER_LOAD_WEAR * steerState.travelRate * spec.avgTireGroundFrictionCoeff * steerState.axleLoadRatio
+        addCause(wear, "steerLoadFactor", standingLoad + (isHeldOnLock and C.STEER_LOCK_MULTIPLIER or 0))
     end
 
     local effects = spec.activeEffects
@@ -1455,12 +1405,12 @@ local function updateTractionBatterySystem(vehicle, dt, systemKey)
         wearStopped(wear, vehicle)
     end
 
-    finishWear(vehicle, dt, systemKey, wear, { currentFuelUsageRatio = fuelState.currentUsageRatio, fuelLevel = fuelState.level })
+    finishWear(vehicle, dt, systemKey, wear, { fuelLevel = fuelState.level })
 end
 
-local FUEL_CAUSES = { "lowFuelStarvationFactor", "coldFuelFactor", "idleDepositFactor", "highPressureFactor" }
+local FUEL_CAUSES = { "fuelDirtFactor", "fuelFilterBypassFactor", "coldFuelFactor", "highPressureFactor" }
 
----Wears the fuel system on starvation, cold fuel, deposits and pressure
+---Wears the fuel system on dirty fuel, a clogged filter, cold fuel and injection
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:updateFuelSystem(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -1474,40 +1424,32 @@ function RealisticMechanicalSystems:updateFuelSystem(dt)
         return
     end
 
-    local C = RMS_Config.CORE.FUEL_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.FUEL
     local fuelState = spec.fuelState
     if (spec.lastFuelLevel or 0) > 0 and fuelState.level <= 0 and not isMissionVehicle(self) then
-        RealisticMechanicalSystems.markCauseAbuse(self, systemKey, "lff", "fuel_dry")
+        RealisticMechanicalSystems.markCauseAbuse(self, systemKey, nil, "fuel_dry")
     end
     spec.lastFuelLevel = fuelState.level
     local wear = startWear(1.0, FUEL_CAUSES)
-    local readings = { currentFuelUsageRatio = 0, idleTimer = fuelState.idleTimer, fuelLevel = 0, fuelTemperature = 0 }
+    local readings = { dynamicMotorLoad = 0, fuelLevel = 0, fuelTemperature = 0 }
 
     if self:getIsMotorStarted() then
-        local motorLoad = RMS_Utils.getMotorLoad(self)
-        local level, temperature, usage = fuelState.level, fuelState.temperature, fuelState.currentUsageRatio
-        readings.fuelLevel, readings.fuelTemperature, readings.currentFuelUsageRatio = level, temperature, usage
+        local temperature = fuelState.temperature
+        readings.fuelLevel, readings.fuelTemperature, readings.dynamicMotorLoad = fuelState.level, temperature, spec.dynamicMotorLoad
 
-        if level < C.LOW_FUEL_THRESHOLD then
-            local loadShare = 1 + RMS_Utils.calculateQuadraticMultiplier(motorLoad, 0.70, false)
-            addCause(wear, "lowFuelStarvationFactor", RMS_Utils.calculateQuadraticMultiplier(level, C.LOW_FUEL_THRESHOLD, true) * loadShare
-                * C.LOW_FUEL_FACTOR_MULTIPLIER)
+        addCause(wear, "fuelDirtFactor", getCauseValue(spec, systemKey, "fuelDirtFactor",
+            math.max(RMS_Consumables.getFuelDirtShare(spec) - 1, 0)))
+        if getIsFilterBypassed(spec, "fuelFilterClogging") then
+            addCause(wear, "fuelFilterBypassFactor", getCauseValue(spec, systemKey, "fuelFilterBypassFactor", C.FILTER_BYPASS_WEAR))
         end
 
         if not self:getIsAIActive() then
-            addCause(wear, "coldFuelFactor", RMS_Utils.getColdWearFactor(temperature, C.COLD_FUEL_THRESHOLD))
+            addCause(wear, "coldFuelFactor", RMS_Utils.getColdWearFactor(temperature, C.COLD_TEMPERATURE))
         end
 
-        local idleTime = fuelState.idleTimer
-        if idleTime >= C.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD then
-            addCause(wear, "idleDepositFactor", RMS_Utils.calculateQuadraticMultiplier(idleTime, C.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD, false,
-                C.IDLE_DEPOSIT_FACTOR_MAX_TIMER) * C.IDLE_DEPOSIT_FACTOR_MULTIPLIER)
-        end
-
-        if usage > C.HIGH_PRESSURE_FACTOR_THRESHOLD then
-            local pressure = RMS_Utils.calculateQuadraticMultiplier(usage, C.HIGH_PRESSURE_FACTOR_THRESHOLD, false)
-            addCause(wear, "highPressureFactor", math.min(pressure * C.HIGH_PRESSURE_FACTOR_MULTIPLIER, C.HIGH_PRESSURE_FACTOR_MULTIPLIER))
-        end
+        -- the fuel a stroke injects against the stock full delivery at the same speed
+        local injection = RMS_Utils.getLifeLawFactor(spec.dynamicMotorLoad, RMS_Config.SYSTEMS.ENGINE.TORQUE_LIFE_EXPONENT)
+        addCause(wear, "highPressureFactor", getCauseValue(spec, systemKey, "highPressureFactor", injection))
     else
         wearStopped(wear, self)
     end
@@ -1520,7 +1462,7 @@ end
 -- @return float limit limit that fails the part
 -- @return float release release that rearms it
 local function getHeatLevels(key)
-    local levels = RMS_Config.CORE.DIRECT_FAILURES[key]
+    local levels = RMS_Config.MACHINE.DIRECT_FAILURES[key]
     return levels.limit, levels.release
 end
 
@@ -1535,9 +1477,9 @@ local DIRECT_FAILURES = {
             return getHeatLevels(RMS_Thermal.getHasSeparateHydraulicCircuit(spec) and "HYDRAULIC_HEAT" or "TRANSMISSION_HEAT")
         end },
     { partId = "PTO_OUTPUT_SHAFT_FAILURE", abuse = "pto_angle", read = function(spec) return spec.ptoShaftAngle end,
-        getLevels = function(_, spec) return spec.ptoShaftLimit, RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
+        getLevels = function(_, spec) return spec.ptoShaftLimit, RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
     { partId = "FRONT_PTO_CLUTCH_FAILURE", abuse = "pto_angle", read = function(spec) return spec.frontPtoShaftAngle end,
-        getLevels = function(_, spec) return spec.frontPtoShaftLimit, RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
+        getLevels = function(_, spec) return spec.frontPtoShaftLimit, RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
 }
 
 ---Fails a part one stage for each span of air its pump has drawn or of oil pressure its engine has run short of

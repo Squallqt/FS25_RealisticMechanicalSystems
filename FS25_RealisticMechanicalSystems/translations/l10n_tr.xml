@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Tespit Edilecek Arıza"/>
         <text name="rms_ws_faults_warning_hint" text="Uyarı lambası yanıyor. Muayene arızayı tespit eder, ardından onarılabilir."/>
         <text name="rms_ws_reason_repair_unselected" text="İşaretli arıza yok. Onarılacak arızaları Teşhis ve Teklif bölümünde işaretle."/>
-        <text name="rms_ws_reason_overhaul_none" text="Mekanik revizyon, durumu %50'nin altındaki sistemleri yeniler. Bu makinede böyle bir sistem yok."/>
+        <text name="rms_ws_reason_overhaul_none" text="Mekanik revizyon arızaları ve aşınmış parçaları onarır. Bu makinede ne arıza ne de aşınmış parça var: makine yeni gibi."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Mobil atölye boyama yapmaz. Boyama bayide yapılır."/>
         <text name="rms_ws_reason_refill_dealer" text="Sıvı tamamlamayı yalnızca bayi yapar. Başka yerlerde bidonla yapılır."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Donanımlı bir atölye kullanın."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Kiralamada onarım kapsam dışı"/>
         <text name="rms_warranty_overdue" text="bakım gecikmiş"/>
         <text name="rms_warranty_impact" text="darbe hasarı"/>
-        <text name="rms_warranty_mobile" text="Mobil atölyenin ek işçilik bedelini ödersin"/>
         <text name="rms_warranty_remapped" text="Garanti Kaybı: Motor Yazılımı Değiştirildi"/>
         <text name="rms_warranty_heat" text="aşırı ısınma"/>
         <text name="rms_warranty_low_level" text="yağ seviyesi çok düşük"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Yakıt"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Yakıt, şanzıman ve hidrolik"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Yakıt ve şanzıman"/>
-        <text name="rms_ws_overhaul_worn" text="Durumu %50'nin Altındaki Sistemler"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Zaten ulaşıldı"/>
         <text name="rms_ws_paint_row_extent" text="Onarılan Boya Hasarı"/>
         <text name="rms_ws_paint_row_extent_detail" text="Boyanın hasarlı kısmı"/>
         <text name="rms_ws_paint_extent_up_to" text="En Fazla %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d değiştirildi"/>
         <text name="rms_ws_repair_around_none" text="Yok"/>
         <text name="rms_ws_quote_labour" text="İşçilik · %s sa"/>
+        <text name="rms_ws_quote_call_out" text="Yol ücreti"/>
         <text name="rms_ws_quote_parts_fault" text="Arıza parçaları · %s"/>
         <text name="rms_ws_quote_preventive" text="Önleyici değişim · %s"/>
-        <text name="rms_ws_quote_supplies" text="Sarf malzemesi"/>
         <text name="rms_ws_quote_rebuild_engine" text="Motor revizyonu · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Silindir kapağı revizyonu · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Aşınmış parçalar · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normal"/>
         <text name="rms_report_wear_no_cause" text="Belirgin Bir Neden Yok"/>
         <text name="rms_report_wear_percent" text="+%%%s"/>
-        <text name="rms_report_wear_air_filter" text="Tıkalı Hava Filtresi"/>
         <text name="rms_report_wear_pull_overload" text="Çeki Aşırı Yükü"/>
         <text name="rms_report_wear_heavy_lift" text="Ağır Yük Kaldırma"/>
         <text name="rms_report_wear_hydraulic_use" text="Hidrolik Kullanımda"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hidrolik Yağının Aşırı Isınması"/>
         <text name="rms_report_wear_vibration" text="Titreşimler"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Tıkalı Hidrolik Filtre"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Tıkalı Yakıt Filtresi"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Tıkalı Şanzıman Filtresi"/>
         <text name="rms_report_wear_braking" text="Ağır Yükle Frenleme"/>
         <text name="rms_report_wear_terrain_impact" text="Arazi Darbeleri"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Soğuk Motor"/>
         <text name="rms_report_wear_engine_overheat" text="Motorun Aşırı Isınması"/>
         <text name="rms_report_wear_lugging" text="Düşük Devirde Zorlanma"/>
-        <text name="rms_report_wear_wheel_slip" text="Tekerlek Patinajı"/>
         <text name="rms_report_wear_drivetrain_windup" text="Aktarma Organları Gerilimi"/>
         <text name="rms_report_wear_cold_oil" text="Soğuk Şanzıman Yağı"/>
         <text name="rms_report_wear_transmission_overheat" text="Şanzımanın Aşırı Isınması"/>
         <text name="rms_report_wear_wet_weather" text="Nemli Hava"/>
-        <text name="rms_report_wear_cranking" text="Sık Marş Verme"/>
         <text name="rms_report_wear_starter_heat" text="Marş Motorunun Aşırı Isınması"/>
         <text name="rms_report_wear_steering" text="Dururken Direksiyon Kullanımı"/>
         <text name="rms_report_wear_park_brake" text="El Freni"/>
         <text name="rms_report_wear_low_fuel" text="Yakıt Rezervi"/>
-        <text name="rms_report_wear_idle_deposit" text="Uzun Süreli Rölanti"/>
         <text name="rms_report_wear_pto_engagement" text="Kuyruk Mili Devreye Alma"/>
         <text name="rms_report_component_title" text="Bileşen"/>
         <text name="rms_report_system_condition_transmission" text="Şanzıman"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Takviye kabloları %s aracına bağlandı"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Araç, takviye kablosu bağlamaya uygun değil"/>
         <text name="rms_jumper_cables_is_too_far" text="%s ile %s arasındaki mesafe çok fazla"/>
+        <text name="rms_jumper_cables_reach" text="Akü takviye kabloları: %.1f m kaldı"/>
         <text name="rms_jumper_cables_electric_donor" text="Elektrikli araç, içten yanmalı bir motoru çalıştırmak için kullanılamaz"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="12 V bir araç, 24 V bir araca bağlanamaz"/>
         <text name="rms_jumper_cables_both_already_connected" text="%s ile %s arasında takviye kabloları zaten bağlı"/>

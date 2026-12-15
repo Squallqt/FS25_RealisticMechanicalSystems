@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Azonosítandó meghibásodás"/>
         <text name="rms_ws_faults_warning_hint" text="Figyelmeztető lámpa ég. Egy átvizsgálás azonosítja a meghibásodást, utána javítható."/>
         <text name="rms_ws_reason_repair_unselected" text="Nincs kijelölt meghibásodás. Jelöld ki a javítandókat a Diagnosztika és árajánlat lapon."/>
-        <text name="rms_ws_reason_overhaul_none" text="A mechanikai nagyjavítás az 50% állapot alatti rendszereket hozza rendbe. Ennél a gépnél nincs ilyen."/>
+        <text name="rms_ws_reason_overhaul_none" text="A mechanikai nagyjavítás kijavítja a meghibásodásokat és a kopott alkatrészeket. Ennél a gépnél egyik sincs: olyan, mint az új."/>
         <text name="rms_ws_reason_bodywork_mobile" text="A mobil műhely nem végez fényezést. Azt a kereskedőnél végzik."/>
         <text name="rms_ws_reason_refill_dealer" text="Folyadékok utántöltését csak a kereskedő végzi. Máshol kannából töltik."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Használj felszerelt műhelyt."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Lízing esetén a javítás nem fedezett"/>
         <text name="rms_warranty_overdue" text="elmaradt karbantartás"/>
         <text name="rms_warranty_impact" text="ütközési sérülés"/>
-        <text name="rms_warranty_mobile" text="Fizetendő: mobil műhely munkadíjtöbblete"/>
         <text name="rms_warranty_remapped" text="Garancia elveszett: optimalizált motor"/>
         <text name="rms_warranty_heat" text="túlmelegedés"/>
         <text name="rms_warranty_low_level" text="túl alacsony olajszint"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Üzemanyag"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Üzemanyag, sebességváltó és hidraulika"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Üzemanyag és sebességváltó"/>
-        <text name="rms_ws_overhaul_worn" text="50% állapot alatti rendszerek"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Már elérve"/>
         <text name="rms_ws_paint_row_extent" text="Javított fényezési sérülések"/>
         <text name="rms_ws_paint_row_extent_detail" text="A sérült fényezés aránya"/>
         <text name="rms_ws_paint_extent_up_to" text="Legfeljebb %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d cserélve"/>
         <text name="rms_ws_repair_around_none" text="Nincs"/>
         <text name="rms_ws_quote_labour" text="Munkadíj · %s ó"/>
+        <text name="rms_ws_quote_call_out" text="Kiszállás"/>
         <text name="rms_ws_quote_parts_fault" text="A hiba alkatrészei · %s"/>
         <text name="rms_ws_quote_preventive" text="Megelőző csere · %s"/>
-        <text name="rms_ws_quote_supplies" text="Anyagok"/>
         <text name="rms_ws_quote_rebuild_engine" text="Motorfelújítás · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Hengerfej-felújítás · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Kopott alkatrészek · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normális"/>
         <text name="rms_report_wear_no_cause" text="Nincs jelentős ok"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Eltömődött légszűrő"/>
         <text name="rms_report_wear_pull_overload" text="Vonóerő-túlterhelés"/>
         <text name="rms_report_wear_heavy_lift" text="Nehéz terhek emelése"/>
         <text name="rms_report_wear_hydraulic_use" text="Hidraulika használatban"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hidraulikaolaj túlmelegedése"/>
         <text name="rms_report_wear_vibration" text="Rezgések"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Eltömődött hidraulikaszűrő"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Eltömődött üzemanyagszűrő"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Eltömődött sebességváltószűrő"/>
         <text name="rms_report_wear_braking" text="Fékezés nagy teherrel"/>
         <text name="rms_report_wear_terrain_impact" text="Terepi ütések"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Hideg motor"/>
         <text name="rms_report_wear_engine_overheat" text="Motor túlmelegedése"/>
         <text name="rms_report_wear_lugging" text="Motor erőltetése alacsony fordulaton"/>
-        <text name="rms_report_wear_wheel_slip" text="Kerékcsúszás"/>
         <text name="rms_report_wear_drivetrain_windup" text="Hajtáslánc-terhelés"/>
         <text name="rms_report_wear_cold_oil" text="Hideg váltóolaj"/>
         <text name="rms_report_wear_transmission_overheat" text="Váltó túlmelegedése"/>
         <text name="rms_report_wear_wet_weather" text="Nedves időjárás"/>
-        <text name="rms_report_wear_cranking" text="Gyakori indítózás"/>
         <text name="rms_report_wear_starter_heat" text="Önindító túlmelegedése"/>
         <text name="rms_report_wear_steering" text="Kormányzás álló helyzetben"/>
         <text name="rms_report_wear_park_brake" text="Rögzítőfék"/>
         <text name="rms_report_wear_low_fuel" text="Kevés üzemanyag"/>
-        <text name="rms_report_wear_idle_deposit" text="Hosszan tartó alapjárat"/>
         <text name="rms_report_wear_pto_engagement" text="A TLT bekapcsolása"/>
         <text name="rms_report_component_title" text="Alkatrész"/>
         <text name="rms_report_system_condition_transmission" text="Váltó"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Indítókábel csatlakoztatva ehhez: %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="A jármű nem alkalmas indítókábel csatlakoztatására"/>
         <text name="rms_jumper_cables_is_too_far" text="Túl nagy a távolság a következő járművek között: %s és %s"/>
+        <text name="rms_jumper_cables_reach" text="Indítókábel: még %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Elektromos jármű nem használható belső égésű motor indítására"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="12 V-os jármű nem köthető össze 24 V-os járművel"/>
         <text name="rms_jumper_cables_both_already_connected" text="Az indítókábel már a következő két járműhöz csatlakozik: %s és %s"/>

@@ -767,7 +767,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean hasTurbo true when turbocharged
 local function getHasTurbocharger(vehicle)
-    return getHasEngineBelt(vehicle) and vehicle:getMotor().peakMotorPower >= RMS_Config.CORE.TURBO_MIN_POWER_KW
+    return getHasEngineBelt(vehicle) and vehicle:getMotor().peakMotorPower >= RMS_Config.MACHINE.TURBO_MIN_POWER_KW
 end
 
 ---Tells whether the fan runs on a clutch
@@ -776,6 +776,13 @@ end
 local function getHasFanClutch(vehicle)
     local drive = RMS_Utils.getFanDrive(vehicle)
     return vehicle.spec_motorbike == nil and (drive == "VISCOUS" or drive == "ELECTRONIC")
+end
+
+---Tells whether the fan clutch drives the fan, the cooling at its fullest
+-- @param table vehicle vehicle
+-- @return boolean isDriving true while it drives it
+local function getIsFanDriven(vehicle)
+    return vehicle:getIsMotorStarted() and vehicle.spec_RealisticMechanicalSystems.thermostatState >= RMS_Config.THERMAL.FULL_COOLING_OPENING
 end
 
 ---Tells whether the engine controller drives the fan
@@ -1028,8 +1035,8 @@ local CRITICAL = "rms_breakdowns_severity_critical"
 local PERMANENT = "rms_breakdowns_severity_permanent"
 local REDUCED_POWER = "rms_breakdowns_severity_reduce_power"
 local SEVERITIES = { MINOR, MODERATE, MAJOR, CRITICAL }
--- share of the base progress time each stage lasts but the last
-local STAGE_PROGRESS = { 2.0, 1.0, 0.5 }
+-- share of the time from the first sign to the failure each stage lasts but the last
+local STAGE_PROGRESS = { 4 / 7, 2 / 7, 1 / 7 }
 
 local AGGREGATIONS = {}
 for aggregation, effectIds in pairs({
@@ -1275,8 +1282,8 @@ addBreakdown("AIRFILTER_CLOGGING", {
     isPartFault = false, system = systems.ENGINE, part = parts.VEHICLE, isApplicable = getHasAirFilter,
         isCanProgress = never
 }, {
-    { { "ENGINE_TORQUE_MODIFIER", -0.03 }, { "FUEL_CONSUMPTION_MODIFIER", 0.03 }, lamps = { { db.ENGINE, color.WARNING } } },
-    { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.06 }, lamps = { { db.ENGINE, color.WARNING } } },
+    { { "ENGINE_TORQUE_MODIFIER", -0.03 }, { "FUEL_CONSUMPTION_MODIFIER", 0.03 } },
+    { { "ENGINE_TORQUE_MODIFIER", -0.06 }, { "FUEL_CONSUMPTION_MODIFIER", 0.06 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.09 }, { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "ENGINE_HEAT_MODIFIER", 0.05 },
         lamps = { { db.ENGINE, color.WARNING } } }
 })
@@ -1330,14 +1337,14 @@ addBreakdown("POWER_CABLE_CONNECTION_FAILURE", {
 
 addBreakdown("STARTER_RELAY_FAILURE", {
     system = systems.ELECTRICAL, part = parts.STARTER_RELAY, isApplicable = getHasEngine,
-        causes = { primary = { "crf" }, secondary = {} }, component = "ELECTRO_MECHANICAL"
+        causes = { primary = { "shf" }, secondary = {} }, component = "ELECTRO_MECHANICAL"
 }, {
     { { "STARTER_HEALTH_MODIFIER", -1.0, { disableAi = true } }, { "ENGINE_HARD_START_MODIFIER", 1 }, severity = CRITICAL }
 })
 
 addBreakdown("PREHEAT_RELAY_FAILURE", {
     system = systems.ELECTRICAL, part = parts.PREHEAT_RELAY, isApplicable = getIsDiesel,
-        causes = { primary = { "crf" }, secondary = {} }, component = "ELECTRO_MECHANICAL", seenBy = "measure"
+        causes = { primary = {}, secondary = {} }, component = "ELECTRO_MECHANICAL", seenBy = "measure"
 }, {
     { { "GLOW_PLUG_FAILURE", 4 }, { "GLOW_PLUG_HARD_START_MODIFIER", 8, { blockStart = true } },
         { "GLOW_PLUG_COLD_IDLE_EFFECT", 0.1, { period = 1500 } }, severity = MAJOR,
@@ -1413,7 +1420,7 @@ addBreakdown("BATTERY_SULFATION", {
 
 addBreakdown("GLOW_PLUG_FAILURE", {
     system = systems.ELECTRICAL, part = parts.GLOW_PLUGS, isApplicable = getIsDiesel,
-        causes = { primary = { "crf" }, secondary = {} }, component = "ELECTRO_MECHANICAL"
+        causes = { primary = {}, secondary = {} }, component = "ELECTRO_MECHANICAL"
 }, {
     { { "GLOW_PLUG_FAILURE", 1 }, { "GLOW_PLUG_HARD_START_MODIFIER", 2 } },
     { { "GLOW_PLUG_FAILURE", 2 }, { "GLOW_PLUG_HARD_START_MODIFIER", 4 },
@@ -1426,7 +1433,7 @@ addBreakdown("GLOW_PLUG_FAILURE", {
 
 addBreakdown("ALTERNATOR", {
     system = systems.ELECTRICAL, part = parts.ALTERNATOR, isApplicable = getHasEngine,
-        causes = { primary = { "ohf", "crf" }, secondary = { "vf" } }, component = "DC_MOTOR",
+        causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "DC_MOTOR",
         branches = 2, progress = 1.1, hints = { [1] = "alternator" }
 }, {
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.2 }, { "ELECTRICAL_LEAKAGE_EFFECT", 1, branch = 2 } },
@@ -1489,7 +1496,7 @@ addBreakdown("HV_INSULATION_LOSS", {
 
 addBreakdown("TURBOCHARGER_MALFUNCTION", {
     system = systems.ENGINE, part = parts.TURBOCHARGER, isApplicable = getHasTurbocharger,
-        causes = { primary = { "hmf", "mlf" }, secondary = { "aicf", "sf", "cmf" } },
+        causes = { primary = { "hmf", "mlf" }, secondary = { "sf", "cmf" } },
         component = "CENTRIFUGAL_COMPRESSOR", texts = "turbocharger_wear", progress = 1.1, seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.1 }, { "TURBO_WHISTLE_NOISE_EFFECT", 0.25 }, { "EXHAUST_SOOT", 0.2 } },
@@ -1967,7 +1974,7 @@ addBreakdown("DIFFERENTIAL_FAILURE", {
 
 addBreakdown("FRONT_AXLE_SHAFT_WEAR", {
     system = systems.TRANSMISSION, part = parts.FRONT_AXLE_SHAFT, isApplicable = getHasFrontDrive,
-        isCanProgress = getIsRolling, causes = { primary = { "pof", "dwf" }, secondary = { "wsf", "sf" } },
+        isCanProgress = getIsRolling, causes = { primary = { "pof", "dwf" }, secondary = { "sf" } },
         component = "COUPLING", progress = 1.2
 }, {
     { { "FRONT_AXLE_SHAFT_NOISE_EFFECT", 0.3 }, hint = true },
@@ -2537,7 +2544,7 @@ addBreakdown("EXPANSION_TANK_FAILURE", {
 
 addBreakdown("ACCESSORY_BELT_FAILURE", {
     system = systems.COOLING, part = parts.ACCESSORY_BELT_KIT, isApplicable = getHasEngineBelt,
-        causes = { primary = { "ohf", "crf" }, secondary = { "vf" } }, component = "DRIVE_BELT", progress = 1.1
+        causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "DRIVE_BELT", progress = 1.1
 }, {
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.2 }, { "RADIATOR_HEALTH_MODIFIER", -0.2 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.3 } },
     { { "ALTERNATOR_HEALTH_MODIFIER", -0.5 }, { "RADIATOR_HEALTH_MODIFIER", -0.4 }, { "BELT_SQUEAL_NOISE_EFFECT", 0.5 } },
@@ -2567,8 +2574,8 @@ addBreakdown("ELECTRIC_COOLING_FAN_FAILURE", {
 
 addBreakdown("FAN_CLUTCH_FAILURE", {
     system = systems.COOLING, part = parts.FAN_CLUTCH, isApplicable = getHasFanClutch,
-        causes = { primary = { "hcf" }, secondary = { "ohf", "sf" } }, component = "MAGNETIC_CLUTCH", progress = 0.9,
-        seenBy = "measure"
+        causes = { primary = {}, secondary = { "ohf", "sf" } }, component = "MAGNETIC_CLUTCH", progress = 0.9,
+        wearsWhileDriven = getIsFanDriven, seenBy = "measure"
 }, {
     { { "FAN_CLUTCH_MODIFIER", -0.1 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.6 } },
     { { "FAN_CLUTCH_MODIFIER", -0.2 }, { "FAN_CLUTCH_NOISE_EFFECT", 0.8 },
@@ -2636,7 +2643,7 @@ addBreakdown("FUEL_PUMP_MALFUNCTION", {
 
 addBreakdown("FUEL_INJECTOR_MALFUNCTION", {
     system = systems.FUEL, part = parts.FUEL_INJECTORS, isApplicable = getHasDieselFuelSystem,
-        causes = { primary = {}, secondary = {} }, component = "SOLENOID_VALVE", progress = 1.1, seenBy = "measure"
+        causes = { primary = { "fdf", "ffbf" }, secondary = {} }, component = "SOLENOID_VALVE", progress = 1.1, seenBy = "measure"
 }, {
     { { "IDLE_HUNTING_EFFECT", 0.05, { period = 1800 } }, { "ENGINE_TORQUE_MODIFIER", -0.09 },
         { "FUEL_CONSUMPTION_MODIFIER", 0.09 }, { "EXHAUST_SOOT", 0.2 }, { "EXHAUST_UNBURNT", 0.15 },
@@ -2657,7 +2664,7 @@ addBreakdown("FUEL_INJECTOR_MALFUNCTION", {
 
 addBreakdown("HIGH_PRESSURE_PUMP_MALFUNCTION", {
     system = systems.FUEL, part = parts.HIGH_PRESSURE_PUMP, isApplicable = getHasHighPressurePump,
-        causes = { primary = { "sf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1,
+        causes = { primary = { "sf", "hpf", "fdf", "ffbf" }, secondary = {} }, component = "HIGH_PRESSURE_INJECTION_BUDGET", progress = 1.1,
         seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 }, { "HIGH_PRESSURE_PUMP_NOISE_EFFECT", 0.3 } },
@@ -2701,7 +2708,7 @@ addBreakdown("FUEL_LINE_AIR_LEAK", {
 
 addBreakdown("MECHANICAL_INJECTION_PUMP_MALFUNCTION", {
     system = systems.FUEL, part = parts.MECHANICAL_INJECTION_PUMP, isApplicable = getHasInjectionPump,
-        causes = { primary = { "sf" }, secondary = {} }, component = "LUBRICATOR_PUMP", progress = 1.1
+        causes = { primary = { "sf", "hpf", "fdf", "ffbf" }, secondary = {} }, component = "LUBRICATOR_PUMP", progress = 1.1
 }, {
     { { "ENGINE_TORQUE_MODIFIER", -0.05 }, { "ENGINE_HARD_START_MODIFIER", 2 }, { "INJECTOR_KNOCK_NOISE_EFFECT", 0.3 } },
     { { "ENGINE_TORQUE_MODIFIER", -0.17 }, { "ENGINE_HARD_START_MODIFIER", 4 },
@@ -2862,14 +2869,14 @@ addBreakdown("ADBLUE_PUMP_FAILURE", {
     system = systems.FUEL, part = parts.ADBLUE_PUMP, isApplicable = isAdBlueApplicable,
         causes = { primary = {}, secondary = { "sf" } }, component = "ADBLUE_MODULE_SERVICE_PROXY", seenBy = "measure"
 }, {
-    { { "SCR_DOSING_FAILURE", 1 }, progressMultiplier = 2.0, lamps = { { db.ENGINE, color.WARNING } } }
+    { { "SCR_DOSING_FAILURE", 1 }, progressMultiplier = 4 / 7, lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 addBreakdown("ADBLUE_DOSER_FAILURE", {
     system = systems.FUEL, part = parts.ADBLUE_DOSER, isApplicable = isAdBlueApplicable,
         causes = { primary = {}, secondary = {} }, component = "ADBLUE_DOSER_SERVICE_PROXY", seenBy = "measure"
 }, {
-    { { "SCR_DOSING_FAILURE", 1 }, progressMultiplier = 2.0, lamps = { { db.ENGINE, color.WARNING } } }
+    { { "SCR_DOSING_FAILURE", 1 }, progressMultiplier = 4 / 7, lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 addBreakdown("ADBLUE_FILTER_CLOGGING", {
@@ -2885,7 +2892,7 @@ addBreakdown("NOX_SENSOR_FAILURE", {
     system = systems.FUEL, part = parts.NOX_SENSOR, isApplicable = isAdBlueApplicable,
         causes = { primary = { "sf" }, secondary = {} }, component = "NOX_TRANSDUCER_PROXY", seenBy = "measure"
 }, {
-    { { "NOX_MONITORING_FAILURE", 1 }, progressMultiplier = 2.0, lamps = { { db.ENGINE, color.WARNING } } }
+    { { "NOX_MONITORING_FAILURE", 1 }, progressMultiplier = 4 / 7, lamps = { { db.ENGINE, color.WARNING } } }
 })
 
 addBreakdown("PARTICULATE_FILTER_FAILURE", {

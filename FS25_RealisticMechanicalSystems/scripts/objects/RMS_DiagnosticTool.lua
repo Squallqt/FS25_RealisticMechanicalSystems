@@ -846,7 +846,7 @@ end
 -- @param string b other breakdown
 -- @return boolean isQuicker true when a comes first
 local function getIsQuickerToRepair(a, b)
-    local operations = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS
+    local operations = RMS_Config.SERVICES.REPAIR_OPERATIONS
     local hoursA, hoursB = operations[a].hours, operations[b].hours
     return hoursA < hoursB or hoursA == hoursB and a < b
 end
@@ -957,7 +957,7 @@ local function getEffectCarriers()
                 end
             end
         end
-        for _, symptom in ipairs(RMS_Config.CORE.WORN_PART_SYMPTOMS) do
+        for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
             for _, carriers in ipairs({ symptom.combustion or {}, symptom.electric or {} }) do
                 for _, breakdownId in ipairs(carriers) do
                     addCarrier(symptom.effect, breakdownId)

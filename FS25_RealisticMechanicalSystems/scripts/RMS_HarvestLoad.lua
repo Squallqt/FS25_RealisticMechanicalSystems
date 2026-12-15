@@ -20,7 +20,7 @@ end
 ---Called on loading
 -- @param table? savegame savegame
 function RMS_HarvestLoad:onLoad(savegame)
-    if not self.isServer or not RMS_Drivetrain.getIsInCategories(self, RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS) then
+    if not self.isServer or not RMS_Drivetrain.getIsInCategories(self, RMS_Config.SYSTEMS.HARVEST.KINDS) then
         SpecializationUtil.removeEventListener(self, "onUpdateTick", RMS_HarvestLoad)
     end
     self.spec_rmsHarvestLoad.headerWidths = setmetatable({}, { __mode = "k" })
@@ -31,7 +31,7 @@ end
 -- @return float power power (kW)
 function RMS_HarvestLoad.getPropulsionPower(vehicle)
     local hard = vehicle.spec_RealisticMechanicalSystems.avgGroundSurfaceFactor
-    local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.HARVEST
     local _, slope, _ = localDirectionToWorld(vehicle.rootNode, 0, 0, 1)
     local direction = vehicle.movingDirection
     local resistance = C.FIELD_RESISTANCE + (C.ROAD_RESISTANCE - C.FIELD_RESISTANCE) * hard
@@ -57,7 +57,7 @@ function RMS_HarvestLoad.getOrganPower(vehicle)
     if spec == nil or state == nil or state.emptyKw == nil then
         return nil, false
     end
-    local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.HARVEST
     local isGrain = state.kind == "grain"
     local isThreshing = vehicle:getIsTurnedOn()
     local power = 0
@@ -116,7 +116,7 @@ local function updateHarvestLoad(harvester, dt)
     local state = harvester.spec_RealisticMechanicalSystems ~= nil and harvester.spec_RealisticMechanicalSystems.harvestState or nil
     spec.holdsAccessories = harvester.rootVehicle == harvester and (isFromMod or state.kind == "grain")
     spec.isMotionApart = harvester.rootVehicle == harvester and not isFromMod and not state.isWholeMachine
-    local C = RMS_Config.CORE.HARVEST_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.HARVEST
     local step = dt * 0.001 / C.FILL_TIME
     if isFromMod and load > 0 then
         spec.measuredLoad, spec.cropLoad = nil, load

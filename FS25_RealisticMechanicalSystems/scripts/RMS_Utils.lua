@@ -16,8 +16,8 @@ local function toCount(value)
     return math.max(math.floor(tonumber(value) or 0), 0)
 end
 
--- fields of a saved breakdown: eight always, five added since
-local BREAKDOWN_ENTRY_PATTERN = string.rep("([^,]+),", 7) .. "([^,]+)" .. string.rep(",?([^,]*)", 5)
+-- thirteen fields
+local BREAKDOWN_ENTRY_PATTERN = string.rep("([^,]*),", 12) .. "([^,]*)"
 
 ---Returns the unit text of a count, singular for one
 -- @param integer count count
@@ -672,7 +672,7 @@ end
 -- @param float size share of the clutch capacity put in motion
 -- @return float wear wear of the part
 function RMS_Utils.getClutchEngagementWear(clutchId, speedShare, size)
-    return RMS_Utils.getPartB10Wear(clutchId) / RMS_Config.CORE.CLUTCH_B10_ENGAGEMENTS * speedShare ^ 2 * size
+    return RMS_Utils.getPartB10Wear(clutchId) / RMS_Config.MACHINE.CLUTCH_B10_ENGAGEMENTS * speedShare ^ 2 * size
 end
 
 ---Returns the wear of a PTO engagement on the clutch of its side
@@ -683,7 +683,7 @@ end
 -- @return float wear wear of the clutch
 -- @return boolean isShock true for an engagement at speed
 function RMS_Utils.getPtoEngagementWear(vehicle, side, ratedTorque, rpmShare)
-    local config = RMS_Config.CORE.PTO_FACTOR_DATA
+    local config = RMS_Config.SYSTEMS.PTO
     local motor = vehicle:getMotor()
     local speedShare = (motor.minRpm + rpmShare * (motor.maxRpm - motor.minRpm)) / motor.maxRpm
     local size = math.clamp(RMS_Utils.getPtoNativeCapacityData(vehicle, ratedTorque), config.ENGAGEMENT_MIN_SIZE, 1)
@@ -789,7 +789,7 @@ end
 -- @param float angle joint angle (deg)
 -- @return float life life coefficient
 local function getCrossLife(angle)
-    local points = RMS_Config.CORE.PTO_FACTOR_DATA.SHAFT_CROSS_LIFE
+    local points = RMS_Config.SYSTEMS.PTO.SHAFT_CROSS_LIFE
     angle = math.clamp(angle, points[1][1], points[#points][1])
     for i = 2, #points do
         local low, high = points[i - 1], points[i]
@@ -808,8 +808,8 @@ end
 -- @param boolean isUnderPower implement at work: a plain joint holds less
 -- @param float torqueShare torque against the one the driveline is built for
 local function addJointStrain(shaft, data, bend, isWide, isUnderPower, torqueShare)
-    local C = RMS_Config.CORE.PTO_FACTOR_DATA
-    local levels = RMS_Config.CORE.DIRECT_FAILURES
+    local C = RMS_Config.SYSTEMS.PTO
+    local levels = RMS_Config.MACHINE.DIRECT_FAILURES
     local limit = (isWide and levels.PTO_SHAFT_ANGLE_WIDE or isUnderPower and levels.PTO_SHAFT_ANGLE
         or levels.PTO_SHAFT_ANGLE_TURNING).limit
     if bend / limit > shaft.angle / shaft.limit then
@@ -842,7 +842,7 @@ local function addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, 
     -- two crosses where the game draws a wide-angle joint
     local input = output.connectedInput
     local isDouble = input.endJoint2 ~= nil
-    local isWideBothEnds = RMS_Config.CORE.PTO_FACTOR_DATA.SHAFT_WIDE_BOTH_ENDS[input.rmsShaftModel] == true
+    local isWideBothEnds = RMS_Config.SYSTEMS.PTO.SHAFT_WIDE_BOTH_ENDS[input.rmsShaftModel] == true
     -- a towed implement turns on a wide-angle joint nearest its hitch
     addJointStrain(shaft, data, tractorBend, isDouble or isTractorNearer, isLowered, torqueShare)
     addJointStrain(shaft, data, implementBend, isDouble and isWideBothEnds or not isTractorNearer, isLowered, torqueShare)
@@ -929,8 +929,8 @@ function RMS_Utils.getConnectedPtoData(vehicle, side)
         power = 0,
         connectedVehicles = {},
         sides = { rear = { isTurning = false, wearsClutch = false, torque = 0 }, front = { isTurning = false, wearsClutch = false, torque = 0 } },
-        rearShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
-        frontShaft = { angle = 0, limit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
+        rearShaft = { angle = 0, limit = RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
+        frontShaft = { angle = 0, limit = RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         shaftWear = 0
     }
     local visited = {}
@@ -988,7 +988,7 @@ function RMS_Utils.raycastMachine(node)
     machineHit.vehicle, machineHit.distance = nil, nil
     local x, y, z = getWorldTranslation(node)
     local dirX, dirY, dirZ = localDirectionToWorld(node, 0, 0, -1)
-    raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.FIELD_CARE.RAYCAST_DISTANCE, "onRaycastHit", machineHit)
+    raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.UPKEEP.REACH, "onRaycastHit", machineHit)
     return machineHit.vehicle, machineHit.distance
 end
 
@@ -1099,26 +1099,20 @@ function RMS_Utils.calculateQuadraticMultiplier(level, threshold, lessIsWorse, c
     return distance * distance
 end
 
----Returns the lugging severity of an engine, high load at low rpm
--- @param table vehicle vehicle
--- @param float motorLoad engine load
--- @param float loadThreshold load the lugging starts at
--- @return float severity severity, 0 to 1
-function RMS_Utils.getEngineLuggingSeverity(vehicle, motorLoad, loadThreshold)
-    local motor = vehicle:getMotor()
-    local minimum = RealisticMechanicalSystems.sanitizeNumber(motor:getMinRpm(), 0, 0)
-    local maximum = RealisticMechanicalSystems.sanitizeNumber(motor:getMaxRpm(), 0, 0)
-    if minimum <= 0 or maximum <= minimum or loadThreshold >= 1 then return 0 end
-
-    local rangeShare = RMS_Config.CORE.LUGGING_RPM_RANGE_THRESHOLD
-    local start = minimum + (maximum - minimum) * rangeShare
-    local rpm = RealisticMechanicalSystems.sanitizeNumber(RMS_Utils.getMotorRpm(vehicle), maximum, 0)
-    local loadShare = math.clamp((motorLoad - loadThreshold) / (1 - loadThreshold), 0, 1)
-    local rpmShare = math.clamp((start - rpm) / (start - minimum), 0, 1)
-    return loadShare * loadShare * rpmShare * rpmShare
+---Returns the engine speed of the peak torque
+-- @param table motor motor
+-- @return float rpm engine speed (rpm)
+function RMS_Utils.getPeakTorqueRpm(motor)
+    local rpm, torque = 0, 0
+    for _, keyframe in ipairs(motor:getTorqueCurve().keyframes) do
+        if keyframe[1] > torque then
+            rpm, torque = keyframe.time, keyframe[1]
+        end
+    end
+    return rpm
 end
 
----Returns the torque against the torque at peak power the block holds
+---Returns the torque against the torque at peak power the block holds, its peak torque under the speed of that peak
 -- @param table vehicle vehicle
 -- @param float stockLoad share of the stock torque
 -- @return float ratio torque ratio
@@ -1128,8 +1122,27 @@ function RMS_Utils.getRatedTorqueRatio(vehicle, stockLoad)
     local ratedSpeed = sanitize(motor.peakMotorPowerRotSpeed, 0, 0)
     local rated = ratedSpeed > 0 and sanitize(motor.peakMotorPower, 0, 0) / ratedSpeed or 0
     local rpm = sanitize(RMS_Utils.getMotorRpm(vehicle), ratedSpeed * 30 / math.pi, 0)
-    local rise = rated > 0 and sanitize(motor:getTorqueCurve():get(rpm), rated, 0) / rated or 1
+    local curve = motor:getTorqueCurve()
+    -- the curve falls under its peak, the strain on the block does not
+    local torque = rpm < RMS_Utils.getPeakTorqueRpm(motor) and motor.peakMotorTorque or curve:get(rpm)
+    local rise = rated > 0 and sanitize(torque, rated, 0) / rated or 1
     return stockLoad * rise / RMS_EngineRemap.getOverloadRatio(vehicle)
+end
+
+---Returns the hours of the hour meter that stand for hours of real work, a whole life of the machine in the life set
+-- @param float workHours hours of real work
+-- @return float meterHours hours of the hour meter
+function RMS_Utils.getMeterHours(workHours)
+    local C = RMS_Config.MACHINE
+    return workHours * C.LIFE_METER_HOURS / C.MACHINE_LIFE_HOURS
+end
+
+---Returns the hours of real work that hours of the hour meter stand for, at the life set
+-- @param float meterHours hours of the hour meter
+-- @return float workHours hours of real work
+function RMS_Utils.getWorkHours(meterHours)
+    local C = RMS_Config.MACHINE
+    return meterHours * C.MACHINE_LIFE_HOURS / C.LIFE_METER_HOURS
 end
 
 ---Returns the life law factor past the rated level, wear growing as the ratio to the exponent
@@ -1145,12 +1158,12 @@ end
 -- @param float reference temperature the wear starts under (deg C)
 -- @return float factor extra wear
 function RMS_Utils.getColdWearFactor(temperature, reference)
-    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.ENGINE
     if temperature >= reference then
         return 0
     end
-    local measured = C.COLD_MOTOR_TEMP_THRESHOLD - C.COLD_MOTOR_MEASURED_MIN
-    return math.exp(C.COLD_MOTOR_WEAR_SLOPE * math.min(reference - temperature, measured)) - 1
+    local measured = C.COLD_TEMPERATURE - C.COLD_MEASURED_MIN
+    return math.exp(C.COLD_WEAR_SLOPE * math.min(reference - temperature, measured)) - 1
 end
 
 ---Returns the wear past a temperature, life halved every HEAT_HALVING_K
@@ -1161,7 +1174,7 @@ function RMS_Utils.getHeatWearFactor(temperature, reference)
     if temperature <= reference then
         return 0
     end
-    return 2 ^ ((temperature - reference) / RMS_Config.CORE.HEAT_HALVING_K) - 1
+    return 2 ^ ((temperature - reference) / RMS_Config.MACHINE.HEAT_HALVING_K) - 1
 end
 
 ---Returns the chance a part fails between two wears
@@ -1170,7 +1183,7 @@ end
 -- @param float toWear wear ahead
 -- @return float chance chance, 0 to 1
 function RMS_Utils.getPartFailureChance(partId, fromWear, toWear)
-    local C = RMS_Config.CORE
+    local C = RMS_Config.MACHINE
     local life = C.COMPONENT_LIVES[RMS_Breakdowns.BreakdownRegistry[partId].component]
     local lives = C.MACHINE_LIFE_HOURS / life.scale
     return 1 - math.exp((fromWear * lives) ^ life.shape - (toWear * lives) ^ life.shape)
@@ -1180,7 +1193,7 @@ end
 -- @param string partId part
 -- @return float wear wear of the horizon
 function RMS_Utils.getPartRiskHorizon(partId)
-    local C = RMS_Config.CORE
+    local C = RMS_Config.MACHINE
     if RMS_Breakdowns.BreakdownRegistry[partId].wearsWhile ~= nil then
         return C.RISK_HORIZON_WEAR * C.USED_VEHICLE_HISTORY.LIT_SHARE
     end
@@ -1201,7 +1214,7 @@ end
 -- @param float wear wear of the part
 -- @return boolean isWorn true when worn
 function RMS_Utils.getIsPartWorn(partId, wear)
-    return wear >= RMS_Utils.getPartB10Wear(partId) and RMS_Utils.getPartRiskRatio(partId, wear) >= RMS_Config.CORE.WORN_PART_RISK_RATIO
+    return wear >= RMS_Utils.getPartB10Wear(partId) and RMS_Utils.getPartRiskRatio(partId, wear) >= RMS_Config.MACHINE.WORN_PART_RISK_RATIO
 end
 
 RMS_Utils.WORN_PARTS_SHOWN = 3
@@ -1271,7 +1284,7 @@ end
 -- @param string partId part
 -- @return float wear wear
 function RMS_Utils.getPartB10Wear(partId)
-    local C = RMS_Config.CORE
+    local C = RMS_Config.MACHINE
     local life = C.COMPONENT_LIVES[RMS_Breakdowns.BreakdownRegistry[partId].component]
     return life.scale * (-math.log(1 - C.WORN_PART_FAILED_SHARE)) ^ (1 / life.shape) / C.MACHINE_LIFE_HOURS
 end
@@ -1301,8 +1314,8 @@ end
 -- @return integer? tier 1 to 3, nil when no RMS assessment is available
 function RMS_Utils.getBreakdownRiskTier(ratio)
     if ratio == nil then return nil end
-    if ratio < RMS_Config.CORE.RISK_RATIO_MODERATE then return 1 end
-    if ratio < RMS_Config.CORE.RISK_RATIO_HIGH then return 2 end
+    if ratio < RMS_Config.MACHINE.RISK_RATIO_MODERATE then return 1 end
+    if ratio < RMS_Config.MACHINE.RISK_RATIO_HIGH then return 2 end
     return 3
 end
 
@@ -1536,7 +1549,7 @@ function RMS_Utils.deserializeDate(dateString)
     return { day = tonumber(day), month = tonumber(month), year = tonumber(year) }
 end
 
----Reads the breakdowns serializeBreakdowns wrote, older saves too, keeping the known ones at a stage they have
+---Reads the breakdowns serializeBreakdowns wrote, keeping the known ones at a stage they have
 -- @param string? breakdownString serialized breakdowns
 -- @return table breakdowns breakdowns
 function RMS_Utils.deserializeBreakdowns(breakdownString)
@@ -1663,7 +1676,7 @@ RMS_Utils.CONDITION_LEVELS = {0.8, 0.6, 0.4, 0.2}
 
 RMS_Utils.CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "FAIR", "BAD", "TERRIBLE"}
 
-local SERVICE_TIER_PROGRESS = {RMS_Config.CORE.DUE_SOON_RATIO, 1}
+local SERVICE_TIER_PROGRESS = {RMS_Config.MACHINE.DUE_SOON_RATIO, 1}
 
 local SERVICE_STATE_NAMES = {"UP_TO_DATE", "DUE_SOON", "OVERDUE"}
 
@@ -1827,7 +1840,7 @@ end
 -- @param float damage damage of the offer
 -- @return string care "careful", "irregular" or "neglected"
 function RMS_Utils.getOwnerCare(damage)
-    local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
+    local history = RMS_Config.MACHINE.USED_VEHICLE_HISTORY
     local share = (damage - history.DAMAGE_MIN) / (history.DAMAGE_MAX - history.DAMAGE_MIN)
     if share < 1 / 3 then
         return "careful"
@@ -1841,13 +1854,13 @@ end
 -- @param string care "careful", "irregular" or "neglected"
 -- @return float damage damage
 function RMS_Utils.getOwnerCareDamage(care)
-    local history = RMS_Config.CORE.USED_VEHICLE_HISTORY
+    local history = RMS_Config.MACHINE.USED_VEHICLE_HISTORY
     local third = ({ careful = 0, irregular = 1, neglected = 2 })[care]
     return history.DAMAGE_MIN + (third + 0.5) / 3 * (history.DAMAGE_MAX - history.DAMAGE_MIN)
 end
 
--- overdue service, clogged air filter, late greasing of the machine and of its header
-local NEGLECT_CAUSES = { "sf", "aicf", "lubf", "hdlf" }
+-- overdue service, late greasing of the machine and of its header
+local NEGLECT_CAUSES = { "sf", "lubf", "hdlf" }
 
 ---Returns the wear a lack of maintenance adds to the normal wear
 -- @param table factorStats wear statistics by system
@@ -2088,7 +2101,7 @@ local SHOP_RELIABILITY_LABELS = { "rms_shop_reliability_average", "rms_shop_reli
 -- @return string text reliability
 function RMS_Utils.formatReliability(value, isShop)
     value = tonumber(value) or 1
-    local tier = value < 1.0 and 1 or value < 1.1 and 2 or value < 1.2 and 3 or 4
+    local tier = value < 1 and 1 or value == 1 and 2 or value < 1.1 and 3 or 4
     return g_i18n:getText((isShop and SHOP_RELIABILITY_LABELS or RELIABILITY_LABELS)[tier])
 end
 
@@ -2361,7 +2374,7 @@ local SCALE_GOOD = {0.3, 0.7, 0.0, 1.0}
 
 -- share of the interval left at each colour, by its figure and by its word
 local SERVICE_COLOR_LEVELS = {0.9, 0.5, 0.2, 0.001}
-local DUE_SOON_SHARE = 1 - RMS_Config.CORE.DUE_SOON_RATIO
+local DUE_SOON_SHARE = 1 - RMS_Config.MACHINE.DUE_SOON_RATIO
 local SERVICE_STATE_COLOR_LEVELS = {DUE_SOON_SHARE, DUE_SOON_SHARE, DUE_SOON_SHARE, 0.001}
 
 -- colours of a value scale, best band first
@@ -2801,20 +2814,15 @@ function RMS_Utils.serializeSystemsState(systems)
     return joinSaveEntries(entries)
 end
 
----Reads the systems written by serializeSystemsState, older saves too
+---Reads the systems written by serializeSystemsState
 -- @param string serialized serialized systems
 -- @return table systems systems
 function RMS_Utils.deserializeSystemsState(serialized)
     local systems = {}
     for _, entry in ipairs(splitSaveEntries(serialized)) do
-        local fields = {}
-        for field in string.gmatch(entry .. "|", "(.-)|") do
-            table.insert(fields, field)
-        end
-        if fields[1] ~= "" then
-            -- The switch ends the entry in both log formats
-            local switch = #fields >= 3 and tonumber(fields[#fields]) or nil
-            systems[fields[1]] = { condition = tonumber(fields[2]) or 1.0, enabled = RMS_Utils.normalizeBoolValue(switch, true) }
+        local systemKey, condition, switch = string.match(entry, "^([^|]+)|([^|]+)|([^|]+)$")
+        if systemKey ~= nil then
+            systems[systemKey] = { condition = tonumber(condition) or 1.0, enabled = tonumber(switch) == 1 }
         end
     end
     return systems
@@ -2900,13 +2908,13 @@ end
 -- @param float hours hours of the hour meter
 -- @return float value value
 function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
-    local C = RMS_Config.CORE.RESALE
+    local C = RMS_Config.MACHINE.RESALE
     local categoryName = RMS_Fluids.getStoreCategory(storeItem)
     local profileName = RMS_Fluids.CATEGORY_PROFILES[categoryName]
     local class = C.CLASSES[C.PROFILE_CLASSES[profileName]
         or power < C.TRACTOR_MEDIUM_POWER and "TRACTOR_SMALL" or power <= C.TRACTOR_LARGE_POWER and "TRACTOR_MEDIUM" or "TRACTOR_LARGE"]
     -- the hour meter spends a whole life, shorter on a harvester
-    local workHours = hours * RMS_Config.CORE.BASE_SYSTEMS_WEAR * (C.LIFE_HOURS[categoryName] or RMS_Config.CORE.MACHINE_LIFE_HOURS)
+    local workHours = hours / RMS_Config.MACHINE.LIFE_METER_HOURS * (C.LIFE_HOURS[categoryName] or RMS_Config.MACHINE.MACHINE_LIFE_HOURS)
     local years = math.max(age, workHours / class.hoursPerYear)
     local hoursPerYear = years > 0 and workHours / years or class.hoursPerYear
 
@@ -2947,7 +2955,7 @@ function RMS_Utils.getMarketValue(vehicle)
     if deduction > 0 then
         deduction = math.min(deduction, vehicle:getServicePrice(R.STATUS.OVERHAUL, R.OVERHAUL_TYPES.FULL, nil, R.WORKSHOP.DEALER))
     end
-    return math.max(value - deduction, price * RMS_Config.CORE.RESALE.MIN_SHARE)
+    return math.max(value - deduction, price * RMS_Config.MACHINE.RESALE.MIN_SHARE)
 end
 
 ---Returns the value of a used offer the game draws, its machine in average condition
@@ -3109,7 +3117,7 @@ function RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, systems)
         return 0
     end
 
-    local weights, total = RMS_Config.CORE.SYSTEM_WEIGHTS, 0
+    local weights, total = RMS_Config.MACHINE.CONDITION_SHARES, 0
     for key, data in pairs(spec.systems) do
         if data.enabled then
             total = total + weights[key]
@@ -3118,18 +3126,46 @@ function RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, systems)
     return weights[systemKey] / total
 end
 
----Returns the enabled systems whose condition permits an overhaul
+---Returns the systems an overhaul extent has work in: a fault it repairs, or a part worn below the condition it brings back
 -- @param table vehicle vehicle
+-- @param string extent RealisticMechanicalSystems.OVERHAUL_TYPES
 -- @return table systems system names
-function RMS_Utils.getEligibleOverhaulSystems(vehicle)
+function RMS_Utils.getEligibleOverhaulSystems(vehicle, extent)
+    local R = RealisticMechanicalSystems
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local maxWear = 1 - RMS_Config.SERVICES.OVERHAUL_CONDITION_TARGETS[RMS_Utils.getKeyByValue(R.OVERHAUL_TYPES, extent)]
+    local hasWork = {}
+    for breakdownId in pairs(spec.activeBreakdowns) do
+        if R.getCanRepairFault(vehicle, breakdownId) then
+            hasWork[RMS_Breakdowns.BreakdownRegistry[breakdownId].system] = true
+        end
+    end
+    if RMS_Utils.hasCVTAddon(vehicle) and vehicle.spec_CVTaddon.CVTdamage > maxWear * 100 then
+        hasWork[R.SYSTEMS.TRANSMISSION] = true
+    end
     local values = {}
     for _, systemName in ipairs(RMS_Utils.getOverhaulSystems(vehicle)) do
-        local systemData = vehicle.spec_RealisticMechanicalSystems.systems[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemName)]
-        if systemData.condition < 0.5 then
+        for _, partId in ipairs(spec.systemParts[RMS_Utils.getSystemKey(R.SYSTEMS, systemName)]) do
+            hasWork[systemName] = hasWork[systemName] or spec.partWear[partId] > maxWear
+        end
+        if hasWork[systemName] then
             values[#values + 1] = systemName
         end
     end
     return values
+end
+
+---Tells whether an overhaul extent has work on the machine, and on the system a partial one names
+-- @param table vehicle vehicle
+-- @param string extent RealisticMechanicalSystems.OVERHAUL_TYPES
+-- @param string? systemName system of a partial overhaul
+-- @return boolean hasWork true when it has
+function RMS_Utils.getIsOverhaulUseful(vehicle, extent, systemName)
+    local systems = RMS_Utils.getEligibleOverhaulSystems(vehicle, extent)
+    if extent == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+        return RMS_Utils.getKeyByValue(systems, systemName) ~= nil
+    end
+    return #systems > 0
 end
 
 ---Returns the systems an overhaul works on
@@ -3343,7 +3379,7 @@ end
 -- @return float friction friction torque (kNm)
 -- @return float accessories accessory torque (kNm)
 function RMS_Utils.getEngineLossTorque(motor, rpm)
-    local C = RMS_Config.CORE.ENGINE_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.ENGINE
     local peakTorque = motor:getPeakTorque()
     return RMS_Utils.interpolate(C.FRICTION_TORQUE, rpm) * peakTorque, C.ACCESSORY_TORQUE * peakTorque
 end
@@ -3468,12 +3504,12 @@ end
 -- @return float threshold ratio the effect starts at
 -- @return float fullEffect ratio of the full effect
 function RMS_Utils.getHeavyTrailerRatioLevels(vehicle)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     if vehicle.spec_RealisticMechanicalSystems.isTruck then
-        return C.HEAVY_TRAILER_TRUCK_MASS_RATIO_THRESHOLD, C.HEAVY_TRAILER_TRUCK_MASS_RATIO_FULL_EFFECT
+        return C.TRUCK_HEAVY_LOAD_START, C.TRUCK_HEAVY_LOAD_FULL
     end
     local powerPerOwnMass = vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP / math.max(vehicle:getTotalMass(true), 0.01)
-    return powerPerOwnMass / C.HEAVY_TRAILER_MASS_RATIO_THRESHOLD, powerPerOwnMass / C.HEAVY_TRAILER_MASS_RATIO_FULL_EFFECT
+    return powerPerOwnMass / C.HEAVY_LOAD_START, powerPerOwnMass / C.HEAVY_LOAD_FULL
 end
 
 ---Builds a logger printing only while debug mode is on
@@ -3481,7 +3517,7 @@ end
 -- @return function logger logger
 function RMS_Utils.createLogger(prefix)
     return function(...)
-        if not RMS_Config.DEBUG then
+        if not RMS_Config.DETAILED_LOG then
             return
         end
         local words = { prefix }

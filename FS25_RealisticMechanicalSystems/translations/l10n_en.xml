@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Breakdown to identify"/>
         <text name="rms_ws_faults_warning_hint" text="A warning light is on. An inspection identifies the breakdown, then it can be repaired."/>
         <text name="rms_ws_reason_repair_unselected" text="No breakdown ticked. Tick the breakdowns to repair in Diagnostic and Estimate."/>
-        <text name="rms_ws_reason_overhaul_none" text="A mechanical overhaul restores the systems below 50% condition. None is on this machine."/>
+        <text name="rms_ws_reason_overhaul_none" text="An overhaul repairs breakdowns and worn parts. This machine has neither: it is as new."/>
         <text name="rms_ws_reason_bodywork_mobile" text="A mobile workshop does no repainting. It is done at the dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Only the dealer does fluid top-ups. Elsewhere, pour them from a container."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Use an equipped workshop."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Repair not covered on a lease"/>
         <text name="rms_warranty_overdue" text="overdue service"/>
         <text name="rms_warranty_impact" text="impact damage"/>
-        <text name="rms_warranty_mobile" text="You pay the extra mobile labor cost"/>
         <text name="rms_warranty_remapped" text="Warranty lost: engine remapped"/>
         <text name="rms_warranty_heat" text="overheating"/>
         <text name="rms_warranty_low_level" text="oil level too low"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Fuel"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Fuel, transmission and hydraulic"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Fuel and transmission"/>
-        <text name="rms_ws_overhaul_worn" text="Systems Below 50% Condition"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Already reached"/>
         <text name="rms_ws_paint_row_extent" text="Damage Repaired"/>
         <text name="rms_ws_paint_row_extent_detail" text="Share of the paint damaged"/>
         <text name="rms_ws_paint_extent_up_to" text="Up to %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="%d replaced"/>
         <text name="rms_ws_repair_around_none" text="None"/>
         <text name="rms_ws_quote_labour" text="Labor · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Call-out"/>
         <text name="rms_ws_quote_parts_fault" text="Fault parts · %s"/>
         <text name="rms_ws_quote_preventive" text="Preventive replacement · %s"/>
-        <text name="rms_ws_quote_supplies" text="Supplies"/>
         <text name="rms_ws_quote_rebuild_engine" text="Engine rebuild · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Cylinder head rebuild · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Worn parts · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="Normal"/>
         <text name="rms_report_wear_no_cause" text="No significant cause"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Clogged Air Filter"/>
         <text name="rms_report_wear_pull_overload" text="Traction Overload"/>
         <text name="rms_report_wear_heavy_lift" text="Heavy Lifting"/>
         <text name="rms_report_wear_hydraulic_use" text="Hydraulics in Use"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Hydraulic Oil Overheating"/>
         <text name="rms_report_wear_vibration" text="Vibrations"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Clogged Hydraulic Filter"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Clogged Fuel Filter"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Clogged Transmission Filter"/>
         <text name="rms_report_wear_braking" text="Heavy-Load Braking"/>
         <text name="rms_report_wear_terrain_impact" text="Terrain Impacts"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Cold Engine"/>
         <text name="rms_report_wear_engine_overheat" text="Engine Overheating"/>
         <text name="rms_report_wear_lugging" text="Engine Lugging"/>
-        <text name="rms_report_wear_wheel_slip" text="Wheel Slip"/>
         <text name="rms_report_wear_drivetrain_windup" text="Drivetrain Wind-Up"/>
         <text name="rms_report_wear_cold_oil" text="Cold Transmission Oil"/>
         <text name="rms_report_wear_transmission_overheat" text="Transmission Overheating"/>
         <text name="rms_report_wear_wet_weather" text="Wet Weather"/>
-        <text name="rms_report_wear_cranking" text="Frequent Starting"/>
         <text name="rms_report_wear_starter_heat" text="Starter Overheating"/>
         <text name="rms_report_wear_steering" text="Steering While Stationary"/>
         <text name="rms_report_wear_park_brake" text="Parking Brake"/>
         <text name="rms_report_wear_low_fuel" text="Low Fuel"/>
-        <text name="rms_report_wear_idle_deposit" text="Extended Idling"/>
         <text name="rms_report_wear_pto_engagement" text="PTO Engagement"/>
         <text name="rms_report_component_title" text="Component"/>
         <text name="rms_report_system_condition_transmission" text="Transmission"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Jumper cables connected to %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="The vehicle is not suitable for connecting jumper cables"/>
         <text name="rms_jumper_cables_is_too_far" text="%s is too far from %s"/>
+        <text name="rms_jumper_cables_reach" text="Jumper cables: %.1f m left"/>
         <text name="rms_jumper_cables_electric_donor" text="An electric vehicle cannot be used to jump-start a combustion engine"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="A 12 V vehicle cannot be linked to a 24 V vehicle"/>
         <text name="rms_jumper_cables_both_already_connected" text="Jumper cables already connected to %s and %s"/>

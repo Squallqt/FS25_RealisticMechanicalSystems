@@ -2,67 +2,6 @@
 
 ---Vehicle state measurements
 
----Sums the draft force of the implements pulling in the ground
--- @param table vehicle vehicle
-local function updateActiveDraftStats(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-
-    local result = {
-        maxForce = 0,
-        effectiveForceCap = 0,
-        count = 0
-    }
-    local visited = {}
-
-    ---Adds the draft of a vehicle and of what it pulls, each once
-    -- @param table rootVehicle vehicle
-    local function collectDraftStats(rootVehicle)
-        if visited[rootVehicle] then
-            return
-        end
-
-        visited[rootVehicle] = true
-
-        local attachedImplements = rootVehicle.getAttachedImplements ~= nil and rootVehicle:getAttachedImplements() or nil
-        if attachedImplements == nil then
-            return
-        end
-
-        for _, implement in pairs(attachedImplements) do
-            local object = implement.object
-            if object ~= nil and not visited[object] then
-                local powerConsumer = object.spec_powerConsumer
-                if powerConsumer ~= nil then
-                    local maxForce = powerConsumer.maxForce
-                    local multiplier = object:getPowerMultiplier()
-                    local speed = math.abs(object.lastSpeedReal)
-                    local movingDirection = object.movingDirection
-                    local forceDir = powerConsumer.forceDir
-
-                    local isActiveDraft = maxForce > 0
-                        and multiplier > 0.001
-                        and powerConsumer.forceNode ~= nil
-                        and movingDirection == forceDir
-                        and speed > 0.0001
-
-                    if isActiveDraft then
-                        result.maxForce = result.maxForce + maxForce
-                        result.effectiveForceCap = result.effectiveForceCap + maxForce * multiplier
-                        result.count = result.count + 1
-                    end
-                end
-
-                collectDraftStats(object)
-            end
-        end
-    end
-
-    collectDraftStats(vehicle)
-
-    spec.activeDraftMaxForce = result.maxForce 
-    spec.activeDraftEffectiveForceCap = result.effectiveForceCap
-end
-
 ---Returns the engine speed the harvest power turns into torque at, never under the speed its parts are made for
 -- @param table motor motor
 -- @param float rotSpeed engine speed (rad/s)
@@ -109,7 +48,7 @@ end
 ---Stores the engine load with its friction and accessories, the work of the engine and the load at stock power
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
-local function updateDynamicMotorLoad(vehicle, dt)
+function RealisticMechanicalSystems.updateDynamicMotorLoad(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motor = vehicle:getMotor()
     local rpm = motor:getLastRealMotorRpm()
@@ -144,7 +83,7 @@ local function updateDynamicMotorLoad(vehicle, dt)
             load = math.max(math.min(math.max(machineLoad, harvestLoad), 1), (cropTorque + friction) / (curve + friction))
         end
     end
-    local tau = load == 0 and RMS_Config.CORE.HARVEST_FACTOR_DATA.SHOWN_LOAD_STOP_TAU or RMS_Config.CORE.ENGINE_FACTOR_DATA.SHOWN_LOAD_TAU
+    local tau = load == 0 and RMS_Config.SYSTEMS.HARVEST.SHOWN_LOAD_STOP_TAU or RMS_Config.SYSTEMS.ENGINE.SHOWN_LOAD_TAU
     spec.motorDemand = spec.motorDemand + (load - spec.motorDemand) * (1 - math.exp(-dt * 0.001 / tau))
     spec.dynamicMotorLoad = RealisticMechanicalSystems.sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, RMS_Utils.getMotorLoad(vehicle)),
         0, 0, 1.5)
@@ -208,42 +147,25 @@ local function forEachDrivenWheel(vehicle, callback)
     end
 end
 
+---Stores the mean speed of the driven wheels
+-- @param table vehicle vehicle
+local function updateDrivenWheelSpeed(vehicle)
+    local speedSum, wheelCount = 0, 0
+    forEachDrivenWheel(vehicle, function(_, speed)
+        speedSum, wheelCount = speedSum + speed, wheelCount + 1
+    end)
+    vehicle.spec_RealisticMechanicalSystems.drivenWheelSpeed = wheelCount > 0 and speedSum / wheelCount or 0
+end
+
 ---Stores the slip of the driven wheels, a single spike filtered out
 -- @param table vehicle vehicle
 local function updateWheelSlip(vehicle)
-    local spec_wheels = vehicle.spec_wheels
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec_wheels.brakePedal > RMS_Config.CORE.CHASSIS_FACTOR_DATA.BRAKE_PEDAL_THRESHOLD then
-        spec.wheelSlipIntensity = 0
-        spec.drivenWheelSpeed = 0
-        spec._wheelSlipPreviousSample = 0
-        spec._wheelSlipOlderSample = 0
-        return
-    end
-
-    local wheelSpeedSum = 0
-    local drivenWheelCount = 0
-    forEachDrivenWheel(vehicle, function(_, speed)
-        wheelSpeedSum = wheelSpeedSum + speed
-        drivenWheelCount = drivenWheelCount + 1
-    end)
-
-    if drivenWheelCount == 0 then
-        spec.wheelSlipIntensity = 0
-        spec.drivenWheelSpeed = 0
-        spec._wheelSlipPreviousSample = 0
-        spec._wheelSlipOlderSample = 0
-        return
-    end
-    local wheelSpeed = wheelSpeedSum / drivenWheelCount
-    spec.drivenWheelSpeed = wheelSpeed
+    local wheelSpeed = spec.drivenWheelSpeed
     local groundSpeed = math.abs(vehicle.lastSpeedReal * 1000)
-    local longitudinalSlipIntensity = 0
-    if wheelSpeed > 0.0001 then
-        longitudinalSlipIntensity = math.clamp((wheelSpeed - groundSpeed) / wheelSpeed, 0, 1)
-    end
+    local longitudinalSlipIntensity = wheelSpeed > 0.0001 and math.clamp((wheelSpeed - groundSpeed) / wheelSpeed, 0, 1) or 0
 
-    -- Reject isolated physics spikes; retain sustained slip
+    -- a lone spike of the physics left out, a lasting slip kept
     local previousSlip = spec._wheelSlipPreviousSample
     local olderSlip = spec._wheelSlipOlderSample
     spec._wheelSlipPreviousSample = longitudinalSlipIntensity
@@ -258,7 +180,7 @@ end
 -- @return float speed mean ground speed of the driven wheels (m/s)
 -- @return float slipPower power (kW)
 function RealisticMechanicalSystems.getDrivenWheelMotion(vehicle)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local T = C.GROSS_TRACTION
     local mobility = C.FIELD_MOBILITY + (C.HARD_MOBILITY - C.FIELD_MOBILITY) * vehicle.spec_RealisticMechanicalSystems.avgGroundSurfaceFactor
     local groundSpeed = math.abs(vehicle.lastSpeedReal * 1000)
@@ -315,7 +237,8 @@ local function updateWheelGroundState(vehicle)
 end
 
 local HYDRAULIC_LIFT_RATIO_DEADBAND = 0.05
-local LOAD_RISE_DEADBAND = 0.01
+local LOAD_RISE_SPEED = 0.02 -- m/s
+local LOAD_RISE_TIME = 500 -- ms
 local HYDRAULIC_LIFT_RATIO_INTERPOLATION_RATE = 1 / 1000
 
 ---Returns the load the wheels of a vehicle carry on the ground
@@ -392,10 +315,26 @@ local function getHydraulicMotionFlags(vehicle)
     return isCylinderedMoving, isAttacherJointControlMoving, isHydraulicHammerActive
 end
 
+---Stores the loads on their way up, over a stretch a load bouncing on its forks does not climb
+-- @param table vehicle vehicle
+-- @param table loads loads the machine carries, by node and mass
+-- @param float elapsed time since the last reading (ms)
+local function updateRisingLoads(vehicle, loads, elapsed)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local heights, risingLoads = {}, {}
+    for _, load in ipairs(loads) do
+        local _, height, _ = localToLocal(load.node, vehicle.rootNode, 0, 0, 0)
+        local previousHeight = spec.loadHeightCache[load.node]
+        heights[load.node] = height
+        risingLoads[load.node] = previousHeight ~= nil and height - previousHeight > LOAD_RISE_SPEED * elapsed * 0.001
+    end
+    spec.loadHeightCache, spec.risingLoads = heights, risingLoads
+end
+
 ---Stores the lifted and raising masses and the hydraulic activity of the implements
 -- @param table vehicle vehicle
--- @param float dt time of the step (ms)
-local function updateImplementChainState(vehicle, dt)
+-- @param float elapsed time since the last reading (ms)
+local function updateImplementChainState(vehicle, elapsed)
     local spec = vehicle.spec_RealisticMechanicalSystems
 
     spec.liftedMass = 0
@@ -536,7 +475,7 @@ local function updateImplementChainState(vehicle, dt)
                 applied = 0
             }
 
-            local maxInterpolationStep = dt * HYDRAULIC_LIFT_RATIO_INTERPOLATION_RATE
+            local maxInterpolationStep = elapsed * HYDRAULIC_LIFT_RATIO_INTERPOLATION_RATE
             local interpolationDelta = math.clamp(
                 carriedRatio - liftRatioState.interpolated,
                 -maxInterpolationStep,
@@ -572,18 +511,13 @@ local function updateImplementChainState(vehicle, dt)
     local lastSpeed = vehicle:getLastSpeed()
     local isTurnedOn = vehicle.getIsTurnedOn == nil or vehicle:getIsTurnedOn()
 
-    local nextLoadHeightCache = {}
+    updateRisingLoads(vehicle, loads, elapsed)
     for _, load in ipairs(loads) do
-        local _, height, _ = localToLocal(load.node, vehicle.rootNode, 0, 0, 0)
-        local previousHeight = spec.loadHeightCache[load.node]
-        nextLoadHeightCache[load.node] = height
         local isWeighedByHitch = load.branch ~= nil and load.branch.isMoving
-        if spec.isHydraulicActive and not isWeighedByHitch and previousHeight ~= nil
-            and height - previousHeight > LOAD_RISE_DEADBAND then
+        if spec.isHydraulicActive and not isWeighedByHitch and spec.risingLoads[load.node] then
             spec.raisingMass = spec.raisingMass + load.mass
         end
     end
-    spec.loadHeightCache = nextLoadHeightCache
 
     spec.hydraulicsMoveAlphaCache = nextMoveAlphaCache
     spec.hydraulicsLiftRatioCache = nextLiftRatioCache
@@ -591,50 +525,36 @@ local function updateImplementChainState(vehicle, dt)
 end
 
 
----Stores the chassis vibration from the suspension strokes and the speed
+local SUSPENSION_STROKE_RATE_MAX = 15 -- suspension travels per second
+
+---Stores the chassis vibration from the stroke speed of the suspensions and the driving speed
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateChassisVibState(vehicle, dt)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-
-    local vibState = spec.chassisVibState
+    local vibState = vehicle.spec_RealisticMechanicalSystems.chassisVibState
     local prevSuspension = vibState.prevSuspension
-
     local speed = vehicle:getLastSpeed()
-    local vibRaw = 0
-    local vibSpeedFactor = 0
 
-    if speed > 0.003 then
-        local sumSuspNorm = 0
-        local countSuspNorm = 0
-
-        for wheelIndex, wheel in ipairs(vehicle.spec_wheels.wheels) do
-            local suspTravel = wheel.physics.suspTravel
-            local suspLength = wheel.physics.netInfo.suspensionLength
-            local prevSuspLength = prevSuspension[wheelIndex] or suspLength
-            local suspDelta = math.abs(suspLength - prevSuspLength)
-            prevSuspension[wheelIndex] = suspLength
-
-            local suspNorm = 0
-            if suspTravel > 0.0001 then
-                suspNorm = math.min(suspDelta / suspTravel, 3.0)
-            end
-
-            if wheel.physics.hasGroundContact then
-                sumSuspNorm = sumSuspNorm + suspNorm
-                countSuspNorm = countSuspNorm + 1
+    local strokeRateSum, groundedCount = 0, 0
+    for wheelIndex, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        local physics = wheel.physics
+        local length = physics.netInfo.suspensionLength
+        local stroke = math.abs(length - (prevSuspension[wheelIndex] or length))
+        prevSuspension[wheelIndex] = length
+        if physics.hasGroundContact then
+            groundedCount = groundedCount + 1
+            if physics.suspTravel > 0.0001 then
+                strokeRateSum = strokeRateSum + math.min(stroke / physics.suspTravel / (dt * 0.001), SUSPENSION_STROKE_RATE_MAX)
             end
         end
-
-        vibRaw = countSuspNorm > 0 and (sumSuspNorm / countSuspNorm) or 0
-        vibSpeedFactor = math.clamp(speed, 0.0, 50.0) / 50.0
     end
 
-    local vibSignal = vibRaw * vibSpeedFactor
-    local alpha = dt / (300 + dt)
-
-    vibState.signal = vibSignal
-    vibState.smoothed = vibState.smoothed + (vibSignal - vibState.smoothed) * alpha
+    local signal = 0
+    if speed > 0.003 and groundedCount > 0 then
+        signal = strokeRateSum / groundedCount * math.clamp(speed, 0, 50) / 50
+    end
+    vibState.signal = signal
+    vibState.smoothed = vibState.smoothed + (signal - vibState.smoothed) * dt / (300 + dt)
 end
 
 ---Stores the steering angle, its travel rate and the steered axle load
@@ -642,7 +562,7 @@ end
 -- @param float dt time of the step (ms)
 local function updateChassisSteeringState(vehicle, dt)
     local steerState = vehicle.spec_RealisticMechanicalSystems.chassisSteerState
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
 
     local angle, tireLoad, restLoad, groundContact = 0, 0, 0, 0
     for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
@@ -672,55 +592,23 @@ local function updateChassisSteeringState(vehicle, dt)
     steerState.inputMagnitude = drivable ~= nil and math.abs(drivable.axisSide) or 0
     steerState.groundContact = groundContact
     steerState.axleLoadRatio = restLoad > 0 and math.min(tireLoad / restLoad, C.STEER_LOAD_AXLE_RATIO_MAX) or 1
-    steerState.isMoving = steerState.travelRate > C.STEER_LOAD_RATE_DEADZONE
 end
 
 ---Stores the braking and the power to mass ratios
 -- @param table vehicle vehicle
 local function updateChassisBrakingState(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-
-    local brakeState = spec.chassisBrakeState
-    brakeState.pedal = 0
-    brakeState.trailerMass = 0
-    brakeState.hpTrailerMassRatio = 1000
-    brakeState.hpGrossMassRatio = 1000
-    brakeState.isBraking = false
-
+    local brakeState = vehicle.spec_RealisticMechanicalSystems.chassisBrakeState
     local totalMass = vehicle:getTotalMass()
-    local selfMass = vehicle:getTotalMass(true)
-    local trailerMass = math.max(totalMass - selfMass, 0)
     local horsepower = math.max(vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP, 0.001)
-    brakeState.trailerMass = trailerMass
-    brakeState.hpTrailerMassRatio = horsepower / math.max(trailerMass, 0.01)
+    brakeState.trailerMass = math.max(totalMass - vehicle:getTotalMass(true), 0)
+    brakeState.hpTrailerMassRatio = horsepower / math.max(brakeState.trailerMass, 0.01)
     brakeState.hpGrossMassRatio = horsepower / math.max(totalMass, 0.01)
-
-    local drivable = vehicle.spec_drivable
-    if drivable == nil then
-        return
-    end
-
-    -- Exclude park-brake hold from the brake-pedal measurement
-    local brakePedalRaw = RMS_Drivetrain.getGameBrakePedal(vehicle)
-    local axisForward = drivable.axisForward
-    local movingDirection = vehicle.movingDirection
-    local directionMode = vehicle.getDirectionChangeMode ~= nil and vehicle:getDirectionChangeMode() or 1
-    local isBrakingByAxis = false
-
-    if directionMode == 2 then
-        isBrakingByAxis = axisForward < -0.01
-    else
-        isBrakingByAxis = movingDirection ~= 0 and axisForward ~= 0 and math.sign(movingDirection) ~= math.sign(axisForward)
-    end
-
-    local brakePedal = math.clamp(brakePedalRaw, 0, 1)
-    local isBraking = isBrakingByAxis or brakePedal > RMS_Config.CORE.CHASSIS_FACTOR_DATA.BRAKE_PEDAL_THRESHOLD
-
-    brakeState.pedal = brakePedal
-    brakeState.isBraking = isBraking
+    -- the park brake hold left out of the pedal
+    brakeState.pedal = math.clamp(RMS_Drivetrain.getGameBrakePedal(vehicle), 0, 1)
+    brakeState.isBraking = RMS_Drivetrain.getIsDriverBraking(vehicle)
 end
 
----Stores the fuel level and use, the idle time and the exhaust deposits
+---Stores the fuel level, the idle time and the exhaust deposits
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateFuelState(vehicle, dt)
@@ -751,68 +639,23 @@ local function updateFuelState(vehicle, dt)
         return 0
     end
 
-    ---Returns the fuel use against the highest the engine burns
-    -- @return float ratio ratio
-    local function resolveFuelUsageRatio()
-        local motorizedSpec = vehicle.spec_motorized
-        local fuelConsumer = motorizedSpec.consumersByFillTypeName["DIESEL"]
-            or motorizedSpec.consumersByFillTypeName["METHANE"]
-            or motorizedSpec.consumersByFillTypeName["ELECTRICCHARGE"]
-
-        local baseFuelUsageLh = 0
-        if fuelConsumer ~= nil then
-            if fuelConsumer.permanentConsumption then
-                baseFuelUsageLh = fuelConsumer.usage * 60 * 60 * 1000
-            else
-                baseFuelUsageLh = fuelConsumer.usage
-            end
-        end
-
-        local currentFuelUsageLh = RealisticMechanicalSystems.sanitizeNumber(motorizedSpec.lastFuelUsage, 0, 0, 10000)
-
-        local fuelUsage = g_currentMission.missionInfo.fuelUsage
-        local usageFactor = 1.5
-        if fuelUsage == 1 then
-            usageFactor = 1.0
-        elseif fuelUsage == 3 then
-            usageFactor = 2.5
-        end
-
-        local damageFactor = 1.0
-        if vehicle.getVehicleDamage ~= nil then
-            local vehicleDamage = vehicle:getVehicleDamage()
-            if vehicleDamage > 0 then
-                damageFactor = damageFactor * (1 + vehicleDamage * Motorized.DAMAGED_USAGE_INCREASE)
-            end
-        end
-
-        local maxFuelUsageLh = baseFuelUsageLh * usageFactor * damageFactor
-        if maxFuelUsageLh > 0 then
-            return currentFuelUsageLh / maxFuelUsageLh
-        end
-
-        return 0
+    fuelState.level = resolveFuelLevel()
+    if spec.isElectricVehicle then
+        return
     end
 
-    fuelState.level = resolveFuelLevel()
-
-    if spec.isElectricVehicle then
-        fuelState.currentUsageRatio = vehicle:getIsMotorStarted() and resolveFuelUsageRatio() or 0
-    elseif vehicle:getIsMotorStarted() then
-        fuelState.currentUsageRatio = resolveFuelUsageRatio()
-
+    if vehicle:getIsMotorStarted() then
         local environmentTemp = RMS_Utils.getAmbientTemperature()
 
         fuelState.temperature = math.max(RealisticMechanicalSystems.sanitizeNumber(spec.rawEngineTemperature, environmentTemp, -80, 160) / 3.6, environmentTemp)
 
-        local idleSpeedThreshold = RMS_Config.CORE.FUEL_FACTOR_DATA.IDLE_DEPOSIT_SPEED_THRESHOLD
-        local idleLoadThreshold = RMS_Config.CORE.FUEL_FACTOR_DATA.IDLE_DEPOSIT_LOAD_THRESHOLD
         local motorLoad = RMS_Utils.getMotorLoad(vehicle)
         local idleTimer = fuelState.idleTimer
-        local isIdle = vehicle:getLastSpeed() <= idleSpeedThreshold and motorLoad <= idleLoadThreshold
+        local isIdle = RealisticMechanicalSystems.getIsIdling(vehicle)
 
         if isIdle then
-            idleTimer = math.min(idleTimer + (dt / 1000), RMS_Config.CORE.FUEL_FACTOR_DATA.IDLE_DEPOSIT_FACTOR_MAX_TIMER)
+            local deposit = RMS_Config.SYSTEMS.FUEL
+            idleTimer = math.min(idleTimer + dt / 1000, deposit.IDLE_DEPOSIT_START_S + deposit.IDLE_DEPOSIT_BUILD_S)
         else
             idleTimer = 0
         end
@@ -849,7 +692,6 @@ local function updateFuelState(vehicle, dt)
         -- a forced regeneration ends with the regeneration, finished or stopped by a cold engine
         fuelState.isForcedRegeneration = fuelState.isForcedRegeneration and fuelState.isParticulateFilterRegenerating
     else
-        fuelState.currentUsageRatio = 0
         fuelState.temperature = 0
         fuelState.idleTimer = 0
         fuelState.particulateFilterRegenerationMs = 0
@@ -869,7 +711,7 @@ local function updatePtoState(vehicle)
         spec.ptoPower = 0
         spec.ptoUtilization = 0
         spec.ptoShaftAngle, spec.frontPtoShaftAngle = 0, 0
-        spec.ptoShaftLimit = RMS_Config.CORE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit
+        spec.ptoShaftLimit = RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit
         spec.frontPtoShaftLimit = spec.ptoShaftLimit
         spec.ptoShaftWear = 0
         spec.isPtoShaftBent = false
@@ -905,7 +747,7 @@ local function updatePtoState(vehicle)
     spec.frontPtoShaftLimit = ptoData.frontShaft.limit
     spec.ptoShaftWear = isAIActive and 0 or ptoData.shaftWear
     spec.isPtoShaftBent = not isAIActive and math.max(ptoData.rearShaft.crossAngle, ptoData.frontShaft.crossAngle)
-        > RMS_Config.CORE.PTO_FACTOR_DATA.SHAFT_CONTINUOUS_ANGLE
+        > RMS_Config.SYSTEMS.PTO.SHAFT_CONTINUOUS_ANGLE
 
     local motor = vehicle:getMotor()
     spec.ptoLastRpmShare = math.max(RMS_Utils.getMotorRpmShareAboveIdle(vehicle)
@@ -960,43 +802,36 @@ VehicleMotor.getSmoothLoadPercentage = Utils.overwrittenFunction(VehicleMotor.ge
     return RMS_Utils.getMotorLoad(self.vehicle)
 end)
 
----Refreshes the vehicle state on the server, each group on its interval
--- @param float dt time of the step (ms)
-function RealisticMechanicalSystems:updateVehicleStateSnapshot(dt)
+local STEADY_READING_TIME = 200 -- ms
+
+---
+function RealisticMechanicalSystems:onUpdateTick(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    if not self.isServer or spec.isExcludedVehicle then return end
-    updateDynamicMotorLoad(self, dt)
-
-    local delayOne = RMS_Config.UPDATE_VEHICLE_STATE_DELAY_ONE
-    local delayTwo = RMS_Config.UPDATE_VEHICLE_STATE_DELAY_TWO
-    local delayThree = RMS_Config.UPDATE_VEHICLE_STATE_DELAY_THREE
-
-    spec.updateVehicleStateTimerOne = spec.updateVehicleStateTimerOne + dt
-    spec.updateVehicleStateTimerTwo = spec.updateVehicleStateTimerTwo + dt
-    spec.updateVehicleStateTimerThree = spec.updateVehicleStateTimerThree + dt
-
-    if spec.updateVehicleStateTimerOne >= delayOne then
-        spec.updateVehicleStateTimerOne = spec.updateVehicleStateTimerOne % delayOne
-        updatePtoState(self)
+    if not self.isServer or spec.isExcludedVehicle then
+        return
     end
-
-    if spec.updateVehicleStateTimerTwo >= delayTwo then
-        spec.updateVehicleStateTimerTwo = spec.updateVehicleStateTimerTwo % delayTwo
-        updateStarterState(self)
+    updatePtoState(self)
+    updateStarterState(self)
+    updateDrivenWheelSpeed(self)
+    -- slip and strokes tremble from tick to tick, read over a longer stretch
+    spec.steadyReadingTimer = spec.steadyReadingTimer + dt
+    spec.steadyReadingElapsed = spec.steadyReadingElapsed + dt
+    if spec.steadyReadingTimer >= STEADY_READING_TIME then
         updateWheelSlip(self)
-        updateChassisVibState(self, delayTwo)
-        updateChassisSteeringState(self, delayTwo)
-        updateChassisBrakingState(self)
+        updateChassisVibState(self, spec.steadyReadingElapsed)
+        spec.steadyReadingTimer, spec.steadyReadingElapsed = spec.steadyReadingTimer % STEADY_READING_TIME, 0
     end
-    
-    if spec.updateVehicleStateTimerThree >= delayThree then
-        spec.updateVehicleStateTimerThree = spec.updateVehicleStateTimerThree % delayThree
-        updateActiveDraftStats(self)
+    updateChassisSteeringState(self, dt)
+    updateChassisBrakingState(self)
+    -- costly readings that change slowly
+    spec.implementReadingTime = spec.implementReadingTime + dt
+    if spec.implementReadingTime >= LOAD_RISE_TIME then
         updateWheelGroundState(self)
-        updateImplementChainState(self, delayThree)
-        updateFuelState(self, delayThree)
-        RMS_Breakdowns.updateParticulateFilterOverload(self)
-        RMS_Breakdowns.updateEngineDerate(self, delayThree)
+        updateImplementChainState(self, spec.implementReadingTime)
         spec.isUnderRoof = self:isUnderRoof()
+        spec.implementReadingTime = 0
     end
+    updateFuelState(self, dt)
+    RMS_Breakdowns.updateParticulateFilterOverload(self)
+    RMS_Breakdowns.updateEngineDerate(self, dt)
 end

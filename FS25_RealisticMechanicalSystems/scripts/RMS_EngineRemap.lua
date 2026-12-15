@@ -147,7 +147,7 @@ end
 -- @param string? workshopType nil for the software fitted
 -- @return boolean isBeyond true past what the block holds
 function RMS_EngineRemap.getIsBeyondBlock(vehicle, workshopType)
-    local threshold = RMS_Config.CORE.ENGINE_FACTOR_DATA.MOTOR_OVERLOADED_THRESHOLD
+    local threshold = RMS_Config.SYSTEMS.ENGINE.FULL_LOAD
     return 1 + RMS_EngineRemap.getGain(vehicle, workshopType) > threshold * getBlockRatio(vehicle)
 end
 

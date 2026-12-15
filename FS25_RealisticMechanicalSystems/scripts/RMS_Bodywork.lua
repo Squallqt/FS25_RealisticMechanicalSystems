@@ -234,11 +234,14 @@ function RMS_Bodywork.getPrice(vehicle, mode, workshopType)
             or currentWear > RMS_Bodywork.MAX_TOUCHUP_WEAR)) then
         return nil
     end
-    local price = RMS_Bodywork.FULL_PRICES[RMS_Bodywork.getSizeTier(vehicle.size)]
+    local tier = RMS_Bodywork.getSizeTier(vehicle.size)
+    local price = RMS_Bodywork.FULL_PRICES[tier]
     if mode == RMS_Bodywork.TOUCHUP then
         price = price * RMS_Bodywork.TOUCHUP_SHARE * math.sqrt(currentWear)
+        -- the farm buys the paint and works at the wage of its own hand
         if workshopType == RealisticMechanicalSystems.WORKSHOP.OWN then
-            price = price * RMS_Config.WORKSHOP.PRICE_MULTIPLIERS.OWN
+            price = price - RMS_Bodywork.DURATION_HOURS[mode][tier] * RMS_Config.SERVICES.LABOUR_RATE
+                * (1 - RMS_Config.WORKSHOPS.OWN_LABOUR_SHARE)
         end
     end
     return getRoundedGamePrice(price)

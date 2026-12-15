@@ -280,7 +280,7 @@ end
 -- @param table vehicle machine
 -- @return table types name and part and labour rows of each system
 local function getRepairTimeTypes(vehicle)
-    local operations = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS
+    local operations = RMS_Config.SERVICES.REPAIR_OPERATIONS
     local types = {}
     for _, system in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
         local rows = {}
@@ -440,7 +440,7 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
         table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), systemName })
         return fields, inspectionNote
     end
-    local operation = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS[entry.breakdownId]
+    local operation = RMS_Config.SERVICES.REPAIR_OPERATIONS[entry.breakdownId]
     local hours = RealisticMechanicalSystems.getRepairLabourHours(target, entry.breakdownId, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM)
     table.insert(fields, { g_i18n:getText("rms_diagnostic_part_label"), g_i18n:getText(RMS_Utils.getBreakdownPartKey(target, definition)) })
     table.insert(fields, { g_i18n:getText("rms_diagnostic_repair_time_label"), RMS_Utils.formatLabourHours(hours) })

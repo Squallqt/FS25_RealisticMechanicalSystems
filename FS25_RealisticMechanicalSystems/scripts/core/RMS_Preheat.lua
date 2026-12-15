@@ -35,7 +35,7 @@ function RMS_Preheat.isDieselVehicle(vehicle)
     end
 
     local motorizedSpec = vehicle.spec_motorized
-    if motorizedSpec.motor.maxRpm > RMS_Config.CORE.PETROL_ABOVE_MAX_RPM then
+    if motorizedSpec.motor.maxRpm > RMS_Config.MACHINE.PETROL_ABOVE_MAX_RPM then
         return false
     end
 

@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="有待确认的故障"/>
         <text name="rms_ws_faults_warning_hint" text="警告灯亮起。检查确认故障后即可修理。"/>
         <text name="rms_ws_reason_repair_unselected" text="未勾选任何故障。请在“检测与报价”中勾选要修理的故障。"/>
-        <text name="rms_ws_reason_overhaul_none" text="机械大修用于修复状态低于50%的系统，这台机器没有此类系统。"/>
+        <text name="rms_ws_reason_overhaul_none" text="机械大修可修复故障和磨损部件。这台机器没有此类问题：状况如新。"/>
         <text name="rms_ws_reason_bodywork_mobile" text="移动维修车间不做喷漆，喷漆在经销商处进行。"/>
         <text name="rms_ws_reason_refill_dealer" text="只有经销商提供油液补充。在其他地方，使用容器补充。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。请使用设备齐全的维修车间。"/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="租赁车辆的维修不予保修"/>
         <text name="rms_warranty_overdue" text="保养逾期"/>
         <text name="rms_warranty_impact" text="撞击损坏"/>
-        <text name="rms_warranty_mobile" text="需支付移动维修车间的额外工时费"/>
         <text name="rms_warranty_remapped" text="保修失效：发动机已刷写"/>
         <text name="rms_warranty_heat" text="过热"/>
         <text name="rms_warranty_low_level" text="机油油位过低"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="燃油"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="燃油、变速箱和液压"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="燃油和变速箱"/>
-        <text name="rms_ws_overhaul_worn" text="状况低于50%的系统"/>
+        <text name="rms_ws_overhaul_condition_reached" text="已达到"/>
         <text name="rms_ws_paint_row_extent" text="修复的漆面损伤"/>
         <text name="rms_ws_paint_row_extent_detail" text="受损漆面比例"/>
         <text name="rms_ws_paint_extent_up_to" text="最多%s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="更换 %d 个"/>
         <text name="rms_ws_repair_around_none" text="无"/>
         <text name="rms_ws_quote_labour" text="工时费 · %s 小时"/>
+        <text name="rms_ws_quote_call_out" text="上门费"/>
         <text name="rms_ws_quote_parts_fault" text="故障配件 · %s"/>
         <text name="rms_ws_quote_preventive" text="预防性更换 · %s"/>
-        <text name="rms_ws_quote_supplies" text="耗材"/>
         <text name="rms_ws_quote_rebuild_engine" text="发动机大修 · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="气缸盖大修 · %s"/>
         <text name="rms_ws_quote_worn_parts" text="磨损部件 · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="正常"/>
         <text name="rms_report_wear_no_cause" text="无明显原因"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="空气滤清器堵塞"/>
         <text name="rms_report_wear_pull_overload" text="牵引过载"/>
         <text name="rms_report_wear_heavy_lift" text="提升重物"/>
         <text name="rms_report_wear_hydraulic_use" text="液压系统工作"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="液压油过热"/>
         <text name="rms_report_wear_vibration" text="震动"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="液压滤清器堵塞"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="燃油滤清器堵塞"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="变速箱滤清器堵塞"/>
         <text name="rms_report_wear_braking" text="重载制动"/>
         <text name="rms_report_wear_terrain_impact" text="地面冲击"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="发动机温度低"/>
         <text name="rms_report_wear_engine_overheat" text="发动机过热"/>
         <text name="rms_report_wear_lugging" text="发动机低转速重负荷"/>
-        <text name="rms_report_wear_wheel_slip" text="车轮打滑"/>
         <text name="rms_report_wear_drivetrain_windup" text="传动系统应力"/>
         <text name="rms_report_wear_cold_oil" text="变速箱油温低"/>
         <text name="rms_report_wear_transmission_overheat" text="变速箱过热"/>
         <text name="rms_report_wear_wet_weather" text="湿度高的天气"/>
-        <text name="rms_report_wear_cranking" text="频繁启动"/>
         <text name="rms_report_wear_starter_heat" text="起动机过热"/>
         <text name="rms_report_wear_steering" text="原地转向"/>
         <text name="rms_report_wear_park_brake" text="停车制动"/>
         <text name="rms_report_wear_low_fuel" text="燃油余量低"/>
-        <text name="rms_report_wear_idle_deposit" text="长时间空转"/>
         <text name="rms_report_wear_pto_engagement" text="动力输出轴接合"/>
         <text name="rms_report_component_title" text="部件"/>
         <text name="rms_report_system_condition_transmission" text="变速箱"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="跨接电缆已连接至%s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="此载具不适合连接跨接电缆"/>
         <text name="rms_jumper_cables_is_too_far" text="%s距离%s太远"/>
+        <text name="rms_jumper_cables_reach" text="跨接电缆还剩%.1f米"/>
         <text name="rms_jumper_cables_electric_donor" text="电动载具不能用于启动内燃机"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="12 V载具无法与24 V载具连接"/>
         <text name="rms_jumper_cables_both_already_connected" text="跨接电缆已连接至%s和%s"/>

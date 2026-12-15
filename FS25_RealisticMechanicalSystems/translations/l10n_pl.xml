@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Awaria do zidentyfikowania"/>
         <text name="rms_ws_faults_warning_hint" text="Kontrolka świeci. Przegląd identyfikuje awarię, a potem można ją naprawić."/>
         <text name="rms_ws_reason_repair_unselected" text="Nie zaznaczono żadnej awarii. Zaznacz w Diagnostyka i wycena awarie do naprawy."/>
-        <text name="rms_ws_reason_overhaul_none" text="Remont kapitalny przywraca układy o stanie poniżej 50%. Ta maszyna nie ma żadnego takiego."/>
+        <text name="rms_ws_reason_overhaul_none" text="Remont kapitalny usuwa awarie i naprawia zużyte części. Ta maszyna nie ma ani awarii, ani zużytych części: jest jak nowa."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Mobilny warsztat nie wykonuje lakierowania. Wykonuje je dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Tylko dealer uzupełnia płyny. Gdzie indziej robi się to kanistrem."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Skorzystaj z wyposażonego warsztatu."/>
@@ -385,7 +385,6 @@
         <text name="rms_warranty_lease" text="Naprawa nieobjęta przy wypożyczeniu"/>
         <text name="rms_warranty_overdue" text="zaległa obsługa techniczna"/>
         <text name="rms_warranty_impact" text="uszkodzenie od uderzenia"/>
-        <text name="rms_warranty_mobile" text="Płacisz za dodatkową robociznę warsztatu mobilnego"/>
         <text name="rms_warranty_remapped" text="Utrata gwarancji: silnik po chiptuningu"/>
         <text name="rms_warranty_heat" text="przegrzanie"/>
         <text name="rms_warranty_low_level" text="za niski poziom oleju"/>
@@ -422,7 +421,7 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Paliwa"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Paliwa, przekładni i hydrauliczny"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Paliwa i przekładni"/>
-        <text name="rms_ws_overhaul_worn" text="Układy poniżej 50% stanu"/>
+        <text name="rms_ws_overhaul_condition_reached" text="Już osiągnięty"/>
         <text name="rms_ws_paint_row_extent" text="Naprawione uszkodzenia"/>
         <text name="rms_ws_paint_row_extent_detail" text="Uszkodzona część lakieru"/>
         <text name="rms_ws_paint_extent_up_to" text="Do %s"/>
@@ -458,9 +457,9 @@
         <text name="rms_ws_repair_around_count" text="Wymieniono: %d"/>
         <text name="rms_ws_repair_around_none" text="Brak"/>
         <text name="rms_ws_quote_labour" text="Robocizna · %s h"/>
+        <text name="rms_ws_quote_call_out" text="Dojazd"/>
         <text name="rms_ws_quote_parts_fault" text="Części do usterki · %s"/>
         <text name="rms_ws_quote_preventive" text="Wymiana zapobiegawcza · %s"/>
-        <text name="rms_ws_quote_supplies" text="Materiały"/>
         <text name="rms_ws_quote_rebuild_engine" text="Remont silnika · %s"/>
         <text name="rms_ws_quote_rebuild_head" text="Remont głowicy · %s"/>
         <text name="rms_ws_quote_worn_parts" text="Zużyte części · %s"/>
@@ -562,7 +561,6 @@
         <text name="rms_report_wear_normal" text="W normie"/>
         <text name="rms_report_wear_no_cause" text="Brak istotnej przyczyny"/>
         <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_air_filter" text="Zapchany filtr powietrza"/>
         <text name="rms_report_wear_pull_overload" text="Przeciążenie uciągu"/>
         <text name="rms_report_wear_heavy_lift" text="Podnoszenie ciężkich ładunków"/>
         <text name="rms_report_wear_hydraulic_use" text="Hydraulika w użyciu"/>
@@ -570,6 +568,7 @@
         <text name="rms_report_wear_hot_hydraulic_oil" text="Przegrzewanie oleju hydraulicznego"/>
         <text name="rms_report_wear_vibration" text="Drgania"/>
         <text name="rms_report_wear_hydraulic_filter_bypass" text="Zapchany filtr hydrauliczny"/>
+        <text name="rms_report_wear_fuel_filter_bypass" text="Zapchany filtr paliwa"/>
         <text name="rms_report_wear_transmission_filter_bypass" text="Zatkany filtr przekładni"/>
         <text name="rms_report_wear_braking" text="Hamowanie pod dużym obciążeniem"/>
         <text name="rms_report_wear_terrain_impact" text="Uderzenia o teren"/>
@@ -592,17 +591,14 @@
         <text name="rms_report_wear_cold_engine" text="Zimny silnik"/>
         <text name="rms_report_wear_engine_overheat" text="Przegrzewanie silnika"/>
         <text name="rms_report_wear_lugging" text="Dławienie silnika na niskich obrotach"/>
-        <text name="rms_report_wear_wheel_slip" text="Poślizg kół"/>
         <text name="rms_report_wear_drivetrain_windup" text="Obciążenie układu napędowego"/>
         <text name="rms_report_wear_cold_oil" text="Zimny olej przekładniowy"/>
         <text name="rms_report_wear_transmission_overheat" text="Przegrzewanie skrzyni"/>
         <text name="rms_report_wear_wet_weather" text="Wilgotna pogoda"/>
-        <text name="rms_report_wear_cranking" text="Częste rozruchy"/>
         <text name="rms_report_wear_starter_heat" text="Przegrzewanie rozrusznika"/>
         <text name="rms_report_wear_steering" text="Skręcanie na postoju"/>
         <text name="rms_report_wear_park_brake" text="Hamulec postojowy"/>
         <text name="rms_report_wear_low_fuel" text="Mało paliwa"/>
-        <text name="rms_report_wear_idle_deposit" text="Długa praca na biegu jałowym"/>
         <text name="rms_report_wear_pto_engagement" text="Włączanie WOM"/>
         <text name="rms_report_component_title" text="Podzespół"/>
         <text name="rms_report_system_condition_transmission" text="Skrzynia biegów"/>
@@ -663,6 +659,7 @@
         <text name="rms_jumper_cables_connected" text="Kable rozruchowe podłączone do %s"/>
         <text name="rms_jumper_cables_impossible_to_connect" text="Brak możliwości użycia kabli rozruchowych w tym pojeździe"/>
         <text name="rms_jumper_cables_is_too_far" text="Odległość między %s a %s jest zbyt duża"/>
+        <text name="rms_jumper_cables_reach" text="Przewody rozruchowe: pozostało %.1f m"/>
         <text name="rms_jumper_cables_electric_donor" text="Pojazd elektryczny nie może posłużyć do uruchomienia silnika spalinowego"/>
         <text name="rms_jumper_cables_voltage_mismatch" text="Pojazdu 12 V nie można połączyć z pojazdem 24 V"/>
         <text name="rms_jumper_cables_both_already_connected" text="Przewody rozruchowe są już podłączone do %s i %s"/>
