@@ -2734,7 +2734,7 @@ end
 
 Combine.actionEventToggleChopper = Utils.overwrittenFunction(Combine.actionEventToggleChopper, RMS_Breakdowns.actionEventToggleChopper)
 
----Tells whether a vehicle is on the ISOBUS of the machine that tows it: its ISOBUS cable plugged into a socket of that machine, into the socket of an implement on that bus, or laid along other implements whose own cables go on towards one of them
+---Tells whether a vehicle is on the ISOBUS of the machine that tows it, by its own cable or through other implements
 -- @param table vehicle vehicle
 -- @param table rootVehicle machine that tows it
 -- @param table? followed vehicles already followed, against a loop
@@ -3058,15 +3058,13 @@ function RMS_Breakdowns.preAttach(vehicle, superFunc, attacherVehicle, inputJoin
     return superFunc(vehicle, attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
 end
 
----Ends the hitch, its cables plugged: lets the turn ons held through the turn on, which refuses a blocked implement without
--- it starting even for a moment; as a last guard turns off a blocked machine of the combination still running, which the
--- game turned off when it was detached
+---Ends the hitch, its cables plugged: releases the held turn ons, then turns off what a fault blocks
 -- @param table vehicle machine the implement is attached to
 -- @param function superFunc original function
 -- @param table implement attached implement of the game
 -- @return any result what the game's function returns
 function RMS_Breakdowns.postAttachImplement(vehicle, superFunc, implement)
-    local isDone, result = pcall(superFunc, vehicle, implement)
+    local result = superFunc(vehicle, implement)
     local object = implement.object
     if object ~= nil then
         object.rmsHitchRoot = nil
@@ -3076,9 +3074,6 @@ function RMS_Breakdowns.postAttachImplement(vehicle, superFunc, implement)
         if spec ~= nil and not implement.loadFromSavegame then
             settleAttachedTurnOn(object, rootVehicle, spec.activeEffects)
         end
-    end
-    if not isDone then
-        error(result, 0)
     end
     return result
 end
