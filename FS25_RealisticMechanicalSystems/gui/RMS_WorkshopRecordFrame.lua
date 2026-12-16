@@ -69,7 +69,7 @@ end
 -- @return string suffix system or quality in brackets
 local function getSystemSuffix(vehicle, entry)
     local STATUS = RealisticMechanicalSystems.STATUS
-    if entry.type ~= STATUS.BODYWORK and entry.optionTwo ~= nil and entry.optionTwo ~= "NONE"
+    if entry.type ~= STATUS.BODYWORK and entry.type ~= STATUS.OVERHAUL and entry.optionTwo ~= nil and entry.optionTwo ~= "NONE"
         and (entry.type ~= STATUS.REPAIR or getHasFittedParts(entry)) then
         return " (" .. g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, entry.optionTwo)) .. ")"
     end
@@ -105,7 +105,15 @@ local function getPresentation(vehicle, entry)
             detailLabel = g_i18n:getText("rms_report_detected_breakdowns_title"),
             detailItems = #partNames > 0 and partNames or { g_i18n:getText("rms_log_inspection_desc_no_breakdowns") } }
     elseif entry.type == STATUS.OVERHAUL then
-        return { summary = string.format(performed, g_i18n:getText("rms_ws_task_overhaul"), g_i18n:getText(entry.optionOne)),
+        local scope = g_i18n:getText(entry.optionOne)
+        if entry.optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+            local labels = {}
+            for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(entry.optionTwo)) do
+                table.insert(labels, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, name)))
+            end
+            scope = table.concat(labels, ", ")
+        end
+        return { summary = string.format(performed, g_i18n:getText("rms_ws_task_overhaul"), scope),
             detailLabel = "", detailItems = {} }
     elseif entry.type == STATUS.BODYWORK then
         return { summary = g_i18n:getText(entry.optionOne), detailLabel = "", detailItems = {} }

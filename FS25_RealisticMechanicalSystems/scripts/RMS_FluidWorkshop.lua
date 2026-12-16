@@ -95,14 +95,14 @@ end
 ---Tells whether an overhaul works on a system carrying a high voltage fault
 -- @param table vehicle vehicle
 -- @param string? optionOne extent of the overhaul
--- @param string? optionTwo system of a partial overhaul
+-- @param string? optionTwo systems of an overhaul of some, joined by commas
 -- @return boolean isHighVoltage true for such an overhaul
 local function getIsHighVoltageOverhaul(vehicle, optionOne, optionTwo)
-    local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
+    local systemKeys = RMS_Utils.getOverhaulSystemKeys(optionOne, optionTwo)
     for id, operation in pairs(RMS_Config.SERVICES.REPAIR_OPERATIONS) do
         local definition = RMS_Breakdowns.BreakdownRegistry[id]
         if operation.mobileRequirement == "MOBILE_HIGH_VOLTAGE" and definition.isApplicable(vehicle)
-            and (not isPartial or definition.system == optionTwo) then
+            and (systemKeys == nil or systemKeys[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, definition.system)]) then
             return true
         end
     end
@@ -608,6 +608,13 @@ function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, opti
         if readsCodes and RMS_FaultMemory.hasEntries(vehicle) then
             table.insert(lines, { kind = "clearCodes", key = "", liters = 0, price = 0 })
         end
+    elseif serviceType == RealisticMechanicalSystems.STATUS.OVERHAUL then
+        for _, overhaulLine in ipairs(vehicle:getOverhaulPriceLines(optionOne, optionTwo, workshopType)) do
+            table.insert(lines, { kind = "overhaul", key = overhaulLine.system or "", liters = 0, price = overhaulLine.price,
+                labour = overhaulLine.labour, hours = overhaulLine.hours, parts = overhaulLine.parts, kit = 0, worn = 0,
+                gross = overhaulLine.price, partType = RealisticMechanicalSystems.PART_TYPES.OEM, repairType = optionOne, ownParts = {},
+                kitParts = {}, wornParts = {} })
+        end
     elseif serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE then
         for _, maintenanceLine in ipairs(vehicle:getMaintenancePriceLines(optionOne, optionTwo, workshopType)) do
             table.insert(lines, { kind = maintenanceLine.kind, key = maintenanceLine.key or "", liters = 0, price = maintenanceLine.price })
@@ -871,6 +878,15 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
             if price > 0 then
                 fluids.price, fluids.priced = (fluids.price or 0) + price, fluids.priced + 1
             end
+        elseif line.kind == "overhaul" then
+            local group = { label = line.key ~= "" and g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, line.key))
+                or g_i18n:getText(optionOne), price = price, lines = { { kind = "sub", label = RMS_FluidWorkshop.formatLabour(line.hours) } } }
+            -- the spark plugs are no tracked part, the quote names them apart
+            local plugs = RMS_Consumables.getFilterOfBreakdown("SPARK_PLUG_WEAR")
+            if (line.key == "" or line.key == R.SYSTEMS.ELECTRICAL) and RMS_Consumables.getHasFilter(vehicle, plugs) then
+                table.insert(group.lines, { kind = "bullet", label = RMS_Utils.getBreakdownPartName("SPARK_PLUG_WEAR", vehicle) })
+            end
+            table.insert(groups, group)
         elseif line.kind == "service" then
             local labelKey = (serviceType == R.STATUS.BODYWORK or serviceType == R.STATUS.REMAP) and optionOne or "rms_log_invoice_workshop_flat_rate"
             table.insert(groups, { label = g_i18n:getText(labelKey), price = price, lines = {} })

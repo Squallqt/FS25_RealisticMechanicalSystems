@@ -8,7 +8,7 @@ local VIEW_NAMES = {"Overview", "Parts", "Machine"}
 local REFRESH_MS = 500
 local READING_LIFE_MS = 2 * REFRESH_MS
 local SEP = "  ·  "
-local VERSIONS = g_modManager:getModByName(g_currentModName).version .. SEP .. "Game " .. g_gameVersionDisplay .. g_gameVersionDisplayExtra
+local VERSIONS = "Mod " .. g_modManager:getModByName(g_currentModName).version .. SEP .. "Game " .. g_gameVersionDisplay .. g_gameVersionDisplayExtra
 
 -- pixels of a 2560 x 1440 screen at interface scale 1
 local SCREEN_W, SCREEN_H = 2560, 1440
@@ -528,7 +528,7 @@ local function drawSidebar(reading, isMouse)
         window.sideScroll, isMouse) or nil
 
     hairline(x, ny - 10, w, COLOR.track)
-    local titleW = label(x, ny + 12, "RMS DEBUG", 15, HUD.COLOR.ACTIVE, {bold = true})
+    local titleW = label(x, ny + 12, "RMS DEBUG", 15, HUD.COLOR.ACTIVE, {bold = true}) or 0
     label(x + titleW + 14, ny + 12, VERSIONS, 14, COLOR.label)
     if isMouse then
         local isHover = RMS_DebugWindow.hover == "close"
@@ -938,6 +938,7 @@ local function drawPartCard(system, x, y, w, h, pitch, headH)
     card(x, y, w, h)
     label(ix, y + 24, system.name, 20, COLOR.text, {bold = true})
     label(ix + iw, y + 24, pct(system.condition), 20, COLOR.text, {bold = true, align = RenderText.ALIGN_RIGHT})
+    label(ix + iw - measure(pct(system.condition), 20, true) - 8, y + 26, "condition", 14, COLOR.dim, {align = RenderText.ALIGN_RIGHT})
     local tier = getRiskTier(system.risk)
     local risk = {text = string.format("risk %s ×%.1f", tier[1], system.risk), bold = true, color = tier[2]}
     local rw = chip(ix, y + 52, risk, 14)
@@ -986,7 +987,8 @@ local function drawPartCard(system, x, y, w, h, pitch, headH)
             rect(ix - 12, cy - 3, 6, 6, COLOR.text, 3)
         end
         label(ix, cy, part.name, 16, color or COLOR.text, {box = 206})
-        bar(ix + 214, cy - 3, 72, 6, part.wear, color or COLOR.bar, part.tick)
+        bar(ix + 214, cy - 3, 44, 6, part.wear, color or COLOR.bar, part.tick)
+        label(ix + 262, cy, "wear", 12, COLOR.dim)
         label(ix + 338, cy, pct(part.wear), 15, COLOR.text, {bold = true, align = RenderText.ALIGN_RIGHT, box = 48})
         local sx = ix + 350
         if #part.causes == 0 then

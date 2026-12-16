@@ -92,9 +92,8 @@ RealisticMechanicalSystems = {
     },
 
     OVERHAUL_TYPES = {
-    STANDARD = "rms_spec_overhaul_standard",
-    PARTIAL  = "rms_spec_overhaul_partial",
-    FULL     = "rms_spec_overhaul_full",
+    PARTIAL = "rms_spec_overhaul_partial",
+    FULL    = "rms_spec_overhaul_full",
     },
 }
 
@@ -857,6 +856,7 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getBreakdownRepairPrice", RealisticMechanicalSystems.getBreakdownRepairPrice)
     SpecializationUtil.registerFunction(vehicleType, "getRepairPriceLines", RealisticMechanicalSystems.getRepairPriceLines)
     SpecializationUtil.registerFunction(vehicleType, "getMaintenancePriceLines", RealisticMechanicalSystems.getMaintenancePriceLines)
+    SpecializationUtil.registerFunction(vehicleType, "getOverhaulPriceLines", RealisticMechanicalSystems.getOverhaulPriceLines)
     
     SpecializationUtil.registerFunction(vehicleType, "addEntryToMaintenanceLog", RealisticMechanicalSystems.addEntryToMaintenanceLog)
     SpecializationUtil.registerFunction(vehicleType, "getLastInspectedCondition", RealisticMechanicalSystems.getLastInspectedCondition)

@@ -31,6 +31,15 @@ local function refreshSystemCondition(spec, systemKey)
 end
 RealisticMechanicalSystems.refreshSystemCondition = refreshSystemCondition
 
+---Tells whether the machine has a system with parts that wear
+-- @param table spec RMS specialization of the vehicle
+-- @param string systemKey key of the system
+-- @return boolean isFollowed true when it has
+function RealisticMechanicalSystems.getIsSystemFollowed(spec, systemKey)
+    local parts = spec.systemParts ~= nil and spec.systemParts[systemKey] or nil
+    return spec.systems[systemKey].enabled and (parts == nil or #parts > 0)
+end
+
 ---Returns the condition of the machine, each system weighed by its share
 -- @param table spec RMS specialization of the vehicle
 -- @return float condition condition
@@ -38,7 +47,7 @@ function RealisticMechanicalSystems.getWeightedCondition(spec)
     local weights = RMS_Config.MACHINE.CONDITION_SHARES
     local weighted, totalWeight = 0, 0
     for systemKey, system in pairs(spec.systems) do
-        if system.enabled then
+        if RealisticMechanicalSystems.getIsSystemFollowed(spec, systemKey) then
             weighted = weighted + system.condition * weights[systemKey]
             totalWeight = totalWeight + weights[systemKey]
         end

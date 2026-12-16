@@ -365,10 +365,13 @@ end
 -- @param table vehicle vehicle
 -- @param string? breakdownId breakdown of the one filter replaced, every filter when nil
 -- @param string? maintenanceType maintenance level
-function RMS_Consumables.renewFilters(vehicle, breakdownId, maintenanceType)
+-- @param string? systemKey key of the one system whose filters are replaced, every system when nil
+function RMS_Consumables.renewFilters(vehicle, breakdownId, maintenanceType, systemKey)
     local spec = vehicle.spec_RealisticMechanicalSystems
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
-        if (breakdownId == nil or breakdownId == filter.breakdownId) and getIsChangedBy(vehicle, filter, maintenanceType) then
+        if (breakdownId == nil or breakdownId == filter.breakdownId)
+            and (systemKey == nil or systemKey == filter.systemKey)
+            and getIsChangedBy(vehicle, filter, maintenanceType) then
             spec[filter.stateKey] = 0
             vehicle:removeBreakdown(filter.breakdownId)
             if RMS_Consumables.getDefectiveFilter(vehicle) == filter then

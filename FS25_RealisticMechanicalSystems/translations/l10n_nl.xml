@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Storing vast te stellen"/>
         <text name="rms_ws_faults_warning_hint" text="Er brandt een waarschuwingslampje. Een inspectie stelt de storing vast, daarna kan hij worden gerepareerd."/>
         <text name="rms_ws_reason_repair_unselected" text="Geen storing aangevinkt. Vink in Diagnose en offerte de storingen aan die gerepareerd moeten worden."/>
-        <text name="rms_ws_reason_overhaul_none" text="Een mechanische revisie verhelpt storingen en herstelt versleten onderdelen. Deze machine heeft geen van beide: ze is als nieuw."/>
+        <text name="rms_ws_reason_overhaul_none" text="Een mechanische revisie maakt een systeem of de hele machine weer als nieuw. Deze machine is dat al."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Een mobiele werkplaats doet geen spuitwerk. Dat gebeurt bij de dealer."/>
         <text name="rms_ws_reason_refill_dealer" text="Alleen de dealer vult vloeistoffen bij. Elders gebeurt dat met de kan."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gebruik een uitgeruste werkplaats."/>
@@ -203,9 +203,9 @@
         <text name="rms_spec_overheat_hydraulic_message" text="Waarschuwing! Hydrauliekolie oververhit."/>
         <text name="rms_start_overcranked_message" text="Startmotor overbelast: stop met starten en laat hem afkoelen."/>
         <text name="rms_pto_shaft_bent_message" text="Hoek aftakas te groot: stuur minder of schakel de aftakas uit."/>
-        <text name="rms_spec_overhaul_partial" text="Gedeeltelijk"/>
+        <text name="rms_spec_overhaul_partial" text="Naar keuze"/>
         <text name="rms_spec_overhaul_standard" text="Standaard"/>
-        <text name="rms_spec_overhaul_full" text="Volledig"/>
+        <text name="rms_spec_overhaul_full" text="Hele machine"/>
         <text name="rms_spec_op_hours_short" text="h"/>
         <text name="rms_spec_this_month" text="Deze maand"/>
         <text name="rms_spec_tomorrow_at" text="morgen om "/>
@@ -286,7 +286,7 @@
         <text name="rms_option_menu_option_one_title_overhaul" text="Revisieomvang"/>
         <text name="rms_option_menu_option_two_title_maintenance" text="Kwaliteit verbruiksmaterialen"/>
         <text name="rms_option_menu_option_two_title_repair" text="Kwaliteit reserveonderdelen"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Te reviseren systeem"/>
+        <text name="rms_option_menu_option_two_title_overhaul" text="Te reviseren systemen"/>
         <text name="rms_option_menu_price_text" text="Prijs"/>
         <text name="rms_option_menu_warranty_repair_text" text="Garantiereparatie"/>
         <text name="rms_option_menu_lease_service_text" text="Inbegrepen in de huur"/>
@@ -406,10 +406,12 @@
         <text name="rms_warranty_partial_imposed" text="Gedekte storing hersteld als Standaard met originele onderdelen"/>
         <text name="rms_ws_overhaul_row_systems" text="Behandelde systemen"/>
         <text name="rms_ws_overhaul_row_systems_detail" text="Hersteld"/>
-        <text name="rms_ws_overhaul_systems_one" text="Eén naar keuze"/>
+        <text name="rms_ws_overhaul_systems_one" text="Naar keuze"/>
         <text name="rms_ws_overhaul_systems_all" text="Alle"/>
+        <text name="rms_ws_overhaul_systems_count" text="%d systemen"/>
+        <text name="rms_ws_overhaul_note_renewed" text="Grijze systemen zijn al als nieuw."/>
         <text name="rms_ws_overhaul_row_condition" text="Conditie na revisie"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Minstens"/>
+        <text name="rms_ws_overhaul_row_condition_detail" text="Alle onderdelen nieuw"/>
         <text name="rms_ws_overhaul_row_faults" text="Storingen"/>
         <text name="rms_ws_overhaul_row_faults_detail" text="Vastgesteld of niet"/>
         <text name="rms_ws_overhaul_faults_repaired" text="Verholpen"/>
@@ -421,7 +423,6 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Brandstof"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Brandstof, transmissie en hydrauliek"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Brandstof en transmissie"/>
-        <text name="rms_ws_overhaul_condition_reached" text="Al bereikt"/>
         <text name="rms_ws_paint_row_extent" text="Herstelde lakschade"/>
         <text name="rms_ws_paint_row_extent_detail" text="Deel van de lak beschadigd"/>
         <text name="rms_ws_paint_extent_up_to" text="Tot %s"/>
@@ -546,7 +547,7 @@
         <text name="rms_report_recommendation_quick_fix" text="Noodreparaties gedetecteerd: %s. Een standaardreparatie wordt zo snel mogelijk aanbevolen."/>
         <text name="rms_report_recommendation_service_due" text="Het onderhoud komt eraan. Plan het in."/>
         <text name="rms_report_recommendation_service_urgent" text="Het onderhoudsinterval is overschreden. Voer onmiddellijk onderhoud uit."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Kritieke verslechtering van dit systeem gedetecteerd: %s. Voer een gedeeltelijke revisie uit."/>
+        <text name="rms_report_recommendation_system_overhaul" text="Kritieke verslechtering van dit systeem gedetecteerd: %s. Laat het reviseren."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Verhoogd storingsrisico op dit systeem: %s. Het onderhoud %s stelt het opnieuw af en verlaagt het risico."/>
         <text name="rms_report_recommendation_overhaul" text="Verslechtering van belangrijke componenten gedetecteerd. Voer een revisie uit."/>
         <text name="rms_report_recommendation_operating_conditions" text="De machine is sneller dan normaal versleten. Bekijk de oorzaken in dit rapport."/>

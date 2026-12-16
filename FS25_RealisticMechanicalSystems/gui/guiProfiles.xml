@@ -1101,6 +1101,7 @@
     </Profile>
     <Profile name="rms_workshopSystemCardName" extends="rms_workshopLevelName">
         <textMinSize value="9px"/>
+        <textVerticalAlignment value="top"/>
     </Profile>
     <Profile name="rms_workshopBodyworkColorButton" extends="fs25_colorButton" with="anchorTopLeft"/>
     <Profile name="rms_workshopRecapStack" extends="emptyPanel" with="anchorTopLeft">

@@ -1267,17 +1267,14 @@ end
 -- @param table vehicle vehicle
 -- @return table entries partId, title, severity and text of the three most at risk
 function RMS_Utils.getInspectedWornParts(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    for index = #spec.maintenanceLog, 1, -1 do
-        local entry = spec.maintenanceLog[index]
-        if RealisticMechanicalSystems.getIsCompleteReport(entry) then
-            local found = entry.conditionData.partWear
-            return RMS_Utils.getWornPartEntries(vehicle, entry.conditionData, RMS_Utils.WORN_PARTS_SHOWN, function(partId)
-                return vehicle:getActiveBreakdowns()[partId] == nil and (spec.partWear[partId] or 0) >= found[partId]
-            end)
-        end
+    local report = RealisticMechanicalSystems.getPartsReport(vehicle)
+    if report == nil then
+        return {}
     end
-    return {}
+    local partWear, found = vehicle.spec_RealisticMechanicalSystems.partWear, report.conditionData.partWear
+    return RMS_Utils.getWornPartEntries(vehicle, report.conditionData, RMS_Utils.WORN_PARTS_SHOWN, function(partId)
+        return vehicle:getActiveBreakdowns()[partId] == nil and (partWear[partId] or 0) >= found[partId]
+    end)
 end
 
 ---Returns the wear at which 1 in 10 of a part has failed
@@ -2525,7 +2522,8 @@ function RMS_Utils.getConditionRows(vehicle, report, systems, isMeasured, isOutd
     for _, systemL10nKey in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
         local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemL10nKey)
         local systemData = systems[systemKey]
-        if type(systemData) == "table" and systemData.enabled ~= false then
+        if type(systemData) == "table" and systemData.enabled ~= false
+            and RealisticMechanicalSystems.getIsSystemFollowed(vehicle.spec_RealisticMechanicalSystems, systemKey) then
             local parts = partsReport ~= nil and systemParts ~= nil and systemParts[systemKey] or {}
             local isOpen = #parts > 0 and openSystem == systemKey
             table.insert(rows, {kind = "system", systemKey = systemKey, canOpen = #parts > 0, isOpen = isOpen,
@@ -3126,55 +3124,115 @@ function RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, systems)
     return weights[systemKey] / total
 end
 
----Returns the systems an overhaul extent has work in: a fault it repairs, or a part worn below the condition it brings back
+local RENEWED_CONDITION = 0.995 -- condition share counted as new
+
+---Returns the names of the systems an overhaul of some covers, in the order of the machine
+-- @param string? systems names of the systems, joined by commas
+-- @return table names system names
+function RMS_Utils.getOverhaulSystemNames(systems)
+    local listed, names = {}, {}
+    for name in string.gmatch(systems or "", "[^,]+") do
+        listed[name] = true
+    end
+    for _, name in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
+        if listed[name] then
+            table.insert(names, name)
+        end
+    end
+    return names
+end
+
+---Returns the names of the systems an overhaul of some covers, their count beyond three
 -- @param table vehicle vehicle
--- @param string extent RealisticMechanicalSystems.OVERHAUL_TYPES
+-- @param string? systems names of the systems, joined by commas
+-- @return string text systems
+function RMS_Utils.formatOverhaulSystems(vehicle, systems)
+    local names = RMS_Utils.getOverhaulSystemNames(systems)
+    if #names > 3 then
+        return string.format(g_i18n:getText("rms_ws_overhaul_systems_count"), #names)
+    end
+    local labels = {}
+    for _, name in ipairs(names) do
+        table.insert(labels, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, name)))
+    end
+    return #labels > 0 and table.concat(labels, " · ") or "-"
+end
+
+---Returns the keys of the systems an overhaul covers
+-- @param string? extent RealisticMechanicalSystems.OVERHAUL_TYPES
+-- @param string? systems names of the systems of an overhaul of some, joined by commas
+-- @return table? keys true by system key, nil for every system
+function RMS_Utils.getOverhaulSystemKeys(extent, systems)
+    if extent ~= RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+        return nil
+    end
+    local keys = {}
+    for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(systems)) do
+        keys[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, name)] = true
+    end
+    return keys
+end
+
+---Tells whether a system counts as new
+-- @param table vehicle vehicle
+-- @param string systemKey key of the system
+-- @return boolean isRenewed true when it does
+function RMS_Utils.getIsSystemRenewed(vehicle, systemKey)
+    return vehicle.spec_RealisticMechanicalSystems.systems[systemKey].condition >= RENEWED_CONDITION
+end
+
+---Returns the systems an overhaul has work in: a declared fault it repairs, a worn CVT Addon gearbox, or a condition under 100%
+-- @param table vehicle vehicle
 -- @return table systems system names
-function RMS_Utils.getEligibleOverhaulSystems(vehicle, extent)
+function RMS_Utils.getEligibleOverhaulSystems(vehicle)
     local R = RealisticMechanicalSystems
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local maxWear = 1 - RMS_Config.SERVICES.OVERHAUL_CONDITION_TARGETS[RMS_Utils.getKeyByValue(R.OVERHAUL_TYPES, extent)]
     local hasWork = {}
-    for breakdownId in pairs(spec.activeBreakdowns) do
-        if R.getCanRepairFault(vehicle, breakdownId) then
+    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
+        if breakdown.isVisible and R.getCanRepairFault(vehicle, breakdownId) then
             hasWork[RMS_Breakdowns.BreakdownRegistry[breakdownId].system] = true
         end
     end
-    if RMS_Utils.hasCVTAddon(vehicle) and vehicle.spec_CVTaddon.CVTdamage > maxWear * 100 then
+    if RMS_Utils.hasCVTAddon(vehicle) and vehicle.spec_CVTaddon.CVTdamage > (1 - RENEWED_CONDITION) * 100 then
         hasWork[R.SYSTEMS.TRANSMISSION] = true
     end
     local values = {}
     for _, systemName in ipairs(RMS_Utils.getOverhaulSystems(vehicle)) do
-        for _, partId in ipairs(spec.systemParts[RMS_Utils.getSystemKey(R.SYSTEMS, systemName)]) do
-            hasWork[systemName] = hasWork[systemName] or spec.partWear[partId] > maxWear
-        end
-        if hasWork[systemName] then
+        if hasWork[systemName] or not RMS_Utils.getIsSystemRenewed(vehicle, RMS_Utils.getSystemKey(R.SYSTEMS, systemName)) then
             values[#values + 1] = systemName
         end
     end
     return values
 end
 
----Tells whether an overhaul extent has work on the machine, and on the system a partial one names
+---Tells whether an overhaul has work on the machine, and on each system an overhaul of some names
 -- @param table vehicle vehicle
 -- @param string extent RealisticMechanicalSystems.OVERHAUL_TYPES
--- @param string? systemName system of a partial overhaul
+-- @param string? systems names of the systems of an overhaul of some, joined by commas
 -- @return boolean hasWork true when it has
-function RMS_Utils.getIsOverhaulUseful(vehicle, extent, systemName)
-    local systems = RMS_Utils.getEligibleOverhaulSystems(vehicle, extent)
-    if extent == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-        return RMS_Utils.getKeyByValue(systems, systemName) ~= nil
+function RMS_Utils.getIsOverhaulUseful(vehicle, extent, systems)
+    local eligible = RMS_Utils.getEligibleOverhaulSystems(vehicle)
+    if extent ~= RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+        return #eligible > 0
     end
-    return #systems > 0
+    local names = RMS_Utils.getOverhaulSystemNames(systems)
+    for _, name in ipairs(names) do
+        if RMS_Utils.getKeyByValue(eligible, name) == nil then
+            return false
+        end
+    end
+    return #names > 0
 end
 
----Returns the systems an overhaul works on
+---Returns the systems an overhaul works on: those of the machine with tracked parts
 -- @param table vehicle vehicle
 -- @return table systems system names
 function RMS_Utils.getOverhaulSystems(vehicle)
+    local R, systemParts = RealisticMechanicalSystems, vehicle.spec_RealisticMechanicalSystems.systemParts
     local values = {}
-    for _, systemName in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
-        if RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, RealisticMechanicalSystems.SYSTEMS) > 0 then
+    for _, systemName in ipairs(R.SYSTEMS_ORDER) do
+        local parts = systemParts[RMS_Utils.getSystemKey(R.SYSTEMS, systemName)]
+        if RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, R.SYSTEMS) > 0 and #parts > 0 then
             values[#values + 1] = systemName
         end
     end

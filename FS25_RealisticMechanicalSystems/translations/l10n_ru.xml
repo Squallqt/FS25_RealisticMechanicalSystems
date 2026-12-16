@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Неисправность нужно выявить"/>
         <text name="rms_ws_faults_warning_hint" text="Горит индикатор. Осмотр выявит неисправность, затем её можно отремонтировать."/>
         <text name="rms_ws_reason_repair_unselected" text="Ни одна неисправность не отмечена. Отметьте в разделе «Диагностика и смета» неисправности для ремонта."/>
-        <text name="rms_ws_reason_overhaul_none" text="Капитальный ремонт устраняет неисправности и восстанавливает изношенные детали. У этой техники нет ни неисправностей, ни изношенных деталей: она как новая."/>
+        <text name="rms_ws_reason_overhaul_none" text="Капитальный ремонт делает систему или всю машину как новую. Эта машина уже как новая."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Мобильная мастерская не выполняет покраску. Её выполняют у дилера."/>
         <text name="rms_ws_reason_refill_dealer" text="Долив жидкостей выполняет только дилер. В других местах доливают из канистры."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Используйте оборудованную мастерскую."/>
@@ -203,9 +203,9 @@
         <text name="rms_spec_overheat_hydraulic_message" text="Внимание! Перегрев гидравлического масла."/>
         <text name="rms_start_overcranked_message" text="Перегрузка стартера: прекратите пуск и дайте ему остыть."/>
         <text name="rms_pto_shaft_bent_message" text="Слишком большой угол карданного вала: уменьшите поворот или отключите ВОМ."/>
-        <text name="rms_spec_overhaul_partial" text="Частичный"/>
+        <text name="rms_spec_overhaul_partial" text="На выбор"/>
         <text name="rms_spec_overhaul_standard" text="Стандартный"/>
-        <text name="rms_spec_overhaul_full" text="Полный"/>
+        <text name="rms_spec_overhaul_full" text="Вся машина"/>
         <text name="rms_spec_op_hours_short" text="h"/>
         <text name="rms_spec_this_month" text="В этом месяце"/>
         <text name="rms_spec_tomorrow_at" text="завтра в "/>
@@ -286,7 +286,7 @@
         <text name="rms_option_menu_option_one_title_overhaul" text="Объём капитального ремонта"/>
         <text name="rms_option_menu_option_two_title_maintenance" text="Качество расходных материалов"/>
         <text name="rms_option_menu_option_two_title_repair" text="Качество запчастей"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Система для капитального ремонта"/>
+        <text name="rms_option_menu_option_two_title_overhaul" text="Системы для капитального ремонта"/>
         <text name="rms_option_menu_price_text" text="Цена"/>
         <text name="rms_option_menu_warranty_repair_text" text="Гарантийный ремонт"/>
         <text name="rms_option_menu_lease_service_text" text="Входит в аренду"/>
@@ -405,11 +405,13 @@
         <text name="rms_warranty_imposed" text="Стандартный, оригинальные детали"/>
         <text name="rms_warranty_partial_imposed" text="Покрытая неисправность: Стандартный ремонт, оригинальные детали"/>
         <text name="rms_ws_overhaul_row_systems" text="Восстанавливаемые системы"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Приводятся в порядок"/>
-        <text name="rms_ws_overhaul_systems_one" text="Одна на выбор"/>
+        <text name="rms_ws_overhaul_row_systems_detail" text="Как новые"/>
+        <text name="rms_ws_overhaul_systems_one" text="На выбор"/>
         <text name="rms_ws_overhaul_systems_all" text="Все"/>
+        <text name="rms_ws_overhaul_systems_count" text="Систем: %d"/>
+        <text name="rms_ws_overhaul_note_renewed" text="Серые системы уже как новые."/>
         <text name="rms_ws_overhaul_row_condition" text="Состояние после ремонта"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Не менее"/>
+        <text name="rms_ws_overhaul_row_condition_detail" text="Все детали новые"/>
         <text name="rms_ws_overhaul_row_faults" text="Неисправности"/>
         <text name="rms_ws_overhaul_row_faults_detail" text="Выявленные и нет"/>
         <text name="rms_ws_overhaul_faults_repaired" text="Устранены"/>
@@ -421,7 +423,6 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Топливный"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Топливо, коробка и гидравлика"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Топливо и коробка"/>
-        <text name="rms_ws_overhaul_condition_reached" text="Уже достигнуто"/>
         <text name="rms_ws_paint_row_extent" text="Устраняемые повреждения"/>
         <text name="rms_ws_paint_row_extent_detail" text="Доля повреждённой краски"/>
         <text name="rms_ws_paint_extent_up_to" text="До %s"/>
@@ -546,7 +547,7 @@
         <text name="rms_report_recommendation_quick_fix" text="Обнаружены временные ремонты: %s. При первой возможности выполните стандартную замену."/>
         <text name="rms_report_recommendation_service_due" text="Приближается срок техобслуживания. Запланируйте его."/>
         <text name="rms_report_recommendation_service_urgent" text="Интервал техобслуживания просрочен. Без промедления выполните техобслуживание."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Обнаружен критический износ системы: %s. Выполните частичный капитальный ремонт."/>
+        <text name="rms_report_recommendation_system_overhaul" text="Обнаружен критический износ системы: %s. Выполните её капитальный ремонт."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Повышен риск неисправности системы: %s. ТО %s заново регулирует её и снижает риск."/>
         <text name="rms_report_recommendation_overhaul" text="Обнаружен износ основных компонентов. Выполните капитальный ремонт."/>
         <text name="rms_report_recommendation_operating_conditions" text="Машина изнашивалась быстрее обычного. Причины указаны в этом отчёте."/>

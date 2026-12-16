@@ -79,11 +79,12 @@
                         <Text profile="rms_workshopConfigAutoText" id="restriction" size="619px 72px" />
 
                         <Text profile="rms_workshopConfigPrompt" id="secondPrompt" size="619px 24px" />
-                        <GuiElement profile="rms_workshopBlock" id="systemRow" size="619px 105px">
-                            <Button profile="rms_workshopSystemCard" id="systemTemplate" size="148px 48px" onClick="onClickSystem">
-                                <RoundCorner profile="rms_workshopLevelColumnFrame" name="frame" position="0px 0px" size="148px 48px" />
-                                <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="144px 44px" />
-                                <Text profile="rms_workshopSystemCardName" name="name" position="6px 0px" size="136px 48px" />
+                        <GuiElement profile="rms_workshopBlock" id="systemRow" size="619px 141px">
+                            <Button profile="rms_workshopSystemCard" id="systemTemplate" size="148px 66px" onClick="onClickSystem">
+                                <RoundCorner profile="rms_workshopLevelColumnFrame" name="frame" position="0px 0px" size="148px 66px" />
+                                <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="144px 62px" />
+                                <Text profile="rms_workshopSystemCardName" name="name" position="12px -12px" size="124px 27px" />
+                                <Text profile="rms_workshopQualityDelta" name="price" position="12px -41px" size="124px 14px" />
                             </Button>
                         </GuiElement>
                         <GuiElement profile="rms_workshopBlock" id="qualityRow" size="619px 146px">

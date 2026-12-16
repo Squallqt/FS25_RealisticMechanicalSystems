@@ -670,12 +670,6 @@ RMS_Config = {
 
         INSPECTION_TOOL_CATEGORIES = { diagnostic = true, highVoltage = true },
 
-        OVERHAUL_CONDITION_TARGETS = {
-            STANDARD = 0.75,
-            PARTIAL  = 0.75,
-            FULL     = 1.0,
-        },
-
         DEFECTIVE_PART_CHANCES = {
             OEM         = 0.0,
             USED        = 0.06,
@@ -711,14 +705,15 @@ RMS_Config = {
         },
         REPAIR_REFERENCE_VALUE = 163100,
 
-        OVERHAUL_SHARES = {
-            STANDARD = 0.625,
-            PARTIAL  = 0.75,
-            FULL     = 1.0,
-        },
         OVERHAUL_ASSEMBLIES = {
             ELECTRIC_MOTOR_BEARING_WEAR = "ELECTRIC_MOTOR_WINDING_FAULT",
             PARTICULATE_FILTER_ASH      = "PARTICULATE_FILTER_FAILURE",
+        },
+        OVERHAUL_POWERSHIFT_GEARBOX = {
+            price = 5.58,
+            parts = { "MANUAL_TRANSMISSION_CLUTCH_WEAR", "MANUAL_TRANSMISSION_SYNCHRONIZER_MALFUNCTION", "GEARBOX_BEARING_FAILURE",
+                "POWERSHIFT_CLUTCH_FAILURE", "POWERSHIFT_REVERSER_FAILURE", "TRANSMISSION_CONTROL_FAILURE",
+                "TRANSMISSION_SENSOR_FAILURE", "TRANSMISSION_PUMP_MALFUNCTION", "TRANSMISSION_OIL_LEAK" },
         },
     },
 

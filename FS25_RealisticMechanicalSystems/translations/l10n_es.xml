@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Avería por identificar"/>
         <text name="rms_ws_faults_warning_hint" text="Hay un testigo encendido. Una inspección identifica la avería y después se puede reparar."/>
         <text name="rms_ws_reason_repair_unselected" text="Ninguna avería marcada. Marca en Diagnóstico y presupuesto las averías que reparar."/>
-        <text name="rms_ws_reason_overhaul_none" text="Un reacondicionamiento repara las averías y las piezas desgastadas. Esta máquina no tiene ninguna: está como nueva."/>
+        <text name="rms_ws_reason_overhaul_none" text="Un reacondicionamiento deja un sistema o la máquina entera como nuevos. Esta máquina ya está como nueva."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Un taller móvil no hace trabajos de pintura. Se hacen en el concesionario."/>
         <text name="rms_ws_reason_refill_dealer" text="Solo el concesionario hace la reposición de fluidos. En otro lugar, se hace con el bidón."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Utiliza un taller equipado."/>
@@ -203,9 +203,9 @@
         <text name="rms_spec_overheat_hydraulic_message" text="¡Atención! Sobrecalentamiento del aceite hidráulico."/>
         <text name="rms_start_overcranked_message" text="Motor de arranque forzado: detenga el arranque y deje que se enfríe."/>
         <text name="rms_pto_shaft_bent_message" text="Ángulo del cardán excesivo: gire menos o desconecte la toma de fuerza."/>
-        <text name="rms_spec_overhaul_partial" text="Parcial"/>
+        <text name="rms_spec_overhaul_partial" text="A elegir"/>
         <text name="rms_spec_overhaul_standard" text="General"/>
-        <text name="rms_spec_overhaul_full" text="Como nuevo"/>
+        <text name="rms_spec_overhaul_full" text="Máquina completa"/>
         <text name="rms_spec_op_hours_short" text="h"/>
         <text name="rms_spec_this_month" text="Este mes"/>
         <text name="rms_spec_tomorrow_at" text="mañana a las "/>
@@ -286,7 +286,7 @@
         <text name="rms_option_menu_option_one_title_overhaul" text="Alcance del reacondicionamiento"/>
         <text name="rms_option_menu_option_two_title_maintenance" text="Calidad de los consumibles"/>
         <text name="rms_option_menu_option_two_title_repair" text="Calidad de los repuestos"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Sistema a reacondicionar"/>
+        <text name="rms_option_menu_option_two_title_overhaul" text="Sistemas a reacondicionar"/>
         <text name="rms_option_menu_price_text" text="Precio"/>
         <text name="rms_option_menu_warranty_repair_text" text="Reparación en garantía"/>
         <text name="rms_option_menu_lease_service_text" text="Incluido en el alquiler"/>
@@ -406,10 +406,12 @@
         <text name="rms_warranty_partial_imposed" text="Avería cubierta reparada en Estándar, con piezas originales"/>
         <text name="rms_ws_overhaul_row_systems" text="Sistemas tratados"/>
         <text name="rms_ws_overhaul_row_systems_detail" text="Restaurados"/>
-        <text name="rms_ws_overhaul_systems_one" text="Uno a elegir"/>
+        <text name="rms_ws_overhaul_systems_one" text="A elegir"/>
         <text name="rms_ws_overhaul_systems_all" text="Todos"/>
+        <text name="rms_ws_overhaul_systems_count" text="%d sistemas"/>
+        <text name="rms_ws_overhaul_note_renewed" text="Los sistemas en gris ya están como nuevos."/>
         <text name="rms_ws_overhaul_row_condition" text="Estado obtenido"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Como mínimo"/>
+        <text name="rms_ws_overhaul_row_condition_detail" text="Todas las piezas nuevas"/>
         <text name="rms_ws_overhaul_row_faults" text="Averías"/>
         <text name="rms_ws_overhaul_row_faults_detail" text="Identificadas o no"/>
         <text name="rms_ws_overhaul_faults_repaired" text="Reparadas"/>
@@ -421,7 +423,6 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Combustible"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Combustible, transmisión e hidráulico"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Combustible y transmisión"/>
-        <text name="rms_ws_overhaul_condition_reached" text="Ya alcanzado"/>
         <text name="rms_ws_paint_row_extent" text="Daños reparados"/>
         <text name="rms_ws_paint_row_extent_detail" text="Parte de la pintura dañada"/>
         <text name="rms_ws_paint_extent_up_to" text="Hasta %s"/>
@@ -546,7 +547,7 @@
         <text name="rms_report_recommendation_quick_fix" text="Reparaciones provisionales detectadas: %s. Se recomienda una sustitución estándar lo antes posible."/>
         <text name="rms_report_recommendation_service_due" text="Se acerca el mantenimiento. Planifícalo."/>
         <text name="rms_report_recommendation_service_urgent" text="No se ha respetado el intervalo de mantenimiento. Realiza el mantenimiento sin demora."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Degradación crítica detectada en este sistema: %s. Realiza un reacondicionamiento parcial."/>
+        <text name="rms_report_recommendation_system_overhaul" text="Degradación crítica detectada en este sistema: %s. Haz que lo reacondicionen."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Riesgo de avería elevado en este sistema: %s. El mantenimiento %s rehace sus ajustes y lo reduce."/>
         <text name="rms_report_recommendation_overhaul" text="Degradación de los componentes principales detectada. Realiza un reacondicionamiento."/>
         <text name="rms_report_recommendation_operating_conditions" text="La máquina se ha desgastado más rápido de lo normal. Consulta las causas en este informe."/>

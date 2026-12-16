@@ -437,7 +437,8 @@ function RMS_ReportFrame:updateScreen()
     for _, systemL10nKey in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
         local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemL10nKey)
         local system = conditionData.systems[systemKey]
-        if system ~= nil and system.enabled ~= false then
+        if system ~= nil and system.enabled ~= false
+            and RealisticMechanicalSystems.getIsSystemFollowed(vehicle.spec_RealisticMechanicalSystems, systemKey) then
             local ratio = RMS_Utils.getSystemRiskRatio(vehicle, systemKey, conditionData.partWear)
             table.insert(self.systemConditionData, {systemL10nKey, math.clamp(system.condition, 0, 1), RMS_Utils.getBreakdownRiskTier(ratio)})
         end

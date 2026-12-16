@@ -372,15 +372,14 @@ local function getRepairJobs(vehicle, ids, optionOne, optionTwo, workshopType, w
     return jobs
 end
 
----Returns the parts an overhaul works on: those of its systems, a part inside an assembly it renews left to the assembly
+---Returns what an overhaul works on, the declared fault of a CVT Addon gearbox included
 -- @param table vehicle vehicle
--- @param string? systemName RealisticMechanicalSystems.SYSTEMS of a partial overhaul, nil for every system
--- @return table parts true by part
-local function getOverhauledParts(vehicle, systemName)
-    local onlySystemKey = systemName ~= nil and RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemName) or nil
+-- @param table? systemKeys true by key of the systems covered, nil for every system
+-- @return table parts true by part or fault
+local function getOverhauledParts(vehicle, systemKeys)
     local parts = {}
     for systemKey, systemParts in pairs(vehicle.spec_RealisticMechanicalSystems.systemParts) do
-        if onlySystemKey == nil or systemKey == onlySystemKey then
+        if systemKeys == nil or systemKeys[systemKey] then
             for _, partId in ipairs(systemParts) do
                 parts[partId] = true
             end
@@ -390,6 +389,10 @@ local function getOverhauledParts(vehicle, systemName)
         if parts[assemblyId] then
             parts[partId] = nil
         end
+    end
+    local addonFault = vehicle:getActiveBreakdowns().CVT_ADDON_MALFUNCTION
+    if (systemKeys == nil or systemKeys.transmission) and addonFault ~= nil and addonFault.isVisible then
+        parts.CVT_ADDON_MALFUNCTION = true
     end
     return parts
 end
@@ -417,13 +420,11 @@ function RealisticMechanicalSystems.getServiceWorkHours(vehicle, serviceType, op
         local ids = RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType)
         return getJointLabourHours(vehicle, getRepairJobs(vehicle, ids, optionOne, optionTwo, workshopType, true))
     elseif serviceType == states.OVERHAUL then
-        local key = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.OVERHAUL_TYPES, optionOne)
-        local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
         local jobs = {}
-        for partId in pairs(getOverhauledParts(vehicle, isPartial and optionTwo or nil)) do
+        for partId in pairs(getOverhauledParts(vehicle, RMS_Utils.getOverhaulSystemKeys(optionOne, optionTwo))) do
             jobs[partId] = RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM
         end
-        return getJointLabourHours(vehicle, jobs) * C.OVERHAUL_SHARES[key]
+        return getJointLabourHours(vehicle, jobs)
     elseif serviceType == states.BODYWORK then
         return (RMS_Bodywork.getDurationMs(vehicle, optionOne) or 0) / 3600000
     elseif serviceType == states.REMAP then
@@ -574,16 +575,39 @@ local function applyPendingServiceClockInterpolation(spec, ratio)
     end
 end
 
----Moves the overhauled parts toward their target by the progress
+---Returns the parts of the running overhaul in the order its work fits them
+-- @param table spec RMS specialization of the vehicle
+-- @return table parts part ids
+local function getOverhaulPartOrder(spec)
+    local parts = {}
+    for _, systemName in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
+        for _, partId in ipairs(spec.systemParts[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemName)] or {}) do
+            if spec.pendingOverhaulPartStart[partId] ~= nil then
+                table.insert(parts, partId)
+            end
+        end
+    end
+    return parts
+end
+
+---Fits the overhauled parts one after the other by the progress
 -- @param table spec RMS specialization of the vehicle
 -- @param float ratio progress, 0 to 1
+-- @return table fitted true by part fitted
 local function applyPendingOverhaulPartInterpolation(spec, ratio)
-    for partId, startWear in pairs(spec.pendingOverhaulPartStart) do
-        spec.partWear[partId] = startWear + (spec.pendingOverhaulPartTarget[partId] - startWear) * ratio
+    local parts, fitted = getOverhaulPartOrder(spec), {}
+    for index, partId in ipairs(parts) do
+        if ratio >= index / #parts then
+            spec.partWear[partId] = spec.pendingOverhaulPartTarget[partId]
+            fitted[partId] = true
+        else
+            spec.partWear[partId] = spec.pendingOverhaulPartStart[partId]
+        end
     end
     for systemKey in pairs(spec.systemParts) do
         RealisticMechanicalSystems.refreshSystemCondition(spec, systemKey)
     end
+    return fitted
 end
 
 ---Lists the systems the adjustments of a major service reach
@@ -624,7 +648,6 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
     local spec = self.spec_RealisticMechanicalSystems
     local states = RealisticMechanicalSystems.STATUS
     local vehicleState = self:getCurrentStatus()
-    local C = RMS_Config.SERVICES
     local repairPrice = nil
 
     if vehicleState ~= states.READY then
@@ -694,14 +717,12 @@ function RealisticMechanicalSystems:initService(type, workshopType, optionOne, o
         repairPrice = RMS_EngineRemap.getPrice(self, optionOne)
 
     elseif type == states.OVERHAUL then
-        local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_TYPES
-        local partialSystemKey = optionOne == OVERHAUL.PARTIAL and RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, optionTwo) or nil
-        local targetWear = 1 - C.OVERHAUL_CONDITION_TARGETS[RMS_Utils.getKeyByValue(OVERHAUL, optionOne)]
+        local systemKeys = RMS_Utils.getOverhaulSystemKeys(optionOne, optionTwo)
         for systemKey in pairs(spec.systems) do
-            if partialSystemKey == nil or systemKey == partialSystemKey then
+            if systemKeys == nil or systemKeys[systemKey] then
                 for _, partId in ipairs(spec.systemParts[systemKey]) do
                     spec.pendingOverhaulPartStart[partId] = spec.partWear[partId]
-                    spec.pendingOverhaulPartTarget[partId] = math.min(spec.partWear[partId], targetWear)
+                    spec.pendingOverhaulPartTarget[partId] = 0
                 end
             end
         end
@@ -833,6 +854,93 @@ local function fitPreventivePart(vehicle, spec, partId, partType, donorHours)
     elseif math.random() < C.DEFECTIVE_PART_CHANCES[RMS_Utils.getKeyByValue(R.PART_TYPES, partType)] then
         vehicle:addBreakdown(partId, { stage = 1, isVisible = false, isActive = false, source = R.BREAKDOWN_SOURCES.POOR_PARTS })
     end
+end
+
+---Fits a part an overhaul renews at the wear of its target
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @param string partId part
+-- @param float wear wear it comes back to
+local function fitOverhauledPart(vehicle, spec, partId, wear)
+    if wear == 0 then
+        RealisticMechanicalSystems.setFittedPartWear(spec, partId, wear)
+        RealisticMechanicalSystems.markFittedPart(vehicle, partId, RealisticMechanicalSystems.PART_TYPES.OEM)
+    else
+        spec.partAbuse[partId] = nil
+    end
+    RealisticMechanicalSystems.recordPartWarranty(vehicle, partId, RealisticMechanicalSystems.PART_TYPES.OEM, true)
+end
+
+---Renews the filters and spark plugs of the systems an overhaul covers
+-- @param table vehicle vehicle
+-- @param table? systemKeys true by key of the systems covered, nil for every system
+local function renewOverhaulFilters(vehicle, systemKeys)
+    for key in pairs(vehicle.spec_RealisticMechanicalSystems.systems) do
+        if systemKeys == nil or systemKeys[key] then
+            RMS_Consumables.renewFilters(vehicle, nil, nil, key)
+        end
+    end
+end
+
+---Tells whether the running overhaul brings every part of a system back to new
+-- @param table spec RMS specialization of the vehicle
+-- @param string systemKey key of the system
+-- @return boolean isRenewed true when it does
+local function getIsSystemRenewedByOverhaul(spec, systemKey)
+    local parts = spec.systemParts[systemKey]
+    for _, partId in ipairs(parts) do
+        if spec.pendingOverhaulPartTarget[partId] ~= 0 then
+            return false
+        end
+    end
+    return parts[1] ~= nil
+end
+
+---Starts the wear history of a system made new again
+-- @param table spec RMS specialization of the vehicle
+-- @param string systemKey key of the system
+local function clearSystemWearHistory(spec, systemKey)
+    spec.factorStats[systemKey] = { total = 0 }
+    spec.lastOverloadStress[systemKey] = nil
+end
+
+---Repairs the faults of the systems an overhaul makes new, renews their filters and spark plugs
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @param table? systemKeys true by key of the systems, nil for every system
+-- @return table idsToRepair breakdowns repaired
+local function finishOverhauledSystems(vehicle, spec, systemKeys)
+    if RMS_Utils.hasCVTAddon(vehicle) and (systemKeys == nil or systemKeys.transmission) then
+        vehicle.spec_CVTaddon.CVTdamage = 0
+    end
+    if systemKeys == nil or systemKeys.engine then
+        spec.airFilterClogging, spec.airFilterResidue = 0, 0
+    end
+    if systemKeys == nil or systemKeys.cooling then
+        spec.radiatorClogging = 0
+    end
+
+    local idsToRepair = {}
+    for breakdownId in pairs(spec.activeBreakdowns) do
+        local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, RMS_Breakdowns.BreakdownRegistry[breakdownId].system)
+        if RealisticMechanicalSystems.getCanRepairFault(vehicle, breakdownId) and (systemKeys == nil or systemKeys[systemKey]) then
+            table.insert(idsToRepair, breakdownId)
+        end
+    end
+    if #idsToRepair > 0 then
+        vehicle:removeBreakdown(table.unpack(idsToRepair))
+    end
+    -- a filter whose fault it repairs is changed, as a repair changes it
+    for _, breakdownId in ipairs(idsToRepair) do
+        if RMS_Consumables.getFilterOfBreakdown(breakdownId) ~= nil then
+            RMS_Consumables.renewFilters(vehicle, breakdownId)
+        end
+    end
+    renewOverhaulFilters(vehicle, systemKeys)
+    if systemKeys == nil or systemKeys.fuel then
+        RMS_Breakdowns.cleanParticulateFilter(vehicle)
+    end
+    return idsToRepair
 end
 
 ---Advances the running service through its step queue
@@ -1152,34 +1260,16 @@ function RealisticMechanicalSystems:completeService()
 
     if serviceType == states.OVERHAUL then
         applyPendingOverhaulPartInterpolation(spec, 1)
-        for partId in pairs(spec.pendingOverhaulPartTarget) do
-            spec.partAbuse[partId] = nil
-            RealisticMechanicalSystems.recordPartWarranty(self, partId, RealisticMechanicalSystems.PART_TYPES.OEM, true)
+        for partId, wear in pairs(spec.pendingOverhaulPartTarget) do
+            fitOverhauledPart(self, spec, partId, wear)
         end
-        self:updateConditionLevel()
-        if RMS_Utils.hasCVTAddon(self) and (optionOne ~= RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
-            or optionTwo == RealisticMechanicalSystems.SYSTEMS.TRANSMISSION) then
-            local target = RMS_Config.SERVICES.OVERHAUL_CONDITION_TARGETS[RMS_Utils.getKeyByValue(RealisticMechanicalSystems.OVERHAUL_TYPES, optionOne)]
-            self.spec_CVTaddon.CVTdamage = math.min(self.spec_CVTaddon.CVTdamage, (1 - target) * 100)
-        end
-
-        local idsToRepair = {}
-        local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
-        for breakdownId in pairs(spec.activeBreakdowns) do
-            local system = RMS_Breakdowns.BreakdownRegistry[breakdownId].system
-            if RealisticMechanicalSystems.getCanRepairFault(self, breakdownId) and (not isPartial or optionTwo == system) then
-                table.insert(idsToRepair, breakdownId)
+        for systemKey in pairs(spec.systemParts) do
+            if getIsSystemRenewedByOverhaul(spec, systemKey) then
+                clearSystemWearHistory(spec, systemKey)
             end
         end
-
-        selectedBreakdowns = idsToRepair
-        if #idsToRepair > 0 then
-            self:removeBreakdown(table.unpack(idsToRepair))
-        end
-        RMS_Consumables.renewFilters(self)
-        if not isPartial or optionTwo == RealisticMechanicalSystems.SYSTEMS.FUEL then
-            RMS_Breakdowns.cleanParticulateFilter(self)
-        end
+        self:updateConditionLevel()
+        selectedBreakdowns = finishOverhauledSystems(self, spec, RMS_Utils.getOverhaulSystemKeys(optionOne, optionTwo))
     elseif serviceType == states.REPAIR then
         local repairQueue = spec.pendingRepairQueue
         while spec.pendingProgressStepIndex < #repairQueue do
@@ -1300,6 +1390,63 @@ function RealisticMechanicalSystems:cancelService()
 
     if serviceType == states.BODYWORK then
         RMS_Bodywork.restorePreview(self, true)
+    end
+    if serviceType == states.OVERHAUL then
+        -- parts fitted so far
+        local ratio = spec.pendingProgressTotalTime > 0 and math.clamp(spec.pendingProgressElapsedTime / spec.pendingProgressTotalTime, 0, 1) or 0
+        local fitted, finishedKeys = applyPendingOverhaulPartInterpolation(spec, ratio), {}
+        for partId in pairs(fitted) do
+            fitOverhauledPart(self, spec, partId, spec.pendingOverhaulPartTarget[partId])
+        end
+        for systemKey, parts in pairs(spec.systemParts) do
+            local isFinished = parts[1] ~= nil
+            for _, partId in ipairs(parts) do
+                isFinished = isFinished and fitted[partId] == true
+            end
+            if isFinished then
+                if getIsSystemRenewedByOverhaul(spec, systemKey) then
+                    clearSystemWearHistory(spec, systemKey)
+                end
+                finishedKeys[systemKey] = true
+            end
+        end
+        self:updateConditionLevel()
+        selectedBreakdowns = next(finishedKeys) ~= nil and finishOverhauledSystems(self, spec, finishedKeys) or {}
+        -- faults of the replaced parts
+        local partFaults = {}
+        for partId in pairs(fitted) do
+            if spec.activeBreakdowns[partId] ~= nil and RealisticMechanicalSystems.getCanRepairFault(self, partId) then
+                table.insert(partFaults, partId)
+                table.insert(selectedBreakdowns, partId)
+            end
+        end
+        if #partFaults > 0 then
+            self:removeBreakdown(table.unpack(partFaults))
+        end
+        for _, breakdownId in ipairs(partFaults) do
+            if RMS_Consumables.getFilterOfBreakdown(breakdownId) ~= nil then
+                RMS_Consumables.renewFilters(self, breakdownId)
+            end
+        end
+        -- oil of the finished systems, paid at the start; the clock revert below keeps its clock fresh
+        local finishedSumps, finishedFluids = {}, {}
+        for systemKey in pairs(finishedKeys) do
+            local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[systemKey]
+            if circuit ~= nil then
+                finishedSumps[RMS_Fluids.getSumpCircuit(self, circuit)] = true
+            end
+        end
+        for _, requirement in ipairs(spec.pendingFluidRequirements) do
+            if finishedSumps[requirement.circuit] then
+                table.insert(finishedFluids, requirement)
+            end
+        end
+        RMS_Fluids.applyServiceRequirements(self, finishedFluids)
+        local _, clockTargets = collectServiceClockTargets(self, finishedFluids)
+        for key, target in pairs(clockTargets) do
+            spec.pendingServiceClockStart[key] = target
+            spec.serviceCalendar[key] = self.age
+        end
     end
 
     -- work cancelled leaves the service clocks as it found them
@@ -2405,12 +2552,12 @@ local function getPaidPrice(vehicle, breakdownId, costs, repairType, partType, w
     return costs.labour + costs.parts + costs.kit + costs.worn
 end
 
----Returns the share of the reference value an overhaul's parts cost, each part and kit fitted once
+---Returns the share of the reference value an overhaul's parts cost, each part and kit fitted once, a powershift gearbox whole
 -- @param table vehicle vehicle
--- @param string? systemName RealisticMechanicalSystems.SYSTEMS of a partial overhaul, nil for every system
+-- @param table? systemKeys true by key of the systems covered, nil for every system
 -- @return float share share of the reference value (%)
-local function getOverhaulPartsShare(vehicle, systemName)
-    local remaining, share = getOverhauledParts(vehicle, systemName), 0
+local function getOverhaulPartsShare(vehicle, systemKeys)
+    local remaining, share = getOverhauledParts(vehicle, systemKeys), 0
     -- the engine kit, last of the list, holds the parts of the head kit
     local groups = RMS_Config.MACHINE.RENEWAL_GROUPS
     for index = #groups, 1, -1 do
@@ -2425,10 +2572,56 @@ local function getOverhaulPartsShare(vehicle, systemName)
             end
         end
     end
+    local gearbox = RMS_Config.SERVICES.OVERHAUL_POWERSHIFT_GEARBOX
+    if remaining.POWERSHIFT_CLUTCH_FAILURE then
+        share = share + gearbox.price
+        for _, partId in ipairs(gearbox.parts) do
+            remaining[partId] = nil
+        end
+    end
+    local addonFault = vehicle:getActiveBreakdowns().CVT_ADDON_MALFUNCTION
     for partId in pairs(remaining) do
-        share = share + getStagePartsShare(vehicle, partId, 1)
+        share = share + getStagePartsShare(vehicle, partId, partId == "CVT_ADDON_MALFUNCTION" and addonFault.stage or 1)
     end
     return share
+end
+
+---Returns the price lines of an overhaul, one by system chosen
+-- @param string optionOne RealisticMechanicalSystems.OVERHAUL_TYPES
+-- @param string? optionTwo names of the systems chosen, joined by commas
+-- @param string? workshopType workshop
+-- @return table lines system (nil for the whole machine), price, parts, labour and hours of each line
+function RealisticMechanicalSystems:getOverhaulPriceLines(optionOne, optionTwo, workshopType)
+    local R = RealisticMechanicalSystems
+    local scopes = {}
+    if optionOne == R.OVERHAUL_TYPES.PARTIAL then
+        for _, systemName in ipairs(RMS_Utils.getOverhaulSystemNames(optionTwo)) do
+            table.insert(scopes, { system = systemName, keys = { [RMS_Utils.getSystemKey(R.SYSTEMS, systemName)] = true } })
+        end
+    else
+        table.insert(scopes, {})
+    end
+    local lines, total = {}, 0
+    for _, scope in ipairs(scopes) do
+        local share = getOverhaulPartsShare(self, scope.keys)
+        if share > 0 then
+            local hours = R.getServiceWorkHours(self, R.STATUS.OVERHAUL, optionOne, scope.system)
+            local line = { system = scope.system, hours = hours, parts = getPartsPrice(self, share, R.PART_TYPES.OEM),
+                labour = getLabourPrice(hours, workshopType) }
+            line.price = math.max(line.parts + line.labour, 100)
+            total = total + line.price
+            table.insert(lines, line)
+        end
+    end
+    local price = self:getPrice()
+    if total > price then
+        local left = price
+        for index, line in ipairs(lines) do
+            line.price = index < #lines and math.floor(line.price * price / total) or left
+            left = left - line.price
+        end
+    end
+    return lines
 end
 
 ---Returns the price of a service
@@ -2449,9 +2642,7 @@ function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, 
     if maintenanceType == RealisticMechanicalSystems.STATUS.REMAP then
         return RMS_EngineRemap.getPrice(self, optionOne or self.spec_RealisticMechanicalSystems.serviceOptionOne)
     end
-    local price = self:getPrice()
     local spec = self.spec_RealisticMechanicalSystems
-    local C = RMS_Config.SERVICES
 
     if maintenanceType == RealisticMechanicalSystems.STATUS.READY then
         return 0
@@ -2471,17 +2662,11 @@ function RealisticMechanicalSystems:getServicePrice(maintenanceType, optionOne, 
         return maintenancePrice
 
     elseif maintenanceType == RealisticMechanicalSystems.STATUS.OVERHAUL then
-        local key = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.OVERHAUL_TYPES, optionOne)
-        local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
-        local share = C.OVERHAUL_SHARES[key] * getOverhaulPartsShare(self, isPartial and optionTwo or nil)
-        if share <= 0 then
-            return 0
+        local overhaulPrice = 0
+        for _, line in ipairs(self:getOverhaulPriceLines(optionOne, optionTwo, workshopType)) do
+            overhaulPrice = overhaulPrice + line.price
         end
-        local overhaulPrice = getPartsPrice(self, share, RealisticMechanicalSystems.PART_TYPES.OEM)
-        overhaulPrice = overhaulPrice + getLabourPrice(
-            RealisticMechanicalSystems.getServiceWorkHours(self, maintenanceType, optionOne, optionTwo), workshopType)
-        -- never more than buying the machine again
-        return math.min(math.max(overhaulPrice, 100), price)
+        return overhaulPrice
     
     elseif maintenanceType == RealisticMechanicalSystems.STATUS.REPAIR then
         local repairPrice = 0

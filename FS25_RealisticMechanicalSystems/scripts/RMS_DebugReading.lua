@@ -736,7 +736,9 @@ local function readWork(spec, reading)
         if option ~= nil and option ~= "" and option ~= "NONE" then
             -- the colors of a repaint travel as a code
             local isColors = spec.currentState == R.STATUS.BODYWORK and index == 2
-            table.insert(work.chips, isColors and "new colors" or plainKey(option))
+            for name in string.gmatch(isColors and "new colors" or option, "[^,]+") do
+                table.insert(work.chips, isColors and name or plainKey(name))
+            end
         end
     end
     work.progress = spec.pendingProgressTotalTime > 0 and spec.pendingProgressElapsedTime / spec.pendingProgressTotalTime or 0

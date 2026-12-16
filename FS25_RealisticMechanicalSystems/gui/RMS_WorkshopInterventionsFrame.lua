@@ -31,7 +31,7 @@ local ORDER_WIDTH, NOTE_TEXT_X = 647, 26
 local HEADER, FREQUENCY, ROW, BOTTOM = 112, 16, 44, 8
 local MAX_ROWS, MAX_COLUMNS = 8, 3
 local CELL_PROFILES = { [2] = "rms_workshopLevelCellDone", [1] = "rms_workshopLevelCellLight", [0] = "rms_workshopLevelCellNone" }
-local SYSTEM_WIDTH, SYSTEM_HEIGHT, SYSTEM_GAP, SYSTEMS_PER_ROW, MAX_SYSTEMS = 148, 48, 9, 4, 8
+local SYSTEM_WIDTH, SYSTEM_HEIGHT, SYSTEM_GAP, SYSTEMS_PER_ROW, MAX_SYSTEMS = 148, 66, 9, 4, 8
 local QUALITY_WIDTH, QUALITY_GAP, QUALITY_GAUGE_MIN = 201, 8, 0.04
 local QUALITY_LAYOUTS = {
     part = { origin = 78, factory = 110, delta = 129 },
@@ -96,7 +96,7 @@ function RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceType,
             return g_i18n:getText("rms_ws_reason_repair_unselected"), false
         end
         return RMS_WorkshopInterventionsFrame.getFaultStateText(vehicle)
-    elseif serviceType == STATUS.OVERHAUL and RMS_WorkshopOrders.getDefaultOverhaul(vehicle) == nil then
+    elseif serviceType == STATUS.OVERHAUL and #RMS_Utils.getEligibleOverhaulSystems(vehicle) == 0 then
         return g_i18n:getText("rms_ws_reason_overhaul_none"), false
     elseif serviceType == STATUS.BODYWORK and workshopType == RealisticMechanicalSystems.WORKSHOP.MOBILE then
         return g_i18n:getText("rms_ws_reason_bodywork_mobile"), false
@@ -324,7 +324,7 @@ function RMS_WorkshopInterventionsFrame:selectService(serviceType)
     self.choice = order.getDefaultChoice ~= nil and order.getDefaultChoice(vehicle, workshopType) or nil
     self.bodyworkColors = {}
     if serviceType == STATUS.OVERHAUL then
-        self.optionTwo = RMS_Utils.getEligibleOverhaulSystems(vehicle, RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL)[1]
+        self.optionTwo = RMS_Utils.getEligibleOverhaulSystems(vehicle)[1]
     elseif serviceType == STATUS.MAINTENANCE or serviceType == STATUS.REPAIR then
         self.optionTwo = RealisticMechanicalSystems.PART_TYPES.OEM
     else
@@ -443,11 +443,15 @@ function RMS_WorkshopInterventionsFrame:updateProgress()
     local vehicle = self.vehicle
     local spec = vehicle.spec_RealisticMechanicalSystems
     local options = {}
-    if spec.serviceOptionOne ~= nil and spec.serviceOptionOne ~= "NONE" then
-        table.insert(options, RMS_Utils.formatServiceOption(vehicle, spec.currentState, spec.serviceOptionOne, spec.workshopType))
-    end
-    if spec.currentState ~= STATUS.BODYWORK and spec.serviceOptionTwo ~= nil and spec.serviceOptionTwo ~= "NONE" then
-        table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, spec.serviceOptionTwo)))
+    if spec.currentState == STATUS.OVERHAUL and spec.serviceOptionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+        table.insert(options, RMS_Utils.formatOverhaulSystems(vehicle, spec.serviceOptionTwo))
+    else
+        if spec.serviceOptionOne ~= nil and spec.serviceOptionOne ~= "NONE" then
+            table.insert(options, RMS_Utils.formatServiceOption(vehicle, spec.currentState, spec.serviceOptionOne, spec.workshopType))
+        end
+        if spec.currentState ~= STATUS.BODYWORK and spec.serviceOptionTwo ~= nil and spec.serviceOptionTwo ~= "NONE" then
+            table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, spec.serviceOptionTwo)))
+        end
     end
     local optionText = #options > 0 and table.concat(options, " · ") or "-"
     self.progressName:setText(RMS_Utils.formatServiceState(spec.currentState))
@@ -484,6 +488,15 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
     end
     local imposedChoice, imposedQuality = self:getImposed()
     self.choice, self.optionTwo = imposedChoice or self.choice, imposedQuality or self.optionTwo
+    if serviceType == STATUS.OVERHAUL then
+        local eligible, kept = RMS_Utils.getEligibleOverhaulSystems(vehicle), {}
+        for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(self.optionTwo)) do
+            if RMS_Utils.getKeyByValue(eligible, name) ~= nil then
+                table.insert(kept, name)
+            end
+        end
+        self.optionTwo = table.concat(kept, ",")
+    end
     local optionTwo = self:getOptionTwo(self.choice)
     local hasTable = #self.choices > 0
     local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, self.dialog.sellingPoint)
@@ -495,7 +508,8 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
     if hasTable then
         self:updateTable(order)
     end
-    self.noteBlock:setVisible(order.noteKey ~= nil)
+    local noteKey = order.noteKey or order.getNoteKey ~= nil and order.getNoteKey(vehicle, self.choice) or nil
+    self.noteBlock:setVisible(noteKey ~= nil)
     self.footer:setVisible(order.footerKeys ~= nil)
     if order.footerKeys ~= nil then
         self.footer:setText(g_i18n:getText(order.footerKeys[1]) .. " " .. g_i18n:getText(order.footerKeys[2]))
@@ -531,7 +545,7 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
 
     local isValid = self.choice ~= nil or (serviceType == STATUS.REFILL and #requirements > 0)
     if serviceType == STATUS.OVERHAUL then
-        isValid = self.choice ~= RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL or self.optionTwo ~= nil
+        isValid = RMS_Utils.getIsOverhaulUseful(vehicle, self.choice, optionTwo)
     elseif serviceType == STATUS.BODYWORK then
         isValid = RMS_Bodywork.isAllowed(vehicle, workshopType, self.choice, optionTwo)
     end
@@ -559,8 +573,8 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
         self.tableWidth = width
         self:updateTable(order)
     end
-    if order.noteKey ~= nil then
-        self:updateNote(g_i18n:getText(order.noteKey))
+    if noteKey ~= nil then
+        self:updateNote(g_i18n:getText(noteKey))
     end
 end
 
@@ -626,6 +640,7 @@ function RMS_WorkshopInterventionsFrame:updateTable(order)
                 or order.isChoiceLocked ~= nil and order.isChoiceLocked(vehicle, choice, self.workshopType)
             button:setDisabled(isLocked)
             local optionTwo = self:getOptionTwo(choice)
+            local hasWork = self.serviceType ~= STATUS.OVERHAUL or RMS_Utils.getIsOverhaulUseful(vehicle, choice, optionTwo)
             local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, self.serviceType, self.workshopType, choice, optionTwo)
             local duration = vehicle:getServiceDuration(self.serviceType, choice, optionTwo, self.workshopType)
             local badgeKey = order.getBadge ~= nil and order.getBadge(vehicle, choice, optionTwo, self.workshopType) or nil
@@ -646,8 +661,8 @@ function RMS_WorkshopInterventionsFrame:updateTable(order)
             local texts = {
                 name = order.getColumnName ~= nil and order.getColumnName(vehicle, choice) or g_i18n:getText(choice),
                 frequency = order.getFrequency ~= nil and order.getFrequency(vehicle, choice, choices) or "",
-                price = price ~= nil and not isLocked and g_i18n:formatMoney(price, 0, true, false) or "-",
-                duration = not isLocked and formatServiceDuration(self.serviceType, duration, RMS_Utils.formatShortDuration) or ""
+                price = price ~= nil and not isLocked and hasWork and g_i18n:formatMoney(price, 0, true, false) or "-",
+                duration = not isLocked and hasWork and formatServiceDuration(self.serviceType, duration, RMS_Utils.formatShortDuration) or ""
             }
             for name, text in pairs(texts) do
                 local element = button:getDescendantByName(name)
@@ -687,14 +702,19 @@ function RMS_WorkshopInterventionsFrame:updateSecondOption(order)
     self.qualityRow:setVisible(hasQualities)
 
     if isPartial then
-        local systems = RMS_Utils.getEligibleOverhaulSystems(vehicle, RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL)
+        local systems, eligible = RMS_Utils.getOverhaulSystems(vehicle), RMS_Utils.getEligibleOverhaulSystems(vehicle)
+        local chosen = RMS_Utils.getOverhaulSystemNames(self.optionTwo)
         self.systemValues = systems
         local rowCount = math.ceil(#systems / SYSTEMS_PER_ROW)
         for index, card in ipairs(self.systemCards) do
             local system = systems[index]
+            local isEligible = system ~= nil and RMS_Utils.getKeyByValue(eligible, system) ~= nil
             card:setVisible(system ~= nil)
-            card:setSelected(system ~= nil and system == self.optionTwo)
+            card:setDisabled(system ~= nil and not isEligible)
+            card:setSelected(system ~= nil and RMS_Utils.getKeyByValue(chosen, system) ~= nil)
             card:getDescendantByName("name"):setText(system ~= nil and g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, system)) or "")
+            card:getDescendantByName("price"):setText(isEligible and g_i18n:formatMoney(vehicle:getServicePrice(STATUS.OVERHAUL,
+                RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL, system, self.workshopType), 0, true, false) or "")
         end
         self.systemRow:setSize(nil, (rowCount * SYSTEM_HEIGHT + (rowCount - 1) * SYSTEM_GAP) * self.unitY)
     end
@@ -962,10 +982,11 @@ function RMS_WorkshopInterventionsFrame:getRecapOptions(optionTwo)
     if self.choice ~= nil then
         table.insert(options, RMS_Utils.formatServiceOption(vehicle, serviceType, self.choice, self.workshopType))
     end
-    if serviceType == STATUS.MAINTENANCE and RMS_FluidWorkshop.getConsumableQualityKey(optionTwo) ~= nil then
+    if serviceType == STATUS.OVERHAUL and self.choice == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+        return RMS_Utils.formatOverhaulSystems(vehicle, optionTwo)
+    elseif serviceType == STATUS.MAINTENANCE and RMS_FluidWorkshop.getConsumableQualityKey(optionTwo) ~= nil then
         table.insert(options, g_i18n:getText(RMS_FluidWorkshop.getConsumableQualityKey(optionTwo)))
-    elseif (serviceType == STATUS.OVERHAUL or serviceType == STATUS.REPAIR and RMS_WorkshopOrders.getRepairFitsParts(vehicle))
-        and optionTwo ~= nil and optionTwo ~= "NONE" then
+    elseif serviceType == STATUS.REPAIR and RMS_WorkshopOrders.getRepairFitsParts(vehicle) and optionTwo ~= nil and optionTwo ~= "NONE" then
         table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, optionTwo)))
     end
     return #options > 0 and table.concat(options, " · ") or "-"
@@ -1421,10 +1442,18 @@ function RMS_WorkshopInterventionsFrame:onClickColumn(button)
     self.dialog:refresh()
 end
 
----Picks the system of a partial overhaul
--- @param table button system card clicked
+---
 function RMS_WorkshopInterventionsFrame:onClickSystem(button)
-    self.optionTwo = self.systemValues[button.templateIndex]
+    local clicked, names = self.systemValues[button.templateIndex], {}
+    for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(self.optionTwo)) do
+        if name ~= clicked then
+            table.insert(names, name)
+        end
+    end
+    if #names == #RMS_Utils.getOverhaulSystemNames(self.optionTwo) then
+        table.insert(names, clicked)
+    end
+    self.optionTwo = table.concat(names, ",")
     self.dialog:refresh()
 end
 

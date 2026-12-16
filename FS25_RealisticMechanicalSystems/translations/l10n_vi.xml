@@ -136,7 +136,7 @@
         <text name="rms_ws_faults_warning_title" text="Cần xác định hỏng hóc"/>
         <text name="rms_ws_faults_warning_hint" text="Đèn cảnh báo đang sáng. Kiểm tra sẽ xác định hỏng hóc, sau đó có thể sửa chữa."/>
         <text name="rms_ws_reason_repair_unselected" text="Chưa đánh dấu hỏng hóc nào. Hãy đánh dấu các hỏng hóc cần sửa trong Chẩn đoán và báo giá."/>
-        <text name="rms_ws_reason_overhaul_none" text="Đại tu cơ khí sửa các hỏng hóc và bộ phận bị mòn. Máy này không có hỏng hóc hay bộ phận bị mòn nào: tình trạng như mới."/>
+        <text name="rms_ws_reason_overhaul_none" text="Đại tu cơ khí đưa một hệ thống hoặc toàn bộ máy về tình trạng như mới. Máy này đã như mới."/>
         <text name="rms_ws_reason_bodywork_mobile" text="Xưởng lưu động không sơn xe. Việc sơn xe được thực hiện tại đại lý."/>
         <text name="rms_ws_reason_refill_dealer" text="Chỉ đại lý mới bổ sung chất lỏng. Ở nơi khác, việc này được thực hiện bằng bình."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Hãy dùng xưởng có đủ thiết bị."/>
@@ -203,9 +203,9 @@
         <text name="rms_spec_overheat_hydraulic_message" text="Cảnh báo! Dầu thủy lực quá nhiệt."/>
         <text name="rms_start_overcranked_message" text="Khởi động quá lâu: hãy dừng khởi động và để máy khởi động nguội đi."/>
         <text name="rms_pto_shaft_bent_message" text="Góc trục các-đăng quá lớn: đánh lái ít lại hoặc ngắt trục PTO."/>
-        <text name="rms_spec_overhaul_partial" text="Một phần"/>
+        <text name="rms_spec_overhaul_partial" text="Tùy chọn"/>
         <text name="rms_spec_overhaul_standard" text="Tiêu chuẩn"/>
-        <text name="rms_spec_overhaul_full" text="Toàn diện"/>
+        <text name="rms_spec_overhaul_full" text="Toàn bộ máy"/>
         <text name="rms_spec_op_hours_short" text="h"/>
         <text name="rms_spec_this_month" text="Tháng này"/>
         <text name="rms_spec_tomorrow_at" text="ngày mai lúc "/>
@@ -286,7 +286,7 @@
         <text name="rms_option_menu_option_one_title_overhaul" text="Phạm vi đại tu"/>
         <text name="rms_option_menu_option_two_title_maintenance" text="Chất lượng vật tư tiêu hao"/>
         <text name="rms_option_menu_option_two_title_repair" text="Chất lượng phụ tùng"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Hệ thống cần đại tu"/>
+        <text name="rms_option_menu_option_two_title_overhaul" text="Các hệ thống cần đại tu"/>
         <text name="rms_option_menu_price_text" text="Giá"/>
         <text name="rms_option_menu_warranty_repair_text" text="Sửa chữa bảo hành"/>
         <text name="rms_option_menu_lease_service_text" text="Đã gồm trong phí thuê"/>
@@ -406,10 +406,12 @@
         <text name="rms_warranty_partial_imposed" text="Hư hỏng được bảo hành sửa Tiêu chuẩn bằng phụ tùng chính hãng"/>
         <text name="rms_ws_overhaul_row_systems" text="Hệ thống được xử lý"/>
         <text name="rms_ws_overhaul_row_systems_detail" text="Được phục hồi"/>
-        <text name="rms_ws_overhaul_systems_one" text="Một tùy chọn"/>
+        <text name="rms_ws_overhaul_systems_one" text="Tùy chọn"/>
         <text name="rms_ws_overhaul_systems_all" text="Tất cả"/>
+        <text name="rms_ws_overhaul_systems_count" text="%d hệ thống"/>
+        <text name="rms_ws_overhaul_note_renewed" text="Các hệ thống màu xám đã như mới."/>
         <text name="rms_ws_overhaul_row_condition" text="Tình trạng sau đại tu"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Tối thiểu"/>
+        <text name="rms_ws_overhaul_row_condition_detail" text="Tất cả bộ phận mới"/>
         <text name="rms_ws_overhaul_row_faults" text="Hỏng hóc"/>
         <text name="rms_ws_overhaul_row_faults_detail" text="Đã xác định hay chưa"/>
         <text name="rms_ws_overhaul_faults_repaired" text="Đã sửa"/>
@@ -421,7 +423,6 @@
         <text name="rms_ws_overhaul_filters_fuel" text="Nhiên liệu"/>
         <text name="rms_ws_overhaul_filters_both_transmission" text="Nhiên liệu, truyền động và thủy lực"/>
         <text name="rms_ws_overhaul_filters_fuel_transmission" text="Nhiên liệu và truyền động"/>
-        <text name="rms_ws_overhaul_condition_reached" text="Đã đạt"/>
         <text name="rms_ws_paint_row_extent" text="Hư hại sơn được sửa"/>
         <text name="rms_ws_paint_row_extent_detail" text="Phần sơn bị hư hại"/>
         <text name="rms_ws_paint_extent_up_to" text="Tối đa %s"/>
@@ -546,7 +547,7 @@
         <text name="rms_report_recommendation_quick_fix" text="Đã phát hiện sửa chữa tạm thời: %s. Khuyến nghị thay thế tiêu chuẩn sớm nhất có thể."/>
         <text name="rms_report_recommendation_service_due" text="Sắp đến hạn bảo dưỡng. Hãy lên kế hoạch bảo dưỡng."/>
         <text name="rms_report_recommendation_service_urgent" text="Đã vượt quá chu kỳ bảo dưỡng. Hãy thực hiện bảo dưỡng ngay."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Đã phát hiện hệ thống này xuống cấp nghiêm trọng: %s. Hãy thực hiện đại tu một phần."/>
+        <text name="rms_report_recommendation_system_overhaul" text="Đã phát hiện hệ thống này xuống cấp nghiêm trọng: %s. Hãy đại tu hệ thống này."/>
         <text name="rms_report_recommendation_system_preventive_maintenance" text="Nguy cơ hỏng hóc tăng cao trên hệ thống này: %s. Bảo dưỡng %s chỉnh lại hệ thống và giảm nguy cơ."/>
         <text name="rms_report_recommendation_overhaul" text="Đã phát hiện các bộ phận chính xuống cấp. Hãy thực hiện đại tu."/>
         <text name="rms_report_recommendation_operating_conditions" text="Máy đã mòn nhanh hơn bình thường. Hãy xem nguyên nhân trong báo cáo này."/>

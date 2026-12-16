@@ -1096,9 +1096,14 @@ function RMS_Fluids.getServiceRequirements(vehicle, serviceType, optionOne, opti
         end
     elseif serviceType == states.OVERHAUL then
         if optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-            local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, optionTwo)]
-            if circuit ~= nil then
-                append(circuit, "replace", RMS_Fluids.getCapacity(vehicle, circuit))
+            local changed = {}
+            for _, systemName in ipairs(RMS_Utils.getOverhaulSystemNames(optionTwo)) do
+                local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemName)]
+                local sump = circuit ~= nil and RMS_Fluids.getSumpCircuit(vehicle, circuit) or nil
+                if sump ~= nil and not changed[sump] then
+                    changed[sump] = true
+                    append(sump, "replace", RMS_Fluids.getCapacity(vehicle, sump))
+                end
             end
         else
             appendAll(function()

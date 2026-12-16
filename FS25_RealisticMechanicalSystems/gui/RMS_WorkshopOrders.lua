@@ -338,28 +338,19 @@ local function getRepairRows(vehicle, workshopType)
     return rows
 end
 
----Returns the overhaul extent an order opens on: the standard one, else the first with work on the machine
--- @param table vehicle vehicle
--- @return string? extent RealisticMechanicalSystems.OVERHAUL_TYPES, nil when none has work
-function RMS_WorkshopOrders.getDefaultOverhaul(vehicle)
-    local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_TYPES
-    for _, extent in ipairs({ OVERHAUL.STANDARD, OVERHAUL.PARTIAL, OVERHAUL.FULL }) do
-        if #RMS_Utils.getEligibleOverhaulSystems(vehicle, extent) > 0 then
-            return extent
-        end
-    end
-    return nil
-end
-
 ---Returns the table rows of the overhaul order
 -- @param table vehicle vehicle
--- @param string? system system of a partial overhaul
+-- @param string? systems systems of an overhaul of some, joined by commas
 -- @return table rows rows of the order table
-local function getOverhaulRows(vehicle, system)
+local function getOverhaulRows(vehicle, systems)
     local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_TYPES
-    local targets = RMS_Config.SERVICES.OVERHAUL_CONDITION_TARGETS
-    local circuit = system ~= nil and RMS_Fluids.SYSTEM_TO_CIRCUIT[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, system)] or nil
-    local hasPartialOil = circuit ~= nil and RMS_Fluids.getCapacity(vehicle, circuit) > 0
+    local systemKeys, hasPartialOil = {}, false
+    for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(systems)) do
+        local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, name)
+        local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[systemKey]
+        systemKeys[systemKey] = true
+        hasPartialOil = hasPartialOil or circuit ~= nil and RMS_Fluids.getCapacity(vehicle, circuit) > 0
+    end
     local rows = {
         { name = "rms_ws_overhaul_row_systems", detail = "rms_ws_overhaul_row_systems_detail",
             getCell = function(extent)
@@ -369,13 +360,7 @@ local function getOverhaulRows(vehicle, system)
                 return g_i18n:getText("rms_ws_overhaul_systems_all"), 2
             end },
         { name = "rms_ws_overhaul_row_condition", detail = "rms_ws_overhaul_row_condition_detail",
-            getCell = function(extent)
-                if #RMS_Utils.getEligibleOverhaulSystems(vehicle, extent) == 0 then
-                    return g_i18n:getText("rms_ws_overhaul_condition_reached"), 1
-                end
-                local target = targets[RMS_Utils.getKeyByValue(OVERHAUL, extent)]
-                return string.format("%d%%", math.floor(target * 100 + 0.5)), target >= 1 and 2 or 1
-            end },
+            getCell = function() return shareCell(1) end },
         { name = "rms_ws_overhaul_row_faults", detail = "rms_ws_overhaul_row_faults_detail", getCell = every("rms_ws_overhaul_faults_repaired") },
         { name = "rms_ws_overhaul_row_fluids", detail = "rms_ws_overhaul_row_fluids_detail",
             getCell = function(extent)
@@ -405,7 +390,19 @@ local function getOverhaulRows(vehicle, system)
         elseif hasFuel and (hasHydraulic or hasTransmission) then
             cellKey = "rms_ws_levels_new_plural"
         end
-        table.insert(rows, { name = "rms_ws_levels_filters", detail = detailKey, getCell = every(cellKey) })
+        local hasPartialFilter = false
+        for _, filter in ipairs(RMS_Consumables.FILTERS) do
+            hasPartialFilter = hasPartialFilter or systemKeys[filter.systemKey] and RMS_Consumables.getHasFilter(vehicle, filter)
+        end
+        table.insert(rows, { name = "rms_ws_levels_filters", detail = detailKey,
+            getCell = function(extent)
+                if extent ~= OVERHAUL.PARTIAL then
+                    return g_i18n:getText(cellKey), 2
+                elseif not hasPartialFilter then
+                    return "-", 0
+                end
+                return g_i18n:getText("rms_ws_overhaul_fluids_own"), 1
+            end })
     end
     table.insert(rows, { name = "rms_ws_inspection_report", detail = "rms_ws_inspection_report_detail", getCell = every("rms_ws_inspection_measures") })
     return rows
@@ -571,12 +568,16 @@ RMS_WorkshopOrders.ORDERS = {
     [STATUS.OVERHAUL] = {
         getChoices = function()
             local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_TYPES
-            return { OVERHAUL.PARTIAL, OVERHAUL.STANDARD, OVERHAUL.FULL }
+            return { OVERHAUL.PARTIAL, OVERHAUL.FULL }
         end,
-        getDefaultChoice = RMS_WorkshopOrders.getDefaultOverhaul,
-        isChoiceLocked = function(vehicle, choice) return #RMS_Utils.getEligibleOverhaulSystems(vehicle, choice) == 0 end,
+        getDefaultChoice = function() return RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL end,
+        getNoteKey = function(vehicle, choice)
+            local isPartial = choice == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
+            local hasRenewed = #RMS_Utils.getEligibleOverhaulSystems(vehicle) < #RMS_Utils.getOverhaulSystems(vehicle)
+            return isPartial and hasRenewed and "rms_ws_overhaul_note_renewed" or nil
+        end,
         promptKey = "rms_option_menu_option_one_title_overhaul",
-        getRows = function(vehicle, _, system) return getOverhaulRows(vehicle, system) end,
+        getRows = function(vehicle, _, systems) return getOverhaulRows(vehicle, systems) end,
         getCorner = function(vehicle)
             local reading = RMS_Utils.getInspectionReading(vehicle)
             return { label = "rms_ws_label_condition", name = reading.conditionText,
