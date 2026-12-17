@@ -8,7 +8,7 @@ local VIEW_NAMES = {"Overview", "Parts", "Machine"}
 local REFRESH_MS = 500
 local READING_LIFE_MS = 2 * REFRESH_MS
 local SEP = "  ·  "
-local VERSIONS = "Mod " .. g_modManager:getModByName(g_currentModName).version .. SEP .. "Game " .. g_gameVersionDisplay .. g_gameVersionDisplayExtra
+local VERSIONS = {"RMS " .. g_modManager:getModByName(g_currentModName).version, "FS25 " .. g_gameVersionDisplay .. g_gameVersionDisplayExtra}
 
 -- pixels of a 2560 x 1440 screen at interface scale 1
 local SCREEN_W, SCREEN_H = 2560, 1440
@@ -528,12 +528,13 @@ local function drawSidebar(reading, isMouse)
         window.sideScroll, isMouse) or nil
 
     hairline(x, ny - 10, w, COLOR.track)
-    local titleW = label(x, ny + 12, "RMS DEBUG", 15, HUD.COLOR.ACTIVE, {bold = true}) or 0
-    label(x + titleW + 14, ny + 12, VERSIONS, 14, COLOR.label)
-    if isMouse then
-        local isHover = RMS_DebugWindow.hover == "close"
-        local closeW = label(x + w, ny + 12, "Close  ×", 14, isHover and COLOR.text or COLOR.label, {align = RenderText.ALIGN_RIGHT}) or 0
-        hit("close", x + w - closeW - 8, ny, closeW + 16, 24)
+    label(x, ny + 12, "RMS DEBUG", 15, HUD.COLOR.ACTIVE, {bold = true})
+    local chipX = x + w
+    for index = #VERSIONS, 1, -1 do
+        local entry = {text = VERSIONS[index], color = COLOR.label, background = COLOR.card}
+        chipX = chipX - chipWidth(entry, 13)
+        chip(chipX, ny + 12, entry, 13)
+        chipX = chipX - 8
     end
     ny = ny + 26
     local counts = {}
@@ -568,7 +569,13 @@ local function drawSidebar(reading, isMouse)
         ny = ny + 42
     end
     local keyText = RMS_Utils.getPrimaryKeyboardInputText("RMS_TOGGLE_DEBUG_WINDOW", "Alt Gr + F5")
-    label(x, ny + 15, isMouse and "Right click  back to driving" or keyText .. "  use the mouse", 14, COLOR.label, {box = w})
+    local closeW = 0
+    if isMouse then
+        local isHover = RMS_DebugWindow.hover == "close"
+        closeW = label(x + w, ny + 15, "Close  ×", 14, isHover and COLOR.text or COLOR.label, {align = RenderText.ALIGN_RIGHT}) or 0
+        hit("close", x + w - closeW - 8, ny + 3, closeW + 16, 24)
+    end
+    label(x, ny + 15, isMouse and "Right click  back to driving" or keyText .. "  use the mouse", 14, COLOR.label, {box = w - closeW - 16})
 end
 
 local TILE_H, TILES_PER_ROW = 192, 8

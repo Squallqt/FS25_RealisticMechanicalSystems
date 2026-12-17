@@ -180,7 +180,7 @@ local CAUSES = {
     hpf = {"High injection pressure", "injection", function(f) return "fuel " .. pct(f.dynamicMotorLoad) .. " of the stock full delivery" end},
     ddf = {"Deep discharge", "discharge", function(f) return pct(f.fuelLevel) .. " charge" end},
     bhf = {"Pack heat", "pack heat", function(_, spec) return string.format("%.0f °C pack", spec.tractionBatteryTempC) end},
-    plf = {"PTO load", "PTO load", function(_, spec) return pct(spec.ptoUtilization) .. " of its power" end},
+    plf = {"PTO load", "PTO load", function(_, spec) return pct(spec.ptoUtilization) .. " wear load" end},
     pef = {"PTO engagements", "engagements", function(_, spec) return getPtoEngagements(spec) end},
     prf = {"PTO shaft angle", "shaft angle", function(_, spec)
         local warning = spec.isPtoShaftBent and ", too bent" or ""
@@ -286,11 +286,27 @@ local function countFaults(vehicle, spec)
     return count
 end
 
----Returns the peak power now over the peak of the new torque curve
+---Returns the power the torque curve gives at a speed
 -- @param table motor motor of the vehicle
--- @return float share peak power now over the peak of its new torque curve
-local function getPowerShare(motor)
-    return RMS_Utils.getCurvePeakPower(motor) / motor.peakMotorPower
+-- @param float rpm engine speed (rpm)
+-- @return float power power (kW)
+local function getCurvePower(motor, rpm)
+    return motor:getTorqueCurveValue(rpm) * rpm * math.pi / 30
+end
+
+---Returns the power of the shop, the peak of the game's torque curve and, engine running, what the curve gives at its speed
+-- @param table vehicle vehicle
+-- @return string text power text
+local function getPowerText(vehicle)
+    local motor = vehicle:getMotor()
+    local hp = RMS_Fluids.KW_TO_HP
+    local text = string.format("shop %.0f hp" .. SEP .. "curve %.0f hp at %.0f rpm", RMS_Fluids.getEnginePower(vehicle),
+        motor.peakMotorPower * hp, motor.peakMotorPowerRotSpeed * 30 / math.pi)
+    if vehicle:getIsMotorStarted() then
+        local rpm = motor:getLastRealMotorRpm()
+        text = text .. SEP .. string.format("available now %.0f hp at %.0f rpm", getCurvePower(motor, rpm) * hp, rpm)
+    end
+    return text
 end
 
 ---Returns the remap state text
@@ -331,13 +347,10 @@ local function readHeader(vehicle, spec, reading)
             or "a tractor sees about 16 in its life"
     }
 
-    local power = RMS_Fluids.getEnginePower(vehicle)
-    local share = getPowerShare(vehicle:getMotor())
     reading.facts = {
         {"Hour meter", string.format("%.1f h of play = %s h of work", vehicle:getFormattedOperatingTime(),
             grouped(lifeUsed * RMS_Config.MACHINE.MACHINE_LIFE_HOURS))},
-        {"Power", string.format("new %.0f hp = %.0f kW" .. SEP .. "now %.0f hp = %.0f kW (%s)", power, power / RMS_Fluids.KW_TO_HP,
-            power * share, power * share / RMS_Fluids.KW_TO_HP, pct(share))},
+        {"Power", getPowerText(vehicle)},
         {"Remap", getRemapText(vehicle, spec)}
     }
 end
@@ -1319,8 +1332,16 @@ local function readWorkRows(vehicle, spec, groups)
         local items = {item("state", isTurning and "on" or "off")}
         table.insert(items, item("speed", rpm ~= nil and string.format("%.0f rpm", rpm) or "-"))
         if spec.systems.pto.enabled then
-            table.insert(items, item("power", string.format("%.0f kW", spec.ptoPower)))
-            table.insert(items, item("used", pct(spec.ptoUtilization)))
+            local motor = vehicle:getMotor()
+            local motorRpm = motor:getLastRealMotorRpm()
+            local askedTorque = PowerConsumer.getTotalConsumedPtoTorque(vehicle)
+            local asked = askedTorque / motor:getPtoMotorRpmRatio() * motorRpm * math.pi / 30
+            local available = getCurvePower(motor, motorRpm)
+            table.insert(items, item("asks", string.format("%.0f kW at the tools' set speeds", spec.ptoPower)))
+            table.insert(items, item("at engine speed", available > 0
+                and string.format("%.0f kW = %s of the power available", asked, pct(asked / available))
+                or string.format("%.0f kW, no power available", asked)))
+            table.insert(items, item("wear load", pct(spec.ptoUtilization)))
             table.insert(items, item("engagements", getPtoEngagements(spec)))
         end
         table.insert(rows, itemsRow("PTO", items))

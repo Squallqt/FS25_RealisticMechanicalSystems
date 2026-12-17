@@ -1582,6 +1582,50 @@ RMS_Breakdowns.EffectApplicators.FRONT_SUSPENSION_SETTLED = {
     end
 }
 
+-- origin time and applied share of the joints RMS slows, by joint
+local slowedJoints = setmetatable({}, {__mode = "k"})
+-- count of the hitch steps, to find the slowed joints a step did not visit
+local hitchPass = 0
+
+---Returns the time a joint takes over its whole travel at the speed of its own hydraulics
+-- @param table joint attacher joint
+-- @return float time time (ms)
+local function getStockMoveDefaultTime(joint)
+    local entry = slowedJoints[joint]
+    return entry ~= nil and entry.defaultTime or joint.moveDefaultTime
+end
+
+---Returns a time stretched by a share of the speed, never ending at a share of 0
+-- @param float time time at full speed (ms)
+-- @param float share share of the speed
+-- @return float time stretched time (ms)
+local function getSlowedTime(time, share)
+    return share > 0 and time / share or math.huge
+end
+
+---Puts a joint at a share of the speed of its hydraulics, its times worked out from the origin ones as the game does
+-- @param table joint attacher joint
+-- @param float share share of the speed, 1 for the full speed
+-- @param table? object implement on the joint, nil for a free joint
+local function setJointSpeedShare(joint, share, object)
+    local entry = slowedJoints[joint]
+    local isSteered = not joint.allowsLowering
+    if entry == nil and share == 1 or entry ~= nil and entry.share == share and entry.object == object and entry.isSteered == isSteered then
+        return
+    end
+    local defaultTime = getStockMoveDefaultTime(joint)
+    local moveTime = defaultTime * math.abs(joint.upperAlpha - joint.lowerAlpha)
+    if share == 1 then
+        joint.moveDefaultTime, joint.moveTime = defaultTime, moveTime
+        slowedJoints[joint] = nil
+        return
+    end
+    slowedJoints[joint] = {defaultTime = defaultTime, share = share, object = object, isSteered = isSteered}
+    -- an implement steering its own height moves by the time alone
+    joint.moveDefaultTime = isSteered and defaultTime or getSlowedTime(defaultTime, share)
+    joint.moveTime = getSlowedTime(moveTime, share)
+end
+
 ---Tells whether an implement is folded on its transport locks
 -- @param table implement implement
 -- @return boolean isFolded true when folded
@@ -1637,7 +1681,7 @@ local function updateHoldDrift(vehicle, dt)
                 sag = { top = joint.upperAlpha, share = math.max(drift * massRatio, 0.01) }
             end
             if sag ~= nil then
-                local step = math.abs(joint.lowerAlpha - sag.top) * sag.share * dt / joint.moveDefaultTime
+                local step = math.abs(joint.lowerAlpha - sag.top) * sag.share * dt / getStockMoveDefaultTime(joint)
                 joint.upperAlpha = joint.upperAlpha + math.clamp(joint.lowerAlpha - joint.upperAlpha, -step, step)
                 if joint.upperAlpha == joint.lowerAlpha then
                     -- on the ground it counts as lowered, one press raises it
@@ -1712,54 +1756,42 @@ local function getLiftJointShare(joint, faults)
     return share
 end
 
----Slows or stops the lift joints by the hydraulic faults of the machine
--- @param table self vehicle
--- @param function superFunc original function
--- @param float dt time since the last call (ms)
--- @param any ... further arguments of the game's function
--- @return any result what the game's function returns
+---
 function RMS_Breakdowns.applyHydraulicDamageToAttacher(self, superFunc, dt, ...)
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
-    if spec == nil then
-        return superFunc(self, dt, ...)
+    local faults
+    if spec ~= nil then
+        local effects = spec.activeEffects
+        faults = { raise = getHydraulicSpeedShare(rootVehicle, effects),
+            isLiftFailed = effects.LIFT_CONTROL_FAILURE ~= nil, blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT"),
+            armrestBlocked = getHydraulicTarget(spec, "ARMREST_FUNCTION_BLOCKED"),
+            erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT"),
+            erraticShare = getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT) }
     end
 
-    local effects = spec.activeEffects
-    local faults = { raise = getHydraulicSpeedShare(rootVehicle, effects),
-        isLiftFailed = effects.LIFT_CONTROL_FAILURE ~= nil, blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT"),
-        armrestBlocked = getHydraulicTarget(spec, "ARMREST_FUNCTION_BLOCKED"),
-        erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT"),
-        erraticShare = getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT) }
-
     local attacherSpec = self.spec_attacherJoints
-    local stockTimes = {}
+    hitchPass = hitchPass + 1
     for _, implement in pairs(attacherSpec.attachedImplements) do
         local joint = attacherSpec.attacherJoints[implement.jointDescIndex]
         if implement.object ~= nil and RMS_Utils.getIsHydraulicLiftJoint(joint) then
-            local share = getLiftJointShare(joint, faults)
-            if share ~= 1 then
-                local stock = { share = share, defaultTime = joint.moveDefaultTime, time = joint.moveTime }
-                joint.moveDefaultTime = share > 0 and stock.defaultTime / share or math.huge
-                joint.moveTime = share > 0 and stock.time / share or math.huge
-                stock.slowedTime = joint.moveTime
-                stockTimes[joint] = stock
+            setJointSpeedShare(joint, faults ~= nil and getLiftJointShare(joint, faults) or 1, implement.object)
+        end
+        local entry = slowedJoints[joint]
+        if entry ~= nil then
+            entry.pass = hitchPass
+        end
+    end
+    if next(slowedJoints) ~= nil then
+        for _, joint in ipairs(attacherSpec.attacherJoints) do
+            local entry = slowedJoints[joint]
+            if entry ~= nil and entry.pass ~= hitchPass then
+                -- a free joint takes the next implement at its own speed
+                setJointSpeedShare(joint, 1, nil)
             end
         end
     end
-
-    local result = superFunc(self, dt, ...)
-
-    -- a time the game computed on the slowed one goes back to its own speed
-    for joint, stock in pairs(stockTimes) do
-        joint.moveDefaultTime = stock.defaultTime
-        if joint.moveTime == stock.slowedTime or stock.share == 0 then
-            joint.moveTime = stock.time
-        else
-            joint.moveTime = joint.moveTime * stock.share
-        end
-    end
-    return result
+    return superFunc(self, dt, ...)
 end
 
 ---Marks the valve fault of a lift as seen when the driver works the lift
@@ -1836,39 +1868,28 @@ function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ..
     return result
 end
 
----Slows the attacher joint an implement steers by the pump faults; gives the joint, before the game divides by them, a
--- range and a time to move in: an implement whose raised and lowered heights are equal leaves the joint a time of zero
--- (AttacherJoints.lua:1060), which the height of the next one divides by (AttacherJointControl.lua:279-280)
--- @param table self vehicle
--- @param function superFunc original function
--- @param float dt time since the last call (ms)
--- @param any ... further arguments of the game's function
--- @return any result what the game's function returns
+---
 function RMS_Breakdowns.applyHydraulicDamageToAttacherJointControl(self, superFunc, dt, ...)
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
     local controlSpec = self.spec_attacherJointControl
     local joint = controlSpec.jointDesc
-    if joint ~= nil and controlSpec.heightTargetAlpha ~= -1 then
+    if joint == nil then
+        return superFunc(self, dt, ...)
+    end
+    setJointSpeedShare(joint, spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.activeEffects) or 1, self)
+    if controlSpec.heightTargetAlpha ~= -1 then
         local range = math.abs(joint.upperAlpha - joint.lowerAlpha)
         if range == 0 then
             -- no height left to move to
             controlSpec.heightTargetAlpha = -1
         elseif not (joint.moveTime > 0) then
-            -- the time the game gives the joint for this implement
-            joint.moveTime = joint.moveDefaultTime * range
+            -- the game divides the height step by this time
+            local entry = slowedJoints[joint]
+            joint.moveTime = getSlowedTime(getStockMoveDefaultTime(joint) * range, entry ~= nil and entry.share or 1)
         end
     end
-    local share = spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.activeEffects) or 1
-    if share == 1 or joint == nil then
-        return superFunc(self, dt, ...)
-    end
-
-    local moveTime = joint.moveTime
-    joint.moveTime = share > 0 and moveTime / share or math.huge
-    local result = superFunc(self, dt, ...)
-    joint.moveTime = moveTime
-    return result
+    return superFunc(self, dt, ...)
 end
 
 ---Spaces the blows of a hydraulic hammer by the pump faults
