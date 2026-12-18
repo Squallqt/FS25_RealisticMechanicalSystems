@@ -8,15 +8,14 @@
   <Files>
     <File fileId="1" filename="canister_label.png"/>
     <File fileId="3" filename="canister_label_back.png"/>
-    <File fileId="2" filename="$data/shaders/decalShader.xml"/>
   </Files>
 
 
   <Materials>
-    <Material name="labelBack_mat" materialId="2" customShaderId="2">
+    <Material name="labelBack_mat" materialId="2">
       <Texture fileId="3"/>
     </Material>
-    <Material name="labelFront_mat" materialId="1" customShaderId="2">
+    <Material name="labelFront_mat" materialId="1">
       <Texture fileId="1"/>
     </Material>
   </Materials>

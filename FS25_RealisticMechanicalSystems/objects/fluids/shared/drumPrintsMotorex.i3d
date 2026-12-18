@@ -7,12 +7,11 @@
 
   <Files>
     <File fileId="1" filename="../products/motorexFarmerPro/drum_label_diffuse.dds"/>
-    <File fileId="2" filename="$data/shaders/decalShader.xml"/>
   </Files>
 
 
   <Materials>
-    <Material name="productLabel_mat" materialId="1" customShaderId="2">
+    <Material name="productLabel_mat" materialId="1">
       <Texture fileId="1"/>
     </Material>
   </Materials>
