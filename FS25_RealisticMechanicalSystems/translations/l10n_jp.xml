@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4駆"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="駆動系に応力がかかっています！グリップの高い路面で旋回する場合は前輪駆動を解除してください。"/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="デフロックに応力がかかっています！解除するか、舵角を小さくしてください。"/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="駆動系に無理な力がかかっています！硬い地面で曲がるには前輪駆動を切ってください。"/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="デフロックに無理な力がかかっています！解除するか、ハンドルを切る量を減らしてください。"/>
         <text name="rms_drivetrain_warning_parkbrake" text="駐車ブレーキが作動しています！"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="駐車ブレーキが作動していません！"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="駐車ブレーキを解除するにはエンジンを始動してください"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="バッテリー遮断スイッチ"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="容器の運搬・補給"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="RMS設定"/>
-        <text name="rms_settings_admin_required" text="マルチプレイでRMS設定を変更するには管理者権限が必要です。"/>
-        <text name="rms_settings_section_service_wear" text="メンテナンスと摩耗"/>
-        <text name="rms_settings_section_drivetrain" text="駆動系と駐車ブレーキ"/>
-        <text name="rms_workshopOpenHour_label" text="ワークショップ開始時刻"/>
-        <text name="rms_workshopOpenHour_tooltip" text="ワークショップの開店時刻を設定します。作業はこの時刻以降にのみ開始します。"/>
-        <text name="rms_workshopCloseHour_label" text="ワークショップ終了時刻"/>
-        <text name="rms_workshopCloseHour_tooltip" text="ワークショップの閉店時刻を設定します。進行中の作業は中断し、開店時に再開します。"/>
+        <text name="rms_setup_title" text="RMS設定"/>
+        <text name="rms_setup_admin_required" text="マルチプレイでは、管理者だけがこの設定を変更できます。"/>
+        <text name="rms_setup_section_service_wear" text="機械"/>
+        <text name="rms_setup_section_drivetrain" text="駆動系と駐車ブレーキ"/>
+        <text name="rms_opensAtHour_label" text="工場の開く時刻"/>
+        <text name="rms_opensAtHour_tooltip" text="ワークショップの開店時刻を設定します。作業はこの時刻以降にのみ開始します。"/>
+        <text name="rms_closesAtHour_label" text="工場の閉まる時刻"/>
+        <text name="rms_closesAtHour_tooltip" text="ワークショップの閉店時刻を設定します。進行中の作業は中断し、開店時に再開します。"/>
         <text name="rms_workshopHours_locked" text="この設定を変更するには、少なくとも1つのワークショップが24時間営業でない必要があります。"/>
-        <text name="rms_dealerWorkshopAvailable_label" text="ディーラーワークショップ24時間営業"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="ディーラーのワークショップを常時営業にするか設定します。"/>
-        <text name="rms_mobileWorkshopAvailable_label" text="移動式ワークショップ24時間営業"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="移動式ワークショップを常時利用可能にするか設定します。"/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="ワークショップの制限"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="移動式・個人ワークショップの作業を設備で制限するか設定します。電子系にはワークショップのエリアにスキャンツールカートが必要で、移動式では大規模な分解や高電圧作業は行えません。通常整備は常に可能です。"/>
-        <text name="rms_ownWorkshopAvailable_label" text="個人ワークショップ24時間営業"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="個人ワークショップを常時営業にするか設定します。"/>
-        <text name="rms_instantInspection_label" text="即時点検"/>
-        <text name="rms_instantInspection_tooltip" text="ワークショップの点検を、進行中のものも含めて即座に完了するか設定します。"/>
+        <text name="rms_dealerIgnoresHours_label" text="ディーラーは昼も夜も営業"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="ディーラーのワークショップを常時営業にするか設定します。"/>
+        <text name="rms_mobileIgnoresHours_label" text="出張サービスは昼も夜も対応"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="移動式ワークショップを常時利用可能にするか設定します。"/>
+        <text name="rms_mobileHasLimits_label" text="設備による工場の制限"/>
+        <text name="rms_mobileHasLimits_tooltip" text="移動式・個人ワークショップの作業を設備で制限するか設定します。電子系にはワークショップのエリアにスキャンツールカートが必要で、移動式では大規模な分解や高電圧作業は行えません。通常整備は常に可能です。"/>
+        <text name="rms_ownIgnoresHours_label" text="農場の工場は昼も夜も営業"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="個人ワークショップを常時営業にするか設定します。"/>
+        <text name="rms_inspectsAtOnce_label" text="待ち時間なしの点検"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="ワークショップの点検を、進行中のものも含めて即座に完了するか設定します。"/>
         <text name="rms_instantMaintenanceRepair_label" text="即時整備と修理"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="ワークショップの通常整備と修理を、進行中のものも含めて即座に完了するか設定します。"/>
         <text name="rms_instantBodywork_label" text="即時塗装"/>
@@ -60,10 +60,10 @@
         <text name="rms_debugWindow_tooltip" text="運転中の車両にデバッグ画面を表示するか設定します。%sキーでも開けます。マルチプレイでは管理者だけに表示されます。"/>
         <text name="rms_debugLog_label" text="詳細ログ"/>
         <text name="rms_debugLog_tooltip" text="デバッグ画面を開かずに、RMSの詳細なログをコンソールに出力するか設定します。不具合の報告に添付できます。"/>
-        <text name="rms_serviceInterval_label" text="整備の間隔"/>
-        <text name="rms_serviceInterval_tooltip" text="2010年以降に発売されたモデル、または発売年不明のモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
-        <text name="rms_vehicleLifespan_label" text="車両耐用期間"/>
-        <text name="rms_vehicleLifespan_tooltip" text="車両の状態が0%に達する稼働時間を設定します。その時間に近づくほど信頼性が下がり、価値も下がります。変更はその時点以降に適用され、車両の状態は維持され、価値だけが再計算されます。"/>
+        <text name="rms_serviceSpacing_label" text="整備の間隔"/>
+        <text name="rms_serviceSpacing_tooltip" text="2010年以降に発売されたモデル、または発売年不明のモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
+        <text name="rms_machineLife_label" text="機械1台の使える年数"/>
+        <text name="rms_machineLife_tooltip" text="車両の状態が0%に達する稼働時間を設定します。その時間に近づくほど信頼性が下がり、価値も下がります。変更はその時点以降に適用され、車両の状態は維持され、価値だけが再計算されます。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="排気煙をエンジンの実際の状態に合わせるか設定します。空気不足では黒、オイルが燃えると青、未燃焼の燃料が出ると白になり、負荷がかかると濃くなります。古い機械は新しい機械よりはるかに多く煙を出します。"/>
         <text name="rms_drivetrainEnabled_label" text="4駆・デフロック管理"/>
@@ -71,42 +71,42 @@
         <text name="rms_drivetrainParkBrakeEnabled_label" text="駐車ブレーキ"/>
         <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="管理対象の車両に駐車ブレーキを付けるか設定します。新しいCVT・Powershift車は自動、他は専用キーで操作します。Enhanced Vehicleの駐車ブレーキを置き換えます。戻すにはこの設定を無効にし、同MODのメニューで駐車ブレーキを再び有効にします。"/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="ワークショップ"/>
-        <text name="rms_ws_tab_summary" text="概要"/>
-        <text name="rms_ws_tab_diagnostic" text="故障判定と見積り"/>
-        <text name="rms_ws_tab_interventions" text="作業"/>
-        <text name="rms_ws_tab_record" text="整備記録"/>
-        <text name="rms_ws_section_alerts" text="警告と優先項目"/>
-        <text name="rms_ws_section_fluids" text="油水類"/>
-        <text name="rms_ws_section_breakdowns" text="判明している故障"/>
-        <text name="rms_ws_section_quote" text="修理見積り"/>
-        <text name="rms_ws_section_choose_intervention" text="作業を選択"/>
-        <text name="rms_ws_section_work_order" text="修理指示書"/>
-        <text name="rms_ws_section_recap" text="確認"/>
-        <text name="rms_ws_section_history" text="履歴"/>
-        <text name="rms_ws_label_last_check" text="前回の点検"/>
-        <text name="rms_ws_reading_outdated" text="要再点検"/>
-        <text name="rms_ws_label_committed_cost" text="確定費用"/>
-        <text name="rms_ws_label_finish_time" text="完了時刻"/>
-        <text name="rms_ws_label_total_estimate" text="見積り合計"/>
-        <text name="rms_ws_button_configure_repair" text="修理を設定"/>
-        <text name="rms_ws_info_inspection_reveals" text="点検で、ほかの故障を特定できる場合があります。"/>
-        <text name="rms_ws_status_ready_title" text="ワークショップ準備完了"/>
-        <text name="rms_ws_status_ready_hint" text="作業を選択してください。オプション、部品、料金は開始前に確定されます。"/>
-        <text name="rms_ws_status_closed_hint" text="作業の受付時間は%sから%sまでです。"/>
-        <text name="rms_ws_label_value" text="車両価値"/>
-        <text name="rms_ws_label_age" text="車齢"/>
-        <text name="rms_ws_label_operating_hours" text="稼働時間"/>
+        <text name="rms_garage_header_title" text="ワークショップ"/>
+        <text name="rms_garage_tab_summary" text="概要"/>
+        <text name="rms_garage_tab_diagnostic" text="故障判定と見積り"/>
+        <text name="rms_garage_tab_interventions" text="作業"/>
+        <text name="rms_garage_tab_record" text="整備記録"/>
+        <text name="rms_garage_section_alerts" text="警告と優先項目"/>
+        <text name="rms_garage_section_fluids" text="油水類"/>
+        <text name="rms_garage_section_breakdowns" text="判明している故障"/>
+        <text name="rms_garage_section_quote" text="修理見積り"/>
+        <text name="rms_garage_section_choose_intervention" text="作業を選択"/>
+        <text name="rms_garage_section_work_order" text="修理指示書"/>
+        <text name="rms_garage_section_recap" text="確認"/>
+        <text name="rms_garage_section_history" text="履歴"/>
+        <text name="rms_garage_label_last_check" text="前回の点検"/>
+        <text name="rms_garage_reading_outdated" text="要再点検"/>
+        <text name="rms_garage_label_committed_cost" text="確定費用"/>
+        <text name="rms_garage_label_finish_time" text="終了予定"/>
+        <text name="rms_garage_label_total_estimate" text="見積り合計"/>
+        <text name="rms_garage_button_configure_repair" text="修理を設定"/>
+        <text name="rms_garage_info_inspection_reveals" text="点検でほかの故障が見つかることがあります。"/>
+        <text name="rms_garage_status_ready_title" text="ワークショップ準備完了"/>
+        <text name="rms_garage_status_ready_hint" text="作業を選択してください。オプション、部品、料金は開始前に確定されます。"/>
+        <text name="rms_garage_status_closed_hint" text="作業の受付時間は%sから%sまでです。"/>
+        <text name="rms_garage_label_value" text="車両価値"/>
+        <text name="rms_garage_label_age" text="車齢"/>
+        <text name="rms_garage_label_operating_hours" text="稼働時間"/>
         <text name="rms_odometer_label" text="走行距離"/>
         <text name="rms_odometer_not_recorded" text="記録なし"/>
-        <text name="rms_ws_label_service" text="メンテナンス"/>
-        <text name="rms_ws_label_condition" text="状態"/>
-        <text name="rms_ws_label_reliability" text="信頼性"/>
+        <text name="rms_garage_label_service" text="メンテナンス"/>
+        <text name="rms_garage_label_condition" text="状態"/>
+        <text name="rms_garage_label_reliability" text="信頼性"/>
         <text name="rms_reliability_average" text="平均的"/>
         <text name="rms_reliability_fair" text="まずまず"/>
         <text name="rms_reliability_good" text="良好"/>
         <text name="rms_reliability_very_good" text="とても良好"/>
-        <text name="rms_ws_label_service_access" text="整備のしやすさ"/>
+        <text name="rms_garage_label_service_access" text="整備のしやすさ"/>
         <text name="rms_service_access_easy" text="容易"/>
         <text name="rms_service_access_average" text="平均的"/>
         <text name="rms_service_access_demanding" text="手間がかかる"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="入念なメンテナンス"/>
         <text name="rms_owner_care_irregular" text="不定期なメンテナンス"/>
         <text name="rms_owner_care_neglected" text="不十分なメンテナンス"/>
-        <text name="rms_ws_label_maintenance_count" text="メンテナンス回数"/>
-        <text name="rms_ws_label_overhaul_count" text="オーバーホール回数"/>
-        <text name="rms_ws_label_maintenance_log" text="メンテナンス履歴"/>
-        <text name="rms_ws_label_last_maintenance" text="前回のメンテナンス"/>
-        <text name="rms_ws_task_inspection" text="点検"/>
-        <text name="rms_ws_task_overhaul" text="オーバーホール"/>
-        <text name="rms_ws_info_no_breakdowns" text="特定された故障はありません。未発現の故障は点検で特定します。"/>
-        <text name="rms_ws_info_warning_unidentified" text="警告灯点灯：要特定の故障です。点検で特定後に修理できます。"/>
-        <text name="rms_ws_faults_none_title" text="特定された故障なし"/>
-        <text name="rms_ws_faults_none_hint" text="未発現の故障は点検で特定します。"/>
-        <text name="rms_ws_faults_warning_title" text="要特定の故障"/>
-        <text name="rms_ws_faults_warning_hint" text="警告灯が点灯中です。点検で故障を特定後に修理できます。"/>
-        <text name="rms_ws_reason_repair_unselected" text="故障が選択されていません。「故障判定と見積り」で修理する故障を選択してください。"/>
-        <text name="rms_ws_reason_overhaul_none" text="機械オーバーホールは、システム一つまたは車両全体を新品同様にします。この車両はすでに新品同様です。"/>
-        <text name="rms_ws_reason_bodywork_mobile" text="移動式ワークショップでは塗装できません。ディーラーで行います。"/>
-        <text name="rms_ws_reason_refill_dealer" text="油水類の補給はディーラーのみが行います。それ以外の場所では容器で補給します。"/>
+        <text name="rms_garage_label_maintenance_count" text="メンテナンス回数"/>
+        <text name="rms_garage_label_overhaul_count" text="オーバーホール回数"/>
+        <text name="rms_garage_label_maintenance_log" text="整備手帳"/>
+        <text name="rms_garage_label_last_maintenance" text="前回のメンテナンス"/>
+        <text name="rms_garage_task_inspection" text="点検"/>
+        <text name="rms_garage_task_overhaul" text="オーバーホール"/>
+        <text name="rms_garage_info_no_breakdowns" text="分かっている故障はありません。点検で隠れた故障が見つかることがあります。"/>
+        <text name="rms_garage_info_warning_unidentified" text="警告灯が点灯しています。点検でどの故障か分かります。その後で修理できます。"/>
+        <text name="rms_garage_faults_none_title" text="分かっている故障なし"/>
+        <text name="rms_garage_faults_none_hint" text="点検でまだ表に出ていない故障が見つかることがあります。"/>
+        <text name="rms_garage_faults_warning_title" text="要特定の故障"/>
+        <text name="rms_garage_faults_warning_hint" text="警告灯が点灯しています。点検でどの故障か分かります。その後で修理できます。"/>
+        <text name="rms_garage_reason_repair_unselected" text="故障が選択されていません。「故障判定と見積り」で修理する故障を選択してください。"/>
+        <text name="rms_garage_reason_overhaul_none" text="機械オーバーホールは、システム一つまたは車両全体を新品同様にします。この車両はすでに新品同様です。"/>
+        <text name="rms_garage_reason_bodywork_mobile" text="移動式ワークショップでは塗装できません。ディーラーで行います。"/>
+        <text name="rms_garage_reason_refill_dealer" text="油水類の補給はディーラーのみが行います。それ以外の場所では容器で補給します。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。設備のある整備工場をご利用ください。"/>
         <text name="rms_workshop_diagnostic_blocked" text="%s：%s。%s"/>
         <text name="rms_workshop_diagnostic_missing" text="スキャンツールを載せたカートをワークショップのエリアに置いてください。スキャンツールカート：ショップのメンテナンスカテゴリー。"/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="カートのスキャンツールが別の車両に接続中"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="分解または専用工具が必要"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="高電圧の有資格整備士が必要"/>
-        <text name="rms_ws_status_in_progress_format" text="%s：%sまで実施中"/>
-        <text name="rms_ws_status_open" text="ワークショップ営業中"/>
-        <text name="rms_ws_status_closed" text="ワークショップ営業時間外"/>
-        <text name="rms_ws_action_inspection" text="点検"/>
-        <text name="rms_ws_action_maintenance" text="メンテナンス"/>
-        <text name="rms_ws_action_repair" text="修理"/>
-        <text name="rms_ws_action_overhaul" text="オーバーホール"/>
-        <text name="rms_ws_action_refill" text="補給"/>
-        <text name="rms_ws_action_choice_inspection" text="車両点検"/>
-        <text name="rms_ws_action_choice_maintenance" text="定期メンテナンス"/>
-        <text name="rms_ws_action_choice_repair" text="故障修理"/>
-        <text name="rms_ws_action_choice_overhaul" text="機械オーバーホール"/>
-        <text name="rms_ws_action_choice_refill" text="油水類の補給"/>
-        <text name="rms_ws_action_choice_bodywork" text="車両の塗装"/>
-        <text name="rms_ws_action_choice_remap" text="エンジン書き換え"/>
-        <text name="rms_ws_action_cancel_service" text="作業をキャンセル"/>
-        <text name="rms_ws_age_unit" text="か月"/>
-        <text name="rms_ws_no_last_report_message" text="報告書はまだありません"/>
-        <text name="rms_ws_no_log_empty_message" text="履歴はまだありません"/>
-        <text name="rms_ws_cancel_confirm_title" text="進行中の作業をキャンセルしますか？（%s）"/>
-        <text name="rms_ws_cancel_confirm_text" text="現在の進行状況はそのまま保存されます。返金はありません。"/>
+        <text name="rms_garage_status_in_progress_format" text="%s、終了予定：%s"/>
+        <text name="rms_garage_status_open" text="ただいま営業中"/>
+        <text name="rms_garage_status_closed" text="ただいま閉店中"/>
+        <text name="rms_garage_action_inspection" text="点検"/>
+        <text name="rms_garage_action_maintenance" text="メンテナンス"/>
+        <text name="rms_garage_action_repair" text="修理"/>
+        <text name="rms_garage_action_overhaul" text="オーバーホール"/>
+        <text name="rms_garage_action_refill" text="補給"/>
+        <text name="rms_garage_action_choice_inspection" text="機械の点検"/>
+        <text name="rms_garage_action_choice_maintenance" text="機械のメンテナンス"/>
+        <text name="rms_garage_action_choice_repair" text="故障修理"/>
+        <text name="rms_garage_action_choice_overhaul" text="機械オーバーホール"/>
+        <text name="rms_garage_action_choice_refill" text="油水類の補給"/>
+        <text name="rms_garage_action_choice_bodywork" text="車両の塗装"/>
+        <text name="rms_garage_action_choice_remap" text="エンジン書き換え"/>
+        <text name="rms_garage_action_cancel_service" text="作業をやめる"/>
+        <text name="rms_garage_age_unit" text="か月"/>
+        <text name="rms_garage_no_last_report_message" text="まだレポートがありません"/>
+        <text name="rms_garage_no_log_empty_message" text="まだ記入がありません"/>
+        <text name="rms_garage_cancel_confirm_title" text="進行中の作業をやめますか？（%s）"/>
+        <text name="rms_garage_cancel_confirm_text" text="終わった修理と取り付けた部品はそのまま残ります。やめたメンテナンスは最初からやり直しです。お金は戻りません。"/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="メンテナンス履歴"/>
-        <text name="rms_log_recorded_interventions_title" text="記録された作業"/>
-        <text name="rms_log_last_intervention_title" text="前回の作業"/>
-        <text name="rms_log_total_cost_title" text="総費用"/>
-        <text name="rms_log_total_breakdowns_count_title" text="修理済み故障"/>
-        <text name="rms_log_type" text="作業種類"/>
-        <text name="rms_log_cost_per_month_title" text="月間費用"/>
-        <text name="rms_log_cost_per_hour_title" text="稼働時間あたりの費用"/>
-        <text name="rms_log_invoice_title" text="請求明細"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="ワークショップ定額料金"/>
-        <text name="rms_log_invoice_filters" text="フィルター"/>
-        <text name="rms_log_cancelled_desc" text="作業キャンセル"/>
-        <text name="rms_log_ownership_months_title" text="保有期間"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="平均故障間隔"/>
-        <text name="rms_log_average_maintenance_interval_title" text="平均メンテナンス間隔"/>
-        <text name="rms_log_performed" text="実施作業：%s（%s）"/>
-        <text name="rms_log_price" text="費用"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="故障は検出されませんでした"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="検出された故障：%s"/>
-        <text name="rms_log_repair_desc_generic" text="修理"/>
-        <text name="rms_log_date" text="日付"/>
-        <text name="rms_log_description" text="説明"/>
-        <text name="rms_log_button_show_report" text="報告書を表示"/>
-        <text name="rms_log_empty" text="履歴はまだありません"/>
+        <text name="rms_record_header_title" text="整備手帳"/>
+        <text name="rms_record_recorded_interventions_title" text="記録された作業"/>
+        <text name="rms_record_last_intervention_title" text="前回の作業"/>
+        <text name="rms_record_total_cost_title" text="総費用"/>
+        <text name="rms_record_total_breakdowns_count_title" text="修理済み故障"/>
+        <text name="rms_record_type" text="作業種類"/>
+        <text name="rms_record_cost_per_month_title" text="1か月の支出"/>
+        <text name="rms_record_cost_per_hour_title" text="稼働時間あたりの費用"/>
+        <text name="rms_record_invoice_title" text="請求明細"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="ワークショップ定額料金"/>
+        <text name="rms_record_invoice_filters" text="フィルター"/>
+        <text name="rms_record_cancelled_desc" text="途中でやめた作業"/>
+        <text name="rms_record_ownership_months_title" text="農場に来てから"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="故障1回あたり"/>
+        <text name="rms_record_average_maintenance_interval_title" text="メンテナンス1回あたり"/>
+        <text name="rms_record_performed" text="実施作業：%s（%s）"/>
+        <text name="rms_record_price" text="費用"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="故障は見つかりませんでした"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="見つかった故障：%s"/>
+        <text name="rms_record_repair_desc_generic" text="修理"/>
+        <text name="rms_record_date" text="日付"/>
+        <text name="rms_record_description" text="説明"/>
+        <text name="rms_record_button_show_report" text="レポートを読む"/>
+        <text name="rms_record_empty" text="まだ記入がありません"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="尿素水の残量がわずかです：エンジン出力が低下しています。尿素水を補給してください。"/>
         <text name="rms_adblue_empty_derate_message" text="尿素水タンクが空です：エンジン出力が大きく低下しています。尿素水を補給してください。"/>
-        <text name="rms_breakdown_at_progress_message" text="進行中"/>
+        <text name="rms_garage_under_way_message" text="進行中"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="警告！エンジンが過熱しています。"/>
-        <text name="rms_spec_overheat_transmission_message" text="警告！ミッションが過熱しています。"/>
-        <text name="rms_spec_overheat_hydraulic_message" text="警告！作動油が過熱しています。"/>
+        <text name="rms_machine_overheat_engine_message" text="エンジンが熱くなりすぎです。アクセルを戻してください。"/>
+        <text name="rms_machine_overheat_transmission_message" text="ミッションが熱くなりすぎです。アクセルを戻してください。"/>
+        <text name="rms_machine_overheat_hydraulic_message" text="作動油が熱くなりすぎています。冷めるまで待ってください。"/>
         <text name="rms_start_overcranked_message" text="スターターの過度な使用：始動を中止し、スターターを冷ましてください。"/>
         <text name="rms_pto_shaft_bent_message" text="PTOシャフト角度過大：ハンドルを戻すか、PTOを切ってください。"/>
-        <text name="rms_spec_overhaul_partial" text="選択"/>
-        <text name="rms_spec_overhaul_standard" text="標準"/>
-        <text name="rms_spec_overhaul_full" text="車両全体"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="今月"/>
-        <text name="rms_spec_tomorrow_at" text="明日 "/>
-        <text name="rms_spec_never" text="なし"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="明後日 "/>
-        <text name="rms_spec_day_s" text="日"/>
-        <text name="rms_spec_day_one" text="日"/>
-        <text name="rms_spec_duration_format_hours" text="%d%s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d%s"/>
-        <text name="rms_spec_duration_format_combined" text="%s%s"/>
-        <text name="rms_spec_in_days_at" text="あと{days}日 "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="検出された問題：%s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="問題は検出されませんでした"/>
-        <text name="rms_spec_inspection_visual" text="目視"/>
-        <text name="rms_spec_inspection_standard" text="標準"/>
-        <text name="rms_spec_inspection_complete" text="完全"/>
-        <text name="rms_spec_hour_s" text="時間"/>
-        <text name="rms_spec_hour_one" text="時間"/>
-        <text name="rms_spec_minute_s" text="分"/>
-        <text name="rms_spec_minute_one" text="分"/>
-        <text name="rms_spec_months_ago_unit" text="か月"/>
-        <text name="rms_spec_month_ago_one" text="か月"/>
-        <text name="rms_spec_months_ago_format" text="%s%s前"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="前回のメンテナンス：%s%s前"/>
-        <text name="rms_shop_last_maintenance_this_month" text="前回のメンテナンス：今月"/>
+        <text name="rms_machine_overhaul_partial" text="選択"/>
+        <text name="rms_machine_overhaul_standard" text="標準"/>
+        <text name="rms_machine_overhaul_full" text="車両全体"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="今月"/>
+        <text name="rms_machine_tomorrow_at" text="明日 "/>
+        <text name="rms_machine_never" text="なし"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="明後日 "/>
+        <text name="rms_machine_day_s" text="日"/>
+        <text name="rms_machine_day_one" text="日"/>
+        <text name="rms_machine_duration_format_hours" text="%d%s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d%s"/>
+        <text name="rms_machine_duration_format_combined" text="%s%s"/>
+        <text name="rms_machine_in_days_at" text="あと{days}日 "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="見つかった故障：%s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="故障は見つかりませんでした"/>
+        <text name="rms_machine_inspection_visual" text="目視"/>
+        <text name="rms_machine_inspection_standard" text="標準"/>
+        <text name="rms_machine_inspection_complete" text="完全"/>
+        <text name="rms_machine_hour_s" text="時間"/>
+        <text name="rms_machine_hour_one" text="時間"/>
+        <text name="rms_machine_minute_s" text="分"/>
+        <text name="rms_machine_minute_one" text="分"/>
+        <text name="rms_machine_months_ago_unit" text="か月"/>
+        <text name="rms_machine_month_ago_one" text="か月"/>
+        <text name="rms_machine_months_ago_format" text="%s%s前"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="%s%s前にメンテナンス済み"/>
+        <text name="rms_shop_last_maintenance_this_month" text="今月メンテナンス済み"/>
         <text name="rms_shop_last_maintenance_never" text="メンテナンス履歴なし"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s%s稼働前"/>
-        <text name="rms_spec_work_under_hour_ago" text="1h未満稼働前"/>
-        <text name="rms_spec_maintenance_complete_notification" text="作業完了：%s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="作業キャンセル：%s"/>
-        <text name="rms_spec_maintenance_level" text="%s整備"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s（%sまで）"/>
-        <text name="rms_spec_workshop_dealer" text="ディーラー"/>
-        <text name="rms_spec_workshop_own" text="個人"/>
-        <text name="rms_spec_workshop_mobile" text="移動式"/>
-        <text name="rms_spec_system_engine" text="エンジン"/>
-        <text name="rms_spec_system_electrical" text="電気システム"/>
-        <text name="rms_spec_system_transmission" text="ミッション"/>
-        <text name="rms_spec_system_hydraulics" text="油圧システム"/>
-        <text name="rms_spec_system_cooling" text="冷却システム"/>
-        <text name="rms_spec_system_chassis" text="シャーシ"/>
-        <text name="rms_spec_system_fuel" text="燃料システム"/>
-        <text name="rms_spec_system_pto" text="PTO"/>
-        <text name="rms_spec_system_harvest" text="収穫"/>
-        <text name="rms_spec_system_electric_motor" text="電動モーター"/>
-        <text name="rms_spec_system_traction_battery" text="駆動用バッテリー"/>
-        <text name="rms_spec_state_ready" text="準備完了"/>
-        <text name="rms_spec_state_repair" text="修理"/>
-        <text name="rms_spec_state_refill" text="補給"/>
-        <text name="rms_spec_state_recommended" text="推奨"/>
-        <text name="rms_spec_state_due_soon" text="期限間近"/>
-        <text name="rms_spec_state_inspection" text="点検"/>
-        <text name="rms_spec_state_maintenance" text="メンテナンス"/>
-        <text name="rms_spec_state_overhaul" text="オーバーホール"/>
-        <text name="rms_spec_state_bodywork" text="塗装"/>
-        <text name="rms_spec_state_remap" text="エンジン書き換え"/>
-        <text name="rms_spec_state_overdue" text="期限超過"/>
-        <text name="rms_spec_state_up_to_date" text="実施済み"/>
-        <text name="rms_spec_state_bad" text="不良"/>
-        <text name="rms_spec_state_excellent" text="非常に良好"/>
-        <text name="rms_spec_state_good" text="良好"/>
-        <text name="rms_spec_state_fair" text="普通"/>
-        <text name="rms_spec_state_terrible" text="非常に不良"/>
-        <text name="rms_spec_state_unknown" text="不明"/>
-        <text name="rms_spec_part_types_used" text="中古"/>
-        <text name="rms_spec_part_types_aftermarket" text="社外品"/>
-        <text name="rms_spec_part_types_oem" text="純正"/>
-        <text name="rms_spec_consumable_types_used" text="エコノミー"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="社外品"/>
-        <text name="rms_spec_consumable_types_oem" text="純正"/>
-        <text name="rms_spec_repair_type_fix" text="応急"/>
-        <text name="rms_spec_repair_type_replacement" text="標準"/>
-        <text name="rms_spec_repair_type_advanced" text="入念"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s%s稼働前"/>
+        <text name="rms_machine_work_under_hour_ago" text="1h未満稼働前"/>
+        <text name="rms_machine_maintenance_complete_notification" text="作業完了：%s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="やめた作業：%s"/>
+        <text name="rms_machine_maintenance_level" text="%s整備"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s（%sまで）"/>
+        <text name="rms_machine_workshop_dealer" text="ディーラー"/>
+        <text name="rms_machine_workshop_own" text="個人"/>
+        <text name="rms_machine_workshop_mobile" text="移動式"/>
+        <text name="rms_machine_system_engine" text="エンジン"/>
+        <text name="rms_machine_system_electrical" text="電気システム"/>
+        <text name="rms_machine_system_transmission" text="ミッション"/>
+        <text name="rms_machine_system_hydraulics" text="油圧システム"/>
+        <text name="rms_machine_system_cooling" text="冷却システム"/>
+        <text name="rms_machine_system_chassis" text="シャーシ"/>
+        <text name="rms_machine_system_fuel" text="燃料システム"/>
+        <text name="rms_machine_system_pto" text="PTO"/>
+        <text name="rms_machine_system_harvest" text="収穫"/>
+        <text name="rms_machine_system_electric_motor" text="電動モーター"/>
+        <text name="rms_machine_system_traction_battery" text="駆動用バッテリー"/>
+        <text name="rms_machine_state_ready" text="準備完了"/>
+        <text name="rms_machine_state_repair" text="修理"/>
+        <text name="rms_machine_state_refill" text="補給"/>
+        <text name="rms_machine_state_recommended" text="推奨"/>
+        <text name="rms_machine_state_due_soon" text="期限間近"/>
+        <text name="rms_machine_state_inspection" text="点検"/>
+        <text name="rms_machine_state_maintenance" text="メンテナンス"/>
+        <text name="rms_machine_state_overhaul" text="オーバーホール"/>
+        <text name="rms_machine_state_bodywork" text="塗装"/>
+        <text name="rms_machine_state_remap" text="エンジン書き換え"/>
+        <text name="rms_machine_state_overdue" text="期限超過"/>
+        <text name="rms_machine_state_up_to_date" text="実施済み"/>
+        <text name="rms_machine_state_bad" text="不良"/>
+        <text name="rms_machine_state_excellent" text="非常に良好"/>
+        <text name="rms_machine_state_good" text="良好"/>
+        <text name="rms_machine_state_fair" text="普通"/>
+        <text name="rms_machine_state_terrible" text="非常に不良"/>
+        <text name="rms_machine_state_unknown" text="不明"/>
+        <text name="rms_machine_part_types_used" text="中古"/>
+        <text name="rms_machine_part_types_aftermarket" text="社外品"/>
+        <text name="rms_machine_part_types_oem" text="純正"/>
+        <text name="rms_machine_consumable_types_used" text="エコノミー"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="社外品"/>
+        <text name="rms_machine_consumable_types_oem" text="純正"/>
+        <text name="rms_machine_repair_type_fix" text="応急"/>
+        <text name="rms_machine_repair_type_replacement" text="標準"/>
+        <text name="rms_machine_repair_type_advanced" text="入念"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="点検種類"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="メンテナンスレベル"/>
-        <text name="rms_option_menu_option_one_title_repair" text="修理方法"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="オーバーホール範囲"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="消耗品の品質"/>
-        <text name="rms_option_menu_option_two_title_repair" text="交換部品の品質"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="オーバーホール対象システム"/>
-        <text name="rms_option_menu_price_text" text="価格"/>
-        <text name="rms_option_menu_warranty_repair_text" text="保証修理"/>
-        <text name="rms_option_menu_lease_service_text" text="リース料に含まれます"/>
-        <text name="rms_option_menu_duration_text" text="所要時間"/>
-        <text name="rms_option_menu_duration_instant" text="即時"/>
-        <text name="rms_option_menu_start_text" text="開始"/>
+        <text name="rms_order_option_one_title_inspection" text="点検の範囲"/>
+        <text name="rms_order_option_one_title_maintenance" text="メンテナンスの範囲"/>
+        <text name="rms_order_option_one_title_repair" text="修理方法"/>
+        <text name="rms_order_option_one_title_overhaul" text="オーバーホール範囲"/>
+        <text name="rms_order_option_two_title_maintenance" text="消耗品の等級"/>
+        <text name="rms_order_option_two_title_repair" text="部品の等級"/>
+        <text name="rms_order_option_two_title_overhaul" text="オーバーホール対象システム"/>
+        <text name="rms_order_price_text" text="価格"/>
+        <text name="rms_order_warranty_repair_text" text="保証修理"/>
+        <text name="rms_order_lease_service_text" text="リース料に含まれます"/>
+        <text name="rms_order_duration_text" text="所要時間"/>
+        <text name="rms_order_duration_instant" text="即時"/>
+        <text name="rms_order_start_text" text="開始"/>
         <text name="rms_service_months" text="%sか月"/>
         <text name="rms_service_either" text="%sまたは%s"/>
         <text name="rms_service_month" text="%s か月"/>
-        <text name="rms_service_calendar_due" text="カレンダー上の期限に到達"/>
+        <text name="rms_service_calendar_due" text="今月中に実施"/>
         <text name="rms_service_late" text="%s超過"/>
         <text name="rms_service_program_estimated" text="推定整備計画"/>
-        <text name="rms_ws_levels_recommended_for" text="この機械に推奨"/>
-        <text name="rms_ws_levels_interval" text="%sごと"/>
-        <text name="rms_ws_levels_every_service" text="整備のたびに"/>
-        <text name="rms_ws_levels_one_service_in" text="%d回に1回"/>
-        <text name="rms_ws_levels_duration" text="%s時間%s分"/>
-        <text name="rms_ws_levels_duration_hours" text="%s時間"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s分"/>
-        <text name="rms_ws_levels_drain" text="交換"/>
-        <text name="rms_ws_levels_top_up" text="補給"/>
-        <text name="rms_ws_levels_blown" text="エアブロー"/>
-        <text name="rms_ws_levels_new" text="新品"/>
-        <text name="rms_ws_levels_new_plural" text="新品"/>
-        <text name="rms_ws_levels_new_adblue" text="新品 + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="フィルター"/>
-        <text name="rms_ws_levels_filters_all" text="オイル、燃料、油圧"/>
-        <text name="rms_ws_levels_filters_engine" text="オイル、燃料"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="オイル、燃料、変速機、油圧"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="オイル、燃料、変速機"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="油圧"/>
-        <text name="rms_ws_levels_checks" text="調整と点検"/>
-        <text name="rms_ws_levels_checks_detail" text="バルブ、インジェクタ、サーモスタット"/>
-        <text name="rms_ws_levels_checks_done" text="実施"/>
-        <text name="rms_ws_levels_fault_search" text="故障探索"/>
-        <text name="rms_ws_levels_fault_search_detail" text="目に見えるものと故障コード"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="目に見えるもののみ、故障コードなし"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="目に見えるものと電気回路"/>
-        <text name="rms_ws_levels_visual_codes" text="目視とコード"/>
-        <text name="rms_ws_levels_visual" text="目視"/>
-        <text name="rms_ws_levels_visual_circuits" text="目視と回路"/>
-        <text name="rms_ws_quote_included" text="含む"/>
-        <text name="rms_ws_levels_every_level" text="どのレベルでも：ラジエーター清掃とグリース補給。"/>
-        <text name="rms_ws_quality_part_wear" text="部品の摩耗"/>
-        <text name="rms_ws_quality_factory_kept" text="工場保証を維持"/>
-        <text name="rms_ws_quality_factory_lost" text="工場保証が失効"/>
-        <text name="rms_ws_quality_filters_sound" text="不良のないフィルター"/>
-        <text name="rms_ws_quality_filter_sometimes" text="フィルターに時々不良"/>
-        <text name="rms_ws_quality_filter_often" text="フィルターに不良が多め"/>
-        <text name="rms_ws_quality_reference" text="基準価格"/>
-        <text name="rms_ws_quality_donor" text="%d h の車両から取り外し"/>
-        <text name="rms_ws_quality_donors" text="%d～%d h の車両から取り外し"/>
-        <text name="rms_ws_quality_new_part" text="新品部品"/>
-        <text name="rms_ws_quality_used_warranty" text="3か月保証"/>
-        <text name="rms_ws_quality_partial_warranty" text="一部のみ保証"/>
-        <text name="rms_ws_quality_no_warranty" text="保証なし"/>
-        <text name="rms_ws_quality_oem_warranty" text="12か月保証"/>
-        <text name="rms_ws_quality_factory_warranty" text="工場保証"/>
-        <text name="rms_ws_quality_part_warranty" text="保証残り%dか月"/>
-        <text name="rms_ws_quality_delta" text="純正比 %s"/>
-        <text name="rms_ws_repair_row_faults" text="対象の故障"/>
-        <text name="rms_ws_repair_row_faults_detail" text="選択した故障のうち"/>
-        <text name="rms_ws_repair_faults_all" text="すべて"/>
-        <text name="rms_ws_table_count" text="%s/%s"/>
-        <text name="rms_ws_repair_row_fault" text="故障"/>
-        <text name="rms_ws_repair_row_fault_detail" text="作業後"/>
-        <text name="rms_ws_repair_fault_returns" text="再発"/>
-        <text name="rms_ws_repair_fault_removed" text="解消"/>
-        <text name="rms_ws_repair_row_part" text="故障部品"/>
-        <text name="rms_ws_repair_row_part_detail" text="故障の原因"/>
-        <text name="rms_ws_repair_part_replaced" text="交換"/>
-        <text name="rms_ws_repair_row_quality" text="部品の品質"/>
-        <text name="rms_ws_repair_row_quality_detail" text="下のカードで選択"/>
-        <text name="rms_ws_repair_quality_choice" text="選択可"/>
-        <text name="rms_ws_warranty_title" text="保証"/>
-        <text name="rms_ws_quote_warranty_label" text="保証："/>
-        <text name="rms_ws_quote_warranty_label_factory" text="工場保証："/>
-        <text name="rms_ws_quote_warranty_label_part" text="部品保証："/>
-        <text name="rms_ws_quote_warranty_covered" text="対象"/>
-        <text name="rms_ws_quote_warranty_used" text="部品のみ対象"/>
-        <text name="rms_ws_quote_warranty_expired" text="期間終了"/>
-        <text name="rms_ws_quote_warranty_own" text="個人ワークショップでは対象外"/>
-        <text name="rms_ws_quote_warranty_lease" text="リース車両は対象外"/>
-        <text name="rms_ws_quote_warranty_remapped" text="失効（エンジン書き換え済み）"/>
-        <text name="rms_ws_quote_warranty_refused" text="対象外（%s）"/>
-        <text name="rms_ws_warranty_covered" text="対象"/>
-        <text name="rms_ws_warranty_not_covered" text="対象外"/>
-        <text name="rms_ws_warranty_terms" text="工場保証：%dか月または%s h"/>
-        <text name="rms_ws_warranty_refused" text="対象外：%s"/>
-        <text name="rms_ws_badge_warranty" text="保証"/>
+        <text name="rms_garage_levels_recommended_for" text="この機械に推奨"/>
+        <text name="rms_garage_levels_interval" text="%sごと"/>
+        <text name="rms_garage_levels_every_service" text="整備のたびに"/>
+        <text name="rms_garage_levels_one_service_in" text="%d回に1回"/>
+        <text name="rms_garage_levels_duration" text="%s時間%s分"/>
+        <text name="rms_garage_levels_duration_hours" text="%s時間"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s分"/>
+        <text name="rms_garage_levels_drain" text="交換"/>
+        <text name="rms_garage_levels_top_up" text="補給"/>
+        <text name="rms_garage_levels_blown" text="エアブロー"/>
+        <text name="rms_garage_levels_new" text="新品"/>
+        <text name="rms_garage_levels_new_plural" text="新品"/>
+        <text name="rms_garage_levels_new_adblue" text="新品 + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="フィルター"/>
+        <text name="rms_garage_levels_filters_all" text="オイル、燃料、油圧"/>
+        <text name="rms_garage_levels_filters_engine" text="オイル、燃料"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="オイル、燃料、変速機、油圧"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="オイル、燃料、変速機"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="油圧"/>
+        <text name="rms_garage_levels_checks" text="調整と点検"/>
+        <text name="rms_garage_levels_checks_detail" text="バルブ、インジェクタ、サーモスタット"/>
+        <text name="rms_garage_levels_checks_done" text="実施"/>
+        <text name="rms_garage_levels_fault_search" text="故障探索"/>
+        <text name="rms_garage_levels_fault_search_detail" text="目に見えるものと故障コード"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="目に見えるもののみ、故障コードなし"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="目に見えるものと電気回路"/>
+        <text name="rms_garage_levels_visual_codes" text="目視とコード"/>
+        <text name="rms_garage_levels_visual" text="目視"/>
+        <text name="rms_garage_levels_visual_circuits" text="目視と回路"/>
+        <text name="rms_garage_quote_included" text="含む"/>
+        <text name="rms_garage_levels_every_level" text="どのレベルでも：ラジエーター清掃とグリース補給。"/>
+        <text name="rms_garage_quality_part_wear" text="部品の摩耗"/>
+        <text name="rms_garage_quality_factory_kept" text="工場保証を維持"/>
+        <text name="rms_garage_quality_factory_lost" text="工場保証が失効"/>
+        <text name="rms_garage_quality_filters_sound" text="不良のないフィルター"/>
+        <text name="rms_garage_quality_filter_sometimes" text="フィルターに時々不良"/>
+        <text name="rms_garage_quality_filter_often" text="フィルターに不良が多め"/>
+        <text name="rms_garage_quality_reference" text="基準価格"/>
+        <text name="rms_garage_quality_donor" text="%d h の車両から取り外し"/>
+        <text name="rms_garage_quality_donors" text="%d～%d h の車両から取り外し"/>
+        <text name="rms_garage_quality_new_part" text="新品部品"/>
+        <text name="rms_garage_quality_used_warranty" text="3か月保証"/>
+        <text name="rms_garage_quality_partial_warranty" text="一部のみ保証"/>
+        <text name="rms_garage_quality_no_warranty" text="保証なし"/>
+        <text name="rms_garage_quality_oem_warranty" text="12か月保証"/>
+        <text name="rms_garage_quality_factory_warranty" text="工場保証"/>
+        <text name="rms_garage_quality_part_warranty" text="保証残り%dか月"/>
+        <text name="rms_garage_quality_delta" text="純正比 %s"/>
+        <text name="rms_garage_repair_row_faults" text="対象の故障"/>
+        <text name="rms_garage_repair_row_faults_detail" text="選択した故障のうち"/>
+        <text name="rms_garage_repair_faults_all" text="すべて"/>
+        <text name="rms_garage_table_count" text="%s/%s"/>
+        <text name="rms_garage_repair_row_fault" text="故障"/>
+        <text name="rms_garage_repair_row_fault_detail" text="作業後"/>
+        <text name="rms_garage_repair_fault_returns" text="再発"/>
+        <text name="rms_garage_repair_fault_removed" text="解消"/>
+        <text name="rms_garage_repair_row_part" text="故障部品"/>
+        <text name="rms_garage_repair_row_part_detail" text="故障の原因"/>
+        <text name="rms_garage_repair_part_replaced" text="交換"/>
+        <text name="rms_garage_repair_row_quality" text="部品の品質"/>
+        <text name="rms_garage_repair_row_quality_detail" text="下のカードで選択"/>
+        <text name="rms_garage_repair_quality_choice" text="選択可"/>
+        <text name="rms_garage_warranty_title" text="保証"/>
+        <text name="rms_garage_quote_warranty_label" text="保証："/>
+        <text name="rms_garage_quote_warranty_label_factory" text="工場保証："/>
+        <text name="rms_garage_quote_warranty_label_part" text="部品保証："/>
+        <text name="rms_garage_quote_warranty_covered" text="対象"/>
+        <text name="rms_garage_quote_warranty_used" text="部品のみ対象"/>
+        <text name="rms_garage_quote_warranty_expired" text="期間終了"/>
+        <text name="rms_garage_quote_warranty_own" text="個人ワークショップでは対象外"/>
+        <text name="rms_garage_quote_warranty_lease" text="リース車両は対象外"/>
+        <text name="rms_garage_quote_warranty_remapped" text="失効（エンジン書き換え済み）"/>
+        <text name="rms_garage_quote_warranty_refused" text="対象外（%s）"/>
+        <text name="rms_garage_warranty_covered" text="対象"/>
+        <text name="rms_garage_warranty_not_covered" text="対象外"/>
+        <text name="rms_garage_warranty_terms" text="工場保証：%dか月または%s h"/>
+        <text name="rms_garage_warranty_refused" text="対象外：%s"/>
+        <text name="rms_garage_badge_warranty" text="保証"/>
         <text name="rms_warranty_base" text="%dか月または%s h（含まれます）"/>
         <text name="rms_warranty_extension" text="%dか月または%s h"/>
         <text name="rms_warranty_partial" text="一部対象"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="中古部品"/>
         <text name="rms_warranty_imposed" text="純正部品での標準修理"/>
         <text name="rms_warranty_partial_imposed" text="保証対象の故障は純正部品で標準修理"/>
-        <text name="rms_ws_overhaul_row_systems" text="対象システム"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="整備して回復"/>
-        <text name="rms_ws_overhaul_systems_one" text="選択"/>
-        <text name="rms_ws_overhaul_systems_all" text="すべて"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d システム"/>
-        <text name="rms_ws_overhaul_note_renewed" text="グレー表示のシステムはすでに新品同様です。"/>
-        <text name="rms_ws_overhaul_row_condition" text="整備後の状態"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="部品はすべて新品"/>
-        <text name="rms_ws_overhaul_row_faults" text="故障"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="特定済みかを問わず"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="修理"/>
-        <text name="rms_ws_overhaul_row_fluids" text="油水類"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="排出して補充"/>
-        <text name="rms_ws_overhaul_fluids_all" text="すべて"/>
-        <text name="rms_ws_overhaul_fluids_own" text="その系統"/>
-        <text name="rms_ws_overhaul_filters_both" text="燃料と油圧"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="燃料"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="燃料、変速機、油圧"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="燃料と変速機"/>
-        <text name="rms_ws_paint_row_extent" text="補修する損傷"/>
-        <text name="rms_ws_paint_row_extent_detail" text="損傷した塗装の割合"/>
-        <text name="rms_ws_paint_extent_up_to" text="%sまで"/>
-        <text name="rms_ws_paint_extent_all" text="すべて"/>
-        <text name="rms_ws_paint_row_colors" text="色"/>
-        <text name="rms_ws_paint_row_colors_detail" text="この車両で選べる色"/>
-        <text name="rms_ws_paint_colors_kept" text="維持"/>
-        <text name="rms_ws_paint_colors_choice" text="選択可"/>
-        <text name="rms_ws_paint_row_workshop" text="ワークショップ"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="作業場所"/>
-        <text name="rms_ws_inspection_mechanical" text="機械的な故障"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="目視点検と機能試験"/>
-        <text name="rms_ws_inspection_electronic" text="電子系の故障"/>
-        <text name="rms_ws_inspection_electronic_detail" text="スキャンツールで読み取る故障コード"/>
-        <text name="rms_ws_inspection_electrical" text="電気系の故障"/>
-        <text name="rms_ws_inspection_electrical_detail" text="マルチメーターで回路を点検"/>
-        <text name="rms_ws_inspection_dormant" text="潜在的な不具合"/>
-        <text name="rms_ws_inspection_dormant_detail" text="不良部品、応急修理"/>
-        <text name="rms_ws_inspection_report" text="報告書"/>
-        <text name="rms_ws_inspection_report_detail" text="機械と各システムの状態"/>
-        <text name="rms_ws_inspection_risk_detail" text="試験と測定に基づく"/>
-        <text name="rms_ws_inspection_ratings" text="評価"/>
-        <text name="rms_ws_inspection_measures" text="測定値"/>
-        <text name="rms_ws_inspection_assessed" text="算定"/>
-        <text name="rms_ws_inspection_maintenance_note" text="メンテナンスで特定できるのは、目に見えるものと点検する項目だけです。"/>
-        <text name="rms_ws_quote_title" text="見積明細"/>
-        <text name="rms_ws_quote_empty_title" text="見積もりはここに表示されます"/>
-        <text name="rms_ws_quote_empty_text" text="リストから作業を選んでください"/>
-        <text name="rms_ws_quote_empty_title_refused" text="現在見積もりはありません"/>
-        <text name="rms_ws_quote_empty_text_refused" text="リストから別の作業を選んでください"/>
-        <text name="rms_ws_repair_row_around" text="周辺部品"/>
-        <text name="rms_ws_repair_row_around_detail" text="オーバーホールと摩耗部品"/>
-        <text name="rms_ws_repair_around_count" text="%d 点交換"/>
-        <text name="rms_ws_repair_around_none" text="なし"/>
-        <text name="rms_ws_quote_labour" text="工賃 · %s時間"/>
-        <text name="rms_ws_quote_call_out" text="出張費"/>
-        <text name="rms_ws_quote_parts_fault" text="故障部品 · %s"/>
-        <text name="rms_ws_quote_preventive" text="予防交換 · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="エンジンオーバーホール · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="シリンダーヘッドオーバーホール · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="摩耗部品 · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="工場保証"/>
-        <text name="rms_ws_quote_cover_part" text="部品保証"/>
-        <text name="rms_ws_quote_cover_used" text="中古部品保証"/>
-        <text name="rms_ws_quote_cover_full" text="工賃と部品は保証対象"/>
-        <text name="rms_ws_quote_cover_part_only" text="部品のみ、工賃は有料"/>
-        <text name="rms_ws_quote_filters" text="フィルター · %s"/>
-        <text name="rms_ws_diag_worn_title" text="摩耗部品 · 最新の完全点検"/>
-        <text name="rms_ws_quote_oil_filter" text="オイルフィルター"/>
+        <text name="rms_garage_overhaul_row_systems" text="対象システム"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="整備して回復"/>
+        <text name="rms_garage_overhaul_systems_one" text="選択"/>
+        <text name="rms_garage_overhaul_systems_all" text="すべて"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d システム"/>
+        <text name="rms_garage_overhaul_note_renewed" text="グレー表示のシステムはすでに新品同様です。"/>
+        <text name="rms_garage_overhaul_row_condition" text="整備後の状態"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="部品はすべて新品"/>
+        <text name="rms_garage_overhaul_row_faults" text="故障"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="特定済みかを問わず"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="修理"/>
+        <text name="rms_garage_overhaul_row_fluids" text="油水類"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="排出して補充"/>
+        <text name="rms_garage_overhaul_fluids_all" text="すべて"/>
+        <text name="rms_garage_overhaul_fluids_own" text="その系統"/>
+        <text name="rms_garage_overhaul_filters_both" text="燃料と油圧"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="燃料"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="燃料、変速機、油圧"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="燃料と変速機"/>
+        <text name="rms_garage_paint_row_extent" text="補修する損傷"/>
+        <text name="rms_garage_paint_row_extent_detail" text="損傷した塗装の割合"/>
+        <text name="rms_garage_paint_extent_up_to" text="%sまで"/>
+        <text name="rms_garage_paint_extent_all" text="すべて"/>
+        <text name="rms_garage_paint_row_colors" text="色"/>
+        <text name="rms_garage_paint_row_colors_detail" text="この車両で選べる色"/>
+        <text name="rms_garage_paint_colors_kept" text="維持"/>
+        <text name="rms_garage_paint_colors_choice" text="選択可"/>
+        <text name="rms_garage_paint_row_workshop" text="ワークショップ"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="作業場所"/>
+        <text name="rms_garage_inspection_mechanical" text="機械的な故障"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="目視点検と機能試験"/>
+        <text name="rms_garage_inspection_electronic" text="電子系の故障"/>
+        <text name="rms_garage_inspection_electronic_detail" text="スキャンツールで読み取る故障コード"/>
+        <text name="rms_garage_inspection_electrical" text="電気系の故障"/>
+        <text name="rms_garage_inspection_electrical_detail" text="マルチメーターで回路を点検"/>
+        <text name="rms_garage_inspection_dormant" text="隠れた不具合"/>
+        <text name="rms_garage_inspection_dormant_detail" text="不良部品、応急修理"/>
+        <text name="rms_garage_inspection_report" text="報告書"/>
+        <text name="rms_garage_inspection_report_detail" text="機械と各システムの状態"/>
+        <text name="rms_garage_inspection_risk_detail" text="試験と測定に基づく"/>
+        <text name="rms_garage_inspection_ratings" text="評価"/>
+        <text name="rms_garage_inspection_measures" text="測定値"/>
+        <text name="rms_garage_inspection_assessed" text="算定"/>
+        <text name="rms_garage_inspection_maintenance_note" text="メンテナンスで特定できるのは、目に見えるものと点検する項目だけです。"/>
+        <text name="rms_garage_quote_title" text="見積明細"/>
+        <text name="rms_garage_quote_empty_title" text="見積もりはここに表示されます"/>
+        <text name="rms_garage_quote_empty_text" text="リストから作業を選んでください"/>
+        <text name="rms_garage_quote_empty_title_refused" text="現在見積もりはありません"/>
+        <text name="rms_garage_quote_empty_text_refused" text="リストから別の作業を選んでください"/>
+        <text name="rms_garage_repair_row_around" text="周辺部品"/>
+        <text name="rms_garage_repair_row_around_detail" text="オーバーホールと摩耗部品"/>
+        <text name="rms_garage_repair_around_count" text="%d 点交換"/>
+        <text name="rms_garage_repair_around_none" text="なし"/>
+        <text name="rms_garage_quote_labour" text="工賃 · %s時間"/>
+        <text name="rms_garage_quote_call_out" text="出張費"/>
+        <text name="rms_garage_quote_parts_fault" text="故障部品 · %s"/>
+        <text name="rms_garage_quote_preventive" text="予防交換 · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="エンジンオーバーホール · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="シリンダーヘッドオーバーホール · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="摩耗部品 · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="工場保証"/>
+        <text name="rms_garage_quote_cover_part" text="部品保証"/>
+        <text name="rms_garage_quote_cover_used" text="中古部品保証"/>
+        <text name="rms_garage_quote_cover_full" text="工賃と部品は保証対象"/>
+        <text name="rms_garage_quote_cover_part_only" text="部品のみ、工賃は有料"/>
+        <text name="rms_garage_quote_filters" text="フィルター · %s"/>
+        <text name="rms_garage_diag_worn_title" text="摩耗部品 · 最新の完全点検"/>
+        <text name="rms_garage_quote_oil_filter" text="オイルフィルター"/>
         <text name="rms_bodywork_touchup" text="塗装の補修"/>
         <text name="rms_bodywork_full" text="全面再塗装"/>
         <text name="rms_bodywork_colors_title" text="車両の色"/>
         <text name="rms_bodywork_wear" text="塗装の損傷"/>
         <text name="rms_bodywork_unavailable" text="利用不可"/>
-        <text name="rms_bodywork_ineligible" text="この車両またはワークショップでは利用できません"/>
+        <text name="rms_bodywork_ineligible" text="この車両は再塗装できません"/>
         <text name="rms_bodywork_no_wear" text="補修が必要な塗装の傷はありません"/>
         <text name="rms_bodywork_wear_limit" text="塗装の損傷が30%以下なら補修できます"/>
-        <text name="rms_bodywork_no_colors" text="この車両には選択できる色がありません。現在の色を維持します。"/>
+        <text name="rms_bodywork_no_colors" text="この車両にほかの色はありません。今の色のままです。"/>
         <text name="rms_bodywork_dealer_only" text="全面再塗装はディーラーで行います"/>
         <text name="rms_remap_option" text="書き換え"/>
         <text name="rms_remap_restore" text="純正に戻す"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="純正ソフトに戻しても保証は復活しません"/>
         <text name="rms_remap_free" text="無料"/>
         <text name="rms_remap_unavailable" text="エンジン書き換え不可"/>
-        <text name="rms_ws_overhaul_unavailable" text="オーバーホール不可"/>
+        <text name="rms_garage_overhaul_unavailable" text="オーバーホール不可"/>
         <text name="rms_remap_refusal_top" text="シリーズ最強です。これを超える書き換えはチューナーのみです。"/>
         <text name="rms_remap_refusal_restore_tuner" text="チューナーの書き換えです。戻しはチューナーが行います。"/>
         <text name="rms_remap_refusal_restore_dealer" text="販売店が書き換えました。純正への戻しは販売店で行います。"/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="リース機械は書き換えできません。"/>
         <text name="rms_remap_refusal_not_eligible" text="このエンジンには書き換え可能な制御装置がありません。"/>
         <text name="rms_remap_confirm_title" text="エンジンを書き換えますか？"/>
-        <text name="rms_remap_confirm_format" text="%sは%s使用できなくなります。"/>
+        <text name="rms_remap_confirm_format" text="%s：%sの間停止します。"/>
         <text name="rms_remap_confirm_warranty" text="保証は永久に失効し、純正に戻しても復活しません。"/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="点検報告書"/>
-        <text name="rms_report_vehicle_specs_title" text="車両仕様"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="オルタネーター最大出力電流"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="バッテリー充電量"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="バッテリー容量"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="補機バッテリー充電量"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="24Vバッテリー充電量"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="補機バッテリー容量"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="24Vバッテリー容量"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="駆動用バッテリー容量"/>
-        <text name="rms_report_detected_breakdowns_title" text="検出された故障"/>
-        <text name="rms_report_breakdowns_worn_title" text="故障と摩耗した部品"/>
-        <text name="rms_report_no_breakdowns_worn" text="故障も摩耗した部品もありません"/>
-        <text name="rms_report_worn_part_risk" text="リスク ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · 調整：%s"/>
-        <text name="rms_report_worn_part_replace" text="%s · 整備工場で予防交換"/>
-        <text name="rms_report_overall_assessment_title" text="総合状態評価"/>
-        <text name="rms_report_recommendations_title" text="結論と推奨事項"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="発生中の故障が検出されました。すべての故障に対する標準修理を推奨します。"/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="不良な消耗品が検出されました。交換するためにメンテナンスをやり直してください。"/>
-        <text name="rms_report_recommendation_defective_parts" text="不良な交換部品が検出されました：%s。突然の故障を避けるため、予防交換を推奨します。"/>
-        <text name="rms_report_recommendation_quick_fix" text="応急修理が検出されました：%s。できるだけ早く標準交換を行うことを推奨します。"/>
-        <text name="rms_report_recommendation_service_due" text="メンテナンスの時期が近づいています。メンテナンスを計画してください。"/>
-        <text name="rms_report_recommendation_service_urgent" text="メンテナンス間隔を超過しています。直ちにメンテナンスを実施してください。"/>
-        <text name="rms_report_recommendation_system_overhaul" text="重大な劣化が検出されたシステム：%s。このシステムのオーバーホールを実施してください。"/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="故障リスクが上昇しているシステム：%s。%s整備で再調整され、リスクが下がります。"/>
-        <text name="rms_report_recommendation_overhaul" text="主要部品の劣化が検出されました。オーバーホールを実施してください。"/>
-        <text name="rms_report_recommendation_operating_conditions" text="機械の摩耗が通常より早く進んでいます。この報告書で原因を確認してください。"/>
-        <text name="rms_report_recommendation_all_ok" text="特別な推奨事項はありません。車両は正常に作動します。"/>
-        <text name="rms_report_state_not_available" text="該当なし"/>
-        <text name="rms_report_risk_low" text="低"/>
-        <text name="rms_report_risk_moderate" text="中"/>
-        <text name="rms_report_risk_high" text="高い"/>
-        <text name="rms_report_system_condition_title" text="システム状態"/>
-        <text name="rms_report_breakdown_risk_title" text="故障リスク"/>
-        <text name="rms_report_wear_title" text="通常時と比べた摩耗"/>
-        <text name="rms_report_wear_normal" text="正常"/>
-        <text name="rms_report_wear_no_cause" text="目立つ原因なし"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="けん引の過負荷"/>
-        <text name="rms_report_wear_heavy_lift" text="重量物の持ち上げ"/>
-        <text name="rms_report_wear_hydraulic_use" text="油圧の使用"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="冷えた作動油"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="作動油の過熱"/>
-        <text name="rms_report_wear_vibration" text="しんどう"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="油圧フィルターの目詰まり"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="燃料フィルターの目詰まり"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="変速機フィルターの目詰まり"/>
-        <text name="rms_report_wear_braking" text="高負荷での制動"/>
-        <text name="rms_report_wear_terrain_impact" text="地形によるショック"/>
-        <text name="rms_report_wear_cold_fuel" text="冷えた燃料"/>
-        <text name="rms_report_wear_full_injection" text="全負荷での噴射"/>
-        <text name="rms_report_wear_deep_discharge" text="バッテリーの深放電"/>
-        <text name="rms_report_wear_battery_heat" text="バッテリーの過熱"/>
-        <text name="rms_report_wear_lubrication" text="グリース補給の遅れ"/>
-        <text name="rms_report_wear_pto_overload" text="PTOの過負荷"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="PTOシャフト角度"/>
-        <text name="rms_report_wear_harvest_overload" text="収穫の過負荷"/>
-        <text name="rms_report_wear_harvest_flow" text="穀物流量の増大"/>
-        <text name="rms_report_wear_harvest_straw" text="チョッパーの過負荷"/>
-        <text name="rms_report_wear_harvest_stones" text="石"/>
-        <text name="rms_report_wear_harvest_rice" text="稲の収穫"/>
-        <text name="rms_report_wear_harvest_wet" text="湿った作物"/>
-        <text name="rms_report_wear_header_starts" text="ヘッダーの始動"/>
-        <text name="rms_report_wear_service_overdue" text="メンテナンス間隔超過"/>
-        <text name="rms_report_wear_engine_overload" text="エンジン過負荷"/>
-        <text name="rms_report_wear_cold_engine" text="冷えたエンジン"/>
-        <text name="rms_report_wear_engine_overheat" text="エンジン過熱"/>
-        <text name="rms_report_wear_lugging" text="低回転高負荷運転"/>
-        <text name="rms_report_wear_drivetrain_windup" text="駆動系応力"/>
-        <text name="rms_report_wear_cold_oil" text="冷えたミッションオイル"/>
-        <text name="rms_report_wear_transmission_overheat" text="ミッション過熱"/>
-        <text name="rms_report_wear_wet_weather" text="多湿な天候"/>
-        <text name="rms_report_wear_starter_heat" text="スターター過熱"/>
-        <text name="rms_report_wear_steering" text="停止状態での操舵"/>
-        <text name="rms_report_wear_park_brake" text="駐車ブレーキ"/>
-        <text name="rms_report_wear_low_fuel" text="燃料残量低下"/>
-        <text name="rms_report_wear_pto_engagement" text="PTOの接続"/>
-        <text name="rms_report_component_title" text="部品"/>
-        <text name="rms_report_system_condition_transmission" text="ミッション"/>
-        <text name="rms_report_system_condition_power" text="現在の出力"/>
-        <text name="rms_report_system_condition_brakes" text="ブレーキ性能"/>
-        <text name="rms_report_system_condition_cooling" text="冷却性能"/>
-        <text name="rms_report_system_condition_consumption" text="燃料消費量"/>
-        <text name="rms_report_system_condition_energy_consumption" text="電力消費量"/>
-        <text name="rms_report_system_condition_hydraulic" text="油圧性能"/>
-        <text name="rms_report_transmission_slipping" text="滑り"/>
-        <text name="rms_report_transmission_shifting_impaired" text="変速不良"/>
-        <text name="rms_report_transmission_shift_delay" text="変速遅延"/>
-        <text name="rms_report_transmission_gear_rejection" text="ギア抜け"/>
-        <text name="rms_report_transmission_cvt_slipping" text="駆動力の伝達不良"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="変速比制限"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="駆動力の伝達が不安定"/>
-        <text name="rms_report_transmission_failed" text="故障"/>
+        <text name="rms_sheet_header_title" text="工場の点検結果"/>
+        <text name="rms_sheet_vehicle_specs_title" text="機械の情報"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="オルタネーター最大出力電流"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="バッテリー充電量"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="バッテリー容量"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="補機バッテリー充電量"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="24Vバッテリー充電量"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="補機バッテリー容量"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="24Vバッテリー容量"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="駆動用バッテリー容量"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="見つかった故障"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="故障と摩耗した部品"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="故障も摩耗した部品もありません"/>
+        <text name="rms_sheet_worn_part_risk" text="リスク ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · 調整：%s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · 整備工場で予防交換"/>
+        <text name="rms_sheet_overall_assessment_title" text="機械全体の状態"/>
+        <text name="rms_sheet_recommendations_title" text="アドバイス"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="故障が待っています。部品を交換して、すべて修理してください。"/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="取り付けたフィルターの1つが不良品です。もう一度メンテナンスをして交換してください。"/>
+        <text name="rms_sheet_recommendation_defective_parts" text="だめになる前に交換したい取り付け部品：%s。"/>
+        <text name="rms_sheet_recommendation_quick_fix" text="応急の修理です。部品を交換してやり直し：%s。"/>
+        <text name="rms_sheet_recommendation_service_due" text="メンテナンスの時期が近づいています。メンテナンスを計画してください。"/>
+        <text name="rms_sheet_recommendation_service_urgent" text="メンテナンスはもう済んでいるはずの時期です。これ以上のばさないでください。"/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="すり減りすぎたシステム、オーバーホールが必要：%s。"/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="故障リスクが上昇しているシステム：%s。%s整備で再調整され、リスクが下がります。"/>
+        <text name="rms_sheet_recommendation_overhaul" text="機械全体がすり減っています。オーバーホールに出してください。"/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="機械の摩耗が通常より早く進んでいます。この報告書で原因を確認してください。"/>
+        <text name="rms_sheet_recommendation_all_ok" text="何もすることはありません。機械は仕事に出られます。"/>
+        <text name="rms_sheet_state_not_available" text="該当なし"/>
+        <text name="rms_sheet_risk_low" text="低"/>
+        <text name="rms_sheet_risk_moderate" text="中"/>
+        <text name="rms_sheet_risk_high" text="高い"/>
+        <text name="rms_sheet_system_condition_title" text="システムごとの状態"/>
+        <text name="rms_sheet_breakdown_risk_title" text="リスク"/>
+        <text name="rms_sheet_wear_title" text="通常時と比べた摩耗"/>
+        <text name="rms_sheet_wear_normal" text="正常"/>
+        <text name="rms_sheet_wear_no_cause" text="目立つ原因なし"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="けん引の過負荷"/>
+        <text name="rms_sheet_wear_heavy_lift" text="重量物の持ち上げ"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="油圧の使用"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="冷えた作動油"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="作動油の過熱"/>
+        <text name="rms_sheet_wear_vibration" text="しんどう"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="油圧フィルターの目詰まり"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="燃料フィルターの目詰まり"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="変速機フィルターの目詰まり"/>
+        <text name="rms_sheet_wear_braking" text="高負荷での制動"/>
+        <text name="rms_sheet_wear_terrain_impact" text="地形によるショック"/>
+        <text name="rms_sheet_wear_cold_fuel" text="冷えた燃料"/>
+        <text name="rms_sheet_wear_full_injection" text="全負荷での噴射"/>
+        <text name="rms_sheet_wear_deep_discharge" text="バッテリーの深放電"/>
+        <text name="rms_sheet_wear_battery_heat" text="バッテリーの過熱"/>
+        <text name="rms_sheet_wear_lubrication" text="グリース補給の遅れ"/>
+        <text name="rms_sheet_wear_pto_overload" text="PTOの過負荷"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="PTOシャフト角度"/>
+        <text name="rms_sheet_wear_harvest_overload" text="収穫の過負荷"/>
+        <text name="rms_sheet_wear_harvest_flow" text="穀物流量の増大"/>
+        <text name="rms_sheet_wear_harvest_straw" text="チョッパーの過負荷"/>
+        <text name="rms_sheet_wear_harvest_stones" text="石"/>
+        <text name="rms_sheet_wear_harvest_rice" text="稲の収穫"/>
+        <text name="rms_sheet_wear_harvest_wet" text="湿った作物"/>
+        <text name="rms_sheet_wear_header_starts" text="ヘッダーの始動"/>
+        <text name="rms_sheet_wear_service_overdue" text="整備の遅れ"/>
+        <text name="rms_sheet_wear_engine_overload" text="エンジン過負荷"/>
+        <text name="rms_sheet_wear_cold_engine" text="冷えたエンジン"/>
+        <text name="rms_sheet_wear_engine_overheat" text="エンジン過熱"/>
+        <text name="rms_sheet_wear_lugging" text="低回転高負荷運転"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="硬い地面でロックまたは4WD"/>
+        <text name="rms_sheet_wear_cold_oil" text="冷えたミッションオイル"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="ミッション過熱"/>
+        <text name="rms_sheet_wear_wet_weather" text="多湿な天候"/>
+        <text name="rms_sheet_wear_starter_heat" text="スターター過熱"/>
+        <text name="rms_sheet_wear_steering" text="止まったままのハンドル操作"/>
+        <text name="rms_sheet_wear_park_brake" text="駐車ブレーキ"/>
+        <text name="rms_sheet_wear_low_fuel" text="燃料残量が少ない"/>
+        <text name="rms_sheet_wear_pto_engagement" text="PTOクラッチ"/>
+        <text name="rms_sheet_component_title" text="部品"/>
+        <text name="rms_sheet_system_condition_transmission" text="ミッション"/>
+        <text name="rms_sheet_system_condition_power" text="使える出力"/>
+        <text name="rms_sheet_system_condition_brakes" text="ブレーキ"/>
+        <text name="rms_sheet_system_condition_cooling" text="冷却"/>
+        <text name="rms_sheet_system_condition_consumption" text="燃料消費量"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="電力消費量"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="油圧"/>
+        <text name="rms_sheet_transmission_slipping" text="滑り"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="入りにくいギア"/>
+        <text name="rms_sheet_transmission_shift_delay" text="変速の遅れ"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="ギア抜け"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="滑り"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="速度低下"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="ガクつき"/>
+        <text name="rms_sheet_transmission_failed" text="故障"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="グリースガン"/>
-        <text name="rms_grease_gun_no_vehicle" text="グリース補給範囲内に車両がありません"/>
-        <text name="rms_grease_gun_function" text="機械のグリースニップルにグリースを注入します。グリースカートリッジを装着して使用します。"/>
-        <text name="rms_grease_gun_action" text="グリース注入"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s：グリース補給済みです"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s：グリース補給は不要です"/>
-        <text name="rms_grease_gun_load" text="カートリッジ装着"/>
-        <text name="rms_grease_gun_empty" text="グリースガンが空：カートリッジを装着"/>
-        <text name="rms_grease_gun_not_empty" text="グリースガンにはまだグリースが残っています"/>
-        <text name="rms_grease_gun_points" text="残りのグリースニップル：%d"/>
+        <text name="rms_greaser_name" text="グリースガン"/>
+        <text name="rms_greaser_no_vehicle" text="グリースガンの先に機械がありません"/>
+        <text name="rms_greaser_function" text="機械のグリースニップルにグリースを注入します。グリースカートリッジを装着して使用します。"/>
+        <text name="rms_greaser_action" text="グリース注入"/>
+        <text name="rms_greaser_already_lubricated" text="%s：グリース補給済み"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s：グリースを入れる所はありません"/>
+        <text name="rms_greaser_load" text="カートリッジ装着"/>
+        <text name="rms_greaser_empty" text="グリースガンが空：カートリッジを装着"/>
+        <text name="rms_greaser_not_empty" text="グリースガンにはまだグリースが残っています"/>
+        <text name="rms_greaser_points" text="グリース補給が必要なニップル：%d"/>
         <text name="rms_grease_cartridge_typedesc" text="グリースカートリッジ"/>
         <text name="rms_grease_cartridge_function" text="グリースガンを補充します。ガンを持ってカートリッジの前に立ってください。"/>
         <text name="rms_grease_cartridge_count" text="カートリッジ数"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="エアブロワー"/>
-        <text name="rms_air_blower_no_vehicle" text="清掃範囲内に車両がありません"/>
-        <text name="rms_air_blower_function" text="ラジエーターとエアフィルターの清掃に使用します"/>
-        <text name="rms_air_blower_action" text="ラジエーターとエアフィルターを清掃。"/>
-        <text name="rms_air_blower_action_radiator" text="ラジエーターを清掃。"/>
-        <text name="rms_air_blower_action_air_filter" text="エアフィルターを清掃。"/>
-        <text name="rms_air_blower_action_short" text="エア清掃"/>
-        <text name="rms_air_blower_already_clean" text="%s：ラジエーターとエアフィルターは清掃済みです"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s：ラジエーターは清掃済みです。エアフィルターはエアブロー清掃の限界に達しています。ワークショップの%s整備以上で交換されます"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s：清掃は不要です"/>
-        <text name="rms_jumper_cables_name" text="ブースターケーブル"/>
-        <text name="rms_jumper_cables_function" text="二台のバッテリーを接続し、バッテリーが上がった車両を始動するために使用します"/>
+        <text name="rms_blower_name" text="エアブロワー"/>
+        <text name="rms_blower_no_vehicle" text="ブロワーの前に機械がありません"/>
+        <text name="rms_blower_function" text="ラジエーターとエアフィルターのほこりを吹き飛ばします"/>
+        <text name="rms_blower_action" text="ラジエーターとエアフィルターを清掃。"/>
+        <text name="rms_blower_action_radiator" text="ラジエーターを清掃。"/>
+        <text name="rms_blower_action_air_filter" text="エアフィルターを清掃。"/>
+        <text name="rms_blower_action_short" text="エア清掃"/>
+        <text name="rms_blower_already_clean" text="%s：ラジエーターとエアフィルターは清掃済みです"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s：ラジエーターはきれいです。エアフィルターが汚れすぎています。エアブローではもう足りません。ワークショップの%s整備以上で交換されます"/>
+        <text name="rms_blower_cleaning_not_require" text="%s：吹き飛ばすものはありません"/>
+        <text name="rms_cables_name" text="ブースターケーブル"/>
+        <text name="rms_cables_function" text="2つのバッテリーをつなぎ、電気のない機械を始動します"/>
         <text name="rms_tow_bar_name" text="牽引バー"/>
-        <text name="rms_tow_bar_function" text="牽引バーは故障した車両の牽引に使用します。"/>
-        <text name="rms_jumper_cables_action" text="ブースターケーブル"/>
-        <text name="rms_jumper_cables_connect" text="ケーブルを接続"/>
-        <text name="rms_jumper_cables_disconnect" text="ケーブルを外す"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="車両の一方が動いたため、ブースターケーブルを自動的に取り外しました"/>
-        <text name="rms_jumper_cables_connected" text="ブースターケーブルを%sに接続しました"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="この車両にはブースターケーブルを接続できません"/>
-        <text name="rms_jumper_cables_is_too_far" text="%sと%sの距離が遠すぎます"/>
-        <text name="rms_jumper_cables_reach" text="ブースターケーブルの残り%.1f m"/>
-        <text name="rms_jumper_cables_electric_donor" text="電動車両からエンジン車両へのジャンプスタートはできません"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="12 V車両と24 V車両はつなげません"/>
-        <text name="rms_jumper_cables_both_already_connected" text="ブースターケーブルはすでに%sと%sに接続されています"/>
-        <text name="rms_jumper_cables_disconnected" text="ブースターケーブルを%sから取り外しました"/>
+        <text name="rms_tow_bar_function" text="故障した車両の牽引に使います。"/>
+        <text name="rms_cables_action" text="ブースターケーブル"/>
+        <text name="rms_cables_connect" text="ケーブルを接続"/>
+        <text name="rms_cables_disconnect" text="ケーブルを外す"/>
+        <text name="rms_cables_auto_disconnected" text="機械が動いたため、ケーブルが外れました"/>
+        <text name="rms_cables_connected" text="クランプを付けました：%s"/>
+        <text name="rms_cables_impossible_to_connect" text="この機械にはケーブルを付けられません"/>
+        <text name="rms_cables_is_too_far" text="%sと%sの間はケーブルが届きません"/>
+        <text name="rms_cables_reach" text="ブースターケーブルの残り%.1f m"/>
+        <text name="rms_cables_electric_donor" text="電動車両ではエンジンを始動できません"/>
+        <text name="rms_cables_voltage_mismatch" text="12 V車両は24 V車両につなげません"/>
+        <text name="rms_cables_both_already_connected" text="ケーブルはもう%sと%sをつないでいます"/>
+        <text name="rms_cables_disconnected" text="クランプを外しました：%s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="油水類容器"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="エンジンオイル、AdBlueや粒子状物質フィルター付きを含むすべての機械に"/>
@@ -694,28 +694,28 @@
         <text name="rms_drum_pump_tank_too_far" text="タンクを近づけてください：ホースは4 mです"/>
         <text name="rms_drum_pump_required" text="ドラムポンプが必要です"/>
         <text name="rms_fluid_level_under_gauge" text="目盛りより下"/>
-        <text name="rms_fluid_circuit_engineOil" text="エンジンオイル"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="エンジンオイル"/>
         <text name="rms_fluid_circuit_coolant" text="冷却液"/>
         <text name="rms_fluid_circuit_adBlue" text="AdBlueタンク"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="ミッションオイル"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="作動油"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="ミッションオイル"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="作動油"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="ミッションオイル兼作動油"/>
-        <text name="rms_fluid_hud_engineOil" text="エンジンオイル"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="エンジンオイル"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="ミッション兼作動油"/>
         <text name="rms_fluid_hud_coolant" text="冷却液"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="互換性のない油水類"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="この製品は選択した回路用ではありません。回路が汚染され、エンジンの摩耗が最大3倍になり、発熱が増えるおそれがあります。汚染を除去するには油水類を完全に交換する必要があります。続行しますか？"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="この製品は選択した回路用ではありません。回路が汚染され、冷却システムの摩耗が最大3倍になり、エンジンの発熱が増えるおそれがあります。汚染を除去するには油水類を完全に交換する必要があります。続行しますか？"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="この製品は選択した回路用ではありません。回路が汚染され、ミッションの摩耗が最大3倍になり、発熱が増えるおそれがあります。汚染を除去するには油水類を完全に交換する必要があります。続行しますか？"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="この製品は選択した回路用ではありません。回路が汚染され、油圧システムの摩耗が最大3倍になり、発熱が増えて動作が遅くなるおそれがあります。汚染を除去するには油水類を完全に交換する必要があります。続行しますか？"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="この製品は選択した回路用ではありません。回路が汚染され、ミッションと油圧システムの摩耗が最大3倍になり、発熱が増えて油圧の動作が遅くなるおそれがあります。汚染を除去するには油水類を完全に交換する必要があります。続行しますか？"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="この製品はこの回路用ではありません。完全に交換するまで、エンジンの摩耗が最大3倍速くなり、熱くなることがあります。続けますか？"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="この製品はこの回路用ではありません。完全に交換するまで、冷却系の摩耗が最大3倍速くなり、エンジンが熱くなることがあります。続けますか？"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="この製品はこの回路用ではありません。完全に交換するまで、ミッションの摩耗が最大3倍速くなり、熱くなることがあります。続けますか？"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="この製品はこの回路用ではありません。完全に交換するまで、油圧の摩耗が最大3倍速くなり、熱くなって動きも遅くなることがあります。続けますか？"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="この製品はこの回路用ではありません。完全に交換するまで、ミッションと油圧の摩耗が最大3倍速くなって熱くなり、油圧の動きも遅くなることがあります。続けますか？"/>
         <text name="rms_fluid_unsuited_oil_title" text="適合しないエンジンオイル"/>
-        <text name="rms_fluid_unsuited_oil_message" text="このエンジンはAdBlueを使うか、粒子状物質フィルターを備えています。それらに対応したオイルが必要です。このオイルでは、オイル交換が最大2倍早くなります。粒子状物質フィルターも1.5倍の速さで灰がたまります。続けますか？"/>
-        <text name="rms_fluid_error_no_circuit" text="この車両は油水類を補給する必要がありません"/>
+        <text name="rms_fluid_unsuited_oil_message" text="このエンジンはAdBlueを使うか、粒子状物質フィルターを備えています。それらに対応したオイルが必要です。このオイルではオイル交換が最大2倍早くなり、粒子状物質フィルターに灰がたまる速さも1.5倍になります。続けますか？"/>
+        <text name="rms_fluid_error_no_circuit" text="この車両は補給の必要がありません"/>
         <text name="rms_fluid_error_no_adblue_tank" text="この車両にはAdBlueタンクがありません"/>
-        <text name="rms_fluid_error_motor_running" text="油水類を移送する前にエンジンを停止してください"/>
-        <text name="rms_fluid_error_vehicle_moving" text="車両を停止させてください"/>
+        <text name="rms_fluid_error_motor_running" text="補給する前にエンジンを止めてください"/>
+        <text name="rms_fluid_error_vehicle_moving" text="車両を止めてください"/>
         <text name="rms_fluid_error_busy" text="別の容器がこの系統に補給中です"/>
         <text name="rms_fluid_warranty_covered" text="保証対象の油水類"/>
         <text name="rms_fluid_lease_covered" text="油水類はリース料に含まれます"/>
@@ -727,194 +727,194 @@
         <text name="rms_fluid_mode_top_up" text="補給"/>
         <text name="rms_fluid_mode_replace" text="交換"/>
         <text name="rms_fluid_mode_repair" text="もれ後の補給"/>
-        <text name="rms_fluid_service_workshop_not_found" text="車両がワークショップ区域の外へ移動しました。"/>
-        <text name="rms_fluid_service_stock_insufficient" text="ワークショップ区域内に互換性のある油水類が十分ありません。"/>
-        <text name="rms_fluid_service_price_unavailable" text="必要な油水類の価格を取得できません。"/>
-        <text name="rms_fluid_service_refused" text="現在の条件では作業を開始できません。"/>
-        <text name="rms_fluid_service_consumption_failed" text="油水類を確保できませんでした。作業をキャンセルしました。"/>
+        <text name="rms_fluid_service_workshop_not_found" text="車両がワークショップ区域から出ています。"/>
+        <text name="rms_fluid_service_stock_insufficient" text="ワークショップの区域に適合する液体が足りません。"/>
+        <text name="rms_fluid_service_price_unavailable" text="この液体の価格がありません。"/>
+        <text name="rms_fluid_service_refused" text="作業は今は開始できません。"/>
+        <text name="rms_fluid_service_consumption_failed" text="液体を確保できなかったため、作業は取り消されました。"/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="点検（長押し）"/>
-        <text name="rms_field_inspection_progress" text="点検中"/>
-        <text name="rms_field_inspection_cancelled" text="点検キャンセル"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="点検前にエンジンを停止してください"/>
-        <text name="rms_inspection_dialog_title" text="作業前点検"/>
-        <text name="rms_inspection_section_fluids" text="油水類"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s/%s%s"/>
-        <text name="rms_inspection_section_field_care" text="清掃とグリース補給"/>
-        <text name="rms_inspection_section_additional" text="追加所見"/>
-        <text name="rms_inspection_verdict_ok_title" text="使用可能"/>
-        <text name="rms_inspection_verdict_ok_message" text="異常はありません。車両を使用できます。"/>
-        <text name="rms_inspection_verdict_watch_title" text="要経過観察"/>
-        <text name="rms_inspection_verdict_watch_message" text="一つ以上の項目に注意が必要です。機械は作業を続けられますが、本日中に対処してください。"/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="作業は可能です。エアフィルターはワークショップの%s整備以上で交換されます。"/>
-        <text name="rms_inspection_verdict_stop_title" text="使用禁止"/>
-        <text name="rms_inspection_verdict_stop_message" text="使用前に対処が必要な項目が一つあります。現在の状態でこの車両を作業に使用しないでください。"/>
-        <text name="rms_inspection_service_due_in" text="%sまで%s"/>
-        <text name="rms_inspection_service_overdue" text="%sを%s超過"/>
-        <text name="rms_inspection_status_slightly_low" text="やや低い"/>
-        <text name="rms_inspection_status_slightly_dirty" text="軽度の目詰まり"/>
-        <text name="rms_inspection_status_grease_due" text="グリース補給時期"/>
-        <text name="rms_inspection_status_low" text="低い"/>
-        <text name="rms_inspection_status_very_low" text="非常に低い"/>
-        <text name="rms_inspection_status_critically_low" text="至急補給"/>
-        <text name="rms_inspection_status_critically_clogged" text="完全な目詰まり"/>
-        <text name="rms_inspection_status_dirty" text="目詰まり"/>
-        <text name="rms_inspection_status_grease_late" text="期限超過"/>
-        <text name="rms_inspection_status_heavily_clogged" text="重度の目詰まり"/>
-        <text name="rms_inspection_status_not_required" text="不要"/>
-        <text name="rms_inspection_status_change_overdue" text="交換期限超過"/>
-        <text name="rms_inspection_status_change_long_overdue" text="交換期限を大幅超過"/>
-        <text name="rms_inspection_status_replacement_due" text="要交換"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="冷却システムの接続部付近に、ごくわずかな冷却液の跡が見えます。"/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="冷却液の残留跡が見え、液量が通常より低下しています。"/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="冷却システムの周囲に、明らかな冷却液もれの跡が見えます。"/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="冷却システムから冷却液が大量に失われ、著しいもれの跡が見えます。"/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="冷却液が割れたライナーから燃焼室に流れています。冷却液の流出で冷却能力が低下しています。"/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="冷却液が割れたライナーから燃焼室に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="冷却液が割れたライナーから燃焼室に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="冷却液が割れたシリンダーヘッドから外部に流れています。冷却液の流出で冷却能力が低下しています。"/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="冷却液が割れたシリンダーヘッドから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="冷却液が割れたシリンダーヘッドから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="冷却液がヘッドガスケットから外部に流れています。冷却液の流出で冷却能力が低下しています。"/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="冷却液がヘッドガスケットから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="冷却液がヘッドガスケットから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="冷却液がウォーターポンプのシールから外部に流れています。液面が下がり始めています。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷却液がウォーターポンプのシールから外部に流れています。液面が下がっています。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="冷却液がウォーターポンプのシールから外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="冷却液が損傷したラジエーターの管から外部に流れています。液面が下がり始めています。"/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="冷却液が損傷したラジエーターの管から外部に流れています。液面が下がっています。"/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液が多く失われ、冷却が不足するおそれがあります。"/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="冷却液が損傷したラジエーターの管から外部に流れています。冷却液が失われ、冷却能力が大きく低下しています。"/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="電源またはアースの接続部に酸化が見られます。"/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="電源またはアースの接続部が酸化し、汚れています。"/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="電源またはアースの接続部が激しく腐食し、ぜつえん材が傷んでいます。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="油圧ホースまたは継手に、薄い油膜が見えます。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="油圧ホースまたは継手から、作動油が目に見えてにじんでいます。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="油圧ホースに沿って、明らかな作動油の跡と新しく濡れた部分が見えます。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="油圧ホースとその周囲が、もれた作動油で激しく汚れています。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="ラジエーター表面がわずかに目詰まりしています。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="ラジエーターが明らかに目詰まりしています。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="ラジエーターが汚れやごみで激しく目詰まりしています。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="ラジエーターが汚れやごみで完全に詰まっています。"/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="エアフィルターがわずかに目詰まりしています。"/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="エアフィルターが明らかに目詰まりしています。"/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="エアフィルターがほこりやごみで激しく目詰まりしています。"/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="エアフィルターはエアブロー清掃の限界に達しています。ワークショップの%s整備以上で交換されます。"/>
-        <text name="rms_inspection_hint_unidentified" text="特定されていない故障のしるしです。ワークショップで点検またはメンテナンスを行うと特定できます。"/>
-        <text name="rms_inspection_hint_alternator_stage3" text="オルタネーター周辺に過熱の跡があり、一部の接続部が変色しています。"/>
-        <text name="rms_inspection_hint_alternator_stage4" text="オルタネーターと配線の周辺に著しい過熱の跡があり、コネクターが変色しています。"/>
-        <text name="rms_inspection_hint_grease_due" text="グリース補給が必要なニップル：%d。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="ミッションケース周辺に、わずかなオイルの跡が見えます。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="ミッションの下にオイルのしずくが見えます。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="ミッション周辺に明らかなオイルもれの跡が見えます。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="ミッションケースからオイルが流れ、車両の下にたまっています。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="前車軸駆動軸のユニバーサルジョイントの一つに、わずかな遊びがあります。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="前車軸駆動軸のユニバーサルジョイントの一つに、明確な遊びがあります。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="前車軸駆動軸のユニバーサルジョイントの一つに、大きな遊びがあります。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="前車軸駆動軸のユニバーサルジョイントの一つが破損しています。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="車軸のピニオンベアリングにわずかな遊びがあります。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="車軸のピニオンベアリングに遊びがあり、うなり音が出ます。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="車軸のオイルにベアリング表面のはがれた破片が混じっています。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="車軸ベアリングが破損し、ベベルギアの接触面に傷があります。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="PTO出力軸シールにわずかな湿りがあります。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="PTO出力軸シールにオイルのにじみがあります。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="PTO出力軸シールでオイルもれが発生中です。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="PTO出力軸シールに大量もれがあります。"/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="PTOクラッチのディスクが張り付き始めています。"/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="PTOクラッチのディスクが張り付き、PTOを切っても作業機が止まるまで時間がかかります。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="ブレーキ試験でわずかに片側へ引かれることが確認されます。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="ブレーキペダルが通常よりわずかに深く沈みます。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="左右の制動力に明らかな差が残ります。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="ブレーキペダルが柔らかくなり、さらに深く沈みます。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="ブレーキをかけると車両が明らかに片側へ引かれます。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="車両が減速する前にペダルが床近くまで沈みます。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="制動時に片側へ強く引かれ続けます。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="ペダルが抵抗なく沈み、制動圧はほぼありません。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="制動時にトレーラーの減速がトラクターより弱くなります。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="トレーラーの制動力が明らかに低下しています。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="トラクターが制動してもトレーラーはほとんど反応しません。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="トラクターが制動してもトレーラーは制動しません。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="操舵輪のキングピンにわずかな遊びが生じています。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="操舵輪のキングピンの遊びがはっきりわかります。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="操舵輪のキングピンに大きな遊びがあります。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="キングピンの遊びが車輪の案内を損なっています。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="操舵時に車輪がハンドルにわずかに遅れて反応します。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="ハンドルは回りますが、車輪は明らかに遅れて追従します。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="操舵時に車輪がハンドルに十分に追従しません。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="ハンドルが回っても車輪が正しく追従しません。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="シリンダーが操舵位置を保つ力がわずかに低下しています。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="ハンドルを保持してもさらに進路が流れます。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="シリンダーが車両の明らかな流れを許しています。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="ステアリングが進路を保てず、大きく流れます。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="ステアリングシリンダーのロッドにわずかな油の跡があります。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="ステアリングシリンダーのロッドシールから油がにじんでいます。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="ステアリングシリンダーのロッドシールから明らかに油がもれています。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="ステアリングシリンダーのロッドシールから作動油が流れ出ています。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="トラックローラーまたはアイドラーの回転にわずかな異音や異常な抵抗があります。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="トラックローラーまたはアイドラーの回転が重くなり、異音が増えています。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="トラックローラーまたはアイドラーの回転抵抗が大きくなっています。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="トラックローラーまたはアイドラーが焼き付き、クローラの動きを妨げています。"/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="クローラの張りがやや不均一に見えます。"/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="クローラが緩み、張りが明らかに不均一になっています。"/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="クローラが目に見えてたるみ、張力が大きく損なわれています。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="点検でローダー関節のピンとブッシュに初期の摩耗が確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="点検でローダー関節のピンとブッシュにはっきりした遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="点検でローダー関節のピンとブッシュに大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="点検でローダー関節のピンとブッシュに非常に大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="点検でマスト関節のピンとブッシュに初期の摩耗が確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="点検でマスト関節のピンとブッシュにはっきりした遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="点検でマスト関節のピンとブッシュに大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="点検でマスト関節のピンとブッシュに非常に大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="点検でブーム関節のピンとブッシュに初期の摩耗が確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="点検でブーム関節のピンとブッシュにはっきりした遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="点検でブーム関節のピンとブッシュに大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="点検でブーム関節のピンとブッシュに非常に大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="点検でミーリングアーム関節のピンとブッシュに初期の摩耗が確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="点検でミーリングアーム関節のピンとブッシュにはっきりした遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="点検でミーリングアーム関節のピンとブッシュに大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="点検でミーリングアーム関節のピンとブッシュに非常に大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="点検でブレードアーム関節のピンとブッシュに初期の摩耗が確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="点検でブレードアーム関節のピンとブッシュにはっきりした遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="点検でブレードアーム関節のピンとブッシュに大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="点検でブレードアーム関節のピンとブッシュに非常に大きな遊びが確認されます。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="キャビンダンパーにわずかな湿りがあります。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="キャビンダンパーにオイルのにじみがあります。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="キャビンダンパーでオイルもれが発生中です。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="キャビンダンパーに大量もれがあり、空になっています。"/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="ターボチャージャー周辺にオイルの跡があり、接続部が変色しています。"/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="ターボチャージャー周辺に大量のオイル跡、変色した接続部、すすの跡が見えます。"/>
-        <text name="rms_inspection_hint_fluid_low" text="MIN基準線以下：%s。"/>
-        <text name="rms_inspection_hint_fluid_very_low" text="量が非常に少ない：%s。"/>
-        <text name="rms_inspection_hint_fluid_top_up" text="容器で補給するか、ディーラーで補給。"/>
-        <text name="rms_inspection_hint_service_engine" text="エンジンオイル交換時期を過ぎています。劣化したオイルはエンジンと噴射系の摩耗を早めます。どの整備でもフィルターごと交換できます。"/>
-        <text name="rms_inspection_hint_service_transmission" text="ミッションオイルの交換時期を過ぎています。劣化したオイルは可動部全体の摩耗を早めます。推奨整備でフィルターごと交換できます。"/>
-        <text name="rms_inspection_hint_service_hydraulic" text="作動油の交換時期を過ぎています。劣化したオイルは油圧システムの摩耗を早めます。推奨整備でフィルターごと交換できます。"/>
-        <text name="rms_inspection_hint_service_coolant" text="冷却液の交換時期です。劣化した冷却液は冷却システムの摩耗を早めます。ワークショップの推奨整備で交換できます。"/>
-        <text name="rms_inspection_radiator" text="ラジエーター"/>
-        <text name="rms_inspection_air_filter" text="エアフィルター"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="不具合のきざしは検出されませんでした"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="点検（長押し）"/>
+        <text name="rms_footcheck_run_progress" text="点検中"/>
+        <text name="rms_footcheck_run_cancelled" text="点検キャンセル"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="点検前にエンジンを停止してください"/>
+        <text name="rms_footcheck_dialog_title" text="作業前点検"/>
+        <text name="rms_footcheck_section_fluids" text="液の量"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s/%s%s"/>
+        <text name="rms_footcheck_section_field_care" text="清掃とグリース補給"/>
+        <text name="rms_footcheck_section_additional" text="メモ"/>
+        <text name="rms_footcheck_verdict_ok_title" text="使用可能"/>
+        <text name="rms_footcheck_verdict_ok_message" text="異常はありません。車両を使用できます。"/>
+        <text name="rms_footcheck_verdict_watch_title" text="要経過観察"/>
+        <text name="rms_footcheck_verdict_watch_message" text="作業はできますが、示した項目は今日中に対処してください。"/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="作業は可能です。エアフィルターはワークショップの%s整備以上で交換されます。"/>
+        <text name="rms_footcheck_verdict_stop_title" text="使用禁止"/>
+        <text name="rms_footcheck_verdict_stop_message" text="示した項目に対処するまで、この車両で作業しないでください。"/>
+        <text name="rms_footcheck_service_due_in" text="%sまで%s"/>
+        <text name="rms_footcheck_service_overdue" text="%sを%s超過"/>
+        <text name="rms_footcheck_status_slightly_low" text="少し低い"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="少し汚れ"/>
+        <text name="rms_footcheck_status_grease_due" text="グリース補給時期"/>
+        <text name="rms_footcheck_status_low" text="低い"/>
+        <text name="rms_footcheck_status_very_low" text="非常に低い"/>
+        <text name="rms_footcheck_status_critically_low" text="至急補給"/>
+        <text name="rms_footcheck_status_critically_clogged" text="ほぼ詰まり"/>
+        <text name="rms_footcheck_status_dirty" text="汚れ"/>
+        <text name="rms_footcheck_status_grease_late" text="期限超過"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="ひどい汚れ"/>
+        <text name="rms_footcheck_status_not_required" text="作業なし"/>
+        <text name="rms_footcheck_status_change_overdue" text="交換期限超過"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="交換期限を大幅超過"/>
+        <text name="rms_footcheck_status_replacement_due" text="要交換"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="回路の継手から冷却水が少しにじみ、量が減り始めます。"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="回路の継手から冷却水がしたたり、減っていきます。"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="回路の継手から冷却水が流れ出し、早く減ります。"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="回路の継手から冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="見える漏れがないのに冷却水が減っていきます。ひびの入ったライナーからシリンダーに入っています。"/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="見える漏れがないのに冷却水が早く減ります。ひびの入ったライナーからシリンダーに入っています。"/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="見える漏れがないのに冷却水が一気に減ります。ひびの入ったライナーからシリンダーに入っています。オーバーヒートのおそれがあります。"/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="ひびの入ったシリンダーヘッドから冷却水がしたたり、減っていきます。"/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="ひびの入ったシリンダーヘッドから冷却水が流れ出し、早く減ります。"/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="ひびの入ったシリンダーヘッドから冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="ヘッドガスケットから冷却水がしたたり、減っていきます。"/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="ヘッドガスケットから冷却水が流れ出し、早く減ります。"/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="ヘッドガスケットから冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="ウォーターポンプのシールから冷却水が少しにじみ、量が減り始めます。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="ウォーターポンプのシールから冷却水がしたたり、減っていきます。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="ウォーターポンプのシールから冷却水が流れ出し、早く減ります。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="ウォーターポンプのシールから冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="ラジエーターの穴の開いたチューブから冷却水が少しにじみ、量が減り始めます。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="ラジエーターの穴の開いたチューブから冷却水がしたたり、減っていきます。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="ラジエーターの穴の開いたチューブから冷却水が流れ出し、早く減ります。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="ラジエーターの穴の開いたチューブから冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="バッテリーの太いケーブルかアースが酸化し始めています。"/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="バッテリーの太いケーブルかアースが酸化して汚れています。"/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="バッテリーの太いケーブルかアースが腐食し、被覆が傷んでいます。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="油圧ホースの1本が少し油っぽくなっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="油圧ホースの1本から油がしたたっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="油圧ホースの1本を伝って油が流れています。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="油圧ホースの1本が破裂し、周りが油まみれです。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="ラジエーターに少しほこりが付いています。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="ラジエーターがほこりで覆われています。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="ラジエーターが厚い汚れで覆われています。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="ラジエーターが汚れでほとんどふさがっています。空気がうまく通りません。"/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="エアフィルターが少し汚れています。"/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="エアフィルターが汚れています。"/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="エアフィルターがほこりでいっぱいです。"/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="エアフィルターが汚れすぎています。エアブローではもう足りません。ワークショップの%s整備以上で交換されます。"/>
+        <text name="rms_footcheck_hint_unidentified" text="まだ特定されていない故障があります。ワークショップで点検か整備をすると、どの故障か分かります。"/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="オルタネーターが過熱しています。一部の接続部が茶色く変色しています。"/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="オルタネーターと配線がところどころ焼けています。"/>
+        <text name="rms_footcheck_hint_grease_due" text="グリース補給が必要なニップル：%d。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="変速機の周りに油が少しにじんでいます。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="変速機の下に油がしたたっています。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="変速機から油が流れています。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="変速機から油が大量に漏れ、車両の下に水たまりができています。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="前輪駆動シャフトの自在継手の1つに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="前輪駆動シャフトの自在継手の1つにガタがあります。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="前輪駆動シャフトの自在継手の1つに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="前輪駆動シャフトの自在継手の1つが折れています。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="アクスルベアリングの1つに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="アクスルベアリングの1つにガタがあります。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="アクスルの1つのオイルにベアリングの破片が混じっています。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="アクスルベアリングの1つが壊れ、ベベルギアを傷めています。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="PTOの出口に油が少しにじんでいます。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="PTOの出口から油がしたたっています。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="PTOの出口から油が流れています。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="PTOの出口から油が激しく流れています。"/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="PTOクラッチのディスクが張り付き始めています。"/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="PTOクラッチのディスクの張り付きが進んでいます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="試してみると、ブレーキ時に車両が少し片側に引っ張られます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="ブレーキペダルがいつもより少し深く沈みます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="試してみると、ブレーキ時に車両がはっきり片側に引っ張られます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="ブレーキペダルが柔らかく、深く沈みすぎます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="試してみると、ブレーキ時に車両が強く片側に引っ張られます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="ブレーキペダルが床近くまで沈みます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="試してみると、ブレーキ時に車両がいつも強く片側に引っ張られます。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="ブレーキペダルが抵抗なく床まで沈みます。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="トレーラーのブレーキが車両より少し弱くなっています。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="トレーラーには最大でも半分のブレーキ力しか届きません。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="トレーラーに届くブレーキ力がどんどん減っています。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="トレーラーにブレーキ力がまったく届きません。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="操舵輪の1つのキングピンに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="操舵輪の1つのキングピンにガタがあります。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="操舵輪の1つのキングピンに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="操舵輪の1つのキングピンが摩耗しきっています。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="車輪が少し遅れてハンドルに従います。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="車輪が遅れてハンドルに従います。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="車輪がハンドルにうまく従いません。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="車輪がハンドルにまったくうまく従いません。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="ハンドルをまっすぐ持つと、車両が少し片側に流れます。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="ハンドルをまっすぐ持つと、車両がはっきり片側に流れます。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="ハンドルをまっすぐ持つと、車両が強く片側に流れます。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="ハンドルをまっすぐ持つと、車両が強く片側に流れます。ステアリングシリンダーが保持できなくなっています。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="ステアリングシリンダーのロッドが少し油っぽくなっています。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="ステアリングシリンダーのロッドから油がしたたっています。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="ステアリングシリンダーのロッドから油が流れています。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="ステアリングシリンダーのロッドから油が大量に漏れています。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="ローラーかアイドラーの1つが少し重く回ります。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="ローラーかアイドラーの1つが重く回ります。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="ローラーかアイドラーの1つがとても重く回ります。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="ローラーかアイドラーの1つが焼き付き、クローラーをロックしています。"/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="クローラーの1本が少したるんでいます。"/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="クローラーの1本がたるみ、ローラーの間で垂れ下がっています。"/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="クローラーの1本が大きく垂れ下がり、外れかけています。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="ローダーのピンに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="ローダーのピンにガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="ローダーのピンに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="ローダーのピンが摩耗しきっています。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="マストのピンに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="マストのピンにガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="マストのピンに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="マストのピンが摩耗しきっています。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="ブームのピンに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="ブームのピンにガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="ブームのピンに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="ブームのピンが摩耗しきっています。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="サイレージカッターアームのピンに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="サイレージカッターアームのピンにガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="サイレージカッターアームのピンに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="サイレージカッターアームのピンが摩耗しきっています。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="ブレードアームのピンに少しガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="ブレードアームのピンにガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="ブレードアームのピンに大きなガタがあります。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="ブレードアームのピンが摩耗しきっています。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="キャビンダンパーの1本が少し油っぽくなっています。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="キャビンダンパーの1本から油がしたたっています。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="キャビンダンパーの1本から油が流れています。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="キャビンダンパーの1本から油がすべて抜けています。"/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="ターボとそのホースが油で汚れています。"/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="ターボが油とすすで覆われています。"/>
+        <text name="rms_footcheck_hint_fluid_low" text="MIN基準線以下：%s。"/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="量がとても少ない：%s。"/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="容器で補給するか、ディーラーで補給してください。"/>
+        <text name="rms_footcheck_hint_service_engine" text="エンジンオイルの交換時期を過ぎています。古いオイルはエンジンと噴射装置の摩耗を早めます。どの整備でもフィルターごと交換されます。"/>
+        <text name="rms_footcheck_hint_service_transmission" text="ミッションオイルの交換時期を過ぎています。古いオイルは潤滑するすべての部分の摩耗を早めます。ワークショップの推奨整備でフィルターごと交換されます。"/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="作動油の交換時期を過ぎています。古いオイルは油圧回路の摩耗を早めます。ワークショップの推奨整備でフィルターごと交換されます。"/>
+        <text name="rms_footcheck_hint_service_coolant" text="冷却水の交換時期です。古い冷却水は冷却系の摩耗を早めます。ワークショップの推奨整備で交換されます。"/>
+        <text name="rms_footcheck_radiator" text="ラジエーター"/>
+        <text name="rms_footcheck_air_filter" text="エアフィルター"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="変わったところはありません"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="機械ダッシュボード"/>
-        <text name="rms_ingame_menu_section_active" text="保有機械"/>
-        <text name="rms_ingame_menu_section_service" text="整備作業"/>
-        <text name="rms_ingame_menu_section_other" text="管理対象外の機械"/>
-        <text name="rms_ingame_menu_header_cost" text="総費用"/>
-        <text name="rms_ingame_menu_header_interval" text="間隔"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="リース料金"/>
-        <text name="rms_ingame_menu_header_procedure" text="作業"/>
-        <text name="rms_ingame_menu_header_reason" text="除外理由"/>
-        <text name="rms_ingame_menu_empty_other" text="管理対象外の機械はありません"/>
-        <text name="rms_ingame_menu_empty_active" text="管理中の機械はありません"/>
-        <text name="rms_ingame_menu_empty_service" text="実施中の整備はありません"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="グリース補給なし"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="非対応"/>
-        <text name="rms_ingame_menu_reason_towed" text="エンジン付き作業機"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="補助機械"/>
-        <text name="rms_ingame_menu_reason_user" text="手動で除外"/>
-        <text name="rms_ingame_menu_include" text="RMSに追加"/>
-        <text name="rms_ingame_menu_exclude" text="RMSから除外"/>
+        <text name="rms_page_title" text="機械ダッシュボード"/>
+        <text name="rms_page_section_active" text="保有機械"/>
+        <text name="rms_page_section_service" text="整備作業"/>
+        <text name="rms_page_section_other" text="管理対象外の機械"/>
+        <text name="rms_page_header_cost" text="総費用"/>
+        <text name="rms_page_header_interval" text="間隔"/>
+        <text name="rms_page_header_leasing_price" text="リース料金"/>
+        <text name="rms_page_header_procedure" text="作業"/>
+        <text name="rms_page_header_reason" text="除外理由"/>
+        <text name="rms_page_empty_other" text="管理対象外の機械はありません"/>
+        <text name="rms_page_empty_active" text="管理中の機械はありません"/>
+        <text name="rms_page_empty_service" text="実施中の整備はありません"/>
+        <text name="rms_page_reason_ungreased" text="グリース補給なし"/>
+        <text name="rms_page_reason_unsupported" text="非対応"/>
+        <text name="rms_page_reason_towed" text="エンジン付き作業機"/>
+        <text name="rms_page_reason_auxiliary" text="補助機械"/>
+        <text name="rms_page_reason_user" text="手動で除外"/>
+        <text name="rms_page_include" text="RMSに追加"/>
+        <text name="rms_page_exclude" text="RMSから除外"/>
         <text name="rms_fleet_all" text="すべての機械"/>
         <text name="rms_fleet_all_untracked" text="管理対象外のすべての機械"/>
         <text name="rms_fleet_sort_by" text="並べ替え"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="の摩耗"/>
         <text name="rms_fleet_wear_repair" text="ワークショップで修理（グリース込み）"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="車両返却"/>
-        <text name="rms_sell_dialog_section_vehicle" text="車両"/>
-        <text name="rms_sell_dialog_section_penalties" text="返却時の減額"/>
-        <text name="rms_sell_dialog_total" text="合計"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="メンテナンス期限超過"/>
-        <text name="rms_sell_dialog_repair_penalty" text="修理"/>
-        <text name="rms_sell_dialog_washing_penalty" text="洗車"/>
-        <text name="rms_sell_dialog_deposit_refund" text="保証金の返還"/>
+        <text name="rms_leasereturn_title" text="リース車両の返却"/>
+        <text name="rms_leasereturn_section_vehicle" text="車両"/>
+        <text name="rms_leasereturn_section_penalties" text="返却時の減額"/>
+        <text name="rms_leasereturn_total" text="合計"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="のがしたメンテナンス"/>
+        <text name="rms_leasereturn_repair_penalty" text="修理"/>
+        <text name="rms_leasereturn_washing_penalty" text="洗車"/>
+        <text name="rms_leasereturn_deposit_refund" text="保証金の返還"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systemsでは、機械は本物と同じように摩耗し、故障します。次の3つのルールを守れば、故障続きにならずにプレイできます。&#10;&#10;1. 整備は時間どおりに行ってください。ゲームメニューの機械ダッシュボードに、各機械の次の整備が表示されます。&#10;2. 毎日、機械を準備してください。機械の近くで%sを長押しすると、液量、ラジエーター、エアフィルター、グリースを点検できます。ラジエーターとエアフィルターはエアブロワーで清掃し、機械にはグリースガンでグリースを注入してください。作業機とトレーラーにもグリースが必要です。機械ダッシュボードに、グリースが必要なものが表示されます。エアブロワー、グリースガン、グリースカートリッジ、スキャンツールカート（スキャンツールはオプション）は、ショップのメンテナンスカテゴリーにあります。&#10;3. 機械を大切に扱ってください。過負荷、オーバーヒート、エンジンが冷えたままの作業、ホイールスリップは摩耗の原因になります。&#10;&#10;難しすぎると感じたら、機械ダッシュボードのRMS設定タブで、車両耐用期間と整備の間隔を長くしてください。"/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systemsでは、機械は本物と同じように摩耗し、故障します。次の3つのルールを守れば、故障続きにならずにプレイできます。&#10;&#10;1. 整備は時間どおりに行ってください。ゲームメニューの機械ダッシュボードに、各機械の次の整備が表示されます。&#10;2. 毎日、機械を準備してください。機械の近くで%sを長押しすると、液量、ラジエーター、エアフィルター、グリースを点検できます。ラジエーターとエアフィルターはエアブロワーで清掃し、機械にはグリースガンでグリースを注入してください。作業機とトレーラーにもグリースが必要です。機械ダッシュボードに、グリースが必要なものが表示されます。エアブロワー、グリースガン、グリースカートリッジ、スキャンツールカート（スキャンツールはオプション）は、ショップのメンテナンスカテゴリーにあります。&#10;3. 機械を大切に扱ってください。過負荷、オーバーヒート、エンジンが冷えたままの作業、ホイールスリップは摩耗の原因になります。&#10;&#10;難しすぎると感じたら、機械ダッシュボードのRMS設定タブで、機械1台の使える年数と整備の間隔を長くしてください。"/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="スキャンツールカート"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="読み取ったコード"/>
         <text name="rms_charger_start" text="充電器を接続"/>
         <text name="rms_charger_disconnect" text="充電器を取り外す"/>
-        <text name="rms_charger_select" text="接続する車両を選択してください。"/>
-        <text name="rms_charger_no_vehicle" text="4 m以内に対象車両がありません。自分の農場の車両を停止させ、エンジンを切ってください。"/>
+        <text name="rms_charger_select" text="接続する車両を選んでください。"/>
+        <text name="rms_charger_no_vehicle" text="4 m以内に接続できる車両がありません。自分の農場の車両で、停止してエンジンを切っている必要があります。"/>
         <text name="rms_charger_idle" text="使用可能"/>
         <text name="rms_charger_charging" text="充電中"/>
         <text name="rms_charger_full" text="充電完了"/>
@@ -1258,15 +1258,15 @@
         <text name="rms_charger_voltage" text="電圧"/>
         <text name="rms_charger_current" text="出力電流"/>
         <text name="rms_charger_consumers" text="ライトとアクセサリーを切ってください。"/>
-        <text name="rms_charger_error_unavailable" text="車両が存在しないか、非対応です。"/>
-        <text name="rms_charger_error_access" text="この車両は別の農場の所有物です。"/>
+        <text name="rms_charger_error_unavailable" text="車両がないか、対応していません。"/>
+        <text name="rms_charger_error_access" text="この車両は別の農場のものです。"/>
         <text name="rms_charger_error_distance" text="充電器を4 m以内に近づけてください。"/>
         <text name="rms_charger_error_motor" text="接続前にエンジンを切ってください。"/>
-        <text name="rms_charger_error_moving" text="車両が動いています。"/>
+        <text name="rms_charger_error_moving" text="車両がまだ動いています。"/>
         <text name="rms_charger_error_service" text="ワークショップで作業中です。"/>
         <text name="rms_charger_error_cables" text="ジャンパーケーブルを外してください。"/>
         <text name="rms_charger_error_voltage" text="エンジン始動補助は12 Vでのみ使用できます。"/>
-        <text name="rms_charger_error_busy" text="充電器がすでに接続されています。"/>
+        <text name="rms_charger_error_busy" text="充電器がすでに差し込まれています。"/>
         <text name="rms_charger_error_full" text="このバッテリーは充電済みです。"/>
         <text name="rms_charger_error_player_distance" text="徒歩で充電器に近づいてください。"/>
         <text name="rms_charger_mode_start" text="始動を補助する"/>

@@ -8,21 +8,21 @@ local RMS_WorkshopRecordFrame_mt = Class(RMS_WorkshopRecordFrame, RMS_WorkshopPa
 local MIN_HOURS_FOR_COST_PER_HOUR = 1
 
 local HERO_METRICS = {
-    { icon = "gui.icon_ingameMenu_statistics", label = "rms_log_recorded_interventions_title", figure = "entries" },
-    { icon = "gui.icon_calendar", label = "rms_log_last_intervention_title", figure = "lastIntervention" },
-    { icon = "gui.storeAttribute_operatingHours", label = "rms_ws_label_operating_hours", figure = "hours" }
+    { icon = "gui.icon_ingameMenu_statistics", label = "rms_record_recorded_interventions_title", figure = "entries" },
+    { icon = "gui.icon_calendar", label = "rms_record_last_intervention_title", figure = "lastIntervention" },
+    { icon = "gui.storeAttribute_operatingHours", label = "rms_garage_label_operating_hours", figure = "hours" }
 }
 
 -- pictogram, label and figure of each card, a cost in game money
 local KPI_CARDS = {
-    { profile = "rms_logKpiIcon", label = "rms_log_total_cost_title", figure = "totalCost", isCost = true },
-    { profile = "rms_logKpiIcon", label = "rms_log_cost_per_month_title", figure = "costPerMonth", isCost = true },
-    { profile = "rms_logKpiIcon", label = "rms_log_cost_per_hour_title", figure = "costPerHour", isCost = true },
-    { profile = "rms_logKpiIcon", slice = "gui.icon_calendar", label = "rms_log_ownership_months_title", figure = "months" },
-    { profile = "rms_logKpiIcon", slice = "gui.contextAction_icon_repairAlert", label = "rms_log_total_breakdowns_count_title",
+    { profile = "rms_logKpiIcon", label = "rms_record_total_cost_title", figure = "totalCost", isCost = true },
+    { profile = "rms_logKpiIcon", label = "rms_record_cost_per_month_title", figure = "monthlyCost", isCost = true },
+    { profile = "rms_logKpiIcon", label = "rms_record_cost_per_hour_title", figure = "costPerHour", isCost = true },
+    { profile = "rms_logKpiIcon", slice = "gui.icon_calendar", label = "rms_record_ownership_months_title", figure = "months" },
+    { profile = "rms_logKpiIcon", slice = "gui.contextAction_icon_repairAlert", label = "rms_record_total_breakdowns_count_title",
         figure = "breakdowns" },
-    { profile = "rms_logKpiIcon", slice = "gui.icon_clock", label = "rms_log_average_breakdowns_interval_title", figure = "breakdownInterval" },
-    { profile = "rms_logKpiMaintenanceIcon", label = "rms_log_average_maintenance_interval_title", figure = "maintenanceInterval" }
+    { profile = "rms_logKpiIcon", slice = "gui.icon_clock", label = "rms_record_average_breakdowns_interval_title", figure = "breakdownInterval" },
+    { profile = "rms_logKpiMaintenanceIcon", label = "rms_record_average_maintenance_interval_title", figure = "maintenanceInterval" }
 }
 
 ---Returns the names of the parts a log entry picked, each once
@@ -31,7 +31,7 @@ local KPI_CARDS = {
 -- @return table names names of the parts
 local function getPartNames(vehicle, entry)
     local names, seen = {}, {}
-    for _, id in ipairs(entry.conditionData.selectedBreakdowns) do
+    for _, id in ipairs(entry.stateThen.faultsTreated) do
         local name = RMS_Utils.getBreakdownPartName(id, vehicle)
         if not seen[name] then
             seen[name] = true
@@ -45,7 +45,7 @@ end
 -- @param table entry log entry
 -- @return string text name of the workshop
 local function getLocation(entry)
-    return RMS_Utils.getKeyByValue(RealisticMechanicalSystems.WORKSHOP, entry.location) ~= nil and g_i18n:getText(entry.location) or ""
+    return RMS_Utils.getEnumKey(RealisticMechanicalSystems.WORKSHOP, entry.location) ~= nil and g_i18n:getText(entry.location) or ""
 end
 
 ---Tells whether a logged repair fitted parts, whose quality the log names
@@ -56,7 +56,7 @@ local function getHasFittedParts(entry)
         return true
     end
     for _, line in ipairs(entry.invoice) do
-        if line.kind == "preventive" or line.kind == "repair" and RMS_Breakdowns.BreakdownRegistry[line.key].isPartFault then
+        if line.kind == "preventive" or line.kind == "repair" and RMS_Breakdowns.DEFINITIONS[line.key].isPartFault then
             return true
         end
     end
@@ -69,9 +69,9 @@ end
 -- @return string suffix system or quality in brackets
 local function getSystemSuffix(vehicle, entry)
     local STATUS = RealisticMechanicalSystems.STATUS
-    if entry.type ~= STATUS.BODYWORK and entry.type ~= STATUS.OVERHAUL and entry.optionTwo ~= nil and entry.optionTwo ~= "NONE"
+    if entry.type ~= STATUS.BODYWORK and entry.type ~= STATUS.OVERHAUL and entry.secondChoice ~= nil and entry.secondChoice ~= "NONE"
         and (entry.type ~= STATUS.REPAIR or getHasFittedParts(entry)) then
-        return " (" .. g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, entry.optionTwo)) .. ")"
+        return " (" .. g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, entry.secondChoice)) .. ")"
     end
     return ""
 end
@@ -84,9 +84,9 @@ local function getPresentation(vehicle, entry)
     local STATUS = RealisticMechanicalSystems.STATUS
     local partNames = getPartNames(vehicle, entry)
     local suffix = getSystemSuffix(vehicle, entry)
-    local performed = g_i18n:getText("rms_log_performed")
+    local performed = g_i18n:getText("rms_record_performed")
     if entry.isCompleted == false then
-        return { summary = g_i18n:getText("rms_log_cancelled_desc"), detailLabel = "", detailItems = {} }
+        return { summary = g_i18n:getText("rms_record_cancelled_desc"), detailLabel = "", detailItems = {} }
     elseif entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
         local codes = RMS_DiagnosticTool.getReadingCodes(vehicle, entry)
         return { summary = g_i18n:getText("rms_diagnostic_log_title"), detailLabel = g_i18n:getText("rms_diagnostic_log_codes"),
@@ -95,28 +95,28 @@ local function getPresentation(vehicle, entry)
         return { summary = g_i18n:getText("rms_diagnostic_clear_log_title"), detailLabel = g_i18n:getText("rms_diagnostic_clear_log_codes"),
             detailItems = RMS_DiagnosticTool.getReadingCodes(vehicle, entry) }
     elseif entry.type == STATUS.REPAIR then
-        return { summary = g_i18n:getText("rms_log_repair_desc_generic") .. suffix,
-            detailLabel = #partNames > 0 and g_i18n:getText("rms_log_total_breakdowns_count_title") or "", detailItems = partNames }
+        return { summary = g_i18n:getText("rms_record_repair_desc_generic") .. suffix,
+            detailLabel = #partNames > 0 and g_i18n:getText("rms_record_total_breakdowns_count_title") or "", detailItems = partNames }
     elseif entry.type == STATUS.MAINTENANCE then
-        return { summary = RMS_Utils.formatMaintenanceLevel(vehicle, entry.optionOne) .. suffix, detailLabel = #partNames > 0 and g_i18n:getText("rms_report_detected_breakdowns_title") or "",
+        return { summary = RMS_Utils.formatMaintenanceLevel(vehicle, entry.firstChoice) .. suffix, detailLabel = #partNames > 0 and g_i18n:getText("rms_sheet_detected_breakdowns_title") or "",
             detailItems = partNames }
     elseif entry.type == STATUS.INSPECTION then
-        return { summary = string.format(performed, g_i18n:getText("rms_ws_task_inspection"), g_i18n:getText(entry.optionOne)),
-            detailLabel = g_i18n:getText("rms_report_detected_breakdowns_title"),
-            detailItems = #partNames > 0 and partNames or { g_i18n:getText("rms_log_inspection_desc_no_breakdowns") } }
+        return { summary = string.format(performed, g_i18n:getText("rms_garage_task_inspection"), g_i18n:getText(entry.firstChoice)),
+            detailLabel = g_i18n:getText("rms_sheet_detected_breakdowns_title"),
+            detailItems = #partNames > 0 and partNames or { g_i18n:getText("rms_record_inspection_desc_no_breakdowns") } }
     elseif entry.type == STATUS.OVERHAUL then
-        local scope = g_i18n:getText(entry.optionOne)
-        if entry.optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+        local scope = g_i18n:getText(entry.firstChoice)
+        if entry.firstChoice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL then
             local labels = {}
-            for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(entry.optionTwo)) do
+            for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(entry.secondChoice)) do
                 table.insert(labels, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, name)))
             end
             scope = table.concat(labels, ", ")
         end
-        return { summary = string.format(performed, g_i18n:getText("rms_ws_task_overhaul"), scope),
+        return { summary = string.format(performed, g_i18n:getText("rms_garage_task_overhaul"), scope),
             detailLabel = "", detailItems = {} }
     elseif entry.type == STATUS.BODYWORK then
-        return { summary = g_i18n:getText(entry.optionOne), detailLabel = "", detailItems = {} }
+        return { summary = g_i18n:getText(entry.firstChoice), detailLabel = "", detailItems = {} }
     end
     return { summary = (RMS_Utils.getLogTypePresentation(entry)), detailLabel = "", detailItems = {} }
 end
@@ -128,19 +128,19 @@ end
 local function getDescription(vehicle, entry)
     local STATUS = RealisticMechanicalSystems.STATUS
     local partNames = getPartNames(vehicle, entry)
-    local partsText = string.format(g_i18n:getText("rms_log_inspection_desc_with_breakdowns"), table.concat(partNames, ", "))
+    local partsLine = string.format(g_i18n:getText("rms_record_inspection_desc_with_breakdowns"), table.concat(partNames, ", "))
     local description = getPresentation(vehicle, entry).summary
     if entry.isCompleted == false then
-        description = g_i18n:getText("rms_log_cancelled_desc")
+        description = g_i18n:getText("rms_record_cancelled_desc")
     elseif entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING or entry.type == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
         description = RMS_DiagnosticTool.formatReadingCodes(vehicle, entry)
     elseif entry.type == STATUS.REPAIR then
-        description = (#partNames > 0 and table.concat(partNames, ", ") or g_i18n:getText("rms_log_repair_desc_generic"))
+        description = (#partNames > 0 and table.concat(partNames, ", ") or g_i18n:getText("rms_record_repair_desc_generic"))
             .. getSystemSuffix(vehicle, entry)
     elseif entry.type == STATUS.MAINTENANCE and #partNames > 0 then
-        description = description .. ". " .. partsText
+        description = description .. ". " .. partsLine
     elseif entry.type == STATUS.INSPECTION then
-        description = description .. ". " .. (#partNames > 0 and partsText or g_i18n:getText("rms_log_inspection_desc_no_breakdowns"))
+        description = description .. ". " .. (#partNames > 0 and partsLine or g_i18n:getText("rms_record_inspection_desc_no_breakdowns"))
     end
     local location = getLocation(entry)
     if location ~= "" then
@@ -162,7 +162,7 @@ end
 -- @param table dialog workshop dialog
 function RMS_WorkshopRecordFrame:initialize(dialog)
     RMS_WorkshopRecordFrame:superClass().initialize(self, dialog)
-    for _, list in ipairs({ self.logTable, self.detailPartsTable, self.invoiceTable }) do
+    for _, list in ipairs({ self.recordList, self.detailPartsTable, self.invoiceTable }) do
         list:setDataSource(self)
         list:setDelegate(self)
     end
@@ -190,9 +190,9 @@ end
 
 ---Opens the log on the newest entry
 -- @param table vehicle vehicle
--- @param string? workshopType workshop, nil for the record alone
-function RMS_WorkshopRecordFrame:setVehicle(vehicle, workshopType)
-    RMS_WorkshopRecordFrame:superClass().setVehicle(self, vehicle, workshopType)
+-- @param string? workshopKind workshop, nil for the record alone
+function RMS_WorkshopRecordFrame:setVehicle(vehicle, workshopKind)
+    RMS_WorkshopRecordFrame:superClass().setVehicle(self, vehicle, workshopKind)
     self.selectedIndex = 1
     self:showReport(nil)
 end
@@ -201,12 +201,12 @@ end
 function RMS_WorkshopRecordFrame:refresh()
     local vehicle = self.vehicle
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local log = spec.maintenanceLog
+    local log = spec.serviceRecords
     self.entries = RMS_Utils.getVisibleLogEntries(vehicle)
 
     self.logVehicleImage:setImageFilename(vehicle:getImageFilename())
-    self.vehicleNameValue:setText(vehicle:getFullName())
-    self.vehicleLogIdentityValue:setText(g_i18n:getText("rms_log_header_title") .. " · ODO "
+    self.recordMachineName:setText(vehicle:getFullName())
+    self.vehicleLogIdentityValue:setText(g_i18n:getText("rms_record_header_title") .. " · ODO "
         .. RMS_Utils.formatOdometerKilometers(RMS_Utils.getOdometerKilometers(vehicle)))
     local figures = {
         entries = tostring(#self.entries),
@@ -214,39 +214,39 @@ function RMS_WorkshopRecordFrame:refresh()
         hours = RMS_Utils.formatHours(RMS_Utils.getHourMeter(vehicle))
     }
 
-    local totalCost, purchaseDate, purchaseHours = 0, nil, 0
+    local totalCost, boughtOn, hoursWhenBought = 0, nil, 0
     for _, entry in ipairs(log) do
         totalCost = totalCost + entry.price
         if entry.id == 1 then
-            purchaseDate = entry.date
-            purchaseHours = entry.conditionData.operatingHours
+            boughtOn = entry.date
+            hoursWhenBought = entry.stateThen.operatingHours
         end
     end
     local environment = g_currentMission.environment
     local month, year = environment.currentPeriod, environment.currentYear
-    local purchaseMonth = purchaseDate ~= nil and purchaseDate.month or month
-    local purchaseYear = purchaseDate ~= nil and purchaseDate.year or year
+    local purchaseMonth = boughtOn ~= nil and boughtOn.month or month
+    local purchaseYear = boughtOn ~= nil and boughtOn.year or year
     local months = math.max(1, (month + (year - 1) * 12) - (purchaseMonth + (purchaseYear - 1) * 12))
-    local ownedHours = spec.realOperatingTime / (60 * 60 * 1000) - purchaseHours
-    local breakdownCount = RMS_Utils.getResolvedBreakdownsCount(log)
+    local ownedHours = spec.workedMs / (60 * 60 * 1000) - hoursWhenBought
+    local knownFaultCount = RMS_Utils.countRepairedFaults(log)
     figures.totalCost = g_i18n:formatMoney(totalCost, 0, true, false)
-    figures.costPerMonth = g_i18n:formatMoney(totalCost / months, 0, true, false) .. " / " .. g_i18n:getText("rms_ws_age_unit")
+    figures.monthlyCost = g_i18n:formatMoney(totalCost / months, 0, true, false) .. " / " .. g_i18n:getText("rms_garage_age_unit")
     figures.costPerHour = ownedHours >= MIN_HOURS_FOR_COST_PER_HOUR
-        and g_i18n:formatMoney(totalCost / ownedHours, 0, true, false) .. " / " .. g_i18n:getText("rms_spec_op_hours_short") or "-"
-    figures.months = string.format("%d %s", months, g_i18n:getText("rms_ws_age_unit"))
-    figures.breakdowns = string.format("%d", breakdownCount)
-    figures.breakdownInterval = breakdownCount > 0 and RMS_Utils.formatHours(math.max(ownedHours / breakdownCount, 0)) or "-"
+        and g_i18n:formatMoney(totalCost / ownedHours, 0, true, false) .. " / " .. g_i18n:getText("rms_machine_op_hours_short") or "-"
+    figures.months = string.format("%d %s", months, g_i18n:getText("rms_garage_age_unit"))
+    figures.breakdowns = string.format("%d", knownFaultCount)
+    figures.breakdownInterval = knownFaultCount > 0 and RMS_Utils.formatHours(math.max(ownedHours / knownFaultCount, 0)) or "-"
 
-    local maintenanceCount, intervalSum, lastHours = 0, 0, purchaseHours
+    local maintenancesDone, intervalSum, lastHours = 0, 0, hoursWhenBought
     for _, entry in ipairs(log) do
-        local hours = entry.conditionData.operatingHours
+        local hours = entry.stateThen.operatingHours
         if entry.type == RealisticMechanicalSystems.STATUS.MAINTENANCE and entry.isCompleted ~= false then
             intervalSum = intervalSum + math.max(hours - lastHours, 0)
             lastHours = hours
-            maintenanceCount = maintenanceCount + 1
+            maintenancesDone = maintenancesDone + 1
         end
     end
-    figures.maintenanceInterval = maintenanceCount > 0 and RMS_Utils.formatHours(intervalSum / maintenanceCount) or "-"
+    figures.maintenanceInterval = maintenancesDone > 0 and RMS_Utils.formatHours(intervalSum / maintenancesDone) or "-"
     for index, entry in ipairs(HERO_METRICS) do
         self.heroMetrics[index]:getDescendantByName("value"):setText(figures[entry.figure])
     end
@@ -259,13 +259,13 @@ function RMS_WorkshopRecordFrame:refresh()
         self.kpiCards[index]:getDescendantByName("value"):setText(figures[entry.figure])
     end
 
-    self.logTable:reloadData()
+    self.recordList:reloadData()
     local isEmpty = #self.entries == 0
-    self.logTable:setVisible(not isEmpty)
-    self.emptylogText:setVisible(isEmpty)
+    self.recordList:setVisible(not isEmpty)
+    self.emptyRecordText:setVisible(isEmpty)
     if not isEmpty then
         self.selectedIndex = math.min(self.selectedIndex, #self.entries)
-        self.logTable:setSelectedItem(1, self.selectedIndex, false, false)
+        self.recordList:setSelectedItem(1, self.selectedIndex, false, false)
     end
     self:updateSelectedEntry()
 end
@@ -281,7 +281,7 @@ function RMS_WorkshopRecordFrame:updateSelectedEntry()
         self.selectedLogDate:setText("-")
         self.selectedLogHours:setText("-")
         self.selectedLogPrice:setText("-")
-        self.selectedLogSummary:setText(g_i18n:getText("rms_log_empty"))
+        self.selectedLogSummary:setText(g_i18n:getText("rms_record_empty"))
         self.selectedLogDetailsHeader:setVisible(false)
         self.detailItems, self.invoiceRows, self.invoiceHeight = {}, {}, 0
     else
@@ -293,17 +293,17 @@ function RMS_WorkshopRecordFrame:updateSelectedEntry()
         self.selectedLogType:setText(typeText)
         self.selectedLogType:setTextColor(unpack(color))
         self.selectedLogDate:setText(RMS_Utils.formatMaintenanceLogDate(entry))
-        self.selectedLogHours:setText(RMS_Utils.formatLogHours(entry.conditionData))
+        self.selectedLogHours:setText(RMS_Utils.formatLogHours(entry.stateThen))
         self.selectedLogPrice:setText(g_i18n:formatMoney(entry.price, 0, true, false))
         self.selectedLogSummary:setText(presentation.summary)
         local location = getLocation(entry)
         self.selectedLogLocation:setText((location ~= "" and location .. " · " or "") .. "ODO "
-            .. RMS_Utils.formatOdometerKilometers(entry.conditionData.odometerKilometers))
+            .. RMS_Utils.formatOdometerKilometers(entry.stateThen.odometerKilometers))
         local groups = entry.isCompleted ~= false and entry.invoice ~= nil and RMS_FluidWorkshop.getQuoteGroups(self.vehicle,
-            entry.type, entry.optionOne, entry.optionTwo, entry.invoice, entry.location) or {}
+            entry.type, entry.firstChoice, entry.secondChoice, entry.invoice, entry.location) or {}
         self.invoiceRows, self.invoiceHeight = RMS_FluidWorkshop.getQuoteRows(groups)
         local hasInvoice = #self.invoiceRows > 0
-        local detailLabel = hasInvoice and g_i18n:getText("rms_log_invoice_title") or presentation.detailLabel
+        local detailLabel = hasInvoice and g_i18n:getText("rms_record_invoice_title") or presentation.detailLabel
         self.selectedLogDetailsLabel:setText(detailLabel)
         self.selectedLogDetailsHeader:setVisible(detailLabel ~= "")
         self.detailItems = hasInvoice and {} or presentation.detailItems
@@ -318,18 +318,12 @@ function RMS_WorkshopRecordFrame:updateSelectedEntry()
     self.dialog:updateButtons()
 end
 
----Template of a row of the invoice, the only list with several
--- @param table _list list
--- @param integer _section section
--- @param integer index row
--- @return string cellType name of the template
+---
 function RMS_WorkshopRecordFrame:getCellTypeForItemInSection(_list, _section, index)
     return RMS_FluidWorkshop.getQuoteCellType(self.invoiceRows[index])
 end
 
----Rows of a list
--- @param table list history, invoice or detail list
--- @return integer count number of rows
+---
 function RMS_WorkshopRecordFrame:getNumberOfItemsInSection(list)
     if list == self.detailPartsTable then
         return math.ceil(#self.detailItems / 2)
@@ -339,11 +333,7 @@ function RMS_WorkshopRecordFrame:getNumberOfItemsInSection(list)
     return #self.entries
 end
 
----Fills a row of a list
--- @param table list history, invoice or detail list
--- @param integer _section section
--- @param integer index row
--- @param table cell cell to fill
+---
 function RMS_WorkshopRecordFrame:populateCellForItemInSection(list, _section, index, cell)
     if list == self.detailPartsTable then
         RMS_Utils.populateTwoColumnTextRow(self.detailItems, index, cell, "detailPartLeft", "detailPartRight", "detailPartRightBullet")
@@ -359,20 +349,17 @@ function RMS_WorkshopRecordFrame:populateCellForItemInSection(list, _section, in
     icon:setImageSlice(nil, iconSliceId)
     RMS_Utils.fitIcon(icon)
     icon:setImageColor(nil, unpack(color))
-    cell:getAttribute("logType"):setText(typeText)
-    cell:getAttribute("logType"):setTextColor(unpack(color))
-    cell:getAttribute("logDate"):setText(RMS_Utils.formatMaintenanceLogDate(entry))
-    cell:getAttribute("logHours"):setText(RMS_Utils.formatLogHours(entry.conditionData))
-    cell:getAttribute("logDescription"):setText(getDescription(self.vehicle, entry))
-    cell:getAttribute("logPrice"):setText(g_i18n:formatMoney(entry.price, 0, true, false))
+    cell:getAttribute("readingKind"):setText(typeText)
+    cell:getAttribute("readingKind"):setTextColor(unpack(color))
+    cell:getAttribute("recordDay"):setText(RMS_Utils.formatMaintenanceLogDate(entry))
+    cell:getAttribute("recordHours"):setText(RMS_Utils.formatLogHours(entry.stateThen))
+    cell:getAttribute("recordDetail"):setText(getDescription(self.vehicle, entry))
+    cell:getAttribute("recordPrice"):setText(g_i18n:formatMoney(entry.price, 0, true, false))
 end
 
----Follows the entry the list selects
--- @param table list list whose selection changed
--- @param integer _section section
--- @param integer index row selected
+---
 function RMS_WorkshopRecordFrame:onListSelectionChanged(list, _section, index)
-    if list == self.logTable and index ~= self.selectedIndex then
+    if list == self.recordList and index ~= self.selectedIndex then
         self.selectedIndex = index
         self:updateSelectedEntry()
     end
@@ -380,8 +367,8 @@ end
 
 ---Selects the clicked entry
 -- @param table row row clicked
-function RMS_WorkshopRecordFrame:onRowClick(row)
-    self.logTable:setSelectedItem(1, row.indexInSection, false, false)
+function RMS_WorkshopRecordFrame:onOpenRecord(row)
+    self.recordList:setSelectedItem(1, row.indexInSection, false, false)
 end
 
 ---Shows the report of an entry, or the log again
@@ -397,7 +384,7 @@ end
 ---Opens the report of the selected entry
 function RMS_WorkshopRecordFrame:onAction()
     self:showReport(self.entries[self.selectedIndex])
-    self.dialog:setTab(RMS_WorkshopDialog.TAB.RECORD)
+    self.dialog:setTab(RMS_WorkshopWindow.TAB.RECORD)
 end
 
 ---Button the page puts in the bar: the report button of the log, none on a report
@@ -408,7 +395,7 @@ function RMS_WorkshopRecordFrame:getAction()
         return nil, true
     end
     local entry = self.entries[self.selectedIndex]
-    return g_i18n:getText("rms_log_button_show_report"), entry == nil or not RealisticMechanicalSystems.getIsLogEntryHasReport(entry)
+    return g_i18n:getText("rms_record_button_show_report"), entry == nil or not RealisticMechanicalSystems.getHasReport(entry)
 end
 
 ---Leaves the report for the log
@@ -418,7 +405,7 @@ function RMS_WorkshopRecordFrame:goBack()
         return false
     end
     self:showReport(nil)
-    self.dialog:setTab(RMS_WorkshopDialog.TAB.RECORD)
+    self.dialog:setTab(RMS_WorkshopWindow.TAB.RECORD)
     return true
 end
 
@@ -428,5 +415,5 @@ function RMS_WorkshopRecordFrame:getFocusColumns()
     if self.reportView:getIsVisible() then
         return self.report:getFocusColumns()
     end
-    return { { { self.logTable } } }
+    return { { { self.recordList } } }
 end

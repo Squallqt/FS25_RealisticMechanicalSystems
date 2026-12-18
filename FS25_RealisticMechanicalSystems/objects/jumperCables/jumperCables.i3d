@@ -99,87 +99,87 @@
   <Scene>
     <TransformGroup name="jumperCables" nodeId="55">
       <TransformGroup name="graphics" nodeId="56">
-        <TransformGroup name="leftPair" translation="-0.14 0 0" nodeId="57">
+        <TransformGroup name="firstCables" translation="-0.14 0 0" nodeId="57">
           <TransformGroup name="leftClampAssembly" lodDistance="0 4 12" nodeId="58">
-            <TransformGroup name="leftPairClampsLOD0" nodeId="59">
-              <Shape name="leftPairClampsLOD0_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="1" clipDistance="60" nodeId="60" castsShadows="true" receiveShadows="true" materialIds="3" />
-              <Shape name="leftPairClampsLOD0_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="2" clipDistance="60" nodeId="61" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="leftPairClampsLOD0_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="3" clipDistance="60" nodeId="62" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="leftPairClampsLOD0_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="4" clipDistance="60" nodeId="63" castsShadows="true" receiveShadows="true" materialIds="4" />
-              <Shape name="leftPairClampsLOD0_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="5" clipDistance="60" nodeId="64" castsShadows="true" receiveShadows="true" materialIds="5" />
+            <TransformGroup name="firstCablesClampsLOD0" nodeId="59">
+              <Shape name="firstCablesClampsLOD0_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="1" clipDistance="60" nodeId="60" castsShadows="true" receiveShadows="true" materialIds="3" />
+              <Shape name="firstCablesClampsLOD0_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="2" clipDistance="60" nodeId="61" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="firstCablesClampsLOD0_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="3" clipDistance="60" nodeId="62" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="firstCablesClampsLOD0_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="4" clipDistance="60" nodeId="63" castsShadows="true" receiveShadows="true" materialIds="4" />
+              <Shape name="firstCablesClampsLOD0_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="5" clipDistance="60" nodeId="64" castsShadows="true" receiveShadows="true" materialIds="5" />
             </TransformGroup>
-            <TransformGroup name="leftPairClampsLOD1" nodeId="65">
-              <Shape name="leftPairClampsLOD1_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="6" clipDistance="60" nodeId="66" castsShadows="true" receiveShadows="true" materialIds="3" />
-              <Shape name="leftPairClampsLOD1_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="7" clipDistance="60" nodeId="67" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="leftPairClampsLOD1_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="8" clipDistance="60" nodeId="68" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="leftPairClampsLOD1_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="9" clipDistance="60" nodeId="69" castsShadows="true" receiveShadows="true" materialIds="4" />
-              <Shape name="leftPairClampsLOD1_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="10" clipDistance="60" nodeId="70" castsShadows="true" receiveShadows="true" materialIds="5" />
+            <TransformGroup name="firstCablesClampsLOD1" nodeId="65">
+              <Shape name="firstCablesClampsLOD1_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="6" clipDistance="60" nodeId="66" castsShadows="true" receiveShadows="true" materialIds="3" />
+              <Shape name="firstCablesClampsLOD1_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="7" clipDistance="60" nodeId="67" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="firstCablesClampsLOD1_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="8" clipDistance="60" nodeId="68" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="firstCablesClampsLOD1_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="9" clipDistance="60" nodeId="69" castsShadows="true" receiveShadows="true" materialIds="4" />
+              <Shape name="firstCablesClampsLOD1_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="10" clipDistance="60" nodeId="70" castsShadows="true" receiveShadows="true" materialIds="5" />
             </TransformGroup>
-            <TransformGroup name="leftPairClampsLOD2" nodeId="71">
-              <Shape name="leftPairClampsLOD2_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="11" clipDistance="60" nodeId="72" castsShadows="true" receiveShadows="true" materialIds="3" />
-              <Shape name="leftPairClampsLOD2_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="12" clipDistance="60" nodeId="73" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="leftPairClampsLOD2_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="13" clipDistance="60" nodeId="74" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="leftPairClampsLOD2_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="14" clipDistance="60" nodeId="75" castsShadows="true" receiveShadows="true" materialIds="4" />
-              <Shape name="leftPairClampsLOD2_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="15" clipDistance="60" nodeId="76" castsShadows="true" receiveShadows="true" materialIds="5" />
+            <TransformGroup name="firstCablesClampsLOD2" nodeId="71">
+              <Shape name="firstCablesClampsLOD2_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="11" clipDistance="60" nodeId="72" castsShadows="true" receiveShadows="true" materialIds="3" />
+              <Shape name="firstCablesClampsLOD2_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="12" clipDistance="60" nodeId="73" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="firstCablesClampsLOD2_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="13" clipDistance="60" nodeId="74" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="firstCablesClampsLOD2_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="14" clipDistance="60" nodeId="75" castsShadows="true" receiveShadows="true" materialIds="4" />
+              <Shape name="firstCablesClampsLOD2_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="15" clipDistance="60" nodeId="76" castsShadows="true" receiveShadows="true" materialIds="5" />
             </TransformGroup>
           </TransformGroup>
           <TransformGroup name="leftCableAssembly" lodDistance="0 4 12" nodeId="77">
-            <TransformGroup name="leftPairCablesLOD0" nodeId="78">
-              <Shape name="leftPairCablesLOD0_cableBlack" shapeId="16" clipDistance="60" nodeId="79" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="leftPairCablesLOD0_cableRed" shapeId="17" clipDistance="60" nodeId="80" castsShadows="true" receiveShadows="true" materialIds="2" />
+            <TransformGroup name="firstCablesCablesLOD0" nodeId="78">
+              <Shape name="firstCablesCablesLOD0_cableBlack" shapeId="16" clipDistance="60" nodeId="79" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="firstCablesCablesLOD0_cableRed" shapeId="17" clipDistance="60" nodeId="80" castsShadows="true" receiveShadows="true" materialIds="2" />
             </TransformGroup>
-            <TransformGroup name="leftPairCablesLOD1" nodeId="81">
-              <Shape name="leftPairCablesLOD1_cableBlack" shapeId="18" clipDistance="60" nodeId="82" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="leftPairCablesLOD1_cableRed" shapeId="19" clipDistance="60" nodeId="83" castsShadows="true" receiveShadows="true" materialIds="2" />
+            <TransformGroup name="firstCablesCablesLOD1" nodeId="81">
+              <Shape name="firstCablesCablesLOD1_cableBlack" shapeId="18" clipDistance="60" nodeId="82" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="firstCablesCablesLOD1_cableRed" shapeId="19" clipDistance="60" nodeId="83" castsShadows="true" receiveShadows="true" materialIds="2" />
             </TransformGroup>
-            <TransformGroup name="leftPairCablesLOD2" nodeId="84">
-              <Shape name="leftPairCablesLOD2_cableBlack" shapeId="20" clipDistance="60" nodeId="85" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="leftPairCablesLOD2_cableRed" shapeId="21" clipDistance="60" nodeId="86" castsShadows="true" receiveShadows="true" materialIds="2" />
+            <TransformGroup name="firstCablesCablesLOD2" nodeId="84">
+              <Shape name="firstCablesCablesLOD2_cableBlack" shapeId="20" clipDistance="60" nodeId="85" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="firstCablesCablesLOD2_cableRed" shapeId="21" clipDistance="60" nodeId="86" castsShadows="true" receiveShadows="true" materialIds="2" />
             </TransformGroup>
           </TransformGroup>
           <TransformGroup name="leftHandNode" translation="-0.019957 0.113 -0.0350295" rotation="-157.798996 4.761 -85.330002" nodeId="87" />
         </TransformGroup>
-        <TransformGroup name="rightPair" translation="0.14 0 0" nodeId="88">
+        <TransformGroup name="secondCables" translation="0.14 0 0" nodeId="88">
           <TransformGroup name="rightClampAssembly" lodDistance="0 4 12" nodeId="89">
-            <TransformGroup name="rightPairClampsLOD0" nodeId="90">
-              <Shape name="rightPairClampsLOD0_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="22" clipDistance="60" nodeId="91" castsShadows="true" receiveShadows="true" materialIds="3" />
-              <Shape name="rightPairClampsLOD0_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="23" clipDistance="60" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="rightPairClampsLOD0_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="3" clipDistance="60" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="rightPairClampsLOD0_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="24" clipDistance="60" nodeId="94" castsShadows="true" receiveShadows="true" materialIds="4" />
-              <Shape name="rightPairClampsLOD0_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="25" clipDistance="60" nodeId="95" castsShadows="true" receiveShadows="true" materialIds="5" />
+            <TransformGroup name="secondCablesClampsLOD0" nodeId="90">
+              <Shape name="secondCablesClampsLOD0_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="22" clipDistance="60" nodeId="91" castsShadows="true" receiveShadows="true" materialIds="3" />
+              <Shape name="secondCablesClampsLOD0_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="23" clipDistance="60" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="secondCablesClampsLOD0_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="3" clipDistance="60" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="secondCablesClampsLOD0_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="24" clipDistance="60" nodeId="94" castsShadows="true" receiveShadows="true" materialIds="4" />
+              <Shape name="secondCablesClampsLOD0_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="25" clipDistance="60" nodeId="95" castsShadows="true" receiveShadows="true" materialIds="5" />
             </TransformGroup>
-            <TransformGroup name="rightPairClampsLOD1" nodeId="96">
-              <Shape name="rightPairClampsLOD1_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="26" clipDistance="60" nodeId="97" castsShadows="true" receiveShadows="true" materialIds="3" />
-              <Shape name="rightPairClampsLOD1_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="27" clipDistance="60" nodeId="98" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="rightPairClampsLOD1_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="8" clipDistance="60" nodeId="99" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="rightPairClampsLOD1_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="28" clipDistance="60" nodeId="100" castsShadows="true" receiveShadows="true" materialIds="4" />
-              <Shape name="rightPairClampsLOD1_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="29" clipDistance="60" nodeId="101" castsShadows="true" receiveShadows="true" materialIds="5" />
+            <TransformGroup name="secondCablesClampsLOD1" nodeId="96">
+              <Shape name="secondCablesClampsLOD1_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="26" clipDistance="60" nodeId="97" castsShadows="true" receiveShadows="true" materialIds="3" />
+              <Shape name="secondCablesClampsLOD1_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="27" clipDistance="60" nodeId="98" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="secondCablesClampsLOD1_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="8" clipDistance="60" nodeId="99" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="secondCablesClampsLOD1_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="28" clipDistance="60" nodeId="100" castsShadows="true" receiveShadows="true" materialIds="4" />
+              <Shape name="secondCablesClampsLOD1_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="29" clipDistance="60" nodeId="101" castsShadows="true" receiveShadows="true" materialIds="5" />
             </TransformGroup>
-            <TransformGroup name="rightPairClampsLOD2" nodeId="102">
-              <Shape name="rightPairClampsLOD2_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="30" clipDistance="60" nodeId="103" castsShadows="true" receiveShadows="true" materialIds="3" />
-              <Shape name="rightPairClampsLOD2_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="31" clipDistance="60" nodeId="104" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="rightPairClampsLOD2_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="13" clipDistance="60" nodeId="105" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="rightPairClampsLOD2_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="32" clipDistance="60" nodeId="106" castsShadows="true" receiveShadows="true" materialIds="4" />
-              <Shape name="rightPairClampsLOD2_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="33" clipDistance="60" nodeId="107" castsShadows="true" receiveShadows="true" materialIds="5" />
+            <TransformGroup name="secondCablesClampsLOD2" nodeId="102">
+              <Shape name="secondCablesClampsLOD2_brassTeeth" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="30" clipDistance="60" nodeId="103" castsShadows="true" receiveShadows="true" materialIds="3" />
+              <Shape name="secondCablesClampsLOD2_cableBlack" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="31" clipDistance="60" nodeId="104" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="secondCablesClampsLOD2_cableRed" translation="-0.013 0.015 -0.1" rotation="0 -3 0" shapeId="13" clipDistance="60" nodeId="105" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="secondCablesClampsLOD2_clampSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="32" clipDistance="60" nodeId="106" castsShadows="true" receiveShadows="true" materialIds="4" />
+              <Shape name="secondCablesClampsLOD2_pivotSteel" translation="0.013 -0.015 -0.108" rotation="0 4 0" shapeId="33" clipDistance="60" nodeId="107" castsShadows="true" receiveShadows="true" materialIds="5" />
             </TransformGroup>
           </TransformGroup>
           <TransformGroup name="rightCableAssembly" lodDistance="0 4 12" nodeId="108">
-            <TransformGroup name="rightPairCablesLOD0" nodeId="109">
-              <Shape name="rightPairCablesLOD0_cableBlack" shapeId="34" clipDistance="60" nodeId="110" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="rightPairCablesLOD0_cableRed" shapeId="35" clipDistance="60" nodeId="111" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="rightPairCablesLOD0_pivotSteel" translation="0 -0.167318 0.164" shapeId="36" clipDistance="60" nodeId="112" castsShadows="true" receiveShadows="true" materialIds="5" />
-              <Shape name="rightPairCablesLOD0_surgeCase" translation="0 -0.167318 0.164" shapeId="37" clipDistance="60" nodeId="113" castsShadows="true" receiveShadows="true" materialIds="6" />
+            <TransformGroup name="secondCablesCablesLOD0" nodeId="109">
+              <Shape name="secondCablesCablesLOD0_cableBlack" shapeId="34" clipDistance="60" nodeId="110" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="secondCablesCablesLOD0_cableRed" shapeId="35" clipDistance="60" nodeId="111" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="secondCablesCablesLOD0_pivotSteel" translation="0 -0.167318 0.164" shapeId="36" clipDistance="60" nodeId="112" castsShadows="true" receiveShadows="true" materialIds="5" />
+              <Shape name="secondCablesCablesLOD0_surgeCase" translation="0 -0.167318 0.164" shapeId="37" clipDistance="60" nodeId="113" castsShadows="true" receiveShadows="true" materialIds="6" />
             </TransformGroup>
-            <TransformGroup name="rightPairCablesLOD1" nodeId="114">
-              <Shape name="rightPairCablesLOD1_cableBlack" shapeId="38" clipDistance="60" nodeId="115" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="rightPairCablesLOD1_cableRed" shapeId="39" clipDistance="60" nodeId="116" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="rightPairCablesLOD1_pivotSteel" translation="0 -0.16721 0.164" shapeId="40" clipDistance="60" nodeId="117" castsShadows="true" receiveShadows="true" materialIds="5" />
-              <Shape name="rightPairCablesLOD1_surgeCase" translation="0 -0.16721 0.164" shapeId="37" clipDistance="60" nodeId="118" castsShadows="true" receiveShadows="true" materialIds="6" />
+            <TransformGroup name="secondCablesCablesLOD1" nodeId="114">
+              <Shape name="secondCablesCablesLOD1_cableBlack" shapeId="38" clipDistance="60" nodeId="115" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="secondCablesCablesLOD1_cableRed" shapeId="39" clipDistance="60" nodeId="116" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="secondCablesCablesLOD1_pivotSteel" translation="0 -0.16721 0.164" shapeId="40" clipDistance="60" nodeId="117" castsShadows="true" receiveShadows="true" materialIds="5" />
+              <Shape name="secondCablesCablesLOD1_surgeCase" translation="0 -0.16721 0.164" shapeId="37" clipDistance="60" nodeId="118" castsShadows="true" receiveShadows="true" materialIds="6" />
             </TransformGroup>
-            <TransformGroup name="rightPairCablesLOD2" nodeId="119">
-              <Shape name="rightPairCablesLOD2_cableBlack" shapeId="41" clipDistance="60" nodeId="120" castsShadows="true" receiveShadows="true" materialIds="1" />
-              <Shape name="rightPairCablesLOD2_cableRed" shapeId="42" clipDistance="60" nodeId="121" castsShadows="true" receiveShadows="true" materialIds="2" />
-              <Shape name="rightPairCablesLOD2_surgeCase" translation="0 -0.166535 0.164" shapeId="43" clipDistance="60" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="6" />
+            <TransformGroup name="secondCablesCablesLOD2" nodeId="119">
+              <Shape name="secondCablesCablesLOD2_cableBlack" shapeId="41" clipDistance="60" nodeId="120" castsShadows="true" receiveShadows="true" materialIds="1" />
+              <Shape name="secondCablesCablesLOD2_cableRed" shapeId="42" clipDistance="60" nodeId="121" castsShadows="true" receiveShadows="true" materialIds="2" />
+              <Shape name="secondCablesCablesLOD2_surgeCase" translation="0 -0.166535 0.164" shapeId="43" clipDistance="60" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="6" />
             </TransformGroup>
           </TransformGroup>
         </TransformGroup>

@@ -350,7 +350,7 @@
                         <Button profile="rms_diagRowBoxButton" name="systemBox">
                             <Bitmap profile="rms_diagRowBoxIcon" name="systemBoxIcon" />
                         </Button>
-                        <Text profile="rms_diagSystemName" name="systemName" position="44px 0px" size="560px 46px" />
+                        <Text profile="rms_diagSystemName" name="systemTitle" position="44px 0px" size="560px 46px" />
                         <Text profile="rms_diagSystemState" name="systemState" position="620px 0px" size="258px 46px" />
                         <Button profile="rms_diagSystemTrash" name="systemTrash" position="730px -11px">
                             <Bitmap profile="rms_diagTrashIcon" />
@@ -610,7 +610,7 @@
                 </SmoothList>
                 <GuiElement profile="rms_diagPanel" id="regenerationPanel" position="0px 0px" size="1120px 642px">
                     <Bitmap profile="rms_diagInfoIcon" position="24px -66px" />
-                    <Text profile="rms_diagConditionTitle" id="conditionTitle" text="$l10n_rms_diagnostic_initial_conditions" />
+                    <Text profile="rms_diagConditionTitle" id="initialConditionsTitle" text="$l10n_rms_diagnostic_initial_conditions" />
                     <Bitmap profile="rms_diagUnderline" id="conditionUnderline" />
                     <Text profile="rms_diagNoteDark" id="regenerationSteps" position="64px -88px" size="1030px 110px" textMaxNumLines="8" />
                     <Bitmap profile="rms_diagLine" position="0px -204px" size="1120px 1px" />
@@ -761,7 +761,7 @@
                         <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
                         <Text profile="rms_diagReportDate" name="reportDate" />
                         <Text profile="rms_diagReportHours" name="reportHours" />
-                        <Text profile="rms_diagReportTitle" name="reportTitle" />
+                        <Text profile="rms_diagReportTitle" name="reportHeading" />
                         <Text profile="rms_diagReportCodes" name="reportCodes" />
                     </ListItem>
                 </SmoothList>
@@ -796,7 +796,7 @@
                 <Bitmap profile="rms_diagProgressTrack" />
                 <Bitmap profile="rms_diagProgressFill" id="progressFill" />
                 <Text profile="rms_diagProgressTitle" text="$l10n_rms_diagnostic_detecting" />
-                <Text profile="rms_diagProgressPercent" id="progressPercent" />
+                <Text profile="rms_diagProgressPercent" id="scanPercent" />
             </GuiElement>
 
             <!-- warning and information -->

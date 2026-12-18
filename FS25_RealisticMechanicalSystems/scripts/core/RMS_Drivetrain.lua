@@ -24,7 +24,7 @@ local AXLE_RATIO_MIN_SPEED = 0.05 -- rad/s
 local AXLE_RATIO_MAX = 99
 local DIFF_LOCK_RELEASE_KMH = 10
 
-local sanitizeNumber = RealisticMechanicalSystems.sanitizeNumber
+local toFiniteNumber = RealisticMechanicalSystems.toFiniteNumber
 
 ---Returns the drivetrain settings
 -- @return table config drivetrain settings
@@ -171,11 +171,11 @@ end
 -- @param table wheelIndices wheels collected
 -- @param table visited differentials already followed
 local function collectWheelIndices(differentials, diffIndex0, wheelIndices, visited)
-    local runtimeIndex = diffIndex0 + 1
-    if runtimeIndex < 1 or visited[runtimeIndex] then return end
-    local differential = differentials[runtimeIndex]
+    local physicsIndex = diffIndex0 + 1
+    if physicsIndex < 1 or visited[physicsIndex] then return end
+    local differential = differentials[physicsIndex]
     if differential == nil then return end
-    visited[runtimeIndex] = true
+    visited[physicsIndex] = true
 
     if differential.diffIndex1IsWheel then
         wheelIndices[#wheelIndices + 1] = differential.diffIndex1
@@ -415,7 +415,7 @@ end
 
 ---Creates the drivetrain state on the vehicle spec
 -- @param table vehicle vehicle
-function RMS_Drivetrain.initSpec(vehicle)
+function RMS_Drivetrain.prepareState(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     spec.drivetrain = {
         layout = nil,
@@ -565,7 +565,7 @@ end
 -- @param table vehicle vehicle
 -- @return float angle steering angle (rad)
 local function getSteeringAngle(vehicle)
-    return vehicle.spec_RealisticMechanicalSystems.chassisSteerState.angleMagnitude
+    return vehicle.spec_RealisticMechanicalSystems.steeringReading.angleMagnitude
 end
 
 ---Returns the full steering lock of the machine
@@ -603,7 +603,7 @@ local function getEffectiveFourWheelDrive(vehicle, state)
     if not state.hasCenterDiff then
         return true
     end
-    local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     if effects.FOUR_WD_STUCK_ENGAGED ~= nil then
         return true
     elseif effects.FOUR_WD_ENGAGE_FAILURE ~= nil then
@@ -636,7 +636,7 @@ end
 -- @return boolean isChosen true when chosen by hand
 function RMS_Drivetrain.getIsWindupChosen(vehicle)
     local state = RMS_Drivetrain.getState(vehicle)
-    local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     if state.diffLockEngaged then
         return state.diffLockRequested and effects.DIFF_LOCK_STUCK_ENGAGED == nil
     end
@@ -932,7 +932,7 @@ function RMS_Drivetrain.addToPhysics(vehicle, superFunc)
     RMS_Drivetrain.restoreFreeRolling(vehicle)
 
     if vehicle.isServer
-        and not spec.isExcludedVehicle
+        and not spec.isUntracked
         and getConfig().ENABLED
         and ensureLayout(vehicle, state)
         and state.hasControl then
@@ -981,7 +981,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isManaged true when RMS runs it
 function RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
-    return getConfig().PARKBRAKE_ENABLED and not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle
+    return getConfig().PARKBRAKE_ENABLED and not vehicle.spec_RealisticMechanicalSystems.isUntracked
 end
 
 ---Returns the brake pedal the park brake holds by its kind
@@ -1035,7 +1035,7 @@ end
 -- @return boolean isSelfActing true when it does
 local function getIsParkBrakeSelfActing(vehicle, state)
     return state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
-        and vehicle.spec_RealisticMechanicalSystems.activeEffects.PARK_BRAKE_AUTO_FAILURE == nil
+        and vehicle.spec_RealisticMechanicalSystems.faultEffects.PARK_BRAKE_AUTO_FAILURE == nil
 end
 
 ---Tells whether a gear holds the machine with the engine off
@@ -1356,7 +1356,7 @@ end
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
 local function updateDiffLockState(vehicle, state)
-    local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     if effects.DIFF_LOCK_STUCK_ENGAGED ~= nil or effects.DIFF_LOCK_ENGAGE_FAILURE ~= nil then
         state.diffLockEngaged = effects.DIFF_LOCK_STUCK_ENGAGED ~= nil
         return
@@ -1381,14 +1381,14 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isTurning true while turning
 function RMS_Drivetrain.getIsTurning(vehicle)
-    local steerState = vehicle.spec_RealisticMechanicalSystems.chassisSteerState
-    local steeringAngle = steerState.angleMagnitude
+    local steerNow = vehicle.spec_RealisticMechanicalSystems.steeringReading
+    local steeringAngle = steerNow.angleMagnitude
     if steeringAngle > getConfig().WINDUP_STEER_THRESHOLD then
         return true
     end
 
     return getIsTwinTrack(vehicle)
-        and steerState.inputMagnitude > TRACK_STEER_INPUT_EPSILON
+        and steerNow.inputMagnitude > TRACK_STEER_INPUT_EPSILON
 end
 
 ---Builds and releases the windup of a locked driveline
@@ -1399,7 +1399,7 @@ end
 local function updateWindupModel(vehicle, state, spec, dt)
     local C = getConfig()
     local fourWheelDrive = state.hasCenterDiff and getEffectiveFourWheelDrive(vehicle, state)
-        and (state.driveMode ~= RMS_Drivetrain.MODE.AUTO or spec.activeEffects.FOUR_WD_STUCK_ENGAGED ~= nil)
+        and (state.driveMode ~= RMS_Drivetrain.MODE.AUTO or spec.faultEffects.FOUR_WD_STUCK_ENGAGED ~= nil)
     local windupFactor = 0
 
     if state.diffLockEngaged then
@@ -1420,14 +1420,14 @@ local function updateWindupModel(vehicle, state, spec, dt)
     end
 
     local speed = vehicle:getLastSpeed()
-    local friction = sanitizeNumber(spec.avgTireGroundFrictionCoeff, 0, 0, 3)
-    local steerState = spec.chassisSteerState
-    local steering = steerState.angleMagnitude
-    local trackSteeringInput = sanitizeNumber(steerState.inputMagnitude, 0, 0, 1)
+    local friction = toFiniteNumber(spec.meanTyreGrip, 0, 0, 3)
+    local steerNow = spec.steeringReading
+    local steering = steerNow.angleMagnitude
+    local trackSteeringInput = toFiniteNumber(steerNow.inputMagnitude, 0, 0, 1)
     local isTwinTrack = state.layout ~= nil and state.layout.isTwinTrack
     local isSteering = (isTwinTrack and trackSteeringInput > TRACK_STEER_INPUT_EPSILON)
         or steering > C.WINDUP_STEER_THRESHOLD
-    local surfaceFactor = state.diffLockEngaged and 1 or sanitizeNumber(spec.avgGroundSurfaceFactor, 0, 0, 1)
+    local surfaceFactor = state.diffLockEngaged and 1 or toFiniteNumber(spec.avgGroundSurfaceFactor, 0, 0, 1)
 
     local isWindingUp = speed > 1.0
         and isSteering
@@ -1458,7 +1458,7 @@ local function updateWindupModel(vehicle, state, spec, dt)
 
     if state.diffLockEngaged and state.windupStress >= 1.0 and not state._windupDamageLatched then
         if spec.systems.transmission.enabled then
-            vehicle:applyInstantDamageToSystem(RealisticMechanicalSystems.SYSTEMS.TRANSMISSION, C.WINDUP_INSTANT_DAMAGE, nil,
+            vehicle:wearSystemAtOnce(RealisticMechanicalSystems.SYSTEMS.TRANSMISSION, C.WINDUP_INSTANT_DAMAGE, nil,
                 RMS_Drivetrain.getIsWindupChosen(vehicle) and "windup" or nil)
             state._windupDamageLatched = true
             state.windupStress = 0.5
@@ -1797,7 +1797,7 @@ function RMS_Drivetrain.registerActionEvents(vehicle, isActiveForInputIgnoreSele
 
     local isActiveForInputWithAI = vehicle:getIsActiveForInput(false, true)
     if not isActiveForInputIgnoreSelection and not isActiveForInputWithAI then return end
-    if spec.isExcludedVehicle then return end
+    if spec.isUntracked then return end
 
     if getConfig().ENABLED and state.hasControl then
         if state.hasCenterDiff or not state.layoutAnalyzed then

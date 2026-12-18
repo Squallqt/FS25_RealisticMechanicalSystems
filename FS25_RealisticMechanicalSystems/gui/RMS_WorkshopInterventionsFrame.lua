@@ -9,20 +9,20 @@ local STATUS = RealisticMechanicalSystems.STATUS
 local nextStockRequestId = 0
 
 local ACTIONS = {
-    { service = STATUS.INSPECTION, label = "rms_ws_action_choice_inspection", icon = "rms_workshopActionIcon", slice = "gui.icon_vehicleDealer_search" },
-    { service = STATUS.MAINTENANCE, label = "rms_ws_action_choice_maintenance", icon = "rms_workshopMaintenanceActionIcon" },
-    { service = STATUS.REPAIR, label = "rms_ws_action_choice_repair", icon = "rms_workshopActionIcon", slice = "gui.contextAction_icon_repairAlert" },
-    { service = STATUS.OVERHAUL, label = "rms_ws_action_choice_overhaul", icon = "rms_workshopActionIcon", slice = "gui.icon_ingameMenu_options" },
-    { service = STATUS.REFILL, label = "rms_ws_action_choice_refill", icon = "rms_workshopOilActionIcon" },
-    { service = STATUS.BODYWORK, label = "rms_ws_action_choice_bodywork", icon = "rms_workshopActionIcon", slice = "gui.icon_vehicleDealer_machines" },
-    { service = STATUS.REMAP, label = "rms_ws_action_choice_remap", icon = "rms_workshopActionIcon", slice = "gui.storeAttribute_power" }
+    { service = STATUS.INSPECTION, label = "rms_garage_action_choice_inspection", icon = "rms_workshopActionIcon", slice = "gui.icon_vehicleDealer_search" },
+    { service = STATUS.MAINTENANCE, label = "rms_garage_action_choice_maintenance", icon = "rms_workshopMaintenanceActionIcon" },
+    { service = STATUS.REPAIR, label = "rms_garage_action_choice_repair", icon = "rms_workshopActionIcon", slice = "gui.contextAction_icon_repairAlert" },
+    { service = STATUS.OVERHAUL, label = "rms_garage_action_choice_overhaul", icon = "rms_workshopActionIcon", slice = "gui.icon_ingameMenu_options" },
+    { service = STATUS.REFILL, label = "rms_garage_action_choice_refill", icon = "rms_workshopOilActionIcon" },
+    { service = STATUS.BODYWORK, label = "rms_garage_action_choice_bodywork", icon = "rms_workshopActionIcon", slice = "gui.icon_vehicleDealer_machines" },
+    { service = STATUS.REMAP, label = "rms_garage_action_choice_remap", icon = "rms_workshopActionIcon", slice = "gui.storeAttribute_power" }
 }
 
 -- a line of the recap sheet in reference pixels
 local SHEET_WIDTH, SHEET_GAP = 348, 8
 local RECAP_FIGURES = {
-    { label = "rms_option_menu_duration_text", field = "duration" },
-    { label = "rms_ws_label_finish_time", field = "finish" }
+    { label = "rms_order_duration_text", field = "duration" },
+    { label = "rms_garage_label_finish_time", field = "finish" }
 }
 
 -- table geometry in reference pixels
@@ -42,8 +42,8 @@ local QUALITY_LAYOUTS = {
 local QUALITY_HEIGHTS = { [QUALITY_LAYOUTS.part] = 154, [QUALITY_LAYOUTS.filter] = 96, [QUALITY_LAYOUTS.bare] = 80 }
 local COLOR_ROW, COLOR_GAP = 77, 8
 local COVER_TEXTS = {
-    warranty = { price = "rms_option_menu_warranty_repair_text", fluids = "rms_fluid_warranty_covered" },
-    lease = { price = "rms_option_menu_lease_service_text", fluids = "rms_fluid_lease_covered" }
+    warranty = { price = "rms_order_warranty_repair_text", fluids = "rms_fluid_warranty_covered" },
+    lease = { price = "rms_order_lease_service_text", fluids = "rms_fluid_lease_covered" }
 }
 local FLAT_RATE_NAMED = { [STATUS.BODYWORK] = true, [STATUS.REMAP] = true }
 local QUOTE_WIDTH, QUOTE_LIST, QUOTE_ROW_WIDTH = 372, 166, 334
@@ -77,33 +77,33 @@ local LEGEND = {
 -- @return boolean isWarning true while a warning has no identified fault
 function RMS_WorkshopInterventionsFrame.getFaultStateText(vehicle)
     if RealisticMechanicalSystems.getHasUnidentifiedWarning(vehicle) then
-        return g_i18n:getText("rms_ws_info_warning_unidentified"), true
+        return g_i18n:getText("rms_garage_info_warning_unidentified"), true
     end
-    return g_i18n:getText("rms_ws_info_no_breakdowns"), false
+    return g_i18n:getText("rms_garage_info_no_breakdowns"), false
 end
 
 ---Says why an intervention has nothing to do here
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string workshopKind workshop
 -- @return string? text reason, nil when the intervention has work to do
 -- @return boolean isWarning true when the reason is a warning
-function RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceType, workshopType)
+function RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceKind, workshopKind)
     local R = RealisticMechanicalSystems
-    if serviceType == STATUS.REPAIR and #R.getRepairQueue(vehicle, R.REPAIR_TYPES.MEDIUM, workshopType) == 0
+    if serviceKind == STATUS.REPAIR and #R.getRepairQueue(vehicle, R.REPAIR_METHODS.MEDIUM, workshopKind) == 0
         and #R.getPreventiveParts(vehicle) == 0 then
         if #RMS_Utils.getRepairableBreakdownIds(vehicle) > 0 then
-            return g_i18n:getText("rms_ws_reason_repair_unselected"), false
+            return g_i18n:getText("rms_garage_reason_repair_unselected"), false
         end
         return RMS_WorkshopInterventionsFrame.getFaultStateText(vehicle)
-    elseif serviceType == STATUS.OVERHAUL and #RMS_Utils.getEligibleOverhaulSystems(vehicle) == 0 then
-        return g_i18n:getText("rms_ws_reason_overhaul_none"), false
-    elseif serviceType == STATUS.BODYWORK and workshopType == RealisticMechanicalSystems.WORKSHOP.MOBILE then
-        return g_i18n:getText("rms_ws_reason_bodywork_mobile"), false
-    elseif serviceType == STATUS.REFILL and not RMS_FluidWorkshop.getIsTopUpOffered(workshopType) then
-        return g_i18n:getText("rms_ws_reason_refill_dealer"), false
-    elseif serviceType == STATUS.REMAP then
-        local _, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopType)
+    elseif serviceKind == STATUS.OVERHAUL and #RMS_Utils.getEligibleOverhaulSystems(vehicle) == 0 then
+        return g_i18n:getText("rms_garage_reason_overhaul_none"), false
+    elseif serviceKind == STATUS.BODYWORK and workshopKind == RealisticMechanicalSystems.WORKSHOP.MOBILE then
+        return g_i18n:getText("rms_garage_reason_bodywork_mobile"), false
+    elseif serviceKind == STATUS.REFILL and not RMS_FluidWorkshop.getIsTopUpOffered(workshopKind) then
+        return g_i18n:getText("rms_garage_reason_refill_dealer"), false
+    elseif serviceKind == STATUS.REMAP then
+        local _, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopKind)
         if refusal ~= nil then
             return g_i18n:getText(RMS_FluidWorkshop.RESULT_TEXT_KEYS[RMS_FluidWorkshop.REMAP_REFUSALS[refusal]]), false
         end
@@ -113,14 +113,14 @@ end
 
 ---Tells whether the workshop never does an intervention, its card greyed
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string workshopKind workshop
 -- @return boolean isRefused true when the workshop never does it
-function RMS_WorkshopInterventionsFrame.getIsRefusedHere(vehicle, serviceType, workshopType)
-    if serviceType == STATUS.REPAIR or serviceType == STATUS.OVERHAUL or serviceType == STATUS.REMAP then
+function RMS_WorkshopInterventionsFrame.getIsRefusedHere(vehicle, serviceKind, workshopKind)
+    if serviceKind == STATUS.REPAIR or serviceKind == STATUS.OVERHAUL or serviceKind == STATUS.REMAP then
         return false
     end
-    return RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceType, workshopType) ~= nil
+    return RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceKind, workshopKind) ~= nil
 end
 
 local cloneTemplate = RMS_Utils.cloneTemplate
@@ -143,13 +143,13 @@ local function formatTorque(nm)
 end
 
 ---Formats the duration of a service, instant when the settings make it so
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
 -- @param float duration duration in hours
 -- @param function format formatter of a duration
 -- @return string text formatted duration
-local function formatServiceDuration(serviceType, duration, format)
-    if duration > 0 and RealisticMechanicalSystems.getIsServiceInstant(serviceType) then
-        return g_i18n:getText("rms_option_menu_duration_instant")
+local function formatServiceDuration(serviceKind, duration, format)
+    if duration > 0 and RealisticMechanicalSystems.getIsServiceInstant(serviceKind) then
+        return g_i18n:getText("rms_order_duration_instant")
     end
     return format(duration)
 end
@@ -176,7 +176,7 @@ local function getLostWarranty(vehicle, offer, isRestore)
     local lines = {}
     if offer.factoryTerm then
         local months, hours = vehicle:getWarrantyLimits()
-        table.insert(lines, { label = string.format(g_i18n:getText("rms_ws_warranty_terms"), months, g_i18n:formatNumber(hours, 0)) })
+        table.insert(lines, { label = string.format(g_i18n:getText("rms_garage_warranty_terms"), months, g_i18n:formatNumber(hours, 0)) })
     end
     local names, expiries = {}, {}
     for _, part in ipairs(isRestore and {} or offer.coveredParts) do
@@ -193,7 +193,7 @@ local function getLostWarranty(vehicle, offer, isRestore)
         table.insert(lines, { note = string.format(g_i18n:getText("rms_warranty_part"), expiry - vehicle.age) })
     end
     table.insert(lines, { note = g_i18n:getText(isRestore and "rms_remap_warranty_not_back" or "rms_remap_warranty_lost_detail") })
-    return { label = g_i18n:getText("rms_ws_warranty_title"), value = g_i18n:getText("rms_remap_warranty_lost"), isLoss = not isRestore,
+    return { label = g_i18n:getText("rms_garage_warranty_title"), value = g_i18n:getText("rms_remap_warranty_lost"), isLoss = not isRestore,
         lines = lines }
 end
 
@@ -230,7 +230,7 @@ function RMS_WorkshopInterventionsFrame:initialize(dialog)
         local row, slot = math.floor((index - 1) / SYSTEMS_PER_ROW), (index - 1) % SYSTEMS_PER_ROW
         card:setPosition(slot * (SYSTEM_WIDTH + SYSTEM_GAP) * self.unitX, -row * (SYSTEM_HEIGHT + SYSTEM_GAP) * self.unitY)
     end
-    self.qualityCards = cloneTemplate(self.qualityTemplate, #RealisticMechanicalSystems.PART_TYPES_ORDER)
+    self.qualityCards = cloneTemplate(self.qualityTemplate, #RealisticMechanicalSystems.PART_QUALITIES_ORDER)
     for index, card in ipairs(self.qualityCards) do
         card:setPosition((index - 1) * (QUALITY_WIDTH + QUALITY_GAP) * self.unitX, 0)
     end
@@ -300,35 +300,35 @@ end
 
 ---Opens on no order when the vehicle changes
 -- @param table vehicle vehicle
--- @param string? workshopType workshop, nil for the record alone
-function RMS_WorkshopInterventionsFrame:setVehicle(vehicle, workshopType)
+-- @param string? workshopKind workshop, nil for the record alone
+function RMS_WorkshopInterventionsFrame:setVehicle(vehicle, workshopKind)
     RMS_Chart.deleteDrawing(self.remapDrawing)
     self.remapDrawing, self.remapCurve = nil, nil
-    RMS_WorkshopInterventionsFrame:superClass().setVehicle(self, vehicle, workshopType)
-    self.serviceType, self.refusedService = nil, nil
+    RMS_WorkshopInterventionsFrame:superClass().setVehicle(self, vehicle, workshopKind)
+    self.serviceKind, self.refusedService = nil, nil
     self.stockQuote = nil
 end
 
 ---Opens an intervention, or says why it has nothing to do here
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
-function RMS_WorkshopInterventionsFrame:selectService(serviceType)
-    local vehicle, workshopType = self.vehicle, self.workshopType
-    self.serviceType, self.refusedService = nil, nil
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+function RMS_WorkshopInterventionsFrame:selectService(serviceKind)
+    local vehicle, workshopKind = self.vehicle, self.workshopKind
+    self.serviceKind, self.refusedService = nil, nil
     self.stockQuote = nil
-    if RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceType, workshopType) ~= nil then
-        self.refusedService = serviceType
+    if RMS_WorkshopInterventionsFrame.getUnavailableText(vehicle, serviceKind, workshopKind) ~= nil then
+        self.refusedService = serviceKind
         return
     end
-    local order = RMS_WorkshopOrders.ORDERS[serviceType]
-    self.serviceType = serviceType
-    self.choice = order.getDefaultChoice ~= nil and order.getDefaultChoice(vehicle, workshopType) or nil
+    local order = RMS_WorkshopOrders.ORDERS[serviceKind]
+    self.serviceKind = serviceKind
+    self.choice = order.getDefaultChoice ~= nil and order.getDefaultChoice(vehicle, workshopKind) or nil
     self.bodyworkColors = {}
-    if serviceType == STATUS.OVERHAUL then
-        self.optionTwo = RMS_Utils.getEligibleOverhaulSystems(vehicle)[1]
-    elseif serviceType == STATUS.MAINTENANCE or serviceType == STATUS.REPAIR then
-        self.optionTwo = RealisticMechanicalSystems.PART_TYPES.OEM
+    if serviceKind == STATUS.OVERHAUL then
+        self.secondChoice = RMS_Utils.getEligibleOverhaulSystems(vehicle)[1]
+    elseif serviceKind == STATUS.MAINTENANCE or serviceKind == STATUS.REPAIR then
+        self.secondChoice = RealisticMechanicalSystems.PART_QUALITIES.OEM
     else
-        self.optionTwo = nil
+        self.secondChoice = nil
     end
     self.resetScroll = true
 end
@@ -337,9 +337,9 @@ end
 -- @return string? choice method imposed
 -- @return string? quality part quality imposed
 function RMS_WorkshopInterventionsFrame:getImposed()
-    local order = RMS_WorkshopOrders.ORDERS[self.serviceType]
+    local order = RMS_WorkshopOrders.ORDERS[self.serviceKind]
     if order ~= nil and order.getImposed ~= nil then
-        return order.getImposed(self.vehicle, self.workshopType)
+        return order.getImposed(self.vehicle, self.workshopKind)
     end
 end
 
@@ -348,21 +348,21 @@ end
 -- @param string? choice choice of the order
 -- @return boolean isQuickFix true for a quick fix
 local function getIsQuickFix(frame, choice)
-    return frame.serviceType == STATUS.REPAIR and choice == RealisticMechanicalSystems.REPAIR_TYPES.LOW
+    return frame.serviceKind == STATUS.REPAIR and choice == RealisticMechanicalSystems.REPAIR_METHODS.LOW
 end
 
 ---Second option a choice of the open order sends
 -- @param string? choice choice of the order
--- @return string? optionTwo second option
+-- @return string? secondChoice second option
 function RMS_WorkshopInterventionsFrame:getOptionTwo(choice)
-    if self.serviceType == STATUS.OVERHAUL then
-        return choice == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL and self.optionTwo or "NONE"
-    elseif self.serviceType == STATUS.BODYWORK then
+    if self.serviceKind == STATUS.OVERHAUL then
+        return choice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL and self.secondChoice or "NONE"
+    elseif self.serviceKind == STATUS.BODYWORK then
         return choice == RMS_Bodywork.FULL and RMS_Bodywork.encodeColors(self.vehicle, self.bodyworkColors) or nil
     elseif getIsQuickFix(self, choice) then
         return "NONE"
-    elseif self.serviceType == STATUS.MAINTENANCE or self.serviceType == STATUS.REPAIR then
-        return self.optionTwo
+    elseif self.serviceKind == STATUS.MAINTENANCE or self.serviceKind == STATUS.REPAIR then
+        return self.secondChoice
     end
     return nil
 end
@@ -372,22 +372,22 @@ end
 function RMS_WorkshopInterventionsFrame:refresh(state)
     self.state = state
     self.statusBar:setStatus(state)
-    if self.serviceType ~= nil and RMS_WorkshopInterventionsFrame.getUnavailableText(self.vehicle, self.serviceType, self.workshopType) ~= nil then
-        self:selectService(self.serviceType)
+    if self.serviceKind ~= nil and RMS_WorkshopInterventionsFrame.getUnavailableText(self.vehicle, self.serviceKind, self.workshopKind) ~= nil then
+        self:selectService(self.serviceKind)
     end
     self:updateActions()
-    local hasOrder = self.serviceType ~= nil and not state.isUnderService
-    self.readyPanel:setVisible(not hasOrder and not state.isUnderService)
-    self.progressPanel:setVisible(state.isUnderService)
-    self.remapPanel:setVisible(hasOrder and self.serviceType == STATUS.REMAP)
-    self.orderScroll:setVisible(hasOrder and self.serviceType ~= STATUS.REMAP)
+    local hasOrder = self.serviceKind ~= nil and not state.isInWorkshop
+    self.readyPanel:setVisible(not hasOrder and not state.isInWorkshop)
+    self.progressPanel:setVisible(state.isInWorkshop)
+    self.remapPanel:setVisible(hasOrder and self.serviceKind == STATUS.REMAP)
+    self.orderScroll:setVisible(hasOrder and self.serviceKind ~= STATUS.REMAP)
     self.orderSliderBox:setVisible(false)
-    self.startButton:setVisible(hasOrder or self.refusedService ~= nil and not state.isUnderService)
-    if state.isUnderService then
+    self.startButton:setVisible(hasOrder or self.refusedService ~= nil and not state.isInWorkshop)
+    if state.isInWorkshop then
         self:updateProgress()
     elseif not hasOrder then
         self:updateReady()
-    elseif self.serviceType == STATUS.REMAP then
+    elseif self.serviceKind == STATUS.REMAP then
         self:updateRemap()
     else
         self:updateOrder()
@@ -398,16 +398,16 @@ end
 ---Selects the open choice, greys the ones this workshop refuses
 function RMS_WorkshopInterventionsFrame:updateActions()
     for index, button in ipairs(self.actionButtons) do
-        local serviceType = ACTIONS[index].service
-        local isRefused = RMS_WorkshopInterventionsFrame.getIsRefusedHere(self.vehicle, serviceType, self.workshopType)
+        local serviceKind = ACTIONS[index].service
+        local isRefused = RMS_WorkshopInterventionsFrame.getIsRefusedHere(self.vehicle, serviceKind, self.workshopKind)
         local suffix = isRefused and "Refused" or ""
         button:applyProfile("rms_workshopActionChoice" .. suffix, true)
         button:getDescendantByName("background"):applyProfile("rms_workshopActionBg" .. suffix, true)
         local icon = button:getDescendantByName("icon")
         icon:setImageColor(nil, unpack(isRefused and RMS_Utils.COLOR.DISABLED or RMS_Utils.COLOR.HIGHLIGHT))
         icon:setImageColor(GuiOverlay.STATE_SELECTED, unpack(isRefused and RMS_Utils.COLOR.DISABLED or RMS_Utils.COLOR.MAIN_DARK))
-        button:setDisabled(not self.state.isOpen or self.state.isUnderService)
-        button:setSelected(not self.state.isUnderService and (self.serviceType == serviceType or self.refusedService == serviceType))
+        button:setDisabled(not self.state.isOpen or self.state.isInWorkshop)
+        button:setSelected(not self.state.isInWorkshop and (self.serviceKind == serviceKind or self.refusedService == serviceKind))
         RMS_Utils.centerActionContent(button)
     end
     self.actionButtons[1].parent:invalidateLayout()
@@ -417,25 +417,25 @@ end
 function RMS_WorkshopInterventionsFrame:updateReady()
     local text, isWarning = nil, false
     if self.refusedService ~= nil then
-        text, isWarning = RMS_WorkshopInterventionsFrame.getUnavailableText(self.vehicle, self.refusedService, self.workshopType)
+        text, isWarning = RMS_WorkshopInterventionsFrame.getUnavailableText(self.vehicle, self.refusedService, self.workshopKind)
     end
-    local titleKeys = { [STATUS.REPAIR] = "rms_ws_action_choice_repair", [STATUS.OVERHAUL] = "rms_ws_overhaul_unavailable",
-        [STATUS.BODYWORK] = "rms_ws_action_choice_bodywork", [STATUS.REFILL] = "rms_ws_action_choice_refill",
+    local titleKeys = { [STATUS.REPAIR] = "rms_garage_action_choice_repair", [STATUS.OVERHAUL] = "rms_garage_overhaul_unavailable",
+        [STATUS.BODYWORK] = "rms_garage_action_choice_bodywork", [STATUS.REFILL] = "rms_garage_action_choice_refill",
         [STATUS.REMAP] = "rms_remap_unavailable" }
     local isRefusedHere = self.refusedService ~= nil
-        and RMS_WorkshopInterventionsFrame.getIsRefusedHere(self.vehicle, self.refusedService, self.workshopType)
+        and RMS_WorkshopInterventionsFrame.getIsRefusedHere(self.vehicle, self.refusedService, self.workshopKind)
     local isClosed = self.refusedService == nil and not self.state.isOpen
     if isClosed then
-        text = string.format(g_i18n:getText("rms_ws_status_closed_hint"), RMS_Utils.formatFinishTime(RMS_Config.WORKSHOPS.OPENING_HOUR),
-            RMS_Utils.formatFinishTime(RMS_Config.WORKSHOPS.CLOSING_HOUR))
+        text = string.format(g_i18n:getText("rms_garage_status_closed_hint"), RMS_Utils.describeFinish(RMS_Config.WORKSHOPS.OPENING_HOUR),
+            RMS_Utils.describeFinish(RMS_Config.WORKSHOPS.CLOSING_HOUR))
     end
     self.readyIcon:setImageColor(nil, unpack((isRefusedHere or isClosed) and RMS_Utils.COLOR.DISABLED or RMS_Utils.COLOR.HIGHLIGHT))
-    self.readyTitle:setText(g_i18n:getText(titleKeys[self.refusedService] or isClosed and "rms_ws_status_closed" or "rms_ws_status_ready_title"))
-    self.readyHint:setText(text or g_i18n:getText("rms_ws_status_ready_hint"))
+    self.readyTitle:setText(g_i18n:getText(titleKeys[self.refusedService] or isClosed and "rms_garage_status_closed" or "rms_garage_status_ready_title"))
+    self.readyHint:setText(text or g_i18n:getText("rms_garage_status_ready_hint"))
     self.readyHint:setTextColor(unpack(isWarning and RMS_Breakdowns.COLORS.WARNING or self.readyHintColor))
     self.startButton:setDisabled(true)
-    self:writeRecap({ type = g_i18n:getText(self.state.isOpen and "rms_ws_status_open" or "rms_ws_status_closed"),
-        options = g_i18n:getText(self.workshopType), isRefused = self.refusedService ~= nil })
+    self:writeRecap({ type = g_i18n:getText(self.state.isOpen and "rms_garage_status_open" or "rms_garage_status_closed"),
+        options = g_i18n:getText(self.workshopKind), isRefused = self.refusedService ~= nil })
 end
 
 ---Writes the running intervention and what it costs
@@ -443,30 +443,30 @@ function RMS_WorkshopInterventionsFrame:updateProgress()
     local vehicle = self.vehicle
     local spec = vehicle.spec_RealisticMechanicalSystems
     local options = {}
-    if spec.currentState == STATUS.OVERHAUL and spec.serviceOptionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-        table.insert(options, RMS_Utils.formatOverhaulSystems(vehicle, spec.serviceOptionTwo))
+    if spec.currentState == STATUS.OVERHAUL and spec.serviceChoice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL then
+        table.insert(options, RMS_Utils.formatOverhaulSystems(vehicle, spec.serviceDetail))
     else
-        if spec.serviceOptionOne ~= nil and spec.serviceOptionOne ~= "NONE" then
-            table.insert(options, RMS_Utils.formatServiceOption(vehicle, spec.currentState, spec.serviceOptionOne, spec.workshopType))
+        if spec.serviceChoice ~= nil and spec.serviceChoice ~= "NONE" then
+            table.insert(options, RMS_Utils.formatServiceOption(vehicle, spec.currentState, spec.serviceChoice, spec.workshopKind))
         end
-        if spec.currentState ~= STATUS.BODYWORK and spec.serviceOptionTwo ~= nil and spec.serviceOptionTwo ~= "NONE" then
-            table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, spec.serviceOptionTwo)))
+        if spec.currentState ~= STATUS.BODYWORK and spec.serviceDetail ~= nil and spec.serviceDetail ~= "NONE" then
+            table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, spec.serviceDetail)))
         end
     end
     local optionText = #options > 0 and table.concat(options, " · ") or "-"
     self.progressName:setText(RMS_Utils.formatServiceState(spec.currentState))
     self.progressDetail:setText(optionText)
     self:writeRecap({ type = RMS_Utils.formatServiceState(spec.currentState), options = optionText,
-        priceLabel = g_i18n:getText("rms_ws_label_committed_cost"), price = g_i18n:formatMoney(spec.pendingServicePrice, 0, true, false),
-        finish = RMS_Utils.formatFinishTime(vehicle:getServiceFinishTime()),
-        quote = self:getServiceQuote(spec.currentState, spec.serviceOptionOne, spec.serviceOptionTwo, spec.pendingServiceInvoice,
-            spec.workshopType, spec.serviceReadsFaultCodes) })
+        priceLabel = g_i18n:getText("rms_garage_label_committed_cost"), price = g_i18n:formatMoney(spec.agreedPrice, 0, true, false),
+        finish = RMS_Utils.describeFinish(vehicle:getWorkshopFinishTime()),
+        quote = self:getServiceQuote(spec.currentState, spec.serviceChoice, spec.serviceDetail, spec.pendingServiceInvoice,
+            spec.workshopKind, spec.serviceReadsFaultCodes) })
 end
 
 ---Draws the progress of the running intervention
 function RMS_WorkshopInterventionsFrame:onDrawProgressRing()
     local spec = self.vehicle.spec_RealisticMechanicalSystems
-    local ratio = spec.pendingProgressTotalTime > 0 and math.clamp(spec.pendingProgressElapsedTime / spec.pendingProgressTotalTime, 0, 1) or 0
+    local ratio = spec.serviceWorkTime > 0 and math.clamp(spec.serviceWorkDone / spec.serviceWorkTime, 0, 1) or 0
     local percent = math.floor(ratio * 100)
     if percent ~= self.drawnPercent then
         self.drawnPercent = percent
@@ -477,29 +477,29 @@ end
 
 ---Writes every part of the order the open intervention shows
 function RMS_WorkshopInterventionsFrame:updateOrder()
-    local vehicle, workshopType, serviceType = self.vehicle, self.workshopType, self.serviceType
-    local order = RMS_WorkshopOrders.ORDERS[serviceType]
+    local vehicle, workshopKind, serviceKind = self.vehicle, self.workshopKind, self.serviceKind
+    local order = RMS_WorkshopOrders.ORDERS[serviceKind]
     self.choices = order.getChoices ~= nil and order.getChoices(vehicle) or {}
-    if #self.choices > 0 and RMS_Utils.getKeyByValue(self.choices, self.choice) == nil then
+    if #self.choices > 0 and RMS_Utils.getEnumKey(self.choices, self.choice) == nil then
         self.choice = self.choices[1]
     end
-    if order.isChoiceLocked ~= nil and order.isChoiceLocked(vehicle, self.choice, workshopType) then
-        self.choice = order.getDefaultChoice(vehicle, workshopType)
+    if order.isChoiceLocked ~= nil and order.isChoiceLocked(vehicle, self.choice, workshopKind) then
+        self.choice = order.getDefaultChoice(vehicle, workshopKind)
     end
     local imposedChoice, imposedQuality = self:getImposed()
-    self.choice, self.optionTwo = imposedChoice or self.choice, imposedQuality or self.optionTwo
-    if serviceType == STATUS.OVERHAUL then
+    self.choice, self.secondChoice = imposedChoice or self.choice, imposedQuality or self.secondChoice
+    if serviceKind == STATUS.OVERHAUL then
         local eligible, kept = RMS_Utils.getEligibleOverhaulSystems(vehicle), {}
-        for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(self.optionTwo)) do
-            if RMS_Utils.getKeyByValue(eligible, name) ~= nil then
+        for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(self.secondChoice)) do
+            if RMS_Utils.getEnumKey(eligible, name) ~= nil then
                 table.insert(kept, name)
             end
         end
-        self.optionTwo = table.concat(kept, ",")
+        self.secondChoice = table.concat(kept, ",")
     end
-    local optionTwo = self:getOptionTwo(self.choice)
+    local secondChoice = self:getOptionTwo(self.choice)
     local hasTable = #self.choices > 0
-    local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, self.dialog.sellingPoint)
+    local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopKind, self.dialog.sellingPoint)
     self.readsCodes = diagnosticRefusal == nil
 
     self.prompt:setVisible(order.promptKey ~= nil)
@@ -514,40 +514,40 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
     if order.footerKeys ~= nil then
         self.footer:setText(g_i18n:getText(order.footerKeys[1]) .. " " .. g_i18n:getText(order.footerKeys[2]))
     end
-    local isAllowed = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, self.choice, optionTwo, diagnosticRefusal)
-    local refusalKey = isAllowed and order.getRefusalKey ~= nil and order.getRefusalKey(vehicle, workshopType, self.choice) or nil
+    local isAllowed = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceKind, workshopKind, self.choice, secondChoice, diagnosticRefusal)
+    local refusalKey = isAllowed and order.getRefusalKey ~= nil and order.getRefusalKey(vehicle, workshopKind, self.choice) or nil
     self.restriction:setVisible(not isAllowed or refusalKey ~= nil)
     self.restriction:setText(not isAllowed
-        and RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceType, workshopType, self.choice, optionTwo, diagnosticRefusal)
+        and RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceKind, workshopKind, self.choice, secondChoice, diagnosticRefusal)
         or refusalKey ~= nil and g_i18n:getText(refusalKey) or "")
 
     self:updateSecondOption(order)
     self:updateRefill()
     self:updateColors()
 
-    local coverKey = RMS_WorkshopOrders.getCoverKey(vehicle, serviceType, self.choice, optionTwo, workshopType)
-    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceType, workshopType, self.choice, optionTwo)
-    local duration = vehicle:getServiceDuration(serviceType, self.choice, optionTwo, workshopType)
+    local coverKey = RMS_WorkshopOrders.getCoverKey(vehicle, serviceKind, self.choice, secondChoice, workshopKind)
+    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceKind, workshopKind, self.choice, secondChoice)
+    local duration = vehicle:getWorkshopDuration(serviceKind, self.choice, secondChoice, workshopKind)
     local priceText = formatPrice(price, coverKey)
-    local typeText = RMS_Utils.formatServiceState(serviceType)
-    if serviceType == STATUS.REFILL then
+    local typeText = RMS_Utils.formatServiceState(serviceKind)
+    if serviceKind == STATUS.REFILL then
         typeText = g_i18n:getText("rms_fluid_refill_work_order")
     end
-    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, self.choice, optionTwo)
+    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, self.choice, secondChoice)
     self:writeRecap({
         type = typeText,
-        options = self:getRecapOptions(optionTwo),
+        options = self:getRecapOptions(secondChoice),
         price = priceText,
-        duration = formatServiceDuration(serviceType, duration, RMS_Utils.formatShortDuration),
-        finish = RMS_Utils.formatFinishTime(vehicle:getServiceFinishTime(serviceType, self.choice, optionTwo, workshopType)),
-        quote = self:getQuote(optionTwo, coverKey, requirements)
+        duration = formatServiceDuration(serviceKind, duration, RMS_Utils.formatShortDuration),
+        finish = RMS_Utils.describeFinish(vehicle:getWorkshopFinishTime(serviceKind, self.choice, secondChoice, workshopKind)),
+        quote = self:getQuote(secondChoice, coverKey, requirements)
     })
 
-    local isValid = self.choice ~= nil or (serviceType == STATUS.REFILL and #requirements > 0)
-    if serviceType == STATUS.OVERHAUL then
-        isValid = RMS_Utils.getIsOverhaulUseful(vehicle, self.choice, optionTwo)
-    elseif serviceType == STATUS.BODYWORK then
-        isValid = RMS_Bodywork.isAllowed(vehicle, workshopType, self.choice, optionTwo)
+    local isValid = self.choice ~= nil or (serviceKind == STATUS.REFILL and #requirements > 0)
+    if serviceKind == STATUS.OVERHAUL then
+        isValid = RMS_Utils.getIsOverhaulUseful(vehicle, self.choice, secondChoice)
+    elseif serviceKind == STATUS.BODYWORK then
+        isValid = RMS_Bodywork.isAllowed(vehicle, workshopKind, self.choice, secondChoice)
     end
     self.startButton:setDisabled(not isValid or not isAllowed or not self.state.isOpen or price == nil
         or self.hasStockShortage or self.isStockPending)
@@ -593,12 +593,12 @@ end
 function RMS_WorkshopInterventionsFrame:updateTable(order)
     local vehicle, choices = self.vehicle, self.choices
     local ux, uy = self.unitX, self.unitY
-    local rows = order.getRows(vehicle, self.workshopType, self.optionTwo, self.readsCodes)
+    local rows = order.getRows(vehicle, self.workshopKind, self.secondChoice, self.readsCodes)
     local header = HEADER + (order.getFrequency ~= nil and FREQUENCY or 0)
     local height = header + #rows * ROW + BOTTOM
     self.optionTable:setSize(self.tableWidth * ux, height * uy)
 
-    local corner = order.getCorner(vehicle, self.workshopType)
+    local corner = order.getCorner(vehicle, self.workshopKind)
     self.cornerLabel:setText(g_i18n:getText(corner.label))
     self.cornerName:setText(corner.name)
     self.cornerName:setTextColor(unpack(corner.isWarning and RMS_Breakdowns.COLORS.WARNING or corner.isHighlight and self.cornerNameColor
@@ -637,13 +637,13 @@ function RMS_WorkshopInterventionsFrame:updateTable(order)
         button:setVisible(choice ~= nil)
         if choice ~= nil then
             local isLocked = imposedChoice ~= nil and choice ~= imposedChoice
-                or order.isChoiceLocked ~= nil and order.isChoiceLocked(vehicle, choice, self.workshopType)
+                or order.isChoiceLocked ~= nil and order.isChoiceLocked(vehicle, choice, self.workshopKind)
             button:setDisabled(isLocked)
-            local optionTwo = self:getOptionTwo(choice)
-            local hasWork = self.serviceType ~= STATUS.OVERHAUL or RMS_Utils.getIsOverhaulUseful(vehicle, choice, optionTwo)
-            local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, self.serviceType, self.workshopType, choice, optionTwo)
-            local duration = vehicle:getServiceDuration(self.serviceType, choice, optionTwo, self.workshopType)
-            local badgeKey = order.getBadge ~= nil and order.getBadge(vehicle, choice, optionTwo, self.workshopType) or nil
+            local secondChoice = self:getOptionTwo(choice)
+            local hasWork = self.serviceKind ~= STATUS.OVERHAUL or RMS_Utils.getIsOverhaulUseful(vehicle, choice, secondChoice)
+            local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, self.serviceKind, self.workshopKind, choice, secondChoice)
+            local duration = vehicle:getWorkshopDuration(self.serviceKind, choice, secondChoice, self.workshopKind)
+            local badgeKey = order.getBadge ~= nil and order.getBadge(vehicle, choice, secondChoice, self.workshopKind) or nil
             button:setPosition((LABEL_WIDTH + COLUMN_GAP + (column - 1) * (width + COLUMN_GAP)) * ux, 0)
             button:setSize(width * ux, height * uy)
             button:setSelected(choice == self.choice)
@@ -662,7 +662,7 @@ function RMS_WorkshopInterventionsFrame:updateTable(order)
                 name = order.getColumnName ~= nil and order.getColumnName(vehicle, choice) or g_i18n:getText(choice),
                 frequency = order.getFrequency ~= nil and order.getFrequency(vehicle, choice, choices) or "",
                 price = price ~= nil and not isLocked and hasWork and g_i18n:formatMoney(price, 0, true, false) or "-",
-                duration = not isLocked and hasWork and formatServiceDuration(self.serviceType, duration, RMS_Utils.formatShortDuration) or ""
+                duration = not isLocked and hasWork and formatServiceDuration(self.serviceKind, duration, RMS_Utils.formatShortDuration) or ""
             }
             for name, text in pairs(texts) do
                 local element = button:getDescendantByName(name)
@@ -692,9 +692,9 @@ end
 -- @param table order order of RMS_WorkshopOrders.ORDERS
 function RMS_WorkshopInterventionsFrame:updateSecondOption(order)
     local vehicle = self.vehicle
-    local isPartial = self.serviceType == STATUS.OVERHAUL and self.choice == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
+    local isPartial = self.serviceKind == STATUS.OVERHAUL and self.choice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL
     local hasQualities = order.qualityPromptKey ~= nil and not getIsQuickFix(self, self.choice)
-        and (self.serviceType ~= STATUS.REPAIR or RMS_WorkshopOrders.getRepairFitsParts(vehicle))
+        and (self.serviceKind ~= STATUS.REPAIR or RMS_WorkshopOrders.getRepairFitsParts(vehicle))
     local promptKey = hasQualities and order.qualityPromptKey or isPartial and order.systemPromptKey or nil
     self.secondPrompt:setVisible(promptKey ~= nil)
     self.secondPrompt:setText(promptKey ~= nil and g_i18n:getText(promptKey) or "")
@@ -703,18 +703,18 @@ function RMS_WorkshopInterventionsFrame:updateSecondOption(order)
 
     if isPartial then
         local systems, eligible = RMS_Utils.getOverhaulSystems(vehicle), RMS_Utils.getEligibleOverhaulSystems(vehicle)
-        local chosen = RMS_Utils.getOverhaulSystemNames(self.optionTwo)
+        local chosen = RMS_Utils.getOverhaulSystemNames(self.secondChoice)
         self.systemValues = systems
         local rowCount = math.ceil(#systems / SYSTEMS_PER_ROW)
         for index, card in ipairs(self.systemCards) do
             local system = systems[index]
-            local isEligible = system ~= nil and RMS_Utils.getKeyByValue(eligible, system) ~= nil
+            local isEligible = system ~= nil and RMS_Utils.getEnumKey(eligible, system) ~= nil
             card:setVisible(system ~= nil)
             card:setDisabled(system ~= nil and not isEligible)
-            card:setSelected(system ~= nil and RMS_Utils.getKeyByValue(chosen, system) ~= nil)
+            card:setSelected(system ~= nil and RMS_Utils.getEnumKey(chosen, system) ~= nil)
             card:getDescendantByName("name"):setText(system ~= nil and g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, system)) or "")
-            card:getDescendantByName("price"):setText(isEligible and g_i18n:formatMoney(vehicle:getServicePrice(STATUS.OVERHAUL,
-                RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL, system, self.workshopType), 0, true, false) or "")
+            card:getDescendantByName("price"):setText(isEligible and g_i18n:formatMoney(vehicle:getWorkshopPrice(STATUS.OVERHAUL,
+                RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL, system, self.workshopKind), 0, true, false) or "")
         end
         self.systemRow:setSize(nil, (rowCount * SYSTEM_HEIGHT + (rowCount - 1) * SYSTEM_GAP) * self.unitY)
     end
@@ -728,54 +728,54 @@ end
 -- @param string quality part quality
 -- @return table? info card, nil without a used part offered
 local function getQualityPartInfo(frame, quality)
-    local R, vehicle, workshopType = RealisticMechanicalSystems, frame.vehicle, frame.workshopType
-    local OEM = R.PART_TYPES.OEM
-    local newPart = g_i18n:getText("rms_ws_quality_new_part")
-    if vehicle:isWarrantyRepairCovered(workshopType) then
-        local monthsLeft = RMS_WorkshopOrders.getPartWarrantyMonthsLeft(vehicle, workshopType)
+    local R, vehicle, workshopKind = RealisticMechanicalSystems, frame.vehicle, frame.workshopKind
+    local OEM = R.PART_QUALITIES.OEM
+    local newPart = g_i18n:getText("rms_garage_quality_new_part")
+    if vehicle:getIsWarrantyCovered(workshopKind) then
+        local monthsLeft = RMS_WorkshopOrders.getPartWarrantyMonthsLeft(vehicle, workshopKind)
         return { origin = newPart, isCovered = true, wear = 0,
-            warranty = monthsLeft < math.huge and string.format(g_i18n:getText("rms_ws_quality_part_warranty"), monthsLeft)
-                or g_i18n:getText("rms_ws_quality_factory_warranty") }
+            warranty = monthsLeft < math.huge and string.format(g_i18n:getText("rms_garage_quality_part_warranty"), monthsLeft)
+                or g_i18n:getText("rms_garage_quality_factory_warranty") }
     end
-    local minimum, maximum, count, guaranteed = R.getUsedPartOfferSummary(vehicle, frame.choice, workshopType)
+    local minimum, maximum, count, guaranteed = R.getUsedPartOfferSummary(vehicle, frame.choice, workshopKind)
     if count == 0 then
         return nil
     end
     local isHonoured = vehicle.propertyState ~= VehiclePropertyState.LEASED and not vehicle.spec_RealisticMechanicalSystems.warrantyVoided
     local isFactoryRunning = isHonoured and R.getIsWithinWarrantyLimits(vehicle)
-    local info = { origin = newPart, warranty = "rms_ws_quality_no_warranty", isCovered = false, wear = 0 }
-    if quality == R.PART_TYPES.USED then
-        info.origin = minimum == maximum and string.format(g_i18n:getText("rms_ws_quality_donor"), minimum)
-            or string.format(g_i18n:getText("rms_ws_quality_donors"), minimum, maximum)
+    local info = { origin = newPart, warranty = "rms_garage_quality_no_warranty", isCovered = false, wear = 0 }
+    if quality == R.PART_QUALITIES.USED then
+        info.origin = minimum == maximum and string.format(g_i18n:getText("rms_garage_quality_donor"), minimum)
+            or string.format(g_i18n:getText("rms_garage_quality_donors"), minimum, maximum)
         info.wear = maximum / RMS_Config.MACHINE.LIFE_METER_HOURS
         if guaranteed == count then
-            info.warranty, info.isCovered = "rms_ws_quality_used_warranty", true
+            info.warranty, info.isCovered = "rms_garage_quality_used_warranty", true
         elseif guaranteed > 0 then
-            info.warranty = "rms_ws_quality_partial_warranty"
+            info.warranty = "rms_garage_quality_partial_warranty"
         end
     elseif quality == OEM then
         local hasPart = false
-        for _, line in ipairs(vehicle:getRepairPriceLines(frame.choice, quality, workshopType)) do
-            hasPart = hasPart or not line.warranty and RMS_Consumables.getFilterOfBreakdown(line.breakdownId) == nil
+        for _, line in ipairs(vehicle:getRepairPriceLines(frame.choice, quality, workshopKind)) do
+            hasPart = hasPart or not line.warranty and RMS_Consumables.getFilterOfBreakdown(line.faultId) == nil
         end
-        if hasPart and isHonoured and workshopType == R.WORKSHOP.DEALER then
-            info.warranty, info.isCovered = "rms_ws_quality_oem_warranty", true
+        if hasPart and isHonoured and workshopKind == R.WORKSHOP.DEALER then
+            info.warranty, info.isCovered = "rms_garage_quality_oem_warranty", true
         elseif hasPart and isFactoryRunning then
-            info.warranty, info.isCovered = "rms_ws_quality_factory_warranty", true
+            info.warranty, info.isCovered = "rms_garage_quality_factory_warranty", true
         end
     end
-    if isFactoryRunning and (quality ~= OEM or info.warranty ~= "rms_ws_quality_factory_warranty") then
+    if isFactoryRunning and (quality ~= OEM or info.warranty ~= "rms_garage_quality_factory_warranty") then
         info.isFactoryKept = quality == OEM
-        info.factory = g_i18n:getText(quality == OEM and "rms_ws_quality_factory_kept" or "rms_ws_quality_factory_lost")
+        info.factory = g_i18n:getText(quality == OEM and "rms_garage_quality_factory_kept" or "rms_garage_quality_factory_lost")
     end
     info.warranty = g_i18n:getText(info.warranty)
     return info
 end
 
 local FILTER_DEFECT_KEYS = {
-    [RealisticMechanicalSystems.PART_TYPES.USED] = "rms_ws_quality_filter_often",
-    [RealisticMechanicalSystems.PART_TYPES.AFTERMARKET] = "rms_ws_quality_filter_sometimes",
-    [RealisticMechanicalSystems.PART_TYPES.OEM] = "rms_ws_quality_filters_sound"
+    [RealisticMechanicalSystems.PART_QUALITIES.USED] = "rms_garage_quality_filter_often",
+    [RealisticMechanicalSystems.PART_QUALITIES.AFTERMARKET] = "rms_garage_quality_filter_sometimes",
+    [RealisticMechanicalSystems.PART_QUALITIES.OEM] = "rms_garage_quality_filters_sound"
 }
 
 ---Returns the card of a filter quality: how often a filter of it is defective
@@ -791,16 +791,16 @@ end
 
 ---Writes the part quality cards of a maintenance or a repair
 function RMS_WorkshopInterventionsFrame:updateQualities()
-    local vehicle, serviceType = self.vehicle, self.serviceType
-    local OEM = RealisticMechanicalSystems.PART_TYPES.OEM
+    local vehicle, serviceKind = self.vehicle, self.serviceKind
+    local OEM = RealisticMechanicalSystems.PART_QUALITIES.OEM
     local _, imposedQuality = self:getImposed()
     local prices = {}
-    for _, quality in ipairs(RealisticMechanicalSystems.PART_TYPES_ORDER) do
-        prices[quality] = RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceType, self.workshopType, self.choice, quality)
+    for _, quality in ipairs(RealisticMechanicalSystems.PART_QUALITIES_ORDER) do
+        prices[quality] = RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceKind, self.workshopKind, self.choice, quality)
     end
-    local isRepair = serviceType == STATUS.REPAIR
+    local isRepair = serviceKind == STATUS.REPAIR
     local infos, layouts, height = {}, {}, 0
-    for index, quality in ipairs(RealisticMechanicalSystems.PART_TYPES_ORDER) do
+    for index, quality in ipairs(RealisticMechanicalSystems.PART_QUALITIES_ORDER) do
         local isLocked = imposedQuality ~= nil and quality ~= imposedQuality
         if isRepair then
             infos[index] = not isLocked and getQualityPartInfo(self, quality) or nil
@@ -813,23 +813,23 @@ function RMS_WorkshopInterventionsFrame:updateQualities()
     end
     self.qualityRow:setSize(nil, height * self.unitY)
     for index, card in ipairs(self.qualityCards) do
-        local quality = RealisticMechanicalSystems.PART_TYPES_ORDER[index]
+        local quality = RealisticMechanicalSystems.PART_QUALITIES_ORDER[index]
         local isLocked = imposedQuality ~= nil and quality ~= imposedQuality
         local price = not isLocked and prices[quality] or nil
         local delta = ""
         if quality == OEM then
-            delta = g_i18n:getText("rms_ws_quality_reference")
+            delta = g_i18n:getText("rms_garage_quality_reference")
         elseif price ~= nil and prices[OEM] ~= nil and math.abs(price - prices[OEM]) >= 0.5 then
             local gap = price - prices[OEM]
-            delta = string.format(g_i18n:getText("rms_ws_quality_delta"), (gap < 0 and "-" or "+") .. g_i18n:formatMoney(math.abs(gap), 0, true, false))
+            delta = string.format(g_i18n:getText("rms_garage_quality_delta"), (gap < 0 and "-" or "+") .. g_i18n:formatMoney(math.abs(gap), 0, true, false))
         end
         local info, layout = infos[index], layouts[index]
         card:setSize(nil, height * self.unitY)
         card:getDescendantByName("frame"):setSize(nil, height * self.unitY)
         RMS_Utils.insetCardBackground(card)
-        card:setSelected(quality == self.optionTwo)
+        card:setSelected(quality == self.secondChoice)
         card:setDisabled(isLocked)
-        card:getDescendantByName("name"):setText(g_i18n:getText(serviceType == STATUS.MAINTENANCE and RMS_FluidWorkshop.getConsumableQualityKey(quality)
+        card:getDescendantByName("name"):setText(g_i18n:getText(serviceKind == STATUS.MAINTENANCE and RMS_FluidWorkshop.getConsumableQualityKey(quality)
             or RMS_Utils.getSystemLabel(vehicle, quality)))
         card:getDescendantByName("price"):setText(price ~= nil and g_i18n:formatMoney(price, 0, true, false) or "-")
         for name, top in pairs(layout) do
@@ -859,7 +859,7 @@ function RMS_WorkshopInterventionsFrame:updateQualities()
                 local condition = 1 - info.wear
                 local ideal, high, mid, low = unpack(RMS_Utils.CONDITION_LEVELS)
                 wearElement:setText(string.format("%d%%", math.floor(info.wear * 100 + 0.5)))
-                wearElement:setTextColor(RMS_Utils.getValueColor(condition, ideal, high, mid, low, false))
+                wearElement:setTextColor(RMS_Utils.getScaleColor(condition, ideal, high, mid, low, false))
                 gauge.color = { RMS_Utils.getGaugeColor(condition, ideal, high, mid, low, false) }
                 gauge.gaugeWidth = gauge.gaugeWidth or gauge.size[1]
                 gauge:setSize(math.clamp(info.wear, QUALITY_GAUGE_MIN, 1) * gauge.gaugeWidth, nil)
@@ -870,9 +870,9 @@ end
 
 ---Writes the fluids a top up adds
 function RMS_WorkshopInterventionsFrame:updateRefill()
-    local isRefill = self.serviceType == STATUS.REFILL
+    local isRefill = self.serviceKind == STATUS.REFILL
     local vehicle = self.vehicle
-    local requirements = isRefill and RMS_FluidWorkshop.getTransactionRequirements(vehicle, STATUS.REFILL, self.workshopType, nil, nil) or {}
+    local requirements = isRefill and RMS_FluidWorkshop.getTransactionRequirements(vehicle, STATUS.REFILL, self.workshopKind, nil, nil) or {}
     local litersByCircuit = RMS_Fluids.getRequiredLitersByCircuit(requirements)
     local hasRequirements = next(litersByCircuit) ~= nil
     local unit = g_i18n:getText("unit_literShort")
@@ -887,7 +887,7 @@ function RMS_WorkshopInterventionsFrame:updateRefill()
         if liters > RMS_Fluids.EPSILON then
             local capacity, current = RMS_Fluids.getCapacity(vehicle, circuit), RMS_Fluids.getLiters(vehicle, circuit)
             row:getDescendantByName("name"):setText(g_i18n:getText(RMS_Fluids.getCircuitTextKey(vehicle, circuit)))
-            row:getDescendantByName("level"):setText(string.format(g_i18n:getText("rms_inspection_fluid_quantity_format"),
+            row:getDescendantByName("level"):setText(string.format(g_i18n:getText("rms_footcheck_fluid_quantity_format"),
                 RMS_FluidWorkshop.formatLiters(current), RMS_FluidWorkshop.formatLiters(capacity), unit))
             row:getDescendantByName("amount"):setText(string.format("+ %s %s", RMS_FluidWorkshop.formatLiters(liters), unit))
             RMS_Utils.setLevelGauge(row:getDescendantByName("gauge"), row:getDescendantByName("under"), row.gaugeWidth,
@@ -942,8 +942,8 @@ end
 ---Writes the color zones of a full repaint at the dealer
 function RMS_WorkshopInterventionsFrame:updateColors()
     local vehicle = self.vehicle
-    local choosesColors = self.serviceType == STATUS.BODYWORK and self.choice == RMS_Bodywork.FULL
-        and self.workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER
+    local choosesColors = self.serviceKind == STATUS.BODYWORK and self.choice == RMS_Bodywork.FULL
+        and self.workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER
     local zones = choosesColors and RMS_Bodywork.getColorZones(vehicle) or {}
     for zone, row in pairs(self.colorRows) do
         row:delete()
@@ -971,53 +971,53 @@ function RMS_WorkshopInterventionsFrame:updateColors()
 end
 
 ---Options of the open order, as the recap names them
--- @param string? optionTwo second option
+-- @param string? secondChoice second option
 -- @return string text options
-function RMS_WorkshopInterventionsFrame:getRecapOptions(optionTwo)
-    local vehicle, serviceType = self.vehicle, self.serviceType
-    if serviceType == STATUS.REFILL then
+function RMS_WorkshopInterventionsFrame:getRecapOptions(secondChoice)
+    local vehicle, serviceKind = self.vehicle, self.serviceKind
+    if serviceKind == STATUS.REFILL then
         return g_i18n:getText("rms_fluid_refill_dealer_supply")
     end
     local options = {}
     if self.choice ~= nil then
-        table.insert(options, RMS_Utils.formatServiceOption(vehicle, serviceType, self.choice, self.workshopType))
+        table.insert(options, RMS_Utils.formatServiceOption(vehicle, serviceKind, self.choice, self.workshopKind))
     end
-    if serviceType == STATUS.OVERHAUL and self.choice == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-        return RMS_Utils.formatOverhaulSystems(vehicle, optionTwo)
-    elseif serviceType == STATUS.MAINTENANCE and RMS_FluidWorkshop.getConsumableQualityKey(optionTwo) ~= nil then
-        table.insert(options, g_i18n:getText(RMS_FluidWorkshop.getConsumableQualityKey(optionTwo)))
-    elseif serviceType == STATUS.REPAIR and RMS_WorkshopOrders.getRepairFitsParts(vehicle) and optionTwo ~= nil and optionTwo ~= "NONE" then
-        table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, optionTwo)))
+    if serviceKind == STATUS.OVERHAUL and self.choice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL then
+        return RMS_Utils.formatOverhaulSystems(vehicle, secondChoice)
+    elseif serviceKind == STATUS.MAINTENANCE and RMS_FluidWorkshop.getConsumableQualityKey(secondChoice) ~= nil then
+        table.insert(options, g_i18n:getText(RMS_FluidWorkshop.getConsumableQualityKey(secondChoice)))
+    elseif serviceKind == STATUS.REPAIR and RMS_WorkshopOrders.getRepairFitsParts(vehicle) and secondChoice ~= nil and secondChoice ~= "NONE" then
+        table.insert(options, g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, secondChoice)))
     end
     return #options > 0 and table.concat(options, " · ") or "-"
 end
 
 ---Quote of a service from its bill; a flat rate describes its work
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
 -- @param string? choice first option of the service
--- @param string? optionTwo second option of the service
+-- @param string? secondChoice second option of the service
 -- @param table? invoice bill of the service
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return table groups label, price and lines of each group
-function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceType, choice, optionTwo, invoice, workshopType, readsCodes)
+function RMS_WorkshopInterventionsFrame:getServiceQuote(serviceKind, choice, secondChoice, invoice, workshopKind, readsCodes)
     local vehicle = self.vehicle
-    local groups = RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, choice, optionTwo, invoice, workshopType)
+    local groups = RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceKind, choice, secondChoice, invoice, workshopKind)
     -- a flat rate is described, alone or with the call-out that comes with it
     local isFlatRate = invoice ~= nil and invoice[1] ~= nil and invoice[1].kind == "service"
         and (invoice[2] == nil or invoice[2].kind == "callOut" and invoice[3] == nil)
     if not isFlatRate then
         return groups
     end
-    local option = RMS_Utils.formatServiceOption(vehicle, serviceType, choice, workshopType)
-    local label = FLAT_RATE_NAMED[serviceType] and option or string.format("%s · %s", RMS_Utils.formatServiceState(serviceType), option)
+    local option = RMS_Utils.formatServiceOption(vehicle, serviceKind, choice, workshopKind)
+    local label = FLAT_RATE_NAMED[serviceKind] and option or string.format("%s · %s", RMS_Utils.formatServiceState(serviceKind), option)
     local group = { label = label, price = invoice[1].price, lines = {} }
-    local hours = RealisticMechanicalSystems.getServiceWorkHours(vehicle, serviceType, choice, optionTwo, workshopType)
+    local hours = RealisticMechanicalSystems.getServiceWorkHours(vehicle, serviceKind, choice, secondChoice, workshopKind)
     if hours > 0 then
         table.insert(group.lines, { kind = "sub", label = RMS_FluidWorkshop.formatLabour(hours) })
     end
-    local order = RMS_WorkshopOrders.ORDERS[serviceType]
-    for _, row in ipairs(order.getRows ~= nil and order.getRows(vehicle, workshopType, optionTwo, readsCodes) or {}) do
+    local order = RMS_WorkshopOrders.ORDERS[serviceKind]
+    for _, row in ipairs(order.getRows ~= nil and order.getRows(vehicle, workshopKind, secondChoice, readsCodes) or {}) do
         local text, level = row.getCell(choice)
         if level > 0 then
             table.insert(group.lines, { kind = "bullet", label = string.format("%s · %s", row.name ~= nil and g_i18n:getText(row.name)
@@ -1032,28 +1032,28 @@ function RMS_WorkshopInterventionsFrame:requestStock()
     local quote = self.stockQuote
     nextStockRequestId = (nextStockRequestId + 1) % 4294967296
     quote.requestId = nextStockRequestId
-    RMS_ServiceRequestEvent.send(self.vehicle, quote.serviceType, self.workshopType, quote.optionOne, quote.optionTwo,
+    RMS_ServiceRequestEvent.send(self.vehicle, quote.serviceKind, self.workshopKind, quote.firstChoice, quote.secondChoice,
         self.dialog.sellingPoint, quote.requestId)
 end
 
 ---Returns the shortages of the open order, nil while the server checks the stock
--- @param string? optionTwo second option
+-- @param string? secondChoice second option
 -- @param table requirements fluid requirements of the order
 -- @return table? shortages liters missing by circuit
-function RMS_WorkshopInterventionsFrame:getQuoteShortages(optionTwo, requirements)
-    local vehicle, serviceType, workshopType = self.vehicle, self.serviceType, self.workshopType
+function RMS_WorkshopInterventionsFrame:getQuoteShortages(secondChoice, requirements)
+    local vehicle, serviceKind, workshopKind = self.vehicle, self.serviceKind, self.workshopKind
     local sellingPoint = self.dialog.sellingPoint
-    if not RMS_FluidWorkshop.getNeedsStock(vehicle, workshopType, serviceType, requirements) then
+    if not RMS_FluidWorkshop.getNeedsStock(vehicle, workshopKind, serviceKind, requirements) then
         self.stockQuote = nil
         return {}
     end
     if g_server ~= nil then
-        return RMS_FluidWorkshop.getStockShortages(vehicle, sellingPoint, workshopType,
-            { { serviceType = serviceType, requirements = requirements } })
+        return RMS_FluidWorkshop.getStockShortages(vehicle, sellingPoint, workshopKind,
+            { { serviceKind = serviceKind, requirements = requirements } })
     end
     local quote = self.stockQuote
-    if quote == nil or quote.serviceType ~= serviceType or quote.optionOne ~= self.choice or quote.optionTwo ~= optionTwo then
-        quote = { serviceType = serviceType, optionOne = self.choice, optionTwo = optionTwo }
+    if quote == nil or quote.serviceKind ~= serviceKind or quote.firstChoice ~= self.choice or quote.secondChoice ~= secondChoice then
+        quote = { serviceKind = serviceKind, firstChoice = self.choice, secondChoice = secondChoice }
         self.stockQuote = quote
         self:requestStock()
     end
@@ -1065,7 +1065,7 @@ end
 -- @param table shortages liters missing by circuit
 function RMS_WorkshopInterventionsFrame:onStockQuote(requestId, shortages)
     local quote = self.stockQuote
-    if quote == nil or requestId ~= quote.requestId or self.serviceType ~= quote.serviceType or self.state.isUnderService then
+    if quote == nil or requestId ~= quote.requestId or self.serviceKind ~= quote.serviceKind or self.state.isInWorkshop then
         return
     end
     local changed = quote.shortages == nil
@@ -1085,25 +1085,25 @@ function RMS_WorkshopInterventionsFrame:onStockQuote(requestId, shortages)
 end
 
 ---Lines of the quote of the open order, gathered by group
--- @param string? optionTwo second option
+-- @param string? secondChoice second option
 -- @param string? coverKey "warranty" or "lease"
 -- @param table? requirements fluid requirements of the order
 -- @return table groups label, price and lines of each group
-function RMS_WorkshopInterventionsFrame:getQuote(optionTwo, coverKey, requirements)
-    local vehicle, serviceType, workshopType = self.vehicle, self.serviceType, self.workshopType
-    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceType, workshopType, self.choice, optionTwo, self.readsCodes)
-    local shortages = self:getQuoteShortages(optionTwo, requirements or {})
+function RMS_WorkshopInterventionsFrame:getQuote(secondChoice, coverKey, requirements)
+    local vehicle, serviceKind, workshopKind = self.vehicle, self.serviceKind, self.workshopKind
+    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceKind, workshopKind, self.choice, secondChoice, self.readsCodes)
+    local shortages = self:getQuoteShortages(secondChoice, requirements or {})
     self.isStockPending = shortages == nil
     shortages = shortages or {}
     self.hasStockShortage = next(shortages) ~= nil
-    local groups = self:getServiceQuote(serviceType, self.choice, optionTwo, invoice, workshopType, self.readsCodes)
+    local groups = self:getServiceQuote(serviceKind, self.choice, secondChoice, invoice, workshopKind, self.readsCodes)
     for _, group in ipairs(groups) do
         for index = #group.lines, 1, -1 do
             local circuit = group.lines[index].circuit
             if circuit ~= nil then
                 group.isFluids = true
                 if shortages[circuit] ~= nil then
-                    local missingKey = circuit == "engineOil" and RMS_Fluids.getNeedsLowAshOil(vehicle)
+                    local missingKey = circuit == "crankcaseOil" and RMS_Fluids.getNeedsLowAshOil(vehicle)
                         and "rms_fluid_stock_missing_low_ash" or "rms_fluid_stock_missing"
                     table.insert(group.lines, index + 1, { isAlert = true, label = string.format(g_i18n:getText(missingKey),
                         RMS_FluidWorkshop.formatLiters(shortages[circuit]) .. " " .. g_i18n:getText("unit_literShort")) })
@@ -1111,7 +1111,7 @@ function RMS_WorkshopInterventionsFrame:getQuote(optionTwo, coverKey, requiremen
             end
         end
         if group.isFluids and not self.isStockPending and not self.hasStockShortage
-            and (coverKey ~= nil or workshopType ~= RealisticMechanicalSystems.WORKSHOP.DEALER) then
+            and (coverKey ~= nil or workshopKind ~= RealisticMechanicalSystems.WORKSHOP.DEALER) then
             table.insert(group.lines, { kind = "note", label = g_i18n:getText(coverKey ~= nil and COVER_TEXTS[coverKey].fluids
                 or "rms_fluid_stock_required") })
         end
@@ -1125,7 +1125,7 @@ function RMS_WorkshopInterventionsFrame:writeRecap(recap)
     self.recapType:setText(recap.type)
     self.recapOptions:setText(recap.options or "-")
     self.recapVehicle:setText(self.vehicle:getFullName())
-    self.recapPriceLabel:setText(recap.priceLabel or g_i18n:getText("rms_option_menu_price_text"))
+    self.recapPriceLabel:setText(recap.priceLabel or g_i18n:getText("rms_order_price_text"))
     self.recapPrice:setText(recap.price or "-")
     for index, entry in ipairs(RECAP_FIGURES) do
         local figure = self.recapFigures[index]
@@ -1147,32 +1147,23 @@ function RMS_WorkshopInterventionsFrame:writeRecap(recap)
     self.quoteList:setVisible(not isEmpty)
     self.quoteEmptyTitle:setVisible(isEmpty)
     self.quoteEmptyText:setVisible(isEmpty)
-    self.quoteEmptyTitle:setText(g_i18n:getText(recap.isRefused and "rms_ws_quote_empty_title_refused" or "rms_ws_quote_empty_title"))
-    self.quoteEmptyText:setText(g_i18n:getText(recap.isRefused and "rms_ws_quote_empty_text_refused" or "rms_ws_quote_empty_text"))
+    self.quoteEmptyTitle:setText(g_i18n:getText(recap.isRefused and "rms_garage_quote_empty_title_refused" or "rms_garage_quote_empty_title"))
+    self.quoteEmptyText:setText(g_i18n:getText(recap.isRefused and "rms_garage_quote_empty_text_refused" or "rms_garage_quote_empty_text"))
     self.quoteSliderBox:setVisible(height > QUOTE_LIST)
     RMS_Utils.reloadListTemplates(self.quoteList)
 end
 
----Rows of the quote
--- @return integer count number of rows
+---
 function RMS_WorkshopInterventionsFrame:getNumberOfItemsInSection()
     return #self.quoteLines
 end
 
----Template of a row of the quote
--- @param table _list quote list
--- @param integer _section section
--- @param integer index row
--- @return string cellType name of the template
+---
 function RMS_WorkshopInterventionsFrame:getCellTypeForItemInSection(_list, _section, index)
     return RMS_FluidWorkshop.getQuoteCellType(self.quoteLines[index])
 end
 
----Writes a row of the quote
--- @param table _list quote list
--- @param integer _section section
--- @param integer index row
--- @param table cell cell to fill
+---
 function RMS_WorkshopInterventionsFrame:populateCellForItemInSection(_list, _section, index, cell)
     RMS_FluidWorkshop.populateQuoteCell(cell, self.quoteLines[index], self.quoteUnitX, QUOTE_ROW_WIDTH)
 end
@@ -1196,13 +1187,13 @@ end
 
 ---Writes the remap offer: figures, bench curves, notes and recap
 function RMS_WorkshopInterventionsFrame:updateRemap()
-    local vehicle, workshopType, remap = self.vehicle, self.workshopType, STATUS.REMAP
-    local offer = RMS_EngineRemap.getOffer(vehicle, workshopType)
+    local vehicle, workshopKind, remap = self.vehicle, self.workshopKind, STATUS.REMAP
+    local offer = RMS_EngineRemap.getOffer(vehicle, workshopKind)
     local isRestore = offer.option == RMS_EngineRemap.RESTORE
     local green, light = RMS_Utils.COLOR.HIGHLIGHT, RMS_Utils.COLOR.TEXT
     self.choice = offer.option
     self.remapOffer = offer
-    local curve = RMS_EngineRemap.getCurve(vehicle, not isRestore and workshopType or nil)
+    local curve = RMS_EngineRemap.getCurve(vehicle, not isRestore and workshopKind or nil)
     if not hasSameRemapCurve(self.remapCurve, curve) then
         self.remapCurve = curve
     end
@@ -1217,7 +1208,7 @@ function RMS_WorkshopInterventionsFrame:updateRemap()
         { "rms_remap_max_torque", formatTorque(shownTorque), string.format(referenceFormat, formatTorque(otherTorque)), isRestore and light or green }
     }
     if isRestore and offer.isDealer then
-        table.insert(tiles, { "rms_ws_warranty_title", g_i18n:getText("rms_remap_warranty_lost"), "", RMS_Utils.COLOR.ALERT })
+        table.insert(tiles, { "rms_garage_warranty_title", g_i18n:getText("rms_remap_warranty_lost"), "", RMS_Utils.COLOR.ALERT })
     elseif isRestore then
         local monthsLeft = math.max(offer.freeRestoreUntil - 1 - vehicle.age, 0)
         local period = (g_currentMission.environment.currentPeriod - 1 + monthsLeft) % 12 + 1
@@ -1249,18 +1240,18 @@ function RMS_WorkshopInterventionsFrame:updateRemap()
         note:getDescendantByName("text"):setText(g_i18n:getText(notes[index][2]))
     end
 
-    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, remap, workshopType, offer.option, nil)
-    local duration = vehicle:getServiceDuration(remap, offer.option, nil, workshopType)
+    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, remap, workshopKind, offer.option, nil)
+    local duration = vehicle:getWorkshopDuration(remap, offer.option, nil, workshopKind)
     local quote = self:getQuote(nil, nil)
     if isRestore and offer.warrantyVoided and offer.factoryTerm or not isRestore and offer.warrantyActive then
         table.insert(quote, getLostWarranty(vehicle, offer, isRestore))
     end
     self:writeRecap({
         type = isRestore and g_i18n:getText("rms_remap_restore") or RMS_Utils.formatServiceState(remap),
-        options = RMS_Utils.formatServiceOption(vehicle, remap, offer.option, workshopType),
+        options = RMS_Utils.formatServiceOption(vehicle, remap, offer.option, workshopKind),
         price = price == 0 and g_i18n:getText("rms_remap_free") or g_i18n:formatMoney(price, 0, true, false),
         duration = formatServiceDuration(remap, duration, RMS_Utils.formatShortDuration),
-        finish = RMS_Utils.formatFinishTime(vehicle:getServiceFinishTime(remap, offer.option, nil, workshopType)),
+        finish = RMS_Utils.describeFinish(vehicle:getWorkshopFinishTime(remap, offer.option, nil, workshopKind)),
         quote = quote
     })
     self.startButton:setDisabled(not self.state.isOpen or offer.refusal ~= nil)
@@ -1429,7 +1420,7 @@ end
 ---Opens the intervention of a clicked choice
 -- @param table button choice clicked
 function RMS_WorkshopInterventionsFrame:onClickAction(button)
-    self.dialog:selectService(ACTIONS[RMS_Utils.getKeyByValue(self.actionButtons, button)].service)
+    self.dialog:selectService(ACTIONS[RMS_Utils.getEnumKey(self.actionButtons, button)].service)
 end
 
 ---Picks the option of a clicked column
@@ -1445,22 +1436,22 @@ end
 ---
 function RMS_WorkshopInterventionsFrame:onClickSystem(button)
     local clicked, names = self.systemValues[button.templateIndex], {}
-    for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(self.optionTwo)) do
+    for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(self.secondChoice)) do
         if name ~= clicked then
             table.insert(names, name)
         end
     end
-    if #names == #RMS_Utils.getOverhaulSystemNames(self.optionTwo) then
+    if #names == #RMS_Utils.getOverhaulSystemNames(self.secondChoice) then
         table.insert(names, clicked)
     end
-    self.optionTwo = table.concat(names, ",")
+    self.secondChoice = table.concat(names, ",")
     self.dialog:refresh()
 end
 
 ---Picks a part quality
 -- @param table button quality card clicked
 function RMS_WorkshopInterventionsFrame:onClickQuality(button)
-    self.optionTwo = RealisticMechanicalSystems.PART_TYPES_ORDER[button.templateIndex]
+    self.secondChoice = RealisticMechanicalSystems.PART_QUALITIES_ORDER[button.templateIndex]
     self.dialog:refresh()
 end
 
@@ -1493,7 +1484,7 @@ function RMS_WorkshopInterventionsFrame:onClickColor(button)
         end
     end
     ColorPickerDialog.show(function(_, selectedIndex, _, customColorData)
-        if self.vehicle == vehicle and self.serviceType == STATUS.BODYWORK then
+        if self.vehicle == vehicle and self.serviceKind == STATUS.BODYWORK then
             self:onColorPicked(zone, choices, selectedIndex, customColorData)
         end
     end, self, nil, colors, defaultIndex, nil, customColor, customChoice ~= nil, false, true)
@@ -1541,11 +1532,11 @@ end
 ---Starts the order; a remap costing time or warranty is confirmed
 function RMS_WorkshopInterventionsFrame:onClickStart()
     local vehicle = self.vehicle
-    if self.serviceType == STATUS.REMAP and self.choice == RMS_EngineRemap.REMAP then
+    if self.serviceKind == STATUS.REMAP and self.choice == RMS_EngineRemap.REMAP then
         local sentences = {}
         if not RealisticMechanicalSystems.getIsServiceInstant(STATUS.REMAP) then
-            local duration = vehicle:getServiceDuration(STATUS.REMAP, self.choice, nil, self.workshopType)
-            table.insert(sentences, string.format(g_i18n:getText("rms_remap_confirm_format"), vehicle:getFullName(), RMS_Utils.formatDuration(duration)))
+            local duration = vehicle:getWorkshopDuration(STATUS.REMAP, self.choice, nil, self.workshopKind)
+            table.insert(sentences, string.format(g_i18n:getText("rms_remap_confirm_format"), vehicle:getFullName(), RMS_Utils.describeDuration(duration)))
         end
         if self.remapOffer.warrantyActive then
             table.insert(sentences, g_i18n:getText("rms_remap_confirm_warranty"))
@@ -1569,9 +1560,9 @@ end
 
 ---Sends the open order and leaves it
 function RMS_WorkshopInterventionsFrame:startOrder()
-    if RMS_WorkshopOrders.start(self.vehicle, self.workshopType, self.serviceType, self.choice, self:getOptionTwo(self.choice),
+    if RMS_WorkshopOrders.start(self.vehicle, self.workshopKind, self.serviceKind, self.choice, self:getOptionTwo(self.choice),
         self.dialog.sellingPoint) then
-        self.serviceType, self.stockQuote = nil, nil
+        self.serviceKind, self.stockQuote = nil, nil
         self.dialog:refresh()
     end
 end
@@ -1579,10 +1570,10 @@ end
 ---Leaves the open order for the choice list
 -- @return boolean isHandled true when an order was left
 function RMS_WorkshopInterventionsFrame:goBack()
-    if self.serviceType == nil and self.refusedService == nil then
+    if self.serviceKind == nil and self.refusedService == nil then
         return false
     end
-    self.serviceType, self.refusedService = nil, nil
+    self.serviceKind, self.refusedService = nil, nil
     self.stockQuote = nil
     self.dialog:refresh()
     return true
@@ -1595,11 +1586,11 @@ function RMS_WorkshopInterventionsFrame:getFocusColumns()
     for _, button in ipairs(self.actionButtons) do
         table.insert(actions, { button })
     end
-    local systemRows = { {}, {} }
+    local systemGauges = { {}, {} }
     for index, card in ipairs(self.systemCards) do
-        table.insert(systemRows[math.ceil(index / SYSTEMS_PER_ROW)], card)
+        table.insert(systemGauges[math.ceil(index / SYSTEMS_PER_ROW)], card)
     end
-    local order = { self.tableColumns, systemRows[1], systemRows[2], self.qualityCards }
+    local order = { self.tableColumns, systemGauges[1], systemGauges[2], self.qualityCards }
     for _, row in pairs(self.colorRows) do
         table.insert(order, { row:getDescendantByName("button") })
     end

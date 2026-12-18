@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="Xe"/>
+        <text name="rms_hud_mass_tractor" text="Máy"/>
         <text name="rms_hud_mass_towed" text="Tải kéo"/>
         <text name="rms_hud_mass_total" text="Tổng"/>
         <text name="rms_hud_fuel_average" text="TB"/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Hệ truyền động chịu ứng suất! Hãy ngắt cầu trước để rẽ trên bề mặt có độ bám cao."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Khóa vi sai chịu ứng suất! Hãy mở khóa hoặc giảm góc lái."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="Hệ truyền động đang bị ghì! Hãy nhả cầu trước để đánh lái trên nền cứng."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Khóa vi sai đang bị ghì! Hãy nhả khóa hoặc đánh lái ít hơn."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Phanh đỗ đang được kéo!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Phanh đỗ chưa được kéo!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Hãy khởi động động cơ để nhả phanh đỗ"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Công tắc ngắt ắc quy"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Mang bình hoặc đổ"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="CÀI ĐẶT RMS"/>
-        <text name="rms_settings_admin_required" text="Cài đặt RMS yêu cầu quyền quản trị viên trong chế độ nhiều người chơi."/>
-        <text name="rms_settings_section_service_wear" text="Bảo dưỡng và hao mòn"/>
-        <text name="rms_settings_section_drivetrain" text="Hệ truyền động và phanh đỗ"/>
-        <text name="rms_workshopOpenHour_label" text="Giờ mở cửa xưởng"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Đặt giờ mở cửa của các xưởng: công việc chỉ bắt đầu từ giờ này."/>
-        <text name="rms_workshopCloseHour_label" text="Giờ đóng cửa xưởng"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Đặt giờ đóng cửa của các xưởng: công việc đang tiến hành sẽ dừng và tiếp tục khi mở cửa."/>
+        <text name="rms_setup_title" text="CÀI ĐẶT RMS"/>
+        <text name="rms_setup_admin_required" text="Trong chế độ nhiều người chơi, chỉ quản trị viên mới đổi được các thiết lập này."/>
+        <text name="rms_setup_section_service_wear" text="Máy móc"/>
+        <text name="rms_setup_section_drivetrain" text="Hệ truyền động và phanh đỗ"/>
+        <text name="rms_opensAtHour_label" text="Các xưởng mở cửa lúc"/>
+        <text name="rms_opensAtHour_tooltip" text="Đặt giờ mở cửa của các xưởng: công việc chỉ bắt đầu từ giờ này."/>
+        <text name="rms_closesAtHour_label" text="Các xưởng đóng cửa lúc"/>
+        <text name="rms_closesAtHour_tooltip" text="Đặt giờ đóng cửa của các xưởng: công việc đang tiến hành sẽ dừng và tiếp tục khi mở cửa."/>
         <text name="rms_workshopHours_locked" text="Cài đặt này yêu cầu ít nhất một xưởng không mở 24/24."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Xưởng đại lý mở 24/24"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Xác định xem xưởng đại lý có mở cửa vào mọi giờ hay không."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Xưởng lưu động mở 24/24"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Xác định xem xưởng lưu động có sẵn sàng vào mọi giờ hay không."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Hạn chế của các xưởng"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Xác định xem thiết bị có giới hạn xưởng lưu động và xưởng cá nhân hay không: công việc điện tử cần một xe đẩy chẩn đoán có thiết bị trong khu vực xưởng, còn xưởng lưu động không tháo dỡ nặng hay làm việc với điện áp cao. Luôn có thể bảo dưỡng."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Xưởng cá nhân mở 24/24"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Xác định xem xưởng cá nhân của bạn có mở cửa vào mọi giờ hay không."/>
-        <text name="rms_instantInspection_label" text="Kiểm tra tức thì"/>
-        <text name="rms_instantInspection_tooltip" text="Xác định xem kiểm tra tại xưởng có hoàn tất ngay lập tức hay không, kể cả những việc đang tiến hành."/>
+        <text name="rms_dealerIgnoresHours_label" text="Đại lý mở cửa ngày đêm"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Xác định xem xưởng đại lý có mở cửa vào mọi giờ hay không."/>
+        <text name="rms_mobileIgnoresHours_label" text="Dịch vụ lưu động ngày đêm"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Xác định xem xưởng lưu động có sẵn sàng vào mọi giờ hay không."/>
+        <text name="rms_mobileHasLimits_label" text="Thiết bị giới hạn các xưởng"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Xác định xem thiết bị có giới hạn xưởng lưu động và xưởng cá nhân hay không: công việc điện tử cần một xe đẩy chẩn đoán có thiết bị trong khu vực xưởng, còn xưởng lưu động không tháo dỡ nặng hay làm việc với điện áp cao. Luôn có thể bảo dưỡng."/>
+        <text name="rms_ownIgnoresHours_label" text="Xưởng nông trại mở cửa ngày đêm"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Xác định xem xưởng cá nhân của bạn có mở cửa vào mọi giờ hay không."/>
+        <text name="rms_inspectsAtOnce_label" text="Kiểm tra không phải chờ"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Xác định xem kiểm tra tại xưởng có hoàn tất ngay lập tức hay không, kể cả những việc đang tiến hành."/>
         <text name="rms_instantMaintenanceRepair_label" text="Bảo dưỡng và sửa chữa tức thì"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Xác định xem bảo dưỡng và sửa chữa tại xưởng có hoàn tất ngay lập tức hay không, kể cả những việc đang tiến hành."/>
         <text name="rms_instantBodywork_label" text="Sơn xe tức thì"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Xác định xem có hiển thị cửa sổ gỡ lỗi trên máy đang lái hay không. Phím %s cũng mở cửa sổ; trong nhiều người chơi, chỉ quản trị viên nhìn thấy."/>
         <text name="rms_debugLog_label" text="Nhật ký chi tiết"/>
         <text name="rms_debugLog_tooltip" text="Xác định xem có gửi nhật ký chi tiết của RMS đến bảng điều khiển để đính kèm báo cáo lỗi mà không mở cửa sổ gỡ lỗi hay không."/>
-        <text name="rms_serviceInterval_label" text="Khoảng cách bảo dưỡng"/>
-        <text name="rms_serviceInterval_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010 hoặc không rõ năm. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Tuổi thọ xe"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Đặt số giờ hoạt động để tình trạng xe đạt 0%; càng gần mốc này, xe càng kém tin cậy và giá trị càng giảm. Thay đổi có hiệu lực từ lúc đó: xe giữ nguyên tình trạng, chỉ giá trị được tính lại."/>
+        <text name="rms_serviceSpacing_label" text="Khoảng cách bảo dưỡng"/>
+        <text name="rms_serviceSpacing_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010 hoặc không rõ năm. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
+        <text name="rms_machineLife_label" text="Tuổi thọ của một máy"/>
+        <text name="rms_machineLife_tooltip" text="Đặt số giờ hoạt động để tình trạng của một máy đạt 0%; càng gần mốc này, máy càng kém tin cậy và giá trị càng giảm. Thay đổi có hiệu lực từ lúc đó: máy giữ nguyên tình trạng, chỉ giá trị được tính lại."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Xác định xem khói xả có theo tình trạng thực của động cơ hay không: đen khi thiếu không khí, xanh khi đốt dầu, trắng khi nhiên liệu thoát ra chưa cháy, đặc hơn khi chịu tải. Máy cũ thải nhiều khói hơn hẳn máy hiện đại."/>
         <text name="rms_drivetrainEnabled_label" text="Quản lý 4WD và khóa vi sai"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Xác định xem cầu trước và khóa vi sai trên máy kéo có được điều khiển thủ công hay không. Tùy chọn này thay thế điều khiển vi sai của Enhanced Vehicle: để trả lại, hãy tắt tùy chọn rồi bật lại vi sai trong menu của mod đó."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Phanh đỗ"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Xác định xem xe được theo dõi có phanh đỗ hay không: tự động trên máy đời mới dùng hộp số CVT hoặc Powershift, dùng phím riêng trên máy khác. Tùy chọn thay thế phanh đỗ của Enhanced Vehicle: để trả lại, hãy tắt tùy chọn rồi bật lại phanh đỗ trong menu của mod đó."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Xác định xem các máy được theo dõi có phanh đỗ hay không: tự động trên máy đời mới dùng hộp số CVT hoặc Powershift, dùng phím riêng trên máy khác. Tùy chọn thay thế phanh đỗ của Enhanced Vehicle: để trả lại, hãy tắt tùy chọn rồi bật lại phanh đỗ trong menu của mod đó."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Xưởng"/>
-        <text name="rms_ws_tab_summary" text="Tổng quan"/>
-        <text name="rms_ws_tab_diagnostic" text="Chẩn đoán và báo giá"/>
-        <text name="rms_ws_tab_interventions" text="Quy trình"/>
-        <text name="rms_ws_tab_record" text="Hồ sơ kỹ thuật"/>
-        <text name="rms_ws_section_alerts" text="Cảnh báo và ưu tiên"/>
-        <text name="rms_ws_section_fluids" text="Chất lỏng"/>
-        <text name="rms_ws_section_breakdowns" text="Hỏng hóc đã biết"/>
-        <text name="rms_ws_section_quote" text="Báo giá sửa chữa"/>
-        <text name="rms_ws_section_choose_intervention" text="Chọn quy trình"/>
-        <text name="rms_ws_section_work_order" text="Lệnh sửa chữa"/>
-        <text name="rms_ws_section_recap" text="Tóm tắt"/>
-        <text name="rms_ws_section_history" text="Lịch sử"/>
-        <text name="rms_ws_label_last_check" text="Lần kiểm tra gần nhất"/>
-        <text name="rms_ws_reading_outdated" text="Kiểm tra lại"/>
-        <text name="rms_ws_label_committed_cost" text="Chi phí đã phát sinh"/>
-        <text name="rms_ws_label_finish_time" text="Giờ hoàn tất"/>
-        <text name="rms_ws_label_total_estimate" text="Tổng ước tính"/>
-        <text name="rms_ws_button_configure_repair" text="Thiết lập sửa chữa"/>
-        <text name="rms_ws_info_inspection_reveals" text="Kiểm tra có thể xác định thêm hỏng hóc."/>
-        <text name="rms_ws_status_ready_title" text="Xưởng đã sẵn sàng"/>
-        <text name="rms_ws_status_ready_hint" text="Chọn một quy trình. Các tùy chọn, linh kiện và giá sẽ được xác nhận trước khi bắt đầu."/>
-        <text name="rms_ws_status_closed_hint" text="Có thể đặt quy trình từ %s đến %s."/>
-        <text name="rms_ws_label_value" text="Giá trị xe"/>
-        <text name="rms_ws_label_age" text="Tuổi"/>
-        <text name="rms_ws_label_operating_hours" text="Giờ hoạt động"/>
+        <text name="rms_garage_header_title" text="Xưởng"/>
+        <text name="rms_garage_tab_summary" text="Tổng quan"/>
+        <text name="rms_garage_tab_diagnostic" text="Chẩn đoán và báo giá"/>
+        <text name="rms_garage_tab_interventions" text="Quy trình"/>
+        <text name="rms_garage_tab_record" text="Hồ sơ kỹ thuật"/>
+        <text name="rms_garage_section_alerts" text="Cảnh báo và ưu tiên"/>
+        <text name="rms_garage_section_fluids" text="Chất lỏng"/>
+        <text name="rms_garage_section_breakdowns" text="Hỏng hóc đã biết"/>
+        <text name="rms_garage_section_quote" text="Báo giá sửa chữa"/>
+        <text name="rms_garage_section_choose_intervention" text="Chọn quy trình"/>
+        <text name="rms_garage_section_work_order" text="Lệnh sửa chữa"/>
+        <text name="rms_garage_section_recap" text="Tóm tắt"/>
+        <text name="rms_garage_section_history" text="Lịch sử"/>
+        <text name="rms_garage_label_last_check" text="Lần kiểm tra gần nhất"/>
+        <text name="rms_garage_reading_outdated" text="Kiểm tra lại"/>
+        <text name="rms_garage_label_committed_cost" text="Chi phí đã phát sinh"/>
+        <text name="rms_garage_label_finish_time" text="Dự kiến xong"/>
+        <text name="rms_garage_label_total_estimate" text="Tổng ước tính"/>
+        <text name="rms_garage_button_configure_repair" text="Thiết lập sửa chữa"/>
+        <text name="rms_garage_info_inspection_reveals" text="Kiểm tra có thể phát hiện thêm hỏng hóc khác."/>
+        <text name="rms_garage_status_ready_title" text="Xưởng đã sẵn sàng"/>
+        <text name="rms_garage_status_ready_hint" text="Chọn một quy trình. Các tùy chọn, linh kiện và giá sẽ được xác nhận trước khi bắt đầu."/>
+        <text name="rms_garage_status_closed_hint" text="Có thể đặt quy trình từ %s đến %s."/>
+        <text name="rms_garage_label_value" text="Giá trị xe"/>
+        <text name="rms_garage_label_age" text="Tuổi"/>
+        <text name="rms_garage_label_operating_hours" text="Giờ hoạt động"/>
         <text name="rms_odometer_label" text="Quãng đường đã đi"/>
         <text name="rms_odometer_not_recorded" text="Chưa ghi nhận"/>
-        <text name="rms_ws_label_service" text="Bảo dưỡng"/>
-        <text name="rms_ws_label_condition" text="Tình trạng"/>
-        <text name="rms_ws_label_reliability" text="Độ tin cậy"/>
+        <text name="rms_garage_label_service" text="Bảo dưỡng"/>
+        <text name="rms_garage_label_condition" text="Tình trạng"/>
+        <text name="rms_garage_label_reliability" text="Độ tin cậy"/>
         <text name="rms_reliability_average" text="Trung bình"/>
         <text name="rms_reliability_fair" text="Khá"/>
         <text name="rms_reliability_good" text="Tốt"/>
         <text name="rms_reliability_very_good" text="Rất tốt"/>
-        <text name="rms_ws_label_service_access" text="Mức dễ bảo dưỡng"/>
+        <text name="rms_garage_label_service_access" text="Mức dễ bảo dưỡng"/>
         <text name="rms_service_access_easy" text="Dễ"/>
         <text name="rms_service_access_average" text="Trung bình"/>
         <text name="rms_service_access_demanding" text="Đòi hỏi cao"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="Bảo dưỡng chu đáo"/>
         <text name="rms_owner_care_irregular" text="Bảo dưỡng không định kỳ"/>
         <text name="rms_owner_care_neglected" text="Bảo dưỡng bị bỏ bê"/>
-        <text name="rms_ws_label_maintenance_count" text="Số lần bảo dưỡng"/>
-        <text name="rms_ws_label_overhaul_count" text="Số lần đại tu"/>
-        <text name="rms_ws_label_maintenance_log" text="Nhật ký bảo dưỡng"/>
-        <text name="rms_ws_label_last_maintenance" text="Lần bảo dưỡng gần nhất"/>
-        <text name="rms_ws_task_inspection" text="Kiểm tra"/>
-        <text name="rms_ws_task_overhaul" text="Đại tu"/>
-        <text name="rms_ws_info_no_breakdowns" text="Chưa xác định hỏng hóc nào. Kiểm tra sẽ xác định những hỏng hóc mà máy chưa biểu hiện."/>
-        <text name="rms_ws_info_warning_unidentified" text="Đèn cảnh báo sáng: cần xác định hỏng hóc. Kiểm tra sẽ xác định, sau đó có thể sửa chữa."/>
-        <text name="rms_ws_faults_none_title" text="Chưa xác định hỏng hóc nào"/>
-        <text name="rms_ws_faults_none_hint" text="Kiểm tra sẽ xác định những hỏng hóc mà máy chưa biểu hiện."/>
-        <text name="rms_ws_faults_warning_title" text="Cần xác định hỏng hóc"/>
-        <text name="rms_ws_faults_warning_hint" text="Đèn cảnh báo đang sáng. Kiểm tra sẽ xác định hỏng hóc, sau đó có thể sửa chữa."/>
-        <text name="rms_ws_reason_repair_unselected" text="Chưa đánh dấu hỏng hóc nào. Hãy đánh dấu các hỏng hóc cần sửa trong Chẩn đoán và báo giá."/>
-        <text name="rms_ws_reason_overhaul_none" text="Đại tu cơ khí đưa một hệ thống hoặc toàn bộ máy về tình trạng như mới. Máy này đã như mới."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Xưởng lưu động không sơn xe. Việc sơn xe được thực hiện tại đại lý."/>
-        <text name="rms_ws_reason_refill_dealer" text="Chỉ đại lý mới bổ sung chất lỏng. Ở nơi khác, việc này được thực hiện bằng bình."/>
+        <text name="rms_garage_label_maintenance_count" text="Số lần bảo dưỡng"/>
+        <text name="rms_garage_label_overhaul_count" text="Số lần đại tu"/>
+        <text name="rms_garage_label_maintenance_log" text="Sổ bảo dưỡng"/>
+        <text name="rms_garage_label_last_maintenance" text="Lần bảo dưỡng gần nhất"/>
+        <text name="rms_garage_task_inspection" text="Kiểm tra"/>
+        <text name="rms_garage_task_overhaul" text="Đại tu"/>
+        <text name="rms_garage_info_no_breakdowns" text="Không có hỏng hóc nào đã biết. Kiểm tra có thể phát hiện những hỏng hóc chưa lộ ra."/>
+        <text name="rms_garage_info_warning_unidentified" text="Một đèn báo đang sáng: kiểm tra sẽ cho biết đó là hỏng hóc nào. Sau đó bạn có thể cho sửa."/>
+        <text name="rms_garage_faults_none_title" text="Không có hỏng hóc nào đã biết"/>
+        <text name="rms_garage_faults_none_hint" text="Kiểm tra có thể phát hiện những hỏng hóc chưa lộ ra."/>
+        <text name="rms_garage_faults_warning_title" text="Cần xác định hỏng hóc"/>
+        <text name="rms_garage_faults_warning_hint" text="Một đèn báo đang sáng. Kiểm tra sẽ cho biết đó là hỏng hóc nào. Sau đó bạn có thể cho sửa."/>
+        <text name="rms_garage_reason_repair_unselected" text="Chưa đánh dấu hỏng hóc nào. Hãy đánh dấu các hỏng hóc cần sửa trong Chẩn đoán và báo giá."/>
+        <text name="rms_garage_reason_overhaul_none" text="Đại tu cơ khí đưa một hệ thống hoặc toàn bộ máy về tình trạng như mới. Máy này đã như mới."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Xưởng lưu động không sơn xe. Việc sơn xe được thực hiện tại đại lý."/>
+        <text name="rms_garage_reason_refill_dealer" text="Chỉ đại lý mới bổ sung chất lỏng. Ở nơi khác, việc này được thực hiện bằng bình."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Hãy dùng xưởng có đủ thiết bị."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Hãy đưa một xe đẩy chẩn đoán có thiết bị vào khu vực xưởng. Xe đẩy chẩn đoán: cửa hàng, mục Bảo dưỡng."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Thiết bị của xe đẩy đang cắm vào máy khác"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Cần tháo dỡ hoặc dụng cụ chuyên dụng"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Cần kỹ thuật viên có chứng chỉ điện áp cao"/>
-        <text name="rms_ws_status_in_progress_format" text="Đang thực hiện %s đến %s"/>
-        <text name="rms_ws_status_open" text="Xưởng đang mở cửa"/>
-        <text name="rms_ws_status_closed" text="Xưởng đang đóng cửa"/>
-        <text name="rms_ws_action_inspection" text="Kiểm tra"/>
-        <text name="rms_ws_action_maintenance" text="Bảo dưỡng"/>
-        <text name="rms_ws_action_repair" text="Sửa chữa"/>
-        <text name="rms_ws_action_overhaul" text="Đại tu"/>
-        <text name="rms_ws_action_refill" text="Bổ sung"/>
-        <text name="rms_ws_action_choice_inspection" text="Kiểm tra xe"/>
-        <text name="rms_ws_action_choice_maintenance" text="Bảo dưỡng định kỳ"/>
-        <text name="rms_ws_action_choice_repair" text="Sửa chữa hỏng hóc"/>
-        <text name="rms_ws_action_choice_overhaul" text="Đại tu cơ khí"/>
-        <text name="rms_ws_action_choice_refill" text="Bổ sung chất lỏng"/>
-        <text name="rms_ws_action_choice_bodywork" text="Sơn lại xe"/>
-        <text name="rms_ws_action_choice_remap" text="Tinh chỉnh động cơ"/>
-        <text name="rms_ws_action_cancel_service" text="Hủy quy trình"/>
-        <text name="rms_ws_age_unit" text="tháng"/>
-        <text name="rms_ws_no_last_report_message" text="Chưa có báo cáo"/>
-        <text name="rms_ws_no_log_empty_message" text="Nhật ký hiện vẫn trống"/>
-        <text name="rms_ws_cancel_confirm_title" text="Hủy quy trình đang thực hiện? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="Tiến độ hiện tại sẽ được lưu nguyên trạng. Không có khoản tiền nào được hoàn lại."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, dự kiến xong: %s"/>
+        <text name="rms_garage_status_open" text="Đang mở cửa"/>
+        <text name="rms_garage_status_closed" text="Đang đóng cửa"/>
+        <text name="rms_garage_action_inspection" text="Kiểm tra"/>
+        <text name="rms_garage_action_maintenance" text="Bảo dưỡng"/>
+        <text name="rms_garage_action_repair" text="Sửa chữa"/>
+        <text name="rms_garage_action_overhaul" text="Đại tu"/>
+        <text name="rms_garage_action_refill" text="Bổ sung"/>
+        <text name="rms_garage_action_choice_inspection" text="Kiểm tra máy"/>
+        <text name="rms_garage_action_choice_maintenance" text="Bảo dưỡng máy"/>
+        <text name="rms_garage_action_choice_repair" text="Sửa chữa hỏng hóc"/>
+        <text name="rms_garage_action_choice_overhaul" text="Đại tu cơ khí"/>
+        <text name="rms_garage_action_choice_refill" text="Bổ sung chất lỏng"/>
+        <text name="rms_garage_action_choice_bodywork" text="Sơn máy"/>
+        <text name="rms_garage_action_choice_remap" text="Tinh chỉnh động cơ"/>
+        <text name="rms_garage_action_cancel_service" text="Dừng công việc"/>
+        <text name="rms_garage_age_unit" text="tháng"/>
+        <text name="rms_garage_no_last_report_message" text="Đến nay chưa có báo cáo"/>
+        <text name="rms_garage_no_log_empty_message" text="Chưa ghi gì"/>
+        <text name="rms_garage_cancel_confirm_title" text="Dừng công việc đang làm? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Phần đã sửa và phụ tùng đã lắp được giữ lại. Lần bảo dưỡng bị dừng phải làm lại từ đầu. Không hoàn lại tiền."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Nhật ký bảo dưỡng"/>
-        <text name="rms_log_recorded_interventions_title" text="Quy trình đã ghi"/>
-        <text name="rms_log_last_intervention_title" text="Quy trình gần nhất"/>
-        <text name="rms_log_total_cost_title" text="Tổng chi phí"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Hỏng hóc đã sửa"/>
-        <text name="rms_log_type" text="Loại quy trình"/>
-        <text name="rms_log_cost_per_month_title" text="Chi phí hằng tháng"/>
-        <text name="rms_log_cost_per_hour_title" text="Chi phí mỗi giờ hoạt động"/>
-        <text name="rms_log_invoice_title" text="Chi tiết hóa đơn"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Phí trọn gói của xưởng"/>
-        <text name="rms_log_invoice_filters" text="Bộ lọc"/>
-        <text name="rms_log_cancelled_desc" text="Quy trình đã hủy"/>
-        <text name="rms_log_ownership_months_title" text="Thời gian sở hữu"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Khoảng cách trung bình giữa các hỏng hóc"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Khoảng cách trung bình giữa các lần bảo dưỡng"/>
-        <text name="rms_log_performed" text="Quy trình đã thực hiện: %s (%s)"/>
-        <text name="rms_log_price" text="Chi phí"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Không phát hiện hỏng hóc"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Hỏng hóc đã phát hiện: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Sửa chữa"/>
-        <text name="rms_log_date" text="Ngày"/>
-        <text name="rms_log_description" text="Mô tả"/>
-        <text name="rms_log_button_show_report" text="Hiển thị báo cáo"/>
-        <text name="rms_log_empty" text="Nhật ký hiện vẫn trống"/>
+        <text name="rms_record_header_title" text="Sổ bảo dưỡng"/>
+        <text name="rms_record_recorded_interventions_title" text="Quy trình đã ghi"/>
+        <text name="rms_record_last_intervention_title" text="Quy trình gần nhất"/>
+        <text name="rms_record_total_cost_title" text="Tổng chi phí"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Hỏng hóc đã sửa"/>
+        <text name="rms_record_type" text="Loại quy trình"/>
+        <text name="rms_record_cost_per_month_title" text="Chi mỗi tháng"/>
+        <text name="rms_record_cost_per_hour_title" text="Chi phí mỗi giờ hoạt động"/>
+        <text name="rms_record_invoice_title" text="Chi tiết hóa đơn"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Phí trọn gói của xưởng"/>
+        <text name="rms_record_invoice_filters" text="Bộ lọc"/>
+        <text name="rms_record_cancelled_desc" text="Công việc dừng trước khi xong"/>
+        <text name="rms_record_ownership_months_title" text="Ở nông trại được"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Một hỏng hóc mỗi"/>
+        <text name="rms_record_average_maintenance_interval_title" text="Một lần bảo dưỡng mỗi"/>
+        <text name="rms_record_performed" text="Quy trình đã thực hiện: %s (%s)"/>
+        <text name="rms_record_price" text="Chi phí"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Không tìm thấy hỏng hóc"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Hỏng hóc tìm thấy: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Sửa chữa"/>
+        <text name="rms_record_date" text="Ngày"/>
+        <text name="rms_record_description" text="Mô tả"/>
+        <text name="rms_record_button_show_report" text="Đọc báo cáo"/>
+        <text name="rms_record_empty" text="Chưa ghi gì"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="Mức AdBlue rất thấp: công suất động cơ bị giảm. Hãy châm thêm AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Bình AdBlue đã cạn: công suất động cơ bị giảm mạnh. Hãy châm thêm AdBlue."/>
-        <text name="rms_breakdown_at_progress_message" text="đang thực hiện"/>
+        <text name="rms_garage_under_way_message" text="đang thực hiện"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Cảnh báo! Động cơ quá nhiệt."/>
-        <text name="rms_spec_overheat_transmission_message" text="Cảnh báo! Hộp số quá nhiệt."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Cảnh báo! Dầu thủy lực quá nhiệt."/>
+        <text name="rms_machine_overheat_engine_message" text="Động cơ quá nóng: hãy nhả bớt ga."/>
+        <text name="rms_machine_overheat_transmission_message" text="Hộp số quá nóng: hãy nhả bớt ga."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="Dầu thủy lực quá nóng: hãy để dầu nguội bớt."/>
         <text name="rms_start_overcranked_message" text="Khởi động quá lâu: hãy dừng khởi động và để máy khởi động nguội đi."/>
         <text name="rms_pto_shaft_bent_message" text="Góc trục các-đăng quá lớn: đánh lái ít lại hoặc ngắt trục PTO."/>
-        <text name="rms_spec_overhaul_partial" text="Tùy chọn"/>
-        <text name="rms_spec_overhaul_standard" text="Tiêu chuẩn"/>
-        <text name="rms_spec_overhaul_full" text="Toàn bộ máy"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Tháng này"/>
-        <text name="rms_spec_tomorrow_at" text="ngày mai lúc "/>
-        <text name="rms_spec_never" text="Không bao giờ"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="ngày kia lúc "/>
-        <text name="rms_spec_day_s" text="ngày"/>
-        <text name="rms_spec_day_one" text="ngày"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s và %s"/>
-        <text name="rms_spec_in_days_at" text="sau {days} ngày lúc "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Đã phát hiện vấn đề: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Không phát hiện vấn đề"/>
-        <text name="rms_spec_inspection_visual" text="Trực quan"/>
-        <text name="rms_spec_inspection_standard" text="Tiêu chuẩn"/>
-        <text name="rms_spec_inspection_complete" text="Toàn diện"/>
-        <text name="rms_spec_hour_s" text="giờ"/>
-        <text name="rms_spec_hour_one" text="giờ"/>
-        <text name="rms_spec_minute_s" text="phút"/>
-        <text name="rms_spec_minute_one" text="phút"/>
-        <text name="rms_spec_months_ago_unit" text="tháng"/>
-        <text name="rms_spec_month_ago_one" text="tháng"/>
-        <text name="rms_spec_months_ago_format" text="%s %s trước"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Lần bảo dưỡng gần nhất %s %s trước"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Lần bảo dưỡng gần nhất tháng này"/>
+        <text name="rms_machine_overhaul_partial" text="Tùy chọn"/>
+        <text name="rms_machine_overhaul_standard" text="Tiêu chuẩn"/>
+        <text name="rms_machine_overhaul_full" text="Toàn bộ máy"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Tháng này"/>
+        <text name="rms_machine_tomorrow_at" text="ngày mai lúc "/>
+        <text name="rms_machine_never" text="Không bao giờ"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="ngày kia lúc "/>
+        <text name="rms_machine_day_s" text="ngày"/>
+        <text name="rms_machine_day_one" text="ngày"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s và %s"/>
+        <text name="rms_machine_in_days_at" text="sau {days} ngày lúc "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Hỏng hóc tìm thấy: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Không tìm thấy hỏng hóc nào"/>
+        <text name="rms_machine_inspection_visual" text="Trực quan"/>
+        <text name="rms_machine_inspection_standard" text="Tiêu chuẩn"/>
+        <text name="rms_machine_inspection_complete" text="Toàn diện"/>
+        <text name="rms_machine_hour_s" text="giờ"/>
+        <text name="rms_machine_hour_one" text="giờ"/>
+        <text name="rms_machine_minute_s" text="phút"/>
+        <text name="rms_machine_minute_one" text="phút"/>
+        <text name="rms_machine_months_ago_unit" text="tháng"/>
+        <text name="rms_machine_month_ago_one" text="tháng"/>
+        <text name="rms_machine_months_ago_format" text="%s %s trước"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="Đã bảo dưỡng %s %s trước"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Đã bảo dưỡng tháng này"/>
         <text name="rms_shop_last_maintenance_never" text="Chưa bảo dưỡng"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s %s hoạt động trước"/>
-        <text name="rms_spec_work_under_hour_ago" text="chưa đến 1 h hoạt động trước"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Quy trình đã hoàn tất: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Quy trình đã hủy: %s"/>
-        <text name="rms_spec_maintenance_level" text="Bảo dưỡng %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s đến %s"/>
-        <text name="rms_spec_workshop_dealer" text="Đại lý"/>
-        <text name="rms_spec_workshop_own" text="Cá nhân"/>
-        <text name="rms_spec_workshop_mobile" text="Lưu động"/>
-        <text name="rms_spec_system_engine" text="Động cơ"/>
-        <text name="rms_spec_system_electrical" text="Hệ thống điện"/>
-        <text name="rms_spec_system_transmission" text="Hộp số"/>
-        <text name="rms_spec_system_hydraulics" text="Hệ thống thủy lực"/>
-        <text name="rms_spec_system_cooling" text="Hệ thống làm mát"/>
-        <text name="rms_spec_system_chassis" text="Khung gầm"/>
-        <text name="rms_spec_system_fuel" text="Hệ thống nhiên liệu"/>
-        <text name="rms_spec_system_pto" text="PTO"/>
-        <text name="rms_spec_system_harvest" text="Thu hoạch"/>
-        <text name="rms_spec_system_electric_motor" text="Động cơ điện"/>
-        <text name="rms_spec_system_traction_battery" text="Pin cao áp"/>
-        <text name="rms_spec_state_ready" text="Sẵn sàng"/>
-        <text name="rms_spec_state_repair" text="Sửa chữa"/>
-        <text name="rms_spec_state_refill" text="Bổ sung"/>
-        <text name="rms_spec_state_recommended" text="Khuyến nghị"/>
-        <text name="rms_spec_state_due_soon" text="Sắp đến hạn"/>
-        <text name="rms_spec_state_inspection" text="Kiểm tra"/>
-        <text name="rms_spec_state_maintenance" text="Bảo dưỡng"/>
-        <text name="rms_spec_state_overhaul" text="Đại tu"/>
-        <text name="rms_spec_state_bodywork" text="Sơn xe"/>
-        <text name="rms_spec_state_remap" text="Tinh chỉnh động cơ"/>
-        <text name="rms_spec_state_overdue" text="Quá hạn"/>
-        <text name="rms_spec_state_up_to_date" text="Đúng hạn"/>
-        <text name="rms_spec_state_bad" text="Kém"/>
-        <text name="rms_spec_state_excellent" text="Xuất sắc"/>
-        <text name="rms_spec_state_good" text="Tốt"/>
-        <text name="rms_spec_state_fair" text="Trung bình"/>
-        <text name="rms_spec_state_terrible" text="Rất kém"/>
-        <text name="rms_spec_state_unknown" text="Không xác định"/>
-        <text name="rms_spec_part_types_used" text="Đã qua sử dụng"/>
-        <text name="rms_spec_part_types_aftermarket" text="Ngoài hãng"/>
-        <text name="rms_spec_part_types_oem" text="Chính hãng"/>
-        <text name="rms_spec_consumable_types_used" text="Tiết kiệm"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Ngoài hãng"/>
-        <text name="rms_spec_consumable_types_oem" text="Chính hãng"/>
-        <text name="rms_spec_repair_type_fix" text="Tạm thời"/>
-        <text name="rms_spec_repair_type_replacement" text="Tiêu chuẩn"/>
-        <text name="rms_spec_repair_type_advanced" text="Chuyên sâu"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s %s hoạt động trước"/>
+        <text name="rms_machine_work_under_hour_ago" text="chưa đến 1 h hoạt động trước"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Quy trình đã hoàn tất: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Công việc đã dừng: %s"/>
+        <text name="rms_machine_maintenance_level" text="Bảo dưỡng %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s đến %s"/>
+        <text name="rms_machine_workshop_dealer" text="Đại lý"/>
+        <text name="rms_machine_workshop_own" text="Cá nhân"/>
+        <text name="rms_machine_workshop_mobile" text="Lưu động"/>
+        <text name="rms_machine_system_engine" text="Động cơ"/>
+        <text name="rms_machine_system_electrical" text="Hệ thống điện"/>
+        <text name="rms_machine_system_transmission" text="Hộp số"/>
+        <text name="rms_machine_system_hydraulics" text="Hệ thống thủy lực"/>
+        <text name="rms_machine_system_cooling" text="Hệ thống làm mát"/>
+        <text name="rms_machine_system_chassis" text="Khung gầm"/>
+        <text name="rms_machine_system_fuel" text="Hệ thống nhiên liệu"/>
+        <text name="rms_machine_system_pto" text="PTO"/>
+        <text name="rms_machine_system_harvest" text="Thu hoạch"/>
+        <text name="rms_machine_system_electric_motor" text="Động cơ điện"/>
+        <text name="rms_machine_system_traction_battery" text="Pin cao áp"/>
+        <text name="rms_machine_state_ready" text="Sẵn sàng"/>
+        <text name="rms_machine_state_repair" text="Sửa chữa"/>
+        <text name="rms_machine_state_refill" text="Bổ sung"/>
+        <text name="rms_machine_state_recommended" text="Khuyến nghị"/>
+        <text name="rms_machine_state_due_soon" text="Sắp đến hạn"/>
+        <text name="rms_machine_state_inspection" text="Kiểm tra"/>
+        <text name="rms_machine_state_maintenance" text="Bảo dưỡng"/>
+        <text name="rms_machine_state_overhaul" text="Đại tu"/>
+        <text name="rms_machine_state_bodywork" text="Sơn xe"/>
+        <text name="rms_machine_state_remap" text="Tinh chỉnh động cơ"/>
+        <text name="rms_machine_state_overdue" text="Quá hạn"/>
+        <text name="rms_machine_state_up_to_date" text="Đúng hạn"/>
+        <text name="rms_machine_state_bad" text="Kém"/>
+        <text name="rms_machine_state_excellent" text="Xuất sắc"/>
+        <text name="rms_machine_state_good" text="Tốt"/>
+        <text name="rms_machine_state_fair" text="Trung bình"/>
+        <text name="rms_machine_state_terrible" text="Rất kém"/>
+        <text name="rms_machine_state_unknown" text="Không xác định"/>
+        <text name="rms_machine_part_types_used" text="Đã qua sử dụng"/>
+        <text name="rms_machine_part_types_aftermarket" text="Ngoài hãng"/>
+        <text name="rms_machine_part_types_oem" text="Chính hãng"/>
+        <text name="rms_machine_consumable_types_used" text="Tiết kiệm"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Ngoài hãng"/>
+        <text name="rms_machine_consumable_types_oem" text="Chính hãng"/>
+        <text name="rms_machine_repair_type_fix" text="Tạm thời"/>
+        <text name="rms_machine_repair_type_replacement" text="Tiêu chuẩn"/>
+        <text name="rms_machine_repair_type_advanced" text="Chuyên sâu"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Loại kiểm tra"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Mức bảo dưỡng"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Phương pháp sửa chữa"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Phạm vi đại tu"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Chất lượng vật tư tiêu hao"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Chất lượng phụ tùng"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Các hệ thống cần đại tu"/>
-        <text name="rms_option_menu_price_text" text="Giá"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Sửa chữa bảo hành"/>
-        <text name="rms_option_menu_lease_service_text" text="Đã gồm trong phí thuê"/>
-        <text name="rms_option_menu_duration_text" text="Thời gian"/>
-        <text name="rms_option_menu_duration_instant" text="Tức thì"/>
-        <text name="rms_option_menu_start_text" text="Bắt đầu"/>
+        <text name="rms_order_option_one_title_inspection" text="Phạm vi kiểm tra"/>
+        <text name="rms_order_option_one_title_maintenance" text="Phạm vi bảo dưỡng"/>
+        <text name="rms_order_option_one_title_repair" text="Phương pháp sửa chữa"/>
+        <text name="rms_order_option_one_title_overhaul" text="Phạm vi đại tu"/>
+        <text name="rms_order_option_two_title_maintenance" text="Hạng vật tư tiêu hao"/>
+        <text name="rms_order_option_two_title_repair" text="Hạng phụ tùng"/>
+        <text name="rms_order_option_two_title_overhaul" text="Các hệ thống cần đại tu"/>
+        <text name="rms_order_price_text" text="Giá"/>
+        <text name="rms_order_warranty_repair_text" text="Sửa chữa bảo hành"/>
+        <text name="rms_order_lease_service_text" text="Đã gồm trong phí thuê"/>
+        <text name="rms_order_duration_text" text="Thời gian"/>
+        <text name="rms_order_duration_instant" text="Tức thì"/>
+        <text name="rms_order_start_text" text="Bắt đầu"/>
         <text name="rms_service_months" text="%s tháng"/>
         <text name="rms_service_either" text="%s hoặc %s"/>
         <text name="rms_service_month" text="%s tháng"/>
-        <text name="rms_service_calendar_due" text="Đã đến hạn theo lịch"/>
+        <text name="rms_service_calendar_due" text="Cần làm trong tháng này"/>
         <text name="rms_service_late" text="quá hạn %s"/>
         <text name="rms_service_program_estimated" text="Lịch bảo dưỡng ước tính"/>
-        <text name="rms_ws_levels_recommended_for" text="Khuyến nghị cho máy này"/>
-        <text name="rms_ws_levels_interval" text="Mỗi %s"/>
-        <text name="rms_ws_levels_every_service" text="Mỗi lần bảo dưỡng"/>
-        <text name="rms_ws_levels_one_service_in" text="1 trong %d lần bảo dưỡng"/>
-        <text name="rms_ws_levels_duration" text="%s giờ %s phút"/>
-        <text name="rms_ws_levels_duration_hours" text="%s giờ"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s phút"/>
-        <text name="rms_ws_levels_drain" text="Thay"/>
-        <text name="rms_ws_levels_top_up" text="Bổ sung"/>
-        <text name="rms_ws_levels_blown" text="Thổi sạch"/>
-        <text name="rms_ws_levels_new" text="Mới"/>
-        <text name="rms_ws_levels_new_plural" text="Mới"/>
-        <text name="rms_ws_levels_new_adblue" text="Mới + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Bộ lọc"/>
-        <text name="rms_ws_levels_filters_all" text="Dầu, nhiên liệu và thủy lực"/>
-        <text name="rms_ws_levels_filters_engine" text="Dầu và nhiên liệu"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Dầu, nhiên liệu, truyền động và thủy lực"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Dầu, nhiên liệu và truyền động"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Thủy lực"/>
-        <text name="rms_ws_levels_checks" text="Điều chỉnh và kiểm tra"/>
-        <text name="rms_ws_levels_checks_detail" text="Xupáp, kim phun, van hằng nhiệt"/>
-        <text name="rms_ws_levels_checks_done" text="Đã làm"/>
-        <text name="rms_ws_levels_fault_search" text="Tìm hỏng hóc"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Những gì nhìn thấy và mã lỗi"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Những gì nhìn thấy, không đọc mã lỗi"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="Những gì nhìn thấy và mạch điện"/>
-        <text name="rms_ws_levels_visual_codes" text="Trực quan và mã"/>
-        <text name="rms_ws_levels_visual" text="Trực quan"/>
-        <text name="rms_ws_levels_visual_circuits" text="Trực quan và mạch"/>
-        <text name="rms_ws_quote_included" text="Đã bao gồm"/>
-        <text name="rms_ws_levels_every_level" text="Ở mọi cấp: vệ sinh két tản nhiệt và bôi trơn."/>
-        <text name="rms_ws_quality_part_wear" text="Độ mòn phụ tùng"/>
-        <text name="rms_ws_quality_factory_kept" text="Giữ bảo hành nhà máy"/>
-        <text name="rms_ws_quality_factory_lost" text="Mất bảo hành nhà máy"/>
-        <text name="rms_ws_quality_filters_sound" text="Bộ lọc không lỗi"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Bộ lọc đôi khi bị lỗi"/>
-        <text name="rms_ws_quality_filter_often" text="Bộ lọc bị lỗi thường hơn"/>
-        <text name="rms_ws_quality_reference" text="Giá tham chiếu"/>
-        <text name="rms_ws_quality_donor" text="Tháo từ máy chạy %d h"/>
-        <text name="rms_ws_quality_donors" text="Tháo từ máy chạy %d đến %d h"/>
-        <text name="rms_ws_quality_new_part" text="Phụ tùng mới"/>
-        <text name="rms_ws_quality_used_warranty" text="Bảo hành 3 tháng"/>
-        <text name="rms_ws_quality_partial_warranty" text="Bảo hành một phần"/>
-        <text name="rms_ws_quality_no_warranty" text="Không bảo hành"/>
-        <text name="rms_ws_quality_oem_warranty" text="Bảo hành 12 tháng"/>
-        <text name="rms_ws_quality_factory_warranty" text="Bảo hành nhà máy"/>
-        <text name="rms_ws_quality_part_warranty" text="Bảo hành còn %d tháng"/>
-        <text name="rms_ws_quality_delta" text="%s so với chính hãng"/>
-        <text name="rms_ws_repair_row_faults" text="Hỏng hóc được xử lý"/>
-        <text name="rms_ws_repair_row_faults_detail" text="Trong số đã đánh dấu"/>
-        <text name="rms_ws_repair_faults_all" text="Tất cả"/>
-        <text name="rms_ws_table_count" text="%s/%s"/>
-        <text name="rms_ws_repair_row_fault" text="Hỏng hóc"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Sau quy trình"/>
-        <text name="rms_ws_repair_fault_returns" text="Tái phát"/>
-        <text name="rms_ws_repair_fault_removed" text="Đã loại bỏ"/>
-        <text name="rms_ws_repair_row_part" text="Bộ phận hỏng"/>
-        <text name="rms_ws_repair_row_part_detail" text="Nguyên nhân hỏng hóc"/>
-        <text name="rms_ws_repair_part_replaced" text="Đã thay"/>
-        <text name="rms_ws_repair_row_quality" text="Chất lượng phụ tùng"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Chọn ở các thẻ bên dưới"/>
-        <text name="rms_ws_repair_quality_choice" text="Tùy chọn"/>
-        <text name="rms_ws_warranty_title" text="Bảo hành"/>
-        <text name="rms_ws_quote_warranty_label" text="Bảo hành:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Bảo hành nhà máy:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Bảo hành phụ tùng:"/>
-        <text name="rms_ws_quote_warranty_covered" text="được bảo hành"/>
-        <text name="rms_ws_quote_warranty_used" text="chỉ bảo hành phụ tùng"/>
-        <text name="rms_ws_quote_warranty_expired" text="hết hạn"/>
-        <text name="rms_ws_quote_warranty_own" text="không áp dụng tại xưởng cá nhân"/>
-        <text name="rms_ws_quote_warranty_lease" text="không áp dụng cho xe thuê"/>
-        <text name="rms_ws_quote_warranty_remapped" text="mất, động cơ đã tinh chỉnh"/>
-        <text name="rms_ws_quote_warranty_refused" text="từ chối, %s"/>
-        <text name="rms_ws_warranty_covered" text="Áp dụng"/>
-        <text name="rms_ws_warranty_not_covered" text="Không áp dụng"/>
-        <text name="rms_ws_warranty_terms" text="Nhà máy: %d tháng hoặc %s h"/>
-        <text name="rms_ws_warranty_refused" text="Từ chối: %s"/>
-        <text name="rms_ws_badge_warranty" text="Bảo hành"/>
+        <text name="rms_garage_levels_recommended_for" text="Khuyến nghị cho máy này"/>
+        <text name="rms_garage_levels_interval" text="Mỗi %s"/>
+        <text name="rms_garage_levels_every_service" text="Mỗi lần bảo dưỡng"/>
+        <text name="rms_garage_levels_one_service_in" text="1 trong %d lần bảo dưỡng"/>
+        <text name="rms_garage_levels_duration" text="%s giờ %s phút"/>
+        <text name="rms_garage_levels_duration_hours" text="%s giờ"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s phút"/>
+        <text name="rms_garage_levels_drain" text="Thay"/>
+        <text name="rms_garage_levels_top_up" text="Bổ sung"/>
+        <text name="rms_garage_levels_blown" text="Thổi sạch"/>
+        <text name="rms_garage_levels_new" text="Mới"/>
+        <text name="rms_garage_levels_new_plural" text="Mới"/>
+        <text name="rms_garage_levels_new_adblue" text="Mới + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Bộ lọc"/>
+        <text name="rms_garage_levels_filters_all" text="Dầu, nhiên liệu và thủy lực"/>
+        <text name="rms_garage_levels_filters_engine" text="Dầu và nhiên liệu"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Dầu, nhiên liệu, truyền động và thủy lực"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Dầu, nhiên liệu và truyền động"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Thủy lực"/>
+        <text name="rms_garage_levels_checks" text="Điều chỉnh và kiểm tra"/>
+        <text name="rms_garage_levels_checks_detail" text="Xupáp, kim phun, van hằng nhiệt"/>
+        <text name="rms_garage_levels_checks_done" text="Đã làm"/>
+        <text name="rms_garage_levels_fault_search" text="Tìm hỏng hóc"/>
+        <text name="rms_garage_levels_fault_search_detail" text="Những gì nhìn thấy và mã lỗi"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="Những gì nhìn thấy, không đọc mã lỗi"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="Những gì nhìn thấy và mạch điện"/>
+        <text name="rms_garage_levels_visual_codes" text="Trực quan và mã"/>
+        <text name="rms_garage_levels_visual" text="Trực quan"/>
+        <text name="rms_garage_levels_visual_circuits" text="Trực quan và mạch"/>
+        <text name="rms_garage_quote_included" text="Đã bao gồm"/>
+        <text name="rms_garage_levels_every_level" text="Ở mọi cấp: vệ sinh két tản nhiệt và bôi trơn."/>
+        <text name="rms_garage_quality_part_wear" text="Độ mòn phụ tùng"/>
+        <text name="rms_garage_quality_factory_kept" text="Giữ bảo hành nhà máy"/>
+        <text name="rms_garage_quality_factory_lost" text="Mất bảo hành nhà máy"/>
+        <text name="rms_garage_quality_filters_sound" text="Bộ lọc không lỗi"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Bộ lọc đôi khi bị lỗi"/>
+        <text name="rms_garage_quality_filter_often" text="Bộ lọc bị lỗi thường hơn"/>
+        <text name="rms_garage_quality_reference" text="Giá tham chiếu"/>
+        <text name="rms_garage_quality_donor" text="Tháo từ máy chạy %d h"/>
+        <text name="rms_garage_quality_donors" text="Tháo từ máy chạy %d đến %d h"/>
+        <text name="rms_garage_quality_new_part" text="Phụ tùng mới"/>
+        <text name="rms_garage_quality_used_warranty" text="Bảo hành 3 tháng"/>
+        <text name="rms_garage_quality_partial_warranty" text="Bảo hành một phần"/>
+        <text name="rms_garage_quality_no_warranty" text="Không bảo hành"/>
+        <text name="rms_garage_quality_oem_warranty" text="Bảo hành 12 tháng"/>
+        <text name="rms_garage_quality_factory_warranty" text="Bảo hành nhà máy"/>
+        <text name="rms_garage_quality_part_warranty" text="Bảo hành còn %d tháng"/>
+        <text name="rms_garage_quality_delta" text="%s so với chính hãng"/>
+        <text name="rms_garage_repair_row_faults" text="Hỏng hóc được xử lý"/>
+        <text name="rms_garage_repair_row_faults_detail" text="Trong số đã đánh dấu"/>
+        <text name="rms_garage_repair_faults_all" text="Tất cả"/>
+        <text name="rms_garage_table_count" text="%s/%s"/>
+        <text name="rms_garage_repair_row_fault" text="Hỏng hóc"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Sau quy trình"/>
+        <text name="rms_garage_repair_fault_returns" text="Tái phát"/>
+        <text name="rms_garage_repair_fault_removed" text="Đã loại bỏ"/>
+        <text name="rms_garage_repair_row_part" text="Bộ phận hỏng"/>
+        <text name="rms_garage_repair_row_part_detail" text="Nguyên nhân hỏng hóc"/>
+        <text name="rms_garage_repair_part_replaced" text="Đã thay"/>
+        <text name="rms_garage_repair_row_quality" text="Chất lượng phụ tùng"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Chọn ở các thẻ bên dưới"/>
+        <text name="rms_garage_repair_quality_choice" text="Tùy chọn"/>
+        <text name="rms_garage_warranty_title" text="Bảo hành"/>
+        <text name="rms_garage_quote_warranty_label" text="Bảo hành:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Bảo hành nhà máy:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Bảo hành phụ tùng:"/>
+        <text name="rms_garage_quote_warranty_covered" text="được bảo hành"/>
+        <text name="rms_garage_quote_warranty_used" text="chỉ bảo hành phụ tùng"/>
+        <text name="rms_garage_quote_warranty_expired" text="hết hạn"/>
+        <text name="rms_garage_quote_warranty_own" text="không áp dụng tại xưởng cá nhân"/>
+        <text name="rms_garage_quote_warranty_lease" text="không áp dụng cho xe thuê"/>
+        <text name="rms_garage_quote_warranty_remapped" text="mất, động cơ đã tinh chỉnh"/>
+        <text name="rms_garage_quote_warranty_refused" text="từ chối, %s"/>
+        <text name="rms_garage_warranty_covered" text="Áp dụng"/>
+        <text name="rms_garage_warranty_not_covered" text="Không áp dụng"/>
+        <text name="rms_garage_warranty_terms" text="Nhà máy: %d tháng hoặc %s h"/>
+        <text name="rms_garage_warranty_refused" text="Từ chối: %s"/>
+        <text name="rms_garage_badge_warranty" text="Bảo hành"/>
         <text name="rms_warranty_base" text="%d tháng hoặc %s h (đã gồm)"/>
         <text name="rms_warranty_extension" text="%d tháng hoặc %s h"/>
         <text name="rms_warranty_partial" text="Bảo hành một phần"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="phụ tùng đã qua sử dụng"/>
         <text name="rms_warranty_imposed" text="Sửa chữa Tiêu chuẩn với phụ tùng chính hãng"/>
         <text name="rms_warranty_partial_imposed" text="Hư hỏng được bảo hành sửa Tiêu chuẩn bằng phụ tùng chính hãng"/>
-        <text name="rms_ws_overhaul_row_systems" text="Hệ thống được xử lý"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Được phục hồi"/>
-        <text name="rms_ws_overhaul_systems_one" text="Tùy chọn"/>
-        <text name="rms_ws_overhaul_systems_all" text="Tất cả"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d hệ thống"/>
-        <text name="rms_ws_overhaul_note_renewed" text="Các hệ thống màu xám đã như mới."/>
-        <text name="rms_ws_overhaul_row_condition" text="Tình trạng sau đại tu"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Tất cả bộ phận mới"/>
-        <text name="rms_ws_overhaul_row_faults" text="Hỏng hóc"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Đã xác định hay chưa"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Đã sửa"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Chất lỏng"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Xả và nạp lại"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Tất cả"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Mạch của nó"/>
-        <text name="rms_ws_overhaul_filters_both" text="Nhiên liệu và thủy lực"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Nhiên liệu"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Nhiên liệu, truyền động và thủy lực"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Nhiên liệu và truyền động"/>
-        <text name="rms_ws_paint_row_extent" text="Hư hại sơn được sửa"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Phần sơn bị hư hại"/>
-        <text name="rms_ws_paint_extent_up_to" text="Tối đa %s"/>
-        <text name="rms_ws_paint_extent_all" text="Tất cả"/>
-        <text name="rms_ws_paint_row_colors" text="Màu sắc"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Có sẵn cho xe này"/>
-        <text name="rms_ws_paint_colors_kept" text="Giữ nguyên"/>
-        <text name="rms_ws_paint_colors_choice" text="Tùy chọn"/>
-        <text name="rms_ws_paint_row_workshop" text="Xưởng"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Nơi thực hiện"/>
-        <text name="rms_ws_inspection_mechanical" text="Hỏng hóc cơ khí"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Kiểm tra bằng mắt và thử chức năng"/>
-        <text name="rms_ws_inspection_electronic" text="Hỏng hóc điện tử"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Mã lỗi đọc bằng thiết bị chẩn đoán"/>
-        <text name="rms_ws_inspection_electrical" text="Hỏng hóc điện"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Mạch điện kiểm tra bằng đồng hồ vạn năng"/>
-        <text name="rms_ws_inspection_dormant" text="Lỗi tiềm ẩn"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Phụ tùng lỗi, sửa chữa tạm thời"/>
-        <text name="rms_ws_inspection_report" text="Báo cáo"/>
-        <text name="rms_ws_inspection_report_detail" text="Tình trạng máy và từng hệ thống"/>
-        <text name="rms_ws_inspection_risk_detail" text="Dựa trên thử nghiệm và đo đạc"/>
-        <text name="rms_ws_inspection_ratings" text="Đánh giá"/>
-        <text name="rms_ws_inspection_measures" text="Số đo"/>
-        <text name="rms_ws_inspection_assessed" text="Đã đánh giá"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Bảo dưỡng chỉ xác định những gì nhìn thấy và những gì nó kiểm tra."/>
-        <text name="rms_ws_quote_title" text="Chi tiết báo giá"/>
-        <text name="rms_ws_quote_empty_title" text="Báo giá của bạn sẽ hiện ở đây"/>
-        <text name="rms_ws_quote_empty_text" text="Chọn một hạng mục trong danh sách"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Chưa có báo giá"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Chọn hạng mục khác trong danh sách"/>
-        <text name="rms_ws_repair_row_around" text="Bộ phận xung quanh"/>
-        <text name="rms_ws_repair_row_around_detail" text="Đại tu và bộ phận hao mòn"/>
-        <text name="rms_ws_repair_around_count" text="Đã thay %d"/>
-        <text name="rms_ws_repair_around_none" text="Không có"/>
-        <text name="rms_ws_quote_labour" text="Nhân công · %s giờ"/>
-        <text name="rms_ws_quote_call_out" text="Phí di chuyển"/>
-        <text name="rms_ws_quote_parts_fault" text="Phụ tùng của hỏng hóc · %s"/>
-        <text name="rms_ws_quote_preventive" text="Thay thế phòng ngừa · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Đại tu động cơ · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Đại tu nắp quy lát · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Bộ phận hao mòn · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Bảo hành nhà máy"/>
-        <text name="rms_ws_quote_cover_part" text="Bảo hành phụ tùng"/>
-        <text name="rms_ws_quote_cover_used" text="Bảo hành phụ tùng cũ"/>
-        <text name="rms_ws_quote_cover_full" text="Nhân công và phụ tùng được bảo hành"/>
-        <text name="rms_ws_quote_cover_part_only" text="Chỉ phụ tùng, nhân công vẫn phải trả"/>
-        <text name="rms_ws_quote_filters" text="Bộ lọc · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Bộ phận hao mòn · lần kiểm tra toàn diện gần nhất"/>
-        <text name="rms_ws_quote_oil_filter" text="Bộ lọc dầu"/>
+        <text name="rms_garage_overhaul_row_systems" text="Hệ thống được xử lý"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Được phục hồi"/>
+        <text name="rms_garage_overhaul_systems_one" text="Tùy chọn"/>
+        <text name="rms_garage_overhaul_systems_all" text="Tất cả"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d hệ thống"/>
+        <text name="rms_garage_overhaul_note_renewed" text="Các hệ thống màu xám đã như mới."/>
+        <text name="rms_garage_overhaul_row_condition" text="Tình trạng sau đại tu"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Tất cả bộ phận mới"/>
+        <text name="rms_garage_overhaul_row_faults" text="Hỏng hóc"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Đã xác định hay chưa"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Đã sửa"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Chất lỏng"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Xả và nạp lại"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Tất cả"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Mạch của nó"/>
+        <text name="rms_garage_overhaul_filters_both" text="Nhiên liệu và thủy lực"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Nhiên liệu"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Nhiên liệu, truyền động và thủy lực"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Nhiên liệu và truyền động"/>
+        <text name="rms_garage_paint_row_extent" text="Hư hại sơn được sửa"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Phần sơn bị hư hại"/>
+        <text name="rms_garage_paint_extent_up_to" text="Tối đa %s"/>
+        <text name="rms_garage_paint_extent_all" text="Tất cả"/>
+        <text name="rms_garage_paint_row_colors" text="Màu sắc"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Có sẵn cho máy này"/>
+        <text name="rms_garage_paint_colors_kept" text="Giữ nguyên"/>
+        <text name="rms_garage_paint_colors_choice" text="Tùy chọn"/>
+        <text name="rms_garage_paint_row_workshop" text="Xưởng"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Nơi thực hiện"/>
+        <text name="rms_garage_inspection_mechanical" text="Hỏng hóc cơ khí"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Kiểm tra bằng mắt và thử chức năng"/>
+        <text name="rms_garage_inspection_electronic" text="Hỏng hóc điện tử"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Mã lỗi đọc bằng thiết bị chẩn đoán"/>
+        <text name="rms_garage_inspection_electrical" text="Hỏng hóc điện"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Mạch điện kiểm tra bằng đồng hồ vạn năng"/>
+        <text name="rms_garage_inspection_dormant" text="Lỗi ẩn"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Phụ tùng lỗi, sửa chữa tạm thời"/>
+        <text name="rms_garage_inspection_report" text="Báo cáo"/>
+        <text name="rms_garage_inspection_report_detail" text="Tình trạng máy và từng hệ thống"/>
+        <text name="rms_garage_inspection_risk_detail" text="Dựa trên thử nghiệm và đo đạc"/>
+        <text name="rms_garage_inspection_ratings" text="Đánh giá"/>
+        <text name="rms_garage_inspection_measures" text="Số đo"/>
+        <text name="rms_garage_inspection_assessed" text="Đã đánh giá"/>
+        <text name="rms_garage_inspection_maintenance_note" text="Bảo dưỡng chỉ xác định những gì nhìn thấy và những gì nó kiểm tra."/>
+        <text name="rms_garage_quote_title" text="Chi tiết báo giá"/>
+        <text name="rms_garage_quote_empty_title" text="Báo giá của bạn sẽ hiện ở đây"/>
+        <text name="rms_garage_quote_empty_text" text="Chọn một hạng mục trong danh sách"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Chưa có báo giá"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Chọn hạng mục khác trong danh sách"/>
+        <text name="rms_garage_repair_row_around" text="Bộ phận xung quanh"/>
+        <text name="rms_garage_repair_row_around_detail" text="Đại tu và bộ phận hao mòn"/>
+        <text name="rms_garage_repair_around_count" text="Đã thay %d"/>
+        <text name="rms_garage_repair_around_none" text="Không có"/>
+        <text name="rms_garage_quote_labour" text="Nhân công · %s giờ"/>
+        <text name="rms_garage_quote_call_out" text="Phí di chuyển"/>
+        <text name="rms_garage_quote_parts_fault" text="Phụ tùng của hỏng hóc · %s"/>
+        <text name="rms_garage_quote_preventive" text="Thay thế phòng ngừa · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Đại tu động cơ · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Đại tu nắp quy lát · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Bộ phận hao mòn · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Bảo hành nhà máy"/>
+        <text name="rms_garage_quote_cover_part" text="Bảo hành phụ tùng"/>
+        <text name="rms_garage_quote_cover_used" text="Bảo hành phụ tùng cũ"/>
+        <text name="rms_garage_quote_cover_full" text="Nhân công và phụ tùng được bảo hành"/>
+        <text name="rms_garage_quote_cover_part_only" text="Chỉ phụ tùng, nhân công vẫn phải trả"/>
+        <text name="rms_garage_quote_filters" text="Bộ lọc · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Bộ phận hao mòn · lần kiểm tra toàn diện gần nhất"/>
+        <text name="rms_garage_quote_oil_filter" text="Bộ lọc dầu"/>
         <text name="rms_bodywork_touchup" text="Dặm sơn"/>
         <text name="rms_bodywork_full" text="Sơn lại toàn bộ"/>
-        <text name="rms_bodywork_colors_title" text="Màu xe"/>
+        <text name="rms_bodywork_colors_title" text="Màu của máy"/>
         <text name="rms_bodywork_wear" text="Hư hại lớp sơn"/>
         <text name="rms_bodywork_unavailable" text="Không khả dụng"/>
-        <text name="rms_bodywork_ineligible" text="Quy trình không khả dụng cho xe này hoặc tại xưởng này"/>
+        <text name="rms_bodywork_ineligible" text="Không thể sơn lại máy này"/>
         <text name="rms_bodywork_no_wear" text="Không có hư hại lớp sơn cần sửa"/>
         <text name="rms_bodywork_wear_limit" text="Có thể dặm sơn khi hư hại không quá 30%"/>
-        <text name="rms_bodywork_no_colors" text="Xe này không có màu để chọn. Các màu hiện tại được giữ nguyên."/>
+        <text name="rms_bodywork_no_colors" text="Không có màu nào khác cho máy này: máy giữ màu của mình."/>
         <text name="rms_bodywork_dealer_only" text="Sơn lại toàn bộ được thực hiện tại đại lý"/>
         <text name="rms_remap_option" text="Tinh chỉnh"/>
         <text name="rms_remap_restore" text="Về nguyên bản"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Phần mềm gốc không khôi phục bảo hành"/>
         <text name="rms_remap_free" text="Miễn phí"/>
         <text name="rms_remap_unavailable" text="Không thể tinh chỉnh động cơ"/>
-        <text name="rms_ws_overhaul_unavailable" text="Không thể đại tu"/>
+        <text name="rms_garage_overhaul_unavailable" text="Không thể đại tu"/>
         <text name="rms_remap_refusal_top" text="Đã là động cơ mạnh nhất của dòng: chỉ thợ tinh chỉnh vượt qua, tại xưởng trang trại hoặc lưu động."/>
         <text name="rms_remap_refusal_restore_tuner" text="Do thợ tinh chỉnh: chỉ thợ trả về nguyên bản, tại xưởng trang trại hoặc lưu động."/>
         <text name="rms_remap_refusal_restore_dealer" text="Do đại lý tinh chỉnh: chỉ đại lý trả về nguyên bản."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="Không thể tinh chỉnh máy thuê."/>
         <text name="rms_remap_refusal_not_eligible" text="Động cơ này không có bộ điều khiển để lập trình lại."/>
         <text name="rms_remap_confirm_title" text="Tinh chỉnh động cơ?"/>
-        <text name="rms_remap_confirm_format" text="%s sẽ ngừng hoạt động trong %s."/>
+        <text name="rms_remap_confirm_format" text="%s: nằm chờ trong %s."/>
         <text name="rms_remap_confirm_warranty" text="Bảo hành sẽ mất vĩnh viễn, kể cả khi về nguyên bản."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Báo cáo kiểm tra"/>
-        <text name="rms_report_vehicle_specs_title" text="Thông số xe"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Dòng điện tối đa của máy phát"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Mức sạc ắc quy"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Dung lượng ắc quy"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Mức sạc ắc quy phụ"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="Mức sạc ắc quy 24 V"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Dung lượng ắc quy phụ"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="Dung lượng ắc quy 24 V"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Dung lượng pin cao áp"/>
-        <text name="rms_report_detected_breakdowns_title" text="Hỏng hóc đã phát hiện"/>
-        <text name="rms_report_breakdowns_worn_title" text="Hỏng hóc và bộ phận đã hao mòn"/>
-        <text name="rms_report_no_breakdowns_worn" text="Không có hỏng hóc hay bộ phận hao mòn"/>
-        <text name="rms_report_worn_part_risk" text="Nguy cơ ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Điều chỉnh: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Thay thế phòng ngừa tại xưởng"/>
-        <text name="rms_report_overall_assessment_title" text="Đánh giá tình trạng tổng thể"/>
-        <text name="rms_report_recommendations_title" text="Kết luận và khuyến nghị"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Đã phát hiện hỏng hóc đang tồn tại. Khuyến nghị sửa chữa tiêu chuẩn tất cả các hỏng hóc này."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Đã phát hiện vật tư tiêu hao bị lỗi. Hãy thực hiện lại bảo dưỡng để thay chúng."/>
-        <text name="rms_report_recommendation_defective_parts" text="Đã phát hiện linh kiện thay thế bị lỗi: %s. Khuyến nghị thay thế phòng ngừa để tránh hỏng hóc đột ngột."/>
-        <text name="rms_report_recommendation_quick_fix" text="Đã phát hiện sửa chữa tạm thời: %s. Khuyến nghị thay thế tiêu chuẩn sớm nhất có thể."/>
-        <text name="rms_report_recommendation_service_due" text="Sắp đến hạn bảo dưỡng. Hãy lên kế hoạch bảo dưỡng."/>
-        <text name="rms_report_recommendation_service_urgent" text="Đã vượt quá chu kỳ bảo dưỡng. Hãy thực hiện bảo dưỡng ngay."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Đã phát hiện hệ thống này xuống cấp nghiêm trọng: %s. Hãy đại tu hệ thống này."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Nguy cơ hỏng hóc tăng cao trên hệ thống này: %s. Bảo dưỡng %s chỉnh lại hệ thống và giảm nguy cơ."/>
-        <text name="rms_report_recommendation_overhaul" text="Đã phát hiện các bộ phận chính xuống cấp. Hãy thực hiện đại tu."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Máy đã mòn nhanh hơn bình thường. Hãy xem nguyên nhân trong báo cáo này."/>
-        <text name="rms_report_recommendation_all_ok" text="Không có khuyến nghị đặc biệt. Xe đang trong tình trạng hoạt động tốt."/>
-        <text name="rms_report_state_not_available" text="Không có sẵn"/>
-        <text name="rms_report_risk_low" text="Thấp"/>
-        <text name="rms_report_risk_moderate" text="Trung bình"/>
-        <text name="rms_report_risk_high" text="Cao"/>
-        <text name="rms_report_system_condition_title" text="Tình trạng hệ thống"/>
-        <text name="rms_report_breakdown_risk_title" text="Nguy cơ hỏng hóc"/>
-        <text name="rms_report_wear_title" text="Hao mòn so với bình thường"/>
-        <text name="rms_report_wear_normal" text="Bình thường"/>
-        <text name="rms_report_wear_no_cause" text="Không có nguyên nhân đáng kể"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="Quá tải lực kéo"/>
-        <text name="rms_report_wear_heavy_lift" text="Nâng tải nặng"/>
-        <text name="rms_report_wear_hydraulic_use" text="Thủy lực đang hoạt động"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Dầu thủy lực nguội"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Dầu thủy lực quá nhiệt"/>
-        <text name="rms_report_wear_vibration" text="Rung động"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Bộ lọc thủy lực bị tắc"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Bộ lọc nhiên liệu bị tắc"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Bộ lọc truyền động bị tắc"/>
-        <text name="rms_report_wear_braking" text="Phanh khi chở nặng"/>
-        <text name="rms_report_wear_terrain_impact" text="Va đập địa hình"/>
-        <text name="rms_report_wear_cold_fuel" text="Nhiên liệu lạnh"/>
-        <text name="rms_report_wear_full_injection" text="Phun nhiên liệu khi đầy tải"/>
-        <text name="rms_report_wear_deep_discharge" text="Ắc quy xả cạn"/>
-        <text name="rms_report_wear_battery_heat" text="Ắc quy quá nhiệt"/>
-        <text name="rms_report_wear_lubrication" text="Bôi trơn chậm trễ"/>
-        <text name="rms_report_wear_pto_overload" text="PTO quá tải"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Góc trục các-đăng"/>
-        <text name="rms_report_wear_harvest_overload" text="Quá tải thu hoạch"/>
-        <text name="rms_report_wear_harvest_flow" text="Lưu lượng hạt lớn"/>
-        <text name="rms_report_wear_harvest_straw" text="Máy băm rơm quá tải"/>
-        <text name="rms_report_wear_harvest_stones" text="Đá"/>
-        <text name="rms_report_wear_harvest_rice" text="Thu hoạch lúa"/>
-        <text name="rms_report_wear_harvest_wet" text="Cây trồng ẩm"/>
-        <text name="rms_report_wear_header_starts" text="Số lần khởi động bàn cắt"/>
-        <text name="rms_report_wear_service_overdue" text="Đã quá chu kỳ bảo dưỡng"/>
-        <text name="rms_report_wear_engine_overload" text="Động cơ quá tải"/>
-        <text name="rms_report_wear_cold_engine" text="Động cơ nguội"/>
-        <text name="rms_report_wear_engine_overheat" text="Động cơ quá nhiệt"/>
-        <text name="rms_report_wear_lugging" text="Động cơ ì ở vòng tua thấp"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Ứng suất hệ truyền động"/>
-        <text name="rms_report_wear_cold_oil" text="Dầu hộp số nguội"/>
-        <text name="rms_report_wear_transmission_overheat" text="Hộp số quá nhiệt"/>
-        <text name="rms_report_wear_wet_weather" text="Thời tiết ẩm ướt"/>
-        <text name="rms_report_wear_starter_heat" text="Máy khởi động quá nhiệt"/>
-        <text name="rms_report_wear_steering" text="Đánh lái khi đứng yên"/>
-        <text name="rms_report_wear_park_brake" text="Phanh đỗ"/>
-        <text name="rms_report_wear_low_fuel" text="Nhiên liệu dự trữ"/>
-        <text name="rms_report_wear_pto_engagement" text="Gài PTO"/>
-        <text name="rms_report_component_title" text="Bộ phận"/>
-        <text name="rms_report_system_condition_transmission" text="Hộp số"/>
-        <text name="rms_report_system_condition_power" text="Công suất hiện tại"/>
-        <text name="rms_report_system_condition_brakes" text="Hiệu quả phanh"/>
-        <text name="rms_report_system_condition_cooling" text="Hiệu quả làm mát"/>
-        <text name="rms_report_system_condition_consumption" text="Mức tiêu thụ nhiên liệu"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Mức tiêu thụ điện"/>
-        <text name="rms_report_system_condition_hydraulic" text="Hiệu quả thủy lực"/>
-        <text name="rms_report_transmission_slipping" text="Trượt"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Khả năng chuyển số suy giảm"/>
-        <text name="rms_report_transmission_shift_delay" text="Độ trễ chuyển số"/>
-        <text name="rms_report_transmission_gear_rejection" text="Nhảy số"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Truyền lực kém hiệu quả"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Tỷ số truyền bị giới hạn"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Truyền lực thất thường"/>
-        <text name="rms_report_transmission_failed" text="Hư hỏng"/>
+        <text name="rms_sheet_header_title" text="Kết quả của xưởng"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Hồ sơ máy"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Dòng điện tối đa của máy phát"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Mức sạc ắc quy"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Dung lượng ắc quy"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Mức sạc ắc quy phụ"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="Mức sạc ắc quy 24 V"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Dung lượng ắc quy phụ"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="Dung lượng ắc quy 24 V"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Dung lượng pin cao áp"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Hỏng hóc tìm thấy"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Hỏng hóc và bộ phận đã hao mòn"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Không có hỏng hóc hay bộ phận hao mòn"/>
+        <text name="rms_sheet_worn_part_risk" text="Nguy cơ ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Điều chỉnh: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Thay thế phòng ngừa tại xưởng"/>
+        <text name="rms_sheet_overall_assessment_title" text="Tình trạng chung của máy"/>
+        <text name="rms_sheet_recommendations_title" text="Lời khuyên"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Có hỏng hóc đang chờ: hãy sửa hết, có thay phụ tùng."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Một bộ lọc đã lắp bị lỗi: hãy bảo dưỡng lại để thay nó."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Phụ tùng đã lắp nên thay trước khi chúng hỏng: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Đã sửa tạm, cần làm lại và thay phụ tùng: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="Sắp đến hạn bảo dưỡng. Hãy lên kế hoạch bảo dưỡng."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="Đáng lẽ đã phải bảo dưỡng rồi: đừng hoãn thêm nữa."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="Hệ thống quá mòn, cần đại tu: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Nguy cơ hỏng hóc tăng cao trên hệ thống này: %s. Bảo dưỡng %s chỉnh lại hệ thống và giảm nguy cơ."/>
+        <text name="rms_sheet_recommendation_overhaul" text="Máy đã mòn toàn bộ: hãy cho đại tu."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="Máy đã mòn nhanh hơn bình thường. Hãy xem nguyên nhân trong báo cáo này."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Không cần làm gì: máy sẵn sàng làm việc."/>
+        <text name="rms_sheet_state_not_available" text="Không có sẵn"/>
+        <text name="rms_sheet_risk_low" text="Thấp"/>
+        <text name="rms_sheet_risk_moderate" text="Trung bình"/>
+        <text name="rms_sheet_risk_high" text="Cao"/>
+        <text name="rms_sheet_system_condition_title" text="Từng hệ thống"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Rủi ro"/>
+        <text name="rms_sheet_wear_title" text="Hao mòn so với bình thường"/>
+        <text name="rms_sheet_wear_normal" text="Bình thường"/>
+        <text name="rms_sheet_wear_no_cause" text="Không có nguyên nhân đáng kể"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Quá tải lực kéo"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Nâng tải nặng"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Thủy lực đang hoạt động"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Dầu thủy lực nguội"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Dầu thủy lực quá nhiệt"/>
+        <text name="rms_sheet_wear_vibration" text="Rung động"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Bộ lọc thủy lực bị tắc"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Bộ lọc nhiên liệu bị tắc"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Bộ lọc truyền động bị tắc"/>
+        <text name="rms_sheet_wear_braking" text="Phanh khi chở nặng"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Va đập địa hình"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Nhiên liệu lạnh"/>
+        <text name="rms_sheet_wear_full_injection" text="Phun nhiên liệu khi đầy tải"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Ắc quy xả cạn"/>
+        <text name="rms_sheet_wear_battery_heat" text="Ắc quy quá nhiệt"/>
+        <text name="rms_sheet_wear_lubrication" text="Bôi trơn chậm trễ"/>
+        <text name="rms_sheet_wear_pto_overload" text="PTO quá tải"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Góc trục các-đăng"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Quá tải thu hoạch"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Lưu lượng hạt lớn"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Máy băm rơm quá tải"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Đá"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Thu hoạch lúa"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Cây trồng ẩm"/>
+        <text name="rms_sheet_wear_header_starts" text="Số lần khởi động bàn cắt"/>
+        <text name="rms_sheet_wear_service_overdue" text="Bảo dưỡng trễ hạn"/>
+        <text name="rms_sheet_wear_engine_overload" text="Động cơ quá tải"/>
+        <text name="rms_sheet_wear_cold_engine" text="Động cơ nguội"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Động cơ quá nhiệt"/>
+        <text name="rms_sheet_wear_lugging" text="Động cơ ì ở vòng tua thấp"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Khóa vi sai hoặc 4WD trên nền cứng"/>
+        <text name="rms_sheet_wear_cold_oil" text="Dầu hộp số nguội"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Hộp số quá nhiệt"/>
+        <text name="rms_sheet_wear_wet_weather" text="Thời tiết ẩm ướt"/>
+        <text name="rms_sheet_wear_starter_heat" text="Máy khởi động quá nhiệt"/>
+        <text name="rms_sheet_wear_steering" text="Đánh lái khi đứng yên"/>
+        <text name="rms_sheet_wear_park_brake" text="Phanh đỗ"/>
+        <text name="rms_sheet_wear_low_fuel" text="Bình nhiên liệu còn ít"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Ly hợp PTO"/>
+        <text name="rms_sheet_component_title" text="Bộ phận"/>
+        <text name="rms_sheet_system_condition_transmission" text="Hộp số"/>
+        <text name="rms_sheet_system_condition_power" text="Công suất hiện có"/>
+        <text name="rms_sheet_system_condition_brakes" text="Phanh"/>
+        <text name="rms_sheet_system_condition_cooling" text="Làm mát"/>
+        <text name="rms_sheet_system_condition_consumption" text="Mức tiêu thụ nhiên liệu"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Mức tiêu thụ điện"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Thủy lực"/>
+        <text name="rms_sheet_transmission_slipping" text="Trượt"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Khó vào số"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Chuyển số trễ"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Nhảy số"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Trượt"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Tốc độ giảm"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Giật"/>
+        <text name="rms_sheet_transmission_failed" text="Hư hỏng"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Súng bơm mỡ"/>
-        <text name="rms_grease_gun_no_vehicle" text="Không có xe nào trong tầm bơm mỡ"/>
-        <text name="rms_grease_gun_function" text="Bơm mỡ vào các đầu bơm mỡ của máy. Nạp bằng hộp mỡ."/>
-        <text name="rms_grease_gun_action" text="Bơm mỡ"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s: đã bơm mỡ"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s không cần bôi trơn"/>
-        <text name="rms_grease_gun_load" text="Nạp hộp mỡ"/>
-        <text name="rms_grease_gun_empty" text="Súng bơm mỡ hết mỡ: nạp hộp mỡ"/>
-        <text name="rms_grease_gun_not_empty" text="Súng bơm mỡ vẫn còn mỡ"/>
-        <text name="rms_grease_gun_points" text="Đầu bơm mỡ còn lại: %d"/>
+        <text name="rms_greaser_name" text="Súng bơm mỡ"/>
+        <text name="rms_greaser_no_vehicle" text="Không có máy ở đầu súng bơm mỡ"/>
+        <text name="rms_greaser_function" text="Bơm mỡ vào các đầu bơm mỡ của máy. Nạp bằng hộp mỡ."/>
+        <text name="rms_greaser_action" text="Bơm mỡ"/>
+        <text name="rms_greaser_already_lubricated" text="%s: đã bơm mỡ"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: không có gì để bơm mỡ"/>
+        <text name="rms_greaser_load" text="Nạp hộp mỡ"/>
+        <text name="rms_greaser_empty" text="Súng bơm mỡ hết mỡ: nạp hộp mỡ"/>
+        <text name="rms_greaser_not_empty" text="Súng bơm mỡ vẫn còn mỡ"/>
+        <text name="rms_greaser_points" text="Đầu bơm mỡ cần bơm: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Hộp mỡ"/>
         <text name="rms_grease_cartridge_function" text="Nạp lại súng bơm mỡ: cầm súng và đứng trước hộp mỡ."/>
         <text name="rms_grease_cartridge_count" text="Hộp mỡ"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="Máy thổi khí nén"/>
-        <text name="rms_air_blower_no_vehicle" text="Không có xe nào trong tầm vệ sinh"/>
-        <text name="rms_air_blower_function" text="Dùng để vệ sinh két tản nhiệt và bộ lọc không khí"/>
-        <text name="rms_air_blower_action" text="Vệ sinh két tản nhiệt và bộ lọc không khí."/>
-        <text name="rms_air_blower_action_radiator" text="Vệ sinh két tản nhiệt."/>
-        <text name="rms_air_blower_action_air_filter" text="Vệ sinh bộ lọc không khí."/>
-        <text name="rms_air_blower_action_short" text="Thổi sạch"/>
-        <text name="rms_air_blower_already_clean" text="%s: két tản nhiệt và bộ lọc không khí đã sạch"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: két tản nhiệt đã sạch. Bộ lọc không khí đã đạt giới hạn làm sạch bằng khí thổi. Xưởng thay bộ lọc từ mức bảo dưỡng %s trở lên"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s không cần vệ sinh"/>
-        <text name="rms_jumper_cables_name" text="Cáp kích bình"/>
-        <text name="rms_jumper_cables_function" text="Dùng để nối hai ắc quy và khởi động xe có ắc quy đã cạn"/>
+        <text name="rms_blower_name" text="Máy thổi khí nén"/>
+        <text name="rms_blower_no_vehicle" text="Không có máy trước máy thổi"/>
+        <text name="rms_blower_function" text="Thổi bụi khỏi két nước và bộ lọc gió"/>
+        <text name="rms_blower_action" text="Vệ sinh két tản nhiệt và bộ lọc không khí."/>
+        <text name="rms_blower_action_radiator" text="Vệ sinh két tản nhiệt."/>
+        <text name="rms_blower_action_air_filter" text="Vệ sinh bộ lọc không khí."/>
+        <text name="rms_blower_action_short" text="Thổi sạch"/>
+        <text name="rms_blower_already_clean" text="%s: két tản nhiệt và bộ lọc không khí đã sạch"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: két nước sạch. Bộ lọc không khí quá bẩn: thổi không còn đủ nữa. Xưởng thay bộ lọc từ mức bảo dưỡng %s trở lên"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: không có gì để thổi"/>
+        <text name="rms_cables_name" text="Cáp kích bình"/>
+        <text name="rms_cables_function" text="Nối hai ắc quy để nổ một máy hết điện"/>
         <text name="rms_tow_bar_name" text="Thanh kéo"/>
-        <text name="rms_tow_bar_function" text="Thanh kéo dùng để kéo xe bị hỏng."/>
-        <text name="rms_jumper_cables_action" text="Cáp kích bình"/>
-        <text name="rms_jumper_cables_connect" text="Nối cáp"/>
-        <text name="rms_jumper_cables_disconnect" text="Ngắt cáp"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Cáp kích bình đã ngắt kết nối: một trong hai xe đã di chuyển"/>
-        <text name="rms_jumper_cables_connected" text="Cáp kích bình đã kết nối với %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Xe không phù hợp để kết nối cáp kích bình"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s ở quá xa %s"/>
-        <text name="rms_jumper_cables_reach" text="Cáp kích bình: còn %.1f m"/>
-        <text name="rms_jumper_cables_electric_donor" text="Xe điện không thể dùng để khởi động động cơ đốt trong"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Không thể nối xe 12 V với xe 24 V"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Cáp kích bình đã kết nối với %s và %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Cáp kích bình đã ngắt khỏi %s"/>
+        <text name="rms_tow_bar_function" text="Dùng để kéo một máy bị hỏng."/>
+        <text name="rms_cables_action" text="Cáp kích bình"/>
+        <text name="rms_cables_connect" text="Nối cáp"/>
+        <text name="rms_cables_disconnect" text="Ngắt cáp"/>
+        <text name="rms_cables_auto_disconnected" text="Một máy đã di chuyển: cáp bị tuột ra"/>
+        <text name="rms_cables_connected" text="Đã kẹp vào %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Máy này không nhận được cáp"/>
+        <text name="rms_cables_is_too_far" text="Cáp quá ngắn giữa %s và %s"/>
+        <text name="rms_cables_reach" text="Cáp kích bình: còn %.1f m"/>
+        <text name="rms_cables_electric_donor" text="Máy chạy điện không thể đề nổ động cơ đốt trong"/>
+        <text name="rms_cables_voltage_mismatch" text="Máy 12 V không nối với máy 24 V"/>
+        <text name="rms_cables_both_already_connected" text="Cáp đã nối %s và %s"/>
+        <text name="rms_cables_disconnected" text="Đã tháo kẹp khỏi %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Bình chứa chất lỏng"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Dầu động cơ, cho mọi máy, kể cả máy có AdBlue và bộ lọc hạt"/>
@@ -694,28 +694,28 @@
         <text name="rms_drum_pump_tank_too_far" text="Đưa bồn chứa lại gần: ống dài 4 m"/>
         <text name="rms_drum_pump_required" text="Cần có bơm thùng phuy"/>
         <text name="rms_fluid_level_under_gauge" text="Dưới thang đo"/>
-        <text name="rms_fluid_circuit_engineOil" text="Dầu động cơ"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Dầu động cơ"/>
         <text name="rms_fluid_circuit_coolant" text="Nước làm mát"/>
         <text name="rms_fluid_circuit_adBlue" text="Bình AdBlue"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Dầu hộp số"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Dầu thủy lực"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Dầu hộp số"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Dầu thủy lực"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Dầu hộp số và thủy lực"/>
-        <text name="rms_fluid_hud_engineOil" text="Dầu động cơ"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Dầu động cơ"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Dầu hộp số/thủy lực"/>
         <text name="rms_fluid_hud_coolant" text="Nước làm mát"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Chất lỏng không tương thích"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Sản phẩm này không dành cho mạch này. Sản phẩm sẽ làm nhiễm bẩn mạch và có thể làm động cơ hao mòn nhanh gấp tới ba lần và nóng hơn. Chỉ xả và thay toàn bộ chất lỏng mới loại bỏ được sự nhiễm bẩn. Tiếp tục?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Sản phẩm này không dành cho mạch này. Sản phẩm sẽ làm nhiễm bẩn mạch và có thể làm hệ thống làm mát hao mòn nhanh gấp tới ba lần và làm động cơ nóng hơn. Chỉ xả và thay toàn bộ chất lỏng mới loại bỏ được sự nhiễm bẩn. Tiếp tục?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Sản phẩm này không dành cho mạch này. Sản phẩm sẽ làm nhiễm bẩn mạch và có thể làm hộp số hao mòn nhanh gấp tới ba lần và nóng hơn. Chỉ xả và thay toàn bộ chất lỏng mới loại bỏ được sự nhiễm bẩn. Tiếp tục?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Sản phẩm này không dành cho mạch này. Sản phẩm sẽ làm nhiễm bẩn mạch và có thể làm hệ thống thủy lực hao mòn nhanh gấp tới ba lần, nóng hơn và chậm hơn. Chỉ xả và thay toàn bộ chất lỏng mới loại bỏ được sự nhiễm bẩn. Tiếp tục?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Sản phẩm này không dành cho mạch này. Sản phẩm sẽ làm nhiễm bẩn mạch và có thể làm hộp số và hệ thống thủy lực hao mòn nhanh gấp tới ba lần, nóng hơn, đồng thời làm hệ thống thủy lực chậm hơn. Chỉ xả và thay toàn bộ chất lỏng mới loại bỏ được sự nhiễm bẩn. Tiếp tục?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Sản phẩm này không dành cho hệ thống này. Động cơ có thể mòn nhanh gấp ba lần và nóng hơn, cho đến khi thay toàn bộ. Tiếp tục?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Sản phẩm này không dành cho hệ thống này. Hệ thống làm mát có thể mòn nhanh gấp ba lần và động cơ nóng hơn, cho đến khi thay toàn bộ. Tiếp tục?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Sản phẩm này không dành cho hệ thống này. Hộp số có thể mòn nhanh gấp ba lần và nóng hơn, cho đến khi thay toàn bộ. Tiếp tục?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Sản phẩm này không dành cho hệ thống này. Hệ thủy lực có thể mòn nhanh gấp ba lần, nóng hơn và chậm lại, cho đến khi thay toàn bộ. Tiếp tục?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Sản phẩm này không dành cho hệ thống này. Hộp số và hệ thủy lực có thể mòn nhanh gấp ba lần và nóng hơn, còn hệ thủy lực chậm lại, cho đến khi thay toàn bộ. Tiếp tục?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Dầu động cơ không phù hợp"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Động cơ này dùng AdBlue hoặc có bộ lọc hạt: nó cần loại dầu làm cho chúng. Với dầu này, lần thay dầu sẽ đến sớm hơn tới hai lần. Bộ lọc hạt cũng đầy tro nhanh gấp 1,5 lần. Tiếp tục?"/>
-        <text name="rms_fluid_error_no_circuit" text="Xe này không cần bổ sung chất lỏng"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="Xe này không có bình AdBlue"/>
-        <text name="rms_fluid_error_motor_running" text="Hãy tắt động cơ trước khi chuyển chất lỏng"/>
-        <text name="rms_fluid_error_vehicle_moving" text="Xe phải đứng yên"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Động cơ này dùng AdBlue hoặc có bộ lọc hạt: nó cần loại dầu làm cho chúng. Với dầu này, lần thay dầu sẽ đến sớm hơn tới hai lần, và bộ lọc hạt sẽ đầy tro nhanh gấp 1,5 lần. Tiếp tục?"/>
+        <text name="rms_fluid_error_no_circuit" text="Máy này không cần bổ sung gì"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="Máy này không có bình AdBlue"/>
+        <text name="rms_fluid_error_motor_running" text="Hãy tắt động cơ trước khi đổ"/>
+        <text name="rms_fluid_error_vehicle_moving" text="Máy phải đứng yên"/>
         <text name="rms_fluid_error_busy" text="Một bình chứa khác đang nạp cho hệ thống này"/>
         <text name="rms_fluid_warranty_covered" text="Chất lỏng được bảo hành"/>
         <text name="rms_fluid_lease_covered" text="Chất lỏng đã gồm trong phí thuê"/>
@@ -727,194 +727,194 @@
         <text name="rms_fluid_mode_top_up" text="bổ sung"/>
         <text name="rms_fluid_mode_replace" text="thay thế"/>
         <text name="rms_fluid_mode_repair" text="bổ sung sau rò rỉ"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Xe không còn nằm trong khu vực xưởng."/>
-        <text name="rms_fluid_service_stock_insufficient" text="Không có đủ chất lỏng tương thích trong kho ở khu vực xưởng."/>
-        <text name="rms_fluid_service_price_unavailable" text="Không có giá cho chất lỏng cần thiết."/>
-        <text name="rms_fluid_service_refused" text="Không thể bắt đầu quy trình trong điều kiện hiện tại."/>
-        <text name="rms_fluid_service_consumption_failed" text="Không thể dành trước lượng chất lỏng cần thiết. Quy trình đã bị hủy."/>
+        <text name="rms_fluid_service_workshop_not_found" text="Máy không còn ở trong khu vực xưởng."/>
+        <text name="rms_fluid_service_stock_insufficient" text="Khu vực xưởng không có đủ chất lỏng phù hợp."/>
+        <text name="rms_fluid_service_price_unavailable" text="Không có giá cho chất lỏng này."/>
+        <text name="rms_fluid_service_refused" text="Công việc chưa thể bắt đầu lúc này."/>
+        <text name="rms_fluid_service_consumption_failed" text="Không lấy được chất lỏng: công việc bị hủy."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Kiểm tra (giữ)"/>
-        <text name="rms_field_inspection_progress" text="Đang kiểm tra"/>
-        <text name="rms_field_inspection_cancelled" text="Đã hủy kiểm tra"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Hãy tắt động cơ trước khi kiểm tra"/>
-        <text name="rms_inspection_dialog_title" text="Kiểm tra trước ca"/>
-        <text name="rms_inspection_section_fluids" text="Chất lỏng kỹ thuật"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Vệ sinh và bôi trơn"/>
-        <text name="rms_inspection_section_additional" text="Ghi chú bổ sung"/>
-        <text name="rms_inspection_verdict_ok_title" text="Đủ điều kiện hoạt động"/>
-        <text name="rms_inspection_verdict_ok_message" text="Không có gì cần báo cáo, máy có thể hoạt động."/>
-        <text name="rms_inspection_verdict_watch_title" text="Cần theo dõi"/>
-        <text name="rms_inspection_verdict_watch_message" text="Một hoặc nhiều điểm cần bạn chú ý. Máy vẫn có thể tiếp tục làm việc; hãy xử lý chúng trong hôm nay."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="Máy vẫn có thể làm việc. Xưởng thay bộ lọc không khí từ mức bảo dưỡng %s trở lên."/>
-        <text name="rms_inspection_verdict_stop_title" text="Không được sử dụng"/>
-        <text name="rms_inspection_verdict_stop_message" text="Một điểm phải được xử lý trước khi sử dụng. Không vận hành máy trong tình trạng này."/>
-        <text name="rms_inspection_service_due_in" text="%s sau %s"/>
-        <text name="rms_inspection_service_overdue" text="%s quá hạn %s"/>
-        <text name="rms_inspection_status_slightly_low" text="Hơi thấp"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Hơi tắc"/>
-        <text name="rms_inspection_status_grease_due" text="Cần bơm mỡ"/>
-        <text name="rms_inspection_status_low" text="Thấp"/>
-        <text name="rms_inspection_status_very_low" text="Rất thấp"/>
-        <text name="rms_inspection_status_critically_low" text="Cần bổ sung gấp"/>
-        <text name="rms_inspection_status_critically_clogged" text="Nghẹt hoàn toàn"/>
-        <text name="rms_inspection_status_dirty" text="Tắc"/>
-        <text name="rms_inspection_status_grease_late" text="Quá hạn"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Tắc nặng"/>
-        <text name="rms_inspection_status_not_required" text="Không cần"/>
-        <text name="rms_inspection_status_change_overdue" text="Quá hạn thay"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Quá hạn thay nhiều"/>
-        <text name="rms_inspection_status_replacement_due" text="Cần thay"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="Có thể thấy một ít dấu vết nước làm mát gần các đầu nối của hệ thống làm mát."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Có thể thấy cặn nước làm mát và mức nước làm mát thấp hơn bình thường."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="Có thể thấy lượng nước làm mát hao hụt rõ rệt quanh khu vực hệ thống làm mát."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="Hệ thống làm mát đã mất phần lớn nước làm mát và có thể thấy nhiều dấu vết."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Nước làm mát rò qua ống lót bị nứt vào buồng đốt. Mất nước làm mát khiến khả năng làm mát giảm."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Nước làm mát rò qua ống lót bị nứt vào buồng đốt. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Nước làm mát rò qua ống lót bị nứt vào buồng đốt. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Nước làm mát rò qua nắp máy bị nứt ra ngoài. Mất nước làm mát khiến khả năng làm mát giảm."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Nước làm mát rò qua nắp máy bị nứt ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Nước làm mát rò qua nắp máy bị nứt ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Nước làm mát rò qua gioăng nắp máy ra ngoài. Mất nước làm mát khiến khả năng làm mát giảm."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Nước làm mát rò qua gioăng nắp máy ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Nước làm mát rò qua gioăng nắp máy ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mức nước bắt đầu giảm."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mức nước giảm."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Nước làm mát rò qua phớt bơm nước ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mức nước bắt đầu giảm."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mức nước giảm."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mất nhiều nước làm mát gây nguy cơ làm mát kém."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Nước làm mát rò qua ống bị hỏng của két nước ra ngoài. Mất nước làm mát khiến khả năng làm mát suy giảm nghiêm trọng."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Có thể thấy hiện tượng oxy hóa tại các đầu nối nguồn hoặc mát."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="Các đầu nối nguồn hoặc mát bị oxy hóa và bám bẩn."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="Các đầu nối nguồn hoặc mát bị ăn mòn nghiêm trọng; lớp cách điện đã hư hại."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="Có thể thấy một lớp dầu mỏng trên ống mềm thủy lực hoặc đầu nối."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="Có thể thấy dầu thủy lực rịn ra từ ống mềm hoặc đầu nối."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Có thể thấy rõ vết dầu thủy lực và vùng mới bị ướt dọc theo một ống mềm."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="Một ống mềm thủy lực và khu vực xung quanh bị bám nhiều dầu rò rỉ."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="Bề mặt két tản nhiệt hơi bám bẩn."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="Két tản nhiệt bị tắc rõ rệt."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="Két tản nhiệt bị tắc nặng do bụi bẩn và mảnh vụn."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="Két tản nhiệt bị nghẹt hoàn toàn do bụi bẩn và mảnh vụn."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Bộ lọc không khí bị tắc nhẹ."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Bộ lọc không khí bị tắc rõ rệt."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Bộ lọc không khí bị tắc nặng do bụi và mảnh vụn."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Bộ lọc không khí đã đạt giới hạn làm sạch bằng khí thổi. Xưởng thay bộ lọc từ mức bảo dưỡng %s trở lên."/>
-        <text name="rms_inspection_hint_unidentified" text="Triệu chứng của hỏng hóc chưa xác định: xưởng sẽ xác định bằng kiểm tra hoặc bảo dưỡng."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="Có thể thấy dấu hiệu quá nhiệt và một số đầu nối bị sẫm màu gần máy phát."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="Có thể thấy dấu hiệu quá nhiệt rõ rệt và các đầu nối bị sẫm màu gần máy phát cùng dây điện của máy phát."/>
-        <text name="rms_inspection_hint_grease_due" text="Đầu bơm mỡ cần bơm: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="Có thể thấy một ít vết dầu quanh vỏ hộp số."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Có thể thấy dầu nhỏ giọt dưới hộp số."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Có thể thấy lượng dầu hao hụt rõ rệt quanh hộp số."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="Dầu chảy ra khỏi vỏ hộp số và đọng thành vũng dưới máy."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="Một khớp chữ thập của trục dẫn động cầu trước bắt đầu có độ rơ nhỏ."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Một khớp chữ thập của trục dẫn động cầu trước có độ rơ rõ rệt."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Một khớp chữ thập của trục dẫn động cầu trước có độ rơ lớn."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Một khớp chữ thập của trục dẫn động cầu trước đã gãy."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="Vòng bi bánh răng chủ động của một cầu bắt đầu có độ rơ nhỏ."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="Vòng bi bánh răng chủ động của một cầu có độ rơ và phát tiếng ù."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="Dầu của một cầu chứa mảnh bong tróc từ vòng bi."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Một vòng bi cầu đã hỏng và răng của cặp bánh răng côn có vết hư hại."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="Phớt đầu ra PTO hơi ẩm."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="Dầu rịn ra từ phớt đầu ra PTO."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="Phớt đầu ra PTO đang rò rỉ."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="Phớt đầu ra PTO rò rỉ nhiều."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="Các đĩa ly hợp PTO bắt đầu dính."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="Các đĩa ly hợp PTO dính: nông cụ mất một lúc mới dừng sau khi tắt PTO."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="Thử phanh cho thấy xe hơi kéo lệch sang một bên."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Bàn đạp phanh lún sâu hơn bình thường một chút."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="Lực phanh vẫn chênh lệch rõ rệt giữa hai bên."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Bàn đạp phanh mềm và lún sâu hơn."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Xe kéo lệch rõ rệt sang một bên khi tác động phanh."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Bàn đạp gần chạm sàn trước khi xe giảm tốc."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="Hiện tượng kéo lệch khi phanh mạnh và kéo dài."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Bàn đạp lún xuống không có lực cản và áp suất phanh gần bằng không."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="Rơ moóc giảm tốc ít hơn máy kéo khi phanh."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="Hiệu quả phanh của rơ moóc giảm rõ rệt."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="Rơ moóc hầu như không phản ứng khi máy kéo phanh."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="Rơ moóc không còn phanh khi máy kéo phanh."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="Xuất hiện độ rơ nhẹ ở chốt trụ đứng của một bánh dẫn hướng."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="Độ rơ ở chốt trụ đứng của một bánh dẫn hướng trở nên rõ rệt."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="Chốt trụ đứng của một bánh dẫn hướng có độ rơ lớn."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="Độ rơ ở chốt trụ đứng ảnh hưởng đến việc dẫn hướng bánh xe."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="Khi đánh lái, bánh xe phản ứng với vô lăng chậm một chút."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Vô lăng quay nhưng bánh xe quay theo với độ trễ rõ rệt."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="Bánh xe quay theo vô lăng kém khi đánh lái."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Vô lăng quay nhưng bánh xe không quay theo đúng cách."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="Xi lanh giữ hướng lái kém hơn một chút."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="Hướng lái trôi lệch nhiều hơn khi giữ cố định vô lăng."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="Xi lanh để xe trôi lệch rõ rệt."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="Hệ thống lái không còn giữ hướng: xe trôi lệch mạnh."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="Xuất hiện vệt dầu nhẹ ở cần xi lanh lái."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="Phớt cần xi lanh lái rỉ dầu."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="Xi lanh lái mất dầu rõ rệt qua phớt cần."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="Dầu thủy lực chảy ra qua phớt cần xi lanh lái."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="Một con lăn hoặc bánh dẫn hướng xích quay với tiếng ồn nhẹ hoặc lực cản bất thường."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="Một con lăn hoặc bánh dẫn hướng xích quay khó và phát tiếng ồn lớn."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="Việc quay một con lăn hoặc bánh dẫn hướng xích gặp lực cản lớn."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="Một con lăn hoặc bánh dẫn hướng xích bị bó kẹt và cản chuyển động của xích."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="Độ căng của xích có vẻ hơi không đều."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="Xích có vẻ chùng và độ căng không đều rõ rệt."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="Xích bị võng thấy rõ và độ căng có vẻ suy giảm nghiêm trọng."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="Kiểm tra phát hiện chốt và bạc lót khớp bộ nạp trước bắt đầu mòn."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="Kiểm tra phát hiện độ rơ rõ rệt ở chốt và bạc lót khớp bộ nạp trước."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="Kiểm tra phát hiện độ rơ lớn ở chốt và bạc lót khớp bộ nạp trước."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="Kiểm tra phát hiện độ rơ rất lớn ở chốt và bạc lót khớp bộ nạp trước."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="Kiểm tra phát hiện chốt và bạc lót khớp trụ nâng bắt đầu mòn."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="Kiểm tra phát hiện độ rơ rõ rệt ở chốt và bạc lót khớp trụ nâng."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="Kiểm tra phát hiện độ rơ lớn ở chốt và bạc lót khớp trụ nâng."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="Kiểm tra phát hiện độ rơ rất lớn ở chốt và bạc lót khớp trụ nâng."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="Kiểm tra phát hiện chốt và bạc lót khớp cần cẩu bắt đầu mòn."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="Kiểm tra phát hiện độ rơ rõ rệt ở chốt và bạc lót khớp cần cẩu."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="Kiểm tra phát hiện độ rơ lớn ở chốt và bạc lót khớp cần cẩu."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="Kiểm tra phát hiện độ rơ rất lớn ở chốt và bạc lót khớp cần cẩu."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="Kiểm tra phát hiện chốt và bạc lót khớp tay phay bắt đầu mòn."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="Kiểm tra phát hiện độ rơ rõ rệt ở chốt và bạc lót khớp tay phay."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="Kiểm tra phát hiện độ rơ lớn ở chốt và bạc lót khớp tay phay."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="Kiểm tra phát hiện độ rơ rất lớn ở chốt và bạc lót khớp tay phay."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="Kiểm tra phát hiện chốt và bạc lót khớp tay lưỡi ủi bắt đầu mòn."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="Kiểm tra phát hiện độ rơ rõ rệt ở chốt và bạc lót khớp tay lưỡi ủi."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="Kiểm tra phát hiện độ rơ lớn ở chốt và bạc lót khớp tay lưỡi ủi."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="Kiểm tra phát hiện độ rơ rất lớn ở chốt và bạc lót khớp tay lưỡi ủi."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="Một giảm chấn ca bin hơi ẩm."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="Dầu rịn ra từ một giảm chấn ca bin."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="Một giảm chấn ca bin đang rò rỉ."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="Một giảm chấn ca bin rò rỉ nhiều và đã cạn."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="Có thể thấy vết dầu và các đầu nối bị sẫm màu quanh bộ tăng áp."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="Có thể thấy nhiều vết dầu, các đầu nối bị sẫm màu và vết muội quanh bộ tăng áp."/>
-        <text name="rms_inspection_hint_fluid_low" text="Dưới vạch MIN: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Mức rất thấp: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Bổ sung bằng bình, hoặc tại đại lý."/>
-        <text name="rms_inspection_hint_service_engine" text="Đã quá hạn thay dầu động cơ: dầu cũ làm động cơ và hệ thống phun mòn nhanh hơn. Mọi mức bảo dưỡng đều thay dầu cùng các bộ lọc."/>
-        <text name="rms_inspection_hint_service_transmission" text="Đã quá hạn thay dầu hộp số: dầu cũ làm mọi bộ phận được nó bôi trơn mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay dầu cùng bộ lọc."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Đã quá hạn thay dầu thủy lực: dầu cũ làm hệ thống thủy lực mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay dầu cùng bộ lọc."/>
-        <text name="rms_inspection_hint_service_coolant" text="Đã đến lúc thay nước làm mát: nước làm mát cũ làm hệ thống làm mát mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay mới."/>
-        <text name="rms_inspection_radiator" text="Két tản nhiệt"/>
-        <text name="rms_inspection_air_filter" text="Bộ lọc không khí"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Không phát hiện triệu chứng đáng ngờ"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Kiểm tra (giữ)"/>
+        <text name="rms_footcheck_run_progress" text="Đang kiểm tra"/>
+        <text name="rms_footcheck_run_cancelled" text="Đã hủy kiểm tra"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Hãy tắt động cơ trước khi kiểm tra"/>
+        <text name="rms_footcheck_dialog_title" text="Kiểm tra trước ca"/>
+        <text name="rms_footcheck_section_fluids" text="Các mức chất lỏng"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Vệ sinh và bôi trơn"/>
+        <text name="rms_footcheck_section_additional" text="Ghi chú"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Đủ điều kiện hoạt động"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Không có gì cần báo cáo, máy có thể hoạt động."/>
+        <text name="rms_footcheck_verdict_watch_title" text="Cần theo dõi"/>
+        <text name="rms_footcheck_verdict_watch_message" text="Máy vẫn làm việc được, nhưng hãy xử lý các điểm đã nêu trong hôm nay."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="Máy vẫn có thể làm việc. Xưởng thay bộ lọc không khí từ mức bảo dưỡng %s trở lên."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Không được sử dụng"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Đừng cho máy làm việc trước khi xử lý xong các điểm đã nêu."/>
+        <text name="rms_footcheck_service_due_in" text="%s sau %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s quá hạn %s"/>
+        <text name="rms_footcheck_status_slightly_low" text="Hơi thấp"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Hơi bẩn"/>
+        <text name="rms_footcheck_status_grease_due" text="Cần bơm mỡ"/>
+        <text name="rms_footcheck_status_low" text="Thấp"/>
+        <text name="rms_footcheck_status_very_low" text="Rất thấp"/>
+        <text name="rms_footcheck_status_critically_low" text="Cần bổ sung gấp"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Gần tắc"/>
+        <text name="rms_footcheck_status_dirty" text="Bẩn"/>
+        <text name="rms_footcheck_status_grease_late" text="Quá hạn"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Rất bẩn"/>
+        <text name="rms_footcheck_status_not_required" text="Không cần làm gì"/>
+        <text name="rms_footcheck_status_change_overdue" text="Thay dầu trễ"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Thay dầu trễ lâu"/>
+        <text name="rms_footcheck_status_replacement_due" text="Cần thay"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="Một ít nước làm mát rỉ ra từ các đầu nối của hệ thống và mức nước bắt đầu giảm."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Nước làm mát nhỏ giọt từ các đầu nối của hệ thống và mức nước giảm."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Nước làm mát chảy ra từ các đầu nối của hệ thống và mức nước giảm nhanh."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="Nước làm mát phun ồ ạt từ các đầu nối của hệ thống. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Mức nước làm mát giảm mà không thấy rò rỉ: nước lọt vào một xi lanh qua một ống lót bị nứt."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Mức nước làm mát giảm nhanh mà không thấy rò rỉ: nước lọt vào một xi lanh qua một ống lót bị nứt."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Mức nước làm mát tụt mạnh mà không thấy rò rỉ: nước lọt vào một xi lanh qua một ống lót bị nứt. Nguy cơ quá nhiệt."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="Nước làm mát nhỏ giọt từ nắp máy bị nứt và mức nước giảm."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="Nước làm mát chảy ra từ nắp máy bị nứt và mức nước giảm nhanh."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="Nước làm mát phun ồ ạt từ nắp máy bị nứt. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="Nước làm mát nhỏ giọt từ gioăng nắp máy và mức nước giảm."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="Nước làm mát chảy ra từ gioăng nắp máy và mức nước giảm nhanh."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="Nước làm mát phun ồ ạt từ gioăng nắp máy. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="Một ít nước làm mát rỉ ra từ phớt bơm nước và mức nước bắt đầu giảm."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="Nước làm mát nhỏ giọt từ phớt bơm nước và mức nước giảm."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="Nước làm mát chảy ra từ phớt bơm nước và mức nước giảm nhanh."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="Nước làm mát phun ồ ạt từ phớt bơm nước. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Một ít nước làm mát rỉ ra qua các ống thủng của két nước và mức nước bắt đầu giảm."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Nước làm mát nhỏ giọt qua các ống thủng của két nước và mức nước giảm."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Nước làm mát chảy ra qua các ống thủng của két nước và mức nước giảm nhanh."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="Nước làm mát phun ồ ạt qua các ống thủng của két nước. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="Các cáp lớn của ắc quy hoặc dây mát bắt đầu bị oxy hóa."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="Các cáp lớn của ắc quy hoặc dây mát bị oxy hóa và bẩn."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="Các cáp lớn của ắc quy hoặc dây mát bị ăn mòn và lớp cách điện bị hỏng."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="Một ống thủy lực hơi dính dầu."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="Một ống thủy lực bị nhỏ giọt."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="Dầu chảy dọc theo một ống thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="Một ống thủy lực bị vỡ và mọi thứ xung quanh dính đầy dầu."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Một ít bụi phủ lên két nước."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="Két nước bị phủ bụi."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Một lớp bẩn dày phủ kín két nước."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="Két nước gần như bị bẩn bít kín: không khí khó lọt qua."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Bộ lọc không khí hơi bẩn."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Bộ lọc không khí bẩn."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Bộ lọc không khí đầy bụi."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Bộ lọc không khí quá bẩn: thổi không còn đủ nữa. Xưởng thay bộ lọc từ mức bảo dưỡng %s trở lên."/>
+        <text name="rms_footcheck_hint_unidentified" text="Còn một hỏng hóc cần xác định: kiểm tra hoặc bảo dưỡng tại xưởng sẽ cho biết đó là gì."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="Máy phát đã bị nóng: một số đầu nối của nó đã ngả màu nâu."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="Máy phát và dây điện của nó bị cháy xém vài chỗ."/>
+        <text name="rms_footcheck_hint_grease_due" text="Đầu bơm mỡ cần bơm: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Một ít dầu rỉ ra quanh hộp số."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Dầu nhỏ giọt dưới hộp số."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Dầu chảy ra từ hộp số."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Dầu phun ồ ạt từ hộp số và đọng thành vũng dưới máy."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Một khớp chữ thập của trục truyền động cầu trước hơi rơ."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Một khớp chữ thập của trục truyền động cầu trước bị rơ."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Một khớp chữ thập của trục truyền động cầu trước rơ nhiều."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Một khớp chữ thập của trục truyền động cầu trước bị gãy."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Một ổ bi cầu hơi rơ."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Một ổ bi cầu bị rơ."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Dầu của một cầu có lẫn mảnh vụn ổ bi."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Một ổ bi cầu đã hỏng hẳn và làm hỏng răng của cặp bánh răng côn."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Một ít dầu rỉ ra ở đầu ra PTO."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Dầu nhỏ giọt ở đầu ra PTO."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Dầu chảy ra ở đầu ra PTO."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Dầu chảy mạnh ở đầu ra PTO."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Các đĩa ly hợp PTO bắt đầu dính."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Các đĩa ly hợp PTO dính ngày càng nhiều."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Khi thử, máy bị kéo lệch nhẹ về một bên khi phanh."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Bàn đạp phanh lún sâu hơn bình thường một chút."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Khi thử, máy bị kéo lệch rõ về một bên khi phanh."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Bàn đạp phanh mềm và lún quá sâu."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Khi thử, máy bị kéo lệch mạnh về một bên khi phanh."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Bàn đạp phanh lún gần chạm sàn."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Khi thử, máy bị kéo lệch luôn mạnh về một bên khi phanh."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Bàn đạp phanh lún chạm sàn không lực cản."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Rơ moóc nhận lực phanh ít hơn máy một chút."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Rơ moóc chỉ nhận tối đa một nửa lực phanh."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Rơ moóc nhận lực phanh ngày càng ít."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Rơ moóc không còn nhận chút lực phanh nào."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Chốt quay của một bánh dẫn hướng hơi rơ."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Chốt quay của một bánh dẫn hướng bị rơ."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Chốt quay của một bánh dẫn hướng rơ nhiều."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Chốt quay của một bánh dẫn hướng đã mòn hẳn."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Bánh xe theo vô lăng hơi trễ."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Bánh xe theo vô lăng bị trễ."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Bánh xe theo vô lăng kém."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Bánh xe theo vô lăng rất kém."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Khi giữ thẳng vô lăng, máy lệch nhẹ về một bên."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Khi giữ thẳng vô lăng, máy lệch rõ về một bên."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Khi giữ thẳng vô lăng, máy lệch mạnh về một bên."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Khi giữ thẳng vô lăng, máy lệch mạnh về một bên: xi lanh lái không còn giữ được."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Cần xi lanh lái hơi dính dầu."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Dầu nhỏ giọt từ cần xi lanh lái."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Dầu chảy ra từ cần xi lanh lái."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Dầu phun ồ ạt từ cần xi lanh lái."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Một con lăn hoặc bánh dẫn hướng quay hơi nặng."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Một con lăn hoặc bánh dẫn hướng quay nặng."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Một con lăn hoặc bánh dẫn hướng quay rất nặng."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Một con lăn hoặc bánh dẫn hướng bị bó kẹt và khóa xích."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Một dải xích hơi chùng."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Một dải xích bị chùng và võng giữa các con lăn."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Một dải xích võng rất thấp và gần như tuột."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Các chốt của tay nâng hơi rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Các chốt của tay nâng bị rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Các chốt của tay nâng rơ nhiều."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Các chốt của tay nâng đã mòn hẳn."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Các chốt của cột nâng hơi rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Các chốt của cột nâng bị rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Các chốt của cột nâng rơ nhiều."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Các chốt của cột nâng đã mòn hẳn."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Các chốt của cần cẩu hơi rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Các chốt của cần cẩu bị rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Các chốt của cần cẩu rơ nhiều."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Các chốt của cần cẩu đã mòn hẳn."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Các chốt của tay cắt ủ chua hơi rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Các chốt của tay cắt ủ chua bị rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Các chốt của tay cắt ủ chua rơ nhiều."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Các chốt của tay cắt ủ chua đã mòn hẳn."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Các chốt của tay lưỡi ủi hơi rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Các chốt của tay lưỡi ủi bị rơ."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Các chốt của tay lưỡi ủi rơ nhiều."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Các chốt của tay lưỡi ủi đã mòn hẳn."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Một giảm chấn ca bin hơi dính dầu."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Một giảm chấn ca bin bị nhỏ giọt."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Dầu chảy ra từ một giảm chấn ca bin."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Một giảm chấn ca bin đã chảy hết dầu."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo và các ống của nó dính dầu."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo bị phủ dầu và muội than."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Dưới vạch MIN: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Mức rất thấp: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Bổ sung bằng bình, hoặc tại đại lý."/>
+        <text name="rms_footcheck_hint_service_engine" text="Đã quá hạn thay dầu động cơ: dầu cũ làm động cơ và hệ thống phun mòn nhanh hơn. Mọi mức bảo dưỡng đều thay, kèm các bộ lọc."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Đã quá hạn thay dầu hộp số: dầu cũ làm mọi bộ phận được nó bôi trơn mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay, kèm bộ lọc."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Đã quá hạn thay dầu thủy lực: dầu cũ làm hệ thống mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay, kèm bộ lọc."/>
+        <text name="rms_footcheck_hint_service_coolant" text="Đã đến lúc thay nước làm mát: nước cũ làm hệ thống làm mát mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay."/>
+        <text name="rms_footcheck_radiator" text="Két tản nhiệt"/>
+        <text name="rms_footcheck_air_filter" text="Bộ lọc không khí"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Không có gì bất thường"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Bảng theo dõi máy móc"/>
-        <text name="rms_ingame_menu_section_active" text="Đội máy"/>
-        <text name="rms_ingame_menu_section_service" text="Công việc bảo dưỡng"/>
-        <text name="rms_ingame_menu_section_other" text="Máy không được theo dõi"/>
-        <text name="rms_ingame_menu_header_cost" text="Tổng chi phí"/>
-        <text name="rms_ingame_menu_header_interval" text="Chu kỳ"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Phí thuê"/>
-        <text name="rms_ingame_menu_header_procedure" text="Quy trình"/>
-        <text name="rms_ingame_menu_header_reason" text="Lý do loại trừ"/>
-        <text name="rms_ingame_menu_empty_other" text="Không có máy ngoài theo dõi"/>
-        <text name="rms_ingame_menu_empty_active" text="Không có máy được theo dõi"/>
-        <text name="rms_ingame_menu_empty_service" text="Không có công việc đang diễn ra"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Không có gì cần bơm mỡ"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Không hỗ trợ"/>
-        <text name="rms_ingame_menu_reason_towed" text="Nông cụ có động cơ"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Máy phụ trợ"/>
-        <text name="rms_ingame_menu_reason_user" text="Loại trừ thủ công"/>
-        <text name="rms_ingame_menu_include" text="Đưa vào RMS"/>
-        <text name="rms_ingame_menu_exclude" text="Loại khỏi RMS"/>
+        <text name="rms_page_title" text="Bảng theo dõi máy móc"/>
+        <text name="rms_page_section_active" text="Đội máy"/>
+        <text name="rms_page_section_service" text="Công việc bảo dưỡng"/>
+        <text name="rms_page_section_other" text="Máy không được theo dõi"/>
+        <text name="rms_page_header_cost" text="Tổng chi phí"/>
+        <text name="rms_page_header_interval" text="Chu kỳ"/>
+        <text name="rms_page_header_leasing_price" text="Phí thuê"/>
+        <text name="rms_page_header_procedure" text="Quy trình"/>
+        <text name="rms_page_header_reason" text="Lý do loại trừ"/>
+        <text name="rms_page_empty_other" text="Không có máy ngoài theo dõi"/>
+        <text name="rms_page_empty_active" text="Không có máy được theo dõi"/>
+        <text name="rms_page_empty_service" text="Không có công việc đang diễn ra"/>
+        <text name="rms_page_reason_ungreased" text="Không có gì cần bơm mỡ"/>
+        <text name="rms_page_reason_unsupported" text="Không hỗ trợ"/>
+        <text name="rms_page_reason_towed" text="Nông cụ có động cơ"/>
+        <text name="rms_page_reason_auxiliary" text="Máy phụ trợ"/>
+        <text name="rms_page_reason_user" text="Loại trừ thủ công"/>
+        <text name="rms_page_include" text="Đưa vào RMS"/>
+        <text name="rms_page_exclude" text="Loại khỏi RMS"/>
         <text name="rms_fleet_all" text="Tất cả máy"/>
         <text name="rms_fleet_all_untracked" text="Tất cả máy ngoài theo dõi"/>
         <text name="rms_fleet_sort_by" text="Sắp xếp theo"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="hao mòn"/>
         <text name="rms_fleet_wear_repair" text="Sửa chữa tại xưởng, gồm bơm mỡ"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Trả lại xe"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Xe"/>
-        <text name="rms_sell_dialog_section_penalties" text="Khoản phạt khi trả lại"/>
-        <text name="rms_sell_dialog_total" text="Tổng"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Bảo dưỡng quá hạn"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Sửa chữa"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Rửa xe"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Hoàn tiền đặt cọc"/>
+        <text name="rms_leasereturn_title" text="Trả lại máy thuê"/>
+        <text name="rms_leasereturn_section_vehicle" text="Máy"/>
+        <text name="rms_leasereturn_section_penalties" text="Khoản phạt khi trả lại"/>
+        <text name="rms_leasereturn_total" text="Tổng"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Bỏ lỡ bảo dưỡng"/>
+        <text name="rms_leasereturn_repair_penalty" text="Sửa chữa"/>
+        <text name="rms_leasereturn_washing_penalty" text="Rửa xe"/>
+        <text name="rms_leasereturn_deposit_refund" text="Hoàn tiền đặt cọc"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Với Realistic Mechanical Systems, máy móc của bạn hao mòn và hỏng hóc như máy thật. Chỉ cần ba quy tắc để chơi mà không hỏng liên tục:&#10;&#10;1. Bảo dưỡng đúng hạn. Bảng theo dõi máy móc trong menu trò chơi hiển thị lần bảo dưỡng tiếp theo của từng máy.&#10;2. Chuẩn bị máy mỗi ngày. Giữ %s gần một máy để kiểm tra: mức chất lỏng, két tản nhiệt, bộ lọc không khí, bơm mỡ. Hãy vệ sinh két tản nhiệt và bộ lọc không khí bằng máy thổi khí nén, và bơm mỡ cho máy bằng súng bơm mỡ. Nông cụ và rơ-moóc của bạn cũng cần bơm mỡ: Bảng theo dõi máy móc liệt kê những thứ đến hạn. Máy thổi khí nén, súng bơm mỡ, hộp mỡ và xe đẩy chẩn đoán, kèm thiết bị chẩn đoán tùy chọn, có trong cửa hàng, mục Bảo dưỡng.&#10;3. Giữ gìn máy móc: quá tải, quá nhiệt, làm việc khi động cơ còn nguội và trượt bánh đều làm máy hao mòn.&#10;&#10;Nếu trò chơi quá khó, hãy tăng Tuổi thọ xe và Khoảng cách bảo dưỡng trong thẻ CÀI ĐẶT RMS của Bảng theo dõi máy móc."/>
+        <text name="rms_welcome_message" text="Với Realistic Mechanical Systems, máy móc của bạn hao mòn và hỏng hóc như máy thật. Chỉ cần ba quy tắc để chơi mà không hỏng liên tục:&#10;&#10;1. Bảo dưỡng đúng hạn. Bảng theo dõi máy móc trong menu trò chơi hiển thị lần bảo dưỡng tiếp theo của từng máy.&#10;2. Chuẩn bị máy mỗi ngày. Giữ %s gần một máy để kiểm tra: mức chất lỏng, két tản nhiệt, bộ lọc không khí, bơm mỡ. Hãy vệ sinh két tản nhiệt và bộ lọc không khí bằng máy thổi khí nén, và bơm mỡ cho máy bằng súng bơm mỡ. Nông cụ và rơ-moóc của bạn cũng cần bơm mỡ: Bảng theo dõi máy móc liệt kê những thứ đến hạn. Máy thổi khí nén, súng bơm mỡ, hộp mỡ và xe đẩy chẩn đoán, kèm thiết bị chẩn đoán tùy chọn, có trong cửa hàng, mục Bảo dưỡng.&#10;3. Giữ gìn máy móc: quá tải, quá nhiệt, làm việc khi động cơ còn nguội và trượt bánh đều làm máy hao mòn.&#10;&#10;Nếu trò chơi quá khó, hãy tăng Tuổi thọ của một máy và Khoảng cách bảo dưỡng trong thẻ CÀI ĐẶT RMS của Bảng theo dõi máy móc."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Xe đẩy chẩn đoán"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Mã đã đọc"/>
         <text name="rms_charger_start" text="Kết nối bộ sạc"/>
         <text name="rms_charger_disconnect" text="Ngắt bộ sạc"/>
-        <text name="rms_charger_select" text="Chọn xe cần kết nối."/>
-        <text name="rms_charger_no_vehicle" text="Không có xe phù hợp trong phạm vi 4 m. Xe phải thuộc trang trại của bạn, đứng yên và tắt động cơ."/>
+        <text name="rms_charger_select" text="Hãy chọn máy cần cắm."/>
+        <text name="rms_charger_no_vehicle" text="Không có máy nào để cắm trong phạm vi 4 m. Máy phải thuộc trang trại của bạn, đứng yên và tắt động cơ."/>
         <text name="rms_charger_idle" text="Sẵn sàng"/>
         <text name="rms_charger_charging" text="Đang sạc"/>
         <text name="rms_charger_full" text="Ắc quy đã sạc đầy"/>
@@ -1258,15 +1258,15 @@
         <text name="rms_charger_voltage" text="Điện áp"/>
         <text name="rms_charger_current" text="Dòng điện cấp"/>
         <text name="rms_charger_consumers" text="Tắt đèn và các phụ kiện."/>
-        <text name="rms_charger_error_unavailable" text="Không có xe hoặc xe không được hỗ trợ."/>
-        <text name="rms_charger_error_access" text="Xe này thuộc trang trại khác."/>
+        <text name="rms_charger_error_unavailable" text="Không có máy hoặc máy không được hỗ trợ."/>
+        <text name="rms_charger_error_access" text="Máy này thuộc trang trại khác."/>
         <text name="rms_charger_error_distance" text="Đưa bộ sạc đến gần trong phạm vi 4 m."/>
         <text name="rms_charger_error_motor" text="Tắt động cơ trước khi kết nối bộ sạc."/>
-        <text name="rms_charger_error_moving" text="Xe đang di chuyển."/>
+        <text name="rms_charger_error_moving" text="Máy vẫn đang di chuyển."/>
         <text name="rms_charger_error_service" text="Đang có quy trình tại xưởng."/>
         <text name="rms_charger_error_cables" text="Ngắt dây câu bình."/>
         <text name="rms_charger_error_voltage" text="Hỗ trợ khởi động chỉ hoạt động ở 12 V."/>
-        <text name="rms_charger_error_busy" text="Đã có bộ sạc kết nối."/>
+        <text name="rms_charger_error_busy" text="Đã có một bộ sạc được cắm."/>
         <text name="rms_charger_error_full" text="Ắc quy này đã sạc đầy."/>
         <text name="rms_charger_error_player_distance" text="Đi bộ đến gần bộ sạc."/>
         <text name="rms_charger_mode_start" text="Hỗ trợ khởi động"/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Ngắt ắc quy"/>
         <text name="rms_battery_isolator_restore" text="Nối lại ắc quy"/>
-        <text name="rms_battery_isolator_open" text="Ắc quy đã ngắt. Hãy nối lại bằng công tắc ngắt ắc quy khi đứng quay mặt về phía xe."/>
+        <text name="rms_battery_isolator_open" text="Ắc quy đã ngắt. Hãy nối lại bằng công tắc ngắt ắc quy, đi bộ đến và đứng quay mặt về phía máy."/>
         <text name="rms_battery_isolator_engine_running" text="Tắt động cơ trước khi dùng công tắc ngắt ắc quy."/>
         <text name="rms_battery_isolator_info" text="Ắc quy đã ngắt"/>
         <text name="rms_diagnostic_spn_4217" text="Van điện từ chuyển số"/>

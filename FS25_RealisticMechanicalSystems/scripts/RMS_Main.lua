@@ -43,9 +43,9 @@ end
 
 ---Sets the pitch offset of a sample
 -- @param table? sample sample
--- @param float pitchOffset pitch offset
-function RMS_SoundManager.setSamplePitchOffset(sample, pitchOffset)
-    g_soundManager:setSamplePitchOffset(sample, pitchOffset)
+-- @param float pitchShift pitch offset
+function RMS_SoundManager.setSamplePitchOffset(sample, pitchShift)
+    g_soundManager:setSamplePitchOffset(sample, pitchShift)
 end
 
 ---Plays a sample from a point of its recording
@@ -80,8 +80,7 @@ function RMS_SoundManager.setSampleVolumeOffset(sample, volumeOffset)
     g_soundManager:setSampleVolumeOffset(sample, volumeOffset)
 end
 
-local modDirectory = g_currentModDirectory
-local modName = g_currentModName
+local modDirectory, modName = g_currentModDirectory, g_currentModName
 
 RMS_Main.BREAKDOWN_TEXTS = {
     br = "translations/breakdowns/l10n_br.xml",
@@ -155,8 +154,8 @@ source(g_currentModDirectory .. "scripts/RMS_Leasing.lua")
 source(g_currentModDirectory .. "scripts/RMS_Welcome.lua")
 source(g_currentModDirectory .. "scripts/RMS_HudLayout.lua")
 source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
-source(g_currentModDirectory .. "scripts/RMS_PlayerInput.lua")
-source(g_currentModDirectory .. "events/RMS_VehicleChangeStatusEvent.lua")
+source(g_currentModDirectory .. "scripts/RMS_OnFootKeys.lua")
+source(g_currentModDirectory .. "events/RMS_WorkshopStatusEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceRequestEvent.lua")
 source(g_currentModDirectory .. "events/RMS_RepairPickEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BodyworkColorEvent.lua")
@@ -170,13 +169,13 @@ source(g_currentModDirectory .. "events/RMS_WelcomeEvent.lua")
 source(g_currentModDirectory .. "events/RMS_EffectSyncEvent.lua")
 source(g_currentModDirectory .. "events/RMS_LogEntrySyncEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ConsoleCommandEvent.lua")
-source(g_currentModDirectory .. "events/RMS_VehicleExclusionEvent.lua")
+source(g_currentModDirectory .. "events/RMS_TrackingChoiceEvent.lua")
 source(g_currentModDirectory .. "events/RMS_StartEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FieldInspectionEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BatteryIsolatorEvent.lua")
 source(g_currentModDirectory .. "events/RMS_AirBlowerEvent.lua")
 source(g_currentModDirectory .. "events/RMS_TowBarEvent.lua")
-source(g_currentModDirectory .. "events/RMS_JumperCablesEvent.lua")
+source(g_currentModDirectory .. "events/RMS_CableClampEvent.lua")
 source(g_currentModDirectory .. "events/RMS_DrivetrainEvent.lua")
 source(g_currentModDirectory .. "events/RMS_TripResetEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FanReversalEvent.lua")
@@ -184,13 +183,21 @@ source(g_currentModDirectory .. "events/RMS_DebugReadingEvent.lua")
 
 
 
----Declares the RMS specialization to the vehicle type manager
-function RMS_Main.initSpec()
-    g_specializationManager:addSpecialization("RealisticMechanicalSystems", "RealisticMechanicalSystems", g_currentModDirectory.."scripts/core/RMS_Specialization.lua", "")
-    g_specializationManager:addSpecialization("rmsImplementGreasing", "RMS_ImplementGreasing", g_currentModDirectory .. "scripts/RMS_ImplementGreasing.lua", "")
-    g_specializationManager:addSpecialization("rmsHarvestLoad", "RMS_HarvestLoad", g_currentModDirectory .. "scripts/RMS_HarvestLoad.lua", "")
-    g_specializationManager:addSpecialization("rmsToolPower", "RMS_ToolPower", g_currentModDirectory .. "scripts/RMS_ToolPower.lua", "")
-    TypeManager.finalizeTypes = Utils.appendedFunction(TypeManager.finalizeTypes, RMS_Main.registerSpecializationToVehicles)
+-- class and file of each specialization of the mod, by its name in the vehicle types
+local SPECIALIZATIONS = {
+    rmsImplementGreasing = { "RMS_ImplementGreasing", "scripts/RMS_ImplementGreasing.lua" },
+    rmsHarvestLoad = { "RMS_HarvestLoad", "scripts/RMS_HarvestLoad.lua" },
+    rmsToolPower = { "RMS_ToolPower", "scripts/RMS_ToolPower.lua" },
+    RealisticMechanicalSystems = { "RealisticMechanicalSystems", "scripts/core/RMS_Specialization.lua" }
+}
+
+---Declares the specializations of the mod, the vehicle types taking theirs once the game has them all
+local function declareSpecializations()
+    for _, name in ipairs({ "RealisticMechanicalSystems", "rmsImplementGreasing", "rmsHarvestLoad", "rmsToolPower" }) do
+        local className, filename = unpack(SPECIALIZATIONS[name])
+        g_specializationManager:addSpecialization(name, className, modDirectory .. filename, "")
+    end
+    TypeManager.finalizeTypes = Utils.appendedFunction(TypeManager.finalizeTypes, RMS_Main.addSpecializationsToTypes)
 end
 
 local RMS_REQUIRED_SPECIALIZATIONS = {"motorized", "wheels", "enterable"}
@@ -242,14 +249,14 @@ end
 -- @param table vehicleType vehicle type
 -- @param string specName name of the specialization
 local function addSpecialization(vehicleType, specName)
-	local specObject = g_specializationManager:getSpecializationObjectByName(specName)
-	vehicleType.specializationsByName[specName] = specObject
+	local addedSpecialization = g_specializationManager:getSpecializationObjectByName(specName)
+	vehicleType.specializationsByName[specName] = addedSpecialization
 	table.insert(vehicleType.specializationNames, specName)
-	table.insert(vehicleType.specializations, specObject)
+	table.insert(vehicleType.specializations, addedSpecialization)
 end
 
 ---Adds the RMS specializations to the vehicle types
-function RMS_Main.registerSpecializationToVehicles()
+function RMS_Main.addSpecializationsToTypes()
 	for _, vehicleType in pairs(g_vehicleTypeManager.types) do
 		if getIsTypeManagedByRMS(vehicleType) then
 			addSpecialization(vehicleType, "RealisticMechanicalSystems")
@@ -268,7 +275,7 @@ end
 
 ---Declares the hand tools of the mod, specializations before types
 function RMS_Main.loadHandToolTypes()
-    local declarations = XMLFile.load("rmsHandTools", modDirectory .. "xml/handTools.xml")
+    local declarations = XMLFile.load("rmsToolTypes", modDirectory .. "xml/handTools.xml")
     declarations:iterate("handTools.specializations.specialization", function(_, path)
         g_handToolSpecializationManager:addSpecialization(declarations:getString(path .. "#name"),
             declarations:getString(path .. "#className"), modDirectory .. declarations:getString(path .. "#filename"))
@@ -328,7 +335,7 @@ end
 
 ---Returns the workshop a game workshop screen stands for
 -- @param table screenInstance workshop screen of the game
--- @return string workshopType RealisticMechanicalSystems.WORKSHOP
+-- @return string workshopKind RealisticMechanicalSystems.WORKSHOP
 function RMS_Main.getWorkshopType(screenInstance)
     local WORKSHOP = RealisticMechanicalSystems.WORKSHOP
     if screenInstance.isMobileWorkshop then
@@ -341,25 +348,25 @@ end
 
 ---Opens the workshop dialog in place of the game's repair
 -- @param table screenInstance workshop screen of the game
-function RMS_Main.onCustomRepairClick(screenInstance)
-    RMS_WorkshopDialog.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance))
+function RMS_Main.onWorkshopButton(screenInstance)
+    RMS_WorkshopWindow.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance))
 end
 
 ---Redirects the game's repair button to the workshop dialog
 -- @param table screenInstance workshop screen of the game
 -- @param table? vehicle vehicle shown
-function RMS_Main.hookRepairButton(screenInstance, vehicle)
+function RMS_Main.addWorkshopButton(screenInstance, vehicle)
     local button = screenInstance.repairButton
     if screenInstance.rmsOriginalRepairCallback == nil then
         screenInstance.rmsOriginalRepairCallback = button.onClickCallback
     end
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle or RealisticMechanicalSystems.isMissionVehicle(vehicle) then
+    if spec == nil or spec.isUntracked or RealisticMechanicalSystems.isMissionVehicle(vehicle) then
         button.onClickCallback = screenInstance.rmsOriginalRepairCallback
         return
     end
     button.onClickCallback = function()
-        RMS_Main.onCustomRepairClick(screenInstance)
+        RMS_Main.onWorkshopButton(screenInstance)
     end
     button:setDisabled(false)
 end
@@ -374,12 +381,12 @@ function RMS_Main.hookRepaintButton(screenInstance, vehicle)
         screenInstance.rmsOriginalRepaintCallback = button.onClickCallback
     end
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle or RealisticMechanicalSystems.isMissionVehicle(vehicle) then
+    if spec == nil or spec.isUntracked or RealisticMechanicalSystems.isMissionVehicle(vehicle) then
         button.onClickCallback = screenInstance.rmsOriginalRepaintCallback
         return
     end
     button.onClickCallback = function()
-        RMS_WorkshopDialog.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance), RealisticMechanicalSystems.STATUS.BODYWORK)
+        RMS_WorkshopWindow.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance), RealisticMechanicalSystems.STATUS.BODYWORK)
     end
     button:setText(g_i18n:getText("button_repaint"))
     button:setDisabled(screenInstance.isMobileWorkshop)
@@ -394,7 +401,7 @@ end
 function RMS_Main.runNativeRepaintEvent(event, superFunc, connection)
     local vehicle = event.vehicle
     if vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems ~= nil
-        and not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle then
+        and not vehicle.spec_RealisticMechanicalSystems.isUntracked then
         return
     end
     return superFunc(event, connection)
@@ -429,7 +436,7 @@ end
 -- @param table? vehicle owned machine, nil in the shop
 function RMS_Main.removeShopConfigPaintColors(screen, storeItem, vehicle)
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return
     end
     local paintZones = {}
@@ -452,7 +459,7 @@ end
 -- @param table? vehicle owned machine, nil in the shop
 function RMS_Main.keepShopConfigPaintColors(screen, storeItem, vehicle)
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return
     end
     for _, zone in ipairs(RMS_Bodywork.getColorZones(vehicle)) do
@@ -533,7 +540,7 @@ local function getIsRated(storeItem, vehicle)
     local isTracked = storeItem.specs.reliability == true
     if vehicle ~= nil then
         local spec = vehicle.spec_RealisticMechanicalSystems
-        isTracked = spec ~= nil and not spec.isExcludedVehicle
+        isTracked = spec ~= nil and not spec.isUntracked
     end
     return isTracked and storeItem.specs.power ~= nil
 end
@@ -556,10 +563,10 @@ end
 -- @param table storeItem store item
 -- @param table? vehicle owned machine
 -- @return string? text reliability, nil for an item not rated
-local function getReliability(storeItem, vehicle)
+local function getShopReliability(storeItem, vehicle)
     if getIsRated(storeItem, vehicle) then
-        local reliability = RealisticMechanicalSystems.getBrandReliability(vehicle, storeItem)
-        return RMS_Utils.formatReliability(reliability, true)
+        local reliability = RealisticMechanicalSystems.getMakeReliability(vehicle, storeItem)
+        return RMS_Utils.describeReliability(reliability, true)
     end
 end
 
@@ -582,8 +589,8 @@ end
 function RMS_Main.getShopCondition(storeItem, realItem, saleItem)
     if realItem ~= nil then
         local spec = realItem.spec_RealisticMechanicalSystems
-        if spec ~= nil and not spec.isExcludedVehicle then
-            return RMS_Utils.formatShopLastMaintenance(realItem:getLastMaintenanceDate())
+        if spec ~= nil and not spec.isUntracked then
+            return RMS_Utils.formatShopLastMaintenance(realItem:getNewestMaintenanceDate())
         end
     elseif saleItem ~= nil and getIsRated(storeItem, nil) then
         return RMS_Utils.formatOwnerCare(saleItem.damage)
@@ -597,7 +604,7 @@ end
 -- @return any result what the game's function returns, on a machine RMS leaves alone
 function RMS_Main.onVehicleWillSell(saleSystem, superFunc, vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec == nil or spec.isExcludedVehicle or spec.isNewToRMS then
+    if spec == nil or spec.isUntracked or spec.isNewToRMS then
         return superFunc(saleSystem, vehicle)
     end
     local items = saleSystem:getItems()
@@ -624,34 +631,54 @@ function RMS_Main.generateRandomVehicle(saleSystem, superFunc)
     return item
 end
 
----Returns the used offer a sales file entry stands for
--- @param table saleSystem used vehicle sale system
+-- numbers the game writes of a used offer, with the units of the offer one of the file is worth
+local SALE_NUMBERS = { age = 1, price = 1, damage = 1, wear = 1, timeLeft = 1, operatingTime = 1000 }
+-- share of a number the single precision of the file may lose
+local SALE_PRECISION = 0.000001
+
+---Tells whether a used offer has the values the game wrote in an entry of the sales file
 -- @param table xmlFile sales file
 -- @param string key key of the entry
--- @return table? item used offer
-local function getSaleItem(saleSystem, xmlFile, key)
-    local xmlFilename = xmlFile:getString(key .. "#xmlFilename")
-    local age = xmlFile:getInt(key .. "#age")
-    local operatingTime = xmlFile:getFloat(key .. "#operatingTime") * 1000
-    for _, item in ipairs(saleSystem:getItems()) do
-        if item.xmlFilename == xmlFilename and item.age == age and math.abs(item.operatingTime - operatingTime) < 1 then
-            return item
+-- @param table item used offer
+-- @return boolean isSame true when it has them all
+local function getHasEntryValues(xmlFile, key, item)
+    if item.xmlFilename ~= xmlFile:getString(key .. "#xmlFilename")
+        or (item.isGenerated == true) ~= (xmlFile:getBool(key .. "#isGenerated") == true) then
+        return false
+    end
+    for name, units in pairs(SALE_NUMBERS) do
+        local written = (xmlFile:getFloat(key .. "#" .. name) or 0) * units
+        if math.abs((item[name] or 0) - written) > math.max(math.abs(written), 1) * SALE_PRECISION then
+            return false
         end
     end
+    return true
 end
 
----Writes in the sales file the RMS state each used offer carries
+---Pairs the entries of the sales file with the used offers, in the order the game keeps for both, each offer once
 -- @param table saleSystem used vehicle sale system
--- @param function superFunc original function
--- @param string xmlFilename sales file
--- @return boolean isSaved what the game's function returns
+-- @param table xmlFile sales file
+-- @param function visit called with the key of an entry and its offer, not for an entry the game did not load
+local function forEachSaleEntry(saleSystem, xmlFile, visit)
+    local paired = {}
+    xmlFile:iterate("sales.item", function(_, key)
+        for _, item in ipairs(saleSystem:getItems()) do
+            if not paired[item] and getHasEntryValues(xmlFile, key, item) then
+                paired[item] = true
+                visit(key, item)
+                return
+            end
+        end
+    end)
+end
+
+---
 function RMS_Main.saveVehicleSales(saleSystem, superFunc, xmlFilename)
     local isSaved = superFunc(saleSystem, xmlFilename)
     local xmlFile = XMLFile.loadIfExists("rmsVehicleSales", xmlFilename)
     if xmlFile ~= nil then
-        xmlFile:iterate("sales.item", function(_, key)
-            local item = getSaleItem(saleSystem, xmlFile, key)
-            if item ~= nil and item.rmsState ~= nil then
+        forEachSaleEntry(saleSystem, xmlFile, function(key, item)
+            if item.rmsState ~= nil then
                 xmlFile:setString(key .. "#rmsState", item.rmsState)
             end
         end)
@@ -661,20 +688,15 @@ function RMS_Main.saveVehicleSales(saleSystem, superFunc, xmlFilename)
     return isSaved
 end
 
----Reads from the sales file the RMS state each used offer carries
--- @param table saleSystem used vehicle sale system
--- @param function superFunc original function
--- @param string xmlFilename sales file
--- @return boolean isLoaded what the game's function returns
+---
 function RMS_Main.loadVehicleSales(saleSystem, superFunc, xmlFilename)
     local isLoaded = superFunc(saleSystem, xmlFilename)
     local xmlFile = XMLFile.loadIfExists("rmsVehicleSales", xmlFilename)
     if xmlFile ~= nil then
-        xmlFile:iterate("sales.item", function(_, key)
+        forEachSaleEntry(saleSystem, xmlFile, function(key, item)
             local state = xmlFile:getString(key .. "#rmsState")
-            local item = state ~= nil and getSaleItem(saleSystem, xmlFile, key) or nil
-            if item ~= nil then
-                item.rmsState = state
+            if state ~= nil then
+                item.rmsState = RMS_OldSaves.convertSale(state, RealisticMechanicalSystems.SALE_STATE_KEY)
             end
         end)
         xmlFile:delete()
@@ -682,7 +704,7 @@ function RMS_Main.loadVehicleSales(saleSystem, superFunc, xmlFilename)
     return isLoaded
 end
 
-g_storeManager:addSpecType("reliability", "shopListAttributeIconReliability", loadIsTracked, getReliability, StoreSpecies.VEHICLE)
+g_storeManager:addSpecType("reliability", "shopListAttributeIconRmsMake", loadIsTracked, getShopReliability, StoreSpecies.VEHICLE)
 g_storeManager:addSpecType("serviceAccess", "shopListAttributeIconServiceAccess", nil, getServiceAccess, StoreSpecies.VEHICLE)
 g_storeManager:addSpecType("rmsLaunchYear", "shopListAttributeIconRmsLaunchYear", nil, getLaunchYear, StoreSpecies.VEHICLE)
 
@@ -703,8 +725,8 @@ end
 ---Inserts the RMS page in the shop menu, after the used sales
 -- @param table menu shop menu
 -- @param table frame fleet frame
-function RMS_Main.addShopMenuPage(menu, frame)
-    local pageName = RMS_InGameMenuFrame.PAGE_NAME
+function RMS_Main.insertShopPage(menu, frame)
+    local pageName = RMS_FleetPage.PAGE_NAME
     local paging = menu.pagingElement
     local position
     for index, element in ipairs(paging.elements) do
@@ -745,9 +767,9 @@ end
 ---Adds the RMS page to the shop menu
 function RMS_Main:registerShopMenuPage()
     local menu = g_shopMenu
-    local frame = RMS_InGameMenuFrame.register()
-    RMS_Main.addShopMenuPage(menu, frame)
-    RMS_Main.ensureMenuButtonCount(menu, RMS_InGameMenuFrame.MENU_BUTTON_COUNT)
+    local frame = RMS_FleetPage.register()
+    RMS_Main.insertShopPage(menu, frame)
+    RMS_Main.ensureMenuButtonCount(menu, RMS_FleetPage.MENU_BUTTON_COUNT)
     frame:initialize()
 end
 
@@ -768,11 +790,11 @@ end
 -- @param table? vehicle owned machine
 function RMS_Main.processAttributeData(screen, storeItem, vehicle)
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return
     end
-    local reliability = RealisticMechanicalSystems.getBrandReliability(vehicle, nil)
-    addShopAttribute(screen, "shopConfigAttributeIconReliability", RMS_Utils.formatReliability(reliability, true))
+    local reliability = RealisticMechanicalSystems.getMakeReliability(vehicle, nil)
+    addShopAttribute(screen, "shopConfigAttributeIconRmsMake", RMS_Utils.describeReliability(reliability, true))
     addShopAttribute(screen, "shopConfigAttributeIconServiceAccess",
         RMS_Utils.formatServiceAccess(vehicle, storeItem, screen.configurations, true))
     local launchYear = getLaunchYear(storeItem, vehicle)
@@ -782,28 +804,22 @@ function RMS_Main.processAttributeData(screen, storeItem, vehicle)
     screen.attributesLayout:invalidateLayout()
 end
 
----Shows the last inspected condition in the statistics vehicle list
--- @param table frame statistics frame
--- @param function superFunc original function
--- @param table list list
--- @param integer section section
--- @param integer index row
--- @param table cell cell to fill
+---
 function RMS_Main.populateCellForItemInSection(frame, superFunc, list, section, index, cell)
     superFunc(frame, list, section, index, cell)
     local vehicle = list.id == "vehiclesList" and frame.vehicles[index].vehicle or nil
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return
     end
-    local condition, isComplete = vehicle:getLastInspectedCondition()
+    local condition, isComplete = vehicle:getReportedCondition()
     local _, isOutdated = vehicle:getInspectionReportAge()
-    local conditionText = cell:getAttribute("damage")
-    conditionText:setText(RMS_Utils.formatCondition(condition, isComplete))
+    local conditionLabel = cell:getAttribute("damage")
+    conditionLabel:setText(RMS_Utils.describeCondition(condition, isComplete))
     if isOutdated then
-        conditionText:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
+        conditionLabel:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
     else
-        conditionText:setTextColor(RMS_Utils.getConditionColor(condition, isComplete))
+        conditionLabel:setTextColor(RMS_Utils.getConditionTint(condition, isComplete))
     end
 end
 
@@ -843,7 +859,7 @@ WorkshopScreen.onOpen = Utils.appendedFunction(WorkshopScreen.onOpen, RMS_Main.s
 LoadTrigger.update = Utils.overwrittenFunction(LoadTrigger.update, function(trigger, superFunc, dt)
     RMS_ElectricDrive.updateLoadTrigger(trigger, superFunc, dt)
 end)
-WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.hookRepairButton)
+WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.addWorkshopButton)
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.hookRepaintButton)
 WearableRepaintEvent.run = Utils.overwrittenFunction(WearableRepaintEvent.run, RMS_Main.runNativeRepaintEvent)
 InGameMenuStatisticsFrame.populateCellForItemInSection = Utils.overwrittenFunction(InGameMenuStatisticsFrame.populateCellForItemInSection, RMS_Main.populateCellForItemInSection)
@@ -886,7 +902,7 @@ Attachable.isDetachAllowed = Utils.overwrittenFunction(Attachable.isDetachAllowe
 end)
 
 
-RMS_Main.initSpec()
+declareSpecializations()
 
 -- the screens read the names the specialization gives
 source(g_currentModDirectory .. "gui/RMS_Chart.lua")
@@ -899,22 +915,42 @@ source(g_currentModDirectory .. "gui/RMS_WorkshopSummaryFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopDiagnosticFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopInterventionsFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopRecordFrame.lua")
-source(g_currentModDirectory .. "gui/RMS_WorkshopDialog.lua")
-source(g_currentModDirectory .. "gui/RMS_InspectionDialog.lua")
-source(g_currentModDirectory .. "gui/RMS_SellItemDialog.lua")
-source(g_currentModDirectory .. "gui/RMS_InGameMenuFrame.lua")
+source(g_currentModDirectory .. "gui/RMS_WorkshopWindow.lua")
+source(g_currentModDirectory .. "gui/RMS_FootCheckWindow.lua")
+source(g_currentModDirectory .. "gui/RMS_LeaseReturnWindow.lua")
+source(g_currentModDirectory .. "gui/RMS_FleetPage.lua")
 source(g_currentModDirectory .. "gui/RMS_DiagnosticScreen.lua")
 source(g_currentModDirectory .. "gui/RMS_DebugScreen.lua")
-source(g_currentModDirectory .. "gui/RMS_SettingsPage.lua")
+source(g_currentModDirectory .. "gui/RMS_SettingsSection.lua")
 source(g_currentModDirectory .. "gui/RMS_Gui.lua")
 
 
 RMS_Main.vehicles = {}
 RMS_Main.numVehicles = 0
+
+---Puts a machine in the rounds, its first step counted from now
+-- @param table vehicle vehicle
+function RMS_Main.addVehicle(vehicle)
+    RMS_Main.vehicles[vehicle.uniqueId], RMS_Main.numVehicles = vehicle, RMS_Main.numVehicles + 1
+    vehicle.spec_RealisticMechanicalSystems.roundStepTime = RMS_Main.roundTime
+end
+
+---Takes a machine out of the rounds, the next one starting again when it was the last visited
+-- @param table vehicle vehicle
+function RMS_Main.removeVehicle(vehicle)
+    local id = vehicle.uniqueId
+    if RMS_Main.vehicles[id] == nil then
+        return
+    end
+    RMS_Main.vehicles[id], RMS_Main.numVehicles = nil, RMS_Main.numVehicles - 1
+    if RMS_Main.lastRoundKey == id then
+        RMS_Main.lastRoundKey = nil
+    end
+end
 RMS_Main.roundTime = 0
-RMS_Main.isWorkshopOpen = true
-MessageType.RMS_WORKSHOP_CHANGE_STATUS = nextMessageTypeId()
-RMS_Main.currentWeather = WeatherType.SUN
+RMS_Main.isOpenNow = true
+MessageType.RMS_WORKSHOP_HOURS_CHANGED = nextMessageTypeId()
+RMS_Main.weatherNow = WeatherType.SUN
 
 ---Tells whether the time of day falls within the opening hours
 -- @return boolean isOpen true within the opening hours
@@ -948,11 +984,11 @@ RMS_Main.ALWAYS_OPEN_SETTINGS = {
 }
 
 ---Tells whether a workshop type ignores the opening hours
--- @param string? workshopType workshop
--- @return boolean isAlwaysAvailable true when it ignores them
-function RMS_Main:isWorkshopTypeAlwaysAvailable(workshopType)
+-- @param string? workshopKind workshop
+-- @return boolean isAlwaysOpen true when it ignores them
+function RMS_Main:getIsWorkshopAlwaysOpen(workshopKind)
     for name, setting in pairs(RMS_Main.ALWAYS_OPEN_SETTINGS) do
-        if RealisticMechanicalSystems.WORKSHOP[name] == workshopType then
+        if RealisticMechanicalSystems.WORKSHOP[name] == workshopKind then
             return RMS_Config.WORKSHOPS[setting]
         end
     end
@@ -960,22 +996,22 @@ function RMS_Main:isWorkshopTypeAlwaysAvailable(workshopType)
 end
 
 ---Tells whether a workshop type accepts a service now
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @return boolean isOpen true when it accepts one
-function RMS_Main:isWorkshopTypeOpen(workshopType)
-    return self.isWorkshopOpen or self:isWorkshopTypeAlwaysAvailable(workshopType)
+function RMS_Main:getIsWorkshopOpen(workshopKind)
+    return self.isOpenNow or self:getIsWorkshopAlwaysOpen(workshopKind)
 end
 
 
 ---Recomputes the workshop state at once and tells the windows
--- @param boolean? forceNotify true to tell them even unchanged
-function RMS_Main:forceWorkshopUpdate(forceNotify)
+-- @param boolean? tellsAnyway true to tell them even unchanged
+function RMS_Main:forceWorkshopUpdate(tellsAnyway)
     local isOpen = self:evaluateWorkshopState()
-    if isOpen == self.isWorkshopOpen and not forceNotify then
+    if isOpen == self.isOpenNow and not tellsAnyway then
         return
     end
-    self.isWorkshopOpen = isOpen
-    g_messageCenter:publish(MessageType.RMS_WORKSHOP_CHANGE_STATUS, isOpen)
+    self.isOpenNow = isOpen
+    g_messageCenter:publish(MessageType.RMS_WORKSHOP_HOURS_CHANGED, isOpen)
 end
 
 ---
@@ -991,7 +1027,7 @@ end
 ---
 function RMS_Main:onDayChanged()
     for _, vehicle in pairs(self.vehicles) do
-        if not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle then
+        if not vehicle.spec_RealisticMechanicalSystems.isUntracked then
             RMS_Greasing.onDayChanged(vehicle)
         end
     end
@@ -1015,15 +1051,15 @@ function RMS_Main:onHourChanged()
     end
     for _, vehicle in pairs(self.vehicles) do
         local spec = vehicle.spec_RealisticMechanicalSystems
-        if not spec.isExcludedVehicle and not vehicle:getIsOperating() then
-            spec.isUnderRoof = vehicle:isUnderRoof()
+        if not spec.isUntracked and not vehicle:getIsOperating() then
+            spec.isSheltered = vehicle:isSheltered()
         end
     end
 end
 
 ---
 function RMS_Main:onMinuteChanged()
-    self.currentWeather = g_currentMission.environment.weather:getCurrentWeatherType()
+    self.weatherNow = g_currentMission.environment.weather:getCurrentWeatherType()
 end
 
 ---Steps a tracked machine by the time since its last step
@@ -1032,19 +1068,19 @@ function RMS_Main:stepVehicle(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local dt = self.roundTime - spec.roundStepTime
     spec.roundStepTime = self.roundTime
-    if not spec.isExcludedVehicle then
-        vehicle:rmsUpdate(dt)
+    if not spec.isUntracked then
+        vehicle:runRoundStep(dt)
     end
 end
 
 ---Returns the next tracked machine of the round, the first after the last
 -- @return table? vehicle vehicle
 function RMS_Main:getNextRoundVehicle()
-    local key, vehicle = next(self.vehicles, self.previousKey)
+    local key, vehicle = next(self.vehicles, self.lastRoundKey)
     if key == nil then
         key, vehicle = next(self.vehicles)
     end
-    self.previousKey = key
+    self.lastRoundKey = key
     return vehicle
 end
 
@@ -1056,7 +1092,7 @@ function RMS_Main:update(dt)
 
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         local spec = vehicle.spec_RealisticMechanicalSystems
-        if spec ~= nil and not spec.isExcludedVehicle and vehicle.isActive ~= true then
+        if spec ~= nil and not spec.isUntracked and vehicle.isActive ~= true then
             if vehicle:getMotorState() == MotorState.ON then
                 vehicle:raiseActive()
                 -- a sleeping vehicle never runs the game's motor stop timer
@@ -1097,9 +1133,9 @@ function RMS_Main:loadMap()
         harvestApi.registerWearProvider(RealisticMechanicalSystems.HARVEST_WEAR_PROVIDER)
     end
 
-    local soundsXmlFile = loadXMLFile("rmsSounds2D", Utils.getFilename("sounds/rms_sounds.xml", modDirectory))
+    local soundsXmlFile = loadXMLFile("rmsInterfaceSounds", Utils.getFilename("sounds/rms_sounds.xml", modDirectory))
     self.samples = {
-        maintenanceCompleted2D = g_soundManager:loadSample2DFromXML(soundsXmlFile, "sounds", "maintenanceCompleted2D", modDirectory, 1, AudioGroup.GUI)
+        serviceDone2D = g_soundManager:loadSample2DFromXML(soundsXmlFile, "sounds", "serviceDone2D", modDirectory, 1, AudioGroup.GUI)
     }
     delete(soundsXmlFile)
 end

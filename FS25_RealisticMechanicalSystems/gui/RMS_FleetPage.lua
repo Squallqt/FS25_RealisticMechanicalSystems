@@ -1,67 +1,67 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
 ---Fleet and settings page of the in-game menu
-RMS_InGameMenuFrame = {}
-RMS_InGameMenuFrame.MOD_DIR = g_currentModDirectory
-RMS_InGameMenuFrame.PAGE_NAME = "pageRMSFleet"
-RMS_InGameMenuFrame.REFRESH_INTERVAL_MS = 5000
-RMS_InGameMenuFrame.MAP_ZOOM_DEFAULT = 7
-RMS_InGameMenuFrame.MAP_ZOOM_MIN = 1
-RMS_InGameMenuFrame.MAP_ZOOM_MAX = RMS_InGameMenuFrame.MAP_ZOOM_DEFAULT * 4
-RMS_InGameMenuFrame.MAP_ZOOM_STEP = 1.25
-RMS_InGameMenuFrame.SCREEN_EDGE_SLIDER_MARGIN_X = 0
-RMS_InGameMenuFrame.MENU_BUTTON_COUNT = 7
-RMS_InGameMenuFrame.SUB_CATEGORY = {
+RMS_FleetPage = {}
+RMS_FleetPage.MOD_DIR = g_currentModDirectory
+RMS_FleetPage.PAGE_NAME = "pageRMSFleet"
+RMS_FleetPage.REFRESH_DELAY_MS = 5000
+RMS_FleetPage.MAP_ZOOM_DEFAULT = 7
+RMS_FleetPage.MAP_ZOOM_MIN = 1
+RMS_FleetPage.MAP_ZOOM_MAX = RMS_FleetPage.MAP_ZOOM_DEFAULT * 4
+RMS_FleetPage.MAP_ZOOM_STEP = 1.25
+RMS_FleetPage.SCREEN_EDGE_SLIDER_MARGIN_X = 0
+RMS_FleetPage.MENU_BUTTON_COUNT = 7
+RMS_FleetPage.SUB_CATEGORY = {
     ACTIVE = 1,
     SERVICE = 2,
     SETTINGS = 3
 }
-RMS_InGameMenuFrame.SORT = {
+RMS_FleetPage.SORT = {
     DEADLINE = 1,
     NAME = 2,
     HOURS = 3
 }
-RMS_InGameMenuFrame.URGENCY = {
+RMS_FleetPage.URGENCY = {
     NONE = 0,
     SOON = 1,
     OVERDUE = 2
 }
-RMS_InGameMenuFrame.DEADLINE = {
+RMS_FleetPage.DEADLINE = {
     DAYS = 1,
     BALES = 2,
     WORKSHOP = 3,
     NONE = 4
 }
-RMS_InGameMenuFrame.GREASING_VISIBLE_ROWS = 6
+RMS_FleetPage.GREASING_VISIBLE_ROWS = 6
 
-local SUB_CATEGORY = RMS_InGameMenuFrame.SUB_CATEGORY
-local SORT = RMS_InGameMenuFrame.SORT
-local URGENCY = RMS_InGameMenuFrame.URGENCY
-local DEADLINE = RMS_InGameMenuFrame.DEADLINE
+local SUB_CATEGORY = RMS_FleetPage.SUB_CATEGORY
+local SORT = RMS_FleetPage.SORT
+local URGENCY = RMS_FleetPage.URGENCY
+local DEADLINE = RMS_FleetPage.DEADLINE
 local SORT_TEXT_KEYS = {"rms_fleet_sort_deadline", "rms_fleet_sort_name", "rms_fleet_sort_hours"}
 local TRACKED_SORTS = {SORT.DEADLINE, SORT.NAME, SORT.HOURS}
 local UNTRACKED_SORTS = {SORT.NAME, SORT.HOURS}
 local COLOR_LATE_TRACK = {0.102, 0.0103, 0.0103, 1.0}
 local GREASING_STATE = {
     done = { value = "rms_grease_hud_done", banner = "rms_fleet_greasing_done" },
-    due = { value = "rms_inspection_status_grease_due", banner = "rms_inspection_status_grease_due" },
-    late = { value = "rms_inspection_status_grease_late", banner = "rms_report_wear_lubrication" }
+    due = { value = "rms_footcheck_status_grease_due", banner = "rms_footcheck_status_grease_due" },
+    late = { value = "rms_footcheck_status_grease_late", banner = "rms_sheet_wear_lubrication" }
 }
 -- each footer button of the page: its input, its text, its method
 local MENU_BUTTONS = {
     levelUp = { "MENU_BACK", nil, "onClickBack" },
     nextPage = { "MENU_PAGE_NEXT", "ui_ingameMenuNext", "onPageNext" },
     prevPage = { "MENU_PAGE_PREV", "ui_ingameMenuPrev", "onPagePrevious" },
-    enterVehicle = { "MENU_EXTRA_2", "button_enterVehicle", "onTryEnterVehicle" },
-    sellVehicle = { "MENU_CANCEL", "ui_sellItem", "onSellSelectedVehicle" },
-    maintenanceLog = { "MENU_ACTIVATE", "rms_ws_label_maintenance_log", "onShowMaintenanceLog" },
+    boardMachine = { "MENU_EXTRA_2", "button_enterVehicle", "onBoardMachine" },
+    sellMachine = { "MENU_CANCEL", "ui_sellItem", "onSellMachine" },
+    serviceRecord = { "MENU_ACTIVATE", "rms_garage_label_maintenance_log", "onShowServiceRecord" },
     exclusion = { "MENU_EXTRA_1", nil, "onToggleExclusion" }
 }
 
-local RMS_InGameMenuFrame_mt = Class(RMS_InGameMenuFrame, TabbedMenuFrameElement)
+local RMS_FleetPage_mt = Class(RMS_FleetPage, TabbedMenuFrameElement)
 
 ---Returns the colour of an urgency
--- @param integer urgency RMS_InGameMenuFrame.URGENCY
+-- @param integer urgency RMS_FleetPage.URGENCY
 -- @return table color rgba color
 local function getUrgencyColor(urgency)
     if urgency == URGENCY.OVERDUE then
@@ -86,7 +86,7 @@ end
 -- @return float cost total cost
 local function getTotalCost(vehicle)
     local totalCost = 0
-    for _, entry in ipairs(vehicle.spec_RealisticMechanicalSystems.maintenanceLog) do
+    for _, entry in ipairs(vehicle.spec_RealisticMechanicalSystems.serviceRecords) do
         totalCost = totalCost + entry.price
     end
     return totalCost
@@ -97,16 +97,16 @@ end
 -- @return float price price, 0 when unknown
 local function getCommittedCost(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local price = spec.pendingServicePrice
+    local price = spec.agreedPrice
     if price ~= nil and price > 0 then
         return price
     end
 
     if spec.currentState == RealisticMechanicalSystems.STATUS.REFILL then
-        return RMS_FluidWorkshop.getTransactionPrice(vehicle, spec.currentState, spec.workshopType,
-            spec.serviceOptionOne, spec.serviceOptionTwo) or 0
+        return RMS_FluidWorkshop.getTransactionPrice(vehicle, spec.currentState, spec.workshopKind,
+            spec.serviceChoice, spec.serviceDetail) or 0
     end
-    return vehicle:getServicePrice(spec.currentState, spec.serviceOptionOne, spec.serviceOptionTwo)
+    return vehicle:getWorkshopPrice(spec.currentState, spec.serviceChoice, spec.serviceDetail)
 end
 
 ---Tells whether the fleet lists a vehicle of the farm
@@ -172,7 +172,7 @@ end
 ---Returns an amount of a greasing interval as a deadline, rounded up
 -- @param table tier greasing tier
 -- @param float amount amount in the unit of the tier
--- @return integer kind RMS_InGameMenuFrame.DEADLINE
+-- @return integer kind RMS_FleetPage.DEADLINE
 -- @return integer deadline days, or bales for an interval in bales
 local function getTierDeadline(tier, amount)
     local count = math.ceil(amount)
@@ -186,7 +186,7 @@ end
 
 ---Returns when the greasing of a row falls due, below zero once late
 -- @param table greasing greasing reading
--- @return integer kind RMS_InGameMenuFrame.DEADLINE
+-- @return integer kind RMS_FleetPage.DEADLINE
 -- @return integer deadline days, or bales when only bales count
 local function getGreasingDeadline(greasing)
     if greasing.due > 0 then
@@ -229,7 +229,7 @@ end
 
 ---Returns the urgency of a greasing
 -- @param table greasing greasing reading
--- @return integer urgency RMS_InGameMenuFrame.URGENCY
+-- @return integer urgency RMS_FleetPage.URGENCY
 local function getGreasingUrgency(greasing)
     if greasing.due > 0 then
         return greasing.state == "late" and URGENCY.OVERDUE or URGENCY.SOON
@@ -243,8 +243,8 @@ end
 local function showGreasing(row, greasing)
     row.urgency = getGreasingUrgency(greasing)
     row.label = g_i18n:getText("rms_grease_hud_title")
-    row.condition, row.conditionColor = g_i18n:getText(GREASING_STATE[greasing.state].value), getGreasingColor(greasing.state)
-    row.status = greasing.due > 0 and string.format(g_i18n:getText("rms_grease_gun_points"), greasing.due)
+    row.condition, row.conditionTint = g_i18n:getText(GREASING_STATE[greasing.state].value), getGreasingColor(greasing.state)
+    row.status = greasing.due > 0 and string.format(g_i18n:getText("rms_greaser_points"), greasing.due)
         or formatGreasingCountdown(RMS_Greasing.formatNext(greasing))
     row.deadlineKind, row.deadline = getGreasingDeadline(greasing)
 end
@@ -261,7 +261,7 @@ local function showService(row, schedule)
         (schedule.months - schedule.monthsRun) * g_currentMission.environment.daysPerPeriod)
     if schedule.overdue then
         row.label = g_i18n:getText(RealisticMechanicalSystems.STATUS.MAINTENANCE)
-        row.condition, row.conditionColor = g_i18n:getText("rms_fleet_overdue_label"), RMS_Utils.COLOR.ALERT
+        row.condition, row.conditionTint = g_i18n:getText("rms_fleet_overdue_label"), RMS_Utils.COLOR.ALERT
     end
 end
 
@@ -270,14 +270,14 @@ end
 -- @param boolean isTracked true when RMS tracks the vehicle
 -- @return table row fleet row
 local function buildRow(vehicle, isTracked)
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
-    local category = g_storeManager:getCategoryByName(storeItem.categoryName)
+    local item = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    local category = g_storeManager:getCategoryByName(item.categoryName)
     local row = {
         vehicle = vehicle,
         isTracked = isTracked,
         isServicing = false,
         name = vehicle:getFullName(),
-        image = storeItem.imageFilename,
+        image = item.imageFilename,
         categoryName = category.name,
         categoryTitle = category.title,
         categoryImage = category.image,
@@ -292,7 +292,7 @@ local function buildRow(vehicle, isTracked)
 
     if not isTracked then
         local implementSpec = vehicle.spec_rmsImplementGreasing
-        if implementSpec ~= nil and implementSpec.isVehicleNeedLubricate then
+        if implementSpec ~= nil and implementSpec.needsGreasing then
             row.isImplement, row.greasing = true, RMS_Greasing.read(vehicle)
             showGreasing(row, row.greasing)
         else
@@ -302,13 +302,13 @@ local function buildRow(vehicle, isTracked)
     end
 
     local reading = RMS_Utils.getInspectionReading(vehicle)
-    row.label, row.condition, row.conditionColor = g_i18n:getText("rms_fleet_check"), reading.conditionText, reading.conditionColor
-    row.isServicing = vehicle:isUnderService()
+    row.label, row.condition, row.conditionTint = g_i18n:getText("rms_fleet_check"), reading.conditionLabel, reading.conditionTint
+    row.isServicing = vehicle:getIsInWorkshop()
     row.schedule = vehicle:getServiceSchedule()
 
     if row.isServicing then
-        local duration = vehicle:getServiceDuration()
-        row.status = string.format("%s · %s", RMS_Utils.formatServiceState(vehicle:getCurrentStatus()), RMS_Utils.formatDuration(duration))
+        local duration = vehicle:getWorkshopDuration()
+        row.status = string.format("%s · %s", RMS_Utils.formatServiceState(vehicle:getWorkshopStatus()), RMS_Utils.describeDuration(duration))
         row.deadlineKind, row.deadline = DEADLINE.WORKSHOP, duration
         return row
     end
@@ -329,7 +329,7 @@ local function buildRow(vehicle, isTracked)
 end
 
 ---Tells whether a row sorts before another in a sort mode
--- @param integer sortMode RMS_InGameMenuFrame.SORT
+-- @param integer sortMode RMS_FleetPage.SORT
 -- @param table a first row
 -- @param table b second row
 -- @return boolean isBefore true when a sorts before b
@@ -353,31 +353,39 @@ end
 
 ---Loads the frame layout and returns the frame
 -- @return table frame fleet frame
-function RMS_InGameMenuFrame.register()
-    local frame = RMS_InGameMenuFrame.new()
-    local filename = RMS_InGameMenuFrame.MOD_DIR .. "gui/RMS_InGameMenuFrame.xml"
-    g_gui:loadGui(filename, "rmsInGameMenuFleetFrame", frame, false)
+function RMS_FleetPage.register()
+    local frame = RMS_FleetPage.new()
+    local filename = RMS_FleetPage.MOD_DIR .. "gui/RMS_FleetPage.xml"
+    g_gui:loadGui(filename, "rmsFleetPageLayout", frame, false)
     RMS_Utils.registerScreenFocus(frame)
     return frame
 end
 
----Create instance of RMS_InGameMenuFrame
+---Create instance of RMS_FleetPage
 -- @return table self instance of the frame
-function RMS_InGameMenuFrame.new()
-    local self = TabbedMenuFrameElement.new(nil, RMS_InGameMenuFrame_mt)
-    self.subCategoryState = SUB_CATEGORY.ACTIVE
-    self.vehicleMapZoom = RMS_InGameMenuFrame.MAP_ZOOM_DEFAULT
+function RMS_FleetPage.new()
+    local self = TabbedMenuFrameElement.new(nil, RMS_FleetPage_mt)
+    self.shownSection = SUB_CATEGORY.ACTIVE
+    self.vehicleMapZoom = RMS_FleetPage.MAP_ZOOM_DEFAULT
     return self
 end
 
 ---Refreshes the balance box
-function RMS_InGameMenuFrame:updateBalanceDisplay()
-    RMS_Utils.setBalance(self.moneyBox, self.moneyBoxBg, self.balanceElement)
+function RMS_FleetPage:showBalance()
+    RMS_Utils.setBalance(self.balancePanel, self.balancePanelBack, self.balanceAmount)
+end
+
+---Lays the tabs out, their pager as wide as they are
+-- @param table page fleet page
+local function fitTabBox(page)
+    local tabBox = page.subCategoryBox
+    tabBox:invalidateLayout()
+    page.subCategoryPaging:setSize(tabBox.maxFlowSize + 140 * g_pixelSizeScaledX)
 end
 
 ---Builds the footer actions, wires the tabs and lists, then fills the page
-function RMS_InGameMenuFrame:initialize()
-    RMS_InGameMenuFrame:superClass().initialize(self)
+function RMS_FleetPage:initialize()
+    RMS_FleetPage:superClass().initialize(self)
 
     self.backButtonInfo = { inputAction = InputAction.MENU_BACK }
     for name, button in pairs(MENU_BUTTONS) do
@@ -385,15 +393,17 @@ function RMS_InGameMenuFrame:initialize()
             callback = function() self[button[3]](self) end }
     end
 
-    for index, tab in ipairs(self.subCategoryTabs) do
+    local tabTexts = {}
+    for section, tab in ipairs(self.subCategoryTabs) do
         tab.getIsSelected = function()
-            return index == self.subCategoryState
+            return section == self.shownSection
         end
         RMS_Utils.mirrorSelectionToChildren(tab)
+        table.insert(tabTexts, tostring(section))
     end
-    self.subCategoryPaging:setTexts({"1", "2", "3"})
-    self.subCategoryPaging:setState(self.subCategoryState, false)
-    self.subCategoryBox:invalidateLayout()
+    self.subCategoryPaging:setTexts(tabTexts)
+    self.subCategoryPaging:setState(self.shownSection, false)
+    fitTabBox(self)
 
     self.greasingTiers = {}
     for _, list in ipairs({self.categoryList, self.machineList, self.greasingList}) do
@@ -402,9 +412,9 @@ function RMS_InGameMenuFrame:initialize()
     end
     self.conditionCard:initialize()
     self.factRows = RMS_Utils.cloneTemplate(self.factRowTemplate, 4)
-    self.serviceRows = RMS_Utils.cloneTemplate(self.serviceRowTemplate, 5)
+    self.countdownRows = RMS_Utils.cloneTemplate(self.serviceRowTemplate, 5)
     self.wearExtraValue:setTextColor(unpack(RMS_Utils.COLOR.ALERT))
-    self.wearExtraBar.color = RMS_Utils.COLOR.ALERT
+    self.wearExtraBar:setImageColor(nil, unpack(RMS_Utils.COLOR.ALERT))
 
     self.locationButton.getIsSelected = function()
         return self.showMap
@@ -412,26 +422,26 @@ function RMS_InGameMenuFrame:initialize()
     RMS_Utils.mirrorSelectionToChildren(self.locationButton)
     RMS_Utils.centerActionContent(self.locationButton)
 
-    self.pillValueColor = {unpack(self.serviceRows[1]:getDescendantByName("value").textColor)}
+    self.pillValueColor = {unpack(self.countdownRows[1]:getDescendantByName("value").textColor)}
     self.serviceFootValue:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
 
-    RMS_SettingsPage.initializeControls(self)
+    RMS_SettingsSection.initializeControls(self)
     self.settingsContainer:setVisible(false)
     self:setMenuButtonInfo({self.backButtonInfo, self.prevPageButtonInfo, self.nextPageButtonInfo})
 end
 
 ---Tells whether the navigator shows a view opened from another one
 -- @return boolean isNested true for a view opened from another one
-function RMS_InGameMenuFrame:getIsNestedView()
-    return self.subCategoryState == SUB_CATEGORY.ACTIVE and (self.isUntrackedView or not self.isCategoryView)
+function RMS_FleetPage:getIsNestedView()
+    return self.shownSection == SUB_CATEGORY.ACTIVE and (self.isUntrackedView or not self.isCategoryView)
 end
 
 ---Shows a main tab from its first view, the last one being the settings page
--- @param integer state RMS_InGameMenuFrame.SUB_CATEGORY
-function RMS_InGameMenuFrame:updateSubCategoryPages(state)
+-- @param integer state RMS_FleetPage.SUB_CATEGORY
+function RMS_FleetPage:updateSubCategoryPages(state)
     local isSettings = state == SUB_CATEGORY.SETTINGS
 
-    self.subCategoryState = state
+    self.shownSection = state
     self.subCategoryPaging:setState(state, false)
     self.isUntrackedView = false
     self.isCategoryView = state == SUB_CATEGORY.ACTIVE
@@ -443,16 +453,16 @@ function RMS_InGameMenuFrame:updateSubCategoryPages(state)
     self.fleetPage:setVisible(not isSettings)
     self.settingsContainer:setVisible(isSettings)
     if isSettings then
-        RMS_SettingsPage.show(self)
+        RMS_SettingsSection.show(self)
     end
 
-    self:reloadRows()
+    self:rebuildFleetRows()
     self:focusNavigator()
     RMS_Utils.resetScrollingTexts(isSettings and self.settingsContainer or self.fleetPage)
 end
 
 ---Keeps the settings slider at the native screen edge
-function RMS_InGameMenuFrame:updateScreenEdgeSliders()
+function RMS_FleetPage:placeSettingsSlider()
     local sliderBox = self.settingsSliderBox
     local width, height = sliderBox.absSize[1], sliderBox.absSize[2]
     if self.settingsSliderWidth == width and self.settingsSliderHeight == height then
@@ -460,61 +470,60 @@ function RMS_InGameMenuFrame:updateScreenEdgeSliders()
     end
 
     self.settingsSliderWidth, self.settingsSliderHeight = width, height
-    sliderBox:setAbsolutePosition(1 - width - RMS_InGameMenuFrame.SCREEN_EDGE_SLIDER_MARGIN_X, 0.5 - height * 0.5)
-    for _, child in ipairs(sliderBox.elements) do
-        child:updateAbsolutePosition()
+    sliderBox:setAbsolutePosition(1 - width - RMS_FleetPage.SCREEN_EDGE_SLIDER_MARGIN_X, 0.5 - height * 0.5)
+    for _, part in ipairs(sliderBox.elements) do
+        part:updateAbsolutePosition()
     end
 end
 
 ---Called on frame open
-function RMS_InGameMenuFrame:onFrameOpen()
-    self.subCategoryBox:invalidateLayout()
-    self.subCategoryPaging:setSize(self.subCategoryBox.maxFlowSize + 140 * g_pixelSizeScaledX)
+function RMS_FleetPage:onFrameOpen()
+    fitTabBox(self)
     self.vehicleMap:setIngameMap(g_currentMission.hud:getIngameMap())
 
-    RMS_InGameMenuFrame:superClass().onFrameOpen(self)
+    RMS_FleetPage:superClass().onFrameOpen(self)
 
     self.isFrameOpen = true
-    self.refreshTimerMs = RMS_InGameMenuFrame.REFRESH_INTERVAL_MS
+    self.refreshDelay = RMS_FleetPage.REFRESH_DELAY_MS
     g_messageCenter:subscribe(MessageType.VEHICLE_ADDED, self.onFleetChanged, self)
     g_messageCenter:subscribe(MessageType.VEHICLE_REMOVED, self.onFleetChanged, self)
-    self:updateSubCategoryPages(self.subCategoryState)
-    self:updateScreenEdgeSliders()
+    self:updateSubCategoryPages(self.shownSection)
+    self:placeSettingsSlider()
 end
 
 ---Called on frame close, applying the changed settings
-function RMS_InGameMenuFrame:onFrameClose()
+function RMS_FleetPage:onFrameClose()
     self.isFrameOpen = false
     g_messageCenter:unsubscribe(MessageType.VEHICLE_ADDED, self)
     g_messageCenter:unsubscribe(MessageType.VEHICLE_REMOVED, self)
-    RMS_SettingsPage.applyChanges()
-    RMS_InGameMenuFrame:superClass().onFrameClose(self)
+    RMS_SettingsSection.applyChanges()
+    RMS_FleetPage:superClass().onFrameClose(self)
 end
 
 ---Reloads the rows on the next update
-function RMS_InGameMenuFrame:onFleetChanged()
-    self.refreshTimerMs = 0
+function RMS_FleetPage:onFleetChanged()
+    self.refreshDelay = 0
 end
 
 ---Called on update, reloading the rows on their interval
 -- @param float dt time since the last frame (ms)
-function RMS_InGameMenuFrame:update(dt)
-    RMS_InGameMenuFrame:superClass().update(self, dt)
-    self:updateScreenEdgeSliders()
+function RMS_FleetPage:update(dt)
+    RMS_FleetPage:superClass().update(self, dt)
+    self:placeSettingsSlider()
 
-    if self.subCategoryState == SUB_CATEGORY.SETTINGS then
+    if self.shownSection == SUB_CATEGORY.SETTINGS then
         return
     end
 
-    self.refreshTimerMs = self.refreshTimerMs - dt
-    if self.refreshTimerMs <= 0 then
-        self.refreshTimerMs = RMS_InGameMenuFrame.REFRESH_INTERVAL_MS
-        self:reloadRows()
+    self.refreshDelay = self.refreshDelay - dt
+    if self.refreshDelay <= 0 then
+        self.refreshDelay = RMS_FleetPage.REFRESH_DELAY_MS
+        self:rebuildFleetRows()
     end
 end
 
 ---Rebuilds the rows of every section from the live fleet and refreshes the page
-function RMS_InGameMenuFrame:reloadRows()
+function RMS_FleetPage:rebuildFleetRows()
     local farmId = g_currentMission:getFarmId()
     local overdue, soon = 0, 0
 
@@ -522,7 +531,7 @@ function RMS_InGameMenuFrame:reloadRows()
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         if canDisplayVehicle(vehicle, farmId) then
             local spec = vehicle.spec_RealisticMechanicalSystems
-            local row = buildRow(vehicle, spec ~= nil and not spec.isExcludedVehicle)
+            local row = buildRow(vehicle, spec ~= nil and not spec.isUntracked)
 
             if not row.isTracked and not row.isImplement then
                 table.insert(self.untrackedRows, row)
@@ -539,22 +548,22 @@ function RMS_InGameMenuFrame:reloadRows()
         end
     end
 
-    self:updateBalanceDisplay()
+    self:showBalance()
     self:updatePulse(overdue, soon, #self.servicingRows)
 
-    if self.subCategoryState ~= SUB_CATEGORY.SETTINGS then
+    if self.shownSection ~= SUB_CATEGORY.SETTINGS then
         self:refreshNavigator()
         self:refreshDossier()
         self:updateFocusLinks()
     end
-    self:updateActionButtons()
+    self:refreshFooterButtons()
 end
 
 ---Writes the three counters of the fleet
 -- @param integer overdue number of machines overdue
 -- @param integer soon number of machines due soon
 -- @param integer servicing number of machines in service
-function RMS_InGameMenuFrame:updatePulse(overdue, soon, servicing)
+function RMS_FleetPage:updatePulse(overdue, soon, servicing)
     local counts = {overdue, soon, servicing}
     local colors = {RMS_Utils.COLOR.ALERT, RMS_Breakdowns.COLORS.WARNING, RMS_Utils.COLOR.HIGHLIGHT}
 
@@ -567,8 +576,8 @@ end
 
 ---Returns the rows of the section on screen
 -- @return table rows fleet rows
-function RMS_InGameMenuFrame:getSectionRows()
-    if self.subCategoryState == SUB_CATEGORY.SERVICE then
+function RMS_FleetPage:getSectionRows()
+    if self.shownSection == SUB_CATEGORY.SERVICE then
         return self.servicingRows
     end
     return self.isUntrackedView and self.untrackedRows or self.trackedRows
@@ -615,9 +624,9 @@ local function groupCategories(rows)
 end
 
 ---Rebuilds the navigator card, keeping its selection
-function RMS_InGameMenuFrame:refreshNavigator()
+function RMS_FleetPage:refreshNavigator()
     local rows = self:getSectionRows()
-    local isFleet = self.subCategoryState == SUB_CATEGORY.ACTIVE
+    local isFleet = self.shownSection == SUB_CATEGORY.ACTIVE
     local title = g_i18n:getText(self:getSectionTitleKey())
     local count = #rows
 
@@ -675,10 +684,10 @@ function RMS_InGameMenuFrame:refreshNavigator()
     self.navEmptyText:setText(g_i18n:getText(self:getEmptyTextKey()))
     local isNested = self:getIsNestedView()
     self.viewButton:setVisible(isFleet and not isNested and #self.untrackedRows > 0)
-    self.viewButton:setText(string.format("%s · %d", g_i18n:getText("rms_ingame_menu_section_other"), #self.untrackedRows))
+    self.viewButton:setText(string.format("%s · %d", g_i18n:getText("rms_page_section_other"), #self.untrackedRows))
     RMS_Utils.centerActionContent(self.viewButton)
     self.backButton:setVisible(isNested)
-    self.backButton:setText(g_i18n:getText(self.isUntrackedView and not isCategoryView and "rms_ingame_menu_section_other" or "rms_ingame_menu_section_active"))
+    self.backButton:setText(g_i18n:getText(self.isUntrackedView and not isCategoryView and "rms_page_section_other" or "rms_page_section_active"))
     RMS_Utils.centerActionContent(self.backButton)
 
     if count == 0 then
@@ -697,32 +706,32 @@ end
 
 ---Returns the l10n key of the title of the section on screen
 -- @return string key l10n key
-function RMS_InGameMenuFrame:getSectionTitleKey()
-    if self.subCategoryState == SUB_CATEGORY.SERVICE then
-        return "rms_ingame_menu_section_service"
+function RMS_FleetPage:getSectionTitleKey()
+    if self.shownSection == SUB_CATEGORY.SERVICE then
+        return "rms_page_section_service"
     end
-    return self.isUntrackedView and "rms_ingame_menu_section_other" or "rms_ingame_menu_section_active"
+    return self.isUntrackedView and "rms_page_section_other" or "rms_page_section_active"
 end
 
 ---Returns the l10n key of the message an empty section shows
 -- @return string key l10n key
-function RMS_InGameMenuFrame:getEmptyTextKey()
-    if self.subCategoryState == SUB_CATEGORY.SERVICE then
-        return "rms_ingame_menu_empty_service"
+function RMS_FleetPage:getEmptyTextKey()
+    if self.shownSection == SUB_CATEGORY.SERVICE then
+        return "rms_page_empty_service"
     end
-    return self.isUntrackedView and "rms_ingame_menu_empty_other" or "rms_ingame_menu_empty_active"
+    return self.isUntrackedView and "rms_page_empty_other" or "rms_page_empty_active"
 end
 
 ---Returns the l10n key of the entry listing every machine of the pool on screen
 -- @return string key l10n key
-function RMS_InGameMenuFrame:getAllMachinesTextKey()
+function RMS_FleetPage:getAllMachinesTextKey()
     return self.isUntrackedView and "rms_fleet_all_untracked" or "rms_fleet_all"
 end
 
 ---Returns a category of the section on screen
 -- @param string? name name of the category
 -- @return table? category category, nil when the section has none of that name
-function RMS_InGameMenuFrame:getCategory(name)
+function RMS_FleetPage:getCategory(name)
     for _, category in ipairs(self.categories) do
         if category.name == name then
             return category
@@ -733,7 +742,7 @@ end
 
 ---Returns the list index of the highlighted category
 -- @return integer index row of the category list
-function RMS_InGameMenuFrame:getFocusedCategoryIndex()
+function RMS_FleetPage:getFocusedCategoryIndex()
     for index, category in ipairs(self.categories) do
         if category.name == self.focusedCategory then
             return index + 1
@@ -746,7 +755,7 @@ end
 
 ---Returns the list index of the selected machine
 -- @return integer index row of the machine list
-function RMS_InGameMenuFrame:getSelectedMachineIndex()
+function RMS_FleetPage:getSelectedMachineIndex()
     for index, row in ipairs(self.machineRows) do
         if row.vehicle == self.selectedVehicle then
             return index
@@ -758,7 +767,7 @@ function RMS_InGameMenuFrame:getSelectedMachineIndex()
 end
 
 ---Chains the focus over what the view shows
-function RMS_InGameMenuFrame:updateFocusLinks()
+function RMS_FleetPage:updateFocusLinks()
     local column, side = {}, {}
     for _, element in ipairs({self.sortSelector, self.categoryList, self.machineList, self.viewButton, self.backButton}) do
         if element:getIsVisible() then
@@ -812,17 +821,14 @@ function RMS_InGameMenuFrame:updateFocusLinks()
 end
 
 ---Gives the focus back to the navigator
-function RMS_InGameMenuFrame:focusNavigator()
-    if self.isFrameOpen and self.subCategoryState ~= SUB_CATEGORY.SETTINGS then
+function RMS_FleetPage:focusNavigator()
+    if self.isFrameOpen and self.shownSection ~= SUB_CATEGORY.SETTINGS then
         FocusManager:setFocus(self.navigatorFocus)
     end
 end
 
----Number of rows of a list
--- @param table list category list or machine list
--- @param integer _section section
--- @return integer count number of rows
-function RMS_InGameMenuFrame:getNumberOfItemsInSection(list, _section)
+---
+function RMS_FleetPage:getNumberOfItemsInSection(list, _section)
     if list == self.categoryList then
         return #self.categories + 1
     elseif list == self.greasingList then
@@ -831,12 +837,8 @@ function RMS_InGameMenuFrame:getNumberOfItemsInSection(list, _section)
     return #self.machineRows
 end
 
----Template of a row of a list
--- @param table list category list or machine list
--- @param integer _section section
--- @param integer index row
--- @return string cellType name of the template
-function RMS_InGameMenuFrame:getCellTypeForItemInSection(list, _section, index)
+---
+function RMS_FleetPage:getCellTypeForItemInSection(list, _section, index)
     if list == self.categoryList then
         return index == 1 and "all" or "category"
     elseif list == self.greasingList then
@@ -855,12 +857,8 @@ local function setCellImage(element, filename)
     end
 end
 
----Fills a row of a list
--- @param table list category list or machine list
--- @param integer _section section
--- @param integer index row
--- @param table cell cell to fill
-function RMS_InGameMenuFrame:populateCellForItemInSection(list, _section, index, cell)
+---
+function RMS_FleetPage:populateCellForItemInSection(list, _section, index, cell)
     if list == self.greasingList then
         local tier = self.greasingTiers[index]
         local value = tier.unit == "day" and tier.interval == 1 and g_i18n:getText("rms_grease_hud_done")
@@ -881,7 +879,7 @@ function RMS_InGameMenuFrame:populateCellForItemInSection(list, _section, index,
         cell:getAttribute("title"):setText(row.name)
         cell:getAttribute("label"):setText(row.label)
         conditionElement:setText(row.condition or "")
-        conditionElement:setTextColor(unpack(row.conditionColor or RMS_Utils.COLOR.TEXT))
+        conditionElement:setTextColor(unpack(row.conditionTint or RMS_Utils.COLOR.TEXT))
         statusElement:setText(row.status)
         statusElement:setTextColor(unpack((row.isTracked or row.isImplement) and getUrgencyColor(row.urgency) or RMS_Utils.COLOR.TEXT_DIM))
         return
@@ -910,11 +908,8 @@ function RMS_InGameMenuFrame:populateCellForItemInSection(list, _section, index,
     cell:getAttribute("texts"):invalidateLayout()
 end
 
----Follows the highlight: a category shows its most urgent machine
--- @param table list list whose selection changed
--- @param integer _section section
--- @param integer index row selected
-function RMS_InGameMenuFrame:onListSelectionChanged(list, _section, index)
+---
+function RMS_FleetPage:onListSelectionChanged(list, _section, index)
     if self.isRefreshing or list == self.greasingList then
         return
     end
@@ -929,14 +924,14 @@ function RMS_InGameMenuFrame:onListSelectionChanged(list, _section, index)
 
     self:refreshDossier()
     self:updateFocusLinks()
-    self:updateActionButtons()
+    self:refreshFooterButtons()
 end
 
 ---Opens the list of a category, or of the whole section from the first entry
 -- @param table _list category list
 -- @param integer _section section
 -- @param integer index row clicked
-function RMS_InGameMenuFrame:onClickCategory(_list, _section, index)
+function RMS_FleetPage:onClickCategory(_list, _section, index)
     local category = self.categories[index - 1]
     local top = category ~= nil and category.top or self.topRow
 
@@ -944,12 +939,12 @@ function RMS_InGameMenuFrame:onClickCategory(_list, _section, index)
     self.categoryName = self.focusedCategory
     self.selectedVehicle = top.vehicle
     self.isCategoryView = false
-    self:reloadRows()
+    self:rebuildFleetRows()
     self:focusNavigator()
 end
 
----Goes up one level
-function RMS_InGameMenuFrame:onClickBack()
+---
+function RMS_FleetPage:onClickBack()
     if self.isCategoryView then
         self.isUntrackedView = false
         self.focusedCategory = nil
@@ -961,60 +956,60 @@ function RMS_InGameMenuFrame:onClickBack()
     self.categoryName = nil
     self.selectedVehicle = nil
     self.showMap = false
-    self:reloadRows()
+    self:rebuildFleetRows()
     self:focusNavigator()
 end
 
 ---Opens the machines RMS does not track
-function RMS_InGameMenuFrame:onClickView()
+function RMS_FleetPage:onClickView()
     self.isUntrackedView = true
     self.focusedCategory = nil
     self.selectedVehicle = nil
     self.showMap = false
-    self:reloadRows()
+    self:rebuildFleetRows()
     self:focusNavigator()
 end
 
 ---Sorts the machine list by the chosen mode
 -- @param integer state state of the sort selector
-function RMS_InGameMenuFrame:onSortChanged(state)
+function RMS_FleetPage:onSortChanged(state)
     self.sortMode = self.sortModes[state]
-    self:reloadRows()
+    self:rebuildFleetRows()
 end
 
 ---Shows the fleet tab
-function RMS_InGameMenuFrame:onClickFleetSection()
+function RMS_FleetPage:onClickFleetSection()
     self:updateSubCategoryPages(SUB_CATEGORY.ACTIVE)
 end
 
 ---Shows the running services tab
-function RMS_InGameMenuFrame:onClickServiceSection()
+function RMS_FleetPage:onShowWorkshopSection()
     self:updateSubCategoryPages(SUB_CATEGORY.SERVICE)
 end
 
 ---Shows the settings tab
-function RMS_InGameMenuFrame:onClickSettingsSection()
+function RMS_FleetPage:onShowSettingsSection()
     self:updateSubCategoryPages(SUB_CATEGORY.SETTINGS)
 end
 
 ---Cycles forward through the three main tabs
-function RMS_InGameMenuFrame:onPageNext()
-    self:updateSubCategoryPages(self.subCategoryState % 3 + 1)
+function RMS_FleetPage:onPageNext()
+    self:updateSubCategoryPages(self.shownSection % 3 + 1)
 end
 
 ---Cycles backward through the three main tabs
-function RMS_InGameMenuFrame:onPagePrevious()
-    self:updateSubCategoryPages((self.subCategoryState + 1) % 3 + 1)
+function RMS_FleetPage:onPagePrevious()
+    self:updateSubCategoryPages((self.shownSection + 1) % 3 + 1)
 end
 
 ---Returns the row the right side shows
 -- @return table? row fleet row, nil for none
-function RMS_InGameMenuFrame:getDisplayedRow()
+function RMS_FleetPage:getDisplayedRow()
     if #self:getSectionRows() == 0 then
         return nil
     end
 
-    if self.subCategoryState == SUB_CATEGORY.ACTIVE and self.isCategoryView then
+    if self.shownSection == SUB_CATEGORY.ACTIVE and self.isCategoryView then
         local category = self:getCategory(self.focusedCategory)
         return category ~= nil and category.top or self.topRow
     end
@@ -1028,7 +1023,7 @@ function RMS_InGameMenuFrame:getDisplayedRow()
 end
 
 ---Shows the cards matching the displayed machine and fills them
-function RMS_InGameMenuFrame:refreshDossier()
+function RMS_FleetPage:refreshDossier()
     local row = self:getDisplayedRow()
 
     local hasDossier = row ~= nil and (row.isTracked or row.isImplement == true)
@@ -1064,10 +1059,10 @@ end
 
 ---Fills the identity card: what the machine is, its reliability and its figures
 -- @param table row fleet row
-function RMS_InGameMenuFrame:updateIdentity(row)
+function RMS_FleetPage:updateIdentity(row)
     local vehicle = row.vehicle
     if self.identityVehicle ~= vehicle then
-        local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+        local item = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
         local brand = g_brandManager:getBrandByIndex(vehicle:getBrand())
 
         self.identityVehicle = vehicle
@@ -1076,23 +1071,23 @@ function RMS_InGameMenuFrame:updateIdentity(row)
         self.modelText:setText(vehicle:getName())
         self.vehicleImage:setImageFilename(row.image)
 
-        StoreItemUtil.loadSpecsFromXML(storeItem)
-        local detail = Motorized.getSpecValuePower(storeItem, vehicle) or Vehicle.getSpecValueWorkingWidth(storeItem, vehicle)
+        StoreItemUtil.loadSpecsFromXML(item)
+        local detail = Motorized.getSpecValuePower(item, vehicle) or Vehicle.getSpecValueWorkingWidth(item, vehicle)
         self.categoryText:setText(detail ~= nil and string.format("%s · %s", row.categoryTitle, detail) or row.categoryTitle)
-        self.neededPowerText:setText(getNeededPowerText(storeItem, vehicle))
+        self.neededPowerText:setText(getNeededPowerText(item, vehicle))
 
         self.ratingTiles:setVisible(row.isTracked)
         self.greasingTiles:setVisible(row.isImplement == true)
         self.reasonTile:setVisible(not row.isTracked and not row.isImplement)
         if row.isTracked then
-            local reliability = RealisticMechanicalSystems.getBrandReliability(vehicle, nil)
-            self.reliabilityValue:setText(RMS_Utils.formatReliability(reliability))
-            self.serviceAccessValue:setText(RMS_Utils.formatServiceAccess(vehicle, storeItem))
+            local reliability = RealisticMechanicalSystems.getMakeReliability(vehicle, nil)
+            self.reliabilityValue:setText(RMS_Utils.describeReliability(reliability))
+            self.serviceAccessValue:setText(RMS_Utils.formatServiceAccess(vehicle, item))
         elseif row.isImplement then
             local tier = row.greasing.frequent
             self.greasingPointsValue:setText(tostring(row.greasing.total))
             self.greasingIntervalLabel:setText(g_i18n:getText(#row.greasing.tiers > 1 and "rms_fleet_greasing_most_frequent"
-                or "rms_ingame_menu_header_interval"))
+                or "rms_page_header_interval"))
             self.greasingIntervalValue:setText(tier.unit == "day" and tier.interval == 1 and formatTierPeriod(tier)
                 or RMS_Utils.formatGreasingAmount(tier, tier.interval))
         end
@@ -1116,7 +1111,7 @@ end
 
 ---Fills the banner and the two cards of an implement: greasing and wear
 -- @param table row fleet row of the implement
-function RMS_InGameMenuFrame:updateImplementDossier(row)
+function RMS_FleetPage:updateImplementDossier(row)
     local vehicle, greasing = row.vehicle, row.greasing
     local color = getGreasingColor(greasing.state)
 
@@ -1146,7 +1141,7 @@ function RMS_InGameMenuFrame:updateImplementDossier(row)
     self.greasingState:setText(g_i18n:getText("rms_grease_hud_greased"))
     self.greasingState:setTextColor(unpack(color))
     self.greasingTiers = greasing.tiers
-    self.greasingList:setHandleFocus(#self.greasingTiers > RMS_InGameMenuFrame.GREASING_VISIBLE_ROWS)
+    self.greasingList:setHandleFocus(#self.greasingTiers > RMS_FleetPage.GREASING_VISIBLE_ROWS)
     self.greasingList:reloadData()
     if self.greasingVehicle ~= vehicle then
         self.greasingVehicle = vehicle
@@ -1162,7 +1157,7 @@ end
 ---Shows the implement's condition and the wear added by late greasing
 -- @param table vehicle implement
 -- @param table greasing current greasing reading
-function RMS_InGameMenuFrame:updateImplementWear(vehicle, greasing)
+function RMS_FleetPage:updateImplementWear(vehicle, greasing)
     self.wearCondition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1)
     self.wearValue:setText(string.format("%.0f%%", self.wearCondition * 100))
 
@@ -1192,12 +1187,12 @@ function RMS_InGameMenuFrame:updateImplementWear(vehicle, greasing)
 end
 
 ---Draws the implement's remaining condition
-function RMS_InGameMenuFrame:onDrawWearRing()
+function RMS_FleetPage:onDrawWearRing()
     RMS_ProgressRing.renderInArea(self.wearRingArea, self.wearCondition)
 end
 
 ---Draws the share of the implement's grease points greased
-function RMS_InGameMenuFrame:onDrawGreasingRing()
+function RMS_FleetPage:onDrawGreasingRing()
     local row = self:getDisplayedRow()
     if row ~= nil and row.isImplement then
         RMS_ProgressRing.renderInArea(self.greasingRingArea, 1 - row.greasing.due / row.greasing.total, self.greasingRingArcColor,
@@ -1207,7 +1202,7 @@ end
 
 ---Fills the banner and the second card: next maintenance or running work
 -- @param table row fleet row
-function RMS_InGameMenuFrame:updateService(row)
+function RMS_FleetPage:updateService(row)
     local vehicle = row.vehicle
     local spec = vehicle.spec_RealisticMechanicalSystems
     local overhaulCount = string.format("%d", vehicle:getPerformedServiceCount(RealisticMechanicalSystems.STATUS.OVERHAUL))
@@ -1215,69 +1210,69 @@ function RMS_InGameMenuFrame:updateService(row)
     local color = getUrgencyColor(row.serviceUrgency)
     local rows, foot
 
-    local breakdownCount = 0
-    for _, breakdown in pairs(vehicle:getActiveBreakdowns()) do
+    local knownFaultCount = 0
+    for _, breakdown in pairs(vehicle:getMachineFaults()) do
         if breakdown.isVisible then
-            breakdownCount = breakdownCount + 1
+            knownFaultCount = knownFaultCount + 1
         end
     end
-    local breakdowns = {"rms_ws_section_breakdowns", tostring(breakdownCount), breakdownCount > 0 and RMS_Utils.COLOR.ALERT or nil}
+    local breakdowns = {"rms_garage_section_breakdowns", tostring(knownFaultCount), knownFaultCount > 0 and RMS_Utils.COLOR.ALERT or nil}
 
     self.bannerIcons[1]:setVisible(not row.isServicing)
     self.bannerIcons[2]:setVisible(row.isServicing)
     self.serviceTrackColor = nil
 
     if row.isServicing then
-        local duration = RMS_Utils.formatDuration(vehicle:getServiceDuration())
+        local duration = RMS_Utils.describeDuration(vehicle:getWorkshopDuration())
         local procedure = RMS_Utils.formatServiceState(spec.currentState)
-        local isKnownWorkshop = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.WORKSHOP, spec.workshopType) ~= nil
-        local totalTime = spec.pendingProgressTotalTime
-        local progress = totalTime > 0 and math.clamp(spec.pendingProgressElapsedTime / totalTime, 0, 1) or 0
+        local isKnownWorkshop = RMS_Utils.getEnumKey(RealisticMechanicalSystems.WORKSHOP, spec.workshopKind) ~= nil
+        local totalTime = spec.serviceWorkTime
+        local progress = totalTime > 0 and math.clamp(spec.serviceWorkDone / totalTime, 0, 1) or 0
 
         self.bannerTitle:setText(procedure)
-        self.bannerDetail:setText(isKnownWorkshop and string.format("%s · %s", g_i18n:getText(spec.workshopType), duration) or duration)
+        self.bannerDetail:setText(isKnownWorkshop and string.format("%s · %s", g_i18n:getText(spec.workshopKind), duration) or duration)
         self.bannerDetail:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
-        self.serviceCardTitle:setText(g_i18n:getText("rms_ingame_menu_header_procedure"))
-        self.serviceValue:setText(string.format("%d%%", math.floor(progress * 100)))
+        self.serviceCardTitle:setText(g_i18n:getText("rms_page_header_procedure"))
+        self.countdownValue:setText(string.format("%d%%", math.floor(progress * 100)))
         self.serviceRingRatio = progress
         rows = {
-            {"rms_ws_label_committed_cost", g_i18n:formatMoney(getCommittedCost(vehicle), 0, true, false)},
+            {"rms_garage_label_committed_cost", g_i18n:formatMoney(getCommittedCost(vehicle), 0, true, false)},
             breakdowns,
-            {"rms_ws_label_overhaul_count", overhaulCount},
-            {"rms_ingame_menu_header_cost", totalCost}
+            {"rms_garage_label_overhaul_count", overhaulCount},
+            {"rms_page_header_cost", totalCost}
         }
-        foot = {"rms_ws_label_finish_time", RMS_Utils.formatFinishTime(vehicle:getServiceFinishTime())}
+        foot = {"rms_garage_label_finish_time", RMS_Utils.describeFinish(vehicle:getWorkshopFinishTime())}
     else
         self.bannerTitle:setText(RMS_Utils.formatMaintenanceLevel(vehicle, vehicle:getDueMaintenanceType()))
         self.bannerDetail:setText(RMS_Utils.formatServiceReason(vehicle, row.schedule) .. " · " .. row.serviceStatus)
         self.bannerDetail:setTextColor(unpack(color))
         local schedule = row.schedule
         self.serviceCardTitle:setText(g_i18n:getText(row.serviceUrgency == URGENCY.OVERDUE and "rms_fleet_overdue_label" or "rms_fleet_next_service"))
-        self.serviceValue:setText(schedule ~= nil and RMS_Utils.formatServiceAmount(schedule) or "")
+        self.countdownValue:setText(schedule ~= nil and RMS_Utils.formatServiceAmount(schedule) or "")
         self.serviceRingRatio = math.clamp(1 - (row.schedule ~= nil and row.schedule.progress or 0), 0, 1)
         self.serviceTrackColor = row.serviceUrgency == URGENCY.OVERDUE and color or nil
         rows = {
             breakdowns,
-            {"rms_ws_label_overhaul_count", overhaulCount},
-            {"rms_ingame_menu_header_cost", totalCost},
-            {"rms_ingame_menu_header_interval", RMS_Utils.formatServiceDeadline(row.schedule, true)}
+            {"rms_garage_label_overhaul_count", overhaulCount},
+            {"rms_page_header_cost", totalCost},
+            {"rms_page_header_interval", RMS_Utils.formatServiceDeadline(row.schedule, true)}
         }
         if RMS_Greasing.getTiers(vehicle) ~= nil then
             local greasing = RMS_Greasing.read(vehicle)
             table.insert(rows, {"rms_grease_hud_title", greasing.due > 0 and string.format(g_i18n:getText("rms_fleet_greasing_to_do"), greasing.due)
                 or g_i18n:getText("rms_grease_hud_done"), getGreasingColor(greasing.state)})
         end
-        foot = {"rms_ws_label_last_maintenance", RMS_Utils.formatTimeAgo(vehicle:getLastMaintenanceDate())}
+        foot = {"rms_garage_label_last_maintenance", RMS_Utils.describeTimeAgo(vehicle:getNewestMaintenanceDate())}
     end
 
     self.serviceRingColor = color
-    self.serviceValue:setTextColor(unpack(color))
+    self.countdownValue:setTextColor(unpack(color))
     self.bannerAccent:setImageColor(nil, unpack(color))
     for _, icon in ipairs(self.bannerIcons) do
         icon:setImageColor(nil, unpack(color))
     end
 
-    for index, serviceRow in ipairs(self.serviceRows) do
+    for index, serviceRow in ipairs(self.countdownRows) do
         local entry = rows[index]
         serviceRow:setVisible(entry ~= nil)
         if entry ~= nil then
@@ -1290,40 +1285,40 @@ function RMS_InGameMenuFrame:updateService(row)
 end
 
 ---Draws the service ring in the colour of its urgency
-function RMS_InGameMenuFrame:onDrawServiceRing()
+function RMS_FleetPage:onDrawServiceRing()
     RMS_ProgressRing.renderInArea(self.serviceRingArea, self.serviceRingRatio, self.serviceRingColor, self.serviceTrackColor)
 end
 
 ---Swaps the picture of the machine for the map centered on it, and back
-function RMS_InGameMenuFrame:onClickLocation()
+function RMS_FleetPage:onClickLocation()
     self.showMap = not self.showMap
-    self.vehicleMapZoom = RMS_InGameMenuFrame.MAP_ZOOM_DEFAULT
+    self.vehicleMapZoom = RMS_FleetPage.MAP_ZOOM_DEFAULT
     self:refreshDossier()
     self:updateFocusLinks()
 end
 
 ---Keeps the two zoom buttons in step with the zoom range
-function RMS_InGameMenuFrame:updateMapZoomControls()
-    self.mapZoomInButton:setDisabled(self.vehicleMapZoom >= RMS_InGameMenuFrame.MAP_ZOOM_MAX)
-    self.mapZoomOutButton:setDisabled(self.vehicleMapZoom <= RMS_InGameMenuFrame.MAP_ZOOM_MIN)
+function RMS_FleetPage:updateMapZoomControls()
+    self.mapZoomInButton:setDisabled(self.vehicleMapZoom >= RMS_FleetPage.MAP_ZOOM_MAX)
+    self.mapZoomOutButton:setDisabled(self.vehicleMapZoom <= RMS_FleetPage.MAP_ZOOM_MIN)
 end
 
 ---Zooms the map of the machine by one step
 -- @param integer direction positive to zoom in, negative to zoom out
-function RMS_InGameMenuFrame:changeMapZoom(direction)
-    self.vehicleMapZoom = math.clamp(self.vehicleMapZoom * RMS_InGameMenuFrame.MAP_ZOOM_STEP ^ direction,
-        RMS_InGameMenuFrame.MAP_ZOOM_MIN, RMS_InGameMenuFrame.MAP_ZOOM_MAX)
+function RMS_FleetPage:changeMapZoom(direction)
+    self.vehicleMapZoom = math.clamp(self.vehicleMapZoom * RMS_FleetPage.MAP_ZOOM_STEP ^ direction,
+        RMS_FleetPage.MAP_ZOOM_MIN, RMS_FleetPage.MAP_ZOOM_MAX)
     self.vehicleMap:setMapZoom(self.vehicleMapZoom)
     self:updateMapZoomControls()
 end
 
 ---Zooms the map in
-function RMS_InGameMenuFrame:onClickMapZoomIn()
+function RMS_FleetPage:onClickMapZoomIn()
     self:changeMapZoom(1)
 end
 
 ---Zooms the map out
-function RMS_InGameMenuFrame:onClickMapZoomOut()
+function RMS_FleetPage:onClickMapZoomOut()
     self:changeMapZoom(-1)
 end
 
@@ -1335,7 +1330,7 @@ end
 -- @param integer button mouse button
 -- @param boolean eventUsed true when the event was used already
 -- @return boolean eventUsed true when the event is used
-function RMS_InGameMenuFrame:mouseEvent(posX, posY, isDown, isUp, button, eventUsed)
+function RMS_FleetPage:mouseEvent(posX, posY, isDown, isUp, button, eventUsed)
     local map = self.vehicleMap
     if not eventUsed and isDown and self.isFrameOpen and map:getIsVisible()
         and GuiUtils.checkOverlayOverlap(posX, posY, map.absPosition[1], map.absPosition[2], map.absSize[1], map.absSize[2]) then
@@ -1348,18 +1343,21 @@ function RMS_InGameMenuFrame:mouseEvent(posX, posY, isDown, isUp, button, eventU
         end
     end
 
-    return RMS_InGameMenuFrame:superClass().mouseEvent(self, posX, posY, isDown, isUp, button, eventUsed)
+    return RMS_FleetPage:superClass().mouseEvent(self, posX, posY, isDown, isUp, button, eventUsed)
 end
 
 ---Returns the machine the footer actions apply to
 -- @return table? vehicle vehicle, nil for none
-function RMS_InGameMenuFrame:getSelectedVehicle()
-    if self.subCategoryState == SUB_CATEGORY.SETTINGS or (self.subCategoryState == SUB_CATEGORY.ACTIVE and self.isCategoryView) then
+function RMS_FleetPage:getFooterMachine()
+    if self.shownSection == SUB_CATEGORY.SETTINGS or (self.shownSection == SUB_CATEGORY.ACTIVE and self.isCategoryView) then
         return nil
     end
 
     local row = self:getDisplayedRow()
-    return row ~= nil and row.vehicle or nil
+    if row == nil then
+        return nil
+    end
+    return row.vehicle
 end
 
 ---Returns the specialization holding the exclusion of a machine or of an implement with grease points
@@ -1372,57 +1370,64 @@ local function getExclusionSpec(vehicle)
     return RMS_Greasing.getSpec(vehicle)
 end
 
+---Shows the footer buttons at once
+-- @param table page fleet page
+-- @param table buttons buttons of the footer
+local function showFooterButtons(page, buttons)
+    page:setMenuButtonInfo(buttons)
+    page:setMenuButtonInfoDirty()
+end
+
 ---Builds the footer buttons for the selected machine
-function RMS_InGameMenuFrame:updateActionButtons()
+function RMS_FleetPage:refreshFooterButtons()
     local buttons = {self:getIsNestedView() and self.levelUpButtonInfo or self.backButtonInfo,
         self.prevPageButtonInfo, self.nextPageButtonInfo}
-    local vehicle = self:getSelectedVehicle()
+    local vehicle = self:getFooterMachine()
 
     if vehicle ~= nil then
         local spec = vehicle.spec_RealisticMechanicalSystems
-        local isTracked = spec ~= nil and not spec.isExcludedVehicle
-        local isServicing = isTracked and vehicle:isUnderService()
+        local isTracked = spec ~= nil and not spec.isUntracked
+        local isServicing = isTracked and vehicle:getIsInWorkshop()
 
         if not isServicing then
             -- only an enterable machine has the method
             if vehicle.getIsEnterableFromMenu ~= nil then
-                self.enterVehicleButtonInfo.disabled = not vehicle:getIsEnterableFromMenu()
-                table.insert(buttons, self.enterVehicleButtonInfo)
+                self.boardMachineButtonInfo.disabled = not vehicle:getIsEnterableFromMenu()
+                table.insert(buttons, self.boardMachineButtonInfo)
             end
-            self.sellVehicleButtonInfo.text = g_i18n:getText(vehicle.propertyState == VehiclePropertyState.LEASED and "ui_returnThis" or "ui_sellItem")
-            table.insert(buttons, self.sellVehicleButtonInfo)
+            self.sellMachineButtonInfo.text = g_i18n:getText(vehicle.propertyState == VehiclePropertyState.LEASED and "ui_returnThis" or "ui_sellItem")
+            table.insert(buttons, self.sellMachineButtonInfo)
         end
         if isTracked then
-            table.insert(buttons, self.maintenanceLogButtonInfo)
+            table.insert(buttons, self.serviceRecordButtonInfo)
         end
         local exclusionSpec = getExclusionSpec(vehicle)
         if exclusionSpec ~= nil then
-            local isExcluding = not exclusionSpec.isExcludedVehicle
-            self.exclusionButtonInfo.text = g_i18n:getText(isExcluding and "rms_ingame_menu_exclude" or "rms_ingame_menu_include")
+            local isExcluding = not exclusionSpec.isUntracked
+            self.exclusionButtonInfo.text = g_i18n:getText(isExcluding and "rms_page_exclude" or "rms_page_include")
             self.exclusionButtonInfo.disabled = not RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, isExcluding)
             table.insert(buttons, self.exclusionButtonInfo)
         end
     end
 
-    self:setMenuButtonInfo(buttons)
-    self:setMenuButtonInfoDirty()
+    showFooterButtons(self, buttons)
 end
 
 ---Includes the selected machine or implement in RMS or excludes it, through the server
-function RMS_InGameMenuFrame:onToggleExclusion()
-    local vehicle = self:getSelectedVehicle()
+function RMS_FleetPage:onToggleExclusion()
+    local vehicle = self:getFooterMachine()
     local spec = vehicle ~= nil and getExclusionSpec(vehicle) or nil
-    if spec == nil or not RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, not spec.isExcludedVehicle) then
+    if spec == nil or not RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, not spec.isUntracked) then
         return
     end
 
-    RMS_VehicleExclusionEvent.request(vehicle, not spec.isExcludedVehicle)
-    self:reloadRows()
+    RMS_TrackingChoiceEvent.request(vehicle, not spec.isUntracked)
+    self:rebuildFleetRows()
 end
 
 ---Enters the selected machine
-function RMS_InGameMenuFrame:onTryEnterVehicle()
-    local vehicle = self:getSelectedVehicle()
+function RMS_FleetPage:onBoardMachine()
+    local vehicle = self:getFooterMachine()
     -- only an enterable machine has the method, and a frozen player stays
     local canEnter = vehicle ~= nil and vehicle.getIsEnterableFromMenu ~= nil and vehicle:getIsEnterableFromMenu()
     if canEnter and not g_currentMission.isPlayerFrozen then
@@ -1432,32 +1437,30 @@ function RMS_InGameMenuFrame:onTryEnterVehicle()
 end
 
 ---Sells or returns the selected machine through the shop
-function RMS_InGameMenuFrame:onSellSelectedVehicle()
-    local vehicle = self:getSelectedVehicle()
+function RMS_FleetPage:onSellMachine()
+    local vehicle = self:getFooterMachine()
     if vehicle == nil then
         return
     end
 
-    local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local isTracked = spec ~= nil and not spec.isExcludedVehicle
-    if isTracked and vehicle:isUnderService() then
+    if spec ~= nil and not spec.isUntracked and vehicle:getIsInWorkshop() then
         return
     end
-
-    g_shopController:sell(storeItem, vehicle)
+    local item = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
+    g_shopController:sell(item, vehicle)
 end
 
 ---Opens the maintenance log of the displayed machine
-function RMS_InGameMenuFrame:onShowMaintenanceLog()
+function RMS_FleetPage:onShowServiceRecord()
     local row = self:getDisplayedRow()
     if row == nil or not row.isTracked then
         return
     end
 
     if #RMS_Utils.getVisibleLogEntries(row.vehicle) > 0 then
-        RMS_WorkshopDialog.show(row.vehicle)
+        RMS_WorkshopWindow.show(row.vehicle)
     else
-        InfoDialog.show(g_i18n:getText("rms_ws_no_log_empty_message"))
+        InfoDialog.show(g_i18n:getText("rms_garage_no_log_empty_message"))
     end
 end

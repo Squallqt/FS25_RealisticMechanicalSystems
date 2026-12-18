@@ -562,7 +562,7 @@ end
 -- @param boolean? isCounted true once a day, month or bale counted, or a service
 local function refresh(vehicle, isCounted)
     local spec = RMS_Greasing.getSpec(vehicle)
-    local state, tiers = getState(vehicle), spec.isVehicleNeedLubricate and RMS_Greasing.getTiers(vehicle) or {}
+    local state, tiers = getState(vehicle), spec.needsGreasing and RMS_Greasing.getTiers(vehicle) or {}
     local duePoints, totalPoints, lateShare, dryPoints = 0, 0, 0, 0
     for index, tier in ipairs(tiers) do
         duePoints = duePoints + state.due[index]
@@ -575,10 +575,10 @@ local function refresh(vehicle, isCounted)
     end
 
     spec.greasingWearFactor = totalPoints > 0 and 1 + dryPoints / totalPoints * (RMS_Config.GREASING.DRY_WEAR_FACTOR - 1) or 1
-    local lubricationLevel = 1 - math.min(lateShare, 1)
-    if isCounted or duePoints ~= spec.greasingDuePoints or lubricationLevel ~= (spec.lubricationLevel or 1) then
+    local greaseShare = 1 - math.min(lateShare, 1)
+    if isCounted or duePoints ~= spec.greasingDuePoints or greaseShare ~= (spec.greaseShare or 1) then
         spec.greasingDuePoints = duePoints
-        spec.lubricationLevel = lubricationLevel
+        spec.greaseShare = greaseShare
         if vehicle.spec_RealisticMechanicalSystems ~= nil then
             RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
         elseif vehicle.isServer then
@@ -591,8 +591,8 @@ end
 -- @param table vehicle machine or implement
 function RMS_Greasing.initialize(vehicle)
     local implementSpec = vehicle.spec_rmsImplementGreasing
-    local isExcluded = implementSpec ~= nil and implementSpec.isExcludedVehicle
-    RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate = RMS_Greasing.getTiers(vehicle) ~= nil and not isExcluded
+    local isExcluded = implementSpec ~= nil and implementSpec.isUntracked
+    RMS_Greasing.getSpec(vehicle).needsGreasing = RMS_Greasing.getTiers(vehicle) ~= nil and not isExcluded
     refresh(vehicle)
 end
 
@@ -611,7 +611,7 @@ function RMS_Greasing.getStatus(vehicle)
     if (spec.greasingDuePoints or 0) == 0 then
         return "done"
     end
-    return (spec.lubricationLevel or 1) < 1 and "late" or "due"
+    return (spec.greaseShare or 1) < 1 and "late" or "due"
 end
 
 ---Counts a unit: delay on due intervals, run on the others
@@ -619,7 +619,7 @@ end
 -- @param string unit day, months or bales
 -- @param float amount amount counted
 local function advance(vehicle, unit, amount)
-    if not RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate then
+    if not RMS_Greasing.getSpec(vehicle).needsGreasing then
         return
     end
 
@@ -645,7 +645,7 @@ end
 ---Marks the day worked, telling the clients once a day
 -- @param table vehicle machine or implement
 function RMS_Greasing.setWorkedToday(vehicle)
-    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and not getState(vehicle).workedToday then
+    if RMS_Greasing.getSpec(vehicle).needsGreasing and not getState(vehicle).workedToday then
         getState(vehicle).workedToday = true
         refresh(vehicle, true)
     end
@@ -701,9 +701,9 @@ end
 
 ---Marks the day worked while the machine or what follows it works
 -- @param table vehicle machine
--- @param float operatingDt running time since last call in ms
-function RMS_Greasing.updateMachine(vehicle, operatingDt)
-    if operatingDt > 0 and RMS_Greasing.getTiers(vehicle) ~= nil and not getState(vehicle).workedToday and getIsMachineWorking(vehicle) then
+-- @param float engineRunMs running time since last call in ms
+function RMS_Greasing.updateMachine(vehicle, engineRunMs)
+    if engineRunMs > 0 and RMS_Greasing.getTiers(vehicle) ~= nil and not getState(vehicle).workedToday and getIsMachineWorking(vehicle) then
         RMS_Greasing.setWorkedToday(vehicle)
     end
 end
@@ -750,7 +750,7 @@ end
 -- @return boolean isSeized true once seized
 function RMS_Greasing.getIsLimiterSeized(header)
     local spec = RMS_Greasing.getSpec(header)
-    return spec ~= nil and spec.isVehicleNeedLubricate and spec.isLimiterSeized == true
+    return spec ~= nil and spec.needsGreasing and spec.isLimiterSeized == true
 end
 
 ---Returns how many times faster a header wears for its greasing
@@ -765,7 +765,7 @@ end
 -- @param table vehicle implement
 function RMS_Greasing.onHourChanged(vehicle)
     local spec, index = RMS_Greasing.getSpec(vehicle), getDrivelineTier(vehicle)
-    if not spec.isVehicleNeedLubricate or index == nil or spec.isLimiterSeized or spec.headerTurnedHour == nil then
+    if not spec.needsGreasing or index == nil or spec.isLimiterSeized or spec.headerTurnedHour == nil then
         return
     end
     -- SEIZE_DAYS of the calendar, a month lasting the days set per period
@@ -792,7 +792,7 @@ end
 -- @param table vehicle machine or implement
 function RMS_Greasing.onDayChanged(vehicle)
     local state = getState(vehicle)
-    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and state.workedToday then
+    if RMS_Greasing.getSpec(vehicle).needsGreasing and state.workedToday then
         state.workedToday = false
         advance(vehicle, "day", 1)
     end

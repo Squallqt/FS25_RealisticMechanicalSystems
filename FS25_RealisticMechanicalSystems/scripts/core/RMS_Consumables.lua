@@ -3,7 +3,7 @@
 ---Vehicle consumables and field inspection
 RMS_Consumables = {}
 
-local POOR_CONSUMABLES = "MAINTENANCE_WITH_POOR_QUALITY_CONSUMABLES"
+local LOW_GRADE_SUPPLIES = "MAINTENANCE_DEFECTIVE_SUPPLIES"
 local OIL_SMOKE_OF_WORN_ENGINE
 for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
     if symptom.effect == "EXHAUST_OIL" then
@@ -54,7 +54,7 @@ function RMS_Consumables:updateFieldInspectionSound()
     end
 
     if self.isClient then
-        RMS_SoundManager.setSamplePlaying(spec.samples.inspection, not spec.isExcludedVehicle and spec.fieldInspectionSoundActive)
+        RMS_SoundManager.setSamplePlaying(spec.samples.inspection, not spec.isUntracked and spec.fieldInspectionSoundActive)
     end
 end
 
@@ -70,19 +70,19 @@ local AIR_FILTER_DUST = { field = 2, road = 1, dust = 2, debris = 1, wetnessPowe
 -- @return boolean raisesDust true when it raises dust itself
 local function getDustRate(machine, spec, weights)
     local isOnField = machine:getIsOnField()
-    local raisesDust = isOnField and spec.isImplementLowered and machine:getLastSpeed() > 0.1
+    local raisesDust = isOnField and spec.hasLoweredImplement and machine:getLastSpeed() > 0.1
     local dryness = math.max(1 - g_currentMission.environment.weather:getGroundWetness(), 0) ^ weights.wetnessPower
-    local exposure = (isOnField and weights.field or weights.road) + (raisesDust and weights.dust or 0) + (spec.hasDebris and weights.debris or 0)
+    local exposure = (isOnField and weights.field or weights.road) + (raisesDust and weights.dust or 0) + (spec.raisesCropDust and weights.debris or 0)
     return dryness * exposure * Washable.getIntervalMultiplier() * 2, raisesDust
 end
 
 ---Blocks the radiator with the dust of the ground the machine drives on
 -- @param float dt time of the step (ms)
 -- @param boolean canAccumulate true while dust can settle
-function RMS_Consumables:updateRadiatorClogging(dt, canAccumulate)
+function RMS_Consumables:clogRadiator(dt, canAccumulate)
     local spec = self.spec_RealisticMechanicalSystems
-    if not spec.isVehicleNeedBlowOut then
-        spec.radiatorClogging = 0
+    if not spec.blowOutApplies then
+        spec.radiatorDirt = 0
         return
     end
 
@@ -93,9 +93,9 @@ function RMS_Consumables:updateRadiatorClogging(dt, canAccumulate)
 
     local rate, raisesDust = getDustRate(self, spec, RADIATOR_DUST)
     spec.isRaisingDust = raisesDust
-    if self:getLastSpeed() > 0.5 and spec.radiatorClogging < 1 then
+    if self:getLastSpeed() > 0.5 and spec.radiatorDirt < 1 then
         spec.radiatorCloggingRate = rate
-        spec.radiatorClogging = math.min(spec.radiatorClogging + (dt / 3600000) * RADIATOR_DUST.cloggingPerHour * rate, 1)
+        spec.radiatorDirt = math.min(spec.radiatorDirt + (dt / 3600000) * RADIATOR_DUST.cloggingPerHour * rate, 1)
     end
 end
 
@@ -103,19 +103,19 @@ end
 -- @param float dt time of the step (ms)
 function RMS_Consumables:updateAirFilterClogging(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    if not spec.isVehicleNeedBlowOut or spec.isElectricVehicle then
-        spec.airFilterClogging, spec.airFilterResidue = 0, 0
+    if not spec.blowOutApplies or spec.isElectricMachine then
+        spec.airFilterDirt, spec.airFilterResidue = 0, 0
         return
     end
 
     spec.airFilterCloggingRate = 0
     local rate = getDustRate(self, spec, AIR_FILTER_DUST)
-    if self:getLastSpeed() > 0.5 and spec.airFilterClogging < 1 then
+    if self:getLastSpeed() > 0.5 and spec.airFilterDirt < 1 then
         local load = (dt / 3600000) * AIR_FILTER_DUST.cloggingPerHour * rate
         spec.airFilterCloggingRate = rate
-        spec.airFilterClogging = math.min(spec.airFilterClogging + load, 1)
+        spec.airFilterDirt = math.min(spec.airFilterDirt + load, 1)
         spec.airFilterResidue = math.min(spec.airFilterResidue + load * RMS_Config.UPKEEP.AIR_FILTER_BLOWOUT_RESIDUE_SHARE,
-            spec.airFilterClogging)
+            spec.airFilterDirt)
     end
 end
 
@@ -131,8 +131,8 @@ end
 function RMS_Consumables:cleanRadiatorAndAirFilter(dt)
     local spec = self.spec_RealisticMechanicalSystems
     local cleared = RMS_Consumables.getBlownShare(dt)
-    spec.radiatorClogging = math.max(spec.radiatorClogging - cleared, 0)
-    spec.airFilterClogging = math.max(spec.airFilterClogging - cleared, spec.airFilterResidue)
+    spec.radiatorDirt = math.max(spec.radiatorDirt - cleared, 0)
+    spec.airFilterDirt = math.max(spec.airFilterDirt - cleared, spec.airFilterResidue)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end
 
@@ -147,7 +147,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @return float dust loose dust
 function RMS_Consumables.getAirFilterLooseDust(spec)
-    return spec.airFilterClogging - spec.airFilterResidue
+    return spec.airFilterDirt - spec.airFilterResidue
 end
 
 ---Rates the blow out the air filter is due for
@@ -156,9 +156,9 @@ end
 function RMS_Consumables.getAirFilterBlowOutStage(spec)
     if RMS_Consumables.getAirFilterLooseDust(spec) <= 0.15 then
         return 0
-    elseif spec.airFilterClogging >= 0.60 then
+    elseif spec.airFilterDirt >= 0.60 then
         return 3
-    elseif spec.airFilterClogging >= 0.35 then
+    elseif spec.airFilterDirt >= 0.35 then
         return 2
     end
 
@@ -170,21 +170,21 @@ end
 -- @return float share dirt against the mean of a tank run from full to empty
 function RMS_Consumables.getFuelDirtShare(spec)
     local C = RMS_Config.SYSTEMS.FUEL
-    local dirt = C.DIRT_EMPTY + (C.DIRT_FULL - C.DIRT_EMPTY) * math.clamp(spec.fuelState.level, 0, 1)
+    local dirt = C.DIRT_EMPTY + (C.DIRT_FULL - C.DIRT_EMPTY) * math.clamp(spec.fuelReading.level, 0, 1)
     return dirt / ((C.DIRT_FULL + C.DIRT_EMPTY) / 2)
 end
 
 RMS_Consumables.FILTERS = {
     {
         stateKey = "fuelFilterClogging",
-        systemKey = "fuel",
-        breakdownId = "FUEL_FILTER_CLOGGING",
+        systemId = "fuel",
+        faultId = "FUEL_FILTER_PLUGGED",
         getCloggingMultiplier = RMS_Consumables.getFuelDirtShare
     },
     {
         stateKey = "hydraulicFilterClogging",
-        systemKey = "hydraulics",
-        breakdownId = "HYDRAULIC_FILTER_CLOGGING",
+        systemId = "hydraulics",
+        faultId = "HYDRAULIC_FILTER_CLOGGING",
         getCloggingMultiplier = function(spec)
             return spec.isHydraulicActive and RMS_Config.UPKEEP.HYDRAULIC_FILTER_ACTIVE_MULTIPLIER or 1
         end,
@@ -193,8 +193,8 @@ RMS_Consumables.FILTERS = {
     },
     {
         stateKey = "transmissionFilterClogging",
-        systemKey = "transmission",
-        breakdownId = "TRANSMISSION_FILTER_CLOGGING",
+        systemId = "transmission",
+        faultId = "TRANSMISSION_FILTER_CLOGGING",
         getCloggingMultiplier = function(spec)
             return 1
         end,
@@ -202,17 +202,17 @@ RMS_Consumables.FILTERS = {
     },
     {
         stateKey = "adBlueFilterClogging",
-        systemKey = "fuel",
-        breakdownId = "ADBLUE_FILTER_CLOGGING",
+        systemId = "fuel",
+        faultId = "ADBLUE_FILTER_CLOGGING",
         getCloggingMultiplier = function(spec)
             return 1 / RMS_Config.UPKEEP.ADBLUE_FILTER_SERVICE_INTERVALS
         end,
-        maintenanceType = "PREVENTIVE"
+        maintenanceLevel = "PREVENTIVE"
     },
     {
         stateKey = "sparkPlugWear",
-        systemKey = "electrical",
-        breakdownId = "SPARK_PLUG_WEAR",
+        systemId = "electrical",
+        faultId = "SPARK_PLUG_WEAR",
         hours = RMS_Config.UPKEEP.SPARK_PLUG_HOURS,
         getCloggingMultiplier = function()
             return RMS_Config.SERVICE_REFERENCE_HOURS / RMS_Config.UPKEEP.SPARK_PLUG_HOURS
@@ -233,11 +233,11 @@ function RMS_Consumables.getIsFilterDue(vehicle, filter)
 end
 
 ---Returns the tracked filter a breakdown shows
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @return table? filter tracked filter
-function RMS_Consumables.getFilterOfBreakdown(breakdownId)
+function RMS_Consumables.getFilterOfBreakdown(faultId)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
-        if filter.breakdownId == breakdownId then
+        if filter.faultId == faultId then
             return filter
         end
     end
@@ -249,8 +249,8 @@ end
 -- @param table filter tracked filter
 -- @return boolean hasFilter true when it carries it
 function RMS_Consumables.getHasFilter(vehicle, filter)
-    return vehicle.spec_RealisticMechanicalSystems.systems[filter.systemKey].enabled
-        and RMS_Breakdowns.BreakdownRegistry[filter.breakdownId].isApplicable(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.systems[filter.systemId].enabled
+        and RMS_Breakdowns.DEFINITIONS[filter.faultId].fitsMachine(vehicle)
 end
 
 ---Returns the stage of its breakdown a filter's clogging has reached
@@ -267,10 +267,10 @@ function RMS_Consumables.getFilterStage(clogging)
 end
 
 ---Clogs the fuel and hydraulic filters over the engine hours
--- @param float operatingDt operating time of the step (ms)
-function RMS_Consumables:updateFilterClogging(operatingDt)
+-- @param float engineRunMs operating time of the step (ms)
+function RMS_Consumables:updateFilterClogging(engineRunMs)
     local spec = self.spec_RealisticMechanicalSystems
-    local intervals = operatingDt / (60 * 60 * 1000) / self:getServiceReferenceInterval()
+    local intervals = engineRunMs / (60 * 60 * 1000) / self:getServiceReferenceInterval()
     local thresholds = RMS_Config.UPKEEP.FILTER_STAGE_THRESHOLDS
 
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
@@ -287,22 +287,22 @@ function RMS_Consumables.syncFilterBreakdowns(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
         local stage = RMS_Consumables.getFilterStage(spec[filter.stateKey])
-        local breakdown = spec.activeBreakdowns[filter.breakdownId]
+        local breakdown = spec.machineFaults[filter.faultId]
 
         if stage == 0 then
             if breakdown ~= nil then
-                vehicle:removeBreakdown(filter.breakdownId)
+                vehicle:removeMachineFaults({ filter.faultId })
             end
         else
             if breakdown == nil then
-                vehicle:addBreakdown(filter.breakdownId, stage)
+                vehicle:addMachineFault(filter.faultId, stage)
             elseif breakdown.stage ~= stage then
-                vehicle:changeBreakdownStage(filter.breakdownId, stage)
+                vehicle:setMachineFaultStage(filter.faultId, stage)
             end
 
-            breakdown = spec.activeBreakdowns[filter.breakdownId]
+            breakdown = spec.machineFaults[filter.faultId]
             if breakdown ~= nil and not breakdown.isVisible
-                and stage == #RMS_Breakdowns.BreakdownRegistry[filter.breakdownId].stages then
+                and stage == #RMS_Breakdowns.DEFINITIONS[filter.faultId].stages then
                 breakdown.isVisible = true
                 RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
             end
@@ -313,11 +313,11 @@ end
 ---Tells whether a maintenance changes a filter: one of its level, and due
 -- @param table vehicle vehicle
 -- @param table filter tracked filter
--- @param string? maintenanceType maintenance level, nil for any
+-- @param string? maintenanceLevel maintenance level, nil for any
 -- @return boolean isChanged true when it changes it
-local function getIsChangedBy(vehicle, filter, maintenanceType)
-    return maintenanceType == nil or (filter.maintenanceType == nil
-        or RealisticMechanicalSystems.MAINTENANCE_TYPES[filter.maintenanceType] == maintenanceType)
+local function getIsChangedBy(vehicle, filter, maintenanceLevel)
+    return maintenanceLevel == nil or (filter.maintenanceLevel == nil
+        or RealisticMechanicalSystems.MAINTENANCE_LEVELS[filter.maintenanceLevel] == maintenanceLevel)
         and RMS_Consumables.getIsFilterDue(vehicle, filter)
 end
 
@@ -325,7 +325,7 @@ end
 -- @param table vehicle vehicle
 -- @return table? filter tracked filter
 function RMS_Consumables.getDefectiveFilter(vehicle)
-    local breakdown = vehicle.spec_RealisticMechanicalSystems.activeBreakdowns[POOR_CONSUMABLES]
+    local breakdown = vehicle.spec_RealisticMechanicalSystems.machineFaults[LOW_GRADE_SUPPLIES]
     if breakdown ~= nil then
         for _, filter in ipairs(RMS_Consumables.FILTERS) do
             if filter.defectBranch == breakdown.branch then
@@ -338,13 +338,13 @@ end
 
 ---Returns the filters a service changes that can be defective
 -- @param table vehicle vehicle
--- @param string? maintenanceType maintenance level
+-- @param string? maintenanceLevel maintenance level
 -- @return table filters tracked filters
-function RMS_Consumables.getDefectiveFilterCandidates(vehicle, maintenanceType)
+function RMS_Consumables.getDefectiveFilterCandidates(vehicle, maintenanceLevel)
     local filters = {}
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
         if filter.defectBranch ~= nil and RMS_Consumables.getHasFilter(vehicle, filter)
-            and getIsChangedBy(vehicle, filter, maintenanceType) then
+            and getIsChangedBy(vehicle, filter, maintenanceLevel) then
             table.insert(filters, filter)
         end
     end
@@ -353,29 +353,29 @@ end
 
 ---Fits one defective filter with a bypass among those a service changed
 -- @param table vehicle vehicle
--- @param string? maintenanceType maintenance level
-function RMS_Consumables.addDefectiveFilter(vehicle, maintenanceType)
-    local filters = RMS_Consumables.getDefectiveFilterCandidates(vehicle, maintenanceType)
+-- @param string? maintenanceLevel maintenance level
+function RMS_Consumables.addDefectiveFilter(vehicle, maintenanceLevel)
+    local filters = RMS_Consumables.getDefectiveFilterCandidates(vehicle, maintenanceLevel)
     if #filters > 0 then
-        vehicle:addBreakdown(POOR_CONSUMABLES, { stage = 1, branch = filters[math.random(#filters)].defectBranch })
+        vehicle:addMachineFault(LOW_GRADE_SUPPLIES, 1, { branch = filters[math.random(#filters)].defectBranch })
     end
 end
 
 ---Renews the filters a service changes, or the one of a breakdown
 -- @param table vehicle vehicle
--- @param string? breakdownId breakdown of the one filter replaced, every filter when nil
--- @param string? maintenanceType maintenance level
--- @param string? systemKey key of the one system whose filters are replaced, every system when nil
-function RMS_Consumables.renewFilters(vehicle, breakdownId, maintenanceType, systemKey)
+-- @param string? faultId breakdown of the one filter replaced, every filter when nil
+-- @param string? maintenanceLevel maintenance level
+-- @param string? systemId key of the one system whose filters are replaced, every system when nil
+function RMS_Consumables.renewFilters(vehicle, faultId, maintenanceLevel, systemId)
     local spec = vehicle.spec_RealisticMechanicalSystems
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
-        if (breakdownId == nil or breakdownId == filter.breakdownId)
-            and (systemKey == nil or systemKey == filter.systemKey)
-            and getIsChangedBy(vehicle, filter, maintenanceType) then
+        if (faultId == nil or faultId == filter.faultId)
+            and (systemId == nil or systemId == filter.systemId)
+            and getIsChangedBy(vehicle, filter, maintenanceLevel) then
             spec[filter.stateKey] = 0
-            vehicle:removeBreakdown(filter.breakdownId)
+            vehicle:removeMachineFaults({ filter.faultId })
             if RMS_Consumables.getDefectiveFilter(vehicle) == filter then
-                vehicle:removeBreakdown(POOR_CONSUMABLES)
+                vehicle:removeMachineFaults({ LOW_GRADE_SUPPLIES })
             end
         end
     end
@@ -388,25 +388,25 @@ function RMS_Consumables.getEngineOilBurnRate(vehicle)
     local C = RMS_Config.FLUIDS
     local spec = vehicle.spec_RealisticMechanicalSystems
     local interval = vehicle:getServiceReferenceInterval()
-    local oilSmoke = spec.activeEffects.EXHAUST_OIL ~= nil and spec.activeEffects.EXHAUST_OIL.value or 0
+    local oilSmoke = spec.faultEffects.EXHAUST_OIL ~= nil and spec.faultEffects.EXHAUST_OIL.value or 0
     local worn = math.min(oilSmoke / OIL_SMOKE_OF_WORN_ENGINE, 1)
-    local load = math.min(spec.dynamicMotorLoad, 1)
+    local load = math.min(spec.engineWorkShare, 1)
     local loadFactor = (1 - C.ENGINE_OIL_LOAD_SHARE * 0.5) + C.ENGINE_OIL_LOAD_SHARE * load
     return (C.ENGINE_OIL_CONSUMPTION_PER_INTERVAL / interval) * (1 + C.ENGINE_OIL_WEAR_CONSUMPTION * worn ^ 2) * loadFactor
 end
 
 ---Consumes engine oil and drains any leaking fluid over the operating time
--- @param float operatingDt operating time of the step (ms)
-function RMS_Consumables:updateFluidLevels(operatingDt)
+-- @param float engineRunMs operating time of the step (ms)
+function RMS_Consumables:updateFluidLevels(engineRunMs)
     local spec = self.spec_RealisticMechanicalSystems
-    local hours = operatingDt / (60 * 60 * 1000)
+    local hours = engineRunMs / (60 * 60 * 1000)
     if hours <= 0 then
         return
     end
 
-    if spec.systems.engine.enabled and not spec.isElectricVehicle then
+    if spec.systems.engine.enabled and not spec.isElectricMachine then
         local rate = RMS_Consumables.getEngineOilBurnRate(self)
-        RMS_Fluids.removeLiters(self, "engineOil", rate * hours * RMS_Fluids.getCapacity(self, "engineOil"))
+        RMS_Fluids.removeLiters(self, "crankcaseOil", rate * hours * RMS_Fluids.getCapacity(self, "crankcaseOil"))
     end
 
     if spec.systems.cooling.enabled then
@@ -415,31 +415,31 @@ function RMS_Consumables:updateFluidLevels(operatingDt)
     end
 
     if spec.systems.transmission.enabled then
-        local lost = RMS_Fluids.removeLiters(self, "transmissionOil", spec.transmissionOilLeakRate * hours * RMS_Fluids.getCapacity(self, "transmissionOil"))
-        RMS_Fluids.recordLeakLoss(self, "transmissionOil", lost)
+        local lost = RMS_Fluids.removeLiters(self, "gearboxOil", spec.transmissionOilLeakRate * hours * RMS_Fluids.getCapacity(self, "gearboxOil"))
+        RMS_Fluids.recordLeakLoss(self, "gearboxOil", lost)
     end
 
     if spec.systems.hydraulics.enabled then
-        local lost = RMS_Fluids.removeLiters(self, "hydraulicFluid", spec.hydraulicFluidLeakRate * hours * RMS_Fluids.getCapacity(self, "hydraulicFluid"))
-        RMS_Fluids.recordLeakLoss(self, "hydraulicFluid", lost)
+        local lost = RMS_Fluids.removeLiters(self, "hydraulicOil", spec.hydraulicFluidLeakRate * hours * RMS_Fluids.getCapacity(self, "hydraulicOil"))
+        RMS_Fluids.recordLeakLoss(self, "hydraulicOil", lost)
     end
 end
 
 ---Starts a field inspection, engine stopped and out of any service
 -- @return boolean isStarted true once started
-function RMS_Consumables:startFieldVisualInspectionProcess()
+function RMS_Consumables:beginFieldInspection()
     local spec = self.spec_RealisticMechanicalSystems
-    if spec.isExcludedVehicle then
+    if spec.isUntracked then
         return false
     elseif self:getIsMotorStarted() then
-        g_currentMission:showBlinkingWarning(g_i18n:getText("rms_field_inspection_engine_must_be_stopped"), 2200)
+        g_currentMission:showBlinkingWarning(g_i18n:getText("rms_footcheck_run_engine_must_be_stopped"), 2200)
         return false
-    elseif self:getCurrentStatus() ~= RealisticMechanicalSystems.STATUS.READY then
+    elseif self:getWorkshopStatus() ~= RealisticMechanicalSystems.STATUS.READY then
         return false
     end
 
-    spec.fieldInspection.elapsedTime = 0
-    spec.fieldInspection.duration = RMS_Config.UPKEEP.WALK_AROUND_MS
+    spec.footInspection.elapsedTime = 0
+    spec.footInspection.duration = RMS_Config.UPKEEP.WALK_AROUND_MS
     RMS_FieldInspectionEvent.send(self, true)
     return true
 end

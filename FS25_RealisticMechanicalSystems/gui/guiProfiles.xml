@@ -16,36 +16,19 @@
         <Preset name="rms_diagColorInfo" value="0.0130 0.1878 0.5776 1"/>
     </Presets>
     <Profile name="rms_menuHeaderIcon" extends="fs25_menuHeaderIcon">
-        <imageSliceId value="rms_MenuIcon.menuIcon"/>
+        <imageSliceId value="rms_pageIcon.menuIcon"/>
     </Profile>
 
-    <Profile name="rms_dialogScreenBlocker" extends="baseReference" with="anchorStretchingYStretchingX pivotTopCenter">
-        <size value="100% 100%"/>
-        <color value="$preset_fs25_colorMainDark"/>
-        <cornerSize value="0"/>
+    <Profile name="rms_workshopBackdrop" extends="dialogFullscreenBg">
+        <imageColor value="$preset_fs25_colorMainDark"/>
     </Profile>
-    <Profile name="rms_inspectionDialogBg" extends="fs25_dialogBg">
-        <width value="1200px"/>
-        <height value="900px"/>
+    <Profile name="rms_footCheckDialog" extends="fs25_dialogBg">
+        <size value="1200px 900px"/>
     </Profile>
-    <Profile name="rms_sellDialogBg" extends="fs25_dialogBg">
+    <Profile name="rms_leaseReturnDialog" extends="fs25_dialogBg">
         <size value="880px 571px"/>
     </Profile>
 
-    <Profile name="rms_textHeaderGrey" extends="fs25_textDefault">
-        <textBold value="true"/>
-        <textSize value="20px"/>
-        <textColor value="$preset_colorDisabled"/>
-        <textAlignment value="center"/>
-    </Profile>
-    <Profile name="rms_tableList" extends="emptyPanel" with="anchorStretchingYLeft pivotTopLeft"/>
-    <Profile name="rms_tableRowCellLeft" extends="baseReference" with="anchorStretchingYLeft">
-        <textBold value="false"/>
-        <textSize value="16px"/>
-        <textAlignment value="left"/>
-        <textColor value="$preset_fs25_colorMainLight"/>
-        <textDisabledColor value="$preset_colorDisabled"/>
-    </Profile>
     <Profile name="rms_inspectionHeaderLayout" extends="emptyPanel" with="anchorTopLeft">
         <flowDirection value="horizontal"/>
         <alignmentX value="center"/>
@@ -175,8 +158,7 @@
         <cornerSize value="0.05"/>
     </Profile>
     <Profile name="rms_workshopSectionLine" extends="baseReference" with="anchorBottomLeft">
-        <color value="$preset_fs25_colorGreyLight_50"/>
-        <cornerSize value="0"/>
+        <imageColor value="$preset_fs25_colorGreyLight_50"/>
     </Profile>
     <Profile name="rms_workshopSectionTitle" extends="baseReference" with="anchorTopLeft">
         <textSize value="14px"/>
@@ -189,7 +171,7 @@
         <textLayoutMode value="resize"/>
         <textColor value="$preset_fs25_colorMainHighlight"/>
     </Profile>
-    <Profile name="rms_inspectionList" extends="rms_tableList">
+    <Profile name="rms_inspectionList" extends="emptyPanel" with="anchorStretchingYLeft pivotTopLeft">
         <listItemSpacing value="6px"/>
     </Profile>
     <Profile name="rms_inspectionRow" extends="baseReference" with="anchorTopStretchingX alternating">
@@ -246,8 +228,8 @@
         <useFullVisibility value="false"/>
         <wrapAround value="false"/>
     </Profile>
-    <Profile name="rms_listSliderBox" extends="fs25_listSliderBox" with="anchorTopRight"/>
-    <Profile name="rms_inspectionAdditionalText" extends="fs25_dialogText" with="anchorTopLeft">
+    <Profile name="rms_listScrollTrack" extends="fs25_listSliderBox" with="anchorTopRight"/>
+    <Profile name="rms_footCheckRemarks" extends="fs25_dialogText" with="anchorTopLeft">
         <textSize value="16px"/>
         <textAlignment value="left"/>
         <textVerticalAlignment value="top"/>
@@ -571,8 +553,7 @@
         <textColor value="$preset_fs25_colorMainHighlight"/>
     </Profile>
     <Profile name="rms_workshopRule" extends="baseReference" with="anchorTopLeft">
-        <color value="$preset_fs25_colorGreyLight_50"/>
-        <cornerSize value="0"/>
+        <imageColor value="$preset_fs25_colorGreyLight_50"/>
     </Profile>
     <Profile name="rms_workshopTitle" extends="baseReference" with="anchorTopLeft">
         <textSize value="22px"/>
@@ -679,25 +660,25 @@
         <size value="44px 44px"/>
     </Profile>
     <Profile name="rms_workshopOilIcon" extends="rms_workshopIcon">
-        <imageSliceId value="rms_WorkshopFluids.engineOil"/>
+        <imageSliceId value="rms_WorkshopFluids.crankcaseOil"/>
     </Profile>
     <Profile name="rms_workshopFluidIcon" extends="rms_workshopIcon">
         <size value="26px 26px"/>
     </Profile>
     <Profile name="rms_workshopFluidIconEngineOil" extends="rms_workshopFluidIcon">
-        <imageSliceId value="rms_WorkshopFluids.engineOil"/>
+        <imageSliceId value="rms_WorkshopFluids.crankcaseOil"/>
     </Profile>
     <Profile name="rms_workshopFluidIconCoolant" extends="rms_workshopFluidIcon">
         <imageSliceId value="rms_WorkshopFluids.coolant"/>
     </Profile>
     <Profile name="rms_workshopFluidIconTransmissionOil" extends="rms_workshopFluidIcon">
-        <imageSliceId value="rms_WorkshopFluids.transmissionOil"/>
+        <imageSliceId value="rms_WorkshopFluids.gearboxOil"/>
     </Profile>
     <Profile name="rms_workshopFluidIconHydraulicFluid" extends="rms_workshopFluidIcon">
-        <imageSliceId value="rms_WorkshopFluids.hydraulicFluid"/>
+        <imageSliceId value="rms_WorkshopFluids.hydraulicOil"/>
     </Profile>
     <Profile name="rms_workshopFluidIconAirFilter" extends="rms_workshopFluidIcon">
-        <imageSliceId value="rms_WorkshopFluids.airFilter"/>
+        <imageSliceId value="rms_WorkshopFluids.airfilter"/>
     </Profile>
     <Profile name="rms_workshopFluidIconFilters" extends="rms_workshopFluidIcon">
         <imageSliceId value="rms_WorkshopFluids.filters"/>
@@ -1171,7 +1152,7 @@
         <imageSelectedColor value="$preset_fs25_colorMainDark"/>
     </Profile>
     <Profile name="rms_workshopOilActionIcon" extends="rms_workshopActionIcon">
-        <imageSliceId value="rms_WorkshopFluids.engineOil"/>
+        <imageSliceId value="rms_WorkshopFluids.crankcaseOil"/>
     </Profile>
     <Profile name="rms_workshopMaintenanceActionIcon" extends="rms_workshopActionIcon">
         <imageSliceId value="rms_Hud.maintenance"/>
@@ -1182,8 +1163,8 @@
     <Profile name="rms_workshopTableRow" extends="rms_inspectionRow">
         <height value="72px"/>
     </Profile>
-    <Profile name="rms_workshopTableText" extends="rms_tableRowCellLeft">
-        <textSize value="15px"/>
+    <Profile name="rms_workshopTableText" extends="fs25_textDefault" with="anchorStretchingYLeft">
+        <size value="100% 100%"/>
         <textSelectedColor value="$preset_fs25_colorMainLight"/>
     </Profile>
     <Profile name="rms_workshopBreakdownText" extends="rms_workshopTableText" with="anchorTopLeft"/>
@@ -1264,10 +1245,10 @@
         <cornerSize value="1.25"/>
     </Profile>
 
-    <Profile name="shopListAttributeIconReliability" extends="shopListAttributeIconLifeTime">
+    <Profile name="shopListAttributeIconRmsMake" extends="shopListAttributeIconLifeTime">
         <imageSliceId value="rms_Hud.reliability"/>
     </Profile>
-    <Profile name="shopConfigAttributeIconReliability" extends="shopConfigAttributeIconCapacity">
+    <Profile name="shopConfigAttributeIconRmsMake" extends="shopConfigAttributeIconCapacity">
         <imageSliceId value="rms_Hud.reliability"/>
     </Profile>
     <Profile name="shopListAttributeIconRmsLaunchYear" extends="shopListAttributeIconLifeTime">
@@ -1492,37 +1473,16 @@
         <textUpperCase value="true"/>
     </Profile>
 
-    <Profile name="rms_menuTableContainer" extends="emptyPanel" with="anchorTopStretchingX">
-        <size value="1550px 510px"/>
-        <position value="-10px 0px"/>
-    </Profile>
-    <Profile name="rms_menuSettingsContainer" extends="emptyPanel" with="anchorTopStretchingX">
-        <size value="1650px 775px"/>
-        <position value="30px 0px"/>
-    </Profile>
-    <Profile name="rms_menuSettingsDockedSliderBg" extends="fs25_sliderDockedBg" with="anchorTopRight">
-    </Profile>
-    <Profile name="rms_menuDockedSlider" extends="fs25_helpLineSlider">
-        <startImageColor value="$preset_fs25_colorMainHighlight"/>
-        <sliderImageColor value="$preset_fs25_colorMainHighlight"/>
-        <endImageColor value="$preset_fs25_colorMainHighlight"/>
-    </Profile>
     <Profile name="rms_settingsMultiTextOption" extends="fs25_settingsMultiTextOption">
-        <defaultProfileBgThreePart value="rms_settingsMultiTextOptionBg"/>
+        <defaultProfileBgThreePart value="rms_settingsOptionFrame"/>
     </Profile>
-    <Profile name="rms_settingsMultiTextOptionBg" extends="fs25_multiTextOptionBg">
-        <imageFocusedColor value="$preset_fs25_colorMainHighlight"/>
-        <imageHighlightedColor value="$preset_fs25_colorMainHighlight"/>
-        <imageSelectedColor value="$preset_fs25_colorMainHighlight"/>
-        <imagePressedColor value="$preset_fs25_colorMainHighlight"/>
-        <startImageFocusedColor value="$preset_fs25_colorMainHighlight"/>
+    <Profile name="rms_settingsOptionFrame" extends="fs25_multiTextOptionBg">
         <startImageHighlightedColor value="$preset_fs25_colorMainHighlight"/>
         <startImageSelectedColor value="$preset_fs25_colorMainHighlight"/>
-        <startImagePressedColor value="$preset_fs25_colorMainHighlight"/>
-        <endImageFocusedColor value="$preset_fs25_colorMainHighlight"/>
+        <imageHighlightedColor value="$preset_fs25_colorMainHighlight"/>
+        <imageSelectedColor value="$preset_fs25_colorMainHighlight"/>
         <endImageHighlightedColor value="$preset_fs25_colorMainHighlight"/>
         <endImageSelectedColor value="$preset_fs25_colorMainHighlight"/>
-        <endImagePressedColor value="$preset_fs25_colorMainHighlight"/>
     </Profile>
 
     <Profile name="rms_fleetMainTabs" extends="fs25_subCategorySelectorTabbedBox" with="anchorTopCenter">
@@ -1720,11 +1680,10 @@
         <textSize value="26px"/>
     </Profile>
     <Profile name="rms_fleetWearBar" extends="baseReference" with="anchorTopLeft">
-        <color value="$preset_fs25_colorGreyLight"/>
-        <cornerSize value="0"/>
+        <imageColor value="$preset_fs25_colorGreyLight"/>
     </Profile>
     <Profile name="rms_fleetWearNormalBar" extends="rms_fleetWearBar">
-        <color value="$preset_fs25_colorMainHighlight"/>
+        <imageColor value="$preset_fs25_colorMainHighlight"/>
     </Profile>
     <Profile name="rms_fleetSystemName" extends="rms_workshopSystemName">
         <textSize value="14px"/>

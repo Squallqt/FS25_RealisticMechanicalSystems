@@ -88,7 +88,7 @@ local function getRuntimeValidation(container, target, circuit, requester, index
         return RMS_FluidTransfer.RESULT.OUT_OF_RANGE
     end
 
-    if target:isUnderService() then
+    if target:getIsInWorkshop() then
         return RMS_FluidTransfer.RESULT.SERVICE_BUSY
     end
 

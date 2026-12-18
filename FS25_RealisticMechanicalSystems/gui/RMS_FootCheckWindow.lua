@@ -1,21 +1,21 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
 ---Check on foot: fluids, cleaning, greasing and a verdict
-RMS_InspectionDialog = {}
+RMS_FootCheckWindow = {}
 
-local RMS_InspectionDialog_mt = Class(RMS_InspectionDialog, MessageDialog)
+local RMS_FootCheckWindow_mt = Class(RMS_FootCheckWindow, MessageDialog)
 
-local OK, NOT_REQUIRED = "rms_inspection_ok", "rms_inspection_status_not_required"
+local OK, NOT_DUE = "rms_footcheck_ok", "rms_footcheck_status_not_required"
 local LONG_OVERDUE_INTERVALS = 1.5
 
 -- statuses by severity: watch, worse, serious, stop
 local SEVERITY = {}
 for severity, statuses in ipairs({
-    { "rms_inspection_status_slightly_low", "rms_inspection_status_slightly_dirty", "rms_inspection_status_grease_due",
-        "rms_inspection_status_change_overdue" },
-    { "rms_inspection_status_low", "rms_inspection_status_dirty", "rms_inspection_status_grease_late", "rms_inspection_status_change_long_overdue" },
-    { "rms_inspection_status_heavily_clogged", "rms_inspection_status_replacement_due" },
-    { "rms_inspection_status_very_low", "rms_inspection_status_critically_low", "rms_inspection_status_critically_clogged" }
+    { "rms_footcheck_status_slightly_low", "rms_footcheck_status_slightly_dirty", "rms_footcheck_status_grease_due",
+        "rms_footcheck_status_change_overdue" },
+    { "rms_footcheck_status_low", "rms_footcheck_status_dirty", "rms_footcheck_status_grease_late", "rms_footcheck_status_change_long_overdue" },
+    { "rms_footcheck_status_heavily_clogged", "rms_footcheck_status_replacement_due" },
+    { "rms_footcheck_status_very_low", "rms_footcheck_status_critically_low", "rms_footcheck_status_critically_clogged" }
 }) do
     for _, status in ipairs(statuses) do
         SEVERITY[status] = severity
@@ -23,12 +23,12 @@ for severity, statuses in ipairs({
 end
 
 local CARE_POINTS = {
-    { target = "airFilter", titleKey = "rms_inspection_air_filter", icon = "rms_workshopFluidIconAirFilter", isFuelled = true },
-    { target = "radiator", titleKey = "rms_inspection_radiator", icon = "rms_workshopFluidIconRadiator" },
+    { target = "airfilter", titleKey = "rms_footcheck_air_filter", icon = "rms_workshopFluidIconAirFilter", isFuelled = true },
+    { target = "radiator", titleKey = "rms_footcheck_radiator", icon = "rms_workshopFluidIconRadiator" },
     { target = "lubrication", titleKey = "rms_grease_hud_title", icon = "rms_workshopFluidIconLubrication" }
 }
 
-local AIR_FILTER_STATUS = { "rms_inspection_status_slightly_dirty", "rms_inspection_status_dirty", "rms_inspection_status_heavily_clogged" }
+local AIR_FILTER_STATUS = { "rms_footcheck_status_slightly_dirty", "rms_footcheck_status_dirty", "rms_footcheck_status_heavily_clogged" }
 
 local GAUGE_PARTS = { "inspectionGaugeTrack", "inspectionGaugeZone", "inspectionGaugeMinMark", "inspectionGaugeMaxMark",
     "inspectionGaugeMinLabel", "inspectionGaugeMaxLabel" }
@@ -64,7 +64,7 @@ end
 ---Builds a row for each fluid circuit of a machine, at its level
 -- @param table vehicle vehicle
 -- @return table rows rows of the fluid list
-function RMS_InspectionDialog.buildFluidRows(vehicle)
+function RMS_FootCheckWindow.buildFluidRows(vehicle)
     local rows = {}
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
         if RMS_Fluids.hasCircuit(vehicle, circuit) then
@@ -80,8 +80,8 @@ end
 ---Builds a row for each cleaning and greasing point of a machine
 -- @param table vehicle vehicle
 -- @return table rows rows of the care list
-function RMS_InspectionDialog.buildFieldCareRows(vehicle)
-    local isElectric = vehicle.spec_RealisticMechanicalSystems.isElectricVehicle
+function RMS_FootCheckWindow.buildFieldCareRows(vehicle)
+    local isElectric = vehicle.spec_RealisticMechanicalSystems.isElectricMachine
     local rows = {}
     for _, point in ipairs(CARE_POINTS) do
         if not (point.isFuelled and isElectric) then
@@ -103,13 +103,13 @@ local Report_mt = { __index = Report }
 -- @param table careRows rows of the care list
 -- @return table self instance of the report
 function Report.new(vehicle, fluidRows, careRows)
-    local self = setmetatable({ vehicle = vehicle, spec = vehicle.spec_RealisticMechanicalSystems, rows = {}, lines = {} }, Report_mt)
-    for _, rows in ipairs({ fluidRows, careRows }) do
-        for _, row in ipairs(rows) do
-            self.rows[row.target] = row
+    local points = {}
+    for _, list in ipairs({ fluidRows, careRows }) do
+        for _, point in ipairs(list) do
+            points[point.target] = point
         end
     end
-    return self
+    return setmetatable({ vehicle = vehicle, spec = vehicle.spec_RealisticMechanicalSystems, rows = points, lines = {} }, Report_mt)
 end
 
 ---Gives a point a status, unless it already has a more severe one
@@ -144,22 +144,22 @@ function Report:readFluidLevels(fluidRows)
         local level = row.level
         local status
         if level <= C.LEVEL_CRITICALLY_LOW then
-            status = "rms_inspection_status_critically_low"
+            status = "rms_footcheck_status_critically_low"
         elseif level <= C.LEVEL_VERY_LOW then
-            status = "rms_inspection_status_very_low"
+            status = "rms_footcheck_status_very_low"
         elseif level <= C.LEVEL_LOW then
-            status = "rms_inspection_status_low"
+            status = "rms_footcheck_status_low"
         elseif level < C.LEVEL_MIN_MARK then
-            status = "rms_inspection_status_slightly_low"
+            status = "rms_footcheck_status_slightly_low"
         end
         if status ~= nil then
             self:mark(row.target, status)
-            self:note(level <= C.LEVEL_VERY_LOW and "rms_inspection_hint_fluid_very_low" or "rms_inspection_hint_fluid_low", row.title)
+            self:note(level <= C.LEVEL_VERY_LOW and "rms_footcheck_hint_fluid_very_low" or "rms_footcheck_hint_fluid_low", row.title)
             isLow = true
         end
     end
     if isLow then
-        self:note("rms_inspection_hint_fluid_top_up")
+        self:note("rms_footcheck_hint_fluid_top_up")
     end
 end
 
@@ -170,9 +170,9 @@ function Report:readServiceClocks()
         if reading.overdue then
             for _, circuit in ipairs(clock.circuits) do
                 self:mark(circuit, reading.progress >= LONG_OVERDUE_INTERVALS
-                    and "rms_inspection_status_change_long_overdue" or "rms_inspection_status_change_overdue")
+                    and "rms_footcheck_status_change_long_overdue" or "rms_footcheck_status_change_overdue")
             end
-            self:note("rms_inspection_hint_service_" .. clock.key)
+            self:note("rms_footcheck_hint_service_" .. clock.key)
         end
     end
 end
@@ -180,67 +180,67 @@ end
 ---Reads what the stage of each fault shows on foot
 function Report:readBreakdowns()
     local hasUnidentified = false
-    for id, breakdown in pairs(self.vehicle:getActiveBreakdowns()) do
-        local definition = RMS_Breakdowns.BreakdownRegistry[id]
-        local findings = RealisticMechanicalSystems.getBreakdownFieldHints(id, breakdown)
+    for id, breakdown in pairs(self.vehicle:getMachineFaults()) do
+        local definition = RMS_Breakdowns.DEFINITIONS[id]
+        local hints = RealisticMechanicalSystems.getBreakdownFieldHints(id, breakdown)
         -- a filter has its own row
-        if #findings > 0 and not breakdown.isVisible and definition.isPartFault and RMS_Consumables.getFilterOfBreakdown(id) == nil then
+        if #hints > 0 and not breakdown.isVisible and definition.isPartFault and RMS_Consumables.getFilterOfBreakdown(id) == nil then
             hasUnidentified = true
         end
-        for _, finding in ipairs(findings) do
-            local variant = RMS_Utils.getBreakdownNameVariant(self.vehicle, definition)
-            self:note(variant ~= nil and finding.variantAdditional ~= nil and finding.variantAdditional[variant] or finding.additional)
+        local variant = RMS_Utils.getBreakdownNameVariant(self.vehicle, definition)
+        for _, hint in ipairs(hints) do
+            self:note(variant ~= nil and hint.variantAdditional ~= nil and hint.variantAdditional[variant] or hint.additional)
         end
     end
     if hasUnidentified then
-        self:note("rms_inspection_hint_unidentified")
+        self:note("rms_footcheck_hint_unidentified")
     end
 end
 
 ---Rates the radiator and the air filter a blow-out cleans
 function Report:readClogging()
-    if not self.spec.isVehicleNeedBlowOut then
+    if not self.spec.blowOutApplies then
         return
     end
 
-    local clogging = self.spec.radiatorClogging
+    local clogging = self.spec.radiatorDirt
     if clogging >= 0.85 then
-        self:mark("radiator", "rms_inspection_status_critically_clogged")
-        self:note("rms_inspection_hint_radiator_clogging_stage4")
+        self:mark("radiator", "rms_footcheck_status_critically_clogged")
+        self:note("rms_footcheck_hint_radiator_clogging_stage4")
     elseif clogging >= 0.60 then
-        self:mark("radiator", "rms_inspection_status_heavily_clogged")
-        self:note("rms_inspection_hint_radiator_clogging_stage3")
+        self:mark("radiator", "rms_footcheck_status_heavily_clogged")
+        self:note("rms_footcheck_hint_radiator_clogging_stage3")
     elseif clogging >= 0.35 then
-        self:mark("radiator", "rms_inspection_status_dirty")
-        self:note("rms_inspection_hint_radiator_clogging_stage2")
+        self:mark("radiator", "rms_footcheck_status_dirty")
+        self:note("rms_footcheck_hint_radiator_clogging_stage2")
     elseif clogging > 0.15 then
-        self:mark("radiator", "rms_inspection_status_slightly_dirty")
-        self:note("rms_inspection_hint_radiator_clogging_stage1")
+        self:mark("radiator", "rms_footcheck_status_slightly_dirty")
+        self:note("rms_footcheck_hint_radiator_clogging_stage1")
     end
 
     local filterStage = RMS_Consumables.getAirFilterBlowOutStage(self.spec)
     if filterStage > 0 then
-        self:note("rms_inspection_hint_air_filter_clogging_stage" .. filterStage)
-        self:mark("airFilter", AIR_FILTER_STATUS[filterStage])
+        self:note("rms_footcheck_hint_air_filter_clogging_stage" .. filterStage)
+        self:mark("airfilter", AIR_FILTER_STATUS[filterStage])
     end
     local isRadiatorDirty, isFilterDirty = clogging >= 0.35, filterStage >= 2
     if isRadiatorDirty and isFilterDirty then
-        self:note("rms_air_blower_action")
+        self:note("rms_blower_action")
     elseif isRadiatorDirty then
-        self:note("rms_air_blower_action_radiator")
+        self:note("rms_blower_action_radiator")
     elseif isFilterDirty then
-        self:note("rms_air_blower_action_air_filter")
+        self:note("rms_blower_action_air_filter")
     end
     if RMS_Consumables.getIsAirFilterWornOut(self.spec) then
         self.isAirFilterReplacementDue = true
-        self:note("rms_inspection_hint_air_filter_blowout_limit", RMS_Utils.formatAirFilterServiceHours(self.vehicle))
-        self:mark("airFilter", "rms_inspection_status_replacement_due")
+        self:note("rms_footcheck_hint_air_filter_blowout_limit", RMS_Utils.formatAirFilterServiceHours(self.vehicle))
+        self:mark("airfilter", "rms_footcheck_status_replacement_due")
     end
 end
 
 ---Rates the greasing, late once its delay has begun
 function Report:readLubrication()
-    if not self.spec.isVehicleNeedLubricate then
+    if not self.spec.needsGreasing then
         return
     end
 
@@ -249,9 +249,9 @@ function Report:readLubrication()
     if duePoints == 0 then
         return
     end
-    self:mark("lubrication", RMS_Greasing.getStatus(self.vehicle) == "late" and "rms_inspection_status_grease_late"
-        or "rms_inspection_status_grease_due")
-    self:note("rms_inspection_hint_grease_due", duePoints)
+    self:mark("lubrication", RMS_Greasing.getStatus(self.vehicle) == "late" and "rms_footcheck_status_grease_late"
+        or "rms_footcheck_status_grease_due")
+    self:note("rms_footcheck_hint_grease_due", duePoints)
 end
 
 ---Returns the worst severity, and a warning off the air filter
@@ -262,53 +262,53 @@ function Report:getWorst()
     for target, row in pairs(self.rows) do
         local severity = getSeverity(row.statusKey)
         worst = math.max(worst, severity)
-        isOtherWarned = isOtherWarned or target ~= "airFilter" and severity >= 1
+        isOtherWarned = isOtherWarned or target ~= "airfilter" and severity >= 1
     end
     return worst, isOtherWarned
 end
 
 ---Creates the dialog
 -- @return table self instance of the dialog
-function RMS_InspectionDialog.new()
-    return MessageDialog.new(nil, RMS_InspectionDialog_mt)
+function RMS_FootCheckWindow.new()
+    return MessageDialog.new(nil, RMS_FootCheckWindow_mt)
 end
 
----Wires both lists and keeps the margin each card has around its rows
-function RMS_InspectionDialog:onCreate()
-    RMS_InspectionDialog:superClass().onCreate(self)
-    for _, list in ipairs({ self.technicalFluidsList, self.fieldCareList }) do
+---
+function RMS_FootCheckWindow:onCreate()
+    RMS_FootCheckWindow:superClass().onCreate(self)
+    for _, list in ipairs({ self.fluidGaugeList, self.fieldCareList }) do
         list:setDataSource(self)
         list:setDelegate(self)
     end
-    self.technicalFluidsCardPadding = self.technicalFluidsCard.size[2] - self.technicalFluidsList.size[2]
+    self.technicalFluidsCardPadding = self.technicalFluidsCard.size[2] - self.fluidGaugeList.size[2]
     self.fieldCareCardPadding = self.fieldCareCard.size[2] - self.fieldCareList.size[2]
 end
 
 ---Opens the check on a machine
 -- @param table vehicle vehicle
-function RMS_InspectionDialog.show(vehicle)
-    local self = RMS_InspectionDialog.INSTANCE
+function RMS_FootCheckWindow.show(vehicle)
+    local self = RMS_FootCheckWindow.INSTANCE
     self.vehicle = vehicle
-    self:updateScreen()
-    g_gui:showDialog("RMS_InspectionDialog")
+    self:writeScreen()
+    g_gui:showDialog("RMS_FootCheckWindow")
 end
 
 ---Checks the machine, then writes its points, lines and verdict
-function RMS_InspectionDialog:updateScreen()
+function RMS_FootCheckWindow:writeScreen()
     local vehicle = self.vehicle
     local spec = vehicle.spec_RealisticMechanicalSystems
-    self.technicalFluidsData = RMS_InspectionDialog.buildFluidRows(vehicle)
-    self.fieldCareData = RMS_InspectionDialog.buildFieldCareRows(vehicle)
+    self.fluidLines = RMS_FootCheckWindow.buildFluidRows(vehicle)
+    self.fieldCareData = RMS_FootCheckWindow.buildFieldCareRows(vehicle)
 
-    local report = Report.new(vehicle, self.technicalFluidsData, self.fieldCareData)
-    if not spec.isVehicleNeedBlowOut then
-        report:mark("radiator", NOT_REQUIRED)
-        report:mark("airFilter", NOT_REQUIRED)
+    local report = Report.new(vehicle, self.fluidLines, self.fieldCareData)
+    if not spec.blowOutApplies then
+        report:mark("radiator", NOT_DUE)
+        report:mark("airfilter", NOT_DUE)
     end
-    if spec.isVehicleNeedLubricate == false then
-        report:mark("lubrication", NOT_REQUIRED)
+    if spec.needsGreasing == false then
+        report:mark("lubrication", NOT_DUE)
     end
-    report:readFluidLevels(self.technicalFluidsData)
+    report:readFluidLevels(self.fluidLines)
     report:readServiceClocks()
     report:readBreakdowns()
     report:readClogging()
@@ -319,13 +319,13 @@ function RMS_InspectionDialog:updateScreen()
         table.insert(bullets, "\194\183  " .. line)
     end
     local hasLines = #bullets > 0
-    self.additionalText:setText(table.concat(bullets, "\n"))
+    self.remarksText:setText(table.concat(bullets, "\n"))
     self.additionalScroll:setVisible(hasLines)
     self.additionalSliderBox:setVisible(hasLines)
     self.noFindingsText:setVisible(not hasLines)
 
-    self.technicalFluidsList:reloadData()
-    self.technicalFluidsCard:setSize(nil, self.technicalFluidsList.contentSize + self.technicalFluidsCardPadding)
+    self.fluidGaugeList:reloadData()
+    self.technicalFluidsCard:setSize(nil, self.fluidGaugeList.contentSize + self.technicalFluidsCardPadding)
     RMS_Utils.reloadListTemplates(self.fieldCareList)
     self.fieldCareCard:setSize(nil, self.fieldCareList.contentSize + self.fieldCareCardPadding)
 
@@ -334,7 +334,7 @@ function RMS_InspectionDialog:updateScreen()
 end
 
 ---Writes the machine, its hours, its odometer and its next service
-function RMS_InspectionDialog:updateIdentity()
+function RMS_FootCheckWindow:updateIdentity()
     local vehicle = self.vehicle
     self.identityElement:setText(table.concat({ vehicle:getFullName(), RMS_Utils.formatHours(RMS_Utils.getHourMeter(vehicle)),
         "ODO " .. RMS_Utils.formatOdometerKilometers(RMS_Utils.getOdometerKilometers(vehicle)),
@@ -346,39 +346,33 @@ end
 
 ---Writes the go or no go the check comes down to
 -- @param table report report of the check
-function RMS_InspectionDialog:updateVerdict(report)
+function RMS_FootCheckWindow:updateVerdict(report)
     local worst, isOtherWarned = report:getWorst()
     local name = worst >= 4 and "stop" or worst >= 1 and "watch" or "ok"
-    local message = g_i18n:getText("rms_inspection_verdict_" .. name .. "_message")
+    local message = g_i18n:getText("rms_footcheck_verdict_" .. name .. "_message")
     if name == "watch" and report.isAirFilterReplacementDue and #report.lines == 1 and not isOtherWarned then
-        message = string.format(g_i18n:getText("rms_inspection_verdict_air_filter_service_message"),
+        message = string.format(g_i18n:getText("rms_footcheck_verdict_air_filter_service_message"),
             RMS_Utils.formatAirFilterServiceHours(self.vehicle))
     end
     local color = getSeverityColor(worst)
-    self.verdictTitle:setText(g_i18n:getText("rms_inspection_verdict_" .. name .. "_title"))
+    self.verdictTitle:setText(g_i18n:getText("rms_footcheck_verdict_" .. name .. "_title"))
     self.verdictTitle:setTextColor(unpack(color))
     self.verdictMessage:setText(message)
     self.verdictBadgeText:setText(worst == 0 and "OK" or "!")
     self.verdictBadge.color = { unpack(color) }
 end
 
----Number of rows of a list
--- @param table list fluid list or care list
--- @return integer count number of rows
-function RMS_InspectionDialog:getNumberOfItemsInSection(list)
-    return list == self.technicalFluidsList and #self.technicalFluidsData or #self.fieldCareData
+---
+function RMS_FootCheckWindow:getNumberOfItemsInSection(list)
+    return list == self.fluidGaugeList and #self.fluidLines or #self.fieldCareData
 end
 
----Writes a row: a fluid by its gauge, a care point by its status
--- @param table list fluid list or care list
--- @param integer _section section
--- @param integer index row
--- @param table cell cell to fill
-function RMS_InspectionDialog:populateCellForItemInSection(list, _section, index, cell)
-    local isFluid = list == self.technicalFluidsList
-    local row = isFluid and self.technicalFluidsData[index] or self.fieldCareData[index]
+---
+function RMS_FootCheckWindow:populateCellForItemInSection(list, _section, index, cell)
+    local isFluid = list == self.fluidGaugeList
+    local row = isFluid and self.fluidLines[index] or self.fieldCareData[index]
     cell:getAttribute("inspectionIcon"):applyProfile(row.icon, true)
-    local title = cell:getAttribute("inspectionTitle")
+    local title = cell:getAttribute("checkTitle")
     title:setTextColor(unpack(RMS_Utils.COLOR.TEXT))
     if isFluid then
         title:setText(row.title)
@@ -388,9 +382,9 @@ function RMS_InspectionDialog:populateCellForItemInSection(list, _section, index
         RMS_Utils.setLevelGauge(cell:getAttribute("inspectionGaugeFill"), cell:getAttribute("inspectionGaugeUnder"),
             cell:getAttribute("inspectionGaugeTrack").size[1], row.level)
     else
-        local value = cell:getAttribute("inspectionValue")
+        local value = cell:getAttribute("checkValue")
         RMS_Utils.fitRowValue(title, cell:getAttribute("inspectionValuePill"), value, row.title, row.value)
-        local color = row.statusKey == NOT_REQUIRED and RMS_Breakdowns.COLORS.DEFAULT or getSeverityColor(getSeverity(row.statusKey))
+        local color = row.statusKey == NOT_DUE and RMS_Breakdowns.COLORS.DEFAULT or getSeverityColor(getSeverity(row.statusKey))
         value:setTextColor(unpack(color))
         local greasing = row.greasing
         if greasing ~= nil then
@@ -403,14 +397,10 @@ function RMS_InspectionDialog:populateCellForItemInSection(list, _section, index
     end
 end
 
----Template of a row, the greasing on its own with its gauge under the title
--- @param table list fluid list or care list
--- @param integer _section section
--- @param integer index row
--- @return string cellType name of the template
-function RMS_InspectionDialog:getCellTypeForItemInSection(list, _section, index)
-    if list == self.technicalFluidsList then
-        return "technicalFluidsRowTemplate"
+---
+function RMS_FootCheckWindow:getCellTypeForItemInSection(list, _section, index)
+    if list == self.fluidGaugeList then
+        return "fluidGaugeRowTemplate"
     end
     -- the list also asks for row 0, where a section header would go
     local row = self.fieldCareData[index]
@@ -419,13 +409,13 @@ end
 
 ---Draws one segment per grease point of the machine, the greased lit
 -- @param table element segments element
-function RMS_InspectionDialog:onDrawGreasingSegments(element)
+function RMS_FootCheckWindow:onDrawGreasingSegments(element)
     local greasing = element.rmsGreasing
     RMS_Utils.drawSegments(element.absPosition[1], element.absPosition[2], element.absSize[1], element.absSize[2], greasing.total,
         greasing.greased, RMS_Utils.COLOR.HIGHLIGHT, element.rmsRestColor, RMS_Utils.getSegmentGap(greasing.total, 2) * g_pixelSizeScaledX)
 end
 
----Closes the check
-function RMS_InspectionDialog:onClickBack()
+---
+function RMS_FootCheckWindow:onClickBack()
     self:close()
 end

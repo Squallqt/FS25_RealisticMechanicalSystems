@@ -116,7 +116,7 @@ function RMS_Bodywork.syncPreview(vehicle)
         return
     end
     local running = spec.currentState == RealisticMechanicalSystems.STATUS.BODYWORK
-        and spec.serviceOptionOne == RMS_Bodywork.FULL
+        and spec.serviceChoice == RMS_Bodywork.FULL
     if not running then
         if spec.bodyworkPreviewActive then
             RMS_Bodywork.restorePreview(vehicle, false)
@@ -180,7 +180,7 @@ end
 -- @return any ... what the game's function returns
 function RMS_Bodywork.repaintVehicle(vehicle, superFunc, ...)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec ~= nil and not spec.isExcludedVehicle then
+    if spec ~= nil and not spec.isUntracked then
         return
     end
     return superFunc(vehicle, ...)
@@ -222,9 +222,9 @@ end
 ---Returns the price of a paint service, nil when it is not offered
 -- @param table vehicle vehicle
 -- @param string mode RMS_Bodywork.TOUCHUP or FULL
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @return float? price price
-function RMS_Bodywork.getPrice(vehicle, mode, workshopType)
+function RMS_Bodywork.getPrice(vehicle, mode, workshopKind)
     if RMS_Bodywork.DURATION_HOURS[mode] == nil or RMS_Bodywork.getSizeTier(vehicle.size) == nil then
         return nil
     end
@@ -239,7 +239,7 @@ function RMS_Bodywork.getPrice(vehicle, mode, workshopType)
     if mode == RMS_Bodywork.TOUCHUP then
         price = price * RMS_Bodywork.TOUCHUP_SHARE * math.sqrt(currentWear)
         -- the farm buys the paint and works at the wage of its own hand
-        if workshopType == RealisticMechanicalSystems.WORKSHOP.OWN then
+        if workshopKind == RealisticMechanicalSystems.WORKSHOP.OWN then
             price = price - RMS_Bodywork.DURATION_HOURS[mode][tier] * RMS_Config.SERVICES.LABOUR_RATE
                 * (1 - RMS_Config.WORKSHOPS.OWN_LABOUR_SHARE)
         end
@@ -696,13 +696,13 @@ end
 
 ---Tells whether a paint service may be ordered at a workshop
 -- @param table vehicle vehicle
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @param string? mode RMS_Bodywork.TOUCHUP or FULL
 -- @param string? encoded encoded colors of a full repaint
 -- @return boolean isAllowed true when it may be ordered
-function RMS_Bodywork.isAllowed(vehicle, workshopType, mode, encoded)
+function RMS_Bodywork.isAllowed(vehicle, workshopKind, mode, encoded)
     local rmsSpec = vehicle.spec_RealisticMechanicalSystems
-    if rmsSpec.isExcludedVehicle or rmsSpec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
+    if rmsSpec.isUntracked or rmsSpec.currentState ~= RealisticMechanicalSystems.STATUS.READY then
         return false
     end
     local wear = RMS_Bodywork.getWear(vehicle)
@@ -710,14 +710,14 @@ function RMS_Bodywork.isAllowed(vehicle, workshopType, mode, encoded)
         return false
     end
     if mode == RMS_Bodywork.TOUCHUP then
-        return (workshopType == RealisticMechanicalSystems.WORKSHOP.OWN
-            or workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER)
+        return (workshopKind == RealisticMechanicalSystems.WORKSHOP.OWN
+            or workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER)
             and wear >= RMS_Bodywork.MIN_TOUCHUP_WEAR
             and wear <= RMS_Bodywork.MAX_TOUCHUP_WEAR
             and (encoded == nil or encoded == "")
     end
     return mode == RMS_Bodywork.FULL
-        and workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER
+        and workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER
         and RMS_Bodywork.validateColors(vehicle, encoded)
 end
 

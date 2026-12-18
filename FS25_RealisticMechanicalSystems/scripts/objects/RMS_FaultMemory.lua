@@ -35,10 +35,10 @@ local function captureFreeze(vehicle, spec)
         hours = RMS_Utils.getHourMeter(vehicle),
         rpm = math.floor(RMS_DiagnosticTool.getEngineSpeed(vehicle) + 0.5),
         load = math.floor(RMS_DiagnosticTool.getEngineLoad(vehicle) * 100 + 0.5),
-        coolant = spec.engineTemperature,
+        coolant = spec.coolantTemp,
         speed = vehicle:getLastSpeed(),
         oilPressure = RMS_DiagnosticTool.getOilPressure(vehicle),
-        battery = spec.isElectricVehicle and spec.tractionBatteryTempC or nil
+        battery = spec.isElectricMachine and spec.tractionBatteryTempC or nil
     }
 end
 
@@ -100,18 +100,18 @@ function RMS_FaultMemory.update(vehicle, isWorkshop)
                 spec.faultMemory = memory
             end
             memory[key] = {
-                ecu = code.ecu, spn = code.spn, fmi = code.fmi, breakdownId = code.breakdownId,
+                ecu = code.ecu, spn = code.spn, fmi = code.fmi, faultId = code.faultId,
                 isCritical = code.isCritical, isActive = true, count = 1,
                 freeze = captureFreeze(vehicle, spec)
             }
             changed = true
-        elseif entry ~= nil and (not entry.isActive or entry.breakdownId ~= code.breakdownId or entry.isCritical ~= code.isCritical) then
+        elseif entry ~= nil and (not entry.isActive or entry.faultId ~= code.faultId or entry.isCritical ~= code.isCritical) then
             if not entry.isActive then
                 entry.count = math.min(entry.count + 1, MAX_COUNT)
                 entry.isActive = true
                 entry.freeze = captureFreeze(vehicle, spec)
             end
-            entry.breakdownId = code.breakdownId
+            entry.faultId = code.faultId
             entry.isCritical = code.isCritical
             changed = true
         end
@@ -193,7 +193,7 @@ end
 function RMS_FaultMemory.serialize(vehicle)
     local rows = {}
     for index, entry in ipairs(RMS_FaultMemory.getEntries(vehicle)) do
-        local row = string.format("%s %d.%02d %s %s %s %d |", entry.ecu, entry.spn, entry.fmi, entry.breakdownId,
+        local row = string.format("%s %d.%02d %s %s %s %d |", entry.ecu, entry.spn, entry.fmi, entry.faultId,
             entry.isCritical and "critical" or "warning", entry.isActive and "active" or "inactive", entry.count)
         local freeze = entry.freeze
         if freeze ~= nil then
@@ -247,7 +247,7 @@ function RMS_FaultMemory.deserialize(text)
             and spn < 2 ^ SPN_BITS and fmi < 2 ^ FMI_BITS and count >= 1 and count <= MAX_COUNT
             and (severity == "critical" or severity == "warning") and (state == "active" or state == "inactive") then
             memory[getKey(ecu, spn, fmi)] = {
-                ecu = ecu, spn = spn, fmi = fmi, breakdownId = id,
+                ecu = ecu, spn = spn, fmi = fmi, faultId = id,
                 isCritical = severity == "critical", isActive = state == "active", count = count,
                 freeze = readSavedFreeze(freeze)
             }
@@ -290,7 +290,7 @@ function RMS_FaultMemory.writeStream(vehicle, streamId)
         streamWriteUInt8(streamId, ECU_ORDER[entry.ecu])
         streamWriteUIntN(streamId, entry.spn, SPN_BITS)
         streamWriteUIntN(streamId, entry.fmi, FMI_BITS)
-        streamWriteString(streamId, entry.breakdownId)
+        streamWriteString(streamId, entry.faultId)
         streamWriteBool(streamId, entry.isCritical)
         streamWriteBool(streamId, entry.isActive)
         streamWriteUIntN(streamId, entry.count, 7)
@@ -328,7 +328,7 @@ function RMS_FaultMemory.readStream(streamId)
         local spn = streamReadUIntN(streamId, SPN_BITS)
         local fmi = streamReadUIntN(streamId, FMI_BITS)
         memory[getKey(ecu, spn, fmi)] = {
-            ecu = ecu, spn = spn, fmi = fmi, breakdownId = streamReadString(streamId),
+            ecu = ecu, spn = spn, fmi = fmi, faultId = streamReadString(streamId),
             isCritical = streamReadBool(streamId), isActive = streamReadBool(streamId), count = streamReadUIntN(streamId, 7),
             freeze = readFreezeStream(streamId)
         }

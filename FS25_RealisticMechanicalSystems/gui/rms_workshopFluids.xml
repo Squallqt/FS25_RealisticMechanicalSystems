@@ -5,11 +5,11 @@
         <size width="512" height="512" />
     </meta>
     <slices>
-        <slice id="engineOil" uvs="0px 0px 128px 128px" />
+        <slice id="crankcaseOil" uvs="0px 0px 128px 128px" />
         <slice id="coolant" uvs="128px 0px 128px 128px" />
-        <slice id="transmissionOil" uvs="0px 128px 128px 128px" />
-        <slice id="hydraulicFluid" uvs="128px 128px 128px 128px" />
-        <slice id="airFilter" uvs="256px 0px 128px 128px" />
+        <slice id="gearboxOil" uvs="0px 128px 128px 128px" />
+        <slice id="hydraulicOil" uvs="128px 128px 128px 128px" />
+        <slice id="airfilter" uvs="256px 0px 128px 128px" />
         <slice id="filters" uvs="384px 0px 128px 128px" />
         <slice id="adjustments" uvs="256px 128px 128px 128px" />
         <slice id="radiator" uvs="0px 256px 128px 128px" />

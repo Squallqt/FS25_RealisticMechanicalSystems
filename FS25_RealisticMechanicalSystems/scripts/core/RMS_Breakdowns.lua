@@ -9,48 +9,48 @@ local RPM_CAP_RAMP = 50 -- rpm under a speed cap where the torque falls to zero
 source(g_currentModDirectory .. "scripts/core/RMS_BreakdownRegistry.lua")
 
 
-RMS_Breakdowns.EffectApplicators = {}
+RMS_Breakdowns.EFFECT_HANDLERS = {}
 
 ---Returns the text describing a stage on a vehicle
 -- @param table vehicle vehicle
--- @param table stageData stage of the breakdown
+-- @param table stage stage of the breakdown
 -- @param table breakdown state of the breakdown
 -- @param table definition definition of the breakdown
 -- @return string description l10n key
-function RMS_Breakdowns.getStageDescription(vehicle, stageData, breakdown, definition)
+function RMS_Breakdowns.getStageDescription(vehicle, stage, breakdown, definition)
     local variant = RMS_Utils.getBreakdownNameVariant(vehicle, definition)
-    local variantDescription = variant ~= nil and stageData.variantDescriptions[variant] or nil
+    local variantDescription = variant ~= nil and stage.variantDescriptions[variant] or nil
     if type(variantDescription) == "table" then
         return variantDescription[breakdown.branch]
     elseif variantDescription ~= nil then
         return variantDescription
     end
-    if stageData.electricDescription ~= nil and vehicle.spec_RealisticMechanicalSystems.isElectricVehicle then
-        return stageData.electricDescription
+    if stage.electricDescription ~= nil and vehicle.spec_RealisticMechanicalSystems.isElectricMachine then
+        return stage.electricDescription
     end
-    if stageData.branchDescriptions ~= nil and stageData.branchDescriptions[breakdown.branch] ~= nil then
-        return stageData.branchDescriptions[breakdown.branch]
+    if stage.branchDescriptions ~= nil and stage.branchDescriptions[breakdown.branch] ~= nil then
+        return stage.branchDescriptions[breakdown.branch]
     end
-    return stageData.description
+    return stage.description
 end
 
 ---Starts the update an effect runs each step, applied again keeping its first one
 -- @param table vehicle vehicle
--- @param string effectName effect
+-- @param string effectKey effect
 -- @param function update update run each step
-local function startFrameUpdate(vehicle, effectName, update)
-    local updates = vehicle.spec_RealisticMechanicalSystems.activeFunctions
-    updates[effectName] = updates[effectName] or update
+local function startFrameUpdate(vehicle, effectKey, update)
+    local updates = vehicle.spec_RealisticMechanicalSystems.frameUpdates
+    updates[effectKey] = updates[effectKey] or update
 end
 
 ---Returns what an effect has under way, kept through a recalculation
 -- @param table vehicle vehicle
--- @param string effectName effect
+-- @param string effectKey effect
 -- @return table state status and timer of its event, then its own fields
-function RMS_Breakdowns.getEffectState(vehicle, effectName)
+function RMS_Breakdowns.getEffectState(vehicle, effectKey)
     local states = vehicle.spec_RealisticMechanicalSystems.effectStates
-    states[effectName] = states[effectName] or { status = "IDLE", timer = 0 }
-    return states[effectName]
+    states[effectKey] = states[effectKey] or { status = "IDLE", timer = 0 }
+    return states[effectKey]
 end
 
 local getEffectState = RMS_Breakdowns.getEffectState
@@ -60,18 +60,18 @@ local getEffectState = RMS_Breakdowns.getEffectState
 -- @return table? spec RMS specialization of the vehicle
 function RMS_Breakdowns.getLoadedSpec(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    return spec ~= nil and spec.activeEffects ~= nil and spec or nil
+    return spec ~= nil and spec.faultEffects ~= nil and spec or nil
 end
 
 local getLoadedSpec = RMS_Breakdowns.getLoadedSpec
 
 ---Stops the update of an effect and drops what it had under way
 -- @param table vehicle vehicle
--- @param string effectName effect
-local function stopFrameUpdate(vehicle, effectName)
+-- @param string effectKey effect
+local function stopFrameUpdate(vehicle, effectKey)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    spec.activeFunctions[effectName] = nil
-    spec.effectStates[effectName] = nil
+    spec.frameUpdates[effectKey] = nil
+    spec.effectStates[effectKey] = nil
 end
 
 ---Warns the driver of the machine, nobody else
@@ -150,7 +150,7 @@ end
 -- @param float dt time since the last frame (ms)
 function RMS_Breakdowns.updateStarter(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if not vehicle.isClient or spec.isElectricVehicle then
+    if not vehicle.isClient or spec.isElectricMachine then
         return
     end
 
@@ -218,16 +218,16 @@ local function stopRunningEngine(vehicle)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.ENGINE_FAILURE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "ENGINE_FAILURE", stopRunningEngine) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "ENGINE_FAILURE") end
+RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_FAILURE_SYMPTOM = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "ENGINE_FAILURE_SYMPTOM", stopRunningEngine) end,
+    remove = function(vehicle) stopFrameUpdate(vehicle, "ENGINE_FAILURE_SYMPTOM") end
 }
 
 -- read by the start sequence, listed for their side notifications
-RMS_Breakdowns.EffectApplicators.ENGINE_HARD_START_MODIFIER = {}
-RMS_Breakdowns.EffectApplicators.GLOW_PLUG_HARD_START_MODIFIER = {}
+RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_HARD_START_CHANGE = {}
+RMS_Breakdowns.EFFECT_HANDLERS.GLOW_PLUG_HARD_START_CHANGE = {}
 
-RMS_Breakdowns.EffectApplicators.LIGHTS_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.LIGHTS_FAILURE_SYMPTOM = {
     apply = function(vehicle)
         if RMS_Electrical.getIsUnpowered(vehicle) then
             RMS_Electrical.switchOffAllLights(vehicle, not vehicle.isServer)
@@ -282,15 +282,15 @@ local function getCarriesLightType(vehicle, lightType)
     return false
 end
 
-for effectName, lightTypeName in pairs(LIGHT_CIRCUITS) do
-    RMS_Breakdowns.EffectApplicators[effectName] = {
+for effectKey, lightTypeName in pairs(LIGHT_CIRCUITS) do
+    RMS_Breakdowns.EFFECT_HANDLERS[effectKey] = {
         -- the same mask set again puts the failed circuit out
         apply = function(vehicle) vehicle:setLightsTypesMask(vehicle:getLightsTypesMask(), true, true) end,
         getIsCarried = function(vehicle) return getCarriesLightType(vehicle, Lights[lightTypeName]) end
     }
 end
 
-RMS_Breakdowns.EffectApplicators.BEACON_LIGHTS_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.BEACON_LIGHTS_FAILURE = {
     apply = function(vehicle)
         if vehicle:getBeaconLightsVisibility() then
             vehicle:setBeaconLightsVisibility(false, true, true)
@@ -300,7 +300,7 @@ RMS_Breakdowns.EffectApplicators.BEACON_LIGHTS_FAILURE = {
     getIsCarried = function(vehicle) return RMS_Electrical.getMountedBeaconCount(vehicle) > 0 end
 }
 
-RMS_Breakdowns.EffectApplicators.TURN_LIGHTS_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.TURN_LIGHTS_FAILURE = {
     apply = function(vehicle)
         if vehicle:getTurnLightState() ~= Lights.TURNLIGHT_OFF then
             vehicle:setTurnLightState(Lights.TURNLIGHT_OFF, true, true)
@@ -312,48 +312,24 @@ RMS_Breakdowns.EffectApplicators.TURN_LIGHTS_FAILURE = {
 
 ---Tells whether the machine carries the lamps of a light circuit
 -- @param table vehicle vehicle
--- @param string effectName effect of the circuit failure
+-- @param string effectKey effect of the circuit failure
 -- @return boolean carriesCircuit true when it carries them
-function RMS_Breakdowns.getCarriesLightCircuit(vehicle, effectName)
-    return RMS_Breakdowns.EffectApplicators[effectName].getIsCarried(vehicle)
+function RMS_Breakdowns.getCarriesLightCircuit(vehicle, effectKey)
+    return RMS_Breakdowns.EFFECT_HANDLERS[effectKey].getIsCarried(vehicle)
 end
 
 ---Tells whether a light circuit is switched on
 -- @param table vehicle vehicle
--- @param string effectName effect of the circuit failure
--- @return boolean isLit true when switched on
-function RMS_Breakdowns.getIsLightCircuitLit(vehicle, effectName)
-    local lightTypeName = LIGHT_CIRCUITS[effectName]
+-- @param string effectKey effect of the circuit failure
+-- @return boolean isOn true when switched on
+function RMS_Breakdowns.getIsLightCircuitLit(vehicle, effectKey)
+    local lightTypeName = LIGHT_CIRCUITS[effectKey]
     if lightTypeName ~= nil then
         return bit32.band(vehicle:getLightsTypesMask(), 2 ^ Lights[lightTypeName]) ~= 0
-    elseif effectName == "BEACON_LIGHTS_FAILURE" then
+    elseif effectKey == "BEACON_LIGHTS_FAILURE" then
         return vehicle:getBeaconLightsVisibility()
     end
     return vehicle:getTurnLightState() ~= Lights.TURNLIGHT_OFF
-end
-
----Keeps every failed light circuit out, all of them without current
--- @param table self vehicle
--- @param function superFunc original function
--- @param integer lightsTypesMask light types mask
--- @param boolean force force action
--- @param boolean noEventSend no event send
-function RMS_Breakdowns.setLightsTypesMask(self, superFunc, lightsTypesMask, force, noEventSend)
-    local rootVehicle = self:getRootVehicle()
-    local spec = rootVehicle.spec_RealisticMechanicalSystems
-    local effects = spec ~= nil and spec.activeEffects or {}
-    if spec ~= nil and spec.activeEffects ~= nil and RMS_Electrical.getKeepsLightsOff(rootVehicle) then
-        if self:getLightsTypesMask() ~= 0 then
-            superFunc(self, 0, force, noEventSend)
-        end
-        return
-    end
-    for effectName, lightTypeName in pairs(LIGHT_CIRCUITS) do
-        if effects[effectName] ~= nil then
-            lightsTypesMask = bit32.band(lightsTypesMask, bit32.bnot(2 ^ Lights[lightTypeName]))
-        end
-    end
-    superFunc(self, lightsTypesMask, force, noEventSend)
 end
 
 ---Returns a state of the root vehicle once it has loaded
@@ -372,6 +348,30 @@ local function getIsUnpowered(vehicle)
     return getRootState(vehicle, RMS_Electrical.getIsUnpowered)
 end
 
+---Keeps every failed light circuit out, all of them without current
+-- @param table self vehicle
+-- @param function superFunc original function
+-- @param integer lightsTypesMask light types mask
+-- @param boolean force force action
+-- @param boolean noEventSend no event send
+function RMS_Breakdowns.setLightsTypesMask(self, superFunc, lightsTypesMask, force, noEventSend)
+    local mask = lightsTypesMask
+    if getRootState(self, RMS_Electrical.getKeepsLightsOff) then
+        if self:getLightsTypesMask() == 0 then
+            return
+        end
+        mask = 0
+    end
+    local spec = self:getRootVehicle().spec_RealisticMechanicalSystems
+    local effects = spec ~= nil and spec.faultEffects or {}
+    for effectKey, lightTypeName in pairs(LIGHT_CIRCUITS) do
+        if effects[effectKey] ~= nil then
+            mask = bit32.band(mask, bit32.bnot(2 ^ Lights[lightTypeName]))
+        end
+    end
+    superFunc(self, mask, force, noEventSend)
+end
+
 ---Keeps the beacon lights out as the lights, or without their circuit
 -- @param table self vehicle
 -- @param function superFunc original function
@@ -380,9 +380,9 @@ end
 -- @param boolean noEventSend no event send
 function RMS_Breakdowns.setBeaconLightsVisibility(self, superFunc, visibility, force, noEventSend)
     local spec = self:getRootVehicle().spec_RealisticMechanicalSystems
-    local activeEffects = spec ~= nil and spec.activeEffects or {}
+    local effects = spec ~= nil and spec.faultEffects or {}
     local isKeptOff = getRootState(self, RMS_Electrical.getKeepsLightsOff)
-    superFunc(self, visibility and activeEffects.BEACON_LIGHTS_FAILURE == nil and not isKeptOff, force, noEventSend)
+    superFunc(self, visibility and effects.BEACON_LIGHTS_FAILURE == nil and not isKeptOff, force, noEventSend)
 end
 
 ---Keeps the turn and hazard lights out without their circuit or current
@@ -393,8 +393,8 @@ end
 -- @param boolean noEventSend no event send
 function RMS_Breakdowns.setTurnLightState(self, superFunc, state, force, noEventSend)
     local spec = self:getRootVehicle().spec_RealisticMechanicalSystems
-    local activeEffects = spec ~= nil and spec.activeEffects or {}
-    if activeEffects.TURN_LIGHTS_FAILURE ~= nil or getIsUnpowered(self)
+    local effects = spec ~= nil and spec.faultEffects or {}
+    if effects.TURN_LIGHTS_FAILURE ~= nil or getIsUnpowered(self)
         or state ~= Lights.TURNLIGHT_HAZARD and getRootState(self, RMS_Electrical.getKeepsLightsOff) then
         state = Lights.TURNLIGHT_OFF
     end
@@ -412,7 +412,7 @@ end
 
 ---Tells whether a wheel has its physics shape
 -- @param table? wheel wheel
--- @return boolean hasShape true with its shape
+-- @return boolean isShaped true with its shape
 local function getHasWheelShape(wheel)
     return wheel ~= nil and wheel.physics.wheelShape ~= 0
 end
@@ -425,51 +425,52 @@ local SEIZED_WHEEL_CHOICES = {
     function() return true end
 }
 
+---Returns the foremost wheel of those a choice keeps
+-- @param table vehicle vehicle
+-- @param function getIsChoice tells whether it keeps a wheel
+-- @return integer? index index of the wheel, nil without one
+local function getForemostWheelIndex(vehicle, getIsChoice)
+    local foremost, foremostZ = nil, -math.huge
+    for index, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        if getHasWheelShape(wheel) then
+            local x, _, z = localToLocal(wheel.driveNode, vehicle.components[1].node, 0, 0, 0)
+            if z > foremostZ and getIsChoice(wheel, x) then
+                foremost, foremostZ = index, z
+            end
+        end
+    end
+    return foremost
+end
+
 ---Returns the wheel a seizure locks: the foremost of the first choice any wheel meets
 -- @param table vehicle vehicle
 -- @return table? wheel wheel, nil without a wheel shape
 local function getSeizedWheel(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local wheels = vehicle.spec_wheels.wheels
-    local wheel = wheels[spec.wheelSeizureTargetIndex]
-    if getHasWheelShape(wheel) then
-        return wheel
-    end
-
-    local rootNode = vehicle.components[1].node
-    for _, getIsChoice in ipairs(SEIZED_WHEEL_CHOICES) do
-        local bestIndex, bestZ = nil, -math.huge
-        for index, candidate in ipairs(wheels) do
-            if getHasWheelShape(candidate) then
-                local x, _, z = localToLocal(candidate.driveNode, rootNode, 0, 0, 0)
-                if getIsChoice(candidate, x) and (bestIndex == nil or z > bestZ) then
-                    bestIndex, bestZ = index, z
-                end
-            end
-        end
-        if bestIndex ~= nil then
-            spec.wheelSeizureTargetIndex = bestIndex
-            return wheels[bestIndex]
+    if not getHasWheelShape(wheels[spec.seizedWheelIndex]) then
+        spec.seizedWheelIndex = nil
+        for _, getIsChoice in ipairs(SEIZED_WHEEL_CHOICES) do
+            spec.seizedWheelIndex = spec.seizedWheelIndex or getForemostWheelIndex(vehicle, getIsChoice)
         end
     end
-    spec.wheelSeizureTargetIndex = nil
-    return nil
+    return wheels[spec.seizedWheelIndex]
 end
 
-RMS_Breakdowns.EffectApplicators.BRAKE_FORCE_MODIFIER = {
-    remove = function(vehicle) stopFrameUpdate(vehicle, "BRAKE_FORCE_MODIFIER") end
+RMS_Breakdowns.EFFECT_HANDLERS.BRAKE_FORCE_CHANGE = {
+    remove = function(vehicle) stopFrameUpdate(vehicle, "BRAKE_FORCE_CHANGE") end
 }
 
 ---Refreshes the steering faults
 -- @param table vehicle vehicle
 local function refreshSteeringFaults(vehicle) RMS_Steering.refreshFaults(vehicle) end
 
-for _, effectId in ipairs({ "STEERING_STATIC_BIAS_EFFECT", "BRAKE_PULL_EFFECT", "STEERING_PLAY_EFFECT", "STEERING_WHEEL_FREE_EFFECT" }) do
-    RMS_Breakdowns.EffectApplicators[effectId] = { apply = refreshSteeringFaults, remove = refreshSteeringFaults }
+for _, effectKey in ipairs({ "STEERING_STATIC_BIAS_SYMPTOM", "BRAKE_PULL_SYMPTOM", "STEERING_PLAY_SYMPTOM", "STEERING_WHEEL_FREE_SYMPTOM" }) do
+    RMS_Breakdowns.EFFECT_HANDLERS[effectKey] = { apply = refreshSteeringFaults, remove = refreshSteeringFaults }
 end
 
-RMS_Breakdowns.EffectApplicators.WHEEL_SEIZURE_EFFECT = {
-    remove = function(vehicle) vehicle.spec_RealisticMechanicalSystems.wheelSeizureTargetIndex = nil end
+RMS_Breakdowns.EFFECT_HANDLERS.WHEEL_SEIZURE_SYMPTOM = {
+    remove = function(vehicle) vehicle.spec_RealisticMechanicalSystems.seizedWheelIndex = nil end
 }
 
 local MISFIRE_SOUND_DIP = 0.6
@@ -501,42 +502,42 @@ end
 -- @param table vehicle vehicle
 -- @param table cough state of the cough
 function RMS_Breakdowns.startEngineCough(vehicle, cough)
-    cough.status, cough.timer, cough.cruiseState = "CHOKING", 0, vehicle:getCruiseControlState()
-    if cough.cruiseState ~= 0 then
+    cough.status, cough.timer, cough.heldCruise = "CHOKING", 0, vehicle:getCruiseControlState()
+    if cough.heldCruise ~= 0 then
         vehicle:setCruiseControlState(0, true)
     end
 end
 
----Runs the coughs of a hesitating engine, extraData {duration in ms, motorLoad, amplitude}
+---Runs the coughs of a hesitating engine, parameters {duration in ms, motorLoad, amplitude}
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateEngineCough(vehicle, dt)
-    local effect = vehicle.spec_RealisticMechanicalSystems.activeEffects.ENGINE_HESITATION_CHANCE
-    local cough = getEffectState(vehicle, "ENGINE_HESITATION_CHANCE")
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.ENGINE_HESITATION_ODDS
+    local cough = getEffectState(vehicle, "ENGINE_HESITATION_ODDS")
     if vehicle.isClient then
         updateMisfireSound(vehicle, cough, dt)
     end
 
     if cough.status == "CHOKING" then
         cough.timer = cough.timer + dt
-        if cough.timer > effect.extraData.duration then
-            if cough.cruiseState ~= 0 then
-                vehicle:setCruiseControlState(cough.cruiseState, true)
+        if cough.timer > effect.parameters.duration then
+            if cough.heldCruise ~= 0 then
+                vehicle:setCruiseControlState(cough.heldCruise, true)
             end
             cough.status, cough.timer = "IDLE", 0
         end
-    elseif RMS_Utils.getMotorLoad(vehicle) > effect.extraData.motorLoad and vehicle.isServer
-        and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value) then
+    elseif RMS_Utils.getEngineLoadShare(vehicle) > effect.parameters.motorLoad and vehicle.isServer
+        and math.random() < RMS_Utils.getFrameChance(dt, effect.value) then
         RMS_Breakdowns.startEngineCough(vehicle, cough)
-        RMS_EffectSyncEvent.send(vehicle, "ENGINE_HESITATION_CHANCE", "CHOKING")
+        RMS_EffectSyncEvent.send(vehicle, "ENGINE_HESITATION_ODDS", "CHOKING")
     end
 end
 
-RMS_Breakdowns.EffectApplicators.ENGINE_HESITATION_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "ENGINE_HESITATION_CHANCE", updateEngineCough) end,
+RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_HESITATION_ODDS = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "ENGINE_HESITATION_ODDS", updateEngineCough) end,
 
     remove = function(vehicle)
-        stopFrameUpdate(vehicle, "ENGINE_HESITATION_CHANCE")
+        stopFrameUpdate(vehicle, "ENGINE_HESITATION_ODDS")
         if vehicle.isClient then
             for _, sample in ipairs(vehicle.spec_motorized.motorSamples) do
                 RMS_SoundManager.setSampleVolumeOffset(sample, 0)
@@ -581,13 +582,13 @@ end
 -- @param float axisForward drive axis
 local function playBrakeSqueal(vehicle, spec, effect, axisForward)
     local speed = vehicle:getLastSpeed()
-    local braking = getEffectState(vehicle, "BRAKE_FORCE_MODIFIER")
+    local braking = getEffectState(vehicle, "BRAKE_FORCE_CHANGE")
     local previousSpeed = braking.speed or speed
     braking.speed = speed
     if previousSpeed >= BRAKE_SOUND_SPEED_THRESHOLD and speed < BRAKE_SOUND_SPEED_THRESHOLD and math.abs(axisForward) > 0.999
         and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and math.random() < math.abs(effect.value) then
         RMS_SoundManager.playSample(spec.samples.brakes)
-        RMS_EffectSyncEvent.send(vehicle, "BRAKE_FORCE_MODIFIER", "SOUND")
+        RMS_EffectSyncEvent.send(vehicle, "BRAKE_FORCE_CHANGE", "SOUND")
     end
 end
 
@@ -612,53 +613,52 @@ end
 ---
 function RMS_Breakdowns.updateVehiclePhysics(vehicle, superFunc, axisForward, axisSide, doHandbrake, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local effects = spec.activeEffects
+    local effects = spec.faultEffects
     local isBraking = getIsBraking(vehicle, axisForward, dt)
     if not isBraking then
-        local cough = spec.effectStates.ENGINE_HESITATION_CHANCE
+        local cough = spec.effectStates.ENGINE_HESITATION_ODDS
         if cough ~= nil and cough.status == "CHOKING" then
-            axisForward = axisForward * (1 - effects.ENGINE_HESITATION_CHANCE.extraData.amplitude)
+            axisForward = axisForward * (1 - effects.ENGINE_HESITATION_ODDS.parameters.amplitude)
         end
-        local limp = effects.ENGINE_LIMP_EFFECT
+        local limp = effects.ENGINE_LIMP_SYMPTOM
         if limp ~= nil then
             axisForward = math.clamp(axisForward, -1 - limp.value, 1 + limp.value)
         end
     end
     axisForward = RMS_ElectricDrive.holdDriveRequest(vehicle, axisForward, isBraking)
 
-    local brake = effects.BRAKE_FORCE_MODIFIER
+    local brake = effects.BRAKE_FORCE_CHANGE
     if brake ~= nil and isBraking then
         playBrakeSqueal(vehicle, spec, brake, axisForward)
         axisForward = axisForward * math.max(1 + brake.value, 0.01)
     end
 
-    local result = superFunc(vehicle, axisForward, axisSide, doHandbrake, dt)
-
-    local seizure = effects.WHEEL_SEIZURE_EFFECT
+    local acceleration = superFunc(vehicle, axisForward, axisSide, doHandbrake, dt)
+    local seizure = effects.WHEEL_SEIZURE_SYMPTOM
     if seizure ~= nil and vehicle.isAddedToPhysics then
         seizeWheel(vehicle, seizure.value)
     end
-    return result
+    return acceleration
 end
 
 ---Makes the game read the torque curve again
 -- @param table vehicle vehicle
 local function refreshTorqueCurve(vehicle) vehicle:updateMotorProperties() end
 
-RMS_Breakdowns.EffectApplicators.ENGINE_TORQUE_MODIFIER = { apply = refreshTorqueCurve, remove = refreshTorqueCurve }
-RMS_Breakdowns.EffectApplicators.ENGINE_THERMAL_TORQUE_LIMIT = RMS_Breakdowns.EffectApplicators.ENGINE_TORQUE_MODIFIER
+RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_TORQUE_CHANGE = { apply = refreshTorqueCurve, remove = refreshTorqueCurve }
+RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_THERMAL_TORQUE_LIMIT = RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_TORQUE_CHANGE
 
-RMS_Breakdowns.EffectApplicators.DRIVE_LOSS_EFFECT = {
+RMS_Breakdowns.EFFECT_HANDLERS.DRIVE_LOSS_SYMPTOM = {
 
 }
 
-RMS_Breakdowns.EffectApplicators.TRAILER_BRAKE_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.TRAILER_BRAKE_FAILURE = {
 }
-RMS_Breakdowns.EffectApplicators.PARK_BRAKE_AUTO_FAILURE = {}
-RMS_Breakdowns.EffectApplicators.ISOBUS_IMPLEMENT_BLOCKED = {}
-RMS_Breakdowns.EffectApplicators.HEADER_ENGAGE_BLOCKED = {}
-RMS_Breakdowns.EffectApplicators.UNLOADING_AUGER_BLOCKED = {}
-RMS_Breakdowns.EffectApplicators.GUIDANCE_BLOCKED = {
+RMS_Breakdowns.EFFECT_HANDLERS.PARK_BRAKE_AUTO_FAILURE = {}
+RMS_Breakdowns.EFFECT_HANDLERS.ISOBUS_IMPLEMENT_BLOCKED = {}
+RMS_Breakdowns.EFFECT_HANDLERS.HEADER_ENGAGE_BLOCKED = {}
+RMS_Breakdowns.EFFECT_HANDLERS.UNLOADING_AUGER_BLOCKED = {}
+RMS_Breakdowns.EFFECT_HANDLERS.GUIDANCE_BLOCKED = {
     apply = function(vehicle)
         local spec = vehicle.spec_aiAutomaticSteering
         if spec ~= nil and spec.steeringEnabled then
@@ -678,8 +678,8 @@ RMS_Breakdowns.EffectApplicators.GUIDANCE_BLOCKED = {
 function RMS_Breakdowns.setAIAutomaticSteeringEnabled(vehicle, superFunc, isEnabled, segmentIndex, segmentIsLeft, noEventSend)
     local spec = getLoadedSpec(vehicle)
     local isEngaging = isEnabled or isEnabled == nil and not vehicle.spec_aiAutomaticSteering.steeringEnabled
-    if isEngaging and spec ~= nil and spec.activeEffects.GUIDANCE_BLOCKED ~= nil then
-        showWarning(vehicle, "rms_breakdowns_guidance_blocked_message", 3000)
+    if isEngaging and spec ~= nil and spec.faultEffects.GUIDANCE_BLOCKED ~= nil then
+        showWarning(vehicle, "rms_fault_guidance_blocked_message", 3000)
         return
     end
     return superFunc(vehicle, isEnabled, segmentIndex, segmentIsLeft, noEventSend)
@@ -694,7 +694,7 @@ end
 function RMS_Breakdowns.runAutomaticSteeringStateEvent(event, superFunc, connection)
     local vehicle = event.vehicle
     local spec = vehicle ~= nil and getLoadedSpec(vehicle) or nil
-    if not connection:getIsServer() and event.state and spec ~= nil and spec.activeEffects.GUIDANCE_BLOCKED ~= nil then
+    if not connection:getIsServer() and event.state and spec ~= nil and spec.faultEffects.GUIDANCE_BLOCKED ~= nil then
         g_server:broadcastEvent(AIAutomaticSteeringStateEvent.new(vehicle, false), nil, nil, vehicle)
         return
     end
@@ -711,7 +711,7 @@ AIAutomaticSteering.setAIAutomaticSteeringEnabled = Utils.overwrittenFunction(AI
 -- @return boolean isRefused true when refused
 local function getIsAugerSwingRefused(vehicle, pipeState)
     local spec = getLoadedSpec(vehicle)
-    return spec ~= nil and spec.activeEffects.UNLOADING_AUGER_BLOCKED ~= nil and pipeState > 1
+    return spec ~= nil and spec.faultEffects.UNLOADING_AUGER_BLOCKED ~= nil and pipeState > 1
         and vehicle.spec_pipe.targetState ~= pipeState
 end
 
@@ -760,7 +760,7 @@ SetPipeStateEvent.run = Utils.overwrittenFunction(SetPipeStateEvent.run, RMS_Bre
 
 AttacherJoints.onBrake = Utils.overwrittenFunction(AttacherJoints.onBrake, function(self, superFunc, brakePedal)
     local spec = getLoadedSpec(self)
-    local effect = spec ~= nil and spec.activeEffects.TRAILER_BRAKE_FAILURE or nil
+    local effect = spec ~= nil and spec.faultEffects.TRAILER_BRAKE_FAILURE or nil
     if effect ~= nil then
         brakePedal = brakePedal * (1 + effect.value)
     end
@@ -769,74 +769,72 @@ end)
 
 VehicleMotor.getMaxClutchTorque = Utils.overwrittenFunction(VehicleMotor.getMaxClutchTorque, function(self, superFunc)
     local spec = getLoadedSpec(self.vehicle)
-    local effect = spec ~= nil and spec.activeEffects.DRIVE_LOSS_EFFECT or nil
+    local effect = spec ~= nil and spec.faultEffects.DRIVE_LOSS_SYMPTOM or nil
     if effect == nil then
         return superFunc(self)
     end
     return superFunc(self) * (1 - effect.value)
 end)
 
-RMS_Breakdowns.EffectApplicators.FOUR_WD_ENGAGE_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.FOUR_WD_ENGAGE_FAILURE = {
 
 }
-RMS_Breakdowns.EffectApplicators.FOUR_WD_STUCK_ENGAGED = {
+RMS_Breakdowns.EFFECT_HANDLERS.FOUR_WD_STUCK_ENGAGED = {
 
 }
-RMS_Breakdowns.EffectApplicators.DIFF_LOCK_ENGAGE_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.DIFF_LOCK_ENGAGE_FAILURE = {
 
 }
-RMS_Breakdowns.EffectApplicators.DIFF_LOCK_STUCK_ENGAGED = {
+RMS_Breakdowns.EFFECT_HANDLERS.DIFF_LOCK_STUCK_ENGAGED = {
 
 }
 
 ---Empties the particulate filter of its soot and ash, as a new or cleaned filter
 -- @param table vehicle vehicle
 function RMS_Breakdowns.cleanParticulateFilter(vehicle)
-    local fuelState = vehicle.spec_RealisticMechanicalSystems.fuelState
-    fuelState.particulateFilterLevel, fuelState.particulateFilterAsh, fuelState.particulateFilterOilAsh = 0, 0, 0
+    local fuelReading = vehicle.spec_RealisticMechanicalSystems.fuelReading
+    fuelReading.particulateFilterLevel, fuelReading.particulateFilterAsh, fuelReading.particulateFilterOilAsh = 0, 0, 0
 end
 
 ---Sets the soot overload and the ash breakdowns of the particulate filter
 -- @param table vehicle vehicle
 function RMS_Breakdowns.updateParticulateFilterOverload(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local fuelState = spec.fuelState
+    local fuelReading = spec.fuelReading
     local config = RMS_Config.EXHAUST.PARTICULATE_FILTER
-    local breakdownId = "PARTICULATE_FILTER_SOOT_OVERLOAD"
-    local breakdown = spec.activeBreakdowns[breakdownId]
-    local isBlocked = spec.activeEffects.PARTICULATE_FILTER_BLOCKED ~= nil
-    local isOut = spec.activeBreakdowns.PARTICULATE_FILTER_ASH ~= nil or spec.activeBreakdowns.PARTICULATE_FILTER_FAILURE ~= nil
+    local faultId = "PARTICULATE_FILTER_SOOT_OVERLOAD"
+    local breakdown = spec.machineFaults[faultId]
+    local isBlocked = spec.faultEffects.PARTICULATE_FILTER_BLOCKED ~= nil
+    local isOut = spec.machineFaults.PARTICULATE_FILTER_ASH ~= nil or spec.machineFaults.PARTICULATE_FILTER_FAILURE ~= nil
 
-    if fuelState.isFilterOut and not isOut then
+    if fuelReading.isFilterOut and not isOut then
         RMS_Breakdowns.cleanParticulateFilter(vehicle)
     end
-    if (fuelState.isParticulateFilterOverloaded and breakdown == nil) or (fuelState.isParticulateFilterBlocked and not isBlocked) then
+    if (fuelReading.isParticulateFilterOverloaded and breakdown == nil) or (fuelReading.isParticulateFilterBlocked and not isBlocked) then
         -- the ash stays, as after a regeneration
-        fuelState.particulateFilterLevel = fuelState.particulateFilterAsh
+        fuelReading.particulateFilterLevel = fuelReading.particulateFilterAsh
     end
-    fuelState.isParticulateFilterBlocked = isBlocked
+    fuelReading.isParticulateFilterBlocked = isBlocked
 
-    local level = fuelState.particulateFilterLevel
+    local level = fuelReading.particulateFilterLevel
     local stage = level >= config.SERVICE_LEVEL and 2 or level >= config.DERATE_LEVEL and 1 or 0
     if stage == 0 then
         if breakdown ~= nil then
-            vehicle:removeBreakdown(breakdownId)
+            vehicle:removeMachineFaults({ faultId })
         end
     elseif breakdown == nil then
-        vehicle:addBreakdown(breakdownId, { stage = stage, isVisible = true })
-    elseif breakdown.stage ~= stage then
-        breakdown.stage = stage
-        vehicle:recalculateAndApplyEffects()
-        RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+        vehicle:addMachineFault(faultId, stage, { isVisible = true })
+    else
+        vehicle:setMachineFaultStage(faultId, stage)
     end
-    fuelState.isParticulateFilterOverloaded = stage > 0
+    fuelReading.isParticulateFilterOverloaded = stage > 0
 
-    if spec.activeBreakdowns.PARTICULATE_FILTER_ASH == nil and fuelState.particulateFilterAsh >= 1 then
-        spec.partAbuse.PARTICULATE_FILTER_ASH = fuelState.particulateFilterOilAsh > 0 and RealisticMechanicalSystems.WARRANTY_ABUSE.oil or nil
-        vehicle:addBreakdown("PARTICULATE_FILTER_ASH", { stage = 1, isVisible = true })
+    if spec.machineFaults.PARTICULATE_FILTER_ASH == nil and fuelReading.particulateFilterAsh >= 1 then
+        spec.partAbuse.PARTICULATE_FILTER_ASH = fuelReading.particulateFilterOilAsh > 0 and RealisticMechanicalSystems.WARRANTY_ABUSE.oil or nil
+        vehicle:addMachineFault("PARTICULATE_FILTER_ASH", 1, { isVisible = true })
         isOut = true
     end
-    fuelState.isFilterOut = isOut
+    fuelReading.isFilterOut = isOut
 end
 
 local getImplementPtoRpm = PowerConsumer.getMaxPtoRpm
@@ -846,7 +844,7 @@ local getImplementPtoRpm = PowerConsumer.getMaxPtoRpm
 -- @return boolean isRunningUp true while it does
 local function getIsRunningUp(vehicle)
     local spec = getLoadedSpec(vehicle)
-    return spec ~= nil and spec.fuelState.isForcedRegeneration and getImplementPtoRpm(vehicle) == 0
+    return spec ~= nil and spec.fuelReading.isForcedRegeneration and getImplementPtoRpm(vehicle) == 0
 end
 
 ---Sets the torque and speed caps of the AdBlue inducement and the full filter, the filter's lifted while the engine runs itself
@@ -858,9 +856,9 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     local config = RMS_Config.EXHAUST
 
     local inducement = nil
-    if spec.activeEffects.SCR_DOSING_FAILURE ~= nil then
+    if spec.faultEffects.SCR_DOSING_FAILURE ~= nil then
         inducement = config.SCR_INDUCEMENT.DOSING
-    elseif spec.activeEffects.NOX_MONITORING_FAILURE ~= nil then
+    elseif spec.faultEffects.NOX_MONITORING_FAILURE ~= nil then
         inducement = config.SCR_INDUCEMENT.MONITORING
     end
 
@@ -883,7 +881,7 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     local torqueCap = spec.engineTorqueCap
     spec.engineTorqueCap = targetTorque < torqueCap and math.max(torqueCap - torqueStep, targetTorque) or targetTorque
 
-    if spec.fuelState.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL and not getIsRunningUp(vehicle) then
+    if spec.fuelReading.particulateFilterLevel >= config.PARTICULATE_FILTER.DERATE_LEVEL and not getIsRunningUp(vehicle) then
         rpmCap = math.min(rpmCap or math.huge, config.PARTICULATE_FILTER.DERATE_RPM)
     end
     local isChanged = spec.engineTorqueCap ~= torqueCap or rpmCap ~= spec.engineRpmCap
@@ -912,7 +910,7 @@ end
 -- @param table vehicle vehicle
 -- @return float rpm engine speed (rpm)
 function RMS_Breakdowns.getImplementHeldRpm(vehicle)
-    local motor = vehicle:getMotor()
+    local motor = vehicle.spec_motorized.motor
     return getIsRunningUp(vehicle) and motor.minRpm or motor:getRequiredMotorRpmRange()
 end
 
@@ -921,7 +919,7 @@ PowerConsumer.getMaxPtoRpm = Utils.overwrittenFunction(PowerConsumer.getMaxPtoRp
     if not getIsRunningUp(vehicle) then
         return superFunc(vehicle)
     end
-    local motor = vehicle:getMotor()
+    local motor = vehicle.spec_motorized.motor
     -- the AdBlue speed cap stays, below its ramp where the engine still has all its torque
     local rpm = motor.maxRpm * RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_RPM_SHARE
     return math.min(rpm, (vehicle.spec_RealisticMechanicalSystems.engineRpmCap or math.huge) - RPM_CAP_RAMP)
@@ -934,7 +932,7 @@ VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTor
     local vehicle = self.vehicle
     local spec = getLoadedSpec(vehicle)
     if spec ~= nil then
-        local effect = spec.activeEffects.ENGINE_TORQUE_MODIFIER
+        local effect = spec.faultEffects.ENGINE_TORQUE_CHANGE
         if effect ~= nil then
             torque = torque * math.max((1 + effect.value), 0.2)
         end
@@ -982,7 +980,7 @@ VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(Vehi
         return superFunc(self, curGear, gears, gearSign, ...)
     end)
 
-RMS_Breakdowns.EffectApplicators.FUEL_CONSUMPTION_MODIFIER = {
+RMS_Breakdowns.EFFECT_HANDLERS.FUEL_CONSUMPTION_CHANGE = {
 }
 
 ---Burns the fuel a breakdown wastes, a remapped or limited engine at stock load
@@ -992,7 +990,7 @@ RMS_Breakdowns.EffectApplicators.FUEL_CONSUMPTION_MODIFIER = {
 -- @param float accInput accelerator input
 -- @return any ... what the game's function returns, on a machine RMS leaves alone
 function RMS_Breakdowns.updateConsumersOverwrite(vehicle, superFunc, dt, accInput)
-    local waste = vehicle.spec_RealisticMechanicalSystems.activeEffects.FUEL_CONSUMPTION_MODIFIER
+    local waste = vehicle.spec_RealisticMechanicalSystems.faultEffects.FUEL_CONSUMPTION_CHANGE
     local adBlue, diesel = RMS_AdBlue.getConsumers(vehicle)
     if adBlue == nil and waste == nil and RMS_EngineRemap.getStockLoad(vehicle, 1) == 1 then
         return superFunc(vehicle, dt, accInput)
@@ -1027,7 +1025,7 @@ function RMS_Breakdowns.updateConsumersOverwrite(vehicle, superFunc, dt, accInpu
 end
 
 -- a worn clutch takes longer to bite, the game slipping it meanwhile
-RMS_Breakdowns.EffectApplicators.TRANSMISSION_SLIP_EFFECT = {
+RMS_Breakdowns.EFFECT_HANDLERS.TRANSMISSION_SLIP_SYMPTOM = {
     apply = function(vehicle, effect)
         local spec, motor = vehicle.spec_RealisticMechanicalSystems, vehicle:getMotor()
         spec.stockClutchSlippingTime = spec.stockClutchSlippingTime or motor.clutchSlippingTime
@@ -1041,8 +1039,8 @@ RMS_Breakdowns.EffectApplicators.TRANSMISSION_SLIP_EFFECT = {
     end
 }
 
-RMS_Breakdowns.EffectApplicators.CVT_SLIP_EFFECT = {}
-RMS_Breakdowns.EffectApplicators.CVT_MAX_RATIO_MODIFIER = {}
+RMS_Breakdowns.EFFECT_HANDLERS.CVT_SLIP_SYMPTOM = {}
+RMS_Breakdowns.EFFECT_HANDLERS.CVT_MAX_RATIO_CHANGE = {}
 
 local TRANSMISSION_SLIP_CONVERGENCE_PER_SECOND = 0.9
 local TRANSMISSION_SLIP_RESUME_GAP_SECONDS = 0.25
@@ -1097,7 +1095,7 @@ local function getVariatorSlip(motor, spec, slip, minRatio, maxRatio)
     if minRatio == 0 or maxRatio == 0 or speedFactor >= 0.5 then
         return minRatio, false
     end
-    local decayPerSecond = 0.01 / slip * math.max(speedFactor, 0.1) / (RMS_Utils.getMotorLoad(vehicle) + 0.2)
+    local decayPerSecond = 0.01 / slip * math.max(speedFactor, 0.1) / (RMS_Utils.getEngineLoadShare(vehicle) + 0.2)
         / (vehicle:getTotalMass() / vehicle:getTotalMass(true))
     local acceleration = math.clamp(motor.motorRotAccelerationSmoothed / math.max(motor.motorRotationAccelerationLimit, 0.000001), 0, 1)
     if acceleration < lastAcceleration then
@@ -1137,7 +1135,10 @@ local function getDroopRatio(motor, spec, minRatio, maxRatio)
     return minRatio, spec.droopRatio * math.sign(maxRatio)
 end
 
--- a ratio a hundred times longer leaves the wheels no drive at all
+-- a ratio that long leaves the wheels no drive at all
+local NO_DRIVE_FACTOR = 100
+local PRESSURE_DROP_FACTOR = 1.5
+
 VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinMaxGearRatio, function(self, superFunc)
     local minRatio, maxRatio = superFunc(self)
     local vehicle = self.vehicle
@@ -1145,52 +1146,52 @@ VehicleMotor.getMinMaxGearRatio = Utils.overwrittenFunction(VehicleMotor.getMinM
     if spec == nil then
         return minRatio, maxRatio
     end
-    local effects = spec.activeEffects
+    local effects = spec.faultEffects
 
     local isDriven = vehicle.isServer and self.lastAcceleratorPedal ~= 0
-    local clutchSlip = effects.TRANSMISSION_SLIP_EFFECT
+    local clutchSlip = effects.TRANSMISSION_SLIP_SYMPTOM
     if clutchSlip ~= nil then
         if clutchSlip.value >= 1 then
             if isDriven then
-                RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_EFFECT")
+                RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_SYMPTOM")
             end
-            return minRatio * 100, maxRatio * 100
+            return minRatio * NO_DRIVE_FACTOR, maxRatio * NO_DRIVE_FACTOR
         end
         local slip = getClutchSlip(self, spec, clutchSlip.value, minRatio)
         -- the ratio the wheels get against the one asked, below its limit
         if isDriven and 1 / (1 + slip) < RMS_Config.DIAGNOSTIC.SLIP_LIMIT_RATIO then
-            RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_EFFECT")
+            RMS_Breakdowns.setEffectSeen(vehicle, "TRANSMISSION_SLIP_SYMPTOM")
         end
         minRatio, maxRatio = minRatio * (1 + slip), maxRatio * (1 + slip)
     end
 
     local isVariatorSlipping = false
-    local variatorSlip = effects.CVT_SLIP_EFFECT
+    local variatorSlip = effects.CVT_SLIP_SYMPTOM
     if variatorSlip ~= nil and self.minForwardGearRatio ~= nil then
         if variatorSlip.value >= 1 then
             if isDriven then
-                RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_EFFECT")
+                RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_SYMPTOM")
             end
-            return minRatio * 100, maxRatio * 100
+            return minRatio * NO_DRIVE_FACTOR, maxRatio * NO_DRIVE_FACTOR
         end
         minRatio, isVariatorSlipping = getVariatorSlip(self, spec, variatorSlip.value, minRatio, maxRatio)
         if isVariatorSlipping and isDriven then
-            RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_EFFECT")
+            RMS_Breakdowns.setEffectSeen(vehicle, "CVT_SLIP_SYMPTOM")
         end
     end
 
-    local longRatio = effects.CVT_MAX_RATIO_MODIFIER
+    local longRatio = effects.CVT_MAX_RATIO_CHANGE
     local speedFactor = math.min(vehicle:getLastSpeed() / (self:getMaximumForwardSpeed() * 3.6 / 2), 1)
     if longRatio ~= nil and self.minForwardGearRatio ~= nil and not isVariatorSlipping and speedFactor > 0.5 then
         minRatio = minRatio + minRatio * longRatio.value * speedFactor
     end
 
-    local pressureDrop = spec.effectStates.CVT_PRESSURE_DROP_CHANCE
+    local pressureDrop = spec.effectStates.CVT_PRESSURE_DROP_ODDS
     if pressureDrop ~= nil and pressureDrop.timer > 0 then
-        minRatio = minRatio * 1.5
+        minRatio = minRatio * PRESSURE_DROP_FACTOR
     end
 
-    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricVehicle and not RMS_Utils.hasCVTAddon(vehicle) then
+    if self.minForwardGearRatio ~= nil and not isVariatorSlipping and not spec.isElectricMachine and not RMS_Utils.hasAddonGearbox(vehicle) then
         return getDroopRatio(self, spec, minRatio, maxRatio)
     end
     return minRatio, maxRatio
@@ -1200,40 +1201,40 @@ end)
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updatePowershiftEngagement(vehicle, dt)
-    local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
+    local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
     if engagement.status ~= "DELAYED" or not vehicle:getIsMotorStarted() then
         return
     end
     local spec = vehicle.spec_RealisticMechanicalSystems
     engagement.timer = engagement.timer + dt
-    if engagement.timer > spec.activeEffects.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT.value * 1000 then
+    if engagement.timer > spec.faultEffects.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM.value * 1000 then
         engagement.status = "ENGAGING"
         vehicle:getMotor():applyTargetGear()
         engagement.status = "IDLE"
         RMS_SoundManager.playSample(spec.samples.powershiftClunk)
-        RMS_EffectSyncEvent.send(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", "CLUNK")
+        RMS_EffectSyncEvent.send(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", "CLUNK")
     end
 end
 
-RMS_Breakdowns.EffectApplicators.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT", updatePowershiftEngagement) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT") end
+RMS_Breakdowns.EFFECT_HANDLERS.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", updatePowershiftEngagement) end,
+    remove = function(vehicle) stopFrameUpdate(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM") end
 }
 
 -- a worn pack engages each gear late, or never at the end of its life
 VehicleMotor.applyTargetGear = Utils.overwrittenFunction(VehicleMotor.applyTargetGear, function(self, superFunc)
     local vehicle = self.vehicle
     local spec = getLoadedSpec(vehicle)
-    local effect = spec ~= nil and spec.activeEffects.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT or nil
+    local effect = spec ~= nil and spec.faultEffects.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM or nil
     if effect == nil then
         return superFunc(self)
     end
-    local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
+    local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
     if engagement.status == "ENGAGING" then
         return superFunc(self)
     end
     if vehicle.isServer then
-        RMS_Breakdowns.setEffectSeen(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
+        RMS_Breakdowns.setEffectSeen(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
     end
     if effect.value >= 1 then
         self.targetGear = self.previousGear
@@ -1283,14 +1284,14 @@ end
 
 ---Returns the active breakdown carrying an effect
 -- @param table spec RMS specialization of the vehicle
--- @param string effectId effect
+-- @param string effectKey effect
 -- @return table? breakdown state of the breakdown, nil without one
-function RMS_Breakdowns.getBreakdownCarryingEffect(spec, effectId)
-    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
+function RMS_Breakdowns.getBreakdownCarryingEffect(spec, effectKey)
+    for faultId, breakdown in pairs(spec.machineFaults) do
         if breakdown.isActive then
-            local stageData = RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage]
-            for _, effectData in ipairs(RMS_Utils.getBranchItems(stageData.effects, breakdown)) do
-                if effectData.id == effectId then
+            local stage = RMS_Breakdowns.DEFINITIONS[faultId].stages[breakdown.stage]
+            for _, effectData in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
+                if effectData.id == effectKey then
                     return breakdown
                 end
             end
@@ -1301,21 +1302,21 @@ end
 
 ---Marks the breakdowns carrying an effect as seen by their controller, from the stage their lamp lights, on the server
 -- @param table vehicle root vehicle
--- @param string effectId effect that happened
-function RMS_Breakdowns.setEffectSeen(vehicle, effectId)
+-- @param string effectKey effect that happened
+function RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
     if vehicle:getMotorState() == MotorState.OFF then
         return
     end
     local spec = vehicle.spec_RealisticMechanicalSystems
-    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
-        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
+    for faultId, breakdown in pairs(spec.machineFaults) do
+        local definition = RMS_Breakdowns.DEFINITIONS[faultId]
         local stage = definition.stages[breakdown.stage]
-        if definition.seenBy == "event" and breakdown.isActive and not spec.seenBreakdowns[breakdownId]
+        if definition.seenBy == "event" and breakdown.isActive and not spec.seenBreakdowns[faultId]
             and #RMS_Utils.getBranchItems(stage.indicators, breakdown) > 0
-            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
+            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, faultId, breakdown) then
             for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
-                if effect.id == effectId then
-                    spec.seenBreakdowns[breakdownId] = true
+                if effect.id == effectKey then
+                    spec.seenBreakdowns[faultId] = true
                 end
             end
         end
@@ -1324,13 +1325,13 @@ end
 
 ---Finds the function a valve fault hits, drawn once and found again on a new chain
 -- @param table vehicle vehicle
--- @param string effectName effect
-local function updateHydraulicTarget(vehicle, effectName)
-    local breakdown = RMS_Breakdowns.getBreakdownCarryingEffect(vehicle.spec_RealisticMechanicalSystems, effectName)
+-- @param string effectKey effect
+local function updateHydraulicTarget(vehicle, effectKey)
+    local breakdown = RMS_Breakdowns.getBreakdownCarryingEffect(vehicle.spec_RealisticMechanicalSystems, effectKey)
     if breakdown == nil then
         return
     end
-    local state = getEffectState(vehicle, effectName)
+    local state = getEffectState(vehicle, effectKey)
     local hash = vehicle:getChildVehicleHash()
     if state.hash == hash and state.index == breakdown.effectTargetIndex and state.index ~= 0 then
         return
@@ -1347,37 +1348,37 @@ end
 
 ---Returns the function a valve fault hits
 -- @param table spec RMS specialization of the vehicle
--- @param string effectName effect
+-- @param string effectKey effect
 -- @return table? target lift joint or moving tool, nil without one
-local function getHydraulicTarget(spec, effectName)
-    local state = spec.activeEffects[effectName] ~= nil and spec.effectStates[effectName] or nil
+local function getHydraulicTarget(spec, effectKey)
+    local state = spec.faultEffects[effectKey] ~= nil and spec.effectStates[effectKey] or nil
     return state ~= nil and state.target or nil
 end
 
----Creates the applicator of a valve fault on one function
--- @param string effectName effect
--- @return table applicator apply and remove
-local function createHydraulicTargetApplicator(effectName)
+---Creates the handler of a valve fault on one function
+-- @param string effectKey effect
+-- @return table handler apply and remove
+local function newHydraulicTargetHandler(effectKey)
     ---Finds the function the fault hits
     -- @param table vehicle vehicle
     local function update(vehicle)
-        updateHydraulicTarget(vehicle, effectName)
+        updateHydraulicTarget(vehicle, effectKey)
     end
     return {
         apply = function(vehicle)
-            startFrameUpdate(vehicle, effectName, update)
+            startFrameUpdate(vehicle, effectKey, update)
             update(vehicle)
         end,
-        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
     }
 end
 
-RMS_Breakdowns.EffectApplicators.HYDRAULIC_SPEED_MODIFIER = {}
-RMS_Breakdowns.EffectApplicators.LOADER_CONTROL_EFFECT = {}
-RMS_Breakdowns.EffectApplicators.LIFT_CONTROL_FAILURE = {}
-RMS_Breakdowns.EffectApplicators.HYDRAULIC_FUNCTION_ERRATIC_EFFECT = createHydraulicTargetApplicator("HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
-RMS_Breakdowns.EffectApplicators.HYDRAULIC_FUNCTION_BLOCKED_EFFECT = createHydraulicTargetApplicator("HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
-RMS_Breakdowns.EffectApplicators.ARMREST_FUNCTION_BLOCKED = createHydraulicTargetApplicator("ARMREST_FUNCTION_BLOCKED")
+RMS_Breakdowns.EFFECT_HANDLERS.HYDRAULIC_SPEED_CHANGE = {}
+RMS_Breakdowns.EFFECT_HANDLERS.LOADER_CONTROL_SYMPTOM = {}
+RMS_Breakdowns.EFFECT_HANDLERS.LIFT_CONTROL_FAILURE = {}
+RMS_Breakdowns.EFFECT_HANDLERS.HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM = newHydraulicTargetHandler("HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM")
+RMS_Breakdowns.EFFECT_HANDLERS.HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM = newHydraulicTargetHandler("HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM")
+RMS_Breakdowns.EFFECT_HANDLERS.ARMREST_FUNCTION_BLOCKED = newHydraulicTargetHandler("ARMREST_FUNCTION_BLOCKED")
 
 ---Scales the damping of the cab, suspensionParameters[axis] being {spring, damping}
 -- @param table vehicle vehicle
@@ -1394,7 +1395,7 @@ local function setCabDamping(vehicle, factor)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.CAB_DAMPING_MODIFIER = {
+RMS_Breakdowns.EFFECT_HANDLERS.CAB_DAMPING_CHANGE = {
     apply = function(vehicle, effect) setCabDamping(vehicle, 1 + effect.value) end,
     remove = function(vehicle) setCabDamping(vehicle, 1) end
 }
@@ -1433,10 +1434,10 @@ end
 -- @param table vehicle vehicle
 -- @return float share 0 level, 1 on its stops
 local function getFrontAxleSettleShare(vehicle)
-    local settled = vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_SETTLED
+    local settled = vehicle.spec_RealisticMechanicalSystems.faultEffects.FRONT_SUSPENSION_SETTLED
     if settled == nil then
         return 0
-    elseif settled.extraData == nil or not settled.extraData.whileParked then
+    elseif settled.parameters == nil or not settled.parameters.whileParked then
         return 1
     end
     return getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED").appliedShare or 0
@@ -1450,13 +1451,13 @@ function RMS_Breakdowns.getFrontAxleState(vehicle)
     if share > 0 then
         return string.format("settled %.0f%%", share * 100)
     end
-    return vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_LOCKED ~= nil and "locked" or "free"
+    return vehicle.spec_RealisticMechanicalSystems.faultEffects.FRONT_SUSPENSION_LOCKED ~= nil and "locked" or "free"
 end
 
 ---Gives the front wheels the suspension of a front axle fault: locked as the rear axle, or settled on its stops
 -- @param table vehicle vehicle
 local function refreshFrontSuspension(vehicle)
-    local isLocked = vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_LOCKED ~= nil
+    local isLocked = vehicle.spec_RealisticMechanicalSystems.faultEffects.FRONT_SUSPENSION_LOCKED ~= nil
     local settleShare = getFrontAxleSettleShare(vehicle)
     local rearTravel, rearStiffness = getRearSuspension(vehicle)
     local middleZ = getAxlesMiddle(vehicle)
@@ -1518,7 +1519,7 @@ end
 function RMS_Breakdowns.setFrontAxleLeakShare(vehicle, share)
     local spec = vehicle.spec_RealisticMechanicalSystems
     spec.frontAxleLeakShare = share
-    if spec.activeEffects ~= nil and spec.activeEffects.FRONT_SUSPENSION_SETTLED ~= nil then
+    if spec.faultEffects ~= nil and spec.faultEffects.FRONT_SUSPENSION_SETTLED ~= nil then
         local state = getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED")
         if state.appliedShare ~= share then
             state.appliedShare = share
@@ -1537,9 +1538,9 @@ end
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateSettledFrontAxle(vehicle, dt)
-    local settled = vehicle.spec_RealisticMechanicalSystems.activeEffects.FRONT_SUSPENSION_SETTLED
+    local settled = vehicle.spec_RealisticMechanicalSystems.faultEffects.FRONT_SUSPENSION_SETTLED
     -- past the slow leak the axle stays on its stops: nothing more to compute
-    if not vehicle.isServer or settled == nil or settled.extraData == nil or not settled.extraData.whileParked then
+    if not vehicle.isServer or settled == nil or settled.parameters == nil or not settled.parameters.whileParked then
         return
     end
     local state = getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED")
@@ -1560,8 +1561,8 @@ local function updateSettledFrontAxle(vehicle, dt)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.FRONT_SUSPENSION_LOCKED = { apply = refreshFrontSuspension, remove = refreshFrontSuspension }
-RMS_Breakdowns.EffectApplicators.FRONT_SUSPENSION_SETTLED = {
+RMS_Breakdowns.EFFECT_HANDLERS.FRONT_SUSPENSION_LOCKED = { apply = refreshFrontSuspension, remove = refreshFrontSuspension }
+RMS_Breakdowns.EFFECT_HANDLERS.FRONT_SUSPENSION_SETTLED = {
     apply = function(vehicle, _, _, noSideNotifications)
         local state = getEffectState(vehicle, "FRONT_SUSPENSION_SETTLED")
         if not vehicle.isServer then
@@ -1652,7 +1653,7 @@ end
 -- @param float dt time of the step (ms)
 local function updateHoldDrift(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local breakdown = RMS_Breakdowns.getBreakdownCarryingEffect(spec, "HYDRAULIC_HOLD_DRIFT_EFFECT")
+    local breakdown = RMS_Breakdowns.getBreakdownCarryingEffect(spec, "HYDRAULIC_HOLD_DRIFT_SYMPTOM")
     local attacherSpec = vehicle.spec_attacherJoints
     if not vehicle.isServer or breakdown == nil or attacherSpec == nil then
         return
@@ -1669,16 +1670,16 @@ local function updateHoldDrift(vehicle, dt)
         RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
     end
 
-    local state = getEffectState(vehicle, "HYDRAULIC_HOLD_DRIFT_EFFECT")
-    local drift = spec.activeEffects.HYDRAULIC_HOLD_DRIFT_EFFECT.value
+    local state = getEffectState(vehicle, "HYDRAULIC_HOLD_DRIFT_SYMPTOM")
+    local drift = spec.faultEffects.HYDRAULIC_HOLD_DRIFT_SYMPTOM.value
     local kept = {}
     for index, implement in ipairs(lifts) do
         local joint = attacherSpec.attacherJoints[implement.jointDescIndex]
         if index == breakdown.effectTargetIndex and not joint.moveDown and not getIsFoldedAway(implement.object) then
             local sag = state.sags[joint]
-            local massRatio = getHydraulicMassRatio(vehicle, spec.hydraulicLiftMassByJoint[joint] or 0)
-            if sag == nil and massRatio > 0 then
-                sag = { top = joint.upperAlpha, share = math.max(drift * massRatio, 0.01) }
+            local loadShare = getHydraulicMassRatio(vehicle, spec.hydraulicLiftMassByJoint[joint] or 0)
+            if sag == nil and loadShare > 0 then
+                sag = { top = joint.upperAlpha, share = math.max(drift * loadShare, 0.01) }
             end
             if sag ~= nil then
                 local step = math.abs(joint.lowerAlpha - sag.top) * sag.share * dt / getStockMoveDefaultTime(joint)
@@ -1696,16 +1697,16 @@ local function updateHoldDrift(vehicle, dt)
     restoreLiftRanges(state, kept)
 end
 
-RMS_Breakdowns.EffectApplicators.HYDRAULIC_HOLD_DRIFT_EFFECT = {
+RMS_Breakdowns.EFFECT_HANDLERS.HYDRAULIC_HOLD_DRIFT_SYMPTOM = {
     apply = function(vehicle)
-        local state = getEffectState(vehicle, "HYDRAULIC_HOLD_DRIFT_EFFECT")
+        local state = getEffectState(vehicle, "HYDRAULIC_HOLD_DRIFT_SYMPTOM")
         state.sags = state.sags or {}
-        startFrameUpdate(vehicle, "HYDRAULIC_HOLD_DRIFT_EFFECT", updateHoldDrift)
+        startFrameUpdate(vehicle, "HYDRAULIC_HOLD_DRIFT_SYMPTOM", updateHoldDrift)
     end,
 
     remove = function(vehicle)
-        restoreLiftRanges(getEffectState(vehicle, "HYDRAULIC_HOLD_DRIFT_EFFECT"), {})
-        stopFrameUpdate(vehicle, "HYDRAULIC_HOLD_DRIFT_EFFECT")
+        restoreLiftRanges(getEffectState(vehicle, "HYDRAULIC_HOLD_DRIFT_SYMPTOM"), {})
+        stopFrameUpdate(vehicle, "HYDRAULIC_HOLD_DRIFT_SYMPTOM")
     end
 }
 
@@ -1714,7 +1715,7 @@ RMS_Breakdowns.EffectApplicators.HYDRAULIC_HOLD_DRIFT_EFFECT = {
 -- @param table effects active effects
 -- @return float share share of the speed
 local function getHydraulicSpeedShare(vehicle, effects)
-    local pump = effects.HYDRAULIC_SPEED_MODIFIER
+    local pump = effects.HYDRAULIC_SPEED_CHANGE
     return math.max(1 + RMS_Fluids.getHydraulicSpeedModifier(vehicle, pump ~= nil and pump.value or 0), 0)
 end
 
@@ -1734,10 +1735,10 @@ end
 ---Marks the valve fault of a function as seen when the function is worked, on the server
 -- @param table rootVehicle root vehicle
 -- @param boolean isWorked true while the function hit is worked
--- @param string effectId effect of the valve fault
-local function setHydraulicTargetSeen(rootVehicle, isWorked, effectId)
+-- @param string effectKey effect of the valve fault
+local function setHydraulicTargetSeen(rootVehicle, isWorked, effectKey)
     if isWorked and rootVehicle.isServer then
-        RMS_Breakdowns.setEffectSeen(rootVehicle, effectId)
+        RMS_Breakdowns.setEffectSeen(rootVehicle, effectKey)
     end
 end
 
@@ -1757,17 +1758,17 @@ local function getLiftJointShare(joint, faults)
 end
 
 ---
-function RMS_Breakdowns.applyHydraulicDamageToAttacher(self, superFunc, dt, ...)
+function RMS_Breakdowns.slowImplementLifts(self, superFunc, dt, ...)
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
     local faults
     if spec ~= nil then
-        local effects = spec.activeEffects
+        local effects = spec.faultEffects
         faults = { raise = getHydraulicSpeedShare(rootVehicle, effects),
-            isLiftFailed = effects.LIFT_CONTROL_FAILURE ~= nil, blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT"),
+            isLiftFailed = effects.LIFT_CONTROL_FAILURE ~= nil, blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM"),
             armrestBlocked = getHydraulicTarget(spec, "ARMREST_FUNCTION_BLOCKED"),
-            erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT"),
-            erraticShare = getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT) }
+            erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM"),
+            erraticShare = getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM) }
     end
 
     local attacherSpec = self.spec_attacherJoints
@@ -1791,7 +1792,7 @@ function RMS_Breakdowns.applyHydraulicDamageToAttacher(self, superFunc, dt, ...)
             end
         end
     end
-    return superFunc(self, dt, ...)
+    superFunc(self, dt, ...)
 end
 
 ---Marks the valve fault of a lift as seen when the driver works the lift
@@ -1807,8 +1808,8 @@ function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDo
     local joint = self.spec_attacherJoints.attacherJoints[jointDescIndex]
     if spec ~= nil and joint ~= nil then
         local isWorked = joint.allowsLowering and joint.moveDown ~= moveDown
-        for _, effectId in ipairs({ "HYDRAULIC_FUNCTION_ERRATIC_EFFECT", "HYDRAULIC_FUNCTION_BLOCKED_EFFECT", "ARMREST_FUNCTION_BLOCKED" }) do
-            setHydraulicTargetSeen(rootVehicle, isWorked and joint == getHydraulicTarget(spec, effectId), effectId)
+        for _, effectKey in ipairs({ "HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM", "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM", "ARMREST_FUNCTION_BLOCKED" }) do
+            setHydraulicTargetSeen(rootVehicle, isWorked and joint == getHydraulicTarget(spec, effectKey), effectKey)
         end
     end
     return superFunc(self, jointDescIndex, moveDown, ...)
@@ -1819,31 +1820,31 @@ end
 -- @param function superFunc original function
 -- @param float dt time since the last call (ms)
 -- @param any ... further arguments of the game's function
--- @return any result what the game's function returns
-function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ...)
+function RMS_Breakdowns.slowMovingTools(self, superFunc, dt, ...)
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
     if spec == nil then
-        return superFunc(self, dt, ...)
+        superFunc(self, dt, ...)
+        return
     end
 
-    local effects = spec.activeEffects
+    local effects = spec.faultEffects
     local speed = getHydraulicSpeedShare(rootVehicle, effects)
-    local erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
-    local blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
+    local erratic = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM")
+    local blocked = getHydraulicTarget(spec, "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM")
     local armrestBlocked = getHydraulicTarget(spec, "ARMREST_FUNCTION_BLOCKED")
-    local loader = effects.LOADER_CONTROL_EFFECT
+    local loader = effects.LOADER_CONTROL_SYMPTOM
     local stockSpeeds = {}
     for _, tool in ipairs(self.spec_cylindered.movingTools) do
         if RMS_Utils.getIsHydraulicMovingTool(tool) then
             local share = speed
             if tool == erratic then
-                share = share * getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_EFFECT)
-                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_ERRATIC_EFFECT")
+                share = share * getErraticShare(effects.HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM)
+                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_ERRATIC_SYMPTOM")
             end
             if tool == blocked then
                 share = 0
-                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_BLOCKED_EFFECT")
+                setHydraulicTargetSeen(rootVehicle, tool.move ~= 0, "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM")
             end
             if tool == armrestBlocked then
                 share = 0
@@ -1860,36 +1861,32 @@ function RMS_Breakdowns.applyHydraulicDamageToCylindered(self, superFunc, dt, ..
         end
     end
 
-    local result = superFunc(self, dt, ...)
+    superFunc(self, dt, ...)
 
     for tool, speeds in pairs(stockSpeeds) do
         tool.rotSpeed, tool.transSpeed, tool.animSpeed = speeds[1], speeds[2], speeds[3]
     end
-    return result
 end
 
 ---
-function RMS_Breakdowns.applyHydraulicDamageToAttacherJointControl(self, superFunc, dt, ...)
-    local rootVehicle = self:getRootVehicle()
-    local spec = getLoadedSpec(rootVehicle)
+function RMS_Breakdowns.slowJointControl(self, superFunc, dt, ...)
     local controlSpec = self.spec_attacherJointControl
     local joint = controlSpec.jointDesc
-    if joint == nil then
-        return superFunc(self, dt, ...)
-    end
-    setJointSpeedShare(joint, spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.activeEffects) or 1, self)
-    if controlSpec.heightTargetAlpha ~= -1 then
+    if joint ~= nil then
+        local rootVehicle = self:getRootVehicle()
+        local spec = getLoadedSpec(rootVehicle)
+        setJointSpeedShare(joint, spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.faultEffects) or 1, self)
         local range = math.abs(joint.upperAlpha - joint.lowerAlpha)
         if range == 0 then
             -- no height left to move to
             controlSpec.heightTargetAlpha = -1
-        elseif not (joint.moveTime > 0) then
+        elseif controlSpec.heightTargetAlpha ~= -1 and not (joint.moveTime > 0) then
             -- the game divides the height step by this time
             local entry = slowedJoints[joint]
             joint.moveTime = getSlowedTime(getStockMoveDefaultTime(joint) * range, entry ~= nil and entry.share or 1)
         end
     end
-    return superFunc(self, dt, ...)
+    superFunc(self, dt, ...)
 end
 
 ---Spaces the blows of a hydraulic hammer by the pump faults
@@ -1897,10 +1894,10 @@ end
 -- @param function superFunc original function
 -- @param any ... arguments of the game's function
 -- @return any result what the game's function returns, false without pump
-function RMS_Breakdowns.applyHydraulicDamageToHammer(self, superFunc, ...)
+function RMS_Breakdowns.slowHammer(self, superFunc, ...)
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
-    local share = spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.activeEffects) or 1
+    local share = spec ~= nil and getHydraulicSpeedShare(rootVehicle, spec.faultEffects) or 1
     if share == 1 then
         return superFunc(self, ...)
     elseif share <= 0 then
@@ -1915,15 +1912,15 @@ function RMS_Breakdowns.applyHydraulicDamageToHammer(self, superFunc, ...)
     return result
 end
 
-AttacherJoints.onUpdateTick = Utils.overwrittenFunction(AttacherJoints.onUpdateTick, RMS_Breakdowns.applyHydraulicDamageToAttacher)
+AttacherJoints.onUpdateTick = Utils.overwrittenFunction(AttacherJoints.onUpdateTick, RMS_Breakdowns.slowImplementLifts)
 AttacherJoints.setJointMoveDown = Utils.overwrittenFunction(AttacherJoints.setJointMoveDown, RMS_Breakdowns.setJointMoveDown)
-Cylindered.onUpdate = Utils.overwrittenFunction(Cylindered.onUpdate, RMS_Breakdowns.applyHydraulicDamageToCylindered)
+Cylindered.onUpdate = Utils.overwrittenFunction(Cylindered.onUpdate, RMS_Breakdowns.slowMovingTools)
 AttacherJointControl.onUpdate = Utils.overwrittenFunction(AttacherJointControl.onUpdate,
-    RMS_Breakdowns.applyHydraulicDamageToAttacherJointControl)
+    RMS_Breakdowns.slowJointControl)
 HydraulicHammer.hydraulicHammerRaycastCallback = Utils.overwrittenFunction(HydraulicHammer.hydraulicHammerRaycastCallback,
-    RMS_Breakdowns.applyHydraulicDamageToHammer)
+    RMS_Breakdowns.slowHammer)
 
-RMS_Breakdowns.EffectApplicators.MAX_SPEED_MODIFIER = {}
+RMS_Breakdowns.EFFECT_HANDLERS.MAX_SPEED_CHANGE = {}
 
 ---Lowers the speed limit by worn harvest organs and top speed faults
 -- @param table vehicle vehicle
@@ -1937,14 +1934,14 @@ function RMS_Breakdowns.getSpeedLimitOverwrite(vehicle, superFunc, onlyIfWorking
     if spec == nil then
         return speedLimit, doCheckSpeedLimit
     end
-    local effects = spec.activeEffects
+    local effects = spec.faultEffects
 
     local throughput = effects.HARVEST_THROUGHPUT_LIMIT
     if throughput ~= nil and speedLimit < math.huge and vehicle:getIsTurnedOn() then
         speedLimit = speedLimit * (1 - throughput.value)
     end
 
-    local topSpeed = effects.MAX_SPEED_MODIFIER
+    local topSpeed = effects.MAX_SPEED_CHANGE
     if topSpeed ~= nil then
         if speedLimit == math.huge then
             speedLimit = vehicle:getMotor().maxForwardSpeedOrigin * 3.6
@@ -1956,26 +1953,26 @@ end
 
 -- {spec field, value at rest, lowest value}, rest + effect value
 local SPEC_VALUES = {
-    ENGINE_HEAT_MODIFIER = { "extraEngineHeat", 0 },
-    TRANSMISSION_HEAT_MODIFIER = { "extraTransmissionHeat", 0 },
-    HYDRAULIC_HEAT_MODIFIER = { "extraHydraulicHeat", 0 },
-    ELECTRICAL_LEAKAGE_EFFECT = { "circuitLeakageFactor", 0 },
-    ELECTRICAL_CONTACT_RESISTANCE_EFFECT = { "circuitResistanceFactor", 0 },
+    ENGINE_HEAT_CHANGE = { "faultEngineHeat", 0 },
+    TRANSMISSION_HEAT_CHANGE = { "faultGearboxHeat", 0 },
+    HYDRAULIC_HEAT_CHANGE = { "extraHydraulicHeat", 0 },
+    ELECTRICAL_LEAKAGE_SYMPTOM = { "circuitLeakageFactor", 0 },
+    ELECTRICAL_CONTACT_RESISTANCE_SYMPTOM = { "circuitResistanceFactor", 0 },
     COOLANT_LEAK_RATE = { "coolantLeakRate", 0 },
     TRANSMISSION_OIL_LEAK_RATE = { "transmissionOilLeakRate", 0 },
     HYDRAULIC_FLUID_LEAK_RATE = { "hydraulicFluidLeakRate", 0 },
     OIL_PRESSURE_LOSS = { "oilPressureLoss", 0 },
-    THERMOSTAT_HEALTH_MODIFIER = { "thermostatHealth", 1 },
-    RADIATOR_HEALTH_MODIFIER = { "radiatorHealth", 1 },
-    FAN_CLUTCH_MODIFIER = { "fanClutchHealth", 1 },
-    BATTERY_HEALTH_MODIFIER = { "batteryHealth", 1, 0 },
-    ALTERNATOR_HEALTH_MODIFIER = { "alternatorHealth", 1, 0 },
-    STARTER_HEALTH_MODIFIER = { "starterHealth", 1 }
+    THERMOSTAT_HEALTH_CHANGE = { "thermostatShare", 1 },
+    RADIATOR_HEALTH_CHANGE = { "radiatorShare", 1 },
+    FAN_CLUTCH_CHANGE = { "fanClutchShare", 1 },
+    BATTERY_HEALTH_CHANGE = { "batteryShare", 1, 0 },
+    ALTERNATOR_HEALTH_CHANGE = { "alternatorShare", 1, 0 },
+    STARTER_HEALTH_CHANGE = { "starterHealth", 1 }
 }
 
-for effectId, field in pairs(SPEC_VALUES) do
+for effectKey, field in pairs(SPEC_VALUES) do
     local name, rest, lowest = field[1], field[2], field[3] or -math.huge
-    RMS_Breakdowns.EffectApplicators[effectId] = {
+    RMS_Breakdowns.EFFECT_HANDLERS[effectKey] = {
         apply = function(vehicle, effect) vehicle.spec_RealisticMechanicalSystems[name] = math.max(rest + effect.value, lowest) end,
         remove = function(vehicle) vehicle.spec_RealisticMechanicalSystems[name] = rest end
     }
@@ -1989,14 +1986,14 @@ local function setParkBrakeDrag(vehicle, drag)
     RMS_Drivetrain.refreshParkBrakePedal(vehicle)
 end
 
-RMS_Breakdowns.EffectApplicators.PARK_BRAKE_DRAG_EFFECT = {
+RMS_Breakdowns.EFFECT_HANDLERS.PARK_BRAKE_DRAG_SYMPTOM = {
     apply = function(vehicle, effect) setParkBrakeDrag(vehicle, effect.value) end,
     remove = function(vehicle) setParkBrakeDrag(vehicle, 0) end
 }
 
-RMS_Breakdowns.EffectApplicators.THERMOSTAT_STUCK_EFFECT = {
-    apply = function(vehicle, effect) vehicle.spec_RealisticMechanicalSystems.thermostatStuckedPosition = effect.extraData.stuckPosition end,
-    remove = function(vehicle) vehicle.spec_RealisticMechanicalSystems.thermostatStuckedPosition = nil end
+RMS_Breakdowns.EFFECT_HANDLERS.THERMOSTAT_STUCK_SYMPTOM = {
+    apply = function(vehicle, effect) vehicle.spec_RealisticMechanicalSystems.thermostatHeldAt = effect.parameters.stuckPosition end,
+    remove = function(vehicle) vehicle.spec_RealisticMechanicalSystems.thermostatHeldAt = nil end
 }
 
 ---Swings the idle around the stock one, a share of it over a period
@@ -2007,51 +2004,51 @@ RMS_Breakdowns.EffectApplicators.THERMOSTAT_STUCK_EFFECT = {
 local function swingIdle(vehicle, swing, effect, dt)
     swing.timer = swing.timer + dt
     local stockIdle = vehicle.spec_RealisticMechanicalSystems.stockIdleRpm
-    vehicle:getMotor().minRpm = stockIdle * (1 + effect.value * math.sin(2 * math.pi * swing.timer / effect.extraData.period))
+    vehicle:getMotor().minRpm = stockIdle * (1 + effect.value * math.sin(2 * math.pi * swing.timer / effect.parameters.period))
 end
 
 ---Starts an idle swing, the stock idle kept while either swing runs
 -- @param table vehicle vehicle
--- @param string effectName effect
+-- @param string effectKey effect
 -- @param function update update run each step
-local function startIdleSwing(vehicle, effectName, update)
+local function startIdleSwing(vehicle, effectKey, update)
     local spec = vehicle.spec_RealisticMechanicalSystems
     spec.stockIdleRpm = spec.stockIdleRpm or vehicle:getMotor().minRpm
-    startFrameUpdate(vehicle, effectName, update)
+    startFrameUpdate(vehicle, effectKey, update)
 end
 
 ---Stops an idle swing, the stock idle back
 -- @param table vehicle vehicle
--- @param string effectName effect
+-- @param string effectKey effect
 -- @param string otherName effect of the other swing
-local function stopIdleSwing(vehicle, effectName, otherName)
+local function stopIdleSwing(vehicle, effectKey, otherName)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    stopFrameUpdate(vehicle, effectName)
+    stopFrameUpdate(vehicle, effectKey)
     if spec.stockIdleRpm ~= nil then
         vehicle:getMotor().minRpm = spec.stockIdleRpm
     end
-    if spec.activeEffects[otherName] == nil then
+    if spec.faultEffects[otherName] == nil then
         spec.stockIdleRpm = nil
     end
 end
 
----Swings the idle of a standing machine, extraData {period in ms}
+---Swings the idle of a standing machine, parameters {period in ms}
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateIdleHunting(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local swing = getEffectState(vehicle, "IDLE_HUNTING_EFFECT")
+    local swing = getEffectState(vehicle, "IDLE_HUNTING_SYMPTOM")
     if vehicle:getIsMotorStarted() and vehicle:getLastSpeed() < 0.01 then
-        swingIdle(vehicle, swing, spec.activeEffects.IDLE_HUNTING_EFFECT, dt)
+        swingIdle(vehicle, swing, spec.faultEffects.IDLE_HUNTING_SYMPTOM, dt)
     elseif vehicle:getMotor().minRpm ~= spec.stockIdleRpm then
         vehicle:getMotor().minRpm = spec.stockIdleRpm
         swing.timer = 0
     end
 end
 
-RMS_Breakdowns.EffectApplicators.IDLE_HUNTING_EFFECT = {
-    apply = function(vehicle) startIdleSwing(vehicle, "IDLE_HUNTING_EFFECT", updateIdleHunting) end,
-    remove = function(vehicle) stopIdleSwing(vehicle, "IDLE_HUNTING_EFFECT", "GLOW_PLUG_COLD_IDLE_EFFECT") end
+RMS_Breakdowns.EFFECT_HANDLERS.IDLE_HUNTING_SYMPTOM = {
+    apply = function(vehicle) startIdleSwing(vehicle, "IDLE_HUNTING_SYMPTOM", updateIdleHunting) end,
+    remove = function(vehicle) stopIdleSwing(vehicle, "IDLE_HUNTING_SYMPTOM", "GLOW_PLUG_COLD_IDLE_SYMPTOM") end
 }
 
 ---Swings the idle of a cold engine on bad glow plugs, unless the idle already hunts
@@ -2059,11 +2056,11 @@ RMS_Breakdowns.EffectApplicators.IDLE_HUNTING_EFFECT = {
 -- @param float dt time of the step (ms)
 local function updateGlowPlugColdIdle(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local swing = getEffectState(vehicle, "GLOW_PLUG_COLD_IDLE_EFFECT")
-    local isHunting = spec.activeEffects.IDLE_HUNTING_EFFECT ~= nil
-    if spec.preheatColdStartFaultSeverity >= 2 and spec.rawEngineTemperature < RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
+    local swing = getEffectState(vehicle, "GLOW_PLUG_COLD_IDLE_SYMPTOM")
+    local isHunting = spec.faultEffects.IDLE_HUNTING_SYMPTOM ~= nil
+    if spec.preheatColdStartFaultSeverity >= 2 and spec.rawCoolantTemp < RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
         and vehicle:getIsMotorStarted() and vehicle:getLastSpeed() < 0.01 and not isHunting then
-        swingIdle(vehicle, swing, spec.activeEffects.GLOW_PLUG_COLD_IDLE_EFFECT, dt)
+        swingIdle(vehicle, swing, spec.faultEffects.GLOW_PLUG_COLD_IDLE_SYMPTOM, dt)
         return
     end
     swing.timer = 0
@@ -2072,23 +2069,27 @@ local function updateGlowPlugColdIdle(vehicle, dt)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.GLOW_PLUG_COLD_IDLE_EFFECT = {
-    apply = function(vehicle) startIdleSwing(vehicle, "GLOW_PLUG_COLD_IDLE_EFFECT", updateGlowPlugColdIdle) end,
-    remove = function(vehicle) stopIdleSwing(vehicle, "GLOW_PLUG_COLD_IDLE_EFFECT", "IDLE_HUNTING_EFFECT") end
+RMS_Breakdowns.EFFECT_HANDLERS.GLOW_PLUG_COLD_IDLE_SYMPTOM = {
+    apply = function(vehicle) startIdleSwing(vehicle, "GLOW_PLUG_COLD_IDLE_SYMPTOM", updateGlowPlugColdIdle) end,
+    remove = function(vehicle) stopIdleSwing(vehicle, "GLOW_PLUG_COLD_IDLE_SYMPTOM", "IDLE_HUNTING_SYMPTOM") end
 }
+
+---Returns the loops and the volume a sample was loaded with, kept before RMS changes them
+-- @param table sample sample
+-- @return table loaded loops and volumeScale
+local function keepLoadedSample(sample)
+    sample.rmsLoaded = sample.rmsLoaded or { loops = sample.loops, volumeScale = sample.volumeScale }
+    return sample.rmsLoaded
+end
 
 ---Stops a noise and puts its sample back as loaded
 -- @param table sample sample
 local function silenceNoise(sample)
+    local loaded = keepLoadedSample(sample)
     RMS_SoundManager.setSamplePlaying(sample, false, 0, 0)
     RMS_SoundManager.setSampleVolumeOffset(sample, 0)
     RMS_SoundManager.setSamplePitchOffset(sample, 0)
-    if sample.rmsOriginalLoops ~= nil then
-        sample.loops = sample.rmsOriginalLoops
-    end
-    if sample.rmsOriginalVolumeScale ~= nil then
-        sample.volumeScale = sample.rmsOriginalVolumeScale
-    end
+    sample.loops, sample.volumeScale = loaded.loops, loaded.volumeScale
 end
 
 local NOISE_ATTACK_MS = 220
@@ -2108,14 +2109,14 @@ local function easeNoiseGate(noise, target, dt)
     return noise.gate
 end
 
-local KNOCK_RECORDING_RPM = { engineKnocking = 670, pistonSlap = 580, valveTrainNoise = 710, injectorKnock = 1620, highPressurePump = 800 }
-local CRANK_DRIVEN_NOISES = { waterPumpBearing = true, accessoryBelt = true, fanNoice = true, fanBladeImbalance = true,
-    transmissionPump = true, hydraulicPump = true, engineKnocking = true, pistonSlap = true, valveTrainNoise = true,
+local KNOCK_RECORDING_RPM = { engineKnock = 670, pistonSlap = 580, valveClatter = 710, injectorKnock = 1620, highPressurePump = 800 }
+local CRANK_DRIVEN_NOISES = { waterPumpBearing = true, accessoryBelt = true, fanClutchRoar = true, fanBladeImbalance = true,
+    transmissionPump = true, hydraulicPump = true, engineKnock = true, pistonSlap = true, valveClatter = true,
     highPressurePump = true }
 -- {full speed in m/s, pitch at full speed, exponent, pitch of the load}
 local SPEED_PITCH = {
-    wheelHubBearingNoise = { 15.0, 0.12, 1.10, 0.03 },
-    wheelSeizureGrind = { 12.0, 0.06, 1.05, 0.05 },
+    hubBearingRumble = { 15.0, 0.12, 1.10, 0.03 },
+    lockedWheelGrind = { 12.0, 0.06, 1.05, 0.05 },
     trackClatter = { 15.0, 0.08, 1.05, 0.02 },
     trackRoller = { 15.0, 0.12, 1.10, 0.03 },
     gearWhineNoise = { 15.0, 0.12, 1.10, 0.03 },
@@ -2191,31 +2192,30 @@ local function getIsCabBumping(vehicle, noise, dt)
     return noise.loadedFor > 0
 end
 
----Creates the applicator of worn joints knocking while their part moves, louder as they wear
--- @param string effectName effect
+---Creates the handler of worn joints knocking while their part moves, louder as they wear
+-- @param string effectKey effect
 -- @param string sampleName sample
 -- @param function getIsMoving tells whether the part moves
--- @return table applicator apply and remove
-local function createClunkEffectApplicator(effectName, sampleName, getIsMoving)
+-- @return table handler apply and remove
+local function newClunkHandler(effectKey, sampleName, getIsMoving)
     ---Knocks by chance while the part moves
     -- @param table vehicle vehicle
     -- @param float dt time of the step (ms)
     local function update(vehicle, dt)
         local spec = vehicle.spec_RealisticMechanicalSystems
-        local effect, sample = spec.activeEffects[effectName], spec.samples[sampleName]
+        local effect, sample = spec.faultEffects[effectKey], spec.samples[sampleName]
         if sample == nil or not vehicle:getIsMotorStarted() then
             return
         end
-        if getIsMoving(vehicle, getEffectState(vehicle, effectName), dt)
-            and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, CLUNK_MEAN_SECONDS / effect.value / 60) then
-            sample.rmsOriginalVolumeScale = sample.rmsOriginalVolumeScale or sample.volumeScale
-            sample.volumeScale = sample.rmsOriginalVolumeScale * effect.value
+        if getIsMoving(vehicle, getEffectState(vehicle, effectKey), dt)
+            and math.random() < RMS_Utils.getFrameChance(dt, CLUNK_MEAN_SECONDS / effect.value / 60) then
+            sample.volumeScale = keepLoadedSample(sample).volumeScale * effect.value
             RMS_SoundManager.playSample(sample)
         end
     end
     return {
-        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
-        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+        apply = function(vehicle) startFrameUpdate(vehicle, effectKey, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
     }
 end
 
@@ -2238,7 +2238,7 @@ local function getNoisePitch(sampleName, reading, gate)
     local speedPitch = SPEED_PITCH[sampleName]
     if KNOCK_RECORDING_RPM[sampleName] ~= nil then
         return reading.lastRpm / KNOCK_RECORDING_RPM[sampleName] - 1
-    elseif sampleName == "turboWhistle" then
+    elseif sampleName == "turboWhine" then
         local boost = math.clamp((reading.boost - TURBO_BOOST_START) / (1 - TURBO_BOOST_START), 0, 1)
         return (0.20 * boost + 0.16 * (reading.rpm ^ 1.20) * boost + 0.03 * reading.load * boost) * gate
     elseif speedPitch ~= nil then
@@ -2261,8 +2261,8 @@ end
 local function readNoiseCause(vehicle, motor, gateName, crankRpm, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local reading = { dt = dt, lastRpm = math.max(motor:getLastModulatedMotorRpm(), crankRpm),
-        load = math.clamp(RMS_Utils.getMotorLoad(vehicle), 0, 1),
-        boost = math.clamp(motor.lastTurboScale, 0, 1), hot = math.clamp((spec.engineTemperature - 70) / 40, 0, 1),
+        load = math.clamp(RMS_Utils.getEngineLoadShare(vehicle), 0, 1),
+        boost = math.clamp(motor.lastTurboScale, 0, 1), hot = math.clamp((spec.coolantTemp - 70) / 40, 0, 1),
         speed = vehicle:getLastSpeed() / 3.6 }
     local rpm = reading.lastRpm
     if gateName == "pto" then
@@ -2273,12 +2273,12 @@ local function readNoiseCause(vehicle, motor, gateName, crankRpm, dt)
     return reading
 end
 
----Creates the applicator of a worn part sounding while the engine runs, or while the starter turns a part the crankshaft drives, gated by what moves it
--- @param string effectName effect
+---Creates the handler of a worn part sounding while the engine runs, or while the starter turns a part the crankshaft drives, gated by what moves it
+-- @param string effectKey effect
 -- @param string sampleName sample
 -- @param string? gateName gate of the noise, nil while the engine runs
--- @return table applicator apply and remove
-local function createEngineNoiseEffectApplicator(effectName, sampleName, gateName)
+-- @return table handler apply and remove
+local function newEngineNoiseHandler(effectKey, sampleName, gateName)
     ---Plays the noise at the volume and pitch of its cause
     -- @param table vehicle vehicle
     -- @param float dt time of the step (ms)
@@ -2288,7 +2288,7 @@ local function createEngineNoiseEffectApplicator(effectName, sampleName, gateNam
         if sample == nil then
             return
         end
-        local noise = getEffectState(vehicle, effectName)
+        local noise = getEffectState(vehicle, effectKey)
         local crankSpeed = 0
         if CRANK_DRIVEN_NOISES[sampleName] and RMS_Start.getIsCranking(vehicle) then
             crankSpeed = RMS_Electrical.getCrankingSpeed(vehicle)
@@ -2299,9 +2299,9 @@ local function createEngineNoiseEffectApplicator(effectName, sampleName, gateNam
             return
         end
 
-        local motor = vehicle:getMotor()
+        local motor = vehicle.spec_motorized.motor
         local reading = readNoiseCause(vehicle, motor, gateName, RMS_Electrical.getCrankingRpm(vehicle, crankSpeed), dt)
-        local volume = math.clamp(spec.activeEffects[effectName].value, 0, 2)
+        local volume = math.clamp(spec.faultEffects[effectKey].value, 0, 2)
         local gate = 1
         if gateName ~= nil then
             gate = easeNoiseGate(noise, NOISE_GATES[gateName](vehicle, noise, reading), dt)
@@ -2316,64 +2316,62 @@ local function createEngineNoiseEffectApplicator(effectName, sampleName, gateNam
             volume = NOISE_MIN_VOLUME
         end
 
-        sample.rmsOriginalLoops = sample.rmsOriginalLoops or sample.loops
-        sample.rmsOriginalVolumeScale = sample.rmsOriginalVolumeScale or sample.volumeScale
+        sample.volumeScale = keepLoadedSample(sample).volumeScale * volume
         sample.loops = 0
-        sample.volumeScale = sample.rmsOriginalVolumeScale * volume
         RMS_SoundManager.setSamplePlaying(sample, true)
         RMS_SoundManager.setSampleVolumeOffset(sample, 0)
         RMS_SoundManager.setSamplePitchOffset(sample, getNoisePitch(sampleName, reading, gate))
     end
 
     return {
-        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
+        apply = function(vehicle) startFrameUpdate(vehicle, effectKey, update) end,
         remove = function(vehicle)
             local sample = vehicle.spec_RealisticMechanicalSystems.samples[sampleName]
             if sample ~= nil then
                 silenceNoise(sample)
             end
-            stopFrameUpdate(vehicle, effectName)
+            stopFrameUpdate(vehicle, effectKey)
         end
     }
 end
 
 -- effect id, sample, gate: what lets the noise be heard
 for _, noise in ipairs({
-    { "ENGINE_KNOCKING_NOISE_EFFECT", "engineKnocking" },
-    { "VALVE_TRAIN_NOISE_EFFECT", "valveTrainNoise" },
-    { "TURBO_WHISTLE_NOISE_EFFECT", "turboWhistle", "boost" },
-    { "FAN_CLUTCH_NOISE_EFFECT", "fanNoice" },
-    { "FAN_BLADE_NOISE_EFFECT", "fanBladeImbalance" },
-    { "TRACK_CLATTER_NOISE_EFFECT", "trackClatter", "speed" },
-    { "WHEEL_HUB_BEARING_NOISE_EFFECT", "wheelHubBearingNoise", "speed" },
-    { "WHEEL_SEIZURE_GRIND_NOISE_EFFECT", "wheelSeizureGrind", "speed" },
-    { "PTO_BEARING_NOISE_EFFECT", "ptoBearingNoise", "pto" },
-    { "GEAR_WHINE_NOISE_EFFECT", "gearWhineNoise", "speed" },
-    { "GEARBOX_BEARING_NOISE_EFFECT", "gearboxBearingNoise", "speed" },
-    { "PISTON_SLAP_NOISE_EFFECT", "pistonSlap" },
-    { "INJECTOR_KNOCK_NOISE_EFFECT", "injectorKnock" },
-    { "HIGH_PRESSURE_PUMP_NOISE_EFFECT", "highPressurePump" },
-    { "BELT_SQUEAL_NOISE_EFFECT", "accessoryBelt" },
-    { "WATER_PUMP_BEARING_NOISE_EFFECT", "waterPumpBearing" },
-    { "TRANSMISSION_PUMP_NOISE_EFFECT", "transmissionPump" },
-    { "HYDROSTATIC_WHINE_NOISE_EFFECT", "hydrostaticWhine", "speed" },
-    { "HYDRAULIC_PUMP_NOISE_EFFECT", "hydraulicPump" },
-    { "COOLANT_STEAM_NOISE_EFFECT", "coolantSteam", "hot" },
-    { "GAS_LEAK_NOISE_EFFECT", "gasLeak" },
-    { "PARK_BRAKE_DRAG_NOISE_EFFECT", "parkBrakeDrag", "speed" },
-    { "STEERING_ORBITROL_NOISE_EFFECT", "steeringOrbitrol", "steer" },
-    { "TRACK_ROLLER_NOISE_EFFECT", "trackRoller", "speed" },
-    { "PTO_SPLINES_NOISE_EFFECT", "ptoSplines", "pto" },
-    { "HARVEST_BEARING_NOISE_EFFECT", "ptoBearingNoise", "harvest" },
-    { "HEADER_BELT_SQUEAL_NOISE_EFFECT", "headerBelt", "harvest" },
-    { "ELECTRIC_MOTOR_BEARING_NOISE_EFFECT", "electricMotorBearing", "speed" }
+    { "ENGINE_KNOCKING_NOISE_SYMPTOM", "engineKnock" },
+    { "VALVE_TRAIN_NOISE_SYMPTOM", "valveClatter" },
+    { "TURBO_WHISTLE_NOISE_SYMPTOM", "turboWhine", "boost" },
+    { "FAN_CLUTCH_NOISE_SYMPTOM", "fanClutchRoar" },
+    { "FAN_BLADE_NOISE_SYMPTOM", "fanBladeImbalance" },
+    { "TRACK_CLATTER_NOISE_SYMPTOM", "trackClatter", "speed" },
+    { "WHEEL_HUB_BEARING_NOISE_SYMPTOM", "hubBearingRumble", "speed" },
+    { "WHEEL_SEIZURE_GRIND_NOISE_SYMPTOM", "lockedWheelGrind", "speed" },
+    { "PTO_BEARING_NOISE_SYMPTOM", "ptoBearingNoise", "pto" },
+    { "GEAR_WHINE_NOISE_SYMPTOM", "gearWhineNoise", "speed" },
+    { "GEARBOX_BEARING_NOISE_SYMPTOM", "gearboxBearingNoise", "speed" },
+    { "PISTON_SLAP_NOISE_SYMPTOM", "pistonSlap" },
+    { "INJECTOR_KNOCK_NOISE_SYMPTOM", "injectorKnock" },
+    { "HIGH_PRESSURE_PUMP_NOISE_SYMPTOM", "highPressurePump" },
+    { "BELT_SQUEAL_NOISE_SYMPTOM", "accessoryBelt" },
+    { "WATER_PUMP_BEARING_NOISE_SYMPTOM", "waterPumpBearing" },
+    { "TRANSMISSION_PUMP_NOISE_SYMPTOM", "transmissionPump" },
+    { "HYDROSTATIC_WHINE_NOISE_SYMPTOM", "hydrostaticWhine", "speed" },
+    { "HYDRAULIC_PUMP_NOISE_SYMPTOM", "hydraulicPump" },
+    { "COOLANT_STEAM_NOISE_SYMPTOM", "coolantSteam", "hot" },
+    { "GAS_LEAK_NOISE_SYMPTOM", "gasLeak" },
+    { "PARK_BRAKE_DRAG_NOISE_SYMPTOM", "parkBrakeDrag", "speed" },
+    { "STEERING_ORBITROL_NOISE_SYMPTOM", "steeringOrbitrol", "steer" },
+    { "TRACK_ROLLER_NOISE_SYMPTOM", "trackRoller", "speed" },
+    { "PTO_SPLINES_NOISE_SYMPTOM", "ptoSplines", "pto" },
+    { "HARVEST_BEARING_NOISE_SYMPTOM", "ptoBearingNoise", "harvest" },
+    { "HEADER_BELT_SQUEAL_NOISE_SYMPTOM", "headerBelt", "harvest" },
+    { "ELECTRIC_MOTOR_BEARING_NOISE_SYMPTOM", "electricMotorBearing", "speed" }
 }) do
-    RMS_Breakdowns.EffectApplicators[noise[1]] = createEngineNoiseEffectApplicator(noise[1], noise[2], noise[3])
+    RMS_Breakdowns.EFFECT_HANDLERS[noise[1]] = newEngineNoiseHandler(noise[1], noise[2], noise[3])
 end
 
 -- circuit = {effect of the pump's faults, sample}
-local AERATION_WHINES = { transmissionOil = { "TRANSMISSION_PUMP_NOISE_EFFECT", "transmissionPump" },
-    hydraulicFluid = { "HYDRAULIC_PUMP_NOISE_EFFECT", "hydraulicPump" } }
+local AERATION_WHINES = { gearboxOil = { "TRANSMISSION_PUMP_NOISE_SYMPTOM", "transmissionPump" },
+    hydraulicOil = { "HYDRAULIC_PUMP_NOISE_SYMPTOM", "hydraulicPump" } }
 local AERATION_WHINE_VOLUME = 0.8
 
 ---Makes a pump whine while it draws air, its faults aside
@@ -2382,13 +2380,11 @@ function RMS_Breakdowns.updateAerationWhines(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     for circuit, whine in pairs(AERATION_WHINES) do
         local sample = spec.samples[whine[2]]
-        if sample ~= nil and spec.activeEffects[whine[1]] == nil then
+        if sample ~= nil and spec.faultEffects[whine[1]] == nil then
             local isWhining = spec.pickupUncovered[circuit] == true and vehicle:getIsMotorStarted()
             if isWhining then
-                sample.rmsOriginalLoops = sample.rmsOriginalLoops or sample.loops
-                sample.rmsOriginalVolumeScale = sample.rmsOriginalVolumeScale or sample.volumeScale
+                sample.volumeScale = keepLoadedSample(sample).volumeScale * AERATION_WHINE_VOLUME
                 sample.loops = 0
-                sample.volumeScale = sample.rmsOriginalVolumeScale * AERATION_WHINE_VOLUME
                 RMS_SoundManager.setSamplePlaying(sample, true)
             elseif spec.aerationWhining[circuit] then
                 silenceNoise(sample)
@@ -2410,7 +2406,7 @@ function RMS_Breakdowns.updateHeaderSlip(vehicle)
     end
     local isSlipping = spec.isHeaderSlipping and vehicle:getIsMotorStarted()
     if isSlipping then
-        sample.rmsOriginalLoops = sample.rmsOriginalLoops or sample.loops
+        keepLoadedSample(sample)
         sample.loops = 0
         RMS_SoundManager.setSamplePlaying(sample, true)
     elseif spec.isHeaderSlipHeard then
@@ -2419,26 +2415,26 @@ function RMS_Breakdowns.updateHeaderSlip(vehicle)
     spec.isHeaderSlipHeard = isSlipping
 end
 
-RMS_Breakdowns.EffectApplicators.STEERING_LINKAGE_NOISE_EFFECT = createClunkEffectApplicator("STEERING_LINKAGE_NOISE_EFFECT",
+RMS_Breakdowns.EFFECT_HANDLERS.STEERING_LINKAGE_NOISE_SYMPTOM = newClunkHandler("STEERING_LINKAGE_NOISE_SYMPTOM",
     "steeringLinkage", getIsSteeringMoving)
-RMS_Breakdowns.EffectApplicators.STEERING_KNUCKLE_NOISE_EFFECT = createClunkEffectApplicator("STEERING_KNUCKLE_NOISE_EFFECT",
+RMS_Breakdowns.EFFECT_HANDLERS.STEERING_KNUCKLE_NOISE_SYMPTOM = newClunkHandler("STEERING_KNUCKLE_NOISE_SYMPTOM",
     "steeringKnuckle", getIsSteeringMoving)
-RMS_Breakdowns.EffectApplicators.LOADER_PINS_NOISE_EFFECT = createClunkEffectApplicator("LOADER_PINS_NOISE_EFFECT", "loaderPins",
+RMS_Breakdowns.EFFECT_HANDLERS.LOADER_PINS_NOISE_SYMPTOM = newClunkHandler("LOADER_PINS_NOISE_SYMPTOM", "loaderPins",
     getIsLoaderMoving)
-RMS_Breakdowns.EffectApplicators.FRONT_AXLE_SHAFT_NOISE_EFFECT = createClunkEffectApplicator("FRONT_AXLE_SHAFT_NOISE_EFFECT",
+RMS_Breakdowns.EFFECT_HANDLERS.FRONT_AXLE_SHAFT_NOISE_SYMPTOM = newClunkHandler("FRONT_AXLE_SHAFT_NOISE_SYMPTOM",
     "frontAxleShaft", getIsFrontDriveTakenUp)
-RMS_Breakdowns.EffectApplicators.CAB_DAMPER_NOISE_EFFECT = createClunkEffectApplicator("CAB_DAMPER_NOISE_EFFECT", "cabDamper",
+RMS_Breakdowns.EFFECT_HANDLERS.CAB_DAMPER_NOISE_SYMPTOM = newClunkHandler("CAB_DAMPER_NOISE_SYMPTOM", "cabDamper",
     getIsCabBumping)
 
----Creates the applicator of a part bursting, heard once, never again from a save or a join
--- @param string effectName effect
+---Creates the handler of a part bursting, heard once, never again from a save or a join
+-- @param string effectKey effect
 -- @param string sampleName sample
 -- @param function getIsDriven tells whether the part is driven
--- @return table applicator apply and remove
-local function createBurstSoundApplicator(effectName, sampleName, getIsDriven)
+-- @return table handler apply and remove
+local function newBurstSoundHandler(effectKey, sampleName, getIsDriven)
     return {
         apply = function(vehicle, _, _, isRestoring)
-            local burst = getEffectState(vehicle, effectName)
+            local burst = getEffectState(vehicle, effectKey)
             if burst.status == "IDLE" then
                 burst.status = "BURST"
                 if not isRestoring and getIsDriven(vehicle) then
@@ -2446,77 +2442,77 @@ local function createBurstSoundApplicator(effectName, sampleName, getIsDriven)
                 end
             end
         end,
-        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
     }
 end
 
-RMS_Breakdowns.EffectApplicators.HOSE_BURST_NOISE_EFFECT = createBurstSoundApplicator("HOSE_BURST_NOISE_EFFECT", "hoseBurst",
+RMS_Breakdowns.EFFECT_HANDLERS.HOSE_BURST_NOISE_SYMPTOM = newBurstSoundHandler("HOSE_BURST_NOISE_SYMPTOM", "hoseBurst",
     function(vehicle) return vehicle:getIsMotorStarted() end)
-RMS_Breakdowns.EffectApplicators.HEADER_SHAFT_BREAK_NOISE_EFFECT = createBurstSoundApplicator("HEADER_SHAFT_BREAK_NOISE_EFFECT",
+RMS_Breakdowns.EFFECT_HANDLERS.HEADER_SHAFT_BREAK_NOISE_SYMPTOM = newBurstSoundHandler("HEADER_SHAFT_BREAK_NOISE_SYMPTOM",
     "headerShaftBreak", function(vehicle) return vehicle:getIsMotorStarted() end)
-RMS_Breakdowns.EffectApplicators.PTO_SHAFT_BREAK_NOISE_EFFECT = createBurstSoundApplicator("PTO_SHAFT_BREAK_NOISE_EFFECT", "ptoShaftBreak",
+RMS_Breakdowns.EFFECT_HANDLERS.PTO_SHAFT_BREAK_NOISE_SYMPTOM = newBurstSoundHandler("PTO_SHAFT_BREAK_NOISE_SYMPTOM", "ptoShaftBreak",
     function(vehicle)
         local ptoData = RMS_Utils.getConnectedPtoData(vehicle)
         return ptoData.isActive and ptoData.rpm > 0
     end)
 
----Drops the variator pressure by chance, extraData {duration in ms}
+---Drops the variator pressure by chance, parameters {duration in ms}
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updatePressureDrop(vehicle, dt)
     if not vehicle:getIsMotorStarted() or vehicle:getLastSpeed() <= 1 then
         return
     end
-    local drop = getEffectState(vehicle, "CVT_PRESSURE_DROP_CHANCE")
-    local effect = vehicle.spec_RealisticMechanicalSystems.activeEffects.CVT_PRESSURE_DROP_CHANCE
+    local drop = getEffectState(vehicle, "CVT_PRESSURE_DROP_ODDS")
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.CVT_PRESSURE_DROP_ODDS
     if drop.timer > 0 then
         drop.timer = math.max(drop.timer - dt, 0)
-    elseif vehicle.isServer and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value) then
-        drop.timer = math.max(effect.extraData.duration - dt, 0)
-        RMS_Breakdowns.setEffectSeen(vehicle, "CVT_PRESSURE_DROP_CHANCE")
+    elseif vehicle.isServer and math.random() < RMS_Utils.getFrameChance(dt, effect.value) then
+        drop.timer = math.max(effect.parameters.duration - dt, 0)
+        RMS_Breakdowns.setEffectSeen(vehicle, "CVT_PRESSURE_DROP_ODDS")
     end
 end
 
-RMS_Breakdowns.EffectApplicators.CVT_PRESSURE_DROP_CHANCE = {
+RMS_Breakdowns.EFFECT_HANDLERS.CVT_PRESSURE_DROP_ODDS = {
     apply = function(vehicle)
         if vehicle:getMotor().minForwardGearRatio ~= nil then
-            startFrameUpdate(vehicle, "CVT_PRESSURE_DROP_CHANCE", updatePressureDrop)
+            startFrameUpdate(vehicle, "CVT_PRESSURE_DROP_ODDS", updatePressureDrop)
         end
     end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "CVT_PRESSURE_DROP_CHANCE") end
+    remove = function(vehicle) stopFrameUpdate(vehicle, "CVT_PRESSURE_DROP_ODDS") end
 }
 
 ---Stalls the engine by chance, the effect value a mean time in minutes; a helper drives on
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateEngineStalls(vehicle, dt)
-    local effect = vehicle.spec_RealisticMechanicalSystems.activeEffects.ENGINE_STALLS_CHANCE
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.ENGINE_STALLS_ODDS
     if vehicle.isServer and vehicle:getIsMotorStarted() and not vehicle:getIsAIActive()
-        and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value) then
+        and math.random() < RMS_Utils.getFrameChance(dt, effect.value) then
         vehicle:stopMotor()
-        RMS_EffectSyncEvent.send(vehicle, "ENGINE_STALLS_CHANCE", "STALLED")
-        showWarning(vehicle, "rms_breakdowns_engine_stalled_message", 5000)
+        RMS_EffectSyncEvent.send(vehicle, "ENGINE_STALLS_ODDS", "STALLED")
+        showWarning(vehicle, "rms_fault_engine_stalled_message", 5000)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.ENGINE_STALLS_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "ENGINE_STALLS_CHANCE", updateEngineStalls) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "ENGINE_STALLS_CHANCE") end
+RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_STALLS_ODDS = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "ENGINE_STALLS_ODDS", updateEngineStalls) end,
+    remove = function(vehicle) stopFrameUpdate(vehicle, "ENGINE_STALLS_ODDS") end
 }
 
 -- first year a shaft can drop by itself
 local PTO_DROP_FIRST_YEAR = 1990
 
 RMS_Breakdowns.WORK_STOP_MESSAGES = {
-    PTO_AUTO_DISENGAGE_CHANCE = "rms_breakdowns_pto_auto_disengage_message",
-    FRONT_PTO_AUTO_DISENGAGE_CHANCE = "rms_breakdowns_front_pto_auto_disengage_message",
-    HARVEST_BLOCKAGE_CHANCE = "rms_breakdowns_harvest_blockage_message",
-    METAL_DETECTOR_TRIP_CHANCE = "rms_breakdowns_metal_detector_trip_message",
-    HARVEST_FAILURE = "rms_breakdowns_harvest_failure_message"
+    PTO_AUTO_DISENGAGE_ODDS = "rms_fault_pto_auto_disengage_message",
+    FRONT_PTO_AUTO_DISENGAGE_ODDS = "rms_fault_front_pto_auto_disengage_message",
+    HARVEST_BLOCKAGE_ODDS = "rms_fault_harvest_blockage_message",
+    METAL_DETECTOR_TRIP_ODDS = "rms_fault_metal_detector_trip_message",
+    HARVEST_FAILURE = "rms_fault_harvest_failure_message"
 }
 
 -- a harvester sounds as an organ stops or slows
-RMS_Breakdowns.SHAFT_ALARMS = { HARVEST_BLOCKAGE_CHANCE = true, METAL_DETECTOR_TRIP_CHANCE = true, HARVEST_FAILURE = true,
+RMS_Breakdowns.SHAFT_ALARMS = { HARVEST_BLOCKAGE_ODDS = true, METAL_DETECTOR_TRIP_ODDS = true, HARVEST_FAILURE = true,
     CHOPPER_FAILURE = true }
 
 ---Sounds the alarm in the cab of a harvester
@@ -2525,59 +2521,59 @@ function RMS_Breakdowns.soundShaftAlarm(vehicle)
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.alarm)
 end
 
----Creates the applicator of a PTO dropping out, the effect value a mean time in s between two drops
--- @param string effectName effect
+---Creates the handler of a PTO dropping out, the effect value a mean time in s between two drops
+-- @param string effectKey effect
 -- @param string side rear or front
--- @return table applicator apply and remove
-local function createPtoDropApplicator(effectName, side)
+-- @return table handler apply and remove
+local function newPtoDropHandler(effectKey, side)
     ---Drops the PTO by chance while it turns
     -- @param table vehicle vehicle
     -- @param float dt time of the step (ms)
     local function update(vehicle, dt)
         local spec = vehicle.spec_RealisticMechanicalSystems
-        local effect = spec.activeEffects[effectName]
+        local effect = spec.faultEffects[effectKey]
         if vehicle.isServer and spec.year >= PTO_DROP_FIRST_YEAR and RMS_Utils.getConnectedPtoData(vehicle, side).isActive
-            and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value / 60) then
+            and math.random() < RMS_Utils.getFrameChance(dt, effect.value / 60) then
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
-            RMS_Breakdowns.setEffectSeen(vehicle, effectName)
-            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectName], 4000)
-            RMS_EffectSyncEvent.send(vehicle, effectName, "DISENGAGED")
+            RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
+            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
+            RMS_EffectSyncEvent.send(vehicle, effectKey, "DISENGAGED")
         end
     end
     return {
-        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
-        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+        apply = function(vehicle) startFrameUpdate(vehicle, effectKey, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
     }
 end
 
----Creates the applicator of a broken PTO, holding its consumers off
--- @param string effectName effect
+---Creates the handler of a broken PTO, holding its consumers off
+-- @param string effectKey effect
 -- @param string side rear or front
--- @return table applicator apply and remove
-local function createPtoFailureApplicator(effectName, side)
+-- @return table handler apply and remove
+local function newPtoFailureHandler(effectKey, side)
     ---Holds the consumers of the PTO off
     -- @param table vehicle vehicle
     local function update(vehicle)
         if vehicle.isServer then
             -- the shaft asked to turn stays still
             if RMS_Utils.getConnectedPtoData(vehicle, side).isActive then
-                RMS_Breakdowns.setEffectSeen(vehicle, effectName)
+                RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
             end
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
         end
     end
     return {
-        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
-        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+        apply = function(vehicle) startFrameUpdate(vehicle, effectKey, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
     }
 end
 
-RMS_Breakdowns.EffectApplicators.PTO_AUTO_DISENGAGE_CHANCE = createPtoDropApplicator("PTO_AUTO_DISENGAGE_CHANCE", "rear")
-RMS_Breakdowns.EffectApplicators.PTO_FAILURE = createPtoFailureApplicator("PTO_FAILURE", "rear")
-RMS_Breakdowns.EffectApplicators.FRONT_PTO_AUTO_DISENGAGE_CHANCE = createPtoDropApplicator("FRONT_PTO_AUTO_DISENGAGE_CHANCE", "front")
-RMS_Breakdowns.EffectApplicators.FRONT_PTO_FAILURE = createPtoFailureApplicator("FRONT_PTO_FAILURE", "front")
-RMS_Breakdowns.EffectApplicators.PTO_STUCK_ENGAGED_CHANCE = {}
-RMS_Breakdowns.EffectApplicators.PTO_ENGAGEMENT_BLOCKED_CHANCE = {}
+RMS_Breakdowns.EFFECT_HANDLERS.PTO_AUTO_DISENGAGE_ODDS = newPtoDropHandler("PTO_AUTO_DISENGAGE_ODDS", "rear")
+RMS_Breakdowns.EFFECT_HANDLERS.PTO_FAILURE_SYMPTOM = newPtoFailureHandler("PTO_FAILURE_SYMPTOM", "rear")
+RMS_Breakdowns.EFFECT_HANDLERS.FRONT_PTO_AUTO_DISENGAGE_ODDS = newPtoDropHandler("FRONT_PTO_AUTO_DISENGAGE_ODDS", "front")
+RMS_Breakdowns.EFFECT_HANDLERS.FRONT_PTO_FAILURE = newPtoFailureHandler("FRONT_PTO_FAILURE", "front")
+RMS_Breakdowns.EFFECT_HANDLERS.PTO_STUCK_ENGAGED_ODDS = {}
+RMS_Breakdowns.EFFECT_HANDLERS.PTO_ENGAGEMENT_BLOCKED_ODDS = {}
 
 ---Lowers the threshing of a combine by a loss
 -- @param table vehicle vehicle
@@ -2592,7 +2588,7 @@ local function setThreshingLoss(vehicle, loss)
     spec_combine.threshingScale = spec.baseThreshingScale * (1 - loss)
 end
 
-RMS_Breakdowns.EffectApplicators.HARVEST_GRAIN_LOSS = {
+RMS_Breakdowns.EFFECT_HANDLERS.HARVEST_GRAIN_LOSS = {
     apply = function(vehicle, effect)
         setThreshingLoss(vehicle, math.clamp(effect.value, 0, RMS_Config.SYSTEMS.HARVEST.MAX_GRAIN_LOSS))
     end,
@@ -2600,10 +2596,10 @@ RMS_Breakdowns.EffectApplicators.HARVEST_GRAIN_LOSS = {
 }
 
 ---Creates the applicator stopping the harvest by chance while crop feeds the machine, the effect value a mean time in minutes
--- @param string effectName effect
+-- @param string effectKey effect
 -- @param boolean isBlockage true when the crop blocks the machine
--- @return table applicator apply and remove
-local function createHarvestStopApplicator(effectName, isBlockage)
+-- @return table handler apply and remove
+local function newHarvestStopHandler(effectKey, isBlockage)
     ---Stops the harvest by chance
     -- @param table vehicle vehicle
     -- @param float dt time of the step (ms)
@@ -2611,24 +2607,24 @@ local function createHarvestStopApplicator(effectName, isBlockage)
         local spec = vehicle.spec_RealisticMechanicalSystems
         local state = spec.harvestState
         if vehicle.isServer and vehicle:getIsTurnedOn() and state ~= nil and (state.tonPerHour or 0) > 0
-            and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, spec.activeEffects[effectName].value) then
+            and math.random() < RMS_Utils.getFrameChance(dt, spec.faultEffects[effectKey].value) then
             vehicle:setIsTurnedOn(false)
             if isBlockage then
                 RealisticMechanicalSystems.onHeaderBlocked(vehicle)
             end
             RMS_Breakdowns.soundShaftAlarm(vehicle)
-            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectName], 4000)
-            RMS_EffectSyncEvent.send(vehicle, effectName, "STOPPED")
+            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
+            RMS_EffectSyncEvent.send(vehicle, effectKey, "STOPPED")
         end
     end
     return {
-        apply = function(vehicle) startFrameUpdate(vehicle, effectName, update) end,
-        remove = function(vehicle) stopFrameUpdate(vehicle, effectName) end
+        apply = function(vehicle) startFrameUpdate(vehicle, effectKey, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
     }
 end
 
-RMS_Breakdowns.EffectApplicators.HARVEST_BLOCKAGE_CHANCE = createHarvestStopApplicator("HARVEST_BLOCKAGE_CHANCE", true)
-RMS_Breakdowns.EffectApplicators.METAL_DETECTOR_TRIP_CHANCE = createHarvestStopApplicator("METAL_DETECTOR_TRIP_CHANCE", false)
+RMS_Breakdowns.EFFECT_HANDLERS.HARVEST_BLOCKAGE_ODDS = newHarvestStopHandler("HARVEST_BLOCKAGE_ODDS", true)
+RMS_Breakdowns.EFFECT_HANDLERS.METAL_DETECTOR_TRIP_ODDS = newHarvestStopHandler("METAL_DETECTOR_TRIP_ODDS", false)
 
 ---Stops the harvest on the alarm as the organ breaks
 -- @param table vehicle vehicle
@@ -2641,7 +2637,7 @@ local function stopHarvest(vehicle)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.HARVEST_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.HARVEST_FAILURE = {
     apply = function(vehicle) startFrameUpdate(vehicle, "HARVEST_FAILURE", stopHarvest) end,
     remove = function(vehicle) stopFrameUpdate(vehicle, "HARVEST_FAILURE") end
 }
@@ -2664,7 +2660,7 @@ end
 -- @return boolean isLocked true for such a crop
 local function getIsChopperLocked(vehicle)
     local spec = getLoadedSpec(vehicle)
-    if spec == nil or spec.activeEffects.CHOPPER_FAILURE == nil or not vehicle.spec_combine.swath.isAvailable then
+    if spec == nil or spec.faultEffects.CHOPPER_FAILURE == nil or not vehicle.spec_combine.swath.isAvailable then
         return false
     end
     local fruitDesc = getCombineFruit(vehicle)
@@ -2702,7 +2698,7 @@ local function updateChopperFailure(vehicle)
     end
 end
 
-RMS_Breakdowns.EffectApplicators.CHOPPER_FAILURE = {
+RMS_Breakdowns.EFFECT_HANDLERS.CHOPPER_FAILURE = {
     apply = function(vehicle) startFrameUpdate(vehicle, "CHOPPER_FAILURE", updateChopperFailure) end,
     remove = function(vehicle) stopFrameUpdate(vehicle, "CHOPPER_FAILURE") end
 }
@@ -2714,7 +2710,7 @@ RMS_Breakdowns.EffectApplicators.CHOPPER_FAILURE = {
 -- @param any ... further arguments of the game's function
 -- @return any ... what the game's function returns, 0 and 0 with a broken chopper
 function RMS_Breakdowns.processCombineChopperArea(vehicle, superFunc, workArea, ...)
-    if vehicle.spec_RealisticMechanicalSystems.activeEffects.CHOPPER_FAILURE == nil then
+    if vehicle.spec_RealisticMechanicalSystems.faultEffects.CHOPPER_FAILURE == nil then
         return superFunc(vehicle, workArea, ...)
     end
     local spec_combine = vehicle.spec_combine
@@ -2746,7 +2742,7 @@ end
 -- @return any ... what the game's function returns
 function RMS_Breakdowns.actionEventToggleChopper(vehicle, superFunc, ...)
     if vehicle.spec_combine.isSwathActive and getIsChopperLocked(vehicle) then
-        showWarning(vehicle, "rms_breakdowns_chopper_failure_message", 4000)
+        showWarning(vehicle, "rms_fault_chopper_failure_message", 4000)
         return
     end
     return superFunc(vehicle, ...)
@@ -2809,24 +2805,24 @@ end
 local function getTurnOnBlock(vehicle, rootVehicle, effects)
     if vehicle == rootVehicle then
         if effects.HARVEST_FAILURE ~= nil then
-            return "rms_breakdowns_harvest_failure_message"
+            return "rms_fault_harvest_failure_message"
         end
         -- the game threshes only with its header turning: a failed header clutch holds the harvester too
         local combine = vehicle.spec_combine
         if effects.HEADER_ENGAGE_BLOCKED ~= nil and combine ~= nil then
             for cutter, _ in pairs(combine.attachedCutters) do
                 if cutter ~= vehicle and cutter.spec_cutter ~= nil then
-                    return "rms_breakdowns_header_engage_blocked_message"
+                    return "rms_fault_header_engage_blocked_message"
                 end
             end
         end
         return nil
     end
     if effects.ISOBUS_IMPLEMENT_BLOCKED ~= nil and getIsOnIsobus(vehicle, rootVehicle) then
-        return "rms_breakdowns_isobus_blocked_message"
+        return "rms_fault_isobus_blocked_message"
     end
     if effects.HEADER_ENGAGE_BLOCKED ~= nil and vehicle.spec_cutter ~= nil then
-        return "rms_breakdowns_header_engage_blocked_message"
+        return "rms_fault_header_engage_blocked_message"
     end
     return nil
 end
@@ -2849,22 +2845,22 @@ end
 -- @param table spec RMS specialization of the root vehicle
 -- @return string? reason l10n key, nil when not refused
 local function getTurnOnRefusal(vehicle, rootVehicle, spec)
-    local effects = spec.activeEffects
+    local effects = spec.faultEffects
     local block = getTurnOnBlock(vehicle, rootVehicle, effects)
     if block ~= nil then
         return block
     end
-    local attempt, engagement = spec.turnOnAttempt, effects.PTO_ENGAGEMENT_BLOCKED_CHANCE
+    local attempt, engagement = spec.turnOnAttempt, effects.PTO_ENGAGEMENT_BLOCKED_ODDS
     if engagement == nil or attempt == nil or not RMS_Utils.getConnectedPtoData(rootVehicle, "rear").connectedVehicles[vehicle] then
         return nil
     end
     if attempt.isRefused == nil then
         attempt.isRefused = math.random() < engagement.value
         if attempt.isRefused then
-            RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_ENGAGEMENT_BLOCKED_CHANCE")
+            RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_ENGAGEMENT_BLOCKED_ODDS")
         end
     end
-    return attempt.isRefused and "rms_breakdowns_pto_engagement_blocked_message" or nil
+    return attempt.isRefused and "rms_fault_pto_engagement_blocked_message" or nil
 end
 
 ---Refuses a broken harvest, or a PTO whose engagement slips
@@ -2946,7 +2942,7 @@ local function getIsTurnOnHeld(vehicle)
     local canBeBlocked = vehicle.spec_cutter ~= nil or getHasIsobusCable(vehicle)
     local hitchRoot = canBeBlocked and getHitchRoot(vehicle) or nil
     local spec = hitchRoot ~= nil and getLoadedSpec(hitchRoot) or nil
-    return spec ~= nil and (spec.activeEffects.ISOBUS_IMPLEMENT_BLOCKED ~= nil or spec.activeEffects.HEADER_ENGAGE_BLOCKED ~= nil)
+    return spec ~= nil and (spec.faultEffects.ISOBUS_IMPLEMENT_BLOCKED ~= nil or spec.faultEffects.HEADER_ENGAGE_BLOCKED ~= nil)
 end
 
 ---Refuses the turn on of a machine blocked by a dead ISOBUS or a failed header clutch, whatever asks for it (the driver,
@@ -2965,7 +2961,7 @@ function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSen
     local rootVehicle = vehicle.rootVehicle
     local spec = getLoadedSpec(rootVehicle)
     local isStart = isTurnedOn and spec ~= nil and not vehicle:getIsTurnedOn()
-    local block = isStart and getTurnOnBlock(vehicle, rootVehicle, spec.activeEffects) or nil
+    local block = isStart and getTurnOnBlock(vehicle, rootVehicle, spec.faultEffects) or nil
     if block ~= nil and (vehicle.isServer or vehicle ~= networkTurnOnVehicle) then
         warnTurnOnRefusal(rootVehicle, spec, block)
         if vehicle.isServer and noEventSend then
@@ -2979,11 +2975,11 @@ function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSen
         vehicle.rmsHeldTurnOn = { noEventSend = noEventSend, isAsked = spec ~= nil and spec.turnOnAttempt ~= nil }
         return
     end
-    local stuck = spec ~= nil and spec.activeEffects.PTO_STUCK_ENGAGED_CHANCE or nil
+    local stuck = spec ~= nil and spec.faultEffects.PTO_STUCK_ENGAGED_ODDS or nil
     if stuck ~= nil and not isTurnedOn and not noEventSend and vehicle:getIsTurnedOn() and rootVehicle:getIsMotorStarted()
         and RMS_Utils.getConnectedPtoData(rootVehicle, "rear").connectedVehicles[vehicle] and math.random() < stuck.value then
-        RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_STUCK_ENGAGED_CHANCE")
-        showWarning(rootVehicle, "rms_breakdowns_pto_stuck_engaged_message", 4000)
+        RMS_EffectSyncEvent.sendSeen(rootVehicle, "PTO_STUCK_ENGAGED_ODDS")
+        showWarning(rootVehicle, "rms_fault_pto_stuck_engaged_message", 4000)
         return
     end
     local result = superFunc(vehicle, isTurnedOn, noEventSend)
@@ -3006,7 +3002,7 @@ function RMS_Breakdowns.runSetTurnedOnEvent(event, superFunc, connection)
     if not connection:getIsServer() and event.isTurnedOn and vehicle ~= nil and not vehicle:getIsTurnedOn() then
         local rootVehicle = vehicle.rootVehicle
         local spec = getLoadedSpec(rootVehicle)
-        if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.activeEffects) ~= nil then
+        if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.faultEffects) ~= nil then
             g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, false), nil, nil, vehicle)
             return
         end
@@ -3092,7 +3088,7 @@ function RMS_Breakdowns.postAttachImplement(vehicle, superFunc, implement)
         local rootVehicle = vehicle.rootVehicle
         local spec = getLoadedSpec(rootVehicle)
         if spec ~= nil and not implement.loadFromSavegame then
-            settleAttachedTurnOn(object, rootVehicle, spec.activeEffects)
+            settleAttachedTurnOn(object, rootVehicle, spec.faultEffects)
         end
     end
     return result
@@ -3125,7 +3121,7 @@ function RMS_Breakdowns.getCanAIImplementContinueWork(vehicle, superFunc, isTurn
     end
     local rootVehicle = vehicle.rootVehicle
     local spec = getLoadedSpec(rootVehicle)
-    if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.activeEffects) ~= nil then
+    if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.faultEffects) ~= nil then
         return false, true, AIMessageErrorVehicleBroken.new()
     end
     return canContinue, stopAI, stopReason
@@ -3171,24 +3167,24 @@ function RMS_Breakdowns.getCanStartAIVehicle(self, superFunc, ...)
     return self:getIsMotorStarted() or not RMS_Start.getIsColdBlocked(self)
 end
 
----Ends the grind of a refused shift, extraData {duration in ms}
+---Ends the grind of a refused shift, parameters {duration in ms}
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateShiftGrind(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local grind = getEffectState(vehicle, "GEAR_SHIFT_FAILURE_CHANCE")
-    local effect = spec.activeEffects.GEAR_SHIFT_FAILURE_CHANCE
+    local grind = getEffectState(vehicle, "GEAR_SHIFT_FAILURE_ODDS")
+    local effect = spec.faultEffects.GEAR_SHIFT_FAILURE_ODDS
     if grind.status == "FAILED" and vehicle:getIsMotorStarted() then
         grind.timer = grind.timer + dt
-        if grind.timer > effect.extraData.duration then
+        if grind.timer > effect.parameters.duration then
             grind.status, grind.timer = "IDLE", 0
         end
     end
 end
 
-RMS_Breakdowns.EffectApplicators.GEAR_SHIFT_FAILURE_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "GEAR_SHIFT_FAILURE_CHANCE", updateShiftGrind) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "GEAR_SHIFT_FAILURE_CHANCE") end
+RMS_Breakdowns.EFFECT_HANDLERS.GEAR_SHIFT_FAILURE_ODDS = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "GEAR_SHIFT_FAILURE_ODDS", updateShiftGrind) end,
+    remove = function(vehicle) stopFrameUpdate(vehicle, "GEAR_SHIFT_FAILURE_ODDS") end
 }
 
 ---Returns the shift failure effect and its grind state
@@ -3198,8 +3194,8 @@ RMS_Breakdowns.EffectApplicators.GEAR_SHIFT_FAILURE_CHANCE = {
 local function getShiftGrind(motor)
     local vehicle = motor.vehicle
     local spec = getLoadedSpec(vehicle)
-    local effect = spec ~= nil and spec.activeEffects.GEAR_SHIFT_FAILURE_CHANCE or nil
-    return effect, effect ~= nil and getEffectState(vehicle, "GEAR_SHIFT_FAILURE_CHANCE") or nil
+    local effect = spec ~= nil and spec.faultEffects.GEAR_SHIFT_FAILURE_ODDS or nil
+    return effect, effect ~= nil and getEffectState(vehicle, "GEAR_SHIFT_FAILURE_ODDS") or nil
 end
 
 ---Starts the grind of a refused shift, with its sound
@@ -3208,9 +3204,9 @@ end
 -- @param float duration duration sent to the clients (ms)
 local function startShiftGrind(vehicle, grind, duration)
     grind.status, grind.timer = "FAILED", 0
-    RMS_Breakdowns.setEffectSeen(vehicle, "GEAR_SHIFT_FAILURE_CHANCE")
-    RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.transmissionShiftFailed)
-    RMS_EffectSyncEvent.send(vehicle, "GEAR_SHIFT_FAILURE_CHANCE", "FAILED", duration)
+    RMS_Breakdowns.setEffectSeen(vehicle, "GEAR_SHIFT_FAILURE_ODDS")
+    RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.gearGrind)
+    RMS_EffectSyncEvent.send(vehicle, "GEAR_SHIFT_FAILURE_ODDS", "FAILED", duration)
 end
 
 ---Tells whether a gear asked is refused: while the box grinds, or by chance
@@ -3245,12 +3241,12 @@ end)
 
 -- an automatic shift the box refuses takes as long as the grind
 VehicleMotor.updateGear = Utils.overwrittenFunction(VehicleMotor.updateGear, function(self, superFunc, acceleratorPedal, brakePedal, dt)
-    local wasShifting = self.gear == 0 and self.gearChangeTimer > 0
+    local isMidShift = self.gear == 0 and self.gearChangeTimer > 0
     local acceleratorPedalOut, brakePedalOut = superFunc(self, acceleratorPedal, brakePedal, dt)
     local effect, grind = getShiftGrind(self)
-    if effect ~= nil and self.gear == 0 and self.gearChangeTimer > 0 and not wasShifting then
+    if effect ~= nil and self.gear == 0 and self.gearChangeTimer > 0 and not isMidShift then
         if self.vehicle.isServer and math.random() < effect.value then
-            local duration = effect.extraData.duration
+            local duration = effect.parameters.duration
             self.gearChangeTimer, self.autoGearChangeTimer = duration, duration
             startShiftGrind(self.vehicle, grind, duration)
         end
@@ -3261,29 +3257,29 @@ VehicleMotor.updateGear = Utils.overwrittenFunction(VehicleMotor.updateGear, fun
     return acceleratorPedalOut, brakePedalOut
 end)
 
----Throws the gear out under load by chance, extraData {duration in ms}
+---Throws the gear out under load by chance, parameters {duration in ms}
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateGearRejection(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local effect = spec.activeEffects.GEAR_REJECTION_CHANCE
+    local effect = spec.faultEffects.GEAR_REJECTION_ODDS
     if not vehicle:getIsMotorStarted() then
         return
     end
-    local rejection = getEffectState(vehicle, "GEAR_REJECTION_CHANCE")
-    local motor = vehicle:getMotor()
+    local rejection = getEffectState(vehicle, "GEAR_REJECTION_ODDS")
+    local motor = vehicle.spec_motorized.motor
     if rejection.status == "REJECTED" then
         motor.targetGear = 0
         rejection.timer = rejection.timer + dt
-        if vehicle.isServer and rejection.timer >= effect.extraData.duration then
+        if vehicle.isServer and rejection.timer >= effect.parameters.duration then
             rejection.status, rejection.timer = "IDLE", 0
-            RMS_SoundManager.playSample(spec.samples.transmissionShiftFailed)
-            RMS_EffectSyncEvent.send(vehicle, "GEAR_REJECTION_CHANCE", "IDLE")
+            RMS_SoundManager.playSample(spec.samples.gearGrind)
+            RMS_EffectSyncEvent.send(vehicle, "GEAR_REJECTION_ODDS", "IDLE")
         end
-    elseif vehicle.isServer and RMS_Utils.getMotorLoad(vehicle) > 0.8
-        and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value) then
+    elseif vehicle.isServer and RMS_Utils.getEngineLoadShare(vehicle) > 0.8
+        and math.random() < RMS_Utils.getFrameChance(dt, effect.value) then
         RMS_Breakdowns.rejectGear(vehicle, rejection)
-        RMS_EffectSyncEvent.send(vehicle, "GEAR_REJECTION_CHANCE", "REJECTED")
+        RMS_EffectSyncEvent.send(vehicle, "GEAR_REJECTION_ODDS", "REJECTED")
     end
 end
 
@@ -3294,35 +3290,35 @@ function RMS_Breakdowns.rejectGear(vehicle, rejection)
     rejection.status, rejection.timer = "REJECTED", 0
     vehicle:getMotor():setGear(0, false)
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.gearDisengage)
-    showWarning(vehicle, "rms_breakdowns_gear_disengage_message", 3000)
+    showWarning(vehicle, "rms_fault_gear_disengage_message", 3000)
 end
 
-RMS_Breakdowns.EffectApplicators.GEAR_REJECTION_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "GEAR_REJECTION_CHANCE", updateGearRejection) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "GEAR_REJECTION_CHANCE") end
+RMS_Breakdowns.EFFECT_HANDLERS.GEAR_REJECTION_ODDS = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "GEAR_REJECTION_ODDS", updateGearRejection) end,
+    remove = function(vehicle) stopFrameUpdate(vehicle, "GEAR_REJECTION_ODDS") end
 }
 
----Flickers the lit lights by chance, then gives them back, extraData {duration in ms}
+---Flickers the lit lights by chance, then gives them back, parameters {duration in ms}
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
 local function updateLightsFlicker(vehicle, dt)
-    local effect = vehicle.spec_RealisticMechanicalSystems.activeEffects.LIGHTS_FLICKER_CHANCE
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.LIGHTS_FLICKER_ODDS
     if not vehicle:getIsMotorStarted() or vehicle.spec_lights == nil then
         return
     end
-    local flicker = getEffectState(vehicle, "LIGHTS_FLICKER_CHANCE")
+    local flicker = getEffectState(vehicle, "LIGHTS_FLICKER_ODDS")
     if flicker.status == "FLICKING" then
-        if flicker.timer < effect.extraData.duration then
+        if flicker.timer < effect.parameters.duration then
             flicker.timer = flicker.timer + dt
             vehicle:setLightsTypesMask(math.random(0, vehicle.spec_lights.maxLightStateMask), true, true)
         else
             flicker.status, flicker.timer = "IDLE", 0
             vehicle:setLightsTypesMask(flicker.mask, true, true)
         end
-    elseif vehicle.isServer and math.random() < RMS_Utils.getChancePerFrameFromMeanTime(dt, effect.value)
+    elseif vehicle.isServer and math.random() < RMS_Utils.getFrameChance(dt, effect.value)
         and vehicle:getLightsTypesMask() ~= 0 then
         RMS_Breakdowns.startLightsFlicker(flicker, vehicle:getLightsTypesMask())
-        RMS_EffectSyncEvent.send(vehicle, "LIGHTS_FLICKER_CHANCE", "FLICKING", flicker.mask)
+        RMS_EffectSyncEvent.send(vehicle, "LIGHTS_FLICKER_ODDS", "FLICKING", flicker.mask)
     end
 end
 
@@ -3333,9 +3329,9 @@ function RMS_Breakdowns.startLightsFlicker(flicker, mask)
     flicker.status, flicker.timer, flicker.mask = "FLICKING", 0, mask
 end
 
-RMS_Breakdowns.EffectApplicators.LIGHTS_FLICKER_CHANCE = {
-    apply = function(vehicle) startFrameUpdate(vehicle, "LIGHTS_FLICKER_CHANCE", updateLightsFlicker) end,
-    remove = function(vehicle) stopFrameUpdate(vehicle, "LIGHTS_FLICKER_CHANCE") end
+RMS_Breakdowns.EFFECT_HANDLERS.LIGHTS_FLICKER_ODDS = {
+    apply = function(vehicle) startFrameUpdate(vehicle, "LIGHTS_FLICKER_ODDS", updateLightsFlicker) end,
+    remove = function(vehicle) stopFrameUpdate(vehicle, "LIGHTS_FLICKER_ODDS") end
 }
 
 ---Returns the text refusing a start
@@ -3361,7 +3357,7 @@ function RMS_Breakdowns.getMotorNotAllowedWarning(self, superFunc)
     local spec = self.spec_RealisticMechanicalSystems
     local reason = nil
     -- warnings stack; the run check shows the service one
-    if spec.isExcludedVehicle or not self:isUnderService() then
+    if spec.isUntracked or not self:getIsInWorkshop() then
         reason = RMS_Breakdowns.getStartBlockReason(self) or RMS_Electrical.getDeadBatteryWarning(self)
     end
     return reason ~= nil and g_i18n:getText(reason) or RMS_AdBlue.callWithoutTank(self, superFunc)
@@ -3369,18 +3365,16 @@ end
 
 ---
 function RMS_Breakdowns.getCanMotorRun(self, superFunc)
-    local spec = self.spec_RealisticMechanicalSystems
-    if spec.isExcludedVehicle then
+    if self.spec_RealisticMechanicalSystems.isUntracked then
         return superFunc(self)
-    end
-    if self:isUnderService() then
+    elseif self:getIsInWorkshop() then
         if self:getIsActiveForInput(true) then
-            g_currentMission:showBlinkingWarning(g_i18n:getText(self:getCurrentStatus()) .. " " .. g_i18n:getText("rms_breakdown_at_progress_message", 100))
+            g_currentMission:showBlinkingWarning(g_i18n:getText(self:getWorkshopStatus()) .. " " .. g_i18n:getText("rms_garage_under_way_message"), 2000)
         end
         return false
     end
-    local failure = spec.activeEffects.ENGINE_FAILURE
-    local canRun = RMS_Breakdowns.getStartBlockReason(self) == nil and (failure == nil or failure.extraData.starter == true)
+    local failure = self.spec_RealisticMechanicalSystems.faultEffects.ENGINE_FAILURE_SYMPTOM
+    local canRun = RMS_Breakdowns.getStartBlockReason(self) == nil and (failure == nil or failure.parameters.starter)
         and RMS_AdBlue.callWithoutTank(self, superFunc)
     return RMS_Start.takeKeyStart(self, canRun)
 end

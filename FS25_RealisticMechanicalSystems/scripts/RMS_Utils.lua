@@ -31,7 +31,7 @@ end
 ---Formats a ratio as a whole percentage
 -- @param float ratio ratio
 -- @return string text percentage
-local function formatPercent(ratio)
+local function writePercent(ratio)
     return string.format("%.0f%%", ratio * 100)
 end
 
@@ -80,9 +80,9 @@ local function resolveVehicleSystemKey(vehicleSystems, name, systems)
     if type(systems[string.upper(name)]) == "string" and vehicleSystems[lowered] ~= nil then
         return lowered
     end
-    local enumKey = RMS_Utils.getKeyByValue(systems, name)
-    if type(enumKey) == "string" and vehicleSystems[string.lower(enumKey)] ~= nil then
-        return string.lower(enumKey)
+    local enumName = RMS_Utils.getEnumKey(systems, name)
+    if type(enumName) == "string" and vehicleSystems[string.lower(enumName)] ~= nil then
+        return string.lower(enumName)
     end
     for key in pairs(vehicleSystems) do
         if string.lower(tostring(key)) == lowered then
@@ -120,8 +120,8 @@ end
 -- @return table field write and read of the field
 local function entryFlag(key, default)
     return {
-        write = function(entry) return tostring(RMS_Utils.normalizeBoolValue(entry[key], default)) end,
-        read = function(entry, _, raw) entry[key] = RMS_Utils.normalizeBoolValue(raw, default) end
+        write = function(entry) return tostring(RMS_Utils.readSavedFlag(entry[key], default)) end,
+        read = function(entry, _, raw) entry[key] = RMS_Utils.readSavedFlag(raw, default) end
     }
 end
 
@@ -143,8 +143,8 @@ end
 -- @return table field write and read of the field
 local function conditionEncoded(key, serialize, deserialize)
     return {
-        write = function(_, data) return RMS_Utils.encodeDelimitedString(serialize(data[key])) end,
-        read = function(_, data, raw) data[key] = deserialize(RMS_Utils.decodeDelimitedString(raw)) end
+        write = function(_, data) return RMS_Utils.escapeText(serialize(data[key])) end,
+        read = function(_, data, raw) data[key] = deserialize(RMS_Utils.unescapeText(raw)) end
     }
 end
 
@@ -157,12 +157,12 @@ local LOG_ENTRY_FIELDS = {
     },
     entryNumber("price", 0),
     {
-        write = function(entry) return RMS_Utils.serializeDate(entry.date) end,
-        read = function(entry, _, raw) entry.date = RMS_Utils.deserializeDate(raw) end
+        write = function(entry) return RMS_Utils.dateToText(entry.date) end,
+        read = function(entry, _, raw) entry.date = RMS_Utils.dateFromText(raw) end
     },
     entryText("location", "UNKNOWN"),
-    entryText("optionOne", "NONE"),
-    entryText("optionTwo", "NONE"),
+    entryText("firstChoice", "NONE"),
+    entryText("secondChoice", "NONE"),
     entryFlag("isVisible", true),
     entryFlag("isCompleted", true),
     conditionNumber("operatingHours", 0),
@@ -170,21 +170,21 @@ local LOG_ENTRY_FIELDS = {
     conditionNumber("condition", 1),
     conditionNumber("serviceProgress", 0),
     conditionEncoded("systems",
-        function(systems) return RMS_Utils.serializeSystemsState(RMS_Utils.createSystemsSnapshot(systems)) end,
-        function(text) return RMS_Utils.createSystemsSnapshot(RMS_Utils.deserializeSystemsState(text)) end),
-    conditionNumber("batterySoc", 1),
-    conditionEncoded("activeEffects",
-        function(effects) return RMS_Utils.serializeEffectSnapshot(effects) end,
-        function(text) return RMS_Utils.deserializeEffectSnapshot(text) end),
-    conditionEncoded("activeBreakdowns",
-        function(breakdowns) return RMS_Utils.serializeBreakdowns(breakdowns) end,
-        function(text) return RMS_Utils.deserializeBreakdowns(text) end),
-    conditionEncoded("selectedBreakdowns",
+        function(systems) return RMS_Utils.systemsToText(RMS_Utils.copySystemStates(systems)) end,
+        function(text) return RMS_Utils.copySystemStates(RMS_Utils.systemsFromText(text)) end),
+    conditionNumber("batteryCharge", 1),
+    conditionEncoded("effectsThen",
+        function(effects) return RMS_Utils.effectsToText(effects) end,
+        function(text) return RMS_Utils.effectsFromText(text) end),
+    conditionEncoded("faultsThen",
+        function(breakdowns) return RMS_Utils.faultsToText(breakdowns) end,
+        function(text) return RMS_Utils.faultsFromText(text) end),
+    conditionEncoded("faultsTreated",
         function(ids) return table.concat(ids, ",") end,
-        function(text) return RMS_Utils.parseCsvList(text) end),
+        function(text) return RMS_Utils.splitCommaList(text) end),
     {
-        write = function(entry) return RMS_Utils.encodeDelimitedString(RMS_Utils.serializeInvoice(entry.invoice)) end,
-        read = function(entry, _, raw) entry.invoice = RMS_Utils.deserializeInvoice(RMS_Utils.decodeDelimitedString(raw)) end
+        write = function(entry) return RMS_Utils.escapeText(RMS_Utils.serializeInvoice(entry.invoice)) end,
+        read = function(entry, _, raw) entry.invoice = RMS_Utils.deserializeInvoice(RMS_Utils.unescapeText(raw)) end
     },
     conditionNumber("odometerKilometers"),
     conditionNumber("wearExcess"),
@@ -192,8 +192,8 @@ local LOG_ENTRY_FIELDS = {
         function(causes) return RMS_Utils.serializeWearCauses(causes) end,
         function(text) return RMS_Utils.deserializeWearCauses(text) end),
     conditionEncoded("partWear",
-        function(wear) return RMS_Utils.serializeNumericMap(wear) end,
-        function(text) return RMS_Utils.deserializeNumericMap(text) end)
+        function(wear) return RMS_Utils.numbersToText(wear) end,
+        function(text) return RMS_Utils.numbersFromText(text) end)
 }
 
 
@@ -214,25 +214,25 @@ end
 
 ---Converts a mean time between events into a per frame probability
 -- @param float dt time of the frame (ms)
--- @param float meanTimeInMinutes mean time between events (min)
+-- @param float meanMinutes mean time between events (min)
 -- @return float chance chance of the frame
-function RMS_Utils.getChancePerFrameFromMeanTime(dt, meanTimeInMinutes)
-    if meanTimeInMinutes <= 0 then
+function RMS_Utils.getFrameChance(dt, meanMinutes)
+    if meanMinutes <= 0 then
         return 1.0
     end
-    return dt / (meanTimeInMinutes * 60000)
+    return dt / (meanMinutes * 60000)
 end
 
 ---Tells whether the vehicle drives a PTO output
 -- @param table vehicle vehicle
 -- @return boolean hasOutput true with an output
 function RMS_Utils.hasPtoOutputCapability(vehicle)
-    local ptoSpec = vehicle ~= nil and vehicle.spec_powerTakeOffs or nil
-    if ptoSpec == nil or type(ptoSpec.outputPowerTakeOffs) ~= "table" then
+    local ptoOutputSpec = vehicle ~= nil and vehicle.spec_powerTakeOffs or nil
+    if ptoOutputSpec == nil or type(ptoOutputSpec.outputPowerTakeOffs) ~= "table" then
         return false
     end
 
-    return next(ptoSpec.outputPowerTakeOffs) ~= nil
+    return next(ptoOutputSpec.outputPowerTakeOffs) ~= nil
 end
 
 local GRAIN_HEADER_DRIVE_RPM = 490
@@ -544,19 +544,19 @@ function RMS_Utils.hasHydraulicCapability(vehicle)
     local visited = {}
 
     ---Tells whether a vehicle of the chain moves something hydraulically
-    -- @param table vehicleObj vehicle
+    -- @param table carriedObject vehicle
     -- @return boolean hasCapability true when it does
-    local function hasCapability(vehicleObj)
-        if vehicleObj == nil or visited[vehicleObj] then
+    local function hasCapability(carriedObject)
+        if carriedObject == nil or visited[carriedObject] then
             return false
         end
-        visited[vehicleObj] = true
+        visited[carriedObject] = true
 
-        if RMS_Utils.hasHydraulicActuatorCapability(vehicleObj) then
+        if RMS_Utils.hasHydraulicActuatorCapability(carriedObject) then
             return true
         end
 
-        local children = vehicleObj.getChildVehicles ~= nil and vehicleObj:getChildVehicles() or {}
+        local children = carriedObject.getChildVehicles ~= nil and carriedObject:getChildVehicles() or {}
         for _, childVehicle in pairs(children) do
             if hasCapability(childVehicle) then
                 return true
@@ -576,19 +576,19 @@ function RMS_Utils.hasHydraulicControllableTargetCapability(vehicle)
     local visited = {}
 
     ---Tells whether a vehicle of the chain has a hydraulic function the player drives
-    -- @param table vehicleObj vehicle
+    -- @param table carriedObject vehicle
     -- @return boolean hasTarget true when it has one
-    local function hasTarget(vehicleObj)
-        if vehicleObj == nil or visited[vehicleObj] then
+    local function hasTarget(carriedObject)
+        if carriedObject == nil or visited[carriedObject] then
             return false
         end
-        visited[vehicleObj] = true
+        visited[carriedObject] = true
 
-        if RMS_Utils.hasHydraulicLiftCapability(vehicleObj) then
+        if RMS_Utils.hasHydraulicLiftCapability(carriedObject) then
             return true
         end
 
-        local cylinderedSpec = vehicleObj.spec_cylindered
+        local cylinderedSpec = carriedObject.spec_cylindered
         if cylinderedSpec ~= nil then
             for _, tool in pairs(cylinderedSpec.movingTools or {}) do
                 if RMS_Utils.getIsHydraulicMovingTool(tool)
@@ -598,7 +598,7 @@ function RMS_Utils.hasHydraulicControllableTargetCapability(vehicle)
             end
         end
 
-        local children = vehicleObj.getChildVehicles ~= nil and vehicleObj:getChildVehicles() or {}
+        local children = carriedObject.getChildVehicles ~= nil and carriedObject:getChildVehicles() or {}
         for _, childVehicle in pairs(children) do
             if hasTarget(childVehicle) then
                 return true
@@ -643,7 +643,7 @@ function RMS_Utils.calculatePtoLoadFactor(utilization, config)
 
     local multiplier = math.max(tonumber(config.LOAD_FACTOR_MULTIPLIER) or 0, 0)
     local fullEffect = math.max(tonumber(config.LOAD_FACTOR_FULL_EFFECT) or 1, threshold + 0.0001)
-    local factor = RMS_Utils.calculateQuadraticMultiplier(load, threshold, false, fullEffect) * multiplier
+    local factor = RMS_Utils.getSquaredRise(load, threshold, false, fullEffect) * multiplier
     factor = math.min(factor, multiplier)
 
     if load > fullEffect then
@@ -753,17 +753,17 @@ local function getBend(ax, ay, az, bx, by, bz)
 end
 
 ---Returns the bends of a towed shaft against itself swung in line about the hitch
--- @param table vehicleObj implement
+-- @param table carriedObject implement
 -- @param table output PTO output of the tractor
 -- @param table consumer PTO input of the implement
 -- @param table hitch attacher joint of the implement
 -- @return float tractorBend bend at the tractor joint (deg)
 -- @return float implementBend bend at the implement joint (deg)
 -- @return boolean isTractorNearer the turn falls mostly on the tractor joint
-local function getTowedBends(vehicleObj, output, consumer, hitch)
+local function getTowedBends(carriedObject, output, consumer, hitch)
     local input = output.connectedInput
     -- the frames carrying both ends: an articulated tractor's rear one
-    local root = vehicleObj:getParentComponent(output.outputNode)
+    local root = carriedObject:getParentComponent(output.outputNode)
     local body = consumer:getParentComponent(input.inputNode)
     local offset = input.zOffset or 0
     local ax, ay, az = worldToLocal(root, localToWorld(output.outputNode, 0, 0, offset))
@@ -822,13 +822,13 @@ local function addJointStrain(shaft, data, bend, isWide, isUnderPower, torqueSha
 end
 
 ---Bends both joints of a towed shaft and strains its PTO side
--- @param table vehicleObj implement
+-- @param table carriedObject implement
 -- @param table output PTO output of the tractor
 -- @param table consumer PTO input of the implement
 -- @param float torqueShare torque against the one the driveline is built for
 -- @param table shaft angle and limit kept for this PTO side
 -- @param table data PTO data being collected
-local function addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, data)
+local function addShaftStrain(carriedObject, output, consumer, torqueShare, shaft, data)
     if RMS_Utils.getPtoShaftLine(output) == nil or consumer:getAllowsLowering() then
         return
     end
@@ -837,7 +837,7 @@ local function addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, 
         return
     end
     local isLowered = consumer.getIsLowered == nil or consumer:getIsLowered(true)
-    local tractorBend, implementBend, isTractorNearer = getTowedBends(vehicleObj, output, consumer, hitch)
+    local tractorBend, implementBend, isTractorNearer = getTowedBends(carriedObject, output, consumer, hitch)
 
     -- two crosses where the game draws a wide-angle joint
     local input = output.connectedInput
@@ -849,23 +849,23 @@ local function addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, 
 end
 
 ---Collects the torque, speed, power and shaft strain of the implements a PTO drives
--- @param table vehicleObj vehicle
+-- @param table carriedObject vehicle
 -- @param table data PTO data being collected
 -- @param table visited vehicles already looked at
 -- @param function? isOutputCounted tells whether an output is counted
 -- @param table? frontOutput front PTO of the gathering vehicle
 -- @param table? sideShaft strain of the side driving the vehicle
-local function collectConnectedPtoData(vehicleObj, data, visited, isOutputCounted, frontOutput, sideShaft)
-    if visited[vehicleObj] then
+local function collectConnectedPtoData(carriedObject, data, visited, isOutputCounted, frontOutput, sideShaft)
+    if visited[carriedObject] then
         return
     end
-    visited[vehicleObj] = true
+    visited[carriedObject] = true
 
-    if vehicleObj.getOutputPowerTakeOffs == nil then
+    if carriedObject.getOutputPowerTakeOffs == nil then
         return
     end
 
-    local outputs = vehicleObj:getOutputPowerTakeOffs()
+    local outputs = carriedObject:getOutputPowerTakeOffs()
     for _, output in pairs(outputs) do
         local consumer = output.connectedVehicle
         if output.connectedInput ~= nil and (isOutputCounted == nil or isOutputCounted(output)) then
@@ -900,8 +900,8 @@ local function collectConnectedPtoData(vehicleObj, data, visited, isOutputCounte
                 local ratedTorque = configuredRpm > 0 and neededMaxPower / (configuredRpm * math.pi / 30) or 0
                 local torqueShare = ratedTorque > 0 and math.clamp(torque / ratedTorque, 0, 1) or 0
                 if isEngaged then
-                    if vehicleObj.spec_combine == nil then
-                        addShaftStrain(vehicleObj, output, consumer, torqueShare, shaft, data)
+                    if carriedObject.spec_combine == nil then
+                        addShaftStrain(carriedObject, output, consumer, torqueShare, shaft, data)
                     end
                     local side = data.sides[shaft == data.frontShaft and "front" or "rear"]
                     side.isTurning = true
@@ -1075,16 +1075,16 @@ end
 ---Returns the squared distance past a threshold, 0 on the safe side of it
 -- @param float level level
 -- @param float threshold threshold
--- @param boolean lessIsWorse true when a lower level is worse
--- @param float? customMax end of the scale: floor when less is worse, else ceiling (default 1)
+-- @param boolean isLowWorse true when a lower level is worse
+-- @param float? scaleTop end of the scale: floor when less is worse, else ceiling (default 1)
 -- @return float multiplier squared distance, 0 to 1
-function RMS_Utils.calculateQuadraticMultiplier(level, threshold, lessIsWorse, customMax)
+function RMS_Utils.getSquaredRise(level, threshold, isLowWorse, scaleTop)
     local distance
-    if lessIsWorse then
+    if isLowWorse then
         if level >= threshold then
             return 0.0
         end
-        local floor = customMax
+        local floor = scaleTop
         if floor ~= nil and floor < threshold then
             distance = (threshold - math.max(level, floor)) / math.max(threshold - floor, 0.0001)
         else
@@ -1094,7 +1094,7 @@ function RMS_Utils.calculateQuadraticMultiplier(level, threshold, lessIsWorse, c
         if level <= threshold then
             return 0.0
         end
-        distance = (level - threshold) / ((customMax or 1) - threshold)
+        distance = (level - threshold) / ((scaleTop or 1) - threshold)
     end
     return distance * distance
 end
@@ -1118,7 +1118,7 @@ end
 -- @return float ratio torque ratio
 function RMS_Utils.getRatedTorqueRatio(vehicle, stockLoad)
     local motor = vehicle.spec_motorized.motor
-    local sanitize = RealisticMechanicalSystems.sanitizeNumber
+    local sanitize = RealisticMechanicalSystems.toFiniteNumber
     local ratedSpeed = sanitize(motor.peakMotorPowerRotSpeed, 0, 0)
     local rated = ratedSpeed > 0 and sanitize(motor.peakMotorPower, 0, 0) / ratedSpeed or 0
     local rpm = sanitize(RMS_Utils.getMotorRpm(vehicle), ratedSpeed * 30 / math.pi, 0)
@@ -1184,7 +1184,7 @@ end
 -- @return float chance chance, 0 to 1
 function RMS_Utils.getPartFailureChance(partId, fromWear, toWear)
     local C = RMS_Config.MACHINE
-    local life = C.COMPONENT_LIVES[RMS_Breakdowns.BreakdownRegistry[partId].component]
+    local life = C.COMPONENT_LIVES[RMS_Breakdowns.DEFINITIONS[partId].component]
     local lives = C.MACHINE_LIFE_HOURS / life.scale
     return 1 - math.exp((fromWear * lives) ^ life.shape - (toWear * lives) ^ life.shape)
 end
@@ -1194,7 +1194,7 @@ end
 -- @return float wear wear of the horizon
 function RMS_Utils.getPartRiskHorizon(partId)
     local C = RMS_Config.MACHINE
-    if RMS_Breakdowns.BreakdownRegistry[partId].wearsWhile ~= nil then
+    if RMS_Breakdowns.DEFINITIONS[partId].wearsWhile ~= nil then
         return C.RISK_HORIZON_WEAR * C.USED_VEHICLE_HISTORY.LIT_SHARE
     end
     return C.RISK_HORIZON_WEAR
@@ -1221,24 +1221,24 @@ RMS_Utils.WORN_PARTS_SHOWN = 3
 
 ---Lists the worn parts a complete report found, most at risk first
 -- @param table vehicle vehicle
--- @param table conditionData condition data of the report
+-- @param table stateThen condition data of the report
 -- @param integer count most parts listed
 -- @param function? isKept tells whether a part is still listed
 -- @return table entries partId, title, severity and text of each worn part
-function RMS_Utils.getWornPartEntries(vehicle, conditionData, count, isKept)
+function RMS_Utils.getWornPartEntries(vehicle, stateThen, count, isKept)
     local R = RealisticMechanicalSystems
-    local activeBreakdowns, adjusted, worn = conditionData.activeBreakdowns, {}, {}
+    local faultsThen, adjusted, worn = stateThen.faultsThen, {}, {}
     for _, partId in ipairs(R.MAJOR_SERVICE_CHECKS) do
         adjusted[partId] = true
     end
     local systemParts = vehicle.spec_RealisticMechanicalSystems.systemParts
-    for systemKey, system in pairs(conditionData.systems) do
+    for systemId, system in pairs(stateThen.systems) do
         if system.enabled then
-            for _, partId in ipairs(systemParts[systemKey]) do
-                local wear = conditionData.partWear[partId]
-                if wear ~= nil and activeBreakdowns[partId] == nil and RMS_Utils.getIsPartWorn(partId, wear)
+            for _, partId in ipairs(systemParts[systemId]) do
+                local wear = stateThen.partWear[partId]
+                if wear ~= nil and faultsThen[partId] == nil and RMS_Utils.getIsPartWorn(partId, wear)
                     and (isKept == nil or isKept(partId)) then
-                    table.insert(worn, { partId = partId, systemKey = systemKey, ratio = RMS_Utils.getPartRiskRatio(partId, wear) })
+                    table.insert(worn, { partId = partId, systemId = systemId, ratio = RMS_Utils.getPartRiskRatio(partId, wear) })
                 end
             end
         end
@@ -1252,13 +1252,13 @@ function RMS_Utils.getWornPartEntries(vehicle, conditionData, count, isKept)
     local entries = {}
     for index = 1, math.min(#worn, count) do
         local part = worn[index]
-        local systemName = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, RMS_Utils.getSystemNameByKey(R.SYSTEMS, part.systemKey)))
+        local systemTitle = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, RMS_Utils.getSystemTextById(R.SYSTEMS, part.systemId)))
         local text = adjusted[part.partId]
-            and string.format(g_i18n:getText("rms_report_worn_part_adjust"), systemName,
-                RMS_Utils.formatMaintenanceLevel(vehicle, R.MAINTENANCE_TYPES.PREVENTIVE))
-            or string.format(g_i18n:getText("rms_report_worn_part_replace"), systemName)
+            and string.format(g_i18n:getText("rms_sheet_worn_part_adjust"), systemTitle,
+                RMS_Utils.formatMaintenanceLevel(vehicle, R.MAINTENANCE_LEVELS.PREVENTIVE))
+            or string.format(g_i18n:getText("rms_sheet_worn_part_replace"), systemTitle)
         table.insert(entries, { partId = part.partId, title = RMS_Utils.getBreakdownPartName(part.partId, vehicle),
-            severity = string.format(g_i18n:getText("rms_report_worn_part_risk"), g_i18n:formatNumber(part.ratio, 1)), text = text })
+            severity = string.format(g_i18n:getText("rms_sheet_worn_part_risk"), g_i18n:formatNumber(part.ratio, 1)), text = text })
     end
     return entries
 end
@@ -1271,9 +1271,9 @@ function RMS_Utils.getInspectedWornParts(vehicle)
     if report == nil then
         return {}
     end
-    local partWear, found = vehicle.spec_RealisticMechanicalSystems.partWear, report.conditionData.partWear
-    return RMS_Utils.getWornPartEntries(vehicle, report.conditionData, RMS_Utils.WORN_PARTS_SHOWN, function(partId)
-        return vehicle:getActiveBreakdowns()[partId] == nil and (partWear[partId] or 0) >= found[partId]
+    local partWear, found = vehicle.spec_RealisticMechanicalSystems.partWear, report.stateThen.partWear
+    return RMS_Utils.getWornPartEntries(vehicle, report.stateThen, RMS_Utils.WORN_PARTS_SHOWN, function(partId)
+        return vehicle:getMachineFaults()[partId] == nil and (partWear[partId] or 0) >= found[partId]
     end)
 end
 
@@ -1282,18 +1282,18 @@ end
 -- @return float wear wear
 function RMS_Utils.getPartB10Wear(partId)
     local C = RMS_Config.MACHINE
-    local life = C.COMPONENT_LIVES[RMS_Breakdowns.BreakdownRegistry[partId].component]
+    local life = C.COMPONENT_LIVES[RMS_Breakdowns.DEFINITIONS[partId].component]
     return life.scale * (-math.log(1 - C.WORN_PART_FAILED_SHARE)) ^ (1 / life.shape) / C.MACHINE_LIFE_HOURS
 end
 
 ---Returns a system's risk over the wear ahead, as a multiple of new
 -- @param table vehicle vehicle
--- @param string systemKey key of the system
+-- @param string systemId key of the system
 -- @param table partWear wear of each part
 -- @return float? ratio risk ratio, nil without a part
-function RMS_Utils.getSystemRiskRatio(vehicle, systemKey, partWear)
+function RMS_Utils.getSystemRiskRatio(vehicle, systemId, partWear)
     local survival, newSurvival = nil, 1
-    for _, partId in ipairs(vehicle.spec_RealisticMechanicalSystems.systemParts[systemKey]) do
+    for _, partId in ipairs(vehicle.spec_RealisticMechanicalSystems.systemParts[systemId]) do
         if partWear[partId] ~= nil then
             local horizon = RMS_Utils.getPartRiskHorizon(partId)
             survival = (survival or 1) * (1 - RMS_Utils.getPartFailureChance(partId, partWear[partId], partWear[partId] + horizon))
@@ -1322,29 +1322,29 @@ end
 function RMS_Utils.formatBreakdownRisk(tier)
     local keys = {"low", "moderate", "high"}
     local key = keys[tier]
-    return g_i18n:getText(key ~= nil and ("rms_report_risk_" .. key) or "rms_report_state_not_available")
+    return g_i18n:getText(key ~= nil and ("rms_sheet_risk_" .. key) or "rms_sheet_state_not_available")
 end
 
 ---Splits a decimal hour count into whole hours and minutes
--- @param float totalHours hours
+-- @param float hoursSum hours
 -- @return integer hours whole hours
 -- @return integer minutes minutes
-function RMS_Utils.convertHoursToHoursAndMinutes(totalHours)
-    local minutes = math.floor(math.max(totalHours, 0) * 60 + 0.5)
+function RMS_Utils.splitClockHours(hoursSum)
+    local minutes = math.floor(math.max(hoursSum, 0) * 60 + 0.5)
     return math.floor(minutes / 60), minutes % 60
 end
 
 ---Writes the farm balance, red below zero
--- @param table moneyBox box of the balance
--- @param table moneyBoxBg background of the box
--- @param table balanceElement text of the balance
-function RMS_Utils.setBalance(moneyBox, moneyBoxBg, balanceElement)
+-- @param table balancePanel box of the balance
+-- @param table balancePanelBack background of the box
+-- @param table balanceAmount text of the balance
+function RMS_Utils.setBalance(balancePanel, balancePanelBack, balanceAmount)
     local money = g_currentMission:getMoney()
     local GUI_PROFILE = ShopMenu.GUI_PROFILE
-    balanceElement:applyProfile(math.floor(money) <= -1 and GUI_PROFILE.SHOP_MONEY_NEGATIVE or GUI_PROFILE.SHOP_MONEY, nil, true)
-    balanceElement:setText(g_i18n:formatMoney(money, 0, true, false))
-    moneyBox:invalidateLayout()
-    moneyBoxBg:setSize(moneyBox.flowSizes[1] + 60 * g_pixelSizeScaledX)
+    balanceAmount:applyProfile(math.floor(money) <= -1 and GUI_PROFILE.SHOP_MONEY_NEGATIVE or GUI_PROFILE.SHOP_MONEY, nil, true)
+    balanceAmount:setText(g_i18n:formatMoney(money, 0, true, false))
+    balancePanel:invalidateLayout()
+    balancePanelBack:setSize(balancePanel.flowSizes[1] + 60 * g_pixelSizeScaledX)
 end
 
 ---Lays an element and its children out again
@@ -1401,7 +1401,7 @@ end
 -- @param table tbl table
 -- @param any value value
 -- @return any key key, nil when not found
-function RMS_Utils.getKeyByValue(tbl, value)
+function RMS_Utils.getEnumKey(tbl, value)
     for key, entry in pairs(tbl) do
         if entry == value then
             return key
@@ -1414,7 +1414,7 @@ end
 -- @param table vehicle vehicle
 -- @return table ids breakdowns
 function RMS_Utils.getRepairableBreakdownIds(vehicle)
-    local breakdowns = vehicle:getActiveBreakdowns()
+    local breakdowns = vehicle:getMachineFaults()
     local ids = {}
     for id, breakdown in pairs(breakdowns) do
         if breakdown.isVisible and RealisticMechanicalSystems.getCanRepairFault(vehicle, id) then
@@ -1438,13 +1438,13 @@ end
 -- @return string stageText stage
 -- @return string descriptionText description
 function RMS_Utils.getBreakdownTexts(vehicle, id, breakdown)
-    local SOURCES = RealisticMechanicalSystems.BREAKDOWN_SOURCES
-    if not breakdown.isActive and breakdown.source == SOURCES.QUICK_FIX then
-        return g_i18n:getText("rms_breakdowns_quick_fix_stage"), g_i18n:getText("rms_breakdowns_temporarily_repaired_description")
-    elseif not breakdown.isActive and breakdown.source == SOURCES.POOR_PARTS then
-        return g_i18n:getText("rms_breakdowns_defected_parts_stage"), g_i18n:getText("rms_breakdowns_defected_parts_detected_description")
+    local SOURCES = RealisticMechanicalSystems.FAULT_ORIGINS
+    if not breakdown.isActive and breakdown.source == SOURCES.MAKESHIFT then
+        return g_i18n:getText("rms_fault_quick_fix_stage"), g_i18n:getText("rms_fault_temporarily_repaired_description")
+    elseif not breakdown.isActive and breakdown.source == SOURCES.DEFECTIVE_PARTS then
+        return g_i18n:getText("rms_fault_defected_parts_stage"), g_i18n:getText("rms_fault_defected_parts_detected_description")
     end
-    local definition = RMS_Breakdowns.BreakdownRegistry[id]
+    local definition = RMS_Breakdowns.DEFINITIONS[id]
     local stage = definition.stages[breakdown.stage]
     return g_i18n:getText(stage.severity), g_i18n:getText(RMS_Breakdowns.getStageDescription(vehicle, stage, breakdown, definition))
 end
@@ -1461,7 +1461,7 @@ function RMS_Utils.getBreakdownNameVariant(vehicle, definition)
 end
 
 ---Returns the text key of the part a breakdown hits on a vehicle
--- @param table vehicle vehicle
+-- @param table? vehicle vehicle
 -- @param table definition definition of the breakdown
 -- @return string textKey l10n key
 function RMS_Utils.getBreakdownPartKey(vehicle, definition)
@@ -1471,10 +1471,10 @@ end
 
 ---Returns the name of the part a breakdown hits on a vehicle
 -- @param string id breakdown
--- @param table vehicle vehicle
+-- @param table? vehicle vehicle
 -- @return string name name of the part
 function RMS_Utils.getBreakdownPartName(id, vehicle)
-    return g_i18n:getText(RMS_Utils.getBreakdownPartKey(vehicle, RMS_Breakdowns.BreakdownRegistry[id]))
+    return g_i18n:getText(RMS_Utils.getBreakdownPartKey(vehicle, RMS_Breakdowns.DEFINITIONS[id]))
 end
 
 ---Returns the items of a stage for the way of a breakdown
@@ -1492,15 +1492,15 @@ function RMS_Utils.getBranchItems(items, breakdown)
 end
 
 ---Writes the active breakdowns, one comma separated entry each
--- @param table breakdownsTable breakdowns
+-- @param table findingList breakdowns
 -- @return string serialized breakdowns
-function RMS_Utils.serializeBreakdowns(breakdownsTable)
+function RMS_Utils.faultsToText(findingList)
     local entries = {}
-    for id, breakdown in pairs(breakdownsTable) do
+    for id, breakdown in pairs(findingList) do
         local overdue = breakdown.warrantyServiceOverdue
         table.insert(entries, string.format("%s,%d,%.2f,%d,%d,%d,%.2f,%d,%d,%d,%d,%s,%d", id, breakdown.stage,
-            breakdown.progressTimer, toFlag(breakdown.isVisible), toFlag(breakdown.isSelectedForRepair),
-            toFlag(breakdown.isActive), breakdown.resumeTimer,
+            breakdown.stageTime, toFlag(breakdown.isVisible), toFlag(breakdown.isPickedForRepair),
+            toFlag(breakdown.isActive), breakdown.resumeDelay,
             breakdown.source, breakdown.effectTargetIndex, breakdown.branch,
             overdue == nil and -1 or toFlag(overdue), breakdown.usedPartHours or "", toCount(breakdown.warrantyAbuse)))
     end
@@ -1508,61 +1508,55 @@ function RMS_Utils.serializeBreakdowns(breakdownsTable)
 end
 
 ---Writes a date as day, month and year, empty without a day
--- @param table? dateTable date
+-- @param table? dateParts date
 -- @return string serialized date
-function RMS_Utils.serializeDate(dateTable)
-    local hasDay = dateTable ~= nil and dateTable.day ~= nil
-    return hasDay and string.format("%d,%d,%d", dateTable.day, dateTable.month, dateTable.year) or ""
+function RMS_Utils.dateToText(dateParts)
+    local hasDay = dateParts ~= nil and dateParts.day ~= nil
+    return hasDay and string.format("%d,%d,%d", dateParts.day, dateParts.month, dateParts.year) or ""
 end
 
 ---Returns a text percent-escaped but for letters, digits and - . _ ~
 -- @param string value text
 -- @return string encoded text escaped
-function RMS_Utils.encodeDelimitedString(value)
-    local escaped = string.gsub(value, "[^%w%-%._~]", function(char)
-        return string.format("%%%02X", string.byte(char))
-    end)
-    return escaped
+function RMS_Utils.escapeText(value)
+    return (string.gsub(value, "[^%w%-%._~]", function(char) return string.format("%%%02X", char:byte()) end))
 end
 
----Returns a text with the characters encodeDelimitedString escaped restored
+---Returns a text with the characters escapeText escaped restored
 -- @param string value text escaped
 -- @return string decoded text
-function RMS_Utils.decodeDelimitedString(value)
-    local decoded = string.gsub(value, "%%(%x%x)", function(hex)
-        return string.char(tonumber(hex, 16))
-    end)
-    return decoded
+function RMS_Utils.unescapeText(value)
+    return (string.gsub(value, "%%(%x%x)", function(code) return string.char(tonumber(code, 16)) end))
 end
 
----Reads a date written by serializeDate, empty when unreadable
--- @param string? dateString serialized date
+---Reads a date written by dateToText, empty when unreadable
+-- @param string? dateAsText serialized date
 -- @return table date day, month and year
-function RMS_Utils.deserializeDate(dateString)
-    local day, month, year = string.match(dateString or "", "([^,]+),([^,]+),([^,]+)")
+function RMS_Utils.dateFromText(dateAsText)
+    local day, month, year = string.match(dateAsText or "", "([^,]+),([^,]+),([^,]+)")
     if day == nil then
         return {}
     end
     return { day = tonumber(day), month = tonumber(month), year = tonumber(year) }
 end
 
----Reads the breakdowns serializeBreakdowns wrote, keeping the known ones at a stage they have
--- @param string? breakdownString serialized breakdowns
--- @return table breakdowns breakdowns
-function RMS_Utils.deserializeBreakdowns(breakdownString)
-    local breakdowns = {}
-    for entry in string.gmatch(breakdownString or "", "[^;]+") do
+---Reads the breakdowns faultsToText wrote, keeping the known ones at a stage they have
+-- @param string? faultText serialized breakdowns
+-- @return table faults breakdowns by id
+function RMS_Utils.faultsFromText(faultText)
+    local faults = {}
+    for entry in string.gmatch(faultText or "", "[^;]+") do
         local fields = { string.match(entry, BREAKDOWN_ENTRY_PATTERN) }
-        local definition = fields[1] ~= nil and RMS_Breakdowns.BreakdownRegistry[fields[1]] or nil
+        local definition = fields[1] ~= nil and RMS_Breakdowns.DEFINITIONS[fields[1]] or nil
         if definition ~= nil then
             local breakdown = {
                 stage = math.clamp(math.floor(tonumber(fields[2]) or 1), 1, #definition.stages),
-                progressTimer = tonumber(fields[3]),
+                stageTime = tonumber(fields[3]),
                 isVisible = tonumber(fields[4]) == 1,
-                isSelectedForRepair = tonumber(fields[5]) == 1,
+                isPickedForRepair = tonumber(fields[5]) == 1,
                 isActive = tonumber(fields[6]) == 1,
-                resumeTimer = math.max(tonumber(fields[7]) or 0, 0),
-                source = tonumber(fields[8]) or RealisticMechanicalSystems.BREAKDOWN_SOURCES.RANDOM,
+                resumeDelay = math.max(tonumber(fields[7]) or 0, 0),
+                source = tonumber(fields[8]) or RealisticMechanicalSystems.FAULT_ORIGINS.RANDOM,
                 effectTargetIndex = toCount(fields[9]),
                 branch = toCount(fields[10]),
                 warrantyAbuse = RealisticMechanicalSystems.WARRANTY_ABUSES[toCount(fields[13])] and toCount(fields[13]) or nil,
@@ -1573,30 +1567,30 @@ function RMS_Utils.deserializeBreakdowns(breakdownString)
             if overdue ~= -1 then
                 breakdown.warrantyServiceOverdue = overdue == 1
             end
-            breakdowns[fields[1]] = breakdown
+            faults[fields[1]] = breakdown
         end
     end
-    return breakdowns
+    return faults
 end
 
 
 ---Formats a finish hour, adding the days crossed before it
--- @param float? finishTime hour of the day
--- @param integer? daysToAdd days crossed
+-- @param float? endClockHour hour of the day
+-- @param integer? extraDays days crossed
 -- @return string text finish time
-function RMS_Utils.formatFinishTime(finishTime, daysToAdd)
-    if finishTime == nil then
+function RMS_Utils.describeFinish(endClockHour, extraDays)
+    if endClockHour == nil then
         return ""
     end
-    local hours, minutes = RMS_Utils.convertHoursToHoursAndMinutes(finishTime)
-    local days = (daysToAdd or 0) + math.floor(hours / 24)
+    local hours, minutes = RMS_Utils.splitClockHours(endClockHour)
+    local days = (extraDays or 0) + math.floor(hours / 24)
     local dayText = ""
     if days == 1 then
-        dayText = g_i18n:getText("rms_spec_tomorrow_at")
+        dayText = g_i18n:getText("rms_machine_tomorrow_at")
     elseif days == 2 then
-        dayText = g_i18n:getText("rms_spec_day_after_tomorrow_at")
+        dayText = g_i18n:getText("rms_machine_day_after_tomorrow_at")
     elseif days > 2 then
-        dayText = string.gsub(g_i18n:getText("rms_spec_in_days_at"), "{days}", days)
+        dayText = string.gsub(g_i18n:getText("rms_machine_in_days_at"), "{days}", days)
     end
     return string.format("%s%02d:%02d", dayText, hours % 24, minutes)
 end
@@ -1638,26 +1632,26 @@ end
 -- @param integer minutes minutes
 -- @return string text duration, empty for none
 local function formatHoursAndMinutes(hours, minutes)
-    local hoursText = hours > 0 and string.format(g_i18n:getText("rms_spec_duration_format_hours"), hours,
-        getCountUnit(hours, "rms_spec_hour_one", "rms_spec_hour_s")) or nil
-    local minutesText = minutes > 0 and string.format(g_i18n:getText("rms_spec_duration_format_minutes"), minutes,
-        getCountUnit(minutes, "rms_spec_minute_one", "rms_spec_minute_s")) or nil
-    if hoursText ~= nil and minutesText ~= nil then
-        return string.format(g_i18n:getText("rms_spec_duration_format_combined"), hoursText, minutesText)
+    local hoursPart = hours > 0 and string.format(g_i18n:getText("rms_machine_duration_format_hours"), hours,
+        getCountUnit(hours, "rms_machine_hour_one", "rms_machine_hour_s")) or nil
+    local minutesPart = minutes > 0 and string.format(g_i18n:getText("rms_machine_duration_format_minutes"), minutes,
+        getCountUnit(minutes, "rms_machine_minute_one", "rms_machine_minute_s")) or nil
+    if hoursPart ~= nil and minutesPart ~= nil then
+        return string.format(g_i18n:getText("rms_machine_duration_format_combined"), hoursPart, minutesPart)
     end
-    return hoursText or minutesText or ""
+    return hoursPart or minutesPart or ""
 end
 
 ---Formats a duration in days, hours and minutes
--- @param float? duration duration in hours
+-- @param float? span duration in hours
 -- @return string text duration
-function RMS_Utils.formatDuration(duration)
-    if duration == nil then
+function RMS_Utils.describeDuration(span)
+    if span == nil then
         return ""
     end
-    local hours, minutes = RMS_Utils.convertHoursToHoursAndMinutes(duration)
+    local hours, minutes = RMS_Utils.splitClockHours(span)
     local days = math.floor(hours / 24)
-    local text = days > 0 and string.format("%s %s ", days, getCountUnit(days, "rms_spec_day_one", "rms_spec_day_s")) or ""
+    local text = days > 0 and string.format("%s %s ", days, getCountUnit(days, "rms_machine_day_one", "rms_machine_day_s")) or ""
     return text .. formatHoursAndMinutes(hours - days * 24, minutes)
 end
 
@@ -1665,7 +1659,7 @@ end
 -- @param float labourHours labour hours
 -- @return string text duration
 function RMS_Utils.formatLabourHours(labourHours)
-    return formatHoursAndMinutes(RMS_Utils.convertHoursToHoursAndMinutes(labourHours))
+    return formatHoursAndMinutes(RMS_Utils.splitClockHours(labourHours))
 end
 
 
@@ -1692,37 +1686,37 @@ end
 
 ---Formats a condition, exact after a complete inspection
 -- @param float? condition condition, 0 to 1
--- @param boolean isCompleteInspection true after a complete inspection
+-- @param boolean isFullReport true after a complete inspection
 -- @return string text condition
-function RMS_Utils.formatCondition(condition, isCompleteInspection)
+function RMS_Utils.describeCondition(condition, isFullReport)
     local STATES = RealisticMechanicalSystems.STATES
-    if isCompleteInspection == nil then
+    if isFullReport == nil then
         return g_i18n:getText(STATES.UNKNOWN)
-    elseif not isCompleteInspection then
+    elseif not isFullReport then
         return g_i18n:getText(STATES[RMS_Utils.CONDITION_STATE_NAMES[RMS_Utils.getConditionTier(condition)]])
     end
-    return formatPercent(condition)
+    return writePercent(condition)
 end
 
 ---Returns the share of the service interval still to run
 -- @param float progress intervals run
 -- @return float share share, 0 to 1
-function RMS_Utils.getServiceIntervalRemainingRatio(progress)
+function RMS_Utils.getIntervalShareLeft(progress)
     return math.clamp(1 - progress, 0, 1)
 end
 
 ---Formats how far the services have run, exact after a complete inspection
 -- @param float? progress intervals run, nil without a report
--- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
+-- @param boolean? isFullReport true after a complete inspection, nil without a report
 -- @return string text service state
-function RMS_Utils.formatService(progress, isCompleteInspection)
+function RMS_Utils.describeService(progress, isFullReport)
     local STATES = RealisticMechanicalSystems.STATES
     if progress == nil then
         return g_i18n:getText(STATES.UNKNOWN)
-    elseif not isCompleteInspection then
-        return g_i18n:getText(STATES[RMS_Utils.getServiceState(progress)])
+    elseif not isFullReport then
+        return g_i18n:getText(STATES[RMS_Utils.getServiceStanding(progress)])
     end
-    return formatPercent(RMS_Utils.getServiceIntervalRemainingRatio(progress))
+    return writePercent(RMS_Utils.getIntervalShareLeft(progress))
 end
 
 
@@ -1741,7 +1735,7 @@ end
 ---Returns the state a service progress reads as
 -- @param float progress intervals run
 -- @return string state key of RealisticMechanicalSystems.STATES
-function RMS_Utils.getServiceState(progress)
+function RMS_Utils.getServiceStanding(progress)
     return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(progress)]
 end
 
@@ -1757,12 +1751,12 @@ end
 
 ---Returns the condition ring ratio, exact after a complete inspection
 -- @param float? condition condition, 0 to 1
--- @param boolean isCompleteInspection true after a complete inspection
+-- @param boolean isFullReport true after a complete inspection
 -- @return float ratio ratio, 0 to 1
-function RMS_Utils.getConditionRingRatio(condition, isCompleteInspection)
-    if isCompleteInspection == nil then
+function RMS_Utils.getConditionRingRatio(condition, isFullReport)
+    if isFullReport == nil then
         return 0.0
-    elseif not isCompleteInspection then
+    elseif not isFullReport then
         return getTierCeiling(RMS_Utils.CONDITION_LEVELS, RMS_Utils.getConditionTier(condition))
     end
     return math.clamp(tonumber(condition) or 0.0, 0.0, 1.0)
@@ -1771,16 +1765,16 @@ end
 
 ---Returns the service ring ratio, exact after a complete inspection
 -- @param float? progress intervals run, nil without a report
--- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
+-- @param boolean? isFullReport true after a complete inspection, nil without a report
 -- @return float ratio ratio, 0 to 1
-function RMS_Utils.getServiceRingRatio(progress, isCompleteInspection)
+function RMS_Utils.getServiceRingRatio(progress, isFullReport)
     if progress == nil then
         return 0.0
-    elseif not isCompleteInspection then
+    elseif not isFullReport then
         local tier = RMS_Utils.getServiceTier(progress)
         return tier > 1 and 1 - SERVICE_TIER_PROGRESS[tier - 1] or 1
     end
-    return RMS_Utils.getServiceIntervalRemainingRatio(progress)
+    return RMS_Utils.getIntervalShareLeft(progress)
 end
 
 
@@ -1789,48 +1783,48 @@ end
 -- @return string text age
 function RMS_Utils.formatReportAge(hours)
     if hours == nil then
-        return g_i18n:getText("rms_spec_never")
+        return g_i18n:getText("rms_machine_never")
     elseif hours < 1 then
-        return g_i18n:getText("rms_spec_work_under_hour_ago")
+        return g_i18n:getText("rms_machine_work_under_hour_ago")
     end
-    return string.format(g_i18n:getText("rms_spec_work_hours_ago_format"), g_i18n:formatNumber(math.floor(hours), 0), g_i18n:getText("rms_spec_op_hours_short"))
+    return string.format(g_i18n:getText("rms_machine_work_hours_ago_format"), g_i18n:formatNumber(math.floor(hours), 0), g_i18n:getText("rms_machine_op_hours_short"))
 end
 
 -- texts of a date counted in months: none, this month, months ago
 local MONTHS_AGO_TEXTS = {
-    fleet = { "rms_spec_never", "rms_spec_this_month", "rms_spec_months_ago_format" },
+    fleet = { "rms_machine_never", "rms_machine_this_month", "rms_machine_months_ago_format" },
     shop = { "rms_shop_last_maintenance_never", "rms_shop_last_maintenance_this_month", "rms_shop_last_maintenance_months_ago" }
 }
 
 ---Returns how many months ago a date was, in the texts given
--- @param table? pastDate date
+-- @param table? earlierDate date
 -- @param table texts l10n keys: none, this month, months ago
 -- @return string text months ago
-local function formatMonthsAgo(pastDate, texts)
-    if pastDate == nil then
+local function formatMonthsAgo(earlierDate, texts)
+    if earlierDate == nil then
         return g_i18n:getText(texts[1])
     end
     local environment = g_currentMission.environment
-    local monthsAgo = math.max(0, (environment.currentYear - pastDate.year) * 12 + environment.currentPeriod - pastDate.month)
-    if monthsAgo == 0 then
+    local elapsedMonths = math.max(0, (environment.currentYear - earlierDate.year) * 12 + environment.currentPeriod - earlierDate.month)
+    if elapsedMonths == 0 then
         return g_i18n:getText(texts[2])
     end
-    return string.format(g_i18n:getText(texts[3]), monthsAgo,
-        g_i18n:getText(monthsAgo == 1 and "rms_spec_month_ago_one" or "rms_spec_months_ago_unit"))
+    return string.format(g_i18n:getText(texts[3]), elapsedMonths,
+        g_i18n:getText(elapsedMonths == 1 and "rms_machine_month_ago_one" or "rms_machine_months_ago_unit"))
 end
 
 ---Formats how long ago a date was, in months
--- @param table? pastDate date
+-- @param table? earlierDate date
 -- @return string text months ago
-function RMS_Utils.formatTimeAgo(pastDate)
-    return formatMonthsAgo(pastDate, MONTHS_AGO_TEXTS.fleet)
+function RMS_Utils.describeTimeAgo(earlierDate)
+    return formatMonthsAgo(earlierDate, MONTHS_AGO_TEXTS.fleet)
 end
 
 ---Formats the last maintenance of a machine
--- @param table? pastDate date of the last maintenance
+-- @param table? earlierDate date of the last maintenance
 -- @return string text months ago
-function RMS_Utils.formatShopLastMaintenance(pastDate)
-    return formatMonthsAgo(pastDate, MONTHS_AGO_TEXTS.shop)
+function RMS_Utils.formatShopLastMaintenance(earlierDate)
+    return formatMonthsAgo(earlierDate, MONTHS_AGO_TEXTS.shop)
 end
 
 ---Returns the care of an owner by the damage of a used offer
@@ -1860,10 +1854,10 @@ end
 local NEGLECT_CAUSES = { "sf", "lubf", "hdlf" }
 
 ---Returns the wear a lack of maintenance adds to the normal wear
--- @param table factorStats wear statistics by system
+-- @param table causeWear wear statistics by system
 -- @return float share share of the normal wear
-local function getNeglectShare(factorStats)
-    local _, causes = RealisticMechanicalSystems.getWearExcess(factorStats)
+local function getNeglectShare(causeWear)
+    local _, causes = RealisticMechanicalSystems.getWearExcess(causeWear)
     local share = 0
     for _, alias in ipairs(NEGLECT_CAUSES) do
         share = share + (causes[alias] or 0)
@@ -1875,7 +1869,7 @@ end
 -- @param table vehicle vehicle
 -- @return string care "careful", "irregular" or "neglected"
 function RMS_Utils.getSellerCare(vehicle)
-    local share = getNeglectShare(vehicle.spec_RealisticMechanicalSystems.factorStats)
+    local share = getNeglectShare(vehicle.spec_RealisticMechanicalSystems.causeWear)
     local sellerCare, smallestGap = "careful", math.huge
     for _, care in ipairs({ "careful", "irregular", "neglected" }) do
         local gap = math.abs(getNeglectShare(RealisticMechanicalSystems.getHistoryStats(vehicle, care, 1)) - share)
@@ -1924,7 +1918,7 @@ end
 -- @param float? hours hours
 -- @return string text hours
 function RMS_Utils.formatHours(hours)
-    return string.format("%s %s", g_i18n:formatNumber(tonumber(hours) or 0, 1), g_i18n:getText("rms_spec_op_hours_short"))
+    return string.format("%s %s", g_i18n:formatNumber(tonumber(hours) or 0, 1), g_i18n:getText("rms_machine_op_hours_short"))
 end
 
 
@@ -1987,7 +1981,7 @@ end
 -- @return string text hours, months, or this month in the month of its calendar limit
 function RMS_Utils.formatServiceAmount(schedule)
     if RMS_Utils.getIsCalendarLimitMonth(schedule) then
-        return g_i18n:getText("rms_spec_this_month")
+        return g_i18n:getText("rms_machine_this_month")
     elseif schedule.isCalendarLeading then
         return RMS_Utils.formatMonths(math.abs(schedule.months - schedule.monthsRun))
     end
@@ -2012,31 +2006,31 @@ function RMS_Utils.formatServiceDue(vehicle, schedule, compact)
         if RMS_Utils.getIsCalendarLimitMonth(schedule) then
             return reason .. " · " .. g_i18n:getText("rms_service_calendar_due")
         end
-        return string.format(g_i18n:getText("rms_inspection_service_overdue"), reason, RMS_Utils.formatServiceAmount(schedule))
+        return string.format(g_i18n:getText("rms_footcheck_service_overdue"), reason, RMS_Utils.formatServiceAmount(schedule))
     end
-    return string.format(g_i18n:getText("rms_inspection_service_due_in"), reason, RMS_Utils.formatServiceDeadline(schedule))
+    return string.format(g_i18n:getText("rms_footcheck_service_due_in"), reason, RMS_Utils.formatServiceDeadline(schedule))
 end
 
 ---Writes a duration short enough for a column, in hours and minutes
 -- @param float duration duration in hours
 -- @return string text duration
 function RMS_Utils.formatShortDuration(duration)
-    local hours, minutes = RMS_Utils.convertHoursToHoursAndMinutes(duration)
+    local hours, minutes = RMS_Utils.splitClockHours(duration)
     if hours == 0 then
-        return string.format(g_i18n:getText("rms_ws_levels_duration_minutes"), minutes)
+        return string.format(g_i18n:getText("rms_garage_levels_duration_minutes"), minutes)
     elseif minutes == 0 then
-        return string.format(g_i18n:getText("rms_ws_levels_duration_hours"), hours)
+        return string.format(g_i18n:getText("rms_garage_levels_duration_hours"), hours)
     end
-    return string.format(g_i18n:getText("rms_ws_levels_duration"), hours, minutes)
+    return string.format(g_i18n:getText("rms_garage_levels_duration"), hours, minutes)
 end
 
 ---Returns the name of a maintenance level, by the hours between two of them on the machine
 -- @param table vehicle vehicle
--- @param string maintenanceType RealisticMechanicalSystems.MAINTENANCE_TYPES
+-- @param string maintenanceLevel RealisticMechanicalSystems.MAINTENANCE_LEVELS
 -- @return string text maintenance level
-function RMS_Utils.formatMaintenanceLevel(vehicle, maintenanceType)
-    return string.format(g_i18n:getText("rms_spec_maintenance_level"),
-        RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceType)))
+function RMS_Utils.formatMaintenanceLevel(vehicle, maintenanceLevel)
+    return string.format(g_i18n:getText("rms_machine_maintenance_level"),
+        RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel)))
 end
 
 ---Formats an engine power
@@ -2048,28 +2042,28 @@ end
 
 ---Returns the name of the first option of a service
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string optionOne first option of the service
--- @param string? workshopType of a remap to come, nil for the software fitted
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string firstChoice first option of the service
+-- @param string? workshopKind of a remap to come, nil for the software fitted
 -- @return string text option
-function RMS_Utils.formatServiceOption(vehicle, serviceType, optionOne, workshopType)
-    if serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE then
-        return RMS_Utils.formatMaintenanceLevel(vehicle, optionOne)
-    elseif serviceType == RealisticMechanicalSystems.STATUS.REMAP then
+function RMS_Utils.formatServiceOption(vehicle, serviceKind, firstChoice, workshopKind)
+    if serviceKind == RealisticMechanicalSystems.STATUS.MAINTENANCE then
+        return RMS_Utils.formatMaintenanceLevel(vehicle, firstChoice)
+    elseif serviceKind == RealisticMechanicalSystems.STATUS.REMAP then
         local stockHp = RMS_EngineRemap.getStockPeaks(vehicle)
-        local power = optionOne == RMS_EngineRemap.REMAP and stockHp * (1 + RMS_EngineRemap.getGain(vehicle, workshopType)) or stockHp
-        return string.format("%s · %s", g_i18n:getText(optionOne), RMS_Utils.formatPower(power))
+        local power = firstChoice == RMS_EngineRemap.REMAP and stockHp * (1 + RMS_EngineRemap.getGain(vehicle, workshopKind)) or stockHp
+        return string.format("%s · %s", g_i18n:getText(firstChoice), RMS_Utils.formatPower(power))
     end
-    return g_i18n:getText(optionOne)
+    return g_i18n:getText(firstChoice)
 end
 
 ---Returns the interval of the lightest maintenance fitting a new air filter
 -- @param table vehicle vehicle
 -- @return string? text interval
 function RMS_Utils.formatAirFilterServiceHours(vehicle)
-    for _, maintenanceType in ipairs(vehicle:getMaintenanceTypes()) do
-        if RealisticMechanicalSystems.getMaintenanceRenewsAirFilter(maintenanceType) then
-            return RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceType))
+    for _, maintenanceLevel in ipairs(vehicle:getMaintenanceTypes()) do
+        if RealisticMechanicalSystems.getMaintenanceRenewsAirFilter(maintenanceLevel) then
+            return RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel))
         end
     end
 end
@@ -2083,7 +2077,7 @@ end
 -- @param float low fourth threshold
 -- @param any ... the five labels, best first
 -- @return string label label
-function RMS_Utils.getValueLabel(value, ideal, high, mid, low, ...)
+function RMS_Utils.getScaleLabel(value, ideal, high, mid, low, ...)
     return ({ ... })[getLevelTier({ ideal, high, mid, low }, value)]
 end
 
@@ -2096,7 +2090,7 @@ local SHOP_RELIABILITY_LABELS = { "rms_shop_reliability_average", "rms_shop_reli
 -- @param float value reliability
 -- @param boolean? isShop true for the shop labels
 -- @return string text reliability
-function RMS_Utils.formatReliability(value, isShop)
+function RMS_Utils.describeReliability(value, isShop)
     value = tonumber(value) or 1
     local tier = value < 1 and 1 or value == 1 and 2 or value < 1.1 and 3 or 4
     return g_i18n:getText((isShop and SHOP_RELIABILITY_LABELS or RELIABILITY_LABELS)[tier])
@@ -2155,7 +2149,7 @@ end
 function RMS_Utils.getServiceAccessKey(vehicle, storeItem, configurations)
     local isElectric, hasControllers
     if vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems ~= nil then
-        isElectric = vehicle.spec_RealisticMechanicalSystems.isElectricVehicle
+        isElectric = vehicle.spec_RealisticMechanicalSystems.isElectricMachine
         hasControllers = RMS_DiagnosticTool.getHasControllers(vehicle)
     else
         local fillTypes = getStoreConsumerFillTypes(storeItem, configurations)
@@ -2185,7 +2179,7 @@ end
 -- @return float b blue
 -- @return float a alpha
 function RMS_Utils.getReliabilityColor(value)
-    return RMS_Utils.getValueColor(tonumber(value) or 1, 1.1, 1.1, 1.0, 0, false)
+    return RMS_Utils.getScaleColor(tonumber(value) or 1, 1.1, 1.1, 1.0, 0, false)
 end
 
 ---Returns the colour of the ease of service of a vehicle
@@ -2196,7 +2190,7 @@ end
 -- @return float a alpha
 function RMS_Utils.getServiceAccessColor(vehicle)
     local tier = RMS_Config.SERVICE_ACCESS_PROFILES[RMS_Utils.getServiceAccessKey(vehicle)].tier
-    return RMS_Utils.getValueColorInverted(tier, 1, 1, 2, 3, false)
+    return RMS_Utils.getReverseScaleColor(tier, 1, 1, 2, 3, false)
 end
 
 ---Writes the causes of wear as alias:share pairs
@@ -2246,7 +2240,7 @@ RMS_Utils.COLOR = {
 -- @param table vehicle vehicle
 -- @return table entries log entries
 function RMS_Utils.getVisibleLogEntries(vehicle)
-    local log = vehicle.spec_RealisticMechanicalSystems.maintenanceLog
+    local log = vehicle.spec_RealisticMechanicalSystems.serviceRecords
     local entries = {}
     for index = #log, 1, -1 do
         if log[index].isVisible then
@@ -2259,21 +2253,21 @@ end
 ---Returns the count of breakdowns resolved by the completed repairs and overhauls of a log
 -- @param table log maintenance log
 -- @return integer count breakdowns resolved
-function RMS_Utils.getResolvedBreakdownsCount(log)
+function RMS_Utils.countRepairedFaults(log)
     local STATUS, count = RealisticMechanicalSystems.STATUS, 0
     for _, entry in ipairs(log) do
         if entry.isCompleted and (entry.type == STATUS.REPAIR or entry.type == STATUS.OVERHAUL) then
-            count = count + #entry.conditionData.selectedBreakdowns
+            count = count + #entry.stateThen.faultsTreated
         end
     end
     return count
 end
 
 ---Returns the hour meter a maintenance log entry or report kept, cut to the tenth as every screen writes it
--- @param table conditionData condition data of the entry
+-- @param table stateThen condition data of the entry
 -- @return string text hours
-function RMS_Utils.formatLogHours(conditionData)
-    return RMS_Utils.formatHours(math.floor(conditionData.operatingHours * 10) / 10)
+function RMS_Utils.formatLogHours(stateThen)
+    return RMS_Utils.formatHours(math.floor(stateThen.operatingHours * 10) / 10)
 end
 
 ---Formats a maintenance log date in the same compact form as the report screen
@@ -2292,7 +2286,7 @@ end
 -- @return string text name of the state
 function RMS_Utils.formatServiceState(status)
     if status == RealisticMechanicalSystems.STATUS.BODYWORK then
-        return g_i18n:getText("rms_spec_state_bodywork")
+        return g_i18n:getText("rms_machine_state_bodywork")
     end
     return g_i18n:getText(status)
 end
@@ -2304,25 +2298,25 @@ end
 -- @return string iconSliceId slice of the icon
 function RMS_Utils.getLogTypePresentation(entry)
     local status = RealisticMechanicalSystems.STATUS
-    local entryType = entry ~= nil and entry.type or nil
+    local entryKind = entry ~= nil and entry.type or nil
 
-    if entryType == status.REPAIR then
-        return g_i18n:getText("rms_ws_action_repair"), {0.88, 0.12, 0.12, 1}, "gui.contextAction_icon_repair"
-    elseif entryType == status.MAINTENANCE then
-        return g_i18n:getText("rms_ws_action_maintenance"), RMS_Utils.COLOR.HIGHLIGHT, "rms_Hud.maintenance"
-    elseif entryType == status.INSPECTION then
-        return g_i18n:getText("rms_ws_action_inspection"), {1, 1, 1, 1}, "gui.icon_vehicleDealer_search"
-    elseif entryType == status.OVERHAUL then
-        return g_i18n:getText("rms_ws_action_overhaul"), {1, 0.5, 0, 1}, "gui.icon_ingameMenu_options"
-    elseif entryType == status.REFILL then
-        return g_i18n:getText("rms_ws_action_refill"), RMS_Utils.COLOR.HIGHLIGHT, "rms_WorkshopFluids.engineOil"
-    elseif entryType == status.BODYWORK then
-        return g_i18n:getText("rms_spec_state_bodywork"), {1, 1, 1, 1}, "gui.icon_vehicleDealer_machines"
-    elseif entryType == status.REMAP then
-        return g_i18n:getText("rms_spec_state_remap"), RMS_Utils.COLOR.HIGHLIGHT, "gui.storeAttribute_power"
-    elseif entryType == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
+    if entryKind == status.REPAIR then
+        return g_i18n:getText("rms_garage_action_repair"), {0.88, 0.12, 0.12, 1}, "gui.contextAction_icon_repair"
+    elseif entryKind == status.MAINTENANCE then
+        return g_i18n:getText("rms_garage_action_maintenance"), RMS_Utils.COLOR.HIGHLIGHT, "rms_Hud.maintenance"
+    elseif entryKind == status.INSPECTION then
+        return g_i18n:getText("rms_garage_action_inspection"), {1, 1, 1, 1}, "gui.icon_vehicleDealer_search"
+    elseif entryKind == status.OVERHAUL then
+        return g_i18n:getText("rms_garage_action_overhaul"), {1, 0.5, 0, 1}, "gui.icon_ingameMenu_options"
+    elseif entryKind == status.REFILL then
+        return g_i18n:getText("rms_garage_action_refill"), RMS_Utils.COLOR.HIGHLIGHT, "rms_WorkshopFluids.crankcaseOil"
+    elseif entryKind == status.BODYWORK then
+        return g_i18n:getText("rms_machine_state_bodywork"), {1, 1, 1, 1}, "gui.icon_vehicleDealer_machines"
+    elseif entryKind == status.REMAP then
+        return g_i18n:getText("rms_machine_state_remap"), RMS_Utils.COLOR.HIGHLIGHT, "gui.storeAttribute_power"
+    elseif entryKind == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
         return g_i18n:getText("rms_diagnostic_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.stethoscope"
-    elseif entryType == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
+    elseif entryKind == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
         return g_i18n:getText("rms_diagnostic_clear_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.trash"
     end
 
@@ -2428,7 +2422,7 @@ end
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getValueColor(value, ideal, high, mid, low, smooth)
+function RMS_Utils.getScaleColor(value, ideal, high, mid, low, smooth)
     return getBandColor(TEXT_SCALE, { ideal, high, mid, low }, 1, value, smooth)
 end
 
@@ -2451,17 +2445,17 @@ end
 
 ---Returns the colour of a condition, grey while the inspection is incomplete
 -- @param float? condition condition, 0 to 1
--- @param boolean isCompleteInspection true after a complete inspection
+-- @param boolean isFullReport true after a complete inspection
 -- @return float r red
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getConditionColor(condition, isCompleteInspection)
-    if isCompleteInspection == nil then
+function RMS_Utils.getConditionTint(condition, isFullReport)
+    if isFullReport == nil then
         return unpack(RMS_Utils.COLOR.TEXT_DIM)
     end
     local ideal, high, mid, low = unpack(RMS_Utils.CONDITION_LEVELS)
-    return RMS_Utils.getValueColor(condition, ideal, high, mid, low, false)
+    return RMS_Utils.getScaleColor(condition, ideal, high, mid, low, false)
 end
 
 ---Lists the parts the workshop's repairs fitted after a report
@@ -2470,11 +2464,11 @@ end
 -- @return table fitted true by part id
 local function getPartsFittedSince(vehicle, report)
     local R, fitted, isAfter = RealisticMechanicalSystems, {}, false
-    for _, entry in ipairs(vehicle.spec_RealisticMechanicalSystems.maintenanceLog) do
+    for _, entry in ipairs(vehicle.spec_RealisticMechanicalSystems.serviceRecords) do
         if isAfter and entry.type == R.STATUS.REPAIR then
-            local reached = entry.conditionData.selectedBreakdowns
+            local reached = entry.stateThen.faultsTreated
             for _, line in ipairs(entry.invoice or {}) do
-                if (line.kind == "repair" or line.kind == "preventive") and (line.repairType or entry.optionOne) ~= R.REPAIR_TYPES.LOW
+                if (line.kind == "repair" or line.kind == "preventive") and (line.repairMethod or entry.firstChoice) ~= R.REPAIR_METHODS.LOW
                     and (entry.isCompleted or line.kind == "repair" and table.hasElement(reached, line.key)) then
                     for _, parts in ipairs({ line.ownParts or { line.key }, line.kitParts or {}, line.wornParts or {} }) do
                         for _, partId in ipairs(parts) do
@@ -2519,21 +2513,21 @@ function RMS_Utils.getConditionRows(vehicle, report, systems, isMeasured, isOutd
     local fitted = partsReport ~= nil and getPartsFittedSince(vehicle, partsReport) or {}
     local systemParts = vehicle.spec_RealisticMechanicalSystems.systemParts
     local rows = {}
-    for _, systemL10nKey in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
-        local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemL10nKey)
-        local systemData = systems[systemKey]
-        if type(systemData) == "table" and systemData.enabled ~= false
-            and RealisticMechanicalSystems.getIsSystemFollowed(vehicle.spec_RealisticMechanicalSystems, systemKey) then
-            local parts = partsReport ~= nil and systemParts ~= nil and systemParts[systemKey] or {}
-            local isOpen = #parts > 0 and openSystem == systemKey
-            table.insert(rows, {kind = "system", systemKey = systemKey, canOpen = #parts > 0, isOpen = isOpen,
-                name = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, systemL10nKey)),
-                condition = math.clamp(systemData.condition or 1, 0, 1), isMeasured = isMeasured, isOutdated = isOutdated})
+    for _, systemTextKey in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
+        local systemId = RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, systemTextKey)
+        local systemEntry = systems[systemId]
+        if type(systemEntry) == "table" and systemEntry.enabled ~= false
+            and RealisticMechanicalSystems.getIsSystemFollowed(vehicle.spec_RealisticMechanicalSystems, systemId) then
+            local parts = partsReport ~= nil and systemParts ~= nil and systemParts[systemId] or {}
+            local isOpen = #parts > 0 and openSystem == systemId
+            table.insert(rows, {kind = "system", systemId = systemId, canOpen = #parts > 0, isOpen = isOpen,
+                name = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, systemTextKey)),
+                condition = math.clamp(systemEntry.condition or 1, 0, 1), isMeasured = isMeasured, isOutdated = isOutdated})
             if isOpen then
                 local partRows = {}
-                local failed = partsReport.conditionData.activeBreakdowns
+                local failed = partsReport.stateThen.faultsThen
                 for _, partId in ipairs(parts) do
-                    local wear = partsReport.conditionData.partWear[partId]
+                    local wear = partsReport.stateThen.partWear[partId]
                     if fitted[partId] then
                         table.insert(partRows, {kind = "part", name = RMS_Utils.getBreakdownPartName(partId, vehicle), isReplaced = true})
                     else
@@ -2597,13 +2591,13 @@ local function populateConditionSystemCell(cell, row)
     valueElement:setTextColor(unpack(row.isOutdated and RMS_Utils.COLOR.TEXT_DIM or cell.rmsValueColor))
     gauge:setSize(track.size[1] * row.condition, nil)
     rating:setSize(cell.rmsRatingWidth, nil)
-    rating:setText(RMS_Utils.formatCondition(row.condition, false))
+    rating:setText(RMS_Utils.describeCondition(row.condition, false))
     if row.isOutdated then
         gauge:setImageColor(nil, unpack(RMS_Utils.COLOR.TEXT_DIM))
         rating:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
     else
         gauge:setImageColor(nil, RMS_Utils.getGaugeColor(row.condition * 100, 95, 80, 60, 40, true))
-        rating:setTextColor(RMS_Utils.getConditionColor(row.condition, false))
+        rating:setTextColor(RMS_Utils.getConditionTint(row.condition, false))
     end
 
     local nameWidth = cell.rmsNameWidth
@@ -2680,18 +2674,18 @@ end
 
 ---Returns the colour of a service progress, grey without a report
 -- @param float? progress intervals run, nil without a report
--- @param boolean? isCompleteInspection true after a complete inspection, nil without a report
+-- @param boolean? isFullReport true after a complete inspection, nil without a report
 -- @return float r red
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getServiceColor(progress, isCompleteInspection)
+function RMS_Utils.getServiceColor(progress, isFullReport)
     if progress == nil then
         return unpack(RMS_Utils.COLOR.TEXT_DIM)
     end
 
-    local ideal, high, mid, low = unpack(isCompleteInspection and SERVICE_COLOR_LEVELS or SERVICE_STATE_COLOR_LEVELS)
-    return RMS_Utils.getValueColor(RMS_Utils.getServiceIntervalRemainingRatio(progress), ideal, high, mid, low, isCompleteInspection)
+    local ideal, high, mid, low = unpack(isFullReport and SERVICE_COLOR_LEVELS or SERVICE_STATE_COLOR_LEVELS)
+    return RMS_Utils.getScaleColor(RMS_Utils.getIntervalShareLeft(progress), ideal, high, mid, low, isFullReport)
 end
 
 ---Returns the colour of a value against four ascending thresholds
@@ -2705,17 +2699,17 @@ end
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getValueColorInverted(value, ideal, low, mid, high, smooth)
+function RMS_Utils.getReverseScaleColor(value, ideal, low, mid, high, smooth)
     return getBandColor(TEXT_SCALE, { ideal, low, mid, high }, -1, value, smooth)
 end
 
-local SAVEGAME_OPTIONAL_FLOAT_SENTINEL = -1
+local NO_SAVED_NUMBER = -1
 
 ---Converts a saved flag to a boolean: a boolean, a number, "true" or "false"
 -- @param any value flag
 -- @param boolean defaultValue value when nil
 -- @return boolean value boolean
-function RMS_Utils.normalizeBoolValue(value, defaultValue)
+function RMS_Utils.readSavedFlag(value, defaultValue)
     local kind = type(value)
     if kind == "nil" then
         return defaultValue
@@ -2731,14 +2725,14 @@ end
 ---Encodes a float that may be absent
 -- @param float? value value
 -- @return float encoded value, negative when absent
-function RMS_Utils.encodeOptionalFloat(value)
-    return value ~= nil and tonumber(value) or SAVEGAME_OPTIONAL_FLOAT_SENTINEL
+function RMS_Utils.optionalToNumber(value)
+    return value ~= nil and tonumber(value) or NO_SAVED_NUMBER
 end
 
 ---Decodes a float that may be absent, negative meaning absent
 -- @param any value encoded value
 -- @return float? value value, nil when absent
-function RMS_Utils.decodeOptionalFloat(value)
+function RMS_Utils.optionalFromNumber(value)
     local number = tonumber(value)
     if number ~= nil and not (number < 0) then
         return number
@@ -2747,14 +2741,14 @@ function RMS_Utils.decodeOptionalFloat(value)
 end
 
 ---Splits a comma separated string into its trimmed, non empty items
--- @param string? csvString comma separated string
+-- @param string? commaList comma separated string
 -- @return table items items
-function RMS_Utils.parseCsvList(csvString)
+function RMS_Utils.splitCommaList(commaList)
     local items = {}
-    for item in string.gmatch(csvString or "", "[^,]+") do
-        local trimmed = string.match(item, "^%s*(.-)%s*$")
-        if trimmed ~= "" then
-            table.insert(items, trimmed)
+    for item in string.gmatch(commaList or "", "[^,]+") do
+        local name = string.match(item, "^%s*(.-)%s*$")
+        if #name > 0 then
+            table.insert(items, name)
         end
     end
     return items
@@ -2763,25 +2757,25 @@ end
 ---Writes the active effects as id|value, value empty if not a number
 -- @param table effects active effects
 -- @return string serialized effects
-function RMS_Utils.serializeEffectSnapshot(effects)
+function RMS_Utils.effectsToText(effects)
     local entries = {}
-    for effectId, effectData in pairs(effects) do
+    for effectKey, effectData in pairs(effects) do
         local value = type(effectData) == "table" and tonumber(effectData.value) or nil
-        table.insert(entries, tostring(effectId) .. "|" .. (value ~= nil and string.format("%.6f", value) or ""))
+        table.insert(entries, tostring(effectKey) .. "|" .. (value ~= nil and string.format("%.6f", value) or ""))
     end
     return joinSaveEntries(entries)
 end
 
----Reads the effects serializeEffectSnapshot wrote
+---Reads the effects effectsToText wrote
 -- @param string serialized serialized effects
 -- @return table effects effects
-function RMS_Utils.deserializeEffectSnapshot(serialized)
+function RMS_Utils.effectsFromText(serialized)
     local effects = {}
     for entry in string.gmatch(serialized, "[^;]+") do
-        local effectId, rawValue = string.match(entry, "([^|]+)|([^|]*)")
-        if effectId ~= nil then
-            local value = tonumber(rawValue)
-            effects[effectId] = value ~= nil and { id = effectId, value = value } or true
+        local effectKey, content = string.match(entry, "([^|]+)|([^|]*)")
+        if effectKey ~= nil then
+            local number = tonumber(content)
+            effects[effectKey] = number ~= nil and { id = effectKey, value = number } or true
         end
     end
     return effects
@@ -2789,38 +2783,38 @@ end
 
 ---Returns the system name behind a system key, in any case
 -- @param table systems system names by enum key
--- @param string systemKey key of the system
+-- @param string systemId key of the system
 -- @return string name system name
-function RMS_Utils.getSystemNameByKey(systems, systemKey)
-    local wanted = string.lower(tostring(systemKey))
+function RMS_Utils.getSystemTextById(systems, systemId)
+    local wanted = string.lower(tostring(systemId))
     for key, name in pairs(systems) do
         if string.lower(tostring(key)) == wanted then
             return name
         end
     end
-    return tostring(systemKey)
+    return tostring(systemId)
 end
 
 ---Writes the condition and switch of every system
 -- @param table systems systems
 -- @return string serialized systems
-function RMS_Utils.serializeSystemsState(systems)
+function RMS_Utils.systemsToText(systems)
     local entries = {}
-    for systemKey, systemData in pairs(systems) do
-        table.insert(entries, string.format("%s|%.6f|%d", tostring(systemKey), systemData.condition, toFlag(systemData.enabled)))
+    for systemId, systemEntry in pairs(systems) do
+        table.insert(entries, string.format("%s|%.6f|%d", tostring(systemId), systemEntry.condition, toFlag(systemEntry.enabled)))
     end
     return joinSaveEntries(entries)
 end
 
----Reads the systems written by serializeSystemsState
+---Reads the systems written by systemsToText
 -- @param string serialized serialized systems
 -- @return table systems systems
-function RMS_Utils.deserializeSystemsState(serialized)
+function RMS_Utils.systemsFromText(serialized)
     local systems = {}
     for _, entry in ipairs(splitSaveEntries(serialized)) do
-        local systemKey, condition, switch = string.match(entry, "^([^|]+)|([^|]+)|([^|]+)$")
-        if systemKey ~= nil then
-            systems[systemKey] = { condition = tonumber(condition) or 1.0, enabled = tonumber(switch) == 1 }
+        local systemId, condition, switch = string.match(entry, "^([^|]+)|([^|]+)|([^|]+)$")
+        if systemId ~= nil then
+            systems[systemId] = { condition = tonumber(condition) or 1.0, enabled = tonumber(switch) == 1 }
         end
     end
     return systems
@@ -2829,10 +2823,10 @@ end
 ---Copies the condition of every system for a later comparison
 -- @param table systems systems
 -- @return table snapshot condition by system
-function RMS_Utils.createSystemsSnapshot(systems)
+function RMS_Utils.copySystemStates(systems)
     local snapshot = {}
-    for systemKey, systemData in pairs(systems) do
-        snapshot[systemKey] = { condition = systemData.condition, enabled = systemData.enabled }
+    for systemId, systemEntry in pairs(systems) do
+        snapshot[systemId] = { condition = systemEntry.condition, enabled = systemEntry.enabled }
     end
     return snapshot
 end
@@ -2840,7 +2834,7 @@ end
 ---Writes a map of numbers as key|value entries
 -- @param table? valueMap numbers by key
 -- @return string serialized map
-function RMS_Utils.serializeNumericMap(valueMap)
+function RMS_Utils.numbersToText(valueMap)
     local entries = {}
     for key, value in pairs(valueMap or {}) do
         local number = tonumber(value)
@@ -2851,10 +2845,10 @@ function RMS_Utils.serializeNumericMap(valueMap)
     return joinSaveEntries(entries)
 end
 
----Reads a map written by serializeNumericMap
+---Reads a map written by numbersToText
 -- @param string serialized serialized map
 -- @return table values numbers by key
-function RMS_Utils.deserializeNumericMap(serialized)
+function RMS_Utils.numbersFromText(serialized)
     local values = {}
     for _, entry in ipairs(splitSaveEntries(serialized)) do
         local key, rawValue = string.match(entry, "([^|]+)|([^|]+)")
@@ -2867,8 +2861,8 @@ function RMS_Utils.deserializeNumericMap(serialized)
 end
 
 local ELECTRIC_SYSTEM_LABELS = {
-    rms_spec_system_engine = "rms_spec_system_electric_motor",
-    rms_spec_system_fuel = "rms_spec_system_traction_battery"
+    rms_machine_system_engine = "rms_machine_system_electric_motor",
+    rms_machine_system_fuel = "rms_machine_system_traction_battery"
 }
 
 ---Returns the text naming a system on a vehicle
@@ -2876,7 +2870,7 @@ local ELECTRIC_SYSTEM_LABELS = {
 -- @param string textKey l10n key of the system
 -- @return string textKey l10n key on this vehicle
 function RMS_Utils.getSystemLabel(vehicle, textKey)
-    if vehicle.spec_RealisticMechanicalSystems.isElectricVehicle then
+    if vehicle.spec_RealisticMechanicalSystems.isElectricMachine then
         return ELECTRIC_SYSTEM_LABELS[textKey] or textKey
     end
     return textKey
@@ -2884,10 +2878,10 @@ end
 
 ---Returns the system key behind a system name
 -- @param table systems system names by enum key
--- @param string? systemName system name
+-- @param string? systemTitle system name
 -- @return string key key of the system
-function RMS_Utils.getSystemKey(systems, systemName)
-    local key = RMS_Utils.getKeyByValue(systems, systemName) or ""
+function RMS_Utils.getSystemId(systems, systemTitle)
+    local key = RMS_Utils.getEnumKey(systems, systemTitle) or ""
     return string.lower(key)
 end
 
@@ -2917,18 +2911,18 @@ function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
     local hoursPerYear = years > 0 and workHours / years or class.hoursPerYear
 
     -- the shop price of an old model already is a used one: it starts down the curve of its new equivalent
-    local newPrice, startYears = price, 0
+    local priceWhenNew, startYears = price, 0
     local equivalent = C.NEW_PRICES[C.NEW_PRICE_CATEGORIES[categoryName]]
     if equivalent ~= nil and RMS_ProductionYear.getModelAge(storeItem) > equivalent.economicLife then
         local equivalentPrice = equivalent.price * (power / C.NEW_PRICE_POWER) ^ equivalent.exponent
         local drop = class.c1 - class.c3 * math.sqrt(class.hoursPerYear) - math.sqrt(price / equivalentPrice)
         if drop > 0 then
-            newPrice, startYears = equivalentPrice, (drop / class.c2) ^ 2
+            priceWhenNew, startYears = equivalentPrice, (drop / class.c2) ^ 2
         end
     end
 
     local root = math.max(class.c1 - class.c2 * math.sqrt(startYears + years) - class.c3 * math.sqrt(hoursPerYear), 0)
-    return math.min(newPrice * root * root, price * C.NEW_SHARE)
+    return math.min(priceWhenNew * root * root, price * C.NEW_SHARE)
 end
 
 ---Returns the market value of a machine, its repairs taken off
@@ -2937,21 +2931,21 @@ end
 function RMS_Utils.getMarketValue(vehicle)
     local R = RealisticMechanicalSystems
     local price = vehicle:getPrice()
-    local hours = vehicle.spec_RealisticMechanicalSystems.realOperatingTime / 3600000
+    local hours = vehicle.spec_RealisticMechanicalSystems.workedMs / 3600000
     local storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
     local power = RMS_Fluids.getStorePower(storeItem, vehicle.configurations) or RMS_Fluids.getEnginePower(vehicle)
     local value = RMS_Utils.getAverageValue(storeItem, price, power, vehicle.age / Environment.PERIODS_IN_YEAR, hours)
 
-    local deduction, repairedParts = 0, {}
-    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM, R.WORKSHOP.DEALER, true)) do
+    local deduction, partsDone = 0, {}
+    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_METHODS.MEDIUM, R.PART_QUALITIES.OEM, R.WORKSHOP.DEALER, true)) do
         deduction = deduction + line.price
         for _, partId in ipairs(line.ownParts) do
-            repairedParts[partId] = true
+            partsDone[partId] = true
         end
     end
-    deduction = deduction + R.getCatchUpPrice(vehicle, hours, repairedParts)
+    deduction = deduction + R.getCatchUpPrice(vehicle, hours, partsDone)
     if deduction > 0 then
-        deduction = math.min(deduction, vehicle:getServicePrice(R.STATUS.OVERHAUL, R.OVERHAUL_TYPES.FULL, nil, R.WORKSHOP.DEALER))
+        deduction = math.min(deduction, vehicle:getWorkshopPrice(R.STATUS.OVERHAUL, R.OVERHAUL_EXTENTS.FULL, nil, R.WORKSHOP.DEALER))
     end
     return math.max(value - deduction, price * RMS_Config.MACHINE.RESALE.MIN_SHARE)
 end
@@ -2967,7 +2961,7 @@ function RMS_Utils.getOfferValue(item)
     end
 
     local set = storeItem.configurationSets[item.configSetIndex]
-    local configurations = set ~= nil and RMS_Utils.shallowCopy(set.configurations) or {}
+    local configurations = set ~= nil and RMS_Utils.copyEntries(set.configurations) or {}
     for name, ids in pairs(item.boughtConfigurations) do
         configurations[name] = next(ids)
     end
@@ -3013,20 +3007,20 @@ function RMS_Utils.getVehicleFacts(vehicle, isTracked, isDirectSell)
     if not isTracked then
         -- a machine without wear, as a type without Wearable, stays as new
         local damage = vehicle.getDamageAmount ~= nil and vehicle:getDamageAmount() or 0
-        third = { label = g_i18n:getText("rms_ws_label_condition"), value = string.format("%.0f%%", math.clamp(1 - damage, 0, 1) * 100),
+        third = { label = g_i18n:getText("rms_garage_label_condition"), value = string.format("%.0f%%", math.clamp(1 - damage, 0, 1) * 100),
             icon = "gui.storeAttribute_condition" }
     end
-    local valueLabel, value = g_i18n:getText("rms_ws_label_value"), RMS_Utils.getResaleValue(vehicle, isDirectSell)
+    local valueLabel, value = g_i18n:getText("rms_garage_label_value"), RMS_Utils.getResaleValue(vehicle, isDirectSell)
     if vehicle.propertyState == VehiclePropertyState.LEASED then
-        valueLabel = g_i18n:getText("rms_ingame_menu_header_leasing_price")
+        valueLabel = g_i18n:getText("rms_page_header_leasing_price")
         value = vehicle:getPrice() * (EconomyManager.DEFAULT_RUNNING_LEASING_FACTOR + EconomyManager.PER_DAY_LEASING_FACTOR)
     elseif isDirectSell and value ~= nil then
         valueLabel = string.format("%s (+%d%%)", valueLabel, math.floor((EconomyManager.DIRECT_SELL_MULTIPLIER - 1) * 100 + 0.5))
     end
     return {
-        { label = g_i18n:getText("rms_ws_label_age"), value = string.format("%d %s", vehicle.age, g_i18n:getText("rms_ws_age_unit")),
+        { label = g_i18n:getText("rms_garage_label_age"), value = string.format("%d %s", vehicle.age, g_i18n:getText("rms_garage_age_unit")),
             icon = "gui.icon_calendar" },
-        { label = g_i18n:getText("rms_ws_label_operating_hours"), value = RMS_Utils.formatHours(RMS_Utils.getHourMeter(vehicle)),
+        { label = g_i18n:getText("rms_garage_label_operating_hours"), value = RMS_Utils.formatHours(RMS_Utils.getHourMeter(vehicle)),
             icon = "gui.storeAttribute_operatingHours" },
         third,
         { label = valueLabel, value = value ~= nil and g_i18n:formatMoney(value, 0, true, false) or "-", icon = RMS_Utils.getCurrencySlice() }
@@ -3051,7 +3045,7 @@ RMS_Utils.ICON_DRAWINGS = {
     ["ui_elements.currency_dollar"] = { 48, 48, 38 },
     ["ui_elements.currency_pound"] = { 48, 48, 38 },
     ["rms_Hud.maintenance"] = { 72, 72, 59 },
-    ["rms_WorkshopFluids.engineOil"] = { 128, 128, 111 },
+    ["rms_WorkshopFluids.crankcaseOil"] = { 128, 128, 111 },
     ["rms_Diagnostic.stethoscope"] = { 160, 160, 142 }
 }
 -- share of its slot the drawing fills
@@ -3100,18 +3094,18 @@ end
 
 ---Returns the share of the machine a system weighs among its enabled systems
 -- @param table vehicle vehicle
--- @param string? systemName system name
+-- @param string? systemTitle system name
 -- @param table systems system names by enum key
 -- @return float share share, 0 to 1
-function RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, systems)
-    if type(systemName) ~= "string" then
+function RMS_Utils.getSystemWeightShare(vehicle, systemTitle, systems)
+    if type(systemTitle) ~= "string" then
         return 0
     end
 
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local systemKey = resolveVehicleSystemKey(spec.systems, systemName, systems)
-    local systemData = spec.systems[systemKey]
-    if systemData == nil or not systemData.enabled then
+    local systemId = resolveVehicleSystemKey(spec.systems, systemTitle, systems)
+    local systemEntry = spec.systems[systemId]
+    if systemEntry == nil or not systemEntry.enabled then
         return 0
     end
 
@@ -3121,7 +3115,7 @@ function RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, systems)
             total = total + weights[key]
         end
     end
-    return weights[systemKey] / total
+    return weights[systemId] / total
 end
 
 local RENEWED_CONDITION = 0.995 -- condition share counted as new
@@ -3149,7 +3143,7 @@ end
 function RMS_Utils.formatOverhaulSystems(vehicle, systems)
     local names = RMS_Utils.getOverhaulSystemNames(systems)
     if #names > 3 then
-        return string.format(g_i18n:getText("rms_ws_overhaul_systems_count"), #names)
+        return string.format(g_i18n:getText("rms_garage_overhaul_systems_count"), #names)
     end
     local labels = {}
     for _, name in ipairs(names) do
@@ -3159,26 +3153,26 @@ function RMS_Utils.formatOverhaulSystems(vehicle, systems)
 end
 
 ---Returns the keys of the systems an overhaul covers
--- @param string? extent RealisticMechanicalSystems.OVERHAUL_TYPES
+-- @param string? extent RealisticMechanicalSystems.OVERHAUL_EXTENTS
 -- @param string? systems names of the systems of an overhaul of some, joined by commas
 -- @return table? keys true by system key, nil for every system
 function RMS_Utils.getOverhaulSystemKeys(extent, systems)
-    if extent ~= RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+    if extent ~= RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL then
         return nil
     end
     local keys = {}
     for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(systems)) do
-        keys[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, name)] = true
+        keys[RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, name)] = true
     end
     return keys
 end
 
 ---Tells whether a system counts as new
 -- @param table vehicle vehicle
--- @param string systemKey key of the system
+-- @param string systemId key of the system
 -- @return boolean isRenewed true when it does
-function RMS_Utils.getIsSystemRenewed(vehicle, systemKey)
-    return vehicle.spec_RealisticMechanicalSystems.systems[systemKey].condition >= RENEWED_CONDITION
+function RMS_Utils.getIsSystemRenewed(vehicle, systemId)
+    return vehicle.spec_RealisticMechanicalSystems.systems[systemId].condition >= RENEWED_CONDITION
 end
 
 ---Returns the systems an overhaul has work in: a declared fault it repairs, a worn CVT Addon gearbox, or a condition under 100%
@@ -3188,18 +3182,18 @@ function RMS_Utils.getEligibleOverhaulSystems(vehicle)
     local R = RealisticMechanicalSystems
     local spec = vehicle.spec_RealisticMechanicalSystems
     local hasWork = {}
-    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
-        if breakdown.isVisible and R.getCanRepairFault(vehicle, breakdownId) then
-            hasWork[RMS_Breakdowns.BreakdownRegistry[breakdownId].system] = true
+    for faultId, breakdown in pairs(spec.machineFaults) do
+        if breakdown.isVisible and R.getCanRepairFault(vehicle, faultId) then
+            hasWork[RMS_Breakdowns.DEFINITIONS[faultId].system] = true
         end
     end
-    if RMS_Utils.hasCVTAddon(vehicle) and vehicle.spec_CVTaddon.CVTdamage > (1 - RENEWED_CONDITION) * 100 then
+    if RMS_Utils.hasAddonGearbox(vehicle) and vehicle.spec_CVTaddon.CVTdamage > (1 - RENEWED_CONDITION) * 100 then
         hasWork[R.SYSTEMS.TRANSMISSION] = true
     end
     local values = {}
-    for _, systemName in ipairs(RMS_Utils.getOverhaulSystems(vehicle)) do
-        if hasWork[systemName] or not RMS_Utils.getIsSystemRenewed(vehicle, RMS_Utils.getSystemKey(R.SYSTEMS, systemName)) then
-            values[#values + 1] = systemName
+    for _, systemTitle in ipairs(RMS_Utils.getOverhaulSystems(vehicle)) do
+        if hasWork[systemTitle] or not RMS_Utils.getIsSystemRenewed(vehicle, RMS_Utils.getSystemId(R.SYSTEMS, systemTitle)) then
+            values[#values + 1] = systemTitle
         end
     end
     return values
@@ -3207,17 +3201,17 @@ end
 
 ---Tells whether an overhaul has work on the machine, and on each system an overhaul of some names
 -- @param table vehicle vehicle
--- @param string extent RealisticMechanicalSystems.OVERHAUL_TYPES
+-- @param string extent RealisticMechanicalSystems.OVERHAUL_EXTENTS
 -- @param string? systems names of the systems of an overhaul of some, joined by commas
 -- @return boolean hasWork true when it has
 function RMS_Utils.getIsOverhaulUseful(vehicle, extent, systems)
     local eligible = RMS_Utils.getEligibleOverhaulSystems(vehicle)
-    if extent ~= RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
+    if extent ~= RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL then
         return #eligible > 0
     end
     local names = RMS_Utils.getOverhaulSystemNames(systems)
     for _, name in ipairs(names) do
-        if RMS_Utils.getKeyByValue(eligible, name) == nil then
+        if RMS_Utils.getEnumKey(eligible, name) == nil then
             return false
         end
     end
@@ -3230,46 +3224,43 @@ end
 function RMS_Utils.getOverhaulSystems(vehicle)
     local R, systemParts = RealisticMechanicalSystems, vehicle.spec_RealisticMechanicalSystems.systemParts
     local values = {}
-    for _, systemName in ipairs(R.SYSTEMS_ORDER) do
-        local parts = systemParts[RMS_Utils.getSystemKey(R.SYSTEMS, systemName)]
-        if RMS_Utils.getEffectiveSystemWeight(vehicle, systemName, R.SYSTEMS) > 0 and #parts > 0 then
-            values[#values + 1] = systemName
+    for _, systemTitle in ipairs(R.SYSTEMS_ORDER) do
+        local parts = systemParts[RMS_Utils.getSystemId(R.SYSTEMS, systemTitle)]
+        if RMS_Utils.getSystemWeightShare(vehicle, systemTitle, R.SYSTEMS) > 0 and #parts > 0 then
+            values[#values + 1] = systemTitle
         end
     end
     return values
 end
 
 ---Copies the entries of a table, an empty table for anything else
--- @param any original value
+-- @param any source value
 -- @return table copy copy
-function RMS_Utils.shallowCopy(original)
+function RMS_Utils.copyEntries(source)
     local copy = {}
-    if type(original) == "table" then
-        for key, value in pairs(original) do
-            copy[key] = value
-        end
+    for field, content in pairs(type(source) == "table" and source or {}) do
+        copy[field] = content
     end
     return copy
 end
 
 ---Copies a value and every table it reaches, a shared table copied once
--- @param any original value
--- @param table? seen tables already copied
+-- @param any source value
+-- @param table? copies copies already made, by their table
 -- @return any copy copy
-function RMS_Utils.deepCopy(original, seen)
-    if type(original) ~= "table" then
-        return original
+function RMS_Utils.cloneTable(source, copies)
+    if type(source) ~= "table" then
+        return source
     end
-    seen = seen or {}
-    local copy = seen[original]
-    if copy == nil then
-        copy = {}
-        seen[original] = copy
-        for key, value in pairs(original) do
-            copy[RMS_Utils.deepCopy(key, seen)] = RMS_Utils.deepCopy(value, seen)
+    copies = copies or {}
+    if copies[source] == nil then
+        local copy = {}
+        copies[source] = copy
+        for field, content in pairs(source) do
+            copy[RMS_Utils.cloneTable(field, copies)] = RMS_Utils.cloneTable(content, copies)
         end
     end
-    return copy
+    return copies[source]
 end
 
 ---Serializes invoice lines into a string
@@ -3282,7 +3273,7 @@ function RMS_Utils.serializeInvoice(invoice)
             tostring(line.mode or ""), tonumber(line.liters) or 0, tonumber(line.price) or 0, line.warrantyReason or "")
         if line.labour ~= nil then
             text = text .. string.format(",%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%s,%s,%s,%s,%s", line.labour, line.hours, line.parts,
-                line.kit, line.worn, line.gross, line.partType or "", line.repairType or "", table.concat(line.ownParts, "|"),
+                line.kit, line.worn, line.gross, line.partQuality or "", line.repairMethod or "", table.concat(line.ownParts, "|"),
                 table.concat(line.kitParts, "|"), table.concat(line.wornParts, "|")) .. (line.months ~= nil and "," .. line.months or "")
         end
         lines[#lines + 1] = text
@@ -3302,15 +3293,15 @@ local function splitParts(text)
 end
 
 ---Rebuilds invoice lines from their serialized form
--- @param string? serialized serialized invoice
+-- @param string? text serialized invoice
 -- @return table? invoice invoice lines, nil without one
-function RMS_Utils.deserializeInvoice(serialized)
-    if serialized == nil or serialized == "" then
+function RMS_Utils.deserializeInvoice(text)
+    if text == nil or text == "" then
         return nil
     end
 
     local invoice = {}
-    for value in string.gmatch(serialized, "[^;]+") do
+    for value in string.gmatch(text, "[^;]+") do
         local fields = {}
         for field in string.gmatch(value .. ",", "([^,]*),") do
             table.insert(fields, field)
@@ -3324,7 +3315,7 @@ function RMS_Utils.deserializeInvoice(serialized)
             if #fields >= 17 then
                 line.labour, line.hours, line.parts = tonumber(fields[7]), tonumber(fields[8]), tonumber(fields[9])
                 line.kit, line.worn, line.gross = tonumber(fields[10]), tonumber(fields[11]), tonumber(fields[12])
-                line.partType, line.repairType = fields[13], fields[14]
+                line.partQuality, line.repairMethod = fields[13], fields[14]
                 line.ownParts, line.kitParts, line.wornParts = splitParts(fields[15]), splitParts(fields[16]), splitParts(fields[17])
                 line.months = tonumber(fields[18])
             end
@@ -3340,7 +3331,7 @@ end
 function RMS_Utils.serializeMaintenanceLogEntry(entry)
     local fields = {}
     for index, field in ipairs(LOG_ENTRY_FIELDS) do
-        fields[index] = field.write(entry, entry.conditionData)
+        fields[index] = field.write(entry, entry.stateThen)
     end
     return table.concat(fields, "|")
 end
@@ -3354,10 +3345,10 @@ function RMS_Utils.deserializeMaintenanceLogEntry(serialized)
         table.insert(fields, field)
     end
 
-    local entry = { conditionData = {} }
+    local entry = { stateThen = {} }
     for index, field in ipairs(LOG_ENTRY_FIELDS) do
         if field.read ~= nil then
-            field.read(entry, entry.conditionData, fields[index])
+            field.read(entry, entry.stateThen, fields[index])
         end
     end
     return entry
@@ -3401,7 +3392,7 @@ end
 ---Returns the engine load, at most full load
 -- @param table vehicle vehicle
 -- @return float load engine load
-function RMS_Utils.getMotorLoad(vehicle)
+function RMS_Utils.getEngineLoadShare(vehicle)
     return math.min(vehicle.spec_RealisticMechanicalSystems.motorDemand, 1)
 end
 
@@ -3459,7 +3450,7 @@ end
 ---Tells whether the CVT addon mod drives the transmission of this vehicle
 -- @param table? vehicle vehicle
 -- @return boolean hasAddon true when it does
-function RMS_Utils.hasCVTAddon(vehicle)
+function RMS_Utils.hasAddonGearbox(vehicle)
     local addon = vehicle ~= nil and vehicle.spec_CVTaddon or nil
     if addon == nil or not addon.CVTcfgExists then
         return false
@@ -3480,18 +3471,18 @@ end
 ---Tells whether the vehicle runs a continuously variable transmission
 -- @param table vehicle vehicle
 -- @return boolean hasCVT true with one
-function RMS_Utils.hasCVTTransmission(vehicle)
+function RMS_Utils.hasSteplessGearbox(vehicle)
     if vehicle == nil or vehicle.getMotor == nil then
         return false
     end
     local motor = vehicle:getMotor()
-    return motor ~= nil and motor.minForwardGearRatio ~= nil and not RMS_Utils.getIsElectricVehicle(vehicle)
+    return motor ~= nil and motor.minForwardGearRatio ~= nil and not RMS_Utils.getIsElectricMachine(vehicle)
 end
 
 ---Tells whether the vehicle runs on electricity alone
 -- @param table vehicle vehicle
 -- @return boolean isElectric true for an electric vehicle
-function RMS_Utils.getIsElectricVehicle(vehicle)
+function RMS_Utils.getIsElectricMachine(vehicle)
     local motorized = vehicle.spec_motorized
     local isElectric = false
     for _, consumer in pairs(motorized ~= nil and motorized.consumers or {}) do
@@ -3531,7 +3522,7 @@ end
 -- @return boolean usesProfile true when it does
 function RMS_Utils.getUsesEngineECUProfile(vehicle)
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec == nil or RMS_Utils.getIsElectricVehicle(vehicle) then
+    if spec == nil or RMS_Utils.getIsElectricMachine(vehicle) then
         return false
     end
 
@@ -3544,7 +3535,7 @@ end
 -- @param table vehicle vehicle
 -- @return string fanDrive "ELECTRIC", "ELECTRONIC", "VISCOUS" or "DIRECT"
 function RMS_Utils.getFanDrive(vehicle)
-    if RMS_Utils.getIsElectricVehicle(vehicle) then
+    if RMS_Utils.getIsElectricMachine(vehicle) then
         return "ELECTRIC"
     end
     local years = RMS_Config.THERMAL.FAN_DRIVE_YEARS
@@ -3931,16 +3922,16 @@ end
 -- @return table reading texts, colours and ratios of the reading
 function RMS_Utils.getInspectionReading(vehicle)
     local reportHours, isOutdated = vehicle:getInspectionReportAge()
-    local serviceProgress, isServiceComplete = vehicle:getLastInspectedService()
-    local condition, isConditionComplete = vehicle:getLastInspectedCondition()
+    local serviceProgress, isServiceComplete = vehicle:getReportedServiceProgress()
+    local condition, isConditionComplete = vehicle:getReportedCondition()
     return {
         isOutdated = isOutdated,
         ageText = RMS_Utils.formatReportAge(reportHours),
-        serviceText = RMS_Utils.formatService(serviceProgress, isServiceComplete),
+        serviceLine = RMS_Utils.describeService(serviceProgress, isServiceComplete),
         serviceColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getServiceColor(serviceProgress, isServiceComplete) },
         serviceRatio = RMS_Utils.getServiceRingRatio(serviceProgress, isServiceComplete),
-        conditionText = RMS_Utils.formatCondition(condition, isConditionComplete),
-        conditionColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getConditionColor(condition, isConditionComplete) },
+        conditionLabel = RMS_Utils.describeCondition(condition, isConditionComplete),
+        conditionTint = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getConditionTint(condition, isConditionComplete) },
         conditionRatio = RMS_Utils.getConditionRingRatio(condition, isConditionComplete)
     }
 end

@@ -800,7 +800,7 @@ end
 -- @param float w width (layout pixels)
 -- @param float h height of the column (layout pixels)
 -- @return float height height used
-local function drawDashboard(reading, x, y, w, h)
+local function drawGaugePanel(reading, x, y, w, h)
     local ix, iw = x + 16, w - 32
     card(x, y, w, h)
     title(ix, y + 14, iw, "Dashboard and codes")
@@ -858,7 +858,7 @@ local function drawOverview(reading, area)
     local columns = {
         {x = area.x, draw = reading.work.isActive and drawWork or drawWearNow},
         {x = area.x + cw + GAP, draw = drawFaults},
-        {x = area.x + 2 * (cw + GAP), draw = drawDashboard}
+        {x = area.x + 2 * (cw + GAP), draw = drawGaugePanel}
     }
     for _, column in ipairs(columns) do
         h = math.max(h, measureHeight(function() return column.draw(reading, column.x, y, cw, h) end) + 14)
@@ -898,15 +898,15 @@ end
 -- @param table system system of the reading
 -- @return table entries legend entries
 local function getLegend(system)
-    local isShown = {}
+    local isOnScreen = {}
     for _, part in ipairs(system.parts) do
         for _, entry in ipairs(part.causes) do
-            isShown[entry.cause] = entry.cause > 1
+            isOnScreen[entry.cause] = entry.cause > 1
         end
     end
     local entries = {{text = string.format("wear taken %s", pct(system.wearTaken))}}
     for index, share in ipairs(system.shares) do
-        if share.share >= 0.005 or index == 1 and share.share > 0 or isShown[index] then
+        if share.share >= 0.005 or index == 1 and share.share > 0 or isOnScreen[index] then
             table.insert(entries, {text = string.format("%s %s", share.name, pct(share.share)), color = getCauseColor(index)})
         end
     end
@@ -1113,11 +1113,11 @@ local function drawParts(reading, area)
     for row = 1, #grid do
         local h = rowHead[row] + rowParts[row] * pitch + 12
         for column = 1, 4 do
-            local system, cardX = grid[row][column], area.x + (column - 1) * (colW + GAP)
+            local system, cardLeft = grid[row][column], area.x + (column - 1) * (colW + GAP)
             if system ~= nil and system.absent ~= nil then
-                drawAbsentCard(system.absent, cardX, y, colW, h)
+                drawAbsentCard(system.absent, cardLeft, y, colW, h)
             elseif system ~= nil then
-                drawPartCard(system, cardX, y, colW, h, pitch, rowHead[row])
+                drawPartCard(system, cardLeft, y, colW, h, pitch, rowHead[row])
             end
         end
         y = y + h + GAP
@@ -1436,10 +1436,10 @@ end
 
 ---Tells whether the window shows over a machine
 -- @param table? vehicle vehicle
--- @return boolean isShown true when it shows
+-- @return boolean isOnScreen true when it shows
 local function getIsShown(vehicle)
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    return RMS_DebugWindow.isOpen and g_currentMission.isMasterUser and spec ~= nil and not spec.isExcludedVehicle
+    return RMS_DebugWindow.isOpen and g_currentMission.isMasterUser and spec ~= nil and not spec.isUntracked
 end
 
 ---Reads the machine on its interval and lays the window out again
@@ -1474,9 +1474,9 @@ end
 ---Draws the window from the HUD, while the player drives
 -- @param table? vehicle vehicle driven
 function RMS_DebugWindow.draw(vehicle)
-    local isShown = getIsShown(vehicle)
-    setHelpHidden(isShown)
-    if not isShown then
+    local isOnScreen = getIsShown(vehicle)
+    setHelpHidden(isOnScreen)
+    if not isOnScreen then
         return
     end
     refresh(vehicle, false)

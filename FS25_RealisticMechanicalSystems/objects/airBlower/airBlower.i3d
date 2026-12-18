@@ -96,8 +96,8 @@
         <TransformGroup name="raycastNode" translation="-0.1858991155 -0.1794588423 -0.4078026968" rotation="-12.52905554 -26.78081566 -84.8658892" nodeId="37" />
       </TransformGroup>
       <TransformGroup name="firstPersonNode" translation="-0.2582277162 0.1831998946 0.4033066392" rotation="-178.1363688 2.517717107 -179.918105" nodeId="38" />
-      <TransformGroup name="dustEmitterRoot" translation="0 -0.0075 -0.463203" rotation="0 -0 0" nodeId="39">
-        <Shape name="dustEmitterNode" scale="0.001 0.012 1" shapeId="13" clipDistance="60" nodeId="40" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" translation="0 0 0" rotation="-65 -0 0" />
+      <TransformGroup name="dustOutletRoot" translation="0 -0.0075 -0.463203" rotation="0 -0 0" nodeId="39">
+        <Shape name="dustOutlet" scale="0.001 0.012 1" shapeId="13" clipDistance="60" nodeId="40" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" translation="0 0 0" rotation="-65 -0 0" />
       </TransformGroup>
     </TransformGroup>
   </Scene>

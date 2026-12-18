@@ -4,13 +4,13 @@
         <RoundCorner profile="rms_workshopSurfaceStrong" />
         <GuiElement profile="rms_workshopBlock" position="20px -16px" size="288px 32px">
             <RoundCorner profile="rms_workshopSectionAccent" />
-            <Text profile="rms_workshopSectionTitle" position="16px 0px" size="272px 32px" text="$l10n_rms_ws_label_condition" />
-            <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="272px 1px" />
+            <Text profile="rms_workshopSectionTitle" position="16px 0px" size="272px 32px" text="$l10n_rms_garage_label_condition" />
+            <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="272px 1px" />
         </GuiElement>
         <GuiElement profile="rms_workshopBlock" id="ringArea" position="72px -51px" size="184px 184px" onDraw="onDrawRing" />
         <BoxLayout profile="rms_ringValueStack" id="valueStack" position="106px -95px" size="116px 96px">
             <Text profile="rms_ringValue" id="valueText" size="116px 40px" />
-            <Text profile="rms_ringOutdated" id="outdatedText" size="116px 18px" text="$l10n_rms_ws_reading_outdated" />
+            <Text profile="rms_ringOutdated" id="outdatedText" size="116px 18px" text="$l10n_rms_garage_reading_outdated" />
         </BoxLayout>
         <GuiElement profile="rms_workshopBlock" position="20px -242px" size="288px 224px">
             <RoundCorner profile="rms_workshopSurfaceSoft" />
@@ -35,16 +35,16 @@
                         <Text profile="rms_fleetSystemValue" name="value" position="230px 0px" size="26px 25px" />
                     </ListItem>
                 </SmoothList>
-                <ThreePartBitmap profile="rms_listSliderBox" id="stateSliderBox" position="0px 0px" size="6px 175px">
+                <ThreePartBitmap profile="rms_listScrollTrack" id="stateSliderBox" position="0px 0px" size="6px 175px">
                     <Slider profile="fs25_listSlider" dataElementId="stateList" id="stateSlider" />
                 </ThreePartBitmap>
             </GuiElement>
-            <RoundCorner profile="rms_fleetStateFootRule" id="footRule" position="12px -193px" size="264px 1px" />
+            <Bitmap profile="rms_fleetStateFootRule" id="footRule" position="12px -193px" size="264px 1px" />
             <Text profile="rms_fleetStateFoot" id="footText" position="12px -196px" size="264px 16px" />
-            <Text profile="rms_workshopCenteredDetail" id="systemsEmptyText" position="12px 0px" size="264px 224px" text="$l10n_rms_ws_no_last_report_message" />
+            <Text profile="rms_workshopCenteredDetail" id="systemsEmptyText" position="12px 0px" size="264px 224px" text="$l10n_rms_garage_no_last_report_message" />
         </GuiElement>
         <GuiElement profile="rms_cardFoot" size="328px 56px">
-            <Text profile="rms_workshopCenteredDetail" position="20px 0px" size="288px 24px" textMaxNumLines="1" text="$l10n_rms_ws_label_last_check" />
+            <Text profile="rms_workshopCenteredDetail" position="20px 0px" size="288px 24px" textMaxNumLines="1" text="$l10n_rms_garage_label_last_check" />
             <RoundCorner profile="rms_workshopCenteredPillOnCard" position="40px -26px" size="248px 30px" />
             <Text profile="rms_workshopPillValue" id="lastCheckValue" position="52px -26px" size="224px 30px" />
         </GuiElement>

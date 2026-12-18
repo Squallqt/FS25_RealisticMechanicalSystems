@@ -20,10 +20,10 @@ end
 
 ---Keeps the vehicle on screen and the workshop it stands in
 -- @param table vehicle vehicle
--- @param string? workshopType workshop, nil for the record alone
-function RMS_WorkshopPage:setVehicle(vehicle, workshopType)
+-- @param string? workshopKind workshop, nil for the record alone
+function RMS_WorkshopPage:setVehicle(vehicle, workshopKind)
     self.vehicle = vehicle
-    self.workshopType = workshopType
+    self.workshopKind = workshopKind
 end
 
 ---Element the focus enters the page on

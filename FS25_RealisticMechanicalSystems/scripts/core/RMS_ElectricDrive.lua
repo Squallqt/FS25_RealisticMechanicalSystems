@@ -34,7 +34,7 @@ end
 -- @return float share share, to the thousandth
 function RMS_ElectricDrive.getCapacityFactor(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local cellFault = spec.activeEffects.TRACTION_BATTERY_CAPACITY_MODIFIER
+    local cellFault = spec.faultEffects.TRACTION_BATTERY_CAPACITY_CHANGE
     return RMS_ElectricDrive.getCapacityShare(spec.systems.fuel.condition, cellFault ~= nil and cellFault.value or 0)
 end
 
@@ -86,14 +86,14 @@ end
 -- @return float share share accepted
 function RMS_ElectricDrive.getChargeAcceptance(object, fillUnitIndex)
     local spec = object.spec_RealisticMechanicalSystems
-    if spec == nil or spec.isExcludedVehicle or not spec.isElectricVehicle
+    if spec == nil or spec.isUntracked or not spec.isElectricMachine
             or fillUnitIndex ~= object:getConsumerFillUnitIndex(FillType.ELECTRICCHARGE) then
         return 1
     end
 
     spec.tractionBatteryChargeTime = g_currentMission.time
 
-    local chargerFault = spec.activeEffects.CHARGE_ACCEPTANCE_MODIFIER
+    local chargerFault = spec.faultEffects.CHARGE_ACCEPTANCE_CHANGE
     local chargerShare = chargerFault ~= nil and 1 + chargerFault.value or 1
     return getColdChargeAcceptance(spec.tractionBatteryTempC) * RMS_ElectricDrive.getHotBatteryShare(spec) * chargerShare
 end
@@ -123,7 +123,7 @@ end
 -- @return float share share, 0 to 1
 function RMS_ElectricDrive.getHotDriveShare(spec)
     local derate = RMS_Config.ELECTRIC_DRIVE.THERMAL.DERATE
-    return getLimitShare(spec.engineTemperature, derate.START, derate.CUT)
+    return getLimitShare(spec.coolantTemp, derate.START, derate.CUT)
 end
 
 ---Returns the share of its torque the heat leaves an electric drive, by whole percent
@@ -131,7 +131,7 @@ end
 -- @return float share share, 1 apart from an electric drive
 function RMS_ElectricDrive.getTractionShare(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if not spec.isElectricVehicle or spec.isExcludedVehicle then
+    if not spec.isElectricMachine or spec.isUntracked then
         return 1
     end
     local share = math.min(RMS_ElectricDrive.getHotDriveShare(spec), RMS_ElectricDrive.getHotBatteryShare(spec))
@@ -150,7 +150,7 @@ end
 -- @return boolean isLimited true while limited
 function RMS_ElectricDrive.getIsTractionLimited(spec)
     return spec.isTractionBatteryCut or spec.tractionBatteryTempC > RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT.START
-        or spec.engineTemperature > RMS_Config.ELECTRIC_DRIVE.THERMAL.DERATE.START
+        or spec.coolantTemp > RMS_Config.ELECTRIC_DRIVE.THERMAL.DERATE.START
 end
 
 ---Keeps the cut of a hot traction battery in step with its temperature
@@ -185,7 +185,7 @@ end
 -- @return float axisForward drive axis
 function RMS_ElectricDrive.holdDriveRequest(vehicle, axisForward, isBraking)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if not spec.isElectricVehicle then
+    if not spec.isElectricMachine then
         return axisForward
     end
     if RMS_ElectricDrive.getTractionShare(vehicle) == 0 then
@@ -219,7 +219,7 @@ end
 local function getChargeObservationInputs(trigger, object, dt)
     local spec = object.spec_RealisticMechanicalSystems
     local fillUnitIndex = trigger.fillUnitIndex
-    if spec == nil or spec.isExcludedVehicle or not spec.isElectricVehicle
+    if spec == nil or spec.isUntracked or not spec.isElectricMachine
             or trigger.selectedFillType ~= FillType.ELECTRICCHARGE
             or fillUnitIndex ~= object:getConsumerFillUnitIndex(FillType.ELECTRICCHARGE) then
         return nil
@@ -337,17 +337,17 @@ end
 ---Advances the traction battery through the common role kernel
 -- @param table vehicle vehicle
 -- @param float dtOperatingMS operating interval (ms)
--- @param float ambientC ambient temperature (deg C)
+-- @param float airTempC ambient temperature (deg C)
 -- @param float dtBatteryMS battery interval (ms)
 -- @param float ambientPrev ambient temperature at the previous step (deg C)
 -- @param table inputs native thermal inputs
-function RMS_ElectricDrive.updateBatteryTemperature(vehicle, dtOperatingMS, ambientC, dtBatteryMS, ambientPrev, inputs)
+function RMS_ElectricDrive.updateBatteryTemperature(vehicle, dtOperatingMS, airTempC, dtBatteryMS, ambientPrev, inputs)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if dtBatteryMS <= 0 then return end
     local _, chargedShare, chargingMS = RMS_ElectricDrive.consumeChargeObservation(vehicle)
     local workShare = inputs.motorStarted and dtOperatingMS / dtBatteryMS or 0
     local nextTemperature = RMS_Thermal.advanceRole(vehicle, "battery", spec.tractionBatteryTempC, dtBatteryMS,
-        ambientPrev, ambientC, inputs, {
+        ambientPrev, airTempC, inputs, {
             workShare = workShare, chargeCapacityShare = chargedShare,
             forcedActive = inputs.motorStarted or chargingMS > 0 or RMS_ElectricDrive.getIsCharging(vehicle),
             fluidKey = "coolantLevel"
@@ -365,15 +365,15 @@ function RMS_ElectricDrive.syncColdBattery(vehicle)
     end
 
     local stage = RMS_ElectricDrive.getTemperatureStage(spec.tractionBatteryTempC, RMS_Config.ELECTRIC_DRIVE.BATTERY_COLD_STAGES)
-    local active = vehicle:getActiveBreakdowns()[COLD_BATTERY_ID]
+    local active = vehicle:getMachineFaults()[COLD_BATTERY_ID]
 
     if stage == 0 then
         if active ~= nil then
-            vehicle:removeBreakdown(COLD_BATTERY_ID)
+            vehicle:removeMachineFaults({ COLD_BATTERY_ID })
         end
     elseif active == nil then
-        vehicle:addBreakdown(COLD_BATTERY_ID, stage)
+        vehicle:addMachineFault(COLD_BATTERY_ID, stage)
     elseif active.stage ~= stage then
-        vehicle:changeBreakdownStage(COLD_BATTERY_ID, stage)
+        vehicle:setMachineFaultStage(COLD_BATTERY_ID, stage)
     end
 end

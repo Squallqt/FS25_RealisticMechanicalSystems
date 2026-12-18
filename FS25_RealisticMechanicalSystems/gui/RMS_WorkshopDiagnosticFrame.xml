@@ -13,7 +13,7 @@
                     <Bitmap profile="rms_workshopVehiclePicture" id="diagnosticVehicleImage" position="20px -118px" size="272px 230px" />
                     <Text profile="rms_workshopVehicleBrand" id="diagnosticVehicleBrand" position="20px -16px" size="272px 22px" />
                     <Text profile="rms_workshopVehicleModel" id="diagnosticVehicleName" position="20px -38px" size="272px 62px" />
-                    <Text profile="rms_workshopCenteredDetail" position="20px -366px" size="272px 26px" text="$l10n_rms_ws_label_last_check" />
+                    <Text profile="rms_workshopCenteredDetail" position="20px -366px" size="272px 26px" text="$l10n_rms_garage_label_last_check" />
                     <RoundCorner profile="rms_workshopCenteredPillOnCard" position="38px -396px" size="236px 30px" />
                     <Text profile="rms_workshopPillValue" id="diagnosticLastInspection" position="50px -396px" size="212px 30px" />
 
@@ -32,38 +32,38 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="705px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="689px 32px" text="$l10n_rms_ws_section_breakdowns" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="689px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="689px 32px" text="$l10n_rms_garage_section_breakdowns" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="689px 1px" />
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" id="breakdownInfoRow" position="20px -60px" size="705px 44px">
                         <BoxLayout profile="rms_workshopInfoGroup" size="705px 44px">
                             <Bitmap profile="rms_workshopIcon" size="30px 30px" imageSliceId="gui.storeAttribute_info" />
-                            <Text profile="rms_workshopInfoText" size="0px 26px" text="$l10n_rms_ws_info_inspection_reveals" />
+                            <Text profile="rms_workshopInfoText" size="0px 26px" text="$l10n_rms_garage_info_inspection_reveals" />
                         </BoxLayout>
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" position="20px -116px" size="705px 430px">
-                        <SmoothList profile="rms_workshopTableList" id="breakdownTable" position="0px 0px" size="683px 430px" onClick="onBreakdownClick" selectedWithoutFocus="false" showHighlights="true" visible="false">
-                            <ListItem profile="rms_workshopTableRow" name="orderRowTemplate" size="683px 72px" updateChildrenState="false" handleFocus="true">
+                        <SmoothList profile="rms_workshopTableList" id="knownFaultList" position="0px 0px" size="683px 430px" onClick="onBreakdownClick" selectedWithoutFocus="false" showHighlights="true" visible="false">
+                            <ListItem profile="rms_workshopTableRow" name="quoteLineTemplate" size="683px 72px" updateChildrenState="false" handleFocus="true">
                                 <RoundCorner profile="rms_logRowSurface" name="surface" />
-                                <Button profile="rms_workshopSelectionToggle" position="14px -16px" name="rms_tableBreakdownSelect" handleFocus="false">
+                                <Button profile="rms_workshopSelectionToggle" position="14px -16px" name="rms_findingPick" handleFocus="false">
                                     <RoundCorner profile="rms_workshopSelectionToggleBg" />
                                     <Bitmap profile="rms_workshopSelectionIcon" imageSliceId="gui.tick" />
                                 </Button>
                                 <Bitmap profile="rms_workshopIconWide" position="64px -20px" imageSliceId="gui.contextAction_icon_repairAlert" />
                                 <BoxLayout profile="rms_workshopBreakdownLine" position="120px -8px" size="390px 26px">
-                                    <Text profile="rms_workshopBreakdownStage" size="0px 26px" name="rms_tableBreakdownStage" />
+                                    <Text profile="rms_workshopBreakdownStage" size="0px 26px" name="rms_findingStage" />
                                     <Text profile="rms_workshopBreakdownSeparator" size="0px 26px" name="rms_tableBreakdownSeparator" text="·" />
-                                    <Text profile="rms_workshopBreakdownName" size="0px 26px" name="rms_tableBreakdownName" textBold="true" />
+                                    <Text profile="rms_workshopBreakdownName" size="0px 26px" name="rms_findingName" textBold="true" />
                                 </BoxLayout>
-                                <Text profile="rms_workshopBreakdownText" position="516px -8px" size="151px 26px" name="rms_tableBreakdownPrice" textAlignment="right" />
-                                <Text profile="rms_workshopBreakdownText" position="120px -38px" size="547px 26px" name="rms_tableBreakdownDisc" textLayoutMode="scrolling" textScrollOnFocusOnly="false" />
+                                <Text profile="rms_workshopBreakdownText" position="516px -8px" size="151px 26px" name="rms_findingPrice" textAlignment="right" />
+                                <Text profile="rms_workshopBreakdownText" position="120px -38px" size="547px 26px" name="rms_findingDisc" textLayoutMode="scrolling" textScrollOnFocusOnly="false" />
                                 <Text profile="rms_workshopBreakdownCover" position="516px -38px" size="151px 26px" name="rms_tableBreakdownCover" textAlignment="right" />
                             </ListItem>
 <ListItem profile="rms_workshopWornTitleRow" name="wornTitleTemplate" size="683px 52px" updateChildrenState="false">
                                 <GuiElement profile="rms_workshopBlock" position="0px -12px" size="683px 32px">
                                     <RoundCorner profile="rms_workshopSectionAccent" />
-                                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="667px 32px" text="$l10n_rms_ws_diag_worn_title" />
-                                    <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="667px 1px" />
+                                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="667px 32px" text="$l10n_rms_garage_diag_worn_title" />
+                                    <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="667px 1px" />
                                 </GuiElement>
                             </ListItem>
                             <ListItem profile="rms_workshopTableRow" name="wornRowTemplate" size="683px 72px" updateChildrenState="false" handleFocus="true">
@@ -78,14 +78,14 @@
                                 <Text profile="rms_workshopWornDetail" position="120px -38px" size="547px 26px" name="wornDetail" />
                             </ListItem>
                         </SmoothList>
-                        <ThreePartBitmap profile="rms_listSliderBox" position="0px 0px" size="6px 100%">
-                            <Slider profile="fs25_listSlider" dataElementId="breakdownTable" hideParentWhenEmpty="true" />
+                        <ThreePartBitmap profile="rms_listScrollTrack" position="0px 0px" size="6px 100%">
+                            <Slider profile="fs25_listSlider" dataElementId="knownFaultList" hideParentWhenEmpty="true" />
                         </ThreePartBitmap>
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" id="breakdownEmptyPanel" size="745px 566px" visible="false">
                         <Bitmap profile="rms_workshopIcon" id="breakdownEmptyIcon" position="343.5px -214px" size="58px 58px" imageSliceId="gui.icon_vehicleDealer_search" />
-                        <Text profile="rms_workshopTitle" id="breakdownEmptyTitle" position="20px -303px" size="705px 36px" textAlignment="center" text="$l10n_rms_ws_faults_none_title" />
-                        <Text profile="rms_workshopCenteredDetail" id="breakdownEmptyHint" position="112.5px -347px" size="520px 40px" text="$l10n_rms_ws_faults_none_hint" />
+                        <Text profile="rms_workshopTitle" id="breakdownEmptyTitle" position="20px -303px" size="705px 36px" textAlignment="center" text="$l10n_rms_garage_faults_none_title" />
+                        <Text profile="rms_workshopCenteredDetail" id="breakdownEmptyHint" position="112.5px -347px" size="520px 40px" text="$l10n_rms_garage_faults_none_hint" />
                     </GuiElement>
                 </GuiElement>
 
@@ -93,8 +93,8 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="352px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="336px 32px" text="$l10n_rms_ws_section_quote" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="336px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="336px 32px" text="$l10n_rms_garage_section_quote" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="336px 1px" />
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" position="20px -60px" size="352px 348px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
@@ -108,7 +108,7 @@
                                 <Text profile="rms_workshopRecapQuoteHeadAmount" name="quoteAmount" position="254px 0px" size="62px 20px" />
                             </ListItem>
                             <ListItem profile="rms_workshopRecapQuoteHeadGapRow" name="quoteHeadGap" size="316px 27px">
-                                <RoundCorner profile="rms_workshopRule" name="quoteRule" position="0px -3px" size="316px 1px" />
+                                <Bitmap profile="rms_workshopRule" name="quoteRule" position="0px -3px" size="316px 1px" />
                                 <Text profile="rms_workshopRecapQuoteHead" name="quoteName" position="0px -7px" size="248px 20px" />
                                 <Text profile="rms_workshopRecapQuoteHeadAmount" name="quoteAmount" position="254px -7px" size="62px 20px" />
                             </ListItem>
@@ -124,17 +124,17 @@
                                 <Text profile="rms_workshopRecapQuoteAlert" name="quoteAlertText" position="12px 0px" size="304px 16px" />
                             </ListItem>
                         </SmoothList>
-                        <ThreePartBitmap profile="rms_listSliderBox" id="diagnosticQuoteSliderBox" position="-12px -44px" size="6px 288px">
+                        <ThreePartBitmap profile="rms_listScrollTrack" id="diagnosticQuoteSliderBox" position="-12px -44px" size="6px 288px">
                             <Slider profile="fs25_listSlider" dataElementId="diagnosticQuoteList" />
                         </ThreePartBitmap>
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" position="20px -420px" size="352px 60px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_workshopTotalLabel" position="18px -17px" size="142px 26px" text="$l10n_rms_ws_label_total_estimate" />
+                        <Text profile="rms_workshopTotalLabel" position="18px -17px" size="142px 26px" text="$l10n_rms_garage_label_total_estimate" />
                         <RoundCorner profile="rms_workshopValuePill" position="174px -12px" size="160px 36px" />
                         <Text profile="rms_workshopTotalValue" id="diagnosticTotal" position="184px -12px" size="140px 36px" textAlignment="center" />
                     </GuiElement>
-                    <Button profile="rms_workshopPrimaryButton" id="diagnosticConfigureButton" position="20px -496px" size="352px 50px" text="$l10n_rms_ws_button_configure_repair" onClick="onClickRepair">
+                    <Button profile="rms_workshopPrimaryButton" id="diagnosticConfigureButton" position="20px -496px" size="352px 50px" text="$l10n_rms_garage_button_configure_repair" onClick="onOrderRepair">
                         <RoundCorner profile="rms_workshopPrimaryButtonBg" />
                     </Button>
                 </GuiElement>

@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="機具"/>
+        <text name="rms_hud_mass_tractor" text="機器"/>
         <text name="rms_hud_mass_towed" text="牽引"/>
         <text name="rms_hud_mass_total" text="總計"/>
         <text name="rms_hud_fuel_average" text="平均"/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="四驅"/>
         <text name="rms_hud_drive_auto" text="自動"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="傳動系統承受應力！在高附著力地面轉彎時請分離前軸。"/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="差速鎖承受應力！請解除差速鎖或減小轉向角度。"/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="傳動系統受力過大！請分離前橋後再在硬地上轉向。"/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="差速鎖受力過大！請解除差速鎖或減小轉向。"/>
         <text name="rms_drivetrain_warning_parkbrake" text="駐車煞車已啟用！"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="駐車煞車未啟用！"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="請啟動發動機以解除駐車煞車"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="電池總開關"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="搬運容器或加注"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="RMS設定"/>
-        <text name="rms_settings_admin_required" text="多人遊戲中需要管理員權限才能更改RMS設定。"/>
-        <text name="rms_settings_section_service_wear" text="保養與磨損"/>
-        <text name="rms_settings_section_drivetrain" text="傳動系統與駐車煞車"/>
-        <text name="rms_workshopOpenHour_label" text="維修廠開放時間"/>
-        <text name="rms_workshopOpenHour_tooltip" text="設定維修廠的開門時間：作業只能從此時起開始。"/>
-        <text name="rms_workshopCloseHour_label" text="維修廠關閉時間"/>
-        <text name="rms_workshopCloseHour_tooltip" text="設定維修廠的關門時間：正在進行的作業此時暫停，開門後繼續。"/>
+        <text name="rms_setup_title" text="RMS設定"/>
+        <text name="rms_setup_admin_required" text="多人遊戲中，只有管理員可以更改這些設定。"/>
+        <text name="rms_setup_section_service_wear" text="機器"/>
+        <text name="rms_setup_section_drivetrain" text="傳動系統與駐車煞車"/>
+        <text name="rms_opensAtHour_label" text="車間開門時間"/>
+        <text name="rms_opensAtHour_tooltip" text="設定維修廠的開門時間：作業只能從此時起開始。"/>
+        <text name="rms_closesAtHour_label" text="車間關門時間"/>
+        <text name="rms_closesAtHour_tooltip" text="設定維修廠的關門時間：正在進行的作業此時暫停，開門後繼續。"/>
         <text name="rms_workshopHours_locked" text="此設定要求至少一個維修廠不是全天開放。"/>
-        <text name="rms_dealerWorkshopAvailable_label" text="經銷商維修廠全天開放"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="設定經銷商維修廠是否全天開放。"/>
-        <text name="rms_mobileWorkshopAvailable_label" text="移動維修廠全天開放"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="設定移動維修廠是否全天可用。"/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="維修廠限制"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="設定設備是否限制移動維修廠和自有維修廠的工作：電子維修需要維修廠區域內有檢測推車，移動維修廠不進行大型拆卸或高壓作業。保養始終可進行。"/>
-        <text name="rms_ownWorkshopAvailable_label" text="自有維修廠全天開放"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="設定自有維修廠是否全天開放。"/>
-        <text name="rms_instantInspection_label" text="即時檢查"/>
-        <text name="rms_instantInspection_tooltip" text="設定維修廠的檢查是否立即完成，包括正在進行的檢查。"/>
+        <text name="rms_dealerIgnoresHours_label" text="經銷商日夜營業"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="設定經銷商維修廠是否全天開放。"/>
+        <text name="rms_mobileIgnoresHours_label" text="到場服務日夜可用"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="設定移動維修廠是否全天可用。"/>
+        <text name="rms_mobileHasLimits_label" text="車間受設備限制"/>
+        <text name="rms_mobileHasLimits_tooltip" text="設定設備是否限制移動維修廠和自有維修廠的工作：電子維修需要維修廠區域內有檢測推車，移動維修廠不進行大型拆卸或高壓作業。保養始終可進行。"/>
+        <text name="rms_ownIgnoresHours_label" text="農場車間日夜開放"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="設定自有維修廠是否全天開放。"/>
+        <text name="rms_inspectsAtOnce_label" text="檢查不用等待"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="設定維修廠的檢查是否立即完成，包括正在進行的檢查。"/>
         <text name="rms_instantMaintenanceRepair_label" text="即時保養與修理"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="設定維修廠的保養和修理是否立即完成，包括正在進行的作業。"/>
         <text name="rms_instantBodywork_label" text="即時噴漆"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="設定是否在駕駛的機器中顯示除錯視窗。%s鍵也可開啟視窗；多人遊戲中僅管理員可見。"/>
         <text name="rms_debugLog_label" text="詳細記錄"/>
         <text name="rms_debugLog_tooltip" text="設定是否向主控台輸出RMS的詳細記錄，可附在錯誤回報中，無需開啟除錯視窗。"/>
-        <text name="rms_serviceInterval_label" text="保養間隔"/>
-        <text name="rms_serviceInterval_tooltip" text="設定2010年及以後推出或年份不明的車型兩次更換發動機機油之間的小時數。較舊的車型換油更頻繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
-        <text name="rms_vehicleLifespan_label" text="機具使用期限"/>
-        <text name="rms_vehicleLifespan_tooltip" text="設定機具狀況降至0%所需的運作小時數；越接近此時數，機具越不可靠，價值也越低。變更自此刻起生效：機具保持目前狀況，僅重新計算價值。"/>
+        <text name="rms_serviceSpacing_label" text="保養間隔"/>
+        <text name="rms_serviceSpacing_tooltip" text="設定2010年及以後推出或年份不明的車型兩次更換發動機機油之間的小時數。較舊的車型換油更頻繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
+        <text name="rms_machineLife_label" text="一台機器的使用年限"/>
+        <text name="rms_machineLife_tooltip" text="設定機器狀況降至0%所需的運作小時數；越接近此時數，機器越不可靠，價值也越低。變更自此刻起生效：機器保持目前狀況，僅重新計算價值。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排氣煙霧"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="設定排氣煙霧是否隨發動機實際狀態變化：缺氣時為黑色，燒機油時為藍色，燃油未燃燒就排出時為白色，負荷增大時更濃。舊機器的煙霧遠多於現代機器。"/>
         <text name="rms_drivetrainEnabled_label" text="四輪驅動與差速鎖管理"/>
         <text name="rms_drivetrainEnabled_tooltip" text="設定是否手動控制拖拉機的驅動前軸和差速鎖。此選項取代Enhanced Vehicle的差速器控制；如需交還，關閉此選項，再在其選單中重新啟用差速器。"/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="駐車煞車"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="設定受管理的機具是否有駐車煞車：配備CVT或Powershift變速箱的新型機器自動控制，其他機器使用專用按鍵。此選項取代Enhanced Vehicle的駐車煞車；如需交還，關閉此選項，再在其選單中重新啟用駐車煞車。"/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="設定受管理的機器是否有駐車煞車：配備CVT或Powershift變速箱的新型機器自動控制，其他機器使用專用按鍵。此選項取代Enhanced Vehicle的駐車煞車；如需交還，關閉此選項，再在其選單中重新啟用駐車煞車。"/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="維修廠"/>
-        <text name="rms_ws_tab_summary" text="概覽"/>
-        <text name="rms_ws_tab_diagnostic" text="檢測與報價"/>
-        <text name="rms_ws_tab_interventions" text="作業"/>
-        <text name="rms_ws_tab_record" text="技術檔案"/>
-        <text name="rms_ws_section_alerts" text="警告與優先事項"/>
-        <text name="rms_ws_section_fluids" text="油液"/>
-        <text name="rms_ws_section_breakdowns" text="已知故障"/>
-        <text name="rms_ws_section_quote" text="修理報價"/>
-        <text name="rms_ws_section_choose_intervention" text="選擇作業"/>
-        <text name="rms_ws_section_work_order" text="維修工單"/>
-        <text name="rms_ws_section_recap" text="摘要"/>
-        <text name="rms_ws_section_history" text="歷史紀錄"/>
-        <text name="rms_ws_label_last_check" text="上次檢查"/>
-        <text name="rms_ws_reading_outdated" text="需重新檢查"/>
-        <text name="rms_ws_label_committed_cost" text="已發生費用"/>
-        <text name="rms_ws_label_finish_time" text="完成時間"/>
-        <text name="rms_ws_label_total_estimate" text="報價總額"/>
-        <text name="rms_ws_button_configure_repair" text="設定修理"/>
-        <text name="rms_ws_info_inspection_reveals" text="檢查可能確認更多故障。"/>
-        <text name="rms_ws_status_ready_title" text="維修廠已就緒"/>
-        <text name="rms_ws_status_ready_hint" text="請選擇一項作業。選項、零組件和價格將在開始前確認。"/>
-        <text name="rms_ws_status_closed_hint" text="作業受理時間為%s至%s。"/>
-        <text name="rms_ws_label_value" text="機具價值"/>
-        <text name="rms_ws_label_age" text="車齡"/>
-        <text name="rms_ws_label_operating_hours" text="工作小時"/>
+        <text name="rms_garage_header_title" text="維修廠"/>
+        <text name="rms_garage_tab_summary" text="概覽"/>
+        <text name="rms_garage_tab_diagnostic" text="檢測與報價"/>
+        <text name="rms_garage_tab_interventions" text="作業"/>
+        <text name="rms_garage_tab_record" text="技術檔案"/>
+        <text name="rms_garage_section_alerts" text="警告與優先事項"/>
+        <text name="rms_garage_section_fluids" text="油液"/>
+        <text name="rms_garage_section_breakdowns" text="已知故障"/>
+        <text name="rms_garage_section_quote" text="修理報價"/>
+        <text name="rms_garage_section_choose_intervention" text="選擇作業"/>
+        <text name="rms_garage_section_work_order" text="維修工單"/>
+        <text name="rms_garage_section_recap" text="摘要"/>
+        <text name="rms_garage_section_history" text="歷史紀錄"/>
+        <text name="rms_garage_label_last_check" text="上次檢查"/>
+        <text name="rms_garage_reading_outdated" text="需重新檢查"/>
+        <text name="rms_garage_label_committed_cost" text="已發生費用"/>
+        <text name="rms_garage_label_finish_time" text="預計完成"/>
+        <text name="rms_garage_label_total_estimate" text="報價總額"/>
+        <text name="rms_garage_button_configure_repair" text="設定修理"/>
+        <text name="rms_garage_info_inspection_reveals" text="檢查可以發現其他故障。"/>
+        <text name="rms_garage_status_ready_title" text="維修廠已就緒"/>
+        <text name="rms_garage_status_ready_hint" text="請選擇一項作業。選項、零組件和價格將在開始前確認。"/>
+        <text name="rms_garage_status_closed_hint" text="作業受理時間為%s至%s。"/>
+        <text name="rms_garage_label_value" text="機具價值"/>
+        <text name="rms_garage_label_age" text="車齡"/>
+        <text name="rms_garage_label_operating_hours" text="工作小時"/>
         <text name="rms_odometer_label" text="行駛里程"/>
         <text name="rms_odometer_not_recorded" text="未記錄"/>
-        <text name="rms_ws_label_service" text="保養"/>
-        <text name="rms_ws_label_condition" text="狀況"/>
-        <text name="rms_ws_label_reliability" text="可靠性"/>
+        <text name="rms_garage_label_service" text="保養"/>
+        <text name="rms_garage_label_condition" text="狀況"/>
+        <text name="rms_garage_label_reliability" text="可靠性"/>
         <text name="rms_reliability_average" text="一般"/>
         <text name="rms_reliability_fair" text="尚可"/>
         <text name="rms_reliability_good" text="良好"/>
         <text name="rms_reliability_very_good" text="很好"/>
-        <text name="rms_ws_label_service_access" text="保養便利性"/>
+        <text name="rms_garage_label_service_access" text="保養便利性"/>
         <text name="rms_service_access_easy" text="容易"/>
         <text name="rms_service_access_average" text="一般"/>
         <text name="rms_service_access_demanding" text="要求較高"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="精心保養"/>
         <text name="rms_owner_care_irregular" text="不定期保養"/>
         <text name="rms_owner_care_neglected" text="疏於保養"/>
-        <text name="rms_ws_label_maintenance_count" text="保養次數"/>
-        <text name="rms_ws_label_overhaul_count" text="大修次數"/>
-        <text name="rms_ws_label_maintenance_log" text="保養紀錄"/>
-        <text name="rms_ws_label_last_maintenance" text="上次保養"/>
-        <text name="rms_ws_task_inspection" text="檢查"/>
-        <text name="rms_ws_task_overhaul" text="大修"/>
-        <text name="rms_ws_info_no_breakdowns" text="沒有已確認的故障。檢查可以確認機具尚未表現出來的故障。"/>
-        <text name="rms_ws_info_warning_unidentified" text="警告燈亮起：有待確認的故障。檢查確認後即可修理。"/>
-        <text name="rms_ws_faults_none_title" text="沒有已確認的故障"/>
-        <text name="rms_ws_faults_none_hint" text="檢查可以確認機具尚未表現出來的故障。"/>
-        <text name="rms_ws_faults_warning_title" text="有待確認的故障"/>
-        <text name="rms_ws_faults_warning_hint" text="警告燈亮起。檢查確認故障後即可修理。"/>
-        <text name="rms_ws_reason_repair_unselected" text="未勾選任何故障。請在「檢測與報價」中勾選要修理的故障。"/>
-        <text name="rms_ws_reason_overhaul_none" text="機械大修可使單一系統或整機恢復如新。這台機具已經狀況如新。"/>
-        <text name="rms_ws_reason_bodywork_mobile" text="移動維修廠不做噴漆，噴漆在經銷商處進行。"/>
-        <text name="rms_ws_reason_refill_dealer" text="只有經銷商提供油液補充。在其他地方，使用容器補充。"/>
+        <text name="rms_garage_label_maintenance_count" text="保養次數"/>
+        <text name="rms_garage_label_overhaul_count" text="大修次數"/>
+        <text name="rms_garage_label_maintenance_log" text="保養本"/>
+        <text name="rms_garage_label_last_maintenance" text="上次保養"/>
+        <text name="rms_garage_task_inspection" text="檢查"/>
+        <text name="rms_garage_task_overhaul" text="大修"/>
+        <text name="rms_garage_info_no_breakdowns" text="沒有已知故障。檢查可以發現尚未顯現的故障。"/>
+        <text name="rms_garage_info_warning_unidentified" text="一個指示燈亮著：檢查會顯示是哪種故障。之後即可修理。"/>
+        <text name="rms_garage_faults_none_title" text="沒有已知故障"/>
+        <text name="rms_garage_faults_none_hint" text="檢查可以發現尚未顯現的故障。"/>
+        <text name="rms_garage_faults_warning_title" text="有待確認的故障"/>
+        <text name="rms_garage_faults_warning_hint" text="一個指示燈亮著。檢查會顯示是哪種故障。之後即可修理。"/>
+        <text name="rms_garage_reason_repair_unselected" text="未勾選任何故障。請在「檢測與報價」中勾選要修理的故障。"/>
+        <text name="rms_garage_reason_overhaul_none" text="機械大修可使單一系統或整機恢復如新。這台機具已經狀況如新。"/>
+        <text name="rms_garage_reason_bodywork_mobile" text="移動維修廠不做噴漆，噴漆在經銷商處進行。"/>
+        <text name="rms_garage_reason_refill_dealer" text="只有經銷商提供油液補充。在其他地方，使用容器補充。"/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s：%s。請使用設備齊全的維修車間。"/>
         <text name="rms_workshop_diagnostic_blocked" text="%s：%s。%s"/>
         <text name="rms_workshop_diagnostic_missing" text="請將裝有檢測設備的檢測推車放到維修廠區域內。檢測推車：商店的保養類別。"/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="推車的檢測設備已連接到另一台機器"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="需要拆卸或專用工具"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="需要具備高壓資格的技師"/>
-        <text name="rms_ws_status_in_progress_format" text="正在進行%s，結束時間為%s"/>
-        <text name="rms_ws_status_open" text="維修廠已開放"/>
-        <text name="rms_ws_status_closed" text="維修廠未開放"/>
-        <text name="rms_ws_action_inspection" text="檢查"/>
-        <text name="rms_ws_action_maintenance" text="保養"/>
-        <text name="rms_ws_action_repair" text="修理"/>
-        <text name="rms_ws_action_overhaul" text="大修"/>
-        <text name="rms_ws_action_refill" text="補充"/>
-        <text name="rms_ws_action_choice_inspection" text="機具檢查"/>
-        <text name="rms_ws_action_choice_maintenance" text="定期保養"/>
-        <text name="rms_ws_action_choice_repair" text="故障修理"/>
-        <text name="rms_ws_action_choice_overhaul" text="機械大修"/>
-        <text name="rms_ws_action_choice_refill" text="補充油液"/>
-        <text name="rms_ws_action_choice_bodywork" text="機具噴漆"/>
-        <text name="rms_ws_action_choice_remap" text="電腦調校"/>
-        <text name="rms_ws_action_cancel_service" text="取消作業"/>
-        <text name="rms_ws_age_unit" text="個月"/>
-        <text name="rms_ws_no_last_report_message" text="暫無報告"/>
-        <text name="rms_ws_no_log_empty_message" text="紀錄仍為空"/>
-        <text name="rms_ws_cancel_confirm_title" text="取消進行中的作業？（%s）"/>
-        <text name="rms_ws_cancel_confirm_text" text="目前進度將按現狀儲存。費用不會退還。"/>
+        <text name="rms_garage_status_in_progress_format" text="%s，預計完成：%s"/>
+        <text name="rms_garage_status_open" text="現在開門"/>
+        <text name="rms_garage_status_closed" text="現在關門"/>
+        <text name="rms_garage_action_inspection" text="檢查"/>
+        <text name="rms_garage_action_maintenance" text="保養"/>
+        <text name="rms_garage_action_repair" text="修理"/>
+        <text name="rms_garage_action_overhaul" text="大修"/>
+        <text name="rms_garage_action_refill" text="補充"/>
+        <text name="rms_garage_action_choice_inspection" text="機器檢查"/>
+        <text name="rms_garage_action_choice_maintenance" text="機器保養"/>
+        <text name="rms_garage_action_choice_repair" text="故障修理"/>
+        <text name="rms_garage_action_choice_overhaul" text="機械大修"/>
+        <text name="rms_garage_action_choice_refill" text="補充油液"/>
+        <text name="rms_garage_action_choice_bodywork" text="機器噴漆"/>
+        <text name="rms_garage_action_choice_remap" text="電腦調校"/>
+        <text name="rms_garage_action_cancel_service" text="停止工作"/>
+        <text name="rms_garage_age_unit" text="個月"/>
+        <text name="rms_garage_no_last_report_message" text="到目前為止沒有報告"/>
+        <text name="rms_garage_no_log_empty_message" text="還沒有任何記錄"/>
+        <text name="rms_garage_cancel_confirm_title" text="停止正在進行的工作？（%s）"/>
+        <text name="rms_garage_cancel_confirm_text" text="已經做完的修理和裝上的零件會保留。停止的保養必須從頭再做。不會退錢。"/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="保養紀錄"/>
-        <text name="rms_log_recorded_interventions_title" text="已紀錄作業"/>
-        <text name="rms_log_last_intervention_title" text="上次作業"/>
-        <text name="rms_log_total_cost_title" text="總費用"/>
-        <text name="rms_log_total_breakdowns_count_title" text="已修理故障數"/>
-        <text name="rms_log_type" text="作業類型"/>
-        <text name="rms_log_cost_per_month_title" text="每月費用"/>
-        <text name="rms_log_cost_per_hour_title" text="每工作小時費用"/>
-        <text name="rms_log_invoice_title" text="帳單明細"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="維修廠固定費用"/>
-        <text name="rms_log_invoice_filters" text="濾清器"/>
-        <text name="rms_log_cancelled_desc" text="作業已取消"/>
-        <text name="rms_log_ownership_months_title" text="持有時間"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="平均故障間隔"/>
-        <text name="rms_log_average_maintenance_interval_title" text="平均保養間隔"/>
-        <text name="rms_log_performed" text="已執行作業：%s（%s）"/>
-        <text name="rms_log_price" text="費用"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="未檢測到故障"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="檢測到故障：%s"/>
-        <text name="rms_log_repair_desc_generic" text="修理"/>
-        <text name="rms_log_date" text="日期"/>
-        <text name="rms_log_description" text="說明"/>
-        <text name="rms_log_button_show_report" text="顯示報告"/>
-        <text name="rms_log_empty" text="紀錄仍為空"/>
+        <text name="rms_record_header_title" text="保養本"/>
+        <text name="rms_record_recorded_interventions_title" text="已紀錄作業"/>
+        <text name="rms_record_last_intervention_title" text="上次作業"/>
+        <text name="rms_record_total_cost_title" text="總費用"/>
+        <text name="rms_record_total_breakdowns_count_title" text="已修理故障數"/>
+        <text name="rms_record_type" text="作業類型"/>
+        <text name="rms_record_cost_per_month_title" text="每月花費"/>
+        <text name="rms_record_cost_per_hour_title" text="每工作小時費用"/>
+        <text name="rms_record_invoice_title" text="帳單明細"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="維修廠固定費用"/>
+        <text name="rms_record_invoice_filters" text="濾清器"/>
+        <text name="rms_record_cancelled_desc" text="工作提前停止"/>
+        <text name="rms_record_ownership_months_title" text="來到農場已有"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="每次故障間隔"/>
+        <text name="rms_record_average_maintenance_interval_title" text="每次保養間隔"/>
+        <text name="rms_record_performed" text="已執行作業：%s（%s）"/>
+        <text name="rms_record_price" text="費用"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="沒有找到故障"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="找到的故障：%s"/>
+        <text name="rms_record_repair_desc_generic" text="修理"/>
+        <text name="rms_record_date" text="日期"/>
+        <text name="rms_record_description" text="說明"/>
+        <text name="rms_record_button_show_report" text="閱讀報告"/>
+        <text name="rms_record_empty" text="還沒有任何記錄"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="車用尿素液位過低：發動機功率已降低。請加注車用尿素。"/>
         <text name="rms_adblue_empty_derate_message" text="車用尿素罐已空：發動機功率大幅降低。請加注車用尿素。"/>
-        <text name="rms_breakdown_at_progress_message" text="進行中"/>
+        <text name="rms_garage_under_way_message" text="進行中"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="警告！發動機過熱。"/>
-        <text name="rms_spec_overheat_transmission_message" text="警告！變速箱過熱。"/>
-        <text name="rms_spec_overheat_hydraulic_message" text="警告！液壓油過熱。"/>
+        <text name="rms_machine_overheat_engine_message" text="發動機太熱：請鬆開油門。"/>
+        <text name="rms_machine_overheat_transmission_message" text="變速箱太熱：請鬆開油門。"/>
+        <text name="rms_machine_overheat_hydraulic_message" text="液壓油溫度過高：請讓它冷卻。"/>
         <text name="rms_start_overcranked_message" text="起動機過度使用：請停止啟動並讓其冷卻。"/>
         <text name="rms_pto_shaft_bent_message" text="傳動軸角度過大：請減小轉向或斷開動力輸出軸。"/>
-        <text name="rms_spec_overhaul_partial" text="自選"/>
-        <text name="rms_spec_overhaul_standard" text="標準"/>
-        <text name="rms_spec_overhaul_full" text="整機"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="本月"/>
-        <text name="rms_spec_tomorrow_at" text="明天 "/>
-        <text name="rms_spec_never" text="從未"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="後天 "/>
-        <text name="rms_spec_day_s" text="天"/>
-        <text name="rms_spec_day_one" text="天"/>
-        <text name="rms_spec_duration_format_hours" text="%d%s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d%s"/>
-        <text name="rms_spec_duration_format_combined" text="%s%s"/>
-        <text name="rms_spec_in_days_at" text="{days}天後 "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="檢測到問題：%s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="未檢測到問題"/>
-        <text name="rms_spec_inspection_visual" text="目視"/>
-        <text name="rms_spec_inspection_standard" text="標準"/>
-        <text name="rms_spec_inspection_complete" text="全面"/>
-        <text name="rms_spec_hour_s" text="小時"/>
-        <text name="rms_spec_hour_one" text="小時"/>
-        <text name="rms_spec_minute_s" text="分鐘"/>
-        <text name="rms_spec_minute_one" text="分鐘"/>
-        <text name="rms_spec_months_ago_unit" text="個月"/>
-        <text name="rms_spec_month_ago_one" text="個月"/>
-        <text name="rms_spec_months_ago_format" text="%s%s前"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="上次保養：%s%s前"/>
-        <text name="rms_shop_last_maintenance_this_month" text="上次保養：本月"/>
+        <text name="rms_machine_overhaul_partial" text="自選"/>
+        <text name="rms_machine_overhaul_standard" text="標準"/>
+        <text name="rms_machine_overhaul_full" text="整機"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="本月"/>
+        <text name="rms_machine_tomorrow_at" text="明天 "/>
+        <text name="rms_machine_never" text="從未"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="後天 "/>
+        <text name="rms_machine_day_s" text="天"/>
+        <text name="rms_machine_day_one" text="天"/>
+        <text name="rms_machine_duration_format_hours" text="%d%s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d%s"/>
+        <text name="rms_machine_duration_format_combined" text="%s%s"/>
+        <text name="rms_machine_in_days_at" text="{days}天後 "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="發現的故障：%s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="未發現故障"/>
+        <text name="rms_machine_inspection_visual" text="目視"/>
+        <text name="rms_machine_inspection_standard" text="標準"/>
+        <text name="rms_machine_inspection_complete" text="全面"/>
+        <text name="rms_machine_hour_s" text="小時"/>
+        <text name="rms_machine_hour_one" text="小時"/>
+        <text name="rms_machine_minute_s" text="分鐘"/>
+        <text name="rms_machine_minute_one" text="分鐘"/>
+        <text name="rms_machine_months_ago_unit" text="個月"/>
+        <text name="rms_machine_month_ago_one" text="個月"/>
+        <text name="rms_machine_months_ago_format" text="%s%s前"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="%s%s前做過保養"/>
+        <text name="rms_shop_last_maintenance_this_month" text="本月做過保養"/>
         <text name="rms_shop_last_maintenance_never" text="從未保養"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s%s工作前"/>
-        <text name="rms_spec_work_under_hour_ago" text="不到1h工作前"/>
-        <text name="rms_spec_maintenance_complete_notification" text="作業完成：%s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="作業已取消：%s"/>
-        <text name="rms_spec_maintenance_level" text="%s保養"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s，有效至%s"/>
-        <text name="rms_spec_workshop_dealer" text="經銷商"/>
-        <text name="rms_spec_workshop_own" text="自有"/>
-        <text name="rms_spec_workshop_mobile" text="移動"/>
-        <text name="rms_spec_system_engine" text="發動機"/>
-        <text name="rms_spec_system_electrical" text="電氣系統"/>
-        <text name="rms_spec_system_transmission" text="變速箱"/>
-        <text name="rms_spec_system_hydraulics" text="液壓系統"/>
-        <text name="rms_spec_system_cooling" text="冷卻系統"/>
-        <text name="rms_spec_system_chassis" text="底盤"/>
-        <text name="rms_spec_system_fuel" text="燃油系統"/>
-        <text name="rms_spec_system_pto" text="動力輸出軸"/>
-        <text name="rms_spec_system_harvest" text="收穫"/>
-        <text name="rms_spec_system_electric_motor" text="電動機"/>
-        <text name="rms_spec_system_traction_battery" text="動力電池"/>
-        <text name="rms_spec_state_ready" text="就緒"/>
-        <text name="rms_spec_state_repair" text="修理"/>
-        <text name="rms_spec_state_refill" text="補充"/>
-        <text name="rms_spec_state_recommended" text="建議"/>
-        <text name="rms_spec_state_due_soon" text="即將到期"/>
-        <text name="rms_spec_state_inspection" text="檢查"/>
-        <text name="rms_spec_state_maintenance" text="保養"/>
-        <text name="rms_spec_state_overhaul" text="大修"/>
-        <text name="rms_spec_state_bodywork" text="噴漆"/>
-        <text name="rms_spec_state_remap" text="發動機電腦調校"/>
-        <text name="rms_spec_state_overdue" text="逾期"/>
-        <text name="rms_spec_state_up_to_date" text="未到期"/>
-        <text name="rms_spec_state_bad" text="差"/>
-        <text name="rms_spec_state_excellent" text="極佳"/>
-        <text name="rms_spec_state_good" text="良好"/>
-        <text name="rms_spec_state_fair" text="一般"/>
-        <text name="rms_spec_state_terrible" text="極差"/>
-        <text name="rms_spec_state_unknown" text="未知"/>
-        <text name="rms_spec_part_types_used" text="二手"/>
-        <text name="rms_spec_part_types_aftermarket" text="副廠"/>
-        <text name="rms_spec_part_types_oem" text="原廠"/>
-        <text name="rms_spec_consumable_types_used" text="經濟型"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="副廠"/>
-        <text name="rms_spec_consumable_types_oem" text="原廠"/>
-        <text name="rms_spec_repair_type_fix" text="臨時"/>
-        <text name="rms_spec_repair_type_replacement" text="標準"/>
-        <text name="rms_spec_repair_type_advanced" text="深入"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s%s工作前"/>
+        <text name="rms_machine_work_under_hour_ago" text="不到1h工作前"/>
+        <text name="rms_machine_maintenance_complete_notification" text="作業完成：%s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="工作已停止：%s"/>
+        <text name="rms_machine_maintenance_level" text="%s保養"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s，有效至%s"/>
+        <text name="rms_machine_workshop_dealer" text="經銷商"/>
+        <text name="rms_machine_workshop_own" text="自有"/>
+        <text name="rms_machine_workshop_mobile" text="移動"/>
+        <text name="rms_machine_system_engine" text="發動機"/>
+        <text name="rms_machine_system_electrical" text="電氣系統"/>
+        <text name="rms_machine_system_transmission" text="變速箱"/>
+        <text name="rms_machine_system_hydraulics" text="液壓系統"/>
+        <text name="rms_machine_system_cooling" text="冷卻系統"/>
+        <text name="rms_machine_system_chassis" text="底盤"/>
+        <text name="rms_machine_system_fuel" text="燃油系統"/>
+        <text name="rms_machine_system_pto" text="動力輸出軸"/>
+        <text name="rms_machine_system_harvest" text="收穫"/>
+        <text name="rms_machine_system_electric_motor" text="電動機"/>
+        <text name="rms_machine_system_traction_battery" text="動力電池"/>
+        <text name="rms_machine_state_ready" text="就緒"/>
+        <text name="rms_machine_state_repair" text="修理"/>
+        <text name="rms_machine_state_refill" text="補充"/>
+        <text name="rms_machine_state_recommended" text="建議"/>
+        <text name="rms_machine_state_due_soon" text="即將到期"/>
+        <text name="rms_machine_state_inspection" text="檢查"/>
+        <text name="rms_machine_state_maintenance" text="保養"/>
+        <text name="rms_machine_state_overhaul" text="大修"/>
+        <text name="rms_machine_state_bodywork" text="噴漆"/>
+        <text name="rms_machine_state_remap" text="發動機電腦調校"/>
+        <text name="rms_machine_state_overdue" text="逾期"/>
+        <text name="rms_machine_state_up_to_date" text="未到期"/>
+        <text name="rms_machine_state_bad" text="差"/>
+        <text name="rms_machine_state_excellent" text="極佳"/>
+        <text name="rms_machine_state_good" text="良好"/>
+        <text name="rms_machine_state_fair" text="一般"/>
+        <text name="rms_machine_state_terrible" text="極差"/>
+        <text name="rms_machine_state_unknown" text="未知"/>
+        <text name="rms_machine_part_types_used" text="二手"/>
+        <text name="rms_machine_part_types_aftermarket" text="副廠"/>
+        <text name="rms_machine_part_types_oem" text="原廠"/>
+        <text name="rms_machine_consumable_types_used" text="經濟型"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="副廠"/>
+        <text name="rms_machine_consumable_types_oem" text="原廠"/>
+        <text name="rms_machine_repair_type_fix" text="臨時"/>
+        <text name="rms_machine_repair_type_replacement" text="標準"/>
+        <text name="rms_machine_repair_type_advanced" text="深入"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="檢查類型"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="保養水準"/>
-        <text name="rms_option_menu_option_one_title_repair" text="修理方式"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="大修範圍"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="耗材品質"/>
-        <text name="rms_option_menu_option_two_title_repair" text="替換零件品質"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="待大修系統"/>
-        <text name="rms_option_menu_price_text" text="價格"/>
-        <text name="rms_option_menu_warranty_repair_text" text="保固修理"/>
-        <text name="rms_option_menu_lease_service_text" text="已包含在租賃中"/>
-        <text name="rms_option_menu_duration_text" text="時間"/>
-        <text name="rms_option_menu_duration_instant" text="即時"/>
-        <text name="rms_option_menu_start_text" text="開始"/>
+        <text name="rms_order_option_one_title_inspection" text="檢查範圍"/>
+        <text name="rms_order_option_one_title_maintenance" text="保養範圍"/>
+        <text name="rms_order_option_one_title_repair" text="修理方式"/>
+        <text name="rms_order_option_one_title_overhaul" text="大修範圍"/>
+        <text name="rms_order_option_two_title_maintenance" text="耗材等級"/>
+        <text name="rms_order_option_two_title_repair" text="零件等級"/>
+        <text name="rms_order_option_two_title_overhaul" text="待大修系統"/>
+        <text name="rms_order_price_text" text="價格"/>
+        <text name="rms_order_warranty_repair_text" text="保固修理"/>
+        <text name="rms_order_lease_service_text" text="已包含在租賃中"/>
+        <text name="rms_order_duration_text" text="時間"/>
+        <text name="rms_order_duration_instant" text="即時"/>
+        <text name="rms_order_start_text" text="開始"/>
         <text name="rms_service_months" text="%s個月"/>
         <text name="rms_service_either" text="%s或%s"/>
         <text name="rms_service_month" text="%s 個月"/>
-        <text name="rms_service_calendar_due" text="已到日曆期限"/>
+        <text name="rms_service_calendar_due" text="本月需完成"/>
         <text name="rms_service_late" text="已逾期%s"/>
         <text name="rms_service_program_estimated" text="推算保養計畫"/>
-        <text name="rms_ws_levels_recommended_for" text="建議用於本機"/>
-        <text name="rms_ws_levels_interval" text="每 %s"/>
-        <text name="rms_ws_levels_every_service" text="每次保養"/>
-        <text name="rms_ws_levels_one_service_in" text="每%d次保養一次"/>
-        <text name="rms_ws_levels_duration" text="%s 小時 %s 分鐘"/>
-        <text name="rms_ws_levels_duration_hours" text="%s 小時"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s 分鐘"/>
-        <text name="rms_ws_levels_drain" text="更換"/>
-        <text name="rms_ws_levels_top_up" text="補充"/>
-        <text name="rms_ws_levels_blown" text="吹掃"/>
-        <text name="rms_ws_levels_new" text="新件"/>
-        <text name="rms_ws_levels_new_plural" text="新件"/>
-        <text name="rms_ws_levels_new_adblue" text="新件 + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="濾清器"/>
-        <text name="rms_ws_levels_filters_all" text="機油、燃油和液壓"/>
-        <text name="rms_ws_levels_filters_engine" text="機油和燃油"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="機油、燃油、變速箱和液壓"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="機油、燃油和變速箱"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="液壓"/>
-        <text name="rms_ws_levels_checks" text="調整與檢查"/>
-        <text name="rms_ws_levels_checks_detail" text="氣門、噴油器、節溫器"/>
-        <text name="rms_ws_levels_checks_done" text="已完成"/>
-        <text name="rms_ws_levels_fault_search" text="故障排查"/>
-        <text name="rms_ws_levels_fault_search_detail" text="可見的問題和故障碼"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="可見的問題，不讀故障碼"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="可見的問題和電路"/>
-        <text name="rms_ws_levels_visual_codes" text="目視和故障碼"/>
-        <text name="rms_ws_levels_visual" text="目視"/>
-        <text name="rms_ws_levels_visual_circuits" text="目視和電路"/>
-        <text name="rms_ws_quote_included" text="包含"/>
-        <text name="rms_ws_levels_every_level" text="每個級別：清潔散熱器並加注黃油。"/>
-        <text name="rms_ws_quality_part_wear" text="零件磨損"/>
-        <text name="rms_ws_quality_factory_kept" text="保留原廠保固"/>
-        <text name="rms_ws_quality_factory_lost" text="失去原廠保固"/>
-        <text name="rms_ws_quality_filters_sound" text="濾清器無品質問題"/>
-        <text name="rms_ws_quality_filter_sometimes" text="濾清器偶有品質問題"/>
-        <text name="rms_ws_quality_filter_often" text="濾清器較常有品質問題"/>
-        <text name="rms_ws_quality_reference" text="參考價格"/>
-        <text name="rms_ws_quality_donor" text="拆自%d h的車輛"/>
-        <text name="rms_ws_quality_donors" text="拆自%d至%d h的車輛"/>
-        <text name="rms_ws_quality_new_part" text="全新零件"/>
-        <text name="rms_ws_quality_used_warranty" text="保固3個月"/>
-        <text name="rms_ws_quality_partial_warranty" text="部分保固"/>
-        <text name="rms_ws_quality_no_warranty" text="無保固"/>
-        <text name="rms_ws_quality_oem_warranty" text="保固12個月"/>
-        <text name="rms_ws_quality_factory_warranty" text="原廠保固"/>
-        <text name="rms_ws_quality_part_warranty" text="保固剩餘%d個月"/>
-        <text name="rms_ws_quality_delta" text="較原廠%s"/>
-        <text name="rms_ws_repair_row_faults" text="處理的故障"/>
-        <text name="rms_ws_repair_row_faults_detail" text="在已勾選的故障中"/>
-        <text name="rms_ws_repair_faults_all" text="全部"/>
-        <text name="rms_ws_table_count" text="%s/%s"/>
-        <text name="rms_ws_repair_row_fault" text="故障"/>
-        <text name="rms_ws_repair_row_fault_detail" text="作業後"/>
-        <text name="rms_ws_repair_fault_returns" text="復發"/>
-        <text name="rms_ws_repair_fault_removed" text="排除"/>
-        <text name="rms_ws_repair_row_part" text="失效零件"/>
-        <text name="rms_ws_repair_row_part_detail" text="故障原因"/>
-        <text name="rms_ws_repair_part_replaced" text="更換"/>
-        <text name="rms_ws_repair_row_quality" text="零件品質"/>
-        <text name="rms_ws_repair_row_quality_detail" text="在下方卡片中選擇"/>
-        <text name="rms_ws_repair_quality_choice" text="可選"/>
-        <text name="rms_ws_warranty_title" text="保固"/>
-        <text name="rms_ws_quote_warranty_label" text="保固："/>
-        <text name="rms_ws_quote_warranty_label_factory" text="原廠保固："/>
-        <text name="rms_ws_quote_warranty_label_part" text="零件保固："/>
-        <text name="rms_ws_quote_warranty_covered" text="有效"/>
-        <text name="rms_ws_quote_warranty_used" text="僅限零件"/>
-        <text name="rms_ws_quote_warranty_expired" text="已到期"/>
-        <text name="rms_ws_quote_warranty_own" text="自有維修廠不予保固"/>
-        <text name="rms_ws_quote_warranty_lease" text="租賃機具不予保固"/>
-        <text name="rms_ws_quote_warranty_remapped" text="失效（發動機已調校）"/>
-        <text name="rms_ws_quote_warranty_refused" text="拒保（%s）"/>
-        <text name="rms_ws_warranty_covered" text="有效"/>
-        <text name="rms_ws_warranty_not_covered" text="無效"/>
-        <text name="rms_ws_warranty_terms" text="原廠：%d個月或%s h"/>
-        <text name="rms_ws_warranty_refused" text="拒保：%s"/>
-        <text name="rms_ws_badge_warranty" text="保固"/>
+        <text name="rms_garage_levels_recommended_for" text="建議用於本機"/>
+        <text name="rms_garage_levels_interval" text="每 %s"/>
+        <text name="rms_garage_levels_every_service" text="每次保養"/>
+        <text name="rms_garage_levels_one_service_in" text="每%d次保養一次"/>
+        <text name="rms_garage_levels_duration" text="%s 小時 %s 分鐘"/>
+        <text name="rms_garage_levels_duration_hours" text="%s 小時"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s 分鐘"/>
+        <text name="rms_garage_levels_drain" text="更換"/>
+        <text name="rms_garage_levels_top_up" text="補充"/>
+        <text name="rms_garage_levels_blown" text="吹掃"/>
+        <text name="rms_garage_levels_new" text="新件"/>
+        <text name="rms_garage_levels_new_plural" text="新件"/>
+        <text name="rms_garage_levels_new_adblue" text="新件 + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="濾清器"/>
+        <text name="rms_garage_levels_filters_all" text="機油、燃油和液壓"/>
+        <text name="rms_garage_levels_filters_engine" text="機油和燃油"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="機油、燃油、變速箱和液壓"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="機油、燃油和變速箱"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="液壓"/>
+        <text name="rms_garage_levels_checks" text="調整與檢查"/>
+        <text name="rms_garage_levels_checks_detail" text="氣門、噴油器、節溫器"/>
+        <text name="rms_garage_levels_checks_done" text="已完成"/>
+        <text name="rms_garage_levels_fault_search" text="故障排查"/>
+        <text name="rms_garage_levels_fault_search_detail" text="可見的問題和故障碼"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="可見的問題，不讀故障碼"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="可見的問題和電路"/>
+        <text name="rms_garage_levels_visual_codes" text="目視和故障碼"/>
+        <text name="rms_garage_levels_visual" text="目視"/>
+        <text name="rms_garage_levels_visual_circuits" text="目視和電路"/>
+        <text name="rms_garage_quote_included" text="包含"/>
+        <text name="rms_garage_levels_every_level" text="每個級別：清潔散熱器並加注黃油。"/>
+        <text name="rms_garage_quality_part_wear" text="零件磨損"/>
+        <text name="rms_garage_quality_factory_kept" text="保留原廠保固"/>
+        <text name="rms_garage_quality_factory_lost" text="失去原廠保固"/>
+        <text name="rms_garage_quality_filters_sound" text="濾清器無品質問題"/>
+        <text name="rms_garage_quality_filter_sometimes" text="濾清器偶有品質問題"/>
+        <text name="rms_garage_quality_filter_often" text="濾清器較常有品質問題"/>
+        <text name="rms_garage_quality_reference" text="參考價格"/>
+        <text name="rms_garage_quality_donor" text="拆自%d h的車輛"/>
+        <text name="rms_garage_quality_donors" text="拆自%d至%d h的車輛"/>
+        <text name="rms_garage_quality_new_part" text="全新零件"/>
+        <text name="rms_garage_quality_used_warranty" text="保固3個月"/>
+        <text name="rms_garage_quality_partial_warranty" text="部分保固"/>
+        <text name="rms_garage_quality_no_warranty" text="無保固"/>
+        <text name="rms_garage_quality_oem_warranty" text="保固12個月"/>
+        <text name="rms_garage_quality_factory_warranty" text="原廠保固"/>
+        <text name="rms_garage_quality_part_warranty" text="保固剩餘%d個月"/>
+        <text name="rms_garage_quality_delta" text="較原廠%s"/>
+        <text name="rms_garage_repair_row_faults" text="處理的故障"/>
+        <text name="rms_garage_repair_row_faults_detail" text="在已勾選的故障中"/>
+        <text name="rms_garage_repair_faults_all" text="全部"/>
+        <text name="rms_garage_table_count" text="%s/%s"/>
+        <text name="rms_garage_repair_row_fault" text="故障"/>
+        <text name="rms_garage_repair_row_fault_detail" text="作業後"/>
+        <text name="rms_garage_repair_fault_returns" text="復發"/>
+        <text name="rms_garage_repair_fault_removed" text="排除"/>
+        <text name="rms_garage_repair_row_part" text="失效零件"/>
+        <text name="rms_garage_repair_row_part_detail" text="故障原因"/>
+        <text name="rms_garage_repair_part_replaced" text="更換"/>
+        <text name="rms_garage_repair_row_quality" text="零件品質"/>
+        <text name="rms_garage_repair_row_quality_detail" text="在下方卡片中選擇"/>
+        <text name="rms_garage_repair_quality_choice" text="可選"/>
+        <text name="rms_garage_warranty_title" text="保固"/>
+        <text name="rms_garage_quote_warranty_label" text="保固："/>
+        <text name="rms_garage_quote_warranty_label_factory" text="原廠保固："/>
+        <text name="rms_garage_quote_warranty_label_part" text="零件保固："/>
+        <text name="rms_garage_quote_warranty_covered" text="有效"/>
+        <text name="rms_garage_quote_warranty_used" text="僅限零件"/>
+        <text name="rms_garage_quote_warranty_expired" text="已到期"/>
+        <text name="rms_garage_quote_warranty_own" text="自有維修廠不予保固"/>
+        <text name="rms_garage_quote_warranty_lease" text="租賃機具不予保固"/>
+        <text name="rms_garage_quote_warranty_remapped" text="失效（發動機已調校）"/>
+        <text name="rms_garage_quote_warranty_refused" text="拒保（%s）"/>
+        <text name="rms_garage_warranty_covered" text="有效"/>
+        <text name="rms_garage_warranty_not_covered" text="無效"/>
+        <text name="rms_garage_warranty_terms" text="原廠：%d個月或%s h"/>
+        <text name="rms_garage_warranty_refused" text="拒保：%s"/>
+        <text name="rms_garage_badge_warranty" text="保固"/>
         <text name="rms_warranty_base" text="%d個月或%s h（已包含）"/>
         <text name="rms_warranty_extension" text="%d個月或%s h"/>
         <text name="rms_warranty_partial" text="部分保固"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="二手零件"/>
         <text name="rms_warranty_imposed" text="以原廠零件進行標準維修"/>
         <text name="rms_warranty_partial_imposed" text="保固故障以原廠零件進行標準維修"/>
-        <text name="rms_ws_overhaul_row_systems" text="處理的系統"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="恢復"/>
-        <text name="rms_ws_overhaul_systems_one" text="自選"/>
-        <text name="rms_ws_overhaul_systems_all" text="全部"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d 個系統"/>
-        <text name="rms_ws_overhaul_note_renewed" text="灰色顯示的系統已狀況如新。"/>
-        <text name="rms_ws_overhaul_row_condition" text="大修後狀況"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="全部新件"/>
-        <text name="rms_ws_overhaul_row_faults" text="故障"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="無論是否已確認"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="修復"/>
-        <text name="rms_ws_overhaul_row_fluids" text="油液"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="排放並加注"/>
-        <text name="rms_ws_overhaul_fluids_all" text="全部"/>
-        <text name="rms_ws_overhaul_fluids_own" text="其回路"/>
-        <text name="rms_ws_overhaul_filters_both" text="燃油和液壓"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="燃油"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="燃油、變速箱和液壓"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="燃油和變速箱"/>
-        <text name="rms_ws_paint_row_extent" text="修復的漆面損傷"/>
-        <text name="rms_ws_paint_row_extent_detail" text="受損漆面比例"/>
-        <text name="rms_ws_paint_extent_up_to" text="最多%s"/>
-        <text name="rms_ws_paint_extent_all" text="全部"/>
-        <text name="rms_ws_paint_row_colors" text="顏色"/>
-        <text name="rms_ws_paint_row_colors_detail" text="本機具可選顏色"/>
-        <text name="rms_ws_paint_colors_kept" text="保留"/>
-        <text name="rms_ws_paint_colors_choice" text="可選"/>
-        <text name="rms_ws_paint_row_workshop" text="維修廠"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="作業地點"/>
-        <text name="rms_ws_inspection_mechanical" text="機械故障"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="目視檢查與功能測試"/>
-        <text name="rms_ws_inspection_electronic" text="電子故障"/>
-        <text name="rms_ws_inspection_electronic_detail" text="以檢測設備讀取故障碼"/>
-        <text name="rms_ws_inspection_electrical" text="電氣故障"/>
-        <text name="rms_ws_inspection_electrical_detail" text="以萬用表檢查電路"/>
-        <text name="rms_ws_inspection_dormant" text="潛在品質問題"/>
-        <text name="rms_ws_inspection_dormant_detail" text="有品質問題的零件、臨時修理"/>
-        <text name="rms_ws_inspection_report" text="報告"/>
-        <text name="rms_ws_inspection_report_detail" text="機具及各系統的狀況"/>
-        <text name="rms_ws_inspection_risk_detail" text="依據測試與量測"/>
-        <text name="rms_ws_inspection_ratings" text="評級"/>
-        <text name="rms_ws_inspection_measures" text="量測值"/>
-        <text name="rms_ws_inspection_assessed" text="已評定"/>
-        <text name="rms_ws_inspection_maintenance_note" text="保養只能確認可見的問題和其檢查的項目。"/>
-        <text name="rms_ws_quote_title" text="報價明細"/>
-        <text name="rms_ws_quote_empty_title" text="報價將顯示在這裡"/>
-        <text name="rms_ws_quote_empty_text" text="請從列表中選擇一項作業"/>
-        <text name="rms_ws_quote_empty_title_refused" text="暫無報價"/>
-        <text name="rms_ws_quote_empty_text_refused" text="請從列表中選擇其他作業"/>
-        <text name="rms_ws_repair_row_around" text="周邊零件"/>
-        <text name="rms_ws_repair_row_around_detail" text="大修及磨損零件"/>
-        <text name="rms_ws_repair_around_count" text="更換 %d 個"/>
-        <text name="rms_ws_repair_around_none" text="無"/>
-        <text name="rms_ws_quote_labour" text="工時費 · %s 小時"/>
-        <text name="rms_ws_quote_call_out" text="上門費"/>
-        <text name="rms_ws_quote_parts_fault" text="故障零件 · %s"/>
-        <text name="rms_ws_quote_preventive" text="預防性更換 · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="引擎大修 · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="汽缸蓋大修 · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="磨損零件 · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="原廠保固"/>
-        <text name="rms_ws_quote_cover_part" text="零件保固"/>
-        <text name="rms_ws_quote_cover_used" text="二手零件保固"/>
-        <text name="rms_ws_quote_cover_full" text="工時與零件皆保固"/>
-        <text name="rms_ws_quote_cover_part_only" text="僅限零件，工時費需支付"/>
-        <text name="rms_ws_quote_filters" text="濾清器 · %s"/>
-        <text name="rms_ws_diag_worn_title" text="磨損零件 · 最近一次完整檢查"/>
-        <text name="rms_ws_quote_oil_filter" text="機油濾清器"/>
+        <text name="rms_garage_overhaul_row_systems" text="處理的系統"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="恢復"/>
+        <text name="rms_garage_overhaul_systems_one" text="自選"/>
+        <text name="rms_garage_overhaul_systems_all" text="全部"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d 個系統"/>
+        <text name="rms_garage_overhaul_note_renewed" text="灰色顯示的系統已狀況如新。"/>
+        <text name="rms_garage_overhaul_row_condition" text="大修後狀況"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="全部新件"/>
+        <text name="rms_garage_overhaul_row_faults" text="故障"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="無論是否已確認"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="修復"/>
+        <text name="rms_garage_overhaul_row_fluids" text="油液"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="排放並加注"/>
+        <text name="rms_garage_overhaul_fluids_all" text="全部"/>
+        <text name="rms_garage_overhaul_fluids_own" text="其回路"/>
+        <text name="rms_garage_overhaul_filters_both" text="燃油和液壓"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="燃油"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="燃油、變速箱和液壓"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="燃油和變速箱"/>
+        <text name="rms_garage_paint_row_extent" text="修復的漆面損傷"/>
+        <text name="rms_garage_paint_row_extent_detail" text="受損漆面比例"/>
+        <text name="rms_garage_paint_extent_up_to" text="最多%s"/>
+        <text name="rms_garage_paint_extent_all" text="全部"/>
+        <text name="rms_garage_paint_row_colors" text="顏色"/>
+        <text name="rms_garage_paint_row_colors_detail" text="適用於此機器"/>
+        <text name="rms_garage_paint_colors_kept" text="保留"/>
+        <text name="rms_garage_paint_colors_choice" text="可選"/>
+        <text name="rms_garage_paint_row_workshop" text="維修廠"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="作業地點"/>
+        <text name="rms_garage_inspection_mechanical" text="機械故障"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="目視檢查與功能測試"/>
+        <text name="rms_garage_inspection_electronic" text="電子故障"/>
+        <text name="rms_garage_inspection_electronic_detail" text="以檢測設備讀取故障碼"/>
+        <text name="rms_garage_inspection_electrical" text="電氣故障"/>
+        <text name="rms_garage_inspection_electrical_detail" text="以萬用表檢查電路"/>
+        <text name="rms_garage_inspection_dormant" text="潛在品量問題"/>
+        <text name="rms_garage_inspection_dormant_detail" text="有品質問題的零件、臨時修理"/>
+        <text name="rms_garage_inspection_report" text="報告"/>
+        <text name="rms_garage_inspection_report_detail" text="機具及各系統的狀況"/>
+        <text name="rms_garage_inspection_risk_detail" text="依據測試與量測"/>
+        <text name="rms_garage_inspection_ratings" text="評級"/>
+        <text name="rms_garage_inspection_measures" text="量測值"/>
+        <text name="rms_garage_inspection_assessed" text="已評定"/>
+        <text name="rms_garage_inspection_maintenance_note" text="保養只能確認可見的問題和其檢查的項目。"/>
+        <text name="rms_garage_quote_title" text="報價明細"/>
+        <text name="rms_garage_quote_empty_title" text="報價將顯示在這裡"/>
+        <text name="rms_garage_quote_empty_text" text="請從列表中選擇一項作業"/>
+        <text name="rms_garage_quote_empty_title_refused" text="暫無報價"/>
+        <text name="rms_garage_quote_empty_text_refused" text="請從列表中選擇其他作業"/>
+        <text name="rms_garage_repair_row_around" text="周邊零件"/>
+        <text name="rms_garage_repair_row_around_detail" text="大修及磨損零件"/>
+        <text name="rms_garage_repair_around_count" text="更換 %d 個"/>
+        <text name="rms_garage_repair_around_none" text="無"/>
+        <text name="rms_garage_quote_labour" text="工時費 · %s 小時"/>
+        <text name="rms_garage_quote_call_out" text="上門費"/>
+        <text name="rms_garage_quote_parts_fault" text="故障零件 · %s"/>
+        <text name="rms_garage_quote_preventive" text="預防性更換 · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="引擎大修 · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="汽缸蓋大修 · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="磨損零件 · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="原廠保固"/>
+        <text name="rms_garage_quote_cover_part" text="零件保固"/>
+        <text name="rms_garage_quote_cover_used" text="二手零件保固"/>
+        <text name="rms_garage_quote_cover_full" text="工時與零件皆保固"/>
+        <text name="rms_garage_quote_cover_part_only" text="僅限零件，工時費需支付"/>
+        <text name="rms_garage_quote_filters" text="濾清器 · %s"/>
+        <text name="rms_garage_diag_worn_title" text="磨損零件 · 最近一次完整檢查"/>
+        <text name="rms_garage_quote_oil_filter" text="機油濾清器"/>
         <text name="rms_bodywork_touchup" text="補漆"/>
         <text name="rms_bodywork_full" text="完整噴漆"/>
-        <text name="rms_bodywork_colors_title" text="機具顏色"/>
+        <text name="rms_bodywork_colors_title" text="機器顏色"/>
         <text name="rms_bodywork_wear" text="漆面損傷"/>
         <text name="rms_bodywork_unavailable" text="無法使用"/>
-        <text name="rms_bodywork_ineligible" text="此機具或此維修廠無法進行這項作業"/>
+        <text name="rms_bodywork_ineligible" text="此機器無法重新噴漆"/>
         <text name="rms_bodywork_no_wear" text="沒有需要修復的漆面損傷"/>
         <text name="rms_bodywork_wear_limit" text="漆面損傷不超過30%時可補漆"/>
-        <text name="rms_bodywork_no_colors" text="此機具沒有可選顏色，將保留目前配色。"/>
+        <text name="rms_bodywork_no_colors" text="此機器沒有其他顏色：保留原有配色。"/>
         <text name="rms_bodywork_dealer_only" text="完整噴漆需在經銷商進行"/>
         <text name="rms_remap_option" text="電腦調校"/>
         <text name="rms_remap_restore" text="恢復原廠"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="恢復原廠軟體不會恢復保固"/>
         <text name="rms_remap_free" text="免費"/>
         <text name="rms_remap_unavailable" text="無法調校發動機"/>
-        <text name="rms_ws_overhaul_unavailable" text="無法大修"/>
+        <text name="rms_garage_overhaul_unavailable" text="無法大修"/>
         <text name="rms_remap_refusal_top" text="已是同系列最強發動機：只有調校師可超出，請到農場或移動維修廠。"/>
         <text name="rms_remap_refusal_restore_tuner" text="由調校師調校：只能由調校師在農場或移動維修廠恢復。"/>
         <text name="rms_remap_refusal_restore_dealer" text="由經銷商調校：只能在經銷商處恢復。"/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="租賃機具不能調校。"/>
         <text name="rms_remap_refusal_not_eligible" text="此發動機沒有可調校的控制單元。"/>
         <text name="rms_remap_confirm_title" text="調校發動機？"/>
-        <text name="rms_remap_confirm_format" text="%s將停用%s。"/>
+        <text name="rms_remap_confirm_format" text="%s：停用%s。"/>
         <text name="rms_remap_confirm_warranty" text="保固將永久失效，即使恢復原廠也不會恢復保固。"/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="檢查報告"/>
-        <text name="rms_report_vehicle_specs_title" text="機具規格"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="交流發電機最大輸出電流"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="電池電量"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="電池容量"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="輔助電池電量"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="24V電池電量"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="輔助電池容量"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="24V電池容量"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="動力電池容量"/>
-        <text name="rms_report_detected_breakdowns_title" text="檢測到的故障"/>
-        <text name="rms_report_breakdowns_worn_title" text="故障與磨損零件"/>
-        <text name="rms_report_no_breakdowns_worn" text="未檢測到故障或磨損零件"/>
-        <text name="rms_report_worn_part_risk" text="風險 ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · 調整：%s"/>
-        <text name="rms_report_worn_part_replace" text="%s · 在維修廠預防性更換"/>
-        <text name="rms_report_overall_assessment_title" text="總體狀況評定"/>
-        <text name="rms_report_recommendations_title" text="結論與建議"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="檢測到現有故障。建議對所有這些故障進行標準修理。"/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="檢測到有品質問題的耗材。請重新進行保養以更換這些耗材。"/>
-        <text name="rms_report_recommendation_defective_parts" text="檢測到有品質問題的替換零件：%s。建議預防性更換，以避免突然失效。"/>
-        <text name="rms_report_recommendation_quick_fix" text="檢測到臨時修理：%s。建議盡快進行標準更換。"/>
-        <text name="rms_report_recommendation_service_due" text="保養即將到期。請提前安排保養。"/>
-        <text name="rms_report_recommendation_service_urgent" text="保養間隔已超期。請立即進行保養。"/>
-        <text name="rms_report_recommendation_system_overhaul" text="檢測到嚴重退化的系統：%s。請對該系統進行大修。"/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="故障風險升高的系統：%s。%s保養會重新調整該系統並降低風險。"/>
-        <text name="rms_report_recommendation_overhaul" text="檢測到主要零組件退化。請進行大修。"/>
-        <text name="rms_report_recommendation_operating_conditions" text="機具磨損快於正常水準。請查看本報告中的原因。"/>
-        <text name="rms_report_recommendation_all_ok" text="沒有特別建議。機具處於正常工作狀態。"/>
-        <text name="rms_report_state_not_available" text="不適用"/>
-        <text name="rms_report_risk_low" text="低"/>
-        <text name="rms_report_risk_moderate" text="中等"/>
-        <text name="rms_report_risk_high" text="高"/>
-        <text name="rms_report_system_condition_title" text="系統狀況"/>
-        <text name="rms_report_breakdown_risk_title" text="故障風險"/>
-        <text name="rms_report_wear_title" text="與正常相比的磨損"/>
-        <text name="rms_report_wear_normal" text="正常"/>
-        <text name="rms_report_wear_no_cause" text="無明顯原因"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="牽引過載"/>
-        <text name="rms_report_wear_heavy_lift" text="提升重物"/>
-        <text name="rms_report_wear_hydraulic_use" text="液壓系統運作"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="液壓油溫低"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="液壓油過熱"/>
-        <text name="rms_report_wear_vibration" text="震動"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="液壓濾清器堵塞"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="燃油濾清器堵塞"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="變速箱濾清器堵塞"/>
-        <text name="rms_report_wear_braking" text="重載煞車"/>
-        <text name="rms_report_wear_terrain_impact" text="地面衝擊"/>
-        <text name="rms_report_wear_cold_fuel" text="燃油溫度低"/>
-        <text name="rms_report_wear_full_injection" text="滿負荷噴油"/>
-        <text name="rms_report_wear_deep_discharge" text="電池深度放電"/>
-        <text name="rms_report_wear_battery_heat" text="電池過熱"/>
-        <text name="rms_report_wear_lubrication" text="加注黃油逾期"/>
-        <text name="rms_report_wear_pto_overload" text="動力輸出軸過載"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="傳動軸角度"/>
-        <text name="rms_report_wear_harvest_overload" text="收穫過載"/>
-        <text name="rms_report_wear_harvest_flow" text="穀物流量大"/>
-        <text name="rms_report_wear_harvest_straw" text="切碎器過載"/>
-        <text name="rms_report_wear_harvest_stones" text="石塊"/>
-        <text name="rms_report_wear_harvest_rice" text="收穫水稻"/>
-        <text name="rms_report_wear_harvest_wet" text="作物過濕"/>
-        <text name="rms_report_wear_header_starts" text="割台啟動次數"/>
-        <text name="rms_report_wear_service_overdue" text="保養間隔已超期"/>
-        <text name="rms_report_wear_engine_overload" text="發動機過載"/>
-        <text name="rms_report_wear_cold_engine" text="發動機溫度低"/>
-        <text name="rms_report_wear_engine_overheat" text="發動機過熱"/>
-        <text name="rms_report_wear_lugging" text="發動機低轉速重負荷"/>
-        <text name="rms_report_wear_drivetrain_windup" text="傳動系統應力"/>
-        <text name="rms_report_wear_cold_oil" text="變速箱油溫低"/>
-        <text name="rms_report_wear_transmission_overheat" text="變速箱過熱"/>
-        <text name="rms_report_wear_wet_weather" text="濕度高的天氣"/>
-        <text name="rms_report_wear_starter_heat" text="起動機過熱"/>
-        <text name="rms_report_wear_steering" text="原地轉向"/>
-        <text name="rms_report_wear_park_brake" text="駐車煞車"/>
-        <text name="rms_report_wear_low_fuel" text="燃油餘量低"/>
-        <text name="rms_report_wear_pto_engagement" text="動力輸出軸接合"/>
-        <text name="rms_report_component_title" text="零組件"/>
-        <text name="rms_report_system_condition_transmission" text="變速箱"/>
-        <text name="rms_report_system_condition_power" text="目前功率"/>
-        <text name="rms_report_system_condition_brakes" text="煞車效率"/>
-        <text name="rms_report_system_condition_cooling" text="冷卻效率"/>
-        <text name="rms_report_system_condition_consumption" text="燃油消耗"/>
-        <text name="rms_report_system_condition_energy_consumption" text="電能消耗"/>
-        <text name="rms_report_system_condition_hydraulic" text="液壓效率"/>
-        <text name="rms_report_transmission_slipping" text="打滑"/>
-        <text name="rms_report_transmission_shifting_impaired" text="換擋受阻"/>
-        <text name="rms_report_transmission_shift_delay" text="換擋延遲"/>
-        <text name="rms_report_transmission_gear_rejection" text="跳擋"/>
-        <text name="rms_report_transmission_cvt_slipping" text="動力傳送效率低"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="傳動比受限"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="動力傳送不穩定"/>
-        <text name="rms_report_transmission_failed" text="失效"/>
+        <text name="rms_sheet_header_title" text="車間檢查結果"/>
+        <text name="rms_sheet_vehicle_specs_title" text="機器資料"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="交流發電機最大輸出電流"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="電池電量"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="電池容量"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="輔助電池電量"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="24V電池電量"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="輔助電池容量"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="24V電池容量"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="動力電池容量"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="找到的故障"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="故障與磨損零件"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="未檢測到故障或磨損零件"/>
+        <text name="rms_sheet_worn_part_risk" text="風險 ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · 調整：%s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · 在維修廠預防性更換"/>
+        <text name="rms_sheet_overall_assessment_title" text="機器整體狀況"/>
+        <text name="rms_sheet_recommendations_title" text="建議"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="有故障在等待：請更換零件，把它們全部修好。"/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="裝上的一個濾清器有毛病：請重新保養並更換它。"/>
+        <text name="rms_sheet_recommendation_defective_parts" text="最好在損壞之前更換的零件：%s。"/>
+        <text name="rms_sheet_recommendation_quick_fix" text="臨時修好，需要更換零件重做：%s。"/>
+        <text name="rms_sheet_recommendation_service_due" text="保養即將到期。請提前安排保養。"/>
+        <text name="rms_sheet_recommendation_service_urgent" text="保養早就應該做了：不要再延後。"/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="系統磨損太大，需要大修：%s。"/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="故障風險升高的系統：%s。%s保養會重新調整該系統並降低風險。"/>
+        <text name="rms_sheet_recommendation_overhaul" text="整台機器都已磨損：請進行大修。"/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="機具磨損快於正常水準。請查看本報告中的原因。"/>
+        <text name="rms_sheet_recommendation_all_ok" text="沒有要做的事：機器可以工作。"/>
+        <text name="rms_sheet_state_not_available" text="不適用"/>
+        <text name="rms_sheet_risk_low" text="低"/>
+        <text name="rms_sheet_risk_moderate" text="中等"/>
+        <text name="rms_sheet_risk_high" text="高"/>
+        <text name="rms_sheet_system_condition_title" text="逐個系統"/>
+        <text name="rms_sheet_breakdown_risk_title" text="風險"/>
+        <text name="rms_sheet_wear_title" text="與正常相比的磨損"/>
+        <text name="rms_sheet_wear_normal" text="正常"/>
+        <text name="rms_sheet_wear_no_cause" text="無明顯原因"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="牽引過載"/>
+        <text name="rms_sheet_wear_heavy_lift" text="提升重物"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="液壓系統運作"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="液壓油溫低"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="液壓油過熱"/>
+        <text name="rms_sheet_wear_vibration" text="震動"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="液壓濾清器堵塞"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="燃油濾清器堵塞"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="變速箱濾清器堵塞"/>
+        <text name="rms_sheet_wear_braking" text="重載煞車"/>
+        <text name="rms_sheet_wear_terrain_impact" text="地面衝擊"/>
+        <text name="rms_sheet_wear_cold_fuel" text="燃油溫度低"/>
+        <text name="rms_sheet_wear_full_injection" text="滿負荷噴油"/>
+        <text name="rms_sheet_wear_deep_discharge" text="電池深度放電"/>
+        <text name="rms_sheet_wear_battery_heat" text="電池過熱"/>
+        <text name="rms_sheet_wear_lubrication" text="加注黃油逾期"/>
+        <text name="rms_sheet_wear_pto_overload" text="動力輸出軸過載"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="傳動軸角度"/>
+        <text name="rms_sheet_wear_harvest_overload" text="收穫過載"/>
+        <text name="rms_sheet_wear_harvest_flow" text="穀物流量大"/>
+        <text name="rms_sheet_wear_harvest_straw" text="切碎器過載"/>
+        <text name="rms_sheet_wear_harvest_stones" text="石塊"/>
+        <text name="rms_sheet_wear_harvest_rice" text="收穫水稻"/>
+        <text name="rms_sheet_wear_harvest_wet" text="作物過濕"/>
+        <text name="rms_sheet_wear_header_starts" text="割台啟動次數"/>
+        <text name="rms_sheet_wear_service_overdue" text="保養超期"/>
+        <text name="rms_sheet_wear_engine_overload" text="發動機過載"/>
+        <text name="rms_sheet_wear_cold_engine" text="發動機溫度低"/>
+        <text name="rms_sheet_wear_engine_overheat" text="發動機過熱"/>
+        <text name="rms_sheet_wear_lugging" text="發動機低轉速重負荷"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="硬地上差速鎖或四驅"/>
+        <text name="rms_sheet_wear_cold_oil" text="變速箱油溫低"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="變速箱過熱"/>
+        <text name="rms_sheet_wear_wet_weather" text="濕度高的天氣"/>
+        <text name="rms_sheet_wear_starter_heat" text="起動機過熱"/>
+        <text name="rms_sheet_wear_steering" text="原地轉動方向盤"/>
+        <text name="rms_sheet_wear_park_brake" text="駐車煞車"/>
+        <text name="rms_sheet_wear_low_fuel" text="油箱燃油不多"/>
+        <text name="rms_sheet_wear_pto_engagement" text="動力輸出軸離合器"/>
+        <text name="rms_sheet_component_title" text="零組件"/>
+        <text name="rms_sheet_system_condition_transmission" text="變速箱"/>
+        <text name="rms_sheet_system_condition_power" text="可用功率"/>
+        <text name="rms_sheet_system_condition_brakes" text="制動"/>
+        <text name="rms_sheet_system_condition_cooling" text="冷卻"/>
+        <text name="rms_sheet_system_condition_consumption" text="燃油消耗"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="電能消耗"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="液壓"/>
+        <text name="rms_sheet_transmission_slipping" text="打滑"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="排檔費力"/>
+        <text name="rms_sheet_transmission_shift_delay" text="換檔較晚"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="跳擋"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="打滑"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="速度降低"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="衝擊"/>
+        <text name="rms_sheet_transmission_failed" text="失效"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="黃油加注器"/>
-        <text name="rms_grease_gun_no_vehicle" text="加注黃油範圍內沒有機具"/>
-        <text name="rms_grease_gun_function" text="為機具的黃油嘴加注黃油。使用黃油筒裝填。"/>
-        <text name="rms_grease_gun_action" text="打黃油"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s：已完成加注黃油"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s不需要加注黃油"/>
-        <text name="rms_grease_gun_load" text="裝入油筒"/>
-        <text name="rms_grease_gun_empty" text="黃油加注器已空：請裝入油筒"/>
-        <text name="rms_grease_gun_not_empty" text="黃油加注器中仍有黃油"/>
-        <text name="rms_grease_gun_points" text="待加注黃油嘴：%d"/>
+        <text name="rms_greaser_name" text="黃油加注器"/>
+        <text name="rms_greaser_no_vehicle" text="黃油加注器前沒有機器"/>
+        <text name="rms_greaser_function" text="為機具的黃油嘴加注黃油。使用黃油筒裝填。"/>
+        <text name="rms_greaser_action" text="打黃油"/>
+        <text name="rms_greaser_already_lubricated" text="%s：已加注黃油"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s：沒有需要打黃油的地方"/>
+        <text name="rms_greaser_load" text="裝入油筒"/>
+        <text name="rms_greaser_empty" text="黃油加注器已空：請裝入油筒"/>
+        <text name="rms_greaser_not_empty" text="黃油加注器中仍有黃油"/>
+        <text name="rms_greaser_points" text="待加注黃油嘴：%d"/>
         <text name="rms_grease_cartridge_typedesc" text="黃油筒"/>
         <text name="rms_grease_cartridge_function" text="補充黃油加注器：手持加注器，站在油筒前。"/>
         <text name="rms_grease_cartridge_count" text="油筒數量"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="巴"/>
         <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="壓縮空氣吹氣器"/>
-        <text name="rms_air_blower_no_vehicle" text="清潔範圍內沒有機具"/>
-        <text name="rms_air_blower_function" text="用於清潔散熱器和空氣濾清器"/>
-        <text name="rms_air_blower_action" text="清潔散熱器和空氣濾清器。"/>
-        <text name="rms_air_blower_action_radiator" text="清潔散熱器。"/>
-        <text name="rms_air_blower_action_air_filter" text="清潔空氣濾清器。"/>
-        <text name="rms_air_blower_action_short" text="吹掃"/>
-        <text name="rms_air_blower_already_clean" text="%s：散熱器和空氣濾清器已清潔"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s：散熱器已清潔。空氣濾清器已達到吹掃清潔的極限。維修廠從%s保養起更換濾清器"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s不需要清潔"/>
-        <text name="rms_jumper_cables_name" text="跨接電線"/>
-        <text name="rms_jumper_cables_function" text="用於連接兩顆電池，並啟動電池電量耗盡的機具"/>
+        <text name="rms_blower_name" text="壓縮空氣吹氣器"/>
+        <text name="rms_blower_no_vehicle" text="吹氣器前沒有機器"/>
+        <text name="rms_blower_function" text="吹走散熱器和空氣濾清器上的灰土"/>
+        <text name="rms_blower_action" text="清潔散熱器和空氣濾清器。"/>
+        <text name="rms_blower_action_radiator" text="清潔散熱器。"/>
+        <text name="rms_blower_action_air_filter" text="清潔空氣濾清器。"/>
+        <text name="rms_blower_action_short" text="吹掃"/>
+        <text name="rms_blower_already_clean" text="%s：散熱器和空氣濾清器已清潔"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s：散熱器乾淨。空氣濾清器太髒：吹掃已不夠。維修廠從%s保養起更換濾清器"/>
+        <text name="rms_blower_cleaning_not_require" text="%s：沒有需要吹掃的地方"/>
+        <text name="rms_cables_name" text="跨接電線"/>
+        <text name="rms_cables_function" text="連接兩個電池，啟動沒有電的機器"/>
         <text name="rms_tow_bar_name" text="牽引桿"/>
-        <text name="rms_tow_bar_function" text="牽引桿用於拖走故障車輛。"/>
-        <text name="rms_jumper_cables_action" text="跨接電線"/>
-        <text name="rms_jumper_cables_connect" text="連接電線"/>
-        <text name="rms_jumper_cables_disconnect" text="斷開電線"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="跨接電線已斷開：其中一輛機具發生移動"/>
-        <text name="rms_jumper_cables_connected" text="跨接電線已連接至%s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="此機具不適合連接跨接電線"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s距離%s太遠"/>
-        <text name="rms_jumper_cables_reach" text="跨接電線還剩%.1f公尺"/>
-        <text name="rms_jumper_cables_electric_donor" text="電動機具不能用於啟動內燃機"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="12 V機具無法與24 V機具連接"/>
-        <text name="rms_jumper_cables_both_already_connected" text="跨接電線已連接至%s和%s"/>
-        <text name="rms_jumper_cables_disconnected" text="已從%s斷開跨接電線"/>
+        <text name="rms_tow_bar_function" text="用於拖走故障機器。"/>
+        <text name="rms_cables_action" text="跨接電線"/>
+        <text name="rms_cables_connect" text="連接電線"/>
+        <text name="rms_cables_disconnect" text="斷開電線"/>
+        <text name="rms_cables_auto_disconnected" text="有一台機器移動了：電線已經掉下"/>
+        <text name="rms_cables_connected" text="夾子已夾在%s"/>
+        <text name="rms_cables_impossible_to_connect" text="這台機器不能連接電線"/>
+        <text name="rms_cables_is_too_far" text="%s和%s之間電線太短"/>
+        <text name="rms_cables_reach" text="跨接電線還剩%.1f公尺"/>
+        <text name="rms_cables_electric_donor" text="電動機器無法啟動內燃發動機"/>
+        <text name="rms_cables_voltage_mismatch" text="12 V機器不能連接24 V機器"/>
+        <text name="rms_cables_both_already_connected" text="電線已經連著%s和%s"/>
+        <text name="rms_cables_disconnected" text="夾子已從%s取下"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="油液容器"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="發動機機油，適用於所有機械，包括帶 AdBlue 和微粒過濾器的機械"/>
@@ -694,227 +694,227 @@
         <text name="rms_drum_pump_tank_too_far" text="把噸桶移近：軟管長4公尺"/>
         <text name="rms_drum_pump_required" text="需要桶泵"/>
         <text name="rms_fluid_level_under_gauge" text="低於刻度"/>
-        <text name="rms_fluid_circuit_engineOil" text="發動機機油"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="發動機機油"/>
         <text name="rms_fluid_circuit_coolant" text="冷卻液"/>
         <text name="rms_fluid_circuit_adBlue" text="AdBlue罐"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="變速箱油"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="液壓油"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="變速箱油"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="液壓油"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="變速箱與液壓共用油"/>
-        <text name="rms_fluid_hud_engineOil" text="發動機機油"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="發動機機油"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="變速箱與液壓油"/>
         <text name="rms_fluid_hud_coolant" text="冷卻液"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="油液不相容"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="此產品不適用於該回路。它會污染回路，並可能使發動機磨損增加至3倍、發動機溫度升高。只有完全更換油液才能清除污染。是否繼續？"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="此產品不適用於該回路。它會污染回路，並可能使冷卻系統磨損增加至3倍、發動機溫度升高。只有完全更換油液才能清除污染。是否繼續？"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="此產品不適用於該回路。它會污染回路，並可能使變速箱磨損增加至3倍、變速箱溫度升高。只有完全更換油液才能清除污染。是否繼續？"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="此產品不適用於該回路。它會污染回路，並可能使液壓系統磨損增加至3倍、溫度升高並使液壓功能變慢。只有完全更換油液才能清除污染。是否繼續？"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="此產品不適用於該回路。它會污染回路，並可能使變速箱和液壓系統磨損增加至3倍、溫度升高並使液壓功能變慢。只有完全更換油液才能清除污染。是否繼續？"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="此產品不適用於該回路。在完全更換前，發動機磨損最多可快3倍，溫度也會升高。是否繼續？"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="此產品不適用於該回路。在完全更換前，冷卻系統磨損最多可快3倍，發動機溫度也會升高。是否繼續？"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="此產品不適用於該回路。在完全更換前，變速箱磨損最多可快3倍，溫度也會升高。是否繼續？"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="此產品不適用於該回路。在完全更換前，液壓系統磨損最多可快3倍，溫度升高，動作變慢。是否繼續？"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="此產品不適用於該回路。在完全更換前，變速箱和液壓系統磨損最多可快3倍，溫度升高，液壓動作也會變慢。是否繼續？"/>
         <text name="rms_fluid_unsuited_oil_title" text="不適用的發動機機油"/>
-        <text name="rms_fluid_unsuited_oil_message" text="這台發動機使用 AdBlue 或裝有微粒過濾器：它需要使用為它們設計的機油。使用這種機油，換油間隔最多縮短一半。微粒過濾器積滿灰分的速度也會快 1.5 倍。是否繼續？"/>
-        <text name="rms_fluid_error_no_circuit" text="此機具不需要補充任何油液"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="此機具沒有AdBlue罐"/>
-        <text name="rms_fluid_error_motor_running" text="輸送油液前請關閉發動機"/>
-        <text name="rms_fluid_error_vehicle_moving" text="機具必須保持靜止"/>
+        <text name="rms_fluid_unsuited_oil_message" text="這台發動機使用 AdBlue 或裝有微粒過濾器：它需要使用為它們設計的機油。使用這種機油，換油間隔最多縮短一半，微粒過濾器積滿灰分的速度也會快 1.5 倍。是否繼續？"/>
+        <text name="rms_fluid_error_no_circuit" text="此機器無需補充"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="此機器沒有車用尿素罐"/>
+        <text name="rms_fluid_error_motor_running" text="加注前請關閉發動機"/>
+        <text name="rms_fluid_error_vehicle_moving" text="機器必須停止"/>
         <text name="rms_fluid_error_busy" text="另一個容器正在加注此回路"/>
         <text name="rms_fluid_warranty_covered" text="保固包括的油液"/>
         <text name="rms_fluid_lease_covered" text="油液已包含在租賃中"/>
         <text name="rms_fluid_stock_required" text="取自維修廠區域內的油液容器"/>
         <text name="rms_fluid_stock_missing" text="維修廠區域內還缺 %s"/>
         <text name="rms_fluid_stock_missing_low_ash" text="維修廠區域內還缺 %s 適合這台發動機的機油"/>
-        <text name="rms_fluid_refill_work_order" text="補足油液"/>
+        <text name="rms_fluid_refill_work_order" text="補充液體"/>
         <text name="rms_fluid_refill_dealer_supply" text="報價中包含油液供應"/>
         <text name="rms_fluid_mode_top_up" text="補充"/>
         <text name="rms_fluid_mode_replace" text="更換"/>
         <text name="rms_fluid_mode_repair" text="外流後補充"/>
-        <text name="rms_fluid_service_workshop_not_found" text="機具已離開維修廠區域。"/>
-        <text name="rms_fluid_service_stock_insufficient" text="維修廠區域內沒有足夠的相容油液庫存。"/>
-        <text name="rms_fluid_service_price_unavailable" text="無法取得所需油液的價格。"/>
-        <text name="rms_fluid_service_refused" text="目前條件下無法開始作業。"/>
-        <text name="rms_fluid_service_consumption_failed" text="油液預留失敗。作業已取消。"/>
+        <text name="rms_fluid_service_workshop_not_found" text="機器已不在維修廠區域內。"/>
+        <text name="rms_fluid_service_stock_insufficient" text="維修廠區域內合適的液體不足。"/>
+        <text name="rms_fluid_service_price_unavailable" text="此液體的價格不可用。"/>
+        <text name="rms_fluid_service_refused" text="作業暫時無法開始。"/>
+        <text name="rms_fluid_service_consumption_failed" text="無法取用液體：作業已取消。"/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="檢查（按住）"/>
-        <text name="rms_field_inspection_progress" text="正在進行作業前檢查"/>
-        <text name="rms_field_inspection_cancelled" text="作業前檢查已取消"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="作業前檢查前請停止發動機"/>
-        <text name="rms_inspection_dialog_title" text="作業前檢查"/>
-        <text name="rms_inspection_section_fluids" text="技術油液"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s/%s%s"/>
-        <text name="rms_inspection_section_field_care" text="清潔與加注黃油"/>
-        <text name="rms_inspection_section_additional" text="其他觀察結果"/>
-        <text name="rms_inspection_verdict_ok_title" text="可以使用"/>
-        <text name="rms_inspection_verdict_ok_message" text="沒有異常，機器可以投入作業。"/>
-        <text name="rms_inspection_verdict_watch_title" text="需要留意"/>
-        <text name="rms_inspection_verdict_watch_message" text="一個或多個問題需要注意。機器仍可作業，請在今天處理。"/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="機器可以繼續作業。維修廠從%s保養起更換空氣濾清器。"/>
-        <text name="rms_inspection_verdict_stop_title" text="請勿使用"/>
-        <text name="rms_inspection_verdict_stop_message" text="有一個項目必須在使用前處理。請勿以目前狀況使用此機器作業。"/>
-        <text name="rms_inspection_service_due_in" text="距離%s還有%s"/>
-        <text name="rms_inspection_service_overdue" text="%s已逾期%s"/>
-        <text name="rms_inspection_status_slightly_low" text="略低"/>
-        <text name="rms_inspection_status_slightly_dirty" text="輕微堵塞"/>
-        <text name="rms_inspection_status_grease_due" text="需要打黃油"/>
-        <text name="rms_inspection_status_low" text="低"/>
-        <text name="rms_inspection_status_very_low" text="很低"/>
-        <text name="rms_inspection_status_critically_low" text="急需補充"/>
-        <text name="rms_inspection_status_critically_clogged" text="完全堵塞"/>
-        <text name="rms_inspection_status_dirty" text="堵塞"/>
-        <text name="rms_inspection_status_grease_late" text="已逾期"/>
-        <text name="rms_inspection_status_heavily_clogged" text="嚴重堵塞"/>
-        <text name="rms_inspection_status_not_required" text="不需要"/>
-        <text name="rms_inspection_status_change_overdue" text="更換逾期"/>
-        <text name="rms_inspection_status_change_long_overdue" text="更換嚴重逾期"/>
-        <text name="rms_inspection_status_replacement_due" text="需要更換"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="冷卻系統連接處附近可見輕微冷卻液痕跡。"/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="可見冷卻液殘留痕跡，液位低於正常值。"/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="冷卻系統周圍可見明顯的冷卻液外流痕跡。"/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="冷卻系統已流失大量冷卻液，並可見嚴重外流痕跡。"/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="冷卻液通過有裂紋的汽缸套進入燃燒室。液體流失，冷卻能力下降。"/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="冷卻液通過有裂紋的汽缸套進入燃燒室。液體大量流失，冷卻能力受到影響。"/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="冷卻液通過有裂紋的汽缸套進入燃燒室。液體嚴重流失，冷卻能力嚴重下降。"/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="冷卻液通過有裂紋的汽缸蓋流向外部。液體流失，冷卻能力下降。"/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="冷卻液通過有裂紋的汽缸蓋流向外部。液體大量流失，冷卻能力受到影響。"/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="冷卻液通過有裂紋的汽缸蓋流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="冷卻液通過汽缸蓋墊片流向外部。液體流失，冷卻能力下降。"/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="冷卻液通過汽缸蓋墊片流向外部。液體大量流失，冷卻能力受到影響。"/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="冷卻液通過汽缸蓋墊片流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="冷卻液通過水泵密封件流向外部。液位開始下降。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="冷卻液通過水泵密封件流向外部。液位下降。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="冷卻液通過水泵密封件流向外部。液體大量流失，冷卻能力受到影響。"/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="冷卻液通過水泵密封件流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="冷卻液通過受損的散熱器管道流向外部。液位開始下降。"/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="冷卻液通過受損的散熱器管道流向外部。液位下降。"/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="冷卻液通過受損的散熱器管道流向外部。液體大量流失，冷卻能力受到影響。"/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="冷卻液通過受損的散熱器管道流向外部。液體嚴重流失，冷卻能力嚴重下降。"/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="動力或接地連接處可見氧化。"/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="動力或接地連接處已氧化並有污物。"/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="動力或接地連接處嚴重腐蝕，絕緣層已損壞。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="液壓軟管或接頭上可見一層很薄的油膜。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="液壓軟管或接頭上可見液壓油慢速外流。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="液壓軟管沿線可見清晰的液壓油痕跡和新出現的濕區。"/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="液壓軟管及周圍區域被外流的液壓油嚴重污染。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="散熱器表面有少量污物。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="散熱器已有明顯污物。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="散熱器被污物和碎屑嚴重堵塞。"/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="散熱器被污物和碎屑完全堵塞。"/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="空氣濾清器輕微堵塞。"/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="空氣濾清器明顯堵塞。"/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="空氣濾清器被灰土和碎屑嚴重堵塞。"/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="空氣濾清器已達到吹掃清潔的極限。維修廠從%s保養起更換濾清器。"/>
-        <text name="rms_inspection_hint_unidentified" text="未確認故障的跡象：維修廠可透過檢查或保養確認。"/>
-        <text name="rms_inspection_hint_alternator_stage3" text="交流發電機周圍可見過熱痕跡，部分連接處已經變暗。"/>
-        <text name="rms_inspection_hint_alternator_stage4" text="交流發電機及其線束周圍可見明顯過熱痕跡，連接器已經變暗。"/>
-        <text name="rms_inspection_hint_grease_due" text="待加注黃油嘴：%d。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="變速箱箱體周圍可見輕微油跡。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="變速箱下方可見點狀油跡。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="變速箱周圍可見明顯流油痕跡。"/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="變速箱箱體正在流油，並在機器下方形成一片積油。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="前橋傳動軸的一個萬向接頭出現少量間隙。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="前橋傳動軸的一個萬向接頭間隙明顯。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="前橋傳動軸的一個萬向接頭存在較大間隙。"/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="前橋傳動軸的一個萬向接頭已斷裂。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="一個車橋的小齒輪軸承出現少量間隙。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="一個車橋的小齒輪軸承有間隙並發出低沉噪音。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="一個車橋的油中含有軸承脫落的碎片。"/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="一個車橋軸承已損壞，主減速齒輪組齒面有損傷。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="動力輸出軸輸出端油封表面略微濕。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="動力輸出軸輸出端油封有油慢速外流。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="動力輸出軸輸出端油封有油正在外流。"/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="動力輸出軸輸出端油封有油嚴重外流。"/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="動力輸出軸離合器的離合片開始黏連。"/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="動力輸出軸離合器的離合片黏連，關閉動力輸出軸後，農具需要一段時間才會停止。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="煞車測試發現略微向一側偏移。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="煞車踏板比平時略微下沉更多。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="兩側煞車仍明顯不均。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="煞車踏板變軟，下沉更多。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="踩下煞車踏板時，機具明顯向一側偏移。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="踏板幾乎踩到底，機具才開始減速。"/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="煞車偏移強烈且持續存在。"/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="踏板無阻力地下沉，煞車壓力幾乎為零。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="煞車時拖車減速弱於曳引機。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="拖車煞車明顯減弱。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="曳引機煞車時，拖車幾乎沒有反應。"/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="曳引機煞車時，拖車不再煞車。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="一個轉向輪的轉向節主銷出現少量間隙。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="一個轉向輪的轉向節主銷間隙明顯。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="一個轉向輪的轉向節主銷存在很大間隙。"/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="主銷間隙影響車輪導向。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="轉向時，車輪對方向盤的反應略有延遲。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="方向盤轉動，但車輪跟隨有明顯延遲。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="轉向時，車輪無法良好跟隨方向盤。"/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="方向盤轉動，但車輪無法正確跟隨。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="油缸保持轉向位置的能力略有下降。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="握住方向盤時，轉向偏移更多。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="油缸使機具出現明顯偏移。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="轉向無法保持方向，偏移強烈。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="轉向油缸活塞桿出現少量油跡。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="轉向油缸活塞桿密封件緩慢流出油液。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="轉向油缸活塞桿密封件有明顯油液流出。"/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="液壓油從轉向油缸活塞桿密封件流出。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="一個支重輪或導輪轉動時有輕微噪音或異常阻力。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="一個支重輪或導輪轉動困難，噪音增大。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="一個支重輪或導輪轉動阻力很大。"/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="一個支重輪或導輪卡死，阻礙履帶運動。"/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="履帶張力看起來略微不均。"/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="履帶看起來較鬆，張力明顯不均。"/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="履帶明顯下垂，張緊狀態似乎已嚴重受損。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="檢查發現裝載機關節銷軸與軸套開始磨損。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="檢查發現裝載機關節銷軸與軸套存在明顯間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="檢查發現裝載機關節銷軸與軸套存在很大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="檢查發現裝載機關節銷軸與軸套存在極大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="檢查發現門架銷軸與軸套開始磨損。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="檢查發現門架銷軸與軸套存在明顯間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="檢查發現門架銷軸與軸套存在很大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="檢查發現門架銷軸與軸套存在極大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="檢查發現吊臂銷軸與軸套開始磨損。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="檢查發現吊臂銷軸與軸套存在明顯間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="檢查發現吊臂銷軸與軸套存在很大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="檢查發現吊臂銷軸與軸套存在極大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="檢查發現取料臂銷軸與軸套開始磨損。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="檢查發現取料臂銷軸與軸套存在明顯間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="檢查發現取料臂銷軸與軸套存在很大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="檢查發現取料臂銷軸與軸套存在極大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="檢查發現鏟刀臂銷軸與軸套開始磨損。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="檢查發現鏟刀臂銷軸與軸套存在明顯間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="檢查發現鏟刀臂銷軸與軸套存在很大間隙。"/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="檢查發現鏟刀臂銷軸與軸套存在極大間隙。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="一個駕駛室減震器表面略微濕。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="一個駕駛室減震器有油慢速外流。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="一個駕駛室減震器有油正在外流。"/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="一個駕駛室減震器有油嚴重外流，內部已無油。"/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="排氣增壓器周圍可見油跡，連接處已經變暗。"/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="排氣增壓器周圍可見大量油跡、變暗的連接處和煙灰痕跡。"/>
-        <text name="rms_inspection_hint_fluid_low" text="低於MIN標記：%s。"/>
-        <text name="rms_inspection_hint_fluid_very_low" text="液位很低：%s。"/>
-        <text name="rms_inspection_hint_fluid_top_up" text="用容器補充，或在經銷商處補充。"/>
-        <text name="rms_inspection_hint_service_engine" text="發動機機油更換已逾期：老化的機油會加快發動機和噴射系統的磨損。每次保養都會連同濾清器一起更換。"/>
-        <text name="rms_inspection_hint_service_transmission" text="變速箱油更換已逾期：老化的油會加快所有靠這種油減少接觸面運動阻力的部件的磨損。維修廠建議的保養會連同濾清器一起更換。"/>
-        <text name="rms_inspection_hint_service_hydraulic" text="液壓油更換已逾期：老化的油會加快液壓系統的磨損。維修廠建議的保養會連同濾清器一起更換。"/>
-        <text name="rms_inspection_hint_service_coolant" text="冷卻液需要更換：老化的冷卻液會加快冷卻系統的磨損。維修廠建議的保養會將其更換。"/>
-        <text name="rms_inspection_radiator" text="散熱器"/>
-        <text name="rms_inspection_air_filter" text="空氣濾清器"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="未檢測到異常跡象"/>
-        <text name="rms_inspection_ok" text="確定"/>
+        <text name="rms_footcheck_run_hold_to_start" text="檢查（按住）"/>
+        <text name="rms_footcheck_run_progress" text="正在進行作業前檢查"/>
+        <text name="rms_footcheck_run_cancelled" text="作業前檢查已取消"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="作業前檢查前請停止發動機"/>
+        <text name="rms_footcheck_dialog_title" text="作業前檢查"/>
+        <text name="rms_footcheck_section_fluids" text="液位"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s/%s%s"/>
+        <text name="rms_footcheck_section_field_care" text="清潔與加注黃油"/>
+        <text name="rms_footcheck_section_additional" text="備註"/>
+        <text name="rms_footcheck_verdict_ok_title" text="可以使用"/>
+        <text name="rms_footcheck_verdict_ok_message" text="沒有異常，機器可以投入作業。"/>
+        <text name="rms_footcheck_verdict_watch_title" text="需要留意"/>
+        <text name="rms_footcheck_verdict_watch_message" text="機器可以作業，但請今天處理所列項目。"/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="機器可以繼續作業。維修廠從%s保養起更換空氣濾清器。"/>
+        <text name="rms_footcheck_verdict_stop_title" text="請勿使用"/>
+        <text name="rms_footcheck_verdict_stop_message" text="處理完所列項目前，請勿使用機器作業。"/>
+        <text name="rms_footcheck_service_due_in" text="距離%s還有%s"/>
+        <text name="rms_footcheck_service_overdue" text="%s已逾期%s"/>
+        <text name="rms_footcheck_status_slightly_low" text="略低"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="略髒"/>
+        <text name="rms_footcheck_status_grease_due" text="需要打黃油"/>
+        <text name="rms_footcheck_status_low" text="低"/>
+        <text name="rms_footcheck_status_very_low" text="很低"/>
+        <text name="rms_footcheck_status_critically_low" text="急需補充"/>
+        <text name="rms_footcheck_status_critically_clogged" text="幾乎堵塞"/>
+        <text name="rms_footcheck_status_dirty" text="較髒"/>
+        <text name="rms_footcheck_status_grease_late" text="已逾期"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="很髒"/>
+        <text name="rms_footcheck_status_not_required" text="無需處理"/>
+        <text name="rms_footcheck_status_change_overdue" text="更換超期"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="更換嚴重超期"/>
+        <text name="rms_footcheck_status_replacement_due" text="需要更換"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="少量冷卻液從回路接頭漏出，液位開始下降。"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="冷卻液從回路接頭持續漏出，液位下降。"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="冷卻液從回路接頭流出，液位迅速下降。"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="冷卻液從回路接頭大量噴出。液位驟降，有過熱危險。"/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="冷卻液液位下降，卻看不到漏漏：冷卻液經開裂的缸套進入汽缸。"/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="冷卻液液位迅速下降，卻看不到漏漏：冷卻液經開裂的缸套進入汽缸。"/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="冷卻液液位驟降，卻看不到漏漏：冷卻液經開裂的缸套進入汽缸。有過熱危險。"/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="冷卻液從開裂的缸蓋持續漏出，液位下降。"/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="冷卻液從開裂的缸蓋流出，液位迅速下降。"/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="冷卻液從開裂的缸蓋大量噴出。液位驟降，有過熱危險。"/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="冷卻液從缸墊處持續漏出，液位下降。"/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="冷卻液從缸墊處流出，液位迅速下降。"/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="冷卻液從缸墊處大量噴出。液位驟降，有過熱危險。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="少量冷卻液從水泵密封處漏出，液位開始下降。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="冷卻液從水泵密封處持續漏出，液位下降。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="冷卻液從水泵密封處流出，液位迅速下降。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="冷卻液從水泵密封處大量噴出。液位驟降，有過熱危險。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="少量冷卻液從散熱器破損的散熱管漏出，液位開始下降。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="冷卻液從散熱器破損的散熱管持續漏出，液位下降。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="冷卻液從散熱器破損的散熱管流出，液位迅速下降。"/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="冷卻液從散熱器破損的散熱管大量噴出。液位驟降，有過熱危險。"/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="電池粗電線或其接地開始氧化。"/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="電池粗電線或其接地已氧化並變髒。"/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="電池粗電線或其接地已腐蝕，絕緣層受損。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="一根液壓軟管略有油污。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="一根液壓軟管漏油。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="液壓油沿一根液壓軟管流下。"/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="一根液壓軟管破裂，周圍滿是液壓油。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="散熱器上有少量灰土。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="散熱器上積滿灰土。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="散熱器上積了一層厚厚的髒物。"/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="散熱器幾乎被髒物堵死：空氣難以通過。"/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="空氣濾清器略髒。"/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="空氣濾清器較髒。"/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="空氣濾清器滿是灰土。"/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="空氣濾清器太髒：吹掃已不夠。維修廠從%s保養起更換濾清器。"/>
+        <text name="rms_footcheck_hint_unidentified" text="還有一個故障有待確認：在維修廠檢查或保養後即可知道是哪一個。"/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="發馬達曾過熱：部分接頭已變成褐色。"/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="發馬達及其線束有幾處燒焦。"/>
+        <text name="rms_footcheck_hint_grease_due" text="待加注黃油嘴：%d。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="變速箱周圍漏出少量油。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="變速箱下方漏油。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="變速箱流出油。"/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="變速箱大量漏油，機器下方積成一片油。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="前橋傳動軸的一個萬向節略有間隙。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="前橋傳動軸的一個萬向節有間隙。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="前橋傳動軸的一個萬向節間隙很大。"/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="前橋傳動軸的一個萬向節已斷裂。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="一個車橋軸承略有間隙。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="一個車橋軸承有間隙。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="一個車橋的油中有軸承碎屑。"/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="一個車橋軸承已損壞，損傷了錐齒輪的齒。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="動力輸出軸出口漏出少量油。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="動力輸出軸出口漏油。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="動力輸出軸出口流出油。"/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="動力輸出軸出口大量漏油。"/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="動力輸出軸離合器離合片開始黏連。"/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="動力輸出軸離合器離合片黏連加重。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="試車時，煞車時機器略微偏向一側。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="煞車踏板比平時踩得稍深。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="試車時，煞車時機器明顯偏向一側。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="煞車踏板發軟，踩得太深。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="試車時，煞車時機器嚴重偏向一側。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="煞車踏板幾乎踩到地板。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="試車時，煞車時機器總是嚴重偏向一側。"/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="煞車踏板毫無阻力地踩到地板。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="拖車得到的煞車比機器稍弱。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="拖車最多只能得到一半煞車力。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="拖車得到的煞車力越來越少。"/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="拖車完全得不到煞車力。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="一個轉向輪的主銷略有間隙。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="一個轉向輪的主銷有間隙。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="一個轉向輪的主銷間隙很大。"/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="一個轉向輪的主銷已完全磨損。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="車輪跟隨方向盤稍慢一些。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="車輪跟隨方向盤慢一些。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="車輪跟隨方向盤很差。"/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="車輪跟隨方向盤非常差。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="方向盤保持正直時，機器略微偏向一側。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="方向盤保持正直時，機器明顯偏向一側。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="方向盤保持正直時，機器嚴重偏向一側。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="方向盤保持正直時，機器嚴重偏向一側：轉向油缸無法再保持。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="轉向油缸活塞桿略有油污。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="轉向油缸活塞桿漏油。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="轉向油缸活塞桿流出油。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="轉向油缸活塞桿大量漏油。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="一個支重輪或導向輪轉動略顯沉重。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="一個支重輪或導向輪轉動沉重。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="一個支重輪或導向輪轉動非常沉重。"/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="一個支重輪或導向輪卡死，鎖住履帶。"/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="一側履帶略鬆。"/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="一側履帶變鬆，在支重輪之間下垂。"/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="一側履帶下垂很低，幾乎脫落。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="裝載機銷軸略有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="裝載機銷軸有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="裝載機銷軸間隙很大。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="裝載機銷軸已完全磨損。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="門架銷軸略有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="門架銷軸有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="門架銷軸間隙很大。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="門架銷軸已完全磨損。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="吊臂銷軸略有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="吊臂銷軸有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="吊臂銷軸間隙很大。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="吊臂銷軸已完全磨損。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="青貯取料臂銷軸略有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="青貯取料臂銷軸有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="青貯取料臂銷軸間隙很大。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="青貯取料臂銷軸已完全磨損。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="鏟刀臂銷軸略有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="鏟刀臂銷軸有間隙。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="鏟刀臂銷軸間隙很大。"/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="鏟刀臂銷軸已完全磨損。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="一個駕駛室減振器略有油污。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="一個駕駛室減振器漏油。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="一個駕駛室減振器流出油。"/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="一個駕駛室減振器的油已全部漏光。"/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="增壓器及其軟管帶有機油。"/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="增壓器上覆蓋著機油和炭黑。"/>
+        <text name="rms_footcheck_hint_fluid_low" text="低於MIN標記：%s。"/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="液位很低：%s。"/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="用容器補充，或在經銷商處補充。"/>
+        <text name="rms_footcheck_hint_service_engine" text="發動機機油更換已逾期：舊機油會加快發動機及其噴射系統的磨損。每次保養都會連同濾清器一起更換。"/>
+        <text name="rms_footcheck_hint_service_transmission" text="變速箱油更換已逾期：舊油會加快其潤滑的所有零件的磨損。維修廠建議的保養會連同濾清器一起更換。"/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="液壓油更換已逾期：舊油會加快液壓回路的磨損。維修廠建議的保養會連同濾清器一起更換。"/>
+        <text name="rms_footcheck_hint_service_coolant" text="冷卻液需要更換：舊冷卻液會加快冷卻系統的磨損。維修廠建議的保養會更換冷卻液。"/>
+        <text name="rms_footcheck_radiator" text="散熱器"/>
+        <text name="rms_footcheck_air_filter" text="空氣濾清器"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="沒有異常"/>
+        <text name="rms_footcheck_ok" text="確定"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="機械儀表板"/>
-        <text name="rms_ingame_menu_section_active" text="設備車隊"/>
-        <text name="rms_ingame_menu_section_service" text="作業項目"/>
-        <text name="rms_ingame_menu_section_other" text="未追蹤設備"/>
-        <text name="rms_ingame_menu_header_cost" text="總費用"/>
-        <text name="rms_ingame_menu_header_interval" text="間隔"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="租賃費用"/>
-        <text name="rms_ingame_menu_header_procedure" text="作業"/>
-        <text name="rms_ingame_menu_header_reason" text="排除原因"/>
-        <text name="rms_ingame_menu_empty_other" text="沒有未追蹤的設備"/>
-        <text name="rms_ingame_menu_empty_active" text="沒有追蹤的設備"/>
-        <text name="rms_ingame_menu_empty_service" text="沒有進行中的作業"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="無需打黃油"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="不支援"/>
-        <text name="rms_ingame_menu_reason_towed" text="自帶發動機的農具"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="輔助機械"/>
-        <text name="rms_ingame_menu_reason_user" text="手動排除"/>
-        <text name="rms_ingame_menu_include" text="納入RMS"/>
-        <text name="rms_ingame_menu_exclude" text="從RMS排除"/>
+        <text name="rms_page_title" text="機械儀表板"/>
+        <text name="rms_page_section_active" text="設備車隊"/>
+        <text name="rms_page_section_service" text="作業項目"/>
+        <text name="rms_page_section_other" text="未追蹤設備"/>
+        <text name="rms_page_header_cost" text="總費用"/>
+        <text name="rms_page_header_interval" text="間隔"/>
+        <text name="rms_page_header_leasing_price" text="租賃費用"/>
+        <text name="rms_page_header_procedure" text="作業"/>
+        <text name="rms_page_header_reason" text="排除原因"/>
+        <text name="rms_page_empty_other" text="沒有未追蹤的設備"/>
+        <text name="rms_page_empty_active" text="沒有追蹤的設備"/>
+        <text name="rms_page_empty_service" text="沒有進行中的作業"/>
+        <text name="rms_page_reason_ungreased" text="無需打黃油"/>
+        <text name="rms_page_reason_unsupported" text="不支援"/>
+        <text name="rms_page_reason_towed" text="自帶發動機的農具"/>
+        <text name="rms_page_reason_auxiliary" text="輔助機械"/>
+        <text name="rms_page_reason_user" text="手動排除"/>
+        <text name="rms_page_include" text="納入RMS"/>
+        <text name="rms_page_exclude" text="從RMS排除"/>
         <text name="rms_fleet_all" text="全部設備"/>
         <text name="rms_fleet_all_untracked" text="全部未追蹤設備"/>
         <text name="rms_fleet_sort_by" text="排序方式"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="額外磨損"/>
         <text name="rms_fleet_wear_repair" text="維修廠修理，含打黃油"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="返還機具"/>
-        <text name="rms_sell_dialog_section_vehicle" text="機具"/>
-        <text name="rms_sell_dialog_section_penalties" text="返還扣款"/>
-        <text name="rms_sell_dialog_total" text="總計"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="保養逾期"/>
-        <text name="rms_sell_dialog_repair_penalty" text="修理"/>
-        <text name="rms_sell_dialog_washing_penalty" text="清洗"/>
-        <text name="rms_sell_dialog_deposit_refund" text="押金退還"/>
+        <text name="rms_leasereturn_title" text="归還租賃機器"/>
+        <text name="rms_leasereturn_section_vehicle" text="機器"/>
+        <text name="rms_leasereturn_section_penalties" text="返還扣款"/>
+        <text name="rms_leasereturn_total" text="總計"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="錯過的保養"/>
+        <text name="rms_leasereturn_repair_penalty" text="修理"/>
+        <text name="rms_leasereturn_washing_penalty" text="清洗"/>
+        <text name="rms_leasereturn_deposit_refund" text="押金退還"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，機器會像真實機器一樣磨損和故障。只需遵守三條規則，就能避免故障接連不斷：&#10;&#10;1. 按時保養。遊戲選單中的機械儀表板會顯示每台機器的下次保養。&#10;2. 每天做好機器準備。在機器附近長按%s，即可檢查油液液位、散熱器、空氣濾清器和打黃油情況。請用壓縮空氣吹氣器清潔散熱器和空氣濾清器，並用黃油加注器為機器打黃油。農具和拖車也需要打黃油：機械儀表板會列出需要打黃油的設備。壓縮空氣吹氣器、黃油加注器、黃油筒以及可選配檢測設備的檢測推車可在商店的保養類別中購買。&#10;3. 愛護機器：過載、過熱、發動機冷車作業和車輪打滑都會造成磨損。&#10;&#10;如果覺得遊戲太難，請在機械儀表板的RMS設定分頁中延長機具使用期限和保養間隔。"/>
+        <text name="rms_welcome_message" text="在Realistic Mechanical Systems中，機器會像真實機器一樣磨損和故障。只需遵守三條規則，就能避免故障接連不斷：&#10;&#10;1. 按時保養。遊戲選單中的機械儀表板會顯示每台機器的下次保養。&#10;2. 每天做好機器準備。在機器附近長按%s，即可檢查油液液位、散熱器、空氣濾清器和打黃油情況。請用壓縮空氣吹氣器清潔散熱器和空氣濾清器，並用黃油加注器為機器打黃油。農具和拖車也需要打黃油：機械儀表板會列出需要打黃油的設備。壓縮空氣吹氣器、黃油加注器、黃油筒以及可選配檢測設備的檢測推車可在商店的保養類別中購買。&#10;3. 愛護機器：過載、過熱、發動機冷車作業和車輪打滑都會造成磨損。&#10;&#10;如果覺得遊戲太難，請在機械儀表板的RMS設定分頁中延長一台機器的使用年限和保養間隔。"/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="檢測推車"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="已讀取的故障碼"/>
         <text name="rms_charger_start" text="連接充電器"/>
         <text name="rms_charger_disconnect" text="斷開充電器"/>
-        <text name="rms_charger_select" text="選擇要連接的車輛。"/>
-        <text name="rms_charger_no_vehicle" text="4 m範圍內沒有符合條件的機具。機具必須屬於自己的農場，保持靜止並關閉發動機。"/>
+        <text name="rms_charger_select" text="請選擇要連接的機器。"/>
+        <text name="rms_charger_no_vehicle" text="4 m範圍內沒有可連接的機器。機器必須屬於自己的農場，處於停止狀態並關閉發動機。"/>
         <text name="rms_charger_idle" text="可用"/>
         <text name="rms_charger_charging" text="正在充電"/>
         <text name="rms_charger_full" text="電池已充滿"/>
@@ -1258,15 +1258,15 @@
         <text name="rms_charger_voltage" text="電壓"/>
         <text name="rms_charger_current" text="輸出電流"/>
         <text name="rms_charger_consumers" text="關閉燈光和配件。"/>
-        <text name="rms_charger_error_unavailable" text="機具不存在或不支援。"/>
-        <text name="rms_charger_error_access" text="該機具屬於其他農場。"/>
+        <text name="rms_charger_error_unavailable" text="機器不存在或不受支持。"/>
+        <text name="rms_charger_error_access" text="此機器屬於另一個農場。"/>
         <text name="rms_charger_error_distance" text="將充電器移至4 m範圍內。"/>
         <text name="rms_charger_error_motor" text="連接充電器前請關閉發動機。"/>
-        <text name="rms_charger_error_moving" text="機具正在移動。"/>
+        <text name="rms_charger_error_moving" text="機器仍在移動。"/>
         <text name="rms_charger_error_service" text="維修廠正在作業。"/>
         <text name="rms_charger_error_cables" text="斷開跨接電線。"/>
         <text name="rms_charger_error_voltage" text="啟動輔助僅適用於12 V。"/>
-        <text name="rms_charger_error_busy" text="已有充電器連接。"/>
+        <text name="rms_charger_error_busy" text="已經插上了一個充電器。"/>
         <text name="rms_charger_error_full" text="這顆電池已充滿。"/>
         <text name="rms_charger_error_player_distance" text="下車並走近充電器。"/>
         <text name="rms_charger_mode_start" text="輔助啟動"/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="斷開電池"/>
         <text name="rms_battery_isolator_restore" text="接通電池"/>
-        <text name="rms_battery_isolator_open" text="電池已斷開。請步行面向機具，用電池總開關重新接通。"/>
+        <text name="rms_battery_isolator_open" text="電池已斷開。請步行面向機器，用電池總開關重新接通。"/>
         <text name="rms_battery_isolator_engine_running" text="操作電池總開關前請關閉發動機。"/>
         <text name="rms_battery_isolator_info" text="電池已斷開"/>
         <text name="rms_diagnostic_spn_4217" text="變速箱換檔電磁分配器"/>

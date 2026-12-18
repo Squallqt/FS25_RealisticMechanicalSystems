@@ -12,7 +12,7 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <Bitmap profile="rms_workshopVehiclePicture" id="vehicleImage" position="50.785px -90px" size="279.43px 236px" />
                     <Text profile="rms_workshopVehicleBrand" id="vehicleBrandValue" position="20px -16px" size="341px 22px" />
-                    <Text profile="rms_workshopVehicleModel" id="vehicleNameValue" position="20px -38px" size="341px 62px" />
+                    <Text profile="rms_workshopVehicleModel" id="recordMachineName" position="20px -38px" size="341px 62px" />
 
                     <BoxLayout profile="rms_workshopStack" position="20px -346px" size="341px 200px" elementSpacing="8px">
                         <GuiElement profile="rms_workshopVehicleRow" id="factRowTemplate">
@@ -34,13 +34,13 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="241px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="225px 32px" text="$l10n_rms_ws_label_service" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="225px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="225px 32px" text="$l10n_rms_garage_label_service" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="225px 1px" />
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" id="serviceRingArea" position="48.5px -51px" size="184px 184px" onDraw="onDrawServiceRing" />
                     <BoxLayout profile="rms_ringValueStack" id="serviceValueStack" position="82.5px -95px" size="116px 96px">
-                        <Text profile="rms_ringValue" id="serviceValue" size="116px 40px" />
-                        <Text profile="rms_ringOutdated" id="serviceOutdatedText" size="116px 18px" text="$l10n_rms_ws_reading_outdated" />
+                        <Text profile="rms_ringValue" id="countdownValue" size="116px 40px" />
+                        <Text profile="rms_ringOutdated" id="serviceOutdatedText" size="116px 18px" text="$l10n_rms_garage_reading_outdated" />
                     </BoxLayout>
                     <BoxLayout profile="rms_workshopStack" position="20px -242px" size="241px 224px" elementSpacing="6px">
                         <GuiElement profile="rms_workshopServiceRow" id="serviceRowTemplate">
@@ -53,7 +53,7 @@
                     <GuiElement profile="rms_cardFoot" size="281px 56px">
                         <Text profile="rms_workshopCenteredDetail" id="relAndMainLabel" position="20px 0px" size="241px 24px" textMaxNumLines="1" />
                         <RoundCorner profile="rms_workshopCenteredPillOnCard" position="40px -26px" size="201px 30px" />
-                        <Text profile="rms_workshopPillValue" id="relAndMainValue" position="52px -26px" size="177px 30px" />
+                        <Text profile="rms_workshopPillValue" id="nextServiceValue" position="52px -26px" size="177px 30px" />
                     </GuiElement>
                 </GuiElement>
 
@@ -62,8 +62,8 @@
                         <RoundCorner profile="rms_workshopSurfaceStrong" />
                         <GuiElement profile="rms_workshopBlock" position="20px -16px" size="407px 32px">
                             <RoundCorner profile="rms_workshopSectionAccent" />
-                            <Text profile="rms_workshopSectionTitle" id="summaryAlertsTitle" position="16px 0px" size="391px 32px" text="$l10n_rms_ws_section_alerts" />
-                            <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="391px 1px" />
+                            <Text profile="rms_workshopSectionTitle" id="summaryAlertsTitle" position="16px 0px" size="391px 32px" text="$l10n_rms_garage_section_alerts" />
+                            <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="391px 1px" />
                         </GuiElement>
                         <GuiElement profile="rms_workshopBlock" id="summaryAlertRow" position="20px -60px" size="407px 140px">
                             <RoundCorner profile="rms_workshopSurfaceSoft" />
@@ -73,15 +73,15 @@
                             <Text profile="rms_workshopPillValue" id="summaryAlertPrice" position="289px -16px" size="90px 26px" />
                             <Text profile="rms_workshopAlertText" id="summaryAlertDescription" position="16px -45px" size="375px 87px" />
                         </GuiElement>
-                        <Text profile="rms_workshopCenteredDetail" id="summaryNoAlertText" position="20px -106px" size="407px 48px" text="$l10n_rms_ws_info_no_breakdowns" />
+                        <Text profile="rms_workshopCenteredDetail" id="summaryNoAlertText" position="20px -106px" size="407px 48px" text="$l10n_rms_garage_info_no_breakdowns" />
                     </GuiElement>
 
                     <GuiElement profile="rms_workshopCardFluids">
                         <RoundCorner profile="rms_workshopSurfaceStrong" />
                         <GuiElement profile="rms_workshopBlock" position="20px -16px" size="407px 32px">
                             <RoundCorner profile="rms_workshopSectionAccent" />
-                            <Text profile="rms_workshopSectionTitle" position="16px 0px" size="391px 32px" text="$l10n_rms_ws_section_fluids" />
-                            <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="391px 1px" />
+                            <Text profile="rms_workshopSectionTitle" position="16px 0px" size="391px 32px" text="$l10n_rms_garage_section_fluids" />
+                            <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="391px 1px" />
                         </GuiElement>
 
                         <BoxLayout profile="rms_workshopStack" id="fluidRowsLayout" position="20px -70px" size="407px 242px" elementSpacing="6px">

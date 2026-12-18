@@ -61,7 +61,7 @@ local FORMATS = {
     speed = function(speed) return string.format("%s %s", g_i18n:formatNumber(g_i18n:getSpeed(speed), 0), g_i18n:getSpeedMeasuringUnit()) end,
     hours = function(hours) return RMS_Utils.formatHours(hours) end,
     voltage = function(voltage) return string.format("%s %s", g_i18n:formatNumber(voltage, 1), g_i18n:getText("rms_unit_volt")) end,
-    level = function(isLow) return g_i18n:getText(isLow and "rms_inspection_status_low" or "rms_inspection_ok") end
+    level = function(isLow) return g_i18n:getText(isLow and "rms_footcheck_status_low" or "rms_footcheck_ok") end
 }
 
 ---Returns a text in lower case without its accents, as the search of the PC compares it
@@ -178,7 +178,7 @@ local function getMachines(tool)
     local machines = {}
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         local spec = vehicle.spec_RealisticMechanicalSystems
-        if spec ~= nil and not spec.isExcludedVehicle and vehicle:getOwnerFarmId() == tool:getOwnerFarmId() then
+        if spec ~= nil and not spec.isUntracked and vehicle:getOwnerFarmId() == tool:getOwnerFarmId() then
             local distance = RMS_BatteryCharger.getDistanceToMachine(tool, vehicle)
             if distance <= RMS_BatteryCharger.MAX_DISTANCE then
                 local reason = vehicle == target and "plugged" or RMS_DiagnosticTool.validate(tool, vehicle)
@@ -197,7 +197,7 @@ end
 -- @param table target machine plugged into
 -- @return table entries log entries
 local function getReportEntries(target)
-    local log = target.spec_RealisticMechanicalSystems.maintenanceLog
+    local log = target.spec_RealisticMechanicalSystems.serviceRecords
     local entries = {}
     for index = #log, 1, -1 do
         local entry = log[index]
@@ -228,7 +228,7 @@ local function getSpecialFunctions(vehicle)
             if actuation.ecu == ecu then
                 table.insert(functions, { ecu = ecu, actuation = actuation, icon = "rms_Diagnostic.monitor",
                     name = prefix .. g_i18n:getText("rms_diagnostic_menu_actuation") .. " - "
-                        .. RMS_Utils.getBreakdownPartName(actuation.definition.breakdownId, vehicle) })
+                        .. RMS_Utils.getBreakdownPartName(actuation.definition.faultId, vehicle) })
             end
         end
         if getHasRegeneration(vehicle, ecu) then
@@ -256,7 +256,7 @@ local function getTechnicalTypes(vehicle)
         if capacity > 0 then
             local rows = { { g_i18n:getText("rms_diagnostic_data_capacity"),
                 RMS_FluidWorkshop.formatLiters(capacity) .. " " .. g_i18n:getText("unit_literShort") } }
-            if circuit == "engineOil" then
+            if circuit == "crankcaseOil" then
                 table.insert(rows, { g_i18n:getText("rms_diagnostic_data_viscosity"), table.concat(RMS_Fluids.getEngineOilGrades(vehicle), " / ") })
                 if RMS_Fluids.getNeedsLowAshOil(vehicle) then
                     table.insert(rows, { g_i18n:getText("rms_diagnostic_data_quality"), g_i18n:getText("rms_diagnostic_data_low_ash") })
@@ -284,9 +284,9 @@ local function getRepairTimeTypes(vehicle)
     local types = {}
     for _, system in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
         local rows = {}
-        for id, definition in pairs(RMS_Breakdowns.BreakdownRegistry) do
-            if definition.system == system and definition.isPartFault and operations[id] ~= nil and definition.isApplicable(vehicle) then
-                local hours = RealisticMechanicalSystems.getRepairLabourHours(vehicle, id, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM)
+        for id, definition in pairs(RMS_Breakdowns.DEFINITIONS) do
+            if definition.system == system and definition.isPartFault and operations[id] ~= nil and definition.fitsMachine(vehicle) then
+                local hours = RealisticMechanicalSystems.getRepairLabourHours(vehicle, id, RealisticMechanicalSystems.REPAIR_METHODS.MEDIUM)
                 table.insert(rows, { RMS_Utils.getBreakdownPartName(id, vehicle), RMS_Utils.formatLabourHours(hours) })
             end
         end
@@ -342,7 +342,7 @@ local function getControllerEntries(tool, target, isScan)
     end
     if spec.scanState == RMS_DiagnosticTool.SCAN.RUNNING or spec.scanState == RMS_DiagnosticTool.SCAN.DONE then
         for _, fault in ipairs(spec.scanFaults) do
-            local entry = RMS_DiagnosticTool.getFaultEntry(target, fault.breakdownId, fault.isCritical)
+            local entry = RMS_DiagnosticTool.getFaultEntry(target, fault.faultId, fault.isCritical)
             entry.isActive = true
             local ecu = entry.ecu or "DASHBOARD"
             entries[ecu] = entries[ecu] or {}
@@ -357,11 +357,11 @@ end
 -- @param table target machine plugged into
 -- @param table controllers controllers of the machine
 -- @param table collapsed controllers whose codes are hidden
--- @param function isShown tells whether a controller is listed, from its name
+-- @param function isOnScreen tells whether a controller is listed, from its name
 -- @return table rows rows of the code list
 -- @return integer answered number of controllers that answered
 -- @return integer total number of controllers
-local function getScanRows(tool, target, controllers, collapsed, isShown)
+local function getScanRows(tool, target, controllers, collapsed, isOnScreen)
     local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local SCAN = RMS_DiagnosticTool.SCAN
     local rows = {}
@@ -372,7 +372,7 @@ local function getScanRows(tool, target, controllers, collapsed, isShown)
     local answered = spec.scanState == SCAN.DONE and #controllers
         or math.floor(RMS_DiagnosticTool.getScanProgress(tool) * #controllers)
     for index, ecu in ipairs(controllers) do
-        if isShown(getEcuName(ecu)) then
+        if isOnScreen(getEcuName(ecu)) then
             local codes = index <= answered and entries[ecu] or {}
             local row = { ecu = ecu, codes = codes, isAnswered = index <= answered, isQuerying = index == answered + 1,
                 isCollapsed = collapsed[ecu] == true }
@@ -398,7 +398,7 @@ local function getRowsSignature(rows)
         local entry = row.entry
         if entry ~= nil then
             table.insert(parts, string.format("%s.%s.%s.%s.%s", tostring(entry.spn), tostring(entry.fmi), tostring(entry.count),
-                tostring(entry.isActive), tostring(entry.breakdownId)))
+                tostring(entry.isActive), tostring(entry.faultId)))
         else
             table.insert(parts, string.format("%s%s%s%s%s%s%s", tostring(row.ecu), tostring(row.isAnswered), tostring(row.isQuerying),
                 tostring(row.vehicle), tostring(row.reason), tostring(row.distanceText), tostring(row.isCollapsed)))
@@ -416,7 +416,7 @@ end
 -- @return string? note note under the fields
 local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     local fields = {}
-    local definition = RMS_Breakdowns.BreakdownRegistry[entry.breakdownId]
+    local definition = RMS_Breakdowns.DEFINITIONS[entry.faultId]
     if entry.spn == nil then
         table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system)) })
         return fields, g_i18n:getText("rms_diagnostic_note_uncoded")
@@ -424,7 +424,7 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     table.insert(fields, { g_i18n:getText("rms_diagnostic_ecu_label"), getEcuName(entry.ecu) })
     table.insert(fields, { string.format(g_i18n:getText("rms_diagnostic_spn_label"), entry.spn), RMS_DiagnosticTool.getSpnName(entry.spn) })
     table.insert(fields, { string.format(g_i18n:getText("rms_diagnostic_fmi_label"), entry.fmi), g_i18n:getText("rms_diagnostic_fmi_" .. entry.fmi) })
-    if entry.breakdownId == RMS_AdBlue.FAULT_ID then
+    if entry.faultId == RMS_AdBlue.FAULT_ID then
         return fields, g_i18n:getText("rms_diagnostic_note_adblue")
     end
     if not isLicenceValid then
@@ -435,13 +435,13 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     if definition == nil then
         return fields, inspectionNote
     end
-    local systemName = g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system))
-    if not RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
-        table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), systemName })
+    local systemTitle = g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system))
+    if not RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.faultId) then
+        table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), systemTitle })
         return fields, inspectionNote
     end
-    local operation = RMS_Config.SERVICES.REPAIR_OPERATIONS[entry.breakdownId]
-    local hours = RealisticMechanicalSystems.getRepairLabourHours(target, entry.breakdownId, RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM)
+    local operation = RMS_Config.SERVICES.REPAIR_OPERATIONS[entry.faultId]
+    local hours = RealisticMechanicalSystems.getRepairLabourHours(target, entry.faultId, RealisticMechanicalSystems.REPAIR_METHODS.MEDIUM)
     table.insert(fields, { g_i18n:getText("rms_diagnostic_part_label"), g_i18n:getText(RMS_Utils.getBreakdownPartKey(target, definition)) })
     table.insert(fields, { g_i18n:getText("rms_diagnostic_repair_time_label"), RMS_Utils.formatLabourHours(hours) })
     table.insert(fields, { g_i18n:getText("rms_diagnostic_where_label"),
@@ -495,11 +495,11 @@ local function getTroubleshootingRows(troubleshooting)
         addStep(g_i18n:getText(part.label),
             g_i18n:getText(part.isFound and "rms_diagnostic_troubleshooting_found" or "rms_diagnostic_menu_actuation"), part.isFound)
     end
-    local types = RealisticMechanicalSystems.INSPECTION_TYPES
+    local types = RealisticMechanicalSystems.INSPECTION_LEVELS
     for _, part in ipairs(troubleshooting.parts) do
         local value = g_i18n:getText("rms_diagnostic_troubleshooting_found")
         if not part.isFound then
-            value = string.format("%s · %s", g_i18n:getText("rms_spec_state_inspection"),
+            value = string.format("%s · %s", g_i18n:getText("rms_machine_state_inspection"),
                 g_i18n:getText(part.needsTool and types.STANDARD or types.VISUAL))
         end
         addStep(g_i18n:getText(part.label), value, part.isFound)
@@ -642,12 +642,12 @@ end
 function RMS_DiagnosticScreen:refreshSystemsPage(target)
     local vehicle = self.browsedVehicle
     if self.systemsVehicle ~= vehicle then
-        self.systemsVehicle, self.allSystems = vehicle, RMS_DiagnosticTool.getControllers(vehicle)
+        self.systemsVehicle, self.foundControllers = vehicle, RMS_DiagnosticTool.getControllers(vehicle)
     end
     local systemsType = self.systemsType
     local isMainOnly = systemsType == 2
     local systems = {}
-    for _, ecu in ipairs(self.allSystems) do
+    for _, ecu in ipairs(self.foundControllers) do
         if (not isMainOnly or MAIN_SYSTEMS[ecu]) and self:getIsSearched(getEcuName(ecu)) then
             table.insert(systems, ecu)
         end
@@ -664,7 +664,7 @@ function RMS_DiagnosticScreen:refreshSystemsPage(target)
     end
     local value = target == vehicle and getVoltageText(target)
         or string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_BatteryCharger.MAX_DISTANCE, 0) .. " m")
-    self:setHeader(string.format(g_i18n:getText("rms_diagnostic_system_hint"), #self.systems, #self.allSystems), value)
+    self:setHeader(string.format(g_i18n:getText("rms_diagnostic_system_hint"), #self.systems, #self.foundControllers), value)
 end
 
 ---Writes the special functions of the browsed machine
@@ -751,7 +751,7 @@ function RMS_DiagnosticScreen:refreshScanPage(target)
     if isScanning then
         local progress = RMS_DiagnosticTool.getScanProgress(self.tool)
         self.progressFill:setSize(math.max(self.progressFillWidth * progress, g_pixelSizeX), nil)
-        setText(self.progressPercent, string.format("%d %%", math.floor(progress * 100)))
+        setText(self.scanPercent, string.format("%d %%", math.floor(progress * 100)))
     end
 end
 
@@ -783,9 +783,9 @@ function RMS_DiagnosticScreen:refreshFunctionsPage(target)
     self.tiles = {}
     for index, tile in ipairs(FUNCTION_TILES) do
         local button = self[tile[1]]
-        local isShown = has[index] and self:getIsSearched(g_i18n:getText(tile[2]))
-        button:setVisible(isShown)
-        if isShown then
+        local isOnScreen = has[index] and self:getIsSearched(g_i18n:getText(tile[2]))
+        button:setVisible(isOnScreen)
+        if isOnScreen then
             count = count + 1
             button:setPosition(self.tileSlots[count][1], self.tileSlots[count][2])
             table.insert(self.tiles, button)
@@ -894,7 +894,7 @@ function RMS_DiagnosticScreen:refreshCodesPage(target)
             local found = nil
             for index, ecuRow in ipairs(rows) do
                 if ecuRow.ecu == selected.ecu and ecuRow.entry.spn == selected.entry.spn and ecuRow.entry.fmi == selected.entry.fmi
-                    and ecuRow.entry.breakdownId == selected.entry.breakdownId then
+                    and ecuRow.entry.faultId == selected.entry.faultId then
                     found = index
                 end
             end
@@ -1053,7 +1053,7 @@ function RMS_DiagnosticScreen:refreshActuationPage(target)
         return
     end
     local definition = actuation.definition
-    local name = RMS_Utils.getBreakdownPartName(definition.breakdownId, target)
+    local name = RMS_Utils.getBreakdownPartName(definition.faultId, target)
     self:setHeader(nil, nil, string.format("%s \\ %s \\ %s", title, getEcuName(self.ecu), name), "rms_Diagnostic.monitor")
     local isPowered = RMS_DiagnosticTool.getIsPowered(target)
     local condition = definition.isEngineOff and "rms_diagnostic_actuation_condition_engine_off"
@@ -1080,10 +1080,10 @@ local function getRegenerationValues(target)
     local blockers = RMS_DiagnosticTool.getRegenerationBlockers(target)
     local values = {
         { FORMATS.percent(RMS_DiagnosticTool.getRegenerationProgress(target) * 100) },
-        { FORMATS.percent(spec.fuelState.particulateFilterLevel * 100) },
-        { FORMATS.percent(spec.fuelState.particulateFilterAsh * 100) },
+        { FORMATS.percent(spec.fuelReading.particulateFilterLevel * 100) },
+        { FORMATS.percent(spec.fuelReading.particulateFilterAsh * 100) },
         { FORMATS.rpm(RMS_DiagnosticTool.getEngineSpeed(target)), blockers.engine and "rms_Diagnostic.bell" or nil },
-        { FORMATS.temperature(spec.engineTemperature), blockers.cold and "rms_Diagnostic.warningInactive" or nil },
+        { FORMATS.temperature(spec.coolantTemp), blockers.cold and "rms_Diagnostic.warningInactive" or nil },
         nil,
         { FORMATS.speed(math.abs(target:getLastSpeed())), blockers.moving and "rms_Diagnostic.warningInactive" or nil }
     }
@@ -1155,13 +1155,13 @@ local function getMaintenanceRows(target, isPowered, schedule)
     for _, level in ipairs(target:getMaintenanceTypes()) do
         local reading = target:readMaintenanceLevel(level)
         local row = { level = level, name = RMS_Utils.formatMaintenanceLevel(target, level),
-            isRecommended = schedule ~= nil and schedule.maintenanceType == level, isOverdue = false }
+            isRecommended = schedule ~= nil and schedule.maintenanceLevel == level, isOverdue = false }
         if reading == nil then
-            row.deadline = string.format(g_i18n:getText("rms_ws_levels_interval"), RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level)))
+            row.deadline = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level)))
         elseif isPowered then
             row.deadline, row.isOverdue = RMS_Utils.formatServiceDeadline(reading), reading.overdue
         else
-            row.deadline = string.format(g_i18n:getText("rms_ws_levels_interval"), RMS_Utils.formatServiceDeadline(reading, true))
+            row.deadline = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatServiceDeadline(reading, true))
         end
         table.insert(rows, row)
     end
@@ -1176,13 +1176,13 @@ local function getMaintenanceFields(target, level)
     local reading = target:readMaintenanceLevel(level)
     local interval = reading ~= nil and RMS_Utils.formatServiceDeadline(reading, true)
         or RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level))
-    local fields = { { g_i18n:getText("rms_ingame_menu_header_interval"), interval } }
+    local fields = { { g_i18n:getText("rms_page_header_interval"), interval } }
     for _, row in ipairs(RMS_WorkshopOrders.getMaintenanceRows(target)) do
         local value, kind = row.getCell(level)
         if row.circuit ~= nil and RMS_Fluids.getMaintenanceMode(level, row.circuit) == "replace" then
             value = string.format("%s · %s %s", value, RMS_FluidWorkshop.formatLiters(RMS_Fluids.getCapacity(target, row.circuit)),
                 g_i18n:getText("unit_literShort"))
-            if row.circuit == "engineOil" then
+            if row.circuit == "crankcaseOil" then
                 value = string.format("%s · %s", value, table.concat(RMS_Fluids.getEngineOilGrades(target), " / "))
             end
         elseif row.detail ~= nil and kind > 0 then
@@ -1255,9 +1255,9 @@ function RMS_DiagnosticScreen:refreshMaintenancePage(target)
     local notes = {}
     if schedule ~= nil then
         table.insert(notes, string.format(g_i18n:getText("rms_diagnostic_next_service"),
-            RMS_Utils.formatMaintenanceLevel(target, schedule.maintenanceType), RMS_Utils.formatServiceDeadline(schedule)))
+            RMS_Utils.formatMaintenanceLevel(target, schedule.maintenanceLevel), RMS_Utils.formatServiceDeadline(schedule)))
     end
-    table.insert(notes, g_i18n:getText("rms_ws_levels_every_level"))
+    table.insert(notes, g_i18n:getText("rms_garage_levels_every_level"))
     if RMS_Fluids.getNeedsLowAshOil(target) then
         table.insert(notes, string.format(g_i18n:getText("rms_diagnostic_maintenance_oil_grade"),
             table.concat(RMS_Fluids.getEngineOilGrades(target), " / ")))
@@ -1424,7 +1424,7 @@ function RMS_DiagnosticScreen:refresh()
         -- another machine has other sensors
         self.measuresTarget, self.measureSelection, self.groupUnticked = target, {}, {}
     end
-    local log = target ~= nil and target.spec_RealisticMechanicalSystems.maintenanceLog or nil
+    local log = target ~= nil and target.spec_RealisticMechanicalSystems.serviceRecords or nil
     if log ~= self.reportLog or log ~= nil and #log ~= self.reportLogCount then
         self.reportLog, self.reportLogCount = log, log ~= nil and #log or nil
         self.reportEntries = target ~= nil and getReportEntries(target) or {}
@@ -1746,10 +1746,7 @@ function RMS_DiagnosticScreen:update(dt)
     end
 end
 
----Returns the number of rows of a list
--- @param table list list of the screen
--- @param integer section section
--- @return integer count number of rows
+---
 function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
     local counts = {
         [self.familyList] = #self.families, [self.modelList] = #self.models, [self.typeList] = 2, [self.systemList] = #self.systems,
@@ -1762,11 +1759,7 @@ function RMS_DiagnosticScreen:getNumberOfItemsInSection(list, section)
     return counts[list] or 0
 end
 
----Template of a row of a list
--- @param table list list of the screen
--- @param integer section section
--- @param integer index row
--- @return string cellType name of the template
+---
 function RMS_DiagnosticScreen:getCellTypeForItemInSection(list, section, index)
     if list == self.codeList then
         local row = self.rows[index]
@@ -1861,14 +1854,14 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
         cell:getAttribute("measureCheck"):setImageSlice(nil, isSelected and "rms_Diagnostic.checkboxOn" or "rms_Diagnostic.checkboxOff")
     elseif list == self.componentList then
         local actuation = self.controllerActuations[index]
-        cell:getAttribute("componentName"):setText(utf8ToUpper(RMS_Utils.getBreakdownPartName(actuation.definition.breakdownId, self.listsTarget)))
+        cell:getAttribute("componentName"):setText(utf8ToUpper(RMS_Utils.getBreakdownPartName(actuation.definition.faultId, self.listsTarget)))
     elseif list == self.actionList then
         cell:getAttribute("actionName"):setText(utf8ToUpper(g_i18n:getText("rms_diagnostic_regeneration")))
     elseif list == self.maintenanceList then
         local row = self.maintenanceRows[index]
         cell:getAttribute("maintenanceName"):setText(row.name)
         local deadline = cell:getAttribute("maintenanceDeadline")
-        deadline:setText(row.isRecommended and string.format("%s · %s", row.deadline, g_i18n:getText("rms_spec_state_recommended")) or row.deadline)
+        deadline:setText(row.isRecommended and string.format("%s · %s", row.deadline, g_i18n:getText("rms_machine_state_recommended")) or row.deadline)
         deadline:setTextColor(unpack(getPaletteColor(row.isOverdue and "rms_diagColorRed" or "rms_diagColorTextGrey")))
     elseif list == self.symptomList then
         local symptom = self.symptomRows[index]
@@ -1884,8 +1877,8 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
         local row = self.reportRows[index]
         local entry = row.entry
         cell:getAttribute("reportDate"):setText(entry ~= nil and RMS_Utils.formatMaintenanceLogDate(entry) or "")
-        cell:getAttribute("reportHours"):setText(entry ~= nil and RMS_Utils.formatLogHours(entry.conditionData) or "")
-        cell:getAttribute("reportTitle"):setText(entry ~= nil and (RMS_Utils.getLogTypePresentation(entry)) or "")
+        cell:getAttribute("reportHours"):setText(entry ~= nil and RMS_Utils.formatLogHours(entry.stateThen) or "")
+        cell:getAttribute("reportHeading"):setText(entry ~= nil and (RMS_Utils.getLogTypePresentation(entry)) or "")
         cell:getAttribute("reportCodes"):setText(row.code)
     elseif list == self.codeList then
         local row = self.rows[index]
@@ -1893,7 +1886,7 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
             self:populateCodeRow(cell, row, false)
             return
         end
-        cell:getAttribute("systemName"):setText(getEcuName(row.ecu))
+        cell:getAttribute("systemTitle"):setText(getEcuName(row.ecu))
         local hasCodes = #row.codes > 0
         local box = cell:getAttribute("systemBox")
         box:setVisible(hasCodes)
@@ -1974,7 +1967,7 @@ function RMS_DiagnosticScreen:openCode(row, tab)
     if target ~= nil then
         self:refreshCodesPage(target)
         for index, ecuRow in ipairs(self.ecuRows) do
-            if ecuRow.entry.spn == row.entry.spn and ecuRow.entry.fmi == row.entry.fmi and ecuRow.entry.breakdownId == row.entry.breakdownId then
+            if ecuRow.entry.spn == row.entry.spn and ecuRow.entry.fmi == row.entry.fmi and ecuRow.entry.faultId == row.entry.faultId then
                 self.ecuCodeList:setSelectedItem(1, index, false, true)
                 self.isCodeDetail = true
             end
@@ -2685,7 +2678,7 @@ function RMS_DiagnosticScreen:onCreate()
     end
     self.regenerationRows = RMS_Utils.cloneTemplate(self.regenerationRowTemplate, #REGENERATION_LABELS)
     self.regenerationLayout = self.regenerationRows[1].parent
-    self.conditionUnderline:setSize(self.conditionTitle:getTextWidth(), nil)
+    self.conditionUnderline:setSize(self.initialConditionsTitle:getTextWidth(), nil)
     for index, row in ipairs(self.regenerationRows) do
         row:getDescendantByName("label"):setText(utf8ToUpper(g_i18n:getText(REGENERATION_LABELS[index])))
     end
@@ -2703,7 +2696,7 @@ end
 ---
 function RMS_DiagnosticScreen:onOpen()
     RMS_DiagnosticScreen:superClass().onOpen(self)
-    self.families, self.models, self.systems, self.allSystems, self.rows, self.ecuRows = {}, {}, {}, {}, {}, {}
+    self.families, self.models, self.systems, self.foundControllers, self.rows, self.ecuRows = {}, {}, {}, {}, {}, {}
     self.groups, self.measureRows, self.controllerActuations, self.maintenanceRows = {}, {}, {}, {}
     self.guideRows, self.actuations, self.symptoms, self.symptomRows, self.reportRows, self.reportEntries = {}, {}, {}, {}, {}, {}
     self.specialFunctions, self.specialRows, self.dataTypes, self.dataRows = {}, {}, {}, {}

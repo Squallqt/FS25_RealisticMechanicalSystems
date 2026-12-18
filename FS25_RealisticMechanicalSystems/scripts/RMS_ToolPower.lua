@@ -15,28 +15,23 @@ local SEEDING_KINDS = { SEEDERS = "drill", PLANTERS = "planter", POTATOPLANTING 
 
 local baleMassPerLiter = {}
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_ToolPower.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(PowerConsumer, specializations)
 end
 
----Registers the overwritten functions
--- @param table vehicleType vehicle type
+---
 function RMS_ToolPower.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getConsumedPtoTorque", RMS_ToolPower.getConsumedPtoTorque)
 end
 
----Registers the event listeners
--- @param table vehicleType vehicle type
+---
 function RMS_ToolPower.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RMS_ToolPower)
     SpecializationUtil.registerEventListener(vehicleType, "onUpdate", RMS_ToolPower)
 end
 
----Called on loading
--- @param table? savegame savegame
+---
 function RMS_ToolPower:onLoad(savegame)
     local spec = self.spec_rmsToolPower
     spec.width = RMS_Utils.getWorkingWidth(self)
@@ -292,11 +287,7 @@ local function getPtoPower(vehicle)
     return nil
 end
 
----Called on update
--- @param float dt time since last call in ms
--- @param boolean isActiveForInput true if vehicle is active for input
--- @param boolean isActiveForInputIgnoreSelection true if vehicle is active for input ignoring selection
--- @param boolean isSelected true if vehicle is selected
+---
 function RMS_ToolPower:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSelection, isSelected)
     local spec = self.spec_rmsToolPower
     local powerConsumer = self.spec_powerConsumer

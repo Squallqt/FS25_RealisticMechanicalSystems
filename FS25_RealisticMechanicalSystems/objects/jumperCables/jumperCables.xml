@@ -1,9 +1,9 @@
 <handTool type="jumperCables" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/handTool.xsd">
     <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
     <storeData>
-        <name>$l10n_rms_jumper_cables_name</name>
+        <name>$l10n_rms_cables_name</name>
         <functions>
-            <function>$l10n_rms_jumper_cables_function</function>
+            <function>$l10n_rms_cables_function</function>
         </functions>
         <image>objects/jumperCables/store_jumperCables.png</image>
         <price>60</price>
@@ -15,9 +15,9 @@
         <category>rmsMaintenance</category>
     </storeData>
 
-    <base canBeDropped="true" canBeSaved="true">
+    <base>
         <filename>objects/jumperCables/jumperCables.i3d</filename>
-        <typeDesc>$l10n_rms_jumper_cables_name</typeDesc>
+        <typeDesc>$l10n_rms_cables_name</typeDesc>
         <graphics node="graphics" lockFirstPerson="true"/>
         <handNode node="handNode"/>
         <firstPersonNode node="firstPersonNode"/>
@@ -31,9 +31,9 @@
         <i3dMapping id="graphics" node="0>0"/>
         <i3dMapping id="heldGraphics" node="0>0"/>
         <i3dMapping id="storedGraphics" node="0>3"/>
-        <i3dMapping id="leftPair" node="0>0|0"/>
+        <i3dMapping id="firstClamps" node="0>0|0"/>
         <i3dMapping id="leftHandNode" node="0>0|0|2"/>
-        <i3dMapping id="rightPair" node="0>0|1"/>
+        <i3dMapping id="secondClamps" node="0>0|1"/>
         <i3dMapping id="handNode" node="0>1"/>
         <i3dMapping id="firstPersonNode" node="0>2"/>
         <i3dMapping id="raycastNode" node="0>1|0"/>

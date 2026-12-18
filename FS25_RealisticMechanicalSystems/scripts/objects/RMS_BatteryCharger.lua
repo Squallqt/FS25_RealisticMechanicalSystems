@@ -141,14 +141,12 @@ function RMS_BatteryCharger.getStartBlockReason(target)
     return nil
 end
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_BatteryCharger.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(PushHandTool, specializations)
 end
 
----Registers the charger, its display, sounds and saved state
+---
 function RMS_BatteryCharger.initSpecialization()
     local schema = Vehicle.xmlSchema
     schema:setXMLSpecializationType("RMSBatteryCharger")
@@ -161,20 +159,18 @@ function RMS_BatteryCharger.initSpecialization()
     local saveKey = "vehicles.vehicle(?)." .. RMS_BatteryCharger.SPEC_NAME
     Vehicle.xmlSchemaSavegame:register(XMLValueType.INT, saveKey .. "#state", "Charger state", 0)
     Vehicle.xmlSchemaSavegame:register(XMLValueType.INT, saveKey .. "#mode", "Charge or starting aid process", 0)
-    Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#cooldownMs", "Remaining start recovery time", 0)
+    Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#restMs", "Remaining start recovery time", 0)
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, saveKey .. "#targetUniqueId", "Persistent target vehicle id")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, saveKey .. "#reason", "Last interruption reason")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, saveKey .. "#soc", "Last measured state of charge", 0)
 end
 
----Registers the overwritten functions of the charger
--- @param table vehicleType vehicle type
+---
 function RMS_BatteryCharger.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "showInfo", RMS_BatteryCharger.showInfo)
 end
 
----Registers the event listeners of the charger
--- @param table vehicleType vehicle type
+---
 function RMS_BatteryCharger.registerEventListeners(vehicleType)
     for _, name in ipairs({"onLoad", "onDelete", "onUpdate", "onRegisterActionEvents", "onVehicleSettingChanged", "saveToXMLFile", "onReadStream", "onWriteStream",
         "onReadUpdateStream", "onWriteUpdateStream"}) do
@@ -229,11 +225,12 @@ function RMS_BatteryCharger:onLoad(savegame)
     spec.dirtyFlag = self:getNextDirtyFlag()
     if savegame ~= nil and not savegame.resetVehicles then
         local key = savegame.key .. "." .. RMS_BatteryCharger.SPEC_NAME
+        RMS_OldSaves.convertCharger(savegame.xmlFile.handle, key)
         spec.state = math.clamp(savegame.xmlFile:getValue(key .. "#state", 0), 0, 3)
         spec.mode = savegame.xmlFile:getValue(key .. "#mode", 0) == RMS_BatteryCharger.MODE.START
             and RMS_BatteryCharger.MODE.START or RMS_BatteryCharger.MODE.CHARGE
         spec.cooldownUntilMs = g_currentMission.time
-            + math.clamp(savegame.xmlFile:getValue(key .. "#cooldownMs", 0), 0, RMS_BatteryCharger.START_COOLDOWN_MS)
+            + math.clamp(savegame.xmlFile:getValue(key .. "#restMs", 0), 0, RMS_BatteryCharger.START_COOLDOWN_MS)
         spec.targetUniqueId = savegame.xmlFile:getValue(key .. "#targetUniqueId", "")
         spec.reason = savegame.xmlFile:getValue(key .. "#reason", "")
         spec.soc = math.clamp(savegame.xmlFile:getValue(key .. "#soc", 0), 0, 1)
@@ -284,7 +281,7 @@ function RMS_BatteryCharger.validate(charger, target, mode)
         return "unavailable"
     end
     local targetSpec = target.spec_RealisticMechanicalSystems
-    if targetSpec == nil or targetSpec.isExcludedVehicle or not targetSpec.systems.electrical.enabled then
+    if targetSpec == nil or targetSpec.isUntracked or not targetSpec.systems.electrical.enabled then
         return "unavailable"
     end
     local accessHandler = g_currentMission.accessHandler
@@ -303,7 +300,7 @@ function RMS_BatteryCharger.validate(charger, target, mode)
     if not connected and math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
         return "moving"
     end
-    if targetSpec.externalPowerConnection ~= nil then
+    if targetSpec.linkedPowerSource ~= nil then
         return "cables"
     end
     local other = RMS_BatteryCharger.getConnectedCharger(target)
@@ -357,7 +354,7 @@ function RMS_BatteryCharger.tryStart(charger, target, requester, restoring, mode
     local reason = RMS_BatteryCharger.validate(charger, target, mode)
     if reason ~= "ok" then return reason end
     if not restoring and canDisconnect(spec) then return "busy" end
-    if mode ~= RMS_BatteryCharger.MODE.START and target.spec_RealisticMechanicalSystems.batterySoc >= 1 then return "full" end
+    if mode ~= RMS_BatteryCharger.MODE.START and target.spec_RealisticMechanicalSystems.batteryCharge >= 1 then return "full" end
     local previousState, previousInsufficient = spec.state, spec.insufficient
     spec.mode = mode
     spec.target = target
@@ -366,8 +363,8 @@ function RMS_BatteryCharger.tryStart(charger, target, requester, restoring, mode
     spec.state = RMS_BatteryCharger.STATE.CHARGING
     spec.reason = ""
     spec.pendingResume = false
-    spec.soc = target.spec_RealisticMechanicalSystems.batterySoc
-    spec.voltage = target.spec_RealisticMechanicalSystems.systemVoltageV
+    spec.soc = target.spec_RealisticMechanicalSystems.batteryCharge
+    spec.voltage = target.spec_RealisticMechanicalSystems.circuitVoltage
     spec.current = 0
     spec.insufficient = false
     target.spec_RealisticMechanicalSystems.batteryCharger = charger
@@ -389,16 +386,16 @@ end
 
 ---Returns the current the charger gives its target
 -- @param table target machine
--- @param boolean isCranking true while the machine cranks
+-- @param boolean starterTurns true while the machine cranks
 -- @return float current current (A)
-function RMS_BatteryCharger.getAvailableCurrent(target, isCranking)
+function RMS_BatteryCharger.getAvailableCurrent(target, starterTurns)
     local charger = target.spec_RealisticMechanicalSystems.batteryCharger
     if not RMS_BatteryCharger.getIsSupplying(charger, target) then return 0 end
     -- A pending disconnect must supply no current
     if RMS_BatteryCharger.validate(charger, target) ~= "ok" then return 0 end
     local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
     if spec.mode == RMS_BatteryCharger.MODE.START then
-        return isCranking and RMS_BatteryCharger.START_CURRENT_A or spec.maxCurrent
+        return starterTurns and RMS_BatteryCharger.START_CURRENT_A or spec.maxCurrent
     end
     local rating = target.spec_RealisticMechanicalSystems.electricalRating
     return rating.seriesBatteries > 1 and math.min(spec.maxCurrent, RMS_BatteryCharger.MAX_CURRENT_24V_A) or spec.maxCurrent
@@ -414,21 +411,21 @@ function RMS_BatteryCharger.onBatteryUpdated(target, current, netCurrent)
     local battery = target.spec_RealisticMechanicalSystems
     local previousInsufficient = spec.insufficient
     local insufficient = spec.mode ~= RMS_BatteryCharger.MODE.START
-        and spec.state == RMS_BatteryCharger.STATE.CHARGING and current > 0 and netCurrent <= 0 and battery.batterySoc < 1
+        and spec.state == RMS_BatteryCharger.STATE.CHARGING and current > 0 and netCurrent <= 0 and battery.batteryCharge < 1
     local changed = math.abs(spec.publishedCurrent - current) >= 0.1
-        or math.abs(spec.publishedSoc - battery.batterySoc) >= 0.001
-        or math.abs(spec.publishedVoltage - battery.systemVoltageV) >= 0.02
+        or math.abs(spec.publishedSoc - battery.batteryCharge) >= 0.001
+        or math.abs(spec.publishedVoltage - battery.circuitVoltage) >= 0.02
         or spec.publishedInsufficient ~= insufficient
     spec.current = current
-    spec.soc = battery.batterySoc
-    spec.voltage = battery.systemVoltageV
+    spec.soc = battery.batteryCharge
+    spec.voltage = battery.circuitVoltage
     spec.insufficient = insufficient
     if changed then
         publishState(charger, spec)
         notifyChange(charger, spec.state, previousInsufficient)
     end
     if spec.mode ~= RMS_BatteryCharger.MODE.START and spec.state == RMS_BatteryCharger.STATE.CHARGING
-        and battery.batterySoc >= 1 then RMS_BatteryCharger.stop(charger, RMS_BatteryCharger.STATE.FULL) end
+        and battery.batteryCharge >= 1 then RMS_BatteryCharger.stop(charger, RMS_BatteryCharger.STATE.FULL) end
 end
 
 ---Called on update: restores the saved link, watches it, drives the display and sound
@@ -466,8 +463,8 @@ function RMS_BatteryCharger:onUpdate()
             if reason == "full" then
                 spec.target = target
                 target.spec_RealisticMechanicalSystems.batteryCharger = self
-                spec.soc = target.spec_RealisticMechanicalSystems.batterySoc
-                spec.voltage = target.spec_RealisticMechanicalSystems.systemVoltageV
+                spec.soc = target.spec_RealisticMechanicalSystems.batteryCharge
+                spec.voltage = target.spec_RealisticMechanicalSystems.circuitVoltage
                 RMS_BatteryCharger.stop(self, RMS_BatteryCharger.STATE.FULL, nil, true)
             elseif reason ~= "ok" then
                 RMS_BatteryCharger.stop(self, RMS_BatteryCharger.STATE.INTERRUPTED, reason, true)
@@ -492,7 +489,7 @@ function RMS_BatteryCharger:onUpdate()
     if self.isServer and canDisconnect(spec) and not spec.pendingTarget then
         local target = RMS_Utils.getConnectedObject(spec)
         if getIsAlive(target) then
-            local voltage = target.spec_RealisticMechanicalSystems.systemVoltageV
+            local voltage = target.spec_RealisticMechanicalSystems.circuitVoltage
             local changed = math.abs(spec.publishedVoltage - voltage) >= 0.02
                 or math.floor(spec.publishedVoltage * 10 + 0.5) ~= math.floor(voltage * 10 + 0.5)
             spec.voltage = voltage
@@ -527,12 +524,12 @@ function RMS_BatteryCharger:onUpdate()
         local signature = table.concat(shown, " ")
         if signature ~= spec.display.indicationSignature then
             spec.display.indicationSignature = signature
-            local isShown = {}
+            local isOnScreen = {}
             for _, name in ipairs(shown) do
-                isShown[name] = true
+                isOnScreen[name] = true
             end
             for name, node in pairs(spec.display.indications) do
-                setVisibility(node, isShown[name] == true)
+                setVisibility(node, isOnScreen[name] == true)
             end
         end
         RMS_SoundManager.setSamplePlaying(spec.sample, spec.current > 0)
@@ -567,14 +564,12 @@ function RMS_BatteryCharger:onDelete()
     end
 end
 
----Saves the state, mode, recovery time and target
--- @param table xmlFile savegame file
--- @param string key key of the specialization
+---
 function RMS_BatteryCharger:saveToXMLFile(xmlFile, key)
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
     xmlFile:setValue(key .. "#state", spec.state)
     xmlFile:setValue(key .. "#mode", spec.mode)
-    xmlFile:setValue(key .. "#cooldownMs", math.max(spec.cooldownUntilMs - g_currentMission.time, 0))
+    xmlFile:setValue(key .. "#restMs", math.max(spec.cooldownUntilMs - g_currentMission.time, 0))
     xmlFile:setValue(key .. "#targetUniqueId", spec.targetUniqueId)
     xmlFile:setValue(key .. "#reason", spec.reason)
     xmlFile:setValue(key .. "#soc", spec.soc)
@@ -844,7 +839,7 @@ function RMS_BatteryChargerActivatable:update(dt)
     end
 end
 
----Runs the action: PC, tool, disconnect or the mode choice
+---
 function RMS_BatteryChargerActivatable:run()
     if self.isPcLookedAt then
         RMS_DiagnosticScreen.show(self.charger)
@@ -873,7 +868,7 @@ function RMS_BatteryChargerActivatable:connect(mode)
         if getSpec(vehicle) == nil then
             local reason = RMS_BatteryCharger.validate(self.charger, vehicle, mode)
             if reason == "ok" and (mode == RMS_BatteryCharger.MODE.START
-                or vehicle.spec_RealisticMechanicalSystems.batterySoc < 1) then
+                or vehicle.spec_RealisticMechanicalSystems.batteryCharge < 1) then
                 table.insert(candidates, vehicle)
             elseif vehicle.spec_RealisticMechanicalSystems ~= nil then
                 local distance = getDistanceToMachine(self.charger, vehicle)
@@ -904,7 +899,7 @@ function RMS_BatteryChargerActivatable:connect(mode)
         for _, vehicle in ipairs(candidates) do
             table.insert(options, string.format("%s, %s m, %d%%", vehicle:getFullName(),
                 g_i18n:formatNumber(getDistanceToMachine(self.charger, vehicle), 1),
-                math.floor(vehicle.spec_RealisticMechanicalSystems.batterySoc * 100)))
+                math.floor(vehicle.spec_RealisticMechanicalSystems.batteryCharge * 100)))
         end
         OptionDialog.show(choose, g_i18n:getText("rms_charger_select"), g_i18n:getText("rms_charger_name"), options)
     end

@@ -21,23 +21,18 @@ function RMS_WelcomeEvent.new(isSeen)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_WelcomeEvent:writeStream(streamId, connection)
     streamWriteBool(streamId, self.isSeen)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_WelcomeEvent:readStream(streamId, connection)
     self.isSeen = streamReadBool(streamId)
     self:run(connection)
 end
 
----Keeps the state on the client, saves it for the user on the server
--- @param Connection connection connection the event comes from
+---
 function RMS_WelcomeEvent:run(connection)
     if connection:getIsServer() then
         RMS_Welcome.isLocalSeen = self.isSeen

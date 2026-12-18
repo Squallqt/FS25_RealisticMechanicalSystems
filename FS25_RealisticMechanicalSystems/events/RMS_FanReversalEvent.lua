@@ -21,23 +21,18 @@ function RMS_FanReversalEvent.new(vehicle)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_FanReversalEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_FanReversalEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self:run(connection)
 end
 
----Run action on receiving side
--- @param Connection connection connection the event comes from
+---
 function RMS_FanReversalEvent:run(connection)
     local vehicle = self.vehicle
     if vehicle ~= nil and vehicle:getIsSynchronized() then

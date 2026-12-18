@@ -47,22 +47,18 @@ RMS_FluidHandTool.setDowns = {}
 
 source(modDirectory .. "events/RMS_FluidCanisterEvent.lua")
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_FluidHandTool.prerequisitesPresent(specializations)
     return true
 end
 
----Registers the functions of the hand tool
--- @param table handToolType hand tool type
+---
 function RMS_FluidHandTool.registerFunctions(handToolType)
     SpecializationUtil.registerFunction(handToolType, "setRMSFluidContainer", RMS_FluidHandTool.setRMSFluidContainer)
     SpecializationUtil.registerFunction(handToolType, "rmsFluidCarryCallback", RMS_FluidHandTool.rmsFluidCarryCallback)
 end
 
----Registers the event listeners of the hand tool
--- @param table handToolType hand tool type
+---
 function RMS_FluidHandTool.registerEventListeners(handToolType)
     for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onDraw", "onWriteStream", "onReadStream", "onHeldStart",
         "onHeldEnd", "onHandToolHolderChanged", "onCarryingPlayerEnteredVehicle", "onRegisterActionEvents" }) do
@@ -271,7 +267,7 @@ function RMS_FluidHandTool.getPourRefusal(vehicle, circuit, container)
     elseif container:getRMSFluidCapacity() > RMS_FluidContainer.CARRIED_CAPACITY
         and RMS_FluidTransfer.getDistanceToVehicle(vehicle, container.rootNode) > RMS_FluidTransfer.HOSE_LENGTH then
         return container:getRMSFluidFormat() == "tank" and "rms_drum_pump_tank_too_far" or "rms_drum_pump_machine_too_far"
-    elseif vehicle:isUnderService() then
+    elseif vehicle:getIsInWorkshop() then
         return "rms_charger_error_service"
     elseif vehicle:getIsMotorStarted() then
         return "rms_fluid_error_motor_running"
@@ -464,8 +460,8 @@ end
 -- @return boolean isMachine true for such a machine
 function RMS_FluidHandTool.getIsMachineNode(node)
     local vehicle = g_currentMission:getNodeObject(node)
-    local vehicleSpec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    return vehicleSpec ~= nil and not vehicleSpec.isExcludedVehicle and g_currentMission.accessHandler:canPlayerAccess(vehicle)
+    local targetMachineSpec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
+    return targetMachineSpec ~= nil and not targetMachineSpec.isUntracked and g_currentMission.accessHandler:canPlayerAccess(vehicle)
 end
 
 ---Finds the machine aimed at, its circuit and why it may not be poured into

@@ -23,12 +23,10 @@ function RMS_SettingsSyncEvent.new()
     return self
 end
 
----Writes the settings in the order of RMS_Config.SHARED_SETTINGS
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_SettingsSyncEvent:writeStream(streamId, connection)
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        if setting.isFloat then
+        if setting.isDecimal then
             streamWriteFloat32(streamId, self.values[index])
         else
             streamWriteBool(streamId, self.values[index])
@@ -36,13 +34,11 @@ function RMS_SettingsSyncEvent:writeStream(streamId, connection)
     end
 end
 
----Reads the settings in the order of RMS_Config.SHARED_SETTINGS
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_SettingsSyncEvent:readStream(streamId, connection)
     self.values = {}
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        if setting.isFloat then
+        if setting.isDecimal then
             self.values[index] = streamReadFloat32(streamId)
         else
             self.values[index] = streamReadBool(streamId)
@@ -63,8 +59,7 @@ local function applySettings(event)
     RMS_Main:forceWorkshopUpdate(true)
 end
 
----Applies the settings, from a master user only on the server
--- @param Connection connection connection the event comes from
+---
 function RMS_SettingsSyncEvent:run(connection)
     if not connection:getIsServer() then
         if not RMS_Utils.getIsAdminConnection(connection) then

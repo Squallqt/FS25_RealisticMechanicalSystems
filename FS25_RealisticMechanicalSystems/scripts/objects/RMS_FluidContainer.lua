@@ -21,14 +21,12 @@ RMS_FluidContainer.DRUM_PLACES = {
         { link = "drumVisualLinkB", collision = "drumCollisionB" } }
 }
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_FluidContainer.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(FillUnit, specializations)
 end
 
----Registers container XML data
+---
 function RMS_FluidContainer.initSpecialization()
     local schema = Vehicle.xmlSchema
     schema:setXMLSpecializationType("RMSFluidContainer")
@@ -56,8 +54,7 @@ function RMS_FluidContainer.initSpecialization()
         "vehicles.vehicle(?)." .. RMS_FluidContainer.SPEC_NAME .. "#hasPump2", "Whether a pump sits on the second drum")
 end
 
----Registers public container functions
--- @param table vehicleType vehicle type
+---
 function RMS_FluidContainer.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getRMSFluidProductKey", RMS_FluidContainer.getRMSFluidProductKey)
     SpecializationUtil.registerFunction(vehicleType, "getRMSFluidLiters", RMS_FluidContainer.getRMSFluidLiters)
@@ -84,8 +81,7 @@ function RMS_FluidContainer.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getHandsJointBreakForceFactor", RMS_FluidContainer.getHandsJointBreakForceFactor)
 end
 
----Registers native container behavior overrides
--- @param table vehicleType vehicle type
+---
 function RMS_FluidContainer.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "delete", RMS_FluidContainer.delete)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getCanBePickedUp", RMS_FluidContainer.getCanBePickedUp)
@@ -96,8 +92,7 @@ function RMS_FluidContainer.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "addFillUnitFillLevel", RMS_FluidContainer.addFillUnitFillLevel)
 end
 
----Registers load, save and network callbacks
--- @param table vehicleType vehicle type
+---
 function RMS_FluidContainer.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RMS_FluidContainer)
     SpecializationUtil.registerEventListener(vehicleType, "onFillUnitFillLevelChanged", RMS_FluidContainer)
@@ -350,8 +345,7 @@ local function dressGameTank(container)
     return true
 end
 
----Loads the catalogue product and the liters left, a new container full
--- @param table? savegame savegame
+---
 function RMS_FluidContainer:onLoad(savegame)
     local spec = self[RMS_FluidContainer.SPEC_TABLE_NAME]
     spec.productKey = self.xmlFile:getValue("vehicle.rmsFluidContainer#productKey")
@@ -438,8 +432,7 @@ function RMS_FluidContainer:onLoad(savegame)
     end
 end
 
----Applies native fill mass changes to small containers immediately
--- @param integer fillUnitIndex fill unit changed
+---
 function RMS_FluidContainer:onFillUnitFillLevelChanged(fillUnitIndex)
     if fillUnitIndex == 1 then
         self:updateMass()
@@ -544,7 +537,7 @@ function RMS_FluidContainer.stripChildCollision(node)
     end
 end
 
----Cancels a running transfer and empties the hand before deletion
+---
 function RMS_FluidContainer:onDelete()
     local spec = self[RMS_FluidContainer.SPEC_TABLE_NAME]
     g_messageCenter:unsubscribe(MessageType.VEHICLE_LOADED, self)
@@ -667,11 +660,7 @@ function RMS_FluidContainer:getRMSFluidHoseSpan(player, index)
     return MathUtil.vector2Length(x - outletX, z - outletZ)
 end
 
----Called on update: runs the transfer on the server
--- @param float dt time since the last frame (ms)
--- @param boolean isActiveForInput true if vehicle is active for input
--- @param boolean isActiveForInputIgnoreSelection true if vehicle is active for input ignoring the selection
--- @param boolean isSelected true if vehicle is selected
+---
 function RMS_FluidContainer:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSelection, isSelected)
     if self.isServer and RMS_FluidTransfer.getHasActive(self) then
         RMS_FluidTransfer.update(self, dt)
@@ -681,10 +670,7 @@ function RMS_FluidContainer:onUpdate(dt, isActiveForInput, isActiveForInputIgnor
     end
 end
 
----Saves the pump and cancels transient transfer state
--- @param table xmlFile savegame file
--- @param string key key of the specialization
--- @param table usedModNames mods used
+---
 function RMS_FluidContainer:saveToXMLFile(xmlFile, key, usedModNames)
     if self.isServer then
         RMS_FluidTransfer.cancel(self)
@@ -696,9 +682,7 @@ function RMS_FluidContainer:saveToXMLFile(xmlFile, key, usedModNames)
     end
 end
 
----Sends the transfer, carried and pump states to a joining client
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_FluidContainer:onWriteStream(streamId, connection)
     local spec = self[RMS_FluidContainer.SPEC_TABLE_NAME]
     streamWriteBool(streamId, spec.isCarried)
@@ -709,9 +693,7 @@ function RMS_FluidContainer:onWriteStream(streamId, connection)
     end
 end
 
----Receives the transfer, carried and pump states on joining
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_FluidContainer:onReadStream(streamId, connection)
     local spec = self[RMS_FluidContainer.SPEC_TABLE_NAME]
     spec.isCarried = streamReadBool(streamId)
@@ -730,10 +712,7 @@ function RMS_FluidContainer:onReadStream(streamId, connection)
     end
 end
 
----Sends changed transfer, carried and pump states to the clients
--- @param integer streamId stream id
--- @param Connection connection connection
--- @param integer dirtyMask dirty mask
+---
 function RMS_FluidContainer:onWriteUpdateStream(streamId, connection, dirtyMask)
     if not connection:getIsServer() then
         local spec = self[RMS_FluidContainer.SPEC_TABLE_NAME]
@@ -757,10 +736,7 @@ function RMS_FluidContainer:onWriteUpdateStream(streamId, connection, dirtyMask)
     end
 end
 
----Receives changed transfer, carried and pump states from the server
--- @param integer streamId stream id
--- @param integer timestamp timestamp
--- @param Connection connection connection
+---
 function RMS_FluidContainer:onReadUpdateStream(streamId, timestamp, connection)
     if connection:getIsServer() then
         local spec = self[RMS_FluidContainer.SPEC_TABLE_NAME]
@@ -842,7 +818,7 @@ function RMS_FluidContainer:getRMSFluidPercentage(index)
 end
 
 local FLUID_KIND_TEXT_KEYS = {
-    engineOil = "rms_fluid_hud_engineOil",
+    crankcaseOil = "rms_fluid_hud_crankcaseOil",
     transmissionHydraulic = "rms_fluid_hud_transmissionHydraulic",
     coolant = "rms_fluid_hud_coolant",
     adBlue = "rms_fluid_hud_adBlue"
@@ -850,10 +826,10 @@ local FLUID_KIND_TEXT_KEYS = {
 
 ---Returns the kind of fluid a product is
 -- @param table product catalogue product
--- @return string kind "engineOil", "adBlue", "coolant" or "transmissionHydraulic"
+-- @return string kind "crankcaseOil", "adBlue", "coolant" or "transmissionHydraulic"
 local function getFluidKind(product)
-    if product.compatibleCircuits.engineOil then
-        return "engineOil"
+    if product.compatibleCircuits.crankcaseOil then
+        return "crankcaseOil"
     elseif product.compatibleCircuits.adBlue then
         return "adBlue"
     elseif product.compatibleCircuits.coolant then

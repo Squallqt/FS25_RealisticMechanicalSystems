@@ -23,7 +23,7 @@ Three rules are enough to play without constant breakdowns:
 
 1. **Follow the service recommendation.** Maintenance spacing adapts each vehicle’s service intervals to your playing time; each fluid can also reach its calendar limit. Check it on the dashboard screen of a machine with controllers, in the workshop, in the vehicle info panel, or in the fleet menu (`P` key), then run `Maintenance`.
 2. **Prepare your machines daily.** Hold `R` near a vehicle for a pre-shift check, clean it with the `Air Blower`, and grease what needs greasing with the `Grease Gun`.
-3. **Do not abuse your equipment.** If it would damage a real machine, it damages this one: overloading, overheating, cold-engine work, labouring at low revs, oversized implements, speed over rough ground.
+3. **Spare your machines.** If it would damage a real machine, it damages this one: overloading, overheating, cold-engine work, labouring at low revs, oversized implements, speed over rough ground.
 
 ## Core Mechanics
 
@@ -416,19 +416,19 @@ Click a view to show it; a view longer than the screen, or the machine sheet bes
 
 ## Console Commands
 
-For testing and debugging. Unless noted, a command acts on the vehicle you sit in, which RMS must track. On a server the commands run on the server: only an admin can use them, and the answer comes back to that admin's console.
+These commands serve to test the mod. Unless noted, a command acts on the vehicle you sit in, which RMS must track. On a server the commands run on the server: only an admin can use them, and the answer comes back to that admin's console.
 
 | Command | Description |
 | --- | --- |
-| `rms_listBreakdowns` | Lists every breakdown ID in the registry, with the number of ways a part fails in when it has several; works outside a vehicle |
-| `rms_addBreakdown [id] [stage] [way]` | Adds a breakdown at stage 1 or at the given stage, on a random part of the machine without an ID. It arrives unidentified, as in play: the workshop lists it once an inspection, or a maintenance that looks for it, has found it. A part that fails in several ways takes the given way, or one at random; `rms_listBreakdowns` tells how many ways each has. A filter breakdown clogs its filter to that stage. `MAINTENANCE_WITH_POOR_QUALITY_CONSUMABLES` fits a defective filter, way 1 the hydraulic filter, way 2 the transmission filter |
-| `rms_removeBreakdown [id]` | Removes one breakdown, or all of them without an ID; removing a filter breakdown fits a new filter |
-| `rms_advanceBreakdown [id] [stage\|reverse]` | Advances one breakdown, selects an existing stage or steps back; without an ID, advances all where possible |
-| `rms_setCondition <0.0-1.0>` | Sets Condition on every enabled system, every part worn alike |
+| `rms_listFaults` | Lists every breakdown ID with its part, its number of stages and, when the part fails in several ways, how many; works outside a vehicle |
+| `rms_addFault [id] [stage] [way]` | Adds a breakdown at stage 1 or at the given stage, on a random part of the machine without an ID. It arrives unidentified, as in play: the workshop lists it once an inspection, or a maintenance that looks for it, has found it. A part that fails in several ways takes the given way, or one at random; `rms_listFaults` tells how many ways each has. A filter breakdown clogs its filter to that stage. `MAINTENANCE_DEFECTIVE_SUPPLIES` fits a defective filter, way 1 the hydraulic filter, way 2 the transmission filter |
+| `rms_removeFault [id]` | Removes one breakdown, or all of them without an ID; removing a filter breakdown fits a new filter |
+| `rms_setFaultStage [id] [stage\|reverse]` | Advances one breakdown, selects an existing stage or steps back; without an ID, advances all where possible |
+| `rms_setOverallCondition <0.0-1.0>` | Sets Condition on every enabled system, every part worn alike |
 | `rms_setPartWear <id> <wear>` | Sets the wear of one part of the vehicle, named by its breakdown ID: `1.0` is a whole machine life, more is allowed. Prints the risk of the part against that of a new one; the next draw starts from the wear set. An unknown ID lists the parts of the vehicle |
-| `rms_setService [0.0-1.0] [engine\|transmission\|hydraulic\|coolant]` | Sets how much of its hours a service clock has left: `1.0` just serviced, `0` used up. Sets the four clocks without a clock name; defaults to `1.0`. The dates of the last services do not change |
+| `rms_setServiceIntervals [intervals] [engine\|transmission\|hydraulic\|coolant]` | Sets how many service intervals a clock has run since its last service: `0` just serviced, `1` due, more when overdue. Sets the four clocks without a clock name; defaults to `0`. The dates of the last services do not change |
 | `rms_setGreasing <0.0-1.0>` | Sets how much of each greasing interval is left on the machine and the implements attached to it: `1.0` just greased, `0` every grease point due at once |
-| `rms_setClogging <0.0-1.0> [radiator\|airFilter]` | Sets the clogging of the radiator and the air filter, or of the one named: `0` clean, `1` fully clogged. A quarter of the air filter's clogging is embedded dust the Air Blower cannot remove, as in play |
+| `rms_setClogging <0.0-1.0> [radiator\|airfilter]` | Sets the clogging of the radiator and the air filter, or of the one named: `0` clean, `1` fully clogged. A quarter of the air filter's clogging is embedded dust the Air Blower cannot remove, as in play |
 | `rms_setSoot <0.0-1.44>` | Sets the soot of the particulate filter: `1` calls a regeneration, `1.44` saturates the filter |
 
 ## Changelog
@@ -816,7 +816,6 @@ For testing and debugging. Unless noted, a command acts on the vehicle you sit i
 
 ### v0.10.0.0
 
-- Renamed this independent fork to Realistic Mechanical Systems; existing Advanced Damage System saves and settings are migrated automatically
 - Reworked used vehicles: condition follows the selected vehicle lifespan, hidden faults can exist at purchase, and reliable brands reduce the risk
 - Added physical engine oil, coolant, transmission oil and hydraulic fluid: nine purchasable products in 5, 25 and 200 L containers, manual transfer, contamination and workshop stock; transmission oil leaks can drain the circuit
 - Reworked the pre-shift check and workshop fluid service: go or no go verdict, next service, four level gauges and a Top up procedure charged by the missing volume
@@ -850,4 +849,4 @@ Copyright © 2026 Squallqt. All rights reserved.
 
 This project is proprietary and is not distributed under an open-source license. Downloading an official release to play with it in Farming Simulator 25, in single player or multiplayer, is permitted. Copying, modifying, converting, redistributing, reuploading, commercializing, or reusing any part of this project requires prior written authorization.
 
-See [LICENSE](LICENSE) for the complete terms and [NOTICE.md](NOTICE.md) for provenance and attribution.
+See [LICENSE](LICENSE) for the complete terms.

@@ -29,9 +29,7 @@ function RMS_RepairPickEvent.new(vehicle, partId, isPreventive, isPicked, donorH
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_RepairPickEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteString(streamId, self.partId)
@@ -41,9 +39,7 @@ function RMS_RepairPickEvent:writeStream(streamId, connection)
     end
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_RepairPickEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.partId = streamReadString(streamId)
@@ -55,8 +51,7 @@ function RMS_RepairPickEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Run action on receiving side
--- @param Connection connection connection the event comes from
+---
 function RMS_RepairPickEvent:run(connection)
     local vehicle = self.vehicle
     if vehicle ~= nil and vehicle:getIsSynchronized() then

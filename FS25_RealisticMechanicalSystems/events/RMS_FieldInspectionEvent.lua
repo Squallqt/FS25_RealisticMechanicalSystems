@@ -23,25 +23,20 @@ function RMS_FieldInspectionEvent.new(vehicle, isActive)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_FieldInspectionEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteBool(streamId, self.isActive)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_FieldInspectionEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.isActive = streamReadBool(streamId)
     self:run(connection)
 end
 
----Applies the inspection state for the player behind the sending connection
--- @param Connection connection connection the event comes from
+---
 function RMS_FieldInspectionEvent:run(connection)
     local vehicle = self.vehicle
     if vehicle == nil or not vehicle:getIsSynchronized() then

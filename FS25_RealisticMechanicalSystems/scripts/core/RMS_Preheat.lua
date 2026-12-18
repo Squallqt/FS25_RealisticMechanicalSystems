@@ -7,21 +7,21 @@ RMS_Preheat = {}
 -- @param table vehicle vehicle
 -- @return float temperature temperature (deg C)
 function RMS_Preheat.getEngineTemperatureC(vehicle)
-    local engineTemperature = vehicle.spec_RealisticMechanicalSystems.rawEngineTemperature
+    local coolantTemp = vehicle.spec_RealisticMechanicalSystems.rawCoolantTemp
     local environmentTemperature = RMS_Utils.getAmbientTemperature()
 
-    if engineTemperature <= -90 then
+    if coolantTemp <= -90 then
         return environmentTemperature
     end
 
-    return RealisticMechanicalSystems.sanitizeNumber(engineTemperature, environmentTemperature, -80, 160)
+    return RealisticMechanicalSystems.toFiniteNumber(coolantTemp, environmentTemperature, -80, 160)
 end
 
 ---Returns the severity of the glow plug failure effect, 0 when absent
 -- @param table vehicle vehicle
 -- @return integer severity severity between 0 and 4
 function RMS_Preheat.getGlowPlugFailureSeverity(vehicle)
-    local effect = vehicle.spec_RealisticMechanicalSystems.activeEffects.GLOW_PLUG_FAILURE
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.GLOW_PLUG_FAILURE
     return effect ~= nil and math.floor(effect.value) or 0
 end
 
@@ -51,22 +51,22 @@ function RMS_Preheat.getRequiredDurationMs(vehicle)
     end
 
     local curve = RMS_Config.PREHEAT.WAIT_TIME_CURVE
-    local engineTemperature = RMS_Preheat.getEngineTemperatureC(vehicle)
+    local coolantTemp = RMS_Preheat.getEngineTemperatureC(vehicle)
 
-    if engineTemperature >= RMS_Config.PREHEAT.ACTIVATION_TEMPERATURE_C then
+    if coolantTemp >= RMS_Config.PREHEAT.ACTIVATION_TEMPERATURE_C then
         return 0
     end
 
-    if engineTemperature <= curve[1][1] then
+    if coolantTemp <= curve[1][1] then
         return curve[1][2]
     end
 
     local index = 2
-    while engineTemperature > curve[index][1] do
+    while coolantTemp > curve[index][1] do
         index = index + 1
     end
     local previousPoint, currentPoint = curve[index - 1], curve[index]
-    local alpha = (engineTemperature - previousPoint[1]) / (currentPoint[1] - previousPoint[1])
+    local alpha = (coolantTemp - previousPoint[1]) / (currentPoint[1] - previousPoint[1])
     return math.floor(previousPoint[2] + (currentPoint[2] - previousPoint[2]) * alpha + 0.5)
 end
 

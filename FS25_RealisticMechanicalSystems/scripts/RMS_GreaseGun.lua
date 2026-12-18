@@ -33,7 +33,7 @@ local function getIsMachineNode(node)
         return false
     end
     local machineSpec = vehicle.spec_RealisticMechanicalSystems
-    return vehicle.spec_rmsImplementGreasing ~= nil or machineSpec ~= nil and not machineSpec.isExcludedVehicle
+    return vehicle.spec_rmsImplementGreasing ~= nil or machineSpec ~= nil and not machineSpec.isUntracked
 end
 
 ---Tells whether a node belongs to a grease cartridge
@@ -51,9 +51,7 @@ local function warn(textKey, ...)
     g_currentMission:showBlinkingWarning(string.format(g_i18n:getText(textKey), ...), RMS_GreaseGun.WARNING_DURATION)
 end
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_GreaseGun.prerequisitesPresent(specializations)
     return true
 end
@@ -65,14 +63,12 @@ function RMS_GreaseGun.registerSavegameXMLPaths(schema, basePath)
     schema:register(XMLValueType.FLOAT, basePath .. "." .. modName .. ".rmsGreaseGun#greaseMl", "Grease left in the gun")
 end
 
----Registers the functions of the gun
--- @param table handToolType hand tool type
+---
 function RMS_GreaseGun.registerFunctions(handToolType)
     SpecializationUtil.registerFunction(handToolType, "applyRMSGreaseGunState", RMS_GreaseGun.applyRMSGreaseGunState)
 end
 
----Registers the event listeners of the gun
--- @param table handToolType hand tool type
+---
 function RMS_GreaseGun.registerEventListeners(handToolType)
     for _, name in ipairs({ "onLoad", "onPostLoad", "onDelete", "onUpdate", "onDraw", "onWriteStream", "onReadStream",
         "onHeldStart", "onHeldEnd", "onRegisterActionEvents" }) do
@@ -93,7 +89,7 @@ function RMS_GreaseGun:onLoad(xmlFile, baseDirectory)
     if self.isClient then
         RMS_FluidHandTool.registerOverlays()
         local soundsFile = loadXMLFile("rmsGreaseGunSounds", modDirectory .. "sounds/rms_sounds.xml")
-        spec.strokeSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "greaseGunTool", modDirectory, self.components, 1,
+        spec.strokeSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "greaseStroke", modDirectory, self.components, 1,
             AudioGroup.VEHICLE, self.i3dMappings, self)
         delete(soundsFile)
     end
@@ -107,10 +103,7 @@ function RMS_GreaseGun:onPostLoad(savegame)
     end
 end
 
----Saves the grease left in the gun
--- @param table xmlFile savegame file
--- @param string key key of the specialization
--- @param table usedModNames mods used
+---
 function RMS_GreaseGun:saveToXMLFile(xmlFile, key, usedModNames)
     xmlFile:setValue(key .. "#greaseMl", self[specName].greaseMl)
 end
@@ -184,13 +177,13 @@ local function useGun(handTool)
     local pointMl = RMS_GreaseGun.getPointMl()
     local vehicle = spec.target
     if vehicle == nil then
-        warn("rms_grease_gun_no_vehicle")
-    elseif not RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate then
-        warn("rms_grease_gun_lubrication_not_require", vehicle:getFullName())
+        warn("rms_greaser_no_vehicle")
+    elseif not RMS_Greasing.getSpec(vehicle).needsGreasing then
+        warn("rms_greaser_lubrication_not_require", vehicle:getFullName())
     elseif RMS_Greasing.getDuePoints(vehicle) == 0 then
-        warn("rms_grease_gun_already_lubricated", vehicle:getFullName())
+        warn("rms_greaser_already_lubricated", vehicle:getFullName())
     elseif spec.greaseMl < pointMl then
-        warn("rms_grease_gun_empty")
+        warn("rms_greaser_empty")
     else
         RMS_GreaseGunEvent.sendRequest(handTool, RMS_GreaseGunEvent.STROKE, vehicle)
         return true
@@ -324,7 +317,7 @@ local function rowY(hud, y, pixels)
     return y + hud:scalePixelToScreenHeight(pixels)
 end
 
-local STATUS_TEXTS = { done = "rms_grease_hud_done", due = "rms_inspection_status_grease_due", late = "rms_inspection_status_grease_late" }
+local STATUS_TEXTS = { done = "rms_grease_hud_done", due = "rms_footcheck_status_grease_due", late = "rms_footcheck_status_grease_late" }
 local lateRest = { 0, 0, 0, 0.35 }
 
 ---Returns the colour of a greasing status
@@ -405,7 +398,7 @@ local function drawGunPanel(handTool, hud)
     local room = right - leftWidth - hud:scalePixelToScreenWidth(12) - textX
     text(textX, rowY(hud, y, 54), scaledY(hud, 20), g_i18n:getText("rms_grease_cartridge_typedesc"), true, WHITE, nil, room)
     if spec.greaseMl < RMS_GreaseGun.getPointMl() then
-        text(textX, rowY(hud, y, 29), scaledY(hud, 15), g_i18n:getText("rms_grease_gun_empty"), true, RMS_Breakdowns.COLORS.CRITICAL, nil,
+        text(textX, rowY(hud, y, 29), scaledY(hud, 15), g_i18n:getText("rms_greaser_empty"), true, RMS_Breakdowns.COLORS.CRITICAL, nil,
             right - textX)
     else
         drawCartridge(hud, textX, rowY(hud, y, 22), hud:scalePixelToScreenWidth(300), scaledY(hud, 12),
@@ -456,7 +449,7 @@ local function drawMachinePanel(handTool, hud)
     setTextBold(true)
     local statusWidth = getTextWidth(scaledY(hud, 14), statusText)
     text(barX + barWidth, rowY(hud, y, 63), scaledY(hud, 14), statusText, true, getStatusColor(state), RenderText.ALIGN_RIGHT)
-    text(barX, rowY(hud, y, 63), scaledY(hud, 14), string.format(g_i18n:getText("rms_grease_gun_points"), due), true, GREY, nil,
+    text(barX, rowY(hud, y, 63), scaledY(hud, 14), string.format(g_i18n:getText("rms_greaser_points"), due), true, GREY, nil,
         barWidth - statusWidth - gap)
     fill(barX, rowY(hud, y, 47), barWidth, scaledY(hud, 1), WHITE, 0.16)
 
@@ -474,7 +467,7 @@ function RMS_GreaseGun:onDraw()
     end
     local hud, vehicle = RMS_Main.hud, self[specName].target
     setTextVerticalAlignment(RenderText.VERTICAL_ALIGN_MIDDLE)
-    if vehicle ~= nil and RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate then
+    if vehicle ~= nil and RMS_Greasing.getSpec(vehicle).needsGreasing then
         drawMachinePanel(self, hud)
     else
         drawGunPanel(self, hud)
@@ -494,10 +487,10 @@ function RMS_GreaseGun:onRegisterActionEvents()
     local spec = self[specName]
     local _, eventId = self:addActionEvent(InputAction.ACTIVATE_HANDTOOL, self, RMS_GreaseGun.onAction, true, true, false, true, nil)
     g_inputBinding:setActionEventTextPriority(eventId, GS_PRIO_VERY_HIGH)
-    g_inputBinding:setActionEventText(eventId, g_i18n:getText("rms_grease_gun_action"))
+    g_inputBinding:setActionEventText(eventId, g_i18n:getText("rms_greaser_action"))
     local _, loadEventId = self:addActionEvent(InputAction.RMS_TOGGLE_FLUID_CAN, self, RMS_GreaseGun.onLoadAction, true, false, false, false, nil)
     g_inputBinding:setActionEventTextPriority(loadEventId, GS_PRIO_VERY_HIGH)
-    g_inputBinding:setActionEventText(loadEventId, g_i18n:getText("rms_grease_gun_load"))
+    g_inputBinding:setActionEventText(loadEventId, g_i18n:getText("rms_greaser_load"))
     g_inputBinding:setActionEventActive(loadEventId, spec.cartridge ~= nil)
     spec.loadEventId = loadEventId
 end
@@ -509,7 +502,7 @@ function RMS_GreaseGun:onLoadAction()
         return
     end
     if spec.greaseMl >= RMS_GreaseGun.getPointMl() then
-        warn("rms_grease_gun_not_empty")
+        warn("rms_greaser_not_empty")
     else
         RMS_GreaseGunEvent.sendRequest(self, RMS_GreaseGunEvent.LOAD, spec.cartridge)
     end

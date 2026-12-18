@@ -35,20 +35,18 @@ end
 
 ---Lights the screen of the PC while it is plugged
 -- @param table spec diagnostic specialization
-local function updateScreen(spec)
+local function writeScreen(spec)
     local isPlugged = spec.target ~= nil or spec.targetObjectId ~= nil
     setVisibility(spec.screenOn, isPlugged)
     setVisibility(spec.screenOff, not isPlugged)
 end
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_DiagnosticTool.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(RMS_BatteryCharger, specializations)
 end
 
----Registers the PC option, its object changes and the saved state
+---
 function RMS_DiagnosticTool.initSpecialization()
     if g_iconGenerator == nil then
         g_vehicleConfigurationManager:addConfigurationType(RMS_DiagnosticTool.CONFIGURATION,
@@ -66,8 +64,7 @@ function RMS_DiagnosticTool.initSpecialization()
         .. "#licenceDay", "Day of the month the licence ends on")
 end
 
----Registers the event listeners of the PC
--- @param table vehicleType vehicle type
+---
 function RMS_DiagnosticTool.registerEventListeners(vehicleType)
     for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "saveToXMLFile", "onReadStream", "onWriteStream",
         "onReadUpdateStream", "onWriteUpdateStream" }) do
@@ -89,7 +86,7 @@ function RMS_DiagnosticTool:onLoad(savegame)
     spec.screenOn = I3DUtil.indexToObject(self.components, "diagnosticScreenOn", self.i3dMappings)
     spec.screenOff = I3DUtil.indexToObject(self.components, "diagnosticScreenOff", self.i3dMappings)
     spec.pcRoot = I3DUtil.indexToObject(self.components, "diagnosticPcRoot", self.i3dMappings)
-    updateScreen(spec)
+    writeScreen(spec)
     spec.dirtyFlag = self:getNextDirtyFlag()
     if savegame ~= nil then
         local key = savegame.key .. "." .. RMS_DiagnosticTool.SPEC_NAME
@@ -123,7 +120,7 @@ function RMS_DiagnosticTool.validate(tool, target)
         return "unavailable"
     end
     local targetSpec = target.spec_RealisticMechanicalSystems
-    if targetSpec == nil or targetSpec.isExcludedVehicle then
+    if targetSpec == nil or targetSpec.isUntracked then
         return "unavailable"
     end
     local accessHandler = g_currentMission.accessHandler
@@ -164,7 +161,7 @@ function RMS_DiagnosticTool.plug(tool, target)
     spec.target = target
     spec.targetUniqueId = target:getUniqueId()
     target.spec_RealisticMechanicalSystems.diagnosticTool = tool
-    updateScreen(spec)
+    writeScreen(spec)
     tool:raiseDirtyFlags(spec.dirtyFlag)
     tool:raiseActive()
     return "ok"
@@ -177,7 +174,7 @@ function RMS_DiagnosticTool.unplug(tool)
     local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local target = spec.target
     if target ~= nil then
-        target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = false
+        target.spec_RealisticMechanicalSystems.fuelReading.isForcedRegeneration = false
         if target.spec_RealisticMechanicalSystems.diagnosticTool == tool then
             target.spec_RealisticMechanicalSystems.diagnosticTool = nil
         end
@@ -185,7 +182,7 @@ function RMS_DiagnosticTool.unplug(tool)
     if target ~= nil or spec.targetUniqueId ~= "" then
         spec.target, spec.targetUniqueId = nil, ""
         spec.scanState, spec.scanFaults, spec.scanCodes = RMS_DiagnosticTool.SCAN.NONE, {}, {}
-        updateScreen(spec)
+        writeScreen(spec)
         tool:raiseDirtyFlags(spec.dirtyFlag)
     end
 end
@@ -238,15 +235,15 @@ end
 
 ---Logs an operation of the PC on a machine, shown in its record
 -- @param table target machine
--- @param string logType RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING or LOG_DIAGNOSTIC_CLEAR
+-- @param string readingKind RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING or LOG_DIAGNOSTIC_CLEAR
 -- @param table readings log texts of the codes
-local function addDiagnosticToLog(target, logType, readings)
-    target:addEntryToMaintenanceLog(logType, table.concat(readings, ","), "NONE", 0, true)
-    local log = target.spec_RealisticMechanicalSystems.maintenanceLog
+local function addDiagnosticToLog(target, readingKind, readings)
+    target:recordServiceEntry(readingKind, table.concat(readings, ","), "NONE", 0, true)
+    local log = target.spec_RealisticMechanicalSystems.serviceRecords
     local entry = log[#log]
     entry.isVisible = true
     entry.location = "UNKNOWN"
-    entry.conditionData.selectedBreakdowns = {}
+    entry.stateThen.faultsTreated = {}
     RMS_LogEntrySyncEvent.sendToClients(target, entry)
 end
 
@@ -254,7 +251,7 @@ end
 -- @param table target machine
 -- @param table scanCodes codes of the memory when the scan started
 local function markLocatedFaultsFound(target, scanCodes)
-    local breakdowns = target:getActiveBreakdowns()
+    local breakdowns = target:getMachineFaults()
     local isFound = false
     local isRead = {}
     for _, code in ipairs(scanCodes) do
@@ -262,9 +259,9 @@ local function markLocatedFaultsFound(target, scanCodes)
     end
     for _, entry in ipairs(RMS_DiagnosticTool.readFaultCodes(target)) do
         local isScanned = entry.spn ~= nil and isRead[string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi)]
-        local breakdown = isScanned and breakdowns[entry.breakdownId] or nil
-        if breakdown ~= nil and breakdown.isActive and not breakdown.isVisible and not WORN_PARTS[entry.breakdownId]
-            and RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
+        local breakdown = isScanned and breakdowns[entry.faultId] or nil
+        if breakdown ~= nil and breakdown.isActive and not breakdown.isVisible and not WORN_PARTS[entry.faultId]
+            and RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.faultId) then
             breakdown.isVisible = true
             isFound = true
         end
@@ -305,7 +302,7 @@ function RMS_DiagnosticTool:onUpdate()
                     spec.scanState = RMS_DiagnosticTool.SCAN.DONE
                     local readings = getStoredReadings(spec.scanCodes)
                     for _, fault in ipairs(spec.scanFaults) do
-                        table.insert(readings, fault.breakdownId .. ":" .. (fault.isCritical and "1" or "0"))
+                        table.insert(readings, fault.faultId .. ":" .. (fault.isCritical and "1" or "0"))
                     end
                     addDiagnosticToLog(spec.target, RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING, readings)
                     if RMS_DiagnosticTool.getIsLicenceValid(self) then
@@ -314,9 +311,9 @@ function RMS_DiagnosticTool:onUpdate()
                     self:raiseDirtyFlags(spec.dirtyFlag)
                 end
             end
-            local fuelState = spec.target.spec_RealisticMechanicalSystems.fuelState
-            if fuelState.isForcedRegeneration and math.abs(spec.target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
-                fuelState.isForcedRegeneration = false
+            local fuelReading = spec.target.spec_RealisticMechanicalSystems.fuelReading
+            if fuelReading.isForcedRegeneration and math.abs(spec.target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED then
+                fuelReading.isForcedRegeneration = false
             end
             RMS_DiagnosticTool.updateActuation(self)
             self:raiseActive()
@@ -328,7 +325,7 @@ end
 -- @param table target machine
 -- @return boolean isCVTTractor true for one
 local function getIsCVTTractor(target)
-    return RMS_Utils.hasCVTTransmission(target) and RMS_Drivetrain.getIsInCategories(target, RMS_Fluids.TRACTOR_CATEGORIES)
+    return RMS_Utils.hasSteplessGearbox(target) and RMS_Drivetrain.getIsInCategories(target, RMS_Fluids.TRACTOR_CATEGORIES)
 end
 
 ---Tells whether a machine carries controllers the PC can read
@@ -336,7 +333,7 @@ end
 -- @return boolean hasControllers true when the PC can read it
 function RMS_DiagnosticTool.getHasControllers(target)
     local spec = target.spec_RealisticMechanicalSystems
-    return RMS_Utils.getHasControllers(spec.isElectricVehicle, target.spec_motorized.consumersByFillTypeName.DEF ~= nil,
+    return RMS_Utils.getHasControllers(spec.isElectricMachine, target.spec_motorized.consumersByFillTypeName.DEF ~= nil,
         spec.year, spec.yearIsKnown, getIsCVTTractor, target)
 end
 
@@ -392,14 +389,14 @@ function RMS_DiagnosticTool.getEngineLoad(vehicle)
     if vehicle:getMotorState() ~= MotorState.ON then
         return 0
     end
-    return math.clamp(RMS_Utils.getMotorLoad(vehicle), 0, 1)
+    return math.clamp(RMS_Utils.getEngineLoadShare(vehicle), 0, 1)
 end
 
 ---Returns the engine oil pressure the controllers read, nil on a machine without engine oil
 -- @param table vehicle machine
 -- @return float? pressure oil pressure (kPa)
 function RMS_DiagnosticTool.getOilPressure(vehicle)
-    return RMS_Fluids.hasCircuit(vehicle, "engineOil") and vehicle.spec_RealisticMechanicalSystems.oilPressure or nil
+    return RMS_Fluids.hasCircuit(vehicle, "crankcaseOil") and vehicle.spec_RealisticMechanicalSystems.oilPressure or nil
 end
 
 local FULL_BUS_ECUS = { STEERING = true, LIGHTING = true }
@@ -438,7 +435,7 @@ end
 -- @param string ecu controller
 -- @return boolean isCarried true when it does
 local function getIsControllerCarried(target, ecu)
-    local isElectric = target.spec_RealisticMechanicalSystems.isElectricVehicle
+    local isElectric = target.spec_RealisticMechanicalSystems.isElectricMachine
     if ecu == "ENGINE" then
         return RMS_Utils.getUsesEngineECUProfile(target)
     elseif ecu == "VALVES" then
@@ -446,7 +443,7 @@ local function getIsControllerCarried(target, ecu)
     elseif ecu == "TRANSMISSION" then
         local motor = target:getMotor()
         return not isElectric
-            and (RMS_Utils.hasCVTAddon(target) or motor.minForwardGearRatio ~= nil or RMS_Utils.getIsPowershift(motor))
+            and (RMS_Utils.hasAddonGearbox(target) or motor.minForwardGearRatio ~= nil or RMS_Utils.getIsPowershift(motor))
     elseif FULL_BUS_ECUS[ecu] then
         return RMS_DiagnosticTool.getHasFullBus(target)
     elseif TRACTOR_BUS_ECUS[ecu] then
@@ -476,13 +473,13 @@ end
 ---Returns the controller and parameter of a code on a machine, nil when none reports it, and the code of the name variant
 -- @param table target machine
 -- @param table code fault code of the breakdown
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @return string? ecu controller
 -- @return integer? spn suspect parameter number
 -- @return table code fault code of the name variant of the breakdown on the machine
-local function getCodeController(target, code, breakdownId)
+local function getCodeController(target, code, faultId)
     if code.variants ~= nil then
-        code = code.variants[RMS_Utils.getBreakdownNameVariant(target, RMS_Breakdowns.BreakdownRegistry[breakdownId])] or code
+        code = code.variants[RMS_Utils.getBreakdownNameVariant(target, RMS_Breakdowns.DEFINITIONS[faultId])] or code
     end
     local ecu = getCarriedController(target, code)
     return ecu, ecu ~= nil and code.spn or nil, code
@@ -490,38 +487,38 @@ end
 
 ---Tells whether a breakdown is seen by a controller the machine carries, true for one seen without a controller
 -- @param table target machine
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @param table breakdown state of the breakdown
 -- @return boolean isCarried true when a controller sees it or none is needed
-function RMS_DiagnosticTool.getIsFaultControllerCarried(target, breakdownId, breakdown)
-    if RMS_Breakdowns.BreakdownRegistry[breakdownId].seenBy == nil then
+function RMS_DiagnosticTool.getIsFaultControllerCarried(target, faultId, breakdown)
+    if RMS_Breakdowns.DEFINITIONS[faultId].seenBy == nil then
         return true
     end
-    local code = RMS_Config.DIAGNOSTIC.FAULT_CODES[breakdownId]
+    local code = RMS_Config.DIAGNOSTIC.FAULT_CODES[faultId]
     if code.branches ~= nil and code.branches[breakdown.branch] ~= nil then
         code = code.branches[breakdown.branch]
     end
-    return RMS_DiagnosticTool.getHasControllers(target) and getCodeController(target, code, breakdownId) ~= nil
+    return RMS_DiagnosticTool.getHasControllers(target) and getCodeController(target, code, faultId) ~= nil
 end
 
 ---Returns the code a breakdown reports on a machine, or its system without a code
 -- @param table target machine
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @param boolean isCritical true for the critical failure mode
 -- @return table entry fault entry
-function RMS_DiagnosticTool.getFaultEntry(target, breakdownId, isCritical)
-    local code = RMS_Config.DIAGNOSTIC.FAULT_CODES[breakdownId]
-    local breakdown = target:getActiveBreakdowns()[breakdownId]
+function RMS_DiagnosticTool.getFaultEntry(target, faultId, isCritical)
+    local code = RMS_Config.DIAGNOSTIC.FAULT_CODES[faultId]
+    local breakdown = target:getMachineFaults()[faultId]
     if code ~= nil and code.branches ~= nil and breakdown ~= nil and code.branches[breakdown.branch] ~= nil then
         code = code.branches[breakdown.branch]
     end
     local ecu, spn
     if code ~= nil then
-        ecu, spn, code = getCodeController(target, code, breakdownId)
+        ecu, spn, code = getCodeController(target, code, faultId)
     end
     if ecu == nil then
-        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        return { breakdownId = breakdownId, isCritical = isCritical, system = definition ~= nil and definition.system or nil }
+        local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+        return { faultId = faultId, isCritical = isCritical, system = definition ~= nil and definition.system or nil }
     end
     if code.cylinders ~= nil then
         local sum = 0
@@ -530,7 +527,7 @@ function RMS_DiagnosticTool.getFaultEntry(target, breakdownId, isCritical)
         end
         spn = spn + sum % code.cylinders
     end
-    return { breakdownId = breakdownId, isCritical = isCritical, ecu = ecu, spn = spn,
+    return { faultId = faultId, isCritical = isCritical, ecu = ecu, spn = spn,
         fmi = isCritical and code.critical or code.warning }
 end
 
@@ -539,16 +536,16 @@ end
 -- @return table controllers controllers
 function RMS_DiagnosticTool.getControllers(target)
     local present = { DASHBOARD = true }
-    for breakdownId, code in pairs(RMS_Config.DIAGNOSTIC.FAULT_CODES) do
-        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        if definition ~= nil and definition.isApplicable(target) then
+    for faultId, code in pairs(RMS_Config.DIAGNOSTIC.FAULT_CODES) do
+        local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+        if definition ~= nil and definition.fitsMachine(target) then
             for _, wayCode in pairs(code.branches or {}) do
-                local wayEcu = getCodeController(target, wayCode, breakdownId)
+                local wayEcu = getCodeController(target, wayCode, faultId)
                 if wayEcu ~= nil then
                     present[wayEcu] = true
                 end
             end
-            local ecu = code.spn ~= nil and getCodeController(target, code, breakdownId) or nil
+            local ecu = code.spn ~= nil and getCodeController(target, code, faultId) or nil
             if ecu ~= nil then
                 present[ecu] = true
             end
@@ -581,10 +578,10 @@ end
 
 ---Tells whether a fault of a machine has come out, a dormant one doing nothing yet
 -- @param table target machine
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @return boolean isActive true once it acts
-local function getIsFaultActive(target, breakdownId)
-    local breakdown = target:getActiveBreakdowns()[breakdownId]
+local function getIsFaultActive(target, faultId)
+    local breakdown = target:getMachineFaults()[faultId]
     return breakdown ~= nil and breakdown.isActive
 end
 
@@ -592,22 +589,22 @@ end
 -- @param table vehicle machine
 -- @return float? pressure pressure (kPa)
 function RMS_DiagnosticTool.getFuelSupplyPressure(vehicle)
-    local definition = RMS_Breakdowns.BreakdownRegistry.FUEL_PUMP_MALFUNCTION
-    if not definition.isApplicable(vehicle) then
+    local definition = RMS_Breakdowns.DEFINITIONS.FUEL_PUMP_WEAR
+    if not definition.fitsMachine(vehicle) then
         return nil
     end
     local C = RMS_Config.DIAGNOSTIC.ACTUATION
     local pressure, lowPressure
     if vehicle:getIsMotorStarted() then
         pressure, lowPressure = C.FUEL_RUNNING_PRESSURE, C.FUEL_RUNNING_LOW_PRESSURE
-    elseif RMS_DiagnosticTool.getActuatedState(vehicle, "FUEL_PUMP") then
+    elseif RMS_DiagnosticTool.getActuatedState(vehicle, "FUEL_FEED_PUMP") then
         pressure, lowPressure = C.FUEL_PRIMING_PRESSURE, C.FUEL_PRIMING_PRESSURE
     else
         return 0
     end
-    if getIsFaultActive(vehicle, "FUEL_PUMP_MALFUNCTION") then
+    if getIsFaultActive(vehicle, "FUEL_PUMP_WEAR") then
         -- a worn pump stays under the healthy figure, lower at each stage
-        return lowPressure * (1 - vehicle:getActiveBreakdowns().FUEL_PUMP_MALFUNCTION.stage / (#definition.stages + 1))
+        return lowPressure * (1 - vehicle:getMachineFaults().FUEL_PUMP_WEAR.stage / (#definition.stages + 1))
     end
     return pressure
 end
@@ -616,7 +613,7 @@ end
 -- @param table vehicle machine
 -- @return float? pressure pressure (kPa)
 function RMS_DiagnosticTool.getAdBluePressure(vehicle)
-    if not RMS_Breakdowns.BreakdownRegistry.ADBLUE_PUMP_FAILURE.isApplicable(vehicle) then
+    if not RMS_Breakdowns.DEFINITIONS.ADBLUE_PUMP_FAILURE.fitsMachine(vehicle) then
         return nil
     end
     local isPumping = vehicle:getIsMotorStarted() or RMS_DiagnosticTool.getActuatedState(vehicle, "ADBLUE_PUMP") == true
@@ -631,7 +628,7 @@ function RMS_DiagnosticTool.getFanSpeed(vehicle)
     if RMS_Utils.getFanDrive(vehicle) ~= "ELECTRONIC" then
         return nil
     end
-    return RMS_DiagnosticTool.getEngineSpeed(vehicle) * vehicle.spec_RealisticMechanicalSystems.fanClutchHealth
+    return RMS_DiagnosticTool.getEngineSpeed(vehicle) * vehicle.spec_RealisticMechanicalSystems.fanClutchShare
 end
 
 ---Measurements the controllers read live, in the order of the page; one with a code takes its controller and name from it
@@ -640,14 +637,14 @@ local MEASUREMENTS = {
         read = function(vehicle) return RMS_DiagnosticTool.getEngineSpeed(vehicle) end },
     { ecu = "ENGINE", label = "rms_diagnostic_freeze_engine_load", unit = "percent",
         read = function(vehicle) return RMS_DiagnosticTool.getEngineLoad(vehicle) * 100 end },
-    { code = "COOLANT_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.engineTemperature end },
+    { code = "COOLANT_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.coolantTemp end },
     { code = "COOLANT_LEVEL", unit = "level", read = function(vehicle)
         return readLevelSwitch(RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, "coolantLevel"),
             RealisticMechanicalSystems.getIsCoolantLevelLow, vehicle)
     end },
     { code = "OIL_PRESSURE", unit = "pressure", read = function(vehicle) return RMS_DiagnosticTool.getOilPressure(vehicle) end },
-    { code = "FUEL_PUMP_MALFUNCTION", unit = "pressure", read = function(vehicle) return RMS_DiagnosticTool.getFuelSupplyPressure(vehicle) end },
-    { code = "FAN_CLUTCH_FAILURE", unit = "rpm", read = function(vehicle) return RMS_DiagnosticTool.getFanSpeed(vehicle) end },
+    { code = "FUEL_PUMP_WEAR", unit = "pressure", read = function(vehicle) return RMS_DiagnosticTool.getFuelSupplyPressure(vehicle) end },
+    { code = "FAN_CLUTCH_WEAR", unit = "rpm", read = function(vehicle) return RMS_DiagnosticTool.getFanSpeed(vehicle) end },
     { ecu = "ENGINE", label = "rms_diagnostic_adblue_pressure", unit = "pressure",
         read = function(vehicle) return RMS_DiagnosticTool.getAdBluePressure(vehicle) end },
     { code = "ADBLUE_TANK_LEVEL", unit = "percent", read = function(vehicle)
@@ -655,22 +652,22 @@ local MEASUREMENTS = {
         return level ~= nil and level * 100 or nil
     end },
     { code = "PARTICULATE_FILTER_SOOT_OVERLOAD", unit = "percent", read = function(_, spec)
-        return spec.hasParticulateFilter and spec.fuelState.particulateFilterLevel * 100 or nil
+        return spec.hasParticulateFilter and spec.fuelReading.particulateFilterLevel * 100 or nil
     end },
     { ecu = "ENGINE", label = "rms_diagnostic_freeze_service_hours", unit = "hours",
         read = function(vehicle) return RMS_Utils.getHourMeter(vehicle) end },
-    { code = "TRANSMISSION_OIL_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.transmissionTemperature end },
+    { code = "TRANSMISSION_OIL_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.gearboxOilTemp end },
     { code = "HYDRAULIC_OIL_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.hydraulicTemperature end },
     { code = "HYDRAULIC_OIL_LEVEL", unit = "level", read = function(vehicle, spec)
         return readLevelSwitch(spec.systems.hydraulics.enabled, RealisticMechanicalSystems.getIsHydraulicOilLow, vehicle)
     end },
-    { code = "ELECTRIC_MOTOR_BEARING_WEAR", unit = "temperature", read = function(_, spec) return spec.engineTemperature end },
+    { code = "ELECTRIC_MOTOR_BEARING_WEAR", unit = "temperature", read = function(_, spec) return spec.coolantTemp end },
     { code = "TRACTION_BATTERY_TEMPERATURE", unit = "temperature", read = function(_, spec) return spec.tractionBatteryTempC end },
     { ecu = "TRACTION_BATTERY", label = "rms_diagnostic_traction_battery_charge", unit = "percent", read = function(vehicle)
         local fillUnitIndex = vehicle:getConsumerFillUnitIndex(FillType.ELECTRICCHARGE)
         return fillUnitIndex ~= nil and vehicle:getFillUnitFillLevelPercentage(fillUnitIndex) * 100 or nil
     end },
-    { code = "LOW_VOLTAGE_IDLE", unit = "voltage", read = function(_, spec) return spec.systemVoltageV end },
+    { code = "LOW_VOLTAGE_IDLE", unit = "voltage", read = function(_, spec) return spec.circuitVoltage end },
     { ecu = "DASHBOARD", label = "rms_diagnostic_freeze_speed", unit = "speed", read = function(vehicle) return vehicle:getLastSpeed() end }
 }
 
@@ -714,15 +711,15 @@ end
 
 ---What a troubleshooting has the player check: a circuit, a value frozen with the code and read live, one read live or something to do
 local CHECKS = {
-    engineOil = { circuit = "engineOil" },
+    crankcaseOil = { circuit = "crankcaseOil" },
     coolant = { circuit = "coolant", code = "COOLANT_LEVEL" },
-    transmissionOil = { circuit = "transmissionOil" },
-    hydraulicFluid = { circuit = "hydraulicFluid", code = "HYDRAULIC_OIL_LEVEL" },
-    radiator = { label = "rms_inspection_radiator", isBlownOut = true },
-    airFilter = { label = "rms_inspection_air_filter", isBlownOut = true },
+    gearboxOil = { circuit = "gearboxOil" },
+    hydraulicOil = { circuit = "hydraulicOil", code = "HYDRAULIC_OIL_LEVEL" },
+    radiator = { label = "rms_footcheck_radiator", isBlownOut = true },
+    airfilter = { label = "rms_footcheck_air_filter", isBlownOut = true },
     engineLoad = { label = "rms_diagnostic_freeze_engine_load", freeze = "load", unit = "percent" },
     engineSpeed = { label = "rms_diagnostic_freeze_engine_speed", freeze = "rpm", unit = "rpm", isFuelled = true },
-    engineTemperature = { label = "rms_diagnostic_spn_110", freeze = "coolant", unit = "temperature", code = "COOLANT_TEMPERATURE" },
+    coolantTemp = { label = "rms_diagnostic_spn_110", freeze = "coolant", unit = "temperature", code = "COOLANT_TEMPERATURE" },
     voltage = { label = "rms_diagnostic_spn_168", code = "LOW_VOLTAGE_IDLE" },
     adBlue = { label = "rms_diagnostic_spn_1761", code = "ADBLUE_TANK_LEVEL" },
     lights = { label = "rms_diagnostic_troubleshooting_lights", action = "rms_diagnostic_troubleshooting_switch_off" },
@@ -761,12 +758,12 @@ end
 -- @return table? row label and value, or what to do, nil when the machine has no such point
 local function getCheckRow(target, check, freeze, isLive)
     local spec = target.spec_RealisticMechanicalSystems
-    if check.isBlownOut and not spec.isVehicleNeedBlowOut or check.isFuelled and spec.isElectricVehicle
+    if check.isBlownOut and not spec.blowOutApplies or check.isFuelled and spec.isElectricMachine
         or check.circuit ~= nil and RMS_Fluids.getCapacity(target, check.circuit) <= 0 then
         return nil
     end
     local row = { label = check.label or RMS_Fluids.getCircuitTextKey(target, check.circuit),
-        action = check.action or "rms_inspection_dialog_title" }
+        action = check.action or "rms_footcheck_dialog_title" }
     if check.freeze ~= nil and not isLive then
         row.value, row.unit, row.isFrozen = freeze ~= nil and freeze[check.freeze] or nil, check.unit, true
     elseif check.code ~= nil or check.freeze ~= nil then
@@ -784,7 +781,7 @@ end
 -- @param boolean mustAct true when the fault must act, a quick fix suspending it
 -- @return boolean isFound true when it is
 local function getIsPartFound(target, part, mustAct)
-    local breakdown = target:getActiveBreakdowns()[part[1]]
+    local breakdown = target:getMachineFaults()[part[1]]
     if breakdown == nil or not breakdown.isVisible or mustAct and not breakdown.isActive
         or part.branch ~= nil and breakdown.branch ~= part.branch then
         return false
@@ -792,7 +789,7 @@ local function getIsPartFound(target, part, mustAct)
     if part.effects == nil then
         return true
     end
-    local stage = RMS_Breakdowns.BreakdownRegistry[part[1]].stages[breakdown.stage]
+    local stage = RMS_Breakdowns.DEFINITIONS[part[1]].stages[breakdown.stage]
     for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
         if part.effects[effect.id] then
             return true
@@ -804,11 +801,11 @@ end
 ---Adds the part of a breakdown to inspect, once
 -- @param table target machine
 -- @param table rows lines of the parts, filled
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @param boolean isFound true when its fault is found
-local function addPartRow(target, rows, breakdownId, isFound)
-    local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-    if not definition.isApplicable(target) then
+local function addPartRow(target, rows, faultId, isFound)
+    local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+    if not definition.fitsMachine(target) then
         return
     end
     local label = RMS_Utils.getBreakdownPartKey(target, definition)
@@ -818,25 +815,25 @@ local function addPartRow(target, rows, breakdownId, isFound)
             return
         end
     end
-    table.insert(rows, { label = label, isFound = isFound, needsTool = RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(breakdownId) })
+    table.insert(rows, { label = label, isFound = isFound, needsTool = RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(faultId) })
 end
 
 ---Tells whether a breakdown can report a code on a machine, in any of its ways
 -- @param table target machine
--- @param string breakdownId breakdown
+-- @param string faultId breakdown
 -- @param table code fault code of the breakdown, or of one of its ways
 -- @param table entry fault entry of the code
 -- @return boolean reportsCode true when it can
-local function getReportsCode(target, breakdownId, code, entry)
+local function getReportsCode(target, faultId, code, entry)
     for _, wayCode in pairs(code.branches or {}) do
-        if getReportsCode(target, breakdownId, wayCode, entry) then
+        if getReportsCode(target, faultId, wayCode, entry) then
             return true
         end
     end
     if code.spn == nil then
         return false
     end
-    local ecu, spn, variantCode = getCodeController(target, code, breakdownId)
+    local ecu, spn, variantCode = getCodeController(target, code, faultId)
     return ecu == entry.ecu and entry.spn >= spn and entry.spn < spn + (variantCode.cylinders or 1)
         and (entry.fmi == variantCode.warning or entry.fmi == variantCode.critical)
 end
@@ -856,16 +853,16 @@ end
 -- @param table entry fault entry of the code
 -- @return table parts breakdown of each part
 local function getReportingParts(target, entry)
-    local breakdownIds = {}
-    for breakdownId, code in pairs(RMS_Config.DIAGNOSTIC.FAULT_CODES) do
-        if RMS_Breakdowns.BreakdownRegistry[breakdownId] ~= nil and getReportsCode(target, breakdownId, code, entry) then
-            table.insert(breakdownIds, breakdownId)
+    local listedFaults = {}
+    for faultId, code in pairs(RMS_Config.DIAGNOSTIC.FAULT_CODES) do
+        if RMS_Breakdowns.DEFINITIONS[faultId] ~= nil and getReportsCode(target, faultId, code, entry) then
+            table.insert(listedFaults, faultId)
         end
     end
-    table.sort(breakdownIds, getIsQuickerToRepair)
+    table.sort(listedFaults, getIsQuickerToRepair)
     local parts = {}
-    for index, breakdownId in ipairs(breakdownIds) do
-        parts[index] = { breakdownId }
+    for index, faultId in ipairs(listedFaults) do
+        parts[index] = { faultId }
     end
     return parts
 end
@@ -905,7 +902,7 @@ local function getTroubleshootingLines(target, checkNames, parts, freeze, isSymp
     end
     local isTested = {}
     for _, actuation in ipairs(RMS_DiagnosticTool.getActuations(target)) do
-        isTested[actuation.definition.breakdownId] = true
+        isTested[actuation.definition.faultId] = true
     end
     for _, part in ipairs(parts) do
         addPartRow(target, isTested[part[1]] and tests or inspected, part[1], getIsPartFound(target, part, isSymptom))
@@ -921,8 +918,8 @@ end
 -- @param table entry fault entry of the code
 -- @return table? troubleshooting lines of the checks, the tests and the parts, nil when there is nothing to look for
 function RMS_DiagnosticTool.getTroubleshooting(target, entry)
-    if entry.spn == nil or entry.breakdownId == RMS_AdBlue.FAULT_ID
-        or RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.breakdownId) then
+    if entry.spn == nil or entry.faultId == RMS_AdBlue.FAULT_ID
+        or RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.faultId) then
         return nil
     end
     local guide = RMS_Config.DIAGNOSTIC.TROUBLESHOOTING[entry.spn]
@@ -941,26 +938,26 @@ local function getEffectCarriers()
     if effectCarriers == nil then
         effectCarriers = {}
         ---Adds a breakdown carrying an effect
-        -- @param string effectId effect
-        -- @param string breakdownId breakdown
-        local function addCarrier(effectId, breakdownId)
-            effectCarriers[effectId] = effectCarriers[effectId] or {}
-            effectCarriers[effectId][breakdownId] = true
+        -- @param string effectKey effect
+        -- @param string faultId breakdown
+        local function addCarrier(effectKey, faultId)
+            effectCarriers[effectKey] = effectCarriers[effectKey] or {}
+            effectCarriers[effectKey][faultId] = true
         end
 
-        for breakdownId, definition in pairs(RMS_Breakdowns.BreakdownRegistry) do
+        for faultId, definition in pairs(RMS_Breakdowns.DEFINITIONS) do
             if definition.isPartFault then
                 for _, stage in ipairs(definition.stages) do
                     for _, effect in ipairs(stage.effects) do
-                        addCarrier(effect.id, breakdownId)
+                        addCarrier(effect.id, faultId)
                     end
                 end
             end
         end
         for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
             for _, carriers in ipairs({ symptom.combustion or {}, symptom.electric or {} }) do
-                for _, breakdownId in ipairs(carriers) do
-                    addCarrier(symptom.effect, breakdownId)
+                for _, faultId in ipairs(carriers) do
+                    addCarrier(symptom.effect, faultId)
                 end
             end
         end
@@ -977,22 +974,22 @@ local function getSymptomParts(symptom)
         for _, system in ipairs(symptom.systems) do
             systems[RealisticMechanicalSystems.SYSTEMS[system]] = true
         end
-        for _, effectId in ipairs(symptom.effects) do
-            effects[effectId] = true
+        for _, effectKey in ipairs(symptom.effects) do
+            effects[effectKey] = true
         end
         -- a listed effect may give the symptom, the PC not knowing whether it does: its part is listed, never marked found
-        for _, effectIds in ipairs({ symptom.effects, symptom.listedEffects or {} }) do
-            for _, effectId in ipairs(effectIds) do
-                for breakdownId in pairs(getEffectCarriers()[effectId] or {}) do
-                    if systems[RMS_Breakdowns.BreakdownRegistry[breakdownId].system] then
-                        carriedEffects[breakdownId] = carriedEffects[breakdownId] or (effects[effectId] and effects or {})
+        for _, groupedEffects in ipairs({ symptom.effects, symptom.listedEffects or {} }) do
+            for _, effectKey in ipairs(groupedEffects) do
+                for faultId in pairs(getEffectCarriers()[effectKey] or {}) do
+                    if systems[RMS_Breakdowns.DEFINITIONS[faultId].system] then
+                        carriedEffects[faultId] = carriedEffects[faultId] or (effects[effectKey] and effects or {})
                     end
                 end
             end
         end
         local parts = {}
-        for breakdownId, partEffects in pairs(carriedEffects) do
-            table.insert(parts, { breakdownId, effects = partEffects })
+        for faultId, partEffects in pairs(carriedEffects) do
+            table.insert(parts, { faultId, effects = partEffects })
         end
         for _, part in ipairs(symptom.parts or {}) do
             table.insert(parts, part)
@@ -1011,8 +1008,8 @@ function RMS_DiagnosticTool.getSymptomTroubleshooting(target, symptom)
     if symptom.guide ~= nil then
         local guide = RMS_Config.DIAGNOSTIC.TROUBLESHOOTING[symptom.guide]
         local effects = {}
-        for _, effectId in ipairs(symptom.effects) do
-            effects[effectId] = true
+        for _, effectKey in ipairs(symptom.effects) do
+            effects[effectKey] = true
         end
         local parts = {}
         for index, part in ipairs(getGuideParts(target, guide)) do
@@ -1028,7 +1025,7 @@ end
 -- @param table target machine
 -- @return table symptoms definition and controller of each symptom, none on an electric machine
 function RMS_DiagnosticTool.getSymptoms(target)
-    if target.spec_RealisticMechanicalSystems.isElectricVehicle then
+    if target.spec_RealisticMechanicalSystems.isElectricMachine then
         return {}
     end
     local isCarried = {}
@@ -1067,11 +1064,11 @@ end
 -- @param table stored fault entries by code, filled
 local function addMeasuredCodes(target, codes, stored)
     local spec = target.spec_RealisticMechanicalSystems
-    local protection = target:getActiveBreakdowns().ENGINE_THERMAL_PROTECTION
+    local protection = target:getMachineFaults().ENGINE_THERMAL_PROTECTION
     local protectionStage = protection ~= nil and protection.stage or 0
     local readings = {}
     -- the code holds while the controller derates
-    if spec.engineTemperature >= RMS_Config.THERMAL.ENGINE_PROTECTION.SEVERE_TEMP or protectionStage == 2 then
+    if spec.coolantTemp >= RMS_Config.THERMAL.ENGINE_PROTECTION.SEVERE_TEMP or protectionStage == 2 then
         readings.COOLANT_TEMPERATURE_SEVERE = true
     elseif protectionStage == 1 then
         readings.COOLANT_TEMPERATURE = true
@@ -1096,7 +1093,7 @@ local function addMeasuredCodes(target, codes, stored)
     if RealisticMechanicalSystems.getIsHydraulicOilLow(target) then
         readings.HYDRAULIC_OIL_LEVEL = false
     end
-    if spec.isElectricVehicle then
+    if spec.isElectricMachine then
         local hot = RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT
         -- each level crossed keeps its code, the severe one while the battery stays cut
         if spec.tractionBatteryTempC > hot.WARNING then
@@ -1108,12 +1105,12 @@ local function addMeasuredCodes(target, codes, stored)
         if spec.isTractionBatteryCut then
             readings.TRACTION_BATTERY_TEMPERATURE_SEVERE = true
         end
-        if spec.engineTemperature > RMS_Config.ELECTRIC_DRIVE.THERMAL.TELLTALE.WARNING then
+        if spec.coolantTemp > RMS_Config.ELECTRIC_DRIVE.THERMAL.TELLTALE.WARNING then
             readings.DRIVE_OVERHEAT = RMS_ElectricDrive.getHotDriveShare(spec) == 0
         end
     end
     if spec.chargeWarning > 0 then
-        readings[spec.isElectricVehicle and "DCDC_CONVERTER_FAILURE" or "CHARGING_OUTPUT"] = spec.chargeWarning == 2
+        readings[spec.isElectricMachine and "DCDC_CONVERTER_FAILURE" or "CHARGING_OUTPUT"] = spec.chargeWarning == 2
     end
     if spec.voltageWarning == 2 then
         readings.LOW_VOLTAGE_HIGH_RPM = false
@@ -1142,22 +1139,22 @@ function RMS_DiagnosticTool.readFaultCodes(target, isWorkshop)
     if fault ~= nil then
         return nil, fault
     end
-    local registry = RMS_Breakdowns.BreakdownRegistry
+    local registry = RMS_Breakdowns.DEFINITIONS
     local critical = RMS_Breakdowns.COLORS.CRITICAL
     local seen = target.spec_RealisticMechanicalSystems.seenBreakdowns
     local codes, stored = {}, {}
     addMeasuredCodes(target, codes, stored)
-    for breakdownId, breakdown in pairs(target:getActiveBreakdowns()) do
-        local definition = registry[breakdownId]
+    for faultId, breakdown in pairs(target:getMachineFaults()) do
+        local definition = registry[faultId]
         local stage = breakdown.isActive and definition.stages[breakdown.stage] or nil
         local indicators = stage ~= nil and RMS_Utils.getBranchItems(stage.indicators, breakdown) or {}
         -- a controller holds the code of what it sees
-        if #indicators > 0 and definition.system ~= nil and (definition.seenBy == nil or seen[breakdownId]) then
+        if #indicators > 0 and definition.system ~= nil and (definition.seenBy == nil or seen[faultId]) then
             local isCritical = false
             for _, indicator in ipairs(indicators) do
                 isCritical = isCritical or indicator.color == critical
             end
-            local entry = RMS_DiagnosticTool.getFaultEntry(target, breakdownId, isCritical)
+            local entry = RMS_DiagnosticTool.getFaultEntry(target, faultId, isCritical)
             local key = entry.spn ~= nil and string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi) or entry.system
             if stored[key] == nil then
                 stored[key] = entry
@@ -1172,7 +1169,7 @@ function RMS_DiagnosticTool.readFaultCodes(target, isWorkshop)
         if (a.spn ~= nil) ~= (b.spn ~= nil) then
             return a.spn ~= nil
         end
-        return (a.spn or 0) < (b.spn or 0) or a.spn == b.spn and a.breakdownId < b.breakdownId
+        return (a.spn or 0) < (b.spn or 0) or a.spn == b.spn and a.faultId < b.faultId
     end)
     return codes
 end
@@ -1183,7 +1180,7 @@ end
 -- @return table codes texts of the codes
 function RMS_DiagnosticTool.getReadingCodes(vehicle, entry)
     local codes, written = {}, {}
-    for reading in string.gmatch(entry.optionOne, "[^,]+") do
+    for reading in string.gmatch(entry.firstChoice, "[^,]+") do
         local code
         local spn, fmi, state = reading:match("^[%u_]+:(%d+):(%d+):([AI]):%d+$")
         if spn ~= nil then
@@ -1192,9 +1189,9 @@ function RMS_DiagnosticTool.getReadingCodes(vehicle, entry)
                 code = string.format(g_i18n:getText("rms_diagnostic_log_inactive"), code)
             end
         else
-            local breakdownId, critical = reading:match("^([%w_]+):([01])$")
-            if breakdownId ~= nil then
-                local fault = RMS_DiagnosticTool.getFaultEntry(vehicle, breakdownId, critical == "1")
+            local faultId, critical = reading:match("^([%w_]+):([01])$")
+            if faultId ~= nil then
+                local fault = RMS_DiagnosticTool.getFaultEntry(vehicle, faultId, critical == "1")
                 code = fault.spn ~= nil and string.format("SPN %d FMI %d", fault.spn, fault.fmi)
                     or g_i18n:getText("rms_diagnostic_uncoded_title")
             end
@@ -1327,14 +1324,14 @@ end
 -- @return string state "running", "blocked", "ready" when saturated, "automatic" when called or under way, or "not_needed"
 function RMS_DiagnosticTool.getRegenerationState(target)
     local spec = target.spec_RealisticMechanicalSystems
-    local level = spec.fuelState.particulateFilterLevel
-    if spec.fuelState.isForcedRegeneration then
+    local level = spec.fuelReading.particulateFilterLevel
+    if spec.fuelReading.isForcedRegeneration then
         return "running"
-    elseif spec.activeEffects.PARTICULATE_FILTER_BLOCKED ~= nil then
+    elseif spec.faultEffects.PARTICULATE_FILTER_BLOCKED ~= nil then
         return "blocked"
     elseif level >= RMS_Config.EXHAUST.PARTICULATE_FILTER.SERVICE_LEVEL then
         return "ready"
-    elseif level >= 1 or spec.fuelState.isParticulateFilterRegenerating then
+    elseif level >= 1 or spec.fuelReading.isParticulateFilterRegenerating then
         return "automatic"
     end
     return "not_needed"
@@ -1354,7 +1351,7 @@ end
 function RMS_DiagnosticTool.getRegenerationBlockers(target)
     return {
         engine = target:getMotorState() ~= MotorState.ON,
-        cold = target.spec_RealisticMechanicalSystems.rawEngineTemperature <= RMS_Config.EXHAUST.PARTICULATE_FILTER.FORCED_REGENERATION_COOLANT,
+        cold = target.spec_RealisticMechanicalSystems.rawCoolantTemp <= RMS_Config.EXHAUST.PARTICULATE_FILTER.FORCED_REGENERATION_COOLANT,
         gear = RMS_DiagnosticTool.getHasGearbox(target) and not target:getMotor():getIsInNeutral(),
         moving = math.abs(target:getLastSpeed()) > RMS_BatteryCharger.STOPPED_SPEED
     }
@@ -1386,7 +1383,7 @@ function RMS_DiagnosticTool.startRegeneration(tool)
     elseif blockers.moving then
         return "moving"
     end
-    target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = true
+    target.spec_RealisticMechanicalSystems.fuelReading.isForcedRegeneration = true
     return "ok"
 end
 
@@ -1407,18 +1404,18 @@ function RMS_DiagnosticTool.stopRegeneration(tool)
     if target == nil then
         return "unplugged"
     end
-    target.spec_RealisticMechanicalSystems.fuelState.isForcedRegeneration = false
+    target.spec_RealisticMechanicalSystems.fuelReading.isForcedRegeneration = false
     return "ok"
 end
 
 ---Components the PC switches on and off, in the order of the page; each one carried with the controller that codes its fault
 local ACTUATIONS = {
-    { id = "PREHEAT_RELAY", breakdownId = "PREHEAT_RELAY_FAILURE", isEngineOff = true, duration = "PREHEAT_MS" },
-    { id = "FUEL_PUMP", breakdownId = "FUEL_PUMP_MALFUNCTION", isEngineOff = true, duration = "FUEL_PRIMING_MS" },
-    { id = "ADBLUE_PUMP", breakdownId = "ADBLUE_PUMP_FAILURE" },
-    { id = "FAN", breakdownId = "FAN_CLUTCH_FAILURE", isEngineOn = true,
+    { id = "PREHEAT_RELAY", faultId = "PREHEAT_RELAY_FAILURE", isEngineOff = true, duration = "PREHEAT_MS" },
+    { id = "FUEL_FEED_PUMP", faultId = "FUEL_PUMP_WEAR", isEngineOff = true, duration = "FUEL_PRIMING_MS" },
+    { id = "ADBLUE_PUMP", faultId = "ADBLUE_PUMP_FAILURE" },
+    { id = "FAN", faultId = "FAN_CLUTCH_WEAR", isEngineOn = true,
         isFitted = function(target) return RMS_Utils.getFanDrive(target) == "ELECTRONIC" end },
-    { id = "FRONT_DRIVE", breakdownId = "FOUR_WD_CONTROL_FAILURE", revealedOffBranches = { [2] = true } }
+    { id = "FRONT_DRIVE", faultId = "FOUR_WD_CONTROL_FAILURE", revealedOffBranches = { [2] = true } }
 }
 RMS_DiagnosticTool.ACTUATIONS = ACTUATIONS
 
@@ -1436,8 +1433,8 @@ end
 function RMS_DiagnosticTool.getActuations(target)
     local actuations = {}
     for index, definition in ipairs(ACTUATIONS) do
-        local ecu = getCodeController(target, RMS_Config.DIAGNOSTIC.FAULT_CODES[definition.breakdownId], definition.breakdownId)
-        if ecu ~= nil and RMS_Breakdowns.BreakdownRegistry[definition.breakdownId].isApplicable(target)
+        local ecu = getCodeController(target, RMS_Config.DIAGNOSTIC.FAULT_CODES[definition.faultId], definition.faultId)
+        if ecu ~= nil and RMS_Breakdowns.DEFINITIONS[definition.faultId].fitsMachine(target)
             and (definition.isFitted == nil or definition.isFitted(target)) then
             table.insert(actuations, { index = index, definition = definition, ecu = ecu })
         end
@@ -1464,7 +1461,7 @@ end
 -- @param table definition component
 -- @return boolean answers true when it answers
 function RMS_DiagnosticTool.getActuationAnswers(target, definition)
-    return not getIsFaultActive(target, definition.breakdownId)
+    return not getIsFaultActive(target, definition.faultId)
 end
 
 ---Tells whether a component the PC switched on works, on the server and on a client
@@ -1516,7 +1513,7 @@ end
 -- @param table definition component
 -- @param boolean isOn true for the command that switches it on
 local function revealActuatedFault(target, definition, isOn)
-    local breakdown = target:getActiveBreakdowns()[definition.breakdownId]
+    local breakdown = target:getMachineFaults()[definition.faultId]
     if breakdown == nil or not breakdown.isActive or breakdown.isVisible then
         return
     end
@@ -1617,7 +1614,7 @@ end
 -- @param table target machine
 -- @return float progress progress, 0 to 1
 function RMS_DiagnosticTool.getRegenerationProgress(target)
-    return target.spec_RealisticMechanicalSystems.fuelState.particulateFilterRegenerationMs / RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_MS
+    return target.spec_RealisticMechanicalSystems.fuelReading.particulateFilterRegenerationMs / RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_MS
 end
 
 ---Returns how far a scan has gone, on the server and on a client
@@ -1689,9 +1686,7 @@ function RMS_DiagnosticTool.renewLicence(tool)
     return "ok"
 end
 
----Saves the plugged machine and the licence
--- @param table xmlFile savegame file
--- @param string key key of the specialization
+---
 function RMS_DiagnosticTool:saveToXMLFile(xmlFile, key)
     local spec = self[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     xmlFile:setValue(key .. "#targetUniqueId", spec.target ~= nil and spec.targetUniqueId or "")
@@ -1719,7 +1714,7 @@ local function writeState(spec, streamId)
         streamWriteFloat32(streamId, g_currentMission.time - spec.scanStartTime)
         streamWriteUInt8(streamId, #spec.scanFaults)
         for _, fault in ipairs(spec.scanFaults) do
-            streamWriteString(streamId, fault.breakdownId)
+            streamWriteString(streamId, fault.faultId)
             streamWriteBool(streamId, fault.isCritical)
         end
         streamWriteUInt16(streamId, #spec.scanCodes)
@@ -1777,14 +1772,14 @@ local function readState(spec, streamId, tool, isUpdate)
     if spec.scanState ~= RMS_DiagnosticTool.SCAN.NONE then
         spec.scanStartTime = g_currentMission.time - streamReadFloat32(streamId)
         for _ = 1, streamReadUInt8(streamId) do
-            table.insert(spec.scanFaults, { breakdownId = streamReadString(streamId), isCritical = streamReadBool(streamId) })
+            table.insert(spec.scanFaults, { faultId = streamReadString(streamId), isCritical = streamReadBool(streamId) })
         end
         for _ = 1, streamReadUInt16(streamId) do
             table.insert(spec.scanCodes, { ecu = streamReadString(streamId), spn = streamReadUIntN(streamId, 19), fmi = streamReadUIntN(streamId, 5),
                 isActive = streamReadBool(streamId), count = streamReadUIntN(streamId, 7) })
         end
     end
-    updateScreen(spec)
+    writeScreen(spec)
 end
 
 ---Called on server side on join

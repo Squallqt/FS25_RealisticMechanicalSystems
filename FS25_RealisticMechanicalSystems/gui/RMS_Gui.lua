@@ -6,7 +6,7 @@ RMS_Gui = {}
 local modDirectory = g_currentModDirectory
 
 RMS_Gui.ATLASES = {
-    { "rms_MenuIcon", "images/menuIcon.xml" },
+    { "rms_pageIcon", "images/menuIcon.xml" },
     { "rms_WorkshopFluids", "gui/rms_workshopFluids.xml" },
     { "rms_LevelGauge", "gui/rms_levelGauge.xml" },
     { "rms_Diagnostic", "gui/rms_diagnostic.xml" },
@@ -30,9 +30,9 @@ RMS_Gui.FRAMES = {
 }
 
 RMS_Gui.DIALOGS = {
-    { RMS_WorkshopDialog, "gui/RMS_WorkshopDialog.xml" },
-    { RMS_InspectionDialog, "gui/RMS_InspectionDialog.xml" },
-    { RMS_SellItemDialog, "gui/RMS_SellItemDialog.xml" },
+    { RMS_WorkshopWindow, "gui/RMS_WorkshopWindow.xml" },
+    { RMS_FootCheckWindow, "gui/RMS_FootCheckWindow.xml" },
+    { RMS_LeaseReturnWindow, "gui/RMS_LeaseReturnWindow.xml" },
     { RMS_DiagnosticScreen, "gui/RMS_DiagnosticScreen.xml" },
     { RMS_DebugScreen, "gui/RMS_DebugScreen.xml" }
 }

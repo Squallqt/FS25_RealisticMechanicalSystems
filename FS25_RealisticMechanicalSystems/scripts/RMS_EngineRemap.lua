@@ -51,7 +51,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isEligible true when a remap applies
 function RMS_EngineRemap.getIsEligible(vehicle)
-    return not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle and vehicle.propertyState == VehiclePropertyState.OWNED
+    return not vehicle.spec_RealisticMechanicalSystems.isUntracked and vehicle.propertyState == VehiclePropertyState.OWNED
         and RMS_Utils.getUsesEngineECUProfile(vehicle)
 end
 
@@ -65,19 +65,19 @@ function RMS_EngineRemap.getDealerGain(vehicle)
 end
 
 ---Tells whether the dealer remaps, with the factory software
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @return boolean isDealer true at the dealer
-function RMS_EngineRemap.getIsDealer(workshopType)
-    return workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER
+function RMS_EngineRemap.getIsDealer(workshopKind)
+    return workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER
 end
 
 ---Returns the gain of a remap at a workshop, or of the software fitted
 -- @param table vehicle vehicle
--- @param string? workshopType nil for the software fitted
+-- @param string? workshopKind nil for the software fitted
 -- @return float gain gain, share of the stock torque
-function RMS_EngineRemap.getGain(vehicle, workshopType)
-    local isDealer = RMS_EngineRemap.getIsDealer(workshopType)
-    if workshopType == nil then
+function RMS_EngineRemap.getGain(vehicle, workshopKind)
+    local isDealer = RMS_EngineRemap.getIsDealer(workshopKind)
+    if workshopKind == nil then
         isDealer = vehicle.spec_RealisticMechanicalSystems.remapByDealer
     end
     if isDealer then
@@ -144,11 +144,11 @@ end
 
 ---Tells whether the remap takes full load past what the block holds
 -- @param table vehicle vehicle
--- @param string? workshopType nil for the software fitted
+-- @param string? workshopKind nil for the software fitted
 -- @return boolean isBeyond true past what the block holds
-function RMS_EngineRemap.getIsBeyondBlock(vehicle, workshopType)
+function RMS_EngineRemap.getIsBeyondBlock(vehicle, workshopKind)
     local threshold = RMS_Config.SYSTEMS.ENGINE.FULL_LOAD
-    return 1 + RMS_EngineRemap.getGain(vehicle, workshopType) > threshold * getBlockRatio(vehicle)
+    return 1 + RMS_EngineRemap.getGain(vehicle, workshopKind) > threshold * getBlockRatio(vehicle)
 end
 
 ---Returns the stock peaks of the engine
@@ -212,15 +212,15 @@ end
 
 ---Tells whether a workshop remaps or restores, and why not
 -- @param table vehicle vehicle
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @param string? option option asked, nil for the one offered
 -- @return boolean isAllowed true when the workshop does it
 -- @return string? refusal reason of a refusal
-function RMS_EngineRemap.getAvailability(vehicle, workshopType, option)
+function RMS_EngineRemap.getAvailability(vehicle, workshopKind, option)
     if not RMS_EngineRemap.getIsEligible(vehicle) then
         return false, vehicle.propertyState ~= VehiclePropertyState.OWNED and "leased" or "notEligible"
     end
-    local isDealer = RMS_EngineRemap.getIsDealer(workshopType)
+    local isDealer = RMS_EngineRemap.getIsDealer(workshopKind)
     if RMS_EngineRemap.getIsRemapped(vehicle) then
         if isDealer ~= vehicle.spec_RealisticMechanicalSystems.remapByDealer then
             return false, isDealer and "byTuner" or "byDealer"
@@ -249,10 +249,10 @@ end
 
 ---Describes what the tuner offers the machine at this workshop
 -- @param table vehicle vehicle
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @return table offer refusal or terms of the remap
-function RMS_EngineRemap.getOffer(vehicle, workshopType)
-    local isAllowed, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopType)
+function RMS_EngineRemap.getOffer(vehicle, workshopKind)
+    local isAllowed, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopKind)
     local offer = { eligible = refusal ~= "notEligible" and refusal ~= "leased", refusal = not isAllowed and refusal or nil,
         option = RMS_EngineRemap.getOption(vehicle) }
     if not offer.eligible then
@@ -261,8 +261,8 @@ function RMS_EngineRemap.getOffer(vehicle, workshopType)
     local stockHp, stockTorque = RMS_EngineRemap.getStockPeaks(vehicle)
     local isRemapped = RMS_EngineRemap.getIsRemapped(vehicle)
     offer.isDealer = isRemapped and vehicle.spec_RealisticMechanicalSystems.remapByDealer
-        or not isRemapped and RMS_EngineRemap.getIsDealer(workshopType)
-    local gainWorkshop = not isRemapped and workshopType or nil
+        or not isRemapped and RMS_EngineRemap.getIsDealer(workshopKind)
+    local gainWorkshop = not isRemapped and workshopKind or nil
     offer.gain = RMS_EngineRemap.getGain(vehicle, gainWorkshop)
     offer.isBeyondBlock = RMS_EngineRemap.getIsBeyondBlock(vehicle, gainWorkshop)
     offer.stockHp, offer.stockTorque = stockHp, stockTorque
@@ -278,13 +278,13 @@ end
 
 ---Samples the stock and remapped curves for the bench chart
 -- @param table vehicle vehicle
--- @param string? workshopType of a remap to come, nil for the software fitted
+-- @param string? workshopKind of a remap to come, nil for the software fitted
 -- @return table curve rpm, stockTorque, remapTorque (Nm), stockHp, remapHp lists and peakRpm
-function RMS_EngineRemap.getCurve(vehicle, workshopType)
+function RMS_EngineRemap.getCurve(vehicle, workshopKind)
     local motor = vehicle.spec_motorized.motor
     local torqueCurve = motor:getTorqueCurve()
     local keyframes = torqueCurve.keyframes
-    local factor = 1 + RMS_EngineRemap.getGain(vehicle, workshopType)
+    local factor = 1 + RMS_EngineRemap.getGain(vehicle, workshopKind)
     local curve = { rpm = {}, stockTorque = {}, remapTorque = {}, stockHp = {}, remapHp = {},
         peakRpm = motor.peakMotorPowerRotSpeed * 30 / math.pi }
     local last = keyframes[#keyframes].time
@@ -314,7 +314,7 @@ function RMS_EngineRemap.complete(vehicle, option)
         local _, index = getMotorItems(vehicle)
         spec.remapMotor = index
         spec.remapAge = vehicle.age
-        spec.remapByDealer = RMS_EngineRemap.getIsDealer(spec.workshopType)
+        spec.remapByDealer = RMS_EngineRemap.getIsDealer(spec.workshopKind)
         spec.remapGain = RMS_EngineRemap.getGain(vehicle)
         spec.warrantyVoided = true
         spec.partWarranty = {}

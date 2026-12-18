@@ -3,9 +3,7 @@
 ---Implement greasing, counted on the days the implement worked
 RMS_ImplementGreasing = {}
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_ImplementGreasing.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(Attachable, specializations)
         and SpecializationUtil.hasSpecialization(Wearable, specializations)
@@ -28,8 +26,7 @@ function RMS_ImplementGreasing.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "setRMSUserExcluded", RMS_ImplementGreasing.setRMSUserExcluded)
 end
 
----Registers the overwritten functions of the greasing
--- @param table vehicleType vehicle type
+---
 function RMS_ImplementGreasing.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "setOperatingTime", RMS_ImplementGreasing.setOperatingTime)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateDamageAmount", RMS_ImplementGreasing.updateDamageAmount)
@@ -54,7 +51,7 @@ end
 function RMS_ImplementGreasing:onLoad(savegame)
     local spec = self.spec_rmsImplementGreasing
     spec.dirtyFlag = self:getNextDirtyFlag()
-    spec.isExcludedVehicle = savegame ~= nil
+    spec.isUntracked = savegame ~= nil
         and savegame.xmlFile:getValue(savegame.key .. ".rmsImplementGreasing#userExclusion", false)
 end
 
@@ -84,7 +81,7 @@ function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
         if spec.isLimiterSeized then
             xmlFile:setValue(key .. "#limiterSeized", true)
         end
-        if spec.isExcludedVehicle then
+        if spec.isUntracked then
             xmlFile:setValue(key .. "#userExclusion", true)
         end
     end
@@ -92,14 +89,14 @@ end
 
 ---
 function RMS_ImplementGreasing:onReadStream(streamId, connection)
-    self.spec_rmsImplementGreasing.isExcludedVehicle = streamReadBool(streamId)
+    self.spec_rmsImplementGreasing.isUntracked = streamReadBool(streamId)
     RMS_Greasing.initialize(self)
     RMS_Greasing.deserialize(self, streamReadString(streamId))
 end
 
 ---
 function RMS_ImplementGreasing:onWriteStream(streamId, connection)
-    streamWriteBool(streamId, self.spec_rmsImplementGreasing.isExcludedVehicle)
+    streamWriteBool(streamId, self.spec_rmsImplementGreasing.isUntracked)
     streamWriteString(streamId, RMS_Greasing.serialize(self))
 end
 
@@ -136,7 +133,7 @@ end
 -- @param boolean isExcluded true to leave it out
 function RMS_ImplementGreasing:setRMSUserExcluded(isExcluded)
     local spec = self.spec_rmsImplementGreasing
-    spec.isExcludedVehicle = isExcluded
+    spec.isUntracked = isExcluded
     RMS_Greasing.initialize(self)
     self:raiseDirtyFlags(spec.dirtyFlag)
 end

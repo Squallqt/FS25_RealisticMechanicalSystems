@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="Veicolo"/>
+        <text name="rms_hud_mass_tractor" text="Macchina"/>
         <text name="rms_hud_mass_towed" text="Agganciato"/>
         <text name="rms_hud_mass_total" text="Tot."/>
         <text name="rms_hud_fuel_average" text="Media"/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4RM"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Trasmissione sotto sforzo! Disinserisci l'assale anteriore prima di sterzare su terreno ad alta aderenza."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Blocco del differenziale sotto sforzo! Disinseriscilo o riduci l'angolo di sterzata."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="La trasmissione forza! Disinserisci l'assale anteriore per sterzare su terreno duro."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Il blocco del differenziale forza! Disinseriscilo o sterza meno."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Freno di stazionamento inserito!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Freno di stazionamento non inserito!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Avvia il motore per rilasciare il freno di stazionamento"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Staccabatteria"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Porta o versa la tanica"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="IMPOSTAZIONI RMS"/>
-        <text name="rms_settings_admin_required" text="Le impostazioni RMS richiedono permessi di amministratore in multigiocatore."/>
-        <text name="rms_settings_section_service_wear" text="Manutenzione e usura"/>
-        <text name="rms_settings_section_drivetrain" text="Trasmissione e freno di stazionamento"/>
-        <text name="rms_workshopOpenHour_label" text="Orario di apertura dell'officina"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Definisce l'ora di apertura delle officine: gli interventi iniziano solo a partire da quest'ora."/>
-        <text name="rms_workshopCloseHour_label" text="Orario di chiusura dell'officina"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Definisce l'ora di chiusura delle officine: gli interventi in corso si fermano e riprendono all'apertura."/>
+        <text name="rms_setup_title" text="IMPOSTAZIONI RMS"/>
+        <text name="rms_setup_admin_required" text="In multigiocatore, solo un amministratore può cambiare queste impostazioni."/>
+        <text name="rms_setup_section_service_wear" text="Macchine"/>
+        <text name="rms_setup_section_drivetrain" text="Trasmissione e freno di stazionamento"/>
+        <text name="rms_opensAtHour_label" text="Le officine aprono alle"/>
+        <text name="rms_opensAtHour_tooltip" text="Definisce l'ora di apertura delle officine: gli interventi iniziano solo a partire da quest'ora."/>
+        <text name="rms_closesAtHour_label" text="Le officine chiudono alle"/>
+        <text name="rms_closesAtHour_tooltip" text="Definisce l'ora di chiusura delle officine: gli interventi in corso si fermano e riprendono all'apertura."/>
         <text name="rms_workshopHours_locked" text="Questa impostazione richiede almeno un'officina non aperta 24/7."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Officina concessionario 24/7"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Stabilisce se l'officina del concessionario resta aperta a qualsiasi ora."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Officina mobile 24/7"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Stabilisce se l'officina mobile resta disponibile a qualsiasi ora."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Restrizioni delle officine"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Stabilisce se le attrezzature limitano l'officina mobile e quella personale: l'elettronica richiede un carrello di diagnosi con il suo strumento nell'area dell'officina, e l'officina mobile non esegue smontaggi pesanti né lavori ad alta tensione. La manutenzione resta sempre possibile."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Officina propria 24/7"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Stabilisce se la tua officina personale resta aperta a qualsiasi ora."/>
-        <text name="rms_instantInspection_label" text="Ispezione istantanea"/>
-        <text name="rms_instantInspection_tooltip" text="Stabilisce se le ispezioni in officina terminano all'istante, comprese quelle in corso."/>
+        <text name="rms_dealerIgnoresHours_label" text="Concessionario aperto giorno e notte"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Stabilisce se l'officina del concessionario resta aperta a qualsiasi ora."/>
+        <text name="rms_mobileIgnoresHours_label" text="Servizio mobile giorno e notte"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Stabilisce se l'officina mobile resta disponibile a qualsiasi ora."/>
+        <text name="rms_mobileHasLimits_label" text="Officine limitate dalle attrezzature"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Stabilisce se le attrezzature limitano l'officina mobile e quella personale: l'elettronica richiede un carrello di diagnosi con il suo strumento nell'area dell'officina, e l'officina mobile non esegue smontaggi pesanti né lavori ad alta tensione. La manutenzione resta sempre possibile."/>
+        <text name="rms_ownIgnoresHours_label" text="Officina della fattoria aperta giorno e notte"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Stabilisce se la tua officina personale resta aperta a qualsiasi ora."/>
+        <text name="rms_inspectsAtOnce_label" text="Ispezione senza attesa"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Stabilisce se le ispezioni in officina terminano all'istante, comprese quelle in corso."/>
         <text name="rms_instantMaintenanceRepair_label" text="Manutenzione e riparazione istantanee"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Stabilisce se la manutenzione e le riparazioni in officina terminano all'istante, comprese quelle in corso."/>
         <text name="rms_instantBodywork_label" text="Verniciatura istantanea"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Stabilisce se la finestra di debug appare nella macchina che guidi. Anche il tasto %s la apre; in multigiocatore, la vedono solo gli amministratori."/>
         <text name="rms_debugLog_label" text="Registro dettagliato"/>
         <text name="rms_debugLog_tooltip" text="Stabilisce se la console riceve i registri dettagliati di RMS, da allegare a una segnalazione di bug, senza aprire la finestra di debug."/>
-        <text name="rms_serviceInterval_label" text="Distanza tra manutenzioni"/>
-        <text name="rms_serviceInterval_tooltip" text="Definisce le ore tra due cambi dell'olio motore di un modello lanciato dal 2010 in poi o di anno sconosciuto. Un modello più vecchio cambia l'olio più spesso:&#10;Dal 2000 al 2009: %s&#10;Dal 1980 al 1999: %s&#10;Dal 1960 al 1979: %s&#10;Prima del 1960: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Durata utile del veicolo"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Definisce le ore di funzionamento dopo le quali lo stato del veicolo raggiunge lo 0%; più si avvicina, meno è affidabile e più scende il suo valore. Una modifica vale da quel momento: i veicoli mantengono il loro stato, viene ricalcolato solo il valore."/>
+        <text name="rms_serviceSpacing_label" text="Distanza tra manutenzioni"/>
+        <text name="rms_serviceSpacing_tooltip" text="Definisce le ore tra due cambi dell'olio motore di un modello lanciato dal 2010 in poi o di anno sconosciuto. Un modello più vecchio cambia l'olio più spesso:&#10;Dal 2000 al 2009: %s&#10;Dal 1980 al 1999: %s&#10;Dal 1960 al 1979: %s&#10;Prima del 1960: %s"/>
+        <text name="rms_machineLife_label" text="Longevità di una macchina"/>
+        <text name="rms_machineLife_tooltip" text="Definisce le ore di funzionamento dopo le quali lo stato di una macchina raggiunge lo 0%; più si avvicina, meno è affidabile e più scende il suo valore. Una modifica vale da quel momento: le macchine mantengono il loro stato, viene ricalcolato solo il valore."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo di scarico"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilisce se il fumo di scarico segue lo stato reale del motore: nero quando manca aria, blu quando brucia olio, bianco quando esce carburante incombusto, più denso sotto sforzo. Le macchine vecchie fumano molto più di quelle moderne."/>
-        <text name="rms_drivetrainEnabled_label" text="Gestione della trazione 4RM e del blocco del differenziale"/>
+        <text name="rms_drivetrainEnabled_label" text="Gestione della trazione integrale e del blocco del differenziale"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Stabilisce se l'assale anteriore e i bloccaggi del differenziale dei trattori si comandano a mano. L'opzione sostituisce la gestione dei differenziali di Enhanced Vehicle: per restituirgliela, disattiva l'opzione e riattiva i differenziali nel suo menu."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Freno di stazionamento"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Stabilisce se i veicoli monitorati hanno un freno di stazionamento: automatico sulle macchine recenti con cambio CVT o Powershift, con il suo tasto sulle altre. L'opzione sostituisce il freno di stazionamento di Enhanced Vehicle: per restituirglielo, disattiva l'opzione e riattiva il suo freno di stazionamento nel suo menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Stabilisce se le macchine seguite hanno un freno di stazionamento: automatico su quelle recenti con cambio CVT o Powershift, con il suo tasto sulle altre. L'opzione sostituisce il freno di stazionamento di Enhanced Vehicle: per restituirglielo, disattiva l'opzione e riattiva il suo freno di stazionamento nel suo menu."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Officina"/>
-        <text name="rms_ws_tab_summary" text="Riepilogo"/>
-        <text name="rms_ws_tab_diagnostic" text="Diagnosi e preventivo"/>
-        <text name="rms_ws_tab_interventions" text="Interventi"/>
-        <text name="rms_ws_tab_record" text="Fascicolo tecnico"/>
-        <text name="rms_ws_section_alerts" text="Avvisi e priorità"/>
-        <text name="rms_ws_section_fluids" text="Fluidi"/>
-        <text name="rms_ws_section_breakdowns" text="Guasti noti"/>
-        <text name="rms_ws_section_quote" text="Preventivo di riparazione"/>
-        <text name="rms_ws_section_choose_intervention" text="Scegli l'intervento"/>
-        <text name="rms_ws_section_work_order" text="Ordine di riparazione"/>
-        <text name="rms_ws_section_recap" text="Sintesi"/>
-        <text name="rms_ws_section_history" text="Cronologia"/>
-        <text name="rms_ws_label_last_check" text="Ultimo controllo"/>
-        <text name="rms_ws_reading_outdated" text="Ricontrollare"/>
-        <text name="rms_ws_label_committed_cost" text="Costo impegnato"/>
-        <text name="rms_ws_label_finish_time" text="Ora di fine"/>
-        <text name="rms_ws_label_total_estimate" text="Totale stimato"/>
-        <text name="rms_ws_button_configure_repair" text="Configura la riparazione"/>
-        <text name="rms_ws_info_inspection_reveals" text="Un'ispezione può identificare altri guasti."/>
-        <text name="rms_ws_status_ready_title" text="Officina pronta"/>
-        <text name="rms_ws_status_ready_hint" text="Seleziona un intervento. Opzioni, ricambi e prezzo verranno confermati prima dell'avvio."/>
-        <text name="rms_ws_status_closed_hint" text="Gli interventi si prenotano dalle %s alle %s."/>
-        <text name="rms_ws_label_value" text="Valore del veicolo"/>
-        <text name="rms_ws_label_age" text="Età"/>
-        <text name="rms_ws_label_operating_hours" text="Ore di funzionamento"/>
+        <text name="rms_garage_header_title" text="Officina"/>
+        <text name="rms_garage_tab_summary" text="Riepilogo"/>
+        <text name="rms_garage_tab_diagnostic" text="Diagnosi e preventivo"/>
+        <text name="rms_garage_tab_interventions" text="Interventi"/>
+        <text name="rms_garage_tab_record" text="Fascicolo tecnico"/>
+        <text name="rms_garage_section_alerts" text="Avvisi e priorità"/>
+        <text name="rms_garage_section_fluids" text="Fluidi"/>
+        <text name="rms_garage_section_breakdowns" text="Guasti noti"/>
+        <text name="rms_garage_section_quote" text="Preventivo di riparazione"/>
+        <text name="rms_garage_section_choose_intervention" text="Scegli l'intervento"/>
+        <text name="rms_garage_section_work_order" text="Ordine di riparazione"/>
+        <text name="rms_garage_section_recap" text="Sintesi"/>
+        <text name="rms_garage_section_history" text="Cronologia"/>
+        <text name="rms_garage_label_last_check" text="Ultimo controllo"/>
+        <text name="rms_garage_reading_outdated" text="Ricontrollare"/>
+        <text name="rms_garage_label_committed_cost" text="Costo impegnato"/>
+        <text name="rms_garage_label_finish_time" text="Fine prevista"/>
+        <text name="rms_garage_label_total_estimate" text="Totale stimato"/>
+        <text name="rms_garage_button_configure_repair" text="Configura la riparazione"/>
+        <text name="rms_garage_info_inspection_reveals" text="Un'ispezione può trovare altri guasti."/>
+        <text name="rms_garage_status_ready_title" text="Officina pronta"/>
+        <text name="rms_garage_status_ready_hint" text="Seleziona un intervento. Opzioni, ricambi e prezzo verranno confermati prima dell'avvio."/>
+        <text name="rms_garage_status_closed_hint" text="Gli interventi si prenotano dalle %s alle %s."/>
+        <text name="rms_garage_label_value" text="Valore del veicolo"/>
+        <text name="rms_garage_label_age" text="Età"/>
+        <text name="rms_garage_label_operating_hours" text="Ore di funzionamento"/>
         <text name="rms_odometer_label" text="Chilometraggio"/>
         <text name="rms_odometer_not_recorded" text="Non rilevato"/>
-        <text name="rms_ws_label_service" text="Manutenzione"/>
-        <text name="rms_ws_label_condition" text="Stato"/>
-        <text name="rms_ws_label_reliability" text="Affidabilità"/>
+        <text name="rms_garage_label_service" text="Manutenzione"/>
+        <text name="rms_garage_label_condition" text="Stato"/>
+        <text name="rms_garage_label_reliability" text="Affidabilità"/>
         <text name="rms_reliability_average" text="Media"/>
         <text name="rms_reliability_fair" text="Discreta"/>
         <text name="rms_reliability_good" text="Buona"/>
         <text name="rms_reliability_very_good" text="Molto buona"/>
-        <text name="rms_ws_label_service_access" text="Facilità di manutenzione"/>
+        <text name="rms_garage_label_service_access" text="Facilità di manutenzione"/>
         <text name="rms_service_access_easy" text="Facile"/>
         <text name="rms_service_access_average" text="Media"/>
         <text name="rms_service_access_demanding" text="Impegnativa"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="Manutenzione accurata"/>
         <text name="rms_owner_care_irregular" text="Manutenzione irregolare"/>
         <text name="rms_owner_care_neglected" text="Manutenzione trascurata"/>
-        <text name="rms_ws_label_maintenance_count" text="Manutenzioni effettuate"/>
-        <text name="rms_ws_label_overhaul_count" text="Revisioni effettuate"/>
-        <text name="rms_ws_label_maintenance_log" text="Registro di manutenzione"/>
-        <text name="rms_ws_label_last_maintenance" text="Ultima manutenzione"/>
-        <text name="rms_ws_task_inspection" text="Ispezione"/>
-        <text name="rms_ws_task_overhaul" text="Revisione"/>
-        <text name="rms_ws_info_no_breakdowns" text="Nessun guasto identificato. Un'ispezione identifica quelli che la macchina non mostra ancora."/>
-        <text name="rms_ws_info_warning_unidentified" text="Spia accesa: guasto da identificare. Un'ispezione lo identifica, poi si può riparare."/>
-        <text name="rms_ws_faults_none_title" text="Nessun guasto identificato"/>
-        <text name="rms_ws_faults_none_hint" text="Un'ispezione identifica i guasti che la macchina non mostra ancora."/>
-        <text name="rms_ws_faults_warning_title" text="Guasto da identificare"/>
-        <text name="rms_ws_faults_warning_hint" text="Una spia è accesa. Un'ispezione identifica il guasto, poi si può riparare."/>
-        <text name="rms_ws_reason_repair_unselected" text="Nessun guasto spuntato. Spunta in Diagnosi e preventivo i guasti da riparare."/>
-        <text name="rms_ws_reason_overhaul_none" text="Una revisione meccanica rimette a nuovo un sistema o l'intera macchina. Questa macchina è già come nuova."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Un'officina mobile non esegue verniciature. Si eseguono dal concessionario."/>
-        <text name="rms_ws_reason_refill_dealer" text="Solo il concessionario esegue il rabbocco dei fluidi. Altrove si fa con la tanica."/>
+        <text name="rms_garage_label_maintenance_count" text="Manutenzioni effettuate"/>
+        <text name="rms_garage_label_overhaul_count" text="Revisioni effettuate"/>
+        <text name="rms_garage_label_maintenance_log" text="Libretto di manutenzione"/>
+        <text name="rms_garage_label_last_maintenance" text="Ultima manutenzione"/>
+        <text name="rms_garage_task_inspection" text="Ispezione"/>
+        <text name="rms_garage_task_overhaul" text="Revisione"/>
+        <text name="rms_garage_info_no_breakdowns" text="Nessun guasto noto. Un'ispezione può trovare quelli che non si vedono ancora."/>
+        <text name="rms_garage_info_warning_unidentified" text="Una spia è accesa: un'ispezione dirà di quale guasto si tratta. Poi potrai farlo riparare."/>
+        <text name="rms_garage_faults_none_title" text="Nessun guasto noto"/>
+        <text name="rms_garage_faults_none_hint" text="Un'ispezione può trovare i guasti che non si vedono ancora."/>
+        <text name="rms_garage_faults_warning_title" text="Guasto da identificare"/>
+        <text name="rms_garage_faults_warning_hint" text="Una spia è accesa. Un'ispezione dirà di quale guasto si tratta. Poi potrai farlo riparare."/>
+        <text name="rms_garage_reason_repair_unselected" text="Nessun guasto spuntato. Spunta in Diagnosi e preventivo i guasti da riparare."/>
+        <text name="rms_garage_reason_overhaul_none" text="Una revisione meccanica rimette a nuovo un sistema o l'intera macchina. Questa macchina è già come nuova."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Un'officina mobile non esegue verniciature. Si eseguono dal concessionario."/>
+        <text name="rms_garage_reason_refill_dealer" text="Solo il concessionario esegue il rabbocco dei fluidi. Altrove si fa con la tanica."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Usa un'officina attrezzata."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Porta nell'area dell'officina un carrello di diagnosi con il suo strumento. Carrello di diagnosi: negozio, categoria Manutenzione."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Strumento del carrello collegato a un'altra macchina"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Smontaggio o attrezzatura specializzata necessari"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Tecnico abilitato all'alta tensione necessario"/>
-        <text name="rms_ws_status_in_progress_format" text="%s in corso fino alle %s"/>
-        <text name="rms_ws_status_open" text="L'officina è aperta"/>
-        <text name="rms_ws_status_closed" text="L'officina è chiusa"/>
-        <text name="rms_ws_action_inspection" text="Ispezione"/>
-        <text name="rms_ws_action_maintenance" text="Manutenzione"/>
-        <text name="rms_ws_action_repair" text="Riparazione"/>
-        <text name="rms_ws_action_overhaul" text="Revisione"/>
-        <text name="rms_ws_action_refill" text="Rabbocco"/>
-        <text name="rms_ws_action_choice_inspection" text="Ispezione del veicolo"/>
-        <text name="rms_ws_action_choice_maintenance" text="Manutenzione periodica"/>
-        <text name="rms_ws_action_choice_repair" text="Riparazione del guasto"/>
-        <text name="rms_ws_action_choice_overhaul" text="Revisione meccanica"/>
-        <text name="rms_ws_action_choice_refill" text="Rabbocco dei fluidi"/>
-        <text name="rms_ws_action_choice_bodywork" text="Verniciatura del veicolo"/>
-        <text name="rms_ws_action_choice_remap" text="Rimappatura motore"/>
-        <text name="rms_ws_action_cancel_service" text="Annulla intervento"/>
-        <text name="rms_ws_age_unit" text="mesi"/>
-        <text name="rms_ws_no_last_report_message" text="Non ci sono ancora rapporti"/>
-        <text name="rms_ws_no_log_empty_message" text="Il registro è ancora vuoto"/>
-        <text name="rms_ws_cancel_confirm_title" text="Annullare l'intervento in corso? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="L'avanzamento attuale verrà salvato così com'è. Nessun importo verrà rimborsato."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, fine prevista: %s"/>
+        <text name="rms_garage_status_open" text="Aperta in questo momento"/>
+        <text name="rms_garage_status_closed" text="Chiusa in questo momento"/>
+        <text name="rms_garage_action_inspection" text="Ispezione"/>
+        <text name="rms_garage_action_maintenance" text="Manutenzione"/>
+        <text name="rms_garage_action_repair" text="Riparazione"/>
+        <text name="rms_garage_action_overhaul" text="Revisione"/>
+        <text name="rms_garage_action_refill" text="Rabbocco"/>
+        <text name="rms_garage_action_choice_inspection" text="Ispezione della macchina"/>
+        <text name="rms_garage_action_choice_maintenance" text="Manutenzione della macchina"/>
+        <text name="rms_garage_action_choice_repair" text="Riparazione del guasto"/>
+        <text name="rms_garage_action_choice_overhaul" text="Revisione meccanica"/>
+        <text name="rms_garage_action_choice_refill" text="Rabbocco dei fluidi"/>
+        <text name="rms_garage_action_choice_bodywork" text="Verniciatura della macchina"/>
+        <text name="rms_garage_action_choice_remap" text="Rimappatura motore"/>
+        <text name="rms_garage_action_cancel_service" text="Ferma i lavori"/>
+        <text name="rms_garage_age_unit" text="mesi"/>
+        <text name="rms_garage_no_last_report_message" text="Finora nessun rapporto"/>
+        <text name="rms_garage_no_log_empty_message" text="Per ora niente di scritto"/>
+        <text name="rms_garage_cancel_confirm_title" text="Fermare i lavori in corso? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Le riparazioni fatte e i pezzi montati restano validi. Una manutenzione fermata va rifatta per intero. Non si recupera nulla."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Registro di manutenzione"/>
-        <text name="rms_log_recorded_interventions_title" text="Interventi registrati"/>
-        <text name="rms_log_last_intervention_title" text="Ultimo intervento"/>
-        <text name="rms_log_total_cost_title" text="Costo totale"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Guasti riparati"/>
-        <text name="rms_log_type" text="Tipo di intervento"/>
-        <text name="rms_log_cost_per_month_title" text="Costo mensile"/>
-        <text name="rms_log_cost_per_hour_title" text="Costo per ora di funzionamento"/>
-        <text name="rms_log_invoice_title" text="Dettaglio della fattura"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Forfait officina"/>
-        <text name="rms_log_invoice_filters" text="Filtri"/>
-        <text name="rms_log_cancelled_desc" text="Intervento annullato"/>
-        <text name="rms_log_ownership_months_title" text="Durata del possesso"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Intervallo medio tra i guasti"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Intervallo medio di manutenzione"/>
-        <text name="rms_log_performed" text="Intervento eseguito: %s (%s)"/>
-        <text name="rms_log_price" text="Costo"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Nessun guasto rilevato"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Guasti rilevati: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Riparazione"/>
-        <text name="rms_log_date" text="Data"/>
-        <text name="rms_log_description" text="Descrizione"/>
-        <text name="rms_log_button_show_report" text="Mostra rapporto"/>
-        <text name="rms_log_empty" text="Il registro è vuoto"/>
+        <text name="rms_record_header_title" text="Libretto di manutenzione"/>
+        <text name="rms_record_recorded_interventions_title" text="Interventi registrati"/>
+        <text name="rms_record_last_intervention_title" text="Ultimo intervento"/>
+        <text name="rms_record_total_cost_title" text="Costo totale"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Guasti risolti"/>
+        <text name="rms_record_type" text="Genere di lavoro"/>
+        <text name="rms_record_cost_per_month_title" text="Spesa al mese"/>
+        <text name="rms_record_cost_per_hour_title" text="Costo per ora di funzionamento"/>
+        <text name="rms_record_invoice_title" text="Dettaglio della fattura"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Forfait officina"/>
+        <text name="rms_record_invoice_filters" text="Filtri"/>
+        <text name="rms_record_cancelled_desc" text="Lavori fermati prima della fine"/>
+        <text name="rms_record_ownership_months_title" text="In fattoria da"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Un guasto ogni"/>
+        <text name="rms_record_average_maintenance_interval_title" text="Una manutenzione ogni"/>
+        <text name="rms_record_performed" text="Intervento eseguito: %s (%s)"/>
+        <text name="rms_record_price" text="Costo"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Nessun guasto trovato"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Guasti trovati: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Riparazione"/>
+        <text name="rms_record_date" text="Data"/>
+        <text name="rms_record_description" text="Descrizione"/>
+        <text name="rms_record_button_show_report" text="Leggi il rapporto"/>
+        <text name="rms_record_empty" text="Per ora niente di scritto"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="Livello AdBlue molto basso: potenza del motore ridotta. Rifornire AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Serbatoio AdBlue vuoto: potenza del motore fortemente ridotta. Rifornire AdBlue."/>
-        <text name="rms_breakdown_at_progress_message" text="in corso"/>
+        <text name="rms_garage_under_way_message" text="in corso"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Attenzione! Surriscaldamento del motore."/>
-        <text name="rms_spec_overheat_transmission_message" text="Attenzione! Surriscaldamento della trasmissione."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Attenzione! Surriscaldamento dell'olio idraulico."/>
+        <text name="rms_machine_overheat_engine_message" text="Il motore scalda troppo: alzate il piede."/>
+        <text name="rms_machine_overheat_transmission_message" text="La trasmissione scalda troppo: alzate il piede."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="L'olio idraulico scalda troppo: lascialo raffreddare."/>
         <text name="rms_start_overcranked_message" text="Motorino d'avviamento sovraccaricato: interrompere l'avviamento e lasciarlo raffreddare."/>
         <text name="rms_pto_shaft_bent_message" text="Angolo del cardano eccessivo: sterzare meno o disinserire la presa di forza."/>
-        <text name="rms_spec_overhaul_partial" text="A scelta"/>
-        <text name="rms_spec_overhaul_standard" text="Standard"/>
-        <text name="rms_spec_overhaul_full" text="Macchina completa"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Questo mese"/>
-        <text name="rms_spec_tomorrow_at" text="domani alle "/>
-        <text name="rms_spec_never" text="Mai"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="dopodomani alle "/>
-        <text name="rms_spec_day_s" text="giorni"/>
-        <text name="rms_spec_day_one" text="giorno"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s e %s"/>
-        <text name="rms_spec_in_days_at" text="tra {days} giorni alle "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Problemi rilevati: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Nessun problema rilevato"/>
-        <text name="rms_spec_inspection_visual" text="Visiva"/>
-        <text name="rms_spec_inspection_standard" text="Standard"/>
-        <text name="rms_spec_inspection_complete" text="Completa"/>
-        <text name="rms_spec_hour_s" text="ore"/>
-        <text name="rms_spec_hour_one" text="ora"/>
-        <text name="rms_spec_minute_s" text="minuti"/>
-        <text name="rms_spec_minute_one" text="minuto"/>
-        <text name="rms_spec_months_ago_unit" text="mesi fa"/>
-        <text name="rms_spec_month_ago_one" text="mese fa"/>
-        <text name="rms_spec_months_ago_format" text="%s %s"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Ultima manutenzione %s %s"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Ultima manutenzione questo mese"/>
+        <text name="rms_machine_overhaul_partial" text="A scelta"/>
+        <text name="rms_machine_overhaul_standard" text="Standard"/>
+        <text name="rms_machine_overhaul_full" text="Macchina completa"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Questo mese"/>
+        <text name="rms_machine_tomorrow_at" text="domani alle "/>
+        <text name="rms_machine_never" text="Mai"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="dopodomani alle "/>
+        <text name="rms_machine_day_s" text="giorni"/>
+        <text name="rms_machine_day_one" text="giorno"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s e %s"/>
+        <text name="rms_machine_in_days_at" text="tra {days} giorni alle "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Guasti trovati: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Nessun guasto trovato"/>
+        <text name="rms_machine_inspection_visual" text="Visiva"/>
+        <text name="rms_machine_inspection_standard" text="Standard"/>
+        <text name="rms_machine_inspection_complete" text="Completa"/>
+        <text name="rms_machine_hour_s" text="ore"/>
+        <text name="rms_machine_hour_one" text="ora"/>
+        <text name="rms_machine_minute_s" text="minuti"/>
+        <text name="rms_machine_minute_one" text="minuto"/>
+        <text name="rms_machine_months_ago_unit" text="mesi fa"/>
+        <text name="rms_machine_month_ago_one" text="mese fa"/>
+        <text name="rms_machine_months_ago_format" text="%s %s"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="Manutenzione fatta %s %s"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Manutenzione fatta questo mese"/>
         <text name="rms_shop_last_maintenance_never" text="Nessuna manutenzione"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s %s di lavoro fa"/>
-        <text name="rms_spec_work_under_hour_ago" text="meno di 1 h di lavoro fa"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Intervento completato: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Intervento annullato: %s"/>
-        <text name="rms_spec_maintenance_level" text="Tagliando %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s fino alle %s"/>
-        <text name="rms_spec_workshop_dealer" text="Concessionario"/>
-        <text name="rms_spec_workshop_own" text="Propria"/>
-        <text name="rms_spec_workshop_mobile" text="Mobile"/>
-        <text name="rms_spec_system_engine" text="Motore"/>
-        <text name="rms_spec_system_electrical" text="Impianto elettrico"/>
-        <text name="rms_spec_system_transmission" text="Trasmissione"/>
-        <text name="rms_spec_system_hydraulics" text="Impianto idraulico"/>
-        <text name="rms_spec_system_cooling" text="Sistema di raffreddamento"/>
-        <text name="rms_spec_system_chassis" text="Telaio"/>
-        <text name="rms_spec_system_fuel" text="Impianto di alimentazione"/>
-        <text name="rms_spec_system_pto" text="Presa di forza"/>
-        <text name="rms_spec_system_harvest" text="Raccolta"/>
-        <text name="rms_spec_system_electric_motor" text="Motore elettrico"/>
-        <text name="rms_spec_system_traction_battery" text="Batteria di trazione"/>
-        <text name="rms_spec_state_ready" text="Pronto"/>
-        <text name="rms_spec_state_repair" text="Riparazione"/>
-        <text name="rms_spec_state_refill" text="Rabbocco"/>
-        <text name="rms_spec_state_recommended" text="Consigliato"/>
-        <text name="rms_spec_state_due_soon" text="In scadenza"/>
-        <text name="rms_spec_state_inspection" text="Ispezione"/>
-        <text name="rms_spec_state_maintenance" text="Manutenzione"/>
-        <text name="rms_spec_state_overhaul" text="Revisione"/>
-        <text name="rms_spec_state_bodywork" text="Verniciatura"/>
-        <text name="rms_spec_state_remap" text="Rimappatura motore"/>
-        <text name="rms_spec_state_overdue" text="Scaduta"/>
-        <text name="rms_spec_state_up_to_date" text="In regola"/>
-        <text name="rms_spec_state_bad" text="Scarso"/>
-        <text name="rms_spec_state_excellent" text="Eccellente"/>
-        <text name="rms_spec_state_good" text="Buono"/>
-        <text name="rms_spec_state_fair" text="Sufficiente"/>
-        <text name="rms_spec_state_terrible" text="Pessimo"/>
-        <text name="rms_spec_state_unknown" text="Sconosciuto"/>
-        <text name="rms_spec_part_types_used" text="Usato"/>
-        <text name="rms_spec_part_types_aftermarket" text="Compatibile"/>
-        <text name="rms_spec_part_types_oem" text="Originale"/>
-        <text name="rms_spec_consumable_types_used" text="Economico"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Compatibile"/>
-        <text name="rms_spec_consumable_types_oem" text="Originale"/>
-        <text name="rms_spec_repair_type_fix" text="Provvisoria"/>
-        <text name="rms_spec_repair_type_replacement" text="Standard"/>
-        <text name="rms_spec_repair_type_advanced" text="Approfondita"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s %s di lavoro fa"/>
+        <text name="rms_machine_work_under_hour_ago" text="meno di 1 h di lavoro fa"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Intervento completato: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Lavori fermati: %s"/>
+        <text name="rms_machine_maintenance_level" text="Tagliando %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s fino alle %s"/>
+        <text name="rms_machine_workshop_dealer" text="Concessionario"/>
+        <text name="rms_machine_workshop_own" text="Propria"/>
+        <text name="rms_machine_workshop_mobile" text="Mobile"/>
+        <text name="rms_machine_system_engine" text="Motore"/>
+        <text name="rms_machine_system_electrical" text="Impianto elettrico"/>
+        <text name="rms_machine_system_transmission" text="Trasmissione"/>
+        <text name="rms_machine_system_hydraulics" text="Impianto idraulico"/>
+        <text name="rms_machine_system_cooling" text="Sistema di raffreddamento"/>
+        <text name="rms_machine_system_chassis" text="Telaio"/>
+        <text name="rms_machine_system_fuel" text="Impianto di alimentazione"/>
+        <text name="rms_machine_system_pto" text="Presa di forza"/>
+        <text name="rms_machine_system_harvest" text="Raccolta"/>
+        <text name="rms_machine_system_electric_motor" text="Motore elettrico"/>
+        <text name="rms_machine_system_traction_battery" text="Batteria di trazione"/>
+        <text name="rms_machine_state_ready" text="Pronto"/>
+        <text name="rms_machine_state_repair" text="Riparazione"/>
+        <text name="rms_machine_state_refill" text="Rabbocco"/>
+        <text name="rms_machine_state_recommended" text="Consigliato"/>
+        <text name="rms_machine_state_due_soon" text="In scadenza"/>
+        <text name="rms_machine_state_inspection" text="Ispezione"/>
+        <text name="rms_machine_state_maintenance" text="Manutenzione"/>
+        <text name="rms_machine_state_overhaul" text="Revisione"/>
+        <text name="rms_machine_state_bodywork" text="Verniciatura"/>
+        <text name="rms_machine_state_remap" text="Rimappatura motore"/>
+        <text name="rms_machine_state_overdue" text="Scaduta"/>
+        <text name="rms_machine_state_up_to_date" text="In regola"/>
+        <text name="rms_machine_state_bad" text="Scarso"/>
+        <text name="rms_machine_state_excellent" text="Eccellente"/>
+        <text name="rms_machine_state_good" text="Buono"/>
+        <text name="rms_machine_state_fair" text="Sufficiente"/>
+        <text name="rms_machine_state_terrible" text="Disastroso"/>
+        <text name="rms_machine_state_unknown" text="Sconosciuto"/>
+        <text name="rms_machine_part_types_used" text="Usato"/>
+        <text name="rms_machine_part_types_aftermarket" text="Compatibile"/>
+        <text name="rms_machine_part_types_oem" text="Originale"/>
+        <text name="rms_machine_consumable_types_used" text="Economico"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Compatibile"/>
+        <text name="rms_machine_consumable_types_oem" text="Originale"/>
+        <text name="rms_machine_repair_type_fix" text="Provvisoria"/>
+        <text name="rms_machine_repair_type_replacement" text="Standard"/>
+        <text name="rms_machine_repair_type_advanced" text="Approfondita"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Tipo di ispezione"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Livello di manutenzione"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Metodo di riparazione"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Ambito della revisione"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Qualità dei materiali di consumo"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Qualità dei ricambi"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Sistemi da revisionare"/>
-        <text name="rms_option_menu_price_text" text="Prezzo"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Riparazione in garanzia"/>
-        <text name="rms_option_menu_lease_service_text" text="Incluso nel noleggio"/>
-        <text name="rms_option_menu_duration_text" text="Durata"/>
-        <text name="rms_option_menu_duration_instant" text="Istantanea"/>
-        <text name="rms_option_menu_start_text" text="Avvia"/>
+        <text name="rms_order_option_one_title_inspection" text="Ampiezza dell'ispezione"/>
+        <text name="rms_order_option_one_title_maintenance" text="Ampiezza della manutenzione"/>
+        <text name="rms_order_option_one_title_repair" text="Metodo di riparazione"/>
+        <text name="rms_order_option_one_title_overhaul" text="Ambito della revisione"/>
+        <text name="rms_order_option_two_title_maintenance" text="Gamma dei consumabili"/>
+        <text name="rms_order_option_two_title_repair" text="Gamma dei pezzi"/>
+        <text name="rms_order_option_two_title_overhaul" text="Sistemi da revisionare"/>
+        <text name="rms_order_price_text" text="Prezzo"/>
+        <text name="rms_order_warranty_repair_text" text="Riparazione in garanzia"/>
+        <text name="rms_order_lease_service_text" text="Incluso nel noleggio"/>
+        <text name="rms_order_duration_text" text="Durata"/>
+        <text name="rms_order_duration_instant" text="Istantanea"/>
+        <text name="rms_order_start_text" text="Avvia"/>
         <text name="rms_service_months" text="%s mesi"/>
         <text name="rms_service_either" text="%s o %s"/>
         <text name="rms_service_month" text="%s mese"/>
-        <text name="rms_service_calendar_due" text="Scadenza di calendario raggiunta"/>
+        <text name="rms_service_calendar_due" text="Da fare questo mese"/>
         <text name="rms_service_late" text="ritardo di %s"/>
         <text name="rms_service_program_estimated" text="Programma stimato"/>
-        <text name="rms_ws_levels_recommended_for" text="Consigliato per questa macchina"/>
-        <text name="rms_ws_levels_interval" text="Ogni %s"/>
-        <text name="rms_ws_levels_every_service" text="A ogni tagliando"/>
-        <text name="rms_ws_levels_one_service_in" text="1 tagliando su %d"/>
-        <text name="rms_ws_levels_duration" text="%s h %s min"/>
-        <text name="rms_ws_levels_duration_hours" text="%s h"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s min"/>
-        <text name="rms_ws_levels_drain" text="Cambio"/>
-        <text name="rms_ws_levels_top_up" text="Rabbocco"/>
-        <text name="rms_ws_levels_blown" text="Soffiato"/>
-        <text name="rms_ws_levels_new" text="Nuovo"/>
-        <text name="rms_ws_levels_new_plural" text="Nuovi"/>
-        <text name="rms_ws_levels_new_adblue" text="Nuovi + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Filtri"/>
-        <text name="rms_ws_levels_filters_all" text="Olio, carburante e idraulico"/>
-        <text name="rms_ws_levels_filters_engine" text="Olio e carburante"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Olio, carburante, trasmissione e idraulico"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Olio, carburante e trasmissione"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Idraulico"/>
-        <text name="rms_ws_levels_checks" text="Regolazioni e controlli"/>
-        <text name="rms_ws_levels_checks_detail" text="Valvole, iniettori, termostato"/>
-        <text name="rms_ws_levels_checks_done" text="Eseguiti"/>
-        <text name="rms_ws_levels_fault_search" text="Ricerca guasti"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Ciò che si vede e i codici di errore"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Ciò che si vede, senza i codici di errore"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="Ciò che si vede e i circuiti elettrici"/>
-        <text name="rms_ws_levels_visual_codes" text="Visiva e codici"/>
-        <text name="rms_ws_levels_visual" text="Visiva"/>
-        <text name="rms_ws_levels_visual_circuits" text="Visiva e circuiti"/>
-        <text name="rms_ws_quote_included" text="Inclusa"/>
-        <text name="rms_ws_levels_every_level" text="A ogni livello: radiatore pulito e ingrassaggio."/>
-        <text name="rms_ws_quality_part_wear" text="Usura del ricambio"/>
-        <text name="rms_ws_quality_factory_kept" text="Garanzia di fabbrica mantenuta"/>
-        <text name="rms_ws_quality_factory_lost" text="Garanzia di fabbrica persa"/>
-        <text name="rms_ws_quality_filters_sound" text="Filtri senza difetti"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Filtro a volte difettoso"/>
-        <text name="rms_ws_quality_filter_often" text="Filtro difettoso più spesso"/>
-        <text name="rms_ws_quality_reference" text="Prezzo di riferimento"/>
-        <text name="rms_ws_quality_donor" text="Smontato da una macchina da %d h"/>
-        <text name="rms_ws_quality_donors" text="Smontati da macchine da %d a %d h"/>
-        <text name="rms_ws_quality_new_part" text="Ricambio nuovo"/>
-        <text name="rms_ws_quality_used_warranty" text="Garanzia di 3 mesi"/>
-        <text name="rms_ws_quality_partial_warranty" text="Garanzia parziale"/>
-        <text name="rms_ws_quality_no_warranty" text="Senza garanzia"/>
-        <text name="rms_ws_quality_oem_warranty" text="Garanzia di 12 mesi"/>
-        <text name="rms_ws_quality_factory_warranty" text="Garanzia di fabbrica"/>
-        <text name="rms_ws_quality_part_warranty" text="Garanzia ancora %d mesi"/>
-        <text name="rms_ws_quality_delta" text="%s sull'originale"/>
-        <text name="rms_ws_repair_row_faults" text="Guasti trattati"/>
-        <text name="rms_ws_repair_row_faults_detail" text="Tra quelli spuntati"/>
-        <text name="rms_ws_repair_faults_all" text="Tutti"/>
-        <text name="rms_ws_table_count" text="%s su %s"/>
-        <text name="rms_ws_repair_row_fault" text="Guasto"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Dopo l'intervento"/>
-        <text name="rms_ws_repair_fault_returns" text="Ritorna"/>
-        <text name="rms_ws_repair_fault_removed" text="Eliminato"/>
-        <text name="rms_ws_repair_row_part" text="Pezzo guasto"/>
-        <text name="rms_ws_repair_row_part_detail" text="Origine del guasto"/>
-        <text name="rms_ws_repair_part_replaced" text="Sostituito"/>
-        <text name="rms_ws_repair_row_quality" text="Qualità dei ricambi"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Scelta sulle schede qui sotto"/>
-        <text name="rms_ws_repair_quality_choice" text="A scelta"/>
-        <text name="rms_ws_warranty_title" text="Garanzia"/>
-        <text name="rms_ws_quote_warranty_label" text="Garanzia:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Garanzia di fabbrica:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Garanzia del ricambio:"/>
-        <text name="rms_ws_quote_warranty_covered" text="coperta"/>
-        <text name="rms_ws_quote_warranty_used" text="solo il ricambio coperto"/>
-        <text name="rms_ws_quote_warranty_expired" text="scaduta"/>
-        <text name="rms_ws_quote_warranty_own" text="non coperta nell'officina propria"/>
-        <text name="rms_ws_quote_warranty_lease" text="non coperta nel noleggio"/>
-        <text name="rms_ws_quote_warranty_remapped" text="persa, motore rimappato"/>
-        <text name="rms_ws_quote_warranty_refused" text="rifiutata, %s"/>
-        <text name="rms_ws_warranty_covered" text="Valida"/>
-        <text name="rms_ws_warranty_not_covered" text="Non valida"/>
-        <text name="rms_ws_warranty_terms" text="Fabbrica: %d mesi o %s h"/>
-        <text name="rms_ws_warranty_refused" text="Rifiutata: %s"/>
-        <text name="rms_ws_badge_warranty" text="Garanzia"/>
+        <text name="rms_garage_levels_recommended_for" text="Consigliato per questa macchina"/>
+        <text name="rms_garage_levels_interval" text="Ogni %s"/>
+        <text name="rms_garage_levels_every_service" text="A ogni tagliando"/>
+        <text name="rms_garage_levels_one_service_in" text="1 tagliando su %d"/>
+        <text name="rms_garage_levels_duration" text="%s h %s min"/>
+        <text name="rms_garage_levels_duration_hours" text="%s h"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s min"/>
+        <text name="rms_garage_levels_drain" text="Cambio"/>
+        <text name="rms_garage_levels_top_up" text="Rabbocco"/>
+        <text name="rms_garage_levels_blown" text="Soffiato"/>
+        <text name="rms_garage_levels_new" text="Nuovo"/>
+        <text name="rms_garage_levels_new_plural" text="Nuovi"/>
+        <text name="rms_garage_levels_new_adblue" text="Nuovi + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Filtri"/>
+        <text name="rms_garage_levels_filters_all" text="Olio, carburante e idraulico"/>
+        <text name="rms_garage_levels_filters_engine" text="Olio e carburante"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Olio, carburante, trasmissione e idraulico"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Olio, carburante e trasmissione"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Idraulico"/>
+        <text name="rms_garage_levels_checks" text="Regolazioni e controlli"/>
+        <text name="rms_garage_levels_checks_detail" text="Valvole, iniettori, termostato"/>
+        <text name="rms_garage_levels_checks_done" text="Eseguiti"/>
+        <text name="rms_garage_levels_fault_search" text="Ricerca guasti"/>
+        <text name="rms_garage_levels_fault_search_detail" text="Ciò che si vede e i codici di errore"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="Ciò che si vede, senza i codici di errore"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="Ciò che si vede e i circuiti elettrici"/>
+        <text name="rms_garage_levels_visual_codes" text="Visiva e codici"/>
+        <text name="rms_garage_levels_visual" text="Visiva"/>
+        <text name="rms_garage_levels_visual_circuits" text="Visiva e circuiti"/>
+        <text name="rms_garage_quote_included" text="Inclusa"/>
+        <text name="rms_garage_levels_every_level" text="A ogni livello: radiatore pulito e ingrassaggio."/>
+        <text name="rms_garage_quality_part_wear" text="Usura del ricambio"/>
+        <text name="rms_garage_quality_factory_kept" text="Garanzia di fabbrica mantenuta"/>
+        <text name="rms_garage_quality_factory_lost" text="Garanzia di fabbrica persa"/>
+        <text name="rms_garage_quality_filters_sound" text="Filtri senza difetti"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Filtro a volte difettoso"/>
+        <text name="rms_garage_quality_filter_often" text="Filtro difettoso più spesso"/>
+        <text name="rms_garage_quality_reference" text="Prezzo di riferimento"/>
+        <text name="rms_garage_quality_donor" text="Smontato da una macchina da %d h"/>
+        <text name="rms_garage_quality_donors" text="Smontati da macchine da %d a %d h"/>
+        <text name="rms_garage_quality_new_part" text="Ricambio nuovo"/>
+        <text name="rms_garage_quality_used_warranty" text="Garanzia di 3 mesi"/>
+        <text name="rms_garage_quality_partial_warranty" text="Garanzia parziale"/>
+        <text name="rms_garage_quality_no_warranty" text="Senza garanzia"/>
+        <text name="rms_garage_quality_oem_warranty" text="Garanzia di 12 mesi"/>
+        <text name="rms_garage_quality_factory_warranty" text="Garanzia di fabbrica"/>
+        <text name="rms_garage_quality_part_warranty" text="Garanzia ancora %d mesi"/>
+        <text name="rms_garage_quality_delta" text="%s sull'originale"/>
+        <text name="rms_garage_repair_row_faults" text="Guasti trattati"/>
+        <text name="rms_garage_repair_row_faults_detail" text="Tra quelli spuntati"/>
+        <text name="rms_garage_repair_faults_all" text="Tutti"/>
+        <text name="rms_garage_table_count" text="%s su %s"/>
+        <text name="rms_garage_repair_row_fault" text="Guasto"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Dopo l'intervento"/>
+        <text name="rms_garage_repair_fault_returns" text="Ritorna"/>
+        <text name="rms_garage_repair_fault_removed" text="Eliminato"/>
+        <text name="rms_garage_repair_row_part" text="Pezzo guasto"/>
+        <text name="rms_garage_repair_row_part_detail" text="Origine del guasto"/>
+        <text name="rms_garage_repair_part_replaced" text="Sostituito"/>
+        <text name="rms_garage_repair_row_quality" text="Qualità dei ricambi"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Scelta sulle schede qui sotto"/>
+        <text name="rms_garage_repair_quality_choice" text="A scelta"/>
+        <text name="rms_garage_warranty_title" text="Garanzia"/>
+        <text name="rms_garage_quote_warranty_label" text="Garanzia:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Garanzia di fabbrica:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Garanzia del ricambio:"/>
+        <text name="rms_garage_quote_warranty_covered" text="coperta"/>
+        <text name="rms_garage_quote_warranty_used" text="solo il ricambio coperto"/>
+        <text name="rms_garage_quote_warranty_expired" text="scaduta"/>
+        <text name="rms_garage_quote_warranty_own" text="non coperta nell'officina propria"/>
+        <text name="rms_garage_quote_warranty_lease" text="non coperta nel noleggio"/>
+        <text name="rms_garage_quote_warranty_remapped" text="persa, motore rimappato"/>
+        <text name="rms_garage_quote_warranty_refused" text="rifiutata, %s"/>
+        <text name="rms_garage_warranty_covered" text="Valida"/>
+        <text name="rms_garage_warranty_not_covered" text="Non valida"/>
+        <text name="rms_garage_warranty_terms" text="Fabbrica: %d mesi o %s h"/>
+        <text name="rms_garage_warranty_refused" text="Rifiutata: %s"/>
+        <text name="rms_garage_badge_warranty" text="Garanzia"/>
         <text name="rms_warranty_base" text="%d mesi o %s h (inclusa)"/>
         <text name="rms_warranty_extension" text="%d mesi o %s h"/>
         <text name="rms_warranty_partial" text="Parzialmente coperta"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="ricambio usato"/>
         <text name="rms_warranty_imposed" text="Riparazione Standard con ricambi originali"/>
         <text name="rms_warranty_partial_imposed" text="Guasto coperto riparato in Standard, con ricambi originali"/>
-        <text name="rms_ws_overhaul_row_systems" text="Sistemi trattati"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Ripristinati"/>
-        <text name="rms_ws_overhaul_systems_one" text="A scelta"/>
-        <text name="rms_ws_overhaul_systems_all" text="Tutti"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d sistemi"/>
-        <text name="rms_ws_overhaul_note_renewed" text="I sistemi in grigio sono già come nuovi."/>
-        <text name="rms_ws_overhaul_row_condition" text="Stato dopo la revisione"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Tutti i componenti nuovi"/>
-        <text name="rms_ws_overhaul_row_faults" text="Guasti"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Identificati o no"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Riparati"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Fluidi"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Scarico e riempimento"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Tutti"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Il suo circuito"/>
-        <text name="rms_ws_overhaul_filters_both" text="Carburante e idraulico"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Carburante"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Carburante, trasmissione e idraulico"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Carburante e trasmissione"/>
-        <text name="rms_ws_paint_row_extent" text="Danni riparati"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Parte della vernice danneggiata"/>
-        <text name="rms_ws_paint_extent_up_to" text="Fino al %s"/>
-        <text name="rms_ws_paint_extent_all" text="Tutti"/>
-        <text name="rms_ws_paint_row_colors" text="Colori"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Disponibili per questo veicolo"/>
-        <text name="rms_ws_paint_colors_kept" text="Mantenuti"/>
-        <text name="rms_ws_paint_colors_choice" text="A scelta"/>
-        <text name="rms_ws_paint_row_workshop" text="Officina"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Dove si esegue"/>
-        <text name="rms_ws_inspection_mechanical" text="Guasti meccanici"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Esame visivo e prova delle funzioni"/>
-        <text name="rms_ws_inspection_electronic" text="Guasti elettronici"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Codici di errore letti con lo strumento di diagnosi"/>
-        <text name="rms_ws_inspection_electrical" text="Guasti elettrici"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Circuiti controllati con il multimetro"/>
-        <text name="rms_ws_inspection_dormant" text="Difetti latenti"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Pezzo difettoso, riparazione provvisoria"/>
-        <text name="rms_ws_inspection_report" text="Rapporto"/>
-        <text name="rms_ws_inspection_report_detail" text="Stato della macchina e di ogni sistema"/>
-        <text name="rms_ws_inspection_risk_detail" text="In base a prove e misure"/>
-        <text name="rms_ws_inspection_ratings" text="Giudizi"/>
-        <text name="rms_ws_inspection_measures" text="Misure"/>
-        <text name="rms_ws_inspection_assessed" text="Valutato"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Una manutenzione identifica solo ciò che si vede e ciò che controlla."/>
-        <text name="rms_ws_quote_title" text="Dettaglio del preventivo"/>
-        <text name="rms_ws_quote_empty_title" text="Il tuo preventivo apparirà qui"/>
-        <text name="rms_ws_quote_empty_text" text="Scegli un intervento dall'elenco"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Nessun preventivo per ora"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Scegli un altro intervento dall'elenco"/>
-        <text name="rms_ws_repair_row_around" text="Ricambi circostanti"/>
-        <text name="rms_ws_repair_row_around_detail" text="Revisione e pezzi usurati"/>
-        <text name="rms_ws_repair_around_count" text="%d sostituiti"/>
-        <text name="rms_ws_repair_around_none" text="Nessuno"/>
-        <text name="rms_ws_quote_labour" text="Manodopera · %s h"/>
-        <text name="rms_ws_quote_call_out" text="Diritto di uscita"/>
-        <text name="rms_ws_quote_parts_fault" text="Ricambi del guasto · %s"/>
-        <text name="rms_ws_quote_preventive" text="Sostituzione preventiva · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Revisione del motore · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Revisione della testata · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Pezzi usurati · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Garanzia di fabbrica"/>
-        <text name="rms_ws_quote_cover_part" text="Garanzia del ricambio"/>
-        <text name="rms_ws_quote_cover_used" text="Garanzia del ricambio usato"/>
-        <text name="rms_ws_quote_cover_full" text="Manodopera e ricambi coperti"/>
-        <text name="rms_ws_quote_cover_part_only" text="Solo il ricambio, la manodopera resta a carico"/>
-        <text name="rms_ws_quote_filters" text="Filtri · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Pezzi usurati · ultima ispezione completa"/>
-        <text name="rms_ws_quote_oil_filter" text="Filtro dell'olio"/>
+        <text name="rms_garage_overhaul_row_systems" text="Sistemi trattati"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Ripristinati"/>
+        <text name="rms_garage_overhaul_systems_one" text="A scelta"/>
+        <text name="rms_garage_overhaul_systems_all" text="Tutti"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d sistemi"/>
+        <text name="rms_garage_overhaul_note_renewed" text="I sistemi in grigio sono già come nuovi."/>
+        <text name="rms_garage_overhaul_row_condition" text="Stato dopo la revisione"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Tutti i componenti nuovi"/>
+        <text name="rms_garage_overhaul_row_faults" text="Guasti"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Identificati o no"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Riparati"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Fluidi"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Scarico e riempimento"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Tutti"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Il suo circuito"/>
+        <text name="rms_garage_overhaul_filters_both" text="Carburante e idraulico"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Carburante"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Carburante, trasmissione e idraulico"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Carburante e trasmissione"/>
+        <text name="rms_garage_paint_row_extent" text="Danni riparati"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Parte della vernice danneggiata"/>
+        <text name="rms_garage_paint_extent_up_to" text="Fino al %s"/>
+        <text name="rms_garage_paint_extent_all" text="Tutti"/>
+        <text name="rms_garage_paint_row_colors" text="Colori"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Disponibili per questa macchina"/>
+        <text name="rms_garage_paint_colors_kept" text="Mantenuti"/>
+        <text name="rms_garage_paint_colors_choice" text="A scelta"/>
+        <text name="rms_garage_paint_row_workshop" text="Officina"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Dove si esegue"/>
+        <text name="rms_garage_inspection_mechanical" text="Guasti meccanici"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Esame visivo e prova delle funzioni"/>
+        <text name="rms_garage_inspection_electronic" text="Guasti elettronici"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Codici di errore letti con lo strumento di diagnosi"/>
+        <text name="rms_garage_inspection_electrical" text="Guasti elettrici"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Circuiti controllati con il multimetro"/>
+        <text name="rms_garage_inspection_dormant" text="Difetti nascosti"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Pezzo difettoso, riparazione provvisoria"/>
+        <text name="rms_garage_inspection_report" text="Rapporto"/>
+        <text name="rms_garage_inspection_report_detail" text="Stato della macchina e di ogni sistema"/>
+        <text name="rms_garage_inspection_risk_detail" text="In base a prove e misure"/>
+        <text name="rms_garage_inspection_ratings" text="Giudizi"/>
+        <text name="rms_garage_inspection_measures" text="Misure"/>
+        <text name="rms_garage_inspection_assessed" text="Valutato"/>
+        <text name="rms_garage_inspection_maintenance_note" text="Una manutenzione identifica solo ciò che si vede e ciò che controlla."/>
+        <text name="rms_garage_quote_title" text="Dettaglio del preventivo"/>
+        <text name="rms_garage_quote_empty_title" text="Il tuo preventivo apparirà qui"/>
+        <text name="rms_garage_quote_empty_text" text="Scegli un intervento dall'elenco"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Nessun preventivo per ora"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Scegli un altro intervento dall'elenco"/>
+        <text name="rms_garage_repair_row_around" text="Ricambi circostanti"/>
+        <text name="rms_garage_repair_row_around_detail" text="Revisione e pezzi usurati"/>
+        <text name="rms_garage_repair_around_count" text="%d sostituiti"/>
+        <text name="rms_garage_repair_around_none" text="Nessuno"/>
+        <text name="rms_garage_quote_labour" text="Manodopera · %s h"/>
+        <text name="rms_garage_quote_call_out" text="Diritto di uscita"/>
+        <text name="rms_garage_quote_parts_fault" text="Ricambi del guasto · %s"/>
+        <text name="rms_garage_quote_preventive" text="Sostituzione preventiva · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Revisione del motore · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Revisione della testata · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Pezzi usurati · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Garanzia di fabbrica"/>
+        <text name="rms_garage_quote_cover_part" text="Garanzia del ricambio"/>
+        <text name="rms_garage_quote_cover_used" text="Garanzia del ricambio usato"/>
+        <text name="rms_garage_quote_cover_full" text="Manodopera e ricambi coperti"/>
+        <text name="rms_garage_quote_cover_part_only" text="Solo il ricambio, la manodopera resta a carico"/>
+        <text name="rms_garage_quote_filters" text="Filtri · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Pezzi usurati · ultima ispezione completa"/>
+        <text name="rms_garage_quote_oil_filter" text="Filtro dell'olio"/>
         <text name="rms_bodywork_touchup" text="Ritocchi"/>
         <text name="rms_bodywork_full" text="Riverniciatura completa"/>
-        <text name="rms_bodywork_colors_title" text="Colori del veicolo"/>
+        <text name="rms_bodywork_colors_title" text="Colori della macchina"/>
         <text name="rms_bodywork_wear" text="Danni alla vernice"/>
         <text name="rms_bodywork_unavailable" text="Non disponibile"/>
-        <text name="rms_bodywork_ineligible" text="Intervento non disponibile per questo veicolo o in questa officina"/>
+        <text name="rms_bodywork_ineligible" text="Questa macchina non può essere riverniciata"/>
         <text name="rms_bodywork_no_wear" text="Nessun danno alla vernice da riparare"/>
         <text name="rms_bodywork_wear_limit" text="Ritocchi disponibili fino al 30% di danni alla vernice"/>
-        <text name="rms_bodywork_no_colors" text="Questo veicolo non offre colori selezionabili. I colori attuali vengono mantenuti."/>
+        <text name="rms_bodywork_no_colors" text="Nessun altro colore per questa macchina: tiene i suoi."/>
         <text name="rms_bodywork_dealer_only" text="La riverniciatura completa si esegue dal concessionario"/>
         <text name="rms_remap_option" text="Rimappatura"/>
         <text name="rms_remap_restore" text="Ritorno all&apos;originale"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Non ritorna con il software originale"/>
         <text name="rms_remap_free" text="Gratuito"/>
         <text name="rms_remap_unavailable" text="Rimappatura non disponibile"/>
-        <text name="rms_ws_overhaul_unavailable" text="Revisione meccanica non disponibile"/>
+        <text name="rms_garage_overhaul_unavailable" text="Revisione meccanica non disponibile"/>
         <text name="rms_remap_refusal_top" text="Già il motore più potente della gamma: solo un preparatore va oltre, nell'officina della fattoria o mobile."/>
         <text name="rms_remap_refusal_restore_tuner" text="Rimappato da un preparatore: solo lui lo riporta all'originale, nell'officina della fattoria o mobile."/>
         <text name="rms_remap_refusal_restore_dealer" text="Rimappato dal concessionario: solo lui lo riporta all'originale."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="Non si può rimappare una macchina a noleggio."/>
         <text name="rms_remap_refusal_not_eligible" text="Questo motore non ha una centralina riprogrammabile."/>
         <text name="rms_remap_confirm_title" text="Rimappare il motore?"/>
-        <text name="rms_remap_confirm_format" text="%s: niente guida né lavoro per %s."/>
+        <text name="rms_remap_confirm_format" text="%s: ferma per %s."/>
         <text name="rms_remap_confirm_warranty" text="La garanzia sarà persa per sempre, anche tornando all&apos;originale."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Rapporto di ispezione"/>
-        <text name="rms_report_vehicle_specs_title" text="Specifiche del veicolo"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Corrente massima dell'alternatore"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Carica della batteria"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Capacità della batteria"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Carica della batteria di servizio"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="Carica della batteria a 24 V"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Capacità della batteria di servizio"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="Capacità della batteria a 24 V"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Capacità della batteria di trazione"/>
-        <text name="rms_report_detected_breakdowns_title" text="Guasti rilevati"/>
-        <text name="rms_report_breakdowns_worn_title" text="Guasti e pezzi usurati"/>
-        <text name="rms_report_no_breakdowns_worn" text="Nessun guasto né pezzo usurato"/>
-        <text name="rms_report_worn_part_risk" text="Rischio ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Regolazione: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Sostituzione preventiva in officina"/>
-        <text name="rms_report_overall_assessment_title" text="Valutazione generale dello stato"/>
-        <text name="rms_report_recommendations_title" text="Conclusioni e raccomandazioni"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Rilevati guasti attivi. Si consiglia la riparazione standard di tutti i guasti attivi."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Rilevati materiali di consumo difettosi. Ripetere la manutenzione per sostituirli."/>
-        <text name="rms_report_recommendation_defective_parts" text="Rilevati ricambi difettosi: %s. Si consiglia la sostituzione preventiva per evitare un guasto improvviso."/>
-        <text name="rms_report_recommendation_quick_fix" text="Rilevate riparazioni provvisorie: %s. Si consiglia una sostituzione standard il prima possibile."/>
-        <text name="rms_report_recommendation_service_due" text="La manutenzione si avvicina. Programmarla."/>
-        <text name="rms_report_recommendation_service_urgent" text="L'intervallo di manutenzione è stato superato. Eseguire la manutenzione senza indugio."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Rilevato degrado critico nel sistema %s. Far revisionare questo sistema."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Rischio di guasto aumentato nel sistema %s. Il tagliando %s ne rifà le regolazioni e lo riduce."/>
-        <text name="rms_report_recommendation_overhaul" text="Rilevato degrado dei componenti principali. Eseguire una revisione."/>
-        <text name="rms_report_recommendation_operating_conditions" text="La macchina si è usurata più rapidamente del normale. Vedere le cause in questo rapporto."/>
-        <text name="rms_report_recommendation_all_ok" text="Nessuna raccomandazione particolare. Il veicolo è in condizioni operative."/>
-        <text name="rms_report_state_not_available" text="N/D"/>
-        <text name="rms_report_risk_low" text="Basso"/>
-        <text name="rms_report_risk_moderate" text="Moderato"/>
-        <text name="rms_report_risk_high" text="Alto"/>
-        <text name="rms_report_system_condition_title" text="Stato del sistema"/>
-        <text name="rms_report_breakdown_risk_title" text="Rischio di guasto"/>
-        <text name="rms_report_wear_title" text="Usura rispetto al normale"/>
-        <text name="rms_report_wear_normal" text="Normale"/>
-        <text name="rms_report_wear_no_cause" text="Nessuna causa rilevante"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="Sovraccarico di trazione"/>
-        <text name="rms_report_wear_heavy_lift" text="Sollevamento di carichi pesanti"/>
-        <text name="rms_report_wear_hydraulic_use" text="Idraulica in funzione"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Olio idraulico freddo"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Surriscaldamento dell'olio idraulico"/>
-        <text name="rms_report_wear_vibration" text="Vibrazioni"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Filtro idraulico intasato"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Filtro del carburante intasato"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Filtro della trasmissione ostruito"/>
-        <text name="rms_report_wear_braking" text="Frenata a pieno carico"/>
-        <text name="rms_report_wear_terrain_impact" text="Urti del terreno"/>
-        <text name="rms_report_wear_cold_fuel" text="Carburante freddo"/>
-        <text name="rms_report_wear_full_injection" text="Iniezione a pieno carico"/>
-        <text name="rms_report_wear_deep_discharge" text="Batteria scarica a fondo"/>
-        <text name="rms_report_wear_battery_heat" text="Surriscaldamento della batteria"/>
-        <text name="rms_report_wear_lubrication" text="Ingrassaggio in ritardo"/>
-        <text name="rms_report_wear_pto_overload" text="Sovraccarico della PTO"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Angolo del cardano"/>
-        <text name="rms_report_wear_harvest_overload" text="Sovraccarico della raccolta"/>
-        <text name="rms_report_wear_harvest_flow" text="Flusso di granella elevato"/>
-        <text name="rms_report_wear_harvest_straw" text="Trinciapaglia sovraccarico"/>
-        <text name="rms_report_wear_harvest_stones" text="Sassi"/>
-        <text name="rms_report_wear_harvest_rice" text="Raccolta del riso"/>
-        <text name="rms_report_wear_harvest_wet" text="Raccolto umido"/>
-        <text name="rms_report_wear_header_starts" text="Avviamenti della testata"/>
-        <text name="rms_report_wear_service_overdue" text="Intervallo di manutenzione scaduto"/>
-        <text name="rms_report_wear_engine_overload" text="Sovraccarico del motore"/>
-        <text name="rms_report_wear_cold_engine" text="Motore freddo"/>
-        <text name="rms_report_wear_engine_overheat" text="Surriscaldamento del motore"/>
-        <text name="rms_report_wear_lugging" text="Motore sotto sforzo a basso regime"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Sollecitazione della trasmissione"/>
-        <text name="rms_report_wear_cold_oil" text="Olio della trasmissione freddo"/>
-        <text name="rms_report_wear_transmission_overheat" text="Surriscaldamento della trasmissione"/>
-        <text name="rms_report_wear_wet_weather" text="Tempo umido"/>
-        <text name="rms_report_wear_starter_heat" text="Motorino d'avviamento surriscaldato"/>
-        <text name="rms_report_wear_steering" text="Sterzare da fermo"/>
-        <text name="rms_report_wear_park_brake" text="Freno di stazionamento"/>
-        <text name="rms_report_wear_low_fuel" text="Riserva di carburante"/>
-        <text name="rms_report_wear_pto_engagement" text="Innesto della PTO"/>
-        <text name="rms_report_component_title" text="Componente"/>
-        <text name="rms_report_system_condition_transmission" text="Trasmissione"/>
-        <text name="rms_report_system_condition_power" text="Potenza attuale"/>
-        <text name="rms_report_system_condition_brakes" text="Efficienza frenante"/>
-        <text name="rms_report_system_condition_cooling" text="Efficienza di raffreddamento"/>
-        <text name="rms_report_system_condition_consumption" text="Consumo di carburante"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Consumo di energia"/>
-        <text name="rms_report_system_condition_hydraulic" text="Efficienza idraulica"/>
-        <text name="rms_report_transmission_slipping" text="Slittamento"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Cambiata compromessa"/>
-        <text name="rms_report_transmission_shift_delay" text="Ritardo nel cambio marcia"/>
-        <text name="rms_report_transmission_gear_rejection" text="Salto di marcia"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Trasmissione inefficiente"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Rapporto ridotto"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Trasmissione irregolare"/>
-        <text name="rms_report_transmission_failed" text="Guasta"/>
+        <text name="rms_sheet_header_title" text="Esito dell'officina"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Scheda della macchina"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Corrente massima dell'alternatore"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Carica della batteria"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Capacità della batteria"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Carica della batteria di servizio"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="Carica della batteria a 24 V"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Capacità della batteria di servizio"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="Capacità della batteria a 24 V"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Capacità della batteria di trazione"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Guasti trovati"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Guasti e pezzi usurati"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Nessun guasto né pezzo usurato"/>
+        <text name="rms_sheet_worn_part_risk" text="Rischio ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Regolazione: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Sostituzione preventiva in officina"/>
+        <text name="rms_sheet_overall_assessment_title" text="Stato generale della macchina"/>
+        <text name="rms_sheet_recommendations_title" text="Consigli"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Ci sono guasti in attesa: fateli riparare tutti, cambiando i pezzi."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Un filtro montato è difettoso: rifate la manutenzione per cambiarlo."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Pezzi montati da cambiare prima che cedano: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Riparato alla meglio, da rifare cambiando il pezzo: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="La manutenzione si avvicina. Programmarla."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="La manutenzione andava già fatta: non rimandatela oltre."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="Sistema troppo usurato, da revisionare: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Rischio di guasto aumentato nel sistema %s. Il tagliando %s ne rifà le regolazioni e lo riduce."/>
+        <text name="rms_sheet_recommendation_overhaul" text="La macchina è usurata nel suo insieme: fatela revisionare."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="La macchina si è usurata più rapidamente del normale. Vedere le cause in questo rapporto."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Niente da fare: la macchina è pronta per il lavoro."/>
+        <text name="rms_sheet_state_not_available" text="N/D"/>
+        <text name="rms_sheet_risk_low" text="Basso"/>
+        <text name="rms_sheet_risk_moderate" text="Moderato"/>
+        <text name="rms_sheet_risk_high" text="Alto"/>
+        <text name="rms_sheet_system_condition_title" text="Sistema per sistema"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Rischio"/>
+        <text name="rms_sheet_wear_title" text="Usura rispetto al normale"/>
+        <text name="rms_sheet_wear_normal" text="Normale"/>
+        <text name="rms_sheet_wear_no_cause" text="Nessuna causa rilevante"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Sovraccarico di trazione"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Sollevamento di carichi pesanti"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Idraulica in funzione"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Olio idraulico freddo"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Surriscaldamento dell'olio idraulico"/>
+        <text name="rms_sheet_wear_vibration" text="Vibrazioni"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Filtro idraulico intasato"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Filtro del carburante intasato"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Filtro della trasmissione ostruito"/>
+        <text name="rms_sheet_wear_braking" text="Frenata a pieno carico"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Urti del terreno"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Carburante freddo"/>
+        <text name="rms_sheet_wear_full_injection" text="Iniezione a pieno carico"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Batteria scarica a fondo"/>
+        <text name="rms_sheet_wear_battery_heat" text="Surriscaldamento della batteria"/>
+        <text name="rms_sheet_wear_lubrication" text="Ingrassaggio in ritardo"/>
+        <text name="rms_sheet_wear_pto_overload" text="Presa di forza in sovraccarico"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Angolo del cardano"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Sovraccarico della raccolta"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Flusso di granella elevato"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Trinciapaglia sovraccarico"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Sassi"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Raccolta del riso"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Raccolto umido"/>
+        <text name="rms_sheet_wear_header_starts" text="Avviamenti della testata"/>
+        <text name="rms_sheet_wear_service_overdue" text="Manutenzione in ritardo"/>
+        <text name="rms_sheet_wear_engine_overload" text="Sovraccarico del motore"/>
+        <text name="rms_sheet_wear_cold_engine" text="Motore freddo"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Surriscaldamento del motore"/>
+        <text name="rms_sheet_wear_lugging" text="Motore sotto sforzo a basso regime"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Bloccaggio o 4RM su terreno duro"/>
+        <text name="rms_sheet_wear_cold_oil" text="Olio della trasmissione freddo"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Surriscaldamento della trasmissione"/>
+        <text name="rms_sheet_wear_wet_weather" text="Tempo umido"/>
+        <text name="rms_sheet_wear_starter_heat" text="Motorino d'avviamento surriscaldato"/>
+        <text name="rms_sheet_wear_steering" text="Volante girato da fermo"/>
+        <text name="rms_sheet_wear_park_brake" text="Freno di stazionamento"/>
+        <text name="rms_sheet_wear_low_fuel" text="Serbatoio poco pieno"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Frizione della presa di forza"/>
+        <text name="rms_sheet_component_title" text="Componente"/>
+        <text name="rms_sheet_system_condition_transmission" text="Trasmissione"/>
+        <text name="rms_sheet_system_condition_power" text="Potenza disponibile"/>
+        <text name="rms_sheet_system_condition_brakes" text="Frenata"/>
+        <text name="rms_sheet_system_condition_cooling" text="Raffreddamento"/>
+        <text name="rms_sheet_system_condition_consumption" text="Consumo di carburante"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Consumo di energia"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Idraulica"/>
+        <text name="rms_sheet_transmission_slipping" text="Slittamento"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Marce dure da inserire"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Cambiate in ritardo"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Salto di marcia"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Slittamento"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Velocità ridotta"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Strappi"/>
+        <text name="rms_sheet_transmission_failed" text="Guasta"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Pistola ingrassatrice"/>
-        <text name="rms_grease_gun_no_vehicle" text="Nessun veicolo nel raggio di ingrassaggio"/>
-        <text name="rms_grease_gun_function" text="Ingrassa gli ingrassatori delle macchine. Si carica con una cartuccia di grasso."/>
-        <text name="rms_grease_gun_action" text="Ingrassa"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s: ingrassaggio già effettuato"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s non richiede ingrassaggio"/>
-        <text name="rms_grease_gun_load" text="Carica cartuccia"/>
-        <text name="rms_grease_gun_empty" text="Pistola ingrassatrice vuota: carica una cartuccia"/>
-        <text name="rms_grease_gun_not_empty" text="La pistola ingrassatrice contiene ancora grasso"/>
-        <text name="rms_grease_gun_points" text="Ingrassatori da fare: %d"/>
+        <text name="rms_greaser_name" text="Pistola ingrassatrice"/>
+        <text name="rms_greaser_no_vehicle" text="Nessuna macchina davanti alla pistola"/>
+        <text name="rms_greaser_function" text="Ingrassa gli ingrassatori delle macchine. Si carica con una cartuccia di grasso."/>
+        <text name="rms_greaser_action" text="Ingrassa"/>
+        <text name="rms_greaser_already_lubricated" text="%s: ingrassaggio già fatto"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: niente da ingrassare"/>
+        <text name="rms_greaser_load" text="Carica cartuccia"/>
+        <text name="rms_greaser_empty" text="Pistola ingrassatrice vuota: carica una cartuccia"/>
+        <text name="rms_greaser_not_empty" text="La pistola ingrassatrice contiene ancora grasso"/>
+        <text name="rms_greaser_points" text="Ingrassatori da ingrassare: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Cartuccia di grasso"/>
         <text name="rms_grease_cartridge_function" text="Ricarica la pistola ingrassatrice: impugnala e mettiti davanti alla cartuccia."/>
         <text name="rms_grease_cartridge_count" text="Cartucce"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="Soffiatore ad aria compressa"/>
-        <text name="rms_air_blower_no_vehicle" text="Nessun veicolo nel raggio di pulizia"/>
-        <text name="rms_air_blower_function" text="Utilizzato per pulire radiatori e filtri dell'aria"/>
-        <text name="rms_air_blower_action" text="Pulisci radiatore e filtro dell'aria."/>
-        <text name="rms_air_blower_action_radiator" text="Pulisci il radiatore."/>
-        <text name="rms_air_blower_action_air_filter" text="Pulisci il filtro dell'aria."/>
-        <text name="rms_air_blower_action_short" text="Soffia"/>
-        <text name="rms_air_blower_already_clean" text="%s: radiatore e filtro dell'aria sono già puliti"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: il radiatore è pulito. Il filtro dell'aria ha raggiunto il limite della pulizia mediante soffiaggio. L'officina lo sostituisce a partire dal tagliando %s"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s non richiede pulizia"/>
-        <text name="rms_jumper_cables_name" text="Cavi di avviamento"/>
-        <text name="rms_jumper_cables_function" text="Utilizzati per collegare due batterie e avviare un veicolo con la batteria scarica"/>
+        <text name="rms_blower_name" text="Soffiatore ad aria compressa"/>
+        <text name="rms_blower_no_vehicle" text="Nessuna macchina davanti al soffiatore"/>
+        <text name="rms_blower_function" text="Scaccia la polvere da radiatori e filtri dell'aria"/>
+        <text name="rms_blower_action" text="Pulisci radiatore e filtro dell'aria."/>
+        <text name="rms_blower_action_radiator" text="Pulisci il radiatore."/>
+        <text name="rms_blower_action_air_filter" text="Pulisci il filtro dell'aria."/>
+        <text name="rms_blower_action_short" text="Soffia"/>
+        <text name="rms_blower_already_clean" text="%s: radiatore e filtro dell'aria sono già puliti"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: il radiatore è pulito. Il filtro dell'aria è troppo carico: soffiarlo non basta più. L'officina lo sostituisce a partire dalla manutenzione %s"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: niente da soffiare"/>
+        <text name="rms_cables_name" text="Cavi di avviamento"/>
+        <text name="rms_cables_function" text="Uniscono due batterie per avviare una macchina con la batteria a terra"/>
         <text name="rms_tow_bar_name" text="Barra di traino"/>
-        <text name="rms_tow_bar_function" text="La barra di traino permette di trainare un veicolo in panne."/>
-        <text name="rms_jumper_cables_action" text="Cavi di avviamento"/>
-        <text name="rms_jumper_cables_connect" text="Collegare i cavi"/>
-        <text name="rms_jumper_cables_disconnect" text="Scollegare i cavi"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Cavi di avviamento scollegati perché uno dei veicoli ha iniziato a muoversi"/>
-        <text name="rms_jumper_cables_connected" text="Cavi di avviamento collegati a %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Il veicolo non è adatto al collegamento dei cavi di avviamento"/>
-        <text name="rms_jumper_cables_is_too_far" text="Distanza eccessiva tra %s e %s"/>
-        <text name="rms_jumper_cables_reach" text="Cavi di avviamento: ancora %.1f m"/>
-        <text name="rms_jumper_cables_electric_donor" text="Un veicolo elettrico non può essere usato per avviare un motore a combustione"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Un veicolo a 12 V non si collega a un veicolo a 24 V"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Cavi di avviamento già collegati a %s e %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Cavi di avviamento scollegati da %s"/>
+        <text name="rms_tow_bar_function" text="Serve a trainare una macchina in panne."/>
+        <text name="rms_cables_action" text="Cavi di avviamento"/>
+        <text name="rms_cables_connect" text="Collegare i cavi"/>
+        <text name="rms_cables_disconnect" text="Scollegare i cavi"/>
+        <text name="rms_cables_auto_disconnected" text="Una macchina si è mossa: i cavi si sono staccati"/>
+        <text name="rms_cables_connected" text="Pinze attaccate a %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Questa macchina non può ricevere i cavi"/>
+        <text name="rms_cables_is_too_far" text="Cavi troppo corti tra %s e %s"/>
+        <text name="rms_cables_reach" text="Cavi di avviamento: ancora %.1f m"/>
+        <text name="rms_cables_electric_donor" text="Una macchina elettrica non può avviare un motore a combustione"/>
+        <text name="rms_cables_voltage_mismatch" text="Una macchina a 12 V non si collega a una macchina a 24 V"/>
+        <text name="rms_cables_both_already_connected" text="I cavi uniscono già %s e %s"/>
+        <text name="rms_cables_disconnected" text="Pinze staccate da %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Tanica di fluido"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Olio motore, per tutte le macchine, anche con AdBlue e filtro antiparticolato"/>
@@ -694,227 +694,227 @@
         <text name="rms_drum_pump_tank_too_far" text="Avvicina la cisternetta: il tubo misura 4 m"/>
         <text name="rms_drum_pump_required" text="Pompa per fusti necessaria"/>
         <text name="rms_fluid_level_under_gauge" text="Sotto la scala"/>
-        <text name="rms_fluid_circuit_engineOil" text="Olio motore"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Olio motore"/>
         <text name="rms_fluid_circuit_coolant" text="Liquido di raffreddamento"/>
         <text name="rms_fluid_circuit_adBlue" text="Serbatoio AdBlue"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Olio della trasmissione"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Olio idraulico"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Olio della trasmissione"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Olio idraulico"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Olio della trasmissione e idraulico"/>
-        <text name="rms_fluid_hud_engineOil" text="Olio motore"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Olio motore"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Olio trasm./idraul."/>
         <text name="rms_fluid_hud_coolant" text="Liq. raffreddamento"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Fluido incompatibile"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Questo prodotto non è previsto per questo circuito. Contaminerà la miscela e potrà arrivare a triplicare l'usura del motore e aumentarne il riscaldamento. Solo una sostituzione completa del fluido eliminerà la contaminazione. Continuare?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Questo prodotto non è previsto per questo circuito. Contaminerà la miscela e potrà arrivare a triplicare l'usura del sistema di raffreddamento e aumentare il riscaldamento del motore. Solo una sostituzione completa del fluido eliminerà la contaminazione. Continuare?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Questo prodotto non è previsto per questo circuito. Contaminerà la miscela e potrà arrivare a triplicare l'usura della trasmissione e aumentarne il riscaldamento. Solo una sostituzione completa del fluido eliminerà la contaminazione. Continuare?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Questo prodotto non è previsto per questo circuito. Contaminerà la miscela e potrà arrivare a triplicare l'usura dell'impianto idraulico, aumentarne il riscaldamento e rallentarlo. Solo una sostituzione completa del fluido eliminerà la contaminazione. Continuare?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Questo prodotto non è previsto per questo circuito. Contaminerà la miscela e potrà arrivare a triplicare l'usura della trasmissione e dell'impianto idraulico, aumentarne il riscaldamento e rallentare l'impianto idraulico. Solo una sostituzione completa del fluido eliminerà la contaminazione. Continuare?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Questo prodotto non è fatto per questo circuito. Il motore potrà usurarsi fino a tre volte più in fretta e scaldare di più, fino a una sostituzione completa. Continuare?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Questo prodotto non è fatto per questo circuito. Il raffreddamento potrà usurarsi fino a tre volte più in fretta e il motore scaldare di più, fino a una sostituzione completa. Continuare?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Questo prodotto non è fatto per questo circuito. La trasmissione potrà usurarsi fino a tre volte più in fretta e scaldare di più, fino a una sostituzione completa. Continuare?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Questo prodotto non è fatto per questo circuito. L'impianto idraulico potrà usurarsi fino a tre volte più in fretta, scaldare di più e rallentare, fino a una sostituzione completa. Continuare?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Questo prodotto non è fatto per questo circuito. Trasmissione e impianto idraulico potranno usurarsi fino a tre volte più in fretta e scaldare di più, e l'idraulica rallentare, fino a una sostituzione completa. Continuare?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Olio motore non adatto"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Questo motore usa AdBlue o ha un filtro antiparticolato: gli serve un olio fatto per questi sistemi. Con questo olio, il cambio dell'olio arriverà fino a due volte prima. Inoltre un filtro antiparticolato si riempie di cenere 1,5 volte più in fretta. Continuare?"/>
-        <text name="rms_fluid_error_no_circuit" text="Questo veicolo non richiede alcun rabbocco di fluido"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="Questo veicolo non ha un serbatoio AdBlue"/>
-        <text name="rms_fluid_error_motor_running" text="Spegni il motore prima di travasare il fluido"/>
-        <text name="rms_fluid_error_vehicle_moving" text="Il veicolo deve essere fermo"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Questo motore usa AdBlue o ha un filtro antiparticolato: gli serve un olio fatto per loro. Con questo, il cambio dell'olio arriverà fino a due volte prima e un filtro antiparticolato si riempirà di cenere 1,5 volte più in fretta. Continuare?"/>
+        <text name="rms_fluid_error_no_circuit" text="Questa macchina non ha bisogno di rabbocchi"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="Questa macchina non ha un serbatoio AdBlue"/>
+        <text name="rms_fluid_error_motor_running" text="Spegni il motore prima di versare"/>
+        <text name="rms_fluid_error_vehicle_moving" text="La macchina deve essere ferma"/>
         <text name="rms_fluid_error_busy" text="Un altro contenitore sta già riempiendo questo circuito"/>
         <text name="rms_fluid_warranty_covered" text="Fluidi coperti dalla garanzia"/>
         <text name="rms_fluid_lease_covered" text="Fluidi inclusi nel noleggio"/>
         <text name="rms_fluid_stock_required" text="Prelevato dai contenitori nell'area dell'officina"/>
         <text name="rms_fluid_stock_missing" text="Mancano %s nell'area dell'officina"/>
         <text name="rms_fluid_stock_missing_low_ash" text="Mancano %s di olio adatto a questo motore nell'area dell'officina"/>
-        <text name="rms_fluid_refill_work_order" text="Ripristino dei livelli dei fluidi"/>
+        <text name="rms_fluid_refill_work_order" text="Rabbocco dei fluidi"/>
         <text name="rms_fluid_refill_dealer_supply" text="Fornitura inclusa nel preventivo"/>
         <text name="rms_fluid_mode_top_up" text="rabbocco"/>
         <text name="rms_fluid_mode_replace" text="sostituzione"/>
         <text name="rms_fluid_mode_repair" text="rabbocco dopo perdita"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Il veicolo non si trova più nell'area dell'officina."/>
-        <text name="rms_fluid_service_stock_insufficient" text="Nell'area dell'officina non ci sono abbastanza fluidi compatibili."/>
-        <text name="rms_fluid_service_price_unavailable" text="Il prezzo del fluido richiesto non è disponibile."/>
-        <text name="rms_fluid_service_refused" text="L'intervento non può essere avviato nelle condizioni attuali."/>
-        <text name="rms_fluid_service_consumption_failed" text="La prenotazione dei fluidi non è riuscita. L'intervento è stato annullato."/>
+        <text name="rms_fluid_service_workshop_not_found" text="La macchina non è più nell'area dell'officina."/>
+        <text name="rms_fluid_service_stock_insufficient" text="Nell'area dell'officina non c'è abbastanza del fluido giusto."/>
+        <text name="rms_fluid_service_price_unavailable" text="Il prezzo di questo fluido non è disponibile."/>
+        <text name="rms_fluid_service_refused" text="Per ora l'intervento non può iniziare."/>
+        <text name="rms_fluid_service_consumption_failed" text="Non è stato possibile prelevare i fluidi: l'intervento è annullato."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Controlla (tieni)"/>
-        <text name="rms_field_inspection_progress" text="Controllo in corso"/>
-        <text name="rms_field_inspection_cancelled" text="Controllo annullato"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Spegni il motore prima del controllo"/>
-        <text name="rms_inspection_dialog_title" text="Controllo prima della presa di servizio"/>
-        <text name="rms_inspection_section_fluids" text="Fluidi tecnici"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Pulizia e ingrassaggio"/>
-        <text name="rms_inspection_section_additional" text="Note aggiuntive"/>
-        <text name="rms_inspection_verdict_ok_title" text="Pronto per il servizio"/>
-        <text name="rms_inspection_verdict_ok_message" text="Nulla da segnalare, la macchina può entrare in servizio."/>
-        <text name="rms_inspection_verdict_watch_title" text="Da sorvegliare"/>
-        <text name="rms_inspection_verdict_watch_message" text="Uno o più punti richiedono la tua attenzione. La macchina può continuare a lavorare; risolvili oggi."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="La macchina può lavorare. L'officina sostituisce il filtro dell'aria a partire dal tagliando %s."/>
-        <text name="rms_inspection_verdict_stop_title" text="Non utilizzare"/>
-        <text name="rms_inspection_verdict_stop_message" text="Un punto deve essere risolto prima di qualsiasi utilizzo. Non far lavorare la macchina in questo stato."/>
-        <text name="rms_inspection_service_due_in" text="%s tra %s"/>
-        <text name="rms_inspection_service_overdue" text="%s: ritardo di %s"/>
-        <text name="rms_inspection_status_slightly_low" text="Leggermente basso"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Leggermente ostruito"/>
-        <text name="rms_inspection_status_grease_due" text="Da ingrassare"/>
-        <text name="rms_inspection_status_low" text="Basso"/>
-        <text name="rms_inspection_status_very_low" text="Molto basso"/>
-        <text name="rms_inspection_status_critically_low" text="Rabbocco urgente"/>
-        <text name="rms_inspection_status_critically_clogged" text="Totalmente ostruito"/>
-        <text name="rms_inspection_status_dirty" text="Ostruito"/>
-        <text name="rms_inspection_status_grease_late" text="In ritardo"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Fortemente ostruito"/>
-        <text name="rms_inspection_status_not_required" text="Non richiesto"/>
-        <text name="rms_inspection_status_change_overdue" text="Cambio scaduto"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Cambio scaduto da tempo"/>
-        <text name="rms_inspection_status_replacement_due" text="Da sostituire"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="Leggere tracce di liquido di raffreddamento sono visibili vicino ai raccordi del sistema di raffreddamento."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Sono visibili residui di liquido di raffreddamento e il livello è inferiore al normale."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="È visibile una perdita significativa di liquido di raffreddamento attorno al sistema di raffreddamento."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="L'impianto di raffreddamento ha perso gran parte del liquido di raffreddamento e sono visibili tracce marcate."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Il refrigerante passa attraverso la canna crepata verso una camera. La perdita di refrigerante riduce il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Il refrigerante passa attraverso la canna crepata verso una camera. La perdita di refrigerante è notevole e minaccia il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Il refrigerante passa attraverso la canna crepata verso una camera. La perdita di refrigerante compromette gravemente il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Il refrigerante passa attraverso la testata crepata verso l'esterno. La perdita di refrigerante riduce il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Il refrigerante passa attraverso la testata crepata verso l'esterno. La perdita di refrigerante è notevole e minaccia il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Il refrigerante passa attraverso la testata crepata verso l'esterno. La perdita di refrigerante compromette gravemente il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Il refrigerante passa attraverso la guarnizione della testata verso l'esterno. La perdita di refrigerante riduce il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Il refrigerante passa attraverso la guarnizione della testata verso l'esterno. La perdita di refrigerante è notevole e minaccia il raffreddamento."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Il refrigerante passa attraverso la guarnizione della testata verso l'esterno. La perdita di refrigerante compromette gravemente il raffreddamento."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Il refrigerante passa attraverso la tenuta della pompa dell'acqua verso l'esterno. Il livello inizia a scendere."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Il refrigerante passa attraverso la tenuta della pompa dell'acqua verso l'esterno. Il livello scende."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Il refrigerante passa attraverso la tenuta della pompa dell'acqua verso l'esterno. La perdita di refrigerante è notevole e minaccia il raffreddamento."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Il refrigerante passa attraverso la tenuta della pompa dell'acqua verso l'esterno. La perdita di refrigerante compromette gravemente il raffreddamento."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Il refrigerante passa attraverso i tubi danneggiati del radiatore verso l'esterno. Il livello inizia a scendere."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Il refrigerante passa attraverso i tubi danneggiati del radiatore verso l'esterno. Il livello scende."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Il refrigerante passa attraverso i tubi danneggiati del radiatore verso l'esterno. La perdita di refrigerante è notevole e minaccia il raffreddamento."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Il refrigerante passa attraverso i tubi danneggiati del radiatore verso l'esterno. La perdita di refrigerante compromette gravemente il raffreddamento."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="È visibile ossidazione sui collegamenti di potenza o di massa."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="I collegamenti di potenza o di massa sono ossidati e sporchi."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="I collegamenti di potenza o di massa sono fortemente corrosi; il loro isolamento è danneggiato."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="È visibile una lieve pellicola oleosa su un tubo idraulico o un raccordo."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="È visibile olio idraulico che trasuda da un tubo o da un raccordo."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Lungo un tubo sono visibili chiare tracce d'olio idraulico e umidità recente."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="Un tubo idraulico e l'area circostante sono fortemente contaminati dall'olio che fuoriesce."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="La superficie del radiatore è leggermente ostruita."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="Il radiatore è visibilmente ostruito."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="Il radiatore è fortemente ostruito da sporco e detriti."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="Il radiatore è totalmente ostruito da sporco e detriti."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Il filtro dell'aria è leggermente ostruito."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Il filtro dell'aria è visibilmente ostruito."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Il filtro dell'aria è fortemente ostruito da polvere e detriti."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Il filtro dell'aria ha raggiunto il limite della pulizia mediante soffiaggio. L'officina lo sostituisce a partire dal tagliando %s."/>
-        <text name="rms_inspection_hint_unidentified" text="Sintomo di un guasto non identificato: l'officina lo identifica con un'ispezione o una manutenzione."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="Nella zona dell'alternatore sono visibili segni di surriscaldamento e scurimento di alcuni collegamenti."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="Nella zona dell'alternatore e del suo cablaggio sono visibili marcati segni di surriscaldamento e connettori scuriti."/>
-        <text name="rms_inspection_hint_grease_due" text="Ingrassatori da ingrassare: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="Lievi tracce di olio sono visibili attorno al carter della trasmissione."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Gocce di olio sono visibili sotto la trasmissione."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Una perdita di olio evidente è visibile attorno alla trasmissione."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="L'olio cola dal carter della trasmissione e forma una pozza sotto la macchina."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="Compare un leggero gioco in una crociera dell'albero di trasmissione del ponte anteriore."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Una crociera dell'albero di trasmissione del ponte anteriore ha un gioco evidente."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Una crociera dell'albero di trasmissione del ponte anteriore presenta un gioco importante."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Una crociera dell'albero di trasmissione del ponte anteriore è rotta."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="Compare un leggero gioco nel cuscinetto del pignone di un ponte."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="Il cuscinetto del pignone di un ponte ha gioco e produce un rombo."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="L'olio di un ponte contiene scaglie di un cuscinetto."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Un cuscinetto del ponte ha ceduto e la dentatura della coppia conica è segnata."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="Il paraolio di uscita della PDF presenta una leggera umidità."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="Il paraolio di uscita della PDF presenta un trasudamento."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="Il paraolio di uscita della PDF presenta una perdita attiva."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="Il paraolio di uscita della PDF presenta una perdita importante."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="I dischi della frizione della PDF iniziano a incollarsi."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="I dischi della frizione della PDF si incollano: l'attrezzo impiega tempo a fermarsi quando si disattiva la PDF."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="La prova di frenata rivela una lieve tendenza a tirare da un lato."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Il pedale del freno affonda leggermente più del solito."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="La frenata rimane nettamente disuguale tra i due lati."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Il pedale del freno diventa spugnoso e affonda di più."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Il veicolo tira nettamente da un lato quando si azionano i freni."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Il pedale arriva quasi al pavimento prima che il veicolo rallenti."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="La tendenza a tirare in frenata è forte e persistente."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Il pedale affonda senza resistenza e la pressione frenante è quasi nulla."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="Il rimorchio rallenta meno del trattore in frenata."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="La frenata del rimorchio è nettamente ridotta."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="Il rimorchio reagisce appena quando il trattore frena."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="Il rimorchio non frena più quando il trattore frena."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="Compare un lieve gioco nel perno del fuso a snodo di una ruota sterzante."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="Il gioco nel perno del fuso a snodo di una ruota sterzante è percepibile."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="Il perno del fuso a snodo di una ruota sterzante presenta un gioco importante."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="Il gioco nel perno compromette la guida della ruota."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="In sterzata, le ruote rispondono al volante con un lieve ritardo."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Il volante gira, ma le ruote seguono con un ritardo percepibile."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="Le ruote seguono male il volante durante la sterzata."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Il volante gira senza che le ruote lo seguano correttamente."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="Il cilindro mantiene un po' meno bene la direzione."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="La direzione devia maggiormente tenendo fermo il volante."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="Il cilindro lascia deviare nettamente il veicolo."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="Lo sterzo non mantiene più la rotta: la deviazione è forte."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="Compare una lieve traccia d'olio sullo stelo del cilindro dello sterzo."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="Il paraolio dello stelo del cilindro dello sterzo trasuda."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="Il cilindro dello sterzo perde nettamente olio dal paraolio dello stelo."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="L'olio idraulico fuoriesce dal paraolio dello stelo del cilindro dello sterzo."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="Un rullo o una ruota folle gira con un lieve rumore o una resistenza insolita."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="Un rullo o una ruota folle gira con difficoltà e diventa rumoroso."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="La rotazione di un rullo o di una ruota folle presenta una forte resistenza."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="Un rullo o una ruota folle è grippato e frena il movimento del cingolo."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="La tensione del cingolo appare leggermente irregolare."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="Il cingolo appare allentato, con una tensione visibilmente irregolare."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="Il cingolo presenta un evidente cedimento, e la tensione appare gravemente compromessa."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="L'ispezione rileva un inizio di usura dei perni e delle boccole delle articolazioni del caricatore."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="L'ispezione rileva un gioco percepibile nei perni e nelle boccole delle articolazioni del caricatore."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="L'ispezione rileva un gioco importante nei perni e nelle boccole delle articolazioni del caricatore."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="L'ispezione rileva un gioco molto importante nei perni e nelle boccole delle articolazioni del caricatore."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="L'ispezione rileva un inizio di usura dei perni e delle boccole del montante."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="L'ispezione rileva un gioco percepibile nei perni e nelle boccole del montante."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="L'ispezione rileva un gioco importante nei perni e nelle boccole del montante."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="L'ispezione rileva un gioco molto importante nei perni e nelle boccole del montante."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="L'ispezione rileva un inizio di usura dei perni e delle boccole del braccio."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="L'ispezione rileva un gioco percepibile nei perni e nelle boccole del braccio."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="L'ispezione rileva un gioco importante nei perni e nelle boccole del braccio."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="L'ispezione rileva un gioco molto importante nei perni e nelle boccole del braccio."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="L'ispezione rileva un inizio di usura dei perni e delle boccole del braccio di desilamento."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="L'ispezione rileva un gioco percepibile nei perni e nelle boccole del braccio di desilamento."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="L'ispezione rileva un gioco importante nei perni e nelle boccole del braccio di desilamento."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="L'ispezione rileva un gioco molto importante nei perni e nelle boccole del braccio di desilamento."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="L'ispezione rileva un inizio di usura dei perni e delle boccole del braccio della lama."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="L'ispezione rileva un gioco percepibile nei perni e nelle boccole del braccio della lama."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="L'ispezione rileva un gioco importante nei perni e nelle boccole del braccio della lama."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="L'ispezione rileva un gioco molto importante nei perni e nelle boccole del braccio della lama."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="Un ammortizzatore della cabina presenta una leggera umidità."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="Un ammortizzatore della cabina presenta un trasudamento."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="Un ammortizzatore della cabina presenta una perdita attiva."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="Un ammortizzatore della cabina presenta una perdita importante e si è svuotato."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="Nella zona del turbocompressore sono visibili tracce oleose e collegamenti scuriti."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="Nella zona del turbocompressore sono visibili forti tracce oleose, collegamenti scuriti e segni di fuliggine."/>
-        <text name="rms_inspection_hint_fluid_low" text="Sotto il contrassegno MIN: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Livello molto basso: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Rabbocca con la tanica o in concessionaria."/>
-        <text name="rms_inspection_hint_service_engine" text="Il cambio dell'olio motore è scaduto: l'olio usurato accelera l'usura del motore e dell'iniezione. Ogni tagliando lo esegue insieme ai suoi filtri."/>
-        <text name="rms_inspection_hint_service_transmission" text="Il cambio dell'olio della trasmissione è scaduto: l'olio usurato accelera l'usura di tutto ciò che lubrifica. Il tagliando consigliato in officina lo esegue insieme al suo filtro."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Il cambio dell'olio idraulico è scaduto: l'olio usurato accelera l'usura dell'impianto idraulico. Il tagliando consigliato in officina lo esegue insieme al suo filtro."/>
-        <text name="rms_inspection_hint_service_coolant" text="Il liquido di raffreddamento va sostituito: usurato, accelera l'usura del sistema di raffreddamento. Il tagliando consigliato in officina lo sostituisce."/>
-        <text name="rms_inspection_radiator" text="Radiatore"/>
-        <text name="rms_inspection_air_filter" text="Filtro dell'aria"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Nessun sintomo sospetto rilevato"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Controlla (tieni)"/>
+        <text name="rms_footcheck_run_progress" text="Controllo in corso"/>
+        <text name="rms_footcheck_run_cancelled" text="Controllo annullato"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Spegni il motore prima del controllo"/>
+        <text name="rms_footcheck_dialog_title" text="Controllo prima della presa di servizio"/>
+        <text name="rms_footcheck_section_fluids" text="Livelli"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Pulizia e ingrassaggio"/>
+        <text name="rms_footcheck_section_additional" text="Osservazioni"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Pronto per il servizio"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Nulla da segnalare, la macchina può entrare in servizio."/>
+        <text name="rms_footcheck_verdict_watch_title" text="Da sorvegliare"/>
+        <text name="rms_footcheck_verdict_watch_message" text="La macchina può lavorare, ma sistema oggi i punti segnalati."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="La macchina può lavorare. L'officina sostituisce il filtro dell'aria a partire dal tagliando %s."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Non utilizzare"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Non far lavorare la macchina prima di aver sistemato i punti segnalati."/>
+        <text name="rms_footcheck_service_due_in" text="%s tra %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s: ritardo di %s"/>
+        <text name="rms_footcheck_status_slightly_low" text="Un po' basso"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Un po' sporco"/>
+        <text name="rms_footcheck_status_grease_due" text="Da ingrassare"/>
+        <text name="rms_footcheck_status_low" text="Basso"/>
+        <text name="rms_footcheck_status_very_low" text="Molto basso"/>
+        <text name="rms_footcheck_status_critically_low" text="Rabbocco urgente"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Quasi intasato"/>
+        <text name="rms_footcheck_status_dirty" text="Sporco"/>
+        <text name="rms_footcheck_status_grease_late" text="In ritardo"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Molto sporco"/>
+        <text name="rms_footcheck_status_not_required" text="Niente da fare"/>
+        <text name="rms_footcheck_status_change_overdue" text="Cambio in ritardo"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Cambio molto in ritardo"/>
+        <text name="rms_footcheck_status_replacement_due" text="Da sostituire"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="Un po' di liquido di raffreddamento trasuda dai raccordi del circuito e il suo livello inizia a calare."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Liquido di raffreddamento gocciola dai raccordi del circuito e il suo livello cala."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Liquido di raffreddamento cola dai raccordi del circuito e il suo livello cala in fretta."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="Il liquido di raffreddamento fuoriesce in massa dai raccordi del circuito. Il suo livello crolla e si rischia il surriscaldamento."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Il livello del liquido di raffreddamento cala senza perdite visibili: finisce in un cilindro, da una canna incrinata."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Il livello del liquido di raffreddamento cala in fretta senza perdite visibili: finisce in un cilindro, da una canna incrinata."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Il livello del liquido di raffreddamento crolla senza perdite visibili: finisce in un cilindro, da una canna incrinata. Si rischia il surriscaldamento."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="Liquido di raffreddamento gocciola dalla testata incrinata e il suo livello cala."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="Liquido di raffreddamento cola dalla testata incrinata e il suo livello cala in fretta."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="Il liquido di raffreddamento fuoriesce in massa dalla testata incrinata. Il suo livello crolla e si rischia il surriscaldamento."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="Liquido di raffreddamento gocciola dalla guarnizione della testata e il suo livello cala."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="Liquido di raffreddamento cola dalla guarnizione della testata e il suo livello cala in fretta."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="Il liquido di raffreddamento fuoriesce in massa dalla guarnizione della testata. Il suo livello crolla e si rischia il surriscaldamento."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="Un po' di liquido di raffreddamento trasuda dalla guarnizione della pompa dell'acqua e il suo livello inizia a calare."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="Liquido di raffreddamento gocciola dalla guarnizione della pompa dell'acqua e il suo livello cala."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="Liquido di raffreddamento cola dalla guarnizione della pompa dell'acqua e il suo livello cala in fretta."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="Il liquido di raffreddamento fuoriesce in massa dalla guarnizione della pompa dell'acqua. Il suo livello crolla e si rischia il surriscaldamento."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Un po' di liquido di raffreddamento trasuda dai tubi forati del radiatore e il suo livello inizia a calare."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Liquido di raffreddamento gocciola dai tubi forati del radiatore e il suo livello cala."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Liquido di raffreddamento cola dai tubi forati del radiatore e il suo livello cala in fretta."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="Il liquido di raffreddamento fuoriesce in massa dai tubi forati del radiatore. Il suo livello crolla e si rischia il surriscaldamento."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="I cavi grossi della batteria o la loro massa iniziano a ossidarsi."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="I cavi grossi della batteria o la loro massa sono ossidati e sporchi."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="I cavi grossi della batteria o la loro massa sono corrosi e la loro guaina è rovinata."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="Un tubo idraulico è un po' unto."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="Un tubo idraulico gocciola."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="Dell'olio cola lungo un tubo idraulico."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="Un tubo idraulico è scoppiato e intorno è tutto coperto d'olio."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Un po' di polvere copre il radiatore."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="Il radiatore è coperto di polvere."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Uno spesso strato di sporco copre il radiatore."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="Il radiatore è quasi intasato dallo sporco: l'aria passa male."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Il filtro dell'aria è un po' sporco."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Il filtro dell'aria è sporco."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Il filtro dell'aria è pieno di polvere."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Il filtro dell'aria è troppo carico: soffiarlo non basta più. L'officina lo sostituisce a partire dalla manutenzione %s."/>
+        <text name="rms_footcheck_hint_unidentified" text="Resta un guasto da identificare: un'ispezione o una manutenzione in officina dirà quale."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="L'alternatore si è surriscaldato: alcuni dei suoi collegamenti sono diventati marroni."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="L'alternatore e i suoi fili sono bruciati in alcuni punti."/>
+        <text name="rms_footcheck_hint_grease_due" text="Ingrassatori da ingrassare: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Un po' d'olio trasuda intorno alla trasmissione."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Dell'olio gocciola sotto la trasmissione."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Dell'olio cola dalla trasmissione."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="L'olio fuoriesce dalla trasmissione e fa una pozza sotto la macchina."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Una crociera dell'albero del ponte anteriore ha un po' di gioco."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Una crociera dell'albero del ponte anteriore ha gioco."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Una crociera dell'albero del ponte anteriore ha molto gioco."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Una crociera dell'albero del ponte anteriore è rotta."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Un cuscinetto del ponte ha un po' di gioco."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Un cuscinetto del ponte ha gioco."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="L'olio di un ponte contiene schegge di cuscinetto."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Un cuscinetto del ponte ha ceduto e ha rovinato i denti della coppia conica."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Un po' d'olio trasuda all'uscita della presa di forza."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Dell'olio gocciola all'uscita della presa di forza."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Dell'olio cola all'uscita della presa di forza."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="L'olio cola forte all'uscita della presa di forza."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="I dischi della presa di forza iniziano a incollarsi."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="I dischi della presa di forza si incollano sempre di più."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Alla prova, la macchina tira un po' da un lato in frenata."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Il pedale del freno affonda un po' più del solito."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Alla prova, la macchina tira nettamente da un lato in frenata."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Il pedale del freno è molle e affonda troppo."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Alla prova, la macchina tira forte da un lato in frenata."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Il pedale del freno affonda quasi fino al pavimento."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Alla prova, la macchina tira sempre forte da un lato in frenata."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Il pedale del freno affonda fino al pavimento senza resistenza."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Il rimorchio riceve un po' meno frenata della macchina."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Il rimorchio riceve al massimo metà della frenata."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Il rimorchio riceve sempre meno frenata."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Il rimorchio non riceve più alcuna frenata."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Il perno di una ruota sterzante ha un po' di gioco."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Il perno di una ruota sterzante ha gioco."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Il perno di una ruota sterzante ha molto gioco."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Il perno di una ruota sterzante è a fine vita."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Le ruote seguono il volante con un po' di ritardo."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Le ruote seguono il volante con ritardo."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Le ruote seguono male il volante."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Le ruote seguono molto male il volante."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="A volante dritto, la macchina tira un po' da un lato."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="A volante dritto, la macchina tira nettamente da un lato."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="A volante dritto, la macchina tira forte da un lato."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="A volante dritto, la macchina tira forte da un lato: il cilindro dello sterzo non tiene più."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Lo stelo del cilindro dello sterzo è un po' unto."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Dell'olio gocciola dallo stelo del cilindro dello sterzo."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Dell'olio cola dallo stelo del cilindro dello sterzo."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="L'olio fuoriesce in massa dallo stelo del cilindro dello sterzo."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Un rullo o una ruota folle gira un po' duro."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Un rullo o una ruota folle gira duro."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Un rullo o una ruota folle gira molto duro."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Un rullo o una ruota folle ha grippato e blocca il cingolo."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Un cingolo è un po' lento."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Un cingolo è lento e pende tra i rulli."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Un cingolo pende molto in basso e tiene a malapena."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="I perni del caricatore hanno un po' di gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="I perni del caricatore hanno gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="I perni del caricatore hanno molto gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="I perni del caricatore sono a fine vita."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="I perni del montante hanno un po' di gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="I perni del montante hanno gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="I perni del montante hanno molto gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="I perni del montante sono a fine vita."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="I perni del braccio della gru hanno un po' di gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="I perni del braccio della gru hanno gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="I perni del braccio della gru hanno molto gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="I perni del braccio della gru sono a fine vita."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="I perni del braccio di desilamento hanno un po' di gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="I perni del braccio di desilamento hanno gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="I perni del braccio di desilamento hanno molto gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="I perni del braccio di desilamento sono a fine vita."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="I perni del braccio della lama hanno un po' di gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="I perni del braccio della lama hanno gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="I perni del braccio della lama hanno molto gioco."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="I perni del braccio della lama sono a fine vita."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Un ammortizzatore della cabina è un po' unto."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Un ammortizzatore della cabina gocciola."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Dell'olio cola da un ammortizzatore della cabina."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Un ammortizzatore della cabina ha perso tutto l'olio."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Il turbo e i suoi tubi sono unti d'olio."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Il turbo è coperto d'olio e di fuliggine."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Sotto il contrassegno MIN: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Livello molto basso: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Rabbocca con la tanica, o dal concessionario."/>
+        <text name="rms_footcheck_hint_service_engine" text="Il cambio dell'olio motore è in ritardo: l'olio vecchio usura più in fretta il motore e la sua iniezione. Ogni manutenzione lo esegue, filtri compresi."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Il cambio dell'olio della trasmissione è in ritardo: l'olio vecchio usura più in fretta tutto ciò che lubrifica. La manutenzione consigliata in officina lo esegue, filtro compreso."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Il cambio dell'olio idraulico è in ritardo: l'olio vecchio usura più in fretta il circuito. La manutenzione consigliata in officina lo esegue, filtro compreso."/>
+        <text name="rms_footcheck_hint_service_coolant" text="Il liquido di raffreddamento è da cambiare: vecchio, usura più in fretta il circuito di raffreddamento. La manutenzione consigliata in officina lo sostituisce."/>
+        <text name="rms_footcheck_radiator" text="Radiatore"/>
+        <text name="rms_footcheck_air_filter" text="Filtro dell'aria"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Niente di anomalo"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Cruscotto meccanico"/>
-        <text name="rms_ingame_menu_section_active" text="Parco macchine"/>
-        <text name="rms_ingame_menu_section_service" text="Interventi"/>
-        <text name="rms_ingame_menu_section_other" text="Macchine non monitorate"/>
-        <text name="rms_ingame_menu_header_cost" text="Costo totale"/>
-        <text name="rms_ingame_menu_header_interval" text="Intervallo"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Noleggio"/>
-        <text name="rms_ingame_menu_header_procedure" text="Intervento"/>
-        <text name="rms_ingame_menu_header_reason" text="Motivo di esclusione"/>
-        <text name="rms_ingame_menu_empty_other" text="Nessuna macchina non monitorata"/>
-        <text name="rms_ingame_menu_empty_active" text="Nessuna macchina monitorata"/>
-        <text name="rms_ingame_menu_empty_service" text="Nessun intervento in corso"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Niente da ingrassare"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Non supportato"/>
-        <text name="rms_ingame_menu_reason_towed" text="Attrezzo con motore proprio"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Macchina ausiliaria"/>
-        <text name="rms_ingame_menu_reason_user" text="Escluso manualmente"/>
-        <text name="rms_ingame_menu_include" text="Includi in RMS"/>
-        <text name="rms_ingame_menu_exclude" text="Escludi da RMS"/>
+        <text name="rms_page_title" text="Cruscotto meccanico"/>
+        <text name="rms_page_section_active" text="Parco macchine"/>
+        <text name="rms_page_section_service" text="Interventi"/>
+        <text name="rms_page_section_other" text="Macchine non monitorate"/>
+        <text name="rms_page_header_cost" text="Costo totale"/>
+        <text name="rms_page_header_interval" text="Intervallo"/>
+        <text name="rms_page_header_leasing_price" text="Noleggio"/>
+        <text name="rms_page_header_procedure" text="Intervento"/>
+        <text name="rms_page_header_reason" text="Motivo di esclusione"/>
+        <text name="rms_page_empty_other" text="Nessuna macchina non monitorata"/>
+        <text name="rms_page_empty_active" text="Nessuna macchina monitorata"/>
+        <text name="rms_page_empty_service" text="Nessun intervento in corso"/>
+        <text name="rms_page_reason_ungreased" text="Niente da ingrassare"/>
+        <text name="rms_page_reason_unsupported" text="Non supportato"/>
+        <text name="rms_page_reason_towed" text="Attrezzo con motore proprio"/>
+        <text name="rms_page_reason_auxiliary" text="Macchina ausiliaria"/>
+        <text name="rms_page_reason_user" text="Escluso manualmente"/>
+        <text name="rms_page_include" text="Includi in RMS"/>
+        <text name="rms_page_exclude" text="Escludi da RMS"/>
         <text name="rms_fleet_all" text="Tutte le macchine"/>
         <text name="rms_fleet_all_untracked" text="Tutte le macchine non monitorate"/>
         <text name="rms_fleet_sort_by" text="Ordina per"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="di usura"/>
         <text name="rms_fleet_wear_repair" text="Riparazione in officina, ingrassaggio incluso"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Restituzione del veicolo"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Veicolo"/>
-        <text name="rms_sell_dialog_section_penalties" text="Penalità di restituzione"/>
-        <text name="rms_sell_dialog_total" text="Totale"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Manutenzione scaduta"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Riparazione"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Lavaggio"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Deposito restituito"/>
+        <text name="rms_leasereturn_title" text="Restituzione della macchina in leasing"/>
+        <text name="rms_leasereturn_section_vehicle" text="Macchina"/>
+        <text name="rms_leasereturn_section_penalties" text="Penalità di restituzione"/>
+        <text name="rms_leasereturn_total" text="Totale"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Manutenzione arretrata"/>
+        <text name="rms_leasereturn_repair_penalty" text="Riparazione"/>
+        <text name="rms_leasereturn_washing_penalty" text="Lavaggio"/>
+        <text name="rms_leasereturn_deposit_refund" text="Deposito restituito"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, le tue macchine si usurano e si guastano come quelle vere. Bastano tre regole per giocare senza guasti continui:&#10;&#10;1. Fai la manutenzione per tempo. Il Cruscotto meccanico, nel menu di gioco, mostra la prossima manutenzione di ogni macchina.&#10;2. Prepara le tue macchine ogni giorno. Tieni premuto %s vicino a una macchina per controllarla: livelli, radiatore, filtro dell'aria, ingrassaggio. Pulisci radiatore e filtro dell'aria con il soffiatore ad aria compressa e ingrassa le macchine con la pistola ingrassatrice. Anche i tuoi attrezzi e rimorchi vanno ingrassati: il Cruscotto meccanico elenca quelli da ingrassare. Soffiatore, pistola ingrassatrice, cartucce di grasso e carrello di diagnosi, con il suo strumento di diagnosi opzionale, sono nel negozio, categoria Manutenzione.&#10;3. Tratta bene le tue macchine: sovraccarico, surriscaldamento, lavoro a motore freddo e slittamento delle ruote le usurano.&#10;&#10;Se la partita ti sembra troppo difficile, aumenta la Durata utile del veicolo e la Distanza tra manutenzioni nella scheda IMPOSTAZIONI RMS del Cruscotto meccanico."/>
+        <text name="rms_welcome_message" text="Con Realistic Mechanical Systems, le tue macchine si usurano e si guastano come quelle vere. Bastano tre regole per giocare senza guasti continui:&#10;&#10;1. Fai la manutenzione per tempo. Il Cruscotto meccanico, nel menu di gioco, mostra la prossima manutenzione di ogni macchina.&#10;2. Prepara le tue macchine ogni giorno. Tieni premuto %s vicino a una macchina per controllarla: livelli, radiatore, filtro dell'aria, ingrassaggio. Pulisci radiatore e filtro dell'aria con il soffiatore ad aria compressa e ingrassa le macchine con la pistola ingrassatrice. Anche i tuoi attrezzi e rimorchi vanno ingrassati: il Cruscotto meccanico elenca quelli da ingrassare. Soffiatore, pistola ingrassatrice, cartucce di grasso e carrello di diagnosi, con il suo strumento di diagnosi opzionale, sono nel negozio, categoria Manutenzione.&#10;3. Tratta bene le tue macchine: sovraccarico, surriscaldamento, lavoro a motore freddo e slittamento delle ruote le usurano.&#10;&#10;Se la partita ti sembra troppo difficile, aumenta la Longevità di una macchina e la Distanza tra manutenzioni nella scheda IMPOSTAZIONI RMS del Cruscotto meccanico."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Carrello di diagnosi"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Codici letti"/>
         <text name="rms_charger_start" text="Collegare il caricabatterie"/>
         <text name="rms_charger_disconnect" text="Scollegare il caricabatterie"/>
-        <text name="rms_charger_select" text="Scegli il veicolo da collegare."/>
-        <text name="rms_charger_no_vehicle" text="Nessun veicolo idoneo entro 4 m. Deve appartenere alla tua fattoria, essere fermo e avere il motore spento."/>
+        <text name="rms_charger_select" text="Scegli la macchina da collegare."/>
+        <text name="rms_charger_no_vehicle" text="Nessuna macchina da collegare entro 4 m. Deve essere della tua fattoria, ferma e a motore spento."/>
         <text name="rms_charger_idle" text="Disponibile"/>
         <text name="rms_charger_charging" text="Ricarica in corso"/>
         <text name="rms_charger_full" text="Batteria carica"/>
@@ -1258,11 +1258,11 @@
         <text name="rms_charger_voltage" text="Tensione"/>
         <text name="rms_charger_current" text="Corrente erogata"/>
         <text name="rms_charger_consumers" text="Spegni luci e accessori."/>
-        <text name="rms_charger_error_unavailable" text="Veicolo assente o non supportato."/>
-        <text name="rms_charger_error_access" text="Questo veicolo appartiene a un'altra fattoria."/>
+        <text name="rms_charger_error_unavailable" text="Macchina assente o non supportata."/>
+        <text name="rms_charger_error_access" text="Questa macchina appartiene a un'altra fattoria."/>
         <text name="rms_charger_error_distance" text="Avvicina il caricabatterie entro 4 m."/>
         <text name="rms_charger_error_motor" text="Spegni il motore prima di collegare il caricabatterie."/>
-        <text name="rms_charger_error_moving" text="Veicolo in movimento."/>
+        <text name="rms_charger_error_moving" text="La macchina si muove ancora."/>
         <text name="rms_charger_error_service" text="È in corso un intervento in officina."/>
         <text name="rms_charger_error_cables" text="Scollega i cavi di avviamento."/>
         <text name="rms_charger_error_voltage" text="L'aiuto avviamento funziona solo a 12 V."/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Scollegare la batteria"/>
         <text name="rms_battery_isolator_restore" text="Ricollegare la batteria"/>
-        <text name="rms_battery_isolator_open" text="Batteria scollegata. Ricollegala con lo staccabatteria, a piedi, rivolto verso il veicolo."/>
+        <text name="rms_battery_isolator_open" text="Batteria scollegata. Ricollegala con lo staccabatteria, a piedi, rivolto verso la macchina."/>
         <text name="rms_battery_isolator_engine_running" text="Spegni il motore prima di azionare lo staccabatteria."/>
         <text name="rms_battery_isolator_info" text="Batteria scollegata"/>
         <text name="rms_diagnostic_spn_4217" text="Elettrovalvola di cambio della trasmissione"/>

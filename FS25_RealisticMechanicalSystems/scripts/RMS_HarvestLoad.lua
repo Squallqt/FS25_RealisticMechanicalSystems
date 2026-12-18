@@ -3,22 +3,18 @@
 ---Load of the harvesters on the engine
 RMS_HarvestLoad = {}
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_HarvestLoad.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(Combine, specializations)
 end
 
----Registers the event listeners
--- @param table vehicleType vehicle type
+---
 function RMS_HarvestLoad.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RMS_HarvestLoad)
     SpecializationUtil.registerEventListener(vehicleType, "onUpdateTick", RMS_HarvestLoad)
 end
 
----Called on loading
--- @param table? savegame savegame
+---
 function RMS_HarvestLoad:onLoad(savegame)
     if not self.isServer or not RMS_Drivetrain.getIsInCategories(self, RMS_Config.SYSTEMS.HARVEST.KINDS) then
         SpecializationUtil.removeEventListener(self, "onUpdateTick", RMS_HarvestLoad)
@@ -88,7 +84,7 @@ end
 -- @return boolean? isFromMod true for the figure of the harvesting mod, which smooths it itself
 function RMS_HarvestLoad.getHarvestLoad(harvester)
     local rootSpec = harvester.rootVehicle.spec_RealisticMechanicalSystems
-    if rootSpec == nil or rootSpec.isExcludedVehicle then
+    if rootSpec == nil or rootSpec.isUntracked then
         return nil
     end
     local api = RMS_Utils.getHarvestModApi()
@@ -130,8 +126,7 @@ local function updateHarvestLoad(harvester, dt)
     spec.cropLoad = crop > 0 and crop or nil
 end
 
----Called on update tick
--- @param float dt time since the last tick (ms)
+---
 function RMS_HarvestLoad:onUpdateTick(dt)
     updateHarvestLoad(self, dt)
 end

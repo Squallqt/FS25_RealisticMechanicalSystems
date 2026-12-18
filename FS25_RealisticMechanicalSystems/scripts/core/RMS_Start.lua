@@ -21,7 +21,7 @@ RMS_Start.STATE_NAME = {
 
 ---Resets every start field of the vehicle spec
 -- @param table vehicle vehicle
-function RMS_Start.initSpec(vehicle)
+function RMS_Start.prepareState(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     spec.startState = RMS_Start.STATE.IDLE
     spec.startTimerMs = 0
@@ -50,7 +50,7 @@ end
 
 ---Tells whether the starter turns the engine at this instant
 -- @param table vehicle vehicle
--- @return boolean isCranking true while it turns
+-- @return boolean starterTurns true while it turns
 function RMS_Start.getIsCranking(vehicle)
     local state = vehicle.spec_RealisticMechanicalSystems.startState
     return state == RMS_Start.STATE.CRANKING or state == RMS_Start.STATE.CATCHING
@@ -62,8 +62,8 @@ end
 -- @return boolean isBlocked true when they do
 function RMS_Start.getIsColdBlocked(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local effect = spec.activeEffects.GLOW_PLUG_HARD_START_MODIFIER
-    return not spec.isExcludedVehicle and effect ~= nil and effect.extraData ~= nil and effect.extraData.blockStart
+    local effect = spec.faultEffects.GLOW_PLUG_HARD_START_CHANGE
+    return not spec.isUntracked and effect ~= nil and effect.parameters ~= nil and effect.parameters.blockStart
         and RMS_Preheat.isColdStartAssistanceRequired(vehicle)
 end
 
@@ -72,19 +72,19 @@ end
 -- @return float? need nil when it fires at once, huge when it never fires
 function RMS_Start.getCrankNeed(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local failure = spec.activeEffects.ENGINE_FAILURE
-    if failure ~= nil and failure.extraData.starter then
+    local failure = spec.faultEffects.ENGINE_FAILURE_SYMPTOM
+    if failure ~= nil and failure.parameters.starter then
         return math.huge
     end
 
     local need = nil
-    local engine = spec.activeEffects.ENGINE_HARD_START_MODIFIER
-    if engine ~= nil and not spec.isElectricVehicle then
+    local engine = spec.faultEffects.ENGINE_HARD_START_CHANGE
+    if engine ~= nil and not spec.isElectricMachine then
         need = engine.value
     end
-    local glowPlugs = spec.activeEffects.GLOW_PLUG_HARD_START_MODIFIER
+    local glowPlugs = spec.faultEffects.GLOW_PLUG_HARD_START_CHANGE
     if glowPlugs ~= nil and RMS_Preheat.shouldApplyGlowPlugHardStart(vehicle) then
-        if glowPlugs.extraData ~= nil and glowPlugs.extraData.blockStart then
+        if glowPlugs.parameters ~= nil and glowPlugs.parameters.blockStart then
             return math.huge
         end
         need = math.max(need or 0, glowPlugs.value)
@@ -93,11 +93,11 @@ function RMS_Start.getCrankNeed(vehicle)
         return nil
     end
 
-    local engineC = RMS_Preheat.getEngineTemperatureC(vehicle)
-    if engineC <= -10 then
-        return need + (-10 - engineC) / 2
+    local blockTempC = RMS_Preheat.getEngineTemperatureC(vehicle)
+    if blockTempC <= -10 then
+        return need + (-10 - blockTempC) / 2
     end
-    return need * (1 - 0.3 * math.clamp((engineC - 30) / 60, 0, 1))
+    return need * (1 - 0.3 * math.clamp((blockTempC - 30) / 60, 0, 1))
 end
 
 ---Tells whether RMS runs the start instead of the game
@@ -105,10 +105,10 @@ end
 -- @return boolean needsSequence true when RMS runs it
 function RMS_Start.getNeedsSequence(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.isExcludedVehicle then
+    if spec.isUntracked then
         return false
-    elseif spec.isElectricVehicle then
-        return spec.activeEffects.ENGINE_FAILURE ~= nil
+    elseif spec.isElectricMachine then
+        return spec.faultEffects.ENGINE_FAILURE_SYMPTOM ~= nil
     end
     return RMS_Preheat.isDieselVehicle(vehicle) or RMS_Start.getCrankNeed(vehicle) ~= nil or RMS_Electrical.getIsBatteryTooWeak(vehicle)
 end
@@ -234,9 +234,9 @@ local function updateCranking(vehicle, dt)
         spec.crankProgressS = spec.crankProgressS + crankSpeed * dt / 1000
     end
 
-    local failure = spec.activeEffects.ENGINE_FAILURE
+    local failure = spec.faultEffects.ENGINE_FAILURE_SYMPTOM
     local need = RMS_Start.getCrankNeed(vehicle)
-    if crankSpeed == 0 or failure ~= nil and not failure.extraData.starter then
+    if crankSpeed == 0 or failure ~= nil and not failure.parameters.starter then
         setState(vehicle, RMS_Start.STATE.FAILED)
     elseif canFire and (need == nil or spec.crankProgressS >= need) then
         catch(vehicle, RMS_Breakdowns.getStarterCatchDelay(vehicle))
@@ -283,7 +283,7 @@ function RMS_Start.update(vehicle, dt)
     if not vehicle.isServer then
         return
     end
-    if not spec.isElectricVehicle and RMS_Start.getIsCranking(vehicle) then
+    if not spec.isElectricMachine and RMS_Start.getIsCranking(vehicle) then
         RMS_Electrical.updateStarterHeat(vehicle, dt, true)
     end
 
@@ -318,7 +318,7 @@ end
 -- @param boolean preheatWasRequired true when the start needed preheating
 function RMS_Start.onStateReceived(vehicle, state, preheatWasRequired)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.isExcludedVehicle then
+    if spec.isUntracked then
         return
     end
 
@@ -370,7 +370,7 @@ function RMS_Start.startMotor(self, superFunc, noEventSend)
         return
     end
     if self:getIsAIActive() then
-        if spec.activeEffects.ENGINE_FAILURE == nil and not RMS_Start.getIsColdBlocked(self) and not RMS_Electrical.getIsBatteryTooWeak(self) then
+        if spec.faultEffects.ENGINE_FAILURE_SYMPTOM == nil and not RMS_Start.getIsColdBlocked(self) and not RMS_Electrical.getIsBatteryTooWeak(self) then
             superFunc(self, noEventSend)
         end
         return
@@ -419,12 +419,12 @@ end
 -- @param table vehicle vehicle
 local function playDeadStartSound(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.isElectricVehicle or spec.batteryIsolated then
+    if spec.isElectricMachine or spec.batteryIsolated then
         return
     end
     if RMS_Electrical.getStartingVoltage(vehicle) < RMS_Electrical.getMinCrankingVoltage(vehicle) then
         RMS_SoundManager.playSample(spec.samples.batteryClicking)
-    elseif vehicle:hasBreakdown("STARTER_RELAY_FAILURE") or spec.starterHealth <= 0 then
+    elseif vehicle:getHasMachineFault("STARTER_RELAY_FAILURE") or spec.starterHealth <= 0 then
         RMS_SoundManager.playSample(spec.samples.starterRelayClick)
     end
 end
@@ -469,7 +469,7 @@ end
 local function getIsStartIdle(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motorState = vehicle:getMotorState()
-    return spec ~= nil and not spec.isExcludedVehicle and not getIsStarting(vehicle)
+    return spec ~= nil and not spec.isUntracked and not getIsStarting(vehicle)
         and (motorState == MotorState.OFF or motorState == MotorState.IGNITION)
 end
 

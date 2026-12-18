@@ -46,7 +46,7 @@ function RMS_DebugScreen:inputEvent(action, value, eventUsed)
     return RMS_DebugScreen:superClass().inputEvent(self, action, value, eventUsed)
 end
 
----Lays the debug window out again once the mouse is given back
+---
 function RMS_DebugScreen:onClose()
     RMS_DebugScreen:superClass().onClose(self)
     RMS_DebugWindow.invalidate()

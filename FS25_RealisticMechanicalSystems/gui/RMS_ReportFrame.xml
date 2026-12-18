@@ -7,7 +7,7 @@
             <GuiElement profile="rms_workshopBand">
                 <RoundCorner profile="rms_inspectionSurface" />
                 <Bitmap profile="rms_workshopVehiclePicture" id="reportVehicleImage" position="30px -10px" size="76px 64px" />
-                <Text profile="rms_workshopHeroName" id="reportTitle" position="132px -12px" size="726px 34px" textMinSize="26px" textLayoutMode="scrolling" textScrollOnFocusOnly="false" />
+                <Text profile="rms_workshopHeroName" id="reportHeading" position="132px -12px" size="726px 34px" textMinSize="26px" textLayoutMode="scrolling" textScrollOnFocusOnly="false" />
                 <Text profile="rms_workshopReportSubtitle" id="reportSubtitle" position="132px -46px" size="726px 24px" />
 
                 <BoxLayout profile="rms_workshopReportKpiRow" position="878px -0px">
@@ -26,8 +26,8 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="417px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="401px 32px" text="$l10n_rms_report_overall_assessment_title" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="401px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="401px 32px" text="$l10n_rms_sheet_overall_assessment_title" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="401px 1px" />
                     </GuiElement>
                     <BoxLayout profile="rms_workshopStack" position="20px -60px" size="417px 148px" elementSpacing="5px">
                         <GuiElement profile="rms_workshopBlock" id="assessmentRowTemplate" size="417px 46px">
@@ -40,10 +40,10 @@
                     <!-- Wear causes -->
                     <GuiElement profile="rms_workshopBlock" id="wearBlock" position="20px -213px" size="417px 97px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_workshopReportRowLabel" position="16px -2px" size="242px 34px" text="$l10n_rms_report_wear_title" />
+                        <Text profile="rms_workshopReportRowLabel" position="16px -2px" size="242px 34px" text="$l10n_rms_sheet_wear_title" />
                         <RoundCorner profile="rms_workshopValuePill" position="264px -5px" size="137px 28px" />
                         <Text profile="rms_workshopReportPillValue" id="wearValue" position="276px -2px" size="113px 34px" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 58px" size="385px 1px" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 58px" size="385px 1px" />
                         <BoxLayout profile="rms_workshopStack" position="16px -42px" size="385px 51px">
                             <GuiElement profile="rms_workshopBlock" id="wearCauseRowTemplate" size="385px 17px">
                                 <Text profile="rms_workshopReportCauseLabel" name="label" position="0px 0px" size="248px 17px" />
@@ -58,13 +58,13 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="456px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="440px 32px" text="$l10n_rms_report_system_condition_title" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="440px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="440px 32px" text="$l10n_rms_sheet_system_condition_title" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="440px 1px" />
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" position="20px -60px" size="456px 20px">
-                        <Text profile="rms_workshopReportColumnHeader" position="14px 0px" size="160px 20px" text="$l10n_rms_report_component_title" />
-                        <Text profile="rms_workshopReportColumnHeader" position="180px 0px" size="110px 20px" text="$l10n_rms_ws_label_condition" />
-                        <Text profile="rms_workshopReportColumnHeader" position="296px 0px" size="146px 20px" text="$l10n_rms_report_breakdown_risk_title" />
+                        <Text profile="rms_workshopReportColumnHeader" position="14px 0px" size="160px 20px" text="$l10n_rms_sheet_component_title" />
+                        <Text profile="rms_workshopReportColumnHeader" position="180px 0px" size="110px 20px" text="$l10n_rms_garage_label_condition" />
+                        <Text profile="rms_workshopReportColumnHeader" position="296px 0px" size="146px 20px" text="$l10n_rms_sheet_breakdown_risk_title" />
                     </GuiElement>
                     <BoxLayout profile="rms_workshopStack" position="20px -86px" size="456px 222px" elementSpacing="2px">
                         <GuiElement profile="rms_workshopBlock" id="systemRowTemplate" size="456px 26px">
@@ -81,8 +81,8 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="456px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="440px 32px" text="$l10n_rms_report_vehicle_specs_title" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="440px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="440px 32px" text="$l10n_rms_sheet_vehicle_specs_title" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="440px 1px" />
                     </GuiElement>
                     <BoxLayout profile="rms_workshopStack" position="20px -60px" size="456px 250px" elementSpacing="2px">
                         <GuiElement profile="rms_workshopBlock" id="specRowTemplate" size="456px 26px">
@@ -100,11 +100,11 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="690px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" id="breakdownsCardTitle" position="16px 0px" size="674px 32px" text="$l10n_rms_report_detected_breakdowns_title" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="674px 1px" />
+                        <Text profile="rms_workshopSectionTitle" id="breakdownsCardTitle" position="16px 0px" size="674px 32px" text="$l10n_rms_sheet_detected_breakdowns_title" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="674px 1px" />
                     </GuiElement>
-                    <SmoothList profile="rms_workshopTableList" id="breakdownsTable" position="20px -56px" size="674px 154px">
-                        <ListItem profile="rms_workshopReportNoteRow" name="reportBreakdownsRowTemplate" size="674px 46px" updateChildrenState="false">
+                    <SmoothList profile="rms_workshopTableList" id="findingList" position="20px -56px" size="674px 154px">
+                        <ListItem profile="rms_workshopReportNoteRow" name="foundFaultRow" size="674px 46px" updateChildrenState="false">
                             <RoundCorner profile="rms_workshopSurfaceSoft" />
                             <Bitmap profile="rms_workshopReportNoteIcon" position="14px -12.5px" name="reportBreakdownsIcon" imageSliceId="gui.contextAction_icon_repairAlert" />
                             <Text profile="rms_workshopReportNoteTitle" position="52px -3.5px" size="416px 20px" name="reportBreakdownsTitle" />
@@ -113,8 +113,8 @@
                             <Text profile="rms_workshopReportNoteText" position="52px -23.5px" size="608px 19px" name="reportBreakdownsText" />
                         </ListItem>
                     </SmoothList>
-                    <ThreePartBitmap profile="rms_listSliderBox" position="-20px -56px" size="6px 154px">
-                        <Slider profile="fs25_listSlider" dataElementId="breakdownsTable" />
+                    <ThreePartBitmap profile="rms_listScrollTrack" position="-20px -56px" size="6px 154px">
+                        <Slider profile="fs25_listSlider" dataElementId="findingList" />
                     </ThreePartBitmap>
                 </GuiElement>
 
@@ -122,18 +122,18 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="691px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="675px 32px" text="$l10n_rms_report_recommendations_title" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="675px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="675px 32px" text="$l10n_rms_sheet_recommendations_title" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="675px 1px" />
                     </GuiElement>
-                    <SmoothList profile="rms_workshopTableList" id="recommendationsTable" position="20px -56px" size="675px 154px">
-                        <ListItem profile="rms_workshopReportNoteRow" name="reportRecRowTemplate" size="675px 46px" updateChildrenState="false">
+                    <SmoothList profile="rms_workshopTableList" id="adviceList" position="20px -56px" size="675px 154px">
+                        <ListItem profile="rms_workshopReportNoteRow" name="adviceRow" size="675px 46px" updateChildrenState="false">
                             <RoundCorner profile="rms_workshopSurfaceSoft" />
                             <Bitmap profile="rms_workshopIcon" position="16px -11px" size="24px 24px" imageSliceId="gui.storeAttribute_info" />
-                            <Text profile="rms_workshopReportNoteText" position="52px 0px" size="609px 46px" name="reportRecRow" />
+                            <Text profile="rms_workshopReportNoteText" position="52px 0px" size="609px 46px" name="adviceText" />
                         </ListItem>
                     </SmoothList>
-                    <ThreePartBitmap profile="rms_listSliderBox" position="-20px -56px" size="6px 154px">
-                        <Slider profile="fs25_listSlider" dataElementId="recommendationsTable" />
+                    <ThreePartBitmap profile="rms_listScrollTrack" position="-20px -56px" size="6px 154px">
+                        <Slider profile="fs25_listSlider" dataElementId="adviceList" />
                     </ThreePartBitmap>
                 </GuiElement>
             </BoxLayout>

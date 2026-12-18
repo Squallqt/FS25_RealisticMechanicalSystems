@@ -68,8 +68,7 @@ function RMS_DiagnosticRequestEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Runs the command on the server and answers, or shows the reply in the PC on the client
--- @param Connection connection connection the event comes from
+---
 function RMS_DiagnosticRequestEvent:run(connection)
     if connection:getIsServer() then
         if self.result == "cleared" or self.result == "empty" then

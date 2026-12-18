@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="Køretøj"/>
+        <text name="rms_hud_mass_tractor" text="Maskine"/>
         <text name="rms_hud_mass_towed" text="Påhæng"/>
         <text name="rms_hud_mass_total" text="I alt"/>
         <text name="rms_hud_fuel_average" text="Gns."/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Drivlinjen er belastet! Frakobl forakslen, før du drejer på underlag med godt greb."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Differentialespærren er belastet! Deaktivér den, eller reducér styreudslaget."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="Drivlinjen spænder! Kobl forakslen fra for at dreje på hårdt underlag."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Differentialespærren spænder! Kobl den fra, eller drej mindre."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeringsbremsen er trukket!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeringsbremsen er ikke trukket!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start motoren for at udløse parkeringsbremsen"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Batteriets hovedafbryder"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bær dunken eller påfyld"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="RMS-INDSTILLINGER"/>
-        <text name="rms_settings_admin_required" text="RMS-indstillinger kræver administratorrettigheder i multiplayer."/>
-        <text name="rms_settings_section_service_wear" text="Vedligeholdelse og slid"/>
-        <text name="rms_settings_section_drivetrain" text="Drivlinje og parkeringsbremse"/>
-        <text name="rms_workshopOpenHour_label" text="Værkstedets åbningstid"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Fastsætter værkstedernes åbningstid: arbejdet begynder først fra denne time."/>
-        <text name="rms_workshopCloseHour_label" text="Værkstedets lukketid"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Fastsætter værkstedernes lukketid: igangværende arbejde standses og genoptages ved åbning."/>
+        <text name="rms_setup_title" text="RMS-INDSTILLINGER"/>
+        <text name="rms_setup_admin_required" text="I multiplayer kan kun en administrator ændre disse indstillinger."/>
+        <text name="rms_setup_section_service_wear" text="Maskiner"/>
+        <text name="rms_setup_section_drivetrain" text="Drivlinje og parkeringsbremse"/>
+        <text name="rms_opensAtHour_label" text="Værkstederne åbner kl."/>
+        <text name="rms_opensAtHour_tooltip" text="Fastsætter værkstedernes åbningstid: arbejdet begynder først fra denne time."/>
+        <text name="rms_closesAtHour_label" text="Værkstederne lukker kl."/>
+        <text name="rms_closesAtHour_tooltip" text="Fastsætter værkstedernes lukketid: igangværende arbejde standses og genoptages ved åbning."/>
         <text name="rms_workshopHours_locked" text="Denne indstilling kræver mindst ét værksted, der ikke har åbent 24/7."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Forhandlerværksted 24/7"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Afgør, om forhandlerens værksted holder åbent hele døgnet."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Mobilt værksted 24/7"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Afgør, om det mobile værksted er tilgængeligt hele døgnet."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Begrænsninger for værksteder"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Afgør, om udstyret begrænser det mobile og det egne værksted: elektronik kræver en diagnosevogn med diagnoseudstyr i værkstedsområdet, og det mobile værksted udfører hverken tung adskillelse eller højspændingsarbejde. Service er altid muligt."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Eget værksted 24/7"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Afgør, om dit eget værksted holder åbent hele døgnet."/>
-        <text name="rms_instantInspection_label" text="Øjeblikkelig inspektion"/>
-        <text name="rms_instantInspection_tooltip" text="Afgør, om inspektioner på værkstedet afsluttes øjeblikkeligt, også dem, der er i gang."/>
+        <text name="rms_dealerIgnoresHours_label" text="Forhandler åben dag og nat"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Afgør, om forhandlerens værksted holder åbent hele døgnet."/>
+        <text name="rms_mobileIgnoresHours_label" text="Mobil service dag og nat"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Afgør, om det mobile værksted er tilgængeligt hele døgnet."/>
+        <text name="rms_mobileHasLimits_label" text="Udstyret begrænser værkstederne"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Afgør, om udstyret begrænser det mobile og det egne værksted: elektronik kræver en diagnosevogn med diagnoseudstyr i værkstedsområdet, og det mobile værksted udfører hverken tung adskillelse eller højspændingsarbejde. Service er altid muligt."/>
+        <text name="rms_ownIgnoresHours_label" text="Gårdens værksted åbent dag og nat"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Afgør, om dit eget værksted holder åbent hele døgnet."/>
+        <text name="rms_inspectsAtOnce_label" text="Inspektion uden ventetid"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Afgør, om inspektioner på værkstedet afsluttes øjeblikkeligt, også dem, der er i gang."/>
         <text name="rms_instantMaintenanceRepair_label" text="Øjeblikkelig vedligeholdelse og reparation"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Afgør, om vedligeholdelse og reparationer på værkstedet afsluttes øjeblikkeligt, også dem, der er i gang."/>
         <text name="rms_instantBodywork_label" text="Øjeblikkeligt lakarbejde"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Afgør, om debugvinduet vises i den maskine, du kører. Tasten %s åbner det også; i multiplayer ser kun administratorer det."/>
         <text name="rms_debugLog_label" text="Detaljeret log"/>
         <text name="rms_debugLog_tooltip" text="Afgør, om konsollen får RMS' detaljerede logfiler, som kan vedlægges en fejlrapport, uden at åbne debugvinduet."/>
-        <text name="rms_serviceInterval_label" text="Afstand mellem service"/>
-        <text name="rms_serviceInterval_tooltip" text="Fastsætter timerne mellem to motorolieskift på en model lanceret fra 2010 eller med ukendt år. En ældre model får olieskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Køretøjets levetid"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Fastsætter driftstimerne, hvorefter køretøjets tilstand når 0 %; jo tættere det kommer, desto mindre pålideligt bliver det, og desto mere falder værdien. En ændring gælder fremover: køretøjerne beholder deres tilstand, kun værdien genberegnes."/>
+        <text name="rms_serviceSpacing_label" text="Afstand mellem service"/>
+        <text name="rms_serviceSpacing_tooltip" text="Fastsætter timerne mellem to motorolieskift på en model lanceret fra 2010 eller med ukendt år. En ældre model får olieskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
+        <text name="rms_machineLife_label" text="En maskines levetid"/>
+        <text name="rms_machineLife_tooltip" text="Angiver de driftstimer, hvorefter en maskines tilstand når 0 %; jo tættere den kommer på, desto mindre pålidelig bliver den, og desto mere falder værdien. En ændring gælder fra da af: maskinerne beholder deres tilstand, kun værdien genberegnes."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Udstødningsrøg"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Afgør, om udstødningsrøgen følger motorens faktiske tilstand: sort ved luftmangel, blå når den brænder olie, hvid når brændstof slipper ud uforbrændt, tættere under belastning. Ældre maskiner ryger langt mere end moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring af firehjulstræk og differentialespærre"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Afgør, om traktorers foraksel og differentialespærrer styres manuelt. Denne indstilling erstatter differentialestyringen i Enhanced Vehicle: for at give den tilbage skal du slå indstillingen fra og derefter slå differentialerne til igen i dets menu."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkeringsbremse"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Afgør, om fulgte køretøjer har parkeringsbremse: automatisk på nyere maskiner med CVT- eller Powershift-transmission, med en tast på de øvrige. Indstillingen erstatter parkeringsbremsen i Enhanced Vehicle: for at give den tilbage skal du slå indstillingen fra og slå parkeringsbremsen til igen i dets menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Afgør, om fulgte maskiner har parkeringsbremse: automatisk på nyere med CVT- eller Powershift-transmission, med egen tast på de øvrige. Indstillingen erstatter parkeringsbremsen i Enhanced Vehicle: slå indstillingen fra, og slå dens parkeringsbremse til igen i dens menu for at give den tilbage."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Værksted"/>
-        <text name="rms_ws_tab_summary" text="Oversigt"/>
-        <text name="rms_ws_tab_diagnostic" text="Diagnose og prisoverslag"/>
-        <text name="rms_ws_tab_interventions" text="Procedurer"/>
-        <text name="rms_ws_tab_record" text="Teknisk journal"/>
-        <text name="rms_ws_section_alerts" text="Advarsler og prioriteter"/>
-        <text name="rms_ws_section_fluids" text="Væsker"/>
-        <text name="rms_ws_section_breakdowns" text="Kendte fejl"/>
-        <text name="rms_ws_section_quote" text="Prisoverslag for reparation"/>
-        <text name="rms_ws_section_choose_intervention" text="Vælg procedure"/>
-        <text name="rms_ws_section_work_order" text="Værkstedsordre"/>
-        <text name="rms_ws_section_recap" text="Sammenfatning"/>
-        <text name="rms_ws_section_history" text="Historik"/>
-        <text name="rms_ws_label_last_check" text="Seneste kontrol"/>
-        <text name="rms_ws_reading_outdated" text="Tjek igen"/>
-        <text name="rms_ws_label_committed_cost" text="Afholdte omkostninger"/>
-        <text name="rms_ws_label_finish_time" text="Sluttidspunkt"/>
-        <text name="rms_ws_label_total_estimate" text="Anslået i alt"/>
-        <text name="rms_ws_button_configure_repair" text="Konfigurér reparationen"/>
-        <text name="rms_ws_info_inspection_reveals" text="En inspektion kan fastslå flere fejl."/>
-        <text name="rms_ws_status_ready_title" text="Værkstedet er klar"/>
-        <text name="rms_ws_status_ready_hint" text="Vælg en procedure. Tilvalg, dele og pris bekræftes, før den starter."/>
-        <text name="rms_ws_status_closed_hint" text="Procedurer kan bestilles fra %s til %s."/>
-        <text name="rms_ws_label_value" text="Køretøjets værdi"/>
-        <text name="rms_ws_label_age" text="Alder"/>
-        <text name="rms_ws_label_operating_hours" text="Driftstimer"/>
+        <text name="rms_garage_header_title" text="Værksted"/>
+        <text name="rms_garage_tab_summary" text="Oversigt"/>
+        <text name="rms_garage_tab_diagnostic" text="Diagnose og prisoverslag"/>
+        <text name="rms_garage_tab_interventions" text="Procedurer"/>
+        <text name="rms_garage_tab_record" text="Teknisk journal"/>
+        <text name="rms_garage_section_alerts" text="Advarsler og prioriteter"/>
+        <text name="rms_garage_section_fluids" text="Væsker"/>
+        <text name="rms_garage_section_breakdowns" text="Kendte fejl"/>
+        <text name="rms_garage_section_quote" text="Prisoverslag for reparation"/>
+        <text name="rms_garage_section_choose_intervention" text="Vælg procedure"/>
+        <text name="rms_garage_section_work_order" text="Værkstedsordre"/>
+        <text name="rms_garage_section_recap" text="Sammenfatning"/>
+        <text name="rms_garage_section_history" text="Historik"/>
+        <text name="rms_garage_label_last_check" text="Seneste kontrol"/>
+        <text name="rms_garage_reading_outdated" text="Tjek igen"/>
+        <text name="rms_garage_label_committed_cost" text="Afholdte omkostninger"/>
+        <text name="rms_garage_label_finish_time" text="Forventet færdig"/>
+        <text name="rms_garage_label_total_estimate" text="Anslået i alt"/>
+        <text name="rms_garage_button_configure_repair" text="Konfigurér reparationen"/>
+        <text name="rms_garage_info_inspection_reveals" text="En inspektion kan finde flere fejl."/>
+        <text name="rms_garage_status_ready_title" text="Værkstedet er klar"/>
+        <text name="rms_garage_status_ready_hint" text="Vælg en procedure. Tilvalg, dele og pris bekræftes, før den starter."/>
+        <text name="rms_garage_status_closed_hint" text="Procedurer kan bestilles fra %s til %s."/>
+        <text name="rms_garage_label_value" text="Køretøjets værdi"/>
+        <text name="rms_garage_label_age" text="Alder"/>
+        <text name="rms_garage_label_operating_hours" text="Driftstimer"/>
         <text name="rms_odometer_label" text="Kilometerstand"/>
         <text name="rms_odometer_not_recorded" text="Ikke registreret"/>
-        <text name="rms_ws_label_service" text="Vedligeholdelse"/>
-        <text name="rms_ws_label_condition" text="Tilstand"/>
-        <text name="rms_ws_label_reliability" text="Pålidelighed"/>
+        <text name="rms_garage_label_service" text="Vedligeholdelse"/>
+        <text name="rms_garage_label_condition" text="Tilstand"/>
+        <text name="rms_garage_label_reliability" text="Pålidelighed"/>
         <text name="rms_reliability_average" text="Middel"/>
         <text name="rms_reliability_fair" text="Rimelig"/>
         <text name="rms_reliability_good" text="God"/>
         <text name="rms_reliability_very_good" text="Meget god"/>
-        <text name="rms_ws_label_service_access" text="Servicevenlighed"/>
+        <text name="rms_garage_label_service_access" text="Servicevenlighed"/>
         <text name="rms_service_access_easy" text="Let"/>
         <text name="rms_service_access_average" text="Middel"/>
         <text name="rms_service_access_demanding" text="Krævende"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="Omhyggelig vedligeholdelse"/>
         <text name="rms_owner_care_irregular" text="Uregelmæssig vedligeholdelse"/>
         <text name="rms_owner_care_neglected" text="Forsømt vedligeholdelse"/>
-        <text name="rms_ws_label_maintenance_count" text="Udførte vedligeholdelser"/>
-        <text name="rms_ws_label_overhaul_count" text="Udførte renoveringer"/>
-        <text name="rms_ws_label_maintenance_log" text="Vedligeholdelseslog"/>
-        <text name="rms_ws_label_last_maintenance" text="Seneste vedligeholdelse"/>
-        <text name="rms_ws_task_inspection" text="Inspektion"/>
-        <text name="rms_ws_task_overhaul" text="Renovering"/>
-        <text name="rms_ws_info_no_breakdowns" text="Ingen fastslåede fejl. En inspektion fastslår dem, maskinen endnu ikke viser."/>
-        <text name="rms_ws_info_warning_unidentified" text="Advarselslampe tændt: fejl skal fastslås. En inspektion fastslår den, derefter kan den repareres."/>
-        <text name="rms_ws_faults_none_title" text="Ingen fastslåede fejl"/>
-        <text name="rms_ws_faults_none_hint" text="En inspektion fastslår de fejl, maskinen endnu ikke viser."/>
-        <text name="rms_ws_faults_warning_title" text="Fejl skal fastslås"/>
-        <text name="rms_ws_faults_warning_hint" text="En advarselslampe er tændt. En inspektion fastslår fejlen, derefter kan den repareres."/>
-        <text name="rms_ws_reason_repair_unselected" text="Ingen fejl markeret. Markér de fejl, der skal repareres, under Diagnose og prisoverslag."/>
-        <text name="rms_ws_reason_overhaul_none" text="En mekanisk renovering gør et system eller hele maskinen som ny. Denne maskine er det allerede."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Et mobilt værksted udfører ikke lakarbejde. Det udføres hos forhandleren."/>
-        <text name="rms_ws_reason_refill_dealer" text="Kun forhandleren udfører påfyldning af væsker. Andre steder sker det med dunken."/>
+        <text name="rms_garage_label_maintenance_count" text="Udførte vedligeholdelser"/>
+        <text name="rms_garage_label_overhaul_count" text="Udførte renoveringer"/>
+        <text name="rms_garage_label_maintenance_log" text="Servicebog"/>
+        <text name="rms_garage_label_last_maintenance" text="Seneste vedligeholdelse"/>
+        <text name="rms_garage_task_inspection" text="Inspektion"/>
+        <text name="rms_garage_task_overhaul" text="Renovering"/>
+        <text name="rms_garage_info_no_breakdowns" text="Ingen kendte fejl. En inspektion kan finde fejl, der ikke ses endnu."/>
+        <text name="rms_garage_info_warning_unidentified" text="En lampe lyser: en inspektion viser, hvilken fejl det drejer sig om. Derefter kan du få den repareret."/>
+        <text name="rms_garage_faults_none_title" text="Ingen kendte fejl"/>
+        <text name="rms_garage_faults_none_hint" text="En inspektion kan finde fejl, der ikke ses endnu."/>
+        <text name="rms_garage_faults_warning_title" text="Fejl skal fastslås"/>
+        <text name="rms_garage_faults_warning_hint" text="En lampe lyser. En inspektion viser, hvilken fejl det drejer sig om. Derefter kan du få den repareret."/>
+        <text name="rms_garage_reason_repair_unselected" text="Ingen fejl markeret. Markér de fejl, der skal repareres, under Diagnose og prisoverslag."/>
+        <text name="rms_garage_reason_overhaul_none" text="En mekanisk renovering gør et system eller hele maskinen som ny. Denne maskine er det allerede."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Et mobilt værksted udfører ikke lakarbejde. Det udføres hos forhandleren."/>
+        <text name="rms_garage_reason_refill_dealer" text="Kun forhandleren udfører påfyldning af væsker. Andre steder sker det med dunken."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Brug et udstyret værksted."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Placér en diagnosevogn med diagnoseudstyr i værkstedsområdet. Diagnosevogn: butikken, kategorien Vedligeholdelse."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Vognens diagnoseudstyr tilsluttet en anden maskine"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Adskillelse eller specialværktøj kræves"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Højspændingsuddannet tekniker kræves"/>
-        <text name="rms_ws_status_in_progress_format" text="%s i gang indtil %s"/>
-        <text name="rms_ws_status_open" text="Værkstedet er åbent"/>
-        <text name="rms_ws_status_closed" text="Værkstedet er lukket"/>
-        <text name="rms_ws_action_inspection" text="Inspektion"/>
-        <text name="rms_ws_action_maintenance" text="Vedligeholdelse"/>
-        <text name="rms_ws_action_repair" text="Reparation"/>
-        <text name="rms_ws_action_overhaul" text="Renovering"/>
-        <text name="rms_ws_action_refill" text="Påfyldning"/>
-        <text name="rms_ws_action_choice_inspection" text="Køretøjsinspektion"/>
-        <text name="rms_ws_action_choice_maintenance" text="Regelmæssig vedligeholdelse"/>
-        <text name="rms_ws_action_choice_repair" text="Fejlreparation"/>
-        <text name="rms_ws_action_choice_overhaul" text="Mekanisk renovering"/>
-        <text name="rms_ws_action_choice_refill" text="Påfyldning af væsker"/>
-        <text name="rms_ws_action_choice_bodywork" text="Lakarbejde på køretøjet"/>
-        <text name="rms_ws_action_choice_remap" text="Motoroptimering"/>
-        <text name="rms_ws_action_cancel_service" text="Annullér proceduren"/>
-        <text name="rms_ws_age_unit" text="måneder"/>
-        <text name="rms_ws_no_last_report_message" text="Ingen rapporter endnu"/>
-        <text name="rms_ws_no_log_empty_message" text="Loggen er stadig tom"/>
-        <text name="rms_ws_cancel_confirm_title" text="Annullér den igangværende procedure? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="Det nuværende forløb gemmes uændret. Der refunderes ingen penge."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, forventet færdig: %s"/>
+        <text name="rms_garage_status_open" text="Åbent lige nu"/>
+        <text name="rms_garage_status_closed" text="Lukket lige nu"/>
+        <text name="rms_garage_action_inspection" text="Inspektion"/>
+        <text name="rms_garage_action_maintenance" text="Vedligeholdelse"/>
+        <text name="rms_garage_action_repair" text="Reparation"/>
+        <text name="rms_garage_action_overhaul" text="Renovering"/>
+        <text name="rms_garage_action_refill" text="Påfyldning"/>
+        <text name="rms_garage_action_choice_inspection" text="Inspektion af maskinen"/>
+        <text name="rms_garage_action_choice_maintenance" text="Vedligeholdelse af maskinen"/>
+        <text name="rms_garage_action_choice_repair" text="Fejlreparation"/>
+        <text name="rms_garage_action_choice_overhaul" text="Mekanisk renovering"/>
+        <text name="rms_garage_action_choice_refill" text="Påfyldning af væsker"/>
+        <text name="rms_garage_action_choice_bodywork" text="Lakering af maskinen"/>
+        <text name="rms_garage_action_choice_remap" text="Motoroptimering"/>
+        <text name="rms_garage_action_cancel_service" text="Stop arbejdet"/>
+        <text name="rms_garage_age_unit" text="måneder"/>
+        <text name="rms_garage_no_last_report_message" text="Ingen rapport endnu"/>
+        <text name="rms_garage_no_log_empty_message" text="Intet skrevet ind endnu"/>
+        <text name="rms_garage_cancel_confirm_title" text="Stop det igangværende arbejde? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Udførte reparationer og monterede dele bliver stående. En stoppet vedligeholdelse skal laves helt om. Intet betales tilbage."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Vedligeholdelseslog"/>
-        <text name="rms_log_recorded_interventions_title" text="Registrerede procedurer"/>
-        <text name="rms_log_last_intervention_title" text="Seneste procedure"/>
-        <text name="rms_log_total_cost_title" text="Samlede omkostninger"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Udbedrede fejl"/>
-        <text name="rms_log_type" text="Proceduretype"/>
-        <text name="rms_log_cost_per_month_title" text="Månedlige omkostninger"/>
-        <text name="rms_log_cost_per_hour_title" text="Omkostninger per driftstime"/>
-        <text name="rms_log_invoice_title" text="Fakturadetaljer"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Fast værkstedspris"/>
-        <text name="rms_log_invoice_filters" text="Filtre"/>
-        <text name="rms_log_cancelled_desc" text="Procedure annulleret"/>
-        <text name="rms_log_ownership_months_title" text="Ejertid"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Gennemsnitligt fejlinterval"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Gennemsnitligt serviceinterval"/>
-        <text name="rms_log_performed" text="Procedure udført: %s (%s)"/>
-        <text name="rms_log_price" text="Omkostning"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Ingen fejl fundet"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Fundne fejl: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Reparation"/>
-        <text name="rms_log_date" text="Dato"/>
-        <text name="rms_log_description" text="Beskrivelse"/>
-        <text name="rms_log_button_show_report" text="Vis rapport"/>
-        <text name="rms_log_empty" text="Loggen er stadig tom"/>
+        <text name="rms_record_header_title" text="Servicebog"/>
+        <text name="rms_record_recorded_interventions_title" text="Registrerede procedurer"/>
+        <text name="rms_record_last_intervention_title" text="Seneste procedure"/>
+        <text name="rms_record_total_cost_title" text="Samlede omkostninger"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Udbedrede fejl"/>
+        <text name="rms_record_type" text="Proceduretype"/>
+        <text name="rms_record_cost_per_month_title" text="Udgift pr. måned"/>
+        <text name="rms_record_cost_per_hour_title" text="Omkostninger per driftstime"/>
+        <text name="rms_record_invoice_title" text="Fakturadetaljer"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Fast værkstedspris"/>
+        <text name="rms_record_invoice_filters" text="Filtre"/>
+        <text name="rms_record_cancelled_desc" text="Arbejdet stoppet før tid"/>
+        <text name="rms_record_ownership_months_title" text="På gården i"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Et nedbrud hver"/>
+        <text name="rms_record_average_maintenance_interval_title" text="En vedligeholdelse hver"/>
+        <text name="rms_record_performed" text="Procedure udført: %s (%s)"/>
+        <text name="rms_record_price" text="Omkostning"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Intet nedbrud fundet"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Fundne nedbrud: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Reparation"/>
+        <text name="rms_record_date" text="Dato"/>
+        <text name="rms_record_description" text="Beskrivelse"/>
+        <text name="rms_record_button_show_report" text="Læs rapporten"/>
+        <text name="rms_record_empty" text="Intet skrevet ind endnu"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="Meget lavt AdBlue-niveau: motoreffekten er reduceret. Fyld AdBlue på."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tanken er tom: motoreffekten er kraftigt reduceret. Fyld AdBlue på."/>
-        <text name="rms_breakdown_at_progress_message" text="i gang"/>
+        <text name="rms_garage_under_way_message" text="i gang"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Advarsel! Motoren overopheder."/>
-        <text name="rms_spec_overheat_transmission_message" text="Advarsel! Transmissionen overopheder."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Advarsel! Hydraulikolien overopheder."/>
+        <text name="rms_machine_overheat_engine_message" text="Motoren bliver for varm: let foden."/>
+        <text name="rms_machine_overheat_transmission_message" text="Transmissionen bliver for varm: let foden."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="Hydraulikolien bliver for varm: lad den køle af."/>
         <text name="rms_start_overcranked_message" text="Starter overbelastet: afbryd startforsøget, og lad den køle af."/>
         <text name="rms_pto_shaft_bent_message" text="For stor vinkel på kardanaksel: drej mindre, eller kobl kraftudtaget fra."/>
-        <text name="rms_spec_overhaul_partial" text="Efter valg"/>
-        <text name="rms_spec_overhaul_standard" text="Standard"/>
-        <text name="rms_spec_overhaul_full" text="Hele maskinen"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Denne måned"/>
-        <text name="rms_spec_tomorrow_at" text="i morgen kl. "/>
-        <text name="rms_spec_never" text="Aldrig"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="i overmorgen kl. "/>
-        <text name="rms_spec_day_s" text="dage"/>
-        <text name="rms_spec_day_one" text="dag"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s og %s"/>
-        <text name="rms_spec_in_days_at" text="om {days} dage kl. "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Fundne problemer: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Ingen problemer fundet"/>
-        <text name="rms_spec_inspection_visual" text="Visuel"/>
-        <text name="rms_spec_inspection_standard" text="Standard"/>
-        <text name="rms_spec_inspection_complete" text="Fuldstændig"/>
-        <text name="rms_spec_hour_s" text="timer"/>
-        <text name="rms_spec_hour_one" text="time"/>
-        <text name="rms_spec_minute_s" text="minutter"/>
-        <text name="rms_spec_minute_one" text="minut"/>
-        <text name="rms_spec_months_ago_unit" text="måneder"/>
-        <text name="rms_spec_month_ago_one" text="måned"/>
-        <text name="rms_spec_months_ago_format" text="for %s %s siden"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Seneste vedligeholdelse for %s %s siden"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Seneste vedligeholdelse denne måned"/>
+        <text name="rms_machine_overhaul_partial" text="Efter valg"/>
+        <text name="rms_machine_overhaul_standard" text="Standard"/>
+        <text name="rms_machine_overhaul_full" text="Hele maskinen"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Denne måned"/>
+        <text name="rms_machine_tomorrow_at" text="i morgen kl. "/>
+        <text name="rms_machine_never" text="Aldrig"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="i overmorgen kl. "/>
+        <text name="rms_machine_day_s" text="dage"/>
+        <text name="rms_machine_day_one" text="dag"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s og %s"/>
+        <text name="rms_machine_in_days_at" text="om {days} dage kl. "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Fundne fejl: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Ingen fejl fundet"/>
+        <text name="rms_machine_inspection_visual" text="Visuel"/>
+        <text name="rms_machine_inspection_standard" text="Standard"/>
+        <text name="rms_machine_inspection_complete" text="Fuldstændig"/>
+        <text name="rms_machine_hour_s" text="timer"/>
+        <text name="rms_machine_hour_one" text="time"/>
+        <text name="rms_machine_minute_s" text="minutter"/>
+        <text name="rms_machine_minute_one" text="minut"/>
+        <text name="rms_machine_months_ago_unit" text="måneder"/>
+        <text name="rms_machine_month_ago_one" text="måned"/>
+        <text name="rms_machine_months_ago_format" text="for %s %s siden"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="Vedligeholdt for %s %s siden"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Vedligeholdt denne måned"/>
         <text name="rms_shop_last_maintenance_never" text="Ingen vedligeholdelse"/>
-        <text name="rms_spec_work_hours_ago_format" text="for %s %s drift siden"/>
-        <text name="rms_spec_work_under_hour_ago" text="for under 1 h drift siden"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Procedure afsluttet: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Procedure annulleret: %s"/>
-        <text name="rms_spec_maintenance_level" text="Service %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s indtil %s"/>
-        <text name="rms_spec_workshop_dealer" text="Forhandler"/>
-        <text name="rms_spec_workshop_own" text="Eget"/>
-        <text name="rms_spec_workshop_mobile" text="Mobilt"/>
-        <text name="rms_spec_system_engine" text="Motor"/>
-        <text name="rms_spec_system_electrical" text="Elsystem"/>
-        <text name="rms_spec_system_transmission" text="Transmission"/>
-        <text name="rms_spec_system_hydraulics" text="Hydraulik"/>
-        <text name="rms_spec_system_cooling" text="Kølesystem"/>
-        <text name="rms_spec_system_chassis" text="Chassis"/>
-        <text name="rms_spec_system_fuel" text="Brændstofsystem"/>
-        <text name="rms_spec_system_pto" text="Kraftudtag"/>
-        <text name="rms_spec_system_harvest" text="Høst"/>
-        <text name="rms_spec_system_electric_motor" text="Elmotor"/>
-        <text name="rms_spec_system_traction_battery" text="Traktionsbatteri"/>
-        <text name="rms_spec_state_ready" text="Klar"/>
-        <text name="rms_spec_state_repair" text="Reparation"/>
-        <text name="rms_spec_state_refill" text="Påfyldning"/>
-        <text name="rms_spec_state_recommended" text="Anbefalet"/>
-        <text name="rms_spec_state_due_soon" text="Snart"/>
-        <text name="rms_spec_state_inspection" text="Inspektion"/>
-        <text name="rms_spec_state_maintenance" text="Vedligeholdelse"/>
-        <text name="rms_spec_state_overhaul" text="Renovering"/>
-        <text name="rms_spec_state_bodywork" text="Lakarbejde"/>
-        <text name="rms_spec_state_remap" text="Motoroptimering"/>
-        <text name="rms_spec_state_overdue" text="Overskredet"/>
-        <text name="rms_spec_state_up_to_date" text="I orden"/>
-        <text name="rms_spec_state_bad" text="Dårlig"/>
-        <text name="rms_spec_state_excellent" text="Fremragende"/>
-        <text name="rms_spec_state_good" text="God"/>
-        <text name="rms_spec_state_fair" text="Middel"/>
-        <text name="rms_spec_state_terrible" text="Meget dårlig"/>
-        <text name="rms_spec_state_unknown" text="Ukendt"/>
-        <text name="rms_spec_part_types_used" text="Brugt"/>
-        <text name="rms_spec_part_types_aftermarket" text="Uoriginal"/>
-        <text name="rms_spec_part_types_oem" text="Original"/>
-        <text name="rms_spec_consumable_types_used" text="Økonomisk"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Uoriginal"/>
-        <text name="rms_spec_consumable_types_oem" text="Original"/>
-        <text name="rms_spec_repair_type_fix" text="Nødreparation"/>
-        <text name="rms_spec_repair_type_replacement" text="Standard"/>
-        <text name="rms_spec_repair_type_advanced" text="Grundig"/>
+        <text name="rms_machine_work_hours_ago_format" text="for %s %s drift siden"/>
+        <text name="rms_machine_work_under_hour_ago" text="for under 1 h drift siden"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Procedure afsluttet: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Arbejdet stoppet: %s"/>
+        <text name="rms_machine_maintenance_level" text="Service %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s indtil %s"/>
+        <text name="rms_machine_workshop_dealer" text="Forhandler"/>
+        <text name="rms_machine_workshop_own" text="Eget"/>
+        <text name="rms_machine_workshop_mobile" text="Mobilt"/>
+        <text name="rms_machine_system_engine" text="Motor"/>
+        <text name="rms_machine_system_electrical" text="Elsystem"/>
+        <text name="rms_machine_system_transmission" text="Transmission"/>
+        <text name="rms_machine_system_hydraulics" text="Hydraulik"/>
+        <text name="rms_machine_system_cooling" text="Kølesystem"/>
+        <text name="rms_machine_system_chassis" text="Chassis"/>
+        <text name="rms_machine_system_fuel" text="Brændstofsystem"/>
+        <text name="rms_machine_system_pto" text="Kraftudtag"/>
+        <text name="rms_machine_system_harvest" text="Høst"/>
+        <text name="rms_machine_system_electric_motor" text="Elmotor"/>
+        <text name="rms_machine_system_traction_battery" text="Traktionsbatteri"/>
+        <text name="rms_machine_state_ready" text="Klar"/>
+        <text name="rms_machine_state_repair" text="Reparation"/>
+        <text name="rms_machine_state_refill" text="Påfyldning"/>
+        <text name="rms_machine_state_recommended" text="Anbefalet"/>
+        <text name="rms_machine_state_due_soon" text="Snart"/>
+        <text name="rms_machine_state_inspection" text="Inspektion"/>
+        <text name="rms_machine_state_maintenance" text="Vedligeholdelse"/>
+        <text name="rms_machine_state_overhaul" text="Renovering"/>
+        <text name="rms_machine_state_bodywork" text="Lakarbejde"/>
+        <text name="rms_machine_state_remap" text="Motoroptimering"/>
+        <text name="rms_machine_state_overdue" text="Overskredet"/>
+        <text name="rms_machine_state_up_to_date" text="I orden"/>
+        <text name="rms_machine_state_bad" text="Dårlig"/>
+        <text name="rms_machine_state_excellent" text="Fremragende"/>
+        <text name="rms_machine_state_good" text="God"/>
+        <text name="rms_machine_state_fair" text="Middel"/>
+        <text name="rms_machine_state_terrible" text="Meget dårlig"/>
+        <text name="rms_machine_state_unknown" text="Ukendt"/>
+        <text name="rms_machine_part_types_used" text="Brugt"/>
+        <text name="rms_machine_part_types_aftermarket" text="Uoriginal"/>
+        <text name="rms_machine_part_types_oem" text="Original"/>
+        <text name="rms_machine_consumable_types_used" text="Økonomisk"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Uoriginal"/>
+        <text name="rms_machine_consumable_types_oem" text="Original"/>
+        <text name="rms_machine_repair_type_fix" text="Nødreparation"/>
+        <text name="rms_machine_repair_type_replacement" text="Standard"/>
+        <text name="rms_machine_repair_type_advanced" text="Grundig"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Inspektionstype"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Vedligeholdelsesniveau"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Reparationsmetode"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Renoveringens omfang"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Kvalitet af forbrugsmaterialer"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Kvalitet af reservedele"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Systemer, der skal renoveres"/>
-        <text name="rms_option_menu_price_text" text="Pris"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Reparation under garanti"/>
-        <text name="rms_option_menu_lease_service_text" text="Inkluderet i leasingen"/>
-        <text name="rms_option_menu_duration_text" text="Varighed"/>
-        <text name="rms_option_menu_duration_instant" text="Øjeblikkelig"/>
-        <text name="rms_option_menu_start_text" text="Start"/>
+        <text name="rms_order_option_one_title_inspection" text="Inspektionens omfang"/>
+        <text name="rms_order_option_one_title_maintenance" text="Vedligeholdelsens omfang"/>
+        <text name="rms_order_option_one_title_repair" text="Reparationsmetode"/>
+        <text name="rms_order_option_one_title_overhaul" text="Renoveringens omfang"/>
+        <text name="rms_order_option_two_title_maintenance" text="Forbrugsdelenes klasse"/>
+        <text name="rms_order_option_two_title_repair" text="Delenes klasse"/>
+        <text name="rms_order_option_two_title_overhaul" text="Systemer, der skal renoveres"/>
+        <text name="rms_order_price_text" text="Pris"/>
+        <text name="rms_order_warranty_repair_text" text="Reparation under garanti"/>
+        <text name="rms_order_lease_service_text" text="Inkluderet i leasingen"/>
+        <text name="rms_order_duration_text" text="Varighed"/>
+        <text name="rms_order_duration_instant" text="Øjeblikkelig"/>
+        <text name="rms_order_start_text" text="Start"/>
         <text name="rms_service_months" text="%s måneder"/>
         <text name="rms_service_either" text="%s eller %s"/>
         <text name="rms_service_month" text="%s måned"/>
-        <text name="rms_service_calendar_due" text="Kalenderfrist nået"/>
+        <text name="rms_service_calendar_due" text="Skal gøres denne måned"/>
         <text name="rms_service_late" text="overskredet med %s"/>
         <text name="rms_service_program_estimated" text="Estimeret serviceplan"/>
-        <text name="rms_ws_levels_recommended_for" text="Anbefalet til denne maskine"/>
-        <text name="rms_ws_levels_interval" text="Hver %s"/>
-        <text name="rms_ws_levels_every_service" text="Ved hver service"/>
-        <text name="rms_ws_levels_one_service_in" text="Hver %d. service"/>
-        <text name="rms_ws_levels_duration" text="%s t %s min"/>
-        <text name="rms_ws_levels_duration_hours" text="%s t"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s min"/>
-        <text name="rms_ws_levels_drain" text="Skift"/>
-        <text name="rms_ws_levels_top_up" text="Påfyldning"/>
-        <text name="rms_ws_levels_blown" text="Blæst rent"/>
-        <text name="rms_ws_levels_new" text="Nyt"/>
-        <text name="rms_ws_levels_new_plural" text="Nye"/>
-        <text name="rms_ws_levels_new_adblue" text="Nye + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Filtre"/>
-        <text name="rms_ws_levels_filters_all" text="Olie, brændstof og hydraulik"/>
-        <text name="rms_ws_levels_filters_engine" text="Olie og brændstof"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Olie, brændstof, transmission og hydraulik"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Olie, brændstof og transmission"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Hydraulik"/>
-        <text name="rms_ws_levels_checks" text="Justeringer og kontroller"/>
-        <text name="rms_ws_levels_checks_detail" text="Ventiler, dyser, termostat"/>
-        <text name="rms_ws_levels_checks_done" text="Udført"/>
-        <text name="rms_ws_levels_fault_search" text="Fejlsøgning"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Det, der kan ses, og fejlkoderne"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Det, der kan ses, uden fejlkoderne"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="Det, der kan ses, og de elektriske kredsløb"/>
-        <text name="rms_ws_levels_visual_codes" text="Visuel og koder"/>
-        <text name="rms_ws_levels_visual" text="Visuel"/>
-        <text name="rms_ws_levels_visual_circuits" text="Visuel og kredsløb"/>
-        <text name="rms_ws_quote_included" text="Inkluderet"/>
-        <text name="rms_ws_levels_every_level" text="Ved hvert niveau: køler renset og smøring."/>
-        <text name="rms_ws_quality_part_wear" text="Delens slid"/>
-        <text name="rms_ws_quality_factory_kept" text="Fabriksgarantien bevares"/>
-        <text name="rms_ws_quality_factory_lost" text="Fabriksgarantien bortfalder"/>
-        <text name="rms_ws_quality_filters_sound" text="Filtre uden defekt"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Filter undertiden defekt"/>
-        <text name="rms_ws_quality_filter_often" text="Filter oftere defekt"/>
-        <text name="rms_ws_quality_reference" text="Referencepris"/>
-        <text name="rms_ws_quality_donor" text="Afmonteret fra maskine med %d h"/>
-        <text name="rms_ws_quality_donors" text="Afmonteret fra maskiner med %d til %d h"/>
-        <text name="rms_ws_quality_new_part" text="Ny reservedel"/>
-        <text name="rms_ws_quality_used_warranty" text="3 måneders garanti"/>
-        <text name="rms_ws_quality_partial_warranty" text="Delvis garanti"/>
-        <text name="rms_ws_quality_no_warranty" text="Ingen garanti"/>
-        <text name="rms_ws_quality_oem_warranty" text="12 måneders garanti"/>
-        <text name="rms_ws_quality_factory_warranty" text="Fabriksgaranti"/>
-        <text name="rms_ws_quality_part_warranty" text="Garanti %d måneder endnu"/>
-        <text name="rms_ws_quality_delta" text="%s ift. original"/>
-        <text name="rms_ws_repair_row_faults" text="Behandlede fejl"/>
-        <text name="rms_ws_repair_row_faults_detail" text="Blandt de markerede"/>
-        <text name="rms_ws_repair_faults_all" text="Alle"/>
-        <text name="rms_ws_table_count" text="%s af %s"/>
-        <text name="rms_ws_repair_row_fault" text="Fejl"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Efter proceduren"/>
-        <text name="rms_ws_repair_fault_returns" text="Vender tilbage"/>
-        <text name="rms_ws_repair_fault_removed" text="Udbedret"/>
-        <text name="rms_ws_repair_row_part" text="Defekt del"/>
-        <text name="rms_ws_repair_row_part_detail" text="Årsag til fejlen"/>
-        <text name="rms_ws_repair_part_replaced" text="Udskiftet"/>
-        <text name="rms_ws_repair_row_quality" text="Kvalitet af dele"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Valgt på kortene nedenfor"/>
-        <text name="rms_ws_repair_quality_choice" text="Efter valg"/>
-        <text name="rms_ws_warranty_title" text="Garanti"/>
-        <text name="rms_ws_quote_warranty_label" text="Garanti:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Fabriksgaranti:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Garanti på delen:"/>
-        <text name="rms_ws_quote_warranty_covered" text="dækket"/>
-        <text name="rms_ws_quote_warranty_used" text="kun delen dækket"/>
-        <text name="rms_ws_quote_warranty_expired" text="udløbet"/>
-        <text name="rms_ws_quote_warranty_own" text="ikke dækket på eget værksted"/>
-        <text name="rms_ws_quote_warranty_lease" text="ikke dækket ved leasing"/>
-        <text name="rms_ws_quote_warranty_remapped" text="bortfaldet, motor optimeret"/>
-        <text name="rms_ws_quote_warranty_refused" text="afvist, %s"/>
-        <text name="rms_ws_warranty_covered" text="Gælder"/>
-        <text name="rms_ws_warranty_not_covered" text="Gælder ikke"/>
-        <text name="rms_ws_warranty_terms" text="Fabrik: %d måneder eller %s h"/>
-        <text name="rms_ws_warranty_refused" text="Afvist: %s"/>
-        <text name="rms_ws_badge_warranty" text="Garanti"/>
+        <text name="rms_garage_levels_recommended_for" text="Anbefalet til denne maskine"/>
+        <text name="rms_garage_levels_interval" text="Hver %s"/>
+        <text name="rms_garage_levels_every_service" text="Ved hver service"/>
+        <text name="rms_garage_levels_one_service_in" text="Hver %d. service"/>
+        <text name="rms_garage_levels_duration" text="%s t %s min"/>
+        <text name="rms_garage_levels_duration_hours" text="%s t"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s min"/>
+        <text name="rms_garage_levels_drain" text="Skift"/>
+        <text name="rms_garage_levels_top_up" text="Påfyldning"/>
+        <text name="rms_garage_levels_blown" text="Blæst rent"/>
+        <text name="rms_garage_levels_new" text="Nyt"/>
+        <text name="rms_garage_levels_new_plural" text="Nye"/>
+        <text name="rms_garage_levels_new_adblue" text="Nye + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Filtre"/>
+        <text name="rms_garage_levels_filters_all" text="Olie, brændstof og hydraulik"/>
+        <text name="rms_garage_levels_filters_engine" text="Olie og brændstof"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Olie, brændstof, transmission og hydraulik"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Olie, brændstof og transmission"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Hydraulik"/>
+        <text name="rms_garage_levels_checks" text="Justeringer og kontroller"/>
+        <text name="rms_garage_levels_checks_detail" text="Ventiler, dyser, termostat"/>
+        <text name="rms_garage_levels_checks_done" text="Udført"/>
+        <text name="rms_garage_levels_fault_search" text="Fejlsøgning"/>
+        <text name="rms_garage_levels_fault_search_detail" text="Det, der kan ses, og fejlkoderne"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="Det, der kan ses, uden fejlkoderne"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="Det, der kan ses, og de elektriske kredsløb"/>
+        <text name="rms_garage_levels_visual_codes" text="Visuel og koder"/>
+        <text name="rms_garage_levels_visual" text="Visuel"/>
+        <text name="rms_garage_levels_visual_circuits" text="Visuel og kredsløb"/>
+        <text name="rms_garage_quote_included" text="Inkluderet"/>
+        <text name="rms_garage_levels_every_level" text="Ved hvert niveau: køler renset og smøring."/>
+        <text name="rms_garage_quality_part_wear" text="Delens slid"/>
+        <text name="rms_garage_quality_factory_kept" text="Fabriksgarantien bevares"/>
+        <text name="rms_garage_quality_factory_lost" text="Fabriksgarantien bortfalder"/>
+        <text name="rms_garage_quality_filters_sound" text="Filtre uden defekt"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Filter undertiden defekt"/>
+        <text name="rms_garage_quality_filter_often" text="Filter oftere defekt"/>
+        <text name="rms_garage_quality_reference" text="Referencepris"/>
+        <text name="rms_garage_quality_donor" text="Afmonteret fra maskine med %d h"/>
+        <text name="rms_garage_quality_donors" text="Afmonteret fra maskiner med %d til %d h"/>
+        <text name="rms_garage_quality_new_part" text="Ny reservedel"/>
+        <text name="rms_garage_quality_used_warranty" text="3 måneders garanti"/>
+        <text name="rms_garage_quality_partial_warranty" text="Delvis garanti"/>
+        <text name="rms_garage_quality_no_warranty" text="Ingen garanti"/>
+        <text name="rms_garage_quality_oem_warranty" text="12 måneders garanti"/>
+        <text name="rms_garage_quality_factory_warranty" text="Fabriksgaranti"/>
+        <text name="rms_garage_quality_part_warranty" text="Garanti %d måneder endnu"/>
+        <text name="rms_garage_quality_delta" text="%s ift. original"/>
+        <text name="rms_garage_repair_row_faults" text="Behandlede fejl"/>
+        <text name="rms_garage_repair_row_faults_detail" text="Blandt de markerede"/>
+        <text name="rms_garage_repair_faults_all" text="Alle"/>
+        <text name="rms_garage_table_count" text="%s af %s"/>
+        <text name="rms_garage_repair_row_fault" text="Fejl"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Efter proceduren"/>
+        <text name="rms_garage_repair_fault_returns" text="Vender tilbage"/>
+        <text name="rms_garage_repair_fault_removed" text="Udbedret"/>
+        <text name="rms_garage_repair_row_part" text="Defekt del"/>
+        <text name="rms_garage_repair_row_part_detail" text="Årsag til fejlen"/>
+        <text name="rms_garage_repair_part_replaced" text="Udskiftet"/>
+        <text name="rms_garage_repair_row_quality" text="Kvalitet af dele"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Valgt på kortene nedenfor"/>
+        <text name="rms_garage_repair_quality_choice" text="Efter valg"/>
+        <text name="rms_garage_warranty_title" text="Garanti"/>
+        <text name="rms_garage_quote_warranty_label" text="Garanti:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Fabriksgaranti:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Garanti på delen:"/>
+        <text name="rms_garage_quote_warranty_covered" text="dækket"/>
+        <text name="rms_garage_quote_warranty_used" text="kun delen dækket"/>
+        <text name="rms_garage_quote_warranty_expired" text="udløbet"/>
+        <text name="rms_garage_quote_warranty_own" text="ikke dækket på eget værksted"/>
+        <text name="rms_garage_quote_warranty_lease" text="ikke dækket ved leasing"/>
+        <text name="rms_garage_quote_warranty_remapped" text="bortfaldet, motor optimeret"/>
+        <text name="rms_garage_quote_warranty_refused" text="afvist, %s"/>
+        <text name="rms_garage_warranty_covered" text="Gælder"/>
+        <text name="rms_garage_warranty_not_covered" text="Gælder ikke"/>
+        <text name="rms_garage_warranty_terms" text="Fabrik: %d måneder eller %s h"/>
+        <text name="rms_garage_warranty_refused" text="Afvist: %s"/>
+        <text name="rms_garage_badge_warranty" text="Garanti"/>
         <text name="rms_warranty_base" text="%d måneder eller %s h (inkluderet)"/>
         <text name="rms_warranty_extension" text="%d måneder eller %s h"/>
         <text name="rms_warranty_partial" text="Delvist dækket"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="brugt del"/>
         <text name="rms_warranty_imposed" text="Standard reparation med originale dele"/>
         <text name="rms_warranty_partial_imposed" text="Dækket fejl repareret som Standard med originale dele"/>
-        <text name="rms_ws_overhaul_row_systems" text="Behandlede systemer"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Genoprettet"/>
-        <text name="rms_ws_overhaul_systems_one" text="Efter valg"/>
-        <text name="rms_ws_overhaul_systems_all" text="Alle"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d systemer"/>
-        <text name="rms_ws_overhaul_note_renewed" text="Grå systemer er allerede som nye."/>
-        <text name="rms_ws_overhaul_row_condition" text="Tilstand efter renovering"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Alle dele nye"/>
-        <text name="rms_ws_overhaul_row_faults" text="Fejl"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Fastslået eller ej"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Udbedret"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Væsker"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Tømning og påfyldning"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Alle"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Dets kredsløb"/>
-        <text name="rms_ws_overhaul_filters_both" text="Brændstof og hydraulik"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Brændstof"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Brændstof, transmission og hydraulik"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Brændstof og transmission"/>
-        <text name="rms_ws_paint_row_extent" text="Udbedrede lakskader"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Andel af lakken beskadiget"/>
-        <text name="rms_ws_paint_extent_up_to" text="Op til %s"/>
-        <text name="rms_ws_paint_extent_all" text="Alle"/>
-        <text name="rms_ws_paint_row_colors" text="Farver"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Tilbudt til dette køretøj"/>
-        <text name="rms_ws_paint_colors_kept" text="Bevaret"/>
-        <text name="rms_ws_paint_colors_choice" text="Efter valg"/>
-        <text name="rms_ws_paint_row_workshop" text="Værksted"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Hvor den udføres"/>
-        <text name="rms_ws_inspection_mechanical" text="Mekaniske fejl"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Visuel kontrol og funktionstest"/>
-        <text name="rms_ws_inspection_electronic" text="Elektroniske fejl"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Fejlkoder aflæst med diagnoseudstyret"/>
-        <text name="rms_ws_inspection_electrical" text="Elektriske fejl"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Kredsløb kontrolleret med multimeter"/>
-        <text name="rms_ws_inspection_dormant" text="Skjulte defekter"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Defekt del, nødreparation"/>
-        <text name="rms_ws_inspection_report" text="Rapport"/>
-        <text name="rms_ws_inspection_report_detail" text="Tilstand for maskinen og hvert system"/>
-        <text name="rms_ws_inspection_risk_detail" text="Ud fra test og målinger"/>
-        <text name="rms_ws_inspection_ratings" text="Vurderinger"/>
-        <text name="rms_ws_inspection_measures" text="Målinger"/>
-        <text name="rms_ws_inspection_assessed" text="Vurderet"/>
-        <text name="rms_ws_inspection_maintenance_note" text="En service fastslår kun det, der kan ses, og det, den kontrollerer."/>
-        <text name="rms_ws_quote_title" text="Tilbudsdetaljer"/>
-        <text name="rms_ws_quote_empty_title" text="Dit tilbud vises her"/>
-        <text name="rms_ws_quote_empty_text" text="Vælg et indgreb på listen"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Intet tilbud lige nu"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Vælg et andet indgreb på listen"/>
-        <text name="rms_ws_repair_row_around" text="Omkringliggende dele"/>
-        <text name="rms_ws_repair_row_around_detail" text="Istandsættelse og slidte dele"/>
-        <text name="rms_ws_repair_around_count" text="%d udskiftet"/>
-        <text name="rms_ws_repair_around_none" text="Ingen"/>
-        <text name="rms_ws_quote_labour" text="Arbejdsløn · %s t"/>
-        <text name="rms_ws_quote_call_out" text="Kørsel"/>
-        <text name="rms_ws_quote_parts_fault" text="Dele til fejlen · %s"/>
-        <text name="rms_ws_quote_preventive" text="Forebyggende udskiftning · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Motorrenovering · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Topstykkerenovering · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Slidte dele · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Fabriksgaranti"/>
-        <text name="rms_ws_quote_cover_part" text="Garanti på delen"/>
-        <text name="rms_ws_quote_cover_used" text="Garanti på brugt del"/>
-        <text name="rms_ws_quote_cover_full" text="Arbejde og dele dækket"/>
-        <text name="rms_ws_quote_cover_part_only" text="Kun delen, arbejdsløn betales stadig"/>
-        <text name="rms_ws_quote_filters" text="Filtre · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Slidte dele · sidste fulde eftersyn"/>
-        <text name="rms_ws_quote_oil_filter" text="Oliefilter"/>
+        <text name="rms_garage_overhaul_row_systems" text="Behandlede systemer"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Genoprettet"/>
+        <text name="rms_garage_overhaul_systems_one" text="Efter valg"/>
+        <text name="rms_garage_overhaul_systems_all" text="Alle"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d systemer"/>
+        <text name="rms_garage_overhaul_note_renewed" text="Grå systemer er allerede som nye."/>
+        <text name="rms_garage_overhaul_row_condition" text="Tilstand efter renovering"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Alle dele nye"/>
+        <text name="rms_garage_overhaul_row_faults" text="Fejl"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Fastslået eller ej"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Udbedret"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Væsker"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Tømning og påfyldning"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Alle"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Dets kredsløb"/>
+        <text name="rms_garage_overhaul_filters_both" text="Brændstof og hydraulik"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Brændstof"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Brændstof, transmission og hydraulik"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Brændstof og transmission"/>
+        <text name="rms_garage_paint_row_extent" text="Udbedrede lakskader"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Andel af lakken beskadiget"/>
+        <text name="rms_garage_paint_extent_up_to" text="Op til %s"/>
+        <text name="rms_garage_paint_extent_all" text="Alle"/>
+        <text name="rms_garage_paint_row_colors" text="Farver"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Tilbydes til denne maskine"/>
+        <text name="rms_garage_paint_colors_kept" text="Bevaret"/>
+        <text name="rms_garage_paint_colors_choice" text="Efter valg"/>
+        <text name="rms_garage_paint_row_workshop" text="Værksted"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Hvor den udføres"/>
+        <text name="rms_garage_inspection_mechanical" text="Mekaniske fejl"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Visuel kontrol og funktionstest"/>
+        <text name="rms_garage_inspection_electronic" text="Elektroniske fejl"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Fejlkoder aflæst med diagnoseudstyret"/>
+        <text name="rms_garage_inspection_electrical" text="Elektriske fejl"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Kredsløb kontrolleret med multimeter"/>
+        <text name="rms_garage_inspection_dormant" text="Skjulte fejl"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Defekt del, nødreparation"/>
+        <text name="rms_garage_inspection_report" text="Rapport"/>
+        <text name="rms_garage_inspection_report_detail" text="Tilstand for maskinen og hvert system"/>
+        <text name="rms_garage_inspection_risk_detail" text="Ud fra test og målinger"/>
+        <text name="rms_garage_inspection_ratings" text="Vurderinger"/>
+        <text name="rms_garage_inspection_measures" text="Målinger"/>
+        <text name="rms_garage_inspection_assessed" text="Vurderet"/>
+        <text name="rms_garage_inspection_maintenance_note" text="En service fastslår kun det, der kan ses, og det, den kontrollerer."/>
+        <text name="rms_garage_quote_title" text="Tilbudsdetaljer"/>
+        <text name="rms_garage_quote_empty_title" text="Dit tilbud vises her"/>
+        <text name="rms_garage_quote_empty_text" text="Vælg et indgreb på listen"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Intet tilbud lige nu"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Vælg et andet indgreb på listen"/>
+        <text name="rms_garage_repair_row_around" text="Omkringliggende dele"/>
+        <text name="rms_garage_repair_row_around_detail" text="Istandsættelse og slidte dele"/>
+        <text name="rms_garage_repair_around_count" text="%d udskiftet"/>
+        <text name="rms_garage_repair_around_none" text="Ingen"/>
+        <text name="rms_garage_quote_labour" text="Arbejdsløn · %s t"/>
+        <text name="rms_garage_quote_call_out" text="Kørsel"/>
+        <text name="rms_garage_quote_parts_fault" text="Dele til fejlen · %s"/>
+        <text name="rms_garage_quote_preventive" text="Forebyggende udskiftning · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Motorrenovering · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Topstykkerenovering · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Slidte dele · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Fabriksgaranti"/>
+        <text name="rms_garage_quote_cover_part" text="Garanti på delen"/>
+        <text name="rms_garage_quote_cover_used" text="Garanti på brugt del"/>
+        <text name="rms_garage_quote_cover_full" text="Arbejde og dele dækket"/>
+        <text name="rms_garage_quote_cover_part_only" text="Kun delen, arbejdsløn betales stadig"/>
+        <text name="rms_garage_quote_filters" text="Filtre · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Slidte dele · sidste fulde eftersyn"/>
+        <text name="rms_garage_quote_oil_filter" text="Oliefilter"/>
         <text name="rms_bodywork_touchup" text="Lakreparationer"/>
         <text name="rms_bodywork_full" text="Fuld omlakering"/>
-        <text name="rms_bodywork_colors_title" text="Køretøjets farver"/>
+        <text name="rms_bodywork_colors_title" text="Maskinens farver"/>
         <text name="rms_bodywork_wear" text="Lakskader"/>
         <text name="rms_bodywork_unavailable" text="Ikke tilgængelig"/>
-        <text name="rms_bodywork_ineligible" text="Proceduren er ikke tilgængelig for køretøjet eller på dette værksted"/>
+        <text name="rms_bodywork_ineligible" text="Denne maskine kan ikke omlakeres"/>
         <text name="rms_bodywork_no_wear" text="Ingen lakskader at reparere"/>
         <text name="rms_bodywork_wear_limit" text="Lakreparationer er mulige ved op til 30 % lakskader"/>
-        <text name="rms_bodywork_no_colors" text="Køretøjet har ingen valgbare farver. De nuværende farver bevares."/>
+        <text name="rms_bodywork_no_colors" text="Ingen andre farver til denne maskine: den beholder sine egne."/>
         <text name="rms_bodywork_dealer_only" text="Fuld omlakering udføres hos forhandleren"/>
         <text name="rms_remap_option" text="Motoroptimering"/>
         <text name="rms_remap_restore" text="Tilbage til original"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Den vender ikke tilbage med original software"/>
         <text name="rms_remap_free" text="Gratis"/>
         <text name="rms_remap_unavailable" text="Motoroptimering ikke tilgængelig"/>
-        <text name="rms_ws_overhaul_unavailable" text="Renovering ikke tilgængelig"/>
+        <text name="rms_garage_overhaul_unavailable" text="Renovering ikke tilgængelig"/>
         <text name="rms_remap_refusal_top" text="Allerede seriens største motor: kun en tuner går videre, i gårdens eller det mobile værksted."/>
         <text name="rms_remap_refusal_restore_tuner" text="Optimeret af en tuner: kun tuneren sætter den tilbage, i gårdens eller det mobile værksted."/>
         <text name="rms_remap_refusal_restore_dealer" text="Optimeret af forhandleren: kun forhandleren sætter den tilbage."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="En leaset maskine kan ikke optimeres."/>
         <text name="rms_remap_refusal_not_eligible" text="Denne motor har ingen programmerbar styreenhed."/>
         <text name="rms_remap_confirm_title" text="Optimere motoren?"/>
-        <text name="rms_remap_confirm_format" text="%s er ude af drift i %s."/>
+        <text name="rms_remap_confirm_format" text="%s: holder stille i %s."/>
         <text name="rms_remap_confirm_warranty" text="Garantien bortfalder for altid, også efter gendannelse af original software."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Inspektionsrapport"/>
-        <text name="rms_report_vehicle_specs_title" text="Køretøjets specifikationer"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Generatorens maksimale strøm"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Batteriets ladning"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Batterikapacitet"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Hjælpebatteriets ladning"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="24 V-batteriets ladning"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Hjælpebatteriets kapacitet"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="24 V-batteriets kapacitet"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Traktionsbatteriets kapacitet"/>
-        <text name="rms_report_detected_breakdowns_title" text="Fundne fejl"/>
-        <text name="rms_report_breakdowns_worn_title" text="Fejl og slidte dele"/>
-        <text name="rms_report_no_breakdowns_worn" text="Ingen fejl eller slidte dele"/>
-        <text name="rms_report_worn_part_risk" text="Risiko ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Justering: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Forebyggende udskiftning på værkstedet"/>
-        <text name="rms_report_overall_assessment_title" text="Samlet vurdering af tilstanden"/>
-        <text name="rms_report_recommendations_title" text="Konklusion og anbefalinger"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Der er fundet aktive fejl. En standardreparation af dem alle anbefales."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Der er fundet defekte forbrugsmaterialer. Gentag vedligeholdelsen for at udskifte dem."/>
-        <text name="rms_report_recommendation_defective_parts" text="Der er fundet defekte reservedele: %s. En forebyggende udskiftning anbefales for at undgå et pludseligt svigt."/>
-        <text name="rms_report_recommendation_quick_fix" text="Der er fundet nødreparationer: %s. En standardreparation anbefales hurtigst muligt."/>
-        <text name="rms_report_recommendation_service_due" text="Vedligeholdelsen nærmer sig. Planlæg den."/>
-        <text name="rms_report_recommendation_service_urgent" text="Vedligeholdelsesintervallet er ikke overholdt. Udfør vedligeholdelsen uden tøven."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Der er fundet kritisk forringelse i dette system: %s. Få det renoveret."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Forhøjet risiko for fejl i dette system: %s. Service %s justerer det på ny og sænker risikoen."/>
-        <text name="rms_report_recommendation_overhaul" text="Der er fundet forringelse af hovedkomponenterne. Udfør en renovering."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Maskinen er slidt hurtigere end normalt. Se årsagerne i denne rapport."/>
-        <text name="rms_report_recommendation_all_ok" text="Ingen særlige anbefalinger. Køretøjet er i driftsklar stand."/>
-        <text name="rms_report_state_not_available" text="Ikke tilgængelig"/>
-        <text name="rms_report_risk_low" text="Lav"/>
-        <text name="rms_report_risk_moderate" text="Moderat"/>
-        <text name="rms_report_risk_high" text="Høj"/>
-        <text name="rms_report_system_condition_title" text="Systemets tilstand"/>
-        <text name="rms_report_breakdown_risk_title" text="Risiko for fejl"/>
-        <text name="rms_report_wear_title" text="Slid i forhold til normalt"/>
-        <text name="rms_report_wear_normal" text="Normalt"/>
-        <text name="rms_report_wear_no_cause" text="Ingen markant årsag"/>
-        <text name="rms_report_wear_percent" text="+%s %%"/>
-        <text name="rms_report_wear_pull_overload" text="Overbelastet træk"/>
-        <text name="rms_report_wear_heavy_lift" text="Løft af tunge laster"/>
-        <text name="rms_report_wear_hydraulic_use" text="Hydraulik i brug"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Kold hydraulikolie"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Hydraulikolien overopheder"/>
-        <text name="rms_report_wear_vibration" text="Vibrationer"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Tilstoppet hydraulikfilter"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Tilstoppet brændstoffilter"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Tilstoppet transmissionsfilter"/>
-        <text name="rms_report_wear_braking" text="Bremsning med tung last"/>
-        <text name="rms_report_wear_terrain_impact" text="Stød fra terrænet"/>
-        <text name="rms_report_wear_cold_fuel" text="Koldt brændstof"/>
-        <text name="rms_report_wear_full_injection" text="Indsprøjtning ved fuld last"/>
-        <text name="rms_report_wear_deep_discharge" text="Dybt afladet batteri"/>
-        <text name="rms_report_wear_battery_heat" text="Batteriet overopheder"/>
-        <text name="rms_report_wear_lubrication" text="Forsinket smøring"/>
-        <text name="rms_report_wear_pto_overload" text="PTO overbelastet"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Kardanakslens vinkel"/>
-        <text name="rms_report_wear_harvest_overload" text="Høst overbelastet"/>
-        <text name="rms_report_wear_harvest_flow" text="Stor kornstrøm"/>
-        <text name="rms_report_wear_harvest_straw" text="Snitter overbelastet"/>
-        <text name="rms_report_wear_harvest_stones" text="Sten"/>
-        <text name="rms_report_wear_harvest_rice" text="Rishøst"/>
-        <text name="rms_report_wear_harvest_wet" text="Fugtig afgrøde"/>
-        <text name="rms_report_wear_header_starts" text="Opstarter af skærebordet"/>
-        <text name="rms_report_wear_service_overdue" text="Vedligeholdelsesinterval overskredet"/>
-        <text name="rms_report_wear_engine_overload" text="Motoren er overbelastet"/>
-        <text name="rms_report_wear_cold_engine" text="Kold motor"/>
-        <text name="rms_report_wear_engine_overheat" text="Motoren overopheder"/>
-        <text name="rms_report_wear_lugging" text="Motor på for lavt omdrejningstal"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Belastning i drivlinjen"/>
-        <text name="rms_report_wear_cold_oil" text="Kold transmissionsolie"/>
-        <text name="rms_report_wear_transmission_overheat" text="Transmissionen overopheder"/>
-        <text name="rms_report_wear_wet_weather" text="Fugtigt vejr"/>
-        <text name="rms_report_wear_starter_heat" text="Starteren overopheder"/>
-        <text name="rms_report_wear_steering" text="Styring ved stilstand"/>
-        <text name="rms_report_wear_park_brake" text="Parkeringsbremse"/>
-        <text name="rms_report_wear_low_fuel" text="Brændstofreserve"/>
-        <text name="rms_report_wear_pto_engagement" text="Indkobling af PTO"/>
-        <text name="rms_report_component_title" text="Komponent"/>
-        <text name="rms_report_system_condition_transmission" text="Transmission"/>
-        <text name="rms_report_system_condition_power" text="Aktuel effekt"/>
-        <text name="rms_report_system_condition_brakes" text="Bremseevne"/>
-        <text name="rms_report_system_condition_cooling" text="Køleevne"/>
-        <text name="rms_report_system_condition_consumption" text="Brændstofforbrug"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Energiforbrug"/>
-        <text name="rms_report_system_condition_hydraulic" text="Hydraulisk virkningsgrad"/>
-        <text name="rms_report_transmission_slipping" text="Slip"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Forringet gearskift"/>
-        <text name="rms_report_transmission_shift_delay" text="Forsinket gearskift"/>
-        <text name="rms_report_transmission_gear_rejection" text="Gearet springer ud"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Dårlig kraftoverførsel"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Begrænset udveksling"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Uregelmæssig kraftoverførsel"/>
-        <text name="rms_report_transmission_failed" text="Svigtet"/>
+        <text name="rms_sheet_header_title" text="Værkstedets resultat"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Maskinens data"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Generatorens maksimale strøm"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Batteriets ladning"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Batterikapacitet"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Hjælpebatteriets ladning"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="24 V-batteriets ladning"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Hjælpebatteriets kapacitet"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="24 V-batteriets kapacitet"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Traktionsbatteriets kapacitet"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Fundne nedbrud"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Fejl og slidte dele"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Ingen fejl eller slidte dele"/>
+        <text name="rms_sheet_worn_part_risk" text="Risiko ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Justering: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Forebyggende udskiftning på værkstedet"/>
+        <text name="rms_sheet_overall_assessment_title" text="Maskinens almene tilstand"/>
+        <text name="rms_sheet_recommendations_title" text="Råd"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Der venter nedbrud: få dem alle repareret med nye dele."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Et monteret filter er defekt: få vedligeholdelsen lavet igen, så det skiftes."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Monterede dele, der bør skiftes, før de svigter: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Nødtørftigt repareret, skal laves om med udskiftning af delen: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="Vedligeholdelsen nærmer sig. Planlæg den."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="Vedligeholdelsen burde allerede være lavet: udskyd den ikke mere."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="System for slidt, skal renoveres: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Forhøjet risiko for fejl i dette system: %s. Service %s justerer det på ny og sænker risikoen."/>
+        <text name="rms_sheet_recommendation_overhaul" text="Maskinen er slidt som helhed: få den renoveret."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="Maskinen er slidt hurtigere end normalt. Se årsagerne i denne rapport."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Intet at gøre: maskinen er klar til arbejde."/>
+        <text name="rms_sheet_state_not_available" text="Ikke tilgængelig"/>
+        <text name="rms_sheet_risk_low" text="Lav"/>
+        <text name="rms_sheet_risk_moderate" text="Moderat"/>
+        <text name="rms_sheet_risk_high" text="Høj"/>
+        <text name="rms_sheet_system_condition_title" text="System for system"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Risiko"/>
+        <text name="rms_sheet_wear_title" text="Slid i forhold til normalt"/>
+        <text name="rms_sheet_wear_normal" text="Normalt"/>
+        <text name="rms_sheet_wear_no_cause" text="Ingen markant årsag"/>
+        <text name="rms_sheet_wear_percent" text="+%s %%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Overbelastet træk"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Løft af tunge laster"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Hydraulik i brug"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Kold hydraulikolie"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Hydraulikolien overopheder"/>
+        <text name="rms_sheet_wear_vibration" text="Vibrationer"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Tilstoppet hydraulikfilter"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Tilstoppet brændstoffilter"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Tilstoppet transmissionsfilter"/>
+        <text name="rms_sheet_wear_braking" text="Bremsning med tung last"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Stød fra terrænet"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Koldt brændstof"/>
+        <text name="rms_sheet_wear_full_injection" text="Indsprøjtning ved fuld last"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Dybt afladet batteri"/>
+        <text name="rms_sheet_wear_battery_heat" text="Batteriet overopheder"/>
+        <text name="rms_sheet_wear_lubrication" text="Forsinket smøring"/>
+        <text name="rms_sheet_wear_pto_overload" text="Kraftudtaget overbelastet"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Kardanakslens vinkel"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Høst overbelastet"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Stor kornstrøm"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Snitter overbelastet"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Sten"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Rishøst"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Fugtig afgrøde"/>
+        <text name="rms_sheet_wear_header_starts" text="Opstarter af skærebordet"/>
+        <text name="rms_sheet_wear_service_overdue" text="Service forsinket"/>
+        <text name="rms_sheet_wear_engine_overload" text="Motoren er overbelastet"/>
+        <text name="rms_sheet_wear_cold_engine" text="Kold motor"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Motoren overopheder"/>
+        <text name="rms_sheet_wear_lugging" text="Motor på for lavt omdrejningstal"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Spærre eller 4WD på hårdt underlag"/>
+        <text name="rms_sheet_wear_cold_oil" text="Kold transmissionsolie"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Transmissionen overopheder"/>
+        <text name="rms_sheet_wear_wet_weather" text="Fugtigt vejr"/>
+        <text name="rms_sheet_wear_starter_heat" text="Starteren overopheder"/>
+        <text name="rms_sheet_wear_steering" text="Rat drejet i stilstand"/>
+        <text name="rms_sheet_wear_park_brake" text="Parkeringsbremse"/>
+        <text name="rms_sheet_wear_low_fuel" text="Lidt brændstof i tanken"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Kraftudtagets kobling"/>
+        <text name="rms_sheet_component_title" text="Komponent"/>
+        <text name="rms_sheet_system_condition_transmission" text="Transmission"/>
+        <text name="rms_sheet_system_condition_power" text="Ydelse til rådighed"/>
+        <text name="rms_sheet_system_condition_brakes" text="Bremsning"/>
+        <text name="rms_sheet_system_condition_cooling" text="Køling"/>
+        <text name="rms_sheet_system_condition_consumption" text="Brændstofforbrug"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Energiforbrug"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Hydraulik"/>
+        <text name="rms_sheet_transmission_slipping" text="Slip"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Gear går trægt i"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Sene gearskift"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Gearet springer ud"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Glidning"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Lavere fart"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Ryk"/>
+        <text name="rms_sheet_transmission_failed" text="Svigtet"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Fedtpistol"/>
-        <text name="rms_grease_gun_no_vehicle" text="Intet køretøj inden for smøreafstand"/>
-        <text name="rms_grease_gun_function" text="Smører maskinernes smørenipler. Fyldes med en fedtpatron."/>
-        <text name="rms_grease_gun_action" text="Smør"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s: smøring allerede udført"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s har ikke brug for smøring"/>
-        <text name="rms_grease_gun_load" text="Isæt patron"/>
-        <text name="rms_grease_gun_empty" text="Fedtpistol tom: isæt en patron"/>
-        <text name="rms_grease_gun_not_empty" text="Fedtpistolen indeholder stadig fedt"/>
-        <text name="rms_grease_gun_points" text="Smørenipler tilbage: %d"/>
+        <text name="rms_greaser_name" text="Fedtpistol"/>
+        <text name="rms_greaser_no_vehicle" text="Ingen maskine ved fedtpistolens spids"/>
+        <text name="rms_greaser_function" text="Smører maskinernes smørenipler. Fyldes med en fedtpatron."/>
+        <text name="rms_greaser_action" text="Smør"/>
+        <text name="rms_greaser_already_lubricated" text="%s: allerede smurt"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: intet at smøre"/>
+        <text name="rms_greaser_load" text="Isæt patron"/>
+        <text name="rms_greaser_empty" text="Fedtpistol tom: isæt en patron"/>
+        <text name="rms_greaser_not_empty" text="Fedtpistolen indeholder stadig fedt"/>
+        <text name="rms_greaser_points" text="Smørenipler, der skal smøres: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Fedtpatron"/>
         <text name="rms_grease_cartridge_function" text="Fylder fedtpistolen: stil dig foran patronen med fedtpistolen i hånden."/>
         <text name="rms_grease_cartridge_count" text="Patroner"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="Trykluftblæser"/>
-        <text name="rms_air_blower_no_vehicle" text="Intet køretøj inden for rengøringsafstand"/>
-        <text name="rms_air_blower_function" text="Bruges til at rense kølere og luftfiltre"/>
-        <text name="rms_air_blower_action" text="Rens køleren og luftfilteret."/>
-        <text name="rms_air_blower_action_radiator" text="Rens køleren."/>
-        <text name="rms_air_blower_action_air_filter" text="Rens luftfilteret."/>
-        <text name="rms_air_blower_action_short" text="Blæs rent"/>
-        <text name="rms_air_blower_already_clean" text="%s: køleren og luftfilteret er allerede rene"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: køleren er ren. Luftfilteret har nået grænsen for rensning med trykluft. Værkstedet udskifter det fra service %s og opefter"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s har ikke brug for rengøring"/>
-        <text name="rms_jumper_cables_name" text="Startkabler"/>
-        <text name="rms_jumper_cables_function" text="Bruges til at forbinde to batterier og starte et køretøj med afladet batteri"/>
+        <text name="rms_blower_name" text="Trykluftblæser"/>
+        <text name="rms_blower_no_vehicle" text="Ingen maskine foran blæseren"/>
+        <text name="rms_blower_function" text="Blæser støvet ud af kølere og luftfiltre"/>
+        <text name="rms_blower_action" text="Rens køleren og luftfilteret."/>
+        <text name="rms_blower_action_radiator" text="Rens køleren."/>
+        <text name="rms_blower_action_air_filter" text="Rens luftfilteret."/>
+        <text name="rms_blower_action_short" text="Blæs rent"/>
+        <text name="rms_blower_already_clean" text="%s: køleren og luftfilteret er allerede rene"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: køleren er ren. Luftfilteret er for snavset: det er ikke længere nok at blæse det. Værkstedet udskifter det fra service %s og opefter"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: intet at blæse ud"/>
+        <text name="rms_cables_name" text="Startkabler"/>
+        <text name="rms_cables_function" text="Forbinder to batterier for at starte en maskine med fladt batteri"/>
         <text name="rms_tow_bar_name" text="Slæbestang"/>
-        <text name="rms_tow_bar_function" text="En slæbestang bruges til at slæbe et køretøj, der er brudt sammen."/>
-        <text name="rms_jumper_cables_action" text="Startkabler"/>
-        <text name="rms_jumper_cables_connect" text="Tilslut kablerne"/>
-        <text name="rms_jumper_cables_disconnect" text="Frakobl kablerne"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Startkablerne blev frakoblet: et af køretøjerne flyttede sig"/>
-        <text name="rms_jumper_cables_connected" text="Startkablerne er tilsluttet %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Køretøjet egner sig ikke til tilslutning af startkabler"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s er for langt fra %s"/>
-        <text name="rms_jumper_cables_reach" text="Startkabler: %.1f m tilbage"/>
-        <text name="rms_jumper_cables_electric_donor" text="Et elektrisk køretøj kan ikke give starthjælp til en forbrændingsmotor"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Et 12 V-køretøj kan ikke forbindes med et 24 V-køretøj"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Startkablerne er allerede tilsluttet %s og %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Startkablerne blev frakoblet %s"/>
+        <text name="rms_tow_bar_function" text="Bruges til at bugsere en maskine, der er brudt sammen."/>
+        <text name="rms_cables_action" text="Startkabler"/>
+        <text name="rms_cables_connect" text="Tilslut kablerne"/>
+        <text name="rms_cables_disconnect" text="Frakobl kablerne"/>
+        <text name="rms_cables_auto_disconnected" text="En maskine flyttede sig: kablerne faldt af"/>
+        <text name="rms_cables_connected" text="Klemmer sat på %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Denne maskine kan ikke tage kablerne"/>
+        <text name="rms_cables_is_too_far" text="Kablerne er for korte mellem %s og %s"/>
+        <text name="rms_cables_reach" text="Startkabler: %.1f m tilbage"/>
+        <text name="rms_cables_electric_donor" text="En elektrisk maskine kan ikke starte en forbrændingsmotor"/>
+        <text name="rms_cables_voltage_mismatch" text="En 12 V-maskine tilsluttes ikke en 24 V-maskine"/>
+        <text name="rms_cables_both_already_connected" text="Kablerne forbinder allerede %s og %s"/>
+        <text name="rms_cables_disconnected" text="Klemmer taget af %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Væskedunk"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolie, til alle maskiner, også med AdBlue og partikelfilter"/>
@@ -694,227 +694,227 @@
         <text name="rms_drum_pump_tank_too_far" text="Flyt tanken tættere på: slangen er 4 m lang"/>
         <text name="rms_drum_pump_required" text="Tøndepumpe påkrævet"/>
         <text name="rms_fluid_level_under_gauge" text="Under skalaen"/>
-        <text name="rms_fluid_circuit_engineOil" text="Motorolie"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Motorolie"/>
         <text name="rms_fluid_circuit_coolant" text="Kølevæske"/>
         <text name="rms_fluid_circuit_adBlue" text="AdBlue-tank"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Transmissionsolie"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Hydraulikolie"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Transmissionsolie"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Hydraulikolie"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Transmissions- og hydraulikolie"/>
-        <text name="rms_fluid_hud_engineOil" text="Motorolie"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Motorolie"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Transm./hydr.-olie"/>
         <text name="rms_fluid_hud_coolant" text="Kølevæske"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Uegnet væske"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Dette produkt er ikke beregnet til denne kreds. Det forurener den og kan op til tredoble sliddet på motoren og gøre den varmere. Kun et fuldt væskeskift fjerner forureningen. Fortsæt?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Dette produkt er ikke beregnet til denne kreds. Det forurener den og kan op til tredoble sliddet på kølesystemet og gøre motoren varmere. Kun et fuldt væskeskift fjerner forureningen. Fortsæt?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Dette produkt er ikke beregnet til denne kreds. Det forurener den og kan op til tredoble sliddet på transmissionen og gøre den varmere. Kun et fuldt væskeskift fjerner forureningen. Fortsæt?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Dette produkt er ikke beregnet til denne kreds. Det forurener den og kan op til tredoble sliddet på hydraulikken, gøre den varmere og langsommere. Kun et fuldt væskeskift fjerner forureningen. Fortsæt?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Dette produkt er ikke beregnet til denne kreds. Det forurener den og kan op til tredoble sliddet på transmissionen og hydraulikken, gøre dem varmere og gøre hydraulikken langsommere. Kun et fuldt væskeskift fjerner forureningen. Fortsæt?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Dette produkt er ikke lavet til dette kredsløb. Motoren kan slides op til tre gange hurtigere og blive varmere, indtil et fuldstændigt skift. Fortsæt?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Dette produkt er ikke lavet til dette kredsløb. Kølingen kan slides op til tre gange hurtigere og motoren blive varmere, indtil et fuldstændigt skift. Fortsæt?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Dette produkt er ikke lavet til dette kredsløb. Transmissionen kan slides op til tre gange hurtigere og blive varmere, indtil et fuldstændigt skift. Fortsæt?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Dette produkt er ikke lavet til dette kredsløb. Hydraulikken kan slides op til tre gange hurtigere, blive varmere og gå langsommere, indtil et fuldstændigt skift. Fortsæt?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Dette produkt er ikke lavet til dette kredsløb. Transmission og hydraulik kan slides op til tre gange hurtigere og blive varmere, og hydraulikken gå langsommere, indtil et fuldstændigt skift. Fortsæt?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Uegnet motorolie"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Denne motor bruger AdBlue eller har et partikelfilter: den kræver en olie, der er lavet til dem. Med denne olie kommer olieskiftet op til dobbelt så tidligt. Et partikelfilter fyldes desuden 1,5 gange hurtigere med aske. Fortsæt?"/>
-        <text name="rms_fluid_error_no_circuit" text="Dette køretøj har ikke brug for påfyldning af væske"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="Dette køretøj har ingen AdBlue-tank"/>
-        <text name="rms_fluid_error_motor_running" text="Sluk motoren, før du overfører væske"/>
-        <text name="rms_fluid_error_vehicle_moving" text="Køretøjet skal holde stille"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Denne motor har AdBlue eller partikelfilter: den skal have en olie, der er lavet til dem. Med denne kommer olieskiftet op til dobbelt så tidligt, og et partikelfilter fyldes med aske 1,5 gange så hurtigt. Fortsæt?"/>
+        <text name="rms_fluid_error_no_circuit" text="Denne maskine behøver ingen påfyldning"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="Denne maskine har ingen AdBlue-tank"/>
+        <text name="rms_fluid_error_motor_running" text="Sluk motoren, før du fylder på"/>
+        <text name="rms_fluid_error_vehicle_moving" text="Maskinen skal holde stille"/>
         <text name="rms_fluid_error_busy" text="En anden beholder fylder allerede dette kredsløb"/>
         <text name="rms_fluid_warranty_covered" text="Væsker dækket af garantien"/>
         <text name="rms_fluid_lease_covered" text="Væsker inkluderet i leasingen"/>
         <text name="rms_fluid_stock_required" text="Tages fra dunkene i værkstedsområdet"/>
         <text name="rms_fluid_stock_missing" text="Der mangler %s i værkstedsområdet"/>
         <text name="rms_fluid_stock_missing_low_ash" text="Der mangler %s olie, der passer til denne motor, i værkstedsområdet"/>
-        <text name="rms_fluid_refill_work_order" text="Opfyldning af væsker"/>
+        <text name="rms_fluid_refill_work_order" text="Påfyldning af væsker"/>
         <text name="rms_fluid_refill_dealer_supply" text="Levering indgår i prisoverslaget"/>
         <text name="rms_fluid_mode_top_up" text="påfyldning"/>
         <text name="rms_fluid_mode_replace" text="udskiftning"/>
         <text name="rms_fluid_mode_repair" text="påfyldning efter lækage"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Køretøjet er ikke længere i værkstedets område."/>
-        <text name="rms_fluid_service_stock_insufficient" text="Der er ikke nok egnede væsker i værkstedets område."/>
-        <text name="rms_fluid_service_price_unavailable" text="Prisen på den nødvendige væske er ikke tilgængelig."/>
-        <text name="rms_fluid_service_refused" text="Proceduren kan ikke starte under de nuværende forhold."/>
-        <text name="rms_fluid_service_consumption_failed" text="Reservationen af væsker mislykkedes. Proceduren blev annulleret."/>
+        <text name="rms_fluid_service_workshop_not_found" text="Maskinen er ikke længere i værkstedets område."/>
+        <text name="rms_fluid_service_stock_insufficient" text="Der er ikke nok af den rigtige væske i værkstedets område."/>
+        <text name="rms_fluid_service_price_unavailable" text="Prisen på denne væske er ikke tilgængelig."/>
+        <text name="rms_fluid_service_refused" text="Arbejdet kan ikke starte lige nu."/>
+        <text name="rms_fluid_service_consumption_failed" text="Væskerne kunne ikke hentes: arbejdet er annulleret."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Kontrollér (hold)"/>
-        <text name="rms_field_inspection_progress" text="Kontrol i gang"/>
-        <text name="rms_field_inspection_cancelled" text="Kontrol annulleret"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Sluk motoren før kontrollen"/>
-        <text name="rms_inspection_dialog_title" text="Kontrol før vagtstart"/>
-        <text name="rms_inspection_section_fluids" text="Tekniske væsker"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Rengøring og smøring"/>
-        <text name="rms_inspection_section_additional" text="Supplerende bemærkninger"/>
-        <text name="rms_inspection_verdict_ok_title" text="Klar til brug"/>
-        <text name="rms_inspection_verdict_ok_message" text="Intet at bemærke. Maskinen kan komme i arbejde."/>
-        <text name="rms_inspection_verdict_watch_title" text="Hold øje med det"/>
-        <text name="rms_inspection_verdict_watch_message" text="Et eller flere punkter kræver din opmærksomhed. Maskinen kan fortsat arbejde; tag dig af dem i dag."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="Maskinen kan arbejde. Værkstedet udskifter luftfilteret fra service %s og opefter."/>
-        <text name="rms_inspection_verdict_stop_title" text="Må ikke bruges"/>
-        <text name="rms_inspection_verdict_stop_message" text="Ét punkt skal udbedres før enhver brug. Sæt ikke denne maskine i arbejde, som den står."/>
-        <text name="rms_inspection_service_due_in" text="%s om %s"/>
-        <text name="rms_inspection_service_overdue" text="%s overskredet med %s"/>
-        <text name="rms_inspection_status_slightly_low" text="Lidt for lavt"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Let tilsmudset"/>
-        <text name="rms_inspection_status_grease_due" text="Skal smøres"/>
-        <text name="rms_inspection_status_low" text="Lavt"/>
-        <text name="rms_inspection_status_very_low" text="Meget lavt"/>
-        <text name="rms_inspection_status_critically_low" text="Påfyldning haster"/>
-        <text name="rms_inspection_status_critically_clogged" text="Helt tilstoppet"/>
-        <text name="rms_inspection_status_dirty" text="Tilsmudset"/>
-        <text name="rms_inspection_status_grease_late" text="Forsinket"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Kraftigt tilsmudset"/>
-        <text name="rms_inspection_status_not_required" text="Ikke påkrævet"/>
-        <text name="rms_inspection_status_change_overdue" text="Skift overskredet"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Skift langt overskredet"/>
-        <text name="rms_inspection_status_replacement_due" text="Skal udskiftes"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="Der er lette spor af kølevæske ved kølesystemets samlinger."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Der er rester af kølevæske at se, og niveauet er under det normale."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="Der er et mærkbart tab af kølevæske omkring kølesystemet."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="Kølesystemet har mistet en stor del af sin væske, og der er kraftige spor at se."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Kølervæske lækker gennem den revnede cylinderforing ind i et forbrændingskammer. Tabet af kølervæske forringer kølingen."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Kølervæske lækker gennem den revnede cylinderforing ind i et forbrændingskammer. Tabet af kølervæske er stort og truer kølingen."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Kølervæske lækker gennem den revnede cylinderforing ind i et forbrændingskammer. Tabet af kølervæske forringer kølingen alvorligt."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Kølervæske lækker gennem det revnede topstykke ud af motoren. Tabet af kølervæske forringer kølingen."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Kølervæske lækker gennem det revnede topstykke ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Kølervæske lækker gennem det revnede topstykke ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Kølervæske lækker gennem toppakningen ud af motoren. Tabet af kølervæske forringer kølingen."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Kølervæske lækker gennem toppakningen ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Kølervæske lækker gennem toppakningen ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Niveauet begynder at falde."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Niveauet falder."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Kølervæske lækker gennem vandpumpens tætning ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Niveauet begynder at falde."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Niveauet falder."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Tabet af kølervæske er stort og truer kølingen."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Kølervæske lækker gennem kølerens beskadigede rør ud af motoren. Tabet af kølervæske forringer kølingen alvorligt."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Der er synlig irring på strøm- eller stelforbindelser."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="Strøm- eller stelforbindelser er irrede og snavsede."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="Strøm- eller stelforbindelser er kraftigt tærede; isoleringen er beskadiget."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="Der er en let oliefilm på en hydraulikslange eller en samling."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="Der siver synligt hydraulikolie fra en slange eller en samling."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Der er tydelige spor af hydraulikolie og et friskt vådt område langs en slange."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="En hydraulikslange og området omkring den er stærkt tilsølet af olie, der slipper ud."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="Kølerens overflade er let tilsmudset."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="Køleren er tydeligt tilsmudset."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="Køleren er kraftigt tilsmudset af snavs og rester."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="Køleren er helt tilstoppet af snavs og rester."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Luftfilteret er let tilsmudset."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Luftfilteret er tydeligt tilsmudset."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Luftfilteret er kraftigt tilsmudset af støv og rester."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Luftfilteret har nået grænsen for rensning med trykluft. Værkstedet udskifter det fra service %s og opefter."/>
-        <text name="rms_inspection_hint_unidentified" text="Symptom på en ikke fastslået fejl: værkstedet fastslår den med en inspektion eller en service."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="Der er spor af overophedning og misfarvning på enkelte samlinger nær generatoren."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="Der er tydelige spor af overophedning og misfarvede stik nær generatoren og dens ledninger."/>
-        <text name="rms_inspection_hint_grease_due" text="Smørenipler, der skal smøres: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="Der er lette oliespor omkring transmissionshuset."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Der er oliedråber at se under transmissionen."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Der er et mærkbart olietab omkring transmissionen."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="Der løber olie ud af transmissionshuset og samler sig i en pøl under maskinen."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="Der opstår et let slør ved et kardankryds i forakslens drivaksel."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Et kardankryds i forakslens drivaksel har tydeligt slør."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Et kardankryds i forakslens drivaksel har stort slør."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Et kardankryds i forakslens drivaksel er knækket."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="Der opstår et let slør i en aksels pinionleje."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="En aksels pinionleje har slør og rumler."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="Olien i en aksel indeholder afskallede stykker fra et leje."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Et akselleje er brudt sammen, og vinkelgearets tænder har mærker."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="Kraftudtagets udgangstætning er let fugtig."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="Der siver olie fra kraftudtagets udgangstætning."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="Kraftudtagets udgangstætning har en aktiv lækage."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="Kraftudtagets udgangstætning har en stor lækage."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="Lamellerne i kraftudtagets kobling begynder at klæbe."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="Lamellerne i kraftudtagets kobling klæber: Redskabet er længere om at standse, når kraftudtaget slås fra."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="Bremseprøven viser et let træk til den ene side."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Bremsepedalen synker lidt længere ned end normalt."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="Bremsningen er fortsat tydeligt ujævn mellem siderne."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Bremsepedalen bliver blød og synker længere ned."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Køretøjet trækker tydeligt til den ene side, når bremserne aktiveres."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Pedalen når næsten gulvet, før køretøjet sænker farten."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="Trækket ved bremsning er kraftigt og vedvarende."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Pedalen synker uden modstand, og bremsetrykket er næsten nul."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="Anhængerens fart falder mindre end traktorens ved bremsning."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="Anhængerens bremseevne er tydeligt nedsat."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="Anhængerens bremser reagerer næsten ikke, når traktoren bremser."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="Anhængerens bremser virker ikke, når traktoren bremser."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="Der opstår let slør ved styrespindelbolten på et styrende hjul."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="Slørret ved styrespindelbolten på et styrende hjul er mærkbart."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="Styrespindelbolten på et styrende hjul har stort slør."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="Slørret ved styrespindelbolten svækker hjulets føring."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="Ved drejning reagerer hjulene lidt forsinket på rattet."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Rattet drejer, men hjulene følger med mærkbar forsinkelse."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="Hjulene følger rattet dårligt ved drejning."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Rattet drejer, uden at hjulene følger korrekt med."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="Cylinderen fastholder styringen lidt dårligere."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="Styringen driver mere, når rattet holdes fast."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="Cylinderen lader køretøjet drive tydeligt."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="Styringen holder ikke længere kursen: Afdriften er kraftig."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="Der ses et let oliespor på styrecylinderens stang."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="Styrecylinderens stangtætning sveder olie."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="Styrecylinderen mister tydeligt olie ved stangtætningen."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="Hydraulikolie løber ud ved styrecylinderens stangtætning."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="En løberulle eller et ledehjul drejer med let støj eller usædvanlig modstand."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="En løberulle eller et ledehjul drejer trægt og støjer."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="En løberulle eller et ledehjul har kraftig rotationsmodstand."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="En løberulle eller et ledehjul sidder fast og bremser bæltets bevægelse."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="Bæltets spænding virker lidt ujævn."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="Bæltet virker løst, og spændingen er tydeligt ujævn."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="Bæltet hænger synligt, og spændingen virker alvorligt svækket."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="Inspektionen viser begyndende slid på bolte og bøsninger i læsserens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="Inspektionen viser mærkbart slør ved bolte og bøsninger i læsserens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="Inspektionen viser stort slør ved bolte og bøsninger i læsserens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="Inspektionen viser meget stort slør ved bolte og bøsninger i læsserens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="Inspektionen viser begyndende slid på bolte og bøsninger i mastens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="Inspektionen viser mærkbart slør ved bolte og bøsninger i mastens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="Inspektionen viser stort slør ved bolte og bøsninger i mastens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="Inspektionen viser meget stort slør ved bolte og bøsninger i mastens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="Inspektionen viser begyndende slid på bolte og bøsninger i bommens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="Inspektionen viser mærkbart slør ved bolte og bøsninger i bommens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="Inspektionen viser stort slør ved bolte og bøsninger i bommens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="Inspektionen viser meget stort slør ved bolte og bøsninger i bommens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="Inspektionen viser begyndende slid på bolte og bøsninger i fræsearmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="Inspektionen viser mærkbart slør ved bolte og bøsninger i fræsearmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="Inspektionen viser stort slør ved bolte og bøsninger i fræsearmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="Inspektionen viser meget stort slør ved bolte og bøsninger i fræsearmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="Inspektionen viser begyndende slid på bolte og bøsninger i bladarmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="Inspektionen viser mærkbart slør ved bolte og bøsninger i bladarmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="Inspektionen viser stort slør ved bolte og bøsninger i bladarmens led."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="Inspektionen viser meget stort slør ved bolte og bøsninger i bladarmens led."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="En kabinestøddæmper er let fugtig."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="Der siver olie fra en kabinestøddæmper."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="En kabinestøddæmper har en aktiv lækage."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="En kabinestøddæmper har en stor lækage og er løbet tom."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="Der er oliespor og misfarvede samlinger omkring turboladeren."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="Der er kraftige oliespor, misfarvede samlinger og sodspor omkring turboladeren."/>
-        <text name="rms_inspection_hint_fluid_low" text="Under MIN-mærket: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Meget lavt niveau: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Fyld op fra dunken eller hos forhandleren."/>
-        <text name="rms_inspection_hint_service_engine" text="Motorolieskiftet er overskredet: slidt olie øger sliddet på motor og indsprøjtning. Ethvert service skifter olien sammen med filtrene."/>
-        <text name="rms_inspection_hint_service_transmission" text="Transmissionsolieskiftet er overskredet: slidt olie øger sliddet på alt det, den smører. Det service, værkstedet anbefaler, skifter olien sammen med filteret."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Hydraulikolieskiftet er overskredet: slidt olie øger sliddet på hydrauliksystemet. Det service, værkstedet anbefaler, skifter olien sammen med filteret."/>
-        <text name="rms_inspection_hint_service_coolant" text="Kølevæsken skal skiftes: slidt kølevæske øger sliddet på kølesystemet. Det service, værkstedet anbefaler, udskifter den."/>
-        <text name="rms_inspection_radiator" text="Køler"/>
-        <text name="rms_inspection_air_filter" text="Luftfilter"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Ingen mistænkelige symptomer fundet"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Kontrollér (hold)"/>
+        <text name="rms_footcheck_run_progress" text="Kontrol i gang"/>
+        <text name="rms_footcheck_run_cancelled" text="Kontrol annulleret"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Sluk motoren før kontrollen"/>
+        <text name="rms_footcheck_dialog_title" text="Kontrol før vagtstart"/>
+        <text name="rms_footcheck_section_fluids" text="Niveauer"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Rengøring og smøring"/>
+        <text name="rms_footcheck_section_additional" text="Bemærkninger"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Klar til brug"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Intet at bemærke. Maskinen kan komme i arbejde."/>
+        <text name="rms_footcheck_verdict_watch_title" text="Hold øje med det"/>
+        <text name="rms_footcheck_verdict_watch_message" text="Maskinen kan arbejde, men klar de nævnte punkter i dag."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="Maskinen kan arbejde. Værkstedet udskifter luftfilteret fra service %s og opefter."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Må ikke bruges"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Lad ikke maskinen arbejde, før de nævnte punkter er klaret."/>
+        <text name="rms_footcheck_service_due_in" text="%s om %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s overskredet med %s"/>
+        <text name="rms_footcheck_status_slightly_low" text="Lidt lavt"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Lidt snavset"/>
+        <text name="rms_footcheck_status_grease_due" text="Skal smøres"/>
+        <text name="rms_footcheck_status_low" text="Lavt"/>
+        <text name="rms_footcheck_status_very_low" text="Meget lavt"/>
+        <text name="rms_footcheck_status_critically_low" text="Påfyldning haster"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Næsten tilstoppet"/>
+        <text name="rms_footcheck_status_dirty" text="Snavset"/>
+        <text name="rms_footcheck_status_grease_late" text="Forsinket"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Meget snavset"/>
+        <text name="rms_footcheck_status_not_required" text="Intet at gøre"/>
+        <text name="rms_footcheck_status_change_overdue" text="Skift forsinket"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Skift langt forsinket"/>
+        <text name="rms_footcheck_status_replacement_due" text="Skal udskiftes"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="Lidt kølervæske siver ud ved kredsløbets samlinger, og niveauet begynder at falde."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Kølervæske drypper fra kredsløbets samlinger, og niveauet falder."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Kølervæske løber ud ved kredsløbets samlinger, og niveauet falder hurtigt."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="Kølervæsken vælter ud ved kredsløbets samlinger. Niveauet styrtdykker, og overophedning truer."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Kølervæskeniveauet falder uden synlig utæthed: væsken løber ind i en cylinder gennem en revnet foring."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Kølervæskeniveauet falder hurtigt uden synlig utæthed: væsken løber ind i en cylinder gennem en revnet foring."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Kølervæskeniveauet styrtdykker uden synlig utæthed: væsken løber ind i en cylinder gennem en revnet foring. Overophedning truer."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="Kølervæske drypper fra det revnede topstykke, og niveauet falder."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="Kølervæske løber ud af det revnede topstykke, og niveauet falder hurtigt."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="Kølervæsken vælter ud af det revnede topstykke. Niveauet styrtdykker, og overophedning truer."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="Kølervæske drypper fra toppakningen, og niveauet falder."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="Kølervæske løber ud ved toppakningen, og niveauet falder hurtigt."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="Kølervæsken vælter ud ved toppakningen. Niveauet styrtdykker, og overophedning truer."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="Lidt kølervæske siver ud ved vandpumpens tætning, og niveauet begynder at falde."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="Kølervæske drypper fra vandpumpens tætning, og niveauet falder."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="Kølervæske løber ud ved vandpumpens tætning, og niveauet falder hurtigt."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="Kølervæsken vælter ud ved vandpumpens tætning. Niveauet styrtdykker, og overophedning truer."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Lidt kølervæske siver ud gennem kølerens hullede rør, og niveauet begynder at falde."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Kølervæske drypper gennem kølerens hullede rør, og niveauet falder."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Kølervæske løber ud gennem kølerens hullede rør, og niveauet falder hurtigt."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="Kølervæsken vælter ud gennem kølerens hullede rør. Niveauet styrtdykker, og overophedning truer."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="Batteriets tykke kabler eller deres stel begynder at irre."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="Batteriets tykke kabler eller deres stel er irrede og snavsede."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="Batteriets tykke kabler eller deres stel er tæret, og isoleringen er beskadiget."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="En hydraulikslange er lidt olieret."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="En hydraulikslange drypper."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="Olie løber langs en hydraulikslange."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="En hydraulikslange er sprunget, og alt omkring er dækket af olie."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Lidt støv dækker køleren."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="Køleren er dækket af støv."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Et tykt lag snavs dækker køleren."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="Køleren er næsten tilstoppet af snavs: luften kommer dårligt igennem."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Luftfilteret er lidt snavset."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Luftfilteret er snavset."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Luftfilteret er fuldt af støv."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Luftfilteret er for snavset: det er ikke længere nok at blæse det. Værkstedet udskifter det fra service %s og opefter."/>
+        <text name="rms_footcheck_hint_unidentified" text="En fejl mangler stadig at blive fastslået: en inspektion eller et service på værkstedet viser hvilken."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="Generatoren er blevet varm: nogle af dens forbindelser er blevet brune."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="Generatoren og dens ledninger er brændt nogle steder."/>
+        <text name="rms_footcheck_hint_grease_due" text="Smørenipler, der skal smøres: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Lidt olie siver ud omkring transmissionen."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Olie drypper under transmissionen."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Olie løber ud af transmissionen."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Olien vælter ud af transmissionen og laver en pøl under maskinen."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Et kardankryds i forakslens drivaksel har lidt slør."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Et kardankryds i forakslens drivaksel har slør."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Et kardankryds i forakslens drivaksel har meget slør."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Et kardankryds i forakslens drivaksel er knækket."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Et akselleje har lidt slør."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Et akselleje har slør."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Olien i en aksel indeholder spåner fra et leje."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Et akselleje har givet efter og beskadiget tænderne i keglehjulssættet."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Lidt olie siver ud ved kraftudtagets udgang."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olie drypper ved kraftudtagets udgang."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olie løber ud ved kraftudtagets udgang."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olie løber kraftigt ud ved kraftudtagets udgang."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Kraftudtagets lameller begynder at klæbe."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Kraftudtagets lameller klæber mere og mere."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Under prøven trækker maskinen lidt til den ene side, når den bremser."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Bremsepedalen går lidt længere ned end normalt."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Under prøven trækker maskinen tydeligt til den ene side, når den bremser."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Bremsepedalen er blød og går for langt ned."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Under prøven trækker maskinen kraftigt til den ene side, når den bremser."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Bremsepedalen går næsten ned til gulvet."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Under prøven trækker maskinen altid kraftigt til den ene side, når den bremser."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Bremsepedalen går ned til gulvet uden modstand."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Anhængeren får lidt mindre bremsekraft end maskinen."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Anhængeren får højst halvdelen af bremsekraften."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Anhængeren får mindre og mindre bremsekraft."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Anhængeren får slet ingen bremsekraft længere."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Styrespindelbolten på et styrende hjul har lidt slør."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Styrespindelbolten på et styrende hjul har slør."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Styrespindelbolten på et styrende hjul har meget slør."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Styrespindelbolten på et styrende hjul er udslidt."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Hjulene følger rattet med lidt forsinkelse."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Hjulene følger rattet med forsinkelse."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Hjulene følger rattet dårligt."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Hjulene følger rattet meget dårligt."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Med rattet holdt lige trækker maskinen lidt til den ene side."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Med rattet holdt lige trækker maskinen tydeligt til den ene side."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Med rattet holdt lige trækker maskinen kraftigt til den ene side."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Med rattet holdt lige trækker maskinen kraftigt til den ene side: styrecylinderen holder ikke længere."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Styrecylinderens stempelstang er lidt olieret."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olie drypper fra styrecylinderens stempelstang."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olie løber fra styrecylinderens stempelstang."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Olien vælter ud ved styrecylinderens stempelstang."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="En løberulle eller et ledehjul drejer lidt tungt."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="En løberulle eller et ledehjul drejer tungt."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="En løberulle eller et ledehjul drejer meget tungt."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="En løberulle eller et ledehjul er skåret fast og blokerer bæltet."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Et bælte er lidt slapt."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Et bælte er slapt og hænger mellem løberullerne."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Et bælte hænger meget lavt og sidder knap fast."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Læsserens bolte har lidt slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Læsserens bolte har slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Læsserens bolte har meget slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Læsserens bolte er udslidte."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Mastens bolte har lidt slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Mastens bolte har slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Mastens bolte har meget slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Mastens bolte er udslidte."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Bommens bolte har lidt slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Bommens bolte har slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Bommens bolte har meget slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Bommens bolte er udslidte."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Fræsearmens bolte har lidt slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Fræsearmens bolte har slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Fræsearmens bolte har meget slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Fræsearmens bolte er udslidte."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Bladarmens bolte har lidt slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Bladarmens bolte har slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Bladarmens bolte har meget slør."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Bladarmens bolte er udslidte."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="En kabinestøddæmper er lidt olieret."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="En kabinestøddæmper drypper."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Olie løber ud af en kabinestøddæmper."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="En kabinestøddæmper har mistet al sin olie."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turboen og dens slanger er olierede."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turboen er dækket af olie og sod."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Under MIN-mærket: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Meget lavt niveau: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Fyld op fra dunken eller hos forhandleren."/>
+        <text name="rms_footcheck_hint_service_engine" text="Motorolieskiftet er forsinket: gammel olie slider hurtigere på motoren og indsprøjtningen. Hvert service gør det, filtrene medregnet."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Transmissionsolieskiftet er forsinket: gammel olie slider hurtigere på alt, hvad den smører. Det service, værkstedet anbefaler, gør det, filteret medregnet."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Hydraulikolieskiftet er forsinket: gammel olie slider hurtigere på kredsløbet. Det service, værkstedet anbefaler, gør det, filteret medregnet."/>
+        <text name="rms_footcheck_hint_service_coolant" text="Kølervæsken skal skiftes: gammel væske slider hurtigere på kølesystemet. Det service, værkstedet anbefaler, udskifter den."/>
+        <text name="rms_footcheck_radiator" text="Køler"/>
+        <text name="rms_footcheck_air_filter" text="Luftfilter"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Intet usædvanligt"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Mekanisk oversigt"/>
-        <text name="rms_ingame_menu_section_active" text="Maskinpark"/>
-        <text name="rms_ingame_menu_section_service" text="Indgreb"/>
-        <text name="rms_ingame_menu_section_other" text="Maskiner uden opfølgning"/>
-        <text name="rms_ingame_menu_header_cost" text="Samlede omkostninger"/>
-        <text name="rms_ingame_menu_header_interval" text="Interval"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Leasing"/>
-        <text name="rms_ingame_menu_header_procedure" text="Procedure"/>
-        <text name="rms_ingame_menu_header_reason" text="Årsag til udelukkelse"/>
-        <text name="rms_ingame_menu_empty_other" text="Ingen maskiner uden opfølgning"/>
-        <text name="rms_ingame_menu_empty_active" text="Ingen maskiner med opfølgning"/>
-        <text name="rms_ingame_menu_empty_service" text="Ingen igangværende indgreb"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Intet at smøre"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Understøttes ikke"/>
-        <text name="rms_ingame_menu_reason_towed" text="Redskab med egen motor"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Hjælpemaskine"/>
-        <text name="rms_ingame_menu_reason_user" text="Manuelt udelukket"/>
-        <text name="rms_ingame_menu_include" text="Medtag i RMS"/>
-        <text name="rms_ingame_menu_exclude" text="Udeluk fra RMS"/>
+        <text name="rms_page_title" text="Mekanisk oversigt"/>
+        <text name="rms_page_section_active" text="Maskinpark"/>
+        <text name="rms_page_section_service" text="Indgreb"/>
+        <text name="rms_page_section_other" text="Maskiner uden opfølgning"/>
+        <text name="rms_page_header_cost" text="Samlede omkostninger"/>
+        <text name="rms_page_header_interval" text="Interval"/>
+        <text name="rms_page_header_leasing_price" text="Leasing"/>
+        <text name="rms_page_header_procedure" text="Procedure"/>
+        <text name="rms_page_header_reason" text="Årsag til udelukkelse"/>
+        <text name="rms_page_empty_other" text="Ingen maskiner uden opfølgning"/>
+        <text name="rms_page_empty_active" text="Ingen maskiner med opfølgning"/>
+        <text name="rms_page_empty_service" text="Ingen igangværende indgreb"/>
+        <text name="rms_page_reason_ungreased" text="Intet at smøre"/>
+        <text name="rms_page_reason_unsupported" text="Understøttes ikke"/>
+        <text name="rms_page_reason_towed" text="Redskab med egen motor"/>
+        <text name="rms_page_reason_auxiliary" text="Hjælpemaskine"/>
+        <text name="rms_page_reason_user" text="Manuelt udelukket"/>
+        <text name="rms_page_include" text="Medtag i RMS"/>
+        <text name="rms_page_exclude" text="Udeluk fra RMS"/>
         <text name="rms_fleet_all" text="Alle maskiner"/>
         <text name="rms_fleet_all_untracked" text="Alle maskiner uden opfølgning"/>
         <text name="rms_fleet_sort_by" text="Sortér efter"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="slid"/>
         <text name="rms_fleet_wear_repair" text="Reparation på værksted, smøring inkluderet"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Aflevering af køretøjet"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Køretøj"/>
-        <text name="rms_sell_dialog_section_penalties" text="Fradrag ved aflevering"/>
-        <text name="rms_sell_dialog_total" text="I alt"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Forsinket vedligeholdelse"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Reparation"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Vask"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Tilbagebetalt depositum"/>
+        <text name="rms_leasereturn_title" text="Aflevering af den leasede maskine"/>
+        <text name="rms_leasereturn_section_vehicle" text="Maskine"/>
+        <text name="rms_leasereturn_section_penalties" text="Fradrag ved aflevering"/>
+        <text name="rms_leasereturn_total" text="I alt"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Forsømt vedligeholdelse"/>
+        <text name="rms_leasereturn_repair_penalty" text="Reparation"/>
+        <text name="rms_leasereturn_washing_penalty" text="Vask"/>
+        <text name="rms_leasereturn_deposit_refund" text="Tilbagebetalt depositum"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slides dine maskiner og bryder sammen som rigtige maskiner. Tre regler er nok til at spille uden konstante nedbrud:&#10;&#10;1. Udfør service til tiden. Mekanisk oversigt i spilmenuen viser den næste service for hver maskine.&#10;2. Gør dine maskiner klar hver dag. Hold %s nede ved en maskine for at kontrollere den: væskestande, køler, luftfilter, smøring. Rens køler og luftfilter med trykluftblæseren, og smør maskinerne med fedtpistolen. Dine redskaber og påhæng skal også smøres: Mekanisk oversigt viser dem, der står for tur. Trykluftblæser, fedtpistol, fedtpatroner og diagnosevognen med diagnoseudstyr som ekstraudstyr findes i butikken under kategorien Vedligeholdelse.&#10;3. Skån dine maskiner: overbelastning, overophedning, arbejde med kold motor og hjulspin slider på dem.&#10;&#10;Hvis spillet føles for svært, så hæv Køretøjets levetid og Afstand mellem service under fanen RMS-INDSTILLINGER i Mekanisk oversigt."/>
+        <text name="rms_welcome_message" text="Med Realistic Mechanical Systems slides dine maskiner og bryder sammen som rigtige maskiner. Tre regler er nok til at spille uden konstante nedbrud:&#10;&#10;1. Udfør service til tiden. Mekanisk oversigt i spilmenuen viser den næste service for hver maskine.&#10;2. Gør dine maskiner klar hver dag. Hold %s nede ved en maskine for at kontrollere den: væskestande, køler, luftfilter, smøring. Rens køler og luftfilter med trykluftblæseren, og smør maskinerne med fedtpistolen. Dine redskaber og påhæng skal også smøres: Mekanisk oversigt viser dem, der står for tur. Trykluftblæser, fedtpistol, fedtpatroner og diagnosevognen med diagnoseudstyr som ekstraudstyr findes i butikken under kategorien Vedligeholdelse.&#10;3. Skån dine maskiner: overbelastning, overophedning, arbejde med kold motor og hjulspin slider på dem.&#10;&#10;Hvis spillet føles for svært, så hæv En maskines levetid og Afstand mellem service under fanen RMS-INDSTILLINGER i Mekanisk oversigt."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Diagnosevogn"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Aflæste koder"/>
         <text name="rms_charger_start" text="Tilslut laderen"/>
         <text name="rms_charger_disconnect" text="Frakobl opladeren"/>
-        <text name="rms_charger_select" text="Vælg det køretøj, der skal tilsluttes."/>
-        <text name="rms_charger_no_vehicle" text="Intet egnet køretøj inden for 4 m. Det skal tilhøre din gård, stå stille og have motoren slukket."/>
+        <text name="rms_charger_select" text="Vælg den maskine, der skal tilsluttes."/>
+        <text name="rms_charger_no_vehicle" text="Ingen maskine at tilslutte inden for 4 m. Den skal tilhøre din gård, holde stille og have motoren slukket."/>
         <text name="rms_charger_idle" text="Tilgængelig"/>
         <text name="rms_charger_charging" text="Opladning i gang"/>
         <text name="rms_charger_full" text="Batteri opladet"/>
@@ -1258,15 +1258,15 @@
         <text name="rms_charger_voltage" text="Spænding"/>
         <text name="rms_charger_current" text="Leveret strøm"/>
         <text name="rms_charger_consumers" text="Sluk lys og tilbehør."/>
-        <text name="rms_charger_error_unavailable" text="Køretøjet mangler eller understøttes ikke."/>
-        <text name="rms_charger_error_access" text="Dette køretøj tilhører en anden gård."/>
+        <text name="rms_charger_error_unavailable" text="Maskinen mangler eller understøttes ikke."/>
+        <text name="rms_charger_error_access" text="Denne maskine tilhører en anden gård."/>
         <text name="rms_charger_error_distance" text="Flyt opladeren inden for 4 m."/>
         <text name="rms_charger_error_motor" text="Sluk motoren, før opladeren tilsluttes."/>
-        <text name="rms_charger_error_moving" text="Køretøjet bevæger sig."/>
+        <text name="rms_charger_error_moving" text="Maskinen bevæger sig stadig."/>
         <text name="rms_charger_error_service" text="En værkstedsprocedure er i gang."/>
         <text name="rms_charger_error_cables" text="Frakobl startkablerne."/>
         <text name="rms_charger_error_voltage" text="Starthjælp virker kun ved 12 V."/>
-        <text name="rms_charger_error_busy" text="En oplader er allerede tilsluttet."/>
+        <text name="rms_charger_error_busy" text="En lader er allerede tilsluttet."/>
         <text name="rms_charger_error_full" text="Dette batteri er allerede opladet."/>
         <text name="rms_charger_error_player_distance" text="Gå hen til opladeren."/>
         <text name="rms_charger_mode_start" text="Giv starthjælp"/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Afbryd batteriet"/>
         <text name="rms_battery_isolator_restore" text="Tilslut batteriet igen"/>
-        <text name="rms_battery_isolator_open" text="Batteriet er afbrudt. Tilslut det igen på hovedafbryderen, til fods med front mod køretøjet."/>
+        <text name="rms_battery_isolator_open" text="Batteriet er afbrudt. Tilslut det igen på hovedafbryderen, til fods med front mod maskinen."/>
         <text name="rms_battery_isolator_engine_running" text="Sluk motoren, før hovedafbryderen betjenes."/>
         <text name="rms_battery_isolator_info" text="Batteriet er afbrudt"/>
         <text name="rms_diagnostic_spn_4217" text="Transmissionens skiftemagnetventil"/>

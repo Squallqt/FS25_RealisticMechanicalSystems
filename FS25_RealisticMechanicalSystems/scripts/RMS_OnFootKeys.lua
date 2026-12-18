@@ -1,11 +1,11 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
 ---Field inspection held on foot, battery isolator of the machine faced
-RMS_PlayerInput = {}
+RMS_OnFootKeys = {}
 
-RMS_PlayerInput.HOLD_TIME = 600
-RMS_PlayerInput.CANCEL_MESSAGE_TIME = 1500
-RMS_PlayerInput.WARNING_DURATION = 2000
+RMS_OnFootKeys.HOLD_TIME = 600
+RMS_OnFootKeys.CANCEL_MESSAGE_TIME = 1500
+RMS_OnFootKeys.WARNING_DURATION = 2000
 
 local state = { machine = nil, inspected = nil, held = nil, heldTime = 0, isHoldDone = false, isKeyConsumed = false }
 local inspectionEventId, isolatorEventId
@@ -21,10 +21,10 @@ end
 -- @param table player player
 -- @return table? machine machine faced
 local function getFacedMachine(player)
-    local node = player.targeter:getClosestTargetedNodeFromType(PlayerInputComponent)
-    local machine = node ~= nil and g_currentMission:getNodeObject(node) or nil
+    local target = player.targeter:getClosestTargetedNodeFromType(PlayerInputComponent)
+    local machine = target ~= nil and g_currentMission:getNodeObject(target) or nil
     local spec = machine ~= nil and machine.spec_RealisticMechanicalSystems or nil
-    if spec == nil or spec.isExcludedVehicle or not g_currentMission.accessHandler:canPlayerAccess(machine, player) then
+    if spec == nil or spec.isUntracked or not g_currentMission.accessHandler:canPlayerAccess(machine, player) then
         return nil
     end
     return machine
@@ -44,9 +44,9 @@ local function endInspection(isComplete, reasonKey)
     RMS_FieldInspectionEvent.send(machine, false)
     RMS_Hud.showInspectionProgress(nil)
     if isComplete then
-        RMS_InspectionDialog.show(machine)
+        RMS_FootCheckWindow.show(machine)
     elseif reasonKey ~= nil then
-        RMS_Hud.showInspectionMessage(g_i18n:getText(reasonKey), RMS_PlayerInput.CANCEL_MESSAGE_TIME)
+        RMS_Hud.showInspectionMessage(g_i18n:getText(reasonKey), RMS_OnFootKeys.CANCEL_MESSAGE_TIME)
     end
 end
 
@@ -55,15 +55,16 @@ end
 -- @param float dt time since the last frame (ms)
 local function followInspection(player, dt)
     local machine = state.inspected
-    local inspection = machine.spec_RealisticMechanicalSystems.fieldInspection
+    local inspection = machine.spec_RealisticMechanicalSystems.footInspection
     if not player.isControlled then
         endInspection(false)
     elseif not getIsFreeOnFoot(player) or getFacedMachine(player) ~= machine then
-        endInspection(false, "rms_field_inspection_cancelled")
+        endInspection(false, "rms_footcheck_run_cancelled")
     else
-        inspection.elapsedTime = math.min(inspection.elapsedTime + dt, inspection.duration)
-        RMS_Hud.showInspectionProgress(inspection.elapsedTime / inspection.duration)
-        if inspection.elapsedTime >= inspection.duration then
+        inspection.elapsedTime = inspection.elapsedTime + dt
+        local share = math.min(inspection.elapsedTime / inspection.duration, 1)
+        RMS_Hud.showInspectionProgress(share)
+        if share == 1 then
             endInspection(true)
         end
     end
@@ -97,9 +98,9 @@ local function onInspectionInput(inputComponent, actionName, inputValue)
     end
 
     state.heldTime = state.heldTime + g_currentDt
-    if state.heldTime >= RMS_PlayerInput.HOLD_TIME then
+    if state.heldTime >= RMS_OnFootKeys.HOLD_TIME then
         state.isHoldDone, state.isKeyConsumed = true, true
-        if state.held:startFieldVisualInspectionProcess() then
+        if state.held:beginFieldInspection() then
             state.inspected = state.held
         end
     end
@@ -114,7 +115,7 @@ local function onIsolatorInput()
 
     local refusal = RMS_Electrical.getBatteryIsolatorRefusal(machine)
     if refusal ~= nil then
-        g_currentMission:showBlinkingWarning(g_i18n:getText(refusal), RMS_PlayerInput.WARNING_DURATION)
+        g_currentMission:showBlinkingWarning(g_i18n:getText(refusal), RMS_OnFootKeys.WARNING_DURATION)
     else
         RMS_BatteryIsolatorEvent.send(machine, not machine.spec_RealisticMechanicalSystems.batteryIsolated)
     end
@@ -132,13 +133,13 @@ local function showIsolatorAction(machine)
 end
 
 ---Follows the machine faced, the held key and the running inspection
--- @param table inputComponent input component of the player
+-- @param table component input component of the player
 -- @param function superFunc original function
 -- @param float dt time since the last frame (ms)
-local function update(inputComponent, superFunc, dt)
-    superFunc(inputComponent, dt)
+local function update(component, superFunc, dt)
+    superFunc(component, dt)
 
-    local player = inputComponent.player
+    local player = component.player
     if g_inputBinding:getContextName() ~= PlayerInputComponent.INPUT_CONTEXT_NAME then
         return
     end
@@ -160,7 +161,7 @@ local function update(inputComponent, superFunc, dt)
     local isActive = machine ~= nil or state.isKeyConsumed
     g_inputBinding:setActionEventActive(inspectionEventId, isActive)
     if isActive then
-        g_inputBinding:setActionEventText(inspectionEventId, g_i18n:getText("rms_field_inspection_hold_to_start"))
+        g_inputBinding:setActionEventText(inspectionEventId, g_i18n:getText("rms_footcheck_run_hold_to_start"))
     else
         forgetHold()
     end

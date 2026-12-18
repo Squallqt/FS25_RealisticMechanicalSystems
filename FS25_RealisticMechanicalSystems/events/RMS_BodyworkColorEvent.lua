@@ -23,25 +23,20 @@ function RMS_BodyworkColorEvent.new(vehicle, colors)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_BodyworkColorEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteString(streamId, self.colors)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_BodyworkColorEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.colors = streamReadString(streamId)
     self:run(connection)
 end
 
----Run action on receiving side
--- @param Connection connection connection the event comes from
+---
 function RMS_BodyworkColorEvent:run(connection)
     if self.vehicle ~= nil then
         RMS_Bodywork.restorePreview(self.vehicle, true)

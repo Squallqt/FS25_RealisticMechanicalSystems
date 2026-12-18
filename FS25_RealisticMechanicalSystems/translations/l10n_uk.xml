@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="Техніка"/>
+        <text name="rms_hud_mass_tractor" text="Машина"/>
         <text name="rms_hud_mass_towed" text="Причіп"/>
         <text name="rms_hud_mass_total" text="Разом"/>
         <text name="rms_hud_fuel_average" text="Сер."/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="АВТО"/>
         <text name="rms_hud_pto_rpm_unit" text="об/хв"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Трансмісія під напруженням! Вимкніть передній міст перед поворотом на поверхні з добрим зчепленням."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Блокування диференціала під напруженням! Вимкніть його або зменште кут повороту."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="Трансмісія напружена! Вимкніть передній міст, щоб повертати на твердому ґрунті."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Блокування диференціала напружене! Вимкніть його або повертайте менше."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Затягнуто стоянкове гальмо!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Стоянкове гальмо не затягнуто!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Запустіть двигун, щоб відпустити стоянкове гальмо"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Вимикач маси"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Нести каністру, долити"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="НАЛАШТУВАННЯ RMS"/>
-        <text name="rms_settings_admin_required" text="Налаштування RMS потребують прав адміністратора в багатокористувацькій грі."/>
-        <text name="rms_settings_section_service_wear" text="Обслуговування та знос"/>
-        <text name="rms_settings_section_drivetrain" text="Привід і стоянкове гальмо"/>
-        <text name="rms_workshopOpenHour_label" text="Час відкриття майстерні"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Задає годину відкриття майстерень: роботи починаються лише з цієї години."/>
-        <text name="rms_workshopCloseHour_label" text="Час закриття майстерні"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Задає годину закриття майстерень: поточні роботи зупиняються та відновлюються при відкритті."/>
+        <text name="rms_setup_title" text="НАЛАШТУВАННЯ RMS"/>
+        <text name="rms_setup_admin_required" text="У мережевій грі ці налаштування може змінювати лише адміністратор."/>
+        <text name="rms_setup_section_service_wear" text="Машини"/>
+        <text name="rms_setup_section_drivetrain" text="Привід і стоянкове гальмо"/>
+        <text name="rms_opensAtHour_label" text="Майстерні відчиняються о"/>
+        <text name="rms_opensAtHour_tooltip" text="Задає годину відкриття майстерень: роботи починаються лише з цієї години."/>
+        <text name="rms_closesAtHour_label" text="Майстерні зачиняються о"/>
+        <text name="rms_closesAtHour_tooltip" text="Задає годину закриття майстерень: поточні роботи зупиняються та відновлюються при відкритті."/>
         <text name="rms_workshopHours_locked" text="Для цього налаштування хоча б одна майстерня не повинна працювати цілодобово."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Майстерня дилера 24/7"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Визначає, чи залишається майстерня дилера відкритою будь-якої години."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Мобільна майстерня 24/7"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Визначає, чи залишається мобільна майстерня доступною будь-якої години."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Обмеження майстерень"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Визначає, чи обмежує обладнання мобільну та власну майстерню: електроніка потребує діагностичного візка з обладнанням у зоні майстерні, а мобільна майстерня не робить важкого розбирання або високовольтних робіт. Обслуговування завжди можливе."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Власна майстерня 24/7"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Визначає, чи залишається ваша власна майстерня відкритою будь-якої години."/>
-        <text name="rms_instantInspection_label" text="Миттєвий огляд"/>
-        <text name="rms_instantInspection_tooltip" text="Визначає, чи завершуються огляди в майстерні миттєво, включно з уже розпочатими."/>
+        <text name="rms_dealerIgnoresHours_label" text="Дилер відкритий удень і вночі"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Визначає, чи залишається майстерня дилера відкритою будь-якої години."/>
+        <text name="rms_mobileIgnoresHours_label" text="Виїзний майстер удень і вночі"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Визначає, чи залишається мобільна майстерня доступною будь-якої години."/>
+        <text name="rms_mobileHasLimits_label" text="Майстерні обмежені оснащенням"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Визначає, чи обмежує обладнання мобільну та власну майстерню: електроніка потребує діагностичного візка з обладнанням у зоні майстерні, а мобільна майстерня не робить важкого розбирання або високовольтних робіт. Обслуговування завжди можливе."/>
+        <text name="rms_ownIgnoresHours_label" text="Майстерня на фермі відкрита удень і вночі"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Визначає, чи залишається ваша власна майстерня відкритою будь-якої години."/>
+        <text name="rms_inspectsAtOnce_label" text="Огляд без очікування"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Визначає, чи завершуються огляди в майстерні миттєво, включно з уже розпочатими."/>
         <text name="rms_instantMaintenanceRepair_label" text="Миттєве обслуговування та ремонт"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Визначає, чи завершуються обслуговування та ремонт у майстерні миттєво, включно з уже розпочатими роботами."/>
         <text name="rms_instantBodywork_label" text="Миттєве фарбування"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Визначає, чи показується вікно налагодження в керованій машині. Клавіша %s теж відкриває його; у багатокористувацькій грі його бачать лише адміністратори."/>
         <text name="rms_debugLog_label" text="Докладний журнал"/>
         <text name="rms_debugLog_tooltip" text="Визначає, чи отримує консоль докладні журнали RMS для звіту про помилку, без відкриття вікна налагодження."/>
-        <text name="rms_serviceInterval_label" text="Періодичність обслуговування"/>
-        <text name="rms_serviceInterval_tooltip" text="Задає години між двома замінами моторної оливи в моделі, представленої з 2010 року, або з невідомим роком. Старішій моделі заміна потрібна частіше:&#10;З 2000 по 2009 рік: %s&#10;З 1980 по 1999 рік: %s&#10;З 1960 по 1979 рік: %s&#10;До 1960 року: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Термін служби техніки"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Задає години роботи, після яких стан техніки досягає 0%; що ближче до цієї межі, то нижчі її надійність і вартість. Зміна діє з цього моменту: техніка зберігає свій стан, перераховується лише її вартість."/>
+        <text name="rms_serviceSpacing_label" text="Періодичність обслуговування"/>
+        <text name="rms_serviceSpacing_tooltip" text="Задає години між двома замінами моторної оливи в моделі, представленої з 2010 року, або з невідомим роком. Старішій моделі заміна потрібна частіше:&#10;З 2000 по 2009 рік: %s&#10;З 1980 по 1999 рік: %s&#10;З 1960 по 1979 рік: %s&#10;До 1960 року: %s"/>
+        <text name="rms_machineLife_label" text="Довговічність машини"/>
+        <text name="rms_machineLife_tooltip" text="Задає мотогодини, після яких стан машини досягає 0%; що ближче до цього строку, то нижчі її надійність і вартість. Зміна діє з цього моменту: машини зберігають свій стан, перераховується лише їхня вартість."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Вихлопний дим"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Визначає, чи відповідає вихлопний дим фактичному стану двигуна: чорний за браку повітря, синій при спалюванні оливи, білий при виході незгорілого палива, густіший під навантаженням. Стара техніка димить значно більше за сучасну."/>
-        <text name="rms_drivetrainEnabled_label" text="Керування 4WD / блокуванням диференціала"/>
+        <text name="rms_drivetrainEnabled_label" text="Керування 4WD і блокуванням диференціала"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Визначає, чи керуються передній міст і блокування диференціалів тракторів вручну. Опція замінює керування диференціалами Enhanced Vehicle: щоб повернути його, вимкніть опцію, а потім знову ввімкніть диференціали в його меню."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Стоянкове гальмо"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Визначає, чи має відстежувана техніка стоянкове гальмо: автоматичне в нових машин із CVT або Powershift, з окремою клавішею в решти. Опція замінює стоянкове гальмо Enhanced Vehicle: щоб повернути його, вимкніть опцію і знову ввімкніть його стоянкове гальмо в його меню."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Визначає, чи мають відстежувані машини стоянкове гальмо: автоматичне в нових із CVT або Powershift, з окремою клавішею в інших. Налаштування замінює стоянкове гальмо Enhanced Vehicle: щоб повернути його, вимкніть налаштування та знову ввімкніть його стоянкове гальмо в його меню."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Майстерня"/>
-        <text name="rms_ws_tab_summary" text="Зведення"/>
-        <text name="rms_ws_tab_diagnostic" text="Діагностика та кошторис"/>
-        <text name="rms_ws_tab_interventions" text="Роботи"/>
-        <text name="rms_ws_tab_record" text="Технічне досьє"/>
-        <text name="rms_ws_section_alerts" text="Попередження та пріоритети"/>
-        <text name="rms_ws_section_fluids" text="Рідини"/>
-        <text name="rms_ws_section_breakdowns" text="Відомі несправності"/>
-        <text name="rms_ws_section_quote" text="Кошторис ремонту"/>
-        <text name="rms_ws_section_choose_intervention" text="Обрати роботу"/>
-        <text name="rms_ws_section_work_order" text="Наряд-замовлення"/>
-        <text name="rms_ws_section_recap" text="Підсумок"/>
-        <text name="rms_ws_section_history" text="Історія"/>
-        <text name="rms_ws_label_last_check" text="Остання перевірка"/>
-        <text name="rms_ws_reading_outdated" text="На перевірку"/>
-        <text name="rms_ws_label_committed_cost" text="Витрачені кошти"/>
-        <text name="rms_ws_label_finish_time" text="Час завершення"/>
-        <text name="rms_ws_label_total_estimate" text="Орієнтовна сума"/>
-        <text name="rms_ws_button_configure_repair" text="Налаштувати ремонт"/>
-        <text name="rms_ws_info_inspection_reveals" text="Огляд може виявити інші несправності."/>
-        <text name="rms_ws_status_ready_title" text="Майстерня готова"/>
-        <text name="rms_ws_status_ready_hint" text="Оберіть роботу. Параметри, деталі та ціну буде підтверджено перед початком."/>
-        <text name="rms_ws_status_closed_hint" text="Роботи приймаються з %s до %s."/>
-        <text name="rms_ws_label_value" text="Вартість"/>
-        <text name="rms_ws_label_age" text="Вік"/>
-        <text name="rms_ws_label_operating_hours" text="Мотогодини"/>
+        <text name="rms_garage_header_title" text="Майстерня"/>
+        <text name="rms_garage_tab_summary" text="Зведення"/>
+        <text name="rms_garage_tab_diagnostic" text="Діагностика та кошторис"/>
+        <text name="rms_garage_tab_interventions" text="Роботи"/>
+        <text name="rms_garage_tab_record" text="Технічне досьє"/>
+        <text name="rms_garage_section_alerts" text="Попередження та пріоритети"/>
+        <text name="rms_garage_section_fluids" text="Рідини"/>
+        <text name="rms_garage_section_breakdowns" text="Відомі несправності"/>
+        <text name="rms_garage_section_quote" text="Кошторис ремонту"/>
+        <text name="rms_garage_section_choose_intervention" text="Обрати роботу"/>
+        <text name="rms_garage_section_work_order" text="Наряд-замовлення"/>
+        <text name="rms_garage_section_recap" text="Підсумок"/>
+        <text name="rms_garage_section_history" text="Історія"/>
+        <text name="rms_garage_label_last_check" text="Остання перевірка"/>
+        <text name="rms_garage_reading_outdated" text="На перевірку"/>
+        <text name="rms_garage_label_committed_cost" text="Витрачені кошти"/>
+        <text name="rms_garage_label_finish_time" text="Очікуваний кінець"/>
+        <text name="rms_garage_label_total_estimate" text="Орієнтовна сума"/>
+        <text name="rms_garage_button_configure_repair" text="Налаштувати ремонт"/>
+        <text name="rms_garage_info_inspection_reveals" text="Огляд може знайти інші несправності."/>
+        <text name="rms_garage_status_ready_title" text="Майстерня готова"/>
+        <text name="rms_garage_status_ready_hint" text="Оберіть роботу. Параметри, деталі та ціну буде підтверджено перед початком."/>
+        <text name="rms_garage_status_closed_hint" text="Роботи приймаються з %s до %s."/>
+        <text name="rms_garage_label_value" text="Вартість"/>
+        <text name="rms_garage_label_age" text="Вік"/>
+        <text name="rms_garage_label_operating_hours" text="Мотогодини"/>
         <text name="rms_odometer_label" text="Пробіг"/>
         <text name="rms_odometer_not_recorded" text="Не зафіксовано"/>
-        <text name="rms_ws_label_service" text="Обслуговування"/>
-        <text name="rms_ws_label_condition" text="Стан"/>
-        <text name="rms_ws_label_reliability" text="Надійність"/>
+        <text name="rms_garage_label_service" text="Обслуговування"/>
+        <text name="rms_garage_label_condition" text="Стан"/>
+        <text name="rms_garage_label_reliability" text="Надійність"/>
         <text name="rms_reliability_average" text="Середня"/>
         <text name="rms_reliability_fair" text="Задовільна"/>
         <text name="rms_reliability_good" text="Добра"/>
         <text name="rms_reliability_very_good" text="Дуже добра"/>
-        <text name="rms_ws_label_service_access" text="Зручність сервісу"/>
+        <text name="rms_garage_label_service_access" text="Зручність сервісу"/>
         <text name="rms_service_access_easy" text="Просте"/>
         <text name="rms_service_access_average" text="Середня"/>
         <text name="rms_service_access_demanding" text="Складне"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="Ретельне обслуговування"/>
         <text name="rms_owner_care_irregular" text="Нерегулярне обслуговування"/>
         <text name="rms_owner_care_neglected" text="Занедбане обслуговування"/>
-        <text name="rms_ws_label_maintenance_count" text="Виконано обслуговувань"/>
-        <text name="rms_ws_label_overhaul_count" text="Виконано капітальних ремонтів"/>
-        <text name="rms_ws_label_maintenance_log" text="Журнал обслуговування"/>
-        <text name="rms_ws_label_last_maintenance" text="Останнє ТО"/>
-        <text name="rms_ws_task_inspection" text="Огляд"/>
-        <text name="rms_ws_task_overhaul" text="Капітальний ремонт"/>
-        <text name="rms_ws_info_no_breakdowns" text="Виявлених несправностей немає. Огляд виявить ті, яких техніка ще не показує."/>
-        <text name="rms_ws_info_warning_unidentified" text="Світиться індикатор: несправність потрібно виявити. Огляд її виявить, потім її можна відремонтувати."/>
-        <text name="rms_ws_faults_none_title" text="Виявлених несправностей немає"/>
-        <text name="rms_ws_faults_none_hint" text="Огляд виявить несправності, яких техніка ще не показує."/>
-        <text name="rms_ws_faults_warning_title" text="Несправність потрібно виявити"/>
-        <text name="rms_ws_faults_warning_hint" text="Світиться індикатор. Огляд виявить несправність, потім її можна відремонтувати."/>
-        <text name="rms_ws_reason_repair_unselected" text="Жодну несправність не позначено. Позначте в розділі «Діагностика та кошторис» несправності для ремонту."/>
-        <text name="rms_ws_reason_overhaul_none" text="Механічний капітальний ремонт робить систему або всю машину як нову. Ця машина вже як нова."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Мобільна майстерня не виконує фарбування. Його виконують у дилера."/>
-        <text name="rms_ws_reason_refill_dealer" text="Доливання рідин виконує лише дилер. В інших місцях доливають з каністри."/>
+        <text name="rms_garage_label_maintenance_count" text="Виконано обслуговувань"/>
+        <text name="rms_garage_label_overhaul_count" text="Виконано капітальних ремонтів"/>
+        <text name="rms_garage_label_maintenance_log" text="Сервісна книжка"/>
+        <text name="rms_garage_label_last_maintenance" text="Останнє ТО"/>
+        <text name="rms_garage_task_inspection" text="Огляд"/>
+        <text name="rms_garage_task_overhaul" text="Капітальний ремонт"/>
+        <text name="rms_garage_info_no_breakdowns" text="Відомих несправностей немає. Огляд може знайти ті, яких поки не видно."/>
+        <text name="rms_garage_info_warning_unidentified" text="Світиться індикатор: огляд покаже, що це за несправність. Потім її можна буде відремонтувати."/>
+        <text name="rms_garage_faults_none_title" text="Відомих несправностей немає"/>
+        <text name="rms_garage_faults_none_hint" text="Огляд може знайти несправності, яких поки не видно."/>
+        <text name="rms_garage_faults_warning_title" text="Несправність потрібно виявити"/>
+        <text name="rms_garage_faults_warning_hint" text="Світиться індикатор. Огляд покаже, що це за несправність. Потім її можна буде відремонтувати."/>
+        <text name="rms_garage_reason_repair_unselected" text="Жодну несправність не позначено. Позначте в розділі «Діагностика та кошторис» несправності для ремонту."/>
+        <text name="rms_garage_reason_overhaul_none" text="Механічний капітальний ремонт робить систему або всю машину як нову. Ця машина вже як нова."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Мобільна майстерня не виконує фарбування. Його виконують у дилера."/>
+        <text name="rms_garage_reason_refill_dealer" text="Доливання рідин виконує лише дилер. В інших місцях доливають з каністри."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Скористайтеся обладнаною майстернею."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Поставте діагностичний візок з обладнанням у зону майстерні. Діагностичний візок: магазин, категорія Обслуговування."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Обладнання візка під’єднано до іншої машини"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Потрібне розбирання або спеціальний інструмент"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Потрібен фахівець із допуском до високої напруги"/>
-        <text name="rms_ws_status_in_progress_format" text="%s триває до %s"/>
-        <text name="rms_ws_status_open" text="Майстерня відкрита"/>
-        <text name="rms_ws_status_closed" text="Майстерня закрита"/>
-        <text name="rms_ws_action_inspection" text="Огляд"/>
-        <text name="rms_ws_action_maintenance" text="Обслуговування"/>
-        <text name="rms_ws_action_repair" text="Ремонт"/>
-        <text name="rms_ws_action_overhaul" text="Капітальний ремонт"/>
-        <text name="rms_ws_action_refill" text="Доливання"/>
-        <text name="rms_ws_action_choice_inspection" text="Огляд техніки"/>
-        <text name="rms_ws_action_choice_maintenance" text="Періодичне обслуговування"/>
-        <text name="rms_ws_action_choice_repair" text="Ремонт несправності"/>
-        <text name="rms_ws_action_choice_overhaul" text="Механічний капітальний ремонт"/>
-        <text name="rms_ws_action_choice_refill" text="Доливання рідин"/>
-        <text name="rms_ws_action_choice_bodywork" text="Фарбування техніки"/>
-        <text name="rms_ws_action_choice_remap" text="Чип-тюнінг двигуна"/>
-        <text name="rms_ws_action_cancel_service" text="Скасувати роботу"/>
-        <text name="rms_ws_age_unit" text="міс."/>
-        <text name="rms_ws_no_last_report_message" text="Звітів ще немає"/>
-        <text name="rms_ws_no_log_empty_message" text="Журнал поки порожній"/>
-        <text name="rms_ws_cancel_confirm_title" text="Скасувати поточну роботу? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="Поточний прогрес буде збережено як є. Гроші не повертаються."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, очікуваний кінець: %s"/>
+        <text name="rms_garage_status_open" text="Зараз відчинено"/>
+        <text name="rms_garage_status_closed" text="Зараз зачинено"/>
+        <text name="rms_garage_action_inspection" text="Огляд"/>
+        <text name="rms_garage_action_maintenance" text="Обслуговування"/>
+        <text name="rms_garage_action_repair" text="Ремонт"/>
+        <text name="rms_garage_action_overhaul" text="Капітальний ремонт"/>
+        <text name="rms_garage_action_refill" text="Доливання"/>
+        <text name="rms_garage_action_choice_inspection" text="Огляд машини"/>
+        <text name="rms_garage_action_choice_maintenance" text="Технічне обслуговування машини"/>
+        <text name="rms_garage_action_choice_repair" text="Ремонт несправності"/>
+        <text name="rms_garage_action_choice_overhaul" text="Механічний капітальний ремонт"/>
+        <text name="rms_garage_action_choice_refill" text="Доливання рідин"/>
+        <text name="rms_garage_action_choice_bodywork" text="Фарбування машини"/>
+        <text name="rms_garage_action_choice_remap" text="Чип-тюнінг двигуна"/>
+        <text name="rms_garage_action_cancel_service" text="Припинити роботи"/>
+        <text name="rms_garage_age_unit" text="міс."/>
+        <text name="rms_garage_no_last_report_message" text="Звітів поки не було"/>
+        <text name="rms_garage_no_log_empty_message" text="Записів ще немає"/>
+        <text name="rms_garage_cancel_confirm_title" text="Припинити поточні роботи? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Зроблений ремонт і встановлені деталі залишаються. Перерване обслуговування доведеться зробити заново повністю. Гроші не повертаються."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Журнал обслуговування"/>
-        <text name="rms_log_recorded_interventions_title" text="Зареєстровані роботи"/>
-        <text name="rms_log_last_intervention_title" text="Остання робота"/>
-        <text name="rms_log_total_cost_title" text="Загальні витрати"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Усунені несправності"/>
-        <text name="rms_log_type" text="Тип робіт"/>
-        <text name="rms_log_cost_per_month_title" text="Вартість на місяць"/>
-        <text name="rms_log_cost_per_hour_title" text="Вартість на мотогодину"/>
-        <text name="rms_log_invoice_title" text="Деталізація рахунку"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Фіксований тариф майстерні"/>
-        <text name="rms_log_invoice_filters" text="Фільтри"/>
-        <text name="rms_log_cancelled_desc" text="Роботу скасовано"/>
-        <text name="rms_log_ownership_months_title" text="Тривалість володіння"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Середній інтервал між несправностями"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Середній інтервал між обслуговуваннями"/>
-        <text name="rms_log_performed" text="Виконана робота: %s (%s)"/>
-        <text name="rms_log_price" text="Вартість"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Несправностей не виявлено"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Виявлені несправності: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Ремонт"/>
-        <text name="rms_log_date" text="Дата"/>
-        <text name="rms_log_description" text="Опис"/>
-        <text name="rms_log_button_show_report" text="Показати звіт"/>
-        <text name="rms_log_empty" text="Журнал порожній"/>
+        <text name="rms_record_header_title" text="Сервісна книжка"/>
+        <text name="rms_record_recorded_interventions_title" text="Зареєстровані роботи"/>
+        <text name="rms_record_last_intervention_title" text="Остання робота"/>
+        <text name="rms_record_total_cost_title" text="Загальні витрати"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Усунені несправності"/>
+        <text name="rms_record_type" text="Характер робіт"/>
+        <text name="rms_record_cost_per_month_title" text="Витрати за місяць"/>
+        <text name="rms_record_cost_per_hour_title" text="Вартість на мотогодину"/>
+        <text name="rms_record_invoice_title" text="Деталізація рахунку"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Фіксований тариф майстерні"/>
+        <text name="rms_record_invoice_filters" text="Фільтри"/>
+        <text name="rms_record_cancelled_desc" text="Роботи припинено до кінця"/>
+        <text name="rms_record_ownership_months_title" text="На фермі вже"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Одна поломка на"/>
+        <text name="rms_record_average_maintenance_interval_title" text="Одне обслуговування на"/>
+        <text name="rms_record_performed" text="Виконана робота: %s (%s)"/>
+        <text name="rms_record_price" text="Вартість"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Поломок не знайдено"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Знайдено поломок: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Ремонт"/>
+        <text name="rms_record_date" text="Дата"/>
+        <text name="rms_record_description" text="Опис"/>
+        <text name="rms_record_button_show_report" text="Прочитати звіт"/>
+        <text name="rms_record_empty" text="Записів ще немає"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="Дуже низький рівень AdBlue: потужність двигуна знижено. Заправте AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Бак AdBlue порожній: потужність двигуна значно знижено. Заправте AdBlue."/>
-        <text name="rms_breakdown_at_progress_message" text="триває"/>
+        <text name="rms_garage_under_way_message" text="триває"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Увага! Перегрів двигуна."/>
-        <text name="rms_spec_overheat_transmission_message" text="Увага! Перегрів трансмісії."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Увага! Перегрів гідравлічної оливи."/>
+        <text name="rms_machine_overheat_engine_message" text="Двигун надто гріється: скиньте газ."/>
+        <text name="rms_machine_overheat_transmission_message" text="Трансмісія надто гріється: скиньте газ."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="Гідравлічна олива перегрівається: дайте їй охолонути."/>
         <text name="rms_start_overcranked_message" text="Перевантаження стартера: припиніть пуск і дайте йому охолонути."/>
         <text name="rms_pto_shaft_bent_message" text="Надто великий кут карданного вала: зменште поворот або вимкніть ВВП."/>
-        <text name="rms_spec_overhaul_partial" text="На вибір"/>
-        <text name="rms_spec_overhaul_standard" text="Стандартний"/>
-        <text name="rms_spec_overhaul_full" text="Уся машина"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Цього місяця"/>
-        <text name="rms_spec_tomorrow_at" text="завтра о "/>
-        <text name="rms_spec_never" text="Ніколи"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="післязавтра о "/>
-        <text name="rms_spec_day_s" text="дн."/>
-        <text name="rms_spec_day_one" text="дн."/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s і %s"/>
-        <text name="rms_spec_in_days_at" text="через {days} дн. о "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Виявлено проблем: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Проблем не виявлено"/>
-        <text name="rms_spec_inspection_visual" text="Візуальний"/>
-        <text name="rms_spec_inspection_standard" text="Стандартний"/>
-        <text name="rms_spec_inspection_complete" text="Повний"/>
-        <text name="rms_spec_hour_s" text="год."/>
-        <text name="rms_spec_hour_one" text="год."/>
-        <text name="rms_spec_minute_s" text="хв."/>
-        <text name="rms_spec_minute_one" text="хв."/>
-        <text name="rms_spec_months_ago_unit" text="міс. тому"/>
-        <text name="rms_spec_month_ago_one" text="міс. тому"/>
-        <text name="rms_spec_months_ago_format" text="%s %s"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Останнє обслуговування %s %s"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Останнє обслуговування цього місяця"/>
+        <text name="rms_machine_overhaul_partial" text="На вибір"/>
+        <text name="rms_machine_overhaul_standard" text="Стандартний"/>
+        <text name="rms_machine_overhaul_full" text="Уся машина"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Цього місяця"/>
+        <text name="rms_machine_tomorrow_at" text="завтра о "/>
+        <text name="rms_machine_never" text="Ніколи"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="післязавтра о "/>
+        <text name="rms_machine_day_s" text="дн."/>
+        <text name="rms_machine_day_one" text="дн."/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s і %s"/>
+        <text name="rms_machine_in_days_at" text="через {days} дн. о "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Знайдено несправностей: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Несправностей не знайдено"/>
+        <text name="rms_machine_inspection_visual" text="Візуальний"/>
+        <text name="rms_machine_inspection_standard" text="Стандартний"/>
+        <text name="rms_machine_inspection_complete" text="Повний"/>
+        <text name="rms_machine_hour_s" text="год."/>
+        <text name="rms_machine_hour_one" text="год."/>
+        <text name="rms_machine_minute_s" text="хв."/>
+        <text name="rms_machine_minute_one" text="хв."/>
+        <text name="rms_machine_months_ago_unit" text="міс. тому"/>
+        <text name="rms_machine_month_ago_one" text="міс. тому"/>
+        <text name="rms_machine_months_ago_format" text="%s %s"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="Обслуговано %s %s"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Обслуговано цього місяця"/>
         <text name="rms_shop_last_maintenance_never" text="Обслуговування не було"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s %s роботи тому"/>
-        <text name="rms_spec_work_under_hour_ago" text="менше 1 h роботи тому"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Роботу завершено: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Роботу скасовано: %s"/>
-        <text name="rms_spec_maintenance_level" text="ТО %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s до %s"/>
-        <text name="rms_spec_workshop_dealer" text="Дилер"/>
-        <text name="rms_spec_workshop_own" text="Власна"/>
-        <text name="rms_spec_workshop_mobile" text="Мобільна"/>
-        <text name="rms_spec_system_engine" text="Двигун"/>
-        <text name="rms_spec_system_electrical" text="Електросистема"/>
-        <text name="rms_spec_system_transmission" text="Трансмісія"/>
-        <text name="rms_spec_system_hydraulics" text="Гідравліка"/>
-        <text name="rms_spec_system_cooling" text="Система охолодження"/>
-        <text name="rms_spec_system_chassis" text="Ходова частина"/>
-        <text name="rms_spec_system_fuel" text="Паливна система"/>
-        <text name="rms_spec_system_pto" text="Вал відбору потужності"/>
-        <text name="rms_spec_system_harvest" text="Збирання"/>
-        <text name="rms_spec_system_electric_motor" text="Електродвигун"/>
-        <text name="rms_spec_system_traction_battery" text="Тягова батарея"/>
-        <text name="rms_spec_state_ready" text="Готово"/>
-        <text name="rms_spec_state_repair" text="Ремонт"/>
-        <text name="rms_spec_state_refill" text="Доливання"/>
-        <text name="rms_spec_state_recommended" text="Рекомендовано"/>
-        <text name="rms_spec_state_due_soon" text="Незабаром"/>
-        <text name="rms_spec_state_inspection" text="Огляд"/>
-        <text name="rms_spec_state_maintenance" text="Обслуговування"/>
-        <text name="rms_spec_state_overhaul" text="Капітальний ремонт"/>
-        <text name="rms_spec_state_bodywork" text="Фарбування"/>
-        <text name="rms_spec_state_remap" text="Чип-тюнінг двигуна"/>
-        <text name="rms_spec_state_overdue" text="Прострочено"/>
-        <text name="rms_spec_state_up_to_date" text="Виконано"/>
-        <text name="rms_spec_state_bad" text="Поганий"/>
-        <text name="rms_spec_state_excellent" text="Відмінний"/>
-        <text name="rms_spec_state_good" text="Гарний"/>
-        <text name="rms_spec_state_fair" text="Середній"/>
-        <text name="rms_spec_state_terrible" text="Дуже поганий"/>
-        <text name="rms_spec_state_unknown" text="Невідомо"/>
-        <text name="rms_spec_part_types_used" text="Вживані"/>
-        <text name="rms_spec_part_types_aftermarket" text="Неоригінальні"/>
-        <text name="rms_spec_part_types_oem" text="Оригінальні"/>
-        <text name="rms_spec_consumable_types_used" text="Бюджетні"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Неоригінальні"/>
-        <text name="rms_spec_consumable_types_oem" text="Оригінальні"/>
-        <text name="rms_spec_repair_type_fix" text="Тимчасовий"/>
-        <text name="rms_spec_repair_type_replacement" text="Стандартний"/>
-        <text name="rms_spec_repair_type_advanced" text="Поглиблений"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s %s роботи тому"/>
+        <text name="rms_machine_work_under_hour_ago" text="менше 1 h роботи тому"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Роботу завершено: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Роботи припинено: %s"/>
+        <text name="rms_machine_maintenance_level" text="ТО %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s до %s"/>
+        <text name="rms_machine_workshop_dealer" text="Дилер"/>
+        <text name="rms_machine_workshop_own" text="Власна"/>
+        <text name="rms_machine_workshop_mobile" text="Мобільна"/>
+        <text name="rms_machine_system_engine" text="Двигун"/>
+        <text name="rms_machine_system_electrical" text="Електросистема"/>
+        <text name="rms_machine_system_transmission" text="Трансмісія"/>
+        <text name="rms_machine_system_hydraulics" text="Гідравліка"/>
+        <text name="rms_machine_system_cooling" text="Система охолодження"/>
+        <text name="rms_machine_system_chassis" text="Ходова частина"/>
+        <text name="rms_machine_system_fuel" text="Паливна система"/>
+        <text name="rms_machine_system_pto" text="Вал відбору потужності"/>
+        <text name="rms_machine_system_harvest" text="Збирання"/>
+        <text name="rms_machine_system_electric_motor" text="Електродвигун"/>
+        <text name="rms_machine_system_traction_battery" text="Тягова батарея"/>
+        <text name="rms_machine_state_ready" text="Готово"/>
+        <text name="rms_machine_state_repair" text="Ремонт"/>
+        <text name="rms_machine_state_refill" text="Доливання"/>
+        <text name="rms_machine_state_recommended" text="Рекомендовано"/>
+        <text name="rms_machine_state_due_soon" text="Незабаром"/>
+        <text name="rms_machine_state_inspection" text="Огляд"/>
+        <text name="rms_machine_state_maintenance" text="Обслуговування"/>
+        <text name="rms_machine_state_overhaul" text="Капітальний ремонт"/>
+        <text name="rms_machine_state_bodywork" text="Фарбування"/>
+        <text name="rms_machine_state_remap" text="Чип-тюнінг двигуна"/>
+        <text name="rms_machine_state_overdue" text="Прострочено"/>
+        <text name="rms_machine_state_up_to_date" text="Вчасно"/>
+        <text name="rms_machine_state_bad" text="Поганий"/>
+        <text name="rms_machine_state_excellent" text="Відмінний"/>
+        <text name="rms_machine_state_good" text="Гарний"/>
+        <text name="rms_machine_state_fair" text="Середній"/>
+        <text name="rms_machine_state_terrible" text="Дуже поганий"/>
+        <text name="rms_machine_state_unknown" text="Невідомо"/>
+        <text name="rms_machine_part_types_used" text="Вживані"/>
+        <text name="rms_machine_part_types_aftermarket" text="Неоригінальні"/>
+        <text name="rms_machine_part_types_oem" text="Оригінальні"/>
+        <text name="rms_machine_consumable_types_used" text="Бюджетні"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Неоригінальні"/>
+        <text name="rms_machine_consumable_types_oem" text="Оригінальні"/>
+        <text name="rms_machine_repair_type_fix" text="Тимчасовий"/>
+        <text name="rms_machine_repair_type_replacement" text="Стандартний"/>
+        <text name="rms_machine_repair_type_advanced" text="Поглиблений"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Тип огляду"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Рівень технічного обслуговування"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Спосіб ремонту"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Обсяг капітального ремонту"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Якість витратних матеріалів"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Якість запасних частин"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Системи для капітального ремонту"/>
-        <text name="rms_option_menu_price_text" text="Ціна"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Гарантійний ремонт"/>
-        <text name="rms_option_menu_lease_service_text" text="Входить в оренду"/>
-        <text name="rms_option_menu_duration_text" text="Тривалість"/>
-        <text name="rms_option_menu_duration_instant" text="Миттєво"/>
-        <text name="rms_option_menu_start_text" text="Почати"/>
+        <text name="rms_order_option_one_title_inspection" text="Обсяг огляду"/>
+        <text name="rms_order_option_one_title_maintenance" text="Обсяг сервісних робіт"/>
+        <text name="rms_order_option_one_title_repair" text="Спосіб ремонту"/>
+        <text name="rms_order_option_one_title_overhaul" text="Обсяг капітального ремонту"/>
+        <text name="rms_order_option_two_title_maintenance" text="Клас витратних матеріалів"/>
+        <text name="rms_order_option_two_title_repair" text="Клас деталей"/>
+        <text name="rms_order_option_two_title_overhaul" text="Системи для капітального ремонту"/>
+        <text name="rms_order_price_text" text="Ціна"/>
+        <text name="rms_order_warranty_repair_text" text="Гарантійний ремонт"/>
+        <text name="rms_order_lease_service_text" text="Входить в оренду"/>
+        <text name="rms_order_duration_text" text="Тривалість"/>
+        <text name="rms_order_duration_instant" text="Миттєво"/>
+        <text name="rms_order_start_text" text="Почати"/>
         <text name="rms_service_months" text="%s міс."/>
         <text name="rms_service_either" text="%s або %s"/>
         <text name="rms_service_month" text="%s міс."/>
-        <text name="rms_service_calendar_due" text="Календарний строк досягнуто"/>
+        <text name="rms_service_calendar_due" text="Зробити цього місяця"/>
         <text name="rms_service_late" text="затримка %s"/>
         <text name="rms_service_program_estimated" text="Орієнтовний графік"/>
-        <text name="rms_ws_levels_recommended_for" text="Рекомендовано для цієї техніки"/>
-        <text name="rms_ws_levels_interval" text="Кожні %s"/>
-        <text name="rms_ws_levels_every_service" text="Під час кожного ТО"/>
-        <text name="rms_ws_levels_one_service_in" text="1 ТО з %d"/>
-        <text name="rms_ws_levels_duration" text="%s год %s хв"/>
-        <text name="rms_ws_levels_duration_hours" text="%s год"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s хв"/>
-        <text name="rms_ws_levels_drain" text="Заміна"/>
-        <text name="rms_ws_levels_top_up" text="Доливання"/>
-        <text name="rms_ws_levels_blown" text="Продуто"/>
-        <text name="rms_ws_levels_new" text="Новий"/>
-        <text name="rms_ws_levels_new_plural" text="Нові"/>
-        <text name="rms_ws_levels_new_adblue" text="Нові + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Фільтри"/>
-        <text name="rms_ws_levels_filters_all" text="Оливний, паливний і гідравлічний"/>
-        <text name="rms_ws_levels_filters_engine" text="Оливний і паливний"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Олива, паливо, коробка і гідравліка"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Олива, паливо і коробка"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Гідравлічний"/>
-        <text name="rms_ws_levels_checks" text="Регулювання та перевірки"/>
-        <text name="rms_ws_levels_checks_detail" text="Клапани, форсунки, термостат"/>
-        <text name="rms_ws_levels_checks_done" text="Виконано"/>
-        <text name="rms_ws_levels_fault_search" text="Пошук несправностей"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Те, що видно, і коди помилок"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Те, що видно, без кодів помилок"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="Те, що видно, і електричні кола"/>
-        <text name="rms_ws_levels_visual_codes" text="Візуальний і коди"/>
-        <text name="rms_ws_levels_visual" text="Візуальний"/>
-        <text name="rms_ws_levels_visual_circuits" text="Візуальний і кола"/>
-        <text name="rms_ws_quote_included" text="Включено"/>
-        <text name="rms_ws_levels_every_level" text="На кожному рівні: очищення радіатора і змащування."/>
-        <text name="rms_ws_quality_part_wear" text="Знос деталі"/>
-        <text name="rms_ws_quality_factory_kept" text="Заводська гарантія зберігається"/>
-        <text name="rms_ws_quality_factory_lost" text="Заводська гарантія втрачається"/>
-        <text name="rms_ws_quality_filters_sound" text="Фільтри без дефектів"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Фільтр іноді з дефектом"/>
-        <text name="rms_ws_quality_filter_often" text="Фільтр частіше з дефектом"/>
-        <text name="rms_ws_quality_reference" text="Базова ціна"/>
-        <text name="rms_ws_quality_donor" text="Знята з машини з %d h"/>
-        <text name="rms_ws_quality_donors" text="Зняті з машин від %d до %d h"/>
-        <text name="rms_ws_quality_new_part" text="Нова деталь"/>
-        <text name="rms_ws_quality_used_warranty" text="Гарантія 3 міс."/>
-        <text name="rms_ws_quality_partial_warranty" text="Часткова гарантія"/>
-        <text name="rms_ws_quality_no_warranty" text="Без гарантії"/>
-        <text name="rms_ws_quality_oem_warranty" text="Гарантія 12 міс."/>
-        <text name="rms_ws_quality_factory_warranty" text="Заводська гарантія"/>
-        <text name="rms_ws_quality_part_warranty" text="Гарантія ще %d міс."/>
-        <text name="rms_ws_quality_delta" text="%s до оригіналу"/>
-        <text name="rms_ws_repair_row_faults" text="Усувані несправності"/>
-        <text name="rms_ws_repair_row_faults_detail" text="З позначених"/>
-        <text name="rms_ws_repair_faults_all" text="Усі"/>
-        <text name="rms_ws_table_count" text="%s з %s"/>
-        <text name="rms_ws_repair_row_fault" text="Несправність"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Після роботи"/>
-        <text name="rms_ws_repair_fault_returns" text="Повернеться"/>
-        <text name="rms_ws_repair_fault_removed" text="Усунена"/>
-        <text name="rms_ws_repair_row_part" text="Несправна деталь"/>
-        <text name="rms_ws_repair_row_part_detail" text="Причина несправності"/>
-        <text name="rms_ws_repair_part_replaced" text="Замінена"/>
-        <text name="rms_ws_repair_row_quality" text="Якість деталей"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Вибирається на картках нижче"/>
-        <text name="rms_ws_repair_quality_choice" text="На вибір"/>
-        <text name="rms_ws_warranty_title" text="Гарантія"/>
-        <text name="rms_ws_quote_warranty_label" text="Гарантія:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Заводська гарантія:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Гарантія деталі:"/>
-        <text name="rms_ws_quote_warranty_covered" text="покривається"/>
-        <text name="rms_ws_quote_warranty_used" text="покривається лише деталь"/>
-        <text name="rms_ws_quote_warranty_expired" text="закінчилася"/>
-        <text name="rms_ws_quote_warranty_own" text="не покривається у власній майстерні"/>
-        <text name="rms_ws_quote_warranty_lease" text="не покривається під час оренди"/>
-        <text name="rms_ws_quote_warranty_remapped" text="втрачено, чип-тюнінг двигуна"/>
-        <text name="rms_ws_quote_warranty_refused" text="відмова, %s"/>
-        <text name="rms_ws_warranty_covered" text="Діє"/>
-        <text name="rms_ws_warranty_not_covered" text="Не діє"/>
-        <text name="rms_ws_warranty_terms" text="Заводська: %d міс. або %s h"/>
-        <text name="rms_ws_warranty_refused" text="Відмова: %s"/>
-        <text name="rms_ws_badge_warranty" text="Гарантія"/>
+        <text name="rms_garage_levels_recommended_for" text="Рекомендовано для цієї техніки"/>
+        <text name="rms_garage_levels_interval" text="Кожні %s"/>
+        <text name="rms_garage_levels_every_service" text="Під час кожного ТО"/>
+        <text name="rms_garage_levels_one_service_in" text="1 ТО з %d"/>
+        <text name="rms_garage_levels_duration" text="%s год %s хв"/>
+        <text name="rms_garage_levels_duration_hours" text="%s год"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s хв"/>
+        <text name="rms_garage_levels_drain" text="Заміна"/>
+        <text name="rms_garage_levels_top_up" text="Доливання"/>
+        <text name="rms_garage_levels_blown" text="Продуто"/>
+        <text name="rms_garage_levels_new" text="Новий"/>
+        <text name="rms_garage_levels_new_plural" text="Нові"/>
+        <text name="rms_garage_levels_new_adblue" text="Нові + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Фільтри"/>
+        <text name="rms_garage_levels_filters_all" text="Оливний, паливний і гідравлічний"/>
+        <text name="rms_garage_levels_filters_engine" text="Оливний і паливний"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Олива, паливо, коробка і гідравліка"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Олива, паливо і коробка"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Гідравлічний"/>
+        <text name="rms_garage_levels_checks" text="Регулювання та перевірки"/>
+        <text name="rms_garage_levels_checks_detail" text="Клапани, форсунки, термостат"/>
+        <text name="rms_garage_levels_checks_done" text="Виконано"/>
+        <text name="rms_garage_levels_fault_search" text="Пошук несправностей"/>
+        <text name="rms_garage_levels_fault_search_detail" text="Те, що видно, і коди помилок"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="Те, що видно, без кодів помилок"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="Те, що видно, і електричні кола"/>
+        <text name="rms_garage_levels_visual_codes" text="Візуальний і коди"/>
+        <text name="rms_garage_levels_visual" text="Візуальний"/>
+        <text name="rms_garage_levels_visual_circuits" text="Візуальний і кола"/>
+        <text name="rms_garage_quote_included" text="Включено"/>
+        <text name="rms_garage_levels_every_level" text="На кожному рівні: очищення радіатора і змащування."/>
+        <text name="rms_garage_quality_part_wear" text="Знос деталі"/>
+        <text name="rms_garage_quality_factory_kept" text="Заводська гарантія зберігається"/>
+        <text name="rms_garage_quality_factory_lost" text="Заводська гарантія втрачається"/>
+        <text name="rms_garage_quality_filters_sound" text="Фільтри без дефектів"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Фільтр іноді з дефектом"/>
+        <text name="rms_garage_quality_filter_often" text="Фільтр частіше з дефектом"/>
+        <text name="rms_garage_quality_reference" text="Базова ціна"/>
+        <text name="rms_garage_quality_donor" text="Знята з машини з %d h"/>
+        <text name="rms_garage_quality_donors" text="Зняті з машин від %d до %d h"/>
+        <text name="rms_garage_quality_new_part" text="Нова деталь"/>
+        <text name="rms_garage_quality_used_warranty" text="Гарантія 3 міс."/>
+        <text name="rms_garage_quality_partial_warranty" text="Часткова гарантія"/>
+        <text name="rms_garage_quality_no_warranty" text="Без гарантії"/>
+        <text name="rms_garage_quality_oem_warranty" text="Гарантія 12 міс."/>
+        <text name="rms_garage_quality_factory_warranty" text="Заводська гарантія"/>
+        <text name="rms_garage_quality_part_warranty" text="Гарантія ще %d міс."/>
+        <text name="rms_garage_quality_delta" text="%s до оригіналу"/>
+        <text name="rms_garage_repair_row_faults" text="Усувані несправності"/>
+        <text name="rms_garage_repair_row_faults_detail" text="З позначених"/>
+        <text name="rms_garage_repair_faults_all" text="Усі"/>
+        <text name="rms_garage_table_count" text="%s з %s"/>
+        <text name="rms_garage_repair_row_fault" text="Несправність"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Після роботи"/>
+        <text name="rms_garage_repair_fault_returns" text="Повернеться"/>
+        <text name="rms_garage_repair_fault_removed" text="Усунена"/>
+        <text name="rms_garage_repair_row_part" text="Несправна деталь"/>
+        <text name="rms_garage_repair_row_part_detail" text="Причина несправності"/>
+        <text name="rms_garage_repair_part_replaced" text="Замінена"/>
+        <text name="rms_garage_repair_row_quality" text="Якість деталей"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Вибирається на картках нижче"/>
+        <text name="rms_garage_repair_quality_choice" text="На вибір"/>
+        <text name="rms_garage_warranty_title" text="Гарантія"/>
+        <text name="rms_garage_quote_warranty_label" text="Гарантія:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Заводська гарантія:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Гарантія деталі:"/>
+        <text name="rms_garage_quote_warranty_covered" text="покривається"/>
+        <text name="rms_garage_quote_warranty_used" text="покривається лише деталь"/>
+        <text name="rms_garage_quote_warranty_expired" text="закінчилася"/>
+        <text name="rms_garage_quote_warranty_own" text="не покривається у власній майстерні"/>
+        <text name="rms_garage_quote_warranty_lease" text="не покривається під час оренди"/>
+        <text name="rms_garage_quote_warranty_remapped" text="втрачено, чип-тюнінг двигуна"/>
+        <text name="rms_garage_quote_warranty_refused" text="відмова, %s"/>
+        <text name="rms_garage_warranty_covered" text="Діє"/>
+        <text name="rms_garage_warranty_not_covered" text="Не діє"/>
+        <text name="rms_garage_warranty_terms" text="Заводська: %d міс. або %s h"/>
+        <text name="rms_garage_warranty_refused" text="Відмова: %s"/>
+        <text name="rms_garage_badge_warranty" text="Гарантія"/>
         <text name="rms_warranty_base" text="%d міс. або %s h (включено)"/>
         <text name="rms_warranty_extension" text="%d міс. або %s h"/>
         <text name="rms_warranty_partial" text="Частково покривається"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="вживана деталь"/>
         <text name="rms_warranty_imposed" text="Стандартний, оригінальні деталі"/>
         <text name="rms_warranty_partial_imposed" text="Покрита несправність: Стандартний ремонт, оригінальні деталі"/>
-        <text name="rms_ws_overhaul_row_systems" text="Відновлювані системи"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Як нові"/>
-        <text name="rms_ws_overhaul_systems_one" text="На вибір"/>
-        <text name="rms_ws_overhaul_systems_all" text="Усі"/>
-        <text name="rms_ws_overhaul_systems_count" text="Систем: %d"/>
-        <text name="rms_ws_overhaul_note_renewed" text="Сірі системи вже як нові."/>
-        <text name="rms_ws_overhaul_row_condition" text="Стан після ремонту"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Усі деталі нові"/>
-        <text name="rms_ws_overhaul_row_faults" text="Несправності"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Виявлені й ні"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Усунені"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Рідини"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Злив і заправлення"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Усі"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Власний контур"/>
-        <text name="rms_ws_overhaul_filters_both" text="Паливний і гідравлічний"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Паливний"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Паливний, трансмісійний і гідравлічний"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Паливний і трансмісійний"/>
-        <text name="rms_ws_paint_row_extent" text="Усунені пошкодження"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Частка пошкодженої фарби"/>
-        <text name="rms_ws_paint_extent_up_to" text="До %s"/>
-        <text name="rms_ws_paint_extent_all" text="Усі"/>
-        <text name="rms_ws_paint_row_colors" text="Кольори"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Доступні для цієї машини"/>
-        <text name="rms_ws_paint_colors_kept" text="Зберігаються"/>
-        <text name="rms_ws_paint_colors_choice" text="На вибір"/>
-        <text name="rms_ws_paint_row_workshop" text="Майстерня"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Де виконується"/>
-        <text name="rms_ws_inspection_mechanical" text="Механічні несправності"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Зовнішній огляд і перевірка функцій"/>
-        <text name="rms_ws_inspection_electronic" text="Електронні несправності"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Коди помилок, зчитані сканером"/>
-        <text name="rms_ws_inspection_electrical" text="Електричні несправності"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Кола, перевірені мультиметром"/>
-        <text name="rms_ws_inspection_dormant" text="Приховані дефекти"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Дефектна деталь, тимчасовий ремонт"/>
-        <text name="rms_ws_inspection_report" text="Звіт"/>
-        <text name="rms_ws_inspection_report_detail" text="Стан техніки та кожної системи"/>
-        <text name="rms_ws_inspection_risk_detail" text="За результатами перевірок і вимірювань"/>
-        <text name="rms_ws_inspection_ratings" text="Оцінки"/>
-        <text name="rms_ws_inspection_measures" text="Вимірювання"/>
-        <text name="rms_ws_inspection_assessed" text="Оцінено"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Обслуговування виявляє лише те, що видно, і те, що воно перевіряє."/>
-        <text name="rms_ws_quote_title" text="Деталізація кошторису"/>
-        <text name="rms_ws_quote_empty_title" text="Тут з'явиться ваш кошторис"/>
-        <text name="rms_ws_quote_empty_text" text="Виберіть роботу зі списку"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Поки що кошторису немає"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Виберіть іншу роботу зі списку"/>
-        <text name="rms_ws_repair_row_around" text="Сусідні деталі"/>
-        <text name="rms_ws_repair_row_around_detail" text="Відновлення та зношені деталі"/>
-        <text name="rms_ws_repair_around_count" text="Замінено: %d"/>
-        <text name="rms_ws_repair_around_none" text="Немає"/>
-        <text name="rms_ws_quote_labour" text="Робота · %s год"/>
-        <text name="rms_ws_quote_call_out" text="Виїзд"/>
-        <text name="rms_ws_quote_parts_fault" text="Деталі несправності · %s"/>
-        <text name="rms_ws_quote_preventive" text="Профілактична заміна · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Капремонт двигуна · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Ремонт ГБЦ · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Зношені деталі · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Заводська гарантія"/>
-        <text name="rms_ws_quote_cover_part" text="Гарантія деталі"/>
-        <text name="rms_ws_quote_cover_used" text="Гарантія вживаної деталі"/>
-        <text name="rms_ws_quote_cover_full" text="Робота і деталі покриті"/>
-        <text name="rms_ws_quote_cover_part_only" text="Лише деталь, робота оплачується"/>
-        <text name="rms_ws_quote_filters" text="Фільтри · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Зношені деталі · останній повний огляд"/>
-        <text name="rms_ws_quote_oil_filter" text="Оливний фільтр"/>
+        <text name="rms_garage_overhaul_row_systems" text="Відновлювані системи"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Як нові"/>
+        <text name="rms_garage_overhaul_systems_one" text="На вибір"/>
+        <text name="rms_garage_overhaul_systems_all" text="Усі"/>
+        <text name="rms_garage_overhaul_systems_count" text="Систем: %d"/>
+        <text name="rms_garage_overhaul_note_renewed" text="Сірі системи вже як нові."/>
+        <text name="rms_garage_overhaul_row_condition" text="Стан після ремонту"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Усі деталі нові"/>
+        <text name="rms_garage_overhaul_row_faults" text="Несправності"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Виявлені й ні"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Усунені"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Рідини"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Злив і заправлення"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Усі"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Власний контур"/>
+        <text name="rms_garage_overhaul_filters_both" text="Паливний і гідравлічний"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Паливний"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Паливний, трансмісійний і гідравлічний"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Паливний і трансмісійний"/>
+        <text name="rms_garage_paint_row_extent" text="Усунені пошкодження"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Частка пошкодженої фарби"/>
+        <text name="rms_garage_paint_extent_up_to" text="До %s"/>
+        <text name="rms_garage_paint_extent_all" text="Усі"/>
+        <text name="rms_garage_paint_row_colors" text="Кольори"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Доступні для цієї машини"/>
+        <text name="rms_garage_paint_colors_kept" text="Зберігаються"/>
+        <text name="rms_garage_paint_colors_choice" text="На вибір"/>
+        <text name="rms_garage_paint_row_workshop" text="Майстерня"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Де виконується"/>
+        <text name="rms_garage_inspection_mechanical" text="Механічні несправності"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Зовнішній огляд і перевірка функцій"/>
+        <text name="rms_garage_inspection_electronic" text="Електронні несправності"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Коди помилок, зчитані сканером"/>
+        <text name="rms_garage_inspection_electrical" text="Електричні несправності"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Кола, перевірені мультиметром"/>
+        <text name="rms_garage_inspection_dormant" text="Приховані дефекти"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Дефектна деталь, тимчасовий ремонт"/>
+        <text name="rms_garage_inspection_report" text="Звіт"/>
+        <text name="rms_garage_inspection_report_detail" text="Стан техніки та кожної системи"/>
+        <text name="rms_garage_inspection_risk_detail" text="За результатами перевірок і вимірювань"/>
+        <text name="rms_garage_inspection_ratings" text="Оцінки"/>
+        <text name="rms_garage_inspection_measures" text="Вимірювання"/>
+        <text name="rms_garage_inspection_assessed" text="Оцінено"/>
+        <text name="rms_garage_inspection_maintenance_note" text="Обслуговування виявляє лише те, що видно, і те, що воно перевіряє."/>
+        <text name="rms_garage_quote_title" text="Деталізація кошторису"/>
+        <text name="rms_garage_quote_empty_title" text="Тут з'явиться ваш кошторис"/>
+        <text name="rms_garage_quote_empty_text" text="Виберіть роботу зі списку"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Поки що кошторису немає"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Виберіть іншу роботу зі списку"/>
+        <text name="rms_garage_repair_row_around" text="Сусідні деталі"/>
+        <text name="rms_garage_repair_row_around_detail" text="Відновлення та зношені деталі"/>
+        <text name="rms_garage_repair_around_count" text="Замінено: %d"/>
+        <text name="rms_garage_repair_around_none" text="Немає"/>
+        <text name="rms_garage_quote_labour" text="Робота · %s год"/>
+        <text name="rms_garage_quote_call_out" text="Виїзд"/>
+        <text name="rms_garage_quote_parts_fault" text="Деталі несправності · %s"/>
+        <text name="rms_garage_quote_preventive" text="Профілактична заміна · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Капремонт двигуна · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Ремонт ГБЦ · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Зношені деталі · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Заводська гарантія"/>
+        <text name="rms_garage_quote_cover_part" text="Гарантія деталі"/>
+        <text name="rms_garage_quote_cover_used" text="Гарантія вживаної деталі"/>
+        <text name="rms_garage_quote_cover_full" text="Робота і деталі покриті"/>
+        <text name="rms_garage_quote_cover_part_only" text="Лише деталь, робота оплачується"/>
+        <text name="rms_garage_quote_filters" text="Фільтри · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Зношені деталі · останній повний огляд"/>
+        <text name="rms_garage_quote_oil_filter" text="Оливний фільтр"/>
         <text name="rms_bodywork_touchup" text="Підфарбування"/>
         <text name="rms_bodywork_full" text="Повне фарбування"/>
         <text name="rms_bodywork_colors_title" text="Кольори машини"/>
         <text name="rms_bodywork_wear" text="Пошкодження фарби"/>
         <text name="rms_bodywork_unavailable" text="Недоступно"/>
-        <text name="rms_bodywork_ineligible" text="Робота недоступна для цієї машини або в цій майстерні"/>
+        <text name="rms_bodywork_ineligible" text="Цю машину не можна перефарбувати"/>
         <text name="rms_bodywork_no_wear" text="Немає пошкоджень фарби для ремонту"/>
         <text name="rms_bodywork_wear_limit" text="Підфарбування доступне за пошкодження фарби до 30%"/>
-        <text name="rms_bodywork_no_colors" text="Ця машина не має кольорів на вибір. Поточні кольори зберігаються."/>
+        <text name="rms_bodywork_no_colors" text="Інших кольорів для цієї машини немає: вона зберігає свої."/>
         <text name="rms_bodywork_dealer_only" text="Повне перефарбування виконується у дилера"/>
         <text name="rms_remap_option" text="Чип-тюнінг"/>
         <text name="rms_remap_restore" text="Заводська прошивка"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Заводська прошивка не поверне гарантію"/>
         <text name="rms_remap_free" text="Безкоштовно"/>
         <text name="rms_remap_unavailable" text="Чип-тюнінг недоступний"/>
-        <text name="rms_ws_overhaul_unavailable" text="Капітальний ремонт недоступний"/>
+        <text name="rms_garage_overhaul_unavailable" text="Капітальний ремонт недоступний"/>
         <text name="rms_remap_refusal_top" text="Уже найпотужніший двигун лінійки: далі йде лише тюнер, у майстерні ферми або мобільній."/>
         <text name="rms_remap_refusal_restore_tuner" text="Прошитий тюнером: повернути заводську прошивку може лише він, у майстерні ферми або мобільній."/>
         <text name="rms_remap_refusal_restore_dealer" text="Прошитий дилером: повернути заводську прошивку може лише дилер."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="Чип-тюнінг орендованої машини неможливий."/>
         <text name="rms_remap_refusal_not_eligible" text="Цей двигун не має блока керування для перепрошивки."/>
         <text name="rms_remap_confirm_title" text="Виконати чип-тюнінг?"/>
-        <text name="rms_remap_confirm_format" text="%s: машина недоступна протягом %s."/>
+        <text name="rms_remap_confirm_format" text="%s: простій %s."/>
         <text name="rms_remap_confirm_warranty" text="Гарантію буде втрачено назавжди, навіть після повернення заводської прошивки."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Звіт про огляд"/>
-        <text name="rms_report_vehicle_specs_title" text="Характеристики техніки"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Максимальний струм генератора"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Заряд акумулятора"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Ємність акумулятора"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Заряд акумулятора бортової мережі"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="Заряд акумулятора 24 В"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Ємність акумулятора бортової мережі"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="Ємність акумулятора 24 В"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Ємність тягової батареї"/>
-        <text name="rms_report_detected_breakdowns_title" text="Виявлені несправності"/>
-        <text name="rms_report_breakdowns_worn_title" text="Несправності та зношені деталі"/>
-        <text name="rms_report_no_breakdowns_worn" text="Несправностей і зношених деталей немає"/>
-        <text name="rms_report_worn_part_risk" text="Ризик ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Регулювання: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Профілактична заміна в майстерні"/>
-        <text name="rms_report_overall_assessment_title" text="Загальна оцінка стану"/>
-        <text name="rms_report_recommendations_title" text="Висновки та рекомендації"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Виявлено активні несправності. Рекомендується стандартний ремонт усіх виявлених несправностей."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Виявлено дефектні витратні матеріали. Повторіть обслуговування, щоб замінити їх."/>
-        <text name="rms_report_recommendation_defective_parts" text="Виявлено дефектні запасні частини: %s. Рекомендується профілактична заміна, щоб уникнути раптової несправності."/>
-        <text name="rms_report_recommendation_quick_fix" text="Виявлено тимчасові ремонти: %s. За першої можливості рекомендується стандартна заміна."/>
-        <text name="rms_report_recommendation_service_due" text="Наближається термін обслуговування. Заплануйте його."/>
-        <text name="rms_report_recommendation_service_urgent" text="Інтервал обслуговування не дотримано. Негайно виконайте обслуговування."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Виявлено критичну деградацію в системі: %s. Проведіть капітальний ремонт цієї системи."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Виявлено підвищений ризик несправності в системі: %s. ТО %s заново регулює її та знижує ризик."/>
-        <text name="rms_report_recommendation_overhaul" text="Виявлено деградацію основних вузлів. Проведіть капітальний ремонт."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Машина зношувалася швидше за норму. Причини вказано в цьому звіті."/>
-        <text name="rms_report_recommendation_all_ok" text="Особливих рекомендацій немає. Техніка перебуває у придатному для роботи стані."/>
-        <text name="rms_report_state_not_available" text="Н/Д"/>
-        <text name="rms_report_risk_low" text="Низький"/>
-        <text name="rms_report_risk_moderate" text="Помірний"/>
-        <text name="rms_report_risk_high" text="Високий"/>
-        <text name="rms_report_system_condition_title" text="Стан системи"/>
-        <text name="rms_report_breakdown_risk_title" text="Ризик несправності"/>
-        <text name="rms_report_wear_title" text="Знос відносно норми"/>
-        <text name="rms_report_wear_normal" text="У нормі"/>
-        <text name="rms_report_wear_no_cause" text="Немає помітних причин"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="Перевантаження за тягою"/>
-        <text name="rms_report_wear_heavy_lift" text="Підйом важких вантажів"/>
-        <text name="rms_report_wear_hydraulic_use" text="Робота гідравліки"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Холодна гідравлічна олива"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Перегрів гідравлічної оливи"/>
-        <text name="rms_report_wear_vibration" text="Вібрації"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Забитий гідравлічний фільтр"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Забитий паливний фільтр"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Забитий фільтр трансмісії"/>
-        <text name="rms_report_wear_braking" text="Гальмування з важким вантажем"/>
-        <text name="rms_report_wear_terrain_impact" text="Удари об нерівності"/>
-        <text name="rms_report_wear_cold_fuel" text="Холодне пальне"/>
-        <text name="rms_report_wear_full_injection" text="Вприскування на повну потужність"/>
-        <text name="rms_report_wear_deep_discharge" text="Глибокий розряд акумулятора"/>
-        <text name="rms_report_wear_battery_heat" text="Перегрів акумулятора"/>
-        <text name="rms_report_wear_lubrication" text="Прострочене змащування"/>
-        <text name="rms_report_wear_pto_overload" text="Перевантаження ВВП"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Кут карданного вала"/>
-        <text name="rms_report_wear_harvest_overload" text="Перевантаження збирання"/>
-        <text name="rms_report_wear_harvest_flow" text="Великий потік зерна"/>
-        <text name="rms_report_wear_harvest_straw" text="Перевантаження подрібнювача"/>
-        <text name="rms_report_wear_harvest_stones" text="Каміння"/>
-        <text name="rms_report_wear_harvest_rice" text="Збирання рису"/>
-        <text name="rms_report_wear_harvest_wet" text="Волога маса"/>
-        <text name="rms_report_wear_header_starts" text="Пуски жатки"/>
-        <text name="rms_report_wear_service_overdue" text="Інтервал обслуговування перевищено"/>
-        <text name="rms_report_wear_engine_overload" text="Перевантаження двигуна"/>
-        <text name="rms_report_wear_cold_engine" text="Холодний двигун"/>
-        <text name="rms_report_wear_engine_overheat" text="Перегрів двигуна"/>
-        <text name="rms_report_wear_lugging" text="Двигун на низьких обертах"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Напруження трансмісії"/>
-        <text name="rms_report_wear_cold_oil" text="Холодна трансмісійна олива"/>
-        <text name="rms_report_wear_transmission_overheat" text="Перегрів трансмісії"/>
-        <text name="rms_report_wear_wet_weather" text="Волога погода"/>
-        <text name="rms_report_wear_starter_heat" text="Перегрів стартера"/>
-        <text name="rms_report_wear_steering" text="Поворот коліс на місці"/>
-        <text name="rms_report_wear_park_brake" text="Стоянкове гальмо"/>
-        <text name="rms_report_wear_low_fuel" text="Мало палива"/>
-        <text name="rms_report_wear_pto_engagement" text="Увімкнення ВВП"/>
-        <text name="rms_report_component_title" text="Вузол"/>
-        <text name="rms_report_system_condition_transmission" text="Трансмісія"/>
-        <text name="rms_report_system_condition_power" text="Поточна потужність"/>
-        <text name="rms_report_system_condition_brakes" text="Ефективність гальм"/>
-        <text name="rms_report_system_condition_cooling" text="Ефективність охолодження"/>
-        <text name="rms_report_system_condition_consumption" text="Витрата палива"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Витрата енергії"/>
-        <text name="rms_report_system_condition_hydraulic" text="Ефективність гідравліки"/>
-        <text name="rms_report_transmission_slipping" text="Пробуксовування"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Перемикання погіршене"/>
-        <text name="rms_report_transmission_shift_delay" text="Затримка перемикання"/>
-        <text name="rms_report_transmission_gear_rejection" text="Вибивання передачі"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Неефективна передача тяги"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Передавальне число обмежене"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Нерівномірна передача тяги"/>
-        <text name="rms_report_transmission_failed" text="Несправна"/>
+        <text name="rms_sheet_header_title" text="Висновок майстерні"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Дані машини"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Максимальний струм генератора"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Заряд акумулятора"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Ємність акумулятора"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Заряд акумулятора бортової мережі"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="Заряд акумулятора 24 В"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Ємність акумулятора бортової мережі"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="Ємність акумулятора 24 В"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Ємність тягової батареї"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Знайдені поломки"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Несправності та зношені деталі"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Несправностей і зношених деталей немає"/>
+        <text name="rms_sheet_worn_part_risk" text="Ризик ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Регулювання: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Профілактична заміна в майстерні"/>
+        <text name="rms_sheet_overall_assessment_title" text="Загальний стан машини"/>
+        <text name="rms_sheet_recommendations_title" text="Поради"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Поломки чекають: полагодьте всі, із заміною деталей."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Один встановлений фільтр бракований: повторіть обслуговування, щоб його замінити."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Встановлені деталі краще замінити, поки не підвели: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Полагоджено на час, переробити із заміною деталі: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="Наближається термін обслуговування. Заплануйте його."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="Обслуговування давно треба було зробити: більше не зволікайте."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="Система надто зношена, потрібен капремонт: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Виявлено підвищений ризик несправності в системі: %s. ТО %s заново регулює її та знижує ризик."/>
+        <text name="rms_sheet_recommendation_overhaul" text="Машина зношена вся: віддайте її в капремонт."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="Машина зношувалася швидше за норму. Причини вказано в цьому звіті."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Робити нічого: машина придатна до роботи."/>
+        <text name="rms_sheet_state_not_available" text="Н/Д"/>
+        <text name="rms_sheet_risk_low" text="Низький"/>
+        <text name="rms_sheet_risk_moderate" text="Помірний"/>
+        <text name="rms_sheet_risk_high" text="Високий"/>
+        <text name="rms_sheet_system_condition_title" text="По кожній системі"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Ризик"/>
+        <text name="rms_sheet_wear_title" text="Знос відносно норми"/>
+        <text name="rms_sheet_wear_normal" text="У нормі"/>
+        <text name="rms_sheet_wear_no_cause" text="Немає помітних причин"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Перевантаження за тягою"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Підйом важких вантажів"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Робота гідравліки"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Холодна гідравлічна олива"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Перегрів гідравлічної оливи"/>
+        <text name="rms_sheet_wear_vibration" text="Вібрації"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Забитий гідравлічний фільтр"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Забитий паливний фільтр"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Забитий фільтр трансмісії"/>
+        <text name="rms_sheet_wear_braking" text="Гальмування з важким вантажем"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Удари об нерівності"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Холодне пальне"/>
+        <text name="rms_sheet_wear_full_injection" text="Вприскування на повну потужність"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Глибокий розряд акумулятора"/>
+        <text name="rms_sheet_wear_battery_heat" text="Перегрів акумулятора"/>
+        <text name="rms_sheet_wear_lubrication" text="Прострочене змащування"/>
+        <text name="rms_sheet_wear_pto_overload" text="Перевантаження ВВП"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Кут карданного вала"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Перевантаження збирання"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Великий потік зерна"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Перевантаження подрібнювача"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Каміння"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Збирання рису"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Волога маса"/>
+        <text name="rms_sheet_wear_header_starts" text="Пуски жатки"/>
+        <text name="rms_sheet_wear_service_overdue" text="Обслуговування прострочено"/>
+        <text name="rms_sheet_wear_engine_overload" text="Перевантаження двигуна"/>
+        <text name="rms_sheet_wear_cold_engine" text="Холодний двигун"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Перегрів двигуна"/>
+        <text name="rms_sheet_wear_lugging" text="Двигун на низьких обертах"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Блокування або 4WD на твердому ґрунті"/>
+        <text name="rms_sheet_wear_cold_oil" text="Холодна трансмісійна олива"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Перегрів трансмісії"/>
+        <text name="rms_sheet_wear_wet_weather" text="Волога погода"/>
+        <text name="rms_sheet_wear_starter_heat" text="Перегрів стартера"/>
+        <text name="rms_sheet_wear_steering" text="Обертання керма на місці"/>
+        <text name="rms_sheet_wear_park_brake" text="Стоянкове гальмо"/>
+        <text name="rms_sheet_wear_low_fuel" text="Мало палива в баку"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Муфта ВВП"/>
+        <text name="rms_sheet_component_title" text="Вузол"/>
+        <text name="rms_sheet_system_condition_transmission" text="Трансмісія"/>
+        <text name="rms_sheet_system_condition_power" text="Доступна потужність"/>
+        <text name="rms_sheet_system_condition_brakes" text="Гальмування"/>
+        <text name="rms_sheet_system_condition_cooling" text="Охолодження"/>
+        <text name="rms_sheet_system_condition_consumption" text="Витрата палива"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Витрата енергії"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Гідравліка"/>
+        <text name="rms_sheet_transmission_slipping" text="Пробуксовування"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Передачі входять туго"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Запізнілі перемикання"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Передача вилітає"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Пробуксовування"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Знижена швидкість"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Ривки"/>
+        <text name="rms_sheet_transmission_failed" text="Несправна"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Шприц для змащування"/>
-        <text name="rms_grease_gun_no_vehicle" text="У зоні доступу немає техніки для змащування"/>
-        <text name="rms_grease_gun_function" text="Змащує прес-маслянки машин. Заправляється картриджем із мастилом."/>
-        <text name="rms_grease_gun_action" text="Змастити"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s вже змащено"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s не потребує змащування"/>
-        <text name="rms_grease_gun_load" text="Вставити картридж"/>
-        <text name="rms_grease_gun_empty" text="Шприц порожній: вставте картридж"/>
-        <text name="rms_grease_gun_not_empty" text="У шприці для змащування ще є мастило"/>
-        <text name="rms_grease_gun_points" text="Залишилося прес-маслянок: %d"/>
+        <text name="rms_greaser_name" text="Шприц для змащування"/>
+        <text name="rms_greaser_no_vehicle" text="Немає машини біля кінця шприца"/>
+        <text name="rms_greaser_function" text="Змащує прес-маслянки машин. Заправляється картриджем із мастилом."/>
+        <text name="rms_greaser_action" text="Змастити"/>
+        <text name="rms_greaser_already_lubricated" text="%s: змащення вже зроблено"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: змащувати нічого"/>
+        <text name="rms_greaser_load" text="Вставити картридж"/>
+        <text name="rms_greaser_empty" text="Шприц порожній: вставте картридж"/>
+        <text name="rms_greaser_not_empty" text="У шприці для змащування ще є мастило"/>
+        <text name="rms_greaser_points" text="Прес-маслянок для змащування: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Картридж із мастилом"/>
         <text name="rms_grease_cartridge_function" text="Заправляє шприц для змащування: тримаючи шприц у руках, станьте перед картриджем."/>
         <text name="rms_grease_cartridge_count" text="Картриджі"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="бар"/>
         <text name="rms_unit_rpm" text="об/хв"/>
         <text name="rms_unit_volt" text="В"/>
-        <text name="rms_air_blower_name" text="Повітродувка"/>
-        <text name="rms_air_blower_no_vehicle" text="У зоні доступу немає техніки для очищення"/>
-        <text name="rms_air_blower_function" text="Використовується для чищення радіаторів та повітряних фільтрів"/>
-        <text name="rms_air_blower_action" text="Очистити радіатор та повітряний фільтр."/>
-        <text name="rms_air_blower_action_radiator" text="Очистити радіатор."/>
-        <text name="rms_air_blower_action_air_filter" text="Очистити повітряний фільтр."/>
-        <text name="rms_air_blower_action_short" text="Продути"/>
-        <text name="rms_air_blower_already_clean" text="%s: радіатор та повітряний фільтр вже чисті"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: радіатор чистий. Повітряний фільтр досяг межі очищення продуванням. Майстерня замінює його починаючи з ТО %s"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s не потребує очищення"/>
-        <text name="rms_jumper_cables_name" text="Пускові дроти"/>
-        <text name="rms_jumper_cables_function" text="Використовуються, щоб з’єднати два акумулятори й запустити машину з розрядженим акумулятором"/>
+        <text name="rms_blower_name" text="Повітродувка"/>
+        <text name="rms_blower_no_vehicle" text="Немає машини перед повітродувкою"/>
+        <text name="rms_blower_function" text="Видуває пил з радіаторів і повітряних фільтрів"/>
+        <text name="rms_blower_action" text="Очистити радіатор та повітряний фільтр."/>
+        <text name="rms_blower_action_radiator" text="Очистити радіатор."/>
+        <text name="rms_blower_action_air_filter" text="Очистити повітряний фільтр."/>
+        <text name="rms_blower_action_short" text="Продути"/>
+        <text name="rms_blower_already_clean" text="%s: радіатор та повітряний фільтр вже чисті"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: радіатор чистий. Повітряний фільтр надто забитий: продування вже не вистачає. Майстерня замінює його починаючи з ТО %s"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: продувати нічого"/>
+        <text name="rms_cables_name" text="Пускові дроти"/>
+        <text name="rms_cables_function" text="З’єднують два акумулятори, щоб завести машину з розрядженим"/>
         <text name="rms_tow_bar_name" text="Буксирувальна штанга"/>
-        <text name="rms_tow_bar_function" text="Буксирувальна штанга дозволяє буксирувати несправний транспортний засіб."/>
-        <text name="rms_jumper_cables_action" text="Пускові дроти"/>
-        <text name="rms_jumper_cables_connect" text="Підключити дроти"/>
-        <text name="rms_jumper_cables_disconnect" text="Від’єднати дроти"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Пускові дроти від’єднано: одна з машин почала рухатися"/>
-        <text name="rms_jumper_cables_connected" text="Пускові дроти під’єднано до %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Техніка не підходить для під’єднання пускових дротів"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s занадто далеко від %s"/>
-        <text name="rms_jumper_cables_reach" text="Пускові дроти: залишилося %.1f м"/>
-        <text name="rms_jumper_cables_electric_donor" text="Електричну техніку не можна використовувати для запуску двигуна внутрішнього згоряння"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Техніку 12 В не можна з’єднати з технікою 24 В"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Пускові дроти вже з’єднують %s та %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Пускові дроти від’єднано від %s"/>
+        <text name="rms_tow_bar_function" text="Слугує для буксирування несправної машини."/>
+        <text name="rms_cables_action" text="Пускові дроти"/>
+        <text name="rms_cables_connect" text="Підключити дроти"/>
+        <text name="rms_cables_disconnect" text="Від’єднати дроти"/>
+        <text name="rms_cables_auto_disconnected" text="Машина зрушила: дроти зіскочили"/>
+        <text name="rms_cables_connected" text="Затискачі надіто на %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Ця машина не приймає дроти"/>
+        <text name="rms_cables_is_too_far" text="Дроти закороткі: від %s до %s"/>
+        <text name="rms_cables_reach" text="Пускові дроти: залишилося %.1f м"/>
+        <text name="rms_cables_electric_donor" text="Електрична машина не може завести двигун внутрішнього згоряння"/>
+        <text name="rms_cables_voltage_mismatch" text="Машину 12 В не можна під’єднати до машини 24 В"/>
+        <text name="rms_cables_both_already_connected" text="Дроти вже з’єднують %s і %s"/>
+        <text name="rms_cables_disconnected" text="Затискачі знято з %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Каністра з рідиною"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Моторна олива, для всіх машин, зокрема з AdBlue і сажовим фільтром"/>
@@ -694,227 +694,227 @@
         <text name="rms_drum_pump_tank_too_far" text="Підсуньте ємність ближче: довжина шланга 4 м"/>
         <text name="rms_drum_pump_required" text="Потрібен бочковий насос"/>
         <text name="rms_fluid_level_under_gauge" text="Нижче шкали"/>
-        <text name="rms_fluid_circuit_engineOil" text="Моторна олива"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Моторна олива"/>
         <text name="rms_fluid_circuit_coolant" text="Охолоджувальна рідина"/>
         <text name="rms_fluid_circuit_adBlue" text="Бак AdBlue"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Трансмісійна олива"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Гідравлічна олива"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Трансмісійна олива"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Гідравлічна олива"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Трансмісійно-гідравлічна олива"/>
-        <text name="rms_fluid_hud_engineOil" text="Моторна олива"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Моторна олива"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Олива транс./гідр."/>
         <text name="rms_fluid_hud_coolant" text="Антифриз"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Несумісна рідина"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Цей продукт не призначений для цієї системи. Він забруднить її та може у 3 рази прискорити знос двигуна й посилити його нагрівання. Лише повна заміна рідини усуне забруднення. Продовжити?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Цей продукт не призначений для цієї системи. Він забруднить її та може у 3 рази прискорити знос системи охолодження й посилити нагрівання двигуна. Лише повна заміна рідини усуне забруднення. Продовжити?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Цей продукт не призначений для цієї системи. Він забруднить її та може у 3 рази прискорити знос трансмісії й посилити її нагрівання. Лише повна заміна рідини усуне забруднення. Продовжити?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Цей продукт не призначений для цієї системи. Він забруднить її та може у 3 рази прискорити знос гідравліки, посилити її нагрівання й сповільнити її роботу. Лише повна заміна рідини усуне забруднення. Продовжити?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Цей продукт не призначений для цієї системи. Він забруднить її та може у 3 рази прискорити знос трансмісії й гідравліки, посилити їх нагрівання й сповільнити роботу гідравліки. Лише повна заміна рідини усуне забруднення. Продовжити?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Цей продукт не призначений для цього контуру. Двигун може зношуватися до трьох разів швидше й дужче грітися, доки не буде повної заміни. Продовжити?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Цей продукт не призначений для цього контуру. Система охолодження може зношуватися до трьох разів швидше, а двигун дужче грітися, доки не буде повної заміни. Продовжити?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Цей продукт не призначений для цього контуру. Трансмісія може зношуватися до трьох разів швидше й дужче грітися, доки не буде повної заміни. Продовжити?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Цей продукт не призначений для цього контуру. Гідравліка може зношуватися до трьох разів швидше, дужче грітися й працювати повільніше, доки не буде повної заміни. Продовжити?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Цей продукт не призначений для цього контуру. Трансмісія й гідравліка можуть зношуватися до трьох разів швидше й дужче грітися, а гідравліка працювати повільніше, доки не буде повної заміни. Продовжити?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Невідповідна моторна олива"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Цей двигун працює з AdBlue або має сажовий фільтр: йому потрібна олива, призначена для них. З цією оливою заміна оливи знадобиться до двох разів раніше. Сажовий фільтр до того ж забивається золою в 1,5 раза швидше. Продовжити?"/>
-        <text name="rms_fluid_error_no_circuit" text="Цій машині не потрібне доливання рідини"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Цей двигун має AdBlue або сажовий фільтр: йому потрібна олива, створена для них. З цією оливою заміна знадобиться до двох разів раніше, а сажовий фільтр забиватиметься попелом у 1,5 раза швидше. Продовжити?"/>
+        <text name="rms_fluid_error_no_circuit" text="Цій машині не потрібен долив"/>
         <text name="rms_fluid_error_no_adblue_tank" text="Ця машина не має бака AdBlue"/>
-        <text name="rms_fluid_error_motor_running" text="Заглушіть двигун перед переливанням рідини"/>
-        <text name="rms_fluid_error_vehicle_moving" text="Машина має стояти нерухомо"/>
+        <text name="rms_fluid_error_motor_running" text="Заглушіть двигун, перш ніж доливати"/>
+        <text name="rms_fluid_error_vehicle_moving" text="Машина має стояти"/>
         <text name="rms_fluid_error_busy" text="Цей контур уже заправляється з іншої ємності"/>
         <text name="rms_fluid_warranty_covered" text="Рідини, покриті гарантією"/>
         <text name="rms_fluid_lease_covered" text="Рідини входять в оренду"/>
         <text name="rms_fluid_stock_required" text="З ємностей у зоні майстерні"/>
         <text name="rms_fluid_stock_missing" text="У зоні майстерні бракує %s"/>
         <text name="rms_fluid_stock_missing_low_ash" text="У зоні бракує %s оливи для цього двигуна"/>
-        <text name="rms_fluid_refill_work_order" text="Доливання технічних рідин"/>
+        <text name="rms_fluid_refill_work_order" text="Долив рідин"/>
         <text name="rms_fluid_refill_dealer_supply" text="Рідини включено до кошторису"/>
         <text name="rms_fluid_mode_top_up" text="доливання"/>
         <text name="rms_fluid_mode_replace" text="заміна"/>
         <text name="rms_fluid_mode_repair" text="доливання після витоку"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Транспортний засіб більше не перебуває в зоні майстерні."/>
-        <text name="rms_fluid_service_stock_insufficient" text="У зоні майстерні недостатньо сумісних технічних рідин."/>
-        <text name="rms_fluid_service_price_unavailable" text="Ціна необхідної рідини недоступна."/>
-        <text name="rms_fluid_service_refused" text="Роботу неможливо розпочати за поточних умов."/>
-        <text name="rms_fluid_service_consumption_failed" text="Не вдалося зарезервувати рідини. Роботу скасовано."/>
+        <text name="rms_fluid_service_workshop_not_found" text="Машини більше немає в зоні майстерні."/>
+        <text name="rms_fluid_service_stock_insufficient" text="У зоні майстерні недостатньо потрібної рідини."/>
+        <text name="rms_fluid_service_price_unavailable" text="Ціна цієї рідини недоступна."/>
+        <text name="rms_fluid_service_refused" text="Роботу поки не можна почати."/>
+        <text name="rms_fluid_service_consumption_failed" text="Не вдалося взяти рідини: роботу скасовано."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Перевірити (тримати)"/>
-        <text name="rms_field_inspection_progress" text="Передзмінна перевірка триває"/>
-        <text name="rms_field_inspection_cancelled" text="Передзмінну перевірку скасовано"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Зупиніть двигун перед перевіркою"/>
-        <text name="rms_inspection_dialog_title" text="Передзмінна перевірка"/>
-        <text name="rms_inspection_section_fluids" text="Технічні рідини"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Очищення і змащування"/>
-        <text name="rms_inspection_section_additional" text="Додаткові спостереження"/>
-        <text name="rms_inspection_verdict_ok_title" text="Готова до роботи"/>
-        <text name="rms_inspection_verdict_ok_message" text="Зауважень немає, машина може виїжджати."/>
-        <text name="rms_inspection_verdict_watch_title" text="Під наглядом"/>
-        <text name="rms_inspection_verdict_watch_message" text="Один або кілька пунктів потребують уваги. Машина може продовжувати працювати; займіться ними сьогодні."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="Машина може працювати. Майстерня замінює повітряний фільтр починаючи з ТО %s."/>
-        <text name="rms_inspection_verdict_stop_title" text="Не використовувати"/>
-        <text name="rms_inspection_verdict_stop_message" text="Один пункт потребує усунення перед використанням. Не працюйте на цій машині в такому стані."/>
-        <text name="rms_inspection_service_due_in" text="%s через %s"/>
-        <text name="rms_inspection_service_overdue" text="%s: затримка %s"/>
-        <text name="rms_inspection_status_slightly_low" text="Трохи низький"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Злегка забитий"/>
-        <text name="rms_inspection_status_grease_due" text="Час змастити"/>
-        <text name="rms_inspection_status_low" text="Низький"/>
-        <text name="rms_inspection_status_very_low" text="Дуже низький"/>
-        <text name="rms_inspection_status_critically_low" text="Термінове доливання"/>
-        <text name="rms_inspection_status_critically_clogged" text="Повністю забитий"/>
-        <text name="rms_inspection_status_dirty" text="Забитий"/>
-        <text name="rms_inspection_status_grease_late" text="Прострочено"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Сильно забитий"/>
-        <text name="rms_inspection_status_not_required" text="Не потрібно"/>
-        <text name="rms_inspection_status_change_overdue" text="Заміну прострочено"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Заміну сильно прострочено"/>
-        <text name="rms_inspection_status_replacement_due" text="Потрібна заміна"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="Біля з’єднань системи охолодження видно незначні сліди охолоджувальної рідини."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Видно залишки охолоджувальної рідини, а її рівень нижчий за норму."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="Навколо системи охолодження видно значну втрату охолоджувальної рідини."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="Система охолодження втратила більшу частину рідини, видимі сильні патьоки."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Охолоджувальна рідина проходить через тріснуту гільзу в камеру згоряння. Втрата рідини погіршує охолодження."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Охолоджувальна рідина проходить через тріснуту гільзу в камеру згоряння. Втрата рідини велика й загрожує охолодженню."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Охолоджувальна рідина проходить через тріснуту гільзу в камеру згоряння. Втрата рідини сильно порушує охолодження."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Охолоджувальна рідина проходить через тріснуту головку блока назовні. Втрата рідини погіршує охолодження."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Охолоджувальна рідина проходить через тріснуту головку блока назовні. Втрата рідини велика й загрожує охолодженню."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Охолоджувальна рідина проходить через тріснуту головку блока назовні. Втрата рідини сильно порушує охолодження."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини погіршує охолодження."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини велика й загрожує охолодженню."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Охолоджувальна рідина проходить через прокладку головки блока назовні. Втрата рідини сильно порушує охолодження."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Рівень починає падати."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Рівень падає."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини велика й загрожує охолодженню."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Охолоджувальна рідина проходить через ущільнення водяного насоса назовні. Втрата рідини сильно порушує охолодження."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Рівень починає падати."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Рівень падає."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини велика й загрожує охолодженню."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Охолоджувальна рідина проходить через пошкоджені трубки радіатора назовні. Втрата рідини сильно порушує охолодження."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="На силових з’єднаннях або з’єднаннях маси видно окиснення."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="Силові з’єднання або з’єднання маси окиснені та забруднені."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="Силові з’єднання або з’єднання маси сильно пошкоджені корозією; їхня ізоляція пошкоджена."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="На гідравлічному шлангу або з’єднанні видно тонку оливну плівку."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="Із гідравлічного шланга або з’єднання помітно просочується олива."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Уздовж гідравлічного шланга видно чіткі сліди оливи та свіжу вологу."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="Гідравлічний шланг і навколишня зона сильно забруднені оливою, що витікає."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="Поверхня радіатора злегка забита."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="Радіатор помітно забитий."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="Радіатор сильно забитий брудом та рослинними залишками."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="Радіатор повністю забитий брудом та рослинними залишками."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Повітряний фільтр злегка забитий."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Повітряний фільтр помітно забитий."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Повітряний фільтр сильно забитий пилом та сміттям."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Повітряний фільтр досяг межі очищення продуванням. Майстерня замінює його починаючи з ТО %s."/>
-        <text name="rms_inspection_hint_unidentified" text="Ознака невиявленої несправності: майстерня виявить її під час огляду або обслуговування."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="Біля генератора видно сліди перегріву й потемніння деяких з’єднань."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="Біля генератора та його проводки видно значні сліди перегріву й потемнілі роз’єми."/>
-        <text name="rms_inspection_hint_grease_due" text="Прес-маслянок для змащування: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="На корпусі коробки передач помітні слабкі сліди оливи."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Під коробкою передач видно краплі оливи."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Навколо коробки передач помітна значна втрата оливи."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="Олива витікає з корпусу коробки передач і збирається під машиною."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="У хрестовині карданного вала переднього моста з'являється невеликий люфт."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Хрестовина карданного вала переднього моста має помітний люфт."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Хрестовина карданного вала переднього моста має значний люфт."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Хрестовина карданного вала переднього моста зруйнована."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="У підшипнику ведучої шестерні одного моста з'являється невеликий люфт."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="Підшипник ведучої шестерні одного моста має люфт і гуде."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="В оливі одного моста є частинки викришеного підшипника."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Підшипник моста зруйнувався, на зубцях конічної пари видно сліди пошкоджень."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="На сальнику вихідного вала ВВП видно легку вологість."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="Через сальник вихідного вала ВВП просочується олива."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="Сальник вихідного вала ВВП має активний витік."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="Сальник вихідного вала ВВП має сильний витік."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="Диски муфти ВВП починають злипатися."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="Диски муфти ВВП злипаються: після вимкнення ВВП знаряддя зупиняється із затримкою."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="Перевірка гальм виявляє легке відведення вбік."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Педаль гальма провалюється трохи глибше, ніж зазвичай."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="Гальмування залишається явно нерівномірним з обох боків."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Педаль гальма стає м’якою та провалюється глибше."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Під час натискання на гальма машину помітно тягне вбік."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Педаль майже досягає підлоги, перш ніж машина сповільниться."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="Відведення під час гальмування сильне та постійне."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Педаль провалюється без опору, тиск гальмування майже нульовий."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="Під час гальмування причіп сповільнюється менше за трактор."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="Гальмування причепа помітно ослаблене."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="Причіп майже не реагує на гальмування трактора."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="Причіп не гальмує, коли трактор гальмує."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="На шворні керованого колеса з’являється невеликий люфт."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="Люфт на шворні керованого колеса помітний."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="На шворні керованого колеса значний люфт."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="Люфт шворня порушує спрямування колеса."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="Під час повороту колеса реагують на кермо з невеликою затримкою."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Кермо обертається, але колеса слідують із помітною затримкою."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="Колеса погано слідують за кермом під час повороту."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Кермо обертається, але колеса не слідують за ним належним чином."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="Гідроциліндр трохи гірше утримує напрямок."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="За нерухомого керма рульове керування більше відхиляється."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="Гідроциліндр допускає помітне відхилення машини."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="Рульове керування більше не тримає курс: відхилення сильне."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="На штоку гідроциліндра рульового керування з’являється невеликий слід оливи."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="Ущільнення штока гідроциліндра рульового керування пітніє оливою."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="Гідроциліндр рульового керування помітно втрачає оливу через ущільнення штока."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="Гідравлічна олива витікає через ущільнення штока гідроциліндра рульового керування."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="Коток або напрямне колесо обертається з невеликим шумом або незвичним опором."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="Коток або напрямне колесо обертається важко та шумить."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="Обертання котка або напрямного колеса зустрічає значний опір."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="Коток або напрямне колесо заклинило, і воно гальмує рух гусениці."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="Натяг гусениці виглядає злегка нерівномірним."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="Гусениця виглядає ослабленою, помітний нерівномірний натяг."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="Гусениця помітно провисає, натяг серйозно порушено."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="Огляд виявляє початковий знос пальців та втулок шарнірів навантажувача."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="Огляд виявляє помітний люфт пальців та втулок шарнірів навантажувача."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="Огляд виявляє значний люфт пальців та втулок шарнірів навантажувача."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="Огляд виявляє дуже значний люфт пальців та втулок шарнірів навантажувача."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="Огляд виявляє початковий знос пальців та втулок шарнірів щогли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="Огляд виявляє помітний люфт пальців та втулок шарнірів щогли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="Огляд виявляє значний люфт пальців та втулок шарнірів щогли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="Огляд виявляє дуже значний люфт пальців та втулок шарнірів щогли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="Огляд виявляє початковий знос пальців та втулок шарнірів маніпулятора."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="Огляд виявляє помітний люфт пальців та втулок шарнірів маніпулятора."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="Огляд виявляє значний люфт пальців та втулок шарнірів маніпулятора."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="Огляд виявляє дуже значний люфт пальців та втулок шарнірів маніпулятора."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="Огляд виявляє початковий знос пальців та втулок шарнірів фрезерної стріли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="Огляд виявляє помітний люфт пальців та втулок шарнірів фрезерної стріли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="Огляд виявляє значний люфт пальців та втулок шарнірів фрезерної стріли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="Огляд виявляє дуже значний люфт пальців та втулок шарнірів фрезерної стріли."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="Огляд виявляє початковий знос пальців та втулок шарнірів рами відвалу."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="Огляд виявляє помітний люфт пальців та втулок шарнірів рами відвалу."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="Огляд виявляє значний люфт пальців та втулок шарнірів рами відвалу."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="Огляд виявляє дуже значний люфт пальців та втулок шарнірів рами відвалу."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="На амортизаторі кабіни видно легку вологість."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="З амортизатора кабіни просочується олива."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="Амортизатор кабіни має активний витік."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="Амортизатор кабіни має сильний витік і спорожнів."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="Навколо турбокомпресора видно сліди оливи й потемнілі з’єднання."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="Навколо турбокомпресора видно значні сліди оливи, потемнілі з’єднання та кіптяву."/>
-        <text name="rms_inspection_hint_fluid_low" text="Нижче позначки MIN: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Дуже низький рівень: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Долити з каністри або в дилера."/>
-        <text name="rms_inspection_hint_service_engine" text="Заміну моторної оливи прострочено: зношена олива прискорює знос двигуна та системи впорскування. Будь-яке ТО замінює її разом із фільтрами."/>
-        <text name="rms_inspection_hint_service_transmission" text="Заміну трансмісійної оливи прострочено: зношена олива прискорює знос усього, що вона змащує. Рекомендоване в майстерні ТО замінює її разом із фільтром."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Заміну гідравлічної оливи прострочено: зношена олива прискорює знос гідросистеми. Рекомендоване в майстерні ТО замінює її разом із фільтром."/>
-        <text name="rms_inspection_hint_service_coolant" text="Охолоджувальну рідину час замінити: відпрацьована рідина прискорює знос системи охолодження. Рекомендоване в майстерні ТО замінює її."/>
-        <text name="rms_inspection_radiator" text="Радіатор"/>
-        <text name="rms_inspection_air_filter" text="Повітряний фільтр"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Підозрілих симптомів не виявлено"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Перевірити (тримати)"/>
+        <text name="rms_footcheck_run_progress" text="Передзмінна перевірка триває"/>
+        <text name="rms_footcheck_run_cancelled" text="Передзмінну перевірку скасовано"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Зупиніть двигун перед перевіркою"/>
+        <text name="rms_footcheck_dialog_title" text="Передзмінна перевірка"/>
+        <text name="rms_footcheck_section_fluids" text="Рівні"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Очищення і змащування"/>
+        <text name="rms_footcheck_section_additional" text="Зауваження"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Готова до роботи"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Зауважень немає, машина може виїжджати."/>
+        <text name="rms_footcheck_verdict_watch_title" text="Під наглядом"/>
+        <text name="rms_footcheck_verdict_watch_message" text="Машина може працювати, але усуньте зазначене сьогодні."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="Машина може працювати. Майстерня замінює повітряний фільтр починаючи з ТО %s."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Не використовувати"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Не працюйте на машині, доки не усунете зазначене."/>
+        <text name="rms_footcheck_service_due_in" text="%s через %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s: затримка %s"/>
+        <text name="rms_footcheck_status_slightly_low" text="Трохи низький"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Трохи брудний"/>
+        <text name="rms_footcheck_status_grease_due" text="Час змастити"/>
+        <text name="rms_footcheck_status_low" text="Низький"/>
+        <text name="rms_footcheck_status_very_low" text="Дуже низький"/>
+        <text name="rms_footcheck_status_critically_low" text="Термінове доливання"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Майже забитий"/>
+        <text name="rms_footcheck_status_dirty" text="Брудний"/>
+        <text name="rms_footcheck_status_grease_late" text="Прострочено"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Дуже брудний"/>
+        <text name="rms_footcheck_status_not_required" text="Не потрібно"/>
+        <text name="rms_footcheck_status_change_overdue" text="Заміну прострочено"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Заміну сильно прострочено"/>
+        <text name="rms_footcheck_status_replacement_due" text="Потрібна заміна"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="На з’єднаннях контуру сочиться трохи охолоджувальної рідини, її рівень починає падати."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Зі з’єднань контуру капає охолоджувальна рідина, її рівень падає."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Зі з’єднань контуру тече охолоджувальна рідина, її рівень швидко падає."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="Охолоджувальна рідина ллється потоком зі з’єднань контуру. Її рівень стрімко падає, загрожує перегрів."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Рівень охолоджувальної рідини падає без видимого витоку: вона йде в циліндр крізь тріснуту гільзу."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Рівень охолоджувальної рідини швидко падає без видимого витоку: вона йде в циліндр крізь тріснуту гільзу."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Рівень охолоджувальної рідини стрімко падає без видимого витоку: вона йде в циліндр крізь тріснуту гільзу. Загрожує перегрів."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="З тріснутої головки блока капає охолоджувальна рідина, її рівень падає."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="З тріснутої головки блока тече охолоджувальна рідина, її рівень швидко падає."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="Охолоджувальна рідина ллється потоком із тріснутої головки блока. Її рівень стрімко падає, загрожує перегрів."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="З-під прокладки головки блока капає охолоджувальна рідина, її рівень падає."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="З-під прокладки головки блока тече охолоджувальна рідина, її рівень швидко падає."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="Охолоджувальна рідина ллється потоком з-під прокладки головки блока. Її рівень стрімко падає, загрожує перегрів."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="З-під сальника водяного насоса сочиться трохи охолоджувальної рідини, її рівень починає падати."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="З-під сальника водяного насоса капає охолоджувальна рідина, її рівень падає."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="З-під сальника водяного насоса тече охолоджувальна рідина, її рівень швидко падає."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="Охолоджувальна рідина ллється потоком з-під сальника водяного насоса. Її рівень стрімко падає, загрожує перегрів."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Крізь пробиті трубки радіатора сочиться трохи охолоджувальної рідини, її рівень починає падати."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Крізь пробиті трубки радіатора капає охолоджувальна рідина, її рівень падає."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Крізь пробиті трубки радіатора тече охолоджувальна рідина, її рівень швидко падає."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="Охолоджувальна рідина ллється потоком крізь пробиті трубки радіатора. Її рівень стрімко падає, загрожує перегрів."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="Товсті кабелі акумулятора або їхня маса починають окиснюватися."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="Товсті кабелі акумулятора або їхня маса окиснилися й забруднилися."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="Товсті кабелі акумулятора або їхня маса роз’їдені, а їхня ізоляція пошкоджена."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="Один гідравлічний шланг злегка замащений."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="З одного гідравлічного шланга капає."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="По одному гідравлічному шлангу тече олива."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="Один гідравлічний шланг луснув, і все довкола залите оливою."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Радіатор злегка запилений."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="Радіатор укритий пилом."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Радіатор укритий товстим шаром бруду."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="Радіатор майже забитий брудом: повітря погано проходить."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Повітряний фільтр трохи брудний."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Повітряний фільтр забруднений."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Повітряний фільтр повний пилу."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Повітряний фільтр надто забитий: продування вже не вистачає. Майстерня замінює його починаючи з ТО %s."/>
+        <text name="rms_footcheck_hint_unidentified" text="Є несправність, яку ще треба визначити: огляд або ТО в майстерні покаже, яка саме."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="Генератор перегрівався: деякі його з’єднання потемніли."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="Генератор і його дроти місцями обгоріли."/>
+        <text name="rms_footcheck_hint_grease_due" text="Прес-маслянок для змащування: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Навколо трансмісії сочиться трохи оливи."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Під трансмісією капає олива."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="З трансмісії тече олива."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Олива ллється з трансмісії, під машиною калюжа."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Хрестовина карданного вала переднього моста має невеликий люфт."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Хрестовина карданного вала переднього моста має люфт."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Хрестовина карданного вала переднього моста має великий люфт."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Хрестовина карданного вала переднього моста зламана."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="В одного підшипника моста невеликий люфт."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="В одного підшипника моста є люфт."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="В оливі одного моста є уламки підшипника."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Один підшипник моста не витримав і пошкодив зуби конічної пари."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="На виході ВВП сочиться трохи оливи."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="На виході ВВП капає олива."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="На виході ВВП тече олива."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="На виході ВВП сильно тече олива."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Диски муфти ВВП починають залипати."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Диски муфти ВВП залипають дедалі сильніше."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Під час перевірки машину трохи тягне вбік при гальмуванні."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Педаль гальма йде трохи далі, ніж зазвичай."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Під час перевірки машину помітно тягне вбік при гальмуванні."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Педаль гальма м’яка й іде надто далеко."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Під час перевірки машину сильно тягне вбік при гальмуванні."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Педаль гальма йде майже до підлоги."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Під час перевірки машину щоразу сильно тягне вбік при гальмуванні."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Педаль гальма йде до підлоги без опору."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Причіп гальмує трохи слабше за машину."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Причіп отримує щонайбільше половину гальмівної сили."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Причіп отримує дедалі менше гальмівної сили."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Причіп більше зовсім не гальмується."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Шворінь одного керованого колеса має невеликий люфт."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Шворінь одного керованого колеса має люфт."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Шворінь одного керованого колеса має великий люфт."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Шворінь одного керованого колеса зношений до краю."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Колеса йдуть за кермом із невеликим запізненням."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Колеса йдуть за кермом із запізненням."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Колеса погано слухаються керма."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Колеса дуже погано слухаються керма."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Коли кермо тримають прямо, машину трохи тягне вбік."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Коли кермо тримають прямо, машину помітно тягне вбік."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Коли кермо тримають прямо, машину сильно тягне вбік."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Коли кермо тримають прямо, машину сильно тягне вбік: гідроциліндр рульового керування більше не тримає."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Шток гідроциліндра рульового керування злегка замащений."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Зі штока гідроциліндра рульового керування капає олива."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="По штоку гідроциліндра рульового керування тече олива."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Зі штока гідроциліндра рульового керування олива ллється потоком."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Один коток або напрямне колесо обертається трохи туго."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Один коток або напрямне колесо обертається туго."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Один коток або напрямне колесо обертається дуже туго."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Один коток або напрямне колесо заклинило, і гусениця заблокована."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Одна гусениця трохи ослабла."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Одна гусениця ослабла й провисає між котками."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Одна гусениця провисає дуже низько й ледве тримається."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Пальці навантажувача мають невеликий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Пальці навантажувача мають люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Пальці навантажувача мають великий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Пальці навантажувача зношені до краю."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Пальці щогли мають невеликий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Пальці щогли мають люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Пальці щогли мають великий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Пальці щогли зношені до краю."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Пальці маніпулятора мають невеликий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Пальці маніпулятора мають люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Пальці маніпулятора мають великий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Пальці маніпулятора зношені до краю."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Пальці фрезерної стріли мають невеликий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Пальці фрезерної стріли мають люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Пальці фрезерної стріли мають великий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Пальці фрезерної стріли зношені до краю."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Пальці рами відвалу мають невеликий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Пальці рами відвалу мають люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Пальці рами відвалу мають великий люфт."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Пальці рами відвалу зношені до краю."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Один амортизатор кабіни злегка замащений."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="З одного амортизатора кабіни капає олива."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="З одного амортизатора кабіни тече олива."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="З одного амортизатора кабіни витекла вся олива."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Турбокомпресор і його патрубки в оливі."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Турбокомпресор укритий оливою та сажею."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Нижче позначки MIN: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Дуже низький рівень: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Долийте з каністри або в дилера."/>
+        <text name="rms_footcheck_hint_service_engine" text="Заміну моторної оливи прострочено: стара олива швидше зношує двигун і його впорскування. Її роблять під час будь-якого ТО, разом із фільтрами."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Заміну трансмісійної оливи прострочено: стара олива швидше зношує все, що змащує. Її роблять під час рекомендованого в майстерні ТО, разом із фільтром."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Заміну гідравлічної оливи прострочено: стара олива швидше зношує гідросистему. Її роблять під час рекомендованого в майстерні ТО, разом із фільтром."/>
+        <text name="rms_footcheck_hint_service_coolant" text="Охолоджувальну рідину час замінити: стара рідина швидше зношує систему охолодження. Її замінюють під час рекомендованого в майстерні ТО."/>
+        <text name="rms_footcheck_radiator" text="Радіатор"/>
+        <text name="rms_footcheck_air_filter" text="Повітряний фільтр"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Нічого незвичного"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Панель стану техніки"/>
-        <text name="rms_ingame_menu_section_active" text="Парк техніки"/>
-        <text name="rms_ingame_menu_section_service" text="Роботи"/>
-        <text name="rms_ingame_menu_section_other" text="Техніка без обліку"/>
-        <text name="rms_ingame_menu_header_cost" text="Загальні витрати"/>
-        <text name="rms_ingame_menu_header_interval" text="Інтервал"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Лізинг"/>
-        <text name="rms_ingame_menu_header_procedure" text="Робота"/>
-        <text name="rms_ingame_menu_header_reason" text="Причина вилучення"/>
-        <text name="rms_ingame_menu_empty_other" text="Немає техніки без обліку"/>
-        <text name="rms_ingame_menu_empty_active" text="Немає облікованої техніки"/>
-        <text name="rms_ingame_menu_empty_service" text="Немає поточних робіт"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Нічого змащувати"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Не підтримується"/>
-        <text name="rms_ingame_menu_reason_towed" text="Знаряддя з власним двигуном"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Допоміжна машина"/>
-        <text name="rms_ingame_menu_reason_user" text="Вилучена вручну"/>
-        <text name="rms_ingame_menu_include" text="Додати до RMS"/>
-        <text name="rms_ingame_menu_exclude" text="Вилучити з RMS"/>
+        <text name="rms_page_title" text="Панель стану техніки"/>
+        <text name="rms_page_section_active" text="Парк техніки"/>
+        <text name="rms_page_section_service" text="Роботи"/>
+        <text name="rms_page_section_other" text="Техніка без обліку"/>
+        <text name="rms_page_header_cost" text="Загальні витрати"/>
+        <text name="rms_page_header_interval" text="Інтервал"/>
+        <text name="rms_page_header_leasing_price" text="Лізинг"/>
+        <text name="rms_page_header_procedure" text="Робота"/>
+        <text name="rms_page_header_reason" text="Причина вилучення"/>
+        <text name="rms_page_empty_other" text="Немає техніки без обліку"/>
+        <text name="rms_page_empty_active" text="Немає облікованої техніки"/>
+        <text name="rms_page_empty_service" text="Немає поточних робіт"/>
+        <text name="rms_page_reason_ungreased" text="Нічого змащувати"/>
+        <text name="rms_page_reason_unsupported" text="Не підтримується"/>
+        <text name="rms_page_reason_towed" text="Знаряддя з власним двигуном"/>
+        <text name="rms_page_reason_auxiliary" text="Допоміжна машина"/>
+        <text name="rms_page_reason_user" text="Вилучена вручну"/>
+        <text name="rms_page_include" text="Додати до RMS"/>
+        <text name="rms_page_exclude" text="Вилучити з RMS"/>
         <text name="rms_fleet_all" text="Уся техніка"/>
         <text name="rms_fleet_all_untracked" text="Уся техніка без обліку"/>
         <text name="rms_fleet_sort_by" text="Сортування"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="до зношення"/>
         <text name="rms_fleet_wear_repair" text="Ремонт у майстерні, змащування включено"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Повернення техніки"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Техніка"/>
-        <text name="rms_sell_dialog_section_penalties" text="Штрафи за повернення"/>
-        <text name="rms_sell_dialog_total" text="Разом"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Прострочене ТО"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Ремонт"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Мийка"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Повернення застави"/>
+        <text name="rms_leasereturn_title" text="Повернення орендованої машини"/>
+        <text name="rms_leasereturn_section_vehicle" text="Машина"/>
+        <text name="rms_leasereturn_section_penalties" text="Штрафи за повернення"/>
+        <text name="rms_leasereturn_total" text="Разом"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Пропуск ТО"/>
+        <text name="rms_leasereturn_repair_penalty" text="Ремонт"/>
+        <text name="rms_leasereturn_washing_penalty" text="Мийка"/>
+        <text name="rms_leasereturn_deposit_refund" text="Повернута застава"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="З Realistic Mechanical Systems ваша техніка зношується і ламається, як справжня. Щоб грати без постійних поломок, достатньо трьох правил:&#10;&#10;1. Проводьте обслуговування вчасно. Панель стану техніки в меню гри показує наступне обслуговування кожної машини.&#10;2. Готуйте техніку щодня. Утримуйте %s біля машини, щоб перевірити її: рівні рідин, радіатор, повітряний фільтр, змащування. Очищайте радіатор і повітряний фільтр повітродувкою та змащуйте машини шприцом для змащування. Знаряддя та причепи теж потрібно змащувати: Панель стану техніки показує ті, яким настав час. Повітродувка, шприц для змащування, картриджі з мастилом і діагностичний візок з діагностичним обладнанням на вибір продаються в магазині, у категорії Обслуговування.&#10;3. Бережіть техніку: перевантаження, перегрів, робота на холодному двигуні та буксування коліс її зношують.&#10;&#10;Якщо гра здається надто складною, збільште Термін служби техніки та Періодичність обслуговування на вкладці НАЛАШТУВАННЯ RMS Панелі стану техніки."/>
+        <text name="rms_welcome_message" text="З Realistic Mechanical Systems ваша техніка зношується і ламається, як справжня. Щоб грати без постійних поломок, достатньо трьох правил:&#10;&#10;1. Проводьте обслуговування вчасно. Панель стану техніки в меню гри показує наступне обслуговування кожної машини.&#10;2. Готуйте техніку щодня. Утримуйте %s біля машини, щоб перевірити її: рівні рідин, радіатор, повітряний фільтр, змащування. Очищайте радіатор і повітряний фільтр повітродувкою та змащуйте машини шприцом для змащування. Знаряддя та причепи теж потрібно змащувати: Панель стану техніки показує ті, яким настав час. Повітродувка, шприц для змащування, картриджі з мастилом і діагностичний візок з діагностичним обладнанням на вибір продаються в магазині, у категорії Обслуговування.&#10;3. Бережіть техніку: перевантаження, перегрів, робота на холодному двигуні та буксування коліс її зношують.&#10;&#10;Якщо гра здається надто складною, збільште Довговічність машини та Періодичність обслуговування на вкладці НАЛАШТУВАННЯ RMS Панелі стану техніки."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Діагностичний візок"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Зчитані коди"/>
         <text name="rms_charger_start" text="Підключити зарядний пристрій"/>
         <text name="rms_charger_disconnect" text="Від’єднати зарядний пристрій"/>
-        <text name="rms_charger_select" text="Виберіть транспортний засіб для підключення."/>
-        <text name="rms_charger_no_vehicle" text="Немає придатного транспорту в радіусі 4 м. Він має належати вашій фермі, стояти нерухомо з вимкненим двигуном."/>
+        <text name="rms_charger_select" text="Виберіть машину для під’єднання."/>
+        <text name="rms_charger_no_vehicle" text="У радіусі 4 м немає машини для під’єднання. Вона має належати вашій фермі, стояти на місці із заглушеним двигуном."/>
         <text name="rms_charger_idle" text="Доступний"/>
         <text name="rms_charger_charging" text="Триває заряджання"/>
         <text name="rms_charger_full" text="Акумулятор заряджено"/>
@@ -1258,15 +1258,15 @@
         <text name="rms_charger_voltage" text="Напруга"/>
         <text name="rms_charger_current" text="Вихідний струм"/>
         <text name="rms_charger_consumers" text="Вимкніть фари та додаткове обладнання."/>
-        <text name="rms_charger_error_unavailable" text="Транспорт відсутній або не підтримується."/>
-        <text name="rms_charger_error_access" text="Цей транспорт належить іншій фермі."/>
+        <text name="rms_charger_error_unavailable" text="Машина відсутня або не підтримується."/>
+        <text name="rms_charger_error_access" text="Ця машина належить іншій фермі."/>
         <text name="rms_charger_error_distance" text="Підсуньте зарядний пристрій ближче, у радіус 4 м."/>
         <text name="rms_charger_error_motor" text="Вимкніть двигун перед під’єднанням."/>
-        <text name="rms_charger_error_moving" text="Транспорт рухається."/>
+        <text name="rms_charger_error_moving" text="Машина ще рухається."/>
         <text name="rms_charger_error_service" text="Тривають роботи в майстерні."/>
         <text name="rms_charger_error_cables" text="Від’єднайте пускові дроти."/>
         <text name="rms_charger_error_voltage" text="Допомога під час запуску працює лише за 12 В."/>
-        <text name="rms_charger_error_busy" text="Зарядний пристрій уже під’єднаний."/>
+        <text name="rms_charger_error_busy" text="Зарядний пристрій уже під’єднано."/>
         <text name="rms_charger_error_full" text="Цей акумулятор уже заряджено."/>
         <text name="rms_charger_error_player_distance" text="Підійдіть до зарядного пристрою пішки."/>
         <text name="rms_charger_mode_start" text="Допомогти із запуском"/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Вимкнути масу"/>
         <text name="rms_battery_isolator_restore" text="Увімкнути масу"/>
-        <text name="rms_battery_isolator_open" text="Масу вимкнено. Увімкніть її вимикачем маси, стоячи обличчям до транспорту."/>
+        <text name="rms_battery_isolator_open" text="Масу вимкнено. Увімкніть її вимикачем маси, пішки, стоячи обличчям до машини."/>
         <text name="rms_battery_isolator_engine_running" text="Вимкніть двигун перед використанням вимикача маси."/>
         <text name="rms_battery_isolator_info" text="Масу вимкнено"/>
         <text name="rms_diagnostic_spn_4217" text="Електроклапан перемикання передач"/>

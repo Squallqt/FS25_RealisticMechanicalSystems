@@ -1,7 +1,7 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
 ---Settings tab of the fleet menu
-RMS_SettingsPage = {}
+RMS_SettingsSection = {}
 
 ---Lists the hours of ranges given as {first, last, step}
 -- @param table ranges ranges of hours
@@ -22,7 +22,7 @@ local CLOCK_HOURS = listHours({ { 0, 23, 1 } })
 -- @param table values setting values by key
 -- @return boolean hasHours true while a workshop type keeps opening hours
 local function hasWorkshopHours(values)
-    return not (values.dealerAlwaysAvailable and values.mobileAlwaysAvailable and values.ownAlwaysAvailable)
+    return not (values.dealerIgnoresHours and values.mobileIgnoresHours and values.ownIgnoresHours)
 end
 
 local SETTINGS = {
@@ -33,19 +33,19 @@ local SETTINGS = {
     { row = "rmsConditionWear", key = "lifeMeterHours", group = "MACHINE", field = "LIFE_METER_HOURS",
         hours = listHours({ { 40, 200, 10 }, { 220, 500, 20 }, { 550, 1000, 50 }, { 2000, 10000, 1000 }, { 20000, 50000, 10000 } }) },
     { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },
-    { row = "rmsInstantInspection", key = "instantInspection", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
+    { row = "rmsInstantInspection", key = "inspectsAtOnce", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
     { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
     { row = "rmsInstantBodywork", key = "instantBodywork", group = "SERVICES", field = "IMMEDIATE_BODYWORK" },
     { row = "rmsInstantOverhaul", key = "instantOverhaul", group = "SERVICES", field = "IMMEDIATE_OVERHAUL" },
     { row = "rmsInstantRemap", key = "instantRemap", group = "SERVICES", field = "IMMEDIATE_REMAP" },
-    { row = "rmsMobileWorkshopRestrictions", key = "mobileWorkshopRestrictionsEnabled", group = "WORKSHOPS",
+    { row = "rmsMobileWorkshopRestrictions", key = "mobileHasLimits", group = "WORKSHOPS",
         field = "MOBILE_LIMITS_ENABLED" },
-    { row = "rmsDealerWorkshopAvailable", key = "dealerAlwaysAvailable", group = "WORKSHOPS", field = "DEALER_ALWAYS_OPEN" },
-    { row = "rmsMobileWorkshopAvailable", key = "mobileAlwaysAvailable", group = "WORKSHOPS", field = "MOBILE_ALWAYS_OPEN" },
-    { row = "rmsOwnWorkshopAvailable", key = "ownAlwaysAvailable", group = "WORKSHOPS", field = "OWN_ALWAYS_OPEN" },
-    { row = "rmsWorkshopOpenHour", key = "openHour", group = "WORKSHOPS", field = "OPENING_HOUR", hours = CLOCK_HOURS, isClock = true,
+    { row = "rmsDealerWorkshopAvailable", key = "dealerIgnoresHours", group = "WORKSHOPS", field = "DEALER_ALWAYS_OPEN" },
+    { row = "rmsMobileWorkshopAvailable", key = "mobileIgnoresHours", group = "WORKSHOPS", field = "MOBILE_ALWAYS_OPEN" },
+    { row = "rmsOwnWorkshopAvailable", key = "ownIgnoresHours", group = "WORKSHOPS", field = "OWN_ALWAYS_OPEN" },
+    { row = "rmsWorkshopOpenHour", key = "opensAtHour", group = "WORKSHOPS", field = "OPENING_HOUR", hours = CLOCK_HOURS, isClock = true,
         isNeeded = hasWorkshopHours, lockReason = "rms_workshopHours_locked" },
-    { row = "rmsWorkshopCloseHour", key = "closeHour", group = "WORKSHOPS", field = "CLOSING_HOUR", hours = CLOCK_HOURS, isClock = true,
+    { row = "rmsWorkshopCloseHour", key = "closesAtHour", group = "WORKSHOPS", field = "CLOSING_HOUR", hours = CLOCK_HOURS, isClock = true,
         isNeeded = hasWorkshopHours, lockReason = "rms_workshopHours_locked" },
     { row = "rmsDrivetrainEnabled", key = "drivetrainEnabled", group = "DRIVETRAIN", field = "ENABLED" },
     { row = "rmsDrivetrainParkBrakeEnabled", key = "drivetrainParkBrakeEnabled", group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED" }
@@ -98,7 +98,7 @@ end
 -- @param string? reason l10n key of the reason, nil to unlock
 local function setRowLock(option, reason)
     local row = option.parent
-    local padlock = row:getDescendantByName("iconDisabled")
+    local padlock = row:getDescendantByName("rowPadlock")
     -- disabling a row disables its children, padlock included
     row:setDisabled(reason ~= nil)
     padlock:setDisabled(reason == nil)
@@ -111,11 +111,11 @@ end
 -- @param table page settings frame
 local function updateRowLocks(page)
     local isAdmin = getIsAdmin()
-    local pending = RMS_SettingsPage.pending
+    local pending = RMS_SettingsSection.pending
     for option, setting in pairs(page.rmsSettings) do
         local reason
         if not isAdmin and not setting.isPlayerSetting then
-            reason = "rms_settings_admin_required"
+            reason = "rms_setup_admin_required"
         elseif setting.isNeeded ~= nil and not setting.isNeeded(pending) then
             reason = setting.lockReason
         end
@@ -126,41 +126,40 @@ end
 ---Writes the oil change hours of each era in the service wear tooltip
 -- @param table page settings frame
 local function updateServiceTooltip(page)
-    local option = page.rmsServiceWear
-    local hours = RMS_SettingsPage.pending.serviceIntervalHours
+    local hours = RMS_SettingsSection.pending.serviceIntervalHours
     local eraHours = {}
     -- eras run oldest first, the text lists them newest first
     local eras = RMS_Config.ENGINE_OIL_HOURS_BY_YEAR
     for i = #eras, 1, -1 do
         table.insert(eraHours, RMS_Utils.formatHours(hours * eras[i].hours / RMS_Config.SERVICE_REFERENCE_HOURS))
     end
-    option:getDescendantByName("ignore"):setText(string.format(g_i18n:getText("rms_serviceInterval_tooltip"), unpack(eraHours)))
+    page.serviceWearTooltip:setText(string.format(g_i18n:getText("rms_serviceSpacing_tooltip"), unpack(eraHours)))
 end
 
 ---Keeps the opening hour before the closing one, moving the other
 -- @param table page settings frame
 -- @param string pickedKey key of the hour the player changed
 local function keepWorkshopHoursOrdered(page, pickedKey)
-    local pending = RMS_SettingsPage.pending
-    if pending.openHour < pending.closeHour then
+    local pending = RMS_SettingsSection.pending
+    if pending.opensAtHour < pending.closesAtHour then
         return
     end
 
-    if pickedKey == "openHour" then
-        pending.openHour = math.min(pending.openHour, 22)
-        pending.closeHour = pending.openHour + 1
+    if pickedKey == "opensAtHour" then
+        pending.opensAtHour = math.min(pending.opensAtHour, 22)
+        pending.closesAtHour = pending.opensAtHour + 1
     else
-        pending.closeHour = math.max(pending.closeHour, 1)
-        pending.openHour = pending.closeHour - 1
+        pending.closesAtHour = math.max(pending.closesAtHour, 1)
+        pending.opensAtHour = pending.closesAtHour - 1
     end
     -- the clock rows start at 0:00
-    page.rmsWorkshopOpenHour:setState(pending.openHour + 1)
-    page.rmsWorkshopCloseHour:setState(pending.closeHour + 1)
+    page.rmsWorkshopOpenHour:setState(pending.opensAtHour + 1)
+    page.rmsWorkshopCloseHour:setState(pending.closesAtHour + 1)
 end
 
 ---Binds the rows of the layout to their settings, once with the frame
 -- @param table page settings frame
-function RMS_SettingsPage.initializeControls(page)
+function RMS_SettingsSection.initializeControls(page)
     page.rmsSettings = {}
     for _, setting in ipairs(SETTINGS) do
         local option = page[setting.row]
@@ -177,13 +176,13 @@ end
 
 ---Shows the settings tab, opening an editing session
 -- @param table page settings frame
-function RMS_SettingsPage.show(page)
-    if RMS_SettingsPage.pending == nil then
-        RMS_SettingsPage.saved = readSettings()
-        RMS_SettingsPage.pending = readSettings()
+function RMS_SettingsSection.show(page)
+    if RMS_SettingsSection.pending == nil then
+        RMS_SettingsSection.saved = readSettings()
+        RMS_SettingsSection.pending = readSettings()
     end
 
-    local pending = RMS_SettingsPage.pending
+    local pending = RMS_SettingsSection.pending
     for option, setting in pairs(page.rmsSettings) do
         if setting.hours ~= nil then
             option:setState(getClosestState(setting, pending[setting.key]))
@@ -193,23 +192,23 @@ function RMS_SettingsPage.show(page)
     end
 
     updateServiceTooltip(page)
-    page.rmsDebugWindow:getDescendantByName("ignore"):setText(string.format(g_i18n:getText("rms_debugWindow_tooltip"),
+    page.debugWindowTooltip:setText(string.format(g_i18n:getText("rms_debugWindow_tooltip"),
         RMS_Utils.getPrimaryKeyboardInputText("RMS_TOGGLE_DEBUG_WINDOW", "Alt Gr + F5")))
     updateRowLocks(page)
-    InGameMenuSettingsFrame.updateAlternatingElements(nil, page.settingsLayout)
+    InGameMenuSettingsFrame.updateAlternatingElements(nil, page.settingRows)
 end
 
 ---Ends the editing session without applying it
-function RMS_SettingsPage.reset()
-    RMS_SettingsPage.saved = nil
-    RMS_SettingsPage.pending = nil
+function RMS_SettingsSection.reset()
+    RMS_SettingsSection.saved = nil
+    RMS_SettingsSection.pending = nil
 end
 
 ---Ends the editing session, applying the changed settings
-function RMS_SettingsPage.applyChanges()
-    local saved, pending = RMS_SettingsPage.saved, RMS_SettingsPage.pending
-    RMS_SettingsPage.reset()
-    if pending == nil then
+function RMS_SettingsSection.applyChanges()
+    local saved, edited = RMS_SettingsSection.saved, RMS_SettingsSection.pending
+    RMS_SettingsSection.reset()
+    if edited == nil then
         return
     end
 
@@ -217,7 +216,7 @@ function RMS_SettingsPage.applyChanges()
     local changed = {}
     local isShared, isPlayerChanged = false, false
     for _, setting in ipairs(SETTINGS) do
-        local value = pending[setting.key]
+        local value = edited[setting.key]
         if value ~= saved[setting.key] then
             if setting.field ~= nil then
                 RMS_Config.getSettingTable(setting)[setting.field] = value
@@ -233,7 +232,7 @@ function RMS_SettingsPage.applyChanges()
     end
 
     if changed.debugWindow then
-        RMS_DebugWindow.setOpen(pending.debugWindow, true)
+        RMS_DebugWindow.setOpen(edited.debugWindow, true)
     end
     if changed.SERVICES then
         RealisticMechanicalSystems.finishInstantServices()
@@ -254,16 +253,16 @@ end
 ---Stores the value given to a row
 -- @param integer state state of the option
 -- @param table option option element of the row
-function RMS_InGameMenuFrame:onClickRmsOption(state, option)
+function RMS_FleetPage:onClickRmsOption(state, option)
     local setting = self.rmsSettings[option]
-    local pending = RMS_SettingsPage.pending
+    local pending = RMS_SettingsSection.pending
     if setting.hours ~= nil then
         pending[setting.key] = getStepValue(setting, state)
     else
         pending[setting.key] = option:getIsChecked()
     end
 
-    if setting.key == "openHour" or setting.key == "closeHour" then
+    if setting.key == "opensAtHour" or setting.key == "closesAtHour" then
         keepWorkshopHoursOrdered(self, setting.key)
     elseif setting.key == "serviceIntervalHours" then
         updateServiceTooltip(self)
@@ -271,12 +270,11 @@ function RMS_InGameMenuFrame:onClickRmsOption(state, option)
     updateRowLocks(self)
 end
 
----Called on click on a padlock, which only shows the reason
-function RMS_InGameMenuFrame:onClickLockedIcon()
+---
+function RMS_FleetPage:onClickLockedIcon()
 end
 
----Keeps the focused padlock in view
--- @param table icon padlock focused
-function RMS_InGameMenuFrame:onFocusLockedIcon(icon)
-    self.settingsLayout:scrollToMakeElementVisible(icon)
+---
+function RMS_FleetPage:onFocusLockedIcon(icon)
+    self.settingRows:scrollToMakeElementVisible(icon)
 end

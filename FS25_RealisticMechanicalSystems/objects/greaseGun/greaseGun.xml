@@ -1,9 +1,9 @@
 <handTool type="greaseGun" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/handTool.xsd">
     <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
     <storeData>
-        <name>$l10n_rms_grease_gun_name</name>
+        <name>$l10n_rms_greaser_name</name>
         <functions>
-            <function>$l10n_rms_grease_gun_function</function>
+            <function>$l10n_rms_greaser_function</function>
         </functions>
         <image>objects/greaseGun/store_greaseGun.png</image>
         <price>32</price>
@@ -15,9 +15,9 @@
         <category>rmsMaintenance</category>
     </storeData>
 
-    <base canBeDropped="true" canBeSaved="true">
+    <base>
         <filename>objects/greaseGun/greaseGun.i3d</filename>
-        <typeDesc>$l10n_rms_grease_gun_name</typeDesc>
+        <typeDesc>$l10n_rms_greaser_name</typeDesc>
         <graphics node="graphics" lockFirstPerson="true"/>
         <handNode node="handNode"/>
         <firstPersonNode node="firstPersonNode"/>

@@ -11,52 +11,52 @@ local WEAR_CAUSES_SHOWN = 3
 local ASSESSMENT_ROWS = 3
 local SPEC_ROWS = 9
 local SUMMARY_FIGURES = {
-    { label = "rms_ws_label_condition", figure = "condition" },
-    { label = "rms_ws_label_service", figure = "service" },
-    { label = "rms_report_detected_breakdowns_title", figure = "breakdowns" }
+    { label = "rms_garage_label_condition", figure = "condition" },
+    { label = "rms_garage_label_service", figure = "service" },
+    { label = "rms_sheet_detected_breakdowns_title", figure = "breakdowns" }
 }
 local WEAR_CAUSE_TEXTS = {
-    sf = "rms_report_wear_service_overdue",
-    mlf = "rms_report_wear_engine_overload",
-    cmf = "rms_report_wear_cold_engine",
-    hmf = "rms_report_wear_engine_overheat",
-    ohf = "rms_report_wear_engine_overheat",
-    lf = "rms_report_wear_lugging",
-    pof = "rms_report_wear_pull_overload",
-    dwf = "rms_report_wear_drivetrain_windup",
-    ctf = "rms_report_wear_cold_oil",
-    hotf = "rms_report_wear_transmission_overheat",
-    hlf = "rms_report_wear_heavy_lift",
-    of = "rms_report_wear_hydraulic_use",
-    cof = "rms_report_wear_cold_hydraulic_oil",
-    hof = "rms_report_wear_hot_hydraulic_oil",
-    vf = "rms_report_wear_vibration",
-    hfbf = "rms_report_wear_hydraulic_filter_bypass",
-    tfbf = "rms_report_wear_transmission_filter_bypass",
-    wef = "rms_report_wear_wet_weather",
-    shf = "rms_report_wear_starter_heat",
-    slf = "rms_report_wear_steering",
-    bmf = "rms_report_wear_braking",
-    pbf = "rms_report_wear_park_brake",
-    tif = "rms_report_wear_terrain_impact",
-    fdf = "rms_report_wear_low_fuel",
-    ffbf = "rms_report_wear_fuel_filter_bypass",
-    cff = "rms_report_wear_cold_fuel",
-    hpf = "rms_report_wear_full_injection",
-    ddf = "rms_report_wear_deep_discharge",
-    bhf = "rms_report_wear_battery_heat",
-    lubf = "rms_report_wear_lubrication",
-    plf = "rms_report_wear_pto_overload",
-    pef = "rms_report_wear_pto_engagement",
-    prf = "rms_report_wear_pto_shaft_angle",
-    hef = "rms_report_wear_harvest_overload",
-    hgf = "rms_report_wear_harvest_flow",
-    hsf = "rms_report_wear_harvest_straw",
-    hstf = "rms_report_wear_harvest_stones",
-    hrf = "rms_report_wear_harvest_rice",
-    hwf = "rms_report_wear_harvest_wet",
-    hdef = "rms_report_wear_header_starts",
-    hdlf = "rms_report_wear_lubrication"
+    sf = "rms_sheet_wear_service_overdue",
+    mlf = "rms_sheet_wear_engine_overload",
+    cmf = "rms_sheet_wear_cold_engine",
+    hmf = "rms_sheet_wear_engine_overheat",
+    ohf = "rms_sheet_wear_engine_overheat",
+    lf = "rms_sheet_wear_lugging",
+    pof = "rms_sheet_wear_pull_overload",
+    dwf = "rms_sheet_wear_drivetrain_windup",
+    ctf = "rms_sheet_wear_cold_oil",
+    hotf = "rms_sheet_wear_transmission_overheat",
+    hlf = "rms_sheet_wear_heavy_lift",
+    of = "rms_sheet_wear_hydraulic_use",
+    cof = "rms_sheet_wear_cold_hydraulic_oil",
+    hof = "rms_sheet_wear_hot_hydraulic_oil",
+    vf = "rms_sheet_wear_vibration",
+    hfbf = "rms_sheet_wear_hydraulic_filter_bypass",
+    tfbf = "rms_sheet_wear_transmission_filter_bypass",
+    wef = "rms_sheet_wear_wet_weather",
+    shf = "rms_sheet_wear_starter_heat",
+    slf = "rms_sheet_wear_steering",
+    bmf = "rms_sheet_wear_braking",
+    pbf = "rms_sheet_wear_park_brake",
+    tif = "rms_sheet_wear_terrain_impact",
+    fdf = "rms_sheet_wear_low_fuel",
+    ffbf = "rms_sheet_wear_fuel_filter_bypass",
+    cff = "rms_sheet_wear_cold_fuel",
+    hpf = "rms_sheet_wear_full_injection",
+    ddf = "rms_sheet_wear_deep_discharge",
+    bhf = "rms_sheet_wear_battery_heat",
+    lubf = "rms_sheet_wear_lubrication",
+    plf = "rms_sheet_wear_pto_overload",
+    pef = "rms_sheet_wear_pto_engagement",
+    prf = "rms_sheet_wear_pto_shaft_angle",
+    hef = "rms_sheet_wear_harvest_overload",
+    hgf = "rms_sheet_wear_harvest_flow",
+    hsf = "rms_sheet_wear_harvest_straw",
+    hstf = "rms_sheet_wear_harvest_stones",
+    hrf = "rms_sheet_wear_harvest_rice",
+    hwf = "rms_sheet_wear_harvest_wet",
+    hdef = "rms_sheet_wear_header_starts",
+    hdlf = "rms_sheet_wear_lubrication"
 }
 RMS_ReportFrame.POWER_MIN_PERCENT = 90
 RMS_ReportFrame.HYDRAULIC_FLOW_MIN_PERCENT = 85
@@ -67,7 +67,7 @@ RMS_ReportFrame.CONSUMPTION_MAX_PERCENT = 110
 RMS_ReportFrame.BATTERY_CHARGE_SCALE = { IDEAL = 100, HIGH = 75, MID = 50, LOW = 25 }
 RMS_ReportFrame.OVERHAUL_HOURS = 8000
 RMS_ReportFrame.SHEET_SCALE = { IDEAL = 99, HIGH = 90, MID = 70, LOW = 30 }
-local POOR_CONSUMABLES = "MAINTENANCE_WITH_POOR_QUALITY_CONSUMABLES"
+local LOW_GRADE_SUPPLIES = "MAINTENANCE_DEFECTIVE_SUPPLIES"
 
 ---Formats a number with one decimal and the decimal separator of the language
 -- @param float value value
@@ -79,16 +79,16 @@ end
 ---Formats a percentage with one decimal
 -- @param float percent percentage
 -- @return string text formatted percentage
-local function formatPercent(percent)
+local function writePercent(percent)
     return formatTenth(percent) .. " %"
 end
 
 ---Returns the value an effect had in the report, nil without it
--- @param table activeEffects effects recorded in the report
--- @param string effectId effect
+-- @param table effectsThen effects recorded in the report
+-- @param string effectKey effect
 -- @return float? value value of the effect
-local function getRecorded(activeEffects, effectId)
-    local effect = activeEffects[effectId]
+local function getRecorded(effectsThen, effectKey)
+    local effect = effectsThen[effectKey]
     if type(effect) == "table" then
         return effect.value
     end
@@ -96,19 +96,19 @@ local function getRecorded(activeEffects, effectId)
 end
 
 ---Returns the share of its health an effect left, between 0 and 1
--- @param table activeEffects effects recorded in the report
--- @param string effectId effect
+-- @param table effectsThen effects recorded in the report
+-- @param string effectKey effect
 -- @return float health share of health, 0 to 1
-local function getHealth(activeEffects, effectId)
-    return math.clamp(1 + (getRecorded(activeEffects, effectId) or 0), 0, 1)
+local function getHealth(effectsThen, effectKey)
+    return math.clamp(1 + (getRecorded(effectsThen, effectKey) or 0), 0, 1)
 end
 
 ---Returns the text naming a system of the vehicle
 -- @param table vehicle vehicle
--- @param string systemKey key of the system
+-- @param string systemId key of the system
 -- @return string text name of the system
-local function getSystemName(vehicle, systemKey)
-    return g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, RMS_Utils.getSystemNameByKey(RealisticMechanicalSystems.SYSTEMS, systemKey)))
+local function getSystemName(vehicle, systemId)
+    return g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, RMS_Utils.getSystemTextById(RealisticMechanicalSystems.SYSTEMS, systemId)))
 end
 
 ---Joins part names in alphabetical order
@@ -124,123 +124,120 @@ local function joinNames(names)
 end
 
 ---Returns the text key and the share of the gearbox state in the report
--- @param table activeEffects effects recorded in the report
+-- @param table effectsThen effects recorded in the report
 -- @return string textKey l10n key of the state
 -- @return float share share of the state
-local function readGearbox(activeEffects)
-    local failed = "rms_report_transmission_failed"
-    local value = getRecorded(activeEffects, "TRANSMISSION_SLIP_EFFECT")
+local function readGearbox(effectsThen)
+    local failed = "rms_sheet_transmission_failed"
+    local value = getRecorded(effectsThen, "TRANSMISSION_SLIP_SYMPTOM")
     if value ~= nil then
-        return value >= 1 and failed or "rms_report_transmission_slipping", 1 - value
+        return value >= 1 and failed or "rms_sheet_transmission_slipping", 1 - value
     end
-    value = getRecorded(activeEffects, "GEAR_SHIFT_FAILURE_CHANCE")
+    value = getRecorded(effectsThen, "GEAR_SHIFT_FAILURE_ODDS")
     if value ~= nil then
-        return value >= 1 and failed or "rms_report_transmission_shifting_impaired", 1 - value
+        return value >= 1 and failed or "rms_sheet_transmission_shifting_impaired", 1 - value
     end
-    value = getRecorded(activeEffects, "GEAR_REJECTION_CHANCE")
+    value = getRecorded(effectsThen, "GEAR_REJECTION_ODDS")
     if value ~= nil then
-        return value <= 3 and failed or "rms_report_transmission_gear_rejection", value / 20
+        return value <= 3 and failed or "rms_sheet_transmission_gear_rejection", value / 20
     end
-    value = getRecorded(activeEffects, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_EFFECT")
+    value = getRecorded(effectsThen, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
     if value ~= nil then
-        return value >= 1 and failed or "rms_report_transmission_shift_delay", 1 - value
+        return value >= 1 and failed or "rms_sheet_transmission_shift_delay", 1 - value
     end
-    value = getRecorded(activeEffects, "CVT_SLIP_EFFECT")
+    value = getRecorded(effectsThen, "CVT_SLIP_SYMPTOM")
     if value ~= nil then
-        return value >= 1 and failed or "rms_report_transmission_cvt_slipping", 1 - value
+        return value >= 1 and failed or "rms_sheet_transmission_cvt_slipping", 1 - value
     end
-    value = getRecorded(activeEffects, "CVT_MAX_RATIO_MODIFIER")
+    value = getRecorded(effectsThen, "CVT_MAX_RATIO_CHANGE")
     if value ~= nil then
-        return value >= 0.8 and failed or "rms_report_transmission_cvt_ratio_limited", 1 - value
+        return value >= 0.8 and failed or "rms_sheet_transmission_cvt_ratio_limited", 1 - value
     end
-    value = getRecorded(activeEffects, "CVT_PRESSURE_DROP_CHANCE")
+    value = getRecorded(effectsThen, "CVT_PRESSURE_DROP_ODDS")
     if value ~= nil then
-        return value <= 0.1 and failed or "rms_report_transmission_cvt_pressure_instability", value / 2
+        return value <= 0.1 and failed or "rms_sheet_transmission_cvt_pressure_instability", value / 2
     end
     return RealisticMechanicalSystems.STATES.EXCELLENT, 1
 end
 
 ---Writes the advice of a report, in the order the player acts on it
 -- @param table vehicle vehicle
--- @param table conditionData condition data of the report
+-- @param table stateThen condition data of the report
 -- @param table findings findings of the breakdowns
 -- @param boolean isComplete true for a complete report
 -- @return table advice lines of advice
-function RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, isComplete)
+function RMS_ReportFrame.getRecommendations(vehicle, stateThen, findings, isComplete)
     local advice = {}
     ---Adds a line of advice
     -- @param string key l10n key of the line
     -- @param any ... values of the format of the line
     local function advise(key, ...)
-        local text = g_i18n:getText(key)
-        if select("#", ...) > 0 then
-            text = string.format(text, ...)
-        end
-        table.insert(advice, text)
+        local line = g_i18n:getText(key)
+        table.insert(advice, select("#", ...) > 0 and string.format(line, ...) or line)
     end
 
-    local condition = conditionData.condition
+    local condition = stateThen.condition
     local overhaul = 1 - RMS_ReportFrame.OVERHAUL_HOURS / RMS_Config.MACHINE.MACHINE_LIFE_HOURS
-    local serviceState = RMS_Utils.getServiceState(conditionData.serviceProgress)
+    local serviceState = RMS_Utils.getServiceStanding(stateThen.serviceProgress)
     if serviceState == "OVERDUE" then
-        advise("rms_report_recommendation_service_urgent")
+        advise("rms_sheet_recommendation_service_urgent")
     elseif serviceState == "DUE_SOON" then
-        advise("rms_report_recommendation_service_due")
+        advise("rms_sheet_recommendation_service_due")
     end
     if findings.activeCount > 0 then
-        advise("rms_report_recommendation_repair_active_breakdowns")
+        advise("rms_sheet_recommendation_repair_active_breakdowns")
     end
     if next(findings.poorParts) ~= nil then
-        advise("rms_report_recommendation_defective_parts", joinNames(findings.poorParts))
+        advise("rms_sheet_recommendation_defective_parts", joinNames(findings.poorParts))
     end
     if next(findings.quickFixParts) ~= nil then
-        advise("rms_report_recommendation_quick_fix", joinNames(findings.quickFixParts))
+        advise("rms_sheet_recommendation_quick_fix", joinNames(findings.quickFixParts))
     end
     if condition < overhaul then
-        advise("rms_report_recommendation_overhaul")
+        advise("rms_sheet_recommendation_overhaul")
     end
-    if isComplete and conditionData.wearExcess ~= nil and conditionData.wearExcess * 100 > WEAR_HIGH_PERCENT then
-        advise("rms_report_recommendation_operating_conditions")
+    if isComplete and stateThen.wearExcess ~= nil and stateThen.wearExcess * 100 > WEAR_HIGH_PERCENT then
+        advise("rms_sheet_recommendation_operating_conditions")
     end
     if isComplete and findings.hasPoorConsumables then
-        advise("rms_report_recommendation_repeat_maintenance")
+        advise("rms_sheet_recommendation_repeat_maintenance")
     end
 
     if condition > overhaul then
-        local systems, weakestKey, weakest = conditionData.systems, nil, overhaul
-        for _, systemName in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
-            local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemName)
-            local system = systems[systemKey]
+        local systems, weakestKey, weakest = stateThen.systems, nil, overhaul
+        for _, systemTitle in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
+            local systemId = RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, systemTitle)
+            local system = systems[systemId]
             if system ~= nil and system.enabled ~= false and system.condition < weakest then
-                weakestKey, weakest = systemKey, system.condition
+                weakestKey, weakest = systemId, system.condition
             end
         end
         if weakestKey ~= nil then
-            advise("rms_report_recommendation_system_overhaul", getSystemName(vehicle, weakestKey))
+            advise("rms_sheet_recommendation_system_overhaul", getSystemName(vehicle, weakestKey))
         end
 
         local riskiestKey, highest = nil, 0
         if isComplete then
             for _, partId in ipairs(RealisticMechanicalSystems.MAJOR_SERVICE_CHECKS) do
-                local wear = conditionData.partWear[partId]
+                local wear = stateThen.partWear[partId]
                 if wear ~= nil and RMS_Utils.getIsPartWorn(partId, wear) then
-                    local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, RMS_Breakdowns.BreakdownRegistry[partId].system)
-                    local system = systems[systemKey]
+                    local systemId = RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, RMS_Breakdowns.DEFINITIONS[partId].system)
+                    local system = systems[systemId]
                     local ratio = RMS_Utils.getPartRiskRatio(partId, wear)
                     if system ~= nil and system.condition >= overhaul and ratio > highest then
-                        riskiestKey, highest = systemKey, ratio
+                        riskiestKey, highest = systemId, ratio
                     end
                 end
             end
         end
         if riskiestKey ~= nil then
-            advise("rms_report_recommendation_system_preventive_maintenance", getSystemName(vehicle, riskiestKey),
-                RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(RealisticMechanicalSystems.MAINTENANCE_TYPES.PREVENTIVE)))
+            advise("rms_sheet_recommendation_system_preventive_maintenance", getSystemName(vehicle, riskiestKey),
+                RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(RealisticMechanicalSystems.MAINTENANCE_LEVELS.PREVENTIVE)))
         end
     end
 
     if advice[1] == nil then
-        advise("rms_report_recommendation_all_ok")
+        advise("rms_sheet_recommendation_all_ok")
     end
     return advice
 end
@@ -253,12 +250,12 @@ end
 
 ---Wires the note lists and clones the rows of each card
 function RMS_ReportFrame:initialize()
-    for _, list in ipairs({ self.breakdownsTable, self.recommendationsTable }) do
+    for _, list in ipairs({ self.findingList, self.adviceList }) do
         list:setDataSource(self)
     end
     self.assessmentRows = RMS_Utils.cloneTemplate(self.assessmentRowTemplate, ASSESSMENT_ROWS)
     self.wearCauseRows = RMS_Utils.cloneTemplate(self.wearCauseRowTemplate, WEAR_CAUSES_SHOWN)
-    self.systemRows = RMS_Utils.cloneTemplate(self.systemRowTemplate, #RealisticMechanicalSystems.SYSTEMS_ORDER)
+    self.systemGauges = RMS_Utils.cloneTemplate(self.systemRowTemplate, #RealisticMechanicalSystems.SYSTEMS_ORDER)
     self.specRows = RMS_Utils.cloneTemplate(self.specRowTemplate, SPEC_ROWS)
     self.summaryFigures = {}
     for index, figure in ipairs(RMS_Utils.cloneTemplate(self.summaryFigureTemplate, #SUMMARY_FIGURES)) do
@@ -272,20 +269,20 @@ end
 -- @param table entry log entry
 function RMS_ReportFrame:setReport(vehicle, entry)
     self.vehicle = vehicle
-    self.lastReport = entry
-    self.isCompleteInspection = RealisticMechanicalSystems.getIsCompleteReport(entry)
-    self:updateScreen()
+    self.shownEntry = entry
+    self.isFullReport = RealisticMechanicalSystems.getIsFullReport(entry)
+    self:writeScreen()
     RMS_Utils.resetScrollingTexts(self)
 end
 
 ---Builds the technical sheet against the factory figures
 -- @param table vehicle vehicle
--- @param table conditionData condition data of the report
+-- @param table stateThen condition data of the report
 -- @return table rows rows of the sheet
-function RMS_ReportFrame.buildVehicleSpecs(vehicle, conditionData)
+function RMS_ReportFrame.buildVehicleSpecs(vehicle, stateThen)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local effects, rating = conditionData.activeEffects, spec.electricalRating
-    local isElectric = spec.isElectricVehicle
+    local effects, rating = stateThen.effectsThen, spec.electricalRating
+    local isElectric = spec.isElectricMachine
     local rows = {}
 
     ---Adds a row of a figure against its factory value
@@ -308,43 +305,43 @@ function RMS_ReportFrame.buildVehicleSpecs(vehicle, conditionData)
         table.insert(rows, { key = key, kind = "ratio", ratio = share, isPublic = isPublic, minPercent = minPercent })
     end
 
-    addFigure("rms_report_system_condition_power", vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP,
-        math.max(1 + (getRecorded(effects, "ENGINE_TORQUE_MODIFIER") or 0), 0), nil, true, RMS_ReportFrame.POWER_MIN_PERCENT)
-    addShare("rms_report_system_condition_brakes", 1 + (getRecorded(effects, "BRAKE_FORCE_MODIFIER") or 0), true)
+    addFigure("rms_sheet_system_condition_power", vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP,
+        math.max(1 + (getRecorded(effects, "ENGINE_TORQUE_CHANGE") or 0), 0), nil, true, RMS_ReportFrame.POWER_MIN_PERCENT)
+    addShare("rms_sheet_system_condition_brakes", 1 + (getRecorded(effects, "BRAKE_FORCE_CHANGE") or 0), true)
 
-    local batteryChargeKey, batteryCapacityKey = "rms_report_vehicle_spec_battery_charge", "rms_report_vehicle_spec_battery_capacity"
+    local batteryChargeKey, batteryCapacityKey = "rms_sheet_vehicle_spec_battery_charge", "rms_sheet_vehicle_spec_battery_capacity"
     if isElectric then
-        batteryChargeKey = "rms_report_vehicle_spec_auxiliary_battery_charge"
-        batteryCapacityKey = "rms_report_vehicle_spec_auxiliary_battery_capacity"
+        batteryChargeKey = "rms_sheet_vehicle_spec_auxiliary_battery_charge"
+        batteryCapacityKey = "rms_sheet_vehicle_spec_auxiliary_battery_capacity"
     elseif spec.electricalRating.seriesBatteries > 1 then
-        batteryChargeKey = "rms_report_vehicle_spec_battery_24v_charge"
-        batteryCapacityKey = "rms_report_vehicle_spec_battery_24v_capacity"
+        batteryChargeKey = "rms_sheet_vehicle_spec_battery_24v_charge"
+        batteryCapacityKey = "rms_sheet_vehicle_spec_battery_24v_capacity"
     end
-    table.insert(rows, { key = batteryChargeKey, kind = "ratio", ratio = conditionData.batterySoc, isPublic = true,
+    table.insert(rows, { key = batteryChargeKey, kind = "ratio", ratio = stateThen.batteryCharge, isPublic = true,
         isMeasured = true, scale = RMS_ReportFrame.BATTERY_CHARGE_SCALE })
 
     local gearboxText, gearboxShare = readGearbox(effects)
-    table.insert(rows, { key = "rms_report_system_condition_transmission", kind = "text", textKey = gearboxText,
+    table.insert(rows, { key = "rms_sheet_system_condition_transmission", kind = "text", textKey = gearboxText,
         ratio = math.clamp(gearboxShare, 0, 1) })
-    addShare("rms_report_system_condition_cooling", math.min(getHealth(effects, "THERMOSTAT_HEALTH_MODIFIER"),
-        getHealth(effects, "RADIATOR_HEALTH_MODIFIER"), getHealth(effects, "FAN_CLUTCH_MODIFIER")))
-    table.insert(rows, { key = isElectric and "rms_report_system_condition_energy_consumption" or "rms_report_system_condition_consumption",
-        kind = "ratio", ratio = 1 + (getRecorded(effects, "FUEL_CONSUMPTION_MODIFIER") or 0), isConsumption = true })
-    if RMS_Breakdowns.BreakdownRegistry.HYDRAULIC_PUMP_MALFUNCTION.isApplicable(vehicle) then
-        addShare("rms_report_system_condition_hydraulic", 1 + (getRecorded(effects, "HYDRAULIC_SPEED_MODIFIER") or 0), false,
+    addShare("rms_sheet_system_condition_cooling", math.min(getHealth(effects, "THERMOSTAT_HEALTH_CHANGE"),
+        getHealth(effects, "RADIATOR_HEALTH_CHANGE"), getHealth(effects, "FAN_CLUTCH_CHANGE")))
+    table.insert(rows, { key = isElectric and "rms_sheet_system_condition_energy_consumption" or "rms_sheet_system_condition_consumption",
+        kind = "ratio", ratio = 1 + (getRecorded(effects, "FUEL_CONSUMPTION_CHANGE") or 0), isConsumption = true })
+    if RMS_Breakdowns.DEFINITIONS.HYDRAULIC_PUMP_WEAR.fitsMachine(vehicle) then
+        addShare("rms_sheet_system_condition_hydraulic", 1 + (getRecorded(effects, "HYDRAULIC_SPEED_CHANGE") or 0), false,
             RMS_ReportFrame.HYDRAULIC_FLOW_MIN_PERCENT)
     end
 
     if isElectric then
-        local capacityShare = RMS_ElectricDrive.getCapacityShare(math.clamp(conditionData.systems.fuel.condition, 0, 1),
-            getRecorded(effects, "TRACTION_BATTERY_CAPACITY_MODIFIER") or 0)
-        addFigure("rms_report_vehicle_spec_traction_battery_capacity", spec.tractionBatteryNominalCapacity, capacityShare, "kWh", true,
+        local capacityShare = RMS_ElectricDrive.getCapacityShare(math.clamp(stateThen.systems.fuel.condition, 0, 1),
+            getRecorded(effects, "TRACTION_BATTERY_CAPACITY_CHANGE") or 0)
+        addFigure("rms_sheet_vehicle_spec_traction_battery_capacity", spec.tractionBatteryNominalCapacity, capacityShare, "kWh", true,
             RMS_ReportFrame.TRACTION_BATTERY_MIN_PERCENT)
     else
-        addFigure("rms_report_vehicle_spec_max_alternator_current", rating.alternatorA, getHealth(effects, "ALTERNATOR_HEALTH_MODIFIER"),
+        addFigure("rms_sheet_vehicle_spec_max_alternator_current", rating.alternatorA, getHealth(effects, "ALTERNATOR_HEALTH_CHANGE"),
             "A", false, RMS_ReportFrame.ALTERNATOR_MIN_PERCENT)
     end
-    addFigure(batteryCapacityKey, rating.batteryCapacityAh, getHealth(effects, "BATTERY_HEALTH_MODIFIER"), "Ah", false,
+    addFigure(batteryCapacityKey, rating.ratedCapacityAh, getHealth(effects, "BATTERY_HEALTH_CHANGE"), "Ah", false,
         RMS_ReportFrame.BATTERY_CAPACITY_MIN_PERCENT)
 
     return rows
@@ -354,7 +351,7 @@ end
 -- @return table findings findings the advice reads
 -- @return integer shownCount number of breakdowns shown
 function RMS_ReportFrame:collectBreakdowns()
-    local breakdowns = self.lastReport.conditionData.activeBreakdowns
+    local breakdowns = self.shownEntry.stateThen.faultsThen
     local findings = { activeCount = 0, poorParts = {}, quickFixParts = {}, hasPoorConsumables = false }
     local shownCount = 0
 
@@ -370,23 +367,23 @@ function RMS_ReportFrame:collectBreakdowns()
         return stageA > stageB
     end)
 
-    local sources = RealisticMechanicalSystems.BREAKDOWN_SOURCES
+    local sources = RealisticMechanicalSystems.FAULT_ORIGINS
     for _, id in ipairs(ids) do
-        local breakdown, definition = breakdowns[id], RMS_Breakdowns.BreakdownRegistry[id]
-        findings.hasPoorConsumables = findings.hasPoorConsumables or id == POOR_CONSUMABLES
+        local breakdown, definition = breakdowns[id], RMS_Breakdowns.DEFINITIONS[id]
+        findings.hasPoorConsumables = findings.hasPoorConsumables or id == LOW_GRADE_SUPPLIES
         if breakdown.isVisible and definition.isPartFault then
             shownCount = shownCount + 1
             local partName = RMS_Utils.getBreakdownPartName(id, self.vehicle)
             local isActive = breakdown.isActive
             if isActive then
                 findings.activeCount = findings.activeCount + 1
-            elseif breakdown.source == sources.POOR_PARTS then
+            elseif breakdown.source == sources.DEFECTIVE_PARTS then
                 findings.poorParts[partName] = true
-            elseif breakdown.source == sources.QUICK_FIX then
+            elseif breakdown.source == sources.MAKESHIFT then
                 findings.quickFixParts[partName] = true
             end
-            local severityText, descriptionText = RMS_Utils.getBreakdownTexts(self.vehicle, id, breakdown)
-            table.insert(self.breakdownsData, { title = partName, severity = severityText, text = descriptionText, stage = breakdown.stage,
+            local severityLabel, descriptionText = RMS_Utils.getBreakdownTexts(self.vehicle, id, breakdown)
+            table.insert(self.findingLines, { title = partName, severity = severityLabel, text = descriptionText, stage = breakdown.stage,
                 isActive = isActive })
         end
     end
@@ -394,78 +391,78 @@ function RMS_ReportFrame:collectBreakdowns()
 end
 
 ---Rebuilds every section of the report from the stored log entry
-function RMS_ReportFrame:updateScreen()
-    local vehicle, entry = self.vehicle, self.lastReport
-    local conditionData = entry.conditionData
+function RMS_ReportFrame:writeScreen()
+    local vehicle, entry = self.vehicle, self.shownEntry
+    local stateThen = entry.stateThen
     local spec = vehicle.spec_RealisticMechanicalSystems
 
-    self.reportTitle:setText(g_i18n:getText("rms_report_header_title") .. " #" .. entry.id - 1, nil, nil, true)
+    self.reportHeading:setText(g_i18n:getText("rms_sheet_header_title") .. " #" .. entry.id - 1, nil, nil, true)
     self.reportVehicleImage:setImageFilename(vehicle:getImageFilename())
 
     self.reportSubtitle:setText(table.concat({
         vehicle:getFullName(),
         RMS_Utils.formatMaintenanceLogDate(entry),
         string.format("%s (%s)", g_i18n:getText(entry.type),
-            RMS_Utils.formatServiceOption(vehicle, entry.type, entry.optionOne)),
+            RMS_Utils.formatServiceOption(vehicle, entry.type, entry.firstChoice)),
         g_i18n:getText(entry.location),
-        string.format("%d %s", conditionData.age, g_i18n:getText("rms_ws_age_unit")),
-        RMS_Utils.formatLogHours(conditionData),
-        "ODO " .. RMS_Utils.formatOdometerKilometers(conditionData.odometerKilometers)
+        string.format("%d %s", stateThen.age, g_i18n:getText("rms_garage_age_unit")),
+        RMS_Utils.formatLogHours(stateThen),
+        "ODO " .. RMS_Utils.formatOdometerKilometers(stateThen.odometerKilometers)
     }, " · "), nil, nil, true)
 
     local figures = self.summaryFigures
-    figures.condition:setText(RMS_Utils.formatCondition(conditionData.condition, self.isCompleteInspection))
-    figures.condition:setTextColor(RMS_Utils.getConditionColor(conditionData.condition, self.isCompleteInspection))
-    figures.service:setText(RMS_Utils.formatService(conditionData.serviceProgress, self.isCompleteInspection))
-    figures.service:setTextColor(RMS_Utils.getServiceColor(conditionData.serviceProgress, self.isCompleteInspection))
+    figures.condition:setText(RMS_Utils.describeCondition(stateThen.condition, self.isFullReport))
+    figures.condition:setTextColor(RMS_Utils.getConditionTint(stateThen.condition, self.isFullReport))
+    figures.service:setText(RMS_Utils.describeService(stateThen.serviceProgress, self.isFullReport))
+    figures.service:setTextColor(RMS_Utils.getServiceColor(stateThen.serviceProgress, self.isFullReport))
 
     local riskTier
-    for systemKey in pairs(conditionData.systems) do
-        local tier = RMS_Utils.getBreakdownRiskTier(RMS_Utils.getSystemRiskRatio(vehicle, systemKey, conditionData.partWear))
+    for systemId in pairs(stateThen.systems) do
+        local tier = RMS_Utils.getBreakdownRiskTier(RMS_Utils.getSystemRiskRatio(vehicle, systemId, stateThen.partWear))
         if tier ~= nil and (riskTier == nil or tier > riskTier) then
             riskTier = tier
         end
     end
-    self.overallAssessmentData = {
-        {'rms_ws_label_reliability', RMS_Utils.formatReliability(spec.reliability), {RMS_Utils.getReliabilityColor(spec.reliability)}},
-        {'rms_ws_label_service_access', RMS_Utils.formatServiceAccess(vehicle), {RMS_Utils.getServiceAccessColor(vehicle)}},
-        {'rms_report_breakdown_risk_title', RMS_Utils.formatBreakdownRisk(riskTier),
-            riskTier ~= nil and {RMS_Utils.getValueColorInverted(riskTier, 1, 1, 2, 2, false)} or RMS_Utils.COLOR.TEXT_DIM}
+    self.assessmentLines = {
+        {'rms_garage_label_reliability', RMS_Utils.describeReliability(spec.reliability), {RMS_Utils.getReliabilityColor(spec.reliability)}},
+        {'rms_garage_label_service_access', RMS_Utils.formatServiceAccess(vehicle), {RMS_Utils.getServiceAccessColor(vehicle)}},
+        {'rms_sheet_breakdown_risk_title', RMS_Utils.formatBreakdownRisk(riskTier),
+            riskTier ~= nil and {RMS_Utils.getReverseScaleColor(riskTier, 1, 1, 2, 2, false)} or RMS_Utils.COLOR.TEXT_DIM}
     }
 
-    self.systemConditionData = {}
-    for _, systemL10nKey in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
-        local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, systemL10nKey)
-        local system = conditionData.systems[systemKey]
+    self.systemStateLines = {}
+    for _, systemTextKey in ipairs(RealisticMechanicalSystems.SYSTEMS_ORDER) do
+        local systemId = RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, systemTextKey)
+        local system = stateThen.systems[systemId]
         if system ~= nil and system.enabled ~= false
-            and RealisticMechanicalSystems.getIsSystemFollowed(vehicle.spec_RealisticMechanicalSystems, systemKey) then
-            local ratio = RMS_Utils.getSystemRiskRatio(vehicle, systemKey, conditionData.partWear)
-            table.insert(self.systemConditionData, {systemL10nKey, math.clamp(system.condition, 0, 1), RMS_Utils.getBreakdownRiskTier(ratio)})
+            and RealisticMechanicalSystems.getIsSystemFollowed(vehicle.spec_RealisticMechanicalSystems, systemId) then
+            local ratio = RMS_Utils.getSystemRiskRatio(vehicle, systemId, stateThen.partWear)
+            table.insert(self.systemStateLines, {systemTextKey, math.clamp(system.condition, 0, 1), RMS_Utils.getBreakdownRiskTier(ratio)})
         end
     end
 
-    self.vehicleSpecData = RMS_ReportFrame.buildVehicleSpecs(vehicle, conditionData)
+    self.sheetLines = RMS_ReportFrame.buildVehicleSpecs(vehicle, stateThen)
 
-    self.breakdownsData = {}
+    self.findingLines = {}
     local findings, shownCount = self:collectBreakdowns()
     figures.breakdowns:setText(tostring(shownCount))
-    if self.isCompleteInspection then
+    if self.isFullReport then
         self:addWornPartRows()
     end
-    self.breakdownsCardTitle:setText(g_i18n:getText(self.isCompleteInspection and "rms_report_breakdowns_worn_title"
-        or "rms_report_detected_breakdowns_title"))
-    if self.breakdownsData[1] == nil then
-        table.insert(self.breakdownsData, {title = g_i18n:getText(self.isCompleteInspection and "rms_report_no_breakdowns_worn"
-            or "rms_log_inspection_desc_no_breakdowns"), text = "", severity = ""})
+    self.breakdownsCardTitle:setText(g_i18n:getText(self.isFullReport and "rms_sheet_breakdowns_worn_title"
+        or "rms_sheet_detected_breakdowns_title"))
+    if self.findingLines[1] == nil then
+        table.insert(self.findingLines, {title = g_i18n:getText(self.isFullReport and "rms_sheet_no_breakdowns_worn"
+            or "rms_record_inspection_desc_no_breakdowns"), text = "", severity = ""})
     end
 
-    self.recommendationsData = RMS_ReportFrame.getRecommendations(vehicle, conditionData, findings, self.isCompleteInspection)
+    self.adviceLines = RMS_ReportFrame.getRecommendations(vehicle, stateThen, findings, self.isFullReport)
 
     self:renderAssessmentRows()
     self:renderWear()
     self:renderSystemRows()
     self:renderSpecRows()
-    for _, list in ipairs({ self.breakdownsTable, self.recommendationsTable }) do
+    for _, list in ipairs({ self.findingList, self.adviceList }) do
         list:reloadData()
     end
 
@@ -475,39 +472,32 @@ end
 ---Columns of rows the focus moves over: the breakdown list and the recommendation list
 -- @return table columns columns of rows of elements
 function RMS_ReportFrame:getFocusColumns()
-    return { { { self.breakdownsTable } }, { { self.recommendationsTable } } }
+    return { { { self.findingList } }, { { self.adviceList } } }
 end
 
----Returns the row count of a note list
--- @param table list breakdown list or recommendation list
--- @param integer section section
--- @return integer count number of rows
+---
 function RMS_ReportFrame:getNumberOfItemsInSection(list, section)
-    if list == self.recommendationsTable then
-        return #self.recommendationsData
+    if list == self.adviceList then
+        return #self.adviceLines
     end
-    return #self.breakdownsData
+    return #self.findingLines
 end
 
----Fills one note cell of a list
--- @param table list breakdown list or recommendation list
--- @param integer section section
--- @param integer index row
--- @param table cell cell to fill
+---
 function RMS_ReportFrame:populateCellForItemInSection(list, section, index, cell)
-    if list == self.recommendationsTable then
-        self:populateRecommendationsCell(index, cell)
+    if list == self.adviceList then
+        self:writeAdviceCell(index, cell)
     else
-        self:populateBreakdownsCell(index, cell)
+        self:writeFindingCell(index, cell)
     end
 end
 
 ---Paints the inspection assessment
 function RMS_ReportFrame:renderAssessmentRows()
     for index, row in ipairs(self.assessmentRows) do
-        local data = self.overallAssessmentData[index]
-        local isAvailable = data[1] ~= "rms_report_breakdown_risk_title" or self.isCompleteInspection
-        local valueText = isAvailable and data[2] or g_i18n:getText("rms_report_state_not_available")
+        local data = self.assessmentLines[index]
+        local isAvailable = data[1] ~= "rms_sheet_breakdown_risk_title" or self.isFullReport
+        local valueText = isAvailable and data[2] or g_i18n:getText("rms_sheet_state_not_available")
         row:getDescendantByName("label"):setTextColor(unpack(isAvailable and RMS_Utils.COLOR.TEXT or RMS_Utils.COLOR.TEXT_DIM))
         row:getDescendantByName("value"):setTextColor(unpack(isAvailable and data[3] or RMS_Utils.COLOR.TEXT_DIM))
         RMS_Utils.writeRow(row, g_i18n:getText(data[1]), valueText)
@@ -521,12 +511,12 @@ end
 -- @return float b blue
 -- @return float a alpha
 local function getWearColor(percent)
-    return RMS_Utils.getValueColorInverted(percent, WEAR_NORMAL_PERCENT, WEAR_NORMAL_PERCENT, WEAR_HIGH_PERCENT, 100, false)
+    return RMS_Utils.getReverseScaleColor(percent, WEAR_NORMAL_PERCENT, WEAR_NORMAL_PERCENT, WEAR_HIGH_PERCENT, 100, false)
 end
 
 ---Writes the extra wear of the machine and its three main causes
 function RMS_ReportFrame:renderWear()
-    local data = self.lastReport.conditionData
+    local data = self.shownEntry.stateThen
     self.wearBlock:setVisible(data.wearExcess ~= nil)
     if data.wearExcess == nil then
         return
@@ -554,10 +544,10 @@ function RMS_ReportFrame:renderWear()
 
     local percent = data.wearExcess * 100
     if percent < WEAR_NORMAL_PERCENT then
-        self.wearValue:setText(g_i18n:getText("rms_report_wear_normal"))
+        self.wearValue:setText(g_i18n:getText("rms_sheet_wear_normal"))
     else
         -- Round before the native integer formatter truncates
-        self.wearValue:setText(string.format(g_i18n:getText("rms_report_wear_percent"), g_i18n:formatNumber(MathUtil.round(percent), 0)))
+        self.wearValue:setText(string.format(g_i18n:getText("rms_sheet_wear_percent"), g_i18n:formatNumber(MathUtil.round(percent), 0)))
     end
     self.wearValue:setTextColor(getWearColor(percent))
 
@@ -568,7 +558,7 @@ function RMS_ReportFrame:renderWear()
         valueElement:setVisible(cause ~= nil)
         if cause ~= nil then
             labelElement:setText(g_i18n:getText(cause.key))
-            valueElement:setText(string.format(g_i18n:getText("rms_report_wear_percent"), g_i18n:formatNumber(cause.percent, 1)))
+            valueElement:setText(string.format(g_i18n:getText("rms_sheet_wear_percent"), g_i18n:formatNumber(cause.percent, 1)))
             if cause.percent >= WEAR_NORMAL_PERCENT then
                 valueElement:setTextColor(getWearColor(cause.percent))
             else
@@ -577,68 +567,68 @@ function RMS_ReportFrame:renderWear()
         end
     end
     if #causes == 0 then
-        self.wearCauseRows[1]:getDescendantByName("label"):setText(g_i18n:getText("rms_report_wear_no_cause"))
+        self.wearCauseRows[1]:getDescendantByName("label"):setText(g_i18n:getText("rms_sheet_wear_no_cause"))
     end
 end
 
 ---Paints one gauge per enabled system
 function RMS_ReportFrame:renderSystemRows()
-    for index, row in ipairs(self.systemRows) do
-        local data = self.systemConditionData[index]
+    for index, row in ipairs(self.systemGauges) do
+        local data = self.systemStateLines[index]
         row:setVisible(data ~= nil)
 
         if data ~= nil then
-            local nameElement, valueElement, riskElement = row:getDescendantByName("name"), row:getDescendantByName("value"),
+            local nameElement, valueElement, riskText = row:getDescendantByName("name"), row:getDescendantByName("value"),
                 row:getDescendantByName("risk")
             local condition = data[2]
             local percent = condition * 100
             local riskTier = data[3]
             nameElement:setText(g_i18n:getText(RMS_Utils.getSystemLabel(self.vehicle, data[1])))
 
-            if self.isCompleteInspection then
-                valueElement:setText(formatPercent(percent))
-                riskElement:setText(RMS_Utils.formatBreakdownRisk(riskTier))
+            if self.isFullReport then
+                valueElement:setText(writePercent(percent))
+                riskText:setText(RMS_Utils.formatBreakdownRisk(riskTier))
                 if riskTier ~= nil then
-                    riskElement:setTextColor(RMS_Utils.getValueColorInverted(riskTier, 1, 1, 2, 2, false))
+                    riskText:setTextColor(RMS_Utils.getReverseScaleColor(riskTier, 1, 1, 2, 2, false))
                 else
-                    riskElement:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
+                    riskText:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
                 end
-                valueElement:setTextColor(RMS_Utils.getValueColor(percent, 95, 80, 60, 40, true))
+                valueElement:setTextColor(RMS_Utils.getScaleColor(percent, 95, 80, 60, 40, true))
             else
-                valueElement:setText(RMS_Utils.formatCondition(condition, false))
-                valueElement:setTextColor(RMS_Utils.getConditionColor(condition, false))
-                riskElement:setText(g_i18n:getText("rms_report_state_not_available"))
-                riskElement:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
+                valueElement:setText(RMS_Utils.describeCondition(condition, false))
+                valueElement:setTextColor(RMS_Utils.getConditionTint(condition, false))
+                riskText:setText(g_i18n:getText("rms_sheet_state_not_available"))
+                riskText:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
             end
         end
     end
 
-    self.systemRows[1].parent:invalidateLayout()
+    self.systemGauges[1].parent:invalidateLayout()
 end
 
 ---Paints what the machine still delivers against its factory figures
 function RMS_ReportFrame:renderSpecRows()
-    local isComplete = self.isCompleteInspection
-    local stateTexts = {}
+    local isComplete = self.isFullReport
+    local conditionNames = {}
     for tier, name in ipairs(RMS_Utils.CONDITION_STATE_NAMES) do
-        stateTexts[tier] = g_i18n:getText(RealisticMechanicalSystems.STATES[name])
+        conditionNames[tier] = g_i18n:getText(RealisticMechanicalSystems.STATES[name])
     end
 
     for index, row in ipairs(self.specRows) do
-        local figure = self.vehicleSpecData[index]
+        local figure = self.sheetLines[index]
         row:setVisible(figure ~= nil)
         if figure ~= nil then
             local labelElement, valueElement = row:getDescendantByName("label"), row:getDescendantByName("value")
             local isRead = isComplete or figure.isPublic
-            local valueText = g_i18n:getText("rms_report_state_not_available")
+            local valueText = g_i18n:getText("rms_sheet_state_not_available")
             labelElement:setTextColor(unpack(isRead and RMS_Utils.COLOR.TEXT or RMS_Utils.COLOR.TEXT_DIM))
             if not isRead then
                 valueElement:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
             elseif figure.isConsumption then
                 local percent = math.max(figure.ratio, 0) * 100
                 local limit = RMS_ReportFrame.CONSUMPTION_MAX_PERCENT
-                valueText = formatPercent(percent)
-                valueElement:setTextColor(RMS_Utils.getValueColorInverted(percent, limit, limit, limit, limit, isComplete))
+                valueText = writePercent(percent)
+                valueElement:setTextColor(RMS_Utils.getReverseScaleColor(percent, limit, limit, limit, limit, isComplete))
             else
                 local percent = math.clamp(figure.ratio, 0, 1) * 100
                 local steps = figure.scale or RMS_ReportFrame.SHEET_SCALE
@@ -653,11 +643,11 @@ function RMS_ReportFrame:renderSpecRows()
                 elseif figure.kind == "text" then
                     valueText = g_i18n:getText(figure.textKey)
                 elseif isComplete or figure.isMeasured then
-                    valueText = formatPercent(percent)
+                    valueText = writePercent(percent)
                 else
-                    valueText = RMS_Utils.getValueLabel(percent, steps.IDEAL, steps.HIGH, steps.MID, steps.LOW, unpack(stateTexts))
+                    valueText = RMS_Utils.getScaleLabel(percent, steps.IDEAL, steps.HIGH, steps.MID, steps.LOW, unpack(conditionNames))
                 end
-                valueElement:setTextColor(RMS_Utils.getValueColor(percent, steps.IDEAL, steps.HIGH, steps.MID, steps.LOW,
+                valueElement:setTextColor(RMS_Utils.getScaleColor(percent, steps.IDEAL, steps.HIGH, steps.MID, steps.LOW,
                     isComplete and figure.minPercent == nil))
             end
             RMS_Utils.fitRowText(labelElement, valueElement, g_i18n:getText(figure.key), valueText)
@@ -670,10 +660,10 @@ end
 ---Adds the worn parts of a complete report under the breakdowns
 -- @return integer count number of worn parts added
 function RMS_ReportFrame:addWornPartRows()
-    local color = { RMS_Utils.getValueColorInverted(3, 1, 1, 2, 3, false) }
-    local entries = RMS_Utils.getWornPartEntries(self.vehicle, self.lastReport.conditionData, RMS_Utils.WORN_PARTS_SHOWN)
+    local color = { RMS_Utils.getReverseScaleColor(3, 1, 1, 2, 3, false) }
+    local entries = RMS_Utils.getWornPartEntries(self.vehicle, self.shownEntry.stateThen, RMS_Utils.WORN_PARTS_SHOWN)
     for _, entry in ipairs(entries) do
-        table.insert(self.breakdownsData, { title = entry.title, severity = entry.severity, text = entry.text, color = color })
+        table.insert(self.findingLines, { title = entry.title, severity = entry.severity, text = entry.text, color = color })
     end
     return #entries
 end
@@ -681,9 +671,9 @@ end
 ---Fills one detected breakdown or worn part
 -- @param integer index row
 -- @param table cell cell to fill
-function RMS_ReportFrame:populateBreakdownsCell(index, cell)
+function RMS_ReportFrame:writeFindingCell(index, cell)
     RMS_Utils.applyScrollSpeed(cell)
-    local data = self.breakdownsData[index]
+    local data = self.findingLines[index]
     local stageColor = data.color or (data.isActive == false and RMS_Utils.COLOR.TEXT_DIM or RMS_Utils.COLOR.STAGE[data.stage or 1])
     local severityElement = cell:getAttribute("reportBreakdownsSeverity")
     local hasSeverity = data.severity ~= ""
@@ -708,7 +698,7 @@ end
 ---Fills one recommendation with its prebuilt line
 -- @param integer index row
 -- @param table cell cell to fill
-function RMS_ReportFrame:populateRecommendationsCell(index, cell)
+function RMS_ReportFrame:writeAdviceCell(index, cell)
     RMS_Utils.applyScrollSpeed(cell)
-    cell:getAttribute("reportRecRow"):setText(self.recommendationsData[index])
+    cell:getAttribute("adviceText"):setText(self.adviceLines[index])
 end

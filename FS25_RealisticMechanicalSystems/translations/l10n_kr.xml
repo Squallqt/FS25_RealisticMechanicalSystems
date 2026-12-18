@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="차량"/>
+        <text name="rms_hud_mass_tractor" text="기계"/>
         <text name="rms_hud_mass_towed" text="부착 장비"/>
         <text name="rms_hud_mass_total" text="합계"/>
         <text name="rms_hud_fuel_average" text="평균"/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="자동"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="구동계에 응력이 발생합니다! 접지력이 높은 노면에서 조향하려면 전륜축을 해제하십시오."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="차동 잠금에 부하가 걸리고 있습니다! 잠금을 해제하거나 조향각을 줄이십시오."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="구동계에 무리가 걸립니다! 단단한 땅에서 조향하려면 앞바퀴 구동을 해제하십시오."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="차동 잠금에 무리가 걸립니다! 잠금을 해제하거나 핸들을 덜 돌리십시오."/>
         <text name="rms_drivetrain_warning_parkbrake" text="주차 브레이크가 체결되어 있습니다!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="주차 브레이크가 체결되어 있지 않습니다!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="주차 브레이크를 해제하려면 엔진 시동을 거십시오"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="배터리 차단 스위치"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="용기 운반 또는 보충"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="RMS 설정"/>
-        <text name="rms_settings_admin_required" text="멀티플레이어에서는 RMS 설정을 변경하려면 관리자 권한이 필요합니다."/>
-        <text name="rms_settings_section_service_wear" text="정비 및 마모"/>
-        <text name="rms_settings_section_drivetrain" text="구동계 및 주차 브레이크"/>
-        <text name="rms_workshopOpenHour_label" text="정비소 영업 시작 시간"/>
-        <text name="rms_workshopOpenHour_tooltip" text="정비소의 개점 시간을 설정합니다. 작업은 이 시간부터만 시작됩니다."/>
-        <text name="rms_workshopCloseHour_label" text="정비소 영업 종료 시간"/>
-        <text name="rms_workshopCloseHour_tooltip" text="정비소의 폐점 시간을 설정합니다. 진행 중인 작업은 중단되고 개점 시 재개됩니다."/>
+        <text name="rms_setup_title" text="RMS 설정"/>
+        <text name="rms_setup_admin_required" text="멀티플레이어에서는 관리자만 이 설정을 바꿀 수 있습니다."/>
+        <text name="rms_setup_section_service_wear" text="기계"/>
+        <text name="rms_setup_section_drivetrain" text="구동계 및 주차 브레이크"/>
+        <text name="rms_opensAtHour_label" text="작업장 여는 시각"/>
+        <text name="rms_opensAtHour_tooltip" text="정비소의 개점 시간을 설정합니다. 작업은 이 시간부터만 시작됩니다."/>
+        <text name="rms_closesAtHour_label" text="작업장 닫는 시각"/>
+        <text name="rms_closesAtHour_tooltip" text="정비소의 폐점 시간을 설정합니다. 진행 중인 작업은 중단되고 개점 시 재개됩니다."/>
         <text name="rms_workshopHours_locked" text="이 설정을 사용하려면 24/7 운영하지 않는 정비소가 하나 이상 있어야 합니다."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="판매점 정비소 24/7"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="판매점 정비소를 언제나 열어 둘지 설정합니다."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="이동식 정비소 24/7"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="이동식 정비소를 언제나 이용할 수 있게 할지 설정합니다."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="정비소 제한"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="장비에 따라 이동식 및 소유한 정비소의 작업을 제한할지 설정합니다. 전자 장치에는 정비소 구역에 진단 카트가 필요하며 이동식 정비소는 대규모 분해나 고전압 작업을 하지 않습니다. 유지보수는 항상 가능합니다."/>
-        <text name="rms_ownWorkshopAvailable_label" text="자가 정비소 24/7"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="소유한 정비소를 언제나 열어 둘지 설정합니다."/>
-        <text name="rms_instantInspection_label" text="즉시 점검"/>
-        <text name="rms_instantInspection_tooltip" text="정비소의 검사를 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
+        <text name="rms_dealerIgnoresHours_label" text="대리점 밤낮으로 영업"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="판매점 정비소를 언제나 열어 둘지 설정합니다."/>
+        <text name="rms_mobileIgnoresHours_label" text="이동 정비 밤낮으로 가능"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="이동식 정비소를 언제나 이용할 수 있게 할지 설정합니다."/>
+        <text name="rms_mobileHasLimits_label" text="장비에 따른 작업장 제한"/>
+        <text name="rms_mobileHasLimits_tooltip" text="장비에 따라 이동식 및 소유한 정비소의 작업을 제한할지 설정합니다. 전자 장치에는 정비소 구역에 진단 카트가 필요하며 이동식 정비소는 대규모 분해나 고전압 작업을 하지 않습니다. 유지보수는 항상 가능합니다."/>
+        <text name="rms_ownIgnoresHours_label" text="농장 작업장 밤낮으로 이용"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="소유한 정비소를 언제나 열어 둘지 설정합니다."/>
+        <text name="rms_inspectsAtOnce_label" text="기다림 없는 점검"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="정비소의 검사를 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
         <text name="rms_instantMaintenanceRepair_label" text="즉시 정비 및 수리"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="정비소의 유지보수와 수리를 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
         <text name="rms_instantBodywork_label" text="즉시 도장"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="운전 중인 기계에 디버그 창을 표시할지 설정합니다. %s 키로도 열 수 있습니다. 멀티플레이에서는 관리자만 볼 수 있습니다."/>
         <text name="rms_debugLog_label" text="상세 로그"/>
         <text name="rms_debugLog_tooltip" text="디버그 창을 열지 않고 RMS의 상세 로그를 콘솔에 보낼지 설정합니다. 오류 보고에 첨부할 수 있습니다."/>
-        <text name="rms_serviceInterval_label" text="정비 간격"/>
-        <text name="rms_serviceInterval_tooltip" text="2010년부터 출시된 모델 또는 출시 연도를 알 수 없는 모델의 엔진 오일 교환 간격을 시간으로 설정합니다. 더 오래된 모델은 더 자주 교환합니다.&#10;2000년부터 2009년까지: %s&#10;1980년부터 1999년까지: %s&#10;1960년부터 1979년까지: %s&#10;1960년 이전: %s"/>
-        <text name="rms_vehicleLifespan_label" text="차량 수명"/>
-        <text name="rms_vehicleLifespan_tooltip" text="차량 상태가 0%에 도달하는 작동 시간을 설정합니다. 이 시간에 가까워질수록 작동 안정성과 가치가 떨어집니다. 변경은 그 시점부터 적용되며 차량 상태는 유지되고 가치만 다시 계산됩니다."/>
+        <text name="rms_serviceSpacing_label" text="정비 간격"/>
+        <text name="rms_serviceSpacing_tooltip" text="2010년부터 출시된 모델 또는 출시 연도를 알 수 없는 모델의 엔진 오일 교환 간격을 시간으로 설정합니다. 더 오래된 모델은 더 자주 교환합니다.&#10;2000년부터 2009년까지: %s&#10;1980년부터 1999년까지: %s&#10;1960년부터 1979년까지: %s&#10;1960년 이전: %s"/>
+        <text name="rms_machineLife_label" text="기계 한 대의 수명"/>
+        <text name="rms_machineLife_tooltip" text="기계 상태가 0%에 도달하는 작동 시간을 설정합니다. 이 시간에 가까워질수록 작동 안정성과 가치가 떨어집니다. 변경은 그 시점부터 적용되며 기계 상태는 유지되고 가치만 다시 계산됩니다."/>
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="배기 연기가 실제 엔진 상태를 따를지 설정합니다. 공기가 부족하면 검은색, 오일이 타면 파란색, 연료가 타지 않고 나오면 흰색이며 부하가 걸리면 더 진해집니다. 오래된 기계는 최신 기계보다 훨씬 많은 연기를 냅니다."/>
         <text name="rms_drivetrainEnabled_label" text="4WD / 차동 잠금 관리"/>
         <text name="rms_drivetrainEnabled_tooltip" text="트랙터의 전륜축과 차동 잠금을 수동으로 조작할지 설정합니다. 이 옵션은 Enhanced Vehicle의 차동 제어를 대체합니다. 제어를 돌려주려면 이 옵션을 끈 뒤 해당 모드의 메뉴에서 차동 기능을 다시 켜십시오."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="주차 브레이크"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="관리 대상 차량에 주차 브레이크를 적용할지 설정합니다. 최신 CVT 또는 Powershift 차량은 자동, 나머지는 전용 키로 조작합니다. Enhanced Vehicle의 주차 브레이크를 대체합니다. 돌려주려면 이 옵션을 끈 뒤 해당 모드 메뉴에서 주차 브레이크를 다시 켜십시오."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="관리 대상 기계에 주차 브레이크를 적용할지 설정합니다. 최신 CVT 또는 Powershift 기계는 자동, 나머지는 전용 키로 조작합니다. Enhanced Vehicle의 주차 브레이크를 대체합니다. 돌려주려면 이 옵션을 끈 뒤 해당 모드 메뉴에서 주차 브레이크를 다시 켜십시오."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="정비소"/>
-        <text name="rms_ws_tab_summary" text="요약"/>
-        <text name="rms_ws_tab_diagnostic" text="진단 및 견적"/>
-        <text name="rms_ws_tab_interventions" text="작업"/>
-        <text name="rms_ws_tab_record" text="기술 기록"/>
-        <text name="rms_ws_section_alerts" text="경고 및 우선순위"/>
-        <text name="rms_ws_section_fluids" text="유체"/>
-        <text name="rms_ws_section_breakdowns" text="알려진 고장"/>
-        <text name="rms_ws_section_quote" text="수리 견적"/>
-        <text name="rms_ws_section_choose_intervention" text="작업 선택"/>
-        <text name="rms_ws_section_work_order" text="정비 작업 지시서"/>
-        <text name="rms_ws_section_recap" text="요약 정보"/>
-        <text name="rms_ws_section_history" text="이력"/>
-        <text name="rms_ws_label_last_check" text="최근 점검"/>
-        <text name="rms_ws_reading_outdated" text="재점검 필요"/>
-        <text name="rms_ws_label_committed_cost" text="확정 비용"/>
-        <text name="rms_ws_label_finish_time" text="완료 예정"/>
-        <text name="rms_ws_label_total_estimate" text="예상 합계"/>
-        <text name="rms_ws_button_configure_repair" text="수리 설정"/>
-        <text name="rms_ws_info_inspection_reveals" text="점검으로 다른 고장을 확인할 수 있습니다."/>
-        <text name="rms_ws_status_ready_title" text="정비소 준비 완료"/>
-        <text name="rms_ws_status_ready_hint" text="작업을 선택하십시오. 옵션, 부품 및 가격은 시작 전에 확정됩니다."/>
-        <text name="rms_ws_status_closed_hint" text="작업은 %s부터 %s까지 접수됩니다."/>
-        <text name="rms_ws_label_value" text="차량 가치"/>
-        <text name="rms_ws_label_age" text="차령"/>
-        <text name="rms_ws_label_operating_hours" text="가동 시간"/>
+        <text name="rms_garage_header_title" text="정비소"/>
+        <text name="rms_garage_tab_summary" text="요약"/>
+        <text name="rms_garage_tab_diagnostic" text="진단 및 견적"/>
+        <text name="rms_garage_tab_interventions" text="작업"/>
+        <text name="rms_garage_tab_record" text="기술 기록"/>
+        <text name="rms_garage_section_alerts" text="경고 및 우선순위"/>
+        <text name="rms_garage_section_fluids" text="유체"/>
+        <text name="rms_garage_section_breakdowns" text="알려진 고장"/>
+        <text name="rms_garage_section_quote" text="수리 견적"/>
+        <text name="rms_garage_section_choose_intervention" text="작업 선택"/>
+        <text name="rms_garage_section_work_order" text="정비 작업 지시서"/>
+        <text name="rms_garage_section_recap" text="요약 정보"/>
+        <text name="rms_garage_section_history" text="이력"/>
+        <text name="rms_garage_label_last_check" text="최근 점검"/>
+        <text name="rms_garage_reading_outdated" text="재점검 필요"/>
+        <text name="rms_garage_label_committed_cost" text="확정 비용"/>
+        <text name="rms_garage_label_finish_time" text="예상 종료"/>
+        <text name="rms_garage_label_total_estimate" text="예상 합계"/>
+        <text name="rms_garage_button_configure_repair" text="수리 설정"/>
+        <text name="rms_garage_info_inspection_reveals" text="점검으로 다른 고장을 찾을 수 있습니다."/>
+        <text name="rms_garage_status_ready_title" text="정비소 준비 완료"/>
+        <text name="rms_garage_status_ready_hint" text="작업을 선택하십시오. 옵션, 부품 및 가격은 시작 전에 확정됩니다."/>
+        <text name="rms_garage_status_closed_hint" text="작업은 %s부터 %s까지 접수됩니다."/>
+        <text name="rms_garage_label_value" text="차량 가치"/>
+        <text name="rms_garage_label_age" text="차령"/>
+        <text name="rms_garage_label_operating_hours" text="가동 시간"/>
         <text name="rms_odometer_label" text="주행 거리"/>
         <text name="rms_odometer_not_recorded" text="기록 없음"/>
-        <text name="rms_ws_label_service" text="정비"/>
-        <text name="rms_ws_label_condition" text="상태"/>
-        <text name="rms_ws_label_reliability" text="작동 안정성"/>
+        <text name="rms_garage_label_service" text="정비"/>
+        <text name="rms_garage_label_condition" text="상태"/>
+        <text name="rms_garage_label_reliability" text="작동 안정성"/>
         <text name="rms_reliability_average" text="보통"/>
         <text name="rms_reliability_fair" text="양호"/>
         <text name="rms_reliability_good" text="좋음"/>
         <text name="rms_reliability_very_good" text="매우 좋음"/>
-        <text name="rms_ws_label_service_access" text="정비 편의성"/>
+        <text name="rms_garage_label_service_access" text="정비 편의성"/>
         <text name="rms_service_access_easy" text="쉬움"/>
         <text name="rms_service_access_average" text="보통"/>
         <text name="rms_service_access_demanding" text="까다로움"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="세심한 정비"/>
         <text name="rms_owner_care_irregular" text="불규칙한 정비"/>
         <text name="rms_owner_care_neglected" text="소홀한 정비"/>
-        <text name="rms_ws_label_maintenance_count" text="완료된 정비"/>
-        <text name="rms_ws_label_overhaul_count" text="완료된 오버홀"/>
-        <text name="rms_ws_label_maintenance_log" text="정비 기록"/>
-        <text name="rms_ws_label_last_maintenance" text="최근 정비"/>
-        <text name="rms_ws_task_inspection" text="점검"/>
-        <text name="rms_ws_task_overhaul" text="오버홀"/>
-        <text name="rms_ws_info_no_breakdowns" text="확인된 고장이 없습니다. 점검으로 차량이 아직 드러내지 않은 고장을 확인합니다."/>
-        <text name="rms_ws_info_warning_unidentified" text="경고등 점등: 확인할 고장이 있습니다. 점검으로 확인한 뒤 수리할 수 있습니다."/>
-        <text name="rms_ws_faults_none_title" text="확인된 고장 없음"/>
-        <text name="rms_ws_faults_none_hint" text="점검으로 차량이 아직 드러내지 않은 고장을 확인합니다."/>
-        <text name="rms_ws_faults_warning_title" text="확인할 고장 있음"/>
-        <text name="rms_ws_faults_warning_hint" text="경고등이 켜져 있습니다. 점검으로 고장을 확인한 뒤 수리할 수 있습니다."/>
-        <text name="rms_ws_reason_repair_unselected" text="선택한 고장이 없습니다. 진단 및 견적에서 수리할 고장을 선택하십시오."/>
-        <text name="rms_ws_reason_overhaul_none" text="기계 오버홀은 시스템 하나 또는 차량 전체를 새것과 같은 상태로 만듭니다. 이 차량은 이미 새것과 같습니다."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="이동식 정비소에서는 도장을 하지 않습니다. 대리점에서 합니다."/>
-        <text name="rms_ws_reason_refill_dealer" text="유체 보충은 대리점에서만 합니다. 다른 곳에서는 용기로 보충합니다."/>
+        <text name="rms_garage_label_maintenance_count" text="완료된 정비"/>
+        <text name="rms_garage_label_overhaul_count" text="완료된 오버홀"/>
+        <text name="rms_garage_label_maintenance_log" text="정비 수첩"/>
+        <text name="rms_garage_label_last_maintenance" text="최근 정비"/>
+        <text name="rms_garage_task_inspection" text="점검"/>
+        <text name="rms_garage_task_overhaul" text="오버홀"/>
+        <text name="rms_garage_info_no_breakdowns" text="알려진 고장이 없습니다. 점검으로 아직 드러나지 않은 고장을 찾을 수 있습니다."/>
+        <text name="rms_garage_info_warning_unidentified" text="경고등이 켜져 있습니다. 점검으로 어떤 고장인지 알 수 있습니다. 그다음 수리할 수 있습니다."/>
+        <text name="rms_garage_faults_none_title" text="알려진 고장 없음"/>
+        <text name="rms_garage_faults_none_hint" text="점검으로 아직 드러나지 않은 고장을 찾을 수 있습니다."/>
+        <text name="rms_garage_faults_warning_title" text="확인할 고장 있음"/>
+        <text name="rms_garage_faults_warning_hint" text="경고등이 켜져 있습니다. 점검으로 어떤 고장인지 알 수 있습니다. 그다음 수리할 수 있습니다."/>
+        <text name="rms_garage_reason_repair_unselected" text="선택한 고장이 없습니다. 진단 및 견적에서 수리할 고장을 선택하십시오."/>
+        <text name="rms_garage_reason_overhaul_none" text="기계 오버홀은 시스템 하나 또는 차량 전체를 새것과 같은 상태로 만듭니다. 이 차량은 이미 새것과 같습니다."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="이동식 정비소에서는 도장을 하지 않습니다. 대리점에서 합니다."/>
+        <text name="rms_garage_reason_refill_dealer" text="유체 보충은 대리점에서만 합니다. 다른 곳에서는 용기로 보충합니다."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. 장비를 갖춘 정비소를 이용하세요."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="진단 장비가 실린 진단 카트를 정비소 구역에 두세요. 진단 카트: 상점의 정비 카테고리."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="카트의 진단 장비가 다른 기계에 연결됨"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="분해 또는 전문 공구 필요"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="고전압 자격 정비사 필요"/>
-        <text name="rms_ws_status_in_progress_format" text="%s 진행 중 (완료 예정: %s)"/>
-        <text name="rms_ws_status_open" text="정비소 영업 중"/>
-        <text name="rms_ws_status_closed" text="정비소가 닫혀 있습니다"/>
-        <text name="rms_ws_action_inspection" text="점검"/>
-        <text name="rms_ws_action_maintenance" text="정비"/>
-        <text name="rms_ws_action_repair" text="수리"/>
-        <text name="rms_ws_action_overhaul" text="오버홀"/>
-        <text name="rms_ws_action_refill" text="보충"/>
-        <text name="rms_ws_action_choice_inspection" text="차량 점검"/>
-        <text name="rms_ws_action_choice_maintenance" text="정기 정비"/>
-        <text name="rms_ws_action_choice_repair" text="고장 수리"/>
-        <text name="rms_ws_action_choice_overhaul" text="기계 오버홀"/>
-        <text name="rms_ws_action_choice_refill" text="유체 보충"/>
-        <text name="rms_ws_action_choice_bodywork" text="차량 도장"/>
-        <text name="rms_ws_action_choice_remap" text="엔진 맵핑"/>
-        <text name="rms_ws_action_cancel_service" text="작업 취소"/>
-        <text name="rms_ws_age_unit" text="개월"/>
-        <text name="rms_ws_no_last_report_message" text="아직 보고서가 없습니다"/>
-        <text name="rms_ws_no_log_empty_message" text="기록이 비어 있습니다"/>
-        <text name="rms_ws_cancel_confirm_title" text="%s을(를) 취소하시겠습니까?"/>
-        <text name="rms_ws_cancel_confirm_text" text="현재 진행 상황이 그대로 저장됩니다. 비용은 환불되지 않습니다."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, 예상 종료: %s"/>
+        <text name="rms_garage_status_open" text="지금 열려 있음"/>
+        <text name="rms_garage_status_closed" text="지금 닫혀 있음"/>
+        <text name="rms_garage_action_inspection" text="점검"/>
+        <text name="rms_garage_action_maintenance" text="정비"/>
+        <text name="rms_garage_action_repair" text="수리"/>
+        <text name="rms_garage_action_overhaul" text="오버홀"/>
+        <text name="rms_garage_action_refill" text="보충"/>
+        <text name="rms_garage_action_choice_inspection" text="기계 점검"/>
+        <text name="rms_garage_action_choice_maintenance" text="기계 정비"/>
+        <text name="rms_garage_action_choice_repair" text="고장 수리"/>
+        <text name="rms_garage_action_choice_overhaul" text="기계 오버홀"/>
+        <text name="rms_garage_action_choice_refill" text="유체 보충"/>
+        <text name="rms_garage_action_choice_bodywork" text="기계 도장"/>
+        <text name="rms_garage_action_choice_remap" text="엔진 맵핑"/>
+        <text name="rms_garage_action_cancel_service" text="작업 멈추기"/>
+        <text name="rms_garage_age_unit" text="개월"/>
+        <text name="rms_garage_no_last_report_message" text="지금까지 보고서 없음"/>
+        <text name="rms_garage_no_log_empty_message" text="아직 적힌 내용 없음"/>
+        <text name="rms_garage_cancel_confirm_title" text="진행 중인 작업을 멈출까요? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="끝난 수리와 장착된 부품은 그대로 남습니다. 멈춘 정비는 처음부터 다시 해야 합니다. 돈은 돌려받지 못합니다."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="정비 기록"/>
-        <text name="rms_log_recorded_interventions_title" text="기록된 작업"/>
-        <text name="rms_log_last_intervention_title" text="최근 작업"/>
-        <text name="rms_log_total_cost_title" text="총 비용"/>
-        <text name="rms_log_total_breakdowns_count_title" text="수리된 고장"/>
-        <text name="rms_log_type" text="작업 유형"/>
-        <text name="rms_log_cost_per_month_title" text="월간 비용"/>
-        <text name="rms_log_cost_per_hour_title" text="가동 시간당 비용"/>
-        <text name="rms_log_invoice_title" text="청구 내역"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="정비소 정액 요금"/>
-        <text name="rms_log_invoice_filters" text="필터"/>
-        <text name="rms_log_cancelled_desc" text="작업 취소됨"/>
-        <text name="rms_log_ownership_months_title" text="보유 기간"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="평균 고장 간격"/>
-        <text name="rms_log_average_maintenance_interval_title" text="평균 정비 간격"/>
-        <text name="rms_log_performed" text="작업 완료: %s (%s)"/>
-        <text name="rms_log_price" text="비용"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="고장 없음"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="감지된 고장: %s"/>
-        <text name="rms_log_repair_desc_generic" text="수리"/>
-        <text name="rms_log_date" text="날짜"/>
-        <text name="rms_log_description" text="설명"/>
-        <text name="rms_log_button_show_report" text="보고서 보기"/>
-        <text name="rms_log_empty" text="기록이 없습니다"/>
+        <text name="rms_record_header_title" text="정비 수첩"/>
+        <text name="rms_record_recorded_interventions_title" text="기록된 작업"/>
+        <text name="rms_record_last_intervention_title" text="최근 작업"/>
+        <text name="rms_record_total_cost_title" text="총 비용"/>
+        <text name="rms_record_total_breakdowns_count_title" text="수리된 고장"/>
+        <text name="rms_record_type" text="작업 종류"/>
+        <text name="rms_record_cost_per_month_title" text="한 달 지출"/>
+        <text name="rms_record_cost_per_hour_title" text="가동 시간당 비용"/>
+        <text name="rms_record_invoice_title" text="청구 내역"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="정비소 정액 요금"/>
+        <text name="rms_record_invoice_filters" text="필터"/>
+        <text name="rms_record_cancelled_desc" text="끝나기 전에 멈춘 작업"/>
+        <text name="rms_record_ownership_months_title" text="농장에 온 지"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="고장 한 번마다"/>
+        <text name="rms_record_average_maintenance_interval_title" text="정비 한 번마다"/>
+        <text name="rms_record_performed" text="작업 완료: %s (%s)"/>
+        <text name="rms_record_price" text="비용"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="찾은 고장 없음"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="찾은 고장: %s"/>
+        <text name="rms_record_repair_desc_generic" text="수리"/>
+        <text name="rms_record_date" text="날짜"/>
+        <text name="rms_record_description" text="설명"/>
+        <text name="rms_record_button_show_report" text="보고서 읽기"/>
+        <text name="rms_record_empty" text="아직 적힌 내용 없음"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="요소수 잔량 매우 부족: 엔진 출력이 제한됩니다. 요소수를 보충하십시오."/>
         <text name="rms_adblue_empty_derate_message" text="요소수 탱크가 비었습니다: 엔진 출력이 크게 제한됩니다. 요소수를 보충하십시오."/>
-        <text name="rms_breakdown_at_progress_message" text="진행 중"/>
+        <text name="rms_garage_under_way_message" text="진행 중"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="경고! 엔진 과열 중."/>
-        <text name="rms_spec_overheat_transmission_message" text="경고! 변속기 과열 중."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="경고! 유압유 과열 중."/>
+        <text name="rms_machine_overheat_engine_message" text="엔진이 너무 뜨겁습니다. 가속 페달을 늦추세요."/>
+        <text name="rms_machine_overheat_transmission_message" text="변속기가 너무 뜨겁습니다. 가속 페달을 늦추세요."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="유압유가 너무 뜨겁습니다. 식을 때까지 기다리십시오."/>
         <text name="rms_start_overcranked_message" text="시동 모터 과다 사용: 시동을 중단하고 시동 모터를 식히십시오."/>
         <text name="rms_pto_shaft_bent_message" text="PTO 축 각도 과다: 조향을 줄이거나 PTO를 해제하십시오."/>
-        <text name="rms_spec_overhaul_partial" text="선택"/>
-        <text name="rms_spec_overhaul_standard" text="표준"/>
-        <text name="rms_spec_overhaul_full" text="차량 전체"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="이번 달"/>
-        <text name="rms_spec_tomorrow_at" text="내일 "/>
-        <text name="rms_spec_never" text="없음"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="모레 "/>
-        <text name="rms_spec_day_s" text="일"/>
-        <text name="rms_spec_day_one" text="일"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s %s"/>
-        <text name="rms_spec_in_days_at" text="{days}일 후 "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="문제 감지: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="문제 없음"/>
-        <text name="rms_spec_inspection_visual" text="육안"/>
-        <text name="rms_spec_inspection_standard" text="표준"/>
-        <text name="rms_spec_inspection_complete" text="종합"/>
-        <text name="rms_spec_hour_s" text="시간"/>
-        <text name="rms_spec_hour_one" text="시간"/>
-        <text name="rms_spec_minute_s" text="분"/>
-        <text name="rms_spec_minute_one" text="분"/>
-        <text name="rms_spec_months_ago_unit" text="개월 전"/>
-        <text name="rms_spec_month_ago_one" text="개월 전"/>
-        <text name="rms_spec_months_ago_format" text="%s %s"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="최근 정비 %s %s"/>
-        <text name="rms_shop_last_maintenance_this_month" text="최근 정비 이번 달"/>
+        <text name="rms_machine_overhaul_partial" text="선택"/>
+        <text name="rms_machine_overhaul_standard" text="표준"/>
+        <text name="rms_machine_overhaul_full" text="차량 전체"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="이번 달"/>
+        <text name="rms_machine_tomorrow_at" text="내일 "/>
+        <text name="rms_machine_never" text="없음"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="모레 "/>
+        <text name="rms_machine_day_s" text="일"/>
+        <text name="rms_machine_day_one" text="일"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s %s"/>
+        <text name="rms_machine_in_days_at" text="{days}일 후 "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="찾은 고장: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="찾은 고장 없음"/>
+        <text name="rms_machine_inspection_visual" text="육안"/>
+        <text name="rms_machine_inspection_standard" text="표준"/>
+        <text name="rms_machine_inspection_complete" text="종합"/>
+        <text name="rms_machine_hour_s" text="시간"/>
+        <text name="rms_machine_hour_one" text="시간"/>
+        <text name="rms_machine_minute_s" text="분"/>
+        <text name="rms_machine_minute_one" text="분"/>
+        <text name="rms_machine_months_ago_unit" text="개월 전"/>
+        <text name="rms_machine_month_ago_one" text="개월 전"/>
+        <text name="rms_machine_months_ago_format" text="%s %s"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="%s %s 정비함"/>
+        <text name="rms_shop_last_maintenance_this_month" text="이번 달에 정비함"/>
         <text name="rms_shop_last_maintenance_never" text="정비 이력 없음"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s %s 가동 전"/>
-        <text name="rms_spec_work_under_hour_ago" text="1 h 미만 가동 전"/>
-        <text name="rms_spec_maintenance_complete_notification" text="작업 완료: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="작업 취소: %s"/>
-        <text name="rms_spec_maintenance_level" text="%s 정비"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s (%s까지)"/>
-        <text name="rms_spec_workshop_dealer" text="대리점"/>
-        <text name="rms_spec_workshop_own" text="자가"/>
-        <text name="rms_spec_workshop_mobile" text="이동식"/>
-        <text name="rms_spec_system_engine" text="엔진"/>
-        <text name="rms_spec_system_electrical" text="전기 시스템"/>
-        <text name="rms_spec_system_transmission" text="변속기"/>
-        <text name="rms_spec_system_hydraulics" text="유압"/>
-        <text name="rms_spec_system_cooling" text="열 제거 시스템"/>
-        <text name="rms_spec_system_chassis" text="섀시"/>
-        <text name="rms_spec_system_fuel" text="연료 시스템"/>
-        <text name="rms_spec_system_pto" text="PTO"/>
-        <text name="rms_spec_system_harvest" text="수확"/>
-        <text name="rms_spec_system_electric_motor" text="전기 모터"/>
-        <text name="rms_spec_system_traction_battery" text="구동 배터리"/>
-        <text name="rms_spec_state_ready" text="준비됨"/>
-        <text name="rms_spec_state_repair" text="수리"/>
-        <text name="rms_spec_state_refill" text="보충"/>
-        <text name="rms_spec_state_recommended" text="권장됨"/>
-        <text name="rms_spec_state_due_soon" text="기한 임박"/>
-        <text name="rms_spec_state_inspection" text="점검"/>
-        <text name="rms_spec_state_maintenance" text="정비"/>
-        <text name="rms_spec_state_overhaul" text="오버홀"/>
-        <text name="rms_spec_state_bodywork" text="도장"/>
-        <text name="rms_spec_state_remap" text="엔진 맵핑"/>
-        <text name="rms_spec_state_overdue" text="기한 지남"/>
-        <text name="rms_spec_state_up_to_date" text="완료"/>
-        <text name="rms_spec_state_bad" text="나쁨"/>
-        <text name="rms_spec_state_excellent" text="최상"/>
-        <text name="rms_spec_state_good" text="양호"/>
-        <text name="rms_spec_state_fair" text="보통"/>
-        <text name="rms_spec_state_terrible" text="최악"/>
-        <text name="rms_spec_state_unknown" text="알 수 없음"/>
-        <text name="rms_spec_part_types_used" text="중고"/>
-        <text name="rms_spec_part_types_aftermarket" text="애프터마켓"/>
-        <text name="rms_spec_part_types_oem" text="순정"/>
-        <text name="rms_spec_consumable_types_used" text="경제형"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="애프터마켓"/>
-        <text name="rms_spec_consumable_types_oem" text="순정"/>
-        <text name="rms_spec_repair_type_fix" text="임시 수리"/>
-        <text name="rms_spec_repair_type_replacement" text="표준"/>
-        <text name="rms_spec_repair_type_advanced" text="정밀 수리"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s %s 가동 전"/>
+        <text name="rms_machine_work_under_hour_ago" text="1 h 미만 가동 전"/>
+        <text name="rms_machine_maintenance_complete_notification" text="작업 완료: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="멈춘 작업: %s"/>
+        <text name="rms_machine_maintenance_level" text="%s 정비"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s (%s까지)"/>
+        <text name="rms_machine_workshop_dealer" text="대리점"/>
+        <text name="rms_machine_workshop_own" text="자가"/>
+        <text name="rms_machine_workshop_mobile" text="이동식"/>
+        <text name="rms_machine_system_engine" text="엔진"/>
+        <text name="rms_machine_system_electrical" text="전기 시스템"/>
+        <text name="rms_machine_system_transmission" text="변속기"/>
+        <text name="rms_machine_system_hydraulics" text="유압"/>
+        <text name="rms_machine_system_cooling" text="열 제거 시스템"/>
+        <text name="rms_machine_system_chassis" text="섀시"/>
+        <text name="rms_machine_system_fuel" text="연료 시스템"/>
+        <text name="rms_machine_system_pto" text="PTO"/>
+        <text name="rms_machine_system_harvest" text="수확"/>
+        <text name="rms_machine_system_electric_motor" text="전기 모터"/>
+        <text name="rms_machine_system_traction_battery" text="구동 배터리"/>
+        <text name="rms_machine_state_ready" text="준비됨"/>
+        <text name="rms_machine_state_repair" text="수리"/>
+        <text name="rms_machine_state_refill" text="보충"/>
+        <text name="rms_machine_state_recommended" text="권장됨"/>
+        <text name="rms_machine_state_due_soon" text="기한 임박"/>
+        <text name="rms_machine_state_inspection" text="점검"/>
+        <text name="rms_machine_state_maintenance" text="정비"/>
+        <text name="rms_machine_state_overhaul" text="오버홀"/>
+        <text name="rms_machine_state_bodywork" text="도장"/>
+        <text name="rms_machine_state_remap" text="엔진 맵핑"/>
+        <text name="rms_machine_state_overdue" text="기한 지남"/>
+        <text name="rms_machine_state_up_to_date" text="완료"/>
+        <text name="rms_machine_state_bad" text="나쁨"/>
+        <text name="rms_machine_state_excellent" text="최상"/>
+        <text name="rms_machine_state_good" text="양호"/>
+        <text name="rms_machine_state_fair" text="보통"/>
+        <text name="rms_machine_state_terrible" text="매우 나쁨"/>
+        <text name="rms_machine_state_unknown" text="알 수 없음"/>
+        <text name="rms_machine_part_types_used" text="중고"/>
+        <text name="rms_machine_part_types_aftermarket" text="애프터마켓"/>
+        <text name="rms_machine_part_types_oem" text="순정"/>
+        <text name="rms_machine_consumable_types_used" text="경제형"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="애프터마켓"/>
+        <text name="rms_machine_consumable_types_oem" text="순정"/>
+        <text name="rms_machine_repair_type_fix" text="임시 수리"/>
+        <text name="rms_machine_repair_type_replacement" text="표준"/>
+        <text name="rms_machine_repair_type_advanced" text="정밀 수리"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="점검 유형"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="정비 수준"/>
-        <text name="rms_option_menu_option_one_title_repair" text="수리 방식"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="오버홀 범위"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="소모품 품질"/>
-        <text name="rms_option_menu_option_two_title_repair" text="교체 부품 품질"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="오버홀 대상 시스템"/>
-        <text name="rms_option_menu_price_text" text="가격"/>
-        <text name="rms_option_menu_warranty_repair_text" text="보증 수리"/>
-        <text name="rms_option_menu_lease_service_text" text="임대 비용에 포함"/>
-        <text name="rms_option_menu_duration_text" text="소요 시간"/>
-        <text name="rms_option_menu_duration_instant" text="즉시"/>
-        <text name="rms_option_menu_start_text" text="시작"/>
+        <text name="rms_order_option_one_title_inspection" text="점검 범위"/>
+        <text name="rms_order_option_one_title_maintenance" text="정비 범위"/>
+        <text name="rms_order_option_one_title_repair" text="수리 방식"/>
+        <text name="rms_order_option_one_title_overhaul" text="오버홀 범위"/>
+        <text name="rms_order_option_two_title_maintenance" text="소모품 등급"/>
+        <text name="rms_order_option_two_title_repair" text="부품 등급"/>
+        <text name="rms_order_option_two_title_overhaul" text="오버홀 대상 시스템"/>
+        <text name="rms_order_price_text" text="가격"/>
+        <text name="rms_order_warranty_repair_text" text="보증 수리"/>
+        <text name="rms_order_lease_service_text" text="임대 비용에 포함"/>
+        <text name="rms_order_duration_text" text="소요 시간"/>
+        <text name="rms_order_duration_instant" text="즉시"/>
+        <text name="rms_order_start_text" text="시작"/>
         <text name="rms_service_months" text="%s개월"/>
         <text name="rms_service_either" text="%s 또는 %s"/>
         <text name="rms_service_month" text="%s개월"/>
-        <text name="rms_service_calendar_due" text="달력 기준 기한 도달"/>
+        <text name="rms_service_calendar_due" text="이번 달에 할 일"/>
         <text name="rms_service_late" text="%s 초과"/>
         <text name="rms_service_program_estimated" text="추정 정비 일정"/>
-        <text name="rms_ws_levels_recommended_for" text="이 기계에 권장됨"/>
-        <text name="rms_ws_levels_interval" text="%s마다"/>
-        <text name="rms_ws_levels_every_service" text="매 정비마다"/>
-        <text name="rms_ws_levels_one_service_in" text="%d회에 1회"/>
-        <text name="rms_ws_levels_duration" text="%s시간 %s분"/>
-        <text name="rms_ws_levels_duration_hours" text="%s시간"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s분"/>
-        <text name="rms_ws_levels_drain" text="교환"/>
-        <text name="rms_ws_levels_top_up" text="보충"/>
-        <text name="rms_ws_levels_blown" text="불어냄"/>
-        <text name="rms_ws_levels_new" text="새것"/>
-        <text name="rms_ws_levels_new_plural" text="새것"/>
-        <text name="rms_ws_levels_new_adblue" text="새것 + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="필터"/>
-        <text name="rms_ws_levels_filters_all" text="오일, 연료, 유압"/>
-        <text name="rms_ws_levels_filters_engine" text="오일, 연료"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="오일, 연료, 변속기, 유압"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="오일, 연료, 변속기"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="유압"/>
-        <text name="rms_ws_levels_checks" text="조정 및 점검"/>
-        <text name="rms_ws_levels_checks_detail" text="밸브, 인젝터, 온도 조절 밸브"/>
-        <text name="rms_ws_levels_checks_done" text="실시"/>
-        <text name="rms_ws_levels_fault_search" text="고장 탐색"/>
-        <text name="rms_ws_levels_fault_search_detail" text="눈에 보이는 것과 고장 코드"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="눈에 보이는 것, 고장 코드 제외"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="눈에 보이는 것과 전기 회로"/>
-        <text name="rms_ws_levels_visual_codes" text="육안 및 코드"/>
-        <text name="rms_ws_levels_visual" text="육안"/>
-        <text name="rms_ws_levels_visual_circuits" text="육안 및 회로"/>
-        <text name="rms_ws_quote_included" text="포함"/>
-        <text name="rms_ws_levels_every_level" text="모든 단계: 라디에이터 청소와 그리스 주입."/>
-        <text name="rms_ws_quality_part_wear" text="부품 마모"/>
-        <text name="rms_ws_quality_factory_kept" text="공장 보증 유지"/>
-        <text name="rms_ws_quality_factory_lost" text="공장 보증 상실"/>
-        <text name="rms_ws_quality_filters_sound" text="결함 없는 필터"/>
-        <text name="rms_ws_quality_filter_sometimes" text="필터 때때로 결함"/>
-        <text name="rms_ws_quality_filter_often" text="필터 결함 더 자주"/>
-        <text name="rms_ws_quality_reference" text="기준 가격"/>
-        <text name="rms_ws_quality_donor" text="%d h 기계에서 분리"/>
-        <text name="rms_ws_quality_donors" text="%d~%d h 기계에서 분리"/>
-        <text name="rms_ws_quality_new_part" text="새 부품"/>
-        <text name="rms_ws_quality_used_warranty" text="3개월 보증"/>
-        <text name="rms_ws_quality_partial_warranty" text="일부 보증"/>
-        <text name="rms_ws_quality_no_warranty" text="보증 없음"/>
-        <text name="rms_ws_quality_oem_warranty" text="12개월 보증"/>
-        <text name="rms_ws_quality_factory_warranty" text="공장 보증"/>
-        <text name="rms_ws_quality_part_warranty" text="보증 %d개월 남음"/>
-        <text name="rms_ws_quality_delta" text="순정 대비 %s"/>
-        <text name="rms_ws_repair_row_faults" text="처리하는 고장"/>
-        <text name="rms_ws_repair_row_faults_detail" text="선택한 고장 중"/>
-        <text name="rms_ws_repair_faults_all" text="전체"/>
-        <text name="rms_ws_table_count" text="%s/%s"/>
-        <text name="rms_ws_repair_row_fault" text="고장"/>
-        <text name="rms_ws_repair_row_fault_detail" text="작업 후"/>
-        <text name="rms_ws_repair_fault_returns" text="재발"/>
-        <text name="rms_ws_repair_fault_removed" text="제거"/>
-        <text name="rms_ws_repair_row_part" text="고장 부품"/>
-        <text name="rms_ws_repair_row_part_detail" text="고장의 원인"/>
-        <text name="rms_ws_repair_part_replaced" text="교체"/>
-        <text name="rms_ws_repair_row_quality" text="부품 품질"/>
-        <text name="rms_ws_repair_row_quality_detail" text="아래 카드에서 선택"/>
-        <text name="rms_ws_repair_quality_choice" text="선택 가능"/>
-        <text name="rms_ws_warranty_title" text="보증"/>
-        <text name="rms_ws_quote_warranty_label" text="보증:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="공장 보증:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="부품 보증:"/>
-        <text name="rms_ws_quote_warranty_covered" text="적용"/>
-        <text name="rms_ws_quote_warranty_used" text="부품만 적용"/>
-        <text name="rms_ws_quote_warranty_expired" text="만료"/>
-        <text name="rms_ws_quote_warranty_own" text="자가 정비소에서는 미적용"/>
-        <text name="rms_ws_quote_warranty_lease" text="임대 차량은 미적용"/>
-        <text name="rms_ws_quote_warranty_remapped" text="상실, 엔진 맵핑됨"/>
-        <text name="rms_ws_quote_warranty_refused" text="거부, %s"/>
-        <text name="rms_ws_warranty_covered" text="적용"/>
-        <text name="rms_ws_warranty_not_covered" text="미적용"/>
-        <text name="rms_ws_warranty_terms" text="공장: %d개월 또는 %s h"/>
-        <text name="rms_ws_warranty_refused" text="거부: %s"/>
-        <text name="rms_ws_badge_warranty" text="보증"/>
+        <text name="rms_garage_levels_recommended_for" text="이 기계에 권장됨"/>
+        <text name="rms_garage_levels_interval" text="%s마다"/>
+        <text name="rms_garage_levels_every_service" text="매 정비마다"/>
+        <text name="rms_garage_levels_one_service_in" text="%d회에 1회"/>
+        <text name="rms_garage_levels_duration" text="%s시간 %s분"/>
+        <text name="rms_garage_levels_duration_hours" text="%s시간"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s분"/>
+        <text name="rms_garage_levels_drain" text="교환"/>
+        <text name="rms_garage_levels_top_up" text="보충"/>
+        <text name="rms_garage_levels_blown" text="불어냄"/>
+        <text name="rms_garage_levels_new" text="새것"/>
+        <text name="rms_garage_levels_new_plural" text="새것"/>
+        <text name="rms_garage_levels_new_adblue" text="새것 + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="필터"/>
+        <text name="rms_garage_levels_filters_all" text="오일, 연료, 유압"/>
+        <text name="rms_garage_levels_filters_engine" text="오일, 연료"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="오일, 연료, 변속기, 유압"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="오일, 연료, 변속기"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="유압"/>
+        <text name="rms_garage_levels_checks" text="조정 및 점검"/>
+        <text name="rms_garage_levels_checks_detail" text="밸브, 인젝터, 온도 조절 밸브"/>
+        <text name="rms_garage_levels_checks_done" text="실시"/>
+        <text name="rms_garage_levels_fault_search" text="고장 탐색"/>
+        <text name="rms_garage_levels_fault_search_detail" text="눈에 보이는 것과 고장 코드"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="눈에 보이는 것, 고장 코드 제외"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="눈에 보이는 것과 전기 회로"/>
+        <text name="rms_garage_levels_visual_codes" text="육안 및 코드"/>
+        <text name="rms_garage_levels_visual" text="육안"/>
+        <text name="rms_garage_levels_visual_circuits" text="육안 및 회로"/>
+        <text name="rms_garage_quote_included" text="포함"/>
+        <text name="rms_garage_levels_every_level" text="모든 단계: 라디에이터 청소와 그리스 주입."/>
+        <text name="rms_garage_quality_part_wear" text="부품 마모"/>
+        <text name="rms_garage_quality_factory_kept" text="공장 보증 유지"/>
+        <text name="rms_garage_quality_factory_lost" text="공장 보증 상실"/>
+        <text name="rms_garage_quality_filters_sound" text="결함 없는 필터"/>
+        <text name="rms_garage_quality_filter_sometimes" text="필터 때때로 결함"/>
+        <text name="rms_garage_quality_filter_often" text="필터 결함 더 자주"/>
+        <text name="rms_garage_quality_reference" text="기준 가격"/>
+        <text name="rms_garage_quality_donor" text="%d h 기계에서 분리"/>
+        <text name="rms_garage_quality_donors" text="%d~%d h 기계에서 분리"/>
+        <text name="rms_garage_quality_new_part" text="새 부품"/>
+        <text name="rms_garage_quality_used_warranty" text="3개월 보증"/>
+        <text name="rms_garage_quality_partial_warranty" text="일부 보증"/>
+        <text name="rms_garage_quality_no_warranty" text="보증 없음"/>
+        <text name="rms_garage_quality_oem_warranty" text="12개월 보증"/>
+        <text name="rms_garage_quality_factory_warranty" text="공장 보증"/>
+        <text name="rms_garage_quality_part_warranty" text="보증 %d개월 남음"/>
+        <text name="rms_garage_quality_delta" text="순정 대비 %s"/>
+        <text name="rms_garage_repair_row_faults" text="처리하는 고장"/>
+        <text name="rms_garage_repair_row_faults_detail" text="선택한 고장 중"/>
+        <text name="rms_garage_repair_faults_all" text="전체"/>
+        <text name="rms_garage_table_count" text="%s/%s"/>
+        <text name="rms_garage_repair_row_fault" text="고장"/>
+        <text name="rms_garage_repair_row_fault_detail" text="작업 후"/>
+        <text name="rms_garage_repair_fault_returns" text="재발"/>
+        <text name="rms_garage_repair_fault_removed" text="제거"/>
+        <text name="rms_garage_repair_row_part" text="고장 부품"/>
+        <text name="rms_garage_repair_row_part_detail" text="고장의 원인"/>
+        <text name="rms_garage_repair_part_replaced" text="교체"/>
+        <text name="rms_garage_repair_row_quality" text="부품 품질"/>
+        <text name="rms_garage_repair_row_quality_detail" text="아래 카드에서 선택"/>
+        <text name="rms_garage_repair_quality_choice" text="선택 가능"/>
+        <text name="rms_garage_warranty_title" text="보증"/>
+        <text name="rms_garage_quote_warranty_label" text="보증:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="공장 보증:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="부품 보증:"/>
+        <text name="rms_garage_quote_warranty_covered" text="적용"/>
+        <text name="rms_garage_quote_warranty_used" text="부품만 적용"/>
+        <text name="rms_garage_quote_warranty_expired" text="만료"/>
+        <text name="rms_garage_quote_warranty_own" text="자가 정비소에서는 미적용"/>
+        <text name="rms_garage_quote_warranty_lease" text="임대 차량은 미적용"/>
+        <text name="rms_garage_quote_warranty_remapped" text="상실, 엔진 맵핑됨"/>
+        <text name="rms_garage_quote_warranty_refused" text="거부, %s"/>
+        <text name="rms_garage_warranty_covered" text="적용"/>
+        <text name="rms_garage_warranty_not_covered" text="미적용"/>
+        <text name="rms_garage_warranty_terms" text="공장: %d개월 또는 %s h"/>
+        <text name="rms_garage_warranty_refused" text="거부: %s"/>
+        <text name="rms_garage_badge_warranty" text="보증"/>
         <text name="rms_warranty_base" text="%d개월 또는 %s h (포함)"/>
         <text name="rms_warranty_extension" text="%d개월 또는 %s h"/>
         <text name="rms_warranty_partial" text="부분 적용"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="중고 부품"/>
         <text name="rms_warranty_imposed" text="순정 부품으로 표준 수리"/>
         <text name="rms_warranty_partial_imposed" text="보증 고장은 순정 부품으로 표준 수리"/>
-        <text name="rms_ws_overhaul_row_systems" text="처리하는 시스템"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="복원"/>
-        <text name="rms_ws_overhaul_systems_one" text="선택"/>
-        <text name="rms_ws_overhaul_systems_all" text="전체"/>
-        <text name="rms_ws_overhaul_systems_count" text="시스템 %d개"/>
-        <text name="rms_ws_overhaul_note_renewed" text="회색으로 표시된 시스템은 이미 새것과 같습니다."/>
-        <text name="rms_ws_overhaul_row_condition" text="오버홀 후 상태"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="모든 부품 신품"/>
-        <text name="rms_ws_overhaul_row_faults" text="고장"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="확인 여부와 무관"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="수리"/>
-        <text name="rms_ws_overhaul_row_fluids" text="유체"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="배출 후 보충"/>
-        <text name="rms_ws_overhaul_fluids_all" text="전체"/>
-        <text name="rms_ws_overhaul_fluids_own" text="해당 회로"/>
-        <text name="rms_ws_overhaul_filters_both" text="연료 및 유압"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="연료"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="연료, 변속기 및 유압"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="연료 및 변속기"/>
-        <text name="rms_ws_paint_row_extent" text="보수하는 손상"/>
-        <text name="rms_ws_paint_row_extent_detail" text="손상된 도장 비율"/>
-        <text name="rms_ws_paint_extent_up_to" text="%s까지"/>
-        <text name="rms_ws_paint_extent_all" text="전체"/>
-        <text name="rms_ws_paint_row_colors" text="색상"/>
-        <text name="rms_ws_paint_row_colors_detail" text="이 차량에 제공되는 색상"/>
-        <text name="rms_ws_paint_colors_kept" text="유지"/>
-        <text name="rms_ws_paint_colors_choice" text="선택 가능"/>
-        <text name="rms_ws_paint_row_workshop" text="정비소"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="작업 장소"/>
-        <text name="rms_ws_inspection_mechanical" text="기계적 고장"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="육안 점검 및 기능 시험"/>
-        <text name="rms_ws_inspection_electronic" text="전자 장치 고장"/>
-        <text name="rms_ws_inspection_electronic_detail" text="진단기로 읽은 고장 코드"/>
-        <text name="rms_ws_inspection_electrical" text="전기 장치 고장"/>
-        <text name="rms_ws_inspection_electrical_detail" text="멀티미터로 점검한 회로"/>
-        <text name="rms_ws_inspection_dormant" text="잠재 결함"/>
-        <text name="rms_ws_inspection_dormant_detail" text="불량 부품, 임시 수리"/>
-        <text name="rms_ws_inspection_report" text="보고서"/>
-        <text name="rms_ws_inspection_report_detail" text="기계 및 각 시스템의 상태"/>
-        <text name="rms_ws_inspection_risk_detail" text="시험 및 측정 결과 기준"/>
-        <text name="rms_ws_inspection_ratings" text="등급 평가"/>
-        <text name="rms_ws_inspection_measures" text="측정값"/>
-        <text name="rms_ws_inspection_assessed" text="산정"/>
-        <text name="rms_ws_inspection_maintenance_note" text="정비는 눈에 보이는 것과 점검하는 항목만 확인합니다."/>
-        <text name="rms_ws_quote_title" text="견적 내역"/>
-        <text name="rms_ws_quote_empty_title" text="견적이 여기에 표시됩니다"/>
-        <text name="rms_ws_quote_empty_text" text="목록에서 작업을 선택하세요"/>
-        <text name="rms_ws_quote_empty_title_refused" text="아직 견적이 없습니다"/>
-        <text name="rms_ws_quote_empty_text_refused" text="목록에서 다른 작업을 선택하세요"/>
-        <text name="rms_ws_repair_row_around" text="주변 부품"/>
-        <text name="rms_ws_repair_row_around_detail" text="오버홀 및 마모 부품"/>
-        <text name="rms_ws_repair_around_count" text="%d개 교체"/>
-        <text name="rms_ws_repair_around_none" text="없음"/>
-        <text name="rms_ws_quote_labour" text="공임 · %s시간"/>
-        <text name="rms_ws_quote_call_out" text="출장비"/>
-        <text name="rms_ws_quote_parts_fault" text="고장 부품 · %s"/>
-        <text name="rms_ws_quote_preventive" text="예방 교체 · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="엔진 오버홀 · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="실린더 헤드 오버홀 · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="마모 부품 · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="공장 보증"/>
-        <text name="rms_ws_quote_cover_part" text="부품 보증"/>
-        <text name="rms_ws_quote_cover_used" text="중고 부품 보증"/>
-        <text name="rms_ws_quote_cover_full" text="공임 및 부품 보증 적용"/>
-        <text name="rms_ws_quote_cover_part_only" text="부품만 적용, 공임은 유료"/>
-        <text name="rms_ws_quote_filters" text="필터 · %s"/>
-        <text name="rms_ws_diag_worn_title" text="마모 부품 · 최근 정밀 점검"/>
-        <text name="rms_ws_quote_oil_filter" text="오일 필터"/>
+        <text name="rms_garage_overhaul_row_systems" text="처리하는 시스템"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="복원"/>
+        <text name="rms_garage_overhaul_systems_one" text="선택"/>
+        <text name="rms_garage_overhaul_systems_all" text="전체"/>
+        <text name="rms_garage_overhaul_systems_count" text="시스템 %d개"/>
+        <text name="rms_garage_overhaul_note_renewed" text="회색으로 표시된 시스템은 이미 새것과 같습니다."/>
+        <text name="rms_garage_overhaul_row_condition" text="오버홀 후 상태"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="모든 부품 신품"/>
+        <text name="rms_garage_overhaul_row_faults" text="고장"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="확인 여부와 무관"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="수리"/>
+        <text name="rms_garage_overhaul_row_fluids" text="유체"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="배출 후 보충"/>
+        <text name="rms_garage_overhaul_fluids_all" text="전체"/>
+        <text name="rms_garage_overhaul_fluids_own" text="해당 회로"/>
+        <text name="rms_garage_overhaul_filters_both" text="연료 및 유압"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="연료"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="연료, 변속기 및 유압"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="연료 및 변속기"/>
+        <text name="rms_garage_paint_row_extent" text="보수하는 손상"/>
+        <text name="rms_garage_paint_row_extent_detail" text="손상된 도장 비율"/>
+        <text name="rms_garage_paint_extent_up_to" text="%s까지"/>
+        <text name="rms_garage_paint_extent_all" text="전체"/>
+        <text name="rms_garage_paint_row_colors" text="색상"/>
+        <text name="rms_garage_paint_row_colors_detail" text="이 기계에 제공되는 색상"/>
+        <text name="rms_garage_paint_colors_kept" text="유지"/>
+        <text name="rms_garage_paint_colors_choice" text="선택 가능"/>
+        <text name="rms_garage_paint_row_workshop" text="정비소"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="작업 장소"/>
+        <text name="rms_garage_inspection_mechanical" text="기계적 고장"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="육안 점검 및 기능 시험"/>
+        <text name="rms_garage_inspection_electronic" text="전자 장치 고장"/>
+        <text name="rms_garage_inspection_electronic_detail" text="진단기로 읽은 고장 코드"/>
+        <text name="rms_garage_inspection_electrical" text="전기 장치 고장"/>
+        <text name="rms_garage_inspection_electrical_detail" text="멀티미터로 점검한 회로"/>
+        <text name="rms_garage_inspection_dormant" text="숨은 결함"/>
+        <text name="rms_garage_inspection_dormant_detail" text="불량 부품, 임시 수리"/>
+        <text name="rms_garage_inspection_report" text="보고서"/>
+        <text name="rms_garage_inspection_report_detail" text="기계 및 각 시스템의 상태"/>
+        <text name="rms_garage_inspection_risk_detail" text="시험 및 측정 결과 기준"/>
+        <text name="rms_garage_inspection_ratings" text="등급 평가"/>
+        <text name="rms_garage_inspection_measures" text="측정값"/>
+        <text name="rms_garage_inspection_assessed" text="산정"/>
+        <text name="rms_garage_inspection_maintenance_note" text="정비는 눈에 보이는 것과 점검하는 항목만 확인합니다."/>
+        <text name="rms_garage_quote_title" text="견적 내역"/>
+        <text name="rms_garage_quote_empty_title" text="견적이 여기에 표시됩니다"/>
+        <text name="rms_garage_quote_empty_text" text="목록에서 작업을 선택하세요"/>
+        <text name="rms_garage_quote_empty_title_refused" text="아직 견적이 없습니다"/>
+        <text name="rms_garage_quote_empty_text_refused" text="목록에서 다른 작업을 선택하세요"/>
+        <text name="rms_garage_repair_row_around" text="주변 부품"/>
+        <text name="rms_garage_repair_row_around_detail" text="오버홀 및 마모 부품"/>
+        <text name="rms_garage_repair_around_count" text="%d개 교체"/>
+        <text name="rms_garage_repair_around_none" text="없음"/>
+        <text name="rms_garage_quote_labour" text="공임 · %s시간"/>
+        <text name="rms_garage_quote_call_out" text="출장비"/>
+        <text name="rms_garage_quote_parts_fault" text="고장 부품 · %s"/>
+        <text name="rms_garage_quote_preventive" text="예방 교체 · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="엔진 오버홀 · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="실린더 헤드 오버홀 · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="마모 부품 · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="공장 보증"/>
+        <text name="rms_garage_quote_cover_part" text="부품 보증"/>
+        <text name="rms_garage_quote_cover_used" text="중고 부품 보증"/>
+        <text name="rms_garage_quote_cover_full" text="공임 및 부품 보증 적용"/>
+        <text name="rms_garage_quote_cover_part_only" text="부품만 적용, 공임은 유료"/>
+        <text name="rms_garage_quote_filters" text="필터 · %s"/>
+        <text name="rms_garage_diag_worn_title" text="마모 부품 · 최근 정밀 점검"/>
+        <text name="rms_garage_quote_oil_filter" text="오일 필터"/>
         <text name="rms_bodywork_touchup" text="도장 보수"/>
         <text name="rms_bodywork_full" text="전체 재도장"/>
-        <text name="rms_bodywork_colors_title" text="차량 색상"/>
+        <text name="rms_bodywork_colors_title" text="기계 색상"/>
         <text name="rms_bodywork_wear" text="도장 손상"/>
         <text name="rms_bodywork_unavailable" text="이용 불가"/>
-        <text name="rms_bodywork_ineligible" text="이 차량 또는 정비소에서는 이용할 수 없습니다"/>
+        <text name="rms_bodywork_ineligible" text="이 기계는 다시 도장할 수 없습니다"/>
         <text name="rms_bodywork_no_wear" text="수리할 도장 손상이 없습니다"/>
         <text name="rms_bodywork_wear_limit" text="도장 손상이 30% 이하일 때 보수할 수 있습니다"/>
-        <text name="rms_bodywork_no_colors" text="이 차량에는 선택 가능한 색상이 없습니다. 현재 색상이 유지됩니다."/>
+        <text name="rms_bodywork_no_colors" text="이 기계에는 다른 색상이 없습니다. 지금 색상이 그대로 유지됩니다."/>
         <text name="rms_bodywork_dealer_only" text="전체 재도장은 대리점에서 합니다"/>
         <text name="rms_remap_option" text="맵핑"/>
         <text name="rms_remap_restore" text="순정 복원"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="순정 소프트웨어로 보증은 복구되지 않습니다"/>
         <text name="rms_remap_free" text="무료"/>
         <text name="rms_remap_unavailable" text="엔진 맵핑 불가"/>
-        <text name="rms_ws_overhaul_unavailable" text="오버홀 불가"/>
+        <text name="rms_garage_overhaul_unavailable" text="오버홀 불가"/>
         <text name="rms_remap_refusal_top" text="이미 라인업 최고 출력 엔진입니다. 그 이상은 농장이나 이동식 정비소의 튜너만 가능합니다."/>
         <text name="rms_remap_refusal_restore_tuner" text="튜너가 맵핑했습니다. 순정 복원은 농장이나 이동식 정비소에서 합니다."/>
         <text name="rms_remap_refusal_restore_dealer" text="판매점이 맵핑했습니다. 순정 복원은 판매점에서 합니다."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="임대 기계는 맵핑할 수 없습니다."/>
         <text name="rms_remap_refusal_not_eligible" text="이 엔진에는 맵핑할 제어 장치가 없습니다."/>
         <text name="rms_remap_confirm_title" text="엔진을 맵핑하시겠습니까?"/>
-        <text name="rms_remap_confirm_format" text="%s 기계를 %s 동안 사용할 수 없습니다."/>
+        <text name="rms_remap_confirm_format" text="%s: %s 동안 정지합니다."/>
         <text name="rms_remap_confirm_warranty" text="보증은 영구적으로 상실되며 순정으로 복원해도 돌아오지 않습니다."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="점검 보고서"/>
-        <text name="rms_report_vehicle_specs_title" text="차량 제원"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="최대 발전기 전류"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="배터리 충전량"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="배터리 용량"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="보조 배터리 충전량"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="24V 배터리 충전량"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="보조 배터리 용량"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="24V 배터리 용량"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="구동 배터리 용량"/>
-        <text name="rms_report_detected_breakdowns_title" text="발견된 고장"/>
-        <text name="rms_report_breakdowns_worn_title" text="고장 및 마모된 부품"/>
-        <text name="rms_report_no_breakdowns_worn" text="고장이나 마모된 부품 없음"/>
-        <text name="rms_report_worn_part_risk" text="위험 ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · 조정: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · 정비소에서 예방 교체"/>
-        <text name="rms_report_overall_assessment_title" text="전반적인 상태 평가"/>
-        <text name="rms_report_recommendations_title" text="결론 및 권장 사항"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="발생 중인 고장이 감지되었습니다. 모든 고장에 대한 표준 수리를 권장합니다."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="결함 있는 소모품이 발견되었습니다. 소모품을 교체하려면 정비를 다시 수행하십시오."/>
-        <text name="rms_report_recommendation_defective_parts" text="결함 있는 교체 부품이 발견됨: %s. 갑작스러운 고장을 방지하기 위해 예방적 교체를 권장합니다."/>
-        <text name="rms_report_recommendation_quick_fix" text="임시 수리가 감지되었습니다: %s. 가능한 한 빨리 표준 부품으로 교체하는 것이 좋습니다."/>
-        <text name="rms_report_recommendation_service_due" text="정비 시기가 다가오고 있습니다. 정비를 준비하십시오."/>
-        <text name="rms_report_recommendation_service_urgent" text="정비 주기가 지났습니다. 지체 없이 정비를 수행하십시오."/>
-        <text name="rms_report_recommendation_system_overhaul" text="이 시스템에서 심각한 열화가 감지되었습니다: %s. 이 시스템의 오버홀을 수행하십시오."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="이 시스템의 고장 위험이 증가했습니다: %s. %s 정비에서 다시 조정하여 위험을 줄입니다."/>
-        <text name="rms_report_recommendation_overhaul" text="주요 구성품의 열화가 감지되었습니다. 오버홀을 수행하십시오."/>
-        <text name="rms_report_recommendation_operating_conditions" text="기계가 정상보다 빨리 마모되었습니다. 이 보고서에서 원인을 확인하십시오."/>
-        <text name="rms_report_recommendation_all_ok" text="특별한 권장 사항이 없습니다. 차량이 정상 운행 가능한 상태입니다."/>
-        <text name="rms_report_state_not_available" text="해당 없음"/>
-        <text name="rms_report_risk_low" text="낮음"/>
-        <text name="rms_report_risk_moderate" text="보통"/>
-        <text name="rms_report_risk_high" text="높음"/>
-        <text name="rms_report_system_condition_title" text="시스템 상태"/>
-        <text name="rms_report_breakdown_risk_title" text="고장 위험"/>
-        <text name="rms_report_wear_title" text="정상 대비 마모"/>
-        <text name="rms_report_wear_normal" text="정상"/>
-        <text name="rms_report_wear_no_cause" text="확연한 원인 없음"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="견인 과부하"/>
-        <text name="rms_report_wear_heavy_lift" text="중량물 들어 올리기"/>
-        <text name="rms_report_wear_hydraulic_use" text="유압 사용"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="차가운 유압유"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="유압유 과열"/>
-        <text name="rms_report_wear_vibration" text="진동"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="유압 필터 막힘"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="연료 필터 막힘"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="변속기 필터 막힘"/>
-        <text name="rms_report_wear_braking" text="고하중 제동"/>
-        <text name="rms_report_wear_terrain_impact" text="지형 충격"/>
-        <text name="rms_report_wear_cold_fuel" text="차가운 연료"/>
-        <text name="rms_report_wear_full_injection" text="전부하 분사"/>
-        <text name="rms_report_wear_deep_discharge" text="배터리 과방전"/>
-        <text name="rms_report_wear_battery_heat" text="배터리 과열"/>
-        <text name="rms_report_wear_lubrication" text="그리스 주입 지연"/>
-        <text name="rms_report_wear_pto_overload" text="PTO 과부하"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="PTO 축 각도"/>
-        <text name="rms_report_wear_harvest_overload" text="수확 과부하"/>
-        <text name="rms_report_wear_harvest_flow" text="곡물 유량 과다"/>
-        <text name="rms_report_wear_harvest_straw" text="초퍼 과부하"/>
-        <text name="rms_report_wear_harvest_stones" text="돌"/>
-        <text name="rms_report_wear_harvest_rice" text="벼 수확"/>
-        <text name="rms_report_wear_harvest_wet" text="습한 작물"/>
-        <text name="rms_report_wear_header_starts" text="헤더 시동 횟수"/>
-        <text name="rms_report_wear_service_overdue" text="정비 주기 초과"/>
-        <text name="rms_report_wear_engine_overload" text="엔진 과부하"/>
-        <text name="rms_report_wear_cold_engine" text="차가운 엔진"/>
-        <text name="rms_report_wear_engine_overheat" text="엔진 과열"/>
-        <text name="rms_report_wear_lugging" text="저회전 고부하 운전"/>
-        <text name="rms_report_wear_drivetrain_windup" text="구동계 응력"/>
-        <text name="rms_report_wear_cold_oil" text="차가운 변속기 오일"/>
-        <text name="rms_report_wear_transmission_overheat" text="변속기 과열"/>
-        <text name="rms_report_wear_wet_weather" text="습한 날씨"/>
-        <text name="rms_report_wear_starter_heat" text="시동 모터 과열"/>
-        <text name="rms_report_wear_steering" text="정지 상태 조향"/>
-        <text name="rms_report_wear_park_brake" text="주차 브레이크"/>
-        <text name="rms_report_wear_low_fuel" text="연료 부족"/>
-        <text name="rms_report_wear_pto_engagement" text="PTO 연결"/>
-        <text name="rms_report_component_title" text="부품"/>
-        <text name="rms_report_system_condition_transmission" text="변속기"/>
-        <text name="rms_report_system_condition_power" text="현재 출력"/>
-        <text name="rms_report_system_condition_brakes" text="브레이크 효율"/>
-        <text name="rms_report_system_condition_cooling" text="열 제거 효율"/>
-        <text name="rms_report_system_condition_consumption" text="연료 소비량"/>
-        <text name="rms_report_system_condition_energy_consumption" text="전력 소비량"/>
-        <text name="rms_report_system_condition_hydraulic" text="유압 효율"/>
-        <text name="rms_report_transmission_slipping" text="미끄러짐"/>
-        <text name="rms_report_transmission_shifting_impaired" text="변속 성능 저하"/>
-        <text name="rms_report_transmission_shift_delay" text="변속 지연"/>
-        <text name="rms_report_transmission_gear_rejection" text="기어 이탈"/>
-        <text name="rms_report_transmission_cvt_slipping" text="구동력 전달 불량"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="변속비 제한"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="불규칙한 구동력 전달"/>
-        <text name="rms_report_transmission_failed" text="고장"/>
+        <text name="rms_sheet_header_title" text="작업장 점검 결과"/>
+        <text name="rms_sheet_vehicle_specs_title" text="기계 정보"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="최대 발전기 전류"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="배터리 충전량"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="배터리 용량"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="보조 배터리 충전량"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="24V 배터리 충전량"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="보조 배터리 용량"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="24V 배터리 용량"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="구동 배터리 용량"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="찾은 고장"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="고장 및 마모된 부품"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="고장이나 마모된 부품 없음"/>
+        <text name="rms_sheet_worn_part_risk" text="위험 ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · 조정: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · 정비소에서 예방 교체"/>
+        <text name="rms_sheet_overall_assessment_title" text="기계의 전반적인 상태"/>
+        <text name="rms_sheet_recommendations_title" text="조언"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="고장이 기다리고 있습니다. 부품을 교체하여 모두 고치세요."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="장착된 필터 하나에 결함이 있습니다. 정비를 다시 맡겨 교체하세요."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="망가지기 전에 바꿀 장착 부품: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="임시로 고침, 부품을 교체하여 다시 할 것: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="정비 시기가 다가오고 있습니다. 정비를 준비하십시오."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="정비를 이미 했어야 합니다. 더는 미루지 마세요."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="너무 낡아 오버홀할 시스템: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="이 시스템의 고장 위험이 증가했습니다: %s. %s 정비에서 다시 조정하여 위험을 줄입니다."/>
+        <text name="rms_sheet_recommendation_overhaul" text="기계가 전체적으로 낡았습니다. 오버홀을 맡기세요."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="기계가 정상보다 빨리 마모되었습니다. 이 보고서에서 원인을 확인하십시오."/>
+        <text name="rms_sheet_recommendation_all_ok" text="할 일이 없습니다. 기계는 일할 준비가 되었습니다."/>
+        <text name="rms_sheet_state_not_available" text="해당 없음"/>
+        <text name="rms_sheet_risk_low" text="낮음"/>
+        <text name="rms_sheet_risk_moderate" text="보통"/>
+        <text name="rms_sheet_risk_high" text="높음"/>
+        <text name="rms_sheet_system_condition_title" text="시스템별 상태"/>
+        <text name="rms_sheet_breakdown_risk_title" text="위험"/>
+        <text name="rms_sheet_wear_title" text="정상 대비 마모"/>
+        <text name="rms_sheet_wear_normal" text="정상"/>
+        <text name="rms_sheet_wear_no_cause" text="확연한 원인 없음"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="견인 과부하"/>
+        <text name="rms_sheet_wear_heavy_lift" text="중량물 들어 올리기"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="유압 사용"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="차가운 유압유"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="유압유 과열"/>
+        <text name="rms_sheet_wear_vibration" text="진동"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="유압 필터 막힘"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="연료 필터 막힘"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="변속기 필터 막힘"/>
+        <text name="rms_sheet_wear_braking" text="고하중 제동"/>
+        <text name="rms_sheet_wear_terrain_impact" text="지형 충격"/>
+        <text name="rms_sheet_wear_cold_fuel" text="차가운 연료"/>
+        <text name="rms_sheet_wear_full_injection" text="전부하 분사"/>
+        <text name="rms_sheet_wear_deep_discharge" text="배터리 과방전"/>
+        <text name="rms_sheet_wear_battery_heat" text="배터리 과열"/>
+        <text name="rms_sheet_wear_lubrication" text="그리스 주입 지연"/>
+        <text name="rms_sheet_wear_pto_overload" text="PTO 과부하"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="PTO 축 각도"/>
+        <text name="rms_sheet_wear_harvest_overload" text="수확 과부하"/>
+        <text name="rms_sheet_wear_harvest_flow" text="곡물 유량 과다"/>
+        <text name="rms_sheet_wear_harvest_straw" text="초퍼 과부하"/>
+        <text name="rms_sheet_wear_harvest_stones" text="돌"/>
+        <text name="rms_sheet_wear_harvest_rice" text="벼 수확"/>
+        <text name="rms_sheet_wear_harvest_wet" text="습한 작물"/>
+        <text name="rms_sheet_wear_header_starts" text="헤더 시동 횟수"/>
+        <text name="rms_sheet_wear_service_overdue" text="정비 지연"/>
+        <text name="rms_sheet_wear_engine_overload" text="엔진 과부하"/>
+        <text name="rms_sheet_wear_cold_engine" text="차가운 엔진"/>
+        <text name="rms_sheet_wear_engine_overheat" text="엔진 과열"/>
+        <text name="rms_sheet_wear_lugging" text="저회전 고부하 운전"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="단단한 땅에서 잠금 또는 4WD"/>
+        <text name="rms_sheet_wear_cold_oil" text="차가운 변속기 오일"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="변속기 과열"/>
+        <text name="rms_sheet_wear_wet_weather" text="습한 날씨"/>
+        <text name="rms_sheet_wear_starter_heat" text="시동 모터 과열"/>
+        <text name="rms_sheet_wear_steering" text="멈춘 채 핸들 돌리기"/>
+        <text name="rms_sheet_wear_park_brake" text="주차 브레이크"/>
+        <text name="rms_sheet_wear_low_fuel" text="연료 부족"/>
+        <text name="rms_sheet_wear_pto_engagement" text="PTO 클러치"/>
+        <text name="rms_sheet_component_title" text="부품"/>
+        <text name="rms_sheet_system_condition_transmission" text="변속기"/>
+        <text name="rms_sheet_system_condition_power" text="쓸 수 있는 출력"/>
+        <text name="rms_sheet_system_condition_brakes" text="제동"/>
+        <text name="rms_sheet_system_condition_cooling" text="열 제거"/>
+        <text name="rms_sheet_system_condition_consumption" text="연료 소비량"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="전력 소비량"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="유압"/>
+        <text name="rms_sheet_transmission_slipping" text="미끄러짐"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="잘 안 들어가는 기어"/>
+        <text name="rms_sheet_transmission_shift_delay" text="늦은 변속"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="기어 이탈"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="미끄러짐"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="속도 저하"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="충격"/>
+        <text name="rms_sheet_transmission_failed" text="고장"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="그리스 건"/>
-        <text name="rms_grease_gun_no_vehicle" text="그리스 주입 범위 내에 차량이 없습니다"/>
-        <text name="rms_grease_gun_function" text="기계의 그리스 주입구에 그리스를 주입합니다. 그리스 카트리지로 채웁니다."/>
-        <text name="rms_grease_gun_action" text="그리스 주입"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s은(는) 이미 그리스가 주입되었습니다"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s은(는) 그리스 주입이 필요하지 않습니다"/>
-        <text name="rms_grease_gun_load" text="카트리지 장착"/>
-        <text name="rms_grease_gun_empty" text="그리스 건이 비었습니다: 카트리지 장착"/>
-        <text name="rms_grease_gun_not_empty" text="그리스 건에 그리스가 남아 있습니다"/>
-        <text name="rms_grease_gun_points" text="남은 그리스 주입구: %d"/>
+        <text name="rms_greaser_name" text="그리스 건"/>
+        <text name="rms_greaser_no_vehicle" text="그리스 건 끝에 기계가 없음"/>
+        <text name="rms_greaser_function" text="기계의 그리스 주입구에 그리스를 주입합니다. 그리스 카트리지로 채웁니다."/>
+        <text name="rms_greaser_action" text="그리스 주입"/>
+        <text name="rms_greaser_already_lubricated" text="%s: 이미 그리스 주입 완료"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: 그리스를 칠 곳 없음"/>
+        <text name="rms_greaser_load" text="카트리지 장착"/>
+        <text name="rms_greaser_empty" text="그리스 건이 비었습니다: 카트리지 장착"/>
+        <text name="rms_greaser_not_empty" text="그리스 건에 그리스가 남아 있습니다"/>
+        <text name="rms_greaser_points" text="그리스 주입이 필요한 주입구: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="그리스 카트리지"/>
         <text name="rms_grease_cartridge_function" text="그리스 건을 채웁니다. 건을 손에 들고 카트리지 앞에 서십시오."/>
         <text name="rms_grease_cartridge_count" text="카트리지 수"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="에어 블로워"/>
-        <text name="rms_air_blower_no_vehicle" text="청소 범위 내에 차량이 없습니다"/>
-        <text name="rms_air_blower_function" text="라디에이터 및 에어 필터 청소에 사용됩니다"/>
-        <text name="rms_air_blower_action" text="라디에이터 및 에어 필터 청소."/>
-        <text name="rms_air_blower_action_radiator" text="라디에이터 청소."/>
-        <text name="rms_air_blower_action_air_filter" text="에어 필터 청소."/>
-        <text name="rms_air_blower_action_short" text="에어 청소"/>
-        <text name="rms_air_blower_already_clean" text="%s: 라디에이터 및 에어 필터가 이미 깨끗합니다"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: 라디에이터는 깨끗합니다. 에어 필터는 불어내도 더 이상 깨끗해지지 않습니다. 정비소는 %s 정비부터 필터를 교체합니다"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s은(는) 청소가 필요하지 않습니다"/>
-        <text name="rms_jumper_cables_name" text="점프 케이블"/>
-        <text name="rms_jumper_cables_function" text="두 배터리를 연결하여 배터리가 방전된 차량을 시동하는 데 사용됩니다"/>
+        <text name="rms_blower_name" text="에어 블로워"/>
+        <text name="rms_blower_no_vehicle" text="블로워 앞에 기계가 없음"/>
+        <text name="rms_blower_function" text="라디에이터와 에어 필터의 먼지를 불어 냅니다"/>
+        <text name="rms_blower_action" text="라디에이터 및 에어 필터 청소."/>
+        <text name="rms_blower_action_radiator" text="라디에이터 청소."/>
+        <text name="rms_blower_action_air_filter" text="에어 필터 청소."/>
+        <text name="rms_blower_action_short" text="에어 청소"/>
+        <text name="rms_blower_already_clean" text="%s: 라디에이터 및 에어 필터가 이미 깨끗합니다"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: 라디에이터가 깨끗합니다. 에어 필터가 너무 더럽습니다. 불어내는 것으로는 더 이상 부족합니다. 정비소는 %s 정비부터 필터를 교체합니다"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: 불어 낼 것 없음"/>
+        <text name="rms_cables_name" text="점프 케이블"/>
+        <text name="rms_cables_function" text="두 배터리를 이어 방전된 기계의 시동을 겁니다"/>
         <text name="rms_tow_bar_name" text="견인 바"/>
-        <text name="rms_tow_bar_function" text="견인 바는 고장 난 차량을 견인하는 데 사용됩니다."/>
-        <text name="rms_jumper_cables_action" text="점프 케이블"/>
-        <text name="rms_jumper_cables_connect" text="케이블 연결"/>
-        <text name="rms_jumper_cables_disconnect" text="케이블 분리"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="한 차량이 움직이기 시작하여 점프 케이블이 자동으로 분리되었습니다"/>
-        <text name="rms_jumper_cables_connected" text="점프 케이블이 %s에 연결되었습니다"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="점프 케이블을 연결하기에 적합하지 않은 차량입니다"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s와(과) %s 사이가 너무 멉니다"/>
-        <text name="rms_jumper_cables_reach" text="점프 케이블 %.1f m 남음"/>
-        <text name="rms_jumper_cables_electric_donor" text="전기 차량으로는 내연기관 차량을 점프 시동할 수 없습니다"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="12 V 차량은 24 V 차량과 연결할 수 없습니다"/>
-        <text name="rms_jumper_cables_both_already_connected" text="점프 케이블이 이미 %s와(과) %s에 연결되어 있습니다"/>
-        <text name="rms_jumper_cables_disconnected" text="점프 케이블이 %s에서 분리되었습니다"/>
+        <text name="rms_tow_bar_function" text="고장 난 기계를 견인하는 데 사용합니다."/>
+        <text name="rms_cables_action" text="점프 케이블"/>
+        <text name="rms_cables_connect" text="케이블 연결"/>
+        <text name="rms_cables_disconnect" text="케이블 분리"/>
+        <text name="rms_cables_auto_disconnected" text="기계가 움직여 케이블이 빠졌음"/>
+        <text name="rms_cables_connected" text="집게를 물림: %s"/>
+        <text name="rms_cables_impossible_to_connect" text="이 기계에는 케이블을 물릴 수 없음"/>
+        <text name="rms_cables_is_too_far" text="%s, %s 사이에 케이블이 짧음"/>
+        <text name="rms_cables_reach" text="점프 케이블 %.1f m 남음"/>
+        <text name="rms_cables_electric_donor" text="전기 기계로는 내연기관 시동을 걸 수 없습니다"/>
+        <text name="rms_cables_voltage_mismatch" text="12 V 기계는 24 V 기계에 연결하지 않습니다"/>
+        <text name="rms_cables_both_already_connected" text="케이블이 이미 이어져 있음: %s, %s"/>
+        <text name="rms_cables_disconnected" text="집게를 제거함: %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="유체 용기"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="엔진 오일, AdBlue와 매연저감 필터가 있는 기계를 포함한 모든 기계용"/>
@@ -694,227 +694,227 @@
         <text name="rms_drum_pump_tank_too_far" text="탱크를 가까이 옮기세요: 호스 길이 4 m"/>
         <text name="rms_drum_pump_required" text="드럼 펌프 필요"/>
         <text name="rms_fluid_level_under_gauge" text="눈금 아래"/>
-        <text name="rms_fluid_circuit_engineOil" text="엔진 오일"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="엔진 오일"/>
         <text name="rms_fluid_circuit_coolant" text="열 교환액"/>
         <text name="rms_fluid_circuit_adBlue" text="AdBlue 탱크"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="변속기 오일"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="유압유"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="변속기 오일"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="유압유"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="변속기·유압 공용 오일"/>
-        <text name="rms_fluid_hud_engineOil" text="엔진 오일"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="엔진 오일"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="변속기·유압 오일"/>
         <text name="rms_fluid_hud_coolant" text="열 교환액"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="호환되지 않는 유체"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="이 제품은 해당 회로용이 아닙니다. 혼합물을 오염시키며 엔진 마모를 최대 3배까지 증가시키고 엔진 발열을 높일 수 있습니다. 오염을 제거하려면 유체를 완전히 교환해야 합니다. 계속하시겠습니까?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="이 제품은 해당 회로용이 아닙니다. 혼합물을 오염시키며 열 제거 시스템 마모를 최대 3배까지 증가시키고 엔진 발열을 높일 수 있습니다. 오염을 제거하려면 유체를 완전히 교환해야 합니다. 계속하시겠습니까?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="이 제품은 해당 회로용이 아닙니다. 혼합물을 오염시키며 변속기 마모를 최대 3배까지 증가시키고 변속기 발열을 높일 수 있습니다. 오염을 제거하려면 유체를 완전히 교환해야 합니다. 계속하시겠습니까?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="이 제품은 해당 회로용이 아닙니다. 혼합물을 오염시키며 유압 마모를 최대 3배까지 증가시키고 발열을 높이며 유압 작동을 느리게 할 수 있습니다. 오염을 제거하려면 유체를 완전히 교환해야 합니다. 계속하시겠습니까?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="이 제품은 해당 회로용이 아닙니다. 혼합물을 오염시키며 변속기와 유압 마모를 최대 3배까지 증가시키고 발열을 높이며 유압 작동을 느리게 할 수 있습니다. 오염을 제거하려면 유체를 완전히 교환해야 합니다. 계속하시겠습니까?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="이 제품은 이 회로용이 아닙니다. 완전히 교환할 때까지 엔진이 최대 3배 빨리 마모되고 더 뜨거워질 수 있습니다. 계속하시겠습니까?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="이 제품은 이 회로용이 아닙니다. 완전히 교환할 때까지 열 교환 계통이 최대 3배 빨리 마모되고 엔진이 더 뜨거워질 수 있습니다. 계속하시겠습니까?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="이 제품은 이 회로용이 아닙니다. 완전히 교환할 때까지 변속기가 최대 3배 빨리 마모되고 더 뜨거워질 수 있습니다. 계속하시겠습니까?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="이 제품은 이 회로용이 아닙니다. 완전히 교환할 때까지 유압 장치가 최대 3배 빨리 마모되고 더 뜨거워지며 느려질 수 있습니다. 계속하시겠습니까?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="이 제품은 이 회로용이 아닙니다. 완전히 교환할 때까지 변속기와 유압 장치가 최대 3배 빨리 마모되고 더 뜨거워지며, 유압 장치는 느려질 수 있습니다. 계속하시겠습니까?"/>
         <text name="rms_fluid_unsuited_oil_title" text="부적합한 엔진 오일"/>
-        <text name="rms_fluid_unsuited_oil_message" text="이 엔진은 AdBlue를 사용하거나 매연저감 필터가 있습니다. 이에 맞는 오일이 필요합니다. 이 오일로는 오일 교환이 최대 두 배 빨리 돌아옵니다. 매연저감 필터에도 재가 1.5배 빨리 쌓입니다. 계속하시겠습니까?"/>
-        <text name="rms_fluid_error_no_circuit" text="이 차량은 유체 보충이 필요하지 않습니다"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="이 차량에는 AdBlue 탱크가 없습니다"/>
-        <text name="rms_fluid_error_motor_running" text="유체를 이송하기 전에 엔진을 끄십시오"/>
-        <text name="rms_fluid_error_vehicle_moving" text="차량이 정지해 있어야 합니다"/>
+        <text name="rms_fluid_unsuited_oil_message" text="이 엔진은 AdBlue를 사용하거나 매연저감 필터가 있습니다. 이에 맞는 오일이 필요합니다. 이 오일로는 오일 교환이 최대 두 배 빨리 돌아오고, 매연저감 필터에 재가 1.5배 빨리 쌓입니다. 계속하시겠습니까?"/>
+        <text name="rms_fluid_error_no_circuit" text="이 기계는 보충이 필요 없습니다"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="이 기계에는 AdBlue 탱크가 없습니다"/>
+        <text name="rms_fluid_error_motor_running" text="보충하기 전에 엔진을 끄십시오"/>
+        <text name="rms_fluid_error_vehicle_moving" text="기계가 정지해 있어야 합니다"/>
         <text name="rms_fluid_error_busy" text="다른 용기가 이미 이 계통을 채우고 있습니다"/>
         <text name="rms_fluid_warranty_covered" text="보증 적용 유체"/>
         <text name="rms_fluid_lease_covered" text="유체는 임대 비용에 포함"/>
         <text name="rms_fluid_stock_required" text="정비소 구역의 용기에서 사용"/>
         <text name="rms_fluid_stock_missing" text="정비소 구역에 %s 부족"/>
         <text name="rms_fluid_stock_missing_low_ash" text="정비소 구역에 이 엔진에 맞는 오일 %s 부족"/>
-        <text name="rms_fluid_refill_work_order" text="유체 레벨 보충"/>
+        <text name="rms_fluid_refill_work_order" text="유체 보충"/>
         <text name="rms_fluid_refill_dealer_supply" text="견적에 유체 공급 비용 포함"/>
         <text name="rms_fluid_mode_top_up" text="보충"/>
         <text name="rms_fluid_mode_replace" text="교체"/>
         <text name="rms_fluid_mode_repair" text="누출 후 보충"/>
-        <text name="rms_fluid_service_workshop_not_found" text="차량이 더 이상 정비소 구역 안에 없습니다."/>
-        <text name="rms_fluid_service_stock_insufficient" text="정비소 구역에 호환되는 유체가 충분하지 않습니다."/>
-        <text name="rms_fluid_service_price_unavailable" text="필요한 유체의 가격을 확인할 수 없습니다."/>
-        <text name="rms_fluid_service_refused" text="현재 조건에서는 작업을 시작할 수 없습니다."/>
-        <text name="rms_fluid_service_consumption_failed" text="유체 예약에 실패했습니다. 작업이 취소되었습니다."/>
+        <text name="rms_fluid_service_workshop_not_found" text="기계가 더 이상 정비소 구역 안에 없습니다."/>
+        <text name="rms_fluid_service_stock_insufficient" text="정비소 구역에 맞는 액체가 부족합니다."/>
+        <text name="rms_fluid_service_price_unavailable" text="이 액체의 가격이 없습니다."/>
+        <text name="rms_fluid_service_refused" text="지금은 작업을 시작할 수 없습니다."/>
+        <text name="rms_fluid_service_consumption_failed" text="액체를 가져오지 못해 작업이 취소되었습니다."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="점검 (길게 누름)"/>
-        <text name="rms_field_inspection_progress" text="점검 수행 중"/>
-        <text name="rms_field_inspection_cancelled" text="점검 취소됨"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="점검 전에 엔진을 정지하십시오"/>
-        <text name="rms_inspection_dialog_title" text="운행 전 점검"/>
-        <text name="rms_inspection_section_fluids" text="작동 유체"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="청소 및 그리스"/>
-        <text name="rms_inspection_section_additional" text="추가 참고 사항"/>
-        <text name="rms_inspection_verdict_ok_title" text="운행 가능"/>
-        <text name="rms_inspection_verdict_ok_message" text="이상 없음, 장비를 운행해도 됩니다."/>
-        <text name="rms_inspection_verdict_watch_title" text="관찰 필요"/>
-        <text name="rms_inspection_verdict_watch_message" text="한 개 이상의 항목에 주의가 필요합니다. 기계는 계속 작업할 수 있지만 오늘 안에 처리하십시오."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="작업은 가능합니다. 정비소는 %s 정비부터 에어 필터를 교체합니다."/>
-        <text name="rms_inspection_verdict_stop_title" text="사용 금지"/>
-        <text name="rms_inspection_verdict_stop_message" text="사용 전에 한 가지 항목을 처리해야 합니다. 현재 상태로 이 장비를 사용하지 마십시오."/>
-        <text name="rms_inspection_service_due_in" text="%s까지 %s"/>
-        <text name="rms_inspection_service_overdue" text="%s %s 초과"/>
-        <text name="rms_inspection_status_slightly_low" text="약간 낮음"/>
-        <text name="rms_inspection_status_slightly_dirty" text="약간 막힘"/>
-        <text name="rms_inspection_status_grease_due" text="그리스 주입 필요"/>
-        <text name="rms_inspection_status_low" text="낮음"/>
-        <text name="rms_inspection_status_very_low" text="매우 낮음"/>
-        <text name="rms_inspection_status_critically_low" text="긴급 보충"/>
-        <text name="rms_inspection_status_critically_clogged" text="완전 막힘"/>
-        <text name="rms_inspection_status_dirty" text="막힘"/>
-        <text name="rms_inspection_status_grease_late" text="기한 초과"/>
-        <text name="rms_inspection_status_heavily_clogged" text="심하게 막힘"/>
-        <text name="rms_inspection_status_not_required" text="필요 없음"/>
-        <text name="rms_inspection_status_change_overdue" text="교환 시기 초과"/>
-        <text name="rms_inspection_status_change_long_overdue" text="교환 시기 크게 초과"/>
-        <text name="rms_inspection_status_replacement_due" text="교체 필요"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="열 제거 시스템 연결부 근처에 열 교환액 흔적이 미세하게 보입니다."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="열 교환액 잔여물이 보이며 열 교환액 수준이 정상보다 낮습니다."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="열 제거 시스템 주변에 확연한 열 교환액 손실이 관찰됩니다."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="열 제거 시스템이 열 교환액의 상당량을 잃었고 심한 누출 흔적이 보입니다."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="열 교환액이 균열이 있는 실린더 라이너를 통해 연소실로 누출됩니다. 액체 손실로 열 교환 성능이 저하됩니다."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="열 교환액이 균열이 있는 실린더 라이너를 통해 연소실로 누출됩니다. 액체 손실이 많아 열 교환에 문제가 생깁니다."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="열 교환액이 균열이 있는 실린더 라이너를 통해 연소실로 누출됩니다. 액체 손실로 열 교환 성능이 크게 저하됩니다."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="열 교환액이 균열이 있는 실린더 헤드를 통해 외부로 누출됩니다. 액체 손실로 열 교환 성능이 저하됩니다."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="열 교환액이 균열이 있는 실린더 헤드를 통해 외부로 누출됩니다. 액체 손실이 많아 열 교환에 문제가 생깁니다."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="열 교환액이 균열이 있는 실린더 헤드를 통해 외부로 누출됩니다. 액체 손실로 열 교환 성능이 크게 저하됩니다."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="열 교환액이 헤드 개스킷을 통해 외부로 누출됩니다. 액체 손실로 열 교환 성능이 저하됩니다."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="열 교환액이 헤드 개스킷을 통해 외부로 누출됩니다. 액체 손실이 많아 열 교환에 문제가 생깁니다."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="열 교환액이 헤드 개스킷을 통해 외부로 누출됩니다. 액체 손실로 열 교환 성능이 크게 저하됩니다."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="열 교환액이 워터 펌프 씰을 통해 외부로 누출됩니다. 액체 수준이 낮아지기 시작합니다."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="열 교환액이 워터 펌프 씰을 통해 외부로 누출됩니다. 액체 수준이 낮아집니다."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="열 교환액이 워터 펌프 씰을 통해 외부로 누출됩니다. 액체 손실이 많아 열 교환에 문제가 생깁니다."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="열 교환액이 워터 펌프 씰을 통해 외부로 누출됩니다. 액체 손실로 열 교환 성능이 크게 저하됩니다."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="열 교환액이 손상된 라디에이터 관을 통해 외부로 누출됩니다. 액체 수준이 낮아지기 시작합니다."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="열 교환액이 손상된 라디에이터 관을 통해 외부로 누출됩니다. 액체 수준이 낮아집니다."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="열 교환액이 손상된 라디에이터 관을 통해 외부로 누출됩니다. 액체 손실이 많아 열 교환에 문제가 생깁니다."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="열 교환액이 손상된 라디에이터 관을 통해 외부로 누출됩니다. 액체 손실로 열 교환 성능이 크게 저하됩니다."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="전원 또는 접지 연결부에 산화가 보입니다."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="전원 또는 접지 연결부가 산화되고 오염되었습니다."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="전원 또는 접지 연결부가 심하게 부식되었으며 절연이 손상되었습니다."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="유압 호스나 연결부에 미세한 유막이 보입니다."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="유압 호스나 연결부에서 오일이 확연히 스며나옵니다."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="유압 호스를 따라 확연한 오일 흔적과 새로 젖은 부분이 보입니다."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="유압 호스와 주변이 새어 나온 오일로 심하게 오염되었습니다."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="라디에이터 표면이 약간 막혔습니다."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="라디에이터가 확연히 막혔습니다."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="라디에이터가 먼지와 파편으로 심하게 막혔습니다."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="라디에이터가 먼지와 파편으로 완전히 막혔습니다."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="에어 필터가 약간 막혔습니다."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="에어 필터가 확연히 막혔습니다."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="에어 필터가 먼지와 파편으로 심하게 막혔습니다."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="에어 필터는 불어내도 더 이상 깨끗해지지 않습니다. 정비소는 %s 정비부터 필터를 교체합니다."/>
-        <text name="rms_inspection_hint_unidentified" text="확인되지 않은 고장의 증상입니다. 정비소에서 점검이나 정비로 확인합니다."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="발전기와 일부 연결부 주변에 과열 및 변색 흔적이 보입니다."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="발전기와 배선 주변에 확연한 과열 흔적과 변색된 연결 단자가 보입니다."/>
-        <text name="rms_inspection_hint_grease_due" text="그리스 주입이 필요한 주입구: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="변속기 하우징 주변에 희미한 오일 자국이 보입니다."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="변속기 아래에 오일 방울이 보입니다."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="변속기 주변에 확연한 오일 손실이 보입니다."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="변속기 하우징에서 오일이 흘러나와 장비 아래에 고입니다."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="전방 차축 구동축의 유니버설 조인트 하나에 약간의 유격이 생겼습니다."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="전방 차축 구동축의 유니버설 조인트 하나에 분명한 유격이 있습니다."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="전방 차축 구동축의 유니버설 조인트 하나에 큰 유격이 있습니다."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="전방 차축 구동축의 유니버설 조인트 하나가 파손되었습니다."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="차축 피니언 베어링에 약간의 유격이 생겼습니다."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="차축 피니언 베어링에 유격이 있고 울림이 납니다."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="차축 오일에 베어링 표면에서 벗겨진 조각이 있습니다."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="차축 베어링 하나가 파손되고 베벨 기어 이에 손상 흔적이 있습니다."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="PTO 출력축 오일 씰에 약간의 습기가 있습니다."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="PTO 출력축 오일 씰에서 오일이 스며 나오는 상태입니다."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="PTO 출력축 오일 씰에서 오일이 누출 중입니다."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="PTO 출력축 오일 씰에 심한 누출이 있습니다."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="PTO 클러치 디스크가 달라붙기 시작합니다."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="PTO 클러치 디스크가 달라붙어 PTO를 꺼도 작업기가 정지하는 데 시간이 걸립니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="제동 시험에서 한쪽으로 약간 치우치는 현상이 나타납니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="브레이크 페달이 평소보다 조금 더 깊이 들어갑니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="양쪽 제동력이 여전히 확연히 다릅니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="브레이크 페달이 물러지고 더 깊이 들어갑니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="브레이크를 작동하면 차량이 한쪽으로 확연히 치우칩니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="차량이 감속하기 전에 페달이 거의 바닥까지 들어갑니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="제동 시 한쪽 치우침이 심하고 지속됩니다."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="페달이 저항 없이 들어가고 제동 압력이 거의 없습니다."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="제동 시 트레일러가 트랙터보다 덜 감속합니다."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="트레일러의 제동력이 확연히 줄었습니다."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="트랙터가 제동해도 트레일러가 거의 반응하지 않습니다."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="트랙터가 제동해도 트레일러는 더 이상 제동되지 않습니다."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="조향 바퀴의 너클 킹핀에 유격이 조금 생깁니다."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="조향 바퀴의 너클 킹핀 유격이 확연합니다."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="조향 바퀴의 너클 킹핀에 큰 유격이 있습니다."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="킹핀 유격이 바퀴의 방향 유지를 방해합니다."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="조향 시 바퀴가 핸들에 약간 늦게 반응합니다."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="핸들이 돌아가지만 바퀴는 확연한 지연 후에 따라옵니다."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="조향 시 바퀴가 핸들을 잘 따라오지 않습니다."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="핸들이 돌아가도 바퀴가 제대로 따라오지 않습니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="실린더가 조향 위치를 유지하는 힘이 조금 약해졌습니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="핸들을 고정해도 조향이 더 많이 흐릅니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="실린더가 차량의 확연한 흐름을 막지 못합니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="조향이 더 이상 진로를 유지하지 못하며 심하게 흐릅니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="조향 실린더 로드에 약간의 오일 자국이 나타납니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="조향 실린더 로드 씰에서 오일이 스며 나옵니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="조향 실린더 로드 씰에서 오일이 확연히 새어 나옵니다."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="조향 실린더 로드 씰에서 유압 오일이 흘러나옵니다."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="트랙 롤러나 아이들러가 약간의 소음이나 비정상적인 저항을 내며 회전합니다."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="트랙 롤러나 아이들러가 어렵게 회전하고 소음이 커집니다."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="트랙 롤러나 아이들러의 회전 저항이 큽니다."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="트랙 롤러나 아이들러가 고착되어 트랙의 움직임을 방해합니다."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="트랙 장력이 약간 불균형해 보입니다."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="트랙이 느슨해 보이며 장력이 확연하게 불균형합니다."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="트랙이 확연히 처져 있으며 장력이 크게 저하된 것으로 보입니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="점검에서 로더 관절 핀과 부싱의 초기 마모가 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="점검에서 로더 관절 핀과 부싱의 확연한 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="점검에서 로더 관절 핀과 부싱의 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="점검에서 로더 관절 핀과 부싱의 매우 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="점검에서 마스트 관절 핀과 부싱의 초기 마모가 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="점검에서 마스트 관절 핀과 부싱의 확연한 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="점검에서 마스트 관절 핀과 부싱의 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="점검에서 마스트 관절 핀과 부싱의 매우 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="점검에서 크레인 관절 핀과 부싱의 초기 마모가 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="점검에서 크레인 관절 핀과 부싱의 확연한 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="점검에서 크레인 관절 핀과 부싱의 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="점검에서 크레인 관절 핀과 부싱의 매우 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="점검에서 밀링 암 관절 핀과 부싱의 초기 마모가 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="점검에서 밀링 암 관절 핀과 부싱의 확연한 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="점검에서 밀링 암 관절 핀과 부싱의 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="점검에서 밀링 암 관절 핀과 부싱의 매우 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="점검에서 블레이드 암 관절 핀과 부싱의 초기 마모가 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="점검에서 블레이드 암 관절 핀과 부싱의 확연한 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="점검에서 블레이드 암 관절 핀과 부싱의 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="점검에서 블레이드 암 관절 핀과 부싱의 매우 큰 유격이 확인됩니다."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="운전실 충격 흡수기에 약간의 습기가 있습니다."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="운전실 충격 흡수기에서 오일이 스며 나오는 상태입니다."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="운전실 충격 흡수기에서 오일이 누출 중입니다."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="운전실 충격 흡수기에 심한 누출이 있어 내부가 비었습니다."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="터보차저 주변에 오일 흔적과 변색된 연결부가 보입니다."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="터보차저 주변에 심한 오일 흔적, 변색된 연결부 및 그을음 흔적이 보입니다."/>
-        <text name="rms_inspection_hint_fluid_low" text="MIN 기준선 아래: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="매우 낮은 수준: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="용기로 보충하거나 대리점에서 보충."/>
-        <text name="rms_inspection_hint_service_engine" text="엔진 오일 교환 시기가 지났습니다. 열화된 오일은 엔진과 분사 계통의 마모를 앞당깁니다. 모든 정비에서 필터와 함께 교환합니다."/>
-        <text name="rms_inspection_hint_service_transmission" text="변속기 오일 교환 시기가 지났습니다. 열화된 오일은 오일이 윤활하는 모든 부분의 마모를 앞당깁니다. 정비소가 권장하는 정비에서 필터와 함께 교환합니다."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="유압유 교환 시기가 지났습니다. 열화된 오일은 유압 계통의 마모를 앞당깁니다. 정비소가 권장하는 정비에서 필터와 함께 교환합니다."/>
-        <text name="rms_inspection_hint_service_coolant" text="열 교환액 교환 시기가 되었습니다. 열화된 열 교환액은 열 제거 시스템의 마모를 앞당깁니다. 정비소가 권장하는 정비에서 교환합니다."/>
-        <text name="rms_inspection_radiator" text="라디에이터"/>
-        <text name="rms_inspection_air_filter" text="에어 필터"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="의심스러운 증상이 발견되지 않았습니다"/>
-        <text name="rms_inspection_ok" text="정상"/>
+        <text name="rms_footcheck_run_hold_to_start" text="점검 (길게 누름)"/>
+        <text name="rms_footcheck_run_progress" text="점검 수행 중"/>
+        <text name="rms_footcheck_run_cancelled" text="점검을 그만두었습니다"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="점검하려면 먼저 엔진을 끄십시오"/>
+        <text name="rms_footcheck_dialog_title" text="운행 전 점검"/>
+        <text name="rms_footcheck_section_fluids" text="액체 높이"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="청소 및 그리스"/>
+        <text name="rms_footcheck_section_additional" text="비고"/>
+        <text name="rms_footcheck_verdict_ok_title" text="운행 가능"/>
+        <text name="rms_footcheck_verdict_ok_message" text="이상 없음, 장비를 운행해도 됩니다."/>
+        <text name="rms_footcheck_verdict_watch_title" text="관찰 필요"/>
+        <text name="rms_footcheck_verdict_watch_message" text="작업은 할 수 있지만 표시된 항목은 오늘 처리하십시오."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="작업은 가능합니다. 정비소는 %s 정비부터 에어 필터를 교체합니다."/>
+        <text name="rms_footcheck_verdict_stop_title" text="사용 금지"/>
+        <text name="rms_footcheck_verdict_stop_message" text="표시된 항목을 처리하기 전에는 기계로 작업하지 마십시오."/>
+        <text name="rms_footcheck_service_due_in" text="%s까지 %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s %s 초과"/>
+        <text name="rms_footcheck_status_slightly_low" text="조금 낮음"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="조금 더러움"/>
+        <text name="rms_footcheck_status_grease_due" text="그리스 주입 필요"/>
+        <text name="rms_footcheck_status_low" text="낮음"/>
+        <text name="rms_footcheck_status_very_low" text="매우 낮음"/>
+        <text name="rms_footcheck_status_critically_low" text="긴급 보충"/>
+        <text name="rms_footcheck_status_critically_clogged" text="거의 막힘"/>
+        <text name="rms_footcheck_status_dirty" text="더러움"/>
+        <text name="rms_footcheck_status_grease_late" text="기한 초과"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="매우 더러움"/>
+        <text name="rms_footcheck_status_not_required" text="할 일 없음"/>
+        <text name="rms_footcheck_status_change_overdue" text="교환 시기 초과"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="교환 시기 크게 초과"/>
+        <text name="rms_footcheck_status_replacement_due" text="교체 필요"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="회로 이음부에서 열 교환액이 조금 스며 나오고 줄기 시작합니다."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="회로 이음부에서 열 교환액이 떨어지고 줄어듭니다."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="회로 이음부에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="회로 이음부에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="보이는 누출 없이 열 교환액이 줄어듭니다. 금 간 라이너를 통해 실린더로 들어갑니다."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="보이는 누출 없이 열 교환액이 빨리 줄어듭니다. 금 간 라이너를 통해 실린더로 들어갑니다."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="보이는 누출 없이 열 교환액이 급격히 줄어듭니다. 금 간 라이너를 통해 실린더로 들어갑니다. 과열 위험이 있습니다."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="금 간 실린더 헤드에서 열 교환액이 떨어지고 줄어듭니다."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="금 간 실린더 헤드에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="금 간 실린더 헤드에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="헤드 개스킷에서 열 교환액이 떨어지고 줄어듭니다."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="헤드 개스킷에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="헤드 개스킷에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="워터 펌프 실에서 열 교환액이 조금 스며 나오고 줄기 시작합니다."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="워터 펌프 실에서 열 교환액이 떨어지고 줄어듭니다."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="워터 펌프 실에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="워터 펌프 실에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="라디에이터의 구멍 난 튜브에서 열 교환액이 조금 스며 나오고 줄기 시작합니다."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="라디에이터의 구멍 난 튜브에서 열 교환액이 떨어지고 줄어듭니다."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="라디에이터의 구멍 난 튜브에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="라디에이터의 구멍 난 튜브에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="배터리의 굵은 케이블이나 접지가 산화되기 시작합니다."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="배터리의 굵은 케이블이나 접지가 산화되고 더럽습니다."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="배터리의 굵은 케이블이나 접지가 부식되고 피복이 손상되었습니다."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="유압 호스 하나가 조금 기름집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="유압 호스 하나에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="유압 호스 하나를 따라 오일이 흐릅니다."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="유압 호스 하나가 터져 주변이 온통 오일투성이입니다."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="라디에이터에 먼지가 조금 앉았습니다."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="라디에이터가 먼지로 덮였습니다."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="라디에이터가 두꺼운 때로 덮였습니다."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="라디에이터가 때로 거의 막혔습니다. 공기가 잘 통하지 않습니다."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="에어 필터가 조금 더럽습니다."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="에어 필터가 더럽습니다."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="에어 필터가 먼지로 가득합니다."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="에어 필터가 너무 더럽습니다. 불어내는 것으로는 더 이상 부족합니다. 정비소는 %s 정비부터 필터를 교체합니다."/>
+        <text name="rms_footcheck_hint_unidentified" text="아직 확인할 고장이 하나 있습니다. 정비소에서 점검이나 정비를 하면 어떤 고장인지 알 수 있습니다."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="발전기가 과열되었습니다. 일부 연결부가 갈색으로 변했습니다."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="발전기와 배선이 군데군데 탔습니다."/>
+        <text name="rms_footcheck_hint_grease_due" text="그리스 주입이 필요한 주입구: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="변속기 주변에 오일이 조금 스며 있습니다."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="변속기 아래로 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="변속기에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="변속기에서 오일이 대량으로 새어 기계 아래에 웅덩이가 생깁니다."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="앞차축 구동축의 유니버설 조인트 하나에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="앞차축 구동축의 유니버설 조인트 하나에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="앞차축 구동축의 유니버설 조인트 하나에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="앞차축 구동축의 유니버설 조인트 하나가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="차축 베어링 하나에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="차축 베어링 하나에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="차축 하나의 오일에 베어링 파편이 섞여 있습니다."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="차축 베어링 하나가 망가져 베벨 기어 이가 손상되었습니다."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="PTO 출구에 오일이 조금 스며 있습니다."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="PTO 출구에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="PTO 출구에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="PTO 출구에서 오일이 세게 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="PTO 클러치 디스크가 달라붙기 시작합니다."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="PTO 클러치 디스크가 점점 더 달라붙습니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="시험해 보면 제동할 때 기계가 한쪽으로 조금 치우칩니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="브레이크 페달이 평소보다 조금 더 깊이 들어갑니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="시험해 보면 제동할 때 기계가 한쪽으로 확연히 치우칩니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="브레이크 페달이 물렁하고 너무 깊이 들어갑니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="시험해 보면 제동할 때 기계가 한쪽으로 세게 치우칩니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="브레이크 페달이 바닥 가까이까지 들어갑니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="시험해 보면 제동할 때 기계가 한쪽으로 늘 세게 치우칩니다."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="브레이크 페달이 저항 없이 바닥까지 들어갑니다."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="트레일러가 기계보다 조금 약한 제동을 받습니다."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="트레일러가 많아야 절반의 제동만 받습니다."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="트레일러가 받는 제동이 점점 줄어듭니다."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="트레일러가 더 이상 제동을 전혀 받지 않습니다."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="조향 바퀴 하나의 킹핀에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="조향 바퀴 하나의 킹핀에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="조향 바퀴 하나의 킹핀에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="조향 바퀴 하나의 킹핀이 완전히 마모되었습니다."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="바퀴가 핸들을 조금 늦게 따라갑니다."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="바퀴가 핸들을 늦게 따라갑니다."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="바퀴가 핸들을 잘 따라가지 못합니다."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="바퀴가 핸들을 아주 잘 따라가지 못합니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="핸들을 똑바로 잡으면 기계가 한쪽으로 조금 치우칩니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="핸들을 똑바로 잡으면 기계가 한쪽으로 확연히 치우칩니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="핸들을 똑바로 잡으면 기계가 한쪽으로 세게 치우칩니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="핸들을 똑바로 잡으면 기계가 한쪽으로 세게 치우칩니다. 조향 실린더가 더 이상 버티지 못합니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="조향 실린더 로드가 조금 기름집니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="조향 실린더 로드에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="조향 실린더 로드에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="조향 실린더 로드에서 오일이 대량으로 새어 나옵니다."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="롤러나 아이들러 하나가 조금 무겁게 회전합니다."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="롤러나 아이들러 하나가 무겁게 회전합니다."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="롤러나 아이들러 하나가 아주 무겁게 회전합니다."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="롤러나 아이들러 하나가 눌어붙어 트랙을 잠급니다."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="트랙 하나가 조금 느슨합니다."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="트랙 하나가 느슨하고 롤러 사이로 처집니다."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="트랙 하나가 아주 낮게 처져 겨우 붙어 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="로더 핀에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="로더 핀에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="로더 핀에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="로더 핀이 완전히 마모되었습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="마스트 핀에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="마스트 핀에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="마스트 핀에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="마스트 핀이 완전히 마모되었습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="크레인 핀에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="크레인 핀에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="크레인 핀에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="크레인 핀이 완전히 마모되었습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="사일리지 커터 암 핀에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="사일리지 커터 암 핀에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="사일리지 커터 암 핀에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="사일리지 커터 암 핀이 완전히 마모되었습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="블레이드 암 핀에 유격이 조금 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="블레이드 암 핀에 유격이 있습니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="블레이드 암 핀에 유격이 큽니다."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="블레이드 암 핀이 완전히 마모되었습니다."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="운전실 충격 흡수기 하나가 조금 기름집니다."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="운전실 충격 흡수기 하나에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="운전실 충격 흡수기 하나에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="운전실 충격 흡수기 하나의 오일이 모두 빠졌습니다."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="터보와 호스가 오일로 기름집니다."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="터보가 오일과 그을음으로 덮였습니다."/>
+        <text name="rms_footcheck_hint_fluid_low" text="MIN 기준선 아래: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="아주 낮은 수준: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="용기로 보충하거나 대리점에서 보충하십시오."/>
+        <text name="rms_footcheck_hint_service_engine" text="엔진 오일 교환 시기가 지났습니다. 오래된 오일은 엔진과 분사 장치를 더 빨리 마모시킵니다. 모든 정비에서 필터와 함께 교환합니다."/>
+        <text name="rms_footcheck_hint_service_transmission" text="변속기 오일 교환 시기가 지났습니다. 오래된 오일은 윤활하는 모든 부분을 더 빨리 마모시킵니다. 정비소가 권장하는 정비에서 필터와 함께 교환합니다."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="유압유 교환 시기가 지났습니다. 오래된 오일은 유압 회로를 더 빨리 마모시킵니다. 정비소가 권장하는 정비에서 필터와 함께 교환합니다."/>
+        <text name="rms_footcheck_hint_service_coolant" text="열 교환액을 교환할 때입니다. 오래된 열 교환액은 열 교환 계통을 더 빨리 마모시킵니다. 정비소가 권장하는 정비에서 교환합니다."/>
+        <text name="rms_footcheck_radiator" text="라디에이터"/>
+        <text name="rms_footcheck_air_filter" text="에어 필터"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="별다른 이상 없음"/>
+        <text name="rms_footcheck_ok" text="정상"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="기계 대시보드"/>
-        <text name="rms_ingame_menu_section_active" text="보유 장비"/>
-        <text name="rms_ingame_menu_section_service" text="정비 작업"/>
-        <text name="rms_ingame_menu_section_other" text="관리되지 않는 장비"/>
-        <text name="rms_ingame_menu_header_cost" text="총 비용"/>
-        <text name="rms_ingame_menu_header_interval" text="주기"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="리스료"/>
-        <text name="rms_ingame_menu_header_procedure" text="작업"/>
-        <text name="rms_ingame_menu_header_reason" text="제외 사유"/>
-        <text name="rms_ingame_menu_empty_other" text="관리되지 않는 장비 없음"/>
-        <text name="rms_ingame_menu_empty_active" text="관리 중인 장비 없음"/>
-        <text name="rms_ingame_menu_empty_service" text="진행 중인 정비 없음"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="그리스 주입 불필요"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="지원되지 않음"/>
-        <text name="rms_ingame_menu_reason_towed" text="엔진 장착 장비"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="보조 기계"/>
-        <text name="rms_ingame_menu_reason_user" text="수동 제외"/>
-        <text name="rms_ingame_menu_include" text="RMS에 포함"/>
-        <text name="rms_ingame_menu_exclude" text="RMS에서 제외"/>
+        <text name="rms_page_title" text="기계 대시보드"/>
+        <text name="rms_page_section_active" text="보유 장비"/>
+        <text name="rms_page_section_service" text="정비 작업"/>
+        <text name="rms_page_section_other" text="관리되지 않는 장비"/>
+        <text name="rms_page_header_cost" text="총 비용"/>
+        <text name="rms_page_header_interval" text="주기"/>
+        <text name="rms_page_header_leasing_price" text="리스료"/>
+        <text name="rms_page_header_procedure" text="작업"/>
+        <text name="rms_page_header_reason" text="제외 사유"/>
+        <text name="rms_page_empty_other" text="관리되지 않는 장비 없음"/>
+        <text name="rms_page_empty_active" text="관리 중인 장비 없음"/>
+        <text name="rms_page_empty_service" text="진행 중인 정비 없음"/>
+        <text name="rms_page_reason_ungreased" text="그리스 주입 불필요"/>
+        <text name="rms_page_reason_unsupported" text="지원되지 않음"/>
+        <text name="rms_page_reason_towed" text="엔진 장착 장비"/>
+        <text name="rms_page_reason_auxiliary" text="보조 기계"/>
+        <text name="rms_page_reason_user" text="수동 제외"/>
+        <text name="rms_page_include" text="RMS에 포함"/>
+        <text name="rms_page_exclude" text="RMS에서 제외"/>
         <text name="rms_fleet_all" text="모든 장비"/>
         <text name="rms_fleet_all_untracked" text="관리되지 않는 모든 장비"/>
         <text name="rms_fleet_sort_by" text="정렬 기준"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="마모"/>
         <text name="rms_fleet_wear_repair" text="정비소 수리, 그리스 주입 포함"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="차량 반납"/>
-        <text name="rms_sell_dialog_section_vehicle" text="차량"/>
-        <text name="rms_sell_dialog_section_penalties" text="반납 위약금"/>
-        <text name="rms_sell_dialog_total" text="합계"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="정비 기한 초과"/>
-        <text name="rms_sell_dialog_repair_penalty" text="수리"/>
-        <text name="rms_sell_dialog_washing_penalty" text="세척"/>
-        <text name="rms_sell_dialog_deposit_refund" text="보증금 반환"/>
+        <text name="rms_leasereturn_title" text="임대 기계 반납"/>
+        <text name="rms_leasereturn_section_vehicle" text="기계"/>
+        <text name="rms_leasereturn_section_penalties" text="반납 위약금"/>
+        <text name="rms_leasereturn_total" text="합계"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="놓친 정비"/>
+        <text name="rms_leasereturn_repair_penalty" text="수리"/>
+        <text name="rms_leasereturn_washing_penalty" text="세척"/>
+        <text name="rms_leasereturn_deposit_refund" text="돌려받는 보증금"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Realistic Mechanical Systems에서는 기계가 실제처럼 마모되고 고장 납니다. 다음 세 가지 규칙만 지키면 고장이 계속되지 않게 플레이할 수 있습니다.&#10;&#10;1. 정비를 제때 하십시오. 게임 메뉴의 기계 대시보드에서 각 기계의 다음 정비를 확인할 수 있습니다.&#10;2. 매일 기계를 준비하십시오. 기계 근처에서 %s 키를 길게 누르면 유체 잔량, 라디에이터, 에어 필터, 그리스 주입을 점검할 수 있습니다. 라디에이터와 에어 필터는 에어 블로워로 청소하고, 기계에는 그리스 건으로 그리스를 주입하십시오. 장비와 트레일러에도 그리스 주입이 필요합니다. 기계 대시보드에 그리스 주입이 필요한 장비가 표시됩니다. 에어 블로워, 그리스 건, 그리스 카트리지, 진단 장비를 옵션으로 달 수 있는 진단 카트는 상점의 정비 카테고리에 있습니다.&#10;3. 기계를 소중히 다루십시오. 과부하, 과열, 엔진이 차가운 상태에서의 작업, 바퀴 미끄러짐은 기계를 마모시킵니다.&#10;&#10;게임이 너무 어렵다면 기계 대시보드의 RMS 설정 탭에서 차량 수명과 정비 간격을 늘리십시오."/>
+        <text name="rms_welcome_message" text="Realistic Mechanical Systems에서는 기계가 실제처럼 마모되고 고장 납니다. 다음 세 가지 규칙만 지키면 고장이 계속되지 않게 플레이할 수 있습니다.&#10;&#10;1. 정비를 제때 하십시오. 게임 메뉴의 기계 대시보드에서 각 기계의 다음 정비를 확인할 수 있습니다.&#10;2. 매일 기계를 준비하십시오. 기계 근처에서 %s 키를 길게 누르면 유체 잔량, 라디에이터, 에어 필터, 그리스 주입을 점검할 수 있습니다. 라디에이터와 에어 필터는 에어 블로워로 청소하고, 기계에는 그리스 건으로 그리스를 주입하십시오. 장비와 트레일러에도 그리스 주입이 필요합니다. 기계 대시보드에 그리스 주입이 필요한 장비가 표시됩니다. 에어 블로워, 그리스 건, 그리스 카트리지, 진단 장비를 옵션으로 달 수 있는 진단 카트는 상점의 정비 카테고리에 있습니다.&#10;3. 기계를 소중히 다루십시오. 과부하, 과열, 엔진이 차가운 상태에서의 작업, 바퀴 미끄러짐은 기계를 마모시킵니다.&#10;&#10;게임이 너무 어렵다면 기계 대시보드의 RMS 설정 탭에서 기계 한 대의 수명과 정비 간격을 늘리십시오."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="진단 카트"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="판독한 코드"/>
         <text name="rms_charger_start" text="충전기 연결"/>
         <text name="rms_charger_disconnect" text="충전기 분리"/>
-        <text name="rms_charger_select" text="연결할 차량을 선택하세요."/>
-        <text name="rms_charger_no_vehicle" text="4 m 이내에 적합한 차량이 없습니다. 자신의 농장 소유 차량을 정지시키고 엔진을 끄십시오."/>
+        <text name="rms_charger_select" text="연결할 기계를 선택하십시오."/>
+        <text name="rms_charger_no_vehicle" text="4 m 이내에 연결할 기계가 없습니다. 자신의 농장 기계여야 하며, 정지 상태에서 엔진이 꺼져 있어야 합니다."/>
         <text name="rms_charger_idle" text="사용 가능"/>
         <text name="rms_charger_charging" text="충전 중"/>
         <text name="rms_charger_full" text="배터리 충전 완료"/>
@@ -1258,11 +1258,11 @@
         <text name="rms_charger_voltage" text="전압"/>
         <text name="rms_charger_current" text="출력 전류"/>
         <text name="rms_charger_consumers" text="조명과 액세서리를 끄십시오."/>
-        <text name="rms_charger_error_unavailable" text="차량이 없거나 지원되지 않습니다."/>
-        <text name="rms_charger_error_access" text="이 차량은 다른 농장 소유입니다."/>
+        <text name="rms_charger_error_unavailable" text="기계가 없거나 지원되지 않습니다."/>
+        <text name="rms_charger_error_access" text="이 기계는 다른 농장 소유입니다."/>
         <text name="rms_charger_error_distance" text="충전기를 4 m 이내로 옮기십시오."/>
         <text name="rms_charger_error_motor" text="충전기를 연결하기 전에 엔진을 끄십시오."/>
-        <text name="rms_charger_error_moving" text="차량이 움직이고 있습니다."/>
+        <text name="rms_charger_error_moving" text="기계가 아직 움직이고 있습니다."/>
         <text name="rms_charger_error_service" text="정비소 작업이 진행 중입니다."/>
         <text name="rms_charger_error_cables" text="점프 케이블을 분리하십시오."/>
         <text name="rms_charger_error_voltage" text="시동 보조는 12 V에서만 작동합니다."/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="배터리 차단"/>
         <text name="rms_battery_isolator_restore" text="배터리 연결"/>
-        <text name="rms_battery_isolator_open" text="배터리가 차단되었습니다. 도보로 차량을 바라보고 배터리 차단 스위치를 사용해 다시 연결하십시오."/>
+        <text name="rms_battery_isolator_open" text="배터리가 차단되었습니다. 도보로 기계를 바라보고 배터리 차단 스위치를 사용해 다시 연결하십시오."/>
         <text name="rms_battery_isolator_engine_running" text="배터리 차단 스위치를 조작하기 전에 엔진을 끄십시오."/>
         <text name="rms_battery_isolator_info" text="배터리 차단됨"/>
         <text name="rms_diagnostic_spn_4217" text="변속기 변속 솔레노이드 밸브"/>

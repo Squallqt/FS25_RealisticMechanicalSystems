@@ -77,7 +77,7 @@ end
 function RMS_TripFuel.updateConsumers(vehicle, superFunc, dt, accInput)
     local spec, motorized = vehicle.spec_RealisticMechanicalSystems, vehicle.spec_motorized
     local fuel = getFuelConsumer(motorized)
-    if spec.isExcludedVehicle or fuel == nil then
+    if spec.isUntracked or fuel == nil then
         return superFunc(vehicle, dt, accInput)
     end
     local pending = fuel.fillLevelToChange

@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Sistem penggerak mengalami tegangan! Nonaktifkan gandar depan untuk berbelok di permukaan dengan daya cengkeram tinggi."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Pengunci diferensial mengalami tegangan! Nonaktifkan atau kurangi sudut kemudi."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="Sistem penggerak tertekan! Lepaskan gardan depan untuk berbelok di tanah keras."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Kunci diferensial tertekan! Lepaskan atau kurangi belokan."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Rem parkir diaktifkan!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Rem parkir belum diaktifkan!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Nyalakan mesin untuk melepaskan rem parkir"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Sakelar pemutus baterai"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bawa wadah atau tuang"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="PENGATURAN RMS"/>
-        <text name="rms_settings_admin_required" text="Pengaturan RMS memerlukan hak administrator dalam multipemain."/>
-        <text name="rms_settings_section_service_wear" text="Perawatan dan Keausan"/>
-        <text name="rms_settings_section_drivetrain" text="Sistem Penggerak dan Rem Parkir"/>
-        <text name="rms_workshopOpenHour_label" text="Waktu Buka Bengkel"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Mengatur jam buka bengkel: prosedur hanya dimulai sejak jam ini."/>
-        <text name="rms_workshopCloseHour_label" text="Waktu Tutup Bengkel"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Mengatur jam tutup bengkel: prosedur yang berlangsung berhenti saat itu dan dilanjutkan saat buka."/>
+        <text name="rms_setup_title" text="PENGATURAN RMS"/>
+        <text name="rms_setup_admin_required" text="Dalam multipemain, hanya administrator yang dapat mengubah pengaturan ini."/>
+        <text name="rms_setup_section_service_wear" text="Mesin"/>
+        <text name="rms_setup_section_drivetrain" text="Sistem Penggerak dan Rem Parkir"/>
+        <text name="rms_opensAtHour_label" text="Bengkel buka pukul"/>
+        <text name="rms_opensAtHour_tooltip" text="Mengatur jam buka bengkel: prosedur hanya dimulai sejak jam ini."/>
+        <text name="rms_closesAtHour_label" text="Bengkel tutup pukul"/>
+        <text name="rms_closesAtHour_tooltip" text="Mengatur jam tutup bengkel: prosedur yang berlangsung berhenti saat itu dan dilanjutkan saat buka."/>
         <text name="rms_workshopHours_locked" text="Pengaturan ini memerlukan setidaknya satu bengkel yang tidak buka 24 jam."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Bengkel Dealer 24 Jam"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Mengatur apakah bengkel dealer tetap buka setiap saat."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Bengkel Bergerak 24 Jam"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Mengatur apakah bengkel bergerak tetap tersedia setiap saat."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Pembatasan Bengkel"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Mengatur apakah peralatan membatasi bengkel bergerak dan pribadi: pekerjaan elektronik perlu Troli Diagnostik beserta alatnya di area bengkel, dan bengkel bergerak tidak melakukan pembongkaran berat atau pekerjaan tegangan tinggi. Perawatan selalu dapat dilakukan."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Bengkel Pribadi 24 Jam"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Mengatur apakah bengkel pribadimu tetap buka setiap saat."/>
-        <text name="rms_instantInspection_label" text="Inspeksi Seketika"/>
-        <text name="rms_instantInspection_tooltip" text="Mengatur apakah inspeksi di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
+        <text name="rms_dealerIgnoresHours_label" text="Dealer buka siang dan malam"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Mengatur apakah bengkel dealer tetap buka setiap saat."/>
+        <text name="rms_mobileIgnoresHours_label" text="Servis keliling siang dan malam"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Mengatur apakah bengkel bergerak tetap tersedia setiap saat."/>
+        <text name="rms_mobileHasLimits_label" text="Peralatan membatasi bengkel"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Mengatur apakah peralatan membatasi bengkel bergerak dan pribadi: pekerjaan elektronik perlu Troli Diagnostik beserta alatnya di area bengkel, dan bengkel bergerak tidak melakukan pembongkaran berat atau pekerjaan tegangan tinggi. Perawatan selalu dapat dilakukan."/>
+        <text name="rms_ownIgnoresHours_label" text="Bengkel pertanian buka siang dan malam"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Mengatur apakah bengkel pribadimu tetap buka setiap saat."/>
+        <text name="rms_inspectsAtOnce_label" text="Inspeksi tanpa menunggu"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Mengatur apakah inspeksi di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
         <text name="rms_instantMaintenanceRepair_label" text="Perawatan dan Perbaikan Seketika"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Mengatur apakah perawatan dan perbaikan di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
         <text name="rms_instantBodywork_label" text="Pengecatan Seketika"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Mengatur apakah jendela debug muncul di mesin yang kamu kemudikan. Tombol %s juga membukanya; dalam multipemain, hanya administrator yang melihatnya."/>
         <text name="rms_debugLog_label" text="Log Terperinci"/>
         <text name="rms_debugLog_tooltip" text="Mengatur apakah konsol menerima log terperinci RMS untuk dilampirkan pada laporan bug, tanpa membuka jendela debug."/>
-        <text name="rms_serviceInterval_label" text="Jarak antarperawatan"/>
-        <text name="rms_serviceInterval_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010 atau yang tahunnya tidak diketahui. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Masa Pakai Kendaraan"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Mengatur jam operasi hingga kondisi kendaraan mencapai 0%; makin mendekati batas ini, makin rendah keandalan dan nilainya. Perubahan berlaku sejak saat itu: kondisi kendaraan tetap, hanya nilainya yang dihitung ulang."/>
+        <text name="rms_serviceSpacing_label" text="Jarak antarperawatan"/>
+        <text name="rms_serviceSpacing_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010 atau yang tahunnya tidak diketahui. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
+        <text name="rms_machineLife_label" text="Umur sebuah mesin"/>
+        <text name="rms_machineLife_tooltip" text="Mengatur jam operasi hingga kondisi sebuah kendaraan mencapai 0%; makin mendekati batas ini, makin rendah keandalan dan nilainya. Perubahan berlaku sejak saat itu: kondisi kendaraan tetap, hanya nilainya yang dihitung ulang."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Mengatur apakah asap knalpot mengikuti kondisi mesin sebenarnya: hitam saat kekurangan udara, biru saat membakar oli, putih saat bahan bakar keluar tanpa terbakar, lebih pekat saat terbebani. Mesin tua jauh lebih berasap daripada mesin modern."/>
-        <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Pengunci Diferensial"/>
+        <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Kunci Diferensial"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Mengatur apakah gandar depan dan pengunci diferensial traktor dikendalikan manual. Opsi ini menggantikan kontrol diferensial Enhanced Vehicle: untuk mengembalikannya, matikan opsi ini lalu aktifkan kembali diferensial di menunya."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Rem Parkir"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Mengatur apakah kendaraan yang dipantau memiliki rem parkir: otomatis pada mesin baru bertransmisi CVT atau Powershift, dengan tombol tersendiri pada lainnya. Opsi ini menggantikan rem parkir Enhanced Vehicle: untuk mengembalikannya, matikan opsi ini lalu aktifkan kembali rem parkirnya di menunya."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Mengatur apakah kendaraan yang dipantau memiliki rem parkir: otomatis pada yang baru bertransmisi CVT atau Powershift, dengan tombol tersendiri pada lainnya. Opsi ini menggantikan rem parkir Enhanced Vehicle: untuk mengembalikannya, matikan opsi ini lalu aktifkan kembali rem parkirnya di menunya."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Bengkel"/>
-        <text name="rms_ws_tab_summary" text="Ringkasan"/>
-        <text name="rms_ws_tab_diagnostic" text="Diagnostik dan Perkiraan"/>
-        <text name="rms_ws_tab_interventions" text="Prosedur"/>
-        <text name="rms_ws_tab_record" text="Catatan Teknis"/>
-        <text name="rms_ws_section_alerts" text="Peringatan dan Prioritas"/>
-        <text name="rms_ws_section_fluids" text="Fluida"/>
-        <text name="rms_ws_section_breakdowns" text="Kerusakan yang Diketahui"/>
-        <text name="rms_ws_section_quote" text="Perkiraan Perbaikan"/>
-        <text name="rms_ws_section_choose_intervention" text="Pilih Prosedur"/>
-        <text name="rms_ws_section_work_order" text="Perintah Perbaikan"/>
-        <text name="rms_ws_section_recap" text="Rekap"/>
-        <text name="rms_ws_section_history" text="Riwayat"/>
-        <text name="rms_ws_label_last_check" text="Pemeriksaan Terakhir"/>
-        <text name="rms_ws_reading_outdated" text="Periksa Ulang"/>
-        <text name="rms_ws_label_committed_cost" text="Biaya yang Dikeluarkan"/>
-        <text name="rms_ws_label_finish_time" text="Waktu Selesai"/>
-        <text name="rms_ws_label_total_estimate" text="Total Perkiraan"/>
-        <text name="rms_ws_button_configure_repair" text="Atur perbaikan"/>
-        <text name="rms_ws_info_inspection_reveals" text="Inspeksi dapat mengidentifikasi kerusakan lain."/>
-        <text name="rms_ws_status_ready_title" text="Bengkel siap"/>
-        <text name="rms_ws_status_ready_hint" text="Pilih prosedur. Opsi, suku cadang, dan harga akan dikonfirmasi sebelum prosedur dimulai."/>
-        <text name="rms_ws_status_closed_hint" text="Prosedur dapat dipesan pukul %s sampai %s."/>
-        <text name="rms_ws_label_value" text="Nilai Kendaraan"/>
-        <text name="rms_ws_label_age" text="Usia"/>
-        <text name="rms_ws_label_operating_hours" text="Jam Operasi"/>
+        <text name="rms_garage_header_title" text="Bengkel"/>
+        <text name="rms_garage_tab_summary" text="Ringkasan"/>
+        <text name="rms_garage_tab_diagnostic" text="Diagnostik dan Perkiraan"/>
+        <text name="rms_garage_tab_interventions" text="Prosedur"/>
+        <text name="rms_garage_tab_record" text="Catatan Teknis"/>
+        <text name="rms_garage_section_alerts" text="Peringatan dan Prioritas"/>
+        <text name="rms_garage_section_fluids" text="Fluida"/>
+        <text name="rms_garage_section_breakdowns" text="Kerusakan yang Diketahui"/>
+        <text name="rms_garage_section_quote" text="Perkiraan Perbaikan"/>
+        <text name="rms_garage_section_choose_intervention" text="Pilih Prosedur"/>
+        <text name="rms_garage_section_work_order" text="Perintah Perbaikan"/>
+        <text name="rms_garage_section_recap" text="Rekap"/>
+        <text name="rms_garage_section_history" text="Riwayat"/>
+        <text name="rms_garage_label_last_check" text="Pemeriksaan Terakhir"/>
+        <text name="rms_garage_reading_outdated" text="Periksa Ulang"/>
+        <text name="rms_garage_label_committed_cost" text="Biaya yang Dikeluarkan"/>
+        <text name="rms_garage_label_finish_time" text="Perkiraan selesai"/>
+        <text name="rms_garage_label_total_estimate" text="Total Perkiraan"/>
+        <text name="rms_garage_button_configure_repair" text="Atur perbaikan"/>
+        <text name="rms_garage_info_inspection_reveals" text="Inspeksi bisa menemukan kerusakan lain."/>
+        <text name="rms_garage_status_ready_title" text="Bengkel siap"/>
+        <text name="rms_garage_status_ready_hint" text="Pilih prosedur. Opsi, suku cadang, dan harga akan dikonfirmasi sebelum prosedur dimulai."/>
+        <text name="rms_garage_status_closed_hint" text="Prosedur dapat dipesan pukul %s sampai %s."/>
+        <text name="rms_garage_label_value" text="Nilai Kendaraan"/>
+        <text name="rms_garage_label_age" text="Usia"/>
+        <text name="rms_garage_label_operating_hours" text="Jam Operasi"/>
         <text name="rms_odometer_label" text="Jarak tempuh"/>
         <text name="rms_odometer_not_recorded" text="Tidak tercatat"/>
-        <text name="rms_ws_label_service" text="Perawatan"/>
-        <text name="rms_ws_label_condition" text="Kondisi"/>
-        <text name="rms_ws_label_reliability" text="Keandalan"/>
+        <text name="rms_garage_label_service" text="Perawatan"/>
+        <text name="rms_garage_label_condition" text="Kondisi"/>
+        <text name="rms_garage_label_reliability" text="Keandalan"/>
         <text name="rms_reliability_average" text="Sedang"/>
         <text name="rms_reliability_fair" text="Cukup"/>
         <text name="rms_reliability_good" text="Baik"/>
         <text name="rms_reliability_very_good" text="Sangat baik"/>
-        <text name="rms_ws_label_service_access" text="Kemudahan perawatan"/>
+        <text name="rms_garage_label_service_access" text="Kemudahan perawatan"/>
         <text name="rms_service_access_easy" text="Mudah"/>
         <text name="rms_service_access_average" text="Sedang"/>
         <text name="rms_service_access_demanding" text="Menuntut"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="Perawatan cermat"/>
         <text name="rms_owner_care_irregular" text="Perawatan tidak rutin"/>
         <text name="rms_owner_care_neglected" text="Perawatan terabaikan"/>
-        <text name="rms_ws_label_maintenance_count" text="Perawatan yang Dilakukan"/>
-        <text name="rms_ws_label_overhaul_count" text="Rekondisi yang Dilakukan"/>
-        <text name="rms_ws_label_maintenance_log" text="Log Perawatan"/>
-        <text name="rms_ws_label_last_maintenance" text="Perawatan Terakhir"/>
-        <text name="rms_ws_task_inspection" text="Inspeksi"/>
-        <text name="rms_ws_task_overhaul" text="Rekondisi"/>
-        <text name="rms_ws_info_no_breakdowns" text="Tidak ada kerusakan yang teridentifikasi. Inspeksi mengidentifikasi kerusakan yang belum ditunjukkan mesin."/>
-        <text name="rms_ws_info_warning_unidentified" text="Lampu peringatan menyala: kerusakan perlu diidentifikasi. Inspeksi mengidentifikasinya, lalu kerusakan dapat diperbaiki."/>
-        <text name="rms_ws_faults_none_title" text="Tidak ada kerusakan yang teridentifikasi"/>
-        <text name="rms_ws_faults_none_hint" text="Inspeksi mengidentifikasi kerusakan yang belum ditunjukkan mesin."/>
-        <text name="rms_ws_faults_warning_title" text="Kerusakan perlu diidentifikasi"/>
-        <text name="rms_ws_faults_warning_hint" text="Lampu peringatan menyala. Inspeksi mengidentifikasi kerusakan, lalu kerusakan dapat diperbaiki."/>
-        <text name="rms_ws_reason_repair_unselected" text="Tidak ada kerusakan yang dicentang. Centang kerusakan yang akan diperbaiki di Diagnostik dan Perkiraan."/>
-        <text name="rms_ws_reason_overhaul_none" text="Rekondisi mekanis membuat satu sistem atau seluruh mesin seperti baru. Mesin ini sudah seperti baru."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Bengkel bergerak tidak melakukan pengecatan. Pengecatan dilakukan di dealer."/>
-        <text name="rms_ws_reason_refill_dealer" text="Hanya dealer yang melakukan penambahan fluida. Di tempat lain, dilakukan dengan wadah."/>
+        <text name="rms_garage_label_maintenance_count" text="Perawatan yang Dilakukan"/>
+        <text name="rms_garage_label_overhaul_count" text="Rekondisi yang Dilakukan"/>
+        <text name="rms_garage_label_maintenance_log" text="Buku servis"/>
+        <text name="rms_garage_label_last_maintenance" text="Perawatan Terakhir"/>
+        <text name="rms_garage_task_inspection" text="Inspeksi"/>
+        <text name="rms_garage_task_overhaul" text="Rekondisi"/>
+        <text name="rms_garage_info_no_breakdowns" text="Tidak ada kerusakan yang diketahui. Inspeksi bisa menemukan kerusakan yang belum terlihat."/>
+        <text name="rms_garage_info_warning_unidentified" text="Sebuah lampu menyala: inspeksi akan menunjukkan kerusakan apa itu. Setelah itu kamu bisa memperbaikinya."/>
+        <text name="rms_garage_faults_none_title" text="Tidak ada kerusakan yang diketahui"/>
+        <text name="rms_garage_faults_none_hint" text="Inspeksi bisa menemukan kerusakan yang belum terlihat."/>
+        <text name="rms_garage_faults_warning_title" text="Kerusakan perlu diidentifikasi"/>
+        <text name="rms_garage_faults_warning_hint" text="Sebuah lampu menyala. Inspeksi akan menunjukkan kerusakan apa itu. Setelah itu kamu bisa memperbaikinya."/>
+        <text name="rms_garage_reason_repair_unselected" text="Tidak ada kerusakan yang dicentang. Centang kerusakan yang akan diperbaiki di Diagnostik dan Perkiraan."/>
+        <text name="rms_garage_reason_overhaul_none" text="Rekondisi mekanis membuat satu sistem atau seluruh mesin seperti baru. Mesin ini sudah seperti baru."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Bengkel bergerak tidak melakukan pengecatan. Pengecatan dilakukan di dealer."/>
+        <text name="rms_garage_reason_refill_dealer" text="Hanya dealer yang melakukan penambahan fluida. Di tempat lain, dilakukan dengan wadah."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gunakan bengkel yang lengkap."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Bawa Troli Diagnostik beserta alatnya ke area bengkel. Troli Diagnostik: toko, kategori Perawatan."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Alat troli terhubung ke mesin lain"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Pembongkaran atau alat khusus diperlukan"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Teknisi bersertifikat tegangan tinggi diperlukan"/>
-        <text name="rms_ws_status_in_progress_format" text="%s berlangsung hingga %s"/>
-        <text name="rms_ws_status_open" text="Bengkel buka"/>
-        <text name="rms_ws_status_closed" text="Bengkel tutup"/>
-        <text name="rms_ws_action_inspection" text="Inspeksi"/>
-        <text name="rms_ws_action_maintenance" text="Perawatan"/>
-        <text name="rms_ws_action_repair" text="Perbaikan"/>
-        <text name="rms_ws_action_overhaul" text="Rekondisi"/>
-        <text name="rms_ws_action_refill" text="Penambahan"/>
-        <text name="rms_ws_action_choice_inspection" text="Inspeksi Kendaraan"/>
-        <text name="rms_ws_action_choice_maintenance" text="Perawatan Terjadwal"/>
-        <text name="rms_ws_action_choice_repair" text="Perbaikan Kerusakan"/>
-        <text name="rms_ws_action_choice_overhaul" text="Rekondisi Mekanis"/>
-        <text name="rms_ws_action_choice_refill" text="Penambahan Fluida"/>
-        <text name="rms_ws_action_choice_bodywork" text="Pengecatan Kendaraan"/>
-        <text name="rms_ws_action_choice_remap" text="Remap Mesin"/>
-        <text name="rms_ws_action_cancel_service" text="Batalkan prosedur"/>
-        <text name="rms_ws_age_unit" text="bulan"/>
-        <text name="rms_ws_no_last_report_message" text="Belum ada laporan"/>
-        <text name="rms_ws_no_log_empty_message" text="Log masih kosong"/>
-        <text name="rms_ws_cancel_confirm_title" text="Batalkan prosedur yang berlangsung? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="Kemajuan saat ini akan disimpan apa adanya. Tidak ada uang yang akan dikembalikan."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, perkiraan selesai: %s"/>
+        <text name="rms_garage_status_open" text="Sedang buka"/>
+        <text name="rms_garage_status_closed" text="Sedang tutup"/>
+        <text name="rms_garage_action_inspection" text="Inspeksi"/>
+        <text name="rms_garage_action_maintenance" text="Perawatan"/>
+        <text name="rms_garage_action_repair" text="Perbaikan"/>
+        <text name="rms_garage_action_overhaul" text="Rekondisi"/>
+        <text name="rms_garage_action_refill" text="Penambahan"/>
+        <text name="rms_garage_action_choice_inspection" text="Inspeksi mesin"/>
+        <text name="rms_garage_action_choice_maintenance" text="Perawatan mesin"/>
+        <text name="rms_garage_action_choice_repair" text="Perbaikan Kerusakan"/>
+        <text name="rms_garage_action_choice_overhaul" text="Rekondisi Mekanis"/>
+        <text name="rms_garage_action_choice_refill" text="Penambahan Fluida"/>
+        <text name="rms_garage_action_choice_bodywork" text="Pengecatan Kendaraan"/>
+        <text name="rms_garage_action_choice_remap" text="Remap Mesin"/>
+        <text name="rms_garage_action_cancel_service" text="Hentikan pekerjaan"/>
+        <text name="rms_garage_age_unit" text="bulan"/>
+        <text name="rms_garage_no_last_report_message" text="Sejauh ini belum ada laporan"/>
+        <text name="rms_garage_no_log_empty_message" text="Belum ada yang dicatat"/>
+        <text name="rms_garage_cancel_confirm_title" text="Hentikan pekerjaan yang berjalan? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Perbaikan yang selesai dan suku cadang yang terpasang tetap berlaku. Perawatan yang dihentikan harus diulang dari awal. Tidak ada uang kembali."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Log Perawatan"/>
-        <text name="rms_log_recorded_interventions_title" text="Prosedur Tercatat"/>
-        <text name="rms_log_last_intervention_title" text="Prosedur Terakhir"/>
-        <text name="rms_log_total_cost_title" text="Total Biaya"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Kerusakan yang Diperbaiki"/>
-        <text name="rms_log_type" text="Jenis Prosedur"/>
-        <text name="rms_log_cost_per_month_title" text="Biaya Bulanan"/>
-        <text name="rms_log_cost_per_hour_title" text="Biaya per Jam Operasi"/>
-        <text name="rms_log_invoice_title" text="Rincian Tagihan"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Tarif Tetap Bengkel"/>
-        <text name="rms_log_invoice_filters" text="Filter"/>
-        <text name="rms_log_cancelled_desc" text="Prosedur dibatalkan"/>
-        <text name="rms_log_ownership_months_title" text="Durasi Kepemilikan"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Interval Rata-Rata Antar Kerusakan"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Interval Rata-Rata Antar Perawatan"/>
-        <text name="rms_log_performed" text="Prosedur dilakukan: %s (%s)"/>
-        <text name="rms_log_price" text="Biaya"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Tidak ada kerusakan terdeteksi"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Kerusakan terdeteksi: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Perbaikan"/>
-        <text name="rms_log_date" text="Tanggal"/>
-        <text name="rms_log_description" text="Deskripsi"/>
-        <text name="rms_log_button_show_report" text="Tampilkan laporan"/>
-        <text name="rms_log_empty" text="Log masih kosong"/>
+        <text name="rms_record_header_title" text="Buku servis"/>
+        <text name="rms_record_recorded_interventions_title" text="Prosedur Tercatat"/>
+        <text name="rms_record_last_intervention_title" text="Prosedur Terakhir"/>
+        <text name="rms_record_total_cost_title" text="Total Biaya"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Kerusakan yang Diperbaiki"/>
+        <text name="rms_record_type" text="Jenis Prosedur"/>
+        <text name="rms_record_cost_per_month_title" text="Pengeluaran per bulan"/>
+        <text name="rms_record_cost_per_hour_title" text="Biaya per Jam Operasi"/>
+        <text name="rms_record_invoice_title" text="Rincian Tagihan"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Tarif Tetap Bengkel"/>
+        <text name="rms_record_invoice_filters" text="Filter"/>
+        <text name="rms_record_cancelled_desc" text="Pekerjaan dihentikan sebelum selesai"/>
+        <text name="rms_record_ownership_months_title" text="Di pertanian selama"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Satu kerusakan setiap"/>
+        <text name="rms_record_average_maintenance_interval_title" text="Satu perawatan setiap"/>
+        <text name="rms_record_performed" text="Prosedur dilakukan: %s (%s)"/>
+        <text name="rms_record_price" text="Biaya"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Tidak ditemukan kerusakan"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Kerusakan yang ditemukan: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Perbaikan"/>
+        <text name="rms_record_date" text="Tanggal"/>
+        <text name="rms_record_description" text="Deskripsi"/>
+        <text name="rms_record_button_show_report" text="Baca laporan"/>
+        <text name="rms_record_empty" text="Belum ada yang dicatat"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="Level AdBlue sangat rendah: daya mesin dikurangi. Isi ulang AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Tangki AdBlue kosong: daya mesin sangat dikurangi. Isi ulang AdBlue."/>
-        <text name="rms_breakdown_at_progress_message" text="berlangsung"/>
+        <text name="rms_garage_under_way_message" text="berlangsung"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Peringatan! Mesin mengalami panas berlebih."/>
-        <text name="rms_spec_overheat_transmission_message" text="Peringatan! Transmisi mengalami panas berlebih."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Peringatan! Oli hidraulis mengalami panas berlebih."/>
+        <text name="rms_machine_overheat_engine_message" text="Mesin terlalu panas: kurangi gas."/>
+        <text name="rms_machine_overheat_transmission_message" text="Transmisi terlalu panas: kurangi gas."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="Oli hidraulis terlalu panas: biarkan dingin dulu."/>
         <text name="rms_start_overcranked_message" text="Starter dipaksa terlalu lama: hentikan penyalaan dan biarkan starter mendingin."/>
         <text name="rms_pto_shaft_bent_message" text="Sudut poros PTO terlalu besar: kurangi belokan atau lepaskan PTO."/>
-        <text name="rms_spec_overhaul_partial" text="Sesuai Pilihan"/>
-        <text name="rms_spec_overhaul_standard" text="Standar"/>
-        <text name="rms_spec_overhaul_full" text="Seluruh Mesin"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Bulan ini"/>
-        <text name="rms_spec_tomorrow_at" text="besok pukul "/>
-        <text name="rms_spec_never" text="Tidak Pernah"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="lusa pukul "/>
-        <text name="rms_spec_day_s" text="hari"/>
-        <text name="rms_spec_day_one" text="hari"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s dan %s"/>
-        <text name="rms_spec_in_days_at" text="dalam {days} hari pukul "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Masalah terdeteksi: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Tidak ada masalah terdeteksi"/>
-        <text name="rms_spec_inspection_visual" text="Visual"/>
-        <text name="rms_spec_inspection_standard" text="Standar"/>
-        <text name="rms_spec_inspection_complete" text="Lengkap"/>
-        <text name="rms_spec_hour_s" text="jam"/>
-        <text name="rms_spec_hour_one" text="jam"/>
-        <text name="rms_spec_minute_s" text="menit"/>
-        <text name="rms_spec_minute_one" text="menit"/>
-        <text name="rms_spec_months_ago_unit" text="bulan"/>
-        <text name="rms_spec_month_ago_one" text="bulan"/>
-        <text name="rms_spec_months_ago_format" text="%s %s lalu"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Perawatan terakhir %s %s lalu"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Perawatan terakhir bulan ini"/>
+        <text name="rms_machine_overhaul_partial" text="Sesuai Pilihan"/>
+        <text name="rms_machine_overhaul_standard" text="Standar"/>
+        <text name="rms_machine_overhaul_full" text="Seluruh Mesin"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Bulan ini"/>
+        <text name="rms_machine_tomorrow_at" text="besok pukul "/>
+        <text name="rms_machine_never" text="Tidak Pernah"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="lusa pukul "/>
+        <text name="rms_machine_day_s" text="hari"/>
+        <text name="rms_machine_day_one" text="hari"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s dan %s"/>
+        <text name="rms_machine_in_days_at" text="dalam {days} hari pukul "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Kerusakan ditemukan: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Tidak ada kerusakan ditemukan"/>
+        <text name="rms_machine_inspection_visual" text="Visual"/>
+        <text name="rms_machine_inspection_standard" text="Standar"/>
+        <text name="rms_machine_inspection_complete" text="Lengkap"/>
+        <text name="rms_machine_hour_s" text="jam"/>
+        <text name="rms_machine_hour_one" text="jam"/>
+        <text name="rms_machine_minute_s" text="menit"/>
+        <text name="rms_machine_minute_one" text="menit"/>
+        <text name="rms_machine_months_ago_unit" text="bulan"/>
+        <text name="rms_machine_month_ago_one" text="bulan"/>
+        <text name="rms_machine_months_ago_format" text="%s %s lalu"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="Dirawat %s %s lalu"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Dirawat bulan ini"/>
         <text name="rms_shop_last_maintenance_never" text="Tidak ada perawatan"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s %s kerja lalu"/>
-        <text name="rms_spec_work_under_hour_ago" text="kurang dari 1 h kerja lalu"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Prosedur selesai: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Prosedur dibatalkan: %s"/>
-        <text name="rms_spec_maintenance_level" text="Servis %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s hingga %s"/>
-        <text name="rms_spec_workshop_dealer" text="Dealer"/>
-        <text name="rms_spec_workshop_own" text="Pribadi"/>
-        <text name="rms_spec_workshop_mobile" text="Bergerak"/>
-        <text name="rms_spec_system_engine" text="Mesin"/>
-        <text name="rms_spec_system_electrical" text="Sistem Kelistrikan"/>
-        <text name="rms_spec_system_transmission" text="Transmisi"/>
-        <text name="rms_spec_system_hydraulics" text="Hidraulis"/>
-        <text name="rms_spec_system_cooling" text="Sistem Pendingin"/>
-        <text name="rms_spec_system_chassis" text="Sasis"/>
-        <text name="rms_spec_system_fuel" text="Sistem Bahan Bakar"/>
-        <text name="rms_spec_system_pto" text="PTO"/>
-        <text name="rms_spec_system_harvest" text="Panen"/>
-        <text name="rms_spec_system_electric_motor" text="Motor listrik"/>
-        <text name="rms_spec_system_traction_battery" text="Baterai traksi"/>
-        <text name="rms_spec_state_ready" text="Siap"/>
-        <text name="rms_spec_state_repair" text="Perbaikan"/>
-        <text name="rms_spec_state_refill" text="Penambahan"/>
-        <text name="rms_spec_state_recommended" text="Disarankan"/>
-        <text name="rms_spec_state_due_soon" text="Segera"/>
-        <text name="rms_spec_state_inspection" text="Inspeksi"/>
-        <text name="rms_spec_state_maintenance" text="Perawatan"/>
-        <text name="rms_spec_state_overhaul" text="Rekondisi"/>
-        <text name="rms_spec_state_bodywork" text="Pengecatan"/>
-        <text name="rms_spec_state_remap" text="Remap Mesin"/>
-        <text name="rms_spec_state_overdue" text="Terlambat"/>
-        <text name="rms_spec_state_up_to_date" text="Sesuai jadwal"/>
-        <text name="rms_spec_state_bad" text="Buruk"/>
-        <text name="rms_spec_state_excellent" text="Sangat Baik"/>
-        <text name="rms_spec_state_good" text="Baik"/>
-        <text name="rms_spec_state_fair" text="Sedang"/>
-        <text name="rms_spec_state_terrible" text="Sangat Buruk"/>
-        <text name="rms_spec_state_unknown" text="Tidak Diketahui"/>
-        <text name="rms_spec_part_types_used" text="Bekas"/>
-        <text name="rms_spec_part_types_aftermarket" text="Purnajual"/>
-        <text name="rms_spec_part_types_oem" text="Asli"/>
-        <text name="rms_spec_consumable_types_used" text="Ekonomis"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Purnajual"/>
-        <text name="rms_spec_consumable_types_oem" text="Asli"/>
-        <text name="rms_spec_repair_type_fix" text="Sementara"/>
-        <text name="rms_spec_repair_type_replacement" text="Standar"/>
-        <text name="rms_spec_repair_type_advanced" text="Menyeluruh"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s %s kerja lalu"/>
+        <text name="rms_machine_work_under_hour_ago" text="kurang dari 1 h kerja lalu"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Prosedur selesai: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Pekerjaan dihentikan: %s"/>
+        <text name="rms_machine_maintenance_level" text="Servis %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s hingga %s"/>
+        <text name="rms_machine_workshop_dealer" text="Dealer"/>
+        <text name="rms_machine_workshop_own" text="Pribadi"/>
+        <text name="rms_machine_workshop_mobile" text="Bergerak"/>
+        <text name="rms_machine_system_engine" text="Mesin"/>
+        <text name="rms_machine_system_electrical" text="Sistem Kelistrikan"/>
+        <text name="rms_machine_system_transmission" text="Transmisi"/>
+        <text name="rms_machine_system_hydraulics" text="Hidraulis"/>
+        <text name="rms_machine_system_cooling" text="Sistem Pendingin"/>
+        <text name="rms_machine_system_chassis" text="Sasis"/>
+        <text name="rms_machine_system_fuel" text="Sistem Bahan Bakar"/>
+        <text name="rms_machine_system_pto" text="PTO"/>
+        <text name="rms_machine_system_harvest" text="Panen"/>
+        <text name="rms_machine_system_electric_motor" text="Motor listrik"/>
+        <text name="rms_machine_system_traction_battery" text="Baterai traksi"/>
+        <text name="rms_machine_state_ready" text="Siap"/>
+        <text name="rms_machine_state_repair" text="Perbaikan"/>
+        <text name="rms_machine_state_refill" text="Penambahan"/>
+        <text name="rms_machine_state_recommended" text="Disarankan"/>
+        <text name="rms_machine_state_due_soon" text="Segera"/>
+        <text name="rms_machine_state_inspection" text="Inspeksi"/>
+        <text name="rms_machine_state_maintenance" text="Perawatan"/>
+        <text name="rms_machine_state_overhaul" text="Rekondisi"/>
+        <text name="rms_machine_state_bodywork" text="Pengecatan"/>
+        <text name="rms_machine_state_remap" text="Remap Mesin"/>
+        <text name="rms_machine_state_overdue" text="Terlambat"/>
+        <text name="rms_machine_state_up_to_date" text="Sesuai jadwal"/>
+        <text name="rms_machine_state_bad" text="Buruk"/>
+        <text name="rms_machine_state_excellent" text="Sangat Baik"/>
+        <text name="rms_machine_state_good" text="Baik"/>
+        <text name="rms_machine_state_fair" text="Sedang"/>
+        <text name="rms_machine_state_terrible" text="Sangat Buruk"/>
+        <text name="rms_machine_state_unknown" text="Tidak Diketahui"/>
+        <text name="rms_machine_part_types_used" text="Bekas"/>
+        <text name="rms_machine_part_types_aftermarket" text="Purnajual"/>
+        <text name="rms_machine_part_types_oem" text="Asli"/>
+        <text name="rms_machine_consumable_types_used" text="Ekonomis"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Purnajual"/>
+        <text name="rms_machine_consumable_types_oem" text="Asli"/>
+        <text name="rms_machine_repair_type_fix" text="Sementara"/>
+        <text name="rms_machine_repair_type_replacement" text="Standar"/>
+        <text name="rms_machine_repair_type_advanced" text="Menyeluruh"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Jenis Inspeksi"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Tingkat Perawatan"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Metode Perbaikan"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Cakupan Rekondisi"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Kualitas Bahan Habis Pakai"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Kualitas Suku Cadang Pengganti"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Sistem yang Direkondisi"/>
-        <text name="rms_option_menu_price_text" text="Harga"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Perbaikan Garansi"/>
-        <text name="rms_option_menu_lease_service_text" text="Termasuk dalam sewa"/>
-        <text name="rms_option_menu_duration_text" text="Durasi"/>
-        <text name="rms_option_menu_duration_instant" text="Seketika"/>
-        <text name="rms_option_menu_start_text" text="Mulai"/>
+        <text name="rms_order_option_one_title_inspection" text="Cakupan inspeksi"/>
+        <text name="rms_order_option_one_title_maintenance" text="Cakupan perawatan"/>
+        <text name="rms_order_option_one_title_repair" text="Metode Perbaikan"/>
+        <text name="rms_order_option_one_title_overhaul" text="Cakupan Rekondisi"/>
+        <text name="rms_order_option_two_title_maintenance" text="Kelas bahan habis pakai"/>
+        <text name="rms_order_option_two_title_repair" text="Kelas suku cadang"/>
+        <text name="rms_order_option_two_title_overhaul" text="Sistem yang Direkondisi"/>
+        <text name="rms_order_price_text" text="Harga"/>
+        <text name="rms_order_warranty_repair_text" text="Perbaikan Garansi"/>
+        <text name="rms_order_lease_service_text" text="Termasuk dalam sewa"/>
+        <text name="rms_order_duration_text" text="Durasi"/>
+        <text name="rms_order_duration_instant" text="Seketika"/>
+        <text name="rms_order_start_text" text="Mulai"/>
         <text name="rms_service_months" text="%s bulan"/>
         <text name="rms_service_either" text="%s atau %s"/>
         <text name="rms_service_month" text="%s bulan"/>
-        <text name="rms_service_calendar_due" text="Batas kalender tercapai"/>
+        <text name="rms_service_calendar_due" text="Lakukan bulan ini"/>
         <text name="rms_service_late" text="terlambat %s"/>
         <text name="rms_service_program_estimated" text="Jadwal perkiraan"/>
-        <text name="rms_ws_levels_recommended_for" text="Disarankan untuk mesin ini"/>
-        <text name="rms_ws_levels_interval" text="Setiap %s"/>
-        <text name="rms_ws_levels_every_service" text="Setiap servis"/>
-        <text name="rms_ws_levels_one_service_in" text="1 dari %d servis"/>
-        <text name="rms_ws_levels_duration" text="%s j %s mnt"/>
-        <text name="rms_ws_levels_duration_hours" text="%s j"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s mnt"/>
-        <text name="rms_ws_levels_drain" text="Ganti"/>
-        <text name="rms_ws_levels_top_up" text="Tambah"/>
-        <text name="rms_ws_levels_blown" text="Ditiup"/>
-        <text name="rms_ws_levels_new" text="Baru"/>
-        <text name="rms_ws_levels_new_plural" text="Baru"/>
-        <text name="rms_ws_levels_new_adblue" text="Baru + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Filter"/>
-        <text name="rms_ws_levels_filters_all" text="Oli, bahan bakar, dan hidraulis"/>
-        <text name="rms_ws_levels_filters_engine" text="Oli dan bahan bakar"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Oli, bahan bakar, transmisi, dan hidraulis"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Oli, bahan bakar, dan transmisi"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Hidraulis"/>
-        <text name="rms_ws_levels_checks" text="Penyetelan dan pemeriksaan"/>
-        <text name="rms_ws_levels_checks_detail" text="Katup, injektor, termostat"/>
-        <text name="rms_ws_levels_checks_done" text="Selesai"/>
-        <text name="rms_ws_levels_fault_search" text="Pencarian kerusakan"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Yang terlihat dan kode kesalahan"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Yang terlihat, tanpa kode kesalahan"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="Yang terlihat dan rangkaian listrik"/>
-        <text name="rms_ws_levels_visual_codes" text="Visual dan kode"/>
-        <text name="rms_ws_levels_visual" text="Visual"/>
-        <text name="rms_ws_levels_visual_circuits" text="Visual dan rangkaian"/>
-        <text name="rms_ws_quote_included" text="Termasuk"/>
-        <text name="rms_ws_levels_every_level" text="Di setiap tingkat: radiator dibersihkan dan pelumasan."/>
-        <text name="rms_ws_quality_part_wear" text="Keausan suku cadang"/>
-        <text name="rms_ws_quality_factory_kept" text="Garansi Pabrik Tetap"/>
-        <text name="rms_ws_quality_factory_lost" text="Garansi Pabrik Hilang"/>
-        <text name="rms_ws_quality_filters_sound" text="Filter Tanpa Cacat"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Filter Kadang Cacat"/>
-        <text name="rms_ws_quality_filter_often" text="Filter Lebih Sering Cacat"/>
-        <text name="rms_ws_quality_reference" text="Harga acuan"/>
-        <text name="rms_ws_quality_donor" text="Dilepas dari Mesin %d h"/>
-        <text name="rms_ws_quality_donors" text="Dilepas dari Mesin %d hingga %d h"/>
-        <text name="rms_ws_quality_new_part" text="Suku Cadang Baru"/>
-        <text name="rms_ws_quality_used_warranty" text="Garansi 3 Bulan"/>
-        <text name="rms_ws_quality_partial_warranty" text="Garansi Sebagian"/>
-        <text name="rms_ws_quality_no_warranty" text="Tanpa Garansi"/>
-        <text name="rms_ws_quality_oem_warranty" text="Garansi 12 Bulan"/>
-        <text name="rms_ws_quality_factory_warranty" text="Garansi Pabrik"/>
-        <text name="rms_ws_quality_part_warranty" text="Garansi %d bulan lagi"/>
-        <text name="rms_ws_quality_delta" text="%s dibanding asli"/>
-        <text name="rms_ws_repair_row_faults" text="Kerusakan yang Ditangani"/>
-        <text name="rms_ws_repair_row_faults_detail" text="Dari yang dicentang"/>
-        <text name="rms_ws_repair_faults_all" text="Semua"/>
-        <text name="rms_ws_table_count" text="%s dari %s"/>
-        <text name="rms_ws_repair_row_fault" text="Kerusakan"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Setelah prosedur"/>
-        <text name="rms_ws_repair_fault_returns" text="Kembali"/>
-        <text name="rms_ws_repair_fault_removed" text="Dihapus"/>
-        <text name="rms_ws_repair_row_part" text="Komponen yang Gagal"/>
-        <text name="rms_ws_repair_row_part_detail" text="Penyebab kerusakan"/>
-        <text name="rms_ws_repair_part_replaced" text="Diganti"/>
-        <text name="rms_ws_repair_row_quality" text="Kualitas Suku Cadang"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Dipilih di kartu di bawah"/>
-        <text name="rms_ws_repair_quality_choice" text="Sesuai pilihan"/>
-        <text name="rms_ws_warranty_title" text="Garansi"/>
-        <text name="rms_ws_quote_warranty_label" text="Garansi:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Garansi pabrik:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Garansi suku cadang:"/>
-        <text name="rms_ws_quote_warranty_covered" text="ditanggung"/>
-        <text name="rms_ws_quote_warranty_used" text="hanya suku cadang ditanggung"/>
-        <text name="rms_ws_quote_warranty_expired" text="berakhir"/>
-        <text name="rms_ws_quote_warranty_own" text="tidak ditanggung di bengkel pribadi"/>
-        <text name="rms_ws_quote_warranty_lease" text="tidak ditanggung saat sewa"/>
-        <text name="rms_ws_quote_warranty_remapped" text="hilang, mesin diremap"/>
-        <text name="rms_ws_quote_warranty_refused" text="ditolak, %s"/>
-        <text name="rms_ws_warranty_covered" text="Berlaku"/>
-        <text name="rms_ws_warranty_not_covered" text="Tidak Berlaku"/>
-        <text name="rms_ws_warranty_terms" text="Pabrik: %d bulan atau %s h"/>
-        <text name="rms_ws_warranty_refused" text="Ditolak: %s"/>
-        <text name="rms_ws_badge_warranty" text="Garansi"/>
+        <text name="rms_garage_levels_recommended_for" text="Disarankan untuk mesin ini"/>
+        <text name="rms_garage_levels_interval" text="Setiap %s"/>
+        <text name="rms_garage_levels_every_service" text="Setiap servis"/>
+        <text name="rms_garage_levels_one_service_in" text="1 dari %d servis"/>
+        <text name="rms_garage_levels_duration" text="%s j %s mnt"/>
+        <text name="rms_garage_levels_duration_hours" text="%s j"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s mnt"/>
+        <text name="rms_garage_levels_drain" text="Ganti"/>
+        <text name="rms_garage_levels_top_up" text="Tambah"/>
+        <text name="rms_garage_levels_blown" text="Ditiup"/>
+        <text name="rms_garage_levels_new" text="Baru"/>
+        <text name="rms_garage_levels_new_plural" text="Baru"/>
+        <text name="rms_garage_levels_new_adblue" text="Baru + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Filter"/>
+        <text name="rms_garage_levels_filters_all" text="Oli, bahan bakar, dan hidraulis"/>
+        <text name="rms_garage_levels_filters_engine" text="Oli dan bahan bakar"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Oli, bahan bakar, transmisi, dan hidraulis"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Oli, bahan bakar, dan transmisi"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Hidraulis"/>
+        <text name="rms_garage_levels_checks" text="Penyetelan dan pemeriksaan"/>
+        <text name="rms_garage_levels_checks_detail" text="Katup, injektor, termostat"/>
+        <text name="rms_garage_levels_checks_done" text="Selesai"/>
+        <text name="rms_garage_levels_fault_search" text="Pencarian kerusakan"/>
+        <text name="rms_garage_levels_fault_search_detail" text="Yang terlihat dan kode kesalahan"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="Yang terlihat, tanpa kode kesalahan"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="Yang terlihat dan rangkaian listrik"/>
+        <text name="rms_garage_levels_visual_codes" text="Visual dan kode"/>
+        <text name="rms_garage_levels_visual" text="Visual"/>
+        <text name="rms_garage_levels_visual_circuits" text="Visual dan rangkaian"/>
+        <text name="rms_garage_quote_included" text="Termasuk"/>
+        <text name="rms_garage_levels_every_level" text="Di setiap tingkat: radiator dibersihkan dan pelumasan."/>
+        <text name="rms_garage_quality_part_wear" text="Keausan suku cadang"/>
+        <text name="rms_garage_quality_factory_kept" text="Garansi Pabrik Tetap"/>
+        <text name="rms_garage_quality_factory_lost" text="Garansi Pabrik Hilang"/>
+        <text name="rms_garage_quality_filters_sound" text="Filter Tanpa Cacat"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Filter Kadang Cacat"/>
+        <text name="rms_garage_quality_filter_often" text="Filter Lebih Sering Cacat"/>
+        <text name="rms_garage_quality_reference" text="Harga acuan"/>
+        <text name="rms_garage_quality_donor" text="Dilepas dari Mesin %d h"/>
+        <text name="rms_garage_quality_donors" text="Dilepas dari Mesin %d hingga %d h"/>
+        <text name="rms_garage_quality_new_part" text="Suku Cadang Baru"/>
+        <text name="rms_garage_quality_used_warranty" text="Garansi 3 Bulan"/>
+        <text name="rms_garage_quality_partial_warranty" text="Garansi Sebagian"/>
+        <text name="rms_garage_quality_no_warranty" text="Tanpa Garansi"/>
+        <text name="rms_garage_quality_oem_warranty" text="Garansi 12 Bulan"/>
+        <text name="rms_garage_quality_factory_warranty" text="Garansi Pabrik"/>
+        <text name="rms_garage_quality_part_warranty" text="Garansi %d bulan lagi"/>
+        <text name="rms_garage_quality_delta" text="%s dibanding asli"/>
+        <text name="rms_garage_repair_row_faults" text="Kerusakan yang Ditangani"/>
+        <text name="rms_garage_repair_row_faults_detail" text="Dari yang dicentang"/>
+        <text name="rms_garage_repair_faults_all" text="Semua"/>
+        <text name="rms_garage_table_count" text="%s dari %s"/>
+        <text name="rms_garage_repair_row_fault" text="Kerusakan"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Setelah prosedur"/>
+        <text name="rms_garage_repair_fault_returns" text="Kembali"/>
+        <text name="rms_garage_repair_fault_removed" text="Dihapus"/>
+        <text name="rms_garage_repair_row_part" text="Komponen yang Gagal"/>
+        <text name="rms_garage_repair_row_part_detail" text="Penyebab kerusakan"/>
+        <text name="rms_garage_repair_part_replaced" text="Diganti"/>
+        <text name="rms_garage_repair_row_quality" text="Kualitas Suku Cadang"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Dipilih di kartu di bawah"/>
+        <text name="rms_garage_repair_quality_choice" text="Sesuai pilihan"/>
+        <text name="rms_garage_warranty_title" text="Garansi"/>
+        <text name="rms_garage_quote_warranty_label" text="Garansi:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Garansi pabrik:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Garansi suku cadang:"/>
+        <text name="rms_garage_quote_warranty_covered" text="ditanggung"/>
+        <text name="rms_garage_quote_warranty_used" text="hanya suku cadang ditanggung"/>
+        <text name="rms_garage_quote_warranty_expired" text="berakhir"/>
+        <text name="rms_garage_quote_warranty_own" text="tidak ditanggung di bengkel pribadi"/>
+        <text name="rms_garage_quote_warranty_lease" text="tidak ditanggung saat sewa"/>
+        <text name="rms_garage_quote_warranty_remapped" text="hilang, mesin diremap"/>
+        <text name="rms_garage_quote_warranty_refused" text="ditolak, %s"/>
+        <text name="rms_garage_warranty_covered" text="Berlaku"/>
+        <text name="rms_garage_warranty_not_covered" text="Tidak Berlaku"/>
+        <text name="rms_garage_warranty_terms" text="Pabrik: %d bulan atau %s h"/>
+        <text name="rms_garage_warranty_refused" text="Ditolak: %s"/>
+        <text name="rms_garage_badge_warranty" text="Garansi"/>
         <text name="rms_warranty_base" text="%d Bulan atau %s h (Termasuk)"/>
         <text name="rms_warranty_extension" text="%d Bulan atau %s h"/>
         <text name="rms_warranty_partial" text="Ditanggung Sebagian"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="suku cadang bekas"/>
         <text name="rms_warranty_imposed" text="Perbaikan Standar dengan suku cadang asli"/>
         <text name="rms_warranty_partial_imposed" text="Kerusakan yang ditanggung diperbaiki Standar dengan suku cadang asli"/>
-        <text name="rms_ws_overhaul_row_systems" text="Sistem yang Ditangani"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Dipulihkan"/>
-        <text name="rms_ws_overhaul_systems_one" text="Sesuai Pilihan"/>
-        <text name="rms_ws_overhaul_systems_all" text="Semua"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d sistem"/>
-        <text name="rms_ws_overhaul_note_renewed" text="Sistem berwarna abu-abu sudah seperti baru."/>
-        <text name="rms_ws_overhaul_row_condition" text="Kondisi Setelah Rekondisi"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Semua suku cadang baru"/>
-        <text name="rms_ws_overhaul_row_faults" text="Kerusakan"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Teridentifikasi atau belum"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Diperbaiki"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Fluida"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Pengurasan dan pengisian"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Semua"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Sirkuitnya"/>
-        <text name="rms_ws_overhaul_filters_both" text="Bahan bakar dan hidraulis"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Bahan bakar"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Bahan bakar, transmisi, dan hidraulis"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Bahan bakar dan transmisi"/>
-        <text name="rms_ws_paint_row_extent" text="Kerusakan Cat yang Diperbaiki"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Bagian cat yang rusak"/>
-        <text name="rms_ws_paint_extent_up_to" text="Hingga %s"/>
-        <text name="rms_ws_paint_extent_all" text="Semua"/>
-        <text name="rms_ws_paint_row_colors" text="Warna"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Ditawarkan untuk kendaraan ini"/>
-        <text name="rms_ws_paint_colors_kept" text="Dipertahankan"/>
-        <text name="rms_ws_paint_colors_choice" text="Sesuai pilihan"/>
-        <text name="rms_ws_paint_row_workshop" text="Bengkel"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Tempat dikerjakan"/>
-        <text name="rms_ws_inspection_mechanical" text="Kerusakan Mekanis"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Pemeriksaan visual dan uji fungsi"/>
-        <text name="rms_ws_inspection_electronic" text="Kerusakan Elektronik"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Kode kesalahan dibaca dengan alat diagnostik"/>
-        <text name="rms_ws_inspection_electrical" text="Kerusakan Kelistrikan"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Rangkaian diperiksa dengan multimeter"/>
-        <text name="rms_ws_inspection_dormant" text="Cacat Tersembunyi"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Komponen cacat, perbaikan sementara"/>
-        <text name="rms_ws_inspection_report" text="Laporan"/>
-        <text name="rms_ws_inspection_report_detail" text="Kondisi mesin dan setiap sistem"/>
-        <text name="rms_ws_inspection_risk_detail" text="Berdasarkan uji dan pengukuran"/>
-        <text name="rms_ws_inspection_ratings" text="Penilaian"/>
-        <text name="rms_ws_inspection_measures" text="Pengukuran"/>
-        <text name="rms_ws_inspection_assessed" text="Dinilai"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Perawatan hanya mengidentifikasi yang terlihat dan yang diperiksanya."/>
-        <text name="rms_ws_quote_title" text="Rincian Penawaran"/>
-        <text name="rms_ws_quote_empty_title" text="Penawaran Anda akan tampil di sini"/>
-        <text name="rms_ws_quote_empty_text" text="Pilih layanan dari daftar"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Belum ada penawaran"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Pilih layanan lain dari daftar"/>
-        <text name="rms_ws_repair_row_around" text="Komponen sekitar"/>
-        <text name="rms_ws_repair_row_around_detail" text="Rekondisi dan komponen aus"/>
-        <text name="rms_ws_repair_around_count" text="%d diganti"/>
-        <text name="rms_ws_repair_around_none" text="Tidak ada"/>
-        <text name="rms_ws_quote_labour" text="Upah kerja · %s j"/>
-        <text name="rms_ws_quote_call_out" text="Biaya kunjungan"/>
-        <text name="rms_ws_quote_parts_fault" text="Suku cadang kerusakan · %s"/>
-        <text name="rms_ws_quote_preventive" text="Penggantian preventif · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Overhaul mesin · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Overhaul kepala silinder · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Komponen aus · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Garansi pabrik"/>
-        <text name="rms_ws_quote_cover_part" text="Garansi suku cadang"/>
-        <text name="rms_ws_quote_cover_used" text="Garansi suku cadang bekas"/>
-        <text name="rms_ws_quote_cover_full" text="Upah kerja dan suku cadang ditanggung"/>
-        <text name="rms_ws_quote_cover_part_only" text="Hanya suku cadang, upah kerja tetap dibayar"/>
-        <text name="rms_ws_quote_filters" text="Filter · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Komponen aus · inspeksi lengkap terakhir"/>
-        <text name="rms_ws_quote_oil_filter" text="Filter Oli"/>
+        <text name="rms_garage_overhaul_row_systems" text="Sistem yang Ditangani"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Dipulihkan"/>
+        <text name="rms_garage_overhaul_systems_one" text="Sesuai Pilihan"/>
+        <text name="rms_garage_overhaul_systems_all" text="Semua"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d sistem"/>
+        <text name="rms_garage_overhaul_note_renewed" text="Sistem berwarna abu-abu sudah seperti baru."/>
+        <text name="rms_garage_overhaul_row_condition" text="Kondisi Setelah Rekondisi"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Semua suku cadang baru"/>
+        <text name="rms_garage_overhaul_row_faults" text="Kerusakan"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Teridentifikasi atau belum"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Diperbaiki"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Fluida"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Pengurasan dan pengisian"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Semua"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Sirkuitnya"/>
+        <text name="rms_garage_overhaul_filters_both" text="Bahan bakar dan hidraulis"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Bahan bakar"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Bahan bakar, transmisi, dan hidraulis"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Bahan bakar dan transmisi"/>
+        <text name="rms_garage_paint_row_extent" text="Kerusakan Cat yang Diperbaiki"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Bagian cat yang rusak"/>
+        <text name="rms_garage_paint_extent_up_to" text="Hingga %s"/>
+        <text name="rms_garage_paint_extent_all" text="Semua"/>
+        <text name="rms_garage_paint_row_colors" text="Warna"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Tersedia untuk kendaraan ini"/>
+        <text name="rms_garage_paint_colors_kept" text="Dipertahankan"/>
+        <text name="rms_garage_paint_colors_choice" text="Sesuai pilihan"/>
+        <text name="rms_garage_paint_row_workshop" text="Bengkel"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Tempat dikerjakan"/>
+        <text name="rms_garage_inspection_mechanical" text="Kerusakan Mekanis"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Pemeriksaan visual dan uji fungsi"/>
+        <text name="rms_garage_inspection_electronic" text="Kerusakan Elektronik"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Kode kesalahan dibaca dengan alat diagnostik"/>
+        <text name="rms_garage_inspection_electrical" text="Kerusakan Kelistrikan"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Rangkaian diperiksa dengan multimeter"/>
+        <text name="rms_garage_inspection_dormant" text="Cacat Tersembunyi"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Komponen cacat, perbaikan sementara"/>
+        <text name="rms_garage_inspection_report" text="Laporan"/>
+        <text name="rms_garage_inspection_report_detail" text="Kondisi mesin dan setiap sistem"/>
+        <text name="rms_garage_inspection_risk_detail" text="Berdasarkan uji dan pengukuran"/>
+        <text name="rms_garage_inspection_ratings" text="Penilaian"/>
+        <text name="rms_garage_inspection_measures" text="Pengukuran"/>
+        <text name="rms_garage_inspection_assessed" text="Dinilai"/>
+        <text name="rms_garage_inspection_maintenance_note" text="Perawatan hanya mengidentifikasi yang terlihat dan yang diperiksanya."/>
+        <text name="rms_garage_quote_title" text="Rincian Penawaran"/>
+        <text name="rms_garage_quote_empty_title" text="Penawaran Anda akan tampil di sini"/>
+        <text name="rms_garage_quote_empty_text" text="Pilih layanan dari daftar"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Belum ada penawaran"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Pilih layanan lain dari daftar"/>
+        <text name="rms_garage_repair_row_around" text="Komponen sekitar"/>
+        <text name="rms_garage_repair_row_around_detail" text="Rekondisi dan komponen aus"/>
+        <text name="rms_garage_repair_around_count" text="%d diganti"/>
+        <text name="rms_garage_repair_around_none" text="Tidak ada"/>
+        <text name="rms_garage_quote_labour" text="Upah kerja · %s j"/>
+        <text name="rms_garage_quote_call_out" text="Biaya kunjungan"/>
+        <text name="rms_garage_quote_parts_fault" text="Suku cadang kerusakan · %s"/>
+        <text name="rms_garage_quote_preventive" text="Penggantian preventif · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Overhaul mesin · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Overhaul kepala silinder · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Komponen aus · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Garansi pabrik"/>
+        <text name="rms_garage_quote_cover_part" text="Garansi suku cadang"/>
+        <text name="rms_garage_quote_cover_used" text="Garansi suku cadang bekas"/>
+        <text name="rms_garage_quote_cover_full" text="Upah kerja dan suku cadang ditanggung"/>
+        <text name="rms_garage_quote_cover_part_only" text="Hanya suku cadang, upah kerja tetap dibayar"/>
+        <text name="rms_garage_quote_filters" text="Filter · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Komponen aus · inspeksi lengkap terakhir"/>
+        <text name="rms_garage_quote_oil_filter" text="Filter Oli"/>
         <text name="rms_bodywork_touchup" text="Perbaikan Cat"/>
         <text name="rms_bodywork_full" text="Pengecatan Ulang Penuh"/>
         <text name="rms_bodywork_colors_title" text="Warna Kendaraan"/>
         <text name="rms_bodywork_wear" text="Kerusakan Cat"/>
         <text name="rms_bodywork_unavailable" text="Tidak tersedia"/>
-        <text name="rms_bodywork_ineligible" text="Prosedur tidak tersedia untuk kendaraan ini atau di bengkel ini"/>
+        <text name="rms_bodywork_ineligible" text="Kendaraan ini tidak bisa dicat ulang"/>
         <text name="rms_bodywork_no_wear" text="Tidak ada kerusakan cat yang perlu diperbaiki"/>
         <text name="rms_bodywork_wear_limit" text="Perbaikan cat tersedia hingga kerusakan cat 30%"/>
-        <text name="rms_bodywork_no_colors" text="Kendaraan ini tidak memiliki pilihan warna. Warna saat ini tetap digunakan."/>
+        <text name="rms_bodywork_no_colors" text="Tidak ada warna lain untuk kendaraan ini: warnanya tetap."/>
         <text name="rms_bodywork_dealer_only" text="Pengecatan ulang penuh dilakukan di dealer"/>
         <text name="rms_remap_option" text="Remap"/>
         <text name="rms_remap_restore" text="Kembali ke Bawaan"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Tidak pulih dengan perangkat lunak bawaan"/>
         <text name="rms_remap_free" text="Gratis"/>
         <text name="rms_remap_unavailable" text="Remap Tidak Tersedia"/>
-        <text name="rms_ws_overhaul_unavailable" text="Rekondisi Tidak Tersedia"/>
+        <text name="rms_garage_overhaul_unavailable" text="Rekondisi Tidak Tersedia"/>
         <text name="rms_remap_refusal_top" text="Sudah mesin terkuat di serinya: hanya tuner yang melampauinya, di bengkel pertanian atau bergerak."/>
         <text name="rms_remap_refusal_restore_tuner" text="Di-remap tuner: hanya tuner yang mengembalikannya, di bengkel pertanian atau bergerak."/>
         <text name="rms_remap_refusal_restore_dealer" text="Di-remap dealer: hanya dealer yang mengembalikannya."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="Mesin sewaan tidak dapat diremap."/>
         <text name="rms_remap_refusal_not_eligible" text="Mesin ini tidak memiliki unit kontrol yang bisa diremap."/>
         <text name="rms_remap_confirm_title" text="Remap mesin?"/>
-        <text name="rms_remap_confirm_format" text="%s tidak dapat digunakan selama %s."/>
+        <text name="rms_remap_confirm_format" text="%s: berhenti selama %s."/>
         <text name="rms_remap_confirm_warranty" text="Garansi akan hilang selamanya, meski kembali ke bawaan."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Laporan Inspeksi"/>
-        <text name="rms_report_vehicle_specs_title" text="Spesifikasi Kendaraan"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Arus Maksimum Alternator"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Tingkat Daya Baterai"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Kapasitas Baterai"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Tingkat Daya Baterai Bantu"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="Tingkat Daya Baterai 24 V"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Kapasitas Baterai Bantu"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="Kapasitas Baterai 24 V"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Kapasitas Baterai Traksi"/>
-        <text name="rms_report_detected_breakdowns_title" text="Kerusakan Terdeteksi"/>
-        <text name="rms_report_breakdowns_worn_title" text="Kerusakan dan Komponen Aus"/>
-        <text name="rms_report_no_breakdowns_worn" text="Tidak ada kerusakan atau komponen aus"/>
-        <text name="rms_report_worn_part_risk" text="Risiko ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Penyetelan: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Penggantian preventif di bengkel"/>
-        <text name="rms_report_overall_assessment_title" text="Penilaian Kondisi Keseluruhan"/>
-        <text name="rms_report_recommendations_title" text="Kesimpulan dan Rekomendasi"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Kerusakan aktif terdeteksi. Perbaikan standar untuk semua kerusakan tersebut disarankan."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Bahan habis pakai yang cacat terdeteksi. Ulangi perawatan untuk menggantinya."/>
-        <text name="rms_report_recommendation_defective_parts" text="Suku cadang pengganti yang cacat terdeteksi: %s. Penggantian pencegahan disarankan untuk menghindari kegagalan mendadak."/>
-        <text name="rms_report_recommendation_quick_fix" text="Perbaikan sementara terdeteksi: %s. Penggantian standar disarankan sesegera mungkin."/>
-        <text name="rms_report_recommendation_service_due" text="Jadwal perawatan sudah dekat. Rencanakan perawatan."/>
-        <text name="rms_report_recommendation_service_urgent" text="Interval perawatan telah terlampaui. Segera lakukan perawatan."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Penurunan kondisi kritis terdeteksi pada sistem ini: %s. Lakukan rekondisi sistem ini."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Risiko kerusakan meningkat pada sistem ini: %s. Servis %s menyetelnya kembali dan mengurangi risikonya."/>
-        <text name="rms_report_recommendation_overhaul" text="Penurunan kondisi komponen utama terdeteksi. Lakukan rekondisi."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Mesin aus lebih cepat dari normal. Lihat penyebabnya dalam laporan ini."/>
-        <text name="rms_report_recommendation_all_ok" text="Tidak ada rekomendasi khusus. Kendaraan dalam kondisi siap digunakan."/>
-        <text name="rms_report_state_not_available" text="Tidak Tersedia"/>
-        <text name="rms_report_risk_low" text="Rendah"/>
-        <text name="rms_report_risk_moderate" text="Sedang"/>
-        <text name="rms_report_risk_high" text="Tinggi"/>
-        <text name="rms_report_system_condition_title" text="Kondisi Sistem"/>
-        <text name="rms_report_breakdown_risk_title" text="Risiko Kerusakan"/>
-        <text name="rms_report_wear_title" text="Keausan Dibanding Normal"/>
-        <text name="rms_report_wear_normal" text="Normal"/>
-        <text name="rms_report_wear_no_cause" text="Tidak Ada Penyebab Berarti"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="Beban Tarik Berlebih"/>
-        <text name="rms_report_wear_heavy_lift" text="Mengangkat Beban Berat"/>
-        <text name="rms_report_wear_hydraulic_use" text="Hidraulis Digunakan"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Oli Hidraulis Dingin"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Panas Berlebih pada Oli Hidraulis"/>
-        <text name="rms_report_wear_vibration" text="Getaran"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Filter Hidraulis Tersumbat"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Filter Bahan Bakar Tersumbat"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Filter Transmisi Tersumbat"/>
-        <text name="rms_report_wear_braking" text="Pengereman dengan Beban Berat"/>
-        <text name="rms_report_wear_terrain_impact" text="Benturan Medan"/>
-        <text name="rms_report_wear_cold_fuel" text="Bahan Bakar Dingin"/>
-        <text name="rms_report_wear_full_injection" text="Injeksi Beban Penuh"/>
-        <text name="rms_report_wear_deep_discharge" text="Baterai Terkuras Habis"/>
-        <text name="rms_report_wear_battery_heat" text="Panas Berlebih pada Baterai"/>
-        <text name="rms_report_wear_lubrication" text="Pelumasan Terlambat"/>
-        <text name="rms_report_wear_pto_overload" text="Beban Berlebih pada PTO"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Sudut Poros PTO"/>
-        <text name="rms_report_wear_harvest_overload" text="Beban berlebih panen"/>
-        <text name="rms_report_wear_harvest_flow" text="Aliran gabah tinggi"/>
-        <text name="rms_report_wear_harvest_straw" text="Pencacah kelebihan beban"/>
-        <text name="rms_report_wear_harvest_stones" text="Batu"/>
-        <text name="rms_report_wear_harvest_rice" text="Panen padi"/>
-        <text name="rms_report_wear_harvest_wet" text="Tanaman lembap"/>
-        <text name="rms_report_wear_header_starts" text="Penyalaan Pemotong"/>
-        <text name="rms_report_wear_service_overdue" text="Interval Perawatan Terlampaui"/>
-        <text name="rms_report_wear_engine_overload" text="Beban Berlebih pada Mesin"/>
-        <text name="rms_report_wear_cold_engine" text="Mesin Dingin"/>
-        <text name="rms_report_wear_engine_overheat" text="Panas Berlebih pada Mesin"/>
-        <text name="rms_report_wear_lugging" text="Mesin Terbebani pada Putaran Rendah"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Tegangan Sistem Penggerak"/>
-        <text name="rms_report_wear_cold_oil" text="Oli Transmisi Dingin"/>
-        <text name="rms_report_wear_transmission_overheat" text="Panas Berlebih pada Transmisi"/>
-        <text name="rms_report_wear_wet_weather" text="Cuaca Basah"/>
-        <text name="rms_report_wear_starter_heat" text="Panas Berlebih pada Starter"/>
-        <text name="rms_report_wear_steering" text="Memutar Kemudi saat Berhenti"/>
-        <text name="rms_report_wear_park_brake" text="Rem Parkir"/>
-        <text name="rms_report_wear_low_fuel" text="Cadangan Bahan Bakar"/>
-        <text name="rms_report_wear_pto_engagement" text="Pengaktifan PTO"/>
-        <text name="rms_report_component_title" text="Komponen"/>
-        <text name="rms_report_system_condition_transmission" text="Transmisi"/>
-        <text name="rms_report_system_condition_power" text="Daya Saat Ini"/>
-        <text name="rms_report_system_condition_brakes" text="Efisiensi Rem"/>
-        <text name="rms_report_system_condition_cooling" text="Efisiensi Pendinginan"/>
-        <text name="rms_report_system_condition_consumption" text="Konsumsi Bahan Bakar"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Konsumsi Energi"/>
-        <text name="rms_report_system_condition_hydraulic" text="Efisiensi Hidraulis"/>
-        <text name="rms_report_transmission_slipping" text="Selip"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Perpindahan Gigi Terganggu"/>
-        <text name="rms_report_transmission_shift_delay" text="Jeda Perpindahan"/>
-        <text name="rms_report_transmission_gear_rejection" text="Gigi Terlepas"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Penyaluran Daya Lemah"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Rasio Berkurang"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Penyaluran Daya Tidak Teratur"/>
-        <text name="rms_report_transmission_failed" text="Gagal"/>
+        <text name="rms_sheet_header_title" text="Temuan bengkel"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Data mesin"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Arus Maksimum Alternator"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Tingkat Daya Baterai"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Kapasitas Baterai"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Tingkat Daya Baterai Bantu"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="Tingkat Daya Baterai 24 V"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Kapasitas Baterai Bantu"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="Kapasitas Baterai 24 V"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Kapasitas Baterai Traksi"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Kerusakan yang ditemukan"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Kerusakan dan Komponen Aus"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Tidak ada kerusakan atau komponen aus"/>
+        <text name="rms_sheet_worn_part_risk" text="Risiko ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Penyetelan: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Penggantian preventif di bengkel"/>
+        <text name="rms_sheet_overall_assessment_title" text="Keadaan umum mesin"/>
+        <text name="rms_sheet_recommendations_title" text="Saran"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Ada kerusakan yang menunggu: perbaiki semuanya dengan mengganti suku cadang."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Satu filter yang dipasang cacat: ulangi perawatan untuk menggantinya."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Suku cadang terpasang yang sebaiknya diganti sebelum menyerah: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Diperbaiki sementara, perlu diulang dengan mengganti suku cadang: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="Jadwal perawatan sudah dekat. Rencanakan perawatan."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="Perawatan seharusnya sudah dilakukan: jangan ditunda lagi."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="Sistem terlalu aus, perlu rekondisi: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Risiko kerusakan meningkat pada sistem ini: %s. Servis %s menyetelnya kembali dan mengurangi risikonya."/>
+        <text name="rms_sheet_recommendation_overhaul" text="Mesin ini aus secara keseluruhan: lakukan rekondisi."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="Mesin aus lebih cepat dari normal. Lihat penyebabnya dalam laporan ini."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Tidak ada yang perlu dilakukan: mesin siap bekerja."/>
+        <text name="rms_sheet_state_not_available" text="Tidak Tersedia"/>
+        <text name="rms_sheet_risk_low" text="Rendah"/>
+        <text name="rms_sheet_risk_moderate" text="Sedang"/>
+        <text name="rms_sheet_risk_high" text="Tinggi"/>
+        <text name="rms_sheet_system_condition_title" text="Sistem demi sistem"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Risiko"/>
+        <text name="rms_sheet_wear_title" text="Keausan Dibanding Normal"/>
+        <text name="rms_sheet_wear_normal" text="Normal"/>
+        <text name="rms_sheet_wear_no_cause" text="Tidak Ada Penyebab Berarti"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Beban Tarik Berlebih"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Mengangkat Beban Berat"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Hidraulis Digunakan"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Oli Hidraulis Dingin"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Panas Berlebih pada Oli Hidraulis"/>
+        <text name="rms_sheet_wear_vibration" text="Getaran"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Filter Hidraulis Tersumbat"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Filter Bahan Bakar Tersumbat"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Filter Transmisi Tersumbat"/>
+        <text name="rms_sheet_wear_braking" text="Pengereman dengan Beban Berat"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Benturan Medan"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Bahan Bakar Dingin"/>
+        <text name="rms_sheet_wear_full_injection" text="Injeksi Beban Penuh"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Baterai Terkuras Habis"/>
+        <text name="rms_sheet_wear_battery_heat" text="Panas Berlebih pada Baterai"/>
+        <text name="rms_sheet_wear_lubrication" text="Pelumasan Terlambat"/>
+        <text name="rms_sheet_wear_pto_overload" text="PTO Kelebihan Beban"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Sudut Poros PTO"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Beban berlebih panen"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Aliran gabah tinggi"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Pencacah kelebihan beban"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Batu"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Panen padi"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Tanaman lembap"/>
+        <text name="rms_sheet_wear_header_starts" text="Penyalaan Pemotong"/>
+        <text name="rms_sheet_wear_service_overdue" text="Perawatan Terlambat"/>
+        <text name="rms_sheet_wear_engine_overload" text="Beban Berlebih pada Mesin"/>
+        <text name="rms_sheet_wear_cold_engine" text="Mesin Dingin"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Panas Berlebih pada Mesin"/>
+        <text name="rms_sheet_wear_lugging" text="Mesin Terbebani pada Putaran Rendah"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Kunci atau 4WD di tanah keras"/>
+        <text name="rms_sheet_wear_cold_oil" text="Oli Transmisi Dingin"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Panas Berlebih pada Transmisi"/>
+        <text name="rms_sheet_wear_wet_weather" text="Cuaca Basah"/>
+        <text name="rms_sheet_wear_starter_heat" text="Panas Berlebih pada Starter"/>
+        <text name="rms_sheet_wear_steering" text="Setir diputar saat diam"/>
+        <text name="rms_sheet_wear_park_brake" text="Rem Parkir"/>
+        <text name="rms_sheet_wear_low_fuel" text="Bahan bakar tinggal sedikit"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Kopling PTO"/>
+        <text name="rms_sheet_component_title" text="Komponen"/>
+        <text name="rms_sheet_system_condition_transmission" text="Transmisi"/>
+        <text name="rms_sheet_system_condition_power" text="Daya yang tersedia"/>
+        <text name="rms_sheet_system_condition_brakes" text="Pengereman"/>
+        <text name="rms_sheet_system_condition_cooling" text="Pendinginan"/>
+        <text name="rms_sheet_system_condition_consumption" text="Konsumsi Bahan Bakar"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Konsumsi Energi"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Hidraulik"/>
+        <text name="rms_sheet_transmission_slipping" text="Selip"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Gigi susah masuk"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Perpindahan gigi terlambat"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Gigi Terlepas"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Selip"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Kecepatan berkurang"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Sentakan"/>
+        <text name="rms_sheet_transmission_failed" text="Gagal"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Pistol Gemuk"/>
-        <text name="rms_grease_gun_no_vehicle" text="Tidak ada kendaraan dalam jangkauan pelumasan"/>
-        <text name="rms_grease_gun_function" text="Melumasi nipel gemuk pada mesin. Diisi dengan kartrid gemuk."/>
-        <text name="rms_grease_gun_action" text="Beri gemuk"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s: pelumasan sudah dilakukan"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s tidak memerlukan pelumasan"/>
-        <text name="rms_grease_gun_load" text="Pasang Kartrid"/>
-        <text name="rms_grease_gun_empty" text="Pistol Gemuk kosong: pasang kartrid"/>
-        <text name="rms_grease_gun_not_empty" text="Pistol Gemuk masih berisi gemuk"/>
-        <text name="rms_grease_gun_points" text="Nipel tersisa: %d"/>
+        <text name="rms_greaser_name" text="Pistol Gemuk"/>
+        <text name="rms_greaser_no_vehicle" text="Tidak ada mesin di ujung pistol gemuk"/>
+        <text name="rms_greaser_function" text="Melumasi nipel gemuk pada mesin. Diisi dengan kartrid gemuk."/>
+        <text name="rms_greaser_action" text="Beri gemuk"/>
+        <text name="rms_greaser_already_lubricated" text="%s: sudah dilumasi"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: tidak ada yang perlu digemuki"/>
+        <text name="rms_greaser_load" text="Pasang Kartrid"/>
+        <text name="rms_greaser_empty" text="Pistol Gemuk kosong: pasang kartrid"/>
+        <text name="rms_greaser_not_empty" text="Pistol Gemuk masih berisi gemuk"/>
+        <text name="rms_greaser_points" text="Nipel gemuk yang perlu dilumasi: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Kartrid Gemuk"/>
         <text name="rms_grease_cartridge_function" text="Mengisi ulang Pistol Gemuk: pegang pistol dan berdirilah di depan kartrid."/>
         <text name="rms_grease_cartridge_count" text="Kartrid"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="Peniup Udara Bertekanan"/>
-        <text name="rms_air_blower_no_vehicle" text="Tidak ada kendaraan dalam jangkauan pembersihan"/>
-        <text name="rms_air_blower_function" text="Digunakan untuk membersihkan radiator dan filter udara"/>
-        <text name="rms_air_blower_action" text="Bersihkan radiator dan filter udara."/>
-        <text name="rms_air_blower_action_radiator" text="Bersihkan radiator."/>
-        <text name="rms_air_blower_action_air_filter" text="Bersihkan filter udara."/>
-        <text name="rms_air_blower_action_short" text="Tiup bersih"/>
-        <text name="rms_air_blower_already_clean" text="%s: radiator dan filter udara sudah bersih"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: radiator sudah bersih. Filter udara tidak dapat dibersihkan lebih lanjut dengan ditiup. Bengkel menggantinya mulai dari servis %s"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s tidak memerlukan pembersihan"/>
-        <text name="rms_jumper_cables_name" text="Kabel Starter"/>
-        <text name="rms_jumper_cables_function" text="Digunakan untuk menghubungkan dua baterai dan menyalakan kendaraan yang baterainya habis"/>
+        <text name="rms_blower_name" text="Peniup Udara Bertekanan"/>
+        <text name="rms_blower_no_vehicle" text="Tidak ada mesin di depan peniup"/>
+        <text name="rms_blower_function" text="Meniup debu dari radiator dan filter udara"/>
+        <text name="rms_blower_action" text="Bersihkan radiator dan filter udara."/>
+        <text name="rms_blower_action_radiator" text="Bersihkan radiator."/>
+        <text name="rms_blower_action_air_filter" text="Bersihkan filter udara."/>
+        <text name="rms_blower_action_short" text="Tiup bersih"/>
+        <text name="rms_blower_already_clean" text="%s: radiator dan filter udara sudah bersih"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: radiator bersih. Filter udara terlalu kotor: meniupnya tidak cukup lagi. Bengkel menggantinya mulai dari servis %s"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: tidak ada yang perlu ditiup"/>
+        <text name="rms_cables_name" text="Kabel Starter"/>
+        <text name="rms_cables_function" text="Menghubungkan dua baterai untuk menghidupkan mesin yang baterainya habis"/>
         <text name="rms_tow_bar_name" text="Batang derek"/>
-        <text name="rms_tow_bar_function" text="Batang derek digunakan untuk menderek kendaraan yang mogok."/>
-        <text name="rms_jumper_cables_action" text="Kabel starter"/>
-        <text name="rms_jumper_cables_connect" text="Hubungkan kabel"/>
-        <text name="rms_jumper_cables_disconnect" text="Lepas kabel"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Kabel starter terlepas: salah satu kendaraan bergerak"/>
-        <text name="rms_jumper_cables_connected" text="Kabel starter terhubung ke %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Kendaraan tidak cocok untuk dihubungkan dengan kabel starter"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s terlalu jauh dari %s"/>
-        <text name="rms_jumper_cables_reach" text="Kabel starter: sisa %.1f m"/>
-        <text name="rms_jumper_cables_electric_donor" text="Kendaraan listrik tidak dapat digunakan untuk menyalakan mesin pembakaran"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Kendaraan 12 V tidak dapat dihubungkan ke kendaraan 24 V"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Kabel starter sudah terhubung ke %s dan %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Kabel starter dilepas dari %s"/>
+        <text name="rms_tow_bar_function" text="Dipakai untuk menarik kendaraan yang rusak."/>
+        <text name="rms_cables_action" text="Kabel starter"/>
+        <text name="rms_cables_connect" text="Hubungkan kabel"/>
+        <text name="rms_cables_disconnect" text="Lepas kabel"/>
+        <text name="rms_cables_auto_disconnected" text="Sebuah mesin bergeser: kabelnya terlepas"/>
+        <text name="rms_cables_connected" text="Penjepit terpasang pada %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Mesin ini tidak bisa menerima kabel"/>
+        <text name="rms_cables_is_too_far" text="Kabel terlalu pendek antara %s dan %s"/>
+        <text name="rms_cables_reach" text="Kabel starter: sisa %.1f m"/>
+        <text name="rms_cables_electric_donor" text="Kendaraan listrik tidak bisa menyalakan mesin pembakaran"/>
+        <text name="rms_cables_voltage_mismatch" text="Kendaraan 12 V tidak disambungkan ke kendaraan 24 V"/>
+        <text name="rms_cables_both_already_connected" text="Kabel sudah menghubungkan %s dan %s"/>
+        <text name="rms_cables_disconnected" text="Penjepit dilepas dari %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Wadah Fluida"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Oli mesin, untuk semua mesin, termasuk yang memakai AdBlue dan filter partikulat"/>
@@ -694,27 +694,27 @@
         <text name="rms_drum_pump_tank_too_far" text="Dekatkan tangki: panjang selang 4 m"/>
         <text name="rms_drum_pump_required" text="Perlu pompa drum"/>
         <text name="rms_fluid_level_under_gauge" text="Di bawah skala"/>
-        <text name="rms_fluid_circuit_engineOil" text="Oli Mesin"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Oli Mesin"/>
         <text name="rms_fluid_circuit_coolant" text="Cairan Pendingin"/>
         <text name="rms_fluid_circuit_adBlue" text="Tangki AdBlue"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Oli Transmisi"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Oli Hidraulis"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Oli Transmisi"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Oli Hidraulis"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Oli Transmisi dan Hidraulis"/>
-        <text name="rms_fluid_hud_engineOil" text="Oli Mesin"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Oli Mesin"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Oli Trans./Hidraulis"/>
         <text name="rms_fluid_hud_coolant" text="Cairan Pendingin"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Fluida Tidak Kompatibel"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Produk ini tidak ditujukan untuk sirkuit tersebut. Produk ini akan mencemari sirkuit dan dapat meningkatkan keausan mesin hingga tiga kali lipat serta meningkatkan suhu mesin. Hanya penggantian fluida secara menyeluruh yang dapat menghilangkan pencemaran. Lanjutkan?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Produk ini tidak ditujukan untuk sirkuit tersebut. Produk ini akan mencemari sirkuit dan dapat meningkatkan keausan sistem pendingin hingga tiga kali lipat serta meningkatkan suhu mesin. Hanya penggantian fluida secara menyeluruh yang dapat menghilangkan pencemaran. Lanjutkan?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Produk ini tidak ditujukan untuk sirkuit tersebut. Produk ini akan mencemari sirkuit dan dapat meningkatkan keausan transmisi hingga tiga kali lipat serta meningkatkan suhu transmisi. Hanya penggantian fluida secara menyeluruh yang dapat menghilangkan pencemaran. Lanjutkan?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Produk ini tidak ditujukan untuk sirkuit tersebut. Produk ini akan mencemari sirkuit dan dapat meningkatkan keausan hidraulis hingga tiga kali lipat, meningkatkan suhunya, dan memperlambatnya. Hanya penggantian fluida secara menyeluruh yang dapat menghilangkan pencemaran. Lanjutkan?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Produk ini tidak ditujukan untuk sirkuit tersebut. Produk ini akan mencemari sirkuit dan dapat meningkatkan keausan transmisi dan hidraulis hingga tiga kali lipat, meningkatkan suhu keduanya, dan memperlambat hidraulis. Hanya penggantian fluida secara menyeluruh yang dapat menghilangkan pencemaran. Lanjutkan?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Produk ini tidak dibuat untuk sirkuit ini. Mesin bisa aus hingga tiga kali lebih cepat dan lebih panas, sampai penggantian total. Lanjutkan?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Produk ini tidak dibuat untuk sirkuit ini. Sistem pendingin bisa aus hingga tiga kali lebih cepat dan mesin lebih panas, sampai penggantian total. Lanjutkan?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Produk ini tidak dibuat untuk sirkuit ini. Transmisi bisa aus hingga tiga kali lebih cepat dan lebih panas, sampai penggantian total. Lanjutkan?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Produk ini tidak dibuat untuk sirkuit ini. Hidraulis bisa aus hingga tiga kali lebih cepat, lebih panas, dan melambat, sampai penggantian total. Lanjutkan?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Produk ini tidak dibuat untuk sirkuit ini. Transmisi dan hidraulis bisa aus hingga tiga kali lebih cepat dan lebih panas, dan hidraulis melambat, sampai penggantian total. Lanjutkan?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Oli Mesin Tidak Sesuai"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Mesin ini memakai AdBlue atau memiliki filter partikulat: mesin ini membutuhkan oli yang dibuat untuk itu. Dengan oli ini, penggantian oli akan tiba hingga dua kali lebih cepat. Filter partikulat juga terisi abu 1,5 kali lebih cepat. Lanjutkan?"/>
-        <text name="rms_fluid_error_no_circuit" text="Kendaraan ini tidak memerlukan penambahan fluida"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="Kendaraan ini tidak memiliki tangki AdBlue"/>
-        <text name="rms_fluid_error_motor_running" text="Matikan mesin sebelum memindahkan fluida"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Mesin ini memakai AdBlue atau memiliki filter partikulat: mesin ini butuh oli yang dibuat untuk itu. Dengan oli ini, ganti oli datang hingga dua kali lebih cepat, dan filter partikulat terisi abu 1,5 kali lebih cepat. Lanjutkan?"/>
+        <text name="rms_fluid_error_no_circuit" text="Kendaraan ini tidak perlu ditambah apa pun"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="Kendaraan ini tidak punya tangki AdBlue"/>
+        <text name="rms_fluid_error_motor_running" text="Matikan mesin sebelum menuang"/>
         <text name="rms_fluid_error_vehicle_moving" text="Kendaraan harus berhenti"/>
         <text name="rms_fluid_error_busy" text="Wadah lain sedang mengisi sirkuit ini"/>
         <text name="rms_fluid_warranty_covered" text="Fluida ditanggung garansi"/>
@@ -722,199 +722,199 @@
         <text name="rms_fluid_stock_required" text="Diambil dari wadah di area bengkel"/>
         <text name="rms_fluid_stock_missing" text="Kurang %s di area bengkel"/>
         <text name="rms_fluid_stock_missing_low_ash" text="Kurang %s oli yang sesuai untuk mesin ini di area bengkel"/>
-        <text name="rms_fluid_refill_work_order" text="Penambahan Fluida"/>
+        <text name="rms_fluid_refill_work_order" text="Penambahan cairan"/>
         <text name="rms_fluid_refill_dealer_supply" text="Pasokan fluida termasuk dalam perkiraan"/>
         <text name="rms_fluid_mode_top_up" text="penambahan"/>
         <text name="rms_fluid_mode_replace" text="penggantian"/>
         <text name="rms_fluid_mode_repair" text="penambahan setelah kebocoran"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Kendaraan tidak lagi berada di dalam area bengkel."/>
-        <text name="rms_fluid_service_stock_insufficient" text="Persediaan fluida yang kompatibel di area bengkel tidak mencukupi."/>
-        <text name="rms_fluid_service_price_unavailable" text="Harga fluida yang diperlukan tidak tersedia."/>
-        <text name="rms_fluid_service_refused" text="Prosedur tidak dapat dimulai dalam kondisi saat ini."/>
-        <text name="rms_fluid_service_consumption_failed" text="Pencadangan fluida gagal. Prosedur dibatalkan."/>
+        <text name="rms_fluid_service_workshop_not_found" text="Kendaraan sudah tidak berada di area bengkel."/>
+        <text name="rms_fluid_service_stock_insufficient" text="Cairan yang sesuai di area bengkel tidak cukup."/>
+        <text name="rms_fluid_service_price_unavailable" text="Harga cairan ini tidak tersedia."/>
+        <text name="rms_fluid_service_refused" text="Pekerjaan belum bisa dimulai."/>
+        <text name="rms_fluid_service_consumption_failed" text="Cairan tidak bisa diambil: pekerjaan dibatalkan."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Periksa (tahan)"/>
-        <text name="rms_field_inspection_progress" text="Pemeriksaan berlangsung"/>
-        <text name="rms_field_inspection_cancelled" text="Pemeriksaan dibatalkan"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Matikan mesin sebelum pemeriksaan"/>
-        <text name="rms_inspection_dialog_title" text="Pemeriksaan Sebelum Kerja"/>
-        <text name="rms_inspection_section_fluids" text="Fluida Teknis"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Pembersihan dan Pelumasan"/>
-        <text name="rms_inspection_section_additional" text="Catatan Tambahan"/>
-        <text name="rms_inspection_verdict_ok_title" text="Layak digunakan"/>
-        <text name="rms_inspection_verdict_ok_message" text="Tidak ada yang perlu dilaporkan, mesin dapat digunakan."/>
-        <text name="rms_inspection_verdict_watch_title" text="Perlu diawasi"/>
-        <text name="rms_inspection_verdict_watch_message" text="Satu atau beberapa masalah memerlukan perhatianmu. Mesin masih dapat bekerja; tangani semuanya hari ini."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="Mesin masih dapat bekerja. Bengkel mengganti filter udara mulai dari servis %s."/>
-        <text name="rms_inspection_verdict_stop_title" text="Jangan digunakan"/>
-        <text name="rms_inspection_verdict_stop_message" text="Satu hal harus ditangani sebelum mesin digunakan. Jangan gunakan mesin dalam kondisi ini."/>
-        <text name="rms_inspection_service_due_in" text="%s dalam %s"/>
-        <text name="rms_inspection_service_overdue" text="%s terlambat %s"/>
-        <text name="rms_inspection_status_slightly_low" text="Sedikit Rendah"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Sedikit Tersumbat"/>
-        <text name="rms_inspection_status_grease_due" text="Perlu Gemuk"/>
-        <text name="rms_inspection_status_low" text="Rendah"/>
-        <text name="rms_inspection_status_very_low" text="Sangat Rendah"/>
-        <text name="rms_inspection_status_critically_low" text="Penambahan Mendesak"/>
-        <text name="rms_inspection_status_critically_clogged" text="Tersumbat Sepenuhnya"/>
-        <text name="rms_inspection_status_dirty" text="Tersumbat"/>
-        <text name="rms_inspection_status_grease_late" text="Terlambat"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Sangat Tersumbat"/>
-        <text name="rms_inspection_status_not_required" text="Tidak Diperlukan"/>
-        <text name="rms_inspection_status_change_overdue" text="Ganti Terlambat"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Ganti Sangat Terlambat"/>
-        <text name="rms_inspection_status_replacement_due" text="Perlu Diganti"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="Sedikit jejak cairan pendingin terlihat di dekat sambungan sistem pendingin."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Residu cairan pendingin terlihat dan ketinggiannya berada di bawah normal."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="Kehilangan cairan pendingin yang jelas terlihat di sekitar sistem pendingin."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="Sistem pendingin kehilangan sebagian besar cairannya dan terlihat banyak jejak cairan."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Cairan pendingin bocor melalui liner yang retak ke ruang bakar. Kehilangan cairan mengurangi pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Cairan pendingin bocor melalui liner yang retak ke ruang bakar. Kehilangan cairan besar dan mengancam pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Cairan pendingin bocor melalui liner yang retak ke ruang bakar. Kehilangan cairan sangat mengganggu pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Cairan pendingin bocor melalui kepala silinder yang retak ke luar. Kehilangan cairan mengurangi pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Cairan pendingin bocor melalui kepala silinder yang retak ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Cairan pendingin bocor melalui kepala silinder yang retak ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan mengurangi pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Cairan pendingin bocor melalui gasket kepala silinder ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Cairan pendingin bocor melalui seal pompa air ke luar. Permukaan cairan mulai turun."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Cairan pendingin bocor melalui seal pompa air ke luar. Permukaan cairan turun."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Cairan pendingin bocor melalui seal pompa air ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Permukaan cairan mulai turun."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Permukaan cairan turun."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan besar dan mengancam pendinginan."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Cairan pendingin bocor melalui pipa radiator yang rusak ke luar. Kehilangan cairan sangat mengganggu pendinginan."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Oksidasi terlihat pada sambungan daya atau massa."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="Sambungan daya atau massa mengalami oksidasi dan kotor."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="Sambungan daya atau massa mengalami korosi berat; isolasinya rusak."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="Lapisan tipis berminyak terlihat pada selang atau sambungan hidraulis."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="Oli hidraulis terlihat merembes dari selang atau sambungan."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Jejak oli hidraulis yang jelas dan area yang baru basah terlihat di sepanjang selang."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="Selang hidraulis dan area di sekitarnya sangat tercemar oleh oli yang keluar."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="Permukaan radiator sedikit tersumbat."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="Radiator terlihat tersumbat."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="Radiator sangat tersumbat oleh kotoran dan serpihan."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="Radiator tersumbat sepenuhnya oleh kotoran dan serpihan."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Filter udara sedikit tersumbat."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Filter udara terlihat tersumbat."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Filter udara sangat tersumbat oleh debu dan serpihan."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Filter udara tidak dapat dibersihkan lebih lanjut dengan ditiup. Bengkel menggantinya mulai dari servis %s."/>
-        <text name="rms_inspection_hint_unidentified" text="Gejala kerusakan yang belum teridentifikasi: bengkel mengidentifikasinya dengan inspeksi atau perawatan."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="Tanda panas berlebih dan penggelapan terlihat di sekitar alternator dan beberapa sambungan."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="Tanda panas berlebih yang jelas dan konektor yang menggelap terlihat di sekitar alternator serta kabelnya."/>
-        <text name="rms_inspection_hint_grease_due" text="Nipel gemuk yang perlu dilumasi: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="Sedikit jejak oli terlihat di sekitar rumah transmisi."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Tetesan oli terlihat di bawah transmisi."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Kehilangan oli yang jelas terlihat di sekitar transmisi."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="Oli mengalir dari rumah transmisi dan membentuk genangan di bawah mesin."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="Sedikit gerak bebas muncul pada satu sambungan universal poros penggerak gandar depan."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Satu sambungan universal poros penggerak gandar depan memiliki gerak bebas yang jelas."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Satu sambungan universal poros penggerak gandar depan memiliki gerak bebas besar."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Satu sambungan universal poros penggerak gandar depan patah."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="Sedikit gerak bebas muncul pada bantalan pinion sebuah gandar."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="Bantalan pinion sebuah gandar longgar dan bergemuruh."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="Oli sebuah gandar mengandung serpihan dari bantalan."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Satu bantalan gandar rusak dan gigi pasangan roda gigi kerucut memiliki bekas kerusakan."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="Seal keluaran PTO sedikit lembap."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="Oli merembes dari seal keluaran PTO."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="Seal keluaran PTO mengalami kebocoran aktif."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="Seal keluaran PTO mengalami kebocoran besar."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="Pelat kopling PTO mulai lengket."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="Pelat kopling PTO lengket: implemen membutuhkan waktu untuk berhenti setelah PTO dinonaktifkan."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="Uji rem menunjukkan tarikan ringan ke satu sisi."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Pedal rem turun sedikit lebih jauh dari biasanya."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="Pengereman tetap jelas tidak seimbang antara kedua sisi."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Pedal rem terasa lunak dan turun lebih jauh."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Kendaraan jelas menarik ke satu sisi saat rem digunakan."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Pedal hampir mencapai lantai sebelum kendaraan melambat."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="Tarikan saat mengerem kuat dan terus terjadi."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Pedal turun tanpa hambatan dan tekanan rem hampir nol."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="Trailer melambat lebih sedikit daripada traktor saat mengerem."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="Daya pengereman trailer jelas berkurang."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="Trailer hampir tidak bereaksi saat traktor mengerem."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="Trailer tidak lagi mengerem saat traktor mengerem."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="Muncul sedikit gerak bebas pada pin buku roda salah satu roda kemudi."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="Gerak bebas pada pin buku roda salah satu roda kemudi terasa."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="Pin buku roda salah satu roda kemudi memiliki gerak bebas besar."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="Gerak bebas pada pin mengganggu pengarahan roda."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="Saat berbelok, roda merespons roda kemudi dengan sedikit keterlambatan."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Roda kemudi berputar, tetapi roda mengikuti dengan keterlambatan yang terasa."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="Roda kurang mengikuti roda kemudi saat berbelok."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Roda kemudi berputar tanpa diikuti roda dengan benar."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="Silinder sedikit kurang baik menahan arah kemudi."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="Kemudi semakin menyimpang saat roda kemudi ditahan."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="Silinder membiarkan kendaraan menyimpang dengan jelas."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="Kemudi tidak lagi mempertahankan arah: penyimpangannya kuat."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="Muncul sedikit jejak oli pada batang silinder kemudi."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="Sil batang silinder kemudi merembes."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="Silinder kemudi jelas kehilangan oli pada sil batang."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="Oli hidraulis mengalir keluar dari sil batang silinder kemudi."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="Rol atau roda pemandu trek berputar dengan sedikit suara atau hambatan yang tidak biasa."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="Rol atau roda pemandu trek sulit berputar dan menjadi berisik."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="Putaran rol atau roda pemandu trek mengalami hambatan besar."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="Rol atau roda pemandu trek macet dan menghambat gerakan trek."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="Ketegangan trek tampak sedikit tidak merata."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="Trek tampak kendur dengan ketegangan yang jelas tidak merata."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="Trek terlihat melendut dan ketegangannya tampak sangat terganggu."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="Inspeksi menemukan keausan awal pada pin dan busing sendi pemuat depan."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="Inspeksi menemukan gerak bebas yang terasa pada pin dan busing sendi pemuat depan."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="Inspeksi menemukan gerak bebas besar pada pin dan busing sendi pemuat depan."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="Inspeksi menemukan gerak bebas sangat besar pada pin dan busing sendi pemuat depan."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="Inspeksi menemukan keausan awal pada pin dan busing sendi tiang."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="Inspeksi menemukan gerak bebas yang terasa pada pin dan busing sendi tiang."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="Inspeksi menemukan gerak bebas besar pada pin dan busing sendi tiang."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="Inspeksi menemukan gerak bebas sangat besar pada pin dan busing sendi tiang."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="Inspeksi menemukan keausan awal pada pin dan busing sendi lengan derek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="Inspeksi menemukan gerak bebas yang terasa pada pin dan busing sendi lengan derek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="Inspeksi menemukan gerak bebas besar pada pin dan busing sendi lengan derek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="Inspeksi menemukan gerak bebas sangat besar pada pin dan busing sendi lengan derek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="Inspeksi menemukan keausan awal pada pin dan busing sendi lengan frais."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="Inspeksi menemukan gerak bebas yang terasa pada pin dan busing sendi lengan frais."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="Inspeksi menemukan gerak bebas besar pada pin dan busing sendi lengan frais."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="Inspeksi menemukan gerak bebas sangat besar pada pin dan busing sendi lengan frais."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="Inspeksi menemukan keausan awal pada pin dan busing sendi lengan bilah."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="Inspeksi menemukan gerak bebas yang terasa pada pin dan busing sendi lengan bilah."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="Inspeksi menemukan gerak bebas besar pada pin dan busing sendi lengan bilah."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="Inspeksi menemukan gerak bebas sangat besar pada pin dan busing sendi lengan bilah."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="Satu peredam kejut kabin sedikit lembap."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="Oli merembes dari satu peredam kejut kabin."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="Satu peredam kejut kabin mengalami kebocoran aktif."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="Satu peredam kejut kabin mengalami kebocoran besar dan telah kosong."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="Jejak berminyak dan sambungan yang menggelap terlihat di sekitar turbocharger."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="Banyak jejak berminyak, sambungan yang menggelap, dan bekas jelaga terlihat di sekitar turbocharger."/>
-        <text name="rms_inspection_hint_fluid_low" text="Di bawah tanda MIN: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Ketinggian sangat rendah: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Tambahkan dengan wadah, atau di dealer."/>
-        <text name="rms_inspection_hint_service_engine" text="Ganti oli mesin sudah terlambat: oli yang aus mempercepat keausan mesin dan injeksi. Setiap servis menggantinya beserta filternya."/>
-        <text name="rms_inspection_hint_service_transmission" text="Ganti oli transmisi sudah terlambat: oli yang aus mempercepat keausan semua yang dilumasinya. Servis yang disarankan di bengkel menggantinya beserta filternya."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Ganti oli hidraulis sudah terlambat: oli yang aus mempercepat keausan sistem hidraulis. Servis yang disarankan di bengkel menggantinya beserta filternya."/>
-        <text name="rms_inspection_hint_service_coolant" text="Cairan pendingin perlu diganti: cairan yang aus mempercepat keausan sistem pendingin. Servis yang disarankan di bengkel menggantinya."/>
-        <text name="rms_inspection_radiator" text="Radiator"/>
-        <text name="rms_inspection_air_filter" text="Filter Udara"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Tidak ada gejala mencurigakan yang terdeteksi"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Periksa (tahan)"/>
+        <text name="rms_footcheck_run_progress" text="Pemeriksaan berlangsung"/>
+        <text name="rms_footcheck_run_cancelled" text="Pemeriksaan dibatalkan"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Matikan mesin sebelum pemeriksaan"/>
+        <text name="rms_footcheck_dialog_title" text="Pemeriksaan Sebelum Kerja"/>
+        <text name="rms_footcheck_section_fluids" text="Tinggi cairan"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Pembersihan dan Pelumasan"/>
+        <text name="rms_footcheck_section_additional" text="Catatan"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Layak digunakan"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Tidak ada yang perlu dilaporkan, mesin dapat digunakan."/>
+        <text name="rms_footcheck_verdict_watch_title" text="Perlu diawasi"/>
+        <text name="rms_footcheck_verdict_watch_message" text="Kendaraan bisa bekerja, tetapi tangani hal-hal yang ditandai hari ini."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="Mesin masih dapat bekerja. Bengkel mengganti filter udara mulai dari servis %s."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Jangan digunakan"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Jangan pakai kendaraan bekerja sebelum hal-hal yang ditandai ditangani."/>
+        <text name="rms_footcheck_service_due_in" text="%s dalam %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s terlambat %s"/>
+        <text name="rms_footcheck_status_slightly_low" text="Sedikit Rendah"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Sedikit Kotor"/>
+        <text name="rms_footcheck_status_grease_due" text="Perlu Gemuk"/>
+        <text name="rms_footcheck_status_low" text="Rendah"/>
+        <text name="rms_footcheck_status_very_low" text="Sangat Rendah"/>
+        <text name="rms_footcheck_status_critically_low" text="Penambahan Mendesak"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Hampir Tersumbat"/>
+        <text name="rms_footcheck_status_dirty" text="Kotor"/>
+        <text name="rms_footcheck_status_grease_late" text="Terlambat"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Sangat Kotor"/>
+        <text name="rms_footcheck_status_not_required" text="Tidak Perlu"/>
+        <text name="rms_footcheck_status_change_overdue" text="Penggantian Terlambat"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Penggantian Sangat Terlambat"/>
+        <text name="rms_footcheck_status_replacement_due" text="Perlu Diganti"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="Sedikit cairan pendingin merembes dari sambungan sirkuit dan levelnya mulai turun."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Cairan pendingin menetes dari sambungan sirkuit dan levelnya turun."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Cairan pendingin mengalir dari sambungan sirkuit dan levelnya turun cepat."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="Cairan pendingin menyembur dari sambungan sirkuit. Levelnya anjlok dan kepanasan mengancam."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Level cairan pendingin turun tanpa kebocoran yang terlihat: cairan masuk ke silinder lewat liner yang retak."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Level cairan pendingin turun cepat tanpa kebocoran yang terlihat: cairan masuk ke silinder lewat liner yang retak."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Level cairan pendingin anjlok tanpa kebocoran yang terlihat: cairan masuk ke silinder lewat liner yang retak. Kepanasan mengancam."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="Cairan pendingin menetes dari kepala silinder yang retak dan levelnya turun."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="Cairan pendingin mengalir dari kepala silinder yang retak dan levelnya turun cepat."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="Cairan pendingin menyembur dari kepala silinder yang retak. Levelnya anjlok dan kepanasan mengancam."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="Cairan pendingin menetes dari paking kepala silinder dan levelnya turun."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="Cairan pendingin mengalir dari paking kepala silinder dan levelnya turun cepat."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="Cairan pendingin menyembur dari paking kepala silinder. Levelnya anjlok dan kepanasan mengancam."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="Sedikit cairan pendingin merembes dari seal pompa air dan levelnya mulai turun."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="Cairan pendingin menetes dari seal pompa air dan levelnya turun."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="Cairan pendingin mengalir dari seal pompa air dan levelnya turun cepat."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="Cairan pendingin menyembur dari seal pompa air. Levelnya anjlok dan kepanasan mengancam."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Sedikit cairan pendingin merembes dari pipa radiator yang bocor dan levelnya mulai turun."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Cairan pendingin menetes dari pipa radiator yang bocor dan levelnya turun."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Cairan pendingin mengalir dari pipa radiator yang bocor dan levelnya turun cepat."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="Cairan pendingin menyembur dari pipa radiator yang bocor. Levelnya anjlok dan kepanasan mengancam."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="Kabel besar baterai atau massanya mulai teroksidasi."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="Kabel besar baterai atau massanya teroksidasi dan kotor."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="Kabel besar baterai atau massanya terkikis karat dan isolasinya rusak."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="Satu selang hidraulis sedikit berminyak."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="Satu selang hidraulis menetes."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="Oli mengalir di sepanjang satu selang hidraulis."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="Satu selang hidraulis pecah dan semua di sekitarnya berlumur oli."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Sedikit debu menutupi radiator."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="Radiator tertutup debu."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Lapisan kotoran tebal menutupi radiator."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="Radiator hampir tersumbat kotoran: udara sulit lewat."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Filter udara sedikit kotor."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Filter udara kotor."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Filter udara penuh debu."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Filter udara terlalu kotor: meniupnya tidak cukup lagi. Bengkel menggantinya mulai dari servis %s."/>
+        <text name="rms_footcheck_hint_unidentified" text="Satu kerusakan masih harus diidentifikasi: inspeksi atau servis di bengkel akan menunjukkan yang mana."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="Alternator pernah kepanasan: beberapa sambungannya menjadi cokelat."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="Alternator dan kabelnya hangus di beberapa tempat."/>
+        <text name="rms_footcheck_hint_grease_due" text="Nipel gemuk yang perlu dilumasi: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Sedikit oli merembes di sekitar transmisi."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Oli menetes di bawah transmisi."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Oli mengalir dari transmisi."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Oli menyembur dari transmisi dan membentuk genangan di bawah kendaraan."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Satu kopel silang poros gardan depan sedikit oblak."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Satu kopel silang poros gardan depan oblak."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Satu kopel silang poros gardan depan sangat oblak."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Satu kopel silang poros gardan depan patah."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Satu bantalan gardan sedikit oblak."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Satu bantalan gardan oblak."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Oli satu gardan mengandung serpihan bantalan."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Satu bantalan gardan rusak dan merusak gigi gardan."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Sedikit oli merembes di keluaran PTO."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Oli menetes di keluaran PTO."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Oli mengalir di keluaran PTO."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Oli mengalir deras di keluaran PTO."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Pelat kopling PTO mulai lengket."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Pelat kopling PTO makin lengket."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Saat dicoba, kendaraan sedikit menarik ke satu sisi ketika mengerem."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Pedal rem masuk sedikit lebih dalam dari biasanya."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Saat dicoba, kendaraan jelas menarik ke satu sisi ketika mengerem."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Pedal rem lunak dan masuk terlalu dalam."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Saat dicoba, kendaraan keras menarik ke satu sisi ketika mengerem."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Pedal rem masuk hampir sampai lantai."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Saat dicoba, kendaraan selalu keras menarik ke satu sisi ketika mengerem."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Pedal rem masuk sampai lantai tanpa tahanan."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Trailer menerima pengereman sedikit lebih lemah dari kendaraan."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Trailer menerima paling banyak setengah pengeremannya."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Trailer menerima pengereman yang makin lemah."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Trailer tidak menerima pengereman sama sekali lagi."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Pivot satu roda kemudi sedikit oblak."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Pivot satu roda kemudi oblak."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Pivot satu roda kemudi sangat oblak."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Pivot satu roda kemudi sudah aus total."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Roda mengikuti setir dengan sedikit terlambat."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Roda mengikuti setir dengan terlambat."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Roda mengikuti setir dengan buruk."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Roda mengikuti setir dengan sangat buruk."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Saat setir dipegang lurus, kendaraan sedikit menarik ke satu sisi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Saat setir dipegang lurus, kendaraan jelas menarik ke satu sisi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Saat setir dipegang lurus, kendaraan keras menarik ke satu sisi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Saat setir dipegang lurus, kendaraan menarik keras ke satu sisi: silinder kemudi tidak menahan lagi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Batang silinder kemudi sedikit berminyak."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Oli menetes dari batang silinder kemudi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Oli mengalir dari batang silinder kemudi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Oli menyembur dari batang silinder kemudi."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Satu roller atau roda pemandu berputar sedikit berat."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Satu roller atau roda pemandu berputar berat."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Satu roller atau roda pemandu berputar sangat berat."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Satu roller atau roda pemandu macet dan mengunci track."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Satu track sedikit kendur."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Satu track kendur dan melorot di antara roller."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Satu track melorot sangat rendah dan hampir lepas."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Pin loader sedikit oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Pin loader oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Pin loader sangat oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Pin loader sudah aus total."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Pin tiang sedikit oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Pin tiang oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Pin tiang sangat oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Pin tiang sudah aus total."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Pin boom sedikit oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Pin boom oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Pin boom sangat oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Pin boom sudah aus total."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Pin lengan penggaruk silase sedikit oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Pin lengan penggaruk silase oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Pin lengan penggaruk silase sangat oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Pin lengan penggaruk silase sudah aus total."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Pin lengan bilah sedikit oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Pin lengan bilah oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Pin lengan bilah sangat oblak."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Pin lengan bilah sudah aus total."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Satu peredam kejut kabin sedikit berminyak."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Satu peredam kejut kabin menetes."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Oli mengalir dari satu peredam kejut kabin."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Satu peredam kejut kabin sudah kehilangan semua olinya."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo dan selangnya berminyak."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo tertutup oli dan jelaga."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Di bawah tanda MIN: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Level sangat rendah: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Tambahkan dengan wadah, atau di dealer."/>
+        <text name="rms_footcheck_hint_service_engine" text="Ganti oli mesin sudah terlambat: oli lama membuat mesin dan injeksinya lebih cepat aus. Setiap servis melakukannya, beserta filternya."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Ganti oli transmisi sudah terlambat: oli lama membuat semua yang dilumasinya lebih cepat aus. Servis yang disarankan di bengkel melakukannya, beserta filternya."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Ganti oli hidraulis sudah terlambat: oli lama membuat sirkuit lebih cepat aus. Servis yang disarankan di bengkel melakukannya, beserta filternya."/>
+        <text name="rms_footcheck_hint_service_coolant" text="Cairan pendingin perlu diganti: cairan lama membuat sistem pendingin lebih cepat aus. Servis yang disarankan di bengkel menggantinya."/>
+        <text name="rms_footcheck_radiator" text="Radiator"/>
+        <text name="rms_footcheck_air_filter" text="Filter Udara"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Tidak ada yang aneh"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Dasbor Mekanis"/>
-        <text name="rms_ingame_menu_section_active" text="Armada peralatan"/>
-        <text name="rms_ingame_menu_section_service" text="Pekerjaan servis"/>
-        <text name="rms_ingame_menu_section_other" text="Peralatan tidak dipantau"/>
-        <text name="rms_ingame_menu_header_cost" text="Total Biaya"/>
-        <text name="rms_ingame_menu_header_interval" text="Interval"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Biaya Sewa"/>
-        <text name="rms_ingame_menu_header_procedure" text="Prosedur"/>
-        <text name="rms_ingame_menu_header_reason" text="Alasan Pengecualian"/>
-        <text name="rms_ingame_menu_empty_other" text="Tidak ada peralatan tanpa pemantauan"/>
-        <text name="rms_ingame_menu_empty_active" text="Tidak ada peralatan dipantau"/>
-        <text name="rms_ingame_menu_empty_service" text="Tidak ada pekerjaan berlangsung"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Tidak Ada yang Dilumasi"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Tidak Didukung"/>
-        <text name="rms_ingame_menu_reason_towed" text="Implemen Bermesin"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Mesin Bantu"/>
-        <text name="rms_ingame_menu_reason_user" text="Dikecualikan Manual"/>
-        <text name="rms_ingame_menu_include" text="Masukkan ke RMS"/>
-        <text name="rms_ingame_menu_exclude" text="Keluarkan dari RMS"/>
+        <text name="rms_page_title" text="Dasbor Mekanis"/>
+        <text name="rms_page_section_active" text="Armada peralatan"/>
+        <text name="rms_page_section_service" text="Pekerjaan servis"/>
+        <text name="rms_page_section_other" text="Peralatan tidak dipantau"/>
+        <text name="rms_page_header_cost" text="Total Biaya"/>
+        <text name="rms_page_header_interval" text="Interval"/>
+        <text name="rms_page_header_leasing_price" text="Biaya Sewa"/>
+        <text name="rms_page_header_procedure" text="Prosedur"/>
+        <text name="rms_page_header_reason" text="Alasan Pengecualian"/>
+        <text name="rms_page_empty_other" text="Tidak ada peralatan tanpa pemantauan"/>
+        <text name="rms_page_empty_active" text="Tidak ada peralatan dipantau"/>
+        <text name="rms_page_empty_service" text="Tidak ada pekerjaan berlangsung"/>
+        <text name="rms_page_reason_ungreased" text="Tidak Ada yang Dilumasi"/>
+        <text name="rms_page_reason_unsupported" text="Tidak Didukung"/>
+        <text name="rms_page_reason_towed" text="Implemen Bermesin"/>
+        <text name="rms_page_reason_auxiliary" text="Mesin Bantu"/>
+        <text name="rms_page_reason_user" text="Dikecualikan Manual"/>
+        <text name="rms_page_include" text="Masukkan ke RMS"/>
+        <text name="rms_page_exclude" text="Keluarkan dari RMS"/>
         <text name="rms_fleet_all" text="Semua peralatan"/>
         <text name="rms_fleet_all_untracked" text="Semua peralatan tanpa pemantauan"/>
         <text name="rms_fleet_sort_by" text="Urutkan menurut"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="keausan"/>
         <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel, termasuk pelumasan"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Pengembalian Kendaraan"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Kendaraan"/>
-        <text name="rms_sell_dialog_section_penalties" text="Denda Pengembalian"/>
-        <text name="rms_sell_dialog_total" text="Total"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Perawatan Terlambat"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Perbaikan"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Pencucian"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Pengembalian deposit"/>
+        <text name="rms_leasereturn_title" text="Pengembalian Kendaraan Sewaan"/>
+        <text name="rms_leasereturn_section_vehicle" text="Kendaraan"/>
+        <text name="rms_leasereturn_section_penalties" text="Denda Pengembalian"/>
+        <text name="rms_leasereturn_total" text="Total"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Perawatan yang terlewat"/>
+        <text name="rms_leasereturn_repair_penalty" text="Perbaikan"/>
+        <text name="rms_leasereturn_washing_penalty" text="Pencucian"/>
+        <text name="rms_leasereturn_deposit_refund" text="Pengembalian deposit"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Dengan Realistic Mechanical Systems, mesinmu aus dan rusak seperti mesin sungguhan. Tiga aturan sudah cukup untuk bermain tanpa kerusakan terus-menerus:&#10;&#10;1. Lakukan perawatan tepat waktu. Dasbor Mekanis di menu permainan menampilkan perawatan berikutnya untuk setiap mesin.&#10;2. Siapkan mesinmu setiap hari. Tahan %s di dekat mesin untuk memeriksanya: level cairan, radiator, filter udara, pelumasan. Bersihkan radiator dan filter udaranya dengan peniup udara bertekanan, lalu lumasi mesin dengan pistol gemuk. Implemen dan trailermu juga perlu dilumasi: Dasbor Mekanis menampilkan yang sudah waktunya. Peniup udara bertekanan, pistol gemuk, kartrid gemuk, dan troli diagnostik dengan alat diagnostik opsional ada di toko, kategori Perawatan.&#10;3. Rawat mesinmu: kelebihan beban, panas berlebih, bekerja saat mesin masih dingin, dan selip roda membuatnya aus.&#10;&#10;Jika permainan terasa terlalu sulit, tingkatkan Masa Pakai Kendaraan dan Jarak antarperawatan di tab PENGATURAN RMS pada Dasbor Mekanis."/>
+        <text name="rms_welcome_message" text="Dengan Realistic Mechanical Systems, mesinmu aus dan rusak seperti mesin sungguhan. Tiga aturan sudah cukup untuk bermain tanpa kerusakan terus-menerus:&#10;&#10;1. Lakukan perawatan tepat waktu. Dasbor Mekanis di menu permainan menampilkan perawatan berikutnya untuk setiap mesin.&#10;2. Siapkan mesinmu setiap hari. Tahan %s di dekat mesin untuk memeriksanya: level cairan, radiator, filter udara, pelumasan. Bersihkan radiator dan filter udaranya dengan peniup udara bertekanan, lalu lumasi mesin dengan pistol gemuk. Implemen dan trailermu juga perlu dilumasi: Dasbor Mekanis menampilkan yang sudah waktunya. Peniup udara bertekanan, pistol gemuk, kartrid gemuk, dan troli diagnostik dengan alat diagnostik opsional ada di toko, kategori Perawatan.&#10;3. Rawat mesinmu: kelebihan beban, panas berlebih, bekerja saat mesin masih dingin, dan selip roda membuatnya aus.&#10;&#10;Jika permainan terasa terlalu sulit, tingkatkan Umur sebuah mesin dan Jarak antarperawatan di tab PENGATURAN RMS pada Dasbor Mekanis."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Troli Diagnostik"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Kode Terbaca"/>
         <text name="rms_charger_start" text="Hubungkan pengisi daya"/>
         <text name="rms_charger_disconnect" text="Lepaskan pengisi"/>
-        <text name="rms_charger_select" text="Pilih kendaraan yang akan dihubungkan."/>
-        <text name="rms_charger_no_vehicle" text="Tidak ada kendaraan yang sesuai dalam jarak 4 m. Kendaraan harus milik pertanianmu, diam, dan mesinnya mati."/>
+        <text name="rms_charger_select" text="Pilih kendaraan yang akan disambungkan."/>
+        <text name="rms_charger_no_vehicle" text="Tidak ada kendaraan untuk disambungkan dalam jarak 4 m. Kendaraan harus milik pertanianmu, berhenti, dan mesinnya mati."/>
         <text name="rms_charger_idle" text="Tersedia"/>
         <text name="rms_charger_charging" text="Sedang mengisi"/>
         <text name="rms_charger_full" text="Baterai terisi"/>
@@ -1262,11 +1262,11 @@
         <text name="rms_charger_error_access" text="Kendaraan ini milik pertanian lain."/>
         <text name="rms_charger_error_distance" text="Dekatkan pengisi hingga berjarak kurang dari 4 m."/>
         <text name="rms_charger_error_motor" text="Matikan mesin sebelum menghubungkan pengisi."/>
-        <text name="rms_charger_error_moving" text="Kendaraan bergerak."/>
+        <text name="rms_charger_error_moving" text="Kendaraan masih bergerak."/>
         <text name="rms_charger_error_service" text="Prosedur bengkel sedang berlangsung."/>
         <text name="rms_charger_error_cables" text="Lepaskan kabel jumper."/>
         <text name="rms_charger_error_voltage" text="Bantuan starter hanya berfungsi pada 12 V."/>
-        <text name="rms_charger_error_busy" text="Pengisi sudah terhubung."/>
+        <text name="rms_charger_error_busy" text="Pengisi daya sudah tersambung."/>
         <text name="rms_charger_error_full" text="Baterai ini sudah terisi."/>
         <text name="rms_charger_error_player_distance" text="Dekati pengisi dengan berjalan kaki."/>
         <text name="rms_charger_mode_start" text="Bantu penyalaan"/>

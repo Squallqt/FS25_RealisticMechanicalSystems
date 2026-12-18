@@ -15,7 +15,7 @@
         <category>rmsMaintenance</category>
     </storeData>
 
-    <base canBeDropped="true" canBeSaved="true">
+    <base>
         <filename>objects/drumPump/drumPump.i3d</filename>
         <typeDesc>$l10n_rms_drum_pump_name</typeDesc>
         <graphics node="graphics" lockFirstPerson="true"/>

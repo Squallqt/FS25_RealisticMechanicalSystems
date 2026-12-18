@@ -29,9 +29,7 @@ function RMS_TowBarEvent.new(bar, vehicle, jointIndex, inputIndex, isLocked)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_TowBarEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.bar)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
@@ -40,9 +38,7 @@ function RMS_TowBarEvent:writeStream(streamId, connection)
     streamWriteBool(streamId, self.isLocked)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_TowBarEvent:readStream(streamId, connection)
     self.bar = NetworkUtil.readNodeObject(streamId)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
@@ -52,8 +48,7 @@ function RMS_TowBarEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Run action on receiving side
--- @param Connection connection connection the event comes from
+---
 function RMS_TowBarEvent:run(connection)
     local bar = self.bar
     if bar == nil or not bar:getIsSynchronized() or self.vehicle == nil then

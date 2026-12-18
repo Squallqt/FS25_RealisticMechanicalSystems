@@ -26,9 +26,7 @@ function RMS_DrivetrainEvent.new(vehicle)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_DrivetrainEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteUIntN(streamId, self.driveMode, 2)
@@ -36,9 +34,7 @@ function RMS_DrivetrainEvent:writeStream(streamId, connection)
     streamWriteBool(streamId, self.parkBrake)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_DrivetrainEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.driveMode = streamReadUIntN(streamId, 2)
@@ -47,8 +43,7 @@ function RMS_DrivetrainEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Applies the state on the server when it comes from the driver of the vehicle
--- @param Connection connection connection the event comes from
+---
 function RMS_DrivetrainEvent:run(connection)
     if self.vehicle == nil or not self.vehicle:getIsSynchronized() then
         return

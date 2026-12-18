@@ -25,9 +25,7 @@ function RMS_FluidCanisterEvent.new(object, pose, index)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_FluidCanisterEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.object)
     streamWriteUInt8(streamId, self.index)
@@ -38,9 +36,7 @@ function RMS_FluidCanisterEvent:writeStream(streamId, connection)
     end
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_FluidCanisterEvent:readStream(streamId, connection)
     self.object = NetworkUtil.readNodeObject(streamId)
     self.index = streamReadUInt8(streamId)
@@ -53,8 +49,7 @@ function RMS_FluidCanisterEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Takes or sets down the can on the server for the requesting player
--- @param Connection connection connection the event comes from
+---
 function RMS_FluidCanisterEvent:run(connection)
     if self.object == nil then
         return

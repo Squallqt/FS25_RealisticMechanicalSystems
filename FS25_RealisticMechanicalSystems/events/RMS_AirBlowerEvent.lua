@@ -27,9 +27,7 @@ function RMS_AirBlowerEvent.new(blower, isBlowing, target, distance)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_AirBlowerEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.blower)
     streamWriteBool(streamId, self.isBlowing)
@@ -37,9 +35,7 @@ function RMS_AirBlowerEvent:writeStream(streamId, connection)
     streamWriteFloat32(streamId, self.distance)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_AirBlowerEvent:readStream(streamId, connection)
     self.blower = NetworkUtil.readNodeObject(streamId)
     self.isBlowing = streamReadBool(streamId)
@@ -48,8 +44,7 @@ function RMS_AirBlowerEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Applies the state, the server passing it on to the other players
--- @param Connection connection connection the event comes from
+---
 function RMS_AirBlowerEvent:run(connection)
     local blower = self.blower
     if blower == nil or not blower:getIsSynchronized() then

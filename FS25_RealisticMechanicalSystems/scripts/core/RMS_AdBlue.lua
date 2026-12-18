@@ -13,7 +13,7 @@ local STAGE = RMS_AdBlue.STAGE
 -- @return integer? fillUnitIndex fill unit of the tank
 function RMS_AdBlue.getTank(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec == nil or spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return nil
     end
     return vehicle:getConsumerFillUnitIndex(FillType.DEF)

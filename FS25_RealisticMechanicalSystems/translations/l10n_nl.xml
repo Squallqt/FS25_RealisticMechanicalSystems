@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="Voertuig"/>
+        <text name="rms_hud_mass_tractor" text="Machine"/>
         <text name="rms_hud_mass_towed" text="Gekoppeld"/>
         <text name="rms_hud_mass_total" text="Totaal"/>
         <text name="rms_hud_fuel_average" text="Gem."/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4WD"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="RPM"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Aandrijflijn onder spanning! Schakel de vooras uit voordat je op een ondergrond met veel grip stuurt."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Differentieelslot onder spanning! Schakel het uit of verklein de stuurhoek."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="De aandrijflijn verspant! Schakel de vooras uit om op harde grond te sturen."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Het differentieelslot verspant! Schakel het uit of stuur minder."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Parkeerrem aangetrokken!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkeerrem niet aangetrokken!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Start de motor om de parkeerrem los te zetten"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Accuschakelaar"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Kan dragen of bijvullen"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="RMS-INSTELLINGEN"/>
-        <text name="rms_settings_admin_required" text="Voor RMS-instellingen zijn in multiplayer beheerdersrechten vereist."/>
-        <text name="rms_settings_section_service_wear" text="Onderhoud en slijtage"/>
-        <text name="rms_settings_section_drivetrain" text="Aandrijflijn en parkeerrem"/>
-        <text name="rms_workshopOpenHour_label" text="Openingstijd werkplaats"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Stelt het openingsuur van de werkplaatsen in: procedures beginnen pas vanaf dit uur."/>
-        <text name="rms_workshopCloseHour_label" text="Sluitingstijd werkplaats"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Stelt het sluitingsuur van de werkplaatsen in: lopende procedures stoppen en gaan bij opening verder."/>
+        <text name="rms_setup_title" text="RMS-INSTELLINGEN"/>
+        <text name="rms_setup_admin_required" text="In multiplayer kan alleen een beheerder deze instellingen wijzigen."/>
+        <text name="rms_setup_section_service_wear" text="Machines"/>
+        <text name="rms_setup_section_drivetrain" text="Aandrijflijn en parkeerrem"/>
+        <text name="rms_opensAtHour_label" text="Werkplaatsen openen om"/>
+        <text name="rms_opensAtHour_tooltip" text="Stelt het openingsuur van de werkplaatsen in: procedures beginnen pas vanaf dit uur."/>
+        <text name="rms_closesAtHour_label" text="Werkplaatsen sluiten om"/>
+        <text name="rms_closesAtHour_tooltip" text="Stelt het sluitingsuur van de werkplaatsen in: lopende procedures stoppen en gaan bij opening verder."/>
         <text name="rms_workshopHours_locked" text="Deze instelling vereist ten minste één werkplaats die niet 24/7 open is."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Dealerwerkplaats 24/7"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Bepaalt of de werkplaats van de dealer op elk uur openblijft."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Mobiele werkplaats 24/7"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Bepaalt of de mobiele werkplaats op elk uur beschikbaar blijft."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Werkplaatsbeperkingen"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Bepaalt of de uitrusting de mobiele en eigen werkplaats beperkt: elektronica vereist een diagnosewagen met diagnoseapparatuur in de werkplaatszone, en de mobiele werkplaats doet geen zware demontage of hoogspanningswerk. Onderhoud blijft altijd mogelijk."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Eigen werkplaats 24/7"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Bepaalt of je eigen werkplaats op elk uur openblijft."/>
-        <text name="rms_instantInspection_label" text="Directe inspectie"/>
-        <text name="rms_instantInspection_tooltip" text="Bepaalt of inspecties in de werkplaats direct worden voltooid, ook lopende inspecties."/>
+        <text name="rms_dealerIgnoresHours_label" text="Dealer dag en nacht open"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Bepaalt of de werkplaats van de dealer op elk uur openblijft."/>
+        <text name="rms_mobileIgnoresHours_label" text="Mobiele service dag en nacht"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Bepaalt of de mobiele werkplaats op elk uur beschikbaar blijft."/>
+        <text name="rms_mobileHasLimits_label" text="Uitrusting beperkt werkplaatsen"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Bepaalt of de uitrusting de mobiele en eigen werkplaats beperkt: elektronica vereist een diagnosewagen met diagnoseapparatuur in de werkplaatszone, en de mobiele werkplaats doet geen zware demontage of hoogspanningswerk. Onderhoud blijft altijd mogelijk."/>
+        <text name="rms_ownIgnoresHours_label" text="Boerderijwerkplaats dag en nacht open"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Bepaalt of je eigen werkplaats op elk uur openblijft."/>
+        <text name="rms_inspectsAtOnce_label" text="Inspectie zonder wachten"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Bepaalt of inspecties in de werkplaats direct worden voltooid, ook lopende inspecties."/>
         <text name="rms_instantMaintenanceRepair_label" text="Direct onderhoud en reparatie"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Bepaalt of onderhoud en reparaties in de werkplaats direct worden voltooid, ook lopende procedures."/>
         <text name="rms_instantBodywork_label" text="Direct spuitwerk"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Bepaalt of het debugvenster in de bestuurde machine verschijnt. De toets %s opent het ook; in multiplayer zien alleen beheerders het."/>
         <text name="rms_debugLog_label" text="Gedetailleerd logboek"/>
         <text name="rms_debugLog_tooltip" text="Bepaalt of de console de gedetailleerde logboeken van RMS ontvangt, om bij een foutmelding te voegen, zonder het debugvenster te openen."/>
-        <text name="rms_serviceInterval_label" text="Onderhoudsafstand"/>
-        <text name="rms_serviceInterval_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht of waarvan het jaar onbekend is. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Levensduur voertuig"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Stelt de bedrijfsuren in waarna de voertuigconditie 0% bereikt; hoe dichter het voertuig daarbij komt, hoe onbetrouwbaarder het is en hoe meer de waarde daalt. Een wijziging geldt voortaan: voertuigen behouden hun conditie, alleen hun waarde wordt herberekend."/>
+        <text name="rms_serviceSpacing_label" text="Onderhoudsafstand"/>
+        <text name="rms_serviceSpacing_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht of waarvan het jaar onbekend is. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
+        <text name="rms_machineLife_label" text="Levensduur van een machine"/>
+        <text name="rms_machineLife_tooltip" text="Stelt de bedrijfsuren in waarna de staat van een machine 0% bereikt; hoe dichter hij daarbij komt, hoe onbetrouwbaarder hij is en hoe meer de waarde daalt. Een wijziging geldt voortaan: machines behouden hun staat, alleen hun waarde wordt herberekend."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Uitlaatrook"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Bepaalt of de uitlaatrook de werkelijke motorconditie volgt: zwart bij luchtgebrek, blauw bij olieverbranding, wit bij onverbrande brandstof, dikker onder belasting. Oude machines roken veel meer dan moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Beheer van vierwielaandrijving en differentieelslot"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Bepaalt of de vooras en differentieelsloten van tractoren met de hand worden bediend. Deze optie vervangt de differentieelbesturing van Enhanced Vehicle: schakel de optie uit en de differentiëlen weer in via zijn menu om de besturing terug te geven."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkeerrem"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Bepaalt of gevolgde voertuigen een parkeerrem hebben: automatisch op recente machines met CVT- of Powershift-transmissie, met een eigen toets op de overige. De optie vervangt de parkeerrem van Enhanced Vehicle: schakel de optie uit en zijn parkeerrem weer in via zijn menu om die terug te geven."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Bepaalt of gevolgde machines een parkeerrem hebben: automatisch op recente met CVT- of Powershift-transmissie, met een eigen toets op de overige. De optie vervangt de parkeerrem van Enhanced Vehicle: schakel de optie uit en zijn parkeerrem weer in via zijn menu om die terug te geven."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Werkplaats"/>
-        <text name="rms_ws_tab_summary" text="Overzicht"/>
-        <text name="rms_ws_tab_diagnostic" text="Diagnose en offerte"/>
-        <text name="rms_ws_tab_interventions" text="Procedures"/>
-        <text name="rms_ws_tab_record" text="Technisch dossier"/>
-        <text name="rms_ws_section_alerts" text="Waarschuwingen en prioriteiten"/>
-        <text name="rms_ws_section_fluids" text="Vloeistoffen"/>
-        <text name="rms_ws_section_breakdowns" text="Bekende storingen"/>
-        <text name="rms_ws_section_quote" text="Reparatieofferte"/>
-        <text name="rms_ws_section_choose_intervention" text="Procedure kiezen"/>
-        <text name="rms_ws_section_work_order" text="Werkplaatsopdracht"/>
-        <text name="rms_ws_section_recap" text="Samenvatting"/>
-        <text name="rms_ws_section_history" text="Historie"/>
-        <text name="rms_ws_label_last_check" text="Laatste controle"/>
-        <text name="rms_ws_reading_outdated" text="Hercontrole"/>
-        <text name="rms_ws_label_committed_cost" text="Reeds aangegane kosten"/>
-        <text name="rms_ws_label_finish_time" text="Eindtijd"/>
-        <text name="rms_ws_label_total_estimate" text="Geschat totaal"/>
-        <text name="rms_ws_button_configure_repair" text="Reparatie configureren"/>
-        <text name="rms_ws_info_inspection_reveals" text="Een inspectie kan meer storingen vaststellen."/>
-        <text name="rms_ws_status_ready_title" text="Werkplaats gereed"/>
-        <text name="rms_ws_status_ready_hint" text="Selecteer een procedure. De opties, onderdelen en prijs worden vóór de start bevestigd."/>
-        <text name="rms_ws_status_closed_hint" text="Procedures worden aangenomen van %s tot %s."/>
-        <text name="rms_ws_label_value" text="Voertuigwaarde"/>
-        <text name="rms_ws_label_age" text="Leeftijd"/>
-        <text name="rms_ws_label_operating_hours" text="Bedrijfsuren"/>
+        <text name="rms_garage_header_title" text="Werkplaats"/>
+        <text name="rms_garage_tab_summary" text="Overzicht"/>
+        <text name="rms_garage_tab_diagnostic" text="Diagnose en offerte"/>
+        <text name="rms_garage_tab_interventions" text="Procedures"/>
+        <text name="rms_garage_tab_record" text="Technisch dossier"/>
+        <text name="rms_garage_section_alerts" text="Waarschuwingen en prioriteiten"/>
+        <text name="rms_garage_section_fluids" text="Vloeistoffen"/>
+        <text name="rms_garage_section_breakdowns" text="Bekende storingen"/>
+        <text name="rms_garage_section_quote" text="Reparatieofferte"/>
+        <text name="rms_garage_section_choose_intervention" text="Procedure kiezen"/>
+        <text name="rms_garage_section_work_order" text="Werkplaatsopdracht"/>
+        <text name="rms_garage_section_recap" text="Samenvatting"/>
+        <text name="rms_garage_section_history" text="Historie"/>
+        <text name="rms_garage_label_last_check" text="Laatste controle"/>
+        <text name="rms_garage_reading_outdated" text="Hercontrole"/>
+        <text name="rms_garage_label_committed_cost" text="Reeds aangegane kosten"/>
+        <text name="rms_garage_label_finish_time" text="Verwacht klaar"/>
+        <text name="rms_garage_label_total_estimate" text="Geschat totaal"/>
+        <text name="rms_garage_button_configure_repair" text="Reparatie configureren"/>
+        <text name="rms_garage_info_inspection_reveals" text="Een inspectie kan andere storingen vinden."/>
+        <text name="rms_garage_status_ready_title" text="Werkplaats gereed"/>
+        <text name="rms_garage_status_ready_hint" text="Selecteer een procedure. De opties, onderdelen en prijs worden vóór de start bevestigd."/>
+        <text name="rms_garage_status_closed_hint" text="Procedures worden aangenomen van %s tot %s."/>
+        <text name="rms_garage_label_value" text="Voertuigwaarde"/>
+        <text name="rms_garage_label_age" text="Leeftijd"/>
+        <text name="rms_garage_label_operating_hours" text="Bedrijfsuren"/>
         <text name="rms_odometer_label" text="Kilometerstand"/>
         <text name="rms_odometer_not_recorded" text="Niet vastgelegd"/>
-        <text name="rms_ws_label_service" text="Onderhoud"/>
-        <text name="rms_ws_label_condition" text="Conditie"/>
-        <text name="rms_ws_label_reliability" text="Betrouwbaarheid"/>
+        <text name="rms_garage_label_service" text="Onderhoud"/>
+        <text name="rms_garage_label_condition" text="Conditie"/>
+        <text name="rms_garage_label_reliability" text="Betrouwbaarheid"/>
         <text name="rms_reliability_average" text="Gemiddeld"/>
         <text name="rms_reliability_fair" text="Redelijk"/>
         <text name="rms_reliability_good" text="Goed"/>
         <text name="rms_reliability_very_good" text="Zeer goed"/>
-        <text name="rms_ws_label_service_access" text="Onderhoudsgemak"/>
+        <text name="rms_garage_label_service_access" text="Onderhoudsgemak"/>
         <text name="rms_service_access_easy" text="Eenvoudig"/>
         <text name="rms_service_access_average" text="Gemiddeld"/>
         <text name="rms_service_access_demanding" text="Veeleisend"/>
@@ -123,22 +123,22 @@
         <text name="rms_owner_care_careful" text="Zorgvuldig onderhoud"/>
         <text name="rms_owner_care_irregular" text="Onregelmatig onderhoud"/>
         <text name="rms_owner_care_neglected" text="Verwaarloosd onderhoud"/>
-        <text name="rms_ws_label_maintenance_count" text="Uitgevoerde onderhoudsbeurten"/>
-        <text name="rms_ws_label_overhaul_count" text="Uitgevoerde revisies"/>
-        <text name="rms_ws_label_maintenance_log" text="Onderhoudslogboek"/>
-        <text name="rms_ws_label_last_maintenance" text="Laatste onderhoud"/>
-        <text name="rms_ws_task_inspection" text="Inspectie"/>
-        <text name="rms_ws_task_overhaul" text="Revisie"/>
-        <text name="rms_ws_info_no_breakdowns" text="Geen vastgestelde storing. Een inspectie stelt de storingen vast die de machine nog niet toont."/>
-        <text name="rms_ws_info_warning_unidentified" text="Waarschuwingslampje aan: storing vast te stellen. Een inspectie stelt hem vast, daarna kan hij worden gerepareerd."/>
-        <text name="rms_ws_faults_none_title" text="Geen vastgestelde storing"/>
-        <text name="rms_ws_faults_none_hint" text="Een inspectie stelt de storingen vast die de machine nog niet toont."/>
-        <text name="rms_ws_faults_warning_title" text="Storing vast te stellen"/>
-        <text name="rms_ws_faults_warning_hint" text="Er brandt een waarschuwingslampje. Een inspectie stelt de storing vast, daarna kan hij worden gerepareerd."/>
-        <text name="rms_ws_reason_repair_unselected" text="Geen storing aangevinkt. Vink in Diagnose en offerte de storingen aan die gerepareerd moeten worden."/>
-        <text name="rms_ws_reason_overhaul_none" text="Een mechanische revisie maakt een systeem of de hele machine weer als nieuw. Deze machine is dat al."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Een mobiele werkplaats doet geen spuitwerk. Dat gebeurt bij de dealer."/>
-        <text name="rms_ws_reason_refill_dealer" text="Alleen de dealer vult vloeistoffen bij. Elders gebeurt dat met de kan."/>
+        <text name="rms_garage_label_maintenance_count" text="Uitgevoerde onderhoudsbeurten"/>
+        <text name="rms_garage_label_overhaul_count" text="Uitgevoerde revisies"/>
+        <text name="rms_garage_label_maintenance_log" text="Onderhoudsboekje"/>
+        <text name="rms_garage_label_last_maintenance" text="Laatste onderhoud"/>
+        <text name="rms_garage_task_inspection" text="Inspectie"/>
+        <text name="rms_garage_task_overhaul" text="Revisie"/>
+        <text name="rms_garage_info_no_breakdowns" text="Geen bekende storing. Een inspectie kan storingen vinden die nog niet te zien zijn."/>
+        <text name="rms_garage_info_warning_unidentified" text="Er brandt een lampje: een inspectie wijst uit om welke storing het gaat. Daarna kun je die laten repareren."/>
+        <text name="rms_garage_faults_none_title" text="Geen bekende storing"/>
+        <text name="rms_garage_faults_none_hint" text="Een inspectie kan storingen vinden die nog niet te zien zijn."/>
+        <text name="rms_garage_faults_warning_title" text="Storing vast te stellen"/>
+        <text name="rms_garage_faults_warning_hint" text="Er brandt een lampje. Een inspectie wijst uit om welke storing het gaat. Daarna kun je die laten repareren."/>
+        <text name="rms_garage_reason_repair_unselected" text="Geen storing aangevinkt. Vink in Diagnose en offerte de storingen aan die gerepareerd moeten worden."/>
+        <text name="rms_garage_reason_overhaul_none" text="Een mechanische revisie maakt een systeem of de hele machine weer als nieuw. Deze machine is dat al."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Een mobiele werkplaats doet geen spuitwerk. Dat gebeurt bij de dealer."/>
+        <text name="rms_garage_reason_refill_dealer" text="Alleen de dealer vult vloeistoffen bij. Elders gebeurt dat met de kan."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Gebruik een uitgeruste werkplaats."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Breng een diagnosewagen met diagnoseapparatuur in de werkplaatszone. Diagnosewagen: winkel, categorie Onderhoud."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Diagnoseapparatuur van de kar aangesloten op een andere machine"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Demontage of speciaal gereedschap vereist"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Gekwalificeerde hoogspanningstechnicus vereist"/>
-        <text name="rms_ws_status_in_progress_format" text="%s wordt uitgevoerd tot %s"/>
-        <text name="rms_ws_status_open" text="De werkplaats is geopend"/>
-        <text name="rms_ws_status_closed" text="De werkplaats is gesloten"/>
-        <text name="rms_ws_action_inspection" text="Inspectie"/>
-        <text name="rms_ws_action_maintenance" text="Onderhoud"/>
-        <text name="rms_ws_action_repair" text="Reparatie"/>
-        <text name="rms_ws_action_overhaul" text="Revisie"/>
-        <text name="rms_ws_action_refill" text="Bijvullen"/>
-        <text name="rms_ws_action_choice_inspection" text="Voertuiginspectie"/>
-        <text name="rms_ws_action_choice_maintenance" text="Periodiek onderhoud"/>
-        <text name="rms_ws_action_choice_repair" text="Storingsreparatie"/>
-        <text name="rms_ws_action_choice_overhaul" text="Mechanische revisie"/>
-        <text name="rms_ws_action_choice_refill" text="Vloeistoffen bijvullen"/>
-        <text name="rms_ws_action_choice_bodywork" text="Voertuigspuitwerk"/>
-        <text name="rms_ws_action_choice_remap" text="Motortuning"/>
-        <text name="rms_ws_action_cancel_service" text="Procedure annuleren"/>
-        <text name="rms_ws_age_unit" text="maanden"/>
-        <text name="rms_ws_no_last_report_message" text="Nog geen rapport"/>
-        <text name="rms_ws_no_log_empty_message" text="Logboek is nog leeg"/>
-        <text name="rms_ws_cancel_confirm_title" text="Lopende procedure annuleren? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="De huidige voortgang wordt ongewijzigd opgeslagen. Er wordt geen geld terugbetaald."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, verwacht klaar: %s"/>
+        <text name="rms_garage_status_open" text="Nu geopend"/>
+        <text name="rms_garage_status_closed" text="Nu gesloten"/>
+        <text name="rms_garage_action_inspection" text="Inspectie"/>
+        <text name="rms_garage_action_maintenance" text="Onderhoud"/>
+        <text name="rms_garage_action_repair" text="Reparatie"/>
+        <text name="rms_garage_action_overhaul" text="Revisie"/>
+        <text name="rms_garage_action_refill" text="Bijvullen"/>
+        <text name="rms_garage_action_choice_inspection" text="Inspectie van de machine"/>
+        <text name="rms_garage_action_choice_maintenance" text="Onderhoud van de machine"/>
+        <text name="rms_garage_action_choice_repair" text="Storingsreparatie"/>
+        <text name="rms_garage_action_choice_overhaul" text="Mechanische revisie"/>
+        <text name="rms_garage_action_choice_refill" text="Vloeistoffen bijvullen"/>
+        <text name="rms_garage_action_choice_bodywork" text="Spuitwerk van de machine"/>
+        <text name="rms_garage_action_choice_remap" text="Motortuning"/>
+        <text name="rms_garage_action_cancel_service" text="Werk stoppen"/>
+        <text name="rms_garage_age_unit" text="maanden"/>
+        <text name="rms_garage_no_last_report_message" text="Nog geen rapport"/>
+        <text name="rms_garage_no_log_empty_message" text="Nog niets genoteerd"/>
+        <text name="rms_garage_cancel_confirm_title" text="Het lopende werk stoppen? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Uitgevoerde reparaties en gemonteerde onderdelen blijven behouden. Een gestopt onderhoud moet helemaal opnieuw. U krijgt niets terug."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Onderhoudslogboek"/>
-        <text name="rms_log_recorded_interventions_title" text="Geregistreerde procedures"/>
-        <text name="rms_log_last_intervention_title" text="Laatste procedure"/>
-        <text name="rms_log_total_cost_title" text="Totale kosten"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Verholpen storingen"/>
-        <text name="rms_log_type" text="Proceduretype"/>
-        <text name="rms_log_cost_per_month_title" text="Maandelijkse kosten"/>
-        <text name="rms_log_cost_per_hour_title" text="Kosten per bedrijfsuur"/>
-        <text name="rms_log_invoice_title" text="Factuurdetails"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Vast werkplaatstarief"/>
-        <text name="rms_log_invoice_filters" text="Filters"/>
-        <text name="rms_log_cancelled_desc" text="Procedure geannuleerd"/>
-        <text name="rms_log_ownership_months_title" text="Bezitstijd"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Gemiddeld storingsinterval"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Gemiddeld onderhoudsinterval"/>
-        <text name="rms_log_performed" text="Procedure uitgevoerd: %s (%s)"/>
-        <text name="rms_log_price" text="Kosten"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Geen storingen gedetecteerd"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Gedetecteerde storingen: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Reparatie"/>
-        <text name="rms_log_date" text="Datum"/>
-        <text name="rms_log_description" text="Beschrijving"/>
-        <text name="rms_log_button_show_report" text="Rapport weergeven"/>
-        <text name="rms_log_empty" text="Logboek is nog leeg"/>
+        <text name="rms_record_header_title" text="Onderhoudsboekje"/>
+        <text name="rms_record_recorded_interventions_title" text="Geregistreerde procedures"/>
+        <text name="rms_record_last_intervention_title" text="Laatste procedure"/>
+        <text name="rms_record_total_cost_title" text="Totale kosten"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Verholpen storingen"/>
+        <text name="rms_record_type" text="Proceduretype"/>
+        <text name="rms_record_cost_per_month_title" text="Uitgave per maand"/>
+        <text name="rms_record_cost_per_hour_title" text="Kosten per bedrijfsuur"/>
+        <text name="rms_record_invoice_title" text="Factuurdetails"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Vast werkplaatstarief"/>
+        <text name="rms_record_invoice_filters" text="Filters"/>
+        <text name="rms_record_cancelled_desc" text="Werk voortijdig gestopt"/>
+        <text name="rms_record_ownership_months_title" text="Op de boerderij sinds"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Eén storing per"/>
+        <text name="rms_record_average_maintenance_interval_title" text="Eén onderhoudsbeurt per"/>
+        <text name="rms_record_performed" text="Procedure uitgevoerd: %s (%s)"/>
+        <text name="rms_record_price" text="Kosten"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Geen storing gevonden"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Gevonden storingen: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Reparatie"/>
+        <text name="rms_record_date" text="Datum"/>
+        <text name="rms_record_description" text="Beschrijving"/>
+        <text name="rms_record_button_show_report" text="Rapport lezen"/>
+        <text name="rms_record_empty" text="Nog niets genoteerd"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="AdBlue-niveau zeer laag: motorvermogen verlaagd. Vul AdBlue bij."/>
         <text name="rms_adblue_empty_derate_message" text="AdBlue-tank leeg: motorvermogen sterk verlaagd. Vul AdBlue bij."/>
-        <text name="rms_breakdown_at_progress_message" text="loopt"/>
+        <text name="rms_garage_under_way_message" text="loopt"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Waarschuwing! Motor oververhit."/>
-        <text name="rms_spec_overheat_transmission_message" text="Waarschuwing! Transmissie oververhit."/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Waarschuwing! Hydrauliekolie oververhit."/>
+        <text name="rms_machine_overheat_engine_message" text="De motor wordt te heet: gas terugnemen."/>
+        <text name="rms_machine_overheat_transmission_message" text="De transmissie wordt te heet: gas terugnemen."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="De hydrauliekolie wordt te heet: laat haar afkoelen."/>
         <text name="rms_start_overcranked_message" text="Startmotor overbelast: stop met starten en laat hem afkoelen."/>
         <text name="rms_pto_shaft_bent_message" text="Hoek aftakas te groot: stuur minder of schakel de aftakas uit."/>
-        <text name="rms_spec_overhaul_partial" text="Naar keuze"/>
-        <text name="rms_spec_overhaul_standard" text="Standaard"/>
-        <text name="rms_spec_overhaul_full" text="Hele machine"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Deze maand"/>
-        <text name="rms_spec_tomorrow_at" text="morgen om "/>
-        <text name="rms_spec_never" text="Nooit"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="overmorgen om "/>
-        <text name="rms_spec_day_s" text="dagen"/>
-        <text name="rms_spec_day_one" text="dag"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s en %s"/>
-        <text name="rms_spec_in_days_at" text="over {days} dagen om "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Gedetecteerde problemen: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Geen problemen gedetecteerd"/>
-        <text name="rms_spec_inspection_visual" text="Visueel"/>
-        <text name="rms_spec_inspection_standard" text="Standaard"/>
-        <text name="rms_spec_inspection_complete" text="Volledig"/>
-        <text name="rms_spec_hour_s" text="uren"/>
-        <text name="rms_spec_hour_one" text="uur"/>
-        <text name="rms_spec_minute_s" text="minuten"/>
-        <text name="rms_spec_minute_one" text="minuut"/>
-        <text name="rms_spec_months_ago_unit" text="maanden"/>
-        <text name="rms_spec_month_ago_one" text="maand"/>
-        <text name="rms_spec_months_ago_format" text="%s %s geleden"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Laatste onderhoud %s %s geleden"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Laatste onderhoud deze maand"/>
+        <text name="rms_machine_overhaul_partial" text="Naar keuze"/>
+        <text name="rms_machine_overhaul_standard" text="Standaard"/>
+        <text name="rms_machine_overhaul_full" text="Hele machine"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Deze maand"/>
+        <text name="rms_machine_tomorrow_at" text="morgen om "/>
+        <text name="rms_machine_never" text="Nooit"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="overmorgen om "/>
+        <text name="rms_machine_day_s" text="dagen"/>
+        <text name="rms_machine_day_one" text="dag"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s en %s"/>
+        <text name="rms_machine_in_days_at" text="over {days} dagen om "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Gevonden storingen: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Geen storing gevonden"/>
+        <text name="rms_machine_inspection_visual" text="Visueel"/>
+        <text name="rms_machine_inspection_standard" text="Standaard"/>
+        <text name="rms_machine_inspection_complete" text="Volledig"/>
+        <text name="rms_machine_hour_s" text="uren"/>
+        <text name="rms_machine_hour_one" text="uur"/>
+        <text name="rms_machine_minute_s" text="minuten"/>
+        <text name="rms_machine_minute_one" text="minuut"/>
+        <text name="rms_machine_months_ago_unit" text="maanden"/>
+        <text name="rms_machine_month_ago_one" text="maand"/>
+        <text name="rms_machine_months_ago_format" text="%s %s geleden"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="%s %s geleden onderhouden"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Deze maand onderhouden"/>
         <text name="rms_shop_last_maintenance_never" text="Geen onderhoud"/>
-        <text name="rms_spec_work_hours_ago_format" text="%s %s werk geleden"/>
-        <text name="rms_spec_work_under_hour_ago" text="minder dan 1 h werk geleden"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Procedure voltooid: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Procedure geannuleerd: %s"/>
-        <text name="rms_spec_maintenance_level" text="Onderhoud %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s tot %s"/>
-        <text name="rms_spec_workshop_dealer" text="Dealer"/>
-        <text name="rms_spec_workshop_own" text="Eigen"/>
-        <text name="rms_spec_workshop_mobile" text="Mobiel"/>
-        <text name="rms_spec_system_engine" text="Motor"/>
-        <text name="rms_spec_system_electrical" text="Elektrisch systeem"/>
-        <text name="rms_spec_system_transmission" text="Transmissie"/>
-        <text name="rms_spec_system_hydraulics" text="Hydrauliek"/>
-        <text name="rms_spec_system_cooling" text="Koelsysteem"/>
-        <text name="rms_spec_system_chassis" text="Chassis"/>
-        <text name="rms_spec_system_fuel" text="Brandstofsysteem"/>
-        <text name="rms_spec_system_pto" text="Aftakas"/>
-        <text name="rms_spec_system_harvest" text="Oogsten"/>
-        <text name="rms_spec_system_electric_motor" text="Elektromotor"/>
-        <text name="rms_spec_system_traction_battery" text="Tractieaccu"/>
-        <text name="rms_spec_state_ready" text="Gereed"/>
-        <text name="rms_spec_state_repair" text="Reparatie"/>
-        <text name="rms_spec_state_refill" text="Bijvullen"/>
-        <text name="rms_spec_state_recommended" text="Aanbevolen"/>
-        <text name="rms_spec_state_due_soon" text="Binnenkort"/>
-        <text name="rms_spec_state_inspection" text="Inspectie"/>
-        <text name="rms_spec_state_maintenance" text="Onderhoud"/>
-        <text name="rms_spec_state_overhaul" text="Revisie"/>
-        <text name="rms_spec_state_bodywork" text="Spuitwerk"/>
-        <text name="rms_spec_state_remap" text="Motortuning"/>
-        <text name="rms_spec_state_overdue" text="Achterstallig"/>
-        <text name="rms_spec_state_up_to_date" text="In orde"/>
-        <text name="rms_spec_state_bad" text="Slecht"/>
-        <text name="rms_spec_state_excellent" text="Uitstekend"/>
-        <text name="rms_spec_state_good" text="Goed"/>
-        <text name="rms_spec_state_fair" text="Matig"/>
-        <text name="rms_spec_state_terrible" text="Zeer slecht"/>
-        <text name="rms_spec_state_unknown" text="Onbekend"/>
-        <text name="rms_spec_part_types_used" text="Gebruikt"/>
-        <text name="rms_spec_part_types_aftermarket" text="Aftermarket"/>
-        <text name="rms_spec_part_types_oem" text="Origineel"/>
-        <text name="rms_spec_consumable_types_used" text="Voordelig"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Aftermarket"/>
-        <text name="rms_spec_consumable_types_oem" text="Origineel"/>
-        <text name="rms_spec_repair_type_fix" text="Noodreparatie"/>
-        <text name="rms_spec_repair_type_replacement" text="Standaard"/>
-        <text name="rms_spec_repair_type_advanced" text="Grondig"/>
+        <text name="rms_machine_work_hours_ago_format" text="%s %s werk geleden"/>
+        <text name="rms_machine_work_under_hour_ago" text="minder dan 1 h werk geleden"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Procedure voltooid: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Werk gestopt: %s"/>
+        <text name="rms_machine_maintenance_level" text="Onderhoud %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s tot %s"/>
+        <text name="rms_machine_workshop_dealer" text="Dealer"/>
+        <text name="rms_machine_workshop_own" text="Eigen"/>
+        <text name="rms_machine_workshop_mobile" text="Mobiel"/>
+        <text name="rms_machine_system_engine" text="Motor"/>
+        <text name="rms_machine_system_electrical" text="Elektrisch systeem"/>
+        <text name="rms_machine_system_transmission" text="Transmissie"/>
+        <text name="rms_machine_system_hydraulics" text="Hydrauliek"/>
+        <text name="rms_machine_system_cooling" text="Koelsysteem"/>
+        <text name="rms_machine_system_chassis" text="Chassis"/>
+        <text name="rms_machine_system_fuel" text="Brandstofsysteem"/>
+        <text name="rms_machine_system_pto" text="Aftakas"/>
+        <text name="rms_machine_system_harvest" text="Oogsten"/>
+        <text name="rms_machine_system_electric_motor" text="Elektromotor"/>
+        <text name="rms_machine_system_traction_battery" text="Tractieaccu"/>
+        <text name="rms_machine_state_ready" text="Gereed"/>
+        <text name="rms_machine_state_repair" text="Reparatie"/>
+        <text name="rms_machine_state_refill" text="Bijvullen"/>
+        <text name="rms_machine_state_recommended" text="Aanbevolen"/>
+        <text name="rms_machine_state_due_soon" text="Binnenkort"/>
+        <text name="rms_machine_state_inspection" text="Inspectie"/>
+        <text name="rms_machine_state_maintenance" text="Onderhoud"/>
+        <text name="rms_machine_state_overhaul" text="Revisie"/>
+        <text name="rms_machine_state_bodywork" text="Spuitwerk"/>
+        <text name="rms_machine_state_remap" text="Motortuning"/>
+        <text name="rms_machine_state_overdue" text="Achterstallig"/>
+        <text name="rms_machine_state_up_to_date" text="In orde"/>
+        <text name="rms_machine_state_bad" text="Slecht"/>
+        <text name="rms_machine_state_excellent" text="Uitstekend"/>
+        <text name="rms_machine_state_good" text="Goed"/>
+        <text name="rms_machine_state_fair" text="Matig"/>
+        <text name="rms_machine_state_terrible" text="Zeer slecht"/>
+        <text name="rms_machine_state_unknown" text="Onbekend"/>
+        <text name="rms_machine_part_types_used" text="Gebruikt"/>
+        <text name="rms_machine_part_types_aftermarket" text="Aftermarket"/>
+        <text name="rms_machine_part_types_oem" text="Origineel"/>
+        <text name="rms_machine_consumable_types_used" text="Voordelig"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Aftermarket"/>
+        <text name="rms_machine_consumable_types_oem" text="Origineel"/>
+        <text name="rms_machine_repair_type_fix" text="Noodreparatie"/>
+        <text name="rms_machine_repair_type_replacement" text="Standaard"/>
+        <text name="rms_machine_repair_type_advanced" text="Grondig"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Inspectietype"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Onderhoudsniveau"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Reparatiemethode"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Revisieomvang"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Kwaliteit verbruiksmaterialen"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Kwaliteit reserveonderdelen"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Te reviseren systemen"/>
-        <text name="rms_option_menu_price_text" text="Prijs"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Garantiereparatie"/>
-        <text name="rms_option_menu_lease_service_text" text="Inbegrepen in de huur"/>
-        <text name="rms_option_menu_duration_text" text="Duur"/>
-        <text name="rms_option_menu_duration_instant" text="Direct"/>
-        <text name="rms_option_menu_start_text" text="Starten"/>
+        <text name="rms_order_option_one_title_inspection" text="Omvang van de inspectie"/>
+        <text name="rms_order_option_one_title_maintenance" text="Omvang van het onderhoud"/>
+        <text name="rms_order_option_one_title_repair" text="Reparatiemethode"/>
+        <text name="rms_order_option_one_title_overhaul" text="Revisieomvang"/>
+        <text name="rms_order_option_two_title_maintenance" text="Klasse van de verbruiksdelen"/>
+        <text name="rms_order_option_two_title_repair" text="Klasse van de onderdelen"/>
+        <text name="rms_order_option_two_title_overhaul" text="Te reviseren systemen"/>
+        <text name="rms_order_price_text" text="Prijs"/>
+        <text name="rms_order_warranty_repair_text" text="Garantiereparatie"/>
+        <text name="rms_order_lease_service_text" text="Inbegrepen in de huur"/>
+        <text name="rms_order_duration_text" text="Duur"/>
+        <text name="rms_order_duration_instant" text="Direct"/>
+        <text name="rms_order_start_text" text="Starten"/>
         <text name="rms_service_months" text="%s maanden"/>
         <text name="rms_service_either" text="%s of %s"/>
         <text name="rms_service_month" text="%s maand"/>
-        <text name="rms_service_calendar_due" text="Kalendertermijn bereikt"/>
+        <text name="rms_service_calendar_due" text="Deze maand te doen"/>
         <text name="rms_service_late" text="%s achterstallig"/>
         <text name="rms_service_program_estimated" text="Geschat onderhoudsschema"/>
-        <text name="rms_ws_levels_recommended_for" text="Aanbevolen voor deze machine"/>
-        <text name="rms_ws_levels_interval" text="Elke %s"/>
-        <text name="rms_ws_levels_every_service" text="Bij elk onderhoud"/>
-        <text name="rms_ws_levels_one_service_in" text="Elke %de onderhoudsbeurt"/>
-        <text name="rms_ws_levels_duration" text="%s u %s min"/>
-        <text name="rms_ws_levels_duration_hours" text="%s u"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s min"/>
-        <text name="rms_ws_levels_drain" text="Verversen"/>
-        <text name="rms_ws_levels_top_up" text="Bijvullen"/>
-        <text name="rms_ws_levels_blown" text="Uitgeblazen"/>
-        <text name="rms_ws_levels_new" text="Nieuw"/>
-        <text name="rms_ws_levels_new_plural" text="Nieuw"/>
-        <text name="rms_ws_levels_new_adblue" text="Nieuw + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Filters"/>
-        <text name="rms_ws_levels_filters_all" text="Olie, brandstof en hydrauliek"/>
-        <text name="rms_ws_levels_filters_engine" text="Olie en brandstof"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Olie, brandstof, transmissie en hydrauliek"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Olie, brandstof en transmissie"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Hydrauliek"/>
-        <text name="rms_ws_levels_checks" text="Afstellingen en controles"/>
-        <text name="rms_ws_levels_checks_detail" text="Kleppen, injectoren, thermostaat"/>
-        <text name="rms_ws_levels_checks_done" text="Gedaan"/>
-        <text name="rms_ws_levels_fault_search" text="Storingen zoeken"/>
-        <text name="rms_ws_levels_fault_search_detail" text="Wat zichtbaar is en de foutcodes"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="Wat zichtbaar is, zonder de foutcodes"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="Wat zichtbaar is en de elektrische circuits"/>
-        <text name="rms_ws_levels_visual_codes" text="Visueel en codes"/>
-        <text name="rms_ws_levels_visual" text="Visueel"/>
-        <text name="rms_ws_levels_visual_circuits" text="Visueel en circuits"/>
-        <text name="rms_ws_quote_included" text="Inbegrepen"/>
-        <text name="rms_ws_levels_every_level" text="Bij elk niveau: radiateur gereinigd en smeren."/>
-        <text name="rms_ws_quality_part_wear" text="Slijtage van het onderdeel"/>
-        <text name="rms_ws_quality_factory_kept" text="Fabrieksgarantie blijft"/>
-        <text name="rms_ws_quality_factory_lost" text="Fabrieksgarantie vervalt"/>
-        <text name="rms_ws_quality_filters_sound" text="Filters zonder defect"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Filter soms defect"/>
-        <text name="rms_ws_quality_filter_often" text="Filter vaker defect"/>
-        <text name="rms_ws_quality_reference" text="Referentieprijs"/>
-        <text name="rms_ws_quality_donor" text="Uit een machine met %d h"/>
-        <text name="rms_ws_quality_donors" text="Uit machines met %d tot %d h"/>
-        <text name="rms_ws_quality_new_part" text="Nieuw onderdeel"/>
-        <text name="rms_ws_quality_used_warranty" text="3 maanden garantie"/>
-        <text name="rms_ws_quality_partial_warranty" text="Gedeeltelijke garantie"/>
-        <text name="rms_ws_quality_no_warranty" text="Geen garantie"/>
-        <text name="rms_ws_quality_oem_warranty" text="12 maanden garantie"/>
-        <text name="rms_ws_quality_factory_warranty" text="Fabrieksgarantie"/>
-        <text name="rms_ws_quality_part_warranty" text="Garantie nog %d maanden"/>
-        <text name="rms_ws_quality_delta" text="%s t.o.v. origineel"/>
-        <text name="rms_ws_repair_row_faults" text="Behandelde storingen"/>
-        <text name="rms_ws_repair_row_faults_detail" text="Van de aangevinkte"/>
-        <text name="rms_ws_repair_faults_all" text="Alle"/>
-        <text name="rms_ws_table_count" text="%s van %s"/>
-        <text name="rms_ws_repair_row_fault" text="Storing"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Na de procedure"/>
-        <text name="rms_ws_repair_fault_returns" text="Keert terug"/>
-        <text name="rms_ws_repair_fault_removed" text="Verholpen"/>
-        <text name="rms_ws_repair_row_part" text="Uitgevallen onderdeel"/>
-        <text name="rms_ws_repair_row_part_detail" text="Oorzaak van de storing"/>
-        <text name="rms_ws_repair_part_replaced" text="Vervangen"/>
-        <text name="rms_ws_repair_row_quality" text="Kwaliteit onderdelen"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Gekozen op de kaarten hieronder"/>
-        <text name="rms_ws_repair_quality_choice" text="Naar keuze"/>
-        <text name="rms_ws_warranty_title" text="Garantie"/>
-        <text name="rms_ws_quote_warranty_label" text="Garantie:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Fabrieksgarantie:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Onderdeelgarantie:"/>
-        <text name="rms_ws_quote_warranty_covered" text="gedekt"/>
-        <text name="rms_ws_quote_warranty_used" text="alleen onderdeel gedekt"/>
-        <text name="rms_ws_quote_warranty_expired" text="verlopen"/>
-        <text name="rms_ws_quote_warranty_own" text="niet gedekt in de eigen werkplaats"/>
-        <text name="rms_ws_quote_warranty_lease" text="niet gedekt bij huur"/>
-        <text name="rms_ws_quote_warranty_remapped" text="vervallen, motor getuned"/>
-        <text name="rms_ws_quote_warranty_refused" text="geweigerd, %s"/>
-        <text name="rms_ws_warranty_covered" text="Geldig"/>
-        <text name="rms_ws_warranty_not_covered" text="Niet geldig"/>
-        <text name="rms_ws_warranty_terms" text="Fabriek: %d maanden of %s h"/>
-        <text name="rms_ws_warranty_refused" text="Geweigerd: %s"/>
-        <text name="rms_ws_badge_warranty" text="Garantie"/>
+        <text name="rms_garage_levels_recommended_for" text="Aanbevolen voor deze machine"/>
+        <text name="rms_garage_levels_interval" text="Elke %s"/>
+        <text name="rms_garage_levels_every_service" text="Bij elk onderhoud"/>
+        <text name="rms_garage_levels_one_service_in" text="Elke %de onderhoudsbeurt"/>
+        <text name="rms_garage_levels_duration" text="%s u %s min"/>
+        <text name="rms_garage_levels_duration_hours" text="%s u"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s min"/>
+        <text name="rms_garage_levels_drain" text="Verversen"/>
+        <text name="rms_garage_levels_top_up" text="Bijvullen"/>
+        <text name="rms_garage_levels_blown" text="Uitgeblazen"/>
+        <text name="rms_garage_levels_new" text="Nieuw"/>
+        <text name="rms_garage_levels_new_plural" text="Nieuw"/>
+        <text name="rms_garage_levels_new_adblue" text="Nieuw + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Filters"/>
+        <text name="rms_garage_levels_filters_all" text="Olie, brandstof en hydrauliek"/>
+        <text name="rms_garage_levels_filters_engine" text="Olie en brandstof"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Olie, brandstof, transmissie en hydrauliek"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Olie, brandstof en transmissie"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Hydrauliek"/>
+        <text name="rms_garage_levels_checks" text="Afstellingen en controles"/>
+        <text name="rms_garage_levels_checks_detail" text="Kleppen, injectoren, thermostaat"/>
+        <text name="rms_garage_levels_checks_done" text="Gedaan"/>
+        <text name="rms_garage_levels_fault_search" text="Storingen zoeken"/>
+        <text name="rms_garage_levels_fault_search_detail" text="Wat zichtbaar is en de foutcodes"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="Wat zichtbaar is, zonder de foutcodes"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="Wat zichtbaar is en de elektrische circuits"/>
+        <text name="rms_garage_levels_visual_codes" text="Visueel en codes"/>
+        <text name="rms_garage_levels_visual" text="Visueel"/>
+        <text name="rms_garage_levels_visual_circuits" text="Visueel en circuits"/>
+        <text name="rms_garage_quote_included" text="Inbegrepen"/>
+        <text name="rms_garage_levels_every_level" text="Bij elk niveau: radiateur gereinigd en smeren."/>
+        <text name="rms_garage_quality_part_wear" text="Slijtage van het onderdeel"/>
+        <text name="rms_garage_quality_factory_kept" text="Fabrieksgarantie blijft"/>
+        <text name="rms_garage_quality_factory_lost" text="Fabrieksgarantie vervalt"/>
+        <text name="rms_garage_quality_filters_sound" text="Filters zonder defect"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Filter soms defect"/>
+        <text name="rms_garage_quality_filter_often" text="Filter vaker defect"/>
+        <text name="rms_garage_quality_reference" text="Referentieprijs"/>
+        <text name="rms_garage_quality_donor" text="Uit een machine met %d h"/>
+        <text name="rms_garage_quality_donors" text="Uit machines met %d tot %d h"/>
+        <text name="rms_garage_quality_new_part" text="Nieuw onderdeel"/>
+        <text name="rms_garage_quality_used_warranty" text="3 maanden garantie"/>
+        <text name="rms_garage_quality_partial_warranty" text="Gedeeltelijke garantie"/>
+        <text name="rms_garage_quality_no_warranty" text="Geen garantie"/>
+        <text name="rms_garage_quality_oem_warranty" text="12 maanden garantie"/>
+        <text name="rms_garage_quality_factory_warranty" text="Fabrieksgarantie"/>
+        <text name="rms_garage_quality_part_warranty" text="Garantie nog %d maanden"/>
+        <text name="rms_garage_quality_delta" text="%s t.o.v. origineel"/>
+        <text name="rms_garage_repair_row_faults" text="Behandelde storingen"/>
+        <text name="rms_garage_repair_row_faults_detail" text="Van de aangevinkte"/>
+        <text name="rms_garage_repair_faults_all" text="Alle"/>
+        <text name="rms_garage_table_count" text="%s van %s"/>
+        <text name="rms_garage_repair_row_fault" text="Storing"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Na de procedure"/>
+        <text name="rms_garage_repair_fault_returns" text="Keert terug"/>
+        <text name="rms_garage_repair_fault_removed" text="Verholpen"/>
+        <text name="rms_garage_repair_row_part" text="Uitgevallen onderdeel"/>
+        <text name="rms_garage_repair_row_part_detail" text="Oorzaak van de storing"/>
+        <text name="rms_garage_repair_part_replaced" text="Vervangen"/>
+        <text name="rms_garage_repair_row_quality" text="Kwaliteit onderdelen"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Gekozen op de kaarten hieronder"/>
+        <text name="rms_garage_repair_quality_choice" text="Naar keuze"/>
+        <text name="rms_garage_warranty_title" text="Garantie"/>
+        <text name="rms_garage_quote_warranty_label" text="Garantie:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Fabrieksgarantie:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Onderdeelgarantie:"/>
+        <text name="rms_garage_quote_warranty_covered" text="gedekt"/>
+        <text name="rms_garage_quote_warranty_used" text="alleen onderdeel gedekt"/>
+        <text name="rms_garage_quote_warranty_expired" text="verlopen"/>
+        <text name="rms_garage_quote_warranty_own" text="niet gedekt in de eigen werkplaats"/>
+        <text name="rms_garage_quote_warranty_lease" text="niet gedekt bij huur"/>
+        <text name="rms_garage_quote_warranty_remapped" text="vervallen, motor getuned"/>
+        <text name="rms_garage_quote_warranty_refused" text="geweigerd, %s"/>
+        <text name="rms_garage_warranty_covered" text="Geldig"/>
+        <text name="rms_garage_warranty_not_covered" text="Niet geldig"/>
+        <text name="rms_garage_warranty_terms" text="Fabriek: %d maanden of %s h"/>
+        <text name="rms_garage_warranty_refused" text="Geweigerd: %s"/>
+        <text name="rms_garage_badge_warranty" text="Garantie"/>
         <text name="rms_warranty_base" text="%d maanden of %s h (inbegrepen)"/>
         <text name="rms_warranty_extension" text="%d maanden of %s h"/>
         <text name="rms_warranty_partial" text="Gedeeltelijk gedekt"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="gebruikt onderdeel"/>
         <text name="rms_warranty_imposed" text="Standaard reparatie met originele onderdelen"/>
         <text name="rms_warranty_partial_imposed" text="Gedekte storing hersteld als Standaard met originele onderdelen"/>
-        <text name="rms_ws_overhaul_row_systems" text="Behandelde systemen"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Hersteld"/>
-        <text name="rms_ws_overhaul_systems_one" text="Naar keuze"/>
-        <text name="rms_ws_overhaul_systems_all" text="Alle"/>
-        <text name="rms_ws_overhaul_systems_count" text="%d systemen"/>
-        <text name="rms_ws_overhaul_note_renewed" text="Grijze systemen zijn al als nieuw."/>
-        <text name="rms_ws_overhaul_row_condition" text="Conditie na revisie"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Alle onderdelen nieuw"/>
-        <text name="rms_ws_overhaul_row_faults" text="Storingen"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Vastgesteld of niet"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Verholpen"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Vloeistoffen"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Aftappen en vullen"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Alle"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Eigen circuit"/>
-        <text name="rms_ws_overhaul_filters_both" text="Brandstof en hydrauliek"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Brandstof"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Brandstof, transmissie en hydrauliek"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Brandstof en transmissie"/>
-        <text name="rms_ws_paint_row_extent" text="Herstelde lakschade"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Deel van de lak beschadigd"/>
-        <text name="rms_ws_paint_extent_up_to" text="Tot %s"/>
-        <text name="rms_ws_paint_extent_all" text="Alle"/>
-        <text name="rms_ws_paint_row_colors" text="Kleuren"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Aangeboden voor dit voertuig"/>
-        <text name="rms_ws_paint_colors_kept" text="Behouden"/>
-        <text name="rms_ws_paint_colors_choice" text="Naar keuze"/>
-        <text name="rms_ws_paint_row_workshop" text="Werkplaats"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Waar het gebeurt"/>
-        <text name="rms_ws_inspection_mechanical" text="Mechanische storingen"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Visuele controle en functietest"/>
-        <text name="rms_ws_inspection_electronic" text="Elektronische storingen"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Foutcodes uitgelezen met het diagnoseapparaat"/>
-        <text name="rms_ws_inspection_electrical" text="Elektrische storingen"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Circuits gecontroleerd met de multimeter"/>
-        <text name="rms_ws_inspection_dormant" text="Verborgen gebreken"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Defect onderdeel, noodreparatie"/>
-        <text name="rms_ws_inspection_report" text="Rapport"/>
-        <text name="rms_ws_inspection_report_detail" text="Conditie van de machine en van elk systeem"/>
-        <text name="rms_ws_inspection_risk_detail" text="Op basis van tests en metingen"/>
-        <text name="rms_ws_inspection_ratings" text="Beoordelingen"/>
-        <text name="rms_ws_inspection_measures" text="Meetwaarden"/>
-        <text name="rms_ws_inspection_assessed" text="Beoordeeld"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Een onderhoudsbeurt stelt alleen vast wat zichtbaar is en wat ze controleert."/>
-        <text name="rms_ws_quote_title" text="Offertedetails"/>
-        <text name="rms_ws_quote_empty_title" text="Je offerte verschijnt hier"/>
-        <text name="rms_ws_quote_empty_text" text="Kies een werkzaamheid uit de lijst"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Voorlopig geen offerte"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Kies een andere werkzaamheid uit de lijst"/>
-        <text name="rms_ws_repair_row_around" text="Omliggende onderdelen"/>
-        <text name="rms_ws_repair_row_around_detail" text="Revisie en versleten onderdelen"/>
-        <text name="rms_ws_repair_around_count" text="%d vervangen"/>
-        <text name="rms_ws_repair_around_none" text="Geen"/>
-        <text name="rms_ws_quote_labour" text="Arbeidsloon · %s u"/>
-        <text name="rms_ws_quote_call_out" text="Voorrijkosten"/>
-        <text name="rms_ws_quote_parts_fault" text="Onderdelen van de storing · %s"/>
-        <text name="rms_ws_quote_preventive" text="Preventieve vervanging · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Motorrevisie · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Cilinderkoprevisie · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Versleten onderdelen · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Fabrieksgarantie"/>
-        <text name="rms_ws_quote_cover_part" text="Onderdeelgarantie"/>
-        <text name="rms_ws_quote_cover_used" text="Garantie op gebruikt onderdeel"/>
-        <text name="rms_ws_quote_cover_full" text="Arbeid en onderdelen gedekt"/>
-        <text name="rms_ws_quote_cover_part_only" text="Alleen het onderdeel, arbeid blijft verschuldigd"/>
-        <text name="rms_ws_quote_filters" text="Filters · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Versleten onderdelen · laatste volledige inspectie"/>
-        <text name="rms_ws_quote_oil_filter" text="Oliefilter"/>
+        <text name="rms_garage_overhaul_row_systems" text="Behandelde systemen"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Hersteld"/>
+        <text name="rms_garage_overhaul_systems_one" text="Naar keuze"/>
+        <text name="rms_garage_overhaul_systems_all" text="Alle"/>
+        <text name="rms_garage_overhaul_systems_count" text="%d systemen"/>
+        <text name="rms_garage_overhaul_note_renewed" text="Grijze systemen zijn al als nieuw."/>
+        <text name="rms_garage_overhaul_row_condition" text="Conditie na revisie"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Alle onderdelen nieuw"/>
+        <text name="rms_garage_overhaul_row_faults" text="Storingen"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Vastgesteld of niet"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Verholpen"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Vloeistoffen"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Aftappen en vullen"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Alle"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Eigen circuit"/>
+        <text name="rms_garage_overhaul_filters_both" text="Brandstof en hydrauliek"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Brandstof"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Brandstof, transmissie en hydrauliek"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Brandstof en transmissie"/>
+        <text name="rms_garage_paint_row_extent" text="Herstelde lakschade"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Deel van de lak beschadigd"/>
+        <text name="rms_garage_paint_extent_up_to" text="Tot %s"/>
+        <text name="rms_garage_paint_extent_all" text="Alle"/>
+        <text name="rms_garage_paint_row_colors" text="Kleuren"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Aangeboden voor deze machine"/>
+        <text name="rms_garage_paint_colors_kept" text="Behouden"/>
+        <text name="rms_garage_paint_colors_choice" text="Naar keuze"/>
+        <text name="rms_garage_paint_row_workshop" text="Werkplaats"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Waar het gebeurt"/>
+        <text name="rms_garage_inspection_mechanical" text="Mechanische storingen"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Visuele controle en functietest"/>
+        <text name="rms_garage_inspection_electronic" text="Elektronische storingen"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Foutcodes uitgelezen met het diagnoseapparaat"/>
+        <text name="rms_garage_inspection_electrical" text="Elektrische storingen"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Circuits gecontroleerd met de multimeter"/>
+        <text name="rms_garage_inspection_dormant" text="Verborgen gebreken"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Defect onderdeel, noodreparatie"/>
+        <text name="rms_garage_inspection_report" text="Rapport"/>
+        <text name="rms_garage_inspection_report_detail" text="Conditie van de machine en van elk systeem"/>
+        <text name="rms_garage_inspection_risk_detail" text="Op basis van tests en metingen"/>
+        <text name="rms_garage_inspection_ratings" text="Beoordelingen"/>
+        <text name="rms_garage_inspection_measures" text="Meetwaarden"/>
+        <text name="rms_garage_inspection_assessed" text="Beoordeeld"/>
+        <text name="rms_garage_inspection_maintenance_note" text="Een onderhoudsbeurt stelt alleen vast wat zichtbaar is en wat ze controleert."/>
+        <text name="rms_garage_quote_title" text="Offertedetails"/>
+        <text name="rms_garage_quote_empty_title" text="Je offerte verschijnt hier"/>
+        <text name="rms_garage_quote_empty_text" text="Kies een werkzaamheid uit de lijst"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Voorlopig geen offerte"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Kies een andere werkzaamheid uit de lijst"/>
+        <text name="rms_garage_repair_row_around" text="Omliggende onderdelen"/>
+        <text name="rms_garage_repair_row_around_detail" text="Revisie en versleten onderdelen"/>
+        <text name="rms_garage_repair_around_count" text="%d vervangen"/>
+        <text name="rms_garage_repair_around_none" text="Geen"/>
+        <text name="rms_garage_quote_labour" text="Arbeidsloon · %s u"/>
+        <text name="rms_garage_quote_call_out" text="Voorrijkosten"/>
+        <text name="rms_garage_quote_parts_fault" text="Onderdelen van de storing · %s"/>
+        <text name="rms_garage_quote_preventive" text="Preventieve vervanging · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Motorrevisie · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Cilinderkoprevisie · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Versleten onderdelen · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Fabrieksgarantie"/>
+        <text name="rms_garage_quote_cover_part" text="Onderdeelgarantie"/>
+        <text name="rms_garage_quote_cover_used" text="Garantie op gebruikt onderdeel"/>
+        <text name="rms_garage_quote_cover_full" text="Arbeid en onderdelen gedekt"/>
+        <text name="rms_garage_quote_cover_part_only" text="Alleen het onderdeel, arbeid blijft verschuldigd"/>
+        <text name="rms_garage_quote_filters" text="Filters · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Versleten onderdelen · laatste volledige inspectie"/>
+        <text name="rms_garage_quote_oil_filter" text="Oliefilter"/>
         <text name="rms_bodywork_touchup" text="Lak bijwerken"/>
         <text name="rms_bodywork_full" text="Volledig opnieuw spuiten"/>
-        <text name="rms_bodywork_colors_title" text="Voertuigkleuren"/>
+        <text name="rms_bodywork_colors_title" text="Kleuren van de machine"/>
         <text name="rms_bodywork_wear" text="Lakschade"/>
         <text name="rms_bodywork_unavailable" text="Niet beschikbaar"/>
-        <text name="rms_bodywork_ineligible" text="Procedure niet beschikbaar voor dit voertuig of in deze werkplaats"/>
+        <text name="rms_bodywork_ineligible" text="Deze machine kan niet worden overgespoten"/>
         <text name="rms_bodywork_no_wear" text="Geen lakschade om te herstellen"/>
         <text name="rms_bodywork_wear_limit" text="Lak bijwerken kan tot 30% lakschade"/>
-        <text name="rms_bodywork_no_colors" text="Dit voertuig heeft geen selecteerbare kleuren. De huidige kleuren blijven behouden."/>
+        <text name="rms_bodywork_no_colors" text="Geen andere kleuren voor deze machine: hij houdt zijn eigen kleuren."/>
         <text name="rms_bodywork_dealer_only" text="Volledig opnieuw spuiten gebeurt bij de dealer"/>
         <text name="rms_remap_option" text="Motortuning"/>
         <text name="rms_remap_restore" text="Terug naar origineel"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Komt niet terug met de originele software"/>
         <text name="rms_remap_free" text="Gratis"/>
         <text name="rms_remap_unavailable" text="Motortuning niet beschikbaar"/>
-        <text name="rms_ws_overhaul_unavailable" text="Revisie niet beschikbaar"/>
+        <text name="rms_garage_overhaul_unavailable" text="Revisie niet beschikbaar"/>
         <text name="rms_remap_refusal_top" text="Al de sterkste motor van de serie: alleen een tuner gaat verder, in de boerderij- of mobiele werkplaats."/>
         <text name="rms_remap_refusal_restore_tuner" text="Getuned door een tuner: alleen die zet hem terug, in de boerderij- of mobiele werkplaats."/>
         <text name="rms_remap_refusal_restore_dealer" text="Getuned door de dealer: alleen de dealer zet hem terug."/>
@@ -520,114 +520,114 @@
         <text name="rms_remap_refusal_leased" text="Een gehuurde machine kan niet worden getuned."/>
         <text name="rms_remap_refusal_not_eligible" text="Deze motor heeft geen programmeerbare regeleenheid."/>
         <text name="rms_remap_confirm_title" text="Motor tunen?"/>
-        <text name="rms_remap_confirm_format" text="%s is %s buiten gebruik."/>
+        <text name="rms_remap_confirm_format" text="%s: %s buiten gebruik."/>
         <text name="rms_remap_confirm_warranty" text="De garantie vervalt voorgoed, ook na terugzetten naar origineel."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Inspectierapport"/>
-        <text name="rms_report_vehicle_specs_title" text="Voertuigspecificaties"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Maximale dynamostroom"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Acculading"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Accucapaciteit"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Lading hulpaccu"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="Lading 24 V-accu"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Capaciteit hulpaccu"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="Capaciteit 24 V-accu"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Capaciteit tractieaccu"/>
-        <text name="rms_report_detected_breakdowns_title" text="Gedetecteerde storingen"/>
-        <text name="rms_report_breakdowns_worn_title" text="Storingen en versleten onderdelen"/>
-        <text name="rms_report_no_breakdowns_worn" text="Geen storingen of versleten onderdelen"/>
-        <text name="rms_report_worn_part_risk" text="Risico ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Afstelling: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Preventieve vervanging in de werkplaats"/>
-        <text name="rms_report_overall_assessment_title" text="Algemene conditiebeoordeling"/>
-        <text name="rms_report_recommendations_title" text="Conclusie en aanbevelingen"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Actieve storingen gedetecteerd. Een standaardreparatie van al deze storingen wordt aanbevolen."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Defecte verbruiksmaterialen gedetecteerd. Herhaal het onderhoud om ze te vervangen."/>
-        <text name="rms_report_recommendation_defective_parts" text="Defecte reserveonderdelen gedetecteerd: %s. Preventieve vervanging wordt aanbevolen om een plotselinge storing te voorkomen."/>
-        <text name="rms_report_recommendation_quick_fix" text="Noodreparaties gedetecteerd: %s. Een standaardreparatie wordt zo snel mogelijk aanbevolen."/>
-        <text name="rms_report_recommendation_service_due" text="Het onderhoud komt eraan. Plan het in."/>
-        <text name="rms_report_recommendation_service_urgent" text="Het onderhoudsinterval is overschreden. Voer onmiddellijk onderhoud uit."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Kritieke verslechtering van dit systeem gedetecteerd: %s. Laat het reviseren."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Verhoogd storingsrisico op dit systeem: %s. Het onderhoud %s stelt het opnieuw af en verlaagt het risico."/>
-        <text name="rms_report_recommendation_overhaul" text="Verslechtering van belangrijke componenten gedetecteerd. Voer een revisie uit."/>
-        <text name="rms_report_recommendation_operating_conditions" text="De machine is sneller dan normaal versleten. Bekijk de oorzaken in dit rapport."/>
-        <text name="rms_report_recommendation_all_ok" text="Geen bijzondere aanbevelingen. Het voertuig is gebruiksklaar."/>
-        <text name="rms_report_state_not_available" text="Niet beschikbaar"/>
-        <text name="rms_report_risk_low" text="Laag"/>
-        <text name="rms_report_risk_moderate" text="Matig"/>
-        <text name="rms_report_risk_high" text="Hoog"/>
-        <text name="rms_report_system_condition_title" text="Systeemconditie"/>
-        <text name="rms_report_breakdown_risk_title" text="Storingsrisico"/>
-        <text name="rms_report_wear_title" text="Slijtage ten opzichte van normaal"/>
-        <text name="rms_report_wear_normal" text="Normaal"/>
-        <text name="rms_report_wear_no_cause" text="Geen duidelijke oorzaak"/>
-        <text name="rms_report_wear_percent" text="+%s%%"/>
-        <text name="rms_report_wear_pull_overload" text="Trekkrachtoverbelasting"/>
-        <text name="rms_report_wear_heavy_lift" text="Zware lasten heffen"/>
-        <text name="rms_report_wear_hydraulic_use" text="Hydrauliek in gebruik"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Koude hydrauliekolie"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Hydrauliekolie oververhit"/>
-        <text name="rms_report_wear_vibration" text="Trillingen"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Verstopt hydrauliekfilter"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Verstopt brandstoffilter"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Verstopt transmissiefilter"/>
-        <text name="rms_report_wear_braking" text="Remmen onder zware last"/>
-        <text name="rms_report_wear_terrain_impact" text="Terreinschokken"/>
-        <text name="rms_report_wear_cold_fuel" text="Koude brandstof"/>
-        <text name="rms_report_wear_full_injection" text="Inspuiting bij vollast"/>
-        <text name="rms_report_wear_deep_discharge" text="Accu diep ontladen"/>
-        <text name="rms_report_wear_battery_heat" text="Accu oververhit"/>
-        <text name="rms_report_wear_lubrication" text="Smering achterstallig"/>
-        <text name="rms_report_wear_pto_overload" text="Aftakas overbelast"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Hoek van de aftakas"/>
-        <text name="rms_report_wear_harvest_overload" text="Oogst overbelast"/>
-        <text name="rms_report_wear_harvest_flow" text="Hoge graanstroom"/>
-        <text name="rms_report_wear_harvest_straw" text="Hakselaar overbelast"/>
-        <text name="rms_report_wear_harvest_stones" text="Stenen"/>
-        <text name="rms_report_wear_harvest_rice" text="Rijst oogsten"/>
-        <text name="rms_report_wear_harvest_wet" text="Vochtig gewas"/>
-        <text name="rms_report_wear_header_starts" text="Starts van het maaibord"/>
-        <text name="rms_report_wear_service_overdue" text="Onderhoudsinterval overschreden"/>
-        <text name="rms_report_wear_engine_overload" text="Motoroverbelasting"/>
-        <text name="rms_report_wear_cold_engine" text="Koude motor"/>
-        <text name="rms_report_wear_engine_overheat" text="Motor oververhit"/>
-        <text name="rms_report_wear_lugging" text="Motor op te laag toerental"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Spanning in aandrijflijn"/>
-        <text name="rms_report_wear_cold_oil" text="Koude transmissieolie"/>
-        <text name="rms_report_wear_transmission_overheat" text="Transmissie oververhit"/>
-        <text name="rms_report_wear_wet_weather" text="Nat weer"/>
-        <text name="rms_report_wear_starter_heat" text="Startmotor oververhit"/>
-        <text name="rms_report_wear_steering" text="Sturen bij stilstand"/>
-        <text name="rms_report_wear_park_brake" text="Parkeerrem"/>
-        <text name="rms_report_wear_low_fuel" text="Brandstofreserve"/>
-        <text name="rms_report_wear_pto_engagement" text="Aftakas inschakelen"/>
-        <text name="rms_report_component_title" text="Component"/>
-        <text name="rms_report_system_condition_transmission" text="Transmissie"/>
-        <text name="rms_report_system_condition_power" text="Huidig vermogen"/>
-        <text name="rms_report_system_condition_brakes" text="Remefficiëntie"/>
-        <text name="rms_report_system_condition_cooling" text="Koelefficiëntie"/>
-        <text name="rms_report_system_condition_consumption" text="Brandstofverbruik"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Energieverbruik"/>
-        <text name="rms_report_system_condition_hydraulic" text="Hydraulische efficiëntie"/>
-        <text name="rms_report_transmission_slipping" text="Slippen"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Schakelen verminderd"/>
-        <text name="rms_report_transmission_shift_delay" text="Schakelvertraging"/>
-        <text name="rms_report_transmission_gear_rejection" text="Uit versnelling springen"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Slechte krachtoverdracht"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Overbrengingsverhouding beperkt"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Onregelmatige krachtoverdracht"/>
-        <text name="rms_report_transmission_failed" text="Uitgevallen"/>
+        <text name="rms_sheet_header_title" text="Bevindingen van de werkplaats"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Gegevens van de machine"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Maximale dynamostroom"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Acculading"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Accucapaciteit"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Lading hulpaccu"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="Lading 24 V-accu"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Capaciteit hulpaccu"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="Capaciteit 24 V-accu"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Capaciteit tractieaccu"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Gevonden storingen"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Storingen en versleten onderdelen"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Geen storingen of versleten onderdelen"/>
+        <text name="rms_sheet_worn_part_risk" text="Risico ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Afstelling: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Preventieve vervanging in de werkplaats"/>
+        <text name="rms_sheet_overall_assessment_title" text="Algemene staat van de machine"/>
+        <text name="rms_sheet_recommendations_title" text="Advies"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Er wachten storingen: laat ze allemaal herstellen, met nieuwe onderdelen."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Een gemonteerd filter is defect: laat het onderhoud overdoen om het te vervangen."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Gemonteerde onderdelen die beter vervangen worden voor ze het begeven: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Voorlopig hersteld, over te doen met vervanging van het onderdeel: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="Het onderhoud komt eraan. Plan het in."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="Het onderhoud had al gedaan moeten zijn: stel het niet langer uit."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="Systeem te versleten, te reviseren: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Verhoogd storingsrisico op dit systeem: %s. Het onderhoud %s stelt het opnieuw af en verlaagt het risico."/>
+        <text name="rms_sheet_recommendation_overhaul" text="De machine is in haar geheel versleten: laat haar reviseren."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="De machine is sneller dan normaal versleten. Bekijk de oorzaken in dit rapport."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Niets te doen: de machine is klaar voor het werk."/>
+        <text name="rms_sheet_state_not_available" text="Niet beschikbaar"/>
+        <text name="rms_sheet_risk_low" text="Laag"/>
+        <text name="rms_sheet_risk_moderate" text="Matig"/>
+        <text name="rms_sheet_risk_high" text="Hoog"/>
+        <text name="rms_sheet_system_condition_title" text="Systeem per systeem"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Risico"/>
+        <text name="rms_sheet_wear_title" text="Slijtage ten opzichte van normaal"/>
+        <text name="rms_sheet_wear_normal" text="Normaal"/>
+        <text name="rms_sheet_wear_no_cause" text="Geen duidelijke oorzaak"/>
+        <text name="rms_sheet_wear_percent" text="+%s%%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Trekkrachtoverbelasting"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Zware lasten heffen"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Hydrauliek in gebruik"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Koude hydrauliekolie"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Hydrauliekolie oververhit"/>
+        <text name="rms_sheet_wear_vibration" text="Trillingen"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Verstopt hydrauliekfilter"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Verstopt brandstoffilter"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Verstopt transmissiefilter"/>
+        <text name="rms_sheet_wear_braking" text="Remmen onder zware last"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Terreinschokken"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Koude brandstof"/>
+        <text name="rms_sheet_wear_full_injection" text="Inspuiting bij vollast"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Accu diep ontladen"/>
+        <text name="rms_sheet_wear_battery_heat" text="Accu oververhit"/>
+        <text name="rms_sheet_wear_lubrication" text="Smering achterstallig"/>
+        <text name="rms_sheet_wear_pto_overload" text="Aftakas overbelast"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Hoek van de aftakas"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Oogst overbelast"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Hoge graanstroom"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Hakselaar overbelast"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Stenen"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Rijst oogsten"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Vochtig gewas"/>
+        <text name="rms_sheet_wear_header_starts" text="Starts van het maaibord"/>
+        <text name="rms_sheet_wear_service_overdue" text="Onderhoud te laat"/>
+        <text name="rms_sheet_wear_engine_overload" text="Motoroverbelasting"/>
+        <text name="rms_sheet_wear_cold_engine" text="Koude motor"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Motor oververhit"/>
+        <text name="rms_sheet_wear_lugging" text="Motor op te laag toerental"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Sper of 4WD op harde grond"/>
+        <text name="rms_sheet_wear_cold_oil" text="Koude transmissieolie"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Transmissie oververhit"/>
+        <text name="rms_sheet_wear_wet_weather" text="Nat weer"/>
+        <text name="rms_sheet_wear_starter_heat" text="Startmotor oververhit"/>
+        <text name="rms_sheet_wear_steering" text="Stuur gedraaid bij stilstand"/>
+        <text name="rms_sheet_wear_park_brake" text="Parkeerrem"/>
+        <text name="rms_sheet_wear_low_fuel" text="Tank niet erg vol"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Aftakaskoppeling"/>
+        <text name="rms_sheet_component_title" text="Component"/>
+        <text name="rms_sheet_system_condition_transmission" text="Transmissie"/>
+        <text name="rms_sheet_system_condition_power" text="Beschikbaar vermogen"/>
+        <text name="rms_sheet_system_condition_brakes" text="Remwerking"/>
+        <text name="rms_sheet_system_condition_cooling" text="Koeling"/>
+        <text name="rms_sheet_system_condition_consumption" text="Brandstofverbruik"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Energieverbruik"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Hydrauliek"/>
+        <text name="rms_sheet_transmission_slipping" text="Slippen"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Versnellingen gaan stroef in"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Laat schakelen"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Uit versnelling springen"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Slippen"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Lagere snelheid"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Schokken"/>
+        <text name="rms_sheet_transmission_failed" text="Uitgevallen"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Vetspuit"/>
-        <text name="rms_grease_gun_no_vehicle" text="Geen voertuig binnen smeerbereik"/>
-        <text name="rms_grease_gun_function" text="Smeert de smeernippels van machines. Wordt geladen met een vetpatroon."/>
-        <text name="rms_grease_gun_action" text="Smeren"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s: smering al uitgevoerd"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s hoeft niet te worden gesmeerd"/>
-        <text name="rms_grease_gun_load" text="Patroon laden"/>
-        <text name="rms_grease_gun_empty" text="Vetspuit leeg: laad een patroon"/>
-        <text name="rms_grease_gun_not_empty" text="De vetspuit bevat nog vet"/>
-        <text name="rms_grease_gun_points" text="Smeernippels te doen: %d"/>
+        <text name="rms_greaser_name" text="Vetspuit"/>
+        <text name="rms_greaser_no_vehicle" text="Geen machine bij de punt van de vetspuit"/>
+        <text name="rms_greaser_function" text="Smeert de smeernippels van machines. Wordt geladen met een vetpatroon."/>
+        <text name="rms_greaser_action" text="Smeren"/>
+        <text name="rms_greaser_already_lubricated" text="%s: al gesmeerd"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: niets te smeren"/>
+        <text name="rms_greaser_load" text="Patroon laden"/>
+        <text name="rms_greaser_empty" text="Vetspuit leeg: laad een patroon"/>
+        <text name="rms_greaser_not_empty" text="De vetspuit bevat nog vet"/>
+        <text name="rms_greaser_points" text="Te smeren smeernippels: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Vetpatroon"/>
         <text name="rms_grease_cartridge_function" text="Vult de vetspuit: ga met de vetspuit in de hand voor de patroon staan."/>
         <text name="rms_grease_cartridge_count" text="Patronen"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="rpm"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="Persluchtblazer"/>
-        <text name="rms_air_blower_no_vehicle" text="Geen voertuig binnen reinigingsbereik"/>
-        <text name="rms_air_blower_function" text="Voor het reinigen van radiateurs en luchtfilters"/>
-        <text name="rms_air_blower_action" text="Radiateur en luchtfilter reinigen."/>
-        <text name="rms_air_blower_action_radiator" text="Radiateur reinigen."/>
-        <text name="rms_air_blower_action_air_filter" text="Luchtfilter reinigen."/>
-        <text name="rms_air_blower_action_short" text="Schoonblazen"/>
-        <text name="rms_air_blower_already_clean" text="%s: radiateur en luchtfilter zijn al schoon"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: de radiateur is schoon. Het luchtfilter kan door uitblazen niet verder worden gereinigd. De werkplaats vervangt het vanaf het onderhoud %s"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s hoeft niet te worden gereinigd"/>
-        <text name="rms_jumper_cables_name" text="Startkabels"/>
-        <text name="rms_jumper_cables_function" text="Voor het verbinden van twee accu's en het starten van een voertuig met een lege accu"/>
+        <text name="rms_blower_name" text="Persluchtblazer"/>
+        <text name="rms_blower_no_vehicle" text="Geen machine voor de blazer"/>
+        <text name="rms_blower_function" text="Blaast het stof uit radiateurs en luchtfilters"/>
+        <text name="rms_blower_action" text="Radiateur en luchtfilter reinigen."/>
+        <text name="rms_blower_action_radiator" text="Radiateur reinigen."/>
+        <text name="rms_blower_action_air_filter" text="Luchtfilter reinigen."/>
+        <text name="rms_blower_action_short" text="Schoonblazen"/>
+        <text name="rms_blower_already_clean" text="%s: radiateur en luchtfilter zijn al schoon"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: de radiateur is schoon. Het luchtfilter is te zwaar vervuild: uitblazen is niet meer genoeg. De werkplaats vervangt het vanaf het onderhoud %s"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: niets uit te blazen"/>
+        <text name="rms_cables_name" text="Startkabels"/>
+        <text name="rms_cables_function" text="Verbinden twee accu's om een machine met lege accu te starten"/>
         <text name="rms_tow_bar_name" text="Sleepstang"/>
-        <text name="rms_tow_bar_function" text="Met een sleepstang kan een defect voertuig worden gesleept."/>
-        <text name="rms_jumper_cables_action" text="Startkabels"/>
-        <text name="rms_jumper_cables_connect" text="Kabels aansluiten"/>
-        <text name="rms_jumper_cables_disconnect" text="Kabels loskoppelen"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Startkabels losgekoppeld: een van de voertuigen is verplaatst"/>
-        <text name="rms_jumper_cables_connected" text="Startkabels aangesloten op %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Dit voertuig is niet geschikt voor het aansluiten van startkabels"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s bevindt zich te ver van %s"/>
-        <text name="rms_jumper_cables_reach" text="Startkabels: nog %.1f m"/>
-        <text name="rms_jumper_cables_electric_donor" text="Een elektrisch voertuig kan geen starthulp geven aan een verbrandingsmotor"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Een 12 V-voertuig kan niet met een 24 V-voertuig worden verbonden"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Startkabels zijn al aangesloten op %s en %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Startkabels losgekoppeld van %s"/>
+        <text name="rms_tow_bar_function" text="Dient om een kapotte machine te slepen."/>
+        <text name="rms_cables_action" text="Startkabels"/>
+        <text name="rms_cables_connect" text="Kabels aansluiten"/>
+        <text name="rms_cables_disconnect" text="Kabels loskoppelen"/>
+        <text name="rms_cables_auto_disconnected" text="Een machine is verplaatst: de kabels zijn losgeraakt"/>
+        <text name="rms_cables_connected" text="Klemmen gezet op %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Deze machine kan de kabels niet aan"/>
+        <text name="rms_cables_is_too_far" text="Kabels te kort tussen %s en %s"/>
+        <text name="rms_cables_reach" text="Startkabels: nog %.1f m"/>
+        <text name="rms_cables_electric_donor" text="Een elektrische machine kan geen verbrandingsmotor starten"/>
+        <text name="rms_cables_voltage_mismatch" text="Een machine van 12 V sluit je niet aan op een machine van 24 V"/>
+        <text name="rms_cables_both_already_connected" text="De kabels verbinden al %s en %s"/>
+        <text name="rms_cables_disconnected" text="Klemmen verwijderd van %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Vloeistofkan"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolie, voor alle machines, ook met AdBlue en roetfilter"/>
@@ -694,28 +694,28 @@
         <text name="rms_drum_pump_tank_too_far" text="Zet de tank dichterbij: de slang is 4 m lang"/>
         <text name="rms_drum_pump_required" text="Vatpomp vereist"/>
         <text name="rms_fluid_level_under_gauge" text="Onder de schaal"/>
-        <text name="rms_fluid_circuit_engineOil" text="Motorolie"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Motorolie"/>
         <text name="rms_fluid_circuit_coolant" text="Koelvloeistof"/>
         <text name="rms_fluid_circuit_adBlue" text="AdBlue-tank"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Transmissieolie"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Hydrauliekolie"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Transmissieolie"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Hydrauliekolie"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Transmissie- en hydrauliekolie"/>
-        <text name="rms_fluid_hud_engineOil" text="Motorolie"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Motorolie"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Transm./hydr.-olie"/>
         <text name="rms_fluid_hud_coolant" text="Koelvloeistof"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Ongeschikte vloeistof"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Dit product is niet bedoeld voor dit circuit. Het verontreinigt het en kan de slijtage van de motor tot het drievoudige verhogen en de motor warmer laten lopen. Alleen een volledige vloeistofvervanging verwijdert de verontreiniging. Doorgaan?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Dit product is niet bedoeld voor dit circuit. Het verontreinigt het en kan de slijtage van het koelsysteem tot het drievoudige verhogen en de motor warmer laten lopen. Alleen een volledige vloeistofvervanging verwijdert de verontreiniging. Doorgaan?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Dit product is niet bedoeld voor dit circuit. Het verontreinigt het en kan de slijtage van de transmissie tot het drievoudige verhogen en de transmissie warmer laten lopen. Alleen een volledige vloeistofvervanging verwijdert de verontreiniging. Doorgaan?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Dit product is niet bedoeld voor dit circuit. Het verontreinigt het en kan de slijtage van de hydrauliek tot het drievoudige verhogen, de hydrauliek warmer laten lopen en vertragen. Alleen een volledige vloeistofvervanging verwijdert de verontreiniging. Doorgaan?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Dit product is niet bedoeld voor dit circuit. Het verontreinigt het en kan de slijtage van transmissie en hydrauliek tot het drievoudige verhogen, beide warmer laten lopen en de hydrauliek vertragen. Alleen een volledige vloeistofvervanging verwijdert de verontreiniging. Doorgaan?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Dit product is niet voor dit circuit gemaakt. De motor kan tot drie keer zo snel slijten en heter worden, tot een volledige verversing. Doorgaan?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Dit product is niet voor dit circuit gemaakt. De koeling kan tot drie keer zo snel slijten en de motor heter worden, tot een volledige verversing. Doorgaan?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Dit product is niet voor dit circuit gemaakt. De transmissie kan tot drie keer zo snel slijten en heter worden, tot een volledige verversing. Doorgaan?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Dit product is niet voor dit circuit gemaakt. De hydrauliek kan tot drie keer zo snel slijten, heter worden en trager werken, tot een volledige verversing. Doorgaan?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Dit product is niet voor dit circuit gemaakt. Transmissie en hydrauliek kunnen tot drie keer zo snel slijten en heter worden, en de hydrauliek trager werken, tot een volledige verversing. Doorgaan?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Ongeschikte motorolie"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Deze motor gebruikt AdBlue of heeft een roetfilter: hij heeft een olie nodig die daarvoor gemaakt is. Met deze olie komt de olieverversing tot twee keer zo vroeg. Een roetfilter loopt bovendien 1,5 keer zo snel vol met as. Doorgaan?"/>
-        <text name="rms_fluid_error_no_circuit" text="Voor dit voertuig hoeven geen vloeistoffen te worden bijgevuld"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="Dit voertuig heeft geen AdBlue-tank"/>
-        <text name="rms_fluid_error_motor_running" text="Zet de motor uit voordat je vloeistof overdraagt"/>
-        <text name="rms_fluid_error_vehicle_moving" text="Het voertuig moet stilstaan"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Deze motor gebruikt AdBlue of heeft een roetfilter: hij heeft een olie nodig die daarvoor gemaakt is. Met deze komt de olieverversing tot twee keer zo vroeg, en een roetfilter loopt 1,5 keer zo snel vol met as. Doorgaan?"/>
+        <text name="rms_fluid_error_no_circuit" text="Deze machine hoeft niets bij te vullen"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="Deze machine heeft geen AdBlue-tank"/>
+        <text name="rms_fluid_error_motor_running" text="Zet de motor uit voordat je bijvult"/>
+        <text name="rms_fluid_error_vehicle_moving" text="De machine moet stilstaan"/>
         <text name="rms_fluid_error_busy" text="Een andere container vult dit circuit al"/>
         <text name="rms_fluid_warranty_covered" text="Vloeistoffen gedekt door garantie"/>
         <text name="rms_fluid_lease_covered" text="Vloeistoffen inbegrepen in de huur"/>
@@ -727,194 +727,194 @@
         <text name="rms_fluid_mode_top_up" text="bijvullen"/>
         <text name="rms_fluid_mode_replace" text="vervanging"/>
         <text name="rms_fluid_mode_repair" text="bijvullen na lekkage"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Het voertuig bevindt zich niet meer in de werkplaatszone."/>
-        <text name="rms_fluid_service_stock_insufficient" text="Er zijn onvoldoende geschikte vloeistoffen in de werkplaatszone."/>
-        <text name="rms_fluid_service_price_unavailable" text="De prijs van de vereiste vloeistof is niet beschikbaar."/>
-        <text name="rms_fluid_service_refused" text="De procedure kan onder de huidige omstandigheden niet starten."/>
-        <text name="rms_fluid_service_consumption_failed" text="Het reserveren van vloeistoffen is mislukt. De procedure is geannuleerd."/>
+        <text name="rms_fluid_service_workshop_not_found" text="De machine staat niet meer in de werkplaatszone."/>
+        <text name="rms_fluid_service_stock_insufficient" text="Er is niet genoeg van de juiste vloeistof in de zone van de werkplaats."/>
+        <text name="rms_fluid_service_price_unavailable" text="De prijs van deze vloeistof is niet beschikbaar."/>
+        <text name="rms_fluid_service_refused" text="Het werk kan nu niet beginnen."/>
+        <text name="rms_fluid_service_consumption_failed" text="De vloeistoffen konden niet worden genomen: het werk is geannuleerd."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Controleren (houd)"/>
-        <text name="rms_field_inspection_progress" text="Controle wordt uitgevoerd"/>
-        <text name="rms_field_inspection_cancelled" text="Controle geannuleerd"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Zet de motor uit vóór de controle"/>
-        <text name="rms_inspection_dialog_title" text="Controle vóór aanvang dienst"/>
-        <text name="rms_inspection_section_fluids" text="Technische vloeistoffen"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Reiniging en smering"/>
-        <text name="rms_inspection_section_additional" text="Aanvullende opmerkingen"/>
-        <text name="rms_inspection_verdict_ok_title" text="Gebruiksklaar"/>
-        <text name="rms_inspection_verdict_ok_message" text="Geen bijzonderheden. De machine kan aan het werk."/>
-        <text name="rms_inspection_verdict_watch_title" text="In de gaten houden"/>
-        <text name="rms_inspection_verdict_watch_message" text="Een of meer punten vragen je aandacht. De machine kan blijven werken; pak ze vandaag aan."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="De machine kan nog worden gebruikt. De werkplaats vervangt het luchtfilter vanaf het onderhoud %s."/>
-        <text name="rms_inspection_verdict_stop_title" text="Niet gebruiken"/>
-        <text name="rms_inspection_verdict_stop_message" text="Eén punt moet vóór elk gebruik worden verholpen. Gebruik deze machine niet in deze toestand."/>
-        <text name="rms_inspection_service_due_in" text="%s over %s"/>
-        <text name="rms_inspection_service_overdue" text="%s: %s achterstallig"/>
-        <text name="rms_inspection_status_slightly_low" text="Iets te laag"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Licht vervuild"/>
-        <text name="rms_inspection_status_grease_due" text="Smeren nodig"/>
-        <text name="rms_inspection_status_low" text="Laag"/>
-        <text name="rms_inspection_status_very_low" text="Zeer laag"/>
-        <text name="rms_inspection_status_critically_low" text="Dringend bijvullen"/>
-        <text name="rms_inspection_status_critically_clogged" text="Volledig verstopt"/>
-        <text name="rms_inspection_status_dirty" text="Vervuild"/>
-        <text name="rms_inspection_status_grease_late" text="Te laat"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Sterk vervuild"/>
-        <text name="rms_inspection_status_not_required" text="Niet vereist"/>
-        <text name="rms_inspection_status_change_overdue" text="Verversen achterstallig"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Verversen lang achterstallig"/>
-        <text name="rms_inspection_status_replacement_due" text="Vervanging vereist"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="Bij de aansluitingen van het koelsysteem zijn lichte koelvloeistofsporen zichtbaar."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Er zijn koelvloeistofresten zichtbaar en het niveau ligt onder normaal."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="Rond het koelsysteem is duidelijk verlies van koelvloeistof zichtbaar."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="Het koelsysteem heeft veel koelvloeistof verloren en er zijn duidelijke sporen zichtbaar."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Koelvloeistof lekt via de gescheurde cilinderbus naar een verbrandingskamer. Het koelvloeistofverlies vermindert de koeling."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Koelvloeistof lekt via de gescheurde cilinderbus naar een verbrandingskamer. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Koelvloeistof lekt via de gescheurde cilinderbus naar een verbrandingskamer. Het koelvloeistofverlies verstoort de koeling ernstig."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Koelvloeistof lekt via de gescheurde cilinderkop naar buiten. Het koelvloeistofverlies vermindert de koeling."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Koelvloeistof lekt via de gescheurde cilinderkop naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Koelvloeistof lekt via de gescheurde cilinderkop naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Koelvloeistof lekt via de cilinderkoppakking naar buiten. Het koelvloeistofverlies vermindert de koeling."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Koelvloeistof lekt via de cilinderkoppakking naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Koelvloeistof lekt via de cilinderkoppakking naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het peil begint te dalen."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het peil daalt."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Koelvloeistof lekt via de waterpompafdichting naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het peil begint te dalen."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het peil daalt."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het koelvloeistofverlies is groot en bedreigt de koeling."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Koelvloeistof lekt via de beschadigde radiateurbuizen naar buiten. Het koelvloeistofverlies verstoort de koeling ernstig."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Er is oxidatie zichtbaar op stroom- of massaverbindingen."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="Stroom- of massaverbindingen zijn geoxideerd en vervuild."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="Stroom- of massaverbindingen zijn sterk gecorrodeerd; de isolatie is beschadigd."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="Op een hydrauliekslang of aansluiting is een lichte oliefilm zichtbaar."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="Uit een hydrauliekslang of aansluiting sijpelt zichtbaar hydrauliekolie."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Langs een hydrauliekslang zijn duidelijke hydrauliekoliesporen en een pas nat geworden plek zichtbaar."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="Een hydrauliekslang en de omgeving zijn sterk vervuild door lekkende olie."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="Het oppervlak van de radiateur is licht vervuild."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="De radiateur is duidelijk vervuild."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="De radiateur is sterk vervuild met vuil en resten."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="De radiateur is volledig verstopt met vuil en resten."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Het luchtfilter is licht vervuild."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Het luchtfilter is duidelijk vervuild."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Het luchtfilter is sterk vervuild met stof en resten."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Het luchtfilter kan door uitblazen niet verder worden gereinigd. De werkplaats vervangt het vanaf het onderhoud %s."/>
-        <text name="rms_inspection_hint_unidentified" text="Symptoom van een niet vastgestelde storing: de werkplaats stelt hem vast met een inspectie of een onderhoudsbeurt."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="Rond de dynamo en enkele aansluitingen zijn sporen van oververhitting en donkere verkleuring zichtbaar."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="Rond de dynamo en de bedrading zijn duidelijke sporen van oververhitting en donker verkleurde stekkers zichtbaar."/>
-        <text name="rms_inspection_hint_grease_due" text="Te smeren smeernippels: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="Rond het transmissiehuis zijn lichte oliesporen zichtbaar."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Er zijn oliedruppels zichtbaar onder de transmissie."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Rond de transmissie is duidelijk olieverlies zichtbaar."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="Er stroomt olie uit het transmissiehuis en onder de machine vormt zich een plas."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="Er ontstaat lichte speling bij een kruiskoppeling van de aandrijfas van de vooras."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Een kruiskoppeling van de aandrijfas van de vooras heeft duidelijke speling."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Een kruiskoppeling van de aandrijfas van de vooras heeft aanzienlijke speling."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Een kruiskoppeling van de aandrijfas van de vooras is gebroken."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="Er ontstaat lichte speling in het pignonlager van een as."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="Het pignonlager van een as heeft speling en rommelt."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="De olie van een as bevat schilfers van een lager."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Een aslager is bezweken en de tanden van het kegelwielstel vertonen sporen."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="De keerring van de uitgaande aftakasas is licht vochtig."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="De keerring van de uitgaande aftakasas vertoont sijpelende olie."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="De keerring van de uitgaande aftakasas heeft een actief lek."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="De keerring van de uitgaande aftakasas heeft een groot lek."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="De platen van de aftakaskoppeling beginnen te kleven."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="De platen van de aftakaskoppeling kleven: het werktuig doet er langer over om te stoppen als de aftakas wordt uitgeschakeld."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="De remproef toont licht trekken naar één kant."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Het rempedaal zakt iets verder weg dan gewoonlijk."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="De remwerking blijft duidelijk ongelijk tussen beide kanten."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Het rempedaal wordt sponzig en zakt verder weg."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Het voertuig trekt duidelijk naar één kant als de remmen worden bediend."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Het pedaal bereikt bijna de vloer voordat het voertuig vertraagt."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="Het trekken bij het remmen is sterk en houdt aan."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Het pedaal zakt zonder weerstand weg en de remdruk is vrijwel nul."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="De aanhanger vertraagt bij het remmen minder dan de tractor."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="De remwerking van de aanhanger is duidelijk verminderd."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="De aanhanger reageert nauwelijks als de tractor remt."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="De aanhanger remt niet meer als de tractor remt."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="Er ontstaat lichte speling op de fuseepen van een gestuurd wiel."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="De speling op de fuseepen van een gestuurd wiel is merkbaar."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="De fuseepen van een gestuurd wiel heeft grote speling."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="De speling op de fuseepen belemmert de wielgeleiding."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="Bij het sturen reageren de wielen met een lichte vertraging op het stuur."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Het stuur draait, maar de wielen volgen met merkbare vertraging."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="De wielen volgen het stuur slecht tijdens het draaien."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Het stuur draait zonder dat de wielen goed volgen."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="De cilinder houdt de besturing iets minder goed op zijn plaats."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="De besturing wijkt meer af als het stuur wordt vastgehouden."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="De cilinder laat het voertuig duidelijk afwijken."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="De besturing houdt de koers niet meer vast: de afwijking is sterk."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="Er verschijnt een licht oliespoor op de stang van de stuurcilinder."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="De stangafdichting van de stuurcilinder zweet olie."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="De stuurcilinder verliest duidelijk olie bij de stangafdichting."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="Hydrauliekolie stroomt uit de stangafdichting van de stuurcilinder."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="Een looprol of geleidewiel draait met licht geluid of ongebruikelijke weerstand."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="Een looprol of geleidewiel draait moeilijk en wordt luidruchtig."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="Een looprol of geleidewiel heeft grote draaiweerstand."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="Een looprol of geleidewiel zit vast en remt de beweging van de rupsband."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="De spanning van de rupsband lijkt licht ongelijkmatig."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="De rupsband lijkt los te zitten en de spanning is duidelijk ongelijkmatig."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="De rupsband hangt zichtbaar door en de spanning lijkt ernstig aangetast."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="De inspectie toont beginnende slijtage aan de pennen en bussen van de voorladergewrichten."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="De inspectie toont merkbare speling op de pennen en bussen van de voorladergewrichten."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="De inspectie toont grote speling op de pennen en bussen van de voorladergewrichten."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="De inspectie toont zeer grote speling op de pennen en bussen van de voorladergewrichten."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="De inspectie toont beginnende slijtage aan de pennen en bussen van de mast."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="De inspectie toont merkbare speling op de pennen en bussen van de mast."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="De inspectie toont grote speling op de pennen en bussen van de mast."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="De inspectie toont zeer grote speling op de pennen en bussen van de mast."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="De inspectie toont beginnende slijtage aan de pennen en bussen van de giek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="De inspectie toont merkbare speling op de pennen en bussen van de giek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="De inspectie toont grote speling op de pennen en bussen van de giek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="De inspectie toont zeer grote speling op de pennen en bussen van de giek."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="De inspectie toont beginnende slijtage aan de pennen en bussen van de freesarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="De inspectie toont merkbare speling op de pennen en bussen van de freesarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="De inspectie toont grote speling op de pennen en bussen van de freesarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="De inspectie toont zeer grote speling op de pennen en bussen van de freesarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="De inspectie toont beginnende slijtage aan de pennen en bussen van de bladarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="De inspectie toont merkbare speling op de pennen en bussen van de bladarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="De inspectie toont grote speling op de pennen en bussen van de bladarm."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="De inspectie toont zeer grote speling op de pennen en bussen van de bladarm."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="Een cabineschokdemper is licht vochtig."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="Een cabineschokdemper vertoont sijpelende olie."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="Een cabineschokdemper heeft een actief lek."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="Een cabineschokdemper heeft een groot lek en is leeggelopen."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="Rond de turbolader zijn oliesporen en donker verkleurde aansluitingen zichtbaar."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="Rond de turbolader zijn veel oliesporen, donker verkleurde aansluitingen en roetsporen zichtbaar."/>
-        <text name="rms_inspection_hint_fluid_low" text="Onder de MIN-markering: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Zeer laag niveau: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Bijvullen met de kan of bij de dealer."/>
-        <text name="rms_inspection_hint_service_engine" text="Het verversen van de motorolie is achterstallig: versleten olie versnelt de slijtage van motor en inspuiting. Elk onderhoud ververst de olie samen met de filters."/>
-        <text name="rms_inspection_hint_service_transmission" text="Het verversen van de transmissieolie is achterstallig: versleten olie versnelt de slijtage van alles wat ze smeert. Het in de werkplaats aanbevolen onderhoud ververst de olie samen met het filter."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Het verversen van de hydrauliekolie is achterstallig: versleten olie versnelt de slijtage van het hydraulieksysteem. Het in de werkplaats aanbevolen onderhoud ververst de olie samen met het filter."/>
-        <text name="rms_inspection_hint_service_coolant" text="De koelvloeistof moet worden vervangen: versleten koelvloeistof versnelt de slijtage van het koelsysteem. Het in de werkplaats aanbevolen onderhoud vervangt ze."/>
-        <text name="rms_inspection_radiator" text="Radiateur"/>
-        <text name="rms_inspection_air_filter" text="Luchtfilter"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Geen verdachte symptomen gedetecteerd"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Controleren (houd)"/>
+        <text name="rms_footcheck_run_progress" text="Controle wordt uitgevoerd"/>
+        <text name="rms_footcheck_run_cancelled" text="Controle geannuleerd"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Zet de motor uit vóór de controle"/>
+        <text name="rms_footcheck_dialog_title" text="Controle vóór aanvang dienst"/>
+        <text name="rms_footcheck_section_fluids" text="Niveaus"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Reiniging en smering"/>
+        <text name="rms_footcheck_section_additional" text="Opmerkingen"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Gebruiksklaar"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Geen bijzonderheden. De machine kan aan het werk."/>
+        <text name="rms_footcheck_verdict_watch_title" text="In de gaten houden"/>
+        <text name="rms_footcheck_verdict_watch_message" text="De machine kan werken, maar verhelp vandaag de vermelde punten."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="De machine kan nog worden gebruikt. De werkplaats vervangt het luchtfilter vanaf het onderhoud %s."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Niet gebruiken"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Laat de machine niet werken voordat de vermelde punten zijn verholpen."/>
+        <text name="rms_footcheck_service_due_in" text="%s over %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s: %s achterstallig"/>
+        <text name="rms_footcheck_status_slightly_low" text="Iets te laag"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Een beetje vuil"/>
+        <text name="rms_footcheck_status_grease_due" text="Smeren nodig"/>
+        <text name="rms_footcheck_status_low" text="Laag"/>
+        <text name="rms_footcheck_status_very_low" text="Zeer laag"/>
+        <text name="rms_footcheck_status_critically_low" text="Dringend bijvullen"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Bijna verstopt"/>
+        <text name="rms_footcheck_status_dirty" text="Vuil"/>
+        <text name="rms_footcheck_status_grease_late" text="Te laat"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Erg vuil"/>
+        <text name="rms_footcheck_status_not_required" text="Niets te doen"/>
+        <text name="rms_footcheck_status_change_overdue" text="Verversen te laat"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Verversen lang te laat"/>
+        <text name="rms_footcheck_status_replacement_due" text="Vervanging vereist"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="Er sijpelt wat koelvloeistof uit de aansluitingen van het circuit en het peil begint te dalen."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Er druppelt koelvloeistof uit de aansluitingen van het circuit en het peil daalt."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Er loopt koelvloeistof uit de aansluitingen van het circuit en het peil daalt snel."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="De koelvloeistof stroomt uit de aansluitingen van het circuit. Het peil keldert en oververhitting dreigt."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Het koelvloeistofpeil daalt zonder zichtbaar lek: de vloeistof gaat door een gescheurde cilinderbus een cilinder in."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Het koelvloeistofpeil daalt snel zonder zichtbaar lek: de vloeistof gaat door een gescheurde cilinderbus een cilinder in."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Het koelvloeistofpeil keldert zonder zichtbaar lek: de vloeistof gaat door een gescheurde cilinderbus een cilinder in. Oververhitting dreigt."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="Er druppelt koelvloeistof uit de gescheurde cilinderkop en het peil daalt."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="Er loopt koelvloeistof uit de gescheurde cilinderkop en het peil daalt snel."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="De koelvloeistof stroomt uit de gescheurde cilinderkop. Het peil keldert en oververhitting dreigt."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="Er druppelt koelvloeistof uit de cilinderkoppakking en het peil daalt."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="Er loopt koelvloeistof uit de cilinderkoppakking en het peil daalt snel."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="De koelvloeistof stroomt uit de cilinderkoppakking. Het peil keldert en oververhitting dreigt."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="Er sijpelt wat koelvloeistof uit de afdichting van de waterpomp en het peil begint te dalen."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="Er druppelt koelvloeistof uit de afdichting van de waterpomp en het peil daalt."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="Er loopt koelvloeistof uit de afdichting van de waterpomp en het peil daalt snel."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="De koelvloeistof stroomt uit de afdichting van de waterpomp. Het peil keldert en oververhitting dreigt."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Er sijpelt wat koelvloeistof uit de lekke buizen van de radiateur en het peil begint te dalen."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Er druppelt koelvloeistof uit de lekke buizen van de radiateur en het peil daalt."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Er loopt koelvloeistof uit de lekke buizen van de radiateur en het peil daalt snel."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="De koelvloeistof stroomt uit de lekke buizen van de radiateur. Het peil keldert en oververhitting dreigt."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="De dikke accukabels of hun massa beginnen te oxideren."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="De dikke accukabels of hun massa zijn geoxideerd en vuil."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="De dikke accukabels of hun massa zijn aangevreten en hun isolatie is beschadigd."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="Een hydrauliekslang is een beetje vettig."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="Een hydrauliekslang druppelt."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="Er loopt olie langs een hydrauliekslang."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="Een hydrauliekslang is gebarsten en eromheen zit alles onder de olie."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Er ligt wat stof op de radiateur."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="De radiateur zit onder het stof."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Een dikke laag vuil bedekt de radiateur."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="De radiateur is bijna verstopt door vuil: de lucht komt er slecht door."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Het luchtfilter is een beetje vuil."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Het luchtfilter is vuil."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Het luchtfilter is vol stof."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Het luchtfilter is te zwaar vervuild: uitblazen is niet meer genoeg. De werkplaats vervangt het vanaf het onderhoud %s."/>
+        <text name="rms_footcheck_hint_unidentified" text="Er is nog een storing vast te stellen: een inspectie of onderhoud in de werkplaats wijst uit welke."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="De dynamo is te heet geworden: sommige aansluitingen zijn bruin verkleurd."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="De dynamo en zijn draden zijn hier en daar verbrand."/>
+        <text name="rms_footcheck_hint_grease_due" text="Te smeren smeernippels: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Er sijpelt wat olie rond de transmissie."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Er druppelt olie onder de transmissie."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Er loopt olie uit de transmissie."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="De olie stroomt uit de transmissie en vormt een plas onder de machine."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Een kruiskoppeling van de voorste aandrijfas heeft een beetje speling."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Een kruiskoppeling van de voorste aandrijfas heeft speling."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Een kruiskoppeling van de voorste aandrijfas heeft veel speling."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Een kruiskoppeling van de voorste aandrijfas is gebroken."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Een aslager heeft een beetje speling."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Een aslager heeft speling."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="In de olie van een as zitten lagersplinters."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Een aslager heeft het begeven en heeft de tanden van de kegelwielset beschadigd."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Er sijpelt wat olie bij de uitgang van de aftakas."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Er druppelt olie bij de uitgang van de aftakas."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Er loopt olie bij de uitgang van de aftakas."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Er loopt veel olie bij de uitgang van de aftakas."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="De platen van de aftakaskoppeling beginnen te kleven."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="De platen van de aftakaskoppeling kleven steeds meer."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Bij de test trekt de machine bij het remmen licht naar één kant."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Het rempedaal gaat iets verder door dan anders."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Bij de test trekt de machine bij het remmen duidelijk naar één kant."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Het rempedaal is zacht en gaat te ver door."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Bij de test trekt de machine bij het remmen sterk naar één kant."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Het rempedaal gaat bijna tot op de vloer."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Bij de test trekt de machine bij het remmen steeds sterk naar één kant."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Het rempedaal gaat zonder weerstand tot op de vloer."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="De aanhanger krijgt iets minder remkracht dan de machine."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="De aanhanger krijgt hooguit de helft van zijn remkracht."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="De aanhanger krijgt steeds minder remkracht."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="De aanhanger krijgt geen remkracht meer."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="De fuseepen van een gestuurd wiel heeft een beetje speling."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="De fuseepen van een gestuurd wiel heeft speling."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="De fuseepen van een gestuurd wiel heeft veel speling."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="De fuseepen van een gestuurd wiel is op."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="De wielen volgen het stuur met een beetje vertraging."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="De wielen volgen het stuur met vertraging."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="De wielen volgen het stuur slecht."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="De wielen volgen het stuur heel slecht."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Met het stuur recht trekt de machine licht naar één kant."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Met het stuur recht trekt de machine duidelijk naar één kant."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Met het stuur recht trekt de machine sterk naar één kant."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Met het stuur recht trekt de machine sterk naar één kant: de stuurcilinder houdt niet meer."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="De stang van de stuurcilinder is een beetje vettig."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Er druppelt olie van de stang van de stuurcilinder."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Er loopt olie langs de stang van de stuurcilinder."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="De olie stroomt langs de stang van de stuurcilinder weg."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Een looprol of geleidewiel draait een beetje stroef."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Een looprol of geleidewiel draait stroef."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Een looprol of geleidewiel draait heel stroef."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Een looprol of geleidewiel is vastgelopen en blokkeert de rupsband."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Een rupsband staat een beetje slap."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Een rupsband staat slap en hangt door tussen de rollen."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Een rupsband hangt heel laag en blijft er amper op."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="De pennen van de voorlader hebben een beetje speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="De pennen van de voorlader hebben speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="De pennen van de voorlader hebben veel speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="De pennen van de voorlader zijn op."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="De pennen van de mast hebben een beetje speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="De pennen van de mast hebben speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="De pennen van de mast hebben veel speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="De pennen van de mast zijn op."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="De pennen van de giek hebben een beetje speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="De pennen van de giek hebben speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="De pennen van de giek hebben veel speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="De pennen van de giek zijn op."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="De pennen van de freesarm hebben een beetje speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="De pennen van de freesarm hebben speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="De pennen van de freesarm hebben veel speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="De pennen van de freesarm zijn op."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="De pennen van de bladarm hebben een beetje speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="De pennen van de bladarm hebben speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="De pennen van de bladarm hebben veel speling."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="De pennen van de bladarm zijn op."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Een cabinedemper is een beetje vettig."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Een cabinedemper druppelt."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Er loopt olie uit een cabinedemper."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Een cabinedemper is al zijn olie kwijt."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="De turbo en zijn slangen zitten onder de olie."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="De turbo zit onder de olie en het roet."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Onder de MIN-markering: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Heel laag peil: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Vul bij met de kan of bij de dealer."/>
+        <text name="rms_footcheck_hint_service_engine" text="Het verversen van de motorolie is te laat: oude olie laat de motor en de inspuiting sneller slijten. Elk onderhoud doet het, filters inbegrepen."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Het verversen van de transmissieolie is te laat: oude olie laat alles wat ze smeert sneller slijten. Het in de werkplaats aanbevolen onderhoud doet het, filter inbegrepen."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Het verversen van de hydrauliekolie is te laat: oude olie laat het circuit sneller slijten. Het in de werkplaats aanbevolen onderhoud doet het, filter inbegrepen."/>
+        <text name="rms_footcheck_hint_service_coolant" text="De koelvloeistof moet worden ververst: oude vloeistof laat het koelcircuit sneller slijten. Het in de werkplaats aanbevolen onderhoud vervangt ze."/>
+        <text name="rms_footcheck_radiator" text="Radiateur"/>
+        <text name="rms_footcheck_air_filter" text="Luchtfilter"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Niets ongewoons"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Mechanisch dashboard"/>
-        <text name="rms_ingame_menu_section_active" text="Machinepark"/>
-        <text name="rms_ingame_menu_section_service" text="Werkzaamheden"/>
-        <text name="rms_ingame_menu_section_other" text="Niet gevolgde machines"/>
-        <text name="rms_ingame_menu_header_cost" text="Totale kosten"/>
-        <text name="rms_ingame_menu_header_interval" text="Interval"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Leasing"/>
-        <text name="rms_ingame_menu_header_procedure" text="Procedure"/>
-        <text name="rms_ingame_menu_header_reason" text="Reden van uitsluiting"/>
-        <text name="rms_ingame_menu_empty_other" text="Geen niet gevolgde machines"/>
-        <text name="rms_ingame_menu_empty_active" text="Geen gevolgde machines"/>
-        <text name="rms_ingame_menu_empty_service" text="Geen werkzaamheden bezig"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Niets te smeren"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Niet ondersteund"/>
-        <text name="rms_ingame_menu_reason_towed" text="Werktuig met eigen motor"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Hulpmachine"/>
-        <text name="rms_ingame_menu_reason_user" text="Handmatig uitgesloten"/>
-        <text name="rms_ingame_menu_include" text="In RMS opnemen"/>
-        <text name="rms_ingame_menu_exclude" text="Uit RMS uitsluiten"/>
+        <text name="rms_page_title" text="Mechanisch dashboard"/>
+        <text name="rms_page_section_active" text="Machinepark"/>
+        <text name="rms_page_section_service" text="Werkzaamheden"/>
+        <text name="rms_page_section_other" text="Niet gevolgde machines"/>
+        <text name="rms_page_header_cost" text="Totale kosten"/>
+        <text name="rms_page_header_interval" text="Interval"/>
+        <text name="rms_page_header_leasing_price" text="Leasing"/>
+        <text name="rms_page_header_procedure" text="Procedure"/>
+        <text name="rms_page_header_reason" text="Reden van uitsluiting"/>
+        <text name="rms_page_empty_other" text="Geen niet gevolgde machines"/>
+        <text name="rms_page_empty_active" text="Geen gevolgde machines"/>
+        <text name="rms_page_empty_service" text="Geen werkzaamheden bezig"/>
+        <text name="rms_page_reason_ungreased" text="Niets te smeren"/>
+        <text name="rms_page_reason_unsupported" text="Niet ondersteund"/>
+        <text name="rms_page_reason_towed" text="Werktuig met eigen motor"/>
+        <text name="rms_page_reason_auxiliary" text="Hulpmachine"/>
+        <text name="rms_page_reason_user" text="Handmatig uitgesloten"/>
+        <text name="rms_page_include" text="In RMS opnemen"/>
+        <text name="rms_page_exclude" text="Uit RMS uitsluiten"/>
         <text name="rms_fleet_all" text="Alle machines"/>
         <text name="rms_fleet_all_untracked" text="Alle niet gevolgde machines"/>
         <text name="rms_fleet_sort_by" text="Sorteren op"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="slijtage"/>
         <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats, smeren inbegrepen"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Voertuig inleveren"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Voertuig"/>
-        <text name="rms_sell_dialog_section_penalties" text="Inleveringskortingen"/>
-        <text name="rms_sell_dialog_total" text="Totaal"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Achterstallig onderhoud"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Reparatie"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Reiniging"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Terugbetaalde borg"/>
+        <text name="rms_leasereturn_title" text="Inleveren van de leasemachine"/>
+        <text name="rms_leasereturn_section_vehicle" text="Machine"/>
+        <text name="rms_leasereturn_section_penalties" text="Inleveringskortingen"/>
+        <text name="rms_leasereturn_total" text="Totaal"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Verzuimd onderhoud"/>
+        <text name="rms_leasereturn_repair_penalty" text="Reparatie"/>
+        <text name="rms_leasereturn_washing_penalty" text="Reiniging"/>
+        <text name="rms_leasereturn_deposit_refund" text="Terugbetaalde borg"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Met Realistic Mechanical Systems slijten je machines en gaan ze kapot zoals echte. Drie regels zijn genoeg om te spelen zonder voortdurende storingen:&#10;&#10;1. Doe het onderhoud op tijd. Het Mechanisch dashboard in het spelmenu toont het volgende onderhoud van elke machine.&#10;2. Bereid je machines elke dag voor. Houd %s ingedrukt bij een machine om hem te controleren: vloeistofniveaus, radiateur, luchtfilter, smeren. Reinig de radiateur en het luchtfilter met de persluchtblazer en smeer de machines met de vetspuit. Ook je werktuigen en aanhangers moeten gesmeerd worden: het Mechanisch dashboard toont welke aan de beurt zijn. Persluchtblazer, vetspuit, vetpatronen en de diagnosewagen, met optionele diagnoseapparatuur, vind je in de winkel, categorie Onderhoud.&#10;3. Spaar je machines: overbelasting, oververhitting, werken met een koude motor en wielslip verslijten ze.&#10;&#10;Vind je het spel te moeilijk, verhoog dan de Levensduur voertuig en de Onderhoudsafstand op het tabblad RMS-INSTELLINGEN van het Mechanisch dashboard."/>
+        <text name="rms_welcome_message" text="Met Realistic Mechanical Systems slijten je machines en gaan ze kapot zoals echte. Drie regels zijn genoeg om te spelen zonder voortdurende storingen:&#10;&#10;1. Doe het onderhoud op tijd. Het Mechanisch dashboard in het spelmenu toont het volgende onderhoud van elke machine.&#10;2. Bereid je machines elke dag voor. Houd %s ingedrukt bij een machine om hem te controleren: vloeistofniveaus, radiateur, luchtfilter, smeren. Reinig de radiateur en het luchtfilter met de persluchtblazer en smeer de machines met de vetspuit. Ook je werktuigen en aanhangers moeten gesmeerd worden: het Mechanisch dashboard toont welke aan de beurt zijn. Persluchtblazer, vetspuit, vetpatronen en de diagnosewagen, met optionele diagnoseapparatuur, vind je in de winkel, categorie Onderhoud.&#10;3. Spaar je machines: overbelasting, oververhitting, werken met een koude motor en wielslip verslijten ze.&#10;&#10;Vind je het spel te moeilijk, verhoog dan de Levensduur van een machine en de Onderhoudsafstand op het tabblad RMS-INSTELLINGEN van het Mechanisch dashboard."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Diagnosewagen"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Uitgelezen codes"/>
         <text name="rms_charger_start" text="Lader aansluiten"/>
         <text name="rms_charger_disconnect" text="Lader loskoppelen"/>
-        <text name="rms_charger_select" text="Kies het voertuig dat je wilt aansluiten."/>
-        <text name="rms_charger_no_vehicle" text="Geen geschikt voertuig binnen 4 m. Het moet van je boerderij zijn, stilstaan en de motor moet uit zijn."/>
+        <text name="rms_charger_select" text="Kies de machine die je wilt aansluiten."/>
+        <text name="rms_charger_no_vehicle" text="Geen machine om aan te sluiten binnen 4 m. Hij moet van je boerderij zijn en stilstaan met de motor uit."/>
         <text name="rms_charger_idle" text="Beschikbaar"/>
         <text name="rms_charger_charging" text="Bezig met laden"/>
         <text name="rms_charger_full" text="Accu opgeladen"/>
@@ -1258,11 +1258,11 @@
         <text name="rms_charger_voltage" text="Spanning"/>
         <text name="rms_charger_current" text="Geleverde stroom"/>
         <text name="rms_charger_consumers" text="Schakel verlichting en accessoires uit."/>
-        <text name="rms_charger_error_unavailable" text="Voertuig ontbreekt of wordt niet ondersteund."/>
-        <text name="rms_charger_error_access" text="Dit voertuig is van een andere boerderij."/>
+        <text name="rms_charger_error_unavailable" text="Machine ontbreekt of wordt niet ondersteund."/>
+        <text name="rms_charger_error_access" text="Deze machine is van een andere boerderij."/>
         <text name="rms_charger_error_distance" text="Plaats de lader binnen 4 m."/>
         <text name="rms_charger_error_motor" text="Zet de motor uit voordat je de lader aansluit."/>
-        <text name="rms_charger_error_moving" text="Voertuig rijdt."/>
+        <text name="rms_charger_error_moving" text="De machine beweegt nog."/>
         <text name="rms_charger_error_service" text="Er loopt een procedure in de werkplaats."/>
         <text name="rms_charger_error_cables" text="Koppel de startkabels los."/>
         <text name="rms_charger_error_voltage" text="Starthulp werkt alleen bij 12 V."/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Accu uitschakelen"/>
         <text name="rms_battery_isolator_restore" text="Accu inschakelen"/>
-        <text name="rms_battery_isolator_open" text="Accu uitgeschakeld. Schakel hem weer in met de accuschakelaar, te voet, met het gezicht naar het voertuig."/>
+        <text name="rms_battery_isolator_open" text="Accu uitgeschakeld. Schakel hem weer in met de accuschakelaar, te voet, met het gezicht naar de machine."/>
         <text name="rms_battery_isolator_engine_running" text="Zet de motor uit voordat je de accuschakelaar bedient."/>
         <text name="rms_battery_isolator_info" text="Accu uitgeschakeld"/>
         <text name="rms_diagnostic_spn_4217" text="Schakelmagneetklep van de transmissie"/>

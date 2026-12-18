@@ -48,7 +48,7 @@ end
 ---Stores the engine load with its friction and accessories, the work of the engine and the load at stock power
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
-function RealisticMechanicalSystems.updateDynamicMotorLoad(vehicle, dt)
+function RealisticMechanicalSystems.updateEngineDemand(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local motor = vehicle:getMotor()
     local rpm = motor:getLastRealMotorRpm()
@@ -68,7 +68,7 @@ function RealisticMechanicalSystems.updateDynamicMotorLoad(vehicle, dt)
         spec.workMotorLoad = curve > 0 and work / curve or 0
         if motor.rawLoadPercentage == -1 and (not isHarvester or work <= 0) then
             load = 0
-        elseif spec.isElectricVehicle then
+        elseif spec.isElectricMachine then
             -- the ground drive of a harvester takes at most what the engine has left, only the crop pulls it down
             local driven = isHarvester and math.max(math.min(work, curve), torque - motionTorque, harvestTorque) or work
             load = curve > 0 and driven / curve or (work > 0 and 1 or 0)
@@ -85,15 +85,15 @@ function RealisticMechanicalSystems.updateDynamicMotorLoad(vehicle, dt)
     end
     local tau = load == 0 and RMS_Config.SYSTEMS.HARVEST.SHOWN_LOAD_STOP_TAU or RMS_Config.SYSTEMS.ENGINE.SHOWN_LOAD_TAU
     spec.motorDemand = spec.motorDemand + (load - spec.motorDemand) * (1 - math.exp(-dt * 0.001 / tau))
-    spec.dynamicMotorLoad = RealisticMechanicalSystems.sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, RMS_Utils.getMotorLoad(vehicle)),
+    spec.engineWorkShare = RealisticMechanicalSystems.toFiniteNumber(RMS_EngineRemap.getStockLoad(vehicle, RMS_Utils.getEngineLoadShare(vehicle)),
         0, 0, 1.5)
 end
 
 ---Stores whether the starter turns the engine
 -- @param table vehicle vehicle
-local function updateStarterState(vehicle)
+local function readStarter(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    spec.isCranking = not spec.isElectricVehicle and RMS_Start.getIsCranking(vehicle)
+    spec.starterTurns = not spec.isElectricMachine and RMS_Start.getIsCranking(vehicle)
 end
 
 ---Calls a function on each driven wheel touching the ground
@@ -105,10 +105,10 @@ local function forEachDrivenWheel(vehicle, callback)
     -- @param integer wheelIndex wheel
     local function visitWheel(wheelIndex)
         local wheel = spec_wheels.wheels[wheelIndex]
-        local physicsWheel = wheel ~= nil and wheel.physics or nil
-        if physicsWheel ~= nil and physicsWheel.wheelShapeCreated and physicsWheel.hasGroundContact and physicsWheel.radius > 0 then
-            local axleSpeed = getWheelShapeAxleSpeed(wheel.node, physicsWheel.wheelShape)
-            callback(physicsWheel, math.abs(axleSpeed * physicsWheel.radius))
+        local wheelPhysics = wheel ~= nil and wheel.physics or nil
+        if wheelPhysics ~= nil and wheelPhysics.wheelShapeCreated and wheelPhysics.hasGroundContact and wheelPhysics.radius > 0 then
+            local axleSpeed = getWheelShapeAxleSpeed(wheel.node, wheelPhysics.wheelShape)
+            callback(wheelPhysics, math.abs(axleSpeed * wheelPhysics.radius))
         end
     end
 
@@ -159,7 +159,7 @@ end
 
 ---Stores the slip of the driven wheels, a single spike filtered out
 -- @param table vehicle vehicle
-local function updateWheelSlip(vehicle)
+local function readWheelSlip(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local wheelSpeed = spec.drivenWheelSpeed
     local groundSpeed = math.abs(vehicle.lastSpeedReal * 1000)
@@ -170,7 +170,7 @@ local function updateWheelSlip(vehicle)
     local olderSlip = spec._wheelSlipOlderSample
     spec._wheelSlipPreviousSample = longitudinalSlipIntensity
     spec._wheelSlipOlderSample = previousSlip
-    spec.wheelSlipIntensity = longitudinalSlipIntensity + previousSlip + olderSlip
+    spec.drivenWheelSlip = longitudinalSlipIntensity + previousSlip + olderSlip
         - math.min(longitudinalSlipIntensity, previousSlip, olderSlip)
         - math.max(longitudinalSlipIntensity, previousSlip, olderSlip)
 end
@@ -185,12 +185,12 @@ function RealisticMechanicalSystems.getDrivenWheelMotion(vehicle)
     local mobility = C.FIELD_MOBILITY + (C.HARD_MOBILITY - C.FIELD_MOBILITY) * vehicle.spec_RealisticMechanicalSystems.avgGroundSurfaceFactor
     local groundSpeed = math.abs(vehicle.lastSpeedReal * 1000)
     local speedSum, wheelCount, slipPower = 0, 0, 0
-    forEachDrivenWheel(vehicle, function(physicsWheel, speed)
+    forEachDrivenWheel(vehicle, function(wheelPhysics, speed)
         speedSum, wheelCount = speedSum + speed, wheelCount + 1
         local slipSpeed = speed - groundSpeed
         if slipSpeed > 0 then
             local traction = T.scale * (1 - math.exp(-T.mobility * mobility)) * (1 - math.exp(-T.slip * slipSpeed / speed)) + T.base
-            slipPower = slipPower + traction * physicsWheel:getTireLoad() * 9.81 * slipSpeed
+            slipPower = slipPower + traction * wheelPhysics:getTireLoad() * 9.81 * slipSpeed
         end
     end)
     return wheelCount > 0 and speedSum / wheelCount or 0, slipPower
@@ -232,7 +232,7 @@ local function updateWheelGroundState(vehicle)
         end
     end
 
-    spec.avgTireGroundFrictionCoeff = frictionCount > 0 and frictionSum / frictionCount or 0
+    spec.meanTyreGrip = frictionCount > 0 and frictionSum / frictionCount or 0
     spec.avgGroundSurfaceFactor = groundedWheelCount > 0 and surfaceFactorSum / groundedWheelCount or 0
 end
 
@@ -258,49 +258,44 @@ local function getWheelSupportLoad(vehicle)
     return supportWheelLoad
 end
 
----Tells whether a joint type hitches a trailer
--- @param integer jointTypeId AttacherJoints joint type
+---Tells whether a joint hitches a trailer
+-- @param table jointDesc attacher joint
 -- @return boolean isTrailer true for a trailer joint
-local function isTrailerJointType(jointTypeId)
-    return jointTypeId == AttacherJoints.JOINTTYPE_TRAILER
-        or jointTypeId == AttacherJoints.JOINTTYPE_TRAILERLOW
-        or jointTypeId == AttacherJoints.JOINTTYPE_TRAILERCAR
-        or jointTypeId == AttacherJoints.JOINTTYPE_SEMITRAILERCAR
+local function getIsTrailerJoint(jointDesc)
+    local kind = jointDesc.jointType
+    return kind == AttacherJoints.JOINTTYPE_TRAILER or kind == AttacherJoints.JOINTTYPE_TRAILERLOW
+        or kind == AttacherJoints.JOINTTYPE_TRAILERCAR or kind == AttacherJoints.JOINTTYPE_SEMITRAILERCAR
 end
 
----Tells whether a hitch moves since the last update
+---Tells whether a hitch moved since the last reading, by the game's own flag without an earlier one
 -- @param table vehicle vehicle
--- @param any moveKey key of the hitch
+-- @param string hitchKey key of the hitch
 -- @param table jointDesc attacher joint
--- @param table nextMoveAlphaCache positions of this update by key
--- @return boolean isMoving true while it moves
-local function getMoveState(vehicle, moveKey, jointDesc, nextMoveAlphaCache)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local moveAlpha = jointDesc.moveAlpha or 0
-    local prevMoveAlpha = spec.hydraulicsMoveAlphaCache[moveKey]
-    nextMoveAlphaCache[moveKey] = moveAlpha
-
-    if prevMoveAlpha ~= nil then
-        return math.abs(moveAlpha - prevMoveAlpha) > 0.0001
+-- @param table positions positions of this reading by key
+-- @return boolean isMoving true when it moved
+local function getIsHitchMoving(vehicle, hitchKey, jointDesc, positions)
+    local position = jointDesc.moveAlpha or 0
+    local last = vehicle.spec_RealisticMechanicalSystems.hitchPositions[hitchKey]
+    positions[hitchKey] = position
+    if last == nil then
+        return jointDesc.isMoving == true and position > 0.001 and position < 0.999
     end
-
-    local isMovingRaw = jointDesc.isMoving == true
-    return isMovingRaw and moveAlpha > 0.001 and moveAlpha < 0.999
+    return math.abs(position - last) > 0.0001
 end
 
 ---Returns whether the cylinders, the joint control and a hammer work
 -- @param table vehicle vehicle
--- @return boolean isCylinderedMoving true while a cylinder moves
+-- @return boolean areCylindersMoving true while a cylinder moves
 -- @return boolean isAttacherJointControlMoving true while the joint control moves
 -- @return boolean isHydraulicHammerActive true while a hammer works
 local function getHydraulicMotionFlags(vehicle)
-    local isCylinderedMoving = false
+    local areCylindersMoving = false
     local isAttacherJointControlMoving = false
     local isHydraulicHammerActive = false
 
     if vehicle.spec_cylindered ~= nil then
         local cylinderedSpec = vehicle.spec_cylindered
-        isCylinderedMoving = RMS_Utils.hasHydraulicActuatorCapability(vehicle)
+        areCylindersMoving = RMS_Utils.hasHydraulicActuatorCapability(vehicle)
             and (cylinderedSpec.movingToolNeedsSound == true or cylinderedSpec.movingPartNeedsSound == true)
     end
 
@@ -312,7 +307,7 @@ local function getHydraulicMotionFlags(vehicle)
         isHydraulicHammerActive = vehicle:getIsTurnedOn()
     end
 
-    return isCylinderedMoving, isAttacherJointControlMoving, isHydraulicHammerActive
+    return areCylindersMoving, isAttacherJointControlMoving, isHydraulicHammerActive
 end
 
 ---Stores the loads on their way up, over a stretch a load bouncing on its forks does not climb
@@ -331,197 +326,168 @@ local function updateRisingLoads(vehicle, loads, elapsed)
     spec.loadHeightCache, spec.risingLoads = heights, risingLoads
 end
 
----Stores the lifted and raising masses and the hydraulic activity of the implements
+---Tells whether an implement is down, by its own word or its joint's
+-- @param table object implement
+-- @param table? jointDesc attacher joint it hangs on
+-- @return boolean? isDown true when down
+local function getIsDown(object, jointDesc)
+    if object.getIsLowered ~= nil then
+        return object:getIsLowered(false)
+    end
+    return jointDesc ~= nil and jointDesc.moveDown == true
+end
+
+---Returns the area a header cut last, 0 on other machines
+-- @param table object machine or implement
+-- @return float area area
+local function getLastCutArea(object)
+    local cutter = object.spec_cutter
+    if cutter == nil or cutter.workAreaParameters == nil then
+        return 0
+    end
+    return tonumber(cutter.workAreaParameters.lastArea) or 0
+end
+
+---Adds what a machine or an implement holds up: itself, and the objects mounted on it
+-- @param table loads loads by node and mass
+-- @param table object machine or implement
+-- @param table? lift lift that raises it, nil for the machine itself
+-- @param float mass mass of the implement (t)
+local function addLoads(loads, object, lift, mass)
+    if lift ~= nil then
+        table.insert(loads, { node = object.rootNode, mass = mass, lift = lift })
+    end
+    if object.spec_dynamicMountAttacher ~= nil then
+        for mounted in pairs(object.spec_dynamicMountAttacher.dynamicMountedObjects) do
+            local node = mounted.nodeId or mounted.rootNode
+            table.insert(loads, { node = node, mass = getMass(node) })
+        end
+    end
+end
+
+---Reads the hydraulics, the lifts and the loads of a machine and of all it carries
 -- @param table vehicle vehicle
--- @param float elapsed time since the last reading (ms)
-local function updateImplementChainState(vehicle, elapsed)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-
-    spec.liftedMass = 0
-    spec.raisingMass = 0
-    spec.isImplementLifted = false
-    spec.isImplementLowered = false
-    spec.isHydraulicActive = false
-    spec.isHydraulicLiftMoving = false
-    spec.hydraulicLiftMassByJoint = {}
-
-    local nextMoveAlphaCache = {}
-    local nextLiftRatioCache = {}
-    local implements = {}
-    local liftBranches = {}
-    local loads = {}
+-- @return table reading isDown, isActive, isLiftMoving, cutArea, positions by hitch, lifts and loads
+local function readCarriedMachines(vehicle)
+    local reading = { isDown = false, isActive = false, isLiftMoving = false, cutArea = 0, positions = {}, lifts = {}, loads = {} }
     local visited = {}
-    local maxCutterArea = 0
-
-    ---Notes the load, lift and hydraulics of an implement and of what it carries, each once
-    -- @param table vehicleObj implement
-    -- @param table? parentObj vehicle it hangs on
-    -- @param table? jointDesc attacher joint of the parent
-    -- @param integer? jointDescIndex index of the joint
-    -- @param boolean isHead true for the vehicle itself
-    -- @param table? liftBranch lifted mass the implement adds to, nil to start one
-    local function collectImplementState(vehicleObj, parentObj, jointDesc, jointDescIndex, isHead, liftBranch)
-        if visited[vehicleObj] then
+    ---Reads the machine itself or an implement, then what hangs on it, each once
+    -- @param table object machine or implement
+    -- @param table? carrier what it hangs on, nil for the machine itself
+    -- @param integer? jointIndex index of the joint of the carrier
+    -- @param table? lift lift of the machine that raises it
+    local function visit(object, carrier, jointIndex, lift)
+        if visited[object] then
             return
         end
+        visited[object] = true
 
-        visited[vehicleObj] = true
-        local supportWheelLoad = getWheelSupportLoad(vehicleObj)
+        local joints = object.spec_attacherJoints ~= nil and object.spec_attacherJoints.attacherJoints or {}
+        local jointDesc = carrier ~= nil and carrier.spec_attacherJoints.attacherJoints[jointIndex] or nil
         local isMoving = false
-        if isHead then
-            if vehicleObj.spec_attacherJoints ~= nil then
-                for index, headJointDesc in pairs(vehicleObj.spec_attacherJoints.attacherJoints) do
-                    if RMS_Utils.getIsHydraulicLiftJoint(headJointDesc) then
-                        isMoving = isMoving or getMoveState(vehicleObj, "__head:" .. tostring(index), headJointDesc, nextMoveAlphaCache)
-                    end
+        if carrier == nil then
+            for index, ownJoint in pairs(joints) do
+                if RMS_Utils.getIsHydraulicLiftJoint(ownJoint) then
+                    isMoving = isMoving or getIsHitchMoving(vehicle, "own:" .. index, ownJoint, reading.positions)
                 end
             end
-        else
-            local moveKey = string.format("%s:%s", tostring(vehicleObj), tostring(jointDescIndex))
-            if RMS_Utils.getIsHydraulicLiftJoint(jointDesc) then
-                isMoving = getMoveState(vehicle, moveKey, jointDesc, nextMoveAlphaCache)
-            end
+        elseif RMS_Utils.getIsHydraulicLiftJoint(jointDesc) then
+            isMoving = getIsHitchMoving(vehicle, tostring(object) .. ":" .. jointIndex, jointDesc, reading.positions)
         end
 
-        local isCylinderedMoving, isAttacherJointControlMoving, isHydraulicHammerActive = getHydraulicMotionFlags(vehicleObj)
-        local isLowered = false
+        local isDown, mass = getIsDown(object, jointDesc), object:getTotalMass(true)
+        local isCylinderMoving, isJointControlMoving, isHammering = getHydraulicMotionFlags(object)
+        if isDown then
+            reading.isDown = true
+        end
+        if isMoving then
+            reading.isLiftMoving = true
+        end
+        if isMoving or isCylinderMoving or isJointControlMoving or isHammering then
+            reading.isActive = true
+        end
+        reading.cutArea = math.max(reading.cutArea, getLastCutArea(object))
 
-        if vehicleObj.getIsLowered ~= nil then
-            isLowered = vehicleObj:getIsLowered(false)
-        elseif jointDesc ~= nil then
-            isLowered = jointDesc.moveDown == true
+        if carrier ~= nil then
+            if carrier == vehicle then
+                lift = { root = object, jointDesc = jointDesc, mass = 0, supportLoad = 0, isMoving = isMoving, isDown = isDown }
+                table.insert(reading.lifts, lift)
+            end
+            if carrier == vehicle or not object.spec_attachable.isHardAttached then
+                lift.mass = lift.mass + mass
+            end
+            lift.supportLoad = lift.supportLoad + getWheelSupportLoad(object)
+        end
+        if lift == nil or not getIsTrailerJoint(lift.jointDesc) then
+            addLoads(reading.loads, object, lift, mass)
         end
 
-        if vehicleObj.spec_cutter ~= nil and vehicleObj.spec_cutter.workAreaParameters ~= nil then
-            maxCutterArea = math.max(maxCutterArea, tonumber(vehicleObj.spec_cutter.workAreaParameters.lastArea) or 0)
-        end
-
-        local implementData = {
-            mass = vehicleObj:getTotalMass(true),
-            jointTypeId = isHead and 0 or jointDesc.jointType,
-            isLowered = isLowered,
-            isMoving = isMoving,
-            isCylinderedMoving = isCylinderedMoving,
-            isAttacherJointControlMoving = isAttacherJointControlMoving,
-            isHydraulicHammerActive = isHydraulicHammerActive
-        }
-        table.insert(implements, implementData)
-
-        if not isHead then
-            if parentObj == vehicle then
-                liftBranch = {
-                    root = vehicleObj,
-                    mass = 0,
-                    supportLoad = 0,
-                    jointTypeId = implementData.jointTypeId,
-                    jointDesc = jointDesc,
-                    isMoving = isMoving,
-                    isLowered = isLowered
-                }
-                table.insert(liftBranches, liftBranch)
-            end
-
-            if parentObj == vehicle or not vehicleObj.spec_attachable.isHardAttached then
-                liftBranch.mass = liftBranch.mass + implementData.mass
-            end
-            liftBranch.supportLoad = liftBranch.supportLoad + supportWheelLoad
-        end
-
-        if isHead or not isTrailerJointType(liftBranch.jointTypeId) then
-            if not isHead then
-                loads[#loads + 1] = { node = vehicleObj.rootNode, mass = implementData.mass, branch = liftBranch }
-            end
-            local mountAttacher = vehicleObj.spec_dynamicMountAttacher
-            if mountAttacher ~= nil then
-                for object in pairs(mountAttacher.dynamicMountedObjects) do
-                    local node = object.nodeId or object.rootNode
-                    loads[#loads + 1] = { node = node, mass = getMass(node) }
+        if object.getAttachedImplements ~= nil then
+            for _, attached in pairs(object:getAttachedImplements()) do
+                if attached.object ~= nil then
+                    visit(attached.object, object, attached.jointDescIndex, lift)
                 end
             end
         end
+    end
+    visit(vehicle, nil, nil, nil)
+    return reading
+end
 
-        local attachedImplements = vehicleObj.getAttachedImplements ~= nil and vehicleObj:getAttachedImplements() or nil
-        if attachedImplements ~= nil then
-            for _, implementData in pairs(attachedImplements) do
-                local childObj = implementData.object
-                if childObj ~= nil then
-                    local childJointDesc = vehicleObj.spec_attacherJoints.attacherJoints[implementData.jointDescIndex]
-                    collectImplementState(childObj, vehicleObj, childJointDesc, implementData.jointDescIndex, false, liftBranch)
+---Moves the share of its mass a hitch carries toward the reading, applied once past a deadband
+-- @param table spec RMS specialization of the vehicle
+-- @param table lift lift read
+-- @param float elapsed time since the last reading (ms)
+-- @return table state share followed and share applied
+local function followLiftShare(spec, lift, elapsed)
+    local state = spec.hydraulicsLiftRatioCache[lift.root] or { followed = 0, applied = 0 }
+    local carried = lift.mass > 0 and math.clamp((lift.mass - lift.supportLoad) / lift.mass, 0, 1) or 0
+    local step = elapsed * HYDRAULIC_LIFT_RATIO_INTERPOLATION_RATE
+    state.followed = math.clamp(state.followed + math.clamp(carried - state.followed, -step, step), 0, 1)
+    if math.abs(state.followed - state.applied) > HYDRAULIC_LIFT_RATIO_DEADBAND then
+        state.applied = state.followed
+    end
+    return state
+end
+
+---Stores the lifted and raising masses, the hydraulic activity and the crop dust of the implements
+-- @param table vehicle vehicle
+-- @param float elapsed time since the last reading (ms)
+local function updateCarriedMachines(vehicle, elapsed)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local reading = readCarriedMachines(vehicle)
+    spec.isHydraulicActive, spec.isHydraulicLiftMoving = reading.isActive, reading.isLiftMoving
+    spec.hasRaisedImplement, spec.hasLoweredImplement = false, reading.isDown
+    spec.hitchedMass, spec.raisingMass, spec.hydraulicLiftMassByJoint = 0, 0, {}
+
+    local lockedContainer, shares = RMS_Utils.getLockedHookLiftContainer(vehicle), {}
+    for _, lift in ipairs(reading.lifts) do
+        if lift.root ~= lockedContainer and not getIsTrailerJoint(lift.jointDesc) then
+            local share = followLiftShare(spec, lift, elapsed)
+            shares[lift.root] = share
+            if not lift.isDown then
+                local mass = lift.mass * share.applied
+                spec.hitchedMass = spec.hitchedMass + mass
+                spec.raisingMass = spec.raisingMass + (lift.isMoving and mass or 0)
+                spec.hasRaisedImplement = spec.hasRaisedImplement or share.applied > 0
+                if RMS_Utils.getIsHydraulicLiftJoint(lift.jointDesc) then
+                    spec.hydraulicLiftMassByJoint[lift.jointDesc] = mass
                 end
             end
         end
     end
 
-    collectImplementState(vehicle, nil, nil, nil, true, nil)
-    
-    for _, impl in ipairs(implements) do
-        if impl.isLowered then
-            spec.isImplementLowered = true
-        end
-        if impl.isMoving or impl.isCylinderedMoving or impl.isAttacherJointControlMoving or impl.isHydraulicHammerActive then
-            spec.isHydraulicActive = true
-        end
-        if impl.isMoving then
-            spec.isHydraulicLiftMoving = true
-        end
-    end
-
-    local lockedHookLiftContainer = RMS_Utils.getLockedHookLiftContainer(vehicle)
-    for _, branch in ipairs(liftBranches) do
-        if not isTrailerJointType(branch.jointTypeId) and branch.root ~= lockedHookLiftContainer then
-            local carriedRatio = branch.mass > 0 and math.clamp((branch.mass - branch.supportLoad) / branch.mass, 0, 1) or 0
-            local liftRatioState = spec.hydraulicsLiftRatioCache[branch.root] or {
-                interpolated = 0,
-                applied = 0
-            }
-
-            local maxInterpolationStep = elapsed * HYDRAULIC_LIFT_RATIO_INTERPOLATION_RATE
-            local interpolationDelta = math.clamp(
-                carriedRatio - liftRatioState.interpolated,
-                -maxInterpolationStep,
-                maxInterpolationStep
-            )
-            liftRatioState.interpolated = math.clamp(
-                liftRatioState.interpolated + interpolationDelta,
-                0,
-                1
-            )
-
-            if math.abs(liftRatioState.interpolated - liftRatioState.applied) > HYDRAULIC_LIFT_RATIO_DEADBAND then
-                liftRatioState.applied = liftRatioState.interpolated
-            end
-
-            nextLiftRatioCache[branch.root] = liftRatioState
-
-            if not branch.isLowered then
-                local liftedBranchMass = branch.mass * liftRatioState.applied
-                spec.liftedMass = spec.liftedMass + liftedBranchMass
-                if branch.isMoving then
-                    spec.raisingMass = spec.raisingMass + liftedBranchMass
-                end
-                spec.isImplementLifted = spec.isImplementLifted or liftRatioState.applied > 0
-                if branch.jointDesc ~= nil and RMS_Utils.getIsHydraulicLiftJoint(branch.jointDesc) then
-                    spec.hydraulicLiftMassByJoint[branch.jointDesc] = liftedBranchMass
-                end
-            end
-        end
-    end
-
-    local isOnField = vehicle:getIsOnField()
-    local lastSpeed = vehicle:getLastSpeed()
-    local isTurnedOn = vehicle.getIsTurnedOn == nil or vehicle:getIsTurnedOn()
-
-    updateRisingLoads(vehicle, loads, elapsed)
-    for _, load in ipairs(loads) do
-        local isWeighedByHitch = load.branch ~= nil and load.branch.isMoving
+    updateRisingLoads(vehicle, reading.loads, elapsed)
+    for _, load in ipairs(reading.loads) do
+        local isWeighedByHitch = load.lift ~= nil and load.lift.isMoving
         if spec.isHydraulicActive and not isWeighedByHitch and spec.risingLoads[load.node] then
             spec.raisingMass = spec.raisingMass + load.mass
         end
     end
 
-    spec.hydraulicsMoveAlphaCache = nextMoveAlphaCache
-    spec.hydraulicsLiftRatioCache = nextLiftRatioCache
-    spec.hasDebris = maxCutterArea > 0 and isOnField and lastSpeed >= 0.5 and isTurnedOn
+    spec.hitchPositions, spec.hydraulicsLiftRatioCache = reading.positions, shares
+    spec.raisesCropDust = reading.cutArea > 0 and vehicle:getIsOnField() and vehicle:getLastSpeed() >= 0.5
+        and (vehicle.getIsTurnedOn == nil or vehicle:getIsTurnedOn())
 end
 
 
@@ -530,17 +496,17 @@ local SUSPENSION_STROKE_RATE_MAX = 15 -- suspension travels per second
 ---Stores the chassis vibration from the stroke speed of the suspensions and the driving speed
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
-local function updateChassisVibState(vehicle, dt)
-    local vibState = vehicle.spec_RealisticMechanicalSystems.chassisVibState
-    local prevSuspension = vibState.prevSuspension
+local function readVibration(vehicle, dt)
+    local vibrationNow = vehicle.spec_RealisticMechanicalSystems.vibrationReading
+    local lastStrokes = vibrationNow.lastStrokes
     local speed = vehicle:getLastSpeed()
 
     local strokeRateSum, groundedCount = 0, 0
     for wheelIndex, wheel in ipairs(vehicle.spec_wheels.wheels) do
         local physics = wheel.physics
         local length = physics.netInfo.suspensionLength
-        local stroke = math.abs(length - (prevSuspension[wheelIndex] or length))
-        prevSuspension[wheelIndex] = length
+        local stroke = math.abs(length - (lastStrokes[wheelIndex] or length))
+        lastStrokes[wheelIndex] = length
         if physics.hasGroundContact then
             groundedCount = groundedCount + 1
             if physics.suspTravel > 0.0001 then
@@ -553,15 +519,15 @@ local function updateChassisVibState(vehicle, dt)
     if speed > 0.003 and groundedCount > 0 then
         signal = strokeRateSum / groundedCount * math.clamp(speed, 0, 50) / 50
     end
-    vibState.signal = signal
-    vibState.smoothed = vibState.smoothed + (signal - vibState.smoothed) * dt / (300 + dt)
+    vibrationNow.signal = signal
+    vibrationNow.smoothed = vibrationNow.smoothed + (signal - vibrationNow.smoothed) * dt / (300 + dt)
 end
 
 ---Stores the steering angle, its travel rate and the steered axle load
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
-local function updateChassisSteeringState(vehicle, dt)
-    local steerState = vehicle.spec_RealisticMechanicalSystems.chassisSteerState
+local function readSteering(vehicle, dt)
+    local steerNow = vehicle.spec_RealisticMechanicalSystems.steeringReading
     local C = RMS_Config.SYSTEMS.CHASSIS
 
     local angle, tireLoad, restLoad, groundContact = 0, 0, 0, 0
@@ -584,119 +550,112 @@ local function updateChassisSteeringState(vehicle, dt)
 
     local lock = vehicle.rotatedTime >= 0 and vehicle.maxRotTime or -vehicle.minRotTime
     local position = lock > 0 and vehicle.rotatedTime / lock or 0
-    steerState.travelRate = math.abs(position - steerState.position) / (dt * 0.001)
-    steerState.position = position
+    steerNow.travelRate = math.abs(position - steerNow.position) / (dt * 0.001)
+    steerNow.position = position
 
     local drivable = vehicle.spec_drivable
-    steerState.angleMagnitude = angle
-    steerState.inputMagnitude = drivable ~= nil and math.abs(drivable.axisSide) or 0
-    steerState.groundContact = groundContact
-    steerState.axleLoadRatio = restLoad > 0 and math.min(tireLoad / restLoad, C.STEER_LOAD_AXLE_RATIO_MAX) or 1
+    steerNow.angleMagnitude = angle
+    steerNow.inputMagnitude = drivable ~= nil and math.abs(drivable.axisSide) or 0
+    steerNow.groundContact = groundContact
+    steerNow.axleLoadRatio = restLoad > 0 and math.min(tireLoad / restLoad, C.STEER_LOAD_AXLE_RATIO_MAX) or 1
 end
 
 ---Stores the braking and the power to mass ratios
 -- @param table vehicle vehicle
-local function updateChassisBrakingState(vehicle)
-    local brakeState = vehicle.spec_RealisticMechanicalSystems.chassisBrakeState
+local function readBrakes(vehicle)
+    local brakeNow = vehicle.spec_RealisticMechanicalSystems.brakeReading
     local totalMass = vehicle:getTotalMass()
     local horsepower = math.max(vehicle:getMotor().peakMotorPower * RMS_Fluids.KW_TO_HP, 0.001)
-    brakeState.trailerMass = math.max(totalMass - vehicle:getTotalMass(true), 0)
-    brakeState.hpTrailerMassRatio = horsepower / math.max(brakeState.trailerMass, 0.01)
-    brakeState.hpGrossMassRatio = horsepower / math.max(totalMass, 0.01)
+    brakeNow.towedMass = math.max(totalMass - vehicle:getTotalMass(true), 0)
+    brakeNow.hpTrailerMassRatio = horsepower / math.max(brakeNow.towedMass, 0.01)
+    brakeNow.hpGrossMassRatio = horsepower / math.max(totalMass, 0.01)
     -- the park brake hold left out of the pedal
-    brakeState.pedal = math.clamp(RMS_Drivetrain.getGameBrakePedal(vehicle), 0, 1)
-    brakeState.isBraking = RMS_Drivetrain.getIsDriverBraking(vehicle)
+    brakeNow.pedal = math.clamp(RMS_Drivetrain.getGameBrakePedal(vehicle), 0, 1)
+    brakeNow.isBraking = RMS_Drivetrain.getIsDriverBraking(vehicle)
+end
+
+---Returns the share of the fuel left, the diesel tank read before methane or a traction battery
+-- @param table vehicle vehicle
+-- @return float share share, 0 to 1
+local function getFuelShare(vehicle)
+    local unitIndex = vehicle:getConsumerFillUnitIndex(FillType.DIESEL)
+    if unitIndex == nil then
+        for _, consumer in pairs(vehicle.spec_motorized.consumers) do
+            if consumer.fillType == FillType.ELECTRICCHARGE or consumer.fillType == FillType.METHANE then
+                unitIndex = consumer.fillUnitIndex
+                break
+            end
+        end
+    end
+    local capacity = unitIndex ~= nil and vehicle:getFillUnitCapacity(unitIndex) or 0
+    return capacity > 0 and vehicle:getFillUnitFillLevel(unitIndex) / capacity or 0
 end
 
 ---Stores the fuel level, the idle time and the exhaust deposits
 -- @param table vehicle vehicle
 -- @param float dt time of the step (ms)
-local function updateFuelState(vehicle, dt)
+local function readFuelAndExhaust(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local fuelState = spec.fuelState
+    local fuelReading = spec.fuelReading
 
-    ---Returns the share of the fuel left
-    -- @return float level level, 0 to 1
-    local function resolveFuelLevel()
-        local fuelFillUnit = vehicle:getConsumerFillUnitIndex(FillType.DIESEL)
-
-        if fuelFillUnit == nil then
-            for _, consumer in pairs(vehicle.spec_motorized.consumers) do
-                local fillType = consumer.fillType
-                if fillType == FillType.METHANE or fillType == FillType.ELECTRICCHARGE then
-                    fuelFillUnit = consumer.fillUnitIndex
-                    break
-                end
-            end
-        end
-
-        if fuelFillUnit ~= nil then
-            local fuelLiters = vehicle:getFillUnitFillLevel(fuelFillUnit) or 0
-            local fuelCapacity = vehicle:getFillUnitCapacity(fuelFillUnit) or 0
-            return fuelCapacity > 0 and (fuelLiters / fuelCapacity) or 0
-        end
-
-        return 0
-    end
-
-    fuelState.level = resolveFuelLevel()
-    if spec.isElectricVehicle then
+    fuelReading.level = getFuelShare(vehicle)
+    if spec.isElectricMachine then
         return
     end
 
     if vehicle:getIsMotorStarted() then
-        local environmentTemp = RMS_Utils.getAmbientTemperature()
+        local outdoorAirTemp = RMS_Utils.getAmbientTemperature()
 
-        fuelState.temperature = math.max(RealisticMechanicalSystems.sanitizeNumber(spec.rawEngineTemperature, environmentTemp, -80, 160) / 3.6, environmentTemp)
+        fuelReading.temperature = math.max(RealisticMechanicalSystems.toFiniteNumber(spec.rawCoolantTemp, outdoorAirTemp, -80, 160) / 3.6, outdoorAirTemp)
 
-        local motorLoad = RMS_Utils.getMotorLoad(vehicle)
-        local idleTimer = fuelState.idleTimer
+        local motorLoad = RMS_Utils.getEngineLoadShare(vehicle)
+        local idleSeconds = fuelReading.idleSeconds
         local isIdle = RealisticMechanicalSystems.getIsIdling(vehicle)
 
         if isIdle then
             local deposit = RMS_Config.SYSTEMS.FUEL
-            idleTimer = math.min(idleTimer + dt / 1000, deposit.IDLE_DEPOSIT_START_S + deposit.IDLE_DEPOSIT_BUILD_S)
+            idleSeconds = math.min(idleSeconds + dt / 1000, deposit.IDLE_DEPOSIT_START_S + deposit.IDLE_DEPOSIT_BUILD_S)
         else
-            idleTimer = 0
+            idleSeconds = 0
         end
 
-        fuelState.idleTimer = idleTimer
-        fuelState.wetStackingLevel = RMS_Exhaust.calculateWetStackingLevel({
-            currentLevel = fuelState.wetStackingLevel,
-            idleTimer = idleTimer,
+        fuelReading.idleSeconds = idleSeconds
+        fuelReading.wetStackingLevel = RMS_Exhaust.calculateWetStackingLevel({
+            depositLevel = fuelReading.wetStackingLevel,
+            idleSeconds = idleSeconds,
             load = motorLoad,
             dt = dt,
-            engineTemperature = spec.rawEngineTemperature,
+            coolantTemp = spec.rawCoolantTemp,
             isIdle = isIdle,
             isDiesel = spec.isDieselVehicle
         })
-        fuelState.particulateFilterAsh, fuelState.particulateFilterOilAsh = RMS_Exhaust.calculateParticulateFilterAsh({
-            ash = fuelState.particulateFilterAsh,
-            oilAsh = fuelState.particulateFilterOilAsh,
+        fuelReading.particulateFilterAsh, fuelReading.particulateFilterOilAsh = RMS_Exhaust.calculateParticulateFilterAsh({
+            ash = fuelReading.particulateFilterAsh,
+            oilAsh = fuelReading.particulateFilterOilAsh,
             isStageV = spec.hasParticulateFilter == true,
             suitedShare = spec.engineOilSuitedShare,
             dt = dt
         })
-        fuelState.particulateFilterLevel, fuelState.particulateFilterRegenerationMs, fuelState.isParticulateFilterRegenerating =
+        fuelReading.particulateFilterLevel, fuelReading.particulateFilterRegenerationMs, fuelReading.isParticulateFilterRegenerating =
             RMS_Exhaust.calculateParticulateFilterLoad({
-                currentLevel = fuelState.particulateFilterLevel,
-                regenerationMs = fuelState.particulateFilterRegenerationMs,
-                ash = fuelState.particulateFilterAsh,
+                depositLevel = fuelReading.particulateFilterLevel,
+                regenerationMs = fuelReading.particulateFilterRegenerationMs,
+                ash = fuelReading.particulateFilterAsh,
                 isStageV = spec.hasParticulateFilter == true,
-                isBlocked = spec.activeEffects.PARTICULATE_FILTER_BLOCKED ~= nil,
-                isForced = fuelState.isForcedRegeneration,
+                isBlocked = spec.faultEffects.PARTICULATE_FILTER_BLOCKED ~= nil,
+                isForced = fuelReading.isForcedRegeneration,
                 load = motorLoad,
-                coolantTemperature = spec.rawEngineTemperature,
+                coolantTemperature = spec.rawCoolantTemp,
                 dt = dt
             })
         -- a forced regeneration ends with the regeneration, finished or stopped by a cold engine
-        fuelState.isForcedRegeneration = fuelState.isForcedRegeneration and fuelState.isParticulateFilterRegenerating
+        fuelReading.isForcedRegeneration = fuelReading.isForcedRegeneration and fuelReading.isParticulateFilterRegenerating
     else
-        fuelState.temperature = 0
-        fuelState.idleTimer = 0
-        fuelState.particulateFilterRegenerationMs = 0
-        fuelState.isParticulateFilterRegenerating = false
-        fuelState.isForcedRegeneration = false
+        fuelReading.temperature = 0
+        fuelReading.idleSeconds = 0
+        fuelReading.particulateFilterRegenerationMs = 0
+        fuelReading.isParticulateFilterRegenerating = false
+        fuelReading.isForcedRegeneration = false
     end
 end
 
@@ -705,7 +664,7 @@ end
 local function updatePtoState(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if not spec.systems.pto.enabled then
-        spec.isPtoActive = false
+        spec.isPtoTurning = false
         spec.ptoTorque = 0
         spec.ptoRpm = 0
         spec.ptoPower = 0
@@ -723,7 +682,7 @@ local function updatePtoState(vehicle)
 
     local ptoData = RMS_Utils.getConnectedPtoData(vehicle)
 
-    spec.isPtoActive = ptoData.isActive
+    spec.isPtoTurning = ptoData.isActive
     spec.ptoTorque = math.max(ptoData.torque, 0)
     spec.ptoRpm = math.max(ptoData.rpm, 0)
     spec.ptoPower = math.max(ptoData.power, 0)
@@ -796,10 +755,10 @@ end)
 
 VehicleMotor.getSmoothLoadPercentage = Utils.overwrittenFunction(VehicleMotor.getSmoothLoadPercentage, function(self, superFunc)
     local spec = RMS_Breakdowns.getLoadedSpec(self.vehicle)
-    if spec == nil or spec.isExcludedVehicle or self.smoothedLoadPercentage < 0 then
+    if spec == nil or spec.isUntracked or self.smoothedLoadPercentage < 0 then
         return superFunc(self)
     end
-    return RMS_Utils.getMotorLoad(self.vehicle)
+    return RMS_Utils.getEngineLoadShare(self.vehicle)
 end)
 
 local STEADY_READING_TIME = 200 -- ms
@@ -807,31 +766,31 @@ local STEADY_READING_TIME = 200 -- ms
 ---
 function RealisticMechanicalSystems:onUpdateTick(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    if not self.isServer or spec.isExcludedVehicle then
+    if not self.isServer or spec.isUntracked then
         return
     end
     updatePtoState(self)
-    updateStarterState(self)
+    readStarter(self)
     updateDrivenWheelSpeed(self)
     -- slip and strokes tremble from tick to tick, read over a longer stretch
     spec.steadyReadingTimer = spec.steadyReadingTimer + dt
     spec.steadyReadingElapsed = spec.steadyReadingElapsed + dt
     if spec.steadyReadingTimer >= STEADY_READING_TIME then
-        updateWheelSlip(self)
-        updateChassisVibState(self, spec.steadyReadingElapsed)
+        readWheelSlip(self)
+        readVibration(self, spec.steadyReadingElapsed)
         spec.steadyReadingTimer, spec.steadyReadingElapsed = spec.steadyReadingTimer % STEADY_READING_TIME, 0
     end
-    updateChassisSteeringState(self, dt)
-    updateChassisBrakingState(self)
+    readSteering(self, dt)
+    readBrakes(self)
     -- costly readings that change slowly
     spec.implementReadingTime = spec.implementReadingTime + dt
     if spec.implementReadingTime >= LOAD_RISE_TIME then
         updateWheelGroundState(self)
-        updateImplementChainState(self, spec.implementReadingTime)
-        spec.isUnderRoof = self:isUnderRoof()
+        updateCarriedMachines(self, spec.implementReadingTime)
+        spec.isSheltered = self:isSheltered()
         spec.implementReadingTime = 0
     end
-    updateFuelState(self, dt)
+    readFuelAndExhaust(self, dt)
     RMS_Breakdowns.updateParticulateFilterOverload(self)
     RMS_Breakdowns.updateEngineDerate(self, dt)
 end

@@ -1,7 +1,7 @@
 ﻿<l10n>
     <texts>
         <!-- HUD and messages -->
-        <text name="rms_hud_mass_tractor" text="Vozidlo"/>
+        <text name="rms_hud_mass_tractor" text="Stroj"/>
         <text name="rms_hud_mass_towed" text="Tažené"/>
         <text name="rms_hud_mass_total" text="Celkem"/>
         <text name="rms_hud_fuel_average" text="Prům."/>
@@ -12,8 +12,8 @@
         <text name="rms_hud_drive_4wd" text="4x4"/>
         <text name="rms_hud_drive_auto" text="AUTO"/>
         <text name="rms_hud_pto_rpm_unit" text="r/min"/>
-        <text name="rms_drivetrain_warning_4wd_windup" text="Namáhání hnacího ústrojí! Před zatáčením na přilnavém povrchu odpoj přední nápravu."/>
-        <text name="rms_drivetrain_warning_difflock_windup" text="Uzávěrka diferenciálu je namáhána! Uvolni ji nebo zmenši úhel natočení kol."/>
+        <text name="rms_drivetrain_warning_4wd_windup" text="Hnací ústrojí se pnutím vzpírá! Odpoj přední nápravu, abys mohl zatáčet na tvrdém povrchu."/>
+        <text name="rms_drivetrain_warning_difflock_windup" text="Uzávěrka diferenciálu se pnutím vzpírá! Uvolni ji nebo zatáčej méně."/>
         <text name="rms_drivetrain_warning_parkbrake" text="Zatažená parkovací brzda!"/>
         <text name="rms_drivetrain_warning_parkbrake_released" text="Parkovací brzda není zatažená!"/>
         <text name="rms_drivetrain_warning_parkbrake_engine_off" text="Pro uvolnění parkovací brzdy spusť motor"/>
@@ -29,25 +29,25 @@
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Odpojovač baterie"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Nést kanystr nebo doplnit"/>
         <!-- Settings -->
-        <text name="rms_settings_title" text="NASTAVENÍ RMS"/>
-        <text name="rms_settings_admin_required" text="Nastavení RMS vyžaduje v režimu více hráčů oprávnění administrátora."/>
-        <text name="rms_settings_section_service_wear" text="Údržba a opotřebení"/>
-        <text name="rms_settings_section_drivetrain" text="Pohon a parkovací brzda"/>
-        <text name="rms_workshopOpenHour_label" text="Otevírací doba dílny"/>
-        <text name="rms_workshopOpenHour_tooltip" text="Určuje otevírací hodinu dílen: úkony začínají až od této hodiny."/>
-        <text name="rms_workshopCloseHour_label" text="Zavírací doba dílny"/>
-        <text name="rms_workshopCloseHour_tooltip" text="Určuje zavírací hodinu dílen: probíhající úkony se v tuto hodinu přeruší a pokračují při otevření."/>
+        <text name="rms_setup_title" text="NASTAVENÍ RMS"/>
+        <text name="rms_setup_admin_required" text="Ve hře více hráčů může tato nastavení měnit jen správce."/>
+        <text name="rms_setup_section_service_wear" text="Stroje"/>
+        <text name="rms_setup_section_drivetrain" text="Pohon a parkovací brzda"/>
+        <text name="rms_opensAtHour_label" text="Dílny otevírají v"/>
+        <text name="rms_opensAtHour_tooltip" text="Určuje otevírací hodinu dílen: úkony začínají až od této hodiny."/>
+        <text name="rms_closesAtHour_label" text="Dílny zavírají v"/>
+        <text name="rms_closesAtHour_tooltip" text="Určuje zavírací hodinu dílen: probíhající úkony se v tuto hodinu přeruší a pokračují při otevření."/>
         <text name="rms_workshopHours_locked" text="Toto nastavení vyžaduje alespoň jednu dílnu, která není otevřená 24/7."/>
-        <text name="rms_dealerWorkshopAvailable_label" text="Dílna prodejce 24/7"/>
-        <text name="rms_dealerWorkshopAvailable_tooltip" text="Určuje, zda dílna prodejce zůstává otevřená v každou hodinu."/>
-        <text name="rms_mobileWorkshopAvailable_label" text="Mobilní dílna 24/7"/>
-        <text name="rms_mobileWorkshopAvailable_tooltip" text="Určuje, zda mobilní dílna zůstává dostupná v každou hodinu."/>
-        <text name="rms_mobileWorkshopRestrictions_label" text="Omezení dílen"/>
-        <text name="rms_mobileWorkshopRestrictions_tooltip" text="Určuje, zda vybavení omezuje mobilní a vlastní dílnu: elektronika vyžaduje diagnostický vozík se zařízením v prostoru dílny a mobilní dílna neprovádí náročnou demontáž ani vysokonapěťové práce. Údržba zůstává vždy možná."/>
-        <text name="rms_ownWorkshopAvailable_label" text="Vlastní dílna 24/7"/>
-        <text name="rms_ownWorkshopAvailable_tooltip" text="Určuje, zda tvoje vlastní dílna zůstává otevřená v každou hodinu."/>
-        <text name="rms_instantInspection_label" text="Okamžitá prohlídka"/>
-        <text name="rms_instantInspection_tooltip" text="Určuje, zda se kontroly v dílně dokončí okamžitě, včetně již probíhajících."/>
+        <text name="rms_dealerIgnoresHours_label" text="Prodejce otevřen ve dne v noci"/>
+        <text name="rms_dealerIgnoresHours_tooltip" text="Určuje, zda dílna prodejce zůstává otevřená v každou hodinu."/>
+        <text name="rms_mobileIgnoresHours_label" text="Mobilní servis ve dne v noci"/>
+        <text name="rms_mobileIgnoresHours_tooltip" text="Určuje, zda mobilní dílna zůstává dostupná v každou hodinu."/>
+        <text name="rms_mobileHasLimits_label" text="Dílny omezuje vybavení"/>
+        <text name="rms_mobileHasLimits_tooltip" text="Určuje, zda vybavení omezuje mobilní a vlastní dílnu: elektronika vyžaduje diagnostický vozík se zařízením v prostoru dílny a mobilní dílna neprovádí náročnou demontáž ani vysokonapěťové práce. Údržba zůstává vždy možná."/>
+        <text name="rms_ownIgnoresHours_label" text="Dílna na farmě otevřena ve dne v noci"/>
+        <text name="rms_ownIgnoresHours_tooltip" text="Určuje, zda tvoje vlastní dílna zůstává otevřená v každou hodinu."/>
+        <text name="rms_inspectsAtOnce_label" text="Prohlídka bez čekání"/>
+        <text name="rms_inspectsAtOnce_tooltip" text="Určuje, zda se kontroly v dílně dokončí okamžitě, včetně již probíhajících."/>
         <text name="rms_instantMaintenanceRepair_label" text="Okamžitá údržba a opravy"/>
         <text name="rms_instantMaintenanceRepair_tooltip" text="Určuje, zda se údržba a opravy v dílně dokončí okamžitě, včetně již probíhajících."/>
         <text name="rms_instantBodywork_label" text="Okamžité lakování"/>
@@ -60,53 +60,53 @@
         <text name="rms_debugWindow_tooltip" text="Určuje, zda se v řízeném stroji zobrazuje ladicí okno. Otevírá ho i klávesa %s; ve hře více hráčů ho vidí jen správci."/>
         <text name="rms_debugLog_label" text="Podrobné záznamy"/>
         <text name="rms_debugLog_tooltip" text="Určuje, zda konzole dostává podrobné záznamy RMS k přiložení k hlášení chyby, aniž by se otevřelo ladicí okno."/>
-        <text name="rms_serviceInterval_label" text="Rozestupy údržby"/>
-        <text name="rms_serviceInterval_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010 nebo s neznámým rokem. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
-        <text name="rms_vehicleLifespan_label" text="Životnost vozidla"/>
-        <text name="rms_vehicleLifespan_tooltip" text="Určuje provozní hodiny, po kterých stav vozidla dosáhne 0 %; čím je jim blíže, tím je méně spolehlivé a tím více klesá jeho hodnota. Změna platí od té chvíle: vozidla si zachovají stav, přepočítá se jen jejich hodnota."/>
+        <text name="rms_serviceSpacing_label" text="Rozestupy údržby"/>
+        <text name="rms_serviceSpacing_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010 nebo s neznámým rokem. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
+        <text name="rms_machineLife_label" text="Dlouhověkost stroje"/>
+        <text name="rms_machineLife_tooltip" text="Určuje provozní hodiny, po kterých stav stroje dosáhne 0 %; čím je jim blíže, tím je méně spolehlivý a tím více klesá jeho hodnota. Změna platí od té chvíle: stroje si zachovají stav, přepočítá se jen jejich hodnota."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Určuje, zda kouř z výfuku odpovídá skutečnému stavu motoru: černý při nedostatku vzduchu, modrý při spalování oleje, bílý při úniku nespáleného paliva, hustší při zatížení. Staré stroje kouří mnohem více než moderní."/>
         <text name="rms_drivetrainEnabled_label" text="Správa 4x4 a uzávěrky diferenciálu"/>
         <text name="rms_drivetrainEnabled_tooltip" text="Určuje, zda se přední náprava a uzávěrky diferenciálu traktorů ovládají ručně. Tato možnost nahrazuje správu diferenciálů v Enhanced Vehicle: chceš-li ji vrátit, vypni tuto možnost a pak znovu zapni diferenciály v jeho menu."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkovací brzda"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Určuje, zda mají sledovaná vozidla parkovací brzdu: automatickou u novějších strojů s převodovkou CVT nebo Powershift, ovládanou klávesou u ostatních. Tato možnost nahrazuje brzdu v Enhanced Vehicle: chceš-li ji vrátit, vypni tuto možnost a znovu zapni parkovací brzdu v jeho menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Určuje, zda mají sledované stroje parkovací brzdu: automatickou u novějších s převodovkou CVT nebo Powershift, ovládanou klávesou u ostatních. Tato možnost nahrazuje brzdu v Enhanced Vehicle: chceš-li ji vrátit, vypni tuto možnost a znovu zapni parkovací brzdu v jeho menu."/>
         <!-- Workshop -->
-        <text name="rms_ws_header_title" text="Dílna"/>
-        <text name="rms_ws_tab_summary" text="Přehled"/>
-        <text name="rms_ws_tab_diagnostic" text="Diagnostika a cenová nabídka"/>
-        <text name="rms_ws_tab_interventions" text="Úkony"/>
-        <text name="rms_ws_tab_record" text="Technická složka"/>
-        <text name="rms_ws_section_alerts" text="Upozornění a priority"/>
-        <text name="rms_ws_section_fluids" text="Kapaliny"/>
-        <text name="rms_ws_section_breakdowns" text="Známé poruchy"/>
-        <text name="rms_ws_section_quote" text="Nabídka opravy"/>
-        <text name="rms_ws_section_choose_intervention" text="Vybrat úkon"/>
-        <text name="rms_ws_section_work_order" text="Zakázkový list"/>
-        <text name="rms_ws_section_recap" text="Souhrn"/>
-        <text name="rms_ws_section_history" text="Historie"/>
-        <text name="rms_ws_label_last_check" text="Poslední kontrola"/>
-        <text name="rms_ws_reading_outdated" text="Ke kontrole"/>
-        <text name="rms_ws_label_committed_cost" text="Vynaložené náklady"/>
-        <text name="rms_ws_label_finish_time" text="Čas dokončení"/>
-        <text name="rms_ws_label_total_estimate" text="Odhad celkem"/>
-        <text name="rms_ws_button_configure_repair" text="Nastavit opravu"/>
-        <text name="rms_ws_info_inspection_reveals" text="Prohlídka může zjistit další poruchy."/>
-        <text name="rms_ws_status_ready_title" text="Dílna je připravena"/>
-        <text name="rms_ws_status_ready_hint" text="Vyber úkon. Volby, díly a cena budou potvrzeny před zahájením."/>
-        <text name="rms_ws_status_closed_hint" text="Úkony lze objednat od %s do %s."/>
-        <text name="rms_ws_label_value" text="Hodnota vozidla"/>
-        <text name="rms_ws_label_age" text="Stáří"/>
-        <text name="rms_ws_label_operating_hours" text="Provozní hodiny"/>
+        <text name="rms_garage_header_title" text="Dílna"/>
+        <text name="rms_garage_tab_summary" text="Přehled"/>
+        <text name="rms_garage_tab_diagnostic" text="Diagnostika a cenová nabídka"/>
+        <text name="rms_garage_tab_interventions" text="Úkony"/>
+        <text name="rms_garage_tab_record" text="Technická složka"/>
+        <text name="rms_garage_section_alerts" text="Upozornění a priority"/>
+        <text name="rms_garage_section_fluids" text="Kapaliny"/>
+        <text name="rms_garage_section_breakdowns" text="Známé poruchy"/>
+        <text name="rms_garage_section_quote" text="Nabídka opravy"/>
+        <text name="rms_garage_section_choose_intervention" text="Vybrat úkon"/>
+        <text name="rms_garage_section_work_order" text="Zakázkový list"/>
+        <text name="rms_garage_section_recap" text="Souhrn"/>
+        <text name="rms_garage_section_history" text="Historie"/>
+        <text name="rms_garage_label_last_check" text="Poslední kontrola"/>
+        <text name="rms_garage_reading_outdated" text="Ke kontrole"/>
+        <text name="rms_garage_label_committed_cost" text="Vynaložené náklady"/>
+        <text name="rms_garage_label_finish_time" text="Předpokládaný konec"/>
+        <text name="rms_garage_label_total_estimate" text="Odhad celkem"/>
+        <text name="rms_garage_button_configure_repair" text="Nastavit opravu"/>
+        <text name="rms_garage_info_inspection_reveals" text="Prohlídka může najít další poruchy."/>
+        <text name="rms_garage_status_ready_title" text="Dílna je připravena"/>
+        <text name="rms_garage_status_ready_hint" text="Vyber úkon. Volby, díly a cena budou potvrzeny před zahájením."/>
+        <text name="rms_garage_status_closed_hint" text="Úkony lze objednat od %s do %s."/>
+        <text name="rms_garage_label_value" text="Hodnota vozidla"/>
+        <text name="rms_garage_label_age" text="Stáří"/>
+        <text name="rms_garage_label_operating_hours" text="Provozní hodiny"/>
         <text name="rms_odometer_label" text="Ujetá vzdálenost"/>
         <text name="rms_odometer_not_recorded" text="Nezaznamenáno"/>
-        <text name="rms_ws_label_service" text="Údržba"/>
-        <text name="rms_ws_label_condition" text="Stav"/>
-        <text name="rms_ws_label_reliability" text="Spolehlivost"/>
+        <text name="rms_garage_label_service" text="Údržba"/>
+        <text name="rms_garage_label_condition" text="Stav"/>
+        <text name="rms_garage_label_reliability" text="Spolehlivost"/>
         <text name="rms_reliability_average" text="Průměrná"/>
         <text name="rms_reliability_fair" text="Uspokojivá"/>
         <text name="rms_reliability_good" text="Dobrá"/>
         <text name="rms_reliability_very_good" text="Velmi dobrá"/>
-        <text name="rms_ws_label_service_access" text="Snadnost údržby"/>
+        <text name="rms_garage_label_service_access" text="Snadnost údržby"/>
         <text name="rms_service_access_easy" text="Snadná"/>
         <text name="rms_service_access_average" text="Průměrná"/>
         <text name="rms_service_access_demanding" text="Náročná"/>
@@ -121,24 +121,24 @@
         <text name="rms_shop_launch_year_unknown" text="Rok uvedení na trh neznámý"/>
         <text name="rms_shop_category_maintenance" text="Údržba"/>
         <text name="rms_owner_care_careful" text="Pečlivá údržba"/>
-        <text name="rms_owner_care_irregular" text="Nepravidelná údržba"/>
-        <text name="rms_owner_care_neglected" text="Zanedbaná údržba"/>
-        <text name="rms_ws_label_maintenance_count" text="Provedené údržby"/>
-        <text name="rms_ws_label_overhaul_count" text="Provedené generální opravy"/>
-        <text name="rms_ws_label_maintenance_log" text="Deník údržby"/>
-        <text name="rms_ws_label_last_maintenance" text="Poslední údržba"/>
-        <text name="rms_ws_task_inspection" text="Prohlídka"/>
-        <text name="rms_ws_task_overhaul" text="Generální oprava"/>
-        <text name="rms_ws_info_no_breakdowns" text="Žádná zjištěná porucha. Prohlídka zjistí ty, které stroj ještě nedává najevo."/>
-        <text name="rms_ws_info_warning_unidentified" text="Kontrolka svítí: porucha ke zjištění. Prohlídka ji zjistí, pak ji lze opravit."/>
-        <text name="rms_ws_faults_none_title" text="Žádná zjištěná porucha"/>
-        <text name="rms_ws_faults_none_hint" text="Prohlídka zjistí poruchy, které stroj ještě nedává najevo."/>
-        <text name="rms_ws_faults_warning_title" text="Porucha ke zjištění"/>
-        <text name="rms_ws_faults_warning_hint" text="Kontrolka svítí. Prohlídka poruchu zjistí, pak ji lze opravit."/>
-        <text name="rms_ws_reason_repair_unselected" text="Není zaškrtnutá žádná porucha. Zaškrtni v Diagnostika a cenová nabídka poruchy k opravě."/>
-        <text name="rms_ws_reason_overhaul_none" text="Generální oprava uvede systém nebo celý stroj do stavu jako nový. Tento stroj už takový je."/>
-        <text name="rms_ws_reason_bodywork_mobile" text="Mobilní dílna lakování neprovádí. Provádí se u prodejce."/>
-        <text name="rms_ws_reason_refill_dealer" text="Doplnění kapalin provádí pouze prodejce. Jinde se provádí z kanystru."/>
+        <text name="rms_owner_care_irregular" text="Údržba s mezerami"/>
+        <text name="rms_owner_care_neglected" text="Odbytá údržba"/>
+        <text name="rms_garage_label_maintenance_count" text="Provedené údržby"/>
+        <text name="rms_garage_label_overhaul_count" text="Počet generálních oprav"/>
+        <text name="rms_garage_label_maintenance_log" text="Servisní knížka"/>
+        <text name="rms_garage_label_last_maintenance" text="Poslední údržba"/>
+        <text name="rms_garage_task_inspection" text="Prohlídka"/>
+        <text name="rms_garage_task_overhaul" text="Generální oprava"/>
+        <text name="rms_garage_info_no_breakdowns" text="Žádná známá porucha. Prohlídka může najít ty, které ještě nejsou vidět."/>
+        <text name="rms_garage_info_warning_unidentified" text="Svítí kontrolka: prohlídka ukáže, o jakou poruchu jde. Pak ji můžeš nechat opravit."/>
+        <text name="rms_garage_faults_none_title" text="Žádná známá porucha"/>
+        <text name="rms_garage_faults_none_hint" text="Prohlídka může najít poruchy, které ještě nejsou vidět."/>
+        <text name="rms_garage_faults_warning_title" text="Porucha ke zjištění"/>
+        <text name="rms_garage_faults_warning_hint" text="Svítí kontrolka. Prohlídka ukáže, o jakou poruchu jde. Pak ji můžeš nechat opravit."/>
+        <text name="rms_garage_reason_repair_unselected" text="Není zaškrtnutá žádná porucha. Zaškrtni v Diagnostika a cenová nabídka poruchy k opravě."/>
+        <text name="rms_garage_reason_overhaul_none" text="Generální oprava uvede systém nebo celý stroj do stavu jako nový. Tento stroj už takový je."/>
+        <text name="rms_garage_reason_bodywork_mobile" text="Mobilní dílna lakování neprovádí. Provádí se u prodejce."/>
+        <text name="rms_garage_reason_refill_dealer" text="Doplnění kapalin provádí pouze prodejce. Jinde se provádí z kanystru."/>
         <text name="rms_mobile_workshop_operation_blocked" text="%s: %s. Použijte vybavenou dílnu."/>
         <text name="rms_workshop_diagnostic_blocked" text="%s: %s. %s"/>
         <text name="rms_workshop_diagnostic_missing" text="Přivezte do prostoru dílny diagnostický vozík se zařízením. Diagnostický vozík: obchod, kategorie Údržba."/>
@@ -147,236 +147,236 @@
         <text name="rms_mobile_workshop_diagnostic_busy" text="Zařízení vozíku připojeno k jinému stroji"/>
         <text name="rms_mobile_workshop_heavy_work_required" text="Vyžadována demontáž nebo speciální nástroje"/>
         <text name="rms_mobile_workshop_high_voltage_required" text="Vyžadován technik s vysokonapěťovou kvalifikací"/>
-        <text name="rms_ws_status_in_progress_format" text="Probíhá %s do %s"/>
-        <text name="rms_ws_status_open" text="Dílna je otevřena"/>
-        <text name="rms_ws_status_closed" text="Dílna je zavřena"/>
-        <text name="rms_ws_action_inspection" text="Prohlídka"/>
-        <text name="rms_ws_action_maintenance" text="Údržba"/>
-        <text name="rms_ws_action_repair" text="Oprava"/>
-        <text name="rms_ws_action_overhaul" text="Generální oprava"/>
-        <text name="rms_ws_action_refill" text="Doplnění"/>
-        <text name="rms_ws_action_choice_inspection" text="Prohlídka vozidla"/>
-        <text name="rms_ws_action_choice_maintenance" text="Pravidelná údržba"/>
-        <text name="rms_ws_action_choice_repair" text="Oprava poruchy"/>
-        <text name="rms_ws_action_choice_overhaul" text="Generální oprava stroje"/>
-        <text name="rms_ws_action_choice_refill" text="Doplnění kapalin"/>
-        <text name="rms_ws_action_choice_bodywork" text="Lakování vozidla"/>
-        <text name="rms_ws_action_choice_remap" text="Chiptuning motoru"/>
-        <text name="rms_ws_action_cancel_service" text="Zrušit úkon"/>
-        <text name="rms_ws_age_unit" text="měsíců"/>
-        <text name="rms_ws_no_last_report_message" text="Zatím žádná hlášení"/>
-        <text name="rms_ws_no_log_empty_message" text="Záznam je zatím prázdný"/>
-        <text name="rms_ws_cancel_confirm_title" text="Zrušit probíhající úkon? (%s)"/>
-        <text name="rms_ws_cancel_confirm_text" text="Aktuální postup bude uložen v nynějším stavu. Peníze nebudou vráceny."/>
+        <text name="rms_garage_status_in_progress_format" text="%s, předpokládaný konec: %s"/>
+        <text name="rms_garage_status_open" text="Právě otevřeno"/>
+        <text name="rms_garage_status_closed" text="Právě zavřeno"/>
+        <text name="rms_garage_action_inspection" text="Prohlídka"/>
+        <text name="rms_garage_action_maintenance" text="Údržba"/>
+        <text name="rms_garage_action_repair" text="Oprava"/>
+        <text name="rms_garage_action_overhaul" text="Generální oprava"/>
+        <text name="rms_garage_action_refill" text="Doplnění"/>
+        <text name="rms_garage_action_choice_inspection" text="Prohlídka stroje"/>
+        <text name="rms_garage_action_choice_maintenance" text="Údržba stroje"/>
+        <text name="rms_garage_action_choice_repair" text="Oprava poruchy"/>
+        <text name="rms_garage_action_choice_overhaul" text="Generální oprava stroje"/>
+        <text name="rms_garage_action_choice_refill" text="Doplnění kapalin"/>
+        <text name="rms_garage_action_choice_bodywork" text="Lakování stroje"/>
+        <text name="rms_garage_action_choice_remap" text="Chiptuning motoru"/>
+        <text name="rms_garage_action_cancel_service" text="Zastavit práce"/>
+        <text name="rms_garage_age_unit" text="měsíců"/>
+        <text name="rms_garage_no_last_report_message" text="Dosud žádná zpráva"/>
+        <text name="rms_garage_no_log_empty_message" text="Zatím nic nezapsáno"/>
+        <text name="rms_garage_cancel_confirm_title" text="Zastavit probíhající práce? (%s)"/>
+        <text name="rms_garage_cancel_confirm_text" text="Hotové opravy a namontované díly zůstávají. Zastavenou údržbu je třeba udělat celou znovu. Nic se nevrací."/>
         <!-- Maintenance Log -->
-        <text name="rms_log_header_title" text="Deník údržby"/>
-        <text name="rms_log_recorded_interventions_title" text="Zaznamenané úkony"/>
-        <text name="rms_log_last_intervention_title" text="Poslední úkon"/>
-        <text name="rms_log_total_cost_title" text="Celkové náklady"/>
-        <text name="rms_log_total_breakdowns_count_title" text="Opravené poruchy"/>
-        <text name="rms_log_type" text="Typ úkonu"/>
-        <text name="rms_log_cost_per_month_title" text="Měsíční náklady"/>
-        <text name="rms_log_cost_per_hour_title" text="Náklady na provozní hodinu"/>
-        <text name="rms_log_invoice_title" text="Rozpis faktury"/>
-        <text name="rms_log_invoice_workshop_flat_rate" text="Paušál dílny"/>
-        <text name="rms_log_invoice_filters" text="Filtry"/>
-        <text name="rms_log_cancelled_desc" text="Úkon byl zrušen"/>
-        <text name="rms_log_ownership_months_title" text="Doba vlastnictví"/>
-        <text name="rms_log_average_breakdowns_interval_title" text="Průměrný interval mezi poruchami"/>
-        <text name="rms_log_average_maintenance_interval_title" text="Průměrný interval mezi údržbami"/>
-        <text name="rms_log_performed" text="Provedený úkon: %s (%s)"/>
-        <text name="rms_log_price" text="Cena"/>
-        <text name="rms_log_inspection_desc_no_breakdowns" text="Nebyly zjištěny žádné poruchy"/>
-        <text name="rms_log_inspection_desc_with_breakdowns" text="Zjištěné poruchy: %s"/>
-        <text name="rms_log_repair_desc_generic" text="Oprava"/>
-        <text name="rms_log_date" text="Datum"/>
-        <text name="rms_log_description" text="Popis"/>
-        <text name="rms_log_button_show_report" text="Zobrazit zprávu"/>
-        <text name="rms_log_empty" text="Záznam je prázdný"/>
+        <text name="rms_record_header_title" text="Servisní knížka"/>
+        <text name="rms_record_recorded_interventions_title" text="Zaznamenané úkony"/>
+        <text name="rms_record_last_intervention_title" text="Poslední úkon"/>
+        <text name="rms_record_total_cost_title" text="Celkové náklady"/>
+        <text name="rms_record_total_breakdowns_count_title" text="Opravené poruchy"/>
+        <text name="rms_record_type" text="Typ úkonu"/>
+        <text name="rms_record_cost_per_month_title" text="Výdaje za měsíc"/>
+        <text name="rms_record_cost_per_hour_title" text="Náklady na provozní hodinu"/>
+        <text name="rms_record_invoice_title" text="Rozpis faktury"/>
+        <text name="rms_record_invoice_workshop_flat_rate" text="Paušál dílny"/>
+        <text name="rms_record_invoice_filters" text="Filtry"/>
+        <text name="rms_record_cancelled_desc" text="Práce zastaveny před koncem"/>
+        <text name="rms_record_ownership_months_title" text="Na farmě už"/>
+        <text name="rms_record_average_breakdowns_interval_title" text="Jedna porucha za"/>
+        <text name="rms_record_average_maintenance_interval_title" text="Jedna údržba za"/>
+        <text name="rms_record_performed" text="Provedený úkon: %s (%s)"/>
+        <text name="rms_record_price" text="Cena"/>
+        <text name="rms_record_inspection_desc_no_breakdowns" text="Žádná porucha nenalezena"/>
+        <text name="rms_record_inspection_desc_with_breakdowns" text="Nalezené poruchy: %s"/>
+        <text name="rms_record_repair_desc_generic" text="Oprava"/>
+        <text name="rms_record_date" text="Datum"/>
+        <text name="rms_record_description" text="Popis"/>
+        <text name="rms_record_button_show_report" text="Přečíst zprávu"/>
+        <text name="rms_record_empty" text="Zatím nic nezapsáno"/>
         <!-- Engine and AdBlue -->
         <text name="rms_adblue_very_low_derate_message" text="Velmi nízká hladina AdBlue: výkon motoru snížen. Doplňte AdBlue."/>
         <text name="rms_adblue_empty_derate_message" text="Nádrž AdBlue je prázdná: výkon motoru výrazně snížen. Doplňte AdBlue."/>
-        <text name="rms_breakdown_at_progress_message" text="probíhá"/>
+        <text name="rms_garage_under_way_message" text="probíhá"/>
         <!-- Machine messages -->
-        <text name="rms_spec_overheat_engine_message" text="Varování! Přehřívání motoru"/>
-        <text name="rms_spec_overheat_transmission_message" text="Varování! Přehřívání převodovky"/>
-        <text name="rms_spec_overheat_hydraulic_message" text="Varování! Přehřívání hydraulického oleje"/>
+        <text name="rms_machine_overheat_engine_message" text="Motor se příliš zahřívá: uberte plyn."/>
+        <text name="rms_machine_overheat_transmission_message" text="Převodovka se příliš zahřívá: uberte plyn."/>
+        <text name="rms_machine_overheat_hydraulic_message" text="Hydraulický olej se příliš hřeje: nech ho vychladnout."/>
         <text name="rms_start_overcranked_message" text="Přetížený startér: přerušte startování a nechte ho vychladnout."/>
         <text name="rms_pto_shaft_bent_message" text="Příliš velký úhel kloubového hřídele: zatáčejte méně nebo vypněte vývodový hřídel."/>
-        <text name="rms_spec_overhaul_partial" text="Dle výběru"/>
-        <text name="rms_spec_overhaul_standard" text="Standardní"/>
-        <text name="rms_spec_overhaul_full" text="Celý stroj"/>
-        <text name="rms_spec_op_hours_short" text="h"/>
-        <text name="rms_spec_this_month" text="Tento měsíc"/>
-        <text name="rms_spec_tomorrow_at" text="zítra v "/>
-        <text name="rms_spec_never" text="Nikdy"/>
-        <text name="rms_spec_day_after_tomorrow_at" text="pozítří v "/>
-        <text name="rms_spec_day_s" text="dní"/>
-        <text name="rms_spec_day_one" text="den"/>
-        <text name="rms_spec_duration_format_hours" text="%d %s"/>
-        <text name="rms_spec_duration_format_minutes" text="%d %s"/>
-        <text name="rms_spec_duration_format_combined" text="%s a %s"/>
-        <text name="rms_spec_in_days_at" text="za {days} dní v "/>
-        <text name="rms_spec_inspection_issues_detected_notification" text="Zjištěné problémy: %s"/>
-        <text name="rms_spec_inspection_no_issues_detected_notification" text="Nezjištěny žádné problémy"/>
-        <text name="rms_spec_inspection_visual" text="Vizuální"/>
-        <text name="rms_spec_inspection_standard" text="Standardní"/>
-        <text name="rms_spec_inspection_complete" text="Úplná"/>
-        <text name="rms_spec_hour_s" text="hodin"/>
-        <text name="rms_spec_hour_one" text="hodina"/>
-        <text name="rms_spec_minute_s" text="minut"/>
-        <text name="rms_spec_minute_one" text="minuta"/>
-        <text name="rms_spec_months_ago_unit" text="měsíci"/>
-        <text name="rms_spec_month_ago_one" text="měsícem"/>
-        <text name="rms_spec_months_ago_format" text="před %s %s"/>
-        <text name="rms_shop_last_maintenance_months_ago" text="Poslední údržba před %s %s"/>
-        <text name="rms_shop_last_maintenance_this_month" text="Poslední údržba tento měsíc"/>
+        <text name="rms_machine_overhaul_partial" text="Dle výběru"/>
+        <text name="rms_machine_overhaul_standard" text="Standardní"/>
+        <text name="rms_machine_overhaul_full" text="Celý stroj"/>
+        <text name="rms_machine_op_hours_short" text="h"/>
+        <text name="rms_machine_this_month" text="Tento měsíc"/>
+        <text name="rms_machine_tomorrow_at" text="zítra v "/>
+        <text name="rms_machine_never" text="Nikdy"/>
+        <text name="rms_machine_day_after_tomorrow_at" text="pozítří v "/>
+        <text name="rms_machine_day_s" text="dní"/>
+        <text name="rms_machine_day_one" text="den"/>
+        <text name="rms_machine_duration_format_hours" text="%d %s"/>
+        <text name="rms_machine_duration_format_minutes" text="%d %s"/>
+        <text name="rms_machine_duration_format_combined" text="%s a %s"/>
+        <text name="rms_machine_in_days_at" text="za {days} dní v "/>
+        <text name="rms_machine_inspection_issues_detected_notification" text="Nalezené poruchy: %s"/>
+        <text name="rms_machine_inspection_no_issues_detected_notification" text="Žádná porucha nenalezena"/>
+        <text name="rms_machine_inspection_visual" text="Vizuální"/>
+        <text name="rms_machine_inspection_standard" text="Standardní"/>
+        <text name="rms_machine_inspection_complete" text="Úplná"/>
+        <text name="rms_machine_hour_s" text="hodin"/>
+        <text name="rms_machine_hour_one" text="hodina"/>
+        <text name="rms_machine_minute_s" text="minut"/>
+        <text name="rms_machine_minute_one" text="minuta"/>
+        <text name="rms_machine_months_ago_unit" text="měsíci"/>
+        <text name="rms_machine_month_ago_one" text="měsícem"/>
+        <text name="rms_machine_months_ago_format" text="před %s %s"/>
+        <text name="rms_shop_last_maintenance_months_ago" text="Udržováno před %s %s"/>
+        <text name="rms_shop_last_maintenance_this_month" text="Udržováno tento měsíc"/>
         <text name="rms_shop_last_maintenance_never" text="Žádná údržba"/>
-        <text name="rms_spec_work_hours_ago_format" text="před %s %s provozu"/>
-        <text name="rms_spec_work_under_hour_ago" text="před méně než 1 h provozu"/>
-        <text name="rms_spec_maintenance_complete_notification" text="Úkon dokončen: %s"/>
-        <text name="rms_spec_maintenance_cancelled_notification" text="Úkon zrušen: %s"/>
-        <text name="rms_spec_maintenance_level" text="Údržba %s"/>
-        <text name="rms_spec_last_maintenance_until_format" text="%s do %s"/>
-        <text name="rms_spec_workshop_dealer" text="Prodejce"/>
-        <text name="rms_spec_workshop_own" text="Vlastní"/>
-        <text name="rms_spec_workshop_mobile" text="Mobilní"/>
-        <text name="rms_spec_system_engine" text="Motor"/>
-        <text name="rms_spec_system_electrical" text="Elektrický systém"/>
-        <text name="rms_spec_system_transmission" text="Převodovka"/>
-        <text name="rms_spec_system_hydraulics" text="Hydraulika"/>
-        <text name="rms_spec_system_cooling" text="Chladicí systém"/>
-        <text name="rms_spec_system_chassis" text="Podvozek"/>
-        <text name="rms_spec_system_fuel" text="Palivová soustava"/>
-        <text name="rms_spec_system_pto" text="Vývodový hřídel"/>
-        <text name="rms_spec_system_harvest" text="Sklizeň"/>
-        <text name="rms_spec_system_electric_motor" text="Elektromotor"/>
-        <text name="rms_spec_system_traction_battery" text="Trakční baterie"/>
-        <text name="rms_spec_state_ready" text="Připraveno"/>
-        <text name="rms_spec_state_repair" text="Oprava"/>
-        <text name="rms_spec_state_refill" text="Doplnění"/>
-        <text name="rms_spec_state_recommended" text="Doporučeno"/>
-        <text name="rms_spec_state_due_soon" text="Brzy"/>
-        <text name="rms_spec_state_inspection" text="Prohlídka"/>
-        <text name="rms_spec_state_maintenance" text="Údržba"/>
-        <text name="rms_spec_state_overhaul" text="Generální oprava"/>
-        <text name="rms_spec_state_bodywork" text="Lakování"/>
-        <text name="rms_spec_state_remap" text="Chiptuning motoru"/>
-        <text name="rms_spec_state_overdue" text="Po termínu"/>
-        <text name="rms_spec_state_up_to_date" text="V pořádku"/>
-        <text name="rms_spec_state_bad" text="Špatný"/>
-        <text name="rms_spec_state_excellent" text="Vynikající"/>
-        <text name="rms_spec_state_good" text="Dobrý"/>
-        <text name="rms_spec_state_fair" text="Průměrný"/>
-        <text name="rms_spec_state_terrible" text="Velmi špatný"/>
-        <text name="rms_spec_state_unknown" text="Neznámý"/>
-        <text name="rms_spec_part_types_used" text="Použité"/>
-        <text name="rms_spec_part_types_aftermarket" text="Druhovýroba"/>
-        <text name="rms_spec_part_types_oem" text="Originální"/>
-        <text name="rms_spec_consumable_types_used" text="Ekonomické"/>
-        <text name="rms_spec_consumable_types_aftermarket" text="Druhovýroba"/>
-        <text name="rms_spec_consumable_types_oem" text="Originální"/>
-        <text name="rms_spec_repair_type_fix" text="Provizorní"/>
-        <text name="rms_spec_repair_type_replacement" text="Standardní"/>
-        <text name="rms_spec_repair_type_advanced" text="Důkladná"/>
+        <text name="rms_machine_work_hours_ago_format" text="před %s %s provozu"/>
+        <text name="rms_machine_work_under_hour_ago" text="před méně než 1 h provozu"/>
+        <text name="rms_machine_maintenance_complete_notification" text="Úkon dokončen: %s"/>
+        <text name="rms_machine_maintenance_cancelled_notification" text="Práce zastaveny: %s"/>
+        <text name="rms_machine_maintenance_level" text="Údržba %s"/>
+        <text name="rms_machine_last_maintenance_until_format" text="%s do %s"/>
+        <text name="rms_machine_workshop_dealer" text="Prodejce"/>
+        <text name="rms_machine_workshop_own" text="Vlastní"/>
+        <text name="rms_machine_workshop_mobile" text="Mobilní"/>
+        <text name="rms_machine_system_engine" text="Motor"/>
+        <text name="rms_machine_system_electrical" text="Elektrický systém"/>
+        <text name="rms_machine_system_transmission" text="Převodovka"/>
+        <text name="rms_machine_system_hydraulics" text="Hydraulika"/>
+        <text name="rms_machine_system_cooling" text="Chladicí systém"/>
+        <text name="rms_machine_system_chassis" text="Podvozek"/>
+        <text name="rms_machine_system_fuel" text="Palivová soustava"/>
+        <text name="rms_machine_system_pto" text="Vývodový hřídel"/>
+        <text name="rms_machine_system_harvest" text="Sklizeň"/>
+        <text name="rms_machine_system_electric_motor" text="Elektromotor"/>
+        <text name="rms_machine_system_traction_battery" text="Trakční baterie"/>
+        <text name="rms_machine_state_ready" text="Připraveno"/>
+        <text name="rms_machine_state_repair" text="Oprava"/>
+        <text name="rms_machine_state_refill" text="Doplnění"/>
+        <text name="rms_machine_state_recommended" text="Doporučeno"/>
+        <text name="rms_machine_state_due_soon" text="Brzy"/>
+        <text name="rms_machine_state_inspection" text="Prohlídka"/>
+        <text name="rms_machine_state_maintenance" text="Údržba"/>
+        <text name="rms_machine_state_overhaul" text="Generální oprava"/>
+        <text name="rms_machine_state_bodywork" text="Lakování"/>
+        <text name="rms_machine_state_remap" text="Chiptuning motoru"/>
+        <text name="rms_machine_state_overdue" text="Po termínu"/>
+        <text name="rms_machine_state_up_to_date" text="Aktuální"/>
+        <text name="rms_machine_state_bad" text="Špatný"/>
+        <text name="rms_machine_state_excellent" text="Vynikající"/>
+        <text name="rms_machine_state_good" text="Dobrý"/>
+        <text name="rms_machine_state_fair" text="Průměrný"/>
+        <text name="rms_machine_state_terrible" text="Velmi špatný"/>
+        <text name="rms_machine_state_unknown" text="Neznámý"/>
+        <text name="rms_machine_part_types_used" text="Použité"/>
+        <text name="rms_machine_part_types_aftermarket" text="Druhovýroba"/>
+        <text name="rms_machine_part_types_oem" text="Originální"/>
+        <text name="rms_machine_consumable_types_used" text="Ekonomické"/>
+        <text name="rms_machine_consumable_types_aftermarket" text="Druhovýroba"/>
+        <text name="rms_machine_consumable_types_oem" text="Originální"/>
+        <text name="rms_machine_repair_type_fix" text="Provizorní"/>
+        <text name="rms_machine_repair_type_replacement" text="Standardní"/>
+        <text name="rms_machine_repair_type_advanced" text="Důkladná"/>
         <!-- Service Options -->
-        <text name="rms_option_menu_option_one_title_inspection" text="Typ prohlídky"/>
-        <text name="rms_option_menu_option_one_title_maintenance" text="Úroveň údržby"/>
-        <text name="rms_option_menu_option_one_title_repair" text="Způsob opravy"/>
-        <text name="rms_option_menu_option_one_title_overhaul" text="Rozsah generální opravy"/>
-        <text name="rms_option_menu_option_two_title_maintenance" text="Kvalita spotřebního materiálu"/>
-        <text name="rms_option_menu_option_two_title_repair" text="Kvalita náhradních dílů"/>
-        <text name="rms_option_menu_option_two_title_overhaul" text="Systémy ke generální opravě"/>
-        <text name="rms_option_menu_price_text" text="Cena"/>
-        <text name="rms_option_menu_warranty_repair_text" text="Záruční oprava"/>
-        <text name="rms_option_menu_lease_service_text" text="Zahrnuto v pronájmu"/>
-        <text name="rms_option_menu_duration_text" text="Trvání"/>
-        <text name="rms_option_menu_duration_instant" text="Okamžitě"/>
-        <text name="rms_option_menu_start_text" text="Spustit"/>
+        <text name="rms_order_option_one_title_inspection" text="Rozsah prohlídky"/>
+        <text name="rms_order_option_one_title_maintenance" text="Rozsah údržby"/>
+        <text name="rms_order_option_one_title_repair" text="Způsob opravy"/>
+        <text name="rms_order_option_one_title_overhaul" text="Rozsah generální opravy"/>
+        <text name="rms_order_option_two_title_maintenance" text="Třída spotřebního materiálu"/>
+        <text name="rms_order_option_two_title_repair" text="Třída dílů"/>
+        <text name="rms_order_option_two_title_overhaul" text="Systémy ke generální opravě"/>
+        <text name="rms_order_price_text" text="Cena"/>
+        <text name="rms_order_warranty_repair_text" text="Záruční oprava"/>
+        <text name="rms_order_lease_service_text" text="Zahrnuto v pronájmu"/>
+        <text name="rms_order_duration_text" text="Trvání"/>
+        <text name="rms_order_duration_instant" text="Okamžitě"/>
+        <text name="rms_order_start_text" text="Spustit"/>
         <text name="rms_service_months" text="%s měsíců"/>
         <text name="rms_service_either" text="%s nebo %s"/>
         <text name="rms_service_month" text="%s měs."/>
-        <text name="rms_service_calendar_due" text="Kalendářní lhůta dosažena"/>
+        <text name="rms_service_calendar_due" text="Udělat tento měsíc"/>
         <text name="rms_service_late" text="zpoždění %s"/>
         <text name="rms_service_program_estimated" text="Odhadovaný plán"/>
-        <text name="rms_ws_levels_recommended_for" text="Doporučeno pro tento stroj"/>
-        <text name="rms_ws_levels_interval" text="Každých %s"/>
-        <text name="rms_ws_levels_every_service" text="Při každé údržbě"/>
-        <text name="rms_ws_levels_one_service_in" text="Každá %d. údržba"/>
-        <text name="rms_ws_levels_duration" text="%s h %s min"/>
-        <text name="rms_ws_levels_duration_hours" text="%s h"/>
-        <text name="rms_ws_levels_duration_minutes" text="%s min"/>
-        <text name="rms_ws_levels_drain" text="Výměna"/>
-        <text name="rms_ws_levels_top_up" text="Doplnění"/>
-        <text name="rms_ws_levels_blown" text="Profouknutý"/>
-        <text name="rms_ws_levels_new" text="Nový"/>
-        <text name="rms_ws_levels_new_plural" text="Nové"/>
-        <text name="rms_ws_levels_new_adblue" text="Nové + AdBlue"/>
-        <text name="rms_ws_levels_filters" text="Filtry"/>
-        <text name="rms_ws_levels_filters_all" text="Olejový, palivový a hydraulický"/>
-        <text name="rms_ws_levels_filters_engine" text="Olejový a palivový"/>
-        <text name="rms_ws_levels_filters_all_transmission" text="Olejový, palivový, převodový a hydraulický"/>
-        <text name="rms_ws_levels_filters_engine_transmission" text="Olejový, palivový a převodový"/>
-        <text name="rms_ws_levels_filters_hydraulic" text="Hydraulický"/>
-        <text name="rms_ws_levels_checks" text="Seřízení a kontroly"/>
-        <text name="rms_ws_levels_checks_detail" text="Ventily, vstřikovače, termostat"/>
-        <text name="rms_ws_levels_checks_done" text="Provedeno"/>
-        <text name="rms_ws_levels_fault_search" text="Hledání poruch"/>
-        <text name="rms_ws_levels_fault_search_detail" text="To, co je vidět, a chybové kódy"/>
-        <text name="rms_ws_levels_fault_search_no_tool_detail" text="To, co je vidět, bez chybových kódů"/>
-        <text name="rms_ws_levels_fault_search_circuits_detail" text="To, co je vidět, a elektrické obvody"/>
-        <text name="rms_ws_levels_visual_codes" text="Vizuální a kódy"/>
-        <text name="rms_ws_levels_visual" text="Vizuální"/>
-        <text name="rms_ws_levels_visual_circuits" text="Vizuální a obvody"/>
-        <text name="rms_ws_quote_included" text="Zahrnuto"/>
-        <text name="rms_ws_levels_every_level" text="Na každé úrovni: vyčištěný chladič a mazání."/>
-        <text name="rms_ws_quality_part_wear" text="Opotřebení dílu"/>
-        <text name="rms_ws_quality_factory_kept" text="Záruka výrobce zůstává"/>
-        <text name="rms_ws_quality_factory_lost" text="Záruka výrobce zaniká"/>
-        <text name="rms_ws_quality_filters_sound" text="Filtry bez vady"/>
-        <text name="rms_ws_quality_filter_sometimes" text="Filtr občas vadný"/>
-        <text name="rms_ws_quality_filter_often" text="Filtr častěji vadný"/>
-        <text name="rms_ws_quality_reference" text="Referenční cena"/>
-        <text name="rms_ws_quality_donor" text="Demontováno ze stroje s %d h"/>
-        <text name="rms_ws_quality_donors" text="Demontováno ze strojů s %d až %d h"/>
-        <text name="rms_ws_quality_new_part" text="Nový díl"/>
-        <text name="rms_ws_quality_used_warranty" text="Záruka 3 měsíce"/>
-        <text name="rms_ws_quality_partial_warranty" text="Částečná záruka"/>
-        <text name="rms_ws_quality_no_warranty" text="Bez záruky"/>
-        <text name="rms_ws_quality_oem_warranty" text="Záruka 12 měsíců"/>
-        <text name="rms_ws_quality_factory_warranty" text="Záruka výrobce"/>
-        <text name="rms_ws_quality_part_warranty" text="Záruka ještě %d měsíců"/>
-        <text name="rms_ws_quality_delta" text="%s oproti originálu"/>
-        <text name="rms_ws_repair_row_faults" text="Řešené poruchy"/>
-        <text name="rms_ws_repair_row_faults_detail" text="Ze zaškrtnutých"/>
-        <text name="rms_ws_repair_faults_all" text="Všechny"/>
-        <text name="rms_ws_table_count" text="%s z %s"/>
-        <text name="rms_ws_repair_row_fault" text="Porucha"/>
-        <text name="rms_ws_repair_row_fault_detail" text="Po úkonu"/>
-        <text name="rms_ws_repair_fault_returns" text="Vrátí se"/>
-        <text name="rms_ws_repair_fault_removed" text="Odstraněna"/>
-        <text name="rms_ws_repair_row_part" text="Vadná součást"/>
-        <text name="rms_ws_repair_row_part_detail" text="Příčina poruchy"/>
-        <text name="rms_ws_repair_part_replaced" text="Vyměněna"/>
-        <text name="rms_ws_repair_row_quality" text="Kvalita dílů"/>
-        <text name="rms_ws_repair_row_quality_detail" text="Volí se na kartách níže"/>
-        <text name="rms_ws_repair_quality_choice" text="Podle volby"/>
-        <text name="rms_ws_warranty_title" text="Záruka"/>
-        <text name="rms_ws_quote_warranty_label" text="Záruka:"/>
-        <text name="rms_ws_quote_warranty_label_factory" text="Záruka výrobce:"/>
-        <text name="rms_ws_quote_warranty_label_part" text="Záruka dílu:"/>
-        <text name="rms_ws_quote_warranty_covered" text="kryto"/>
-        <text name="rms_ws_quote_warranty_used" text="kryt pouze díl"/>
-        <text name="rms_ws_quote_warranty_expired" text="skončila"/>
-        <text name="rms_ws_quote_warranty_own" text="nekryto ve vlastní dílně"/>
-        <text name="rms_ws_quote_warranty_lease" text="nekryto při pronájmu"/>
-        <text name="rms_ws_quote_warranty_remapped" text="zanikla, motor po chiptuningu"/>
-        <text name="rms_ws_quote_warranty_refused" text="zamítnuto, %s"/>
-        <text name="rms_ws_warranty_covered" text="Platí"/>
-        <text name="rms_ws_warranty_not_covered" text="Neplatí"/>
-        <text name="rms_ws_warranty_terms" text="Výrobce: %d měsíců nebo %s h"/>
-        <text name="rms_ws_warranty_refused" text="Zamítnuto: %s"/>
-        <text name="rms_ws_badge_warranty" text="Záruka"/>
+        <text name="rms_garage_levels_recommended_for" text="Doporučeno pro tento stroj"/>
+        <text name="rms_garage_levels_interval" text="Každých %s"/>
+        <text name="rms_garage_levels_every_service" text="Při každé údržbě"/>
+        <text name="rms_garage_levels_one_service_in" text="Každá %d. údržba"/>
+        <text name="rms_garage_levels_duration" text="%s h %s min"/>
+        <text name="rms_garage_levels_duration_hours" text="%s h"/>
+        <text name="rms_garage_levels_duration_minutes" text="%s min"/>
+        <text name="rms_garage_levels_drain" text="Výměna"/>
+        <text name="rms_garage_levels_top_up" text="Doplnění"/>
+        <text name="rms_garage_levels_blown" text="Profouknutý"/>
+        <text name="rms_garage_levels_new" text="Nový"/>
+        <text name="rms_garage_levels_new_plural" text="Nové"/>
+        <text name="rms_garage_levels_new_adblue" text="Nové + AdBlue"/>
+        <text name="rms_garage_levels_filters" text="Filtry"/>
+        <text name="rms_garage_levels_filters_all" text="Olejový, palivový a hydraulický"/>
+        <text name="rms_garage_levels_filters_engine" text="Olejový a palivový"/>
+        <text name="rms_garage_levels_filters_all_transmission" text="Olejový, palivový, převodový a hydraulický"/>
+        <text name="rms_garage_levels_filters_engine_transmission" text="Olejový, palivový a převodový"/>
+        <text name="rms_garage_levels_filters_hydraulic" text="Hydraulický"/>
+        <text name="rms_garage_levels_checks" text="Seřízení a kontroly"/>
+        <text name="rms_garage_levels_checks_detail" text="Ventily, vstřikovače, termostat"/>
+        <text name="rms_garage_levels_checks_done" text="Provedeno"/>
+        <text name="rms_garage_levels_fault_search" text="Hledání poruch"/>
+        <text name="rms_garage_levels_fault_search_detail" text="To, co je vidět, a chybové kódy"/>
+        <text name="rms_garage_levels_fault_search_no_tool_detail" text="To, co je vidět, bez chybových kódů"/>
+        <text name="rms_garage_levels_fault_search_circuits_detail" text="To, co je vidět, a elektrické obvody"/>
+        <text name="rms_garage_levels_visual_codes" text="Vizuální a kódy"/>
+        <text name="rms_garage_levels_visual" text="Vizuální"/>
+        <text name="rms_garage_levels_visual_circuits" text="Vizuální a obvody"/>
+        <text name="rms_garage_quote_included" text="Zahrnuto"/>
+        <text name="rms_garage_levels_every_level" text="Na každé úrovni: vyčištěný chladič a mazání."/>
+        <text name="rms_garage_quality_part_wear" text="Opotřebení dílu"/>
+        <text name="rms_garage_quality_factory_kept" text="Záruka výrobce zůstává"/>
+        <text name="rms_garage_quality_factory_lost" text="Záruka výrobce zaniká"/>
+        <text name="rms_garage_quality_filters_sound" text="Filtry bez vady"/>
+        <text name="rms_garage_quality_filter_sometimes" text="Filtr občas vadný"/>
+        <text name="rms_garage_quality_filter_often" text="Filtr častěji vadný"/>
+        <text name="rms_garage_quality_reference" text="Referenční cena"/>
+        <text name="rms_garage_quality_donor" text="Demontováno ze stroje s %d h"/>
+        <text name="rms_garage_quality_donors" text="Demontováno ze strojů s %d až %d h"/>
+        <text name="rms_garage_quality_new_part" text="Nový díl"/>
+        <text name="rms_garage_quality_used_warranty" text="Záruka 3 měsíce"/>
+        <text name="rms_garage_quality_partial_warranty" text="Částečná záruka"/>
+        <text name="rms_garage_quality_no_warranty" text="Bez záruky"/>
+        <text name="rms_garage_quality_oem_warranty" text="Záruka 12 měsíců"/>
+        <text name="rms_garage_quality_factory_warranty" text="Záruka výrobce"/>
+        <text name="rms_garage_quality_part_warranty" text="Záruka ještě %d měsíců"/>
+        <text name="rms_garage_quality_delta" text="%s oproti originálu"/>
+        <text name="rms_garage_repair_row_faults" text="Řešené poruchy"/>
+        <text name="rms_garage_repair_row_faults_detail" text="Ze zaškrtnutých"/>
+        <text name="rms_garage_repair_faults_all" text="Všechny"/>
+        <text name="rms_garage_table_count" text="%s z %s"/>
+        <text name="rms_garage_repair_row_fault" text="Porucha"/>
+        <text name="rms_garage_repair_row_fault_detail" text="Po úkonu"/>
+        <text name="rms_garage_repair_fault_returns" text="Vrátí se"/>
+        <text name="rms_garage_repair_fault_removed" text="Odstraněna"/>
+        <text name="rms_garage_repair_row_part" text="Vadná součást"/>
+        <text name="rms_garage_repair_row_part_detail" text="Příčina poruchy"/>
+        <text name="rms_garage_repair_part_replaced" text="Vyměněna"/>
+        <text name="rms_garage_repair_row_quality" text="Kvalita dílů"/>
+        <text name="rms_garage_repair_row_quality_detail" text="Volí se na kartách níže"/>
+        <text name="rms_garage_repair_quality_choice" text="Podle volby"/>
+        <text name="rms_garage_warranty_title" text="Záruka"/>
+        <text name="rms_garage_quote_warranty_label" text="Záruka:"/>
+        <text name="rms_garage_quote_warranty_label_factory" text="Záruka výrobce:"/>
+        <text name="rms_garage_quote_warranty_label_part" text="Záruka dílu:"/>
+        <text name="rms_garage_quote_warranty_covered" text="kryto"/>
+        <text name="rms_garage_quote_warranty_used" text="kryt pouze díl"/>
+        <text name="rms_garage_quote_warranty_expired" text="skončila"/>
+        <text name="rms_garage_quote_warranty_own" text="nekryto ve vlastní dílně"/>
+        <text name="rms_garage_quote_warranty_lease" text="nekryto při pronájmu"/>
+        <text name="rms_garage_quote_warranty_remapped" text="zanikla, motor po chiptuningu"/>
+        <text name="rms_garage_quote_warranty_refused" text="zamítnuto, %s"/>
+        <text name="rms_garage_warranty_covered" text="Platí"/>
+        <text name="rms_garage_warranty_not_covered" text="Neplatí"/>
+        <text name="rms_garage_warranty_terms" text="Výrobce: %d měsíců nebo %s h"/>
+        <text name="rms_garage_warranty_refused" text="Zamítnuto: %s"/>
+        <text name="rms_garage_badge_warranty" text="Záruka"/>
         <text name="rms_warranty_base" text="%d měsíců nebo %s h (v ceně)"/>
         <text name="rms_warranty_extension" text="%d měsíců nebo %s h"/>
         <text name="rms_warranty_partial" text="Částečně kryto"/>
@@ -404,83 +404,83 @@
         <text name="rms_warranty_used_part" text="použitý díl"/>
         <text name="rms_warranty_imposed" text="Standardní oprava s originálními díly"/>
         <text name="rms_warranty_partial_imposed" text="Krytá porucha opravena jako Standardní s originálními díly"/>
-        <text name="rms_ws_overhaul_row_systems" text="Řešené systémy"/>
-        <text name="rms_ws_overhaul_row_systems_detail" text="Obnovené"/>
-        <text name="rms_ws_overhaul_systems_one" text="Dle výběru"/>
-        <text name="rms_ws_overhaul_systems_all" text="Všechny"/>
-        <text name="rms_ws_overhaul_systems_count" text="Systémy: %d"/>
-        <text name="rms_ws_overhaul_note_renewed" text="Šedé systémy jsou už jako nové."/>
-        <text name="rms_ws_overhaul_row_condition" text="Stav po opravě"/>
-        <text name="rms_ws_overhaul_row_condition_detail" text="Všechny díly nové"/>
-        <text name="rms_ws_overhaul_row_faults" text="Poruchy"/>
-        <text name="rms_ws_overhaul_row_faults_detail" text="Zjištěné i nezjištěné"/>
-        <text name="rms_ws_overhaul_faults_repaired" text="Opravené"/>
-        <text name="rms_ws_overhaul_row_fluids" text="Kapaliny"/>
-        <text name="rms_ws_overhaul_row_fluids_detail" text="Vypuštění a naplnění"/>
-        <text name="rms_ws_overhaul_fluids_all" text="Všechny"/>
-        <text name="rms_ws_overhaul_fluids_own" text="Jeho okruh"/>
-        <text name="rms_ws_overhaul_filters_both" text="Palivový a hydraulický"/>
-        <text name="rms_ws_overhaul_filters_fuel" text="Palivový"/>
-        <text name="rms_ws_overhaul_filters_both_transmission" text="Palivový, převodový a hydraulický"/>
-        <text name="rms_ws_overhaul_filters_fuel_transmission" text="Palivový a převodový"/>
-        <text name="rms_ws_paint_row_extent" text="Opravené poškození laku"/>
-        <text name="rms_ws_paint_row_extent_detail" text="Podíl poškozeného laku"/>
-        <text name="rms_ws_paint_extent_up_to" text="Do %s"/>
-        <text name="rms_ws_paint_extent_all" text="Veškeré"/>
-        <text name="rms_ws_paint_row_colors" text="Barvy"/>
-        <text name="rms_ws_paint_row_colors_detail" text="Nabízené pro toto vozidlo"/>
-        <text name="rms_ws_paint_colors_kept" text="Zachované"/>
-        <text name="rms_ws_paint_colors_choice" text="Podle volby"/>
-        <text name="rms_ws_paint_row_workshop" text="Dílna"/>
-        <text name="rms_ws_paint_row_workshop_detail" text="Kde se provádí"/>
-        <text name="rms_ws_inspection_mechanical" text="Mechanické poruchy"/>
-        <text name="rms_ws_inspection_mechanical_detail" text="Vizuální kontrola a zkouška funkcí"/>
-        <text name="rms_ws_inspection_electronic" text="Elektronické poruchy"/>
-        <text name="rms_ws_inspection_electronic_detail" text="Chybové kódy načtené diagnostikou"/>
-        <text name="rms_ws_inspection_electrical" text="Elektrické poruchy"/>
-        <text name="rms_ws_inspection_electrical_detail" text="Obvody ověřené multimetrem"/>
-        <text name="rms_ws_inspection_dormant" text="Skryté vady"/>
-        <text name="rms_ws_inspection_dormant_detail" text="Vadný díl, provizorní oprava"/>
-        <text name="rms_ws_inspection_report" text="Zpráva"/>
-        <text name="rms_ws_inspection_report_detail" text="Stav stroje a každého systému"/>
-        <text name="rms_ws_inspection_risk_detail" text="Podle zkoušek a měření"/>
-        <text name="rms_ws_inspection_ratings" text="Hodnocení"/>
-        <text name="rms_ws_inspection_measures" text="Měření"/>
-        <text name="rms_ws_inspection_assessed" text="Vyhodnoceno"/>
-        <text name="rms_ws_inspection_maintenance_note" text="Údržba zjistí jen to, co je vidět, a to, co kontroluje."/>
-        <text name="rms_ws_quote_title" text="Rozpis nabídky"/>
-        <text name="rms_ws_quote_empty_title" text="Zde se zobrazí váš rozpočet"/>
-        <text name="rms_ws_quote_empty_text" text="Vyberte zásah ze seznamu"/>
-        <text name="rms_ws_quote_empty_title_refused" text="Zatím žádný rozpočet"/>
-        <text name="rms_ws_quote_empty_text_refused" text="Vyberte jiný zásah ze seznamu"/>
-        <text name="rms_ws_repair_row_around" text="Okolní díly"/>
-        <text name="rms_ws_repair_row_around_detail" text="Repase a opotřebené díly"/>
-        <text name="rms_ws_repair_around_count" text="Vyměněno: %d"/>
-        <text name="rms_ws_repair_around_none" text="Žádné"/>
-        <text name="rms_ws_quote_labour" text="Práce · %s h"/>
-        <text name="rms_ws_quote_call_out" text="Výjezd"/>
-        <text name="rms_ws_quote_parts_fault" text="Díly poruchy · %s"/>
-        <text name="rms_ws_quote_preventive" text="Preventivní výměna · %s"/>
-        <text name="rms_ws_quote_rebuild_engine" text="Repase motoru · %s"/>
-        <text name="rms_ws_quote_rebuild_head" text="Repase hlavy válců · %s"/>
-        <text name="rms_ws_quote_worn_parts" text="Opotřebené díly · %s"/>
-        <text name="rms_ws_quote_cover_factory" text="Záruka výrobce"/>
-        <text name="rms_ws_quote_cover_part" text="Záruka dílu"/>
-        <text name="rms_ws_quote_cover_used" text="Záruka použitého dílu"/>
-        <text name="rms_ws_quote_cover_full" text="Práce a díly hrazeny"/>
-        <text name="rms_ws_quote_cover_part_only" text="Pouze díl, práce se platí"/>
-        <text name="rms_ws_quote_filters" text="Filtry · %s"/>
-        <text name="rms_ws_diag_worn_title" text="Opotřebené díly · poslední úplná prohlídka"/>
-        <text name="rms_ws_quote_oil_filter" text="Olejový filtr"/>
+        <text name="rms_garage_overhaul_row_systems" text="Řešené systémy"/>
+        <text name="rms_garage_overhaul_row_systems_detail" text="Obnovené"/>
+        <text name="rms_garage_overhaul_systems_one" text="Dle výběru"/>
+        <text name="rms_garage_overhaul_systems_all" text="Všechny"/>
+        <text name="rms_garage_overhaul_systems_count" text="Systémy: %d"/>
+        <text name="rms_garage_overhaul_note_renewed" text="Šedé systémy jsou už jako nové."/>
+        <text name="rms_garage_overhaul_row_condition" text="Stav po opravě"/>
+        <text name="rms_garage_overhaul_row_condition_detail" text="Všechny díly nové"/>
+        <text name="rms_garage_overhaul_row_faults" text="Poruchy"/>
+        <text name="rms_garage_overhaul_row_faults_detail" text="Zjištěné i nezjištěné"/>
+        <text name="rms_garage_overhaul_faults_repaired" text="Opravené"/>
+        <text name="rms_garage_overhaul_row_fluids" text="Kapaliny"/>
+        <text name="rms_garage_overhaul_row_fluids_detail" text="Vypuštění a naplnění"/>
+        <text name="rms_garage_overhaul_fluids_all" text="Všechny"/>
+        <text name="rms_garage_overhaul_fluids_own" text="Jeho okruh"/>
+        <text name="rms_garage_overhaul_filters_both" text="Palivový a hydraulický"/>
+        <text name="rms_garage_overhaul_filters_fuel" text="Palivový"/>
+        <text name="rms_garage_overhaul_filters_both_transmission" text="Palivový, převodový a hydraulický"/>
+        <text name="rms_garage_overhaul_filters_fuel_transmission" text="Palivový a převodový"/>
+        <text name="rms_garage_paint_row_extent" text="Opravené poškození laku"/>
+        <text name="rms_garage_paint_row_extent_detail" text="Podíl poškozeného laku"/>
+        <text name="rms_garage_paint_extent_up_to" text="Do %s"/>
+        <text name="rms_garage_paint_extent_all" text="Veškeré"/>
+        <text name="rms_garage_paint_row_colors" text="Barvy"/>
+        <text name="rms_garage_paint_row_colors_detail" text="Nabízené pro tento stroj"/>
+        <text name="rms_garage_paint_colors_kept" text="Zachované"/>
+        <text name="rms_garage_paint_colors_choice" text="Podle volby"/>
+        <text name="rms_garage_paint_row_workshop" text="Dílna"/>
+        <text name="rms_garage_paint_row_workshop_detail" text="Kde se provádí"/>
+        <text name="rms_garage_inspection_mechanical" text="Mechanické poruchy"/>
+        <text name="rms_garage_inspection_mechanical_detail" text="Vizuální kontrola a zkouška funkcí"/>
+        <text name="rms_garage_inspection_electronic" text="Elektronické poruchy"/>
+        <text name="rms_garage_inspection_electronic_detail" text="Chybové kódy načtené diagnostikou"/>
+        <text name="rms_garage_inspection_electrical" text="Elektrické poruchy"/>
+        <text name="rms_garage_inspection_electrical_detail" text="Obvody ověřené multimetrem"/>
+        <text name="rms_garage_inspection_dormant" text="Skryté vady"/>
+        <text name="rms_garage_inspection_dormant_detail" text="Vadný díl, provizorní oprava"/>
+        <text name="rms_garage_inspection_report" text="Zpráva"/>
+        <text name="rms_garage_inspection_report_detail" text="Stav stroje a každého systému"/>
+        <text name="rms_garage_inspection_risk_detail" text="Podle zkoušek a měření"/>
+        <text name="rms_garage_inspection_ratings" text="Hodnocení"/>
+        <text name="rms_garage_inspection_measures" text="Měření"/>
+        <text name="rms_garage_inspection_assessed" text="Vyhodnoceno"/>
+        <text name="rms_garage_inspection_maintenance_note" text="Údržba zjistí jen to, co je vidět, a to, co kontroluje."/>
+        <text name="rms_garage_quote_title" text="Rozpis nabídky"/>
+        <text name="rms_garage_quote_empty_title" text="Zde se zobrazí váš rozpočet"/>
+        <text name="rms_garage_quote_empty_text" text="Vyberte zásah ze seznamu"/>
+        <text name="rms_garage_quote_empty_title_refused" text="Zatím žádný rozpočet"/>
+        <text name="rms_garage_quote_empty_text_refused" text="Vyberte jiný zásah ze seznamu"/>
+        <text name="rms_garage_repair_row_around" text="Okolní díly"/>
+        <text name="rms_garage_repair_row_around_detail" text="Repase a opotřebené díly"/>
+        <text name="rms_garage_repair_around_count" text="Vyměněno: %d"/>
+        <text name="rms_garage_repair_around_none" text="Žádné"/>
+        <text name="rms_garage_quote_labour" text="Práce · %s h"/>
+        <text name="rms_garage_quote_call_out" text="Výjezd"/>
+        <text name="rms_garage_quote_parts_fault" text="Díly poruchy · %s"/>
+        <text name="rms_garage_quote_preventive" text="Preventivní výměna · %s"/>
+        <text name="rms_garage_quote_rebuild_engine" text="Repase motoru · %s"/>
+        <text name="rms_garage_quote_rebuild_head" text="Repase hlavy válců · %s"/>
+        <text name="rms_garage_quote_worn_parts" text="Opotřebené díly · %s"/>
+        <text name="rms_garage_quote_cover_factory" text="Záruka výrobce"/>
+        <text name="rms_garage_quote_cover_part" text="Záruka dílu"/>
+        <text name="rms_garage_quote_cover_used" text="Záruka použitého dílu"/>
+        <text name="rms_garage_quote_cover_full" text="Práce a díly hrazeny"/>
+        <text name="rms_garage_quote_cover_part_only" text="Pouze díl, práce se platí"/>
+        <text name="rms_garage_quote_filters" text="Filtry · %s"/>
+        <text name="rms_garage_diag_worn_title" text="Opotřebené díly · poslední úplná prohlídka"/>
+        <text name="rms_garage_quote_oil_filter" text="Olejový filtr"/>
         <text name="rms_bodywork_touchup" text="Opravy laku"/>
         <text name="rms_bodywork_full" text="Úplné přelakování"/>
-        <text name="rms_bodywork_colors_title" text="Barvy vozidla"/>
+        <text name="rms_bodywork_colors_title" text="Barvy stroje"/>
         <text name="rms_bodywork_wear" text="Poškození laku"/>
         <text name="rms_bodywork_unavailable" text="Nedostupné"/>
-        <text name="rms_bodywork_ineligible" text="Úkon není pro toto vozidlo nebo v této dílně dostupný"/>
+        <text name="rms_bodywork_ineligible" text="Tento stroj nelze přelakovat"/>
         <text name="rms_bodywork_no_wear" text="Žádné poškození laku k opravě"/>
         <text name="rms_bodywork_wear_limit" text="Opravy laku jsou dostupné do 30 % poškození"/>
-        <text name="rms_bodywork_no_colors" text="Toto vozidlo nenabízí volitelné barvy. Současné barvy zůstanou zachovány."/>
+        <text name="rms_bodywork_no_colors" text="Žádné jiné barvy pro tento stroj: ponechá si své."/>
         <text name="rms_bodywork_dealer_only" text="Úplné přelakování se provádí u prodejce"/>
         <text name="rms_remap_option" text="Chiptuning"/>
         <text name="rms_remap_restore" text="Návrat do série"/>
@@ -510,7 +510,7 @@
         <text name="rms_remap_warranty_not_back" text="Původní software ji neobnoví"/>
         <text name="rms_remap_free" text="Zdarma"/>
         <text name="rms_remap_unavailable" text="Chiptuning není dostupný"/>
-        <text name="rms_ws_overhaul_unavailable" text="Generální oprava není dostupná"/>
+        <text name="rms_garage_overhaul_unavailable" text="Generální oprava není dostupná"/>
         <text name="rms_remap_refusal_top" text="Už nejsilnější motor řady: dál jde jen úpravce, v dílně na farmě nebo v mobilní dílně."/>
         <text name="rms_remap_refusal_restore_tuner" text="Upraveno úpravcem: vrátí jen on, v dílně na farmě nebo v mobilní dílně."/>
         <text name="rms_remap_refusal_restore_dealer" text="Upraveno prodejcem: vrátí jen prodejce."/>
@@ -523,111 +523,111 @@
         <text name="rms_remap_confirm_format" text="%s: odstavení na %s."/>
         <text name="rms_remap_confirm_warranty" text="Záruka zanikne natrvalo, i po návratu k původnímu softwaru."/>
         <!-- Inspection Report -->
-        <text name="rms_report_header_title" text="Zpráva z prohlídky"/>
-        <text name="rms_report_vehicle_specs_title" text="Specifikace vozidla"/>
-        <text name="rms_report_vehicle_spec_max_alternator_current" text="Maximální proud alternátoru"/>
-        <text name="rms_report_vehicle_spec_battery_charge" text="Nabití baterie"/>
-        <text name="rms_report_vehicle_spec_battery_capacity" text="Kapacita baterie"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_charge" text="Nabití baterie palubní sítě"/>
-        <text name="rms_report_vehicle_spec_battery_24v_charge" text="Nabití baterie 24 V"/>
-        <text name="rms_report_vehicle_spec_auxiliary_battery_capacity" text="Kapacita baterie palubní sítě"/>
-        <text name="rms_report_vehicle_spec_battery_24v_capacity" text="Kapacita baterie 24 V"/>
-        <text name="rms_report_vehicle_spec_traction_battery_capacity" text="Kapacita trakční baterie"/>
-        <text name="rms_report_detected_breakdowns_title" text="Zjištěné poruchy"/>
-        <text name="rms_report_breakdowns_worn_title" text="Poruchy a opotřebené součásti"/>
-        <text name="rms_report_no_breakdowns_worn" text="Žádné poruchy ani opotřebené součásti"/>
-        <text name="rms_report_worn_part_risk" text="Riziko ×%s"/>
-        <text name="rms_report_worn_part_adjust" text="%s · Seřízení: %s"/>
-        <text name="rms_report_worn_part_replace" text="%s · Preventivní výměna v dílně"/>
-        <text name="rms_report_overall_assessment_title" text="Celkové posouzení stavu"/>
-        <text name="rms_report_recommendations_title" text="Závěr a doporučení"/>
-        <text name="rms_report_recommendation_repair_active_breakdowns" text="Zjištěny aktivní poruchy. Doporučuje se standardní oprava všech poruch."/>
-        <text name="rms_report_recommendation_repeat_maintenance" text="Zjištěny vadné spotřební materiály. Zopakuj údržbu a nahraď je."/>
-        <text name="rms_report_recommendation_defective_parts" text="Zjištěny vadné náhradní díly: %s. Doporučuje se preventivní výměna, aby se předešlo náhlé poruše."/>
-        <text name="rms_report_recommendation_quick_fix" text="Zjištěny provizorní opravy: %s. Standardní výměna se doporučuje při nejbližší příležitosti."/>
-        <text name="rms_report_recommendation_service_due" text="Blíží se termín údržby. Naplánuj ji."/>
-        <text name="rms_report_recommendation_service_urgent" text="Interval údržby byl překročen. Neprodleně proveď údržbu."/>
-        <text name="rms_report_recommendation_system_overhaul" text="Zjištěno kritické zhoršení systému: %s. Nech provést jeho generální opravu."/>
-        <text name="rms_report_recommendation_system_preventive_maintenance" text="Zjištěno zvýšené riziko poruchy v systému %s. Údržba %s jej znovu seřídí a riziko sníží."/>
-        <text name="rms_report_recommendation_overhaul" text="Zjištěno zhoršení hlavních součástí. Proveď generální opravu."/>
-        <text name="rms_report_recommendation_operating_conditions" text="Stroj se opotřeboval rychleji, než je běžné. Příčiny najdeš v této zprávě."/>
-        <text name="rms_report_recommendation_all_ok" text="Žádné zvláštní doporučení. Vozidlo je v provozuschopném stavu."/>
-        <text name="rms_report_state_not_available" text="Není k dispozici"/>
-        <text name="rms_report_risk_low" text="Nízké"/>
-        <text name="rms_report_risk_moderate" text="Střední"/>
-        <text name="rms_report_risk_high" text="Vysoké"/>
-        <text name="rms_report_system_condition_title" text="Stav systému"/>
-        <text name="rms_report_breakdown_risk_title" text="Riziko poruchy"/>
-        <text name="rms_report_wear_title" text="Opotřebení oproti normálu"/>
-        <text name="rms_report_wear_normal" text="Normální"/>
-        <text name="rms_report_wear_no_cause" text="Žádná výrazná příčina"/>
-        <text name="rms_report_wear_percent" text="+%s %%"/>
-        <text name="rms_report_wear_pull_overload" text="Přetížení tahu"/>
-        <text name="rms_report_wear_heavy_lift" text="Zvedání těžkých břemen"/>
-        <text name="rms_report_wear_hydraulic_use" text="Hydraulika v provozu"/>
-        <text name="rms_report_wear_cold_hydraulic_oil" text="Studený hydraulický olej"/>
-        <text name="rms_report_wear_hot_hydraulic_oil" text="Přehřívání hydraulického oleje"/>
-        <text name="rms_report_wear_vibration" text="Vibrace"/>
-        <text name="rms_report_wear_hydraulic_filter_bypass" text="Zanesený hydraulický filtr"/>
-        <text name="rms_report_wear_fuel_filter_bypass" text="Zanesený palivový filtr"/>
-        <text name="rms_report_wear_transmission_filter_bypass" text="Ucpaný filtr převodovky"/>
-        <text name="rms_report_wear_braking" text="Brzdění pod velkou zátěží"/>
-        <text name="rms_report_wear_terrain_impact" text="Nárazy terénu"/>
-        <text name="rms_report_wear_cold_fuel" text="Studené palivo"/>
-        <text name="rms_report_wear_full_injection" text="Vstřikování při plném zatížení"/>
-        <text name="rms_report_wear_deep_discharge" text="Hluboce vybitá baterie"/>
-        <text name="rms_report_wear_battery_heat" text="Přehřívání baterie"/>
-        <text name="rms_report_wear_lubrication" text="Opožděné mazání"/>
-        <text name="rms_report_wear_pto_overload" text="Přetížení vývodového hřídele"/>
-        <text name="rms_report_wear_pto_shaft_angle" text="Úhel kloubového hřídele"/>
-        <text name="rms_report_wear_harvest_overload" text="Přetížení sklizně"/>
-        <text name="rms_report_wear_harvest_flow" text="Velký průtok zrna"/>
-        <text name="rms_report_wear_harvest_straw" text="Přetížený drtič"/>
-        <text name="rms_report_wear_harvest_stones" text="Kameny"/>
-        <text name="rms_report_wear_harvest_rice" text="Sklizeň rýže"/>
-        <text name="rms_report_wear_harvest_wet" text="Vlhká plodina"/>
-        <text name="rms_report_wear_header_starts" text="Spuštění adaptéru"/>
-        <text name="rms_report_wear_service_overdue" text="Interval údržby překročen"/>
-        <text name="rms_report_wear_engine_overload" text="Přetížení motoru"/>
-        <text name="rms_report_wear_cold_engine" text="Studený motor"/>
-        <text name="rms_report_wear_engine_overheat" text="Přehřívání motoru"/>
-        <text name="rms_report_wear_lugging" text="Podtáčení motoru"/>
-        <text name="rms_report_wear_drivetrain_windup" text="Namáhání hnacího ústrojí"/>
-        <text name="rms_report_wear_cold_oil" text="Studený převodový olej"/>
-        <text name="rms_report_wear_transmission_overheat" text="Přehřívání převodovky"/>
-        <text name="rms_report_wear_wet_weather" text="Vlhké počasí"/>
-        <text name="rms_report_wear_starter_heat" text="Přehřívání startéru"/>
-        <text name="rms_report_wear_steering" text="Otáčení kol na místě"/>
-        <text name="rms_report_wear_park_brake" text="Parkovací brzda"/>
-        <text name="rms_report_wear_low_fuel" text="Nízká zásoba paliva"/>
-        <text name="rms_report_wear_pto_engagement" text="Zapínání vývodového hřídele"/>
-        <text name="rms_report_component_title" text="Součást"/>
-        <text name="rms_report_system_condition_transmission" text="Převodovka"/>
-        <text name="rms_report_system_condition_power" text="Aktuální výkon"/>
-        <text name="rms_report_system_condition_brakes" text="Účinnost brzd"/>
-        <text name="rms_report_system_condition_cooling" text="Účinnost chlazení"/>
-        <text name="rms_report_system_condition_consumption" text="Spotřeba paliva"/>
-        <text name="rms_report_system_condition_energy_consumption" text="Spotřeba energie"/>
-        <text name="rms_report_system_condition_hydraulic" text="Účinnost hydrauliky"/>
-        <text name="rms_report_transmission_slipping" text="Prokluz"/>
-        <text name="rms_report_transmission_shifting_impaired" text="Zhoršené řazení"/>
-        <text name="rms_report_transmission_shift_delay" text="Prodleva řazení"/>
-        <text name="rms_report_transmission_gear_rejection" text="Vyskakování rychlostního stupně"/>
-        <text name="rms_report_transmission_cvt_slipping" text="Neúčinný přenos síly"/>
-        <text name="rms_report_transmission_cvt_ratio_limited" text="Omezený převodový poměr"/>
-        <text name="rms_report_transmission_cvt_pressure_instability" text="Nepravidelný přenos síly"/>
-        <text name="rms_report_transmission_failed" text="Nefunkční"/>
+        <text name="rms_sheet_header_title" text="Nález dílny"/>
+        <text name="rms_sheet_vehicle_specs_title" text="Karta stroje"/>
+        <text name="rms_sheet_vehicle_spec_max_alternator_current" text="Maximální proud alternátoru"/>
+        <text name="rms_sheet_vehicle_spec_battery_charge" text="Nabití baterie"/>
+        <text name="rms_sheet_vehicle_spec_battery_capacity" text="Kapacita baterie"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_charge" text="Nabití baterie palubní sítě"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_charge" text="Nabití baterie 24 V"/>
+        <text name="rms_sheet_vehicle_spec_auxiliary_battery_capacity" text="Kapacita baterie palubní sítě"/>
+        <text name="rms_sheet_vehicle_spec_battery_24v_capacity" text="Kapacita baterie 24 V"/>
+        <text name="rms_sheet_vehicle_spec_traction_battery_capacity" text="Kapacita trakční baterie"/>
+        <text name="rms_sheet_detected_breakdowns_title" text="Nalezené poruchy"/>
+        <text name="rms_sheet_breakdowns_worn_title" text="Poruchy a opotřebené součásti"/>
+        <text name="rms_sheet_no_breakdowns_worn" text="Žádné poruchy ani opotřebené součásti"/>
+        <text name="rms_sheet_worn_part_risk" text="Riziko ×%s"/>
+        <text name="rms_sheet_worn_part_adjust" text="%s · Seřízení: %s"/>
+        <text name="rms_sheet_worn_part_replace" text="%s · Preventivní výměna v dílně"/>
+        <text name="rms_sheet_overall_assessment_title" text="Celkový stav stroje"/>
+        <text name="rms_sheet_recommendations_title" text="Rady"/>
+        <text name="rms_sheet_recommendation_repair_active_breakdowns" text="Čekají tu poruchy: nechte je všechny opravit s výměnou dílů."/>
+        <text name="rms_sheet_recommendation_repeat_maintenance" text="Namontovaný filtr je vadný: nechte údržbu zopakovat a vyměnit ho."/>
+        <text name="rms_sheet_recommendation_defective_parts" text="Namontované díly k výměně, než povolí: %s."/>
+        <text name="rms_sheet_recommendation_quick_fix" text="Opraveno provizorně, předělat s výměnou dílu: %s."/>
+        <text name="rms_sheet_recommendation_service_due" text="Blíží se termín údržby. Naplánuj ji."/>
+        <text name="rms_sheet_recommendation_service_urgent" text="Údržba už měla být hotová: dál ji neodkládejte."/>
+        <text name="rms_sheet_recommendation_system_overhaul" text="Systém příliš opotřebený, ke generální opravě: %s."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Zjištěno zvýšené riziko poruchy v systému %s. Údržba %s jej znovu seřídí a riziko sníží."/>
+        <text name="rms_sheet_recommendation_overhaul" text="Stroj je opotřebený jako celek: čeká ho generální oprava."/>
+        <text name="rms_sheet_recommendation_operating_conditions" text="Stroj se opotřeboval rychleji, než je běžné. Příčiny najdeš v této zprávě."/>
+        <text name="rms_sheet_recommendation_all_ok" text="Není co dělat: stroj je připraven k práci."/>
+        <text name="rms_sheet_state_not_available" text="Není k dispozici"/>
+        <text name="rms_sheet_risk_low" text="Nízké"/>
+        <text name="rms_sheet_risk_moderate" text="Střední"/>
+        <text name="rms_sheet_risk_high" text="Vysoké"/>
+        <text name="rms_sheet_system_condition_title" text="Systém po systému"/>
+        <text name="rms_sheet_breakdown_risk_title" text="Riziko"/>
+        <text name="rms_sheet_wear_title" text="Opotřebení oproti normálu"/>
+        <text name="rms_sheet_wear_normal" text="Normální"/>
+        <text name="rms_sheet_wear_no_cause" text="Žádná výrazná příčina"/>
+        <text name="rms_sheet_wear_percent" text="+%s %%"/>
+        <text name="rms_sheet_wear_pull_overload" text="Přetížení tahu"/>
+        <text name="rms_sheet_wear_heavy_lift" text="Zvedání těžkých břemen"/>
+        <text name="rms_sheet_wear_hydraulic_use" text="Hydraulika v provozu"/>
+        <text name="rms_sheet_wear_cold_hydraulic_oil" text="Studený hydraulický olej"/>
+        <text name="rms_sheet_wear_hot_hydraulic_oil" text="Přehřívání hydraulického oleje"/>
+        <text name="rms_sheet_wear_vibration" text="Vibrace"/>
+        <text name="rms_sheet_wear_hydraulic_filter_bypass" text="Zanesený hydraulický filtr"/>
+        <text name="rms_sheet_wear_fuel_filter_bypass" text="Zanesený palivový filtr"/>
+        <text name="rms_sheet_wear_transmission_filter_bypass" text="Ucpaný filtr převodovky"/>
+        <text name="rms_sheet_wear_braking" text="Brzdění pod velkou zátěží"/>
+        <text name="rms_sheet_wear_terrain_impact" text="Nárazy terénu"/>
+        <text name="rms_sheet_wear_cold_fuel" text="Studené palivo"/>
+        <text name="rms_sheet_wear_full_injection" text="Vstřikování při plném zatížení"/>
+        <text name="rms_sheet_wear_deep_discharge" text="Hluboce vybitá baterie"/>
+        <text name="rms_sheet_wear_battery_heat" text="Přehřívání baterie"/>
+        <text name="rms_sheet_wear_lubrication" text="Opožděné mazání"/>
+        <text name="rms_sheet_wear_pto_overload" text="Přetížený vývodový hřídel"/>
+        <text name="rms_sheet_wear_pto_shaft_angle" text="Úhel kloubového hřídele"/>
+        <text name="rms_sheet_wear_harvest_overload" text="Přetížení sklizně"/>
+        <text name="rms_sheet_wear_harvest_flow" text="Velký průtok zrna"/>
+        <text name="rms_sheet_wear_harvest_straw" text="Přetížený drtič"/>
+        <text name="rms_sheet_wear_harvest_stones" text="Kameny"/>
+        <text name="rms_sheet_wear_harvest_rice" text="Sklizeň rýže"/>
+        <text name="rms_sheet_wear_harvest_wet" text="Vlhká plodina"/>
+        <text name="rms_sheet_wear_header_starts" text="Spuštění adaptéru"/>
+        <text name="rms_sheet_wear_service_overdue" text="Údržba po termínu"/>
+        <text name="rms_sheet_wear_engine_overload" text="Přetížení motoru"/>
+        <text name="rms_sheet_wear_cold_engine" text="Studený motor"/>
+        <text name="rms_sheet_wear_engine_overheat" text="Přehřívání motoru"/>
+        <text name="rms_sheet_wear_lugging" text="Podtáčení motoru"/>
+        <text name="rms_sheet_wear_drivetrain_windup" text="Uzávěrka nebo 4WD na tvrdé zemi"/>
+        <text name="rms_sheet_wear_cold_oil" text="Studený převodový olej"/>
+        <text name="rms_sheet_wear_transmission_overheat" text="Přehřívání převodovky"/>
+        <text name="rms_sheet_wear_wet_weather" text="Vlhké počasí"/>
+        <text name="rms_sheet_wear_starter_heat" text="Přehřívání startéru"/>
+        <text name="rms_sheet_wear_steering" text="Otáčení volantem na místě"/>
+        <text name="rms_sheet_wear_park_brake" text="Parkovací brzda"/>
+        <text name="rms_sheet_wear_low_fuel" text="Málo plná nádrž"/>
+        <text name="rms_sheet_wear_pto_engagement" text="Spojka vývodového hřídele"/>
+        <text name="rms_sheet_component_title" text="Součást"/>
+        <text name="rms_sheet_system_condition_transmission" text="Převodovka"/>
+        <text name="rms_sheet_system_condition_power" text="Dostupný výkon"/>
+        <text name="rms_sheet_system_condition_brakes" text="Brzdění"/>
+        <text name="rms_sheet_system_condition_cooling" text="Chlazení"/>
+        <text name="rms_sheet_system_condition_consumption" text="Spotřeba paliva"/>
+        <text name="rms_sheet_system_condition_energy_consumption" text="Spotřeba energie"/>
+        <text name="rms_sheet_system_condition_hydraulic" text="Hydraulika"/>
+        <text name="rms_sheet_transmission_slipping" text="Prokluz"/>
+        <text name="rms_sheet_transmission_shifting_impaired" text="Stupně jdou ztuha zařadit"/>
+        <text name="rms_sheet_transmission_shift_delay" text="Opožděné řazení"/>
+        <text name="rms_sheet_transmission_gear_rejection" text="Vyskakování rychlostního stupně"/>
+        <text name="rms_sheet_transmission_cvt_slipping" text="Prokluzování"/>
+        <text name="rms_sheet_transmission_cvt_ratio_limited" text="Snížená rychlost"/>
+        <text name="rms_sheet_transmission_cvt_pressure_instability" text="Cukání"/>
+        <text name="rms_sheet_transmission_failed" text="Nefunkční"/>
         <!-- Hand tools -->
-        <text name="rms_grease_gun_name" text="Mazací lis"/>
-        <text name="rms_grease_gun_no_vehicle" text="V dosahu mazání není žádné vozidlo"/>
-        <text name="rms_grease_gun_function" text="Maže maznice strojů. Plní se kartuší s mazivem."/>
-        <text name="rms_grease_gun_action" text="Mazat"/>
-        <text name="rms_grease_gun_already_lubricated" text="%s: mazání již provedeno"/>
-        <text name="rms_grease_gun_lubrication_not_require" text="%s nevyžaduje mazání"/>
-        <text name="rms_grease_gun_load" text="Vložit kartuši"/>
-        <text name="rms_grease_gun_empty" text="Mazací lis je prázdný: vlož kartuši"/>
-        <text name="rms_grease_gun_not_empty" text="Mazací lis stále obsahuje mazivo"/>
-        <text name="rms_grease_gun_points" text="Zbývající maznice: %d"/>
+        <text name="rms_greaser_name" text="Mazací lis"/>
+        <text name="rms_greaser_no_vehicle" text="Žádný stroj u mazacího lisu"/>
+        <text name="rms_greaser_function" text="Maže maznice strojů. Plní se kartuší s mazivem."/>
+        <text name="rms_greaser_action" text="Mazat"/>
+        <text name="rms_greaser_already_lubricated" text="%s: už namazáno"/>
+        <text name="rms_greaser_lubrication_not_require" text="%s: není co mazat"/>
+        <text name="rms_greaser_load" text="Vložit kartuši"/>
+        <text name="rms_greaser_empty" text="Mazací lis je prázdný: vlož kartuši"/>
+        <text name="rms_greaser_not_empty" text="Mazací lis stále obsahuje mazivo"/>
+        <text name="rms_greaser_points" text="Maznice k namazání: %d"/>
         <text name="rms_grease_cartridge_typedesc" text="Kartuše s mazivem"/>
         <text name="rms_grease_cartridge_function" text="Doplňuje mazací lis: s lisem v ruce se postav před kartuši."/>
         <text name="rms_grease_cartridge_count" text="Kartuše"/>
@@ -639,32 +639,32 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_air_blower_name" text="Ofukovací pistole"/>
-        <text name="rms_air_blower_no_vehicle" text="V dosahu čištění není žádné vozidlo"/>
-        <text name="rms_air_blower_function" text="Používá se k čištění chladičů a vzduchových filtrů"/>
-        <text name="rms_air_blower_action" text="Vyčistit chladič a vzduchový filtr."/>
-        <text name="rms_air_blower_action_radiator" text="Vyčistit chladič."/>
-        <text name="rms_air_blower_action_air_filter" text="Vyčistit vzduchový filtr."/>
-        <text name="rms_air_blower_action_short" text="Ofoukat"/>
-        <text name="rms_air_blower_already_clean" text="%s: chladič a vzduchový filtr jsou již čisté"/>
-        <text name="rms_air_blower_filter_requires_maintenance" text="%s: chladič je čistý. Vzduchový filtr dosáhl limitu čištění profouknutím. Dílna jej vymění od údržby %s"/>
-        <text name="rms_air_blower_cleaning_not_require" text="%s nevyžaduje čištění"/>
-        <text name="rms_jumper_cables_name" text="Startovací kabely"/>
-        <text name="rms_jumper_cables_function" text="Používají se k propojení baterií vozidel a nastartování vybitých motorů"/>
+        <text name="rms_blower_name" text="Ofukovací pistole"/>
+        <text name="rms_blower_no_vehicle" text="Žádný stroj před ofukovací pistolí"/>
+        <text name="rms_blower_function" text="Vyhání prach z chladičů a vzduchových filtrů"/>
+        <text name="rms_blower_action" text="Vyčistit chladič a vzduchový filtr."/>
+        <text name="rms_blower_action_radiator" text="Vyčistit chladič."/>
+        <text name="rms_blower_action_air_filter" text="Vyčistit vzduchový filtr."/>
+        <text name="rms_blower_action_short" text="Ofoukat"/>
+        <text name="rms_blower_already_clean" text="%s: chladič a vzduchový filtr jsou již čisté"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s: chladič je čistý. Vzduchový filtr je příliš zanesený: profouknutí už nestačí. Dílna ho vymění od údržby %s"/>
+        <text name="rms_blower_cleaning_not_require" text="%s: není co ofukovat"/>
+        <text name="rms_cables_name" text="Startovací kabely"/>
+        <text name="rms_cables_function" text="Spojují dvě baterie, aby nastartoval stroj s vybitou baterií"/>
         <text name="rms_tow_bar_name" text="Tažná tyč"/>
-        <text name="rms_tow_bar_function" text="Tažná tyč slouží k odtažení porouchaného vozidla."/>
-        <text name="rms_jumper_cables_action" text="Startovací kabely"/>
-        <text name="rms_jumper_cables_connect" text="Připojit kabely"/>
-        <text name="rms_jumper_cables_disconnect" text="Odpojit kabely"/>
-        <text name="rms_jumper_cables_auto_disconnected" text="Startovací kabely byly odpojeny, protože se jedno z vozidel rozjelo"/>
-        <text name="rms_jumper_cables_connected" text="Startovací kabely připojeny k %s"/>
-        <text name="rms_jumper_cables_impossible_to_connect" text="Vozidlo není vhodné pro připojení startovacích kabelů"/>
-        <text name="rms_jumper_cables_is_too_far" text="%s je příliš daleko od %s"/>
-        <text name="rms_jumper_cables_reach" text="Startovací kabely: zbývá %.1f m"/>
-        <text name="rms_jumper_cables_electric_donor" text="Elektrické vozidlo nelze použít k nastartování spalovacího motoru"/>
-        <text name="rms_jumper_cables_voltage_mismatch" text="Vozidlo 12 V nelze propojit s vozidlem 24 V"/>
-        <text name="rms_jumper_cables_both_already_connected" text="Startovací kabely jsou již připojeny k %s a %s"/>
-        <text name="rms_jumper_cables_disconnected" text="Startovací kabely odpojeny od %s"/>
+        <text name="rms_tow_bar_function" text="Slouží k odtažení porouchaného stroje."/>
+        <text name="rms_cables_action" text="Startovací kabely"/>
+        <text name="rms_cables_connect" text="Připojit kabely"/>
+        <text name="rms_cables_disconnect" text="Odpojit kabely"/>
+        <text name="rms_cables_auto_disconnected" text="Stroj se pohnul: kabely se uvolnily"/>
+        <text name="rms_cables_connected" text="Svorky nasazeny na %s"/>
+        <text name="rms_cables_impossible_to_connect" text="Tento stroj kabely nepřijme"/>
+        <text name="rms_cables_is_too_far" text="Kabely jsou mezi %s a %s příliš krátké"/>
+        <text name="rms_cables_reach" text="Startovací kabely: zbývá %.1f m"/>
+        <text name="rms_cables_electric_donor" text="Elektrický stroj nemůže nastartovat spalovací motor"/>
+        <text name="rms_cables_voltage_mismatch" text="Stroj 12 V se nepropojuje se strojem 24 V"/>
+        <text name="rms_cables_both_already_connected" text="Kabely už spojují %s a %s"/>
+        <text name="rms_cables_disconnected" text="Svorky sejmuty z %s"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Kanystr na kapalinu"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorový olej, pro všechny stroje, i s AdBlue a filtrem pevných částic"/>
@@ -694,227 +694,227 @@
         <text name="rms_drum_pump_tank_too_far" text="Přisuňte nádrž blíž: hadice měří 4 m"/>
         <text name="rms_drum_pump_required" text="Je potřeba sudové čerpadlo"/>
         <text name="rms_fluid_level_under_gauge" text="Pod stupnicí"/>
-        <text name="rms_fluid_circuit_engineOil" text="Motorový olej"/>
+        <text name="rms_fluid_circuit_crankcaseOil" text="Motorový olej"/>
         <text name="rms_fluid_circuit_coolant" text="Chladicí kapalina"/>
         <text name="rms_fluid_circuit_adBlue" text="Nádrž AdBlue"/>
-        <text name="rms_fluid_circuit_transmissionOil" text="Převodový olej"/>
-        <text name="rms_fluid_circuit_hydraulicFluid" text="Hydraulický olej"/>
+        <text name="rms_fluid_circuit_gearboxOil" text="Převodový olej"/>
+        <text name="rms_fluid_circuit_hydraulicOil" text="Hydraulický olej"/>
         <text name="rms_fluid_circuit_transmissionHydraulic" text="Převodový a hydraulický olej"/>
-        <text name="rms_fluid_hud_engineOil" text="Motorový olej"/>
+        <text name="rms_fluid_hud_crankcaseOil" text="Motorový olej"/>
         <text name="rms_fluid_hud_transmissionHydraulic" text="Převod./hydr. olej"/>
         <text name="rms_fluid_hud_coolant" text="Chladicí kapalina"/>
         <text name="rms_fluid_hud_adBlue" text="AdBlue"/>
         <text name="rms_fluid_incompatible_title" text="Nekompatibilní kapalina"/>
-        <text name="rms_fluid_incompatible_message_engineOil" text="Tento produkt není určen pro tento okruh. Znečistí směs a může až ztrojnásobit opotřebení motoru a zvýšit jeho zahřívání. Kontaminaci odstraní pouze úplná výměna kapaliny. Pokračovat?"/>
-        <text name="rms_fluid_incompatible_message_coolant" text="Tento produkt není určen pro tento okruh. Znečistí směs a může až ztrojnásobit opotřebení chladicího systému a zvýšit zahřívání motoru. Kontaminaci odstraní pouze úplná výměna kapaliny. Pokračovat?"/>
-        <text name="rms_fluid_incompatible_message_transmissionOil" text="Tento produkt není určen pro tento okruh. Znečistí směs a může až ztrojnásobit opotřebení převodovky a zvýšit její zahřívání. Kontaminaci odstraní pouze úplná výměna kapaliny. Pokračovat?"/>
-        <text name="rms_fluid_incompatible_message_hydraulicFluid" text="Tento produkt není určen pro tento okruh. Znečistí směs a může až ztrojnásobit opotřebení hydrauliky, zvýšit její zahřívání a zpomalit ji. Kontaminaci odstraní pouze úplná výměna kapaliny. Pokračovat?"/>
-        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Tento produkt není určen pro tento okruh. Znečistí směs a může až ztrojnásobit opotřebení převodovky a hydrauliky, zvýšit jejich zahřívání a zpomalit hydrauliku. Kontaminaci odstraní pouze úplná výměna kapaliny. Pokračovat?"/>
+        <text name="rms_fluid_incompatible_message_crankcaseOil" text="Tento produkt není určen pro tento okruh. Motor se může opotřebovávat až třikrát rychleji a víc hřát, až do úplné výměny. Pokračovat?"/>
+        <text name="rms_fluid_incompatible_message_coolant" text="Tento produkt není určen pro tento okruh. Chlazení se může opotřebovávat až třikrát rychleji a motor víc hřát, až do úplné výměny. Pokračovat?"/>
+        <text name="rms_fluid_incompatible_message_gearboxOil" text="Tento produkt není určen pro tento okruh. Převodovka se může opotřebovávat až třikrát rychleji a víc hřát, až do úplné výměny. Pokračovat?"/>
+        <text name="rms_fluid_incompatible_message_hydraulicOil" text="Tento produkt není určen pro tento okruh. Hydraulika se může opotřebovávat až třikrát rychleji, víc hřát a zpomalit, až do úplné výměny. Pokračovat?"/>
+        <text name="rms_fluid_incompatible_message_transmissionHydraulic" text="Tento produkt není určen pro tento okruh. Převodovka a hydraulika se mohou opotřebovávat až třikrát rychleji a víc hřát a hydraulika zpomalit, až do úplné výměny. Pokračovat?"/>
         <text name="rms_fluid_unsuited_oil_title" text="Nevhodný motorový olej"/>
-        <text name="rms_fluid_unsuited_oil_message" text="Tento motor používá AdBlue nebo má filtr pevných částic: potřebuje olej určený pro ně. S tímto olejem přijde výměna oleje až dvakrát dříve. Filtr pevných částic se navíc zaplní popelem 1,5krát rychleji. Pokračovat?"/>
-        <text name="rms_fluid_error_no_circuit" text="Toto vozidlo nevyžaduje doplnění žádné kapaliny"/>
-        <text name="rms_fluid_error_no_adblue_tank" text="Toto vozidlo nemá nádrž AdBlue"/>
-        <text name="rms_fluid_error_motor_running" text="Před přečerpáním kapaliny vypni motor"/>
-        <text name="rms_fluid_error_vehicle_moving" text="Vozidlo musí stát"/>
+        <text name="rms_fluid_unsuited_oil_message" text="Tento motor používá AdBlue nebo má filtr pevných částic: potřebuje olej určený pro ně. S tímto přijde výměna oleje až dvakrát dříve a filtr pevných částic se zaplní popelem 1,5krát rychleji. Pokračovat?"/>
+        <text name="rms_fluid_error_no_circuit" text="Tento stroj nepotřebuje žádné doplnění"/>
+        <text name="rms_fluid_error_no_adblue_tank" text="Tento stroj nemá nádrž AdBlue"/>
+        <text name="rms_fluid_error_motor_running" text="Před doléváním vypni motor"/>
+        <text name="rms_fluid_error_vehicle_moving" text="Stroj musí stát"/>
         <text name="rms_fluid_error_busy" text="Tento okruh už plní jiná nádoba"/>
         <text name="rms_fluid_warranty_covered" text="Kapaliny kryté zárukou"/>
         <text name="rms_fluid_lease_covered" text="Kapaliny zahrnuty v pronájmu"/>
         <text name="rms_fluid_stock_required" text="Z kanystrů v prostoru dílny"/>
         <text name="rms_fluid_stock_missing" text="V prostoru dílny chybí %s"/>
         <text name="rms_fluid_stock_missing_low_ash" text="V prostoru dílny chybí %s oleje vhodného pro tento motor"/>
-        <text name="rms_fluid_refill_work_order" text="Doplnění provozních kapalin"/>
+        <text name="rms_fluid_refill_work_order" text="Doplnění kapalin"/>
         <text name="rms_fluid_refill_dealer_supply" text="Dodávka zahrnuta v cenové nabídce"/>
         <text name="rms_fluid_mode_top_up" text="doplnění"/>
         <text name="rms_fluid_mode_replace" text="výměna"/>
         <text name="rms_fluid_mode_repair" text="doplnění po úniku"/>
-        <text name="rms_fluid_service_workshop_not_found" text="Vozidlo již není v prostoru dílny."/>
-        <text name="rms_fluid_service_stock_insufficient" text="V prostoru dílny není dostatek kompatibilních provozních kapalin."/>
-        <text name="rms_fluid_service_price_unavailable" text="Cena požadované provozní kapaliny není k dispozici."/>
-        <text name="rms_fluid_service_refused" text="Úkon nelze za současných podmínek zahájit."/>
-        <text name="rms_fluid_service_consumption_failed" text="Rezervace provozních kapalin selhala. Úkon byl zrušen."/>
+        <text name="rms_fluid_service_workshop_not_found" text="Stroj už není v prostoru dílny."/>
+        <text name="rms_fluid_service_stock_insufficient" text="V prostoru dílny není dost správné kapaliny."/>
+        <text name="rms_fluid_service_price_unavailable" text="Cena této kapaliny není k dispozici."/>
+        <text name="rms_fluid_service_refused" text="Práci teď nelze zahájit."/>
+        <text name="rms_fluid_service_consumption_failed" text="Kapaliny se nepodařilo odebrat: práce je zrušená."/>
         <!-- Inspection Dialog -->
-        <text name="rms_field_inspection_hold_to_start" text="Zkontrolovat (drž)"/>
-        <text name="rms_field_inspection_progress" text="Probíhá kontrola před směnou"/>
-        <text name="rms_field_inspection_cancelled" text="Kontrola před směnou zrušena"/>
-        <text name="rms_field_inspection_engine_must_be_stopped" text="Před kontrolou vypni motor"/>
-        <text name="rms_inspection_dialog_title" text="Kontrola před směnou"/>
-        <text name="rms_inspection_section_fluids" text="Provozní kapaliny"/>
-        <text name="rms_inspection_fluid_quantity_format" text="%s / %s %s"/>
-        <text name="rms_inspection_section_field_care" text="Čištění a mazání"/>
-        <text name="rms_inspection_section_additional" text="Další poznámky"/>
-        <text name="rms_inspection_verdict_ok_title" text="Připraveno k provozu"/>
-        <text name="rms_inspection_verdict_ok_message" text="Není co hlásit, stroj může vyjet."/>
-        <text name="rms_inspection_verdict_watch_title" text="Sledovat"/>
-        <text name="rms_inspection_verdict_watch_message" text="Je třeba věnovat pozornost jednomu nebo více bodům. Stroj může pracovat; věnuj se jim ještě dnes."/>
-        <text name="rms_inspection_verdict_air_filter_service_message" text="Stroj může pracovat. Dílna vymění vzduchový filtr od údržby %s."/>
-        <text name="rms_inspection_verdict_stop_title" text="Nepoužívat"/>
-        <text name="rms_inspection_verdict_stop_message" text="Jeden bod je kritický. S tímto strojem nepracuj, dokud to nevyřešíš."/>
-        <text name="rms_inspection_service_due_in" text="%s za %s"/>
-        <text name="rms_inspection_service_overdue" text="%s: zpoždění %s"/>
-        <text name="rms_inspection_status_slightly_low" text="Mírně nízká"/>
-        <text name="rms_inspection_status_slightly_dirty" text="Mírně zanesený"/>
-        <text name="rms_inspection_status_grease_due" text="Namazat"/>
-        <text name="rms_inspection_status_low" text="Nízká"/>
-        <text name="rms_inspection_status_very_low" text="Velmi nízká"/>
-        <text name="rms_inspection_status_critically_low" text="Nutné doplnění"/>
-        <text name="rms_inspection_status_critically_clogged" text="Zcela ucpaný"/>
-        <text name="rms_inspection_status_dirty" text="Zanesený"/>
-        <text name="rms_inspection_status_grease_late" text="Po termínu"/>
-        <text name="rms_inspection_status_heavily_clogged" text="Silně zanesený"/>
-        <text name="rms_inspection_status_not_required" text="Není vyžadováno"/>
-        <text name="rms_inspection_status_change_overdue" text="Výměna po termínu"/>
-        <text name="rms_inspection_status_change_long_overdue" text="Výměna dlouho po termínu"/>
-        <text name="rms_inspection_status_replacement_due" text="Nutná výměna"/>
-        <text name="rms_inspection_hint_coolant_leak_stage1" text="U spojů chladicí soustavy jsou viditelné mírné stopy chladicí kapaliny."/>
-        <text name="rms_inspection_hint_coolant_leak_stage2" text="Jsou patrné zbytky chladicí kapaliny a její hladina je pod normálem."/>
-        <text name="rms_inspection_hint_coolant_leak_stage3" text="V oblasti chladicí soustavy je patrná zřetelná ztráta kapaliny."/>
-        <text name="rms_inspection_hint_coolant_leak_stage4" text="Chladicí soustava ztratila velkou část kapaliny a jsou patrné výrazné stopy úniku."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage2" text="Chladicí kapalina uniká přes prasklou vložku válce do spalovacího prostoru. Ztráta kapaliny zhoršuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage3" text="Chladicí kapalina uniká přes prasklou vložku válce do spalovacího prostoru. Ztráta kapaliny je velká a ohrožuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_liners_stage4" text="Chladicí kapalina uniká přes prasklou vložku válce do spalovacího prostoru. Ztráta kapaliny vážně narušuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_head_stage2" text="Chladicí kapalina uniká přes prasklou hlavu válců ven. Ztráta kapaliny zhoršuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_head_stage3" text="Chladicí kapalina uniká přes prasklou hlavu válců ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_head_stage4" text="Chladicí kapalina uniká přes prasklou hlavu válců ven. Ztráta kapaliny vážně narušuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage2" text="Chladicí kapalina uniká přes těsnění hlavy válců ven. Ztráta kapaliny zhoršuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage3" text="Chladicí kapalina uniká přes těsnění hlavy válců ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
-        <text name="rms_inspection_hint_cylinder_head_gasket_stage4" text="Chladicí kapalina uniká přes těsnění hlavy válců ven. Ztráta kapaliny vážně narušuje chlazení."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage1" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Hladina začíná klesat."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage2" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Hladina klesá."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage3" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
-        <text name="rms_inspection_hint_thermal_water_pump_stage4" text="Chladicí kapalina uniká přes těsnění vodního čerpadla ven. Ztráta kapaliny vážně narušuje chlazení."/>
-        <text name="rms_inspection_hint_radiator_core_stage1" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Hladina začíná klesat."/>
-        <text name="rms_inspection_hint_radiator_core_stage2" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Hladina klesá."/>
-        <text name="rms_inspection_hint_radiator_core_stage3" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Ztráta kapaliny je velká a ohrožuje chlazení."/>
-        <text name="rms_inspection_hint_radiator_core_stage4" text="Chladicí kapalina uniká přes poškozené trubky chladiče ven. Ztráta kapaliny vážně narušuje chlazení."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage2" text="Na silových nebo kostřicích spojích je viditelná oxidace."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage3" text="Silové nebo kostřicí spoje jsou zoxidované a znečištěné."/>
-        <text name="rms_inspection_hint_power_cable_connection_failure_stage4" text="Silové nebo kostřicí spoje jsou silně zkorodované; jejich izolace je poškozená."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage1" text="Na hydraulické hadici nebo přípojce je viditelný slabý olejový film."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage2" text="Z hydraulické hadice nebo přípojky viditelně prosakuje olej."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage3" text="Podél hydraulické hadice jsou viditelné jasné stopy oleje a čerstvé zvlhnutí."/>
-        <text name="rms_inspection_hint_hydraulic_hose_external_leak_stage4" text="Hydraulická hadice a její okolí jsou silně znečištěny unikajícím olejem."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage1" text="Povrch chladiče je mírně zanesený."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage2" text="Chladič je znatelně zanesený."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage3" text="Chladič je silně zanesen hlínou a nečistotami."/>
-        <text name="rms_inspection_hint_radiator_clogging_stage4" text="Chladič je zcela zanesený hlínou a nečistotami."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage1" text="Vzduchový filtr je mírně zanesený."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage2" text="Vzduchový filtr je znatelně zanesený."/>
-        <text name="rms_inspection_hint_air_filter_clogging_stage3" text="Vzduchový filtr je silně zanesený prachem a nečistotami."/>
-        <text name="rms_inspection_hint_air_filter_blowout_limit" text="Vzduchový filtr dosáhl limitu čištění profouknutím. Dílna jej vymění od údržby %s."/>
-        <text name="rms_inspection_hint_unidentified" text="Příznak nezjištěné poruchy: dílna ji zjistí prohlídkou nebo údržbou."/>
-        <text name="rms_inspection_hint_alternator_stage3" text="V okolí alternátoru a některých spojů jsou patrné známky přehřívání a ztmavnutí."/>
-        <text name="rms_inspection_hint_alternator_stage4" text="V okolí alternátoru a jeho kabeláže jsou viditelné výrazné známky přehřívání a ztmavlé konektory."/>
-        <text name="rms_inspection_hint_grease_due" text="Maznice k namazání: %d."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage1" text="Na skříni převodovky jsou patrné lehké stopy oleje."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage2" text="Pod převodovkou jsou vidět kapky oleje."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage3" text="Kolem převodovky je patrná výrazná ztráta oleje."/>
-        <text name="rms_inspection_hint_transmission_oil_leak_stage4" text="Olej vytéká ze skříně převodovky a hromadí se pod strojem."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage1" text="U křížového kloubu hnacího hřídele přední nápravy se objevuje malá vůle."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage2" text="Křížový kloub hnacího hřídele přední nápravy má zřetelnou vůli."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage3" text="Křížový kloub hnacího hřídele přední nápravy má velkou vůli."/>
-        <text name="rms_inspection_hint_front_axle_shaft_wear_stage4" text="Křížový kloub hnacího hřídele přední nápravy je prasklý."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage1" text="V ložisku pastorku jedné nápravy se objevuje malá vůle."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage2" text="Ložisko pastorku jedné nápravy má vůli a hučí."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage3" text="Olej jedné nápravy obsahuje odloupnuté částice ložiska."/>
-        <text name="rms_inspection_hint_axle_bearing_wear_stage4" text="Ložisko nápravy se rozpadlo a ozubení kuželového soukolí nese stopy poškození."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage1" text="Těsnění výstupu vývodového hřídele je mírně vlhké."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage2" text="Z těsnění výstupu vývodového hřídele prosakuje olej."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage3" text="Těsnění výstupu vývodového hřídele vykazuje aktivní únik."/>
-        <text name="rms_inspection_hint_pto_output_seal_leak_stage4" text="Těsnění výstupu vývodového hřídele vykazuje velký únik."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage1" text="Lamely spojky vývodového hřídele se začínají lepit."/>
-        <text name="rms_inspection_hint_pto_clutch_wear_branch2_stage2" text="Lamely spojky vývodového hřídele se lepí: po vypnutí vývodového hřídele se nářadí zastavuje se zpožděním."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage1" text="Zkouška brzd odhaluje mírné táhnutí ke straně."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage1" text="Brzdový pedál se propadá o trochu více než obvykle."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage2" text="Brzdění zůstává zřetelně nerovnoměrné mezi oběma stranami."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage2" text="Brzdový pedál měkne a propadá se hlouběji."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage3" text="Vozidlo při použití brzd zřetelně táhne ke straně."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage3" text="Pedál dosahuje téměř podlahy, než vozidlo zpomalí."/>
-        <text name="rms_inspection_hint_brake_control_failure_stage4" text="Táhnutí ke straně při brzdění je silné a trvalé."/>
-        <text name="rms_inspection_hint_brake_control_failure_soft_pedal_stage4" text="Pedál se propadá bez odporu a brzdový tlak je téměř nulový."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage1" text="Přívěs při brzdění zpomaluje méně než traktor."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage2" text="Brzdný účinek přívěsu je znatelně omezený."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage3" text="Přívěs při brzdění traktoru téměř nereaguje."/>
-        <text name="rms_inspection_hint_trailer_brake_valve_failure_stage4" text="Přívěs při brzdění traktoru již nebrzdí."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage1" text="U svislého čepu těhlice řízeného kola se objevuje malá vůle."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage2" text="Vůle u svislého čepu těhlice řízeného kola je znatelná."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage3" text="Svislý čep těhlice řízeného kola vykazuje značnou vůli."/>
-        <text name="rms_inspection_hint_steering_knuckle_pivot_wear_stage4" text="Vůle čepu ohrožuje vedení kola."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage1" text="Při zatáčení kola reagují na volant s malým zpožděním."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage2" text="Volant se otáčí, ale kola reagují se znatelným zpožděním."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage3" text="Kola při zatáčení špatně reagují na volant."/>
-        <text name="rms_inspection_hint_steering_orbitrol_malfunction_stage4" text="Volant se otáčí, aniž by kola správně reagovala."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage1" text="Válec drží směr o trochu hůře."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage2" text="Řízení více vybočuje při pevném držení volantu."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage3" text="Válec nechává vozidlo zřetelně vybočovat."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_stage4" text="Řízení již neudrží směr: vybočování je silné."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage1" text="Na pístnici válce řízení se objevuje mírná stopa oleje."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage2" text="Těsnění pístnice válce řízení se rosí olejem."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage3" text="Válec řízení znatelně ztrácí olej přes těsnění pístnice."/>
-        <text name="rms_inspection_hint_steering_cylinder_leak_rod_seal_stage4" text="Hydraulický olej vytéká přes těsnění pístnice válce řízení."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage1" text="Pojezdová kladka nebo vodicí kolo se otáčí s mírným hlukem nebo neobvyklým odporem."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage2" text="Pojezdová kladka nebo vodicí kolo se otáčí obtížně a hlučí."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage3" text="Otáčení pojezdové kladky nebo vodicího kola klade značný odpor."/>
-        <text name="rms_inspection_hint_track_roller_bearing_wear_stage4" text="Pojezdová kladka nebo vodicí kolo je zadřené a brzdí pohyb pásu."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage2" text="Napnutí pásu se zdá být mírně nerovnoměrné."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage3" text="Pás se zdá být volný, s patrným nerovnoměrným napnutím."/>
-        <text name="rms_inspection_hint_track_tensioner_malfunction_stage4" text="Pás je viditelně prověšený a napnutí se zdá být vážně narušené."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage1" text="Prohlídka zjišťuje počínající opotřebení čepů a pouzder kloubů nakladače."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage2" text="Prohlídka zjišťuje znatelnou vůli čepů a pouzder kloubů nakladače."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage3" text="Prohlídka zjišťuje značnou vůli čepů a pouzder kloubů nakladače."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_stage4" text="Prohlídka zjišťuje velmi značnou vůli čepů a pouzder kloubů nakladače."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage1" text="Prohlídka zjišťuje počínající opotřebení čepů a pouzder stožáru."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage2" text="Prohlídka zjišťuje znatelnou vůli čepů a pouzder stožáru."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage3" text="Prohlídka zjišťuje značnou vůli čepů a pouzder stožáru."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_mast_stage4" text="Prohlídka zjišťuje velmi značnou vůli čepů a pouzder stožáru."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage1" text="Prohlídka zjišťuje počínající opotřebení čepů a pouzder výložníku."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage2" text="Prohlídka zjišťuje znatelnou vůli čepů a pouzder výložníku."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage3" text="Prohlídka zjišťuje značnou vůli čepů a pouzder výložníku."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_boom_stage4" text="Prohlídka zjišťuje velmi značnou vůli čepů a pouzder výložníku."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage1" text="Prohlídka zjišťuje počínající opotřebení čepů a pouzder frézovacího ramene."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage2" text="Prohlídka zjišťuje znatelnou vůli čepů a pouzder frézovacího ramene."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage3" text="Prohlídka zjišťuje značnou vůli čepů a pouzder frézovacího ramene."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_arm_stage4" text="Prohlídka zjišťuje velmi značnou vůli čepů a pouzder frézovacího ramene."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage1" text="Prohlídka zjišťuje počínající opotřebení čepů a pouzder ramene radlice."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage2" text="Prohlídka zjišťuje znatelnou vůli čepů a pouzder ramene radlice."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage3" text="Prohlídka zjišťuje značnou vůli čepů a pouzder ramene radlice."/>
-        <text name="rms_inspection_hint_loader_pivot_pin_wear_blade_stage4" text="Prohlídka zjišťuje velmi značnou vůli čepů a pouzder ramene radlice."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage1" text="Tlumič kabiny je mírně vlhký."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage2" text="Z tlumiče kabiny prosakuje olej."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage3" text="Tlumič kabiny vykazuje aktivní únik."/>
-        <text name="rms_inspection_hint_cab_suspension_damper_leak_stage4" text="Tlumič kabiny vykazuje velký únik a vyprázdnil se."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage3" text="V oblasti turbodmychadla jsou patrné mastné stopy a ztmavlé spoje."/>
-        <text name="rms_inspection_hint_turbocharger_malfunction_stage4" text="V oblasti turbodmychadla jsou viditelné silné mastné stopy, ztmavlé spoje a stopy sazí."/>
-        <text name="rms_inspection_hint_fluid_low" text="Pod značkou MIN: %s."/>
-        <text name="rms_inspection_hint_fluid_very_low" text="Velmi nízká hladina: %s."/>
-        <text name="rms_inspection_hint_fluid_top_up" text="Doplnit z kanystru, nebo u prodejce."/>
-        <text name="rms_inspection_hint_service_engine" text="Výměna motorového oleje je po termínu: opotřebovaný olej urychluje opotřebení motoru a vstřikování. Každá údržba jej vymění i s filtry."/>
-        <text name="rms_inspection_hint_service_transmission" text="Výměna převodového oleje je po termínu: opotřebovaný olej urychluje opotřebení všeho, co maže. Údržba doporučená v dílně jej vymění i s filtrem."/>
-        <text name="rms_inspection_hint_service_hydraulic" text="Výměna hydraulického oleje je po termínu: opotřebovaný olej urychluje opotřebení hydraulického systému. Údržba doporučená v dílně jej vymění i s filtrem."/>
-        <text name="rms_inspection_hint_service_coolant" text="Chladicí kapalinu je třeba vyměnit: opotřebovaná kapalina urychluje opotřebení chladicího systému. Údržba doporučená v dílně ji vymění."/>
-        <text name="rms_inspection_radiator" text="Chladič"/>
-        <text name="rms_inspection_air_filter" text="Vzduchový filtr"/>
-        <text name="rms_inspection_no_suspicious_symptoms" text="Nebyly zjištěny žádné podezřelé příznaky"/>
-        <text name="rms_inspection_ok" text="OK"/>
+        <text name="rms_footcheck_run_hold_to_start" text="Zkontrolovat (drž)"/>
+        <text name="rms_footcheck_run_progress" text="Probíhá kontrola před směnou"/>
+        <text name="rms_footcheck_run_cancelled" text="Kontrola před směnou zrušena"/>
+        <text name="rms_footcheck_run_engine_must_be_stopped" text="Před kontrolou vypni motor"/>
+        <text name="rms_footcheck_dialog_title" text="Kontrola před směnou"/>
+        <text name="rms_footcheck_section_fluids" text="Hladiny"/>
+        <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
+        <text name="rms_footcheck_section_field_care" text="Čištění a mazání"/>
+        <text name="rms_footcheck_section_additional" text="Poznámky"/>
+        <text name="rms_footcheck_verdict_ok_title" text="Připraveno k provozu"/>
+        <text name="rms_footcheck_verdict_ok_message" text="Není co hlásit, stroj může vyjet."/>
+        <text name="rms_footcheck_verdict_watch_title" text="Sledovat"/>
+        <text name="rms_footcheck_verdict_watch_message" text="Stroj může pracovat, ale uvedené body vyřeš ještě dnes."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="Stroj může pracovat. Dílna vymění vzduchový filtr od údržby %s."/>
+        <text name="rms_footcheck_verdict_stop_title" text="Nepoužívat"/>
+        <text name="rms_footcheck_verdict_stop_message" text="Nepracuj se strojem, dokud uvedené body nevyřešíš."/>
+        <text name="rms_footcheck_service_due_in" text="%s za %s"/>
+        <text name="rms_footcheck_service_overdue" text="%s: zpoždění %s"/>
+        <text name="rms_footcheck_status_slightly_low" text="Trochu nízká"/>
+        <text name="rms_footcheck_status_slightly_dirty" text="Trochu špinavý"/>
+        <text name="rms_footcheck_status_grease_due" text="Namazat"/>
+        <text name="rms_footcheck_status_low" text="Nízká"/>
+        <text name="rms_footcheck_status_very_low" text="Velmi nízká"/>
+        <text name="rms_footcheck_status_critically_low" text="Nutné doplnění"/>
+        <text name="rms_footcheck_status_critically_clogged" text="Téměř ucpaný"/>
+        <text name="rms_footcheck_status_dirty" text="Špinavý"/>
+        <text name="rms_footcheck_status_grease_late" text="Po termínu"/>
+        <text name="rms_footcheck_status_heavily_clogged" text="Velmi špinavý"/>
+        <text name="rms_footcheck_status_not_required" text="Nic k dělání"/>
+        <text name="rms_footcheck_status_change_overdue" text="Výměna po termínu"/>
+        <text name="rms_footcheck_status_change_long_overdue" text="Výměna dlouho po termínu"/>
+        <text name="rms_footcheck_status_replacement_due" text="Nutná výměna"/>
+        <text name="rms_footcheck_hint_coolant_leak_stage1" text="Ze spojů okruhu prosakuje trochu chladicí kapaliny a její hladina začíná klesat."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage2" text="Ze spojů okruhu kape chladicí kapalina a její hladina klesá."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage3" text="Ze spojů okruhu teče chladicí kapalina a její hladina rychle klesá."/>
+        <text name="rms_footcheck_hint_coolant_leak_stage4" text="Ze spojů okruhu teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Hladina chladicí kapaliny klesá bez viditelného úniku: kapalina odchází do válce prasklou vložkou."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Hladina chladicí kapaliny rychle klesá bez viditelného úniku: kapalina odchází do válce prasklou vložkou."/>
+        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Hladina chladicí kapaliny prudce klesá bez viditelného úniku: kapalina odchází do válce prasklou vložkou. Hrozí přehřátí."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage2" text="Z prasklé hlavy válců kape chladicí kapalina a její hladina klesá."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage3" text="Z prasklé hlavy válců teče chladicí kapalina a její hladina rychle klesá."/>
+        <text name="rms_footcheck_hint_cylinder_head_stage4" text="Z prasklé hlavy válců teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage2" text="Z těsnění hlavy válců kape chladicí kapalina a její hladina klesá."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage3" text="Z těsnění hlavy válců teče chladicí kapalina a její hladina rychle klesá."/>
+        <text name="rms_footcheck_hint_cylinder_head_gasket_stage4" text="Z těsnění hlavy válců teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage1" text="Z těsnění vodního čerpadla prosakuje trochu chladicí kapaliny a její hladina začíná klesat."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage2" text="Z těsnění vodního čerpadla kape chladicí kapalina a její hladina klesá."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage3" text="Z těsnění vodního čerpadla teče chladicí kapalina a její hladina rychle klesá."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_stage4" text="Z těsnění vodního čerpadla teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
+        <text name="rms_footcheck_hint_radiator_core_stage1" text="Z děravých trubek chladiče prosakuje trochu chladicí kapaliny a její hladina začíná klesat."/>
+        <text name="rms_footcheck_hint_radiator_core_stage2" text="Z děravých trubek chladiče kape chladicí kapalina a její hladina klesá."/>
+        <text name="rms_footcheck_hint_radiator_core_stage3" text="Z děravých trubek chladiče teče chladicí kapalina a její hladina rychle klesá."/>
+        <text name="rms_footcheck_hint_radiator_core_stage4" text="Z děravých trubek chladiče teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage2" text="Silné kabely baterie nebo jejich ukostření začínají oxidovat."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage3" text="Silné kabely baterie nebo jejich ukostření jsou zoxidované a špinavé."/>
+        <text name="rms_footcheck_hint_power_cable_connection_failure_stage4" text="Silné kabely baterie nebo jejich ukostření jsou rozežrané a jejich izolace je poškozená."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage1" text="Hydraulická hadice je trochu mastná."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage2" text="Z hydraulické hadice kape."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage3" text="Po hydraulické hadici teče olej."/>
+        <text name="rms_footcheck_hint_hydraulic_hose_external_leak_stage4" text="Hydraulická hadice praskla a všechno kolem je od oleje."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage1" text="Na chladiči je trochu prachu."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage2" text="Chladič je pokrytý prachem."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage3" text="Chladič pokrývá silná vrstva nečistot."/>
+        <text name="rms_footcheck_hint_radiator_clogging_stage4" text="Chladič je téměř ucpaný nečistotami: vzduch jím špatně prochází."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Vzduchový filtr je trochu špinavý."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Vzduchový filtr je špinavý."/>
+        <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Vzduchový filtr je plný prachu."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Vzduchový filtr je příliš zanesený: profouknutí už nestačí. Dílna ho vymění od údržby %s."/>
+        <text name="rms_footcheck_hint_unidentified" text="Jednu poruchu je ještě třeba zjistit: prohlídka nebo údržba v dílně ukáže, kterou."/>
+        <text name="rms_footcheck_hint_alternator_stage3" text="Alternátor se přehřál: některé jeho spoje zhnědly."/>
+        <text name="rms_footcheck_hint_alternator_stage4" text="Alternátor a jeho dráty jsou místy spálené."/>
+        <text name="rms_footcheck_hint_grease_due" text="Maznice k namazání: %d."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Kolem převodového ústrojí prosakuje trochu oleje."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Pod převodovým ústrojím kape olej."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Z převodového ústrojí teče olej."/>
+        <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Z převodového ústrojí teče olej proudem a pod strojem je louže."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Křížový kloub hřídele přední nápravy má trochu vůli."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Křížový kloub hřídele přední nápravy má vůli."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Křížový kloub hřídele přední nápravy má velkou vůli."/>
+        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Křížový kloub hřídele přední nápravy je zlomený."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Ložisko nápravy má trochu vůli."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Ložisko nápravy má vůli."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="V oleji nápravy jsou úlomky ložiska."/>
+        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Ložisko nápravy povolilo a poškodilo zuby kuželového soukolí."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="U výstupu vývodového hřídele prosakuje trochu oleje."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="U výstupu vývodového hřídele kape olej."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="U výstupu vývodového hřídele teče olej."/>
+        <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="U výstupu vývodového hřídele silně teče olej."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Lamely spojky vývodového hřídele se začínají lepit."/>
+        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Lamely spojky vývodového hřídele se lepí čím dál víc."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Při zkoušce stroj při brzdění lehce táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Brzdový pedál se propadá o něco víc než obvykle."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Při zkoušce stroj při brzdění zřetelně táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Brzdový pedál je měkký a propadá se příliš."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Při zkoušce stroj při brzdění silně táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Brzdový pedál se propadá téměř k podlaze."/>
+        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Při zkoušce stroj při brzdění stále silně táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Brzdový pedál se bez odporu propadá až k podlaze."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Přívěs dostává o něco menší brzdný účinek než stroj."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Přívěs dostává nejvýš polovinu svého brzdného účinku."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Přívěs dostává čím dál menší brzdný účinek."/>
+        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Přívěs už nedostává žádný brzdný účinek."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Svislý čep řízeného kola má trochu vůli."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Svislý čep řízeného kola má vůli."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Svislý čep řízeného kola má velkou vůli."/>
+        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Svislý čep řízeného kola je na odpis."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Kola sledují volant s malým zpožděním."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Kola sledují volant se zpožděním."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Kola sledují volant špatně."/>
+        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Kola sledují volant velmi špatně."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="S volantem drženým rovně stroj lehce táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="S volantem drženým rovně stroj zřetelně táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="S volantem drženým rovně stroj silně táhne na jednu stranu."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="S volantem drženým rovně stroj silně táhne na jednu stranu: válec řízení už nedrží."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Pístnice válce řízení je trochu mastná."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Z pístnice válce řízení kape olej."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Po pístnici válce řízení teče olej."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Po pístnici válce řízení teče olej proudem."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Kladka nebo vodicí kolo se točí trochu ztuha."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Kladka nebo vodicí kolo se točí ztuha."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Kladka nebo vodicí kolo se točí velmi ztuha."/>
+        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Kladka nebo vodicí kolo se zadřelo a blokuje pás."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Pás je trochu volný."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Pás je volný a visí mezi kladkami."/>
+        <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Pás visí velmi nízko a sotva drží."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Čepy nakladače mají trochu vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Čepy nakladače mají vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Čepy nakladače mají velkou vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Čepy nakladače jsou na odpis."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Čepy stožáru mají trochu vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Čepy stožáru mají vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Čepy stožáru mají velkou vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Čepy stožáru jsou na odpis."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Čepy výložníku mají trochu vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Čepy výložníku mají vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Čepy výložníku mají velkou vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Čepy výložníku jsou na odpis."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Čepy frézovacího ramene mají trochu vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Čepy frézovacího ramene mají vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Čepy frézovacího ramene mají velkou vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Čepy frézovacího ramene jsou na odpis."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Čepy ramene radlice mají trochu vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Čepy ramene radlice mají vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Čepy ramene radlice mají velkou vůli."/>
+        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Čepy ramene radlice jsou na odpis."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Tlumič kabiny je trochu mastný."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Z tlumiče kabiny kape."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Z tlumiče kabiny teče olej."/>
+        <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Z tlumiče kabiny vytekl všechen olej."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo a jeho hadice jsou mastné od oleje."/>
+        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo je pokryté olejem a sazemi."/>
+        <text name="rms_footcheck_hint_fluid_low" text="Pod značkou MIN: %s."/>
+        <text name="rms_footcheck_hint_fluid_very_low" text="Velmi nízká hladina: %s."/>
+        <text name="rms_footcheck_hint_fluid_top_up" text="Doplň z kanystru, nebo u prodejce."/>
+        <text name="rms_footcheck_hint_service_engine" text="Výměna motorového oleje je po termínu: starý olej rychleji opotřebovává motor a vstřikování. Provede ji každá údržba, i s filtry."/>
+        <text name="rms_footcheck_hint_service_transmission" text="Výměna převodového oleje je po termínu: starý olej rychleji opotřebovává všechno, co maže. Provede ji údržba doporučená v dílně, i s filtrem."/>
+        <text name="rms_footcheck_hint_service_hydraulic" text="Výměna hydraulického oleje je po termínu: starý olej rychleji opotřebovává okruh. Provede ji údržba doporučená v dílně, i s filtrem."/>
+        <text name="rms_footcheck_hint_service_coolant" text="Chladicí kapalinu je třeba vyměnit: stará rychleji opotřebovává chladicí okruh. Vymění ji údržba doporučená v dílně."/>
+        <text name="rms_footcheck_radiator" text="Chladič"/>
+        <text name="rms_footcheck_air_filter" text="Vzduchový filtr"/>
+        <text name="rms_footcheck_no_suspicious_symptoms" text="Nic neobvyklého"/>
+        <text name="rms_footcheck_ok" text="OK"/>
         <!-- In-Game Menu -->
-        <text name="rms_ingame_menu_title" text="Mechanický přehled"/>
-        <text name="rms_ingame_menu_section_active" text="Strojový park"/>
-        <text name="rms_ingame_menu_section_service" text="Zásahy"/>
-        <text name="rms_ingame_menu_section_other" text="Nesledované stroje"/>
-        <text name="rms_ingame_menu_header_cost" text="Celkové náklady"/>
-        <text name="rms_ingame_menu_header_interval" text="Interval"/>
-        <text name="rms_ingame_menu_header_leasing_price" text="Pronájem"/>
-        <text name="rms_ingame_menu_header_procedure" text="Úkon"/>
-        <text name="rms_ingame_menu_header_reason" text="Důvod vyřazení"/>
-        <text name="rms_ingame_menu_empty_other" text="Žádné nesledované stroje"/>
-        <text name="rms_ingame_menu_empty_active" text="Žádné sledované stroje"/>
-        <text name="rms_ingame_menu_empty_service" text="Žádný probíhající zásah"/>
-        <text name="rms_ingame_menu_reason_ungreased" text="Nic k mazání"/>
-        <text name="rms_ingame_menu_reason_unsupported" text="Nepodporováno"/>
-        <text name="rms_ingame_menu_reason_towed" text="Nářadí s vlastním motorem"/>
-        <text name="rms_ingame_menu_reason_auxiliary" text="Pomocný stroj"/>
-        <text name="rms_ingame_menu_reason_user" text="Ručně vyřazeno"/>
-        <text name="rms_ingame_menu_include" text="Zahrnout do RMS"/>
-        <text name="rms_ingame_menu_exclude" text="Vyřadit z RMS"/>
+        <text name="rms_page_title" text="Mechanický přehled"/>
+        <text name="rms_page_section_active" text="Strojový park"/>
+        <text name="rms_page_section_service" text="Zásahy"/>
+        <text name="rms_page_section_other" text="Nesledované stroje"/>
+        <text name="rms_page_header_cost" text="Celkové náklady"/>
+        <text name="rms_page_header_interval" text="Interval"/>
+        <text name="rms_page_header_leasing_price" text="Pronájem"/>
+        <text name="rms_page_header_procedure" text="Úkon"/>
+        <text name="rms_page_header_reason" text="Důvod vyřazení"/>
+        <text name="rms_page_empty_other" text="Žádné nesledované stroje"/>
+        <text name="rms_page_empty_active" text="Žádné sledované stroje"/>
+        <text name="rms_page_empty_service" text="Žádný probíhající zásah"/>
+        <text name="rms_page_reason_ungreased" text="Nic k mazání"/>
+        <text name="rms_page_reason_unsupported" text="Nepodporováno"/>
+        <text name="rms_page_reason_towed" text="Nářadí s vlastním motorem"/>
+        <text name="rms_page_reason_auxiliary" text="Pomocný stroj"/>
+        <text name="rms_page_reason_user" text="Ručně vyřazeno"/>
+        <text name="rms_page_include" text="Zahrnout do RMS"/>
+        <text name="rms_page_exclude" text="Vyřadit z RMS"/>
         <text name="rms_fleet_all" text="Všechny stroje"/>
         <text name="rms_fleet_all_untracked" text="Všechny nesledované stroje"/>
         <text name="rms_fleet_sort_by" text="Řadit podle"/>
@@ -961,16 +961,16 @@
         <text name="rms_fleet_wear_extra" text="opotřebení navíc"/>
         <text name="rms_fleet_wear_repair" text="Oprava v dílně včetně mazání"/>
         <!-- Sell Dialog -->
-        <text name="rms_sell_dialog_title" text="Vrácení vozidla"/>
-        <text name="rms_sell_dialog_section_vehicle" text="Vozidlo"/>
-        <text name="rms_sell_dialog_section_penalties" text="Sankce za vrácení"/>
-        <text name="rms_sell_dialog_total" text="Celkem"/>
-        <text name="rms_sell_dialog_overdue_maintenance_penalty" text="Údržba po termínu"/>
-        <text name="rms_sell_dialog_repair_penalty" text="Oprava"/>
-        <text name="rms_sell_dialog_washing_penalty" text="Mytí"/>
-        <text name="rms_sell_dialog_deposit_refund" text="Vrácená kauce"/>
+        <text name="rms_leasereturn_title" text="Vrácení pronajatého stroje"/>
+        <text name="rms_leasereturn_section_vehicle" text="Stroj"/>
+        <text name="rms_leasereturn_section_penalties" text="Sankce za vrácení"/>
+        <text name="rms_leasereturn_total" text="Celkem"/>
+        <text name="rms_leasereturn_overdue_maintenance_penalty" text="Zmeškaná údržba"/>
+        <text name="rms_leasereturn_repair_penalty" text="Oprava"/>
+        <text name="rms_leasereturn_washing_penalty" text="Mytí"/>
+        <text name="rms_leasereturn_deposit_refund" text="Vrácená kauce"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="S Realistic Mechanical Systems se tvoje stroje opotřebovávají a porouchávají jako skutečné. Ke hraní bez neustálých poruch stačí tři pravidla:&#10;&#10;1. Prováděj údržbu včas. Mechanický přehled v herním menu ukazuje další údržbu každého stroje.&#10;2. Připravuj své stroje každý den. Podržením %s u stroje ho zkontroluješ: hladiny kapalin, chladič, vzduchový filtr, mazání. Chladič a vzduchový filtr čisti ofukovací pistolí a stroje promaž mazacím lisem. Také tvoje nářadí a přívěsy je třeba mazat: Mechanický přehled ukazuje ty, na které přišla řada. Ofukovací pistoli, mazací lis, kartuše s mazivem a diagnostický vozík s volitelným diagnostickým zařízením najdeš v obchodě v kategorii Údržba.&#10;3. Šetři své stroje: přetížení, přehřátí, práce se studeným motorem a prokluz kol je opotřebovávají.&#10;&#10;Pokud je pro tebe hra příliš těžká, prodluž Životnost vozidla a Rozestupy údržby na kartě NASTAVENÍ RMS v Mechanickém přehledu."/>
+        <text name="rms_welcome_message" text="S Realistic Mechanical Systems se tvoje stroje opotřebovávají a porouchávají jako skutečné. Ke hraní bez neustálých poruch stačí tři pravidla:&#10;&#10;1. Prováděj údržbu včas. Mechanický přehled v herním menu ukazuje další údržbu každého stroje.&#10;2. Připravuj své stroje každý den. Podržením %s u stroje ho zkontroluješ: hladiny kapalin, chladič, vzduchový filtr, mazání. Chladič a vzduchový filtr čisti ofukovací pistolí a stroje promaž mazacím lisem. Také tvoje nářadí a přívěsy je třeba mazat: Mechanický přehled ukazuje ty, na které přišla řada. Ofukovací pistoli, mazací lis, kartuše s mazivem a diagnostický vozík s volitelným diagnostickým zařízením najdeš v obchodě v kategorii Údržba.&#10;3. Šetři své stroje: přetížení, přehřátí, práce se studeným motorem a prokluz kol je opotřebovávají.&#10;&#10;Pokud je pro tebe hra příliš těžká, prodluž Dlouhověkost stroje a Rozestupy údržby na kartě NASTAVENÍ RMS v Mechanickém přehledu."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Diagnostický vozík"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>
@@ -1246,8 +1246,8 @@
         <text name="rms_diagnostic_log_codes" text="Načtené kódy"/>
         <text name="rms_charger_start" text="Připojit nabíječku"/>
         <text name="rms_charger_disconnect" text="Odpojit nabíječku"/>
-        <text name="rms_charger_select" text="Vyberte vozidlo k připojení."/>
-        <text name="rms_charger_no_vehicle" text="Žádné vhodné vozidlo do 4 m. Musí patřit tvé farmě, stát na místě a mít vypnutý motor."/>
+        <text name="rms_charger_select" text="Vyber stroj k zapojení."/>
+        <text name="rms_charger_no_vehicle" text="Žádný stroj k zapojení do 4 m. Musí patřit tvé farmě, stát a mít vypnutý motor."/>
         <text name="rms_charger_idle" text="K dispozici"/>
         <text name="rms_charger_charging" text="Probíhá nabíjení"/>
         <text name="rms_charger_full" text="Baterie nabitá"/>
@@ -1258,15 +1258,15 @@
         <text name="rms_charger_voltage" text="Napětí"/>
         <text name="rms_charger_current" text="Dodávaný proud"/>
         <text name="rms_charger_consumers" text="Vypni světla a příslušenství."/>
-        <text name="rms_charger_error_unavailable" text="Vozidlo chybí nebo není podporováno."/>
-        <text name="rms_charger_error_access" text="Vozidlo patří jiné farmě."/>
+        <text name="rms_charger_error_unavailable" text="Stroj chybí nebo není podporován."/>
+        <text name="rms_charger_error_access" text="Tento stroj patří jiné farmě."/>
         <text name="rms_charger_error_distance" text="Přesuň nabíječku do vzdálenosti 4 m."/>
         <text name="rms_charger_error_motor" text="Před připojením nabíječky vypni motor."/>
-        <text name="rms_charger_error_moving" text="Vozidlo se pohybuje."/>
+        <text name="rms_charger_error_moving" text="Stroj se ještě pohybuje."/>
         <text name="rms_charger_error_service" text="V dílně probíhá úkon."/>
         <text name="rms_charger_error_cables" text="Odpoj startovací kabely."/>
         <text name="rms_charger_error_voltage" text="Pomoc při startování funguje jen při 12 V."/>
-        <text name="rms_charger_error_busy" text="Nabíječka je již připojena."/>
+        <text name="rms_charger_error_busy" text="Nabíječka je už zapojena."/>
         <text name="rms_charger_error_full" text="Tato baterie je již nabitá."/>
         <text name="rms_charger_error_player_distance" text="Přistup k nabíječce pěšky."/>
         <text name="rms_charger_mode_start" text="Podpořit startování"/>
@@ -1281,7 +1281,7 @@
         <!-- Isolator and codes -->
         <text name="rms_battery_isolator_cut" text="Odpojit baterii"/>
         <text name="rms_battery_isolator_restore" text="Připojit baterii"/>
-        <text name="rms_battery_isolator_open" text="Baterie je odpojena. Připoj ji odpojovačem baterie, pěšky čelem k vozidlu."/>
+        <text name="rms_battery_isolator_open" text="Baterie je odpojena. Připoj ji odpojovačem baterie, pěšky čelem ke stroji."/>
         <text name="rms_battery_isolator_engine_running" text="Před použitím odpojovače baterie vypni motor."/>
         <text name="rms_battery_isolator_info" text="Baterie odpojena"/>
         <text name="rms_diagnostic_spn_4217" text="Elektromagnetický ventil řazení"/>

@@ -1,12 +1,12 @@
 <handTools>
     <types>
-        <type name="greaseGun" parent="base" xmlFile="objects/greaseGun/greaseGun.xml">
+        <type name="greaseGun" parent="base">
             <specialization name="rmsGreaseGun"/>
         </type>
-        <type name="airBlower" parent="base" xmlFile="objects/airBlower/airBlower.xml">
+        <type name="airBlower" parent="base">
             <specialization name="rmsAirBlower"/>
         </type>
-        <type name="jumperCables" parent="base" xmlFile="objects/jumperCables/jumperCables.xml">
+        <type name="jumperCables" parent="base">
             <specialization name="rmsJumperCables"/>
         </type>
         <type name="rmsFluidCanister" parent="base">

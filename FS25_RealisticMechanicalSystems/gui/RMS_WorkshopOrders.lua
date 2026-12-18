@@ -4,9 +4,9 @@
 RMS_WorkshopOrders = {}
 
 local LEVEL_FLUIDS = {
-    { circuit = "engineOil", nameKey = "rms_fluid_hud_engineOil" },
-    { circuit = "transmissionOil", nameKey = "rms_fluid_circuit_transmissionOil" },
-    { circuit = "hydraulicFluid", nameKey = "rms_fluid_circuit_hydraulicFluid" },
+    { circuit = "crankcaseOil", nameKey = "rms_fluid_hud_crankcaseOil" },
+    { circuit = "gearboxOil", nameKey = "rms_fluid_circuit_gearboxOil" },
+    { circuit = "hydraulicOil", nameKey = "rms_fluid_circuit_hydraulicOil" },
     { circuit = "coolant", nameKey = "rms_fluid_hud_coolant" }
 }
 
@@ -35,7 +35,7 @@ end
 -- @param string circuit fluid circuit
 -- @return string? text name of the circuit, nil for a circuit without a level row
 local function getOilName(vehicle, circuit)
-    if circuit == "transmissionOil" and RMS_Fluids.getSumpCircuit(vehicle, "hydraulicFluid") == "transmissionOil" then
+    if circuit == "gearboxOil" and RMS_Fluids.getSumpCircuit(vehicle, "hydraulicOil") == "gearboxOil" then
         return g_i18n:getText("rms_fluid_hud_transmissionHydraulic")
     end
     for _, fluid in ipairs(LEVEL_FLUIDS) do
@@ -51,9 +51,9 @@ end
 -- @return string text interval, empty without a clock
 local function getIntervalText(vehicle, circuit)
     for _, clock in ipairs(vehicle:getServiceClocks()) do
-        if RMS_Utils.getKeyByValue(clock.circuits, circuit) ~= nil then
+        if RMS_Utils.getEnumKey(clock.circuits, circuit) ~= nil then
             local _, interval = vehicle:getServiceClockHours(clock)
-            return string.format(g_i18n:getText("rms_ws_levels_interval"),
+            return string.format(g_i18n:getText("rms_garage_levels_interval"),
                 RMS_Utils.formatServiceDeadline({ interval = interval, months = clock.months }, true))
         end
     end
@@ -70,11 +70,11 @@ local function getFrequencyText(vehicle, level, lightest)
     local ratio = interval / vehicle:getMaintenanceLevelInterval(lightest)
     local count = math.floor(ratio + 0.5)
     if math.abs(ratio - count) > 0.01 then
-        return string.format(g_i18n:getText("rms_ws_levels_interval"), RMS_Utils.formatHours(interval))
+        return string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatHours(interval))
     elseif count <= 1 then
-        return g_i18n:getText("rms_ws_levels_every_service")
+        return g_i18n:getText("rms_garage_levels_every_service")
     end
-    return string.format(g_i18n:getText("rms_ws_levels_one_service_in"), count)
+    return string.format(g_i18n:getText("rms_garage_levels_one_service_in"), count)
 end
 
 ---Returns the text keys of the filters a maintenance changes, nil without any
@@ -82,7 +82,7 @@ end
 -- @return string? detailKey l10n key of the filters changed
 -- @return string? newKey l10n key of the cell
 local function getFiltersKeys(vehicle)
-    local hasEngine = not vehicle.spec_RealisticMechanicalSystems.isElectricVehicle
+    local hasEngine = not vehicle.spec_RealisticMechanicalSystems.isElectricMachine
     local hasHydraulic = RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown("HYDRAULIC_FILTER_CLOGGING"))
     local hasTransmission = RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown("TRANSMISSION_FILTER_CLOGGING"))
     if not hasEngine and not hasHydraulic then
@@ -90,13 +90,13 @@ local function getFiltersKeys(vehicle)
     end
     local detailKey
     if not hasEngine then
-        detailKey = "rms_ws_levels_filters_hydraulic"
+        detailKey = "rms_garage_levels_filters_hydraulic"
     elseif hasHydraulic then
-        detailKey = hasTransmission and "rms_ws_levels_filters_all_transmission" or "rms_ws_levels_filters_all"
+        detailKey = hasTransmission and "rms_garage_levels_filters_all_transmission" or "rms_garage_levels_filters_all"
     else
-        detailKey = hasTransmission and "rms_ws_levels_filters_engine_transmission" or "rms_ws_levels_filters_engine"
+        detailKey = hasTransmission and "rms_garage_levels_filters_engine_transmission" or "rms_garage_levels_filters_engine"
     end
-    return detailKey, hasEngine and "rms_ws_levels_new_plural" or "rms_ws_levels_new"
+    return detailKey, hasEngine and "rms_garage_levels_new_plural" or "rms_garage_levels_new"
 end
 
 ---Returns the maintenance level changing the AdBlue filter, nil without one
@@ -105,7 +105,7 @@ end
 local function getAdBlueFilterLevel(vehicle)
     local filter = RMS_Consumables.getFilterOfBreakdown("ADBLUE_FILTER_CLOGGING")
     if RMS_Consumables.getHasFilter(vehicle, filter) then
-        return RealisticMechanicalSystems.MAINTENANCE_TYPES[filter.maintenanceType]
+        return RealisticMechanicalSystems.MAINTENANCE_LEVELS[filter.maintenanceLevel]
     end
     return nil
 end
@@ -117,21 +117,21 @@ end
 function RMS_WorkshopOrders.getFittedFilters(vehicle, level)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local names = {}
-    if not spec.isElectricVehicle then
-        table.insert(names, g_i18n:getText("rms_ws_quote_oil_filter"))
-        table.insert(names, g_i18n:getText("rms_breakdowns_part_fuel_filter"))
+    if not spec.isElectricMachine then
+        table.insert(names, g_i18n:getText("rms_garage_quote_oil_filter"))
+        table.insert(names, g_i18n:getText("rms_fault_part_fuel_filter"))
     end
-    for _, entry in ipairs({ { "HYDRAULIC_FILTER_CLOGGING", "rms_breakdowns_part_hydraulic_filter" },
-        { "TRANSMISSION_FILTER_CLOGGING", "rms_breakdowns_part_transmission_filter" } }) do
+    for _, entry in ipairs({ { "HYDRAULIC_FILTER_CLOGGING", "rms_fault_part_hydraulic_filter" },
+        { "TRANSMISSION_FILTER_CLOGGING", "rms_fault_part_transmission_filter" } }) do
         if RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown(entry[1])) then
             table.insert(names, g_i18n:getText(entry[2]))
         end
     end
     if getAdBlueFilterLevel(vehicle) == level then
-        table.insert(names, g_i18n:getText("rms_breakdowns_part_adblue_filter"))
+        table.insert(names, g_i18n:getText("rms_fault_part_adblue_filter"))
     end
-    if not spec.isElectricVehicle and spec.isVehicleNeedBlowOut and RealisticMechanicalSystems.getMaintenanceRenewsAirFilter(level) then
-        table.insert(names, g_i18n:getText("rms_inspection_air_filter"))
+    if not spec.isElectricMachine and spec.blowOutApplies and RealisticMechanicalSystems.getMaintenanceRenewsAirFilter(level) then
+        table.insert(names, g_i18n:getText("rms_footcheck_air_filter"))
     end
     return names
 end
@@ -146,36 +146,36 @@ local function getInspectionRows(vehicle)
     -- @return boolean hasReport true when it gives a report
     -- @return boolean isComplete true when the report is complete
     local function report(inspectionType)
-        local entry = { type = R.STATUS.INSPECTION, optionOne = inspectionType, isCompleted = true }
-        local hasReport = R.getIsLogEntryHasReport(entry)
-        return hasReport, hasReport and R.getIsCompleteReport(entry)
+        local entry = { type = R.STATUS.INSPECTION, firstChoice = inspectionType, isCompleted = true }
+        local hasReport = R.getHasReport(entry)
+        return hasReport, hasReport and R.getIsFullReport(entry)
     end
     local hasControllers = RMS_DiagnosticTool.getHasControllers(vehicle)
     return {
-        { name = "rms_ws_inspection_mechanical", detail = "rms_ws_inspection_mechanical_detail",
+        { name = "rms_garage_inspection_mechanical", detail = "rms_garage_inspection_mechanical_detail",
             getCell = function(choice) return shareCell(R.getInspectionDetectionShare(choice, false)) end },
-        { name = hasControllers and "rms_ws_inspection_electronic" or "rms_ws_inspection_electrical",
-            detail = hasControllers and "rms_ws_inspection_electronic_detail" or "rms_ws_inspection_electrical_detail",
+        { name = hasControllers and "rms_garage_inspection_electronic" or "rms_garage_inspection_electrical",
+            detail = hasControllers and "rms_garage_inspection_electronic_detail" or "rms_garage_inspection_electrical_detail",
             getCell = function(choice) return shareCell(R.getInspectionDetectionShare(choice, true)) end },
-        { name = "rms_ws_inspection_dormant", detail = "rms_ws_inspection_dormant_detail",
+        { name = "rms_garage_inspection_dormant", detail = "rms_garage_inspection_dormant_detail",
             getCell = function(choice)
                 return shareCell(R.getInspectionFindsDormant(choice) and R.getInspectionDetectionShare(choice, false) or 0)
             end },
-        { name = "rms_ws_inspection_report", detail = "rms_ws_inspection_report_detail",
+        { name = "rms_garage_inspection_report", detail = "rms_garage_inspection_report_detail",
             getCell = function(choice)
                 local hasReport, isMeasured = report(choice)
                 if isMeasured then
-                    return g_i18n:getText("rms_ws_inspection_measures"), 2
+                    return g_i18n:getText("rms_garage_inspection_measures"), 2
                 elseif hasReport then
-                    return g_i18n:getText("rms_ws_inspection_ratings"), 1
+                    return g_i18n:getText("rms_garage_inspection_ratings"), 1
                 end
                 return "-", 0
             end },
-        { name = "rms_report_breakdown_risk_title", detail = "rms_ws_inspection_risk_detail",
+        { name = "rms_sheet_breakdown_risk_title", detail = "rms_garage_inspection_risk_detail",
             getCell = function(choice)
                 local _, isMeasured = report(choice)
                 if isMeasured then
-                    return g_i18n:getText("rms_ws_inspection_assessed"), 2
+                    return g_i18n:getText("rms_garage_inspection_assessed"), 2
                 end
                 return "-", 0
             end }
@@ -201,34 +201,34 @@ function RMS_WorkshopOrders.getMaintenanceRows(vehicle)
                 icon = RMS_Fluids.CIRCUITS[fluid.circuit].icon, circuit = fluid.circuit,
                 getCell = function(level)
                     if RMS_Fluids.getMaintenanceMode(level, fluid.circuit) == "replace" then
-                        return g_i18n:getText("rms_ws_levels_drain"), 2
+                        return g_i18n:getText("rms_garage_levels_drain"), 2
                     end
-                    return g_i18n:getText("rms_ws_levels_top_up"), 1
+                    return g_i18n:getText("rms_garage_levels_top_up"), 1
                 end })
         end
     end
-    if not spec.isElectricVehicle and spec.isVehicleNeedBlowOut then
-        table.insert(rows, { name = "rms_inspection_air_filter", detailText = "", icon = "rms_workshopFluidIconAirFilter",
+    if not spec.isElectricMachine and spec.blowOutApplies then
+        table.insert(rows, { name = "rms_footcheck_air_filter", detailText = "", icon = "rms_workshopFluidIconAirFilter",
             getCell = function(level)
                 if R.getMaintenanceRenewsAirFilter(level) then
-                    return g_i18n:getText("rms_ws_levels_new"), 2
+                    return g_i18n:getText("rms_garage_levels_new"), 2
                 end
-                return g_i18n:getText("rms_ws_levels_blown"), 1
+                return g_i18n:getText("rms_garage_levels_blown"), 1
             end })
     end
     local detailKey, newKey = getFiltersKeys(vehicle)
     if detailKey ~= nil then
         local adBlueLevel = getAdBlueFilterLevel(vehicle)
-        table.insert(rows, { name = "rms_ws_levels_filters", detail = detailKey, icon = "rms_workshopFluidIconFilters",
+        table.insert(rows, { name = "rms_garage_levels_filters", detail = detailKey, icon = "rms_workshopFluidIconFilters",
             getCell = function(level)
-                return g_i18n:getText(level == adBlueLevel and "rms_ws_levels_new_adblue" or newKey), 2
+                return g_i18n:getText(level == adBlueLevel and "rms_garage_levels_new_adblue" or newKey), 2
             end })
     end
     if #R.getMajorServiceSystems(vehicle) > 0 then
-        table.insert(rows, { name = "rms_ws_levels_checks", detail = "rms_ws_levels_checks_detail", icon = "rms_workshopFluidIconAdjustments",
+        table.insert(rows, { name = "rms_garage_levels_checks", detail = "rms_garage_levels_checks_detail", icon = "rms_workshopFluidIconAdjustments",
             getCell = function(level)
-                if level == R.MAINTENANCE_TYPES.PREVENTIVE then
-                    return g_i18n:getText("rms_ws_levels_checks_done"), 2
+                if level == R.MAINTENANCE_LEVELS.PREVENTIVE then
+                    return g_i18n:getText("rms_garage_levels_checks_done"), 2
                 end
                 return "-", 0
             end })
@@ -242,26 +242,26 @@ end
 -- @return table rows rows of the order table
 local function getLevelRows(vehicle, _, _, readsCodes)
     local rows = RMS_WorkshopOrders.getMaintenanceRows(vehicle)
-    local cell, detail, level = "rms_ws_levels_visual_circuits", "rms_ws_levels_fault_search_circuits_detail", 2
+    local cell, detail, level = "rms_garage_levels_visual_circuits", "rms_garage_levels_fault_search_circuits_detail", 2
     if RMS_DiagnosticTool.getHasControllers(vehicle) then
         if readsCodes then
-            cell, detail = "rms_ws_levels_visual_codes", "rms_ws_levels_fault_search_detail"
+            cell, detail = "rms_garage_levels_visual_codes", "rms_garage_levels_fault_search_detail"
         else
-            cell, detail, level = "rms_ws_levels_visual", "rms_ws_levels_fault_search_no_tool_detail", 1
+            cell, detail, level = "rms_garage_levels_visual", "rms_garage_levels_fault_search_no_tool_detail", 1
         end
     end
-    table.insert(rows, { name = "rms_ws_levels_fault_search", icon = "rms_workshopLevelIconFaultSearch", detail = detail,
+    table.insert(rows, { name = "rms_garage_levels_fault_search", icon = "rms_workshopLevelIconFaultSearch", detail = detail,
         getCell = function() return g_i18n:getText(cell), level end })
     return rows
 end
 
 ---Counts the parts a thorough repair adds to the standard one
 -- @param table vehicle vehicle
--- @param string workshopType workshop
+-- @param string workshopKind workshop
 -- @return integer count number of parts added
-function RMS_WorkshopOrders.getThoroughAddedCount(vehicle, workshopType)
+function RMS_WorkshopOrders.getThoroughAddedCount(vehicle, workshopKind)
     local R, count = RealisticMechanicalSystems, 0
-    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_TYPES.HIGH, R.PART_TYPES.OEM, workshopType)) do
+    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_METHODS.HIGH, R.PART_QUALITIES.OEM, workshopKind)) do
         count = count + #line.kitParts + #line.wornParts
     end
     return count
@@ -272,8 +272,8 @@ end
 -- @return boolean fitsParts true when it fits some
 function RMS_WorkshopOrders.getRepairFitsParts(vehicle)
     local R = RealisticMechanicalSystems
-    for id in pairs(vehicle:getActiveBreakdowns()) do
-        if RMS_Breakdowns.BreakdownRegistry[id].isPartFault and R.getIsPickedForRepair(vehicle, id, R.REPAIR_TYPES.MEDIUM) then
+    for id in pairs(vehicle:getMachineFaults()) do
+        if RMS_Breakdowns.DEFINITIONS[id].isPartFault and R.getIsPickedForRepair(vehicle, id, R.REPAIR_METHODS.MEDIUM) then
             return true
         end
     end
@@ -282,14 +282,14 @@ end
 
 ---Returns the table rows of the repair order
 -- @param table vehicle vehicle
--- @param string workshopType workshop
+-- @param string workshopKind workshop
 -- @return table rows rows of the order table
-local function getRepairRows(vehicle, workshopType)
+local function getRepairRows(vehicle, workshopKind)
     local R = RealisticMechanicalSystems
-    local REPAIR = R.REPAIR_TYPES
-    local isCovered = vehicle:isWarrantyRepairCovered(workshopType)
+    local REPAIR = R.REPAIR_METHODS
+    local isCovered = vehicle:getIsWarrantyCovered(workshopKind)
     local picked, running = 0, 0
-    for id in pairs(vehicle:getActiveBreakdowns()) do
+    for id in pairs(vehicle:getMachineFaults()) do
         picked = picked + (R.getIsPickedForRepair(vehicle, id, REPAIR.MEDIUM) and 1 or 0)
         running = running + (R.getIsPickedForRepair(vehicle, id, REPAIR.LOW) and 1 or 0)
     end
@@ -307,34 +307,34 @@ local function getRepairRows(vehicle, workshopType)
     end
     local rows = {}
     if running < picked then
-        table.insert(rows, { name = "rms_ws_repair_row_faults", detail = "rms_ws_repair_row_faults_detail",
+        table.insert(rows, { name = "rms_garage_repair_row_faults", detail = "rms_garage_repair_row_faults_detail",
             getCell = function(method)
                 if method ~= REPAIR.LOW then
-                    return g_i18n:getText("rms_ws_repair_faults_all"), 2
+                    return g_i18n:getText("rms_garage_repair_faults_all"), 2
                 end
-                return string.format(g_i18n:getText("rms_ws_table_count"), running, picked), 1
+                return string.format(g_i18n:getText("rms_garage_table_count"), running, picked), 1
             end })
     end
-    table.insert(rows, { name = "rms_ws_repair_row_fault", detail = "rms_ws_repair_row_fault_detail",
+    table.insert(rows, { name = "rms_garage_repair_row_fault", detail = "rms_garage_repair_row_fault_detail",
         getCell = function(method)
             if method == REPAIR.LOW then
-                return g_i18n:getText("rms_ws_repair_fault_returns"), 1
+                return g_i18n:getText("rms_garage_repair_fault_returns"), 1
             end
-            return g_i18n:getText("rms_ws_repair_fault_removed"), 2
+            return g_i18n:getText("rms_garage_repair_fault_removed"), 2
         end })
-    table.insert(rows, { name = "rms_ws_repair_row_part", detail = "rms_ws_repair_row_part_detail", getCell = replaces("rms_ws_repair_part_replaced") })
-    local added = RMS_WorkshopOrders.getThoroughAddedCount(vehicle, workshopType)
-    table.insert(rows, { name = "rms_ws_repair_row_around", detail = "rms_ws_repair_row_around_detail",
+    table.insert(rows, { name = "rms_garage_repair_row_part", detail = "rms_garage_repair_row_part_detail", getCell = replaces("rms_garage_repair_part_replaced") })
+    local added = RMS_WorkshopOrders.getThoroughAddedCount(vehicle, workshopKind)
+    table.insert(rows, { name = "rms_garage_repair_row_around", detail = "rms_garage_repair_row_around_detail",
         getCell = function(method)
             if method ~= REPAIR.HIGH then
                 return "-", 0
             elseif added == 0 then
-                return g_i18n:getText("rms_ws_repair_around_none"), 1
+                return g_i18n:getText("rms_garage_repair_around_none"), 1
             end
-            return string.format(g_i18n:getText("rms_ws_repair_around_count"), added), 2
+            return string.format(g_i18n:getText("rms_garage_repair_around_count"), added), 2
         end })
-    table.insert(rows, { name = "rms_ws_repair_row_quality", detail = "rms_ws_repair_row_quality_detail",
-        getCell = replaces(isCovered and RealisticMechanicalSystems.PART_TYPES.OEM or "rms_ws_repair_quality_choice") })
+    table.insert(rows, { name = "rms_garage_repair_row_quality", detail = "rms_garage_repair_row_quality_detail",
+        getCell = replaces(isCovered and RealisticMechanicalSystems.PART_QUALITIES.OEM or "rms_garage_repair_quality_choice") })
     return rows
 end
 
@@ -343,68 +343,68 @@ end
 -- @param string? systems systems of an overhaul of some, joined by commas
 -- @return table rows rows of the order table
 local function getOverhaulRows(vehicle, systems)
-    local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_TYPES
+    local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_EXTENTS
     local systemKeys, hasPartialOil = {}, false
     for _, name in ipairs(RMS_Utils.getOverhaulSystemNames(systems)) do
-        local systemKey = RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, name)
-        local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[systemKey]
-        systemKeys[systemKey] = true
+        local systemId = RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, name)
+        local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[systemId]
+        systemKeys[systemId] = true
         hasPartialOil = hasPartialOil or circuit ~= nil and RMS_Fluids.getCapacity(vehicle, circuit) > 0
     end
     local rows = {
-        { name = "rms_ws_overhaul_row_systems", detail = "rms_ws_overhaul_row_systems_detail",
+        { name = "rms_garage_overhaul_row_systems", detail = "rms_garage_overhaul_row_systems_detail",
             getCell = function(extent)
                 if extent == OVERHAUL.PARTIAL then
-                    return g_i18n:getText("rms_ws_overhaul_systems_one"), 1
+                    return g_i18n:getText("rms_garage_overhaul_systems_one"), 1
                 end
-                return g_i18n:getText("rms_ws_overhaul_systems_all"), 2
+                return g_i18n:getText("rms_garage_overhaul_systems_all"), 2
             end },
-        { name = "rms_ws_overhaul_row_condition", detail = "rms_ws_overhaul_row_condition_detail",
+        { name = "rms_garage_overhaul_row_condition", detail = "rms_garage_overhaul_row_condition_detail",
             getCell = function() return shareCell(1) end },
-        { name = "rms_ws_overhaul_row_faults", detail = "rms_ws_overhaul_row_faults_detail", getCell = every("rms_ws_overhaul_faults_repaired") },
-        { name = "rms_ws_overhaul_row_fluids", detail = "rms_ws_overhaul_row_fluids_detail",
+        { name = "rms_garage_overhaul_row_faults", detail = "rms_garage_overhaul_row_faults_detail", getCell = every("rms_garage_overhaul_faults_repaired") },
+        { name = "rms_garage_overhaul_row_fluids", detail = "rms_garage_overhaul_row_fluids_detail",
             getCell = function(extent)
                 if extent ~= OVERHAUL.PARTIAL then
-                    return g_i18n:getText("rms_ws_overhaul_fluids_all"), 2
+                    return g_i18n:getText("rms_garage_overhaul_fluids_all"), 2
                 elseif not hasPartialOil then
                     return "-", 0
                 end
-                return g_i18n:getText("rms_ws_overhaul_fluids_own"), 1
+                return g_i18n:getText("rms_garage_overhaul_fluids_own"), 1
             end }
     }
-    local hasFuel = RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown("FUEL_FILTER_CLOGGING"))
+    local hasFuel = RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown("FUEL_FILTER_PLUGGED"))
     local hasHydraulic = RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown("HYDRAULIC_FILTER_CLOGGING"))
     local hasTransmission = RMS_Consumables.getHasFilter(vehicle, RMS_Consumables.getFilterOfBreakdown("TRANSMISSION_FILTER_CLOGGING"))
     if hasFuel or hasHydraulic then
         local detailKey
         if not hasFuel then
-            detailKey = "rms_ws_levels_filters_hydraulic"
+            detailKey = "rms_garage_levels_filters_hydraulic"
         elseif hasHydraulic then
-            detailKey = hasTransmission and "rms_ws_overhaul_filters_both_transmission" or "rms_ws_overhaul_filters_both"
+            detailKey = hasTransmission and "rms_garage_overhaul_filters_both_transmission" or "rms_garage_overhaul_filters_both"
         else
-            detailKey = hasTransmission and "rms_ws_overhaul_filters_fuel_transmission" or "rms_ws_overhaul_filters_fuel"
+            detailKey = hasTransmission and "rms_garage_overhaul_filters_fuel_transmission" or "rms_garage_overhaul_filters_fuel"
         end
-        local cellKey = "rms_ws_levels_new"
+        local cellKey = "rms_garage_levels_new"
         if getAdBlueFilterLevel(vehicle) ~= nil then
-            cellKey = "rms_ws_levels_new_adblue"
+            cellKey = "rms_garage_levels_new_adblue"
         elseif hasFuel and (hasHydraulic or hasTransmission) then
-            cellKey = "rms_ws_levels_new_plural"
+            cellKey = "rms_garage_levels_new_plural"
         end
         local hasPartialFilter = false
         for _, filter in ipairs(RMS_Consumables.FILTERS) do
-            hasPartialFilter = hasPartialFilter or systemKeys[filter.systemKey] and RMS_Consumables.getHasFilter(vehicle, filter)
+            hasPartialFilter = hasPartialFilter or systemKeys[filter.systemId] and RMS_Consumables.getHasFilter(vehicle, filter)
         end
-        table.insert(rows, { name = "rms_ws_levels_filters", detail = detailKey,
+        table.insert(rows, { name = "rms_garage_levels_filters", detail = detailKey,
             getCell = function(extent)
                 if extent ~= OVERHAUL.PARTIAL then
                     return g_i18n:getText(cellKey), 2
                 elseif not hasPartialFilter then
                     return "-", 0
                 end
-                return g_i18n:getText("rms_ws_overhaul_fluids_own"), 1
+                return g_i18n:getText("rms_garage_overhaul_fluids_own"), 1
             end })
     end
-    table.insert(rows, { name = "rms_ws_inspection_report", detail = "rms_ws_inspection_report_detail", getCell = every("rms_ws_inspection_measures") })
+    table.insert(rows, { name = "rms_garage_inspection_report", detail = "rms_garage_inspection_report_detail", getCell = every("rms_garage_inspection_measures") })
     return rows
 end
 
@@ -427,22 +427,22 @@ local function getBodyworkRows(vehicle)
     local dealer = g_i18n:getText(RealisticMechanicalSystems.WORKSHOP.DEALER)
     local hasColors = RMS_WorkshopOrders.getHasBodyworkColors(vehicle)
     return {
-        { name = "rms_ws_paint_row_extent", detail = "rms_ws_paint_row_extent_detail",
+        { name = "rms_garage_paint_row_extent", detail = "rms_garage_paint_row_extent_detail",
             getCell = function(mode)
                 if mode == RMS_Bodywork.TOUCHUP then
-                    return string.format(g_i18n:getText("rms_ws_paint_extent_up_to"),
+                    return string.format(g_i18n:getText("rms_garage_paint_extent_up_to"),
                         string.format("%d%%", math.floor(RMS_Bodywork.MAX_TOUCHUP_WEAR * 100 + 0.5))), 1
                 end
-                return g_i18n:getText("rms_ws_paint_extent_all"), 2
+                return g_i18n:getText("rms_garage_paint_extent_all"), 2
             end },
-        { name = "rms_ws_paint_row_colors", detail = "rms_ws_paint_row_colors_detail",
+        { name = "rms_garage_paint_row_colors", detail = "rms_garage_paint_row_colors_detail",
             getCell = function(mode)
                 if mode == RMS_Bodywork.TOUCHUP or not hasColors then
-                    return g_i18n:getText("rms_ws_paint_colors_kept"), 1
+                    return g_i18n:getText("rms_garage_paint_colors_kept"), 1
                 end
-                return g_i18n:getText("rms_ws_paint_colors_choice"), 2
+                return g_i18n:getText("rms_garage_paint_colors_choice"), 2
             end },
-        { name = "rms_ws_paint_row_workshop", detail = "rms_ws_paint_row_workshop_detail",
+        { name = "rms_garage_paint_row_workshop", detail = "rms_garage_paint_row_workshop_detail",
             getCell = function(mode)
                 if mode == RMS_Bodywork.TOUCHUP then
                     return g_i18n:getText(RealisticMechanicalSystems.WORKSHOP.OWN) .. " · " .. dealer, 2
@@ -454,13 +454,13 @@ end
 
 ---Returns the months left on the soonest fitted-part cover of a repair
 -- @param table vehicle vehicle
--- @param string workshopType workshop
+-- @param string workshopKind workshop
 -- @return float months months left, math.huge without a fitted-part cover
-function RMS_WorkshopOrders.getPartWarrantyMonthsLeft(vehicle, workshopType)
+function RMS_WorkshopOrders.getPartWarrantyMonthsLeft(vehicle, workshopKind)
     local R, left = RealisticMechanicalSystems, math.huge
-    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_TYPES.MEDIUM, R.PART_TYPES.OEM, workshopType)) do
+    for _, line in ipairs(vehicle:getRepairPriceLines(R.REPAIR_METHODS.MEDIUM, R.PART_QUALITIES.OEM, workshopKind)) do
         if line.warrantyReason == "part" then
-            left = math.min(left, vehicle.spec_RealisticMechanicalSystems.partWarranty[line.breakdownId] - vehicle.age)
+            left = math.min(left, vehicle.spec_RealisticMechanicalSystems.partWarranty[line.faultId] - vehicle.age)
         end
     end
     return left
@@ -468,28 +468,28 @@ end
 
 ---Returns the warranty corner of the repair order
 -- @param table vehicle vehicle
--- @param string workshopType workshop
+-- @param string workshopKind workshop
 -- @return table corner label, name and reason of the corner
-local function getWarrantyCorner(vehicle, workshopType)
+local function getWarrantyCorner(vehicle, workshopKind)
     local R = RealisticMechanicalSystems
-    local isCovered, status = vehicle:isWarrantyRepairCovered(workshopType)
+    local isCovered, status = vehicle:getIsWarrantyCovered(workshopKind)
     local months, hours = vehicle:getWarrantyLimits()
-    local reason = string.format(g_i18n:getText("rms_ws_warranty_terms"), months, g_i18n:formatNumber(hours, 0))
+    local reason = string.format(g_i18n:getText("rms_garage_warranty_terms"), months, g_i18n:formatNumber(hours, 0))
     if status == "part" then
-        reason = string.format(g_i18n:getText("rms_warranty_part"), RMS_WorkshopOrders.getPartWarrantyMonthsLeft(vehicle, workshopType))
+        reason = string.format(g_i18n:getText("rms_warranty_part"), RMS_WorkshopOrders.getPartWarrantyMonthsLeft(vehicle, workshopKind))
     elseif status == "partial" then
         reason = g_i18n:getText("rms_warranty_partial_imposed")
     elseif status == "lease" or status == "remapped" or status == "own" then
         reason = g_i18n:getText("rms_warranty_" .. status)
     elseif R.getIsWarrantyRefusal(status) then
-        reason = string.format(g_i18n:getText("rms_ws_warranty_refused"), g_i18n:getText("rms_warranty_" .. status))
+        reason = string.format(g_i18n:getText("rms_garage_warranty_refused"), g_i18n:getText("rms_warranty_" .. status))
     end
     if isCovered then
         reason = reason .. "\n" .. g_i18n:getText("rms_warranty_imposed")
     end
     return {
-        label = "rms_ws_warranty_title",
-        name = g_i18n:getText(isCovered and "rms_ws_warranty_covered" or status == "partial" and "rms_warranty_partial" or "rms_ws_warranty_not_covered"),
+        label = "rms_garage_warranty_title",
+        name = g_i18n:getText(isCovered and "rms_garage_warranty_covered" or status == "partial" and "rms_warranty_partial" or "rms_garage_warranty_not_covered"),
         isHighlight = isCovered,
         reason = reason,
         isReasonWarning = R.getIsWarrantyRefusal(status)
@@ -501,40 +501,40 @@ local STATUS = RealisticMechanicalSystems.STATUS
 RMS_WorkshopOrders.ORDERS = {
     [STATUS.INSPECTION] = {
         getChoices = function()
-            local TYPES = RealisticMechanicalSystems.INSPECTION_TYPES
+            local TYPES = RealisticMechanicalSystems.INSPECTION_LEVELS
             return { TYPES.VISUAL, TYPES.STANDARD, TYPES.COMPLETE }
         end,
-        getDefaultChoice = function() return RealisticMechanicalSystems.INSPECTION_TYPES.STANDARD end,
-        promptKey = "rms_option_menu_option_one_title_inspection",
+        getDefaultChoice = function() return RealisticMechanicalSystems.INSPECTION_LEVELS.STANDARD end,
+        promptKey = "rms_order_option_one_title_inspection",
         getRows = getInspectionRows,
         getCorner = function(vehicle)
             local hours, isOutdated = vehicle:getInspectionReportAge()
-            return { label = "rms_ws_label_last_check", name = RMS_Utils.formatReportAge(hours), isWarning = isOutdated,
-                reason = isOutdated and g_i18n:getText("rms_ws_reading_outdated") or "", isReasonWarning = true }
+            return { label = "rms_garage_label_last_check", name = RMS_Utils.formatReportAge(hours), isWarning = isOutdated,
+                reason = isOutdated and g_i18n:getText("rms_garage_reading_outdated") or "", isReasonWarning = true }
         end,
-        noteKey = "rms_ws_inspection_maintenance_note"
+        noteKey = "rms_garage_inspection_maintenance_note"
     },
     [STATUS.MAINTENANCE] = {
         getChoices = function(vehicle) return vehicle:getMaintenanceTypes() end,
         getDefaultChoice = function(vehicle) return vehicle:getDueMaintenanceType() end,
-        promptKey = "rms_option_menu_option_one_title_maintenance",
+        promptKey = "rms_order_option_one_title_maintenance",
         getRows = getLevelRows,
         getCorner = function(vehicle)
-            return { label = "rms_ws_levels_recommended_for", name = RMS_Utils.formatMaintenanceLevel(vehicle, vehicle:getDueMaintenanceType()),
+            return { label = "rms_garage_levels_recommended_for", name = RMS_Utils.formatMaintenanceLevel(vehicle, vehicle:getDueMaintenanceType()),
                 isHighlight = true, reason = RMS_Utils.formatServiceDue(vehicle, vehicle:getServiceSchedule(), true) }
         end,
         getColumnName = function(vehicle, choice) return RMS_Utils.formatMaintenanceLevel(vehicle, choice) end,
         getFrequency = function(vehicle, choice, choices) return getFrequencyText(vehicle, choice, choices[1]) end,
-        getBadge = function(vehicle, choice) return choice == vehicle:getDueMaintenanceType() and "rms_spec_state_recommended" or nil end,
-        footerKeys = { "rms_ws_levels_every_level", "rms_service_program_estimated" },
-        qualityPromptKey = "rms_option_menu_option_two_title_maintenance"
+        getBadge = function(vehicle, choice) return choice == vehicle:getDueMaintenanceType() and "rms_machine_state_recommended" or nil end,
+        footerKeys = { "rms_garage_levels_every_level", "rms_service_program_estimated" },
+        qualityPromptKey = "rms_order_option_two_title_maintenance"
     },
     [STATUS.REPAIR] = {
         getChoices = function(vehicle)
             local R = RealisticMechanicalSystems
-            local REPAIR, choices = R.REPAIR_TYPES, {}
+            local REPAIR, choices = R.REPAIR_METHODS, {}
             local hasPicked, hasRunning = false, false
-            for id in pairs(vehicle:getActiveBreakdowns()) do
+            for id in pairs(vehicle:getMachineFaults()) do
                 hasPicked = hasPicked or R.getIsPickedForRepair(vehicle, id, REPAIR.MEDIUM)
                 hasRunning = hasRunning or R.getIsPickedForRepair(vehicle, id, REPAIR.LOW)
             end
@@ -547,50 +547,50 @@ RMS_WorkshopOrders.ORDERS = {
             end
             return choices
         end,
-        getDefaultChoice = function() return RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM end,
-        isChoiceLocked = function(vehicle, choice, workshopType)
-            return choice == RealisticMechanicalSystems.REPAIR_TYPES.HIGH and RMS_WorkshopOrders.getThoroughAddedCount(vehicle, workshopType) == 0
+        getDefaultChoice = function() return RealisticMechanicalSystems.REPAIR_METHODS.MEDIUM end,
+        isChoiceLocked = function(vehicle, choice, workshopKind)
+            return choice == RealisticMechanicalSystems.REPAIR_METHODS.HIGH and RMS_WorkshopOrders.getThoroughAddedCount(vehicle, workshopKind) == 0
         end,
-        promptKey = "rms_option_menu_option_one_title_repair",
+        promptKey = "rms_order_option_one_title_repair",
         getRows = getRepairRows,
         getCorner = getWarrantyCorner,
-        getBadge = function(vehicle, choice, _, workshopType)
-            local isCovered = vehicle:isWarrantyRepairCovered(workshopType)
-            return isCovered and choice == RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM and "rms_ws_badge_warranty" or nil
+        getBadge = function(vehicle, choice, _, workshopKind)
+            local isCovered = vehicle:getIsWarrantyCovered(workshopKind)
+            return isCovered and choice == RealisticMechanicalSystems.REPAIR_METHODS.MEDIUM and "rms_garage_badge_warranty" or nil
         end,
-        getImposed = function(vehicle, workshopType)
-            if vehicle:isWarrantyRepairCovered(workshopType) then
-                return RealisticMechanicalSystems.REPAIR_TYPES.MEDIUM, RealisticMechanicalSystems.PART_TYPES.OEM
+        getImposed = function(vehicle, workshopKind)
+            if vehicle:getIsWarrantyCovered(workshopKind) then
+                return RealisticMechanicalSystems.REPAIR_METHODS.MEDIUM, RealisticMechanicalSystems.PART_QUALITIES.OEM
             end
         end,
-        qualityPromptKey = "rms_option_menu_option_two_title_repair"
+        qualityPromptKey = "rms_order_option_two_title_repair"
     },
     [STATUS.OVERHAUL] = {
         getChoices = function()
-            local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_TYPES
+            local OVERHAUL = RealisticMechanicalSystems.OVERHAUL_EXTENTS
             return { OVERHAUL.PARTIAL, OVERHAUL.FULL }
         end,
-        getDefaultChoice = function() return RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL end,
+        getDefaultChoice = function() return RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL end,
         getNoteKey = function(vehicle, choice)
-            local isPartial = choice == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
+            local isPartial = choice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL
             local hasRenewed = #RMS_Utils.getEligibleOverhaulSystems(vehicle) < #RMS_Utils.getOverhaulSystems(vehicle)
-            return isPartial and hasRenewed and "rms_ws_overhaul_note_renewed" or nil
+            return isPartial and hasRenewed and "rms_garage_overhaul_note_renewed" or nil
         end,
-        promptKey = "rms_option_menu_option_one_title_overhaul",
+        promptKey = "rms_order_option_one_title_overhaul",
         getRows = function(vehicle, _, systems) return getOverhaulRows(vehicle, systems) end,
         getCorner = function(vehicle)
             local reading = RMS_Utils.getInspectionReading(vehicle)
-            return { label = "rms_ws_label_condition", name = reading.conditionText,
-                reason = reading.isOutdated and g_i18n:getText("rms_ws_reading_outdated") or "", isReasonWarning = true }
+            return { label = "rms_garage_label_condition", name = reading.conditionLabel,
+                reason = reading.isOutdated and g_i18n:getText("rms_garage_reading_outdated") or "", isReasonWarning = true }
         end,
-        systemPromptKey = "rms_option_menu_option_two_title_overhaul"
+        systemPromptKey = "rms_order_option_two_title_overhaul"
     },
     [STATUS.BODYWORK] = {
         getChoices = function() return { RMS_Bodywork.TOUCHUP, RMS_Bodywork.FULL } end,
-        getDefaultChoice = function(vehicle, workshopType)
+        getDefaultChoice = function(vehicle, workshopKind)
             local wear = RMS_Bodywork.getWear(vehicle)
             local isTouchUpWear = wear ~= nil and wear >= RMS_Bodywork.MIN_TOUCHUP_WEAR and wear <= RMS_Bodywork.MAX_TOUCHUP_WEAR
-            return (workshopType == RealisticMechanicalSystems.WORKSHOP.OWN or isTouchUpWear) and RMS_Bodywork.TOUCHUP or RMS_Bodywork.FULL
+            return (workshopKind == RealisticMechanicalSystems.WORKSHOP.OWN or isTouchUpWear) and RMS_Bodywork.TOUCHUP or RMS_Bodywork.FULL
         end,
         getRows = getBodyworkRows,
         getCorner = function(vehicle)
@@ -601,8 +601,8 @@ RMS_WorkshopOrders.ORDERS = {
                 name = wear ~= nil and string.format("%s%%", g_i18n:formatNumber(wear * 100, 1)) or g_i18n:getText("rms_bodywork_unavailable"),
                 reason = reasonKey ~= nil and g_i18n:getText(reasonKey) or "" }
         end,
-        getRefusalKey = function(vehicle, workshopType, choice)
-            if choice == RMS_Bodywork.FULL and workshopType ~= RealisticMechanicalSystems.WORKSHOP.DEALER then
+        getRefusalKey = function(vehicle, workshopKind, choice)
+            if choice == RMS_Bodywork.FULL and workshopKind ~= RealisticMechanicalSystems.WORKSHOP.DEALER then
                 return "rms_bodywork_dealer_only"
             elseif RMS_Bodywork.getWear(vehicle) == nil then
                 return "rms_bodywork_ineligible"
@@ -616,15 +616,15 @@ RMS_WorkshopOrders.ORDERS = {
 
 ---Tells who pays a job for the farm, the warranty or the lease
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
--- @param string workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
+-- @param string workshopKind workshop
 -- @return string? coverKey "warranty" or "lease", nil when the farm pays
-function RMS_WorkshopOrders.getCoverKey(vehicle, serviceType, optionOne, optionTwo, workshopType)
-    if serviceType == STATUS.REPAIR and vehicle:isWarrantyRepairCovered(workshopType) then
+function RMS_WorkshopOrders.getCoverKey(vehicle, serviceKind, firstChoice, secondChoice, workshopKind)
+    if serviceKind == STATUS.REPAIR and vehicle:getIsWarrantyCovered(workshopKind) then
         return "warranty"
-    elseif serviceType == STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopType) then
+    elseif serviceKind == STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopKind) then
         return "lease"
     end
     return nil
@@ -632,14 +632,14 @@ end
 
 ---Starts an order on the server, or asks the server from a client
 -- @param table vehicle vehicle
--- @param string workshopType workshop
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string workshopKind workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @param table? sellingPoint selling point of the workshop
 -- @return boolean isSent true when the order started or was sent
-function RMS_WorkshopOrders.start(vehicle, workshopType, serviceType, optionOne, optionTwo, sellingPoint)
-    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceType, workshopType, optionOne, optionTwo)
+function RMS_WorkshopOrders.start(vehicle, workshopKind, serviceKind, firstChoice, secondChoice, sellingPoint)
+    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
     if price == nil then
         RMS_FluidWorkshop.showResult(RMS_FluidWorkshop.RESULT.PRICE_UNAVAILABLE)
         return false
@@ -648,15 +648,15 @@ function RMS_WorkshopOrders.start(vehicle, workshopType, serviceType, optionOne,
         return false
     end
     if g_server == nil then
-        RMS_ServiceRequestEvent.send(vehicle, serviceType, workshopType, optionOne, optionTwo, sellingPoint)
+        RMS_ServiceRequestEvent.send(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, sellingPoint)
         return true
     end
-    local isStarted, result = RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, workshopType, optionOne,
-        optionTwo, g_currentMission:getFarmId())
+    local isStarted, result = RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceKind, workshopKind, firstChoice,
+        secondChoice, g_currentMission:getFarmId())
     if not isStarted then
         RMS_FluidWorkshop.showResult(result)
         return false
     end
-    RMS_VehicleChangeStatusEvent.send(vehicle)
+    RMS_WorkshopStatusEvent.send(vehicle)
     return true
 end

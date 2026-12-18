@@ -2,21 +2,28 @@
 
 ---Breakdown occurrence and progression
 
-local log_dbg = RMS_Utils.createLogger("[RMS_SPEC]")
+local logDebug = RMS_Utils.createLogger("[RMS_SPEC]")
 
----Tells whether a player sits in the machine or in what it carries
+local RAMP_STEPS = 20
+
+---Tells whether the local player sits in a machine or in what it carries
 -- @param table rootVehicle root vehicle
--- @return boolean hasPlayer true when a player sits in it
-local function hasEnteredPlayerInVehicleChain(rootVehicle)
-    for _, childVehicle in ipairs(rootVehicle:getChildVehicles()) do
-        if childVehicle.getIsEntered ~= nil and childVehicle:getIsEntered() then
+-- @return boolean isAboard true when the player does
+local function getIsLocalPlayerAboard(rootVehicle)
+    for _, vehicle in ipairs(rootVehicle:getChildVehicles()) do
+        if vehicle.spec_enterable ~= nil and vehicle:getIsEntered() then
             return true
         end
     end
-
     return false
 end
 
+---Applies a change of the breakdowns and sends them to the players
+-- @param table vehicle vehicle
+local function applyFaultChange(vehicle)
+    vehicle:updateFaultEffects()
+    RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+end
 
 ---Returns the effect a worn part gives at a wear
 -- @param table symptom worn part symptom
@@ -35,7 +42,7 @@ end
 -- @return table? carriers parts carrying it
 local function getSymptomCarriers(spec, symptom)
     local carriers = symptom.combustion
-    if spec.isElectricVehicle then
+    if spec.isElectricMachine then
         carriers = symptom.electric
     end
     if carriers == nil then
@@ -47,11 +54,11 @@ end
 ---Returns the symptom a part carries for an effect, nil without one
 -- @param table spec RMS specialization of the vehicle
 -- @param string partId part
--- @param string effectId effect
+-- @param string effectKey effect
 -- @return table? symptom worn part symptom
-local function getCarriedSymptom(spec, partId, effectId)
+local function getCarriedSymptom(spec, partId, effectKey)
     for _, symptom in ipairs(RMS_Config.MACHINE.WORN_PART_SYMPTOMS) do
-        if symptom.effect == effectId then
+        if symptom.effect == effectKey then
             local carriers = getSymptomCarriers(spec, symptom)
             if carriers ~= nil then
                 for _, carrierId in ipairs(carriers) do
@@ -77,7 +84,7 @@ local function getWornPartEffects(vehicle)
         if carriers ~= nil then
             local wear = 0
             for _, partId in ipairs(carriers) do
-                if spec.partWear[partId] ~= nil and not vehicle:hasBreakdown(partId) then
+                if spec.partWear[partId] ~= nil and not vehicle:getHasMachineFault(partId) then
                     wear = math.max(wear, spec.partWear[partId])
                 end
             end
@@ -91,204 +98,128 @@ local function getWornPartEffects(vehicle)
     return effects
 end
 
----Draws a breakdown from the wear a part took since the last draw
+---Draws the failure of a part from the wear it took since the last draw
 -- @param table vehicle vehicle
 -- @param string partId part
-function RealisticMechanicalSystems.tryTriggerPartBreakdown(vehicle, partId)
+function RealisticMechanicalSystems.drawPartFailure(vehicle, partId)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local wear = spec.partWear[partId]
     local drawnWear = math.min(spec.partDrawnWear[partId] or wear, wear)
-    if wear > drawnWear and not vehicle:hasBreakdown(partId)
+    if wear > drawnWear and not vehicle:getHasMachineFault(partId)
         and math.random() < RMS_Utils.getPartFailureChance(partId, drawnWear, wear) then
-        vehicle:addBreakdown(partId, 1)
-        log_dbg(string.format("Part [%s] failed at wear %.3f", partId, wear))
+        vehicle:addMachineFault(partId)
+        logDebug(string.format("Part [%s] failed at wear %.3f", partId, wear))
     end
     spec.partDrawnWear[partId] = wear
 end
 
----Draws breakdowns from wear while working
-function RealisticMechanicalSystems:tryTriggerBreakdown()
+---Draws the failure of every part, the battery aside: it fails on its own clock
+function RealisticMechanicalSystems:drawPartFailures()
     for _, parts in pairs(self.spec_RealisticMechanicalSystems.systemParts) do
         for _, partId in ipairs(parts) do
-            if partId ~= "BATTERY_SULFATION" then
-                RealisticMechanicalSystems.tryTriggerPartBreakdown(self, partId)
+            if partId ~= "BATTERY_PLATE_SULFATE" then
+                RealisticMechanicalSystems.drawPartFailure(self, partId)
             end
         end
     end
 end
 
----Draws a part of the machine that has no breakdown yet
--- @return string? breakdownId drawn breakdown id, nil when every part has one
-function RealisticMechanicalSystems:getRandomBreakdown()
-    local candidates = {}
-    for _, parts in pairs(self.spec_RealisticMechanicalSystems.systemParts) do
-        for _, partId in ipairs(parts) do
-            if not self:hasBreakdown(partId) then
-                table.insert(candidates, partId)
-            end
-        end
-    end
-
-    if #candidates == 0 then
-        return nil
-    end
-    return candidates[math.random(#candidates)]
+---Keeps what the warranty asks about a breakdown on the day it shows
+-- @param table vehicle vehicle
+-- @param string faultId breakdown
+-- @param table fault state of the breakdown
+local function recordWarrantyState(vehicle, faultId, fault)
+    fault.warrantyServiceOverdue = vehicle:getIsWarrantyServiceOverdue(faultId)
+    fault.warrantyAbuse = vehicle.spec_RealisticMechanicalSystems.partAbuse[faultId]
 end
 
----Adds a breakdown at a stage, rolling its detection and reapplying the effects
--- @param string breakdownId breakdown
--- @param integer|table|nil stageOrOptions stage, or options of the breakdown
-function RealisticMechanicalSystems:addBreakdown(breakdownId, stageOrOptions)
-    local spec = self.spec_RealisticMechanicalSystems
-    if RealisticMechanicalSystems.isMissionVehicle(self) then return end
-
-    local options
-    if type(stageOrOptions) == "table" then
-        options = stageOrOptions
-    else
-        options = {
-            stage = stageOrOptions,
-            isActive = true,
-        }
-    end
-
-    local registryEntry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-    if self:hasBreakdown(breakdownId) then
+---Adds a breakdown, unless the machine has it already or is lent for a contract
+-- @param string faultId breakdown
+-- @param integer? stage stage, the first when nil
+-- @param table? state fields that differ from those of a breakdown just begun
+function RealisticMechanicalSystems:addMachineFault(faultId, stage, state)
+    if self:getHasMachineFault(faultId) or RealisticMechanicalSystems.isMissionVehicle(self) then
         return
     end
+    state = state or {}
 
-    local isActive = options.isActive ~= false
-    local resumeTimer = isActive and 0 or RealisticMechanicalSystems.drawWorkDelay(RMS_Config.MACHINE.DEFECTIVE_PART_HOURS)
-
-    spec.activeBreakdowns[breakdownId] = {
-        stage = math.clamp(math.floor(options.stage or 1), 1, #registryEntry.stages),
-        progressTimer = math.max(options.progressTimer or 0, 0),
-        isVisible = RMS_Utils.normalizeBoolValue(options.isVisible, false),
-        isSelectedForRepair = RMS_Utils.normalizeBoolValue(options.isSelectedForRepair, true),
-        isActive = isActive, resumeTimer = resumeTimer,
-        source = options.source or RealisticMechanicalSystems.BREAKDOWN_SOURCES.RANDOM,
-        effectTargetIndex = 0,
-        branch = 0
+    local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+    local isPutOff = state.isActive == false
+    local fault = {
+        stage = math.clamp(stage or 1, 1, #definition.stages),
+        stageTime = state.stageTime or 0,
+        isActive = not isPutOff,
+        resumeDelay = isPutOff and RealisticMechanicalSystems.drawWorkDelay(RMS_Config.MACHINE.DEFECTIVE_PART_HOURS) or 0,
+        isVisible = state.isVisible == true,
+        isPickedForRepair = state.isPickedForRepair ~= false,
+        source = state.source or RealisticMechanicalSystems.FAULT_ORIGINS.RANDOM,
+        branch = 0,
+        effectTargetIndex = 0
     }
     if self.isServer then
-        spec.activeBreakdowns[breakdownId].usedPartHours = RealisticMechanicalSystems.drawUsedPartDonorHours(breakdownId)
+        fault.usedPartHours = RealisticMechanicalSystems.drawUsedPartDonorHours(faultId)
     end
-    if isActive then
-        spec.activeBreakdowns[breakdownId].warrantyServiceOverdue = self:getIsWarrantyServiceOverdue(breakdownId)
-        spec.activeBreakdowns[breakdownId].warrantyAbuse = spec.partAbuse[breakdownId]
+    if not isPutOff then
+        recordWarrantyState(self, faultId, fault)
     end
-    if registryEntry.branches ~= nil then
-        local branch = options.branch or 0
-        spec.activeBreakdowns[breakdownId].branch = (branch >= 1 and branch <= registryEntry.branches) and branch
-            or math.random(registryEntry.branches)
+    if definition.branches ~= nil then
+        fault.branch = state.branch or math.random(definition.branches)
     end
-    
-    self:recalculateAndApplyEffects()
 
-    RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+    self.spec_RealisticMechanicalSystems.machineFaults[faultId] = fault
+    applyFaultChange(self)
 end
 
----Suspends a breakdown for a delay and marks it as quick fixed
--- @param string breakdownId breakdown
--- @param float resumeTimer delay before it resumes in ms
-function RealisticMechanicalSystems:suspendBreakdown(breakdownId, resumeTimer)
-    local spec = self.spec_RealisticMechanicalSystems
-    local breakdown = spec.activeBreakdowns[breakdownId]
-    if breakdown == nil then
-        return
-    end
-
-    breakdown.isActive = false
-    breakdown.resumeTimer = resumeTimer
-    breakdown.source = RealisticMechanicalSystems.BREAKDOWN_SOURCES.QUICK_FIX
-
-    self:recalculateAndApplyEffects()
-
-    RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+---Puts a breakdown off for a while, as a makeshift repair does
+-- @param string faultId breakdown
+-- @param float delay work before it acts again (ms)
+function RealisticMechanicalSystems:pauseMachineFault(faultId, delay)
+    local fault = self:getMachineFaults()[faultId]
+    fault.isActive = false
+    fault.resumeDelay = delay
+    fault.source = RealisticMechanicalSystems.FAULT_ORIGINS.MAKESHIFT
+    applyFaultChange(self)
 end
 
----Removes the listed breakdowns, all of them when called without an argument
--- @param string ... breakdowns to remove
-function RealisticMechanicalSystems:removeBreakdown(...)
-    local spec = self.spec_RealisticMechanicalSystems
-    if next(spec.activeBreakdowns) == nil then
-        return
-    end
-    
-    local idsToRemove = {...}
-
-    if #idsToRemove == 0 then
-        spec.activeBreakdowns = {}
-        self:recalculateAndApplyEffects()
-        RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
-        return
-    end
-
-    local removedCount = 0
-    for _, id in ipairs(idsToRemove) do
-        if spec.activeBreakdowns[id] then
-            spec.activeBreakdowns[id] = nil
-            removedCount = removedCount + 1
+---Removes breakdowns
+-- @param table? faultIds breakdowns, every one when nil
+function RealisticMechanicalSystems:removeMachineFaults(faultIds)
+    local faults = self:getMachineFaults()
+    if faultIds == nil then
+        faultIds = {}
+        for faultId in pairs(faults) do
+            table.insert(faultIds, faultId)
         end
     end
-    
-    if removedCount > 0 then
-        self:recalculateAndApplyEffects()
-        RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+
+    local isChanged = false
+    for _, faultId in ipairs(faultIds) do
+        isChanged = isChanged or faults[faultId] ~= nil
+        faults[faultId] = nil
+    end
+    if isChanged then
+        applyFaultChange(self)
     end
 end
 
----Tells whether a breakdown is active, any fault of a part without an id
--- @param string? breakdownId breakdown
--- @return boolean hasBreakdown true when active
-function RealisticMechanicalSystems:hasBreakdown(breakdownId)
-    local spec = self.spec_RealisticMechanicalSystems
-    if breakdownId == nil then
-        for activeBreakdownId, _ in pairs(spec.activeBreakdowns) do
-            if RMS_Breakdowns.BreakdownRegistry[activeBreakdownId].isPartFault then
-                return true
-            end
-        end
-
-        return false
-    end
-
-    return spec.activeBreakdowns[breakdownId] ~= nil
+---Tells whether the machine has a breakdown, put off or not
+-- @param string faultId breakdown
+-- @return boolean hasFault true when it does
+function RealisticMechanicalSystems:getHasMachineFault(faultId)
+    return self.spec_RealisticMechanicalSystems.machineFaults[faultId] ~= nil
 end
 
----Moves a breakdown to a stage, or one stage back
--- @param string breakdownId breakdown
--- @param integer|boolean targetStageOrReverse stage, or true to go one stage back
-function RealisticMechanicalSystems:changeBreakdownStage(breakdownId, targetStageOrReverse)
-    local spec = self.spec_RealisticMechanicalSystems
-    if spec.activeBreakdowns[breakdownId] == nil then
-        return
-    end
-    
-    local registryBreakdown = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-    local breakdown = spec.activeBreakdowns[breakdownId]
-    local currentStage = breakdown.stage
-    local targetStage = currentStage + 1
-
-    if type(targetStageOrReverse) == "boolean" then
-        if targetStageOrReverse then
-            targetStage = currentStage - 1
-        end
-    elseif type(targetStageOrReverse) == "number" then
-        targetStage = math.floor(targetStageOrReverse)
-    end
-
-    targetStage = math.min(math.max(targetStage, 1), #registryBreakdown.stages)
-
-    if targetStage ~= currentStage then
-        breakdown.stage = targetStage
-        self:recalculateAndApplyEffects()
-
-        RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+---Moves a breakdown of the machine to a stage, held within those it has
+-- @param string faultId breakdown
+-- @param integer stage stage
+function RealisticMechanicalSystems:setMachineFaultStage(faultId, stage)
+    local fault = self:getMachineFaults()[faultId]
+    stage = math.clamp(stage, 1, #RMS_Breakdowns.DEFINITIONS[faultId].stages)
+    if stage ~= fault.stage then
+        fault.stage = stage
+        applyFaultChange(self)
     end
 end
-
-local RAMP_STEPS = 20
 
 ---Returns a delay drawn between two spans of work, on the hour meter of the machine
 -- @param table hours shortest and longest span of work (h)
@@ -298,95 +229,104 @@ function RealisticMechanicalSystems.drawWorkDelay(hours)
 end
 
 ---Returns the duration of a stage on the hour meter, nil when it does not progress
--- @param table stageData stage of the breakdown
+-- @param table stage stage of the breakdown
 -- @return float? duration duration (ms)
-local function getStageDuration(stageData)
-    if stageData.progressMultiplier <= 0 then
+local function getStageDuration(stage)
+    if stage.durationShare <= 0 then
         return nil
     end
-    return RMS_Utils.getMeterHours(RMS_Config.MACHINE.FIRST_SIGN_TO_FAILURE_HOURS * stageData.progressMultiplier) * 3600000
+    return RMS_Utils.getMeterHours(RMS_Config.MACHINE.FIRST_SIGN_TO_FAILURE_HOURS * stage.durationShare) * 3600000
 end
 RealisticMechanicalSystems.getStageDuration = getStageDuration
 
 ---Returns the share of its stage a breakdown has run, none at the last stage
--- @param table registryEntry definition of the breakdown
--- @param table breakdown state of the breakdown
+-- @param table definition definition of the breakdown
+-- @param table fault state of the breakdown
 -- @return float progress share, 0 to 1
-local function getStageProgress(registryEntry, breakdown)
-    local stages = registryEntry.stages
-    local duration = stages[breakdown.stage + 1] ~= nil and getStageDuration(stages[breakdown.stage]) or nil
+local function getStageProgress(definition, fault)
+    local stages = definition.stages
+    local duration = stages[fault.stage + 1] ~= nil and getStageDuration(stages[fault.stage]) or nil
     if duration == nil then
         return 0
     end
-    return math.clamp(breakdown.progressTimer / duration, 0, 1)
+    return math.clamp(fault.stageTime / duration, 0, 1)
 end
 RealisticMechanicalSystems.getStageProgress = getStageProgress
 
----Counts down suspended breakdowns and advances progressing ones
+---Counts down a breakdown put off
+-- @param table vehicle vehicle
+-- @param string faultId breakdown
+-- @param table fault state of the breakdown
 -- @param float dt time of the step (ms)
-function RealisticMechanicalSystems:processBreakdowns(dt)
-    local spec = self.spec_RealisticMechanicalSystems
-    if next(spec.activeBreakdowns) == nil then
-        return
+-- @return boolean isBack true when it acts again
+local function countDownFault(vehicle, faultId, fault, dt)
+    fault.resumeDelay = math.max(fault.resumeDelay - dt, 0)
+    if fault.resumeDelay > 0 then
+        return false
+    end
+    fault.isActive = true
+    -- a makeshift repair leaves the breakdown its first record
+    if fault.warrantyServiceOverdue == nil then
+        recordWarrantyState(vehicle, faultId, fault)
+    end
+    return true
+end
+
+---Advances a breakdown through its stages
+-- @param table vehicle vehicle
+-- @param string faultId breakdown
+-- @param table fault state of the breakdown
+-- @param float dt time of the step (ms)
+-- @return boolean hasMoved true when its effects change
+local function advanceFault(vehicle, faultId, fault, dt)
+    local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+    local stages = definition.stages
+    local duration = getStageDuration(stages[fault.stage])
+    if duration == nil or (definition.getCanWorsen ~= nil and not definition.getCanWorsen(vehicle)) then
+        return false
     end
 
-    local effectsNeedRecalculation = false
+    local strain = vehicle.spec_RealisticMechanicalSystems.partStrain[faultId] or 0
+    fault.stageTime = fault.stageTime + dt * (1 + strain)
 
-    for id, breakdown in pairs(self:getActiveBreakdowns()) do
-        local registryEntry = RMS_Breakdowns.BreakdownRegistry[id]
-
-        if not breakdown.isActive then
-            breakdown.resumeTimer = math.max(breakdown.resumeTimer - dt, 0)
-
-            if breakdown.resumeTimer <= 0 then
-                breakdown.isActive = true
-                if breakdown.warrantyServiceOverdue == nil then
-                    breakdown.warrantyServiceOverdue = self:getIsWarrantyServiceOverdue(id)
-                    breakdown.warrantyAbuse = spec.partAbuse[id]
-                end
-                effectsNeedRecalculation = true
-            end
-        else
-            local stageData = registryEntry.stages[breakdown.stage]
-            local canProgress = stageData.progressMultiplier > 0 and (registryEntry.isCanProgress == nil or registryEntry.isCanProgress(self))
-            if canProgress then
-                breakdown.progressTimer = breakdown.progressTimer + dt * (1 + (spec.partStrain[id] or 0))
-                local lastStage = #registryEntry.stages
-                local duration = getStageDuration(stageData)
-                -- the time past the end of a stage runs on in the next
-                while breakdown.stage < lastStage and breakdown.progressTimer >= duration do
-                    breakdown.stage = breakdown.stage + 1
-                    breakdown.progressTimer = breakdown.progressTimer - duration
-                    effectsNeedRecalculation = true
-                    if breakdown.stage == lastStage and registryEntry.stages[breakdown.stage].detectionChance > 0 then
-                        breakdown.isVisible = true
-                    end
-                    duration = getStageDuration(registryEntry.stages[breakdown.stage])
-                    if duration == nil then
-                        breakdown.progressTimer = 0
-                        break
-                    end
-                end
-
-                local rampStep = math.floor(getStageProgress(registryEntry, breakdown) * (registryEntry.rampSteps or RAMP_STEPS))
-                if rampStep ~= breakdown.rampStep then
-                    breakdown.rampStep = rampStep
-                    effectsNeedRecalculation = true
-                end
-            end
-        end
+    -- the time past the end of a stage runs on in the next
+    local hasMoved = false
+    while duration ~= nil and fault.stageTime >= duration and fault.stage < #stages do
+        hasMoved = true
+        fault.stageTime = fault.stageTime - duration
+        fault.stage = fault.stage + 1
+        duration = getStageDuration(stages[fault.stage])
+    end
+    if duration == nil then
+        fault.stageTime = 0
+    end
+    if hasMoved and fault.stage == #stages and stages[#stages].discoveryChance > 0 then
+        fault.isVisible = true
     end
 
-    if effectsNeedRecalculation then
-        self:recalculateAndApplyEffects()
+    local rampStep = math.floor(getStageProgress(definition, fault) * (definition.rampSteps or RAMP_STEPS))
+    if rampStep ~= fault.rampStep then
+        fault.rampStep = rampStep
+        hasMoved = true
+    end
+    return hasMoved
+end
 
-        RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+---Counts down the breakdowns put off and advances the others
+-- @param float dt time of the step (ms)
+function RealisticMechanicalSystems:updateMachineFaults(dt)
+    local isChanged = false
+    for faultId, fault in pairs(self:getMachineFaults()) do
+        local update = fault.isActive and advanceFault or countDownFault
+        isChanged = update(self, faultId, fault, dt) or isChanged
+    end
+    if isChanged then
+        applyFaultChange(self)
     end
 end
 
 ---Reapplies the effects once a worn part symptom changes step
 function RealisticMechanicalSystems:processWornParts()
-    local spec = self.spec_RealisticMechanicalSystems
     if not self.isServer then
         return
     end
@@ -395,102 +335,70 @@ function RealisticMechanicalSystems:processWornParts()
     for _, effect in ipairs(getWornPartEffects(self)) do
         table.insert(steps, effect.id .. math.floor(effect.share * RAMP_STEPS))
     end
+    local spec = self.spec_RealisticMechanicalSystems
     local signature = table.concat(steps, " ")
     if signature ~= spec.wornPartSignature then
         spec.wornPartSignature = signature
-        self:recalculateAndApplyEffects()
-        RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS)
+        applyFaultChange(self)
     end
 end
 
----Merges the data of an engine failure, one keeping the starter still winning
--- @param table existing effect gathered so far
--- @param table extraData data of the engine failure folded in
-local function mergeEngineFailure(existing, extraData)
-    local current = existing.extraData
-    if current.starter and not extraData.starter then
-        existing.extraData = extraData
-    else
-        current.starter = current.starter or extraData.starter
-        current.disableAi = extraData.disableAi or current.disableAi
-    end
+---Returns the parameters of two engine failures together, one keeping the starter still winning
+-- @param table held parameters held so far
+-- @param table added parameters of the engine failure folded in
+-- @return table parameters parameters of both
+local function mergeEngineFailures(held, added)
+    return { starter = held.starter and added.starter, stopsWorker = held.stopsWorker or added.stopsWorker }
 end
 
----Tells whether a value is set
--- @param any value value
--- @return boolean isSet true when neither nil, false nor 0
-local function getIsSet(value)
-    return value ~= nil and value ~= false and value ~= 0
-end
-
--- each rule folds one more breakdown in, keeping the heaviest extraData
+-- each returns the value of both, and whether the one folded in weighs more
 local AGGREGATIONS = {
-    sum = function(effect, value, effectData)
-        if math.abs(value) > math.abs(effect.value) then
-            effect.extraData = RMS_Utils.deepCopy(effectData.extraData)
-        end
-        effect.value = effect.value + value
-    end,
-    min = function(effect, value, effectData)
-        if value < effect.value then
-            effect.value, effect.extraData = value, RMS_Utils.deepCopy(effectData.extraData)
-        end
-    end,
-    max = function(effect, value, effectData)
-        if value > effect.value then
-            effect.value, effect.extraData = value, RMS_Utils.deepCopy(effectData.extraData)
-        end
-    end,
-    boolean_or = function(effect, value, effectData)
-        local wasSet = getIsSet(effect.value)
-        effect.value = effect.value or value
-        if not getIsSet(value) then
-            return
-        elseif effectData.id == "ENGINE_FAILURE" then
-            mergeEngineFailure(effect, RMS_Utils.deepCopy(effectData.extraData))
-        elseif not wasSet then
-            effect.extraData = RMS_Utils.deepCopy(effectData.extraData)
-        end
-    end
+    sum = function(held, added) return held + added, math.abs(added) > math.abs(held) end,
+    min = function(held, added) return math.min(held, added), added < held end,
+    max = function(held, added) return math.max(held, added), added > held end
 }
 
----Folds an effect value into the effects
--- @param table effects effects by id
--- @param table effectData effect of the stage
--- @param any value value of the effect
-local function aggregateEffect(effects, effectData, value)
-    local effect = effects[effectData.id]
-    if effect == nil then
-        effect = RMS_Utils.deepCopy(effectData)
-        effect.value = value
-        effects[effectData.id] = effect
-    else
-        AGGREGATIONS[effectData.aggregation](effect, value, effectData)
+---Folds an effect into those gathered so far, the heaviest giving its parameters
+-- @param table effects value and parameters by effect
+-- @param table effect effect of a stage or of a worn part
+-- @param float value value it has now
+local function foldEffect(effects, effect, value)
+    local held = effects[effect.id]
+    if held == nil then
+        effects[effect.id] = { value = value, parameters = effect.parameters }
+    elseif effect.aggregation ~= "any" then
+        local isHeavier
+        held.value, isHeavier = AGGREGATIONS[effect.aggregation](held.value, value)
+        if isHeavier then
+            held.parameters = effect.parameters
+        end
+    elseif effect.id == "ENGINE_FAILURE_SYMPTOM" then
+        held.parameters = mergeEngineFailures(held.parameters, effect.parameters)
     end
 end
 
 ---Returns the value of an effect, eased toward the next stage, a worn part carrying more
 -- @param table vehicle vehicle
--- @param string breakdownId breakdown
--- @param table breakdown state of the breakdown
--- @param table effectData effect of the stage
--- @param table? nextStageData next stage of the breakdown
+-- @param string faultId breakdown
+-- @param table fault state of the breakdown
+-- @param table effect effect of the stage
+-- @param table? nextStage next stage of the breakdown
 -- @param float progress share of the stage run, 0 to 1
 -- @return float value value of the effect
-local function getStageEffectValue(vehicle, breakdownId, breakdown, effectData, nextStageData, progress)
-    local value = effectData.value
-    if progress > 0 and nextStageData ~= nil and effectData.aggregation ~= "boolean_or" then
-        for _, nextEffectData in ipairs(RMS_Utils.getBranchItems(nextStageData.effects, breakdown)) do
-            if nextEffectData.id == effectData.id then
-                value = value + (nextEffectData.value - value) * progress
+local function getStageEffectValue(vehicle, faultId, fault, effect, nextStage, progress)
+    local value = effect.value
+    if progress > 0 and nextStage ~= nil and effect.aggregation ~= "any" then
+        for _, nextEffect in ipairs(RMS_Utils.getBranchItems(nextStage.effects, fault)) do
+            if nextEffect.id == effect.id then
+                value = value + (nextEffect.value - value) * progress
                 break
             end
         end
     end
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local symptom = getCarriedSymptom(spec, breakdownId, effectData.id)
+    local symptom = getCarriedSymptom(spec, faultId, effect.id)
     if symptom ~= nil then
-        local wornValue = getWornPartEffect(symptom, spec.partWear[breakdownId] or 0)
+        local wornValue = getWornPartEffect(symptom, spec.partWear[faultId] or 0)
         if math.abs(wornValue) > math.abs(value) then
             return wornValue
         end
@@ -499,77 +407,62 @@ local function getStageEffectValue(vehicle, breakdownId, breakdown, effectData, 
 end
 
 ---Returns what a breakdown shows to a check on foot at its stage, nothing while it does not act
--- @param string breakdownId breakdown
--- @param table breakdown state of the breakdown
+-- @param string faultId breakdown
+-- @param table fault state of the breakdown
 -- @return table hints inspection hints of its way
-function RealisticMechanicalSystems.getBreakdownFieldHints(breakdownId, breakdown)
-    if not breakdown.isActive then
+function RealisticMechanicalSystems.getBreakdownFieldHints(faultId, fault)
+    if not fault.isActive then
         return {}
     end
-    return RMS_Utils.getBranchItems(RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage].inspection, breakdown)
+    return RMS_Utils.getBranchItems(RMS_Breakdowns.DEFINITIONS[faultId].stages[fault.stage].inspection, fault)
 end
 
----Rebuilds the active effects from the breakdowns and applies the difference
--- @param boolean? noSideNotifications true when restoring an initial network snapshot
-function RealisticMechanicalSystems:recalculateAndApplyEffects(noSideNotifications)
+---Gathers the effects of the breakdowns that act and of the worn parts
+-- @param table vehicle vehicle
+-- @return table effects value and parameters by effect
+local function gatherEffects(vehicle)
+    local effects = {}
+    for faultId, fault in pairs(vehicle:getMachineFaults()) do
+        if fault.isActive then
+            local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+            local progress = getStageProgress(definition, fault)
+            for _, effect in ipairs(RMS_Utils.getBranchItems(definition.stages[fault.stage].effects, fault)) do
+                foldEffect(effects, effect,
+                    getStageEffectValue(vehicle, faultId, fault, effect, definition.stages[fault.stage + 1], progress))
+            end
+        end
+    end
+    for _, effect in ipairs(getWornPartEffects(vehicle)) do
+        foldEffect(effects, effect, effect.value)
+    end
+    return effects
+end
+
+---Gathers the effects of the machine again, starts those it has and ends those it lost
+-- @param boolean? isRestoring true when a savegame or a join gives the breakdowns back
+function RealisticMechanicalSystems:updateFaultEffects(isRestoring)
     local spec = self.spec_RealisticMechanicalSystems
-    if noSideNotifications then
+    local lastEffects = spec.faultEffects
+    local effects = spec.isUntracked and {} or gatherEffects(self)
+    spec.faultEffects = effects
+
+    for effectKey, handler in pairs(RMS_Breakdowns.EFFECT_HANDLERS) do
+        if effects[effectKey] ~= nil then
+            if handler.apply ~= nil then
+                handler.apply(self, effects[effectKey], handler, isRestoring)
+            end
+        elseif lastEffects[effectKey] ~= nil and handler.remove ~= nil then
+            handler.remove(self, handler)
+        end
+    end
+
+    if isRestoring then
         spec.isThermalNoticePending = false
-    end
-
-    if spec.isExcludedVehicle then
-        local previouslyActiveEffects = spec.activeEffects
-        spec.activeEffects = {}
-
-        for effectId, applicator in pairs(RMS_Breakdowns.EffectApplicators) do
-            if previouslyActiveEffects[effectId] ~= nil and applicator.remove then
-                applicator.remove(self, applicator)
-            end
-        end
-
-        self:recalculateAndApplyIndicators()
-        return
-    end
-
-    local previouslyActiveEffects = spec.activeEffects
-    local aggregatedEffects = {}
-
-    for breakdownId, breakdown in pairs(self:getActiveBreakdowns()) do
-        local registryEntry = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        if breakdown.isActive then
-            local stageData = registryEntry.stages[breakdown.stage]
-            local nextStageData = registryEntry.stages[breakdown.stage + 1]
-            local progress = getStageProgress(registryEntry, breakdown)
-            for _, effectData in ipairs(RMS_Utils.getBranchItems(stageData.effects, breakdown)) do
-                local value = getStageEffectValue(self, breakdownId, breakdown, effectData, nextStageData, progress)
-                aggregateEffect(aggregatedEffects, effectData, value)
-            end
-        end
-    end
-
-    for _, effectData in ipairs(getWornPartEffects(self)) do
-        aggregateEffect(aggregatedEffects, effectData, effectData.value)
-    end
-
-    spec.activeEffects = aggregatedEffects
-
-    for effectId, applicator in pairs(RMS_Breakdowns.EffectApplicators) do
-        if spec.activeEffects[effectId] ~= nil then
-            if applicator.apply then
-                applicator.apply(self, spec.activeEffects[effectId], applicator, noSideNotifications)
-            end
-        elseif previouslyActiveEffects[effectId] ~= nil then
-            if applicator.remove then
-                applicator.remove(self, applicator)
-            end
-        end
-    end
-
-    if self.isClient and not noSideNotifications and spec.activeEffects.ENGINE_THERMAL_TORQUE_LIMIT ~= nil
-            and previouslyActiveEffects.ENGINE_THERMAL_TORQUE_LIMIT == nil and not hasEnteredPlayerInVehicleChain(self.rootVehicle) then
+    elseif self.isClient and effects.ENGINE_THERMAL_TORQUE_LIMIT ~= nil and lastEffects.ENGINE_THERMAL_TORQUE_LIMIT == nil
+        and not getIsLocalPlayerAboard(self.rootVehicle) then
         spec.isThermalNoticePending = true
     end
-    self:recalculateAndApplyIndicators()
+    self:updateFaultLamps()
 end
 
 ---Returns whether a lamp condition holds
@@ -583,54 +476,50 @@ local function getConditionHolds(condition, vehicle)
     return condition
 end
 
----Returns a test that holds when one of its conditions holds
--- @param table conditions conditions
--- @return function test tells it for a vehicle
-local function getAnyHolds(conditions)
-    return function(vehicle)
-        for _, condition in ipairs(conditions) do
-            if getConditionHolds(condition, vehicle) then
-                return true
+---Returns a lamp nothing lights yet
+-- @return table lamp lamp of the dashboard
+local function newLamp()
+    local sources = {}
+    ---Returns a test that holds when a condition of one of the sources holds
+    -- @param string key litWhen or darkWhen
+    -- @return function test tells it for a vehicle
+    local function getTest(key)
+        return function(vehicle)
+            for _, source in ipairs(sources) do
+                if getConditionHolds(source[key], vehicle) then
+                    return true
+                end
             end
+            return false
         end
-        return false
     end
+    return { color = RMS_Breakdowns.COLORS.DEFAULT, isActive = false, blinkWhileActive = false, sources = sources, seenColors = {},
+        litWhen = getTest("litWhen"), darkWhen = getTest("darkWhen") }
 end
 
----Rebuilds the dashboard indicators from the breakdowns that act
-function RealisticMechanicalSystems:recalculateAndApplyIndicators()
+---Builds the dashboard lamps again from the breakdowns that act
+function RealisticMechanicalSystems:updateFaultLamps()
     local spec = self.spec_RealisticMechanicalSystems
-    spec.activeIndicators = {}
-    if spec.isExcludedVehicle then
-        return
-    end
-
-    local priority = RMS_Breakdowns.COLOR_PRIORITY
-    for breakdownId, breakdown in pairs(self:getActiveBreakdowns()) do
-        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        local lamps = breakdown.isActive and RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown) or {}
-        for _, lamp in ipairs(lamps) do
-            local indicator = spec.activeIndicators[lamp.id]
-            if indicator == nil then
-                local switchOnConditions, switchOffConditions = {}, {}
-                indicator = { color = RMS_Breakdowns.COLORS.DEFAULT, isActive = false, blinkWhileActive = false,
-                    switchOnConditions = switchOnConditions, switchOffConditions = switchOffConditions, seenColors = {},
-                    switchOn = getAnyHolds(switchOnConditions), switchOff = getAnyHolds(switchOffConditions) }
-                spec.activeIndicators[lamp.id] = indicator
-            end
+    local rank = RMS_Breakdowns.COLOR_RANK
+    local lamps = {}
+    for faultId, fault in pairs(spec.isUntracked and {} or spec.machineFaults) do
+        local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+        for _, source in ipairs(fault.isActive and RMS_Utils.getBranchItems(definition.stages[fault.stage].indicators, fault) or {}) do
+            local lamp = lamps[source.id] or newLamp()
+            lamps[source.id] = lamp
+            lamp.blinkWhileActive = lamp.blinkWhileActive or source.blinkWhileActive == true
             -- a lamp a controller lights follows what it sees
             if definition.seenBy ~= nil then
-                indicator.seenColors[breakdownId] = lamp.color
+                lamp.seenColors[faultId] = source.color
             else
-                if priority[lamp.color] > priority[indicator.color] then
-                    indicator.color = lamp.color
+                table.insert(lamp.sources, source)
+                if rank[source.color] > rank[lamp.color] then
+                    lamp.color = source.color
                 end
-                table.insert(indicator.switchOnConditions, lamp.switchOn)
-                table.insert(indicator.switchOffConditions, lamp.switchOff)
             end
-            indicator.blinkWhileActive = indicator.blinkWhileActive or lamp.blinkWhileActive == true
         end
     end
+    spec.faultLamps = lamps
 end
 
 ---Updates the breakdowns the controllers see, on the server
@@ -639,18 +528,18 @@ function RealisticMechanicalSystems.updateSeenBreakdowns(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local isSwitchedOn = vehicle:getMotorState() ~= MotorState.OFF
     local seen = {}
-    for breakdownId, breakdown in pairs(vehicle:getActiveBreakdowns()) do
-        local definition = RMS_Breakdowns.BreakdownRegistry[breakdownId]
-        if definition.seenBy ~= nil and breakdown.isActive
-            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, breakdownId, breakdown) then
-            local lamps = RMS_Utils.getBranchItems(definition.stages[breakdown.stage].indicators, breakdown)
+    for faultId, fault in pairs(vehicle:getMachineFaults()) do
+        local definition = RMS_Breakdowns.DEFINITIONS[faultId]
+        if definition.seenBy ~= nil and fault.isActive
+            and RMS_DiagnosticTool.getIsFaultControllerCarried(vehicle, faultId, fault) then
+            local lamps = RMS_Utils.getBranchItems(definition.stages[fault.stage].indicators, fault)
             -- switched off, the controllers forget what they saw happen
-            local isSeen, isOut = isSwitchedOn and spec.seenBreakdowns[breakdownId] == true, false
+            local isSeen, isOut = isSwitchedOn and spec.seenBreakdowns[faultId] == true, false
             for _, lamp in ipairs(lamps) do
-                isSeen = isSeen or definition.seenBy == "measure" and getConditionHolds(lamp.switchOn, vehicle)
-                isOut = isOut or getConditionHolds(lamp.switchOff, vehicle)
+                isSeen = isSeen or definition.seenBy == "measure" and getConditionHolds(lamp.litWhen, vehicle)
+                isOut = isOut or getConditionHolds(lamp.darkWhen, vehicle)
             end
-            seen[breakdownId] = #lamps > 0 and isSeen and not isOut or nil
+            seen[faultId] = #lamps > 0 and isSeen and not isOut or nil
         end
     end
     spec.seenBreakdowns = seen
@@ -661,8 +550,8 @@ end
 -- @return string text breakdowns separated by commas
 function RealisticMechanicalSystems.getSeenBreakdownsText(spec)
     local ids = {}
-    for breakdownId in pairs(spec.seenBreakdowns) do
-        table.insert(ids, breakdownId)
+    for faultId in pairs(spec.seenBreakdowns) do
+        table.insert(ids, faultId)
     end
     table.sort(ids)
     return table.concat(ids, ",")
@@ -673,8 +562,8 @@ end
 -- @return table seen true by breakdown
 function RealisticMechanicalSystems.readSeenBreakdowns(text)
     local seen = {}
-    for _, breakdownId in ipairs(RMS_Utils.parseCsvList(text)) do
-        seen[breakdownId] = true
+    for _, faultId in ipairs(RMS_Utils.splitCommaList(text)) do
+        seen[faultId] = true
     end
     return seen
 end

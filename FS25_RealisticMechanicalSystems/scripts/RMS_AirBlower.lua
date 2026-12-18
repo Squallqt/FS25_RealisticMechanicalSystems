@@ -14,21 +14,21 @@ RMS_AirBlower.MIN_DUST_DISTANCE = 0.1
 -- @param table machineSpec RMS specialization of the machine
 -- @return string? textKey l10n key of the answer
 local function getAnswerKey(machineSpec)
-    if not machineSpec.isVehicleNeedBlowOut then
-        return "rms_air_blower_cleaning_not_require"
-    elseif machineSpec.radiatorClogging > 0 or RMS_Consumables.getAirFilterLooseDust(machineSpec) > 0 then
+    if not machineSpec.blowOutApplies then
+        return "rms_blower_cleaning_not_require"
+    elseif machineSpec.radiatorDirt > 0 or RMS_Consumables.getAirFilterLooseDust(machineSpec) > 0 then
         return nil
     elseif RMS_Consumables.getIsAirFilterWornOut(machineSpec) then
-        return "rms_air_blower_filter_requires_maintenance"
+        return "rms_blower_filter_requires_maintenance"
     end
-    return "rms_air_blower_already_clean"
+    return "rms_blower_already_clean"
 end
 
 ---Shows the answer of a blow at a machine
 -- @param table machine machine
 -- @param string textKey l10n key of the answer
 local function showAnswer(machine, textKey)
-    local hours = textKey == "rms_air_blower_filter_requires_maintenance" and RMS_Utils.formatAirFilterServiceHours(machine) or nil
+    local hours = textKey == "rms_blower_filter_requires_maintenance" and RMS_Utils.formatAirFilterServiceHours(machine) or nil
     g_currentMission:showBlinkingWarning(string.format(g_i18n:getText(textKey), machine:getFullName(), hours), RMS_AirBlower.WARNING_DURATION)
 end
 
@@ -72,21 +72,17 @@ local function share(blower, isBlowing, target, distance)
     RMS_AirBlowerEvent.send(blower, isBlowing, target, distance)
 end
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_AirBlower.prerequisitesPresent(specializations)
     return true
 end
 
----Registers the functions of the blower
--- @param table handToolType hand tool type
+---
 function RMS_AirBlower.registerFunctions(handToolType)
     SpecializationUtil.registerFunction(handToolType, "setRMSAirBlowerState", RMS_AirBlower.setRMSAirBlowerState)
 end
 
----Registers the event listeners of the blower
--- @param table handToolType hand tool type
+---
 function RMS_AirBlower.registerEventListeners(handToolType)
     for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldStart", "onHeldEnd",
         "onRegisterActionEvents" }) do
@@ -106,13 +102,13 @@ function RMS_AirBlower:onLoad(xmlFile, baseDirectory)
 
     if self.isClient then
         local soundsFile = loadXMLFile("rmsAirBlowerSounds", modDirectory .. "sounds/rms_sounds.xml")
-        spec.blowSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "airBlowerTool", modDirectory, self.components, 0,
+        spec.blowSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "blowerMotor", modDirectory, self.components, 0,
             AudioGroup.VEHICLE, self.i3dMappings, self)
-        spec.resistanceSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "airBlowerAirResistanceTool", modDirectory,
+        spec.resistanceSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "blowerAirflow", modDirectory,
             self.components, 0, AudioGroup.VEHICLE, self.i3dMappings, self)
         delete(soundsFile)
 
-        local emitter = I3DUtil.indexToObject(self.components, "dustEmitterNode", self.i3dMappings)
+        local emitter = I3DUtil.indexToObject(self.components, "dustOutlet", self.i3dMappings)
         spec.dustRoot = getParent(emitter)
         spec.dustBase = { getTranslation(spec.dustRoot) }
         spec.dustDirection = { localDirectionToLocal(spec.dustRoot, getParent(spec.dustRoot), 0, 0, -1) }
@@ -169,7 +165,7 @@ function RMS_AirBlower:onRegisterActionEvents()
 
     local _, eventId = self:addActionEvent(InputAction.ACTIVATE_HANDTOOL, self, RMS_AirBlower.onAction, true, true, false, true, nil)
     g_inputBinding:setActionEventTextPriority(eventId, GS_PRIO_VERY_HIGH)
-    g_inputBinding:setActionEventText(eventId, g_i18n:getText("rms_air_blower_action_short"))
+    g_inputBinding:setActionEventText(eventId, g_i18n:getText("rms_blower_action_short"))
 end
 
 ---Blows while the key is held, saying so when no machine is in reach
@@ -185,7 +181,7 @@ function RMS_AirBlower:onAction(actionName, inputValue)
 
     share(self, true, nil, 0)
     if RMS_Utils.raycastMachine(spec.raycastNode) == nil then
-        g_currentMission:showBlinkingWarning(g_i18n:getText("rms_air_blower_no_vehicle"), RMS_AirBlower.WARNING_DURATION)
+        g_currentMission:showBlinkingWarning(g_i18n:getText("rms_blower_no_vehicle"), RMS_AirBlower.WARNING_DURATION)
     end
 end
 
@@ -241,13 +237,13 @@ function RMS_AirBlower:onUpdate(dt)
     end
     spec.answer = answer
 
-    if self.isServer and machineSpec.isVehicleNeedBlowOut then
+    if self.isServer and machineSpec.blowOutApplies then
         machine:cleanRadiatorAndAirFilter(dt)
     end
 
     if self.isClient then
-        local clogging = machineSpec.airFilterClogging + machineSpec.radiatorClogging
-        if RMS_Consumables.getAirFilterLooseDust(machineSpec) > 0 or machineSpec.radiatorClogging > 0 then
+        local clogging = machineSpec.airFilterDirt + machineSpec.radiatorDirt
+        if RMS_Consumables.getAirFilterLooseDust(machineSpec) > 0 or machineSpec.radiatorDirt > 0 then
             placeDust(spec, distance)
             ParticleUtil.setEmitCountScale(spec.dust, math.max(clogging / 20, 0.01))
             ParticleUtil.setParticleLifespan(spec.dust, math.clamp(clogging * 1200, 600, 1200))
