@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Korjauspaikka:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Liikkuva tai oma korjaamo vianmäärityskärryn kanssa, tai jälleenmyyjä"/>
         <text name="rms_diagnostic_where_high_voltage" text="Jälleenmyyjä"/>
-        <text name="rms_diagnostic_note_inspection" text="Tämä koodi kertoo, mitä kone mittaa, ei sitä, mikä osa on viallinen: tarkastus löytää sen."/>
+        <text name="rms_diagnostic_note_located" text="Osa tunnistettu: ohjausyksikkö on havainnut vian tässä osassa."/>
+        <text name="rms_diagnostic_note_inspection" text="Osaa ei tunnistettu: ohjausyksikkö havaitsee poikkeaman, ei sen aiheuttavaa osaa. Osan tunnistamiseksi: tarkastus korjaamolla."/>
         <text name="rms_diagnostic_note_adblue" text="Tämä koodi ilmoittaa AdBlue-säiliön matalasta pinnasta: AdBlue-tankkaus poistaa sen."/>
-        <text name="rms_diagnostic_note_uncoded" text="Koneen tarkastus löytää vikaantuneen osan."/>
+        <text name="rms_diagnostic_note_uncoded" text="Osaa ei tunnistettu: mikään koodi ei kerro, miksi valo palaa. Osan tunnistamiseksi: tarkastus korjaamolla."/>
         <text name="rms_diagnostic_uncoded" text="Varoitusvalo palaa ilman tallennettua koodia."/>
         <text name="rms_diagnostic_uncoded_title" text="Valo ilman koodia"/>
         <text name="rms_diagnostic_error_distance" text="Siirrä kärry alle 4 m:n päähän koneesta."/>

@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Où la réparer :"/>
         <text name="rms_diagnostic_where_diagnostic" text="Atelier mobile ou personnel avec un chariot de diagnostic, ou concessionnaire"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concessionnaire"/>
-        <text name="rms_diagnostic_note_inspection" text="Ce code dit ce que mesure la machine, pas la pièce en cause : une inspection la trouve."/>
+        <text name="rms_diagnostic_note_located" text="Pièce identifiée : le calculateur a détecté le défaut sur cette pièce."/>
+        <text name="rms_diagnostic_note_inspection" text="Pièce non identifiée : le calculateur détecte une anomalie, pas la pièce qui la cause. Pour l'identifier : inspection à l'atelier."/>
         <text name="rms_diagnostic_note_adblue" text="Ce code signale un réservoir d'AdBlue bas : le plein d'AdBlue l'efface."/>
-        <text name="rms_diagnostic_note_uncoded" text="Une inspection de la machine trouve la pièce en cause."/>
+        <text name="rms_diagnostic_note_uncoded" text="Pièce non identifiée : aucun code ne dit d'où vient ce voyant. Pour l'identifier : inspection à l'atelier."/>
         <text name="rms_diagnostic_uncoded" text="Voyant allumé sans code enregistré."/>
         <text name="rms_diagnostic_uncoded_title" text="Voyant sans code"/>
         <text name="rms_diagnostic_error_distance" text="Rapprochez le chariot à moins de 4 m de la machine."/>

@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Де ремонтувати:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Мобільна або власна майстерня з діагностичним візком чи дилер"/>
         <text name="rms_diagnostic_where_high_voltage" text="Дилер"/>
-        <text name="rms_diagnostic_note_inspection" text="Цей код говорить, що вимірює машина, а не яка деталь несправна: її знайде огляд."/>
+        <text name="rms_diagnostic_note_located" text="Деталь визначено: блок керування виявив несправність цієї деталі."/>
+        <text name="rms_diagnostic_note_inspection" text="Деталь не визначено: блок керування виявляє відхилення, а не деталь, яка його спричиняє. Щоб визначити її: огляд у майстерні."/>
         <text name="rms_diagnostic_note_adblue" text="Цей код повідомляє про низький рівень у баку AdBlue: заправка AdBlue його стирає."/>
-        <text name="rms_diagnostic_note_uncoded" text="Огляд машини знайде несправну деталь."/>
+        <text name="rms_diagnostic_note_uncoded" text="Деталь не визначено: жоден код не говорить, чому світиться цей індикатор. Щоб визначити її: огляд у майстерні."/>
         <text name="rms_diagnostic_uncoded" text="Індикатор світиться без збереженого коду."/>
         <text name="rms_diagnostic_uncoded_title" text="Індикатор без коду"/>
         <text name="rms_diagnostic_error_distance" text="Підсуньте візок ближче до машини, у радіус 4 м."/>

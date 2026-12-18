@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Reparaturort:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Mobile oder eigene Werkstatt mit Diagnosewagen, oder Händler"/>
         <text name="rms_diagnostic_where_high_voltage" text="Händler"/>
-        <text name="rms_diagnostic_note_inspection" text="Dieser Code sagt, was die Maschine misst, nicht welches Teil betroffen ist: Eine Inspektion findet es."/>
+        <text name="rms_diagnostic_note_located" text="Teil identifiziert: Das Steuergerät hat den Fehler an diesem Teil erkannt."/>
+        <text name="rms_diagnostic_note_inspection" text="Teil nicht identifiziert: Das Steuergerät erkennt eine Abweichung, nicht das Teil, das sie verursacht. Zum Identifizieren: Inspektion in der Werkstatt."/>
         <text name="rms_diagnostic_note_adblue" text="Dieser Code meldet einen niedrigen AdBlue-Tank: Nachfüllen von AdBlue löscht ihn."/>
-        <text name="rms_diagnostic_note_uncoded" text="Eine Inspektion der Maschine findet das betroffene Teil."/>
+        <text name="rms_diagnostic_note_uncoded" text="Teil nicht identifiziert: Kein Code sagt, woher diese Leuchte kommt. Zum Identifizieren: Inspektion in der Werkstatt."/>
         <text name="rms_diagnostic_uncoded" text="Warnleuchte an, ohne gespeicherten Code."/>
         <text name="rms_diagnostic_uncoded_title" text="Leuchte ohne Code"/>
         <text name="rms_diagnostic_error_distance" text="Stelle den Wagen höchstens 4 m von der Maschine entfernt auf."/>

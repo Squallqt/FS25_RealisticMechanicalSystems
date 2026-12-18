@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Где ремонтировать:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Мобильная или собственная мастерская с диагностической тележкой либо дилер"/>
         <text name="rms_diagnostic_where_high_voltage" text="Дилер"/>
-        <text name="rms_diagnostic_note_inspection" text="Этот код говорит, что измеряет машина, а не какая деталь неисправна: её найдёт осмотр."/>
+        <text name="rms_diagnostic_note_located" text="Деталь определена: блок управления обнаружил неисправность этой детали."/>
+        <text name="rms_diagnostic_note_inspection" text="Деталь не определена: блок управления обнаруживает отклонение, а не деталь, которая его вызывает. Чтобы определить её: осмотр в мастерской."/>
         <text name="rms_diagnostic_note_adblue" text="Этот код сообщает о низком уровне в баке AdBlue: заправка AdBlue его стирает."/>
-        <text name="rms_diagnostic_note_uncoded" text="Осмотр машины найдёт неисправную деталь."/>
+        <text name="rms_diagnostic_note_uncoded" text="Деталь не определена: ни один код не говорит, почему горит этот индикатор. Чтобы определить её: осмотр в мастерской."/>
         <text name="rms_diagnostic_uncoded" text="Индикатор горит без сохранённого кода."/>
         <text name="rms_diagnostic_uncoded_title" text="Индикатор без кода"/>
         <text name="rms_diagnostic_error_distance" text="Подвиньте тележку ближе к машине, в радиус 4 м."/>

@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Var den repareras:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Mobil eller egen verkstad med diagnosvagn, eller återförsäljare"/>
         <text name="rms_diagnostic_where_high_voltage" text="Återförsäljare"/>
-        <text name="rms_diagnostic_note_inspection" text="Den här koden anger vad maskinen mäter, inte vilken del som är defekt: en inspektion hittar den."/>
+        <text name="rms_diagnostic_note_located" text="Del fastställd: styrenheten har upptäckt felet på den här delen."/>
+        <text name="rms_diagnostic_note_inspection" text="Del ej fastställd: styrenheten upptäcker en avvikelse, inte den del som orsakar den. För att fastställa den: inspektion på verkstaden."/>
         <text name="rms_diagnostic_note_adblue" text="Den här koden anger låg nivå i AdBlue-tanken: påfyllning av AdBlue raderar den."/>
-        <text name="rms_diagnostic_note_uncoded" text="En inspektion av maskinen hittar den berörda delen."/>
+        <text name="rms_diagnostic_note_uncoded" text="Del ej fastställd: ingen kod anger varför lampan lyser. För att fastställa den: inspektion på verkstaden."/>
         <text name="rms_diagnostic_uncoded" text="Varningslampa tänd utan sparad kod."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampa utan kod"/>
         <text name="rms_diagnostic_error_distance" text="Flytta vagnen inom 4 m från maskinen."/>

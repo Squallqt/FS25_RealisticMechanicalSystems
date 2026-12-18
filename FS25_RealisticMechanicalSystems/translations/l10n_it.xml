@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Dove ripararlo:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Officina mobile o propria con un carrello di diagnosi, oppure concessionario"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concessionario"/>
-        <text name="rms_diagnostic_note_inspection" text="Questo codice dice cosa misura la macchina, non quale componente è guasto: un'ispezione lo trova."/>
+        <text name="rms_diagnostic_note_located" text="Componente identificato: la centralina ha rilevato il guasto su questo componente."/>
+        <text name="rms_diagnostic_note_inspection" text="Componente non identificato: la centralina rileva un'anomalia, non il componente che la causa. Per identificarlo: ispezione in officina."/>
         <text name="rms_diagnostic_note_adblue" text="Questo codice segnala il serbatoio AdBlue basso: il rifornimento di AdBlue lo cancella."/>
-        <text name="rms_diagnostic_note_uncoded" text="Un'ispezione della macchina trova il componente coinvolto."/>
+        <text name="rms_diagnostic_note_uncoded" text="Componente non identificato: nessun codice dice da dove viene questa spia. Per identificarlo: ispezione in officina."/>
         <text name="rms_diagnostic_uncoded" text="Spia accesa senza codice registrato."/>
         <text name="rms_diagnostic_uncoded_title" text="Spia senza codice"/>
         <text name="rms_diagnostic_error_distance" text="Avvicina il carrello entro 4 m dalla macchina."/>

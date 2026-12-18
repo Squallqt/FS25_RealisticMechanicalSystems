@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Dónde repararla:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Taller móvil o personal con un carro de diagnóstico, o concesionario"/>
         <text name="rms_diagnostic_where_high_voltage" text="Concesionario"/>
-        <text name="rms_diagnostic_note_inspection" text="Este código indica lo que mide la máquina, no la pieza afectada: una inspección la encuentra."/>
+        <text name="rms_diagnostic_note_located" text="Pieza identificada: la unidad de control ha detectado el fallo en esta pieza."/>
+        <text name="rms_diagnostic_note_inspection" text="Pieza no identificada: la unidad de control detecta una anomalía, no la pieza que la causa. Para identificarla: inspección en el taller."/>
         <text name="rms_diagnostic_note_adblue" text="Este código indica un tanque de AdBlue bajo: recargar AdBlue lo borra."/>
-        <text name="rms_diagnostic_note_uncoded" text="Una inspección de la máquina encuentra la pieza afectada."/>
+        <text name="rms_diagnostic_note_uncoded" text="Pieza no identificada: ningún código indica de dónde viene este testigo. Para identificarla: inspección en el taller."/>
         <text name="rms_diagnostic_uncoded" text="Testigo encendido sin código registrado."/>
         <text name="rms_diagnostic_uncoded_title" text="Testigo sin código"/>
         <text name="rms_diagnostic_error_distance" text="Acerca el carro a menos de 4 m de la máquina."/>

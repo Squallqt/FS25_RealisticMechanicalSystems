@@ -29,7 +29,7 @@ end
 -- @param table? target machine to plug into or the command acts on, nil to renew and in a reply
 -- @param integer action RMS_DiagnosticTool.ACTION
 -- @param string? result reply of the server, "ok", a result of the clearing or an error code
--- @param string? argument controller whose codes to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
+-- @param string? argument controller whose codes to read, or to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
 -- @param table? plugged machine the PC showed the cable in when asked to plug, nil for none
 -- @return table self instance of event
 function RMS_DiagnosticRequestEvent.new(tool, target, action, result, argument, plugged)
@@ -105,7 +105,7 @@ function RMS_DiagnosticRequestEvent:run(connection)
         elseif self.action == action.RENEW then
             result = RMS_DiagnosticTool.renewLicence(self.tool)
         elseif self.action == action.READ then
-            result = RMS_DiagnosticTool.readMemory(self.tool)
+            result = RMS_DiagnosticTool.readMemory(self.tool, self.argument)
         elseif self.action == action.CLEAR then
             result = RMS_DiagnosticTool.clearCodes(self.tool, self.argument ~= "" and self.argument or nil)
         elseif self.action == action.REGENERATE then
@@ -133,7 +133,7 @@ end
 -- @param table tool diagnostic trolley
 -- @param table? target machine to plug into
 -- @param integer action RMS_DiagnosticTool.ACTION
--- @param string? argument controller whose codes to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
+-- @param string? argument controller whose codes to read, or to clear (nil for all), component to switch, SCAN_IF_NEEDED, or PLUG_AND_SCAN to scan once plugged
 -- @param table? plugged machine the PC showed the cable in when asked to plug, nil for none
 function RMS_DiagnosticRequestEvent.send(tool, target, action, argument, plugged)
     g_client:getServerConnection():sendEvent(RMS_DiagnosticRequestEvent.new(tool, target, action, nil, argument, plugged))

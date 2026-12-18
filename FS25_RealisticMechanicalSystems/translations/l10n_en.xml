@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Where to repair:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Mobile or personal workshop with a Diagnostic Trolley, or dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
-        <text name="rms_diagnostic_note_inspection" text="This code tells what the machine measures, not which part is at fault: an inspection finds it."/>
+        <text name="rms_diagnostic_note_located" text="Part identified: the controller detected the fault on this part."/>
+        <text name="rms_diagnostic_note_inspection" text="Part not identified: the controller detects an anomaly, not the part causing it. To identify it: inspection at the workshop."/>
         <text name="rms_diagnostic_note_adblue" text="This code tells the AdBlue tank is low: refilling AdBlue clears it."/>
-        <text name="rms_diagnostic_note_uncoded" text="An inspection of the machine finds the part at fault."/>
+        <text name="rms_diagnostic_note_uncoded" text="Part not identified: no code tells where this light comes from. To identify it: inspection at the workshop."/>
         <text name="rms_diagnostic_uncoded" text="Warning light on with no stored code."/>
         <text name="rms_diagnostic_uncoded_title" text="Light Without Code"/>
         <text name="rms_diagnostic_error_distance" text="Move the trolley within 4 m of the machine."/>

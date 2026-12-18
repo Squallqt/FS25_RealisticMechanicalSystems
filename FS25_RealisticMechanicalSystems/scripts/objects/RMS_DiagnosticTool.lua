@@ -247,19 +247,19 @@ local function addDiagnosticToLog(target, readingKind, readings)
     RMS_LogEntrySyncEvent.sendToClients(target, entry)
 end
 
----Marks found the faults whose code names the part only the PC locates, worn parts excepted, among the codes the scan read
+---Marks found the faults whose code names the part only the PC locates, worn parts excepted, among the codes it read
 -- @param table target machine
--- @param table scanCodes codes of the memory when the scan started
-local function markLocatedFaultsFound(target, scanCodes)
+-- @param table readCodes codes of the memory the PC read
+local function markLocatedFaultsFound(target, readCodes)
     local breakdowns = target:getMachineFaults()
     local isFound = false
     local isRead = {}
-    for _, code in ipairs(scanCodes) do
+    for _, code in ipairs(readCodes) do
         isRead[string.format("%s %d %d", code.ecu, code.spn, code.fmi)] = true
     end
     for _, entry in ipairs(RMS_DiagnosticTool.readFaultCodes(target)) do
-        local isScanned = entry.spn ~= nil and isRead[string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi)]
-        local breakdown = isScanned and breakdowns[entry.faultId] or nil
+        local isCodeRead = entry.spn ~= nil and isRead[string.format("%s %d %d", entry.ecu, entry.spn, entry.fmi)]
+        local breakdown = isCodeRead and breakdowns[entry.faultId] or nil
         if breakdown ~= nil and breakdown.isActive and not breakdown.isVisible and not WORN_PARTS[entry.faultId]
             and RealisticMechanicalSystems.getBreakdownNeedsDiagnosticTool(entry.faultId) then
             breakdown.isVisible = true
@@ -1276,13 +1276,23 @@ end
 
 ---Has the controllers of the plugged machine answer the fault code reading with what they read now, even with the engine off, on the server
 -- @param table tool trolley
+-- @param string ecu controller read, whose located faults are found
 -- @return string result "ok" or "unplugged"
-function RMS_DiagnosticTool.readMemory(tool)
+function RMS_DiagnosticTool.readMemory(tool, ecu)
     local target = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].target
     if target == nil then
         return "unplugged"
     end
     RMS_FaultMemory.update(target)
+    if RMS_DiagnosticTool.getIsPowered(target) and RMS_DiagnosticTool.getIsLicenceValid(tool) then
+        local readCodes = {}
+        for _, entry in ipairs(RMS_FaultMemory.getEntries(target)) do
+            if entry.ecu == ecu then
+                table.insert(readCodes, entry)
+            end
+        end
+        markLocatedFaultsFound(target, readCodes)
+    end
     return "ok"
 end
 

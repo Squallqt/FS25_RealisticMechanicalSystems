@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Nơi sửa chữa:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Xưởng lưu động hoặc xưởng cá nhân có xe đẩy chẩn đoán, hoặc đại lý"/>
         <text name="rms_diagnostic_where_high_voltage" text="Đại lý"/>
-        <text name="rms_diagnostic_note_inspection" text="Mã này cho biết máy đo được gì, không cho biết bộ phận nào hỏng: kiểm tra sẽ tìm ra bộ phận đó."/>
+        <text name="rms_diagnostic_note_located" text="Đã xác định bộ phận: bộ điều khiển phát hiện lỗi ở bộ phận này."/>
+        <text name="rms_diagnostic_note_inspection" text="Chưa xác định bộ phận: bộ điều khiển phát hiện bất thường, không phát hiện bộ phận gây ra nó. Để xác định: kiểm tra tại xưởng."/>
         <text name="rms_diagnostic_note_adblue" text="Mã này báo bình AdBlue thấp: châm AdBlue sẽ xóa mã."/>
-        <text name="rms_diagnostic_note_uncoded" text="Kiểm tra máy sẽ tìm ra bộ phận liên quan."/>
+        <text name="rms_diagnostic_note_uncoded" text="Chưa xác định bộ phận: không có mã nào cho biết vì sao đèn này sáng. Để xác định: kiểm tra tại xưởng."/>
         <text name="rms_diagnostic_uncoded" text="Đèn cảnh báo sáng mà không có mã lưu."/>
         <text name="rms_diagnostic_uncoded_title" text="Đèn không có mã"/>
         <text name="rms_diagnostic_error_distance" text="Đưa xe đẩy đến gần máy trong phạm vi 4 m."/>

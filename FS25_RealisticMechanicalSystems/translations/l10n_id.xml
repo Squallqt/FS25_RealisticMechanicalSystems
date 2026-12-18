@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Tempat Perbaikan:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Bengkel bergerak atau pribadi dengan Troli Diagnostik, atau dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
-        <text name="rms_diagnostic_note_inspection" text="Kode ini menunjukkan apa yang diukur mesin, bukan komponen yang rusak: inspeksi akan menemukannya."/>
+        <text name="rms_diagnostic_note_located" text="Komponen teridentifikasi: unit kontrol mendeteksi kerusakan pada komponen ini."/>
+        <text name="rms_diagnostic_note_inspection" text="Komponen belum teridentifikasi: unit kontrol mendeteksi kelainan, bukan komponen penyebabnya. Untuk mengidentifikasinya: inspeksi di bengkel."/>
         <text name="rms_diagnostic_note_adblue" text="Kode ini menandakan tangki AdBlue rendah: mengisi ulang AdBlue menghapusnya."/>
-        <text name="rms_diagnostic_note_uncoded" text="Inspeksi mesin akan menemukan komponen yang bermasalah."/>
+        <text name="rms_diagnostic_note_uncoded" text="Komponen belum teridentifikasi: tidak ada kode yang menunjukkan penyebab lampu ini menyala. Untuk mengidentifikasinya: inspeksi di bengkel."/>
         <text name="rms_diagnostic_uncoded" text="Lampu peringatan menyala tanpa kode tersimpan."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampu Tanpa Kode"/>
         <text name="rms_diagnostic_error_distance" text="Dekatkan troli hingga kurang dari 4 m dari mesin."/>

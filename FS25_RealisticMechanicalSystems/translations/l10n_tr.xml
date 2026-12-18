@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Onarım Yeri:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Teşhis Arabasıyla mobil atölye veya kendi atölyen ya da bayi"/>
         <text name="rms_diagnostic_where_high_voltage" text="Bayi"/>
-        <text name="rms_diagnostic_note_inspection" text="Bu kod, makinenin neyi ölçtüğünü söyler, hangi parçanın arızalı olduğunu değil: bir muayene onu bulur."/>
+        <text name="rms_diagnostic_note_located" text="Parça belirlendi: kontrol ünitesi arızayı bu parçada tespit etti."/>
+        <text name="rms_diagnostic_note_inspection" text="Parça belirlenmedi: kontrol ünitesi bir anormallik tespit ediyor, buna neden olan parçayı değil. Belirlemek için: atölyede muayene."/>
         <text name="rms_diagnostic_note_adblue" text="Bu kod, AdBlue tankının düşük olduğunu bildirir: AdBlue doldurmak onu siler."/>
-        <text name="rms_diagnostic_note_uncoded" text="Makinenin muayenesi etkilenen parçayı bulur."/>
+        <text name="rms_diagnostic_note_uncoded" text="Parça belirlenmedi: hiçbir kod bu lambanın neden yandığını söylemiyor. Belirlemek için: atölyede muayene."/>
         <text name="rms_diagnostic_uncoded" text="Uyarı lambası kayıtlı kod olmadan yanıyor."/>
         <text name="rms_diagnostic_uncoded_title" text="Kodsuz Lamba"/>
         <text name="rms_diagnostic_error_distance" text="Arabayı makineye 4 m’den daha yakına getir."/>

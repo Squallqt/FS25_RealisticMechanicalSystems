@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Unde se repară:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Atelier mobil sau propriu cu un cărucior de diagnoză, ori reprezentanță"/>
         <text name="rms_diagnostic_where_high_voltage" text="Reprezentanță"/>
-        <text name="rms_diagnostic_note_inspection" text="Acest cod arată ce măsoară utilajul, nu piesa în cauză: o inspecție o găsește."/>
+        <text name="rms_diagnostic_note_located" text="Piesă identificată: unitatea de comandă a detectat defectul la această piesă."/>
+        <text name="rms_diagnostic_note_inspection" text="Piesă neidentificată: unitatea de comandă detectează o anomalie, nu piesa care o provoacă. Pentru a o identifica: inspecție la atelier."/>
         <text name="rms_diagnostic_note_adblue" text="Acest cod semnalează un rezervor de AdBlue scăzut: alimentarea cu AdBlue îl șterge."/>
-        <text name="rms_diagnostic_note_uncoded" text="O inspecție a utilajului găsește piesa în cauză."/>
+        <text name="rms_diagnostic_note_uncoded" text="Piesă neidentificată: niciun cod nu spune de ce este aprins acest martor. Pentru a o identifica: inspecție la atelier."/>
         <text name="rms_diagnostic_uncoded" text="Martor aprins fără cod înregistrat."/>
         <text name="rms_diagnostic_uncoded_title" text="Martor fără cod"/>
         <text name="rms_diagnostic_error_distance" text="Apropie căruciorul la mai puțin de 4 m de utilaj."/>

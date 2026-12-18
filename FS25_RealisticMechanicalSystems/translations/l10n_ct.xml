@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="維修地點："/>
         <text name="rms_diagnostic_where_diagnostic" text="有檢測推車的移動或自有維修廠，或經銷商"/>
         <text name="rms_diagnostic_where_high_voltage" text="經銷商"/>
-        <text name="rms_diagnostic_note_inspection" text="此故障碼說明機器測得的內容，而不是哪個部件故障：檢查才能找到它。"/>
+        <text name="rms_diagnostic_note_located" text="部件已確定：控制單元檢測到該部件有故障。"/>
+        <text name="rms_diagnostic_note_inspection" text="部件未確定：控制單元檢測到異常，但無法指出是哪個部件引起的。如需確定：請在維修廠檢查。"/>
         <text name="rms_diagnostic_note_adblue" text="此故障碼表示車用尿素罐液位低：加注車用尿素後即清除。"/>
-        <text name="rms_diagnostic_note_uncoded" text="檢查機器即可找到相關部件。"/>
+        <text name="rms_diagnostic_note_uncoded" text="部件未確定：沒有故障碼說明此警告燈為何亮起。如需確定：請在維修廠檢查。"/>
         <text name="rms_diagnostic_uncoded" text="警告燈亮起但未記錄故障碼。"/>
         <text name="rms_diagnostic_uncoded_title" text="無故障碼的警告燈"/>
         <text name="rms_diagnostic_error_distance" text="將推車移至機器4 m範圍內。"/>

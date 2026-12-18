@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Kde opravit:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Mobilní nebo vlastní dílna s diagnostickým vozíkem, nebo prodejce"/>
         <text name="rms_diagnostic_where_high_voltage" text="Prodejce"/>
-        <text name="rms_diagnostic_note_inspection" text="Tento kód říká, co stroj měří, ne který díl je vadný: prohlídka ho najde."/>
+        <text name="rms_diagnostic_note_located" text="Díl určen: řídicí jednotka zjistila závadu na tomto dílu."/>
+        <text name="rms_diagnostic_note_inspection" text="Díl neurčen: řídicí jednotka zjišťuje odchylku, ne díl, který ji způsobuje. K jeho určení: prohlídka v dílně."/>
         <text name="rms_diagnostic_note_adblue" text="Tento kód hlásí nízkou hladinu v nádrži AdBlue: doplnění AdBlue ho vymaže."/>
-        <text name="rms_diagnostic_note_uncoded" text="Prohlídka stroje najde dotčený díl."/>
+        <text name="rms_diagnostic_note_uncoded" text="Díl neurčen: žádný kód neříká, proč tato kontrolka svítí. K jeho určení: prohlídka v dílně."/>
         <text name="rms_diagnostic_uncoded" text="Kontrolka svítí bez uloženého kódu."/>
         <text name="rms_diagnostic_uncoded_title" text="Kontrolka bez kódu"/>
         <text name="rms_diagnostic_error_distance" text="Přisuň vozík do vzdálenosti 4 m od stroje."/>

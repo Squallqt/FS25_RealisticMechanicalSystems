@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Gdzie naprawić:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Warsztat mobilny lub własny z wózkiem diagnostycznym albo dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
-        <text name="rms_diagnostic_note_inspection" text="Ten kod mówi, co mierzy maszyna, a nie która część jest uszkodzona: znajdzie ją przegląd."/>
+        <text name="rms_diagnostic_note_located" text="Część rozpoznana: sterownik wykrył usterkę tej części."/>
+        <text name="rms_diagnostic_note_inspection" text="Część nierozpoznana: sterownik wykrywa nieprawidłowość, a nie część, która ją powoduje. Aby ją rozpoznać: przegląd w warsztacie."/>
         <text name="rms_diagnostic_note_adblue" text="Ten kod zgłasza niski poziom w zbiorniku AdBlue: uzupełnienie AdBlue go kasuje."/>
-        <text name="rms_diagnostic_note_uncoded" text="Przegląd maszyny znajdzie uszkodzoną część."/>
+        <text name="rms_diagnostic_note_uncoded" text="Część nierozpoznana: żaden kod nie mówi, dlaczego świeci ta kontrolka. Aby ją rozpoznać: przegląd w warsztacie."/>
         <text name="rms_diagnostic_uncoded" text="Kontrolka świeci bez zapisanego kodu."/>
         <text name="rms_diagnostic_uncoded_title" text="Kontrolka bez kodu"/>
         <text name="rms_diagnostic_error_distance" text="Przesuń wózek na odległość poniżej 4 m od maszyny."/>

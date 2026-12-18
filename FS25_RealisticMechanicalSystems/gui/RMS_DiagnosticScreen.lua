@@ -107,7 +107,7 @@ function RMS_DiagnosticScreen.new()
     return MessageDialog.new(nil, RMS_DiagnosticScreen_mt)
 end
 
----Opens the PC of a trolley, as it was minimized or on the scan it was closed during
+---Opens the PC of a trolley, on the page it was left or on the scan it was closed during
 -- @param table tool diagnostic trolley
 function RMS_DiagnosticScreen.show(tool)
     local screen = RMS_DiagnosticScreen.INSTANCE
@@ -419,7 +419,9 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     local definition = RMS_Breakdowns.DEFINITIONS[entry.faultId]
     if entry.spn == nil then
         table.insert(fields, { g_i18n:getText("rms_diagnostic_system_label"), g_i18n:getText(RMS_Utils.getSystemLabel(target, definition.system)) })
-        return fields, g_i18n:getText("rms_diagnostic_note_uncoded")
+        local breakdown = target:getMachineFaults()[entry.faultId]
+        local isFound = breakdown ~= nil and breakdown.isVisible
+        return fields, not isFound and g_i18n:getText("rms_diagnostic_note_uncoded") or nil
     end
     table.insert(fields, { g_i18n:getText("rms_diagnostic_ecu_label"), getEcuName(entry.ecu) })
     table.insert(fields, { string.format(g_i18n:getText("rms_diagnostic_spn_label"), entry.spn), RMS_DiagnosticTool.getSpnName(entry.spn) })
@@ -430,8 +432,13 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     if not isLicenceValid then
         return fields, g_i18n:getText("rms_diagnostic_note_no_licence")
     end
-    local hasParts = troubleshooting == nil or #troubleshooting.parts > 0
-    local inspectionNote = hasParts and g_i18n:getText("rms_diagnostic_note_inspection") or nil
+    local needsInspection = troubleshooting == nil or #troubleshooting.parts > 0
+    for _, parts in ipairs(troubleshooting ~= nil and { troubleshooting.tests, troubleshooting.parts } or {}) do
+        for _, part in ipairs(parts) do
+            needsInspection = needsInspection and not part.isFound
+        end
+    end
+    local inspectionNote = needsInspection and g_i18n:getText("rms_diagnostic_note_inspection") or nil
     if definition == nil then
         return fields, inspectionNote
     end
@@ -446,7 +453,7 @@ local function getDetailFields(target, entry, isLicenceValid, troubleshooting)
     table.insert(fields, { g_i18n:getText("rms_diagnostic_repair_time_label"), RMS_Utils.formatLabourHours(hours) })
     table.insert(fields, { g_i18n:getText("rms_diagnostic_where_label"),
         g_i18n:getText(operation.category == "highVoltage" and "rms_diagnostic_where_high_voltage" or "rms_diagnostic_where_diagnostic") })
-    return fields, nil
+    return fields, g_i18n:getText("rms_diagnostic_note_located")
 end
 
 ---Returns the values a controller froze when a code last became active
@@ -2296,10 +2303,10 @@ function RMS_DiagnosticScreen:onClickTileRead()
     self:readMemory()
 end
 
----Asks the controllers of the shown machine for what they read now
+---Asks the connected controller of the shown machine for what it reads now
 function RMS_DiagnosticScreen:readMemory()
     if self.shownTarget ~= nil and RMS_DiagnosticTool.getIsPowered(self.shownTarget) then
-        RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.READ)
+        RMS_DiagnosticRequestEvent.send(self.tool, self.shownTarget, RMS_DiagnosticTool.ACTION.READ, self.ecu)
     end
 end
 
@@ -2586,17 +2593,12 @@ function RMS_DiagnosticScreen:onClickMinimize()
     self:close()
 end
 
----Closes the PC, which opens again on its scan when closed while the scan runs
-function RMS_DiagnosticScreen:closeScreen()
+---
+function RMS_DiagnosticScreen:onClickBack()
     if self.shownTarget ~= nil and self.tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].scanState == RMS_DiagnosticTool.SCAN.RUNNING then
         self.closedOnScan[self.tool] = self.shownTarget
     end
     self:close()
-end
-
----
-function RMS_DiagnosticScreen:onClickBack()
-    self:closeScreen()
 end
 
 ---
@@ -2605,7 +2607,7 @@ function RMS_DiagnosticScreen:inputEvent(action, value, eventUsed)
         if self.dialogPanel:getIsVisible() then
             self:onClickDialogCancel()
         else
-            self:closeScreen()
+            self:onClickMinimize()
         end
         return true
     end
@@ -2722,7 +2724,7 @@ function RMS_DiagnosticScreen:onOpen()
     local state = self.restored
     self.restored = nil
     if state ~= nil then
-        -- a minimized PC comes back on the same machine as it was
+        -- a PC left comes back on the same machine as it was
         self.page, self.ecu, self.ecuTarget, self.browsedVehicle, self.category = state.page, state.ecu, state.target, state.browsedVehicle, state.category
         self.isCodeDetail, self.pendingCode, self.detailTab = state.code ~= nil, state.code, state.detailTab
         self.isMeasureDisplay, self.measuresTarget, self.measureSelection, self.groupUnticked = state.isMeasureDisplay, state.target,

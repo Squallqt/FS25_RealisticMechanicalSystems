@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Waar te repareren:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Mobiele of eigen werkplaats met een diagnosewagen, of dealer"/>
         <text name="rms_diagnostic_where_high_voltage" text="Dealer"/>
-        <text name="rms_diagnostic_note_inspection" text="Deze code zegt wat de machine meet, niet welk onderdeel defect is: een inspectie vindt het."/>
+        <text name="rms_diagnostic_note_located" text="Onderdeel vastgesteld: de regeleenheid heeft de storing aan dit onderdeel gedetecteerd."/>
+        <text name="rms_diagnostic_note_inspection" text="Onderdeel niet vastgesteld: de regeleenheid detecteert een afwijking, niet het onderdeel dat die veroorzaakt. Om het vast te stellen: inspectie in de werkplaats."/>
         <text name="rms_diagnostic_note_adblue" text="Deze code meldt een lage AdBlue-tank: AdBlue bijvullen wist hem."/>
-        <text name="rms_diagnostic_note_uncoded" text="Een inspectie van de machine vindt het betrokken onderdeel."/>
+        <text name="rms_diagnostic_note_uncoded" text="Onderdeel niet vastgesteld: geen enkele code zegt waar dit lampje vandaan komt. Om het vast te stellen: inspectie in de werkplaats."/>
         <text name="rms_diagnostic_uncoded" text="Waarschuwingslampje aan zonder opgeslagen code."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampje zonder code"/>
         <text name="rms_diagnostic_error_distance" text="Zet de kar binnen 4 m van de machine."/>

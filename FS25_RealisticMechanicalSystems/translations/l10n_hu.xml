@@ -1152,9 +1152,10 @@
         <text name="rms_diagnostic_where_label" text="Javítás helye:"/>
         <text name="rms_diagnostic_where_diagnostic" text="Mobil vagy saját műhely diagnosztikai kocsival, vagy kereskedő"/>
         <text name="rms_diagnostic_where_high_voltage" text="Kereskedő"/>
-        <text name="rms_diagnostic_note_inspection" text="Ez a kód azt mondja meg, mit mér a gép, nem azt, melyik alkatrész hibás: egy átvizsgálás megtalálja."/>
+        <text name="rms_diagnostic_note_located" text="Alkatrész azonosítva: a vezérlőegység ezen az alkatrészen észlelte a hibát."/>
+        <text name="rms_diagnostic_note_inspection" text="Alkatrész nincs azonosítva: a vezérlőegység rendellenességet észlel, nem az azt okozó alkatrészt. Az azonosításhoz: átvizsgálás a műhelyben."/>
         <text name="rms_diagnostic_note_adblue" text="Ez a kód alacsony AdBlue-szintet jelez: az AdBlue utántöltése törli."/>
-        <text name="rms_diagnostic_note_uncoded" text="A gép átvizsgálása megtalálja az érintett alkatrészt."/>
+        <text name="rms_diagnostic_note_uncoded" text="Alkatrész nincs azonosítva: egyetlen kód sem mondja meg, miért világít ez a lámpa. Az azonosításhoz: átvizsgálás a műhelyben."/>
         <text name="rms_diagnostic_uncoded" text="Figyelmeztető lámpa világít tárolt kód nélkül."/>
         <text name="rms_diagnostic_uncoded_title" text="Lámpa kód nélkül"/>
         <text name="rms_diagnostic_error_distance" text="Vidd a kocsit 4 m-en belülre a géptől."/>
