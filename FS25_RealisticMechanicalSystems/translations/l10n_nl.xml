@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Met het stuur recht trekt de machine licht naar één kant."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Met het stuur recht trekt de machine duidelijk naar één kant."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Met het stuur recht trekt de machine sterk naar één kant."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Met het stuur recht trekt de machine sterk naar één kant: de stuurcilinder houdt niet meer."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Bij het testen van de besturing zwabbert een wiel vrij of heeft het knikpunt speling: de stuurcilinder houdt niet meer."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="De stang van de stuurcilinder is een beetje vettig."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Er druppelt olie van de stang van de stuurcilinder."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Er loopt olie langs de stang van de stuurcilinder."/>

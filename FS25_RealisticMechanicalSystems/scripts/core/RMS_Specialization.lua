@@ -98,6 +98,7 @@ RealisticMechanicalSystems = {
 }
 
 MessageType.RMS_VEHICLE_RESALE_CHANGED = nextMessageTypeId()
+MessageType.RMS_VEHICLE_SERVICE_CHANGED = nextMessageTypeId()
 
 RealisticMechanicalSystems.SYSTEMS_ORDER = {
     RealisticMechanicalSystems.SYSTEMS.ENGINE,

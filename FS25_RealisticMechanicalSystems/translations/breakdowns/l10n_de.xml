@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Hydrauliköl tropft von der Kolbenstange und der Stand sinkt."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Die Maschine zieht stark zu einer Seite."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Hydrauliköl läuft von der Kolbenstange und der Stand sinkt schnell."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Er hält die Lenkung nicht mehr: Die Maschine zieht stark zu einer Seite."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Er hält die Lenkung nicht mehr: Ein gelenktes Rad pendelt frei oder das Knickgelenk bekommt Spiel, und das Fahren wird gefährlich."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Hydrauliköl strömt aus der Kolbenstange und der Stand fällt rapide."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Der Arm schlägt bei Bewegung ein wenig."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Der Arm schlägt bei Bewegung deutlich."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Glühkerzen"/>
         <text name="rms_fault_pto_auto_disengage_message" text="Die Zapfwelle hat ausgekuppelt"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Die Frontzapfwelle hat ausgekuppelt"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Die Zapfwellenkupplung ist durchgerutscht: Das Gerät steht"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Die Frontzapfwellenkupplung ist durchgerutscht: Das Gerät steht"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="Die Zapfwelle stoppt nicht mehr: Stelle den Motor ab, um das Gerät anzuhalten"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Sie beginnt zu verschleißen. Bei Maschinen ab Baujahr 1990 fällt die Zapfwelle oft aus."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Sie verschleißt. Bei Maschinen ab Baujahr 1990 fällt die Zapfwelle sehr oft aus."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Sie ist stark verschlissen. Bei Maschinen ab Baujahr 1990 fällt die Zapfwelle ständig aus."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Sie beginnt zu verschleißen. Bei Maschinen ab Baujahr 1990 fällt die Zapfwelle oft aus; bei älteren rutscht die Kupplung durch und das Gerät bleibt stehen, wenn es fast drei Viertel der Motorleistung braucht."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Sie verschleißt. Bei Maschinen ab Baujahr 1990 fällt die Zapfwelle sehr oft aus; bei älteren rutscht die Kupplung durch und das Gerät bleibt stehen, wenn es die Hälfte der Motorleistung braucht."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Sie ist stark verschlissen. Bei Maschinen ab Baujahr 1990 fällt die Zapfwelle ständig aus; bei älteren rutscht die Kupplung durch und das Gerät bleibt stehen, wenn es ein Drittel der Motorleistung braucht."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Sie hält nicht mehr: Die Zapfwelle dreht nicht mehr."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Ihre Scheiben beginnen zu kleben, vorerst ohne Folgen."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Ihre Scheiben kleben immer stärker, vorerst ohne Folgen."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="Die Zapfwelle quietscht ein wenig, wenn sie dreht."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="Die Zapfwelle quietscht deutlich, wenn sie dreht."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="Die Zapfwelle quietscht laut, wenn sie dreht."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Sie sind verschlissen und die Zapfwelle quietscht laut, wenn sie dreht."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Sie sind zerstört: ein Knall, dann dreht die Zapfwelle nicht mehr."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Etwas Getriebeöl sickert heraus und sein Stand sinkt sehr langsam."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Getriebeöl tropft und sein Stand sinkt langsam."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Getriebeöl läuft aus und sein Stand sinkt."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Sie ist gebrochen: Das Gerät wird nicht mehr angetrieben."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Er misst die Drehzahl nicht mehr: Zur Sicherheit schaltet sich die Zapfwelle ab."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Sie bleibt angezogen: Die Zapfwelle dreht nicht mehr."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Sie beginnt zu verschleißen. Bei Maschinen ab Baujahr 1990 fällt die Frontzapfwelle oft aus."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Sie verschleißt. Bei Maschinen ab Baujahr 1990 fällt die Frontzapfwelle sehr oft aus."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Sie ist stark verschlissen. Bei Maschinen ab Baujahr 1990 fällt die Frontzapfwelle ständig aus."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Sie beginnt zu verschleißen. Bei Maschinen ab Baujahr 1990 fällt die Frontzapfwelle oft aus; bei älteren rutscht die Kupplung durch und das Gerät bleibt stehen, wenn es fast drei Viertel der Motorleistung braucht."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Sie verschleißt. Bei Maschinen ab Baujahr 1990 fällt die Frontzapfwelle sehr oft aus; bei älteren rutscht die Kupplung durch und das Gerät bleibt stehen, wenn es die Hälfte der Motorleistung braucht."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Sie ist stark verschlissen. Bei Maschinen ab Baujahr 1990 fällt die Frontzapfwelle ständig aus; bei älteren rutscht die Kupplung durch und das Gerät bleibt stehen, wenn es ein Drittel der Motorleistung braucht."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Sie hält nicht mehr: Die Frontzapfwelle dreht nicht mehr. Die hintere ist nicht betroffen."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="Die Zapfwelle kuppelt nicht ein"/>
         <text name="rms_fault_quick_fix_stage" text="Behelfsreparatur"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Das Pedal ist weich und die Maschine verliert mindestens die Hälfte ihrer Bremskraft."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Beim Bremsen zieht die Maschine stark zu einer Seite."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Das Pedal geht weit durch. Die Maschine bremst schlecht, und immer weniger."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Sie ist verschlissen: Beim Bremsen zieht die Maschine stark zu einer Seite."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Eine Seite bremst nicht mehr: Die Maschine zieht stark zu einer Seite und bremst nur noch halb so gut."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Das Pedal geht ohne Widerstand durch und die Maschine bremst fast gar nicht mehr."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Der Anhänger bremst weniger gut."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Der Anhänger verliert mindestens die Hälfte seiner Bremskraft."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Sie lädt nicht mehr: Die Batterie entlädt sich bei der Arbeit und durch einen Leckstrom auch im Stand."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Er dreht langsamer: Der Motor braucht etwas länger zum Anspringen."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Er dreht langsam: Der Motor springt nur schwer an, bei starker Kälte gar nicht."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Er dreht kaum noch. Der Motor springt nur noch warm oder bei mildem Wetter an, dann gar nicht mehr."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Er dreht kaum noch. Der Motor springt nur noch warm oder bei mildem Wetter an."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Er startet den Motor nicht mehr. Ein laufender Motor läuft weiter, springt nach dem Abstellen aber nicht mehr an."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Der Motor brummt beim Fahren ein wenig und verbraucht etwas mehr."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Der Motor brummt beim Fahren deutlich, verbraucht etwas mehr und hat etwas weniger Leistung."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Es lässt keinen Kraftstoff mehr durch: Der Motor geht aus und springt nicht mehr an."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Er misst den Druck etwas falsch. Der Motor braucht länger zum Anspringen und hat etwas weniger Leistung."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Er misst den Druck falsch. Der Motor springt schlechter an, hat weniger Leistung und Aussetzer bei hoher Last."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Er misst den Druck ganz falsch. Der Motor springt schlecht an, verliert fast ein Drittel seiner Leistung, hat Aussetzer unter Last und geht oft aus."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Er misst nichts mehr. Der Motor springt schlecht an, verliert fast ein Drittel seiner Leistung, hat Aussetzer unter Last und geht oft aus."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Er misst nichts mehr. Der Motor springt schlecht an, verliert fast ein Drittel seiner Leistung, hat Aussetzer unter Last und geht oft aus."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Es lässt etwas Druck ab. Der Motor braucht länger zum Anspringen und hat etwas weniger Leistung."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Es lässt Druck ab. Der Motor springt schlechter an, hat weniger Leistung und Aussetzer bei hoher Last."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Es lässt viel Druck ab. Der Motor springt schlecht an, verliert fast ein Drittel seiner Leistung, hat Aussetzer unter Last und geht oft aus."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Die Trommel braucht mehr Leistung."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Die Trommel braucht deutlich mehr Leistung und die Ernte stoppt ab und zu durch eine Verstopfung."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Die Trommel ist gebrochen: Die Ernte ist nicht möglich."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Sie werden stumpf. Beim Feldhäcksler brauchen sie etwas mehr Leistung."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Sie sind stumpf. Beim Feldhäcksler brauchen sie mehr Leistung."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Sie sind sehr stumpf und die Ernte stoppt ab und zu durch eine Verstopfung. Beim Feldhäcksler brauchen sie deutlich mehr Leistung."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Sie werden stumpf und brauchen etwas mehr Leistung."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Sie sind stumpf und brauchen mehr Leistung."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Sie sind sehr stumpf, brauchen deutlich mehr Leistung und die Ernte stoppt ab und zu durch eine Verstopfung."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Ein Messer ist gebrochen: Die Ernte ist nicht möglich."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Sie werden stumpf: Die Erntemaschine fährt etwas langsamer."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Sie sind stumpf und zerreißen das Zuckerrohr: Die Erntemaschine fährt langsamer."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Sie sind sehr stumpf und zerreißen das Zuckerrohr: Die Erntemaschine fährt deutlich langsamer und die Ernte stoppt ab und zu durch eine Verstopfung."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Ein Messer ist gebrochen: Die Ernte ist nicht möglich."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Sie wird stumpf. Der Schnitt braucht etwas mehr Leistung."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Sie ist stumpf. Der Schnitt braucht mehr Leistung."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Sie ist sehr stumpf. Der Schnitt braucht deutlich mehr Leistung und die Ernte stoppt ab und zu durch eine Verstopfung."/>

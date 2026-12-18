@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Olej hydrauliczny kapie z tłoczyska, a poziom spada."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Maszyna mocno ściąga na bok."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Olej hydrauliczny cieknie po tłoczysku, a poziom szybko spada."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Nie trzyma już kierunku: maszyna mocno ściąga na bok."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Nie trzyma już kierunku: jedno koło skrętne lata swobodnie albo przegub łamany ma luz, a jazda staje się niebezpieczna."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Olej hydrauliczny leje się strumieniem po tłoczysku, a poziom gwałtownie spada."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Ramię lekko stuka przy ruchu."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Ramię wyraźnie stuka przy ruchu."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Świece żarowe"/>
         <text name="rms_fault_pto_auto_disengage_message" text="WOM się rozłączył"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Przedni WOM się rozłączył"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Sprzęgło WOM się ślizgało: narzędzie stanęło"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Sprzęgło przedniego WOM się ślizgało: narzędzie stanęło"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="WOM już się nie zatrzymuje: wyłącz silnik, aby zatrzymać narzędzie"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Zaczyna się zużywać. W maszynie z 1990 roku lub nowszej WOM często się wyłącza."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Zużywa się. W maszynie z 1990 roku lub nowszej WOM bardzo często się wyłącza."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Jest mocno zużyte. W maszynie z 1990 roku lub nowszej WOM ciągle się wyłącza."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Zaczyna się zużywać. W maszynie z 1990 roku lub nowszej WOM często się wyłącza; w starszej sprzęgło się ślizga, a narzędzie staje, gdy potrzebuje prawie trzech czwartych mocy silnika."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Zużywa się. W maszynie z 1990 roku lub nowszej WOM bardzo często się wyłącza; w starszej sprzęgło się ślizga, a narzędzie staje, gdy potrzebuje połowy mocy silnika."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Jest mocno zużyte. W maszynie z 1990 roku lub nowszej WOM ciągle się wyłącza; w starszej sprzęgło się ślizga, a narzędzie staje, gdy potrzebuje jednej trzeciej mocy silnika."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Już nie trzyma: WOM się nie obraca."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Jego tarcze zaczynają się kleić, na razie bez skutków."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Jego tarcze kleją się coraz bardziej, na razie bez skutków."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="WOM trochę piszczy, gdy się obraca."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="WOM wyraźnie piszczy, gdy się obraca."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="WOM głośno piszczy, gdy się obraca."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Są zużyte, a WOM głośno piszczy, gdy się obraca."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Są zniszczone: trzask, a potem WOM już się nie obraca."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Sączy się trochę oleju przekładniowego, a jego poziom bardzo powoli spada."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Olej przekładniowy kapie, a jego poziom powoli spada."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Olej przekładniowy cieknie, a jego poziom spada."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Złamał się: narzędzie nie jest już napędzane."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Nie mierzy już obrotów: dla bezpieczeństwa WOM się wyłącza."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Zostaje zaciśnięty: WOM już się nie obraca."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Zaczyna się zużywać. W maszynie z 1990 roku lub nowszej przedni WOM często się wyłącza."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Zużywa się. W maszynie z 1990 roku lub nowszej przedni WOM bardzo często się wyłącza."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Jest mocno zużyte. W maszynie z 1990 roku lub nowszej przedni WOM ciągle się wyłącza."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Zaczyna się zużywać. W maszynie z 1990 roku lub nowszej przedni WOM często się wyłącza; w starszej sprzęgło się ślizga, a narzędzie staje, gdy potrzebuje prawie trzech czwartych mocy silnika."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Zużywa się. W maszynie z 1990 roku lub nowszej przedni WOM bardzo często się wyłącza; w starszej sprzęgło się ślizga, a narzędzie staje, gdy potrzebuje połowy mocy silnika."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Jest mocno zużyte. W maszynie z 1990 roku lub nowszej przedni WOM ciągle się wyłącza; w starszej sprzęgło się ślizga, a narzędzie staje, gdy potrzebuje jednej trzeciej mocy silnika."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Już nie trzyma: przedni WOM się nie obraca. Tylny działa bez zmian."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="WOM się nie włącza"/>
         <text name="rms_fault_quick_fix_stage" text="Naprawa tymczasowa"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Pedał jest miękki, a maszyna traci co najmniej połowę siły hamowania."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Przy hamowaniu maszyna mocno ściąga na bok."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Pedał głęboko wpada. Maszyna źle hamuje, i to coraz słabiej."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Nie nadaje się już do użytku: przy hamowaniu maszyna mocno ściąga na bok."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Jedna strona już nie hamuje: maszyna mocno ściąga na bok i hamuje tylko w połowie."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Pedał wpada bez oporu, a maszyna prawie już nie hamuje."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Przyczepa gorzej hamuje."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Przyczepa traci co najmniej połowę siły hamowania."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Już nie ładuje: akumulator rozładowuje się podczas pracy, a przez upływ prądu także na postoju."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Obraca się wolniej: silnik uruchamia się trochę dłużej."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Obraca się powoli: silnik uruchamia się z trudem, a w duży mróz wcale."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Ledwo się obraca. Silnik uruchamia się jeszcze tylko ciepły lub przy łagodnej pogodzie, a potem wcale."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Ledwo się obraca. Silnik uruchamia się jeszcze tylko ciepły lub przy łagodnej pogodzie."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Nie uruchamia już silnika. Pracujący silnik działa dalej, ale po zatrzymaniu już się nie uruchomi."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Silnik trochę buczy podczas jazdy i zużywa trochę więcej."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Silnik wyraźnie buczy podczas jazdy, zużywa trochę więcej i ma trochę mniej mocy."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Nie przepuszcza już paliwa: silnik gaśnie i nie daje się uruchomić."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Trochę źle mierzy ciśnienie. Silnik dłużej się uruchamia i ma trochę mniej mocy."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Źle mierzy ciśnienie. Silnik gorzej się uruchamia, ma mniej mocy i przerywa przy dużym obciążeniu."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Bardzo źle mierzy ciśnienie. Silnik źle się uruchamia, traci prawie jedną trzecią mocy, przerywa pod obciążeniem i często gaśnie."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Nic już nie mierzy. Silnik źle się uruchamia, traci prawie jedną trzecią mocy, przerywa pod obciążeniem i często gaśnie."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Nic już nie mierzy. Silnik źle się uruchamia, traci prawie jedną trzecią mocy, przerywa pod obciążeniem i często gaśnie."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Przepuszcza trochę ciśnienia. Silnik dłużej się uruchamia i ma trochę mniej mocy."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Przepuszcza ciśnienie. Silnik gorzej się uruchamia, ma mniej mocy i przerywa przy dużym obciążeniu."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Przepuszcza dużo ciśnienia. Silnik źle się uruchamia, traci prawie jedną trzecią mocy, przerywa pod obciążeniem i często gaśnie."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Bęben potrzebuje więcej mocy."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Bęben potrzebuje dużo więcej mocy i od czasu do czasu zapchanie zatrzymuje zbiór."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Bęben jest złamany: zbiór jest niemożliwy."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Tępią się. W sieczkarni potrzebują trochę więcej mocy."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Są tępe. W sieczkarni potrzebują więcej mocy."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Są bardzo tępe i od czasu do czasu zapchanie zatrzymuje zbiór. W sieczkarni potrzebują dużo więcej mocy."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Tępią się i potrzebują trochę więcej mocy."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Są tępe i potrzebują więcej mocy."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Są bardzo tępe, potrzebują dużo więcej mocy i od czasu do czasu zapchanie zatrzymuje zbiór."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Nóż się złamał: zbiór jest niemożliwy."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Tępią się: kombajn jedzie trochę wolniej."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Są tępe i szarpią trzcinę: kombajn jedzie wolniej."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Są bardzo tępe i szarpią trzcinę: kombajn jedzie dużo wolniej, a od czasu do czasu zapchanie zatrzymuje zbiór."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Nóż się złamał: zbiór jest niemożliwy."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Tępi się. Cięcie wymaga trochę więcej mocy."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Jest tępy. Cięcie wymaga więcej mocy."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Jest bardzo tępy. Cięcie wymaga dużo więcej mocy i od czasu do czasu zapchanie zatrzymuje zbiór."/>

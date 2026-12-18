@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Со штока гидроцилиндра капает гидравлическое масло, уровень падает."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Машину сильно тянет в сторону."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="По штоку гидроцилиндра течёт гидравлическое масло, уровень быстро падает."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Он больше не держит направление: машину сильно тянет в сторону."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Он больше не держит направление: одно управляемое колесо болтается свободно или шарнир рамы получает люфт, и вести машину становится опасно."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Со штока гидроцилиндра гидравлическое масло льётся потоком, уровень стремительно падает."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="При движении стрела слегка стучит."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="При движении стрела заметно стучит."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Свечи накаливания"/>
         <text name="rms_fault_pto_auto_disengage_message" text="ВОМ отключился"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Передний ВОМ отключился"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Муфта ВОМ пробуксовала: орудие остановилось"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Муфта переднего ВОМ пробуксовала: орудие остановилось"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="ВОМ не останавливается: заглушите двигатель, чтобы остановить орудие"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Она начинает изнашиваться. На машине 1990 года или новее ВОМ часто отключается."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Она изнашивается. На машине 1990 года или новее ВОМ очень часто отключается."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Она сильно изношена. На машине 1990 года или новее ВОМ постоянно отключается."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Она начинает изнашиваться. На машине 1990 года или новее ВОМ часто отключается; на более старой муфта пробуксовывает, и орудие останавливается, если ему нужно почти три четверти мощности двигателя."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Она изнашивается. На машине 1990 года или новее ВОМ очень часто отключается; на более старой муфта пробуксовывает, и орудие останавливается, если ему нужна половина мощности двигателя."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Она сильно изношена. На машине 1990 года или новее ВОМ постоянно отключается; на более старой муфта пробуксовывает, и орудие останавливается, если ему нужна треть мощности двигателя."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Она больше не держит: ВОМ не вращается."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Её диски начинают залипать, последствий пока нет."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Её диски залипают всё сильнее, последствий пока нет."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="При вращении ВОМ немного скрипит."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="При вращении ВОМ заметно скрипит."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="При вращении ВОМ громко скрипит."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Они изношены до предела, и при вращении ВОМ громко скрипит."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Они разрушены: раздаётся удар, и ВОМ больше не вращается."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Трансмиссионное масло слегка сочится, его уровень очень медленно падает."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Трансмиссионное масло капает, его уровень медленно падает."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Трансмиссионное масло течёт, его уровень падает."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Он сломался: орудие больше не приводится."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Он больше не измеряет обороты: ради безопасности ВОМ отключается."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Он остаётся затянутым: ВОМ больше не вращается."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Она начинает изнашиваться. На машине 1990 года или новее передний ВОМ часто отключается."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Она изнашивается. На машине 1990 года или новее передний ВОМ очень часто отключается."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Она сильно изношена. На машине 1990 года или новее передний ВОМ постоянно отключается."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Она начинает изнашиваться. На машине 1990 года или новее передний ВОМ часто отключается; на более старой муфта пробуксовывает, и орудие останавливается, если ему нужно почти три четверти мощности двигателя."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Она изнашивается. На машине 1990 года или новее передний ВОМ очень часто отключается; на более старой муфта пробуксовывает, и орудие останавливается, если ему нужна половина мощности двигателя."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Она сильно изношена. На машине 1990 года или новее передний ВОМ постоянно отключается; на более старой муфта пробуксовывает, и орудие останавливается, если ему нужна треть мощности двигателя."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Она больше не держит: передний ВОМ не вращается. Задний не затронут."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="ВОМ не включается"/>
         <text name="rms_fault_quick_fix_stage" text="Временный ремонт"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Педаль мягкая, и машина теряет не меньше половины тормозной силы."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="При торможении машину сильно тянет в сторону."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Педаль уходит далеко. Машина тормозит плохо, и всё хуже."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Он изношен до предела: при торможении машину сильно тянет в сторону."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Одна сторона больше не тормозит: машину сильно тянет в сторону, и она тормозит лишь вполовину."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Педаль проваливается без сопротивления, и машина почти не тормозит."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Прицеп тормозит хуже."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Прицеп теряет не меньше половины тормозной силы."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Он больше не даёт зарядки: аккумулятор разряжается во время работы, а на стоянке его разряжает ещё и утечка."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Он крутит медленнее: двигатель заводится чуть дольше."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Он крутит медленно: двигатель заводится с трудом, а в сильный мороз не заводится вовсе."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Он едва крутит. Двигатель заводится только прогретым или в тёплую погоду, а потом перестаёт заводиться совсем."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Он едва крутит. Двигатель заводится только прогретым или в тёплую погоду."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Он больше не заводит двигатель. Работающий двигатель продолжает работать, но после остановки уже не заведётся."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="На ходу электродвигатель немного гудит и расходует чуть больше энергии."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="На ходу электродвигатель заметно гудит, расходует чуть больше энергии, и ему немного не хватает мощности."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Он больше не пропускает топливо: двигатель глохнет и больше не заводится."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Он чуть неточно измеряет давление. Двигатель заводится дольше, и ему немного не хватает мощности."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Он неточно измеряет давление. Двигатель заводится хуже, ему не хватает мощности, а при большой нагрузке он работает с перебоями."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Он очень неточно измеряет давление. Двигатель плохо заводится, теряет почти треть мощности, под нагрузкой работает с перебоями и часто глохнет."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Он больше ничего не измеряет. Двигатель плохо заводится, теряет почти треть мощности, под нагрузкой работает с перебоями и часто глохнет."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Он больше ничего не измеряет. Двигатель плохо заводится, теряет почти треть мощности, под нагрузкой работает с перебоями и часто глохнет."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Он немного стравливает давление. Двигатель заводится дольше, и ему немного не хватает мощности."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Он стравливает давление. Двигатель заводится хуже, ему не хватает мощности, а при большой нагрузке он работает с перебоями."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Он сильно стравливает давление. Двигатель плохо заводится, теряет почти треть мощности, под нагрузкой работает с перебоями и часто глохнет."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Измельчающий барабан требует больше мощности."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Измельчающий барабан требует намного больше мощности, и уборка время от времени останавливается из-за забивания."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Измельчающий барабан сломан: уборка невозможна."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Они тупятся. На кормоуборочном комбайне они требуют чуть больше мощности."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Они затупились. На кормоуборочном комбайне они требуют больше мощности."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Они очень тупые, и уборка время от времени останавливается из-за забивания. На кормоуборочном комбайне они требуют намного больше мощности."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Они тупятся и требуют чуть больше мощности."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Они затупились и требуют больше мощности."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Они очень тупые, требуют намного больше мощности, и уборка время от времени останавливается из-за забивания."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Один нож сломался: уборка невозможна."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Они тупятся: комбайн идёт чуть медленнее."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Они затупились и рвут тростник: комбайн идёт медленнее."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Они очень тупые и рвут тростник: комбайн идёт намного медленнее, и уборка время от времени останавливается из-за забивания."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Один нож сломался: уборка невозможна."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Он тупится. Резка требует чуть больше мощности."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Он затупился. Резка требует больше мощности."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Он очень тупой. Резка требует намного больше мощности, и уборка время от времени останавливается из-за забивания."/>

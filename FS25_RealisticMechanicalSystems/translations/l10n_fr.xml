@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Volant tenu droit, la machine tire un peu d'un côté."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Volant tenu droit, la machine tire nettement d'un côté."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Volant tenu droit, la machine tire fort d'un côté."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Volant tenu droit, la machine tire fort d'un côté : le vérin de direction ne tient plus."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="À l'essai de la direction, une roue flotte librement ou l'articulation a du jeu : le vérin de direction ne tient plus."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="La tige du vérin de direction est un peu grasse."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="De l'huile goutte de la tige du vérin de direction."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="De l'huile coule de la tige du vérin de direction."/>

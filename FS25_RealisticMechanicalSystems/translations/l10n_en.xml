@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="With the steering wheel held straight, the machine pulls slightly to one side."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="With the steering wheel held straight, the machine pulls clearly to one side."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="With the steering wheel held straight, the machine pulls hard to one side."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="With the steering wheel held straight, the machine pulls hard to one side: the steering cylinder no longer holds."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="When the steering is tested, a wheel floats freely or the articulation has play: the steering cylinder no longer holds."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="The steering cylinder rod is slightly oily."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Oil drips from the steering cylinder rod."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Oil runs from the steering cylinder rod."/>

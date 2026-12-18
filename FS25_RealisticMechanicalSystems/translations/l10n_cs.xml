@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="方向盘保持正直时，机器略微偏向一侧。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="方向盘保持正直时，机器明显偏向一侧。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="方向盘保持正直时，机器严重偏向一侧。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="方向盘保持正直时，机器严重偏向一侧：转向油缸无法再保持。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="检查转向时，一个车轮自由摆动或车架关节有间隙：转向油缸无法再保持。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="转向油缸活塞杆略有油污。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="转向油缸活塞杆漏油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="转向油缸活塞杆流出油。"/>

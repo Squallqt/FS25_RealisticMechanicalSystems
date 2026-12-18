@@ -75,7 +75,7 @@ function RMS_HarvestLoad.getOrganPower(vehicle)
     if isGrain and vehicle.getDischargeState ~= nil and vehicle:getDischargeState() ~= Dischargeable.DISCHARGE_STATE_OFF then
         power = power + C.UNLOADING_SHARE * vehicle:getMotor().peakMotorPower
     end
-    return power, isGrain and isThreshing
+    return power, state.holdsAccessories and isThreshing
 end
 
 ---Returns the harvest power over the rated engine power
@@ -110,7 +110,7 @@ local function updateHarvestLoad(harvester, dt)
         return
     end
     local state = harvester.spec_RealisticMechanicalSystems ~= nil and harvester.spec_RealisticMechanicalSystems.harvestState or nil
-    spec.holdsAccessories = harvester.rootVehicle == harvester and (isFromMod or state.kind == "grain")
+    spec.holdsAccessories = harvester.rootVehicle == harvester and (isFromMod or state.holdsAccessories)
     spec.isMotionApart = harvester.rootVehicle == harvester and not isFromMod and not state.isWholeMachine
     local C = RMS_Config.SYSTEMS.HARVEST
     local step = dt * 0.001 / C.FILL_TIME

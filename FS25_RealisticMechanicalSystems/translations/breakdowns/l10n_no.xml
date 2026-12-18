@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Hydraulikkolje drypper fra stempelstangen på sylinderen, og nivået synker."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Maskinen drar kraftig til den ene siden."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Hydraulikkolje renner fra stempelstangen på sylinderen, og nivået synker raskt."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Den holder ikke lenger styringen: maskinen drar kraftig til den ene siden."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Den holder ikke lenger styringen: et styrt hjul slingrer fritt, eller midjeleddet får slark, og maskinen blir farlig å kjøre."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Hydraulikkoljen fosser ut ved stempelstangen på sylinderen, og nivået stuper."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Armen dunker litt når den beveger seg."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Armen dunker tydelig når den beveger seg."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Glødeplugger"/>
         <text name="rms_fault_pto_auto_disengage_message" text="Kraftuttaket har koblet ut"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Det fremre kraftuttaket har koblet ut"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Kraftuttakets clutch slurte: redskapet stoppet"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Det fremre kraftuttakets clutch slurte: redskapet stoppet"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="Kraftuttaket stopper ikke: slå av motoren for å stanse redskapet"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Den begynner å slites. På en maskin fra 1990 eller nyere kobler kraftuttaket ofte ut."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Den slites. På en maskin fra 1990 eller nyere kobler kraftuttaket svært ofte ut."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Den er svært slitt. På en maskin fra 1990 eller nyere kobler kraftuttaket ut hele tiden."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Den begynner å slites. På en maskin fra 1990 eller nyere kobler kraftuttaket ofte ut; på en eldre slurer den, og redskapet stopper hvis det krever nesten tre firedeler av motorens effekt."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Den slites. På en maskin fra 1990 eller nyere kobler kraftuttaket svært ofte ut; på en eldre slurer den, og redskapet stopper hvis det krever halvparten av motorens effekt."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Den er svært slitt. På en maskin fra 1990 eller nyere kobler kraftuttaket ut hele tiden; på en eldre slurer den, og redskapet stopper hvis det krever en tredjedel av motorens effekt."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Den holder ikke lenger: kraftuttaket går ikke rundt."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Lamellene begynner å klebe, foreløpig uten virkning."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Lamellene kleber mer og mer, foreløpig uten virkning."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="Kraftuttaket piper litt når det går."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="Kraftuttaket piper tydelig når det går."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="Kraftuttaket piper høyt når det går."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="De er utslitt, og kraftuttaket piper høyt når det går."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="De er ødelagt: et smell, og deretter går ikke kraftuttaket lenger."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Litt transmisjonsolje siver ut, og nivået synker svært sakte."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Transmisjonsolje drypper, og nivået synker sakte."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Transmisjonsolje renner ut, og nivået synker."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Den har brukket: redskapet drives ikke lenger."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Den måler ikke lenger turtallet: av sikkerhetsgrunner kobler kraftuttaket ut."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Den forblir satt på: kraftuttaket går ikke rundt lenger."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Den begynner å slites. På en maskin fra 1990 eller nyere kobler det fremre kraftuttaket ofte ut."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Den slites. På en maskin fra 1990 eller nyere kobler det fremre kraftuttaket svært ofte ut."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Den er svært slitt. På en maskin fra 1990 eller nyere kobler det fremre kraftuttaket ut hele tiden."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Den begynner å slites. På en maskin fra 1990 eller nyere kobler det fremre kraftuttaket ofte ut; på en eldre slurer den, og redskapet stopper hvis det krever nesten tre firedeler av motorens effekt."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Den slites. På en maskin fra 1990 eller nyere kobler det fremre kraftuttaket svært ofte ut; på en eldre slurer den, og redskapet stopper hvis det krever halvparten av motorens effekt."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Den er svært slitt. På en maskin fra 1990 eller nyere kobler det fremre kraftuttaket ut hele tiden; på en eldre slurer den, og redskapet stopper hvis det krever en tredjedel av motorens effekt."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Den holder ikke lenger: det fremre kraftuttaket går ikke rundt. Det bakre er ikke berørt."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="Kraftuttaket kobler ikke inn"/>
         <text name="rms_fault_quick_fix_stage" text="Nødreparasjon"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Pedalen er myk, og maskinen mister minst halve bremsekraften."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Under bremsing drar maskinen kraftig til den ene siden."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Pedalen går langt ned. Maskinen bremser dårlig, og stadig dårligere."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Den er utslitt: under bremsing drar maskinen kraftig til den ene siden."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Den ene siden bremser ikke lenger: maskinen drar kraftig til den ene siden og bremser bare halvparten så godt."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Pedalen går ned uten motstand, og maskinen bremser nesten ikke lenger."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Tilhengeren bremser dårligere."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Tilhengeren mister minst halve bremsekraften."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Den lader ikke lenger: batteriet lades ut under arbeidet, og en lekkasjestrøm lader det ut også når maskinen står."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Den går saktere: motoren er litt tregere å starte."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Den går sakte: motoren er vanskelig å starte, og i streng kulde starter den ikke i det hele tatt."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Den går knapt rundt. Motoren starter nå bare varm eller i mildt vær, og deretter ikke i det hele tatt."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Den går knapt rundt. Motoren starter nå bare varm eller i mildt vær."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Den starter ikke lenger motoren. En motor som går, fortsetter å gå, men starter ikke igjen når den har stoppet."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Motoren durer litt under kjøring og bruker litt mer."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Motoren durer tydelig under kjøring, bruker litt mer og har litt mindre kraft."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Den slipper ikke lenger drivstoff gjennom: motoren stopper og starter ikke igjen."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Den måler trykket litt feil. Motoren er tregere å starte og har litt mindre kraft."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Den måler trykket feil. Motoren starter dårligere, mangler kraft og feiltenner ved høy belastning."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Den måler trykket svært feil. Motoren starter dårlig, mister nesten en tredjedel av kraften, feiltenner ved belastning og stopper ofte."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Den måler ingenting lenger. Motoren starter dårlig, mister nesten en tredjedel av kraften, feiltenner ved belastning og stopper ofte."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Den måler ingenting lenger. Motoren starter dårlig, mister nesten en tredjedel av kraften, feiltenner ved belastning og stopper ofte."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Den lekker litt trykk. Motoren er tregere å starte og har litt mindre kraft."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Den lekker trykk. Motoren starter dårligere, mangler kraft og feiltenner ved høy belastning."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Den lekker mye trykk. Motoren starter dårlig, mister nesten en tredjedel av kraften, feiltenner ved belastning og stopper ofte."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Kuttetrommelen krever mer effekt."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Kuttetrommelen krever mye mer effekt, og høstingen stopper nå og da på grunn av en tetting."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Kuttetrommelen er ødelagt: det er umulig å høste."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="De begynner å bli sløve. På en finsnitter krever de litt mer effekt."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="De er sløve. På en finsnitter krever de mer effekt."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="De er svært sløve, og høstingen stopper nå og da på grunn av en tetting. På en finsnitter krever de mye mer effekt."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="De begynner å bli sløve og krever litt mer effekt."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="De er sløve og krever mer effekt."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="De er svært sløve, krever mye mer effekt, og høstingen stopper nå og da på grunn av en tetting."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="En kniv har brukket: det er umulig å høste."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="De begynner å bli sløve: høsteren kjører litt saktere."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="De er sløve og river opp sukkerrøret: høsteren kjører saktere."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="De er svært sløve og river opp sukkerrøret: høsteren kjører mye saktere, og høstingen stopper nå og da på grunn av en tetting."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="En kniv har brukket: det er umulig å høste."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Det begynner å bli sløvt. Kuttingen krever litt mer effekt."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Det er sløvt. Kuttingen krever mer effekt."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Det er svært sløvt. Kuttingen krever mye mer effekt, og høstingen stopper nå og da på grunn av en tetting."/>

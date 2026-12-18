@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Z pístnice kape hydraulický olej a hladina klesá."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Stroj silně táhne na jednu stranu."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Po pístnici teče hydraulický olej a hladina rychle klesá."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Už neudrží směr: stroj silně táhne na jednu stranu."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Už neudrží směr: jedno řízené kolo volně plave nebo kloub rámu dostane vůli a jízda je nebezpečná."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Po pístnici teče hydraulický olej proudem a hladina prudce klesá."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Rameno při pohybu lehce klepe."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Rameno při pohybu zřetelně klepe."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Žhavicí svíčky"/>
         <text name="rms_fault_pto_auto_disengage_message" text="Vývodový hřídel se odpojil"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Přední vývodový hřídel se odpojil"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Spojka vývodového hřídele prokluzovala: nářadí se zastavilo"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Spojka předního vývodového hřídele prokluzovala: nářadí se zastavilo"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="Vývodový hřídel se už nezastaví: vypni motor, aby se nářadí zastavilo"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Začíná se opotřebovávat. U stroje z roku 1990 nebo novějšího se vývodový hřídel často vypne."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Opotřebovává se. U stroje z roku 1990 nebo novějšího se vývodový hřídel velmi často vypne."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Je hodně opotřebovaná. U stroje z roku 1990 nebo novějšího se vývodový hřídel neustále vypíná."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Začíná se opotřebovávat. U stroje z roku 1990 nebo novějšího se vývodový hřídel často vypne; u staršího spojka prokluzuje a nářadí se zastaví, když potřebuje téměř tři čtvrtiny výkonu motoru."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Opotřebovává se. U stroje z roku 1990 nebo novějšího se vývodový hřídel velmi často vypne; u staršího spojka prokluzuje a nářadí se zastaví, když potřebuje polovinu výkonu motoru."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Je hodně opotřebovaná. U stroje z roku 1990 nebo novějšího se vývodový hřídel neustále vypíná; u staršího spojka prokluzuje a nářadí se zastaví, když potřebuje třetinu výkonu motoru."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Už nedrží: vývodový hřídel se netočí."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Její lamely se začínají lepit, zatím bez následků."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Její lamely se lepí čím dál víc, zatím bez následků."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="Vývodový hřídel při otáčení trochu piští."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="Vývodový hřídel při otáčení zřetelně piští."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="Vývodový hřídel při otáčení hlasitě piští."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Jsou opotřebovaná a vývodový hřídel při otáčení hlasitě piští."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Jsou zničená: ozve se rána a pak se vývodový hřídel už netočí."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Prosakuje trochu převodového oleje a jeho hladina velmi pomalu klesá."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Převodový olej kape a jeho hladina pomalu klesá."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Převodový olej teče a jeho hladina klesá."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Zlomil se: nářadí už není poháněné."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Už neměří otáčky: z bezpečnostních důvodů se vývodový hřídel vypne."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Zůstává zabrzděná: vývodový hřídel se už netočí."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Začíná se opotřebovávat. U stroje z roku 1990 nebo novějšího se přední vývodový hřídel často vypne."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Opotřebovává se. U stroje z roku 1990 nebo novějšího se přední vývodový hřídel velmi často vypne."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Je hodně opotřebovaná. U stroje z roku 1990 nebo novějšího se přední vývodový hřídel neustále vypíná."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Začíná se opotřebovávat. U stroje z roku 1990 nebo novějšího se přední vývodový hřídel často vypne; u staršího spojka prokluzuje a nářadí se zastaví, když potřebuje téměř tři čtvrtiny výkonu motoru."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Opotřebovává se. U stroje z roku 1990 nebo novějšího se přední vývodový hřídel velmi často vypne; u staršího spojka prokluzuje a nářadí se zastaví, když potřebuje polovinu výkonu motoru."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Je hodně opotřebovaná. U stroje z roku 1990 nebo novějšího se přední vývodový hřídel neustále vypíná; u staršího spojka prokluzuje a nářadí se zastaví, když potřebuje třetinu výkonu motoru."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Už nedrží: přední vývodový hřídel se netočí. Zadního se to netýká."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="Vývodový hřídel se nezapne"/>
         <text name="rms_fault_quick_fix_stage" text="Provizorní oprava"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Pedál je měkký a stroj ztrácí nejméně polovinu brzdného účinku."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Při brzdění stroj silně táhne na jednu stranu."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Pedál se hluboko propadá. Stroj brzdí špatně, a čím dál méně."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Je na odpis: při brzdění stroj silně táhne na jednu stranu."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Jedna strana už nebrzdí: stroj silně táhne na jednu stranu a brzdí jen napůl."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Pedál se propadá bez odporu a stroj už téměř nebrzdí."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Přívěs hůř brzdí."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Přívěs ztrácí nejméně polovinu brzdného účinku."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Už nedobíjí: baterie se vybíjí při práci a svodovým proudem i při stání."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Točí se pomaleji: motor startuje o něco déle."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Točí se pomalu: motor startuje těžko, a ve velkém mrazu vůbec."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Sotva se točí. Motor nastartuje už jen zahřátý nebo za mírného počasí, pak už vůbec."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Sotva se točí. Motor nastartuje už jen zahřátý nebo za mírného počasí."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Motor už nenastartuje. Běžící motor běží dál, ale po zastavení už znovu nenaskočí."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Motor za jízdy trochu hučí a spotřebuje o něco víc."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Motor za jízdy zřetelně hučí, spotřebuje o něco víc a má o něco menší výkon."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Už nepropouští palivo: motor se zastaví a už nenastartuje."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Měří tlak trochu špatně. Motor startuje déle a má o něco menší výkon."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Měří tlak špatně. Motor hůř startuje, má menší výkon a při velkém zatížení vynechává."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Měří tlak velmi špatně. Motor špatně startuje, ztrácí téměř třetinu výkonu, při zatížení vynechává a často zhasne."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Už nic neměří. Motor špatně startuje, ztrácí téměř třetinu výkonu, při zatížení vynechává a často zhasne."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Už nic neměří. Motor špatně startuje, ztrácí téměř třetinu výkonu, při zatížení vynechává a často zhasne."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Pouští trochu tlaku. Motor startuje déle a má o něco menší výkon."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Pouští tlak. Motor hůř startuje, má menší výkon a při velkém zatížení vynechává."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Pouští hodně tlaku. Motor špatně startuje, ztrácí téměř třetinu výkonu, při zatížení vynechává a často zhasne."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Buben potřebuje větší výkon."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Buben potřebuje mnohem větší výkon a občas sklizeň zastaví ucpání."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Buben je zlomený: sklizeň není možná."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Tupí se. U řezačky potřebují o něco větší výkon."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Jsou tupé. U řezačky potřebují větší výkon."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Jsou velmi tupé a občas sklizeň zastaví ucpání. U řezačky potřebují mnohem větší výkon."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Tupí se a potřebují o něco větší výkon."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Jsou tupé a potřebují větší výkon."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Jsou velmi tupé, potřebují mnohem větší výkon a občas sklizeň zastaví ucpání."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Nůž se zlomil: sklizeň není možná."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Tupí se: stroj jede o něco pomaleji."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Jsou tupé a trhají třtinu: stroj jede pomaleji."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Jsou velmi tupé a trhají třtinu: stroj jede mnohem pomaleji a občas sklizeň zastaví ucpání."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Nůž se zlomil: sklizeň není možná."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Tupí se. Řezání potřebuje o něco větší výkon."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Je tupé. Řezání potřebuje větší výkon."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Je velmi tupé. Řezání potřebuje mnohem větší výkon a občas sklizeň zastaví ucpání."/>

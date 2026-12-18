@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa hieman."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa selvästi."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa voimakkaasti."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa voimakkaasti: ohjaussylinteri ei enää pidä."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Ohjausta kokeiltaessa yksi pyörä heiluu vapaasti tai runko-ohjauksen nivelessä on välystä: ohjaussylinteri ei enää pidä."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Ohjaussylinterin männänvarsi on hieman öljyinen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Ohjaussylinterin männänvarresta tippuu öljyä."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Ohjaussylinterin männänvarresta valuu öljyä."/>

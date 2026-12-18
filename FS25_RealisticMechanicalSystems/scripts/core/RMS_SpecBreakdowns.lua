@@ -358,14 +358,16 @@ local AGGREGATIONS = {
     max = function(held, added) return math.max(held, added), added > held end
 }
 
----Folds an effect into those gathered so far, the heaviest giving its parameters
--- @param table effects value and parameters by effect
+---Folds an effect into those gathered so far, the heaviest giving its parameters; the gear ranges keep the chance of the
+-- shift failures reaching them, the brake squeal that of the failures making it
+-- @param table effects value, parameters, range chance and squeal chance by effect
 -- @param table effect effect of a stage or of a worn part
 -- @param float value value it has now
 local function foldEffect(effects, effect, value)
     local held = effects[effect.id]
     if held == nil then
-        effects[effect.id] = { value = value, parameters = effect.parameters }
+        held = { value = value, parameters = effect.parameters }
+        effects[effect.id] = held
     elseif effect.aggregation ~= "any" then
         local isHeavier
         held.value, isHeavier = AGGREGATIONS[effect.aggregation](held.value, value)
@@ -375,9 +377,16 @@ local function foldEffect(effects, effect, value)
     elseif effect.id == "ENGINE_FAILURE_SYMPTOM" then
         held.parameters = mergeEngineFailures(held.parameters, effect.parameters)
     end
+    if effect.parameters ~= nil and effect.parameters.groups then
+        held.groupOdds = math.max(held.groupOdds or 0, value)
+    end
+    if effect.id == "BRAKE_FORCE_CHANGE" and not (effect.parameters ~= nil and effect.parameters.isSilent) then
+        held.squealOdds = math.max(held.squealOdds or 0, math.abs(value))
+    end
 end
 
----Returns the value of an effect, eased toward the next stage, a worn part carrying more
+---Returns the value of an effect, eased toward its value at the end of the stage, else toward the next stage, a worn part
+-- carrying more
 -- @param table vehicle vehicle
 -- @param string faultId breakdown
 -- @param table fault state of the breakdown
@@ -387,12 +396,18 @@ end
 -- @return float value value of the effect
 local function getStageEffectValue(vehicle, faultId, fault, effect, nextStage, progress)
     local value = effect.value
-    if progress > 0 and nextStage ~= nil and effect.aggregation ~= "any" then
-        for _, nextEffect in ipairs(RMS_Utils.getBranchItems(nextStage.effects, fault)) do
-            if nextEffect.id == effect.id then
-                value = value + (nextEffect.value - value) * progress
-                break
+    if progress > 0 and effect.aggregation ~= "any" then
+        local target = effect.easesTo
+        if target == nil and nextStage ~= nil then
+            for _, nextEffect in ipairs(RMS_Utils.getBranchItems(nextStage.effects, fault)) do
+                if nextEffect.id == effect.id then
+                    target = nextEffect.value
+                    break
+                end
             end
+        end
+        if target ~= nil then
+            value = value + (target - value) * progress
         end
     end
     local spec = vehicle.spec_RealisticMechanicalSystems

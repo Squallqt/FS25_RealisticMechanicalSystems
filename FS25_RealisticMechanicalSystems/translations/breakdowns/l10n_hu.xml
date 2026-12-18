@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Hidraulikaolaj csöpög a henger rúdjáról, és a szint csökken."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="A gép erősen félrehúz."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Hidraulikaolaj folyik a henger rúdjánál, és a szint gyorsan csökken."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Már nem tartja a kormányzást: a gép erősen félrehúz."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Már nem tartja a kormányzást: egy kormányzott kerék szabadon lötyög, vagy a csukló kotyogni kezd, és a gépet veszélyes vezetni."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Ömlik a hidraulikaolaj a henger rúdjánál, és a szint zuhan."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="A gém mozgás közben kicsit koppan."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="A gém mozgás közben érezhetően koppan."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Izzítógyertyák"/>
         <text name="rms_fault_pto_auto_disengage_message" text="A TLT kikapcsolt"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Az első TLT kikapcsolt"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="A TLT-kuplung megcsúszott: a munkagép leállt"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Az első TLT-kuplung megcsúszott: a munkagép leállt"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="A TLT nem áll le: állítsd le a motort a munkagép megállításához"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Kezd kopni. 1990-es vagy újabb gépen a TLT gyakran kikapcsol."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Kopik. 1990-es vagy újabb gépen a TLT nagyon gyakran kikapcsol."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Nagyon kopott. 1990-es vagy újabb gépen a TLT folyton kikapcsol."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Kezd kopni. 1990-es vagy újabb gépen a TLT gyakran kikapcsol; régebbi gépen csúszik, és a munkagép leáll, ha a motor teljesítményének csaknem háromnegyedét kéri."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Kopik. 1990-es vagy újabb gépen a TLT nagyon gyakran kikapcsol; régebbi gépen csúszik, és a munkagép leáll, ha a motor teljesítményének felét kéri."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Nagyon kopott. 1990-es vagy újabb gépen a TLT folyton kikapcsol; régebbi gépen csúszik, és a munkagép leáll, ha a motor teljesítményének harmadát kéri."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Már nem tart: a TLT nem forog."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="A tárcsái kezdenek összetapadni, egyelőre hatás nélkül."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="A tárcsái egyre jobban összetapadnak, egyelőre hatás nélkül."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="A TLT kicsit csikorog, amikor forog."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="A TLT érezhetően csikorog, amikor forog."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="A TLT hangosan csikorog, amikor forog."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Teljesen elkoptak, és a TLT hangosan csikorog, amikor forog."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Tönkrementek: egy csattanás, és a TLT többé nem forog."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Kevés váltóolaj szivárog, és a szintje nagyon lassan csökken."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Csöpög a váltóolaj, és a szintje lassan csökken."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Folyik a váltóolaj, és a szintje csökken."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Eltört: a munkagép nem kap hajtást."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Már nem méri a fordulatszámot: a TLT biztonságból kikapcsol."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Behúzva marad: a TLT már nem forog."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Kezd kopni. 1990-es vagy újabb gépen az első TLT gyakran kikapcsol."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Kopik. 1990-es vagy újabb gépen az első TLT nagyon gyakran kikapcsol."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Nagyon kopott. 1990-es vagy újabb gépen az első TLT folyton kikapcsol."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Kezd kopni. 1990-es vagy újabb gépen az első TLT gyakran kikapcsol; régebbi gépen csúszik, és a munkagép leáll, ha a motor teljesítményének csaknem háromnegyedét kéri."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Kopik. 1990-es vagy újabb gépen az első TLT nagyon gyakran kikapcsol; régebbi gépen csúszik, és a munkagép leáll, ha a motor teljesítményének felét kéri."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Nagyon kopott. 1990-es vagy újabb gépen az első TLT folyton kikapcsol; régebbi gépen csúszik, és a munkagép leáll, ha a motor teljesítményének harmadát kéri."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Már nem tart: az első TLT nem forog. A hátsót ez nem érinti."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="A TLT nem kapcsol be"/>
         <text name="rms_fault_quick_fix_stage" text="Ideiglenes javítás"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="A pedál puha, és a gép elveszíti fékereje legalább felét."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="A gép fékezéskor erősen félrehúz."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="A pedál messzire benyomódik. A gép rosszul fékez, és egyre gyengébben."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Teljesen elkopott: a gép fékezéskor erősen félrehúz."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Az egyik oldal már nem fékez: a gép erősen félrehúz, és csak fele olyan jól fékez."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="A pedál ellenállás nélkül benyomódik, és a gép már alig fékez."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="A pótkocsi gyengébben fékez."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="A pótkocsi elveszíti fékereje legalább felét."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Már nem tölt: az akkumulátor munka közben lemerül, álló gépnél pedig szivárgó áram is meríti."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Lassabban forog: a motor kicsit nehezebben indul."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Lassan forog: a motor nehezen indul, nagy hidegben pedig egyáltalán nem."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Alig forog. A motor csak melegen vagy enyhe időben indul be, később már sehogy sem."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Alig forog. A motor csak melegen vagy enyhe időben indul be."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Már nem indítja be a motort. A járó motor tovább megy, de ha leállt, többé nem indul be."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="A villanymotor menet közben kicsit morog, és kicsit többet fogyaszt."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="A villanymotor menet közben érezhetően morog, kicsit többet fogyaszt, és kicsit erőtlenebb."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Már nem enged át üzemanyagot: a motor leáll, és többé nem indul be."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Kicsit pontatlanul méri a nyomást. A motor nehezebben indul, és kicsit erőtlenebb."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Pontatlanul méri a nyomást. A motor rosszabbul indul, erőtlen, és nagy terhelésnél kihagy."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Nagyon pontatlanul méri a nyomást. A motor rosszul indul, elveszíti ereje majdnem harmadát, terhelés alatt kihagy, és gyakran lefullad."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Már semmit sem mér. A motor rosszul indul, elveszíti ereje majdnem harmadát, terhelés alatt kihagy, és gyakran lefullad."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Már semmit sem mér. A motor rosszul indul, elveszíti ereje majdnem harmadát, terhelés alatt kihagy, és gyakran lefullad."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Kevés nyomást elenged. A motor nehezebben indul, és kicsit erőtlenebb."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Nyomást enged el. A motor rosszabbul indul, erőtlen, és nagy terhelésnél kihagy."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Sok nyomást elenged. A motor rosszul indul, elveszíti ereje majdnem harmadát, terhelés alatt kihagy, és gyakran lefullad."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="A szecskázódob több teljesítményt kér."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="A szecskázódob sokkal több teljesítményt kér, és a betakarítás időnként leáll dugulás miatt."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="A szecskázódob eltört: a betakarítás lehetetlen."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Kezdenek kicsorbulni. Járvaszecskázón kicsit több teljesítményt kérnek."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Életlenek. Járvaszecskázón több teljesítményt kérnek."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Nagyon életlenek, és a betakarítás időnként leáll dugulás miatt. Járvaszecskázón sokkal több teljesítményt kérnek."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Kezdenek kicsorbulni, és kicsit több teljesítményt kérnek."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Életlenek, és több teljesítményt kérnek."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Nagyon életlenek, sokkal több teljesítményt kérnek, és a betakarítás időnként leáll dugulás miatt."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Eltört egy kés: a betakarítás lehetetlen."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Kezdenek kicsorbulni: a gép kicsit lassabban halad."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Életlenek, és tépik a nádat: a gép lassabban halad."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Nagyon életlenek, és tépik a nádat: a gép sokkal lassabban halad, és a betakarítás időnként leáll dugulás miatt."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Eltört egy kés: a betakarítás lehetetlen."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Kezd kicsorbulni. A vágás kicsit több teljesítményt kér."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Életlen. A vágás több teljesítményt kér."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Nagyon életlen. A vágás sokkal több teljesítményt kér, és a betakarítás időnként leáll dugulás miatt."/>

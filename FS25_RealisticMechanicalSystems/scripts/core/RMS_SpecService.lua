@@ -730,6 +730,7 @@ function RealisticMechanicalSystems:beginWorkshopService(serviceKind, workshopKi
         end
         spec.serviceStepTime, spec.serviceWorkTime = RMS_Thermal.getWorldTimeMS(), duration
         logDebug(string.format("%s: %s for %.2f h", self:getFullName(), serviceKind, duration / 3600000))
+        g_messageCenter:publish(MessageType.RMS_VEHICLE_SERVICE_CHANGED, self)
     end
 
     R.raiseRMSDirty(self, R.SYNC_GROUP.STATE + R.SYNC_GROUP.SERVICE_PROGRESS + R.SYNC_GROUP.SERVICE_CONTEXT)
@@ -1326,6 +1327,7 @@ local function leaveWorkshop(vehicle, spec, groups)
     spec.currentState = R.STATUS.READY
     clearRunningService(spec)
     R.raiseRMSDirty(vehicle, R.SYNC_GROUP.STATE + R.SYNC_GROUP.SERVICE_PROGRESS + R.SYNC_GROUP.SERVICE_CONTEXT + groups)
+    g_messageCenter:publish(MessageType.RMS_VEHICLE_SERVICE_CHANGED, vehicle)
 end
 
 ---Ends the running service: its result, its log entry, and the machine back to its owner

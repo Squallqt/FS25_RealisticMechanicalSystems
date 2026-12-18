@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Sylinterin männänvarresta tippuu hydrauliöljyä, ja pinta laskee."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Kone puoltaa voimakkaasti."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Sylinterin männänvarresta valuu hydrauliöljyä, ja pinta laskee nopeasti."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Se ei enää pidä ohjausta: kone puoltaa voimakkaasti."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Se ei enää pidä ohjausta: ohjattava pyörä heiluu vapaasti tai runko-ohjauksen nivel saa välystä, ja koneella ajaminen on vaarallista."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Sylinterin männänvarresta purkautuu hydrauliöljyä runsaasti, ja pinta romahtaa."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Puomi kolisee liikkuessaan hieman."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Puomi kolisee liikkuessaan selvästi."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Hehkutulpat"/>
         <text name="rms_fault_pto_auto_disengage_message" text="Voimanotto irtosi"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Etuvoimanotto irtosi"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Voimanottokytkin luisti: työkone pysähtyi"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Etuvoimanottokytkin luisti: työkone pysähtyi"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="Voimanotto ei pysähdy: sammuta moottori pysäyttääksesi työkoneen"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Se alkaa kulua. Vuoden 1990 tai uudemmassa koneessa voimanotto irtoaa usein."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Se kuluu. Vuoden 1990 tai uudemmassa koneessa voimanotto irtoaa hyvin usein."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Se on pahasti kulunut. Vuoden 1990 tai uudemmassa koneessa voimanotto irtoaa jatkuvasti."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Se alkaa kulua. Vuoden 1990 tai uudemmassa koneessa voimanotto irtoaa usein; vanhemmassa se luistaa, ja työkone pysähtyy, jos se tarvitsee lähes kolme neljäsosaa moottorin tehosta."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Se kuluu. Vuoden 1990 tai uudemmassa koneessa voimanotto irtoaa hyvin usein; vanhemmassa se luistaa, ja työkone pysähtyy, jos se tarvitsee puolet moottorin tehosta."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Se on pahasti kulunut. Vuoden 1990 tai uudemmassa koneessa voimanotto irtoaa jatkuvasti; vanhemmassa se luistaa, ja työkone pysähtyy, jos se tarvitsee kolmanneksen moottorin tehosta."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Se ei enää pidä: voimanotto ei pyöri."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Sen lamellit alkavat tarttua, toistaiseksi ilman vaikutusta."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Sen lamellit tarttuvat yhä enemmän, toistaiseksi ilman vaikutusta."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="Voimanotto kitisee hieman pyöriessään."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="Voimanotto kitisee selvästi pyöriessään."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="Voimanotto kitisee kovaa pyöriessään."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Ne ovat kuluneet loppuun, ja voimanotto kitisee kovaa pyöriessään."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Ne ovat tuhoutuneet: kuuluu pamaus, ja sen jälkeen voimanotto ei enää pyöri."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Vaihteistoöljyä tihkuu hieman, ja sen pinta laskee hyvin hitaasti."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Vaihteistoöljyä tippuu, ja sen pinta laskee hitaasti."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Vaihteistoöljyä valuu, ja sen pinta laskee."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Se on katkennut: työkone ei enää saa käyttöä."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Se ei enää mittaa kierroslukua: voimanotto katkeaa turvallisuussyistä."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Se jää päälle: voimanotto ei enää pyöri."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Se alkaa kulua. Vuoden 1990 tai uudemmassa koneessa etuvoimanotto irtoaa usein."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Se kuluu. Vuoden 1990 tai uudemmassa koneessa etuvoimanotto irtoaa hyvin usein."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Se on pahasti kulunut. Vuoden 1990 tai uudemmassa koneessa etuvoimanotto irtoaa jatkuvasti."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Se alkaa kulua. Vuoden 1990 tai uudemmassa koneessa etuvoimanotto irtoaa usein; vanhemmassa se luistaa, ja työkone pysähtyy, jos se tarvitsee lähes kolme neljäsosaa moottorin tehosta."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Se kuluu. Vuoden 1990 tai uudemmassa koneessa etuvoimanotto irtoaa hyvin usein; vanhemmassa se luistaa, ja työkone pysähtyy, jos se tarvitsee puolet moottorin tehosta."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Se on pahasti kulunut. Vuoden 1990 tai uudemmassa koneessa etuvoimanotto irtoaa jatkuvasti; vanhemmassa se luistaa, ja työkone pysähtyy, jos se tarvitsee kolmanneksen moottorin tehosta."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Se ei enää pidä: etuvoimanotto ei pyöri. Takavoimanotto toimii."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="Voimanotto ei kytkeydy"/>
         <text name="rms_fault_quick_fix_stage" text="Tilapäiskorjaus"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Poljin on pehmeä, ja kone menettää vähintään puolet jarrutehostaan."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Jarrutettaessa kone vetää voimakkaasti sivulle."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Poljin painuu syvälle. Kone jarruttaa huonosti, ja yhä huonommin."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Se on kulunut loppuun: jarrutettaessa kone vetää voimakkaasti sivulle."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Toinen puoli ei enää jarruta: kone vetää voimakkaasti sivulle ja jarruttaa vain puolet entisestä."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Poljin painuu ilman vastusta, ja kone tuskin enää jarruttaa."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Perävaunu jarruttaa huonommin."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Perävaunu menettää vähintään puolet jarrutehostaan."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Se ei enää lataa: akku tyhjenee työn aikana, ja vuotovirta tyhjentää sen myös koneen seistessä."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Se pyörii hitaammin: moottori käynnistyy hieman hitaammin."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Se pyörii hitaasti: moottori käynnistyy vaikeasti eikä kovalla pakkasella lainkaan."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Se tuskin pyörii. Moottori käynnistyy enää vain lämpimänä tai leudolla säällä, ja sitten ei lainkaan."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Se tuskin pyörii. Moottori käynnistyy enää vain lämpimänä tai leudolla säällä."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Se ei enää käynnistä moottoria. Käyvä moottori jatkaa käyntiään, mutta ei käynnisty uudelleen sammuttuaan."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Moottori jyrisee ajossa hieman ja kuluttaa hieman enemmän."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Moottori jyrisee ajossa selvästi, kuluttaa hieman enemmän, ja siitä puuttuu hieman tehoa."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Se ei enää päästä polttoainetta läpi: moottori sammuu eikä käynnisty enää."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Se mittaa paineen hieman väärin. Moottori käynnistyy hitaammin, ja siitä puuttuu hieman tehoa."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Se mittaa paineen väärin. Moottori käynnistyy huonommin, siitä puuttuu tehoa, ja suuressa kuormassa se käy katkonaisesti."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Se mittaa paineen hyvin väärin. Moottori käynnistyy huonosti, menettää lähes kolmanneksen tehostaan, käy kuormassa katkonaisesti ja sammuu usein."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Se ei enää mittaa mitään. Moottori käynnistyy huonosti, menettää lähes kolmanneksen tehostaan, käy kuormassa katkonaisesti ja sammuu usein."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Se ei enää mittaa mitään. Moottori käynnistyy huonosti, menettää lähes kolmanneksen tehostaan, käy kuormassa katkonaisesti ja sammuu usein."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Se päästää hieman painetta. Moottori käynnistyy hitaammin, ja siitä puuttuu hieman tehoa."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Se päästää painetta. Moottori käynnistyy huonommin, siitä puuttuu tehoa, ja suuressa kuormassa se käy katkonaisesti."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Se päästää paljon painetta. Moottori käynnistyy huonosti, menettää lähes kolmanneksen tehostaan, käy kuormassa katkonaisesti ja sammuu usein."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Silppurirumpu vie enemmän tehoa."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Silppurirumpu vie paljon enemmän tehoa, ja korjuu pysähtyy silloin tällöin tukokseen."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Silppurirumpu on rikki: korjuu on mahdotonta."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Ne alkavat tylsyä. Ajosilppurissa ne vievät hieman enemmän tehoa."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Ne ovat tylsiä. Ajosilppurissa ne vievät enemmän tehoa."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Ne ovat hyvin tylsiä, ja korjuu pysähtyy silloin tällöin tukokseen. Ajosilppurissa ne vievät paljon enemmän tehoa."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Ne alkavat tylsyä ja vievät hieman enemmän tehoa."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Ne ovat tylsiä ja vievät enemmän tehoa."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Ne ovat hyvin tylsiä ja vievät paljon enemmän tehoa, ja korjuu pysähtyy silloin tällöin tukokseen."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Yksi terä on katkennut: korjuu on mahdotonta."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Ne alkavat tylsyä: kone kulkee hieman hitaammin."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Ne ovat tylsiä ja repivät ruokoa: kone kulkee hitaammin."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Ne ovat hyvin tylsiä ja repivät ruokoa: kone kulkee paljon hitaammin, ja korjuu pysähtyy silloin tällöin tukokseen."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Yksi terä on katkennut: korjuu on mahdotonta."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Se alkaa tylsyä. Leikkaus vie hieman enemmän tehoa."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Se on tylsä. Leikkaus vie enemmän tehoa."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Se on hyvin tylsä. Leikkaus vie paljon enemmän tehoa, ja korjuu pysähtyy silloin tällöin tukokseen."/>

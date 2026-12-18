@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Oli hidraulis menetes dari batang silinder dan levelnya turun."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Kendaraan keras menarik ke satu sisi."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Oli hidraulis mengalir dari batang silinder dan levelnya turun cepat."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Tidak menahan kemudi lagi: kendaraan menarik keras ke satu sisi."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Tidak menahan kemudi lagi: satu roda kemudi bergoyang bebas, atau sambungan sendi menjadi longgar, dan kendaraan berbahaya untuk dikemudikan."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Oli hidraulis menyembur dari batang silinder dan levelnya anjlok."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Lengan sedikit berbunyi klak saat bergerak."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Lengan jelas berbunyi klak saat bergerak."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Busi Pijar"/>
         <text name="rms_fault_pto_auto_disengage_message" text="PTO terlepas"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="PTO depan terlepas"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Kopling PTO selip: implemen berhenti"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Kopling PTO depan selip: implemen berhenti"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="PTO tidak mau berhenti: matikan mesin untuk menghentikan implemen"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Mulai aus. Pada kendaraan buatan 1990 atau lebih baru, PTO sering terlepas."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Sudah aus. Pada kendaraan buatan 1990 atau lebih baru, PTO sangat sering terlepas."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Sangat aus. Pada kendaraan buatan 1990 atau lebih baru, PTO terus terlepas."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Mulai aus. Pada kendaraan buatan 1990 atau lebih baru, PTO sering terlepas; pada yang lebih tua, kopling selip dan implemen berhenti jika membutuhkan hampir tiga perempat daya mesin."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Sudah aus. Pada kendaraan buatan 1990 atau lebih baru, PTO sangat sering terlepas; pada yang lebih tua, kopling selip dan implemen berhenti jika membutuhkan setengah daya mesin."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Sangat aus. Pada kendaraan buatan 1990 atau lebih baru, PTO terus terlepas; pada yang lebih tua, kopling selip dan implemen berhenti jika membutuhkan sepertiga daya mesin."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Tidak menahan lagi: PTO tidak berputar."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Pelatnya mulai lengket, untuk saat ini tanpa efek."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Pelatnya makin lengket, untuk saat ini tanpa efek."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="PTO sedikit berdecit saat berputar."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="PTO jelas berdecit saat berputar."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="PTO keras berdecit saat berputar."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Sudah aus total dan PTO berdecit keras saat berputar."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Sudah hancur: terdengar bunyi keras, lalu PTO tidak berputar lagi."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Sedikit oli transmisi merembes dan levelnya turun sangat perlahan."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Oli transmisi menetes dan levelnya turun perlahan."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Oli transmisi mengalir dan levelnya turun."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Patah: implemen tidak digerakkan lagi."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Tidak mengukur putaran lagi: demi keselamatan, PTO terputus."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Tetap menjepit: PTO tidak berputar lagi."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Mulai aus. Pada kendaraan buatan 1990 atau lebih baru, PTO depan sering terlepas."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Sudah aus. Pada kendaraan buatan 1990 atau lebih baru, PTO depan sangat sering terlepas."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Sangat aus. Pada kendaraan buatan 1990 atau lebih baru, PTO depan terus terlepas."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Mulai aus. Pada kendaraan buatan 1990 atau lebih baru, PTO depan sering terlepas; pada yang lebih tua, kopling selip dan implemen berhenti jika membutuhkan hampir tiga perempat daya mesin."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Sudah aus. Pada kendaraan buatan 1990 atau lebih baru, PTO depan sangat sering terlepas; pada yang lebih tua, kopling selip dan implemen berhenti jika membutuhkan setengah daya mesin."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Sangat aus. Pada kendaraan buatan 1990 atau lebih baru, PTO depan terus terlepas; pada yang lebih tua, kopling selip dan implemen berhenti jika membutuhkan sepertiga daya mesin."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Tidak menahan lagi: PTO depan tidak berputar. PTO belakang tidak terpengaruh."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="PTO tidak mau masuk"/>
         <text name="rms_fault_quick_fix_stage" text="Perbaikan sementara"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Pedal lunak dan kendaraan kehilangan paling tidak setengah daya pengeremannya."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Saat mengerem, kendaraan keras menarik ke satu sisi."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Pedal masuk dalam. Kendaraan mengerem buruk, dan makin buruk."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Sudah aus total: saat mengerem, kendaraan menarik keras ke satu sisi."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Satu sisi tidak mengerem lagi: kendaraan menarik keras ke satu sisi dan hanya mengerem setengahnya."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Pedal amblas tanpa tahanan dan kendaraan hampir tidak bisa mengerem lagi."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Trailer mengerem kurang baik."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Trailer kehilangan paling tidak setengah daya pengeremannya."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Tidak mengisi lagi: baterai terkuras saat bekerja, dan arus bocor juga mengurasnya saat kendaraan diparkir."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Berputar lebih lambat: mesin sedikit lebih lama menyala."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Berputar lambat: mesin sulit menyala, dan saat sangat dingin sama sekali tidak menyala."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Hampir tidak berputar. Mesin kini hanya menyala saat hangat atau saat cuaca tidak dingin, lalu sama sekali tidak."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Hampir tidak berputar. Mesin kini hanya menyala saat hangat atau saat cuaca tidak dingin."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Tidak bisa menyalakan mesin lagi. Mesin yang sedang hidup tetap berjalan, tetapi tidak bisa menyala lagi setelah dimatikan."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Motor sedikit menderu saat berjalan dan sedikit lebih boros."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Motor jelas menderu saat berjalan, sedikit lebih boros, dan sedikit kurang bertenaga."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Tidak meloloskan bahan bakar lagi: mesin mati dan tidak bisa menyala lagi."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Sedikit salah mengukur tekanan. Mesin lebih lama menyala dan sedikit kurang bertenaga."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Salah mengukur tekanan. Mesin lebih sulit menyala, kurang bertenaga, dan tersendat saat beban berat."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Sangat salah mengukur tekanan. Mesin sulit menyala, kehilangan hampir sepertiga dayanya, tersendat saat dibebani, dan sering mati."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Tidak mengukur apa pun lagi. Mesin sulit menyala, kehilangan hampir sepertiga dayanya, tersendat saat dibebani, dan sering mati."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Tidak mengukur apa pun lagi. Mesin sulit menyala, kehilangan hampir sepertiga dayanya, tersendat saat dibebani, dan sering mati."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Sedikit membocorkan tekanan. Mesin lebih lama menyala dan sedikit kurang bertenaga."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Membocorkan tekanan. Mesin lebih sulit menyala, kurang bertenaga, dan tersendat saat beban berat."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Banyak membocorkan tekanan. Mesin sulit menyala, kehilangan hampir sepertiga dayanya, tersendat saat dibebani, dan sering mati."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Drum pencacah butuh lebih banyak daya."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Drum pencacah butuh jauh lebih banyak daya dan panen sesekali terhenti karena penyumbatan."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Drum pencacah rusak: panen tidak mungkin dilakukan."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Mulai tumpul. Pada mesin pencacah hijauan, pisau butuh sedikit lebih banyak daya."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Sudah tumpul. Pada mesin pencacah hijauan, pisau butuh lebih banyak daya."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Sangat tumpul dan panen sesekali terhenti karena penyumbatan. Pada mesin pencacah hijauan, pisau butuh jauh lebih banyak daya."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Mulai tumpul dan butuh sedikit lebih banyak daya."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Sudah tumpul dan butuh lebih banyak daya."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Sangat tumpul, butuh jauh lebih banyak daya, dan panen sesekali terhenti karena penyumbatan."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Satu pisau patah: panen tidak mungkin dilakukan."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Mulai tumpul: mesin panen berjalan sedikit lebih lambat."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Sudah tumpul dan merobek tebu: mesin panen berjalan lebih lambat."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Sangat tumpul dan merobek tebu: mesin panen berjalan jauh lebih lambat dan panen sesekali terhenti karena penyumbatan."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Satu pisau patah: panen tidak mungkin dilakukan."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Mulai tumpul. Pemotongan butuh sedikit lebih banyak daya."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Sudah tumpul. Pemotongan butuh lebih banyak daya."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Sangat tumpul. Pemotongan butuh jauh lebih banyak daya dan panen sesekali terhenti karena penyumbatan."/>

@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="方向盤保持正直時，機器略微偏向一側。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="方向盤保持正直時，機器明顯偏向一側。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="方向盤保持正直時，機器嚴重偏向一側。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="方向盤保持正直時，機器嚴重偏向一側：轉向油缸無法再保持。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="檢查轉向時，一個車輪自由擺動或車架關節有間隙：轉向油缸無法再保持。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="轉向油缸活塞桿略有油污。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="轉向油缸活塞桿漏油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="轉向油缸活塞桿流出油。"/>

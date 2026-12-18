@@ -138,6 +138,25 @@ local function getHydraulicOilTemperature(spec)
     return spec.rawGearboxOilTemp
 end
 
+local PTO_CLUTCH_SLIPS = { { side = "rear", effectKey = "PTO_CLUTCH_SLIP_SYMPTOM" },
+    { side = "front", effectKey = "FRONT_PTO_CLUTCH_SLIP_SYMPTOM" } }
+
+---Returns what a worn PTO clutch still holds against what its side asks, both of the PTO capacity of the engine
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @param table clutch side and slip effect of the clutch
+-- @param table effect slip effect
+-- @return string text reading
+local function getPtoClutchHold(vehicle, spec, clutch, effect)
+    if RMS_Utils.getHasElectricPtoEngagement(vehicle) then
+        return "engaged electrically, drops out instead of slipping"
+    end
+    local asked = RMS_Utils.getPtoNativeCapacityData(vehicle, spec.ptoSides[clutch.side].demandTorque)
+    local slipMs = RMS_Breakdowns.getEffectState(vehicle, clutch.effectKey).timer
+    return string.format("holds %s, asked %s, slipping %.1f of %.0f s", pct(1 - effect.value), pct(asked), slipMs / 1000,
+        RMS_Config.SYSTEMS.PTO.CLUTCH_SLIP_STALL_MS / 1000)
+end
+
 ---Returns the engagements each PTO clutch took since it was fitted
 -- @param table spec RMS specialization of the vehicle
 -- @return string text engagements
@@ -1302,6 +1321,10 @@ local function readWorkRows(vehicle, spec, groups)
         if spec.isHarvestRunning then
             table.insert(items, item("crop", tostring(state.crop):lower()))
             table.insert(items, item("flow", string.format("%.0f t/h", state.tonPerHour)))
+            if state.source == "rms" and state.powerKw ~= nil then
+                table.insert(items, item("harvest power", string.format("%.0f kW in the crop, %.0f kW turning empty", state.powerKw,
+                    state.emptyKw)))
+            end
             table.insert(items, item("rotary", string.format("%.0f kW", state.rotaryKw)))
             table.insert(items, item("work", pct(state.effort) .. " of full"))
             table.insert(items, item("chopper", string.format("%.0f kW", state.chopperKw)))
@@ -1327,10 +1350,14 @@ local function readWorkRows(vehicle, spec, groups)
         table.insert(items, item("slip clutch", isSeized and "seized, grease the header" or "holds"))
         table.insert(rows, itemsRow("Header drive", items))
     end
-    if RMS_Utils.getHasDashboardScreen(vehicle) and RMS_Utils.getHasPtoDisplay(vehicle) then
-        local isTurning, rpm = RMS_Utils.getPtoDisplay(vehicle)
-        local items = {item("state", isTurning and "on" or "off")}
-        table.insert(items, item("speed", rpm ~= nil and string.format("%.0f rpm", rpm) or "-"))
+    local hasPtoDisplay = RMS_Utils.getHasDashboardScreen(vehicle) and RMS_Utils.getHasPtoDisplay(vehicle)
+    if hasPtoDisplay or spec.systems.pto.enabled then
+        local items = {}
+        if hasPtoDisplay then
+            local isTurning, rpm = RMS_Utils.getPtoDisplay(vehicle)
+            table.insert(items, item("state", isTurning and "on" or "off"))
+            table.insert(items, item("speed", rpm ~= nil and string.format("%.0f rpm", rpm) or "-"))
+        end
         if spec.systems.pto.enabled then
             local motor = vehicle:getMotor()
             local motorRpm = motor:getLastRealMotorRpm()
@@ -1343,6 +1370,12 @@ local function readWorkRows(vehicle, spec, groups)
                 or string.format("%.0f kW, no power available", asked)))
             table.insert(items, item("wear load", pct(spec.ptoUtilization)))
             table.insert(items, item("engagements", getPtoEngagements(spec)))
+            for _, clutch in ipairs(PTO_CLUTCH_SLIPS) do
+                local effect = spec.faultEffects[clutch.effectKey]
+                if effect ~= nil then
+                    table.insert(items, item(clutch.side .. " clutch", getPtoClutchHold(vehicle, spec, clutch, effect)))
+                end
+            end
         end
         table.insert(rows, itemsRow("PTO", items))
     end

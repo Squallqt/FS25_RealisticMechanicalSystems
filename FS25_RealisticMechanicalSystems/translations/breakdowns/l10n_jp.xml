@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="シリンダーのロッドから作動油がしたたり、減っていきます。"/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="車両が強く片側に流れます。"/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="シリンダーのロッドから作動油が流れ出し、早く減ります。"/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="ステアリングを保持できなくなります。車両が強く片側に流れます。"/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="ステアリングを保持できなくなります。操舵輪の1つが自由に揺れるか、車体の関節部にガタが出て、運転が危険になります。"/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="シリンダーのロッドから作動油が大量に噴き出し、一気に減ります。"/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="アームが動くと少しガタガタ鳴ります。"/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="アームが動くとはっきりガタガタ鳴ります。"/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="グロープラグ"/>
         <text name="rms_fault_pto_auto_disengage_message" text="PTOが切れました"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="前PTOが切れました"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="PTOクラッチが滑り、作業機が止まりました"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="前PTOクラッチが滑り、作業機が止まりました"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="PTOが止まりません：作業機を止めるにはエンジンを止めてください"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="摩耗し始めています。1990年以降の車両ではPTOがたびたび切れます。"/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="摩耗しています。1990年以降の車両ではPTOが頻繁に切れます。"/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="ひどく摩耗しています。1990年以降の車両ではPTOが絶えず切れます。"/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="摩耗し始めています。1990年以降の車両ではPTOがたびたび切れます。それより古い車両では滑り、エンジン出力の4分の3近くを必要とする作業機は止まります。"/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="摩耗しています。1990年以降の車両ではPTOが頻繁に切れます。それより古い車両では滑り、エンジン出力の半分を必要とする作業機は止まります。"/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="ひどく摩耗しています。1990年以降の車両ではPTOが絶えず切れます。それより古い車両では滑り、エンジン出力の3分の1を必要とする作業機は止まります。"/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="保持できなくなります。PTOが回りません。"/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="ディスクが張り付き始めていますが、今のところ影響はありません。"/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="ディスクの張り付きが進んでいますが、今のところ影響はありません。"/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="PTOが回ると少しキーキー鳴ります。"/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="PTOが回るとはっきりキーキー鳴ります。"/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="PTOが回ると大きくキーキー鳴ります。"/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="摩耗しきっていて、PTOが回ると大きくキーキー鳴ります。"/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="破損しています。大きな音がして、PTOが回らなくなります。"/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="ミッションオイルが少しにじみ、ごくゆっくり減ります。"/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="ミッションオイルがしたたり、ゆっくり減ります。"/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="ミッションオイルが流れ出し、減っていきます。"/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="折れました。作業機が駆動されなくなります。"/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="回転数を測らなくなります。安全のためPTOが切れます。"/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="かかったままになります。PTOが回らなくなります。"/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="摩耗し始めています。1990年以降の車両ではフロントPTOがたびたび切れます。"/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="摩耗しています。1990年以降の車両ではフロントPTOが頻繁に切れます。"/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="ひどく摩耗しています。1990年以降の車両ではフロントPTOが絶えず切れます。"/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="摩耗し始めています。1990年以降の車両ではフロントPTOがたびたび切れます。それより古い車両では滑り、エンジン出力の4分の3近くを必要とする作業機は止まります。"/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="摩耗しています。1990年以降の車両ではフロントPTOが頻繁に切れます。それより古い車両では滑り、エンジン出力の半分を必要とする作業機は止まります。"/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="ひどく摩耗しています。1990年以降の車両ではフロントPTOが絶えず切れます。それより古い車両では滑り、エンジン出力の3分の1を必要とする作業機は止まります。"/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="保持できなくなります。フロントPTOが回りません。リアPTOには影響しません。"/>
         <text name="rms_fault_pto_engagement_blocked_message" text="PTOが入りません"/>
         <text name="rms_fault_quick_fix_stage" text="応急修理"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="ペダルが柔らかく、車両がブレーキ力の半分以上を失います。"/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="ブレーキをかけると車両が強く片側に引っ張られます。"/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="ペダルが深く沈みます。ブレーキの効きが悪く、さらに悪くなっていきます。"/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="摩耗しきっています。ブレーキをかけると車両が強く片側に引っ張られます。"/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="片側のブレーキが効かなくなります。車両が強く片側に引っ張られ、制動力は半分になります。"/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="ペダルが抵抗なく沈み、ブレーキがほとんど効きません。"/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="トレーラーのブレーキの効きが悪くなります。"/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="トレーラーがブレーキ力の半分以上を失います。"/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="充電しなくなります。作業中にバッテリーが減り、駐車中ももれ電流で放電します。"/>
         <text name="rms_fault_starter_failure_stage1_description" text="回転が遅くなります。エンジンの始動に少し時間がかかります。"/>
         <text name="rms_fault_starter_failure_stage2_description" text="回転が遅くなります。エンジンがかかりにくく、厳しい寒さではまったく始動しません。"/>
-        <text name="rms_fault_starter_failure_stage3_description" text="ほとんど回りません。エンジンは暖まっているときか穏やかな気候のときしか始動せず、やがてまったく始動しなくなります。"/>
+        <text name="rms_fault_starter_failure_stage3_description" text="ほとんど回りません。エンジンは暖まっているときか穏やかな気候のときしか始動しません。"/>
         <text name="rms_fault_starter_failure_stage4_description" text="エンジンを始動できなくなります。回っているエンジンはそのまま動きますが、止めると再始動できません。"/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="走行中にモーターが少しうなり、電力を少し多く使います。"/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="走行中にモーターがはっきりうなり、電力を少し多く使い、少し力が足りません。"/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="燃料を通さなくなります。エンジンが止まり、再始動できません。"/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="圧力の測定が少しずれています。エンジンの始動に時間がかかり、少し力が足りません。"/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="圧力の測定がずれています。エンジンがかかりにくく、力が足りず、高負荷で失火します。"/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="圧力の測定が大きくずれています。エンジンがかかりにくく、出力の3分の1近くを失い、負荷がかかると失火し、たびたびエンストします。"/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="何も測定しなくなります。エンジンがかかりにくく、出力の3分の1近くを失い、負荷がかかると失火し、たびたびエンストします。"/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="何も測定しなくなります。エンジンがかかりにくく、出力の3分の1近くを失い、負荷がかかると失火し、たびたびエンストします。"/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="圧力が少し逃げます。エンジンの始動に時間がかかり、少し力が足りません。"/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="圧力が逃げます。エンジンがかかりにくく、力が足りず、高負荷で失火します。"/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="圧力が大きく逃げます。エンジンがかかりにくく、出力の3分の1近くを失い、負荷がかかると失火し、たびたびエンストします。"/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="カッターヘッドがより多くの動力を必要とします。"/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="カッターヘッドがかなり多くの動力を必要とし、ときどき詰まりで収穫が止まります。"/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="カッターヘッドが壊れています。収穫できません。"/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="切れ味が落ち始めています。フォレージハーベスターでは少し多くの動力を必要とします。"/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="切れ味が落ちています。フォレージハーベスターではより多くの動力を必要とします。"/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="切れ味がひどく落ちていて、ときどき詰まりで収穫が止まります。フォレージハーベスターではかなり多くの動力を必要とします。"/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="切れ味が落ち始めていて、少し多くの動力を必要とします。"/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="切れ味が落ちていて、より多くの動力を必要とします。"/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="切れ味がひどく落ちていて、かなり多くの動力を必要とし、ときどき詰まりで収穫が止まります。"/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="ナイフの1つが折れました。収穫できません。"/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="切れ味が落ち始めています。収穫機の速度が少し落ちます。"/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="切れ味が落ち、サトウキビを引き裂きます。収穫機の速度が落ちます。"/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="切れ味がひどく落ち、サトウキビを引き裂きます。収穫機の速度が大きく落ち、ときどき詰まりで収穫が止まります。"/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="ナイフの1つが折れました。収穫できません。"/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="切れ味が落ち始めています。切断に少し多くの動力が必要です。"/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="切れ味が落ちています。切断により多くの動力が必要です。"/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="切れ味がひどく落ちています。切断にかなり多くの動力が必要で、ときどき詰まりで収穫が止まります。"/>

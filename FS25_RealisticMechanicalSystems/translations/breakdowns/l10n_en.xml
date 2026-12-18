@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Hydraulic oil drips from the cylinder rod and the level drops."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="The machine pulls hard to one side."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Hydraulic oil runs from the cylinder rod and the level drops quickly."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="It no longer holds the steering: the machine pulls hard to one side."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="It no longer holds the steering: a steered wheel floats freely, or the articulation gets play, and the machine becomes dangerous to drive."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Hydraulic oil pours from the cylinder rod and the level plummets."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="The arm clunks a little when moving."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="The arm clunks clearly when moving."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Glow Plugs"/>
         <text name="rms_fault_pto_auto_disengage_message" text="The PTO dropped out"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="The front PTO dropped out"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="The PTO clutch slipped: the implement stalled"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="The front PTO clutch slipped: the implement stalled"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="The PTO will not stop: switch off the engine to stop the implement"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="It is starting to wear. On a machine from 1990 or later, the PTO often drops out."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="It is wearing. On a machine from 1990 or later, the PTO very often drops out."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="It is badly worn. On a machine from 1990 or later, the PTO drops out constantly."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="It is starting to wear. On a machine from 1990 or later, the PTO often drops out; on an older one, it slips and the implement stalls if it asks for nearly three quarters of the engine power."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="It is wearing. On a machine from 1990 or later, the PTO very often drops out; on an older one, it slips and the implement stalls if it asks for half of the engine power."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="It is badly worn. On a machine from 1990 or later, the PTO drops out constantly; on an older one, it slips and the implement stalls if it asks for a third of the engine power."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="It no longer holds: the PTO no longer turns."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Its plates are starting to stick, with no effect for now."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Its plates stick more and more, with no effect for now."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="The PTO squeaks a little when it turns."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="The PTO squeaks clearly when it turns."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="The PTO squeaks loudly when it turns."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="They are worn out and the PTO squeaks loudly when it turns."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="They are destroyed: a bang, then the PTO no longer turns."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="A little transmission oil seeps out and its level drops very slowly."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Transmission oil drips and its level drops slowly."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Transmission oil runs out and its level drops."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="It has broken: the implement is no longer driven."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="It no longer reads the speed: for safety, the PTO cuts out."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="It stays applied: the PTO no longer turns."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="It is starting to wear. On a machine from 1990 or later, the front PTO often drops out."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="It is wearing. On a machine from 1990 or later, the front PTO very often drops out."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="It is badly worn. On a machine from 1990 or later, the front PTO drops out constantly."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="It is starting to wear. On a machine from 1990 or later, the front PTO often drops out; on an older one, it slips and the implement stalls if it asks for nearly three quarters of the engine power."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="It is wearing. On a machine from 1990 or later, the front PTO very often drops out; on an older one, it slips and the implement stalls if it asks for half of the engine power."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="It is badly worn. On a machine from 1990 or later, the front PTO drops out constantly; on an older one, it slips and the implement stalls if it asks for a third of the engine power."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="It no longer holds: the front PTO no longer turns. The rear one is not affected."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="The PTO does not engage"/>
         <text name="rms_fault_quick_fix_stage" text="Temporary repair"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="The pedal is soft and the machine loses at least half its braking."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="When braking, the machine pulls hard to one side."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="The pedal travels a long way. The machine brakes badly, and less and less."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="It is worn out: when braking, the machine pulls hard to one side."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="One side no longer brakes: the machine pulls hard to one side and brakes only half as well."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="The pedal sinks without resistance and the machine hardly brakes any more."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="The trailer brakes less well."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="The trailer loses at least half its braking."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="It no longer charges: the battery runs down during work, and a leak also drains it while parked."/>
         <text name="rms_fault_starter_failure_stage1_description" text="It turns more slowly: the engine takes a little longer to start."/>
         <text name="rms_fault_starter_failure_stage2_description" text="It turns slowly: the engine is hard to start, and will not start at all in severe cold."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="It barely turns. The engine still starts only when warm or in mild weather, then not at all."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="It barely turns. The engine still starts only when warm or in mild weather."/>
         <text name="rms_fault_starter_failure_stage4_description" text="It no longer starts the engine. A running engine keeps going, but will not restart once stopped."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="The motor rumbles a little while driving and uses a little more energy."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="The motor rumbles clearly while driving, uses a little more energy and is slightly down on power."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="It no longer lets any fuel through: the engine stops and will not restart."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="It reads the pressure slightly wrong. The engine takes longer to start and is slightly down on power."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="It reads the pressure wrong. The engine starts less easily, lacks power and misfires under heavy load."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="It reads the pressure very wrong. The engine starts badly, loses nearly a third of its power, misfires under load and often stalls."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="It no longer reads anything. The engine starts badly, loses nearly a third of its power, misfires under load and often stalls."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="It no longer reads anything. The engine starts badly, loses nearly a third of its power, misfires under load and often stalls."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="It leaks a little pressure. The engine takes longer to start and is slightly down on power."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="It leaks pressure. The engine starts less easily, lacks power and misfires under heavy load."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="It leaks a lot of pressure. The engine starts badly, loses nearly a third of its power, misfires under load and often stalls."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="The cutterhead needs more power."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="The cutterhead needs much more power and the harvest stops now and then on a blockage."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="The cutterhead is broken: harvesting is impossible."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="They are getting blunt. On a forage harvester, they need a little more power."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="They are blunt. On a forage harvester, they need more power."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="They are very blunt and the harvest stops now and then on a blockage. On a forage harvester, they need much more power."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="They are getting blunt and need a little more power."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="They are blunt and need more power."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="They are very blunt, need much more power and the harvest stops now and then on a blockage."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="A knife has broken: harvesting is impossible."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="They are getting blunt: the harvester goes a little slower."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="They are blunt and tear the cane: the harvester goes slower."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="They are very blunt and tear the cane: the harvester goes much slower and the harvest stops now and then on a blockage."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="A knife has broken: harvesting is impossible."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="It is getting blunt. Cutting needs a little more power."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="It is blunt. Cutting needs more power."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="It is very blunt. Cutting needs much more power and the harvest stops now and then on a blockage."/>

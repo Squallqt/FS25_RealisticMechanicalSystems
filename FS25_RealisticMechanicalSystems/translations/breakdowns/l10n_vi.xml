@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Dầu thủy lực nhỏ giọt từ cần xi lanh và mức dầu giảm."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Máy lệch mạnh về một bên."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Dầu thủy lực chảy ra từ cần xi lanh và mức dầu giảm nhanh."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Không giữ được hướng lái nữa: máy lệch mạnh về một bên."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Không giữ được hướng lái nữa: một bánh dẫn hướng lắc tự do hoặc khớp gập bị rơ, và lái máy trở nên nguy hiểm."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Dầu thủy lực phun ồ ạt từ cần xi lanh và mức dầu tụt mạnh."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Tay nâng kêu cạch nhẹ khi chuyển động."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Tay nâng kêu cạch rõ khi chuyển động."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Bugi sấy"/>
         <text name="rms_fault_pto_auto_disengage_message" text="PTO đã nhả"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="PTO trước đã nhả"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Ly hợp PTO bị trượt: nông cụ đã dừng"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Ly hợp PTO trước bị trượt: nông cụ đã dừng"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="PTO không chịu dừng: tắt động cơ để dừng nông cụ"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Bắt đầu mòn. Trên máy đời 1990 trở về sau, PTO thường bị nhả."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Đang mòn. Trên máy đời 1990 trở về sau, PTO rất thường bị nhả."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Mòn nặng. Trên máy đời 1990 trở về sau, PTO liên tục bị nhả."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Bắt đầu mòn. Trên máy đời 1990 trở về sau, PTO thường bị nhả; trên máy cũ hơn, ly hợp bị trượt và nông cụ dừng lại nếu cần gần ba phần tư công suất động cơ."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Đang mòn. Trên máy đời 1990 trở về sau, PTO rất thường bị nhả; trên máy cũ hơn, ly hợp bị trượt và nông cụ dừng lại nếu cần một nửa công suất động cơ."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Mòn nặng. Trên máy đời 1990 trở về sau, PTO liên tục bị nhả; trên máy cũ hơn, ly hợp bị trượt và nông cụ dừng lại nếu cần một phần ba công suất động cơ."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Không giữ được nữa: PTO không quay."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Các đĩa bắt đầu dính, hiện chưa có ảnh hưởng."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Các đĩa dính ngày càng nhiều, hiện chưa có ảnh hưởng."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="PTO kêu ken két nhẹ khi quay."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="PTO kêu ken két rõ khi quay."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="PTO kêu ken két to khi quay."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Đã mòn hẳn và PTO kêu ken két to khi quay."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Đã vỡ hẳn: một tiếng nổ, rồi PTO không quay nữa."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Một ít dầu hộp số rỉ ra và mức dầu giảm rất chậm."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Dầu hộp số nhỏ giọt và mức dầu giảm chậm."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Dầu hộp số chảy ra và mức dầu giảm."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Đã bị gãy: nông cụ không được truyền động nữa."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Không đo được tốc độ quay nữa: để đảm bảo an toàn, PTO bị ngắt."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Bị kẹt đóng: PTO không quay nữa."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Bắt đầu mòn. Trên máy đời 1990 trở về sau, PTO trước thường bị nhả."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Đang mòn. Trên máy đời 1990 trở về sau, PTO trước rất thường bị nhả."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Mòn nặng. Trên máy đời 1990 trở về sau, PTO trước liên tục bị nhả."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Bắt đầu mòn. Trên máy đời 1990 trở về sau, PTO trước thường bị nhả; trên máy cũ hơn, ly hợp bị trượt và nông cụ dừng lại nếu cần gần ba phần tư công suất động cơ."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Đang mòn. Trên máy đời 1990 trở về sau, PTO trước rất thường bị nhả; trên máy cũ hơn, ly hợp bị trượt và nông cụ dừng lại nếu cần một nửa công suất động cơ."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Mòn nặng. Trên máy đời 1990 trở về sau, PTO trước liên tục bị nhả; trên máy cũ hơn, ly hợp bị trượt và nông cụ dừng lại nếu cần một phần ba công suất động cơ."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Không giữ được nữa: PTO trước không quay. PTO sau không bị ảnh hưởng."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="PTO không gài được"/>
         <text name="rms_fault_quick_fix_stage" text="Sửa chữa tạm thời"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Bàn đạp mềm và máy mất ít nhất một nửa lực phanh."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Khi phanh, máy bị kéo lệch mạnh về một bên."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Bàn đạp lún sâu. Máy phanh kém, và ngày càng kém."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Đã mòn hẳn: khi phanh, máy bị kéo lệch mạnh về một bên."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Một bên không còn phanh: máy bị kéo lệch mạnh về một bên và chỉ phanh được một nửa."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Bàn đạp lún không lực cản và máy gần như không phanh được nữa."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Rơ moóc phanh kém hơn."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Rơ moóc mất ít nhất một nửa lực phanh."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Không sạc nữa: ắc quy cạn khi làm việc, và dòng điện rò còn làm cạn ắc quy khi máy đỗ."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Quay chậm hơn: động cơ nổ lâu hơn một chút."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Quay chậm: động cơ khó nổ, và khi trời rất lạnh thì không nổ được."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Gần như không quay nổi. Động cơ giờ chỉ nổ khi còn ấm hoặc khi trời ấm, rồi không nổ được nữa."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Gần như không quay nổi. Động cơ giờ chỉ nổ khi còn ấm hoặc khi trời ấm."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Không đề nổ được động cơ nữa. Động cơ đang chạy vẫn tiếp tục chạy, nhưng tắt rồi thì không nổ lại được."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Động cơ điện hơi ù khi chạy và tốn năng lượng hơn một chút."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Động cơ điện ù rõ khi chạy, tốn năng lượng hơn một chút và hơi yếu."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Không cho nhiên liệu qua nữa: động cơ chết máy và không nổ lại được."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Đo áp suất hơi sai. Động cơ nổ lâu hơn và hơi yếu."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Đo áp suất sai. Động cơ khó nổ hơn, yếu và bỏ máy khi tải nặng."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Đo áp suất rất sai. Động cơ khó nổ, mất gần một phần ba công suất, bỏ máy khi có tải và thường chết máy."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Không đo được gì nữa. Động cơ khó nổ, mất gần một phần ba công suất, bỏ máy khi có tải và thường chết máy."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Không đo được gì nữa. Động cơ khó nổ, mất gần một phần ba công suất, bỏ máy khi có tải và thường chết máy."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Xả bớt một ít áp suất. Động cơ nổ lâu hơn và hơi yếu."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Xả bớt áp suất. Động cơ khó nổ hơn, yếu và bỏ máy khi tải nặng."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Xả bớt nhiều áp suất. Động cơ khó nổ, mất gần một phần ba công suất, bỏ máy khi có tải và thường chết máy."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Trống băm cần thêm công suất."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Trống băm cần thêm nhiều công suất và việc thu hoạch thỉnh thoảng dừng vì tắc nghẽn."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Trống băm bị gãy: không thể thu hoạch."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Bắt đầu cùn. Trên máy băm thức ăn xanh, dao cần thêm chút công suất."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Bị cùn. Trên máy băm thức ăn xanh, dao cần thêm công suất."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Bị cùn nặng và việc thu hoạch thỉnh thoảng dừng vì tắc nghẽn. Trên máy băm thức ăn xanh, dao cần thêm nhiều công suất."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Bắt đầu cùn và cần thêm chút công suất."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Bị cùn và cần thêm công suất."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Bị cùn nặng, cần thêm nhiều công suất và việc thu hoạch thỉnh thoảng dừng vì tắc nghẽn."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Một lưỡi dao bị gãy: không thể thu hoạch."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Bắt đầu cùn: máy thu hoạch chạy chậm hơn một chút."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Bị cùn và làm rách thân mía: máy thu hoạch chạy chậm hơn."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Bị cùn nặng và làm rách thân mía: máy thu hoạch chạy chậm hơn nhiều và việc thu hoạch thỉnh thoảng dừng vì tắc nghẽn."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Một lưỡi dao bị gãy: không thể thu hoạch."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Bắt đầu cùn. Việc cắt cần thêm chút công suất."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Bị cùn. Việc cắt cần thêm công suất."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Bị cùn nặng. Việc cắt cần thêm nhiều công suất và việc thu hoạch thỉnh thoảng dừng vì tắc nghẽn."/>

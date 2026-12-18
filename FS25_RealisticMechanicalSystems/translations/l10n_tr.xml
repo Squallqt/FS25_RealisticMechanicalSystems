@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Direksiyon düz tutulunca makine biraz bir yana çekiyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Direksiyon düz tutulunca makine belirgin şekilde bir yana çekiyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Direksiyon düz tutulunca makine sert bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Direksiyon düz tutulunca makine sert bir yana çekiyor: direksiyon silindiri artık tutmuyor."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Direksiyon denendiğinde bir tekerlek serbestçe oynuyor ya da şasi mafsalında boşluk var: direksiyon silindiri artık tutmuyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Direksiyon silindirinin mili biraz yağlı."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Direksiyon silindirinin milinden yağ damlıyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Direksiyon silindirinin milinden yağ akıyor."/>

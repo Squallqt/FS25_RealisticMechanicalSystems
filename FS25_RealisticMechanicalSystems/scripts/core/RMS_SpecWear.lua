@@ -1000,7 +1000,7 @@ local function measureHarvestWork(vehicle, state, input, now)
     local demand = 1 + (effects.HARVEST_POWER_DEMAND ~= nil and effects.HARVEST_POWER_DEMAND.value or 0)
     local isChopping = spec_combine.chopper.isAvailable and not spec_combine.isSwathActive and effects.CHOPPER_FAILURE == nil
     local rotaryKw, chopperKw, powerKw = nil, 0, nil
-    state.grain, state.emptyKw, state.isWholeMachine = 0, nil, false
+    state.grain, state.emptyKw, state.isWholeMachine, state.holdsAccessories = 0, nil, false, false
     if state.kind == "grain" then
         local mogPerGrain = fruitDesc ~= nil and strawRatio > C.WHOLE_PLANT_STRAW_RATIO and getMogPerGrain(fruitDesc) or nil
         local model = mogPerGrain ~= nil and C.SMALL_GRAIN or C.MAIZE
@@ -1009,6 +1009,7 @@ local function measureHarvestWork(vehicle, state, input, now)
         local baseKw = C.THRESHING_SHARE * engineKw
         powerKw = (baseKw + (mogPerGrain ~= nil and C.ENGINE_MOG_ENERGY or model.c) * flow) * demand
         state.emptyKw, state.isWholeMachine = baseKw * (1 - C.THRESHING_HEADER_SHARE) * demand, mogPerGrain ~= nil
+        state.holdsAccessories = true
         state.grain = getHarvestEffort(vehicle, model.c * flow, powerKw, curveKw)
         chopperKw = isChopping and mogPerGrain ~= nil and C.CHOPPER_ENERGY * grainTph or 0
     elseif state.kind == "forage" then
@@ -1017,6 +1018,10 @@ local function measureHarvestWork(vehicle, state, input, now)
         rotaryKw = (model.a + model.c * flow) * demand
         state.emptyKw = model.a * demand
         state.grain = getHarvestEffort(vehicle, model.c * flow, rotaryKw, curveKw)
+    elseif state.kind == "sugarcane" then
+        local model = C.SUGARCANE
+        powerKw = (model.share * engineKw + model.c * grainTph) * demand
+        state.emptyKw, state.isWholeMachine, state.holdsAccessories = model.share * engineKw * demand, true, true
     elseif C.WIDTH_POWER[state.kind] ~= nil then
         local model = C.WIDTH_POWER[state.kind]
         local width = getHarvestWidth(vehicle)

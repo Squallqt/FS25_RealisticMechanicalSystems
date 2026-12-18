@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Er druppelt hydrauliekolie van de cilinderstang en het peil daalt."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="De machine trekt sterk naar één kant."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Er loopt hydrauliekolie langs de cilinderstang en het peil daalt snel."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Hij houdt de besturing niet meer vast: de machine trekt sterk naar één kant."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Hij houdt de besturing niet meer vast: een gestuurd wiel zwabbert vrij, of het knikpunt krijgt speling, en rijden wordt gevaarlijk."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="De hydrauliekolie stroomt langs de cilinderstang weg en het peil keldert."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="De arm bonkt een beetje bij het bewegen."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="De arm bonkt duidelijk bij het bewegen."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Gloeibougies"/>
         <text name="rms_fault_pto_auto_disengage_message" text="De aftakas is uitgevallen"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="De frontaftakas is uitgevallen"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="De aftakaskoppeling slipte: het werktuig is stilgevallen"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="De frontaftakaskoppeling slipte: het werktuig is stilgevallen"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="De aftakas stopt niet meer: zet de motor uit om het werktuig te stoppen"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Hij begint te slijten. Op een machine van 1990 of later valt de aftakas vaak uit."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Hij slijt. Op een machine van 1990 of later valt de aftakas heel vaak uit."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Hij is erg versleten. Op een machine van 1990 of later valt de aftakas voortdurend uit."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Hij begint te slijten. Op een machine van 1990 of later valt de aftakas vaak uit; op een oudere slipt hij en valt het werktuig stil als het bijna driekwart van het motorvermogen vraagt."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Hij slijt. Op een machine van 1990 of later valt de aftakas heel vaak uit; op een oudere slipt hij en valt het werktuig stil als het de helft van het motorvermogen vraagt."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Hij is erg versleten. Op een machine van 1990 of later valt de aftakas voortdurend uit; op een oudere slipt hij en valt het werktuig stil als het een derde van het motorvermogen vraagt."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Hij houdt niet meer: de aftakas draait niet meer."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="De platen beginnen te kleven, voorlopig zonder gevolg."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="De platen kleven steeds meer, voorlopig zonder gevolg."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="De aftakas piept een beetje als hij draait."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="De aftakas piept duidelijk als hij draait."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="De aftakas piept hard als hij draait."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Ze zijn versleten en de aftakas piept hard als hij draait."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Ze zijn kapot: een klap, daarna draait de aftakas niet meer."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Er sijpelt wat transmissieolie weg en het peil daalt heel langzaam."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Er druppelt transmissieolie en het peil daalt langzaam."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Er loopt transmissieolie weg en het peil daalt."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Hij is gebroken: het werktuig wordt niet meer aangedreven."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Hij meet het toerental niet meer: voor de veiligheid schakelt de aftakas uit."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Hij blijft aangetrokken: de aftakas draait niet meer."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Hij begint te slijten. Op een machine van 1990 of later valt de vooraftakas vaak uit."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Hij slijt. Op een machine van 1990 of later valt de vooraftakas heel vaak uit."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Hij is erg versleten. Op een machine van 1990 of later valt de vooraftakas voortdurend uit."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Hij begint te slijten. Op een machine van 1990 of later valt de vooraftakas vaak uit; op een oudere slipt hij en valt het werktuig stil als het bijna driekwart van het motorvermogen vraagt."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Hij slijt. Op een machine van 1990 of later valt de vooraftakas heel vaak uit; op een oudere slipt hij en valt het werktuig stil als het de helft van het motorvermogen vraagt."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Hij is erg versleten. Op een machine van 1990 of later valt de vooraftakas voortdurend uit; op een oudere slipt hij en valt het werktuig stil als het een derde van het motorvermogen vraagt."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Hij houdt niet meer: de vooraftakas draait niet meer. De achterste heeft er geen last van."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="De aftakas schakelt niet in"/>
         <text name="rms_fault_quick_fix_stage" text="Noodreparatie"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Het pedaal is zacht en de machine verliest minstens de helft van zijn remkracht."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Bij het remmen trekt de machine sterk naar één kant."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Het pedaal gaat ver door. De machine remt slecht, en steeds minder."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Ze is versleten: bij het remmen trekt de machine sterk naar één kant."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Eén kant remt niet meer: de machine trekt sterk naar één kant en remt nog maar half zo goed."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Het pedaal gaat zonder weerstand door en de machine remt bijna niet meer."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="De aanhanger remt minder goed."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="De aanhanger verliest minstens de helft van zijn remkracht."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Hij laadt niet meer: de accu loopt leeg tijdens het werk, en door een lekstroom ook bij stilstand."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Hij draait langzamer: de motor start iets minder snel."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Hij draait langzaam: de motor start moeilijk, en bij strenge kou helemaal niet."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Hij draait nauwelijks. De motor start alleen nog warm of bij zacht weer, daarna helemaal niet meer."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Hij draait nauwelijks. De motor start alleen nog warm of bij zacht weer."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Hij start de motor niet meer. Een draaiende motor blijft draaien, maar start niet meer zodra hij is gestopt."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="De motor bromt een beetje tijdens het rijden en verbruikt iets meer."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="De motor bromt duidelijk tijdens het rijden, verbruikt iets meer en heeft iets minder vermogen."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Het laat geen brandstof meer door: de motor stopt en start niet meer."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Hij meet de druk een beetje verkeerd. De motor start minder snel en heeft iets minder vermogen."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Hij meet de druk verkeerd. De motor start minder goed, heeft minder vermogen en slaat over bij zware belasting."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Hij meet de druk helemaal verkeerd. De motor start slecht, verliest bijna een derde van zijn vermogen, slaat over onder belasting en slaat vaak af."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Hij meet niets meer. De motor start slecht, verliest bijna een derde van zijn vermogen, slaat over onder belasting en slaat vaak af."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Hij meet niets meer. De motor start slecht, verliest bijna een derde van zijn vermogen, slaat over onder belasting en slaat vaak af."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Het laat wat druk ontsnappen. De motor start minder snel en heeft iets minder vermogen."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Het laat druk ontsnappen. De motor start minder goed, heeft minder vermogen en slaat over bij zware belasting."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Het laat veel druk ontsnappen. De motor start slecht, verliest bijna een derde van zijn vermogen, slaat over onder belasting en slaat vaak af."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="De trommel vraagt meer vermogen."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="De trommel vraagt veel meer vermogen en af en toe stopt een verstopping de oogst."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="De trommel is gebroken: oogsten is onmogelijk."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Ze worden bot. Op een veldhakselaar vragen ze iets meer vermogen."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Ze zijn bot. Op een veldhakselaar vragen ze meer vermogen."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Ze zijn erg bot en af en toe stopt een verstopping de oogst. Op een veldhakselaar vragen ze veel meer vermogen."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Ze worden bot en vragen iets meer vermogen."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Ze zijn bot en vragen meer vermogen."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Ze zijn erg bot, vragen veel meer vermogen en af en toe stopt een verstopping de oogst."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Een mes is gebroken: oogsten is onmogelijk."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Ze worden bot: de oogstmachine rijdt iets langzamer."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Ze zijn bot en scheuren het suikerriet: de oogstmachine rijdt langzamer."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Ze zijn erg bot en scheuren het suikerriet: de oogstmachine rijdt veel langzamer en af en toe stopt een verstopping de oogst."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Een mes is gebroken: oogsten is onmogelijk."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Het wordt bot. Snijden vraagt iets meer vermogen."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Het is bot. Snijden vraagt meer vermogen."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Het is erg bot. Snijden vraagt veel meer vermogen en af en toe stopt een verstopping de oogst."/>

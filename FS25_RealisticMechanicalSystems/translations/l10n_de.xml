@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Bei gerade gehaltenem Lenkrad zieht die Maschine leicht zu einer Seite."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Bei gerade gehaltenem Lenkrad zieht die Maschine deutlich zu einer Seite."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Bei gerade gehaltenem Lenkrad zieht die Maschine stark zu einer Seite."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Bei gerade gehaltenem Lenkrad zieht die Maschine stark zu einer Seite: Der Lenkzylinder hält nicht mehr."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Beim Prüfen der Lenkung pendelt ein Rad frei oder das Knickgelenk hat Spiel: Der Lenkzylinder hält nicht mehr."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Die Kolbenstange des Lenkzylinders ist etwas ölig."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Öl tropft von der Kolbenstange des Lenkzylinders."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Öl läuft von der Kolbenstange des Lenkzylinders."/>

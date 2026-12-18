@@ -675,7 +675,7 @@ local function updatePtoState(vehicle)
         spec.ptoShaftWear = 0
         spec.isPtoShaftBent = false
         for _, side in pairs(spec.ptoSides) do
-            side.isTurning = false
+            side.isTurning, side.demandTorque = false, 0
         end
         return
     end
@@ -698,7 +698,7 @@ local function updatePtoState(vehicle)
             side.engagementWear = side.engagementWear + wear
             side.isShock = side.isShock or isShock
         end
-        side.isTurning = driven.isTurning
+        side.isTurning, side.demandTorque = driven.isTurning, driven.demandTorque
     end
     spec.ptoShaftAngle = isAIActive and 0 or ptoData.rearShaft.angle
     spec.ptoShaftLimit = ptoData.rearShaft.limit

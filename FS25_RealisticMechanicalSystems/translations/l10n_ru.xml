@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Когда руль держат прямо, машину немного тянет в сторону."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Когда руль держат прямо, машину заметно тянет в сторону."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Когда руль держат прямо, машину сильно тянет в сторону."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Когда руль держат прямо, машину сильно тянет в сторону: гидроцилиндр рулевого управления больше не держит."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="При проверке рулевого управления одно колесо болтается свободно или в шарнире рамы есть люфт: гидроцилиндр рулевого управления больше не держит."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Шток гидроцилиндра рулевого управления слегка замаслен."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Со штока гидроцилиндра рулевого управления капает масло."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="По штоку гидроцилиндра рулевого управления течёт масло."/>

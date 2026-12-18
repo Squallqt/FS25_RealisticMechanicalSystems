@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="液壓油從油缸活塞桿持續漏出，油位下降。"/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="機器嚴重偏向一側。"/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="液壓油從油缸活塞桿流出，油位迅速下降。"/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="無法再保持轉向：機器嚴重偏向一側。"/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="無法再保持轉向：一個轉向輪自由擺動，或車架關節出現間隙，駕駛機器變得危險。"/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="液壓油從油缸活塞桿大量噴出，油位驟降。"/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="動臂動作時略有撞擊聲。"/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="動臂動作時明顯撞擊聲。"/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="預熱塞"/>
         <text name="rms_fault_pto_auto_disengage_message" text="動力輸出軸已脫開"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="前動力輸出軸已脫開"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="動力輸出軸離合器打滑：農具已停止"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="前動力輸出軸離合器打滑：農具已停止"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="動力輸出軸無法停止：關閉發動機以停止農具"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="開始磨損。1990年及以後的機器上，動力輸出軸經常脫開。"/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="正在磨損。1990年及以後的機器上，動力輸出軸非常頻繁地脫開。"/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="嚴重磨損。1990年及以後的機器上，動力輸出軸不斷脫開。"/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="開始磨損。1990年及以後的機器上，動力輸出軸經常脫開；更早的機器上，離合器打滑，需要近四分之三發動機功率的農具會停下。"/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="正在磨損。1990年及以後的機器上，動力輸出軸非常頻繁地脫開；更早的機器上，離合器打滑，需要一半發動機功率的農具會停下。"/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="嚴重磨損。1990年及以後的機器上，動力輸出軸不斷脫開；更早的機器上，離合器打滑，需要三分之一發動機功率的農具會停下。"/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="無法再結合：動力輸出軸不轉。"/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="離合片開始黏連，目前沒有影響。"/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="離合片黏連加重，目前沒有影響。"/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="動力輸出軸轉動時略有吱吱響。"/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="動力輸出軸轉動時明顯吱吱響。"/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="動力輸出軸轉動時大聲吱吱響。"/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="已完全磨損，動力輸出軸轉動時大聲吱吱響。"/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="已損壞：一聲巨響，之後動力輸出軸不再轉動。"/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="少量變速箱油漏出，油位非常緩慢地下降。"/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="變速箱油持續漏出，油位緩慢下降。"/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="變速箱油流出，油位下降。"/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="已斷裂：農具不再被驅動。"/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="不再測量轉速：出於安全，動力輸出軸斷開。"/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="保持煞車：動力輸出軸不再轉動。"/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="開始磨損。1990年及以後的機器上，前動力輸出軸經常脫開。"/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="正在磨損。1990年及以後的機器上，前動力輸出軸非常頻繁地脫開。"/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="嚴重磨損。1990年及以後的機器上，前動力輸出軸不斷脫開。"/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="開始磨損。1990年及以後的機器上，前動力輸出軸經常脫開；更早的機器上，離合器打滑，需要近四分之三發動機功率的農具會停下。"/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="正在磨損。1990年及以後的機器上，前動力輸出軸非常頻繁地脫開；更早的機器上，離合器打滑，需要一半發動機功率的農具會停下。"/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="嚴重磨損。1990年及以後的機器上，前動力輸出軸不斷脫開；更早的機器上，離合器打滑，需要三分之一發動機功率的農具會停下。"/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="無法再結合：前動力輸出軸不轉。後動力輸出軸不受影響。"/>
         <text name="rms_fault_pto_engagement_blocked_message" text="動力輸出軸無法接合"/>
         <text name="rms_fault_quick_fix_stage" text="臨時修理"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="踏板發軟，機器失去至少一半煞車力。"/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="煞車時機器嚴重偏向一側。"/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="踏板踩得很深。機器煞車很差，並且越來越差。"/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="已完全磨損：煞車時機器嚴重偏向一側。"/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="一側不再制動：機器嚴重偏向一側，制動力只剩一半。"/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="踏板毫無阻力地踩到底，機器幾乎無法煞車。"/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="拖車煞車效果變差。"/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="拖車失去至少一半煞車力。"/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="不再充電：作業時電池電量下降，停放時漏電也會使電池放電。"/>
         <text name="rms_fault_starter_failure_stage1_description" text="轉得更慢：發動機啟動稍慢。"/>
         <text name="rms_fault_starter_failure_stage2_description" text="轉得慢：發動機難以啟動，嚴寒時完全無法啟動。"/>
-        <text name="rms_fault_starter_failure_stage3_description" text="幾乎轉不動。發動機只有熱機或天氣溫和時才能啟動，之後完全無法啟動。"/>
+        <text name="rms_fault_starter_failure_stage3_description" text="幾乎轉不動。發動機只有熱機或天氣溫和時才能啟動。"/>
         <text name="rms_fault_starter_failure_stage4_description" text="無法再啟動發動機。運轉中的發動機會繼續運轉，但停機後無法再次啟動。"/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="行駛時馬達略有嗡嗡聲，耗電稍多。"/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="行駛時馬達嗡嗡聲明顯，耗電稍多，動力略有不足。"/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="不再讓燃油通過：發動機停機，無法再次啟動。"/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="壓力測量略有偏差。發動機啟動變慢，動力略有不足。"/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="壓力測量有偏差。發動機較難啟動，動力不足，高負荷時缺火。"/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="壓力測量偏差很大。發動機難以啟動，失去近三分之一功率，負荷下缺火，經常停機。"/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="不再測量任何數據。發動機難以啟動，失去近三分之一功率，負荷下缺火，經常停機。"/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="不再測量任何數據。發動機難以啟動，失去近三分之一功率，負荷下缺火，經常停機。"/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="略有漏壓。發動機啟動變慢，動力略有不足。"/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="出現漏壓。發動機較難啟動，動力不足，高負荷時缺火。"/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="大量漏壓。發動機難以啟動，失去近三分之一功率，負荷下缺火，經常停機。"/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="切碎滾筒需要更多的功率。"/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="切碎滾筒需要明顯更多的功率，收穫偶爾因堵塞而停止。"/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="切碎滾筒已損壞：無法收穫。"/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="切口開始變差。在青貯收穫機上需要稍多的功率。"/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="切口已變差。在青貯收穫機上需要更多的功率。"/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="切口嚴重變差，收穫偶爾因堵塞而停止。在青貯收穫機上需要明顯更多的功率。"/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="切口開始變差，需要稍多的功率。"/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="切口已變差，需要更多的功率。"/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="切口嚴重變差，需要明顯更多的功率，收穫偶爾因堵塞而停止。"/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="一把切刀斷裂：無法收穫。"/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="切口開始變差：收穫機行進稍慢。"/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="切口已變差並撕裂甘蔗：收穫機行進變慢。"/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="切口嚴重變差並撕裂甘蔗：收穫機行進明顯變慢，收穫偶爾因堵塞而停止。"/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="一把切刀斷裂：無法收穫。"/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="切口開始變差。切割需要稍多的功率。"/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="切口已變差。切割需要更多的功率。"/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="切口嚴重變差。切割需要明顯更多的功率，收穫偶爾因堵塞而停止。"/>

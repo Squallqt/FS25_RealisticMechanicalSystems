@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="S volantem drženým rovně stroj lehce táhne na jednu stranu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="S volantem drženým rovně stroj zřetelně táhne na jednu stranu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="S volantem drženým rovně stroj silně táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="S volantem drženým rovně stroj silně táhne na jednu stranu: válec řízení už nedrží."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Při zkoušce řízení jedno kolo volně plave nebo má kloub rámu vůli: válec řízení už nedrží."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Pístnice válce řízení je trochu mastná."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Z pístnice válce řízení kape olej."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Po pístnici válce řízení teče olej."/>

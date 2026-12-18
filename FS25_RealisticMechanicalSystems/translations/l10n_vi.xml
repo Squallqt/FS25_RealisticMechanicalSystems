@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Khi giữ thẳng vô lăng, máy lệch nhẹ về một bên."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Khi giữ thẳng vô lăng, máy lệch rõ về một bên."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Khi giữ thẳng vô lăng, máy lệch mạnh về một bên."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Khi giữ thẳng vô lăng, máy lệch mạnh về một bên: xi lanh lái không còn giữ được."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Khi thử hệ thống lái, một bánh xe lắc tự do hoặc khớp gập bị rơ: xi lanh lái không còn giữ được."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Cần xi lanh lái hơi dính dầu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Dầu nhỏ giọt từ cần xi lanh lái."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Dầu chảy ra từ cần xi lanh lái."/>

@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Con el volante recto, la máquina tira un poco hacia un lado."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Con el volante recto, la máquina tira claramente hacia un lado."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Con el volante recto, la máquina tira fuerte hacia un lado."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Con el volante recto, la máquina tira fuerte hacia un lado: el cilindro de dirección ya no sujeta."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Al probar la dirección, una rueda queda suelta o la articulación tiene holgura: el cilindro de dirección ya no sujeta."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="El vástago del cilindro de dirección está un poco grasiento."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Gotea aceite del vástago del cilindro de dirección."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Sale aceite del vástago del cilindro de dirección."/>

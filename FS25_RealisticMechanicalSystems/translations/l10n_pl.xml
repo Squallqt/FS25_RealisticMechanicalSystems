@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Przy prosto trzymanej kierownicy maszyna lekko ściąga na bok."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Przy prosto trzymanej kierownicy maszyna wyraźnie ściąga na bok."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Przy prosto trzymanej kierownicy maszyna mocno ściąga na bok."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Przy prosto trzymanej kierownicy maszyna mocno ściąga na bok: siłownik skrętu już nie trzyma."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Przy próbie układu kierowniczego jedno koło lata swobodnie albo przegub łamany ma luz: siłownik skrętu już nie trzyma."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Tłoczysko siłownika skrętu jest trochę zaolejone."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olej kapie z tłoczyska siłownika skrętu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olej cieknie po tłoczysku siłownika skrętu."/>

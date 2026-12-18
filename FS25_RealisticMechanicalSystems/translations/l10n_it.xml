@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="A volante dritto, la macchina tira un po' da un lato."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="A volante dritto, la macchina tira nettamente da un lato."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="A volante dritto, la macchina tira forte da un lato."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="A volante dritto, la macchina tira forte da un lato: il cilindro dello sterzo non tiene più."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Provando lo sterzo, una ruota resta libera o l'articolazione ha gioco: il cilindro dello sterzo non tiene più."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Lo stelo del cilindro dello sterzo è un po' unto."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Dell'olio gocciola dallo stelo del cilindro dello sterzo."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Dell'olio cola dallo stelo del cilindro dello sterzo."/>

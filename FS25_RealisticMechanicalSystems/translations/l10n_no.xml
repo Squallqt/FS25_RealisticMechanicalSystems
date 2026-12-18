@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Med rattet rett fram drar maskinen litt til den ene siden."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Med rattet rett fram drar maskinen tydelig til den ene siden."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Med rattet rett fram drar maskinen kraftig til den ene siden."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Med rattet rett fram drar maskinen kraftig til den ene siden: styresylinderen holder ikke lenger."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Når styringen prøves, slingrer et hjul fritt eller midjeleddet har slark: styresylinderen holder ikke lenger."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Stempelstangen på styresylinderen er litt oljete."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olje drypper fra stempelstangen på styresylinderen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olje renner fra stempelstangen på styresylinderen."/>

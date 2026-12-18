@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Saat setir dipegang lurus, kendaraan sedikit menarik ke satu sisi."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Saat setir dipegang lurus, kendaraan jelas menarik ke satu sisi."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Saat setir dipegang lurus, kendaraan keras menarik ke satu sisi."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Saat setir dipegang lurus, kendaraan menarik keras ke satu sisi: silinder kemudi tidak menahan lagi."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Saat kemudi diuji, satu roda bergoyang bebas atau sambungan sendi longgar: silinder kemudi tidak menahan lagi."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Batang silinder kemudi sedikit berminyak."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Oli menetes dari batang silinder kemudi."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Oli mengalir dari batang silinder kemudi."/>

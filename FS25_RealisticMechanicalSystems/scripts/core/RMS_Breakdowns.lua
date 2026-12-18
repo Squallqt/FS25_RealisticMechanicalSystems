@@ -586,7 +586,7 @@ local function playBrakeSqueal(vehicle, spec, effect, axisForward)
     local previousSpeed = braking.speed or speed
     braking.speed = speed
     if previousSpeed >= BRAKE_SOUND_SPEED_THRESHOLD and speed < BRAKE_SOUND_SPEED_THRESHOLD and math.abs(axisForward) > 0.999
-        and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and math.random() < math.abs(effect.value) then
+        and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle) and math.random() < (effect.squealOdds or 0) then
         RMS_SoundManager.playSample(spec.samples.brakes)
         RMS_EffectSyncEvent.send(vehicle, "BRAKE_FORCE_CHANGE", "SOUND")
     end
@@ -966,20 +966,6 @@ VehicleMotor.getTorqueAndSpeedValues = Utils.overwrittenFunction(VehicleMotor.ge
     return torques, rotationSpeeds
 end)
 
----
-VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
-    function(self, superFunc, curGear, gears, gearSign, ...)
-        if getLoadedSpec(self.vehicle) ~= nil then
-            -- the game divides by the best power of the gears, none when the limit leaves nothing in the current one
-            local differentialRpm = math.max(self.differentialRotSpeed * gearSign, 0.0001) * 30 / math.pi
-            local clutchRpm = differentialRpm * math.abs(gears[curGear].ratio * self:getGearRatioMultiplier())
-            if RMS_Breakdowns.getTorqueLimit(self.vehicle, clutchRpm) == 0 then
-                return curGear
-            end
-        end
-        return superFunc(self, curGear, gears, gearSign, ...)
-    end)
-
 RMS_Breakdowns.EFFECT_HANDLERS.FUEL_CONSUMPTION_CHANGE = {
 }
 
@@ -1221,7 +1207,18 @@ RMS_Breakdowns.EFFECT_HANDLERS.POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM = {
     remove = function(vehicle) stopFrameUpdate(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM") end
 }
 
--- a worn pack engages each gear late, or never at the end of its life
+-- the shifting of the game running on a motor: the answer on automatic group shifting held for the call, the shift time
+-- before it, an instant gear or a group shifted during it, a group refused, the gear kept in forced back at once
+local runningGearUpdate = nil
+
+---Returns the shifting of the game running on a motor
+-- @param table motor motor
+-- @return table? update shifting running, nil out of one
+local function getGearUpdate(motor)
+    return runningGearUpdate ~= nil and runningGearUpdate.motor == motor and runningGearUpdate or nil
+end
+
+---
 VehicleMotor.applyTargetGear = Utils.overwrittenFunction(VehicleMotor.applyTargetGear, function(self, superFunc)
     local vehicle = self.vehicle
     local spec = getLoadedSpec(vehicle)
@@ -1230,7 +1227,9 @@ VehicleMotor.applyTargetGear = Utils.overwrittenFunction(VehicleMotor.applyTarge
         return superFunc(self)
     end
     local engagement = getEffectState(vehicle, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
-    if engagement.status == "ENGAGING" then
+    local update = getGearUpdate(self)
+    -- a worn pack engages each gear late, or never at the end of its life, but the gear forced back in after a refused group
+    if engagement.status == "ENGAGING" or update ~= nil and update.isGearForced then
         return superFunc(self)
     end
     if vehicle.isServer then
@@ -2500,12 +2499,11 @@ RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_STALLS_ODDS = {
     remove = function(vehicle) stopFrameUpdate(vehicle, "ENGINE_STALLS_ODDS") end
 }
 
--- first year a shaft can drop by itself
-local PTO_DROP_FIRST_YEAR = 1990
-
 RMS_Breakdowns.WORK_STOP_MESSAGES = {
     PTO_AUTO_DISENGAGE_ODDS = "rms_fault_pto_auto_disengage_message",
     FRONT_PTO_AUTO_DISENGAGE_ODDS = "rms_fault_front_pto_auto_disengage_message",
+    PTO_CLUTCH_SLIP_SYMPTOM = "rms_fault_pto_clutch_slip_message",
+    FRONT_PTO_CLUTCH_SLIP_SYMPTOM = "rms_fault_front_pto_clutch_slip_message",
     HARVEST_BLOCKAGE_ODDS = "rms_fault_harvest_blockage_message",
     METAL_DETECTOR_TRIP_ODDS = "rms_fault_metal_detector_trip_message",
     HARVEST_FAILURE = "rms_fault_harvest_failure_message"
@@ -2521,7 +2519,7 @@ function RMS_Breakdowns.soundShaftAlarm(vehicle)
     RMS_SoundManager.playSample(vehicle.spec_RealisticMechanicalSystems.samples.alarm)
 end
 
----Creates the handler of a PTO dropping out, the effect value a mean time in s between two drops
+---Creates the handler of a PTO engaged electrically dropping out, the effect value a mean time in s between two drops
 -- @param string effectKey effect
 -- @param string side rear or front
 -- @return table handler apply and remove
@@ -2530,14 +2528,48 @@ local function newPtoDropHandler(effectKey, side)
     -- @param table vehicle vehicle
     -- @param float dt time of the step (ms)
     local function update(vehicle, dt)
-        local spec = vehicle.spec_RealisticMechanicalSystems
-        local effect = spec.faultEffects[effectKey]
-        if vehicle.isServer and spec.year >= PTO_DROP_FIRST_YEAR and RMS_Utils.getConnectedPtoData(vehicle, side).isActive
+        local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects[effectKey]
+        if vehicle.isServer and RMS_Utils.getHasElectricPtoEngagement(vehicle) and RMS_Utils.getConnectedPtoData(vehicle, side).isActive
             and math.random() < RMS_Utils.getFrameChance(dt, effect.value / 60) then
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
             RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
             showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
             RMS_EffectSyncEvent.send(vehicle, effectKey, "DISENGAGED")
+        end
+    end
+    return {
+        apply = function(vehicle) startFrameUpdate(vehicle, effectKey, update) end,
+        remove = function(vehicle) stopFrameUpdate(vehicle, effectKey) end
+    }
+end
+
+---Creates the handler of a worn PTO clutch engaged by hand, slipping under more torque than it holds, the effect value the
+-- share of the engine torque it no longer holds
+-- @param string effectKey effect
+-- @param string side rear or front
+-- @return table handler apply and remove
+local function newPtoSlipHandler(effectKey, side)
+    ---Stops the implements of the side once the clutch has slipped too long
+    -- @param table vehicle vehicle
+    -- @param float dt time of the step (ms)
+    local function update(vehicle, dt)
+        if not vehicle.isServer or RMS_Utils.getHasElectricPtoEngagement(vehicle) then
+            return
+        end
+        local spec = vehicle.spec_RealisticMechanicalSystems
+        local slip = getEffectState(vehicle, effectKey)
+        local held = 1 - spec.faultEffects[effectKey].value
+        if RMS_Utils.getPtoNativeCapacityData(vehicle, spec.ptoSides[side].demandTorque) <= held then
+            slip.timer = 0
+            return
+        end
+        slip.timer = slip.timer + dt
+        if slip.timer >= RMS_Config.SYSTEMS.PTO.CLUTCH_SLIP_STALL_MS then
+            slip.timer = 0
+            RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
+            RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
+            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
+            RMS_EffectSyncEvent.send(vehicle, effectKey, "STALLED")
         end
     end
     return {
@@ -2569,6 +2601,8 @@ local function newPtoFailureHandler(effectKey, side)
 end
 
 RMS_Breakdowns.EFFECT_HANDLERS.PTO_AUTO_DISENGAGE_ODDS = newPtoDropHandler("PTO_AUTO_DISENGAGE_ODDS", "rear")
+RMS_Breakdowns.EFFECT_HANDLERS.PTO_CLUTCH_SLIP_SYMPTOM = newPtoSlipHandler("PTO_CLUTCH_SLIP_SYMPTOM", "rear")
+RMS_Breakdowns.EFFECT_HANDLERS.FRONT_PTO_CLUTCH_SLIP_SYMPTOM = newPtoSlipHandler("FRONT_PTO_CLUTCH_SLIP_SYMPTOM", "front")
 RMS_Breakdowns.EFFECT_HANDLERS.PTO_FAILURE_SYMPTOM = newPtoFailureHandler("PTO_FAILURE_SYMPTOM", "rear")
 RMS_Breakdowns.EFFECT_HANDLERS.FRONT_PTO_AUTO_DISENGAGE_ODDS = newPtoDropHandler("FRONT_PTO_AUTO_DISENGAGE_ODDS", "front")
 RMS_Breakdowns.EFFECT_HANDLERS.FRONT_PTO_FAILURE = newPtoFailureHandler("FRONT_PTO_FAILURE", "front")
@@ -3209,16 +3243,22 @@ local function startShiftGrind(vehicle, grind, duration)
     RMS_EffectSyncEvent.send(vehicle, "GEAR_SHIFT_FAILURE_ODDS", "FAILED", duration)
 end
 
----Tells whether a gear asked is refused: while the box grinds, or by chance
+---Tells whether a gear or a gear range asked is refused: while the box grinds, or by chance
 -- @param table motor motor
+-- @param boolean? isGroup true for a range, refused at the chance of the failures reaching the ranges
 -- @return boolean isRefused true when refused
-local function getIsShiftRefused(motor)
+local function getIsShiftRefused(motor, isGroup)
     local effect, grind = getShiftGrind(motor)
     if effect == nil then
         return false
     elseif grind.status == "FAILED" then
         return true
-    elseif motor.vehicle.isServer and math.random() < effect.value then
+    end
+    local odds = effect.value
+    if isGroup then
+        odds = effect.groupOdds
+    end
+    if motor.vehicle.isServer and odds ~= nil and math.random() < odds then
         startShiftGrind(motor.vehicle, grind, 0)
         return true
     end
@@ -3239,22 +3279,119 @@ VehicleMotor.selectGear = Utils.overwrittenFunction(VehicleMotor.selectGear, fun
     return superFunc(self, gearIndex, activation)
 end)
 
--- an automatic shift the box refuses takes as long as the grind
+local STANDSTILL_SPEED = 0.0003 -- m/ms
+
+---
 VehicleMotor.updateGear = Utils.overwrittenFunction(VehicleMotor.updateGear, function(self, superFunc, acceleratorPedal, brakePedal, dt)
-    local isMidShift = self.gear == 0 and self.gearChangeTimer > 0
-    local acceleratorPedalOut, brakePedalOut = superFunc(self, acceleratorPedal, brakePedal, dt)
     local effect, grind = getShiftGrind(self)
-    if effect ~= nil and self.gear == 0 and self.gearChangeTimer > 0 and not isMidShift then
-        if self.vehicle.isServer and math.random() < effect.value then
+    if effect == nil then
+        return superFunc(self, acceleratorPedal, brakePedal, dt)
+    end
+    local isMidShift = self.gear == 0 and self.gearChangeTimer > 0
+    local wasGrinding = grind.status == "FAILED"
+    local holdsGroups = effect.groupOdds ~= nil and self.groupType == VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+        and (wasGrinding or effect.groupOdds >= 1)
+    local update = { motor = self, gearChangeTime = self.gearChangeTime, isGearShifted = false, isGroupShifted = false,
+        isGroupRefused = false, isGearForced = false, holdsGroups = holdsGroups }
+    runningGearUpdate = update
+    local acceleratorPedalOut, brakePedalOut = superFunc(self, acceleratorPedal, brakePedal, dt)
+    runningGearUpdate = nil
+    -- the gear forced back in after a refused group engaged at once, the engine still pulling
+    if update.isGearForced then
+        self.gearChangeTime = update.gearChangeTime
+        if acceleratorPedal * self.currentDirection > 0 then
+            acceleratorPedalOut = acceleratorPedal
+        end
+    end
+    -- a shift through neutral the box refuses takes as long as the grind; none passes during a grind
+    local isGrinding = wasGrinding or update.isGroupRefused
+    if self.gear == 0 and self.gearChangeTimer > 0 and not isMidShift then
+        if not isGrinding and self.vehicle.isServer and math.random() < effect.value then
             local duration = effect.parameters.duration
             self.gearChangeTimer, self.autoGearChangeTimer = duration, duration
             startShiftGrind(self.vehicle, grind, duration)
         end
-        if effect.value >= 1 then
+        if isGrinding or effect.value >= 1 then
             self.targetGear = self.previousGear
         end
     end
     return acceleratorPedalOut, brakePedalOut
+end)
+
+---
+VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(VehicleMotor.findGearChangeTargetGearPrediction,
+    function(self, superFunc, curGear, gears, gearSign, ...)
+        if getLoadedSpec(self.vehicle) == nil then
+            return superFunc(self, curGear, gears, gearSign, ...)
+        end
+        -- the game divides by the best power of the gears, none when the limit leaves nothing in the current one
+        local differentialRpm = math.max(self.differentialRotSpeed * gearSign, 0.0001) * 30 / math.pi
+        local clutchRpm = differentialRpm * math.abs(gears[curGear].ratio * self:getGearRatioMultiplier())
+        if RMS_Breakdowns.getTorqueLimit(self.vehicle, clutchRpm) == 0 then
+            return curGear
+        end
+        -- every gear is kept in during a grind, an instant shift refused by chance
+        local effect, grind = getShiftGrind(self)
+        if effect ~= nil and grind.status == "FAILED" then
+            return curGear
+        end
+        local newGear = superFunc(self, curGear, gears, gearSign, ...)
+        local update = getGearUpdate(self)
+        -- a gear the game picks again in the same call, or in a group just shifted, belongs to the same shift
+        local isSameShift = update ~= nil and (update.isGearShifted or update.isGroupShifted)
+        if newGear ~= curGear and self.gearChangeTime == 0 and not isSameShift then
+            if getIsShiftRefused(self) then
+                return curGear
+            elseif update ~= nil then
+                update.isGearShifted = true
+            end
+        end
+        return newGear
+    end)
+
+---
+VehicleMotor.getUseAutomaticGroupShifting = Utils.overwrittenFunction(VehicleMotor.getUseAutomaticGroupShifting,
+    function(self, superFunc)
+        -- the game asks no group again while the box grinds or no longer shifts its ranges
+        local update = getGearUpdate(self)
+        return not (update ~= nil and update.holdsGroups) and superFunc(self)
+    end)
+
+---
+VehicleMotor.getBestStartGear = Utils.overwrittenFunction(VehicleMotor.getBestStartGear, function(self, superFunc, gears)
+    -- at the end of its life an instant box starts in the gear it has
+    local effect = getShiftGrind(self)
+    if effect ~= nil and effect.value >= 1 and self.gearChangeTime == 0 and math.abs(self.vehicle.lastSpeed) < STANDSTILL_SPEED then
+        return self.targetGear, self.activeGearGroupIndex
+    end
+    return superFunc(self, gears)
+end)
+
+---
+VehicleMotor.setGearGroup = Utils.overwrittenFunction(VehicleMotor.setGearGroup, function(self, superFunc, groupIndex, isLocked)
+    local effect = getShiftGrind(self)
+    if effect == nil or effect.groupOdds == nil or self.groupType ~= VehicleMotor.TRANSMISSION_TYPE.POWERSHIFT
+        or groupIndex == 0 or groupIndex == self.activeGearGroupIndex then
+        return superFunc(self, groupIndex, isLocked)
+    end
+    -- the game picks its group freely at a standstill, and with the instant gear it just took, in the same shift
+    local update = getGearUpdate(self)
+    local isFree = update ~= nil and (math.abs(self.vehicle.lastSpeed) < STANDSTILL_SPEED or update.isGearShifted)
+    if not isFree and getIsShiftRefused(self, true) then
+        if update ~= nil then
+            update.isGroupRefused = true
+            -- in its top gear the game forces that gear back in after the range, through no neutral
+            if groupIndex > self.activeGearGroupIndex and self.gear == #self.currentGears then
+                update.isGearForced = true
+                self.gearChangeTime = 0
+            end
+        end
+        return
+    end
+    superFunc(self, groupIndex, isLocked)
+    if update ~= nil then
+        update.isGroupShifted = true
+    end
 end)
 
 ---Throws the gear out under load by chance, parameters {duration in ms}
@@ -3369,7 +3506,7 @@ function RMS_Breakdowns.getCanMotorRun(self, superFunc)
         return superFunc(self)
     elseif self:getIsInWorkshop() then
         if self:getIsActiveForInput(true) then
-            g_currentMission:showBlinkingWarning(g_i18n:getText(self:getWorkshopStatus()) .. " " .. g_i18n:getText("rms_garage_under_way_message"), 2000)
+            g_currentMission:showBlinkingWarning(RMS_Utils.getServiceUnderWayText(self), 2000)
         end
         return false
     end

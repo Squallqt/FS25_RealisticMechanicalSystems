@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Com o volante direito, a máquina puxa um pouco para um lado."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Com o volante direito, a máquina puxa nitidamente para um lado."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Com o volante direito, a máquina puxa muito para um lado."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Com o volante direito, a máquina puxa muito para um lado: o cilindro da direção já não segura."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Ao testar a direção, uma roda fica solta ou a articulação tem folga: o cilindro da direção já não segura."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="A haste do cilindro da direção está um pouco oleosa."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Pinga óleo da haste do cilindro da direção."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Escorre óleo da haste do cilindro da direção."/>

@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="ハンドルをまっすぐ持つと、車両が少し片側に流れます。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="ハンドルをまっすぐ持つと、車両がはっきり片側に流れます。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="ハンドルをまっすぐ持つと、車両が強く片側に流れます。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="ハンドルをまっすぐ持つと、車両が強く片側に流れます。ステアリングシリンダーが保持できなくなっています。"/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="ステアリングを点検すると、車輪の1つが自由に揺れるか、関節部にガタがあります。ステアリングシリンダーが保持できなくなっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="ステアリングシリンダーのロッドが少し油っぽくなっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="ステアリングシリンダーのロッドから油がしたたっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="ステアリングシリンダーのロッドから油が流れています。"/>

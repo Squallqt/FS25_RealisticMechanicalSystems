@@ -1387,9 +1387,8 @@ function RMS_FleetPage:refreshFooterButtons()
     if vehicle ~= nil then
         local spec = vehicle.spec_RealisticMechanicalSystems
         local isTracked = spec ~= nil and not spec.isUntracked
-        local isServicing = isTracked and vehicle:getIsInWorkshop()
 
-        if not isServicing then
+        if not RMS_Leasing.getIsInService(vehicle) then
             -- only an enterable machine has the method
             if vehicle.getIsEnterableFromMenu ~= nil then
                 self.boardMachineButtonInfo.disabled = not vehicle:getIsEnterableFromMenu()
@@ -1443,10 +1442,6 @@ function RMS_FleetPage:onSellMachine()
         return
     end
 
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec ~= nil and not spec.isUntracked and vehicle:getIsInWorkshop() then
-        return
-    end
     local item = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
     g_shopController:sell(item, vehicle)
 end

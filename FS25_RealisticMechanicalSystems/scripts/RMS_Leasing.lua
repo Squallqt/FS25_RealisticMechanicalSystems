@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Return of a leased machine: wash, overdue service and repairs billed
+---Sale and return of a machine: refused during a service, wash, overdue service and repairs billed on a lease return
 RMS_Leasing = {}
 
 -- share of the deposit a full wash costs
@@ -38,6 +38,13 @@ end
 -- @return boolean isSupported true when it is both
 function RMS_Leasing.getIsFollowedLease(vehicle)
     return RMS_Leasing.isRMSVehicle(vehicle) and RMS_Leasing.getIsLeased(vehicle)
+end
+
+---Tells whether an RMS service runs on the vehicle, which holds back its sale and its return
+-- @param table vehicle vehicle
+-- @return boolean isInService true while one runs
+function RMS_Leasing.getIsInService(vehicle)
+    return RMS_Leasing.isRMSVehicle(vehicle) and vehicle:getIsInWorkshop()
 end
 
 ---Returns the deposit of the lease
@@ -111,14 +118,12 @@ function RMS_Leasing.getReturnBill(vehicle)
     return breakdown
 end
 
----Asks a leased RMS vehicle back through the mod dialog
--- @param table self shop controller
--- @param function superFunc original function
--- @param table storeItem store item
--- @param table soldItem item sold
--- @param boolean isDirectSell true for a direct sale
+---
 function RMS_Leasing.sellThroughShop(self, superFunc, storeItem, soldItem, isDirectSell)
-    if not RMS_Leasing.getIsFollowedLease(soldItem) then
+    if RMS_Leasing.getIsInService(soldItem) then
+        InfoDialog.show(RMS_Utils.getServiceUnderWayText(soldItem), nil, nil, DialogElement.TYPE_WARNING)
+        return
+    elseif not RMS_Leasing.getIsFollowedLease(soldItem) then
         superFunc(self, storeItem, soldItem, isDirectSell)
         return
     end
@@ -127,28 +132,34 @@ function RMS_Leasing.sellThroughShop(self, superFunc, storeItem, soldItem, isDir
     RMS_LeaseReturnWindow.show(soldItem, self.onSellCallback, self, isDirectSell)
 end
 
----Bills the return charges on the server
--- @param table self sell vehicle event
--- @param function superFunc original function
--- @param Connection connection connection the event comes from
+---
 function RMS_Leasing.runSellVehicleEvent(self, superFunc, connection)
-    local vehicle = self.vehicle
-
-    -- Restore the native constant after Float32 transport
-    if not connection:getIsServer() and RMS_Leasing.isRMSVehicle(vehicle)
-        and vehicle.propertyState == VehiclePropertyState.OWNED then
-        self.multiplier = self.isDirectSell and EconomyManager.DIRECT_SELL_MULTIPLIER or 1
-    end
-
-    if connection:getIsServer() or not RMS_Leasing.getIsFollowedLease(vehicle) then
+    if connection:getIsServer() then
         superFunc(self, connection)
         return
     end
 
-    -- Read before SellVehicleEvent.run deletes the vehicle
+    local vehicle = self.vehicle
     local farmId = vehicle:getOwnerFarmId()
-    local isReturned = g_currentMission:getHasPlayerPermission(Farm.PERMISSION.SELL_VEHICLE, connection, farmId)
-        and not vehicle:getIsInUse(connection)
+    local isAllowed = g_currentMission:getHasPlayerPermission(Farm.PERMISSION.SELL_VEHICLE, connection, farmId)
+    if isAllowed and RMS_Leasing.getIsInService(vehicle) then
+        local isOwned = vehicle.propertyState == VehiclePropertyState.OWNED
+        connection:sendEvent(SellVehicleEvent.newServerToClient(SellVehicleEvent.SELL_VEHICLE_IN_USE, 0, self.isDirectSell, isOwned, farmId))
+        return
+    end
+
+    -- the multiplier lost its exact value on the way
+    if RMS_Leasing.isRMSVehicle(vehicle) and vehicle.propertyState == VehiclePropertyState.OWNED then
+        self.multiplier = self.isDirectSell and EconomyManager.DIRECT_SELL_MULTIPLIER or 1
+    end
+
+    if not RMS_Leasing.getIsFollowedLease(vehicle) then
+        superFunc(self, connection)
+        return
+    end
+
+    -- read before the game deletes the vehicle
+    local isReturned = isAllowed and not vehicle:getIsInUse(connection)
     local total = isReturned and RMS_Leasing.getReturnBill(vehicle).charge.total or 0
 
     superFunc(self, connection)

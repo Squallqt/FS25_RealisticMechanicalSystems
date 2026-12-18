@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Silindir milinden hidrolik yağı damlıyor ve seviye düşüyor."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Makine sert bir yana çekiyor."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Silindir milinden hidrolik yağı akıyor ve seviye hızla düşüyor."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Artık direksiyonu tutmuyor: makine sert bir yana çekiyor."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Artık direksiyonu tutmuyor: direksiyonlu bir tekerlek serbestçe oynuyor ya da şasi mafsalında boşluk oluşuyor ve makineyi sürmek tehlikeli hâle geliyor."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Silindir milinden hidrolik yağı fışkırıyor ve seviye hızla çöküyor."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Kol hareket ederken biraz vuruyor."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Kol hareket ederken belirgin şekilde vuruyor."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Kızdırma Bujileri"/>
         <text name="rms_fault_pto_auto_disengage_message" text="Kuyruk mili ayrıldı"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Ön kuyruk mili ayrıldı"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Kuyruk mili kavraması kaydı: ekipman durdu"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Ön kuyruk mili kavraması kaydı: ekipman durdu"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="Kuyruk mili durmuyor: ekipmanı durdurmak için motoru kapat"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Aşınmaya başlıyor. 1990 veya daha yeni bir makinede kuyruk mili sık sık ayrılıyor."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Aşınıyor. 1990 veya daha yeni bir makinede kuyruk mili çok sık ayrılıyor."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Çok aşınmış. 1990 veya daha yeni bir makinede kuyruk mili sürekli ayrılıyor."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Aşınmaya başlıyor. 1990 veya daha yeni bir makinede kuyruk mili sık sık ayrılıyor; daha eski bir makinede kavrama kayıyor ve ekipman motor gücünün neredeyse dörtte üçünü isterse duruyor."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Aşınıyor. 1990 veya daha yeni bir makinede kuyruk mili çok sık ayrılıyor; daha eski bir makinede kavrama kayıyor ve ekipman motor gücünün yarısını isterse duruyor."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Çok aşınmış. 1990 veya daha yeni bir makinede kuyruk mili sürekli ayrılıyor; daha eski bir makinede kavrama kayıyor ve ekipman motor gücünün üçte birini isterse duruyor."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Artık tutmuyor: kuyruk mili dönmüyor."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Diskleri yapışmaya başlıyor, şimdilik etkisi yok."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Diskleri giderek daha çok yapışıyor, şimdilik etkisi yok."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="Kuyruk mili dönerken biraz gıcırdıyor."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="Kuyruk mili dönerken belirgin şekilde gıcırdıyor."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="Kuyruk mili dönerken yüksek sesle gıcırdıyor."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Tamamen aşınmışlar ve kuyruk mili dönerken yüksek sesle gıcırdıyor."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Tamamen dağılmışlar: bir çatırtı duyuluyor ve kuyruk mili artık dönmüyor."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Biraz şanzıman yağı sızıyor ve seviyesi çok yavaş düşüyor."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Şanzıman yağı damlıyor ve seviyesi yavaşça düşüyor."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Şanzıman yağı akıyor ve seviyesi düşüyor."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Kırıldı: ekipman artık tahrik edilmiyor."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Artık devri ölçmüyor: kuyruk mili güvenlik için kesiliyor."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Sıkılı kalıyor: kuyruk mili artık dönmüyor."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Aşınmaya başlıyor. 1990 veya daha yeni bir makinede ön kuyruk mili sık sık ayrılıyor."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Aşınıyor. 1990 veya daha yeni bir makinede ön kuyruk mili çok sık ayrılıyor."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Çok aşınmış. 1990 veya daha yeni bir makinede ön kuyruk mili sürekli ayrılıyor."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Aşınmaya başlıyor. 1990 veya daha yeni bir makinede ön kuyruk mili sık sık ayrılıyor; daha eski bir makinede kavrama kayıyor ve ekipman motor gücünün neredeyse dörtte üçünü isterse duruyor."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Aşınıyor. 1990 veya daha yeni bir makinede ön kuyruk mili çok sık ayrılıyor; daha eski bir makinede kavrama kayıyor ve ekipman motor gücünün yarısını isterse duruyor."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Çok aşınmış. 1990 veya daha yeni bir makinede ön kuyruk mili sürekli ayrılıyor; daha eski bir makinede kavrama kayıyor ve ekipman motor gücünün üçte birini isterse duruyor."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Artık tutmuyor: ön kuyruk mili dönmüyor. Arka kuyruk mili etkilenmiyor."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="Kuyruk mili devreye girmiyor"/>
         <text name="rms_fault_quick_fix_stage" text="Geçici onarım"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Pedal yumuşak ve makine frenleme gücünün en az yarısını kaybediyor."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Frenlemede makine sert bir yana çekiyor."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Pedal çok aşağı iniyor. Makine kötü ve giderek daha kötü fren yapıyor."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Tamamen aşınmış: frenlemede makine sert bir yana çekiyor."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Bir taraf artık frenlemiyor: makine sert bir yana çekiyor ve yalnızca yarı yarıya frenliyor."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Pedal dirençsiz iniyor ve makine neredeyse hiç fren yapmıyor."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Römork daha az iyi fren yapıyor."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Römork frenleme gücünün en az yarısını kaybediyor."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Artık şarj etmiyor: akü çalışırken boşalıyor, makine dururken de bir kaçak akım onu boşaltıyor."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Daha yavaş dönüyor: motor biraz daha geç çalışıyor."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Yavaş dönüyor: motor zor çalışıyor, sert soğukta ise hiç çalışmıyor."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Zar zor dönüyor. Motor artık yalnızca sıcakken veya ılık havada çalışıyor, sonra hiç çalışmıyor."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Zar zor dönüyor. Motor artık yalnızca sıcakken veya ılık havada çalışıyor."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Artık motoru çalıştırmıyor. Çalışan motor çalışmaya devam ediyor, ama durduktan sonra bir daha çalışmıyor."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Motor sürüşte biraz uğulduyor ve biraz daha çok enerji harcıyor."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Motor sürüşte belirgin şekilde uğulduyor, biraz daha çok enerji harcıyor ve gücü biraz eksik."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Artık yakıt geçirmiyor: motor stop ediyor ve bir daha çalışmıyor."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Basıncı biraz yanlış ölçüyor. Motor daha geç çalışıyor ve gücü biraz eksik."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Basıncı yanlış ölçüyor. Motor daha zor çalışıyor, gücü eksik ve ağır yükte tekliyor."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Basıncı çok yanlış ölçüyor. Motor zor çalışıyor, gücünün neredeyse üçte birini kaybediyor, yükte tekliyor ve sık sık stop ediyor."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Artık hiçbir şey ölçmüyor. Motor zor çalışıyor, gücünün neredeyse üçte birini kaybediyor, yükte tekliyor ve sık sık stop ediyor."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Artık hiçbir şey ölçmüyor. Motor zor çalışıyor, gücünün neredeyse üçte birini kaybediyor, yükte tekliyor ve sık sık stop ediyor."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Biraz basınç kaçırıyor. Motor daha geç çalışıyor ve gücü biraz eksik."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Basınç kaçırıyor. Motor daha zor çalışıyor, gücü eksik ve ağır yükte tekliyor."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Çok basınç kaçırıyor. Motor zor çalışıyor, gücünün neredeyse üçte birini kaybediyor, yükte tekliyor ve sık sık stop ediyor."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Parçalayıcı tambur daha fazla güç istiyor."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Parçalayıcı tambur çok daha fazla güç istiyor ve hasat zaman zaman bir tıkanma yüzünden duruyor."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Parçalayıcı tambur kırık: hasat yapılamıyor."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Körelmeye başlıyorlar. Silaj makinesinde biraz daha fazla güç istiyorlar."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Körelmişler. Silaj makinesinde daha fazla güç istiyorlar."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Çok körelmişler ve hasat zaman zaman bir tıkanma yüzünden duruyor. Silaj makinesinde çok daha fazla güç istiyorlar."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Körelmeye başlıyorlar ve biraz daha fazla güç istiyorlar."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Körelmişler ve daha fazla güç istiyorlar."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Çok körelmişler, çok daha fazla güç istiyorlar ve hasat zaman zaman bir tıkanma yüzünden duruyor."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Bir bıçak kırıldı: hasat yapılamıyor."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Körelmeye başlıyorlar: makine biraz daha yavaş ilerliyor."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Körelmişler ve kamışı yırtıyorlar: makine daha yavaş ilerliyor."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Çok körelmişler ve kamışı yırtıyorlar: makine çok daha yavaş ilerliyor ve hasat zaman zaman bir tıkanma yüzünden duruyor."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Bir bıçak kırıldı: hasat yapılamıyor."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Körelmeye başlıyor. Kesim biraz daha fazla güç istiyor."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Körelmiş. Kesim daha fazla güç istiyor."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Çok körelmiş. Kesim çok daha fazla güç istiyor ve hasat zaman zaman bir tıkanma yüzünden duruyor."/>

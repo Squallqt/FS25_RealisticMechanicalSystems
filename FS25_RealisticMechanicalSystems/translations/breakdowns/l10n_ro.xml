@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="Uleiul hidraulic picură de pe tija cilindrului, iar nivelul scade."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="Utilajul trage tare într-o parte."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="Uleiul hidraulic curge pe tija cilindrului, iar nivelul scade repede."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Nu mai ține direcția: utilajul trage tare într-o parte."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Nu mai ține direcția: o roată de direcție joacă liber sau articulația capătă joc, iar utilajul devine periculos de condus."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="Uleiul hidraulic țâșnește de pe tija cilindrului, iar nivelul se prăbușește."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Brațul bate puțin când se mișcă."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Brațul bate clar când se mișcă."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Bujii incandescente"/>
         <text name="rms_fault_pto_auto_disengage_message" text="Priza de putere s-a decuplat"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="Priza de putere față s-a decuplat"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="Ambreiajul prizei de putere a patinat: unealta s-a oprit"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="Ambreiajul prizei de putere față a patinat: unealta s-a oprit"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="Priza de putere nu se mai oprește: oprește motorul ca să oprești unealta"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Începe să se uzeze. La un utilaj din 1990 sau mai nou, priza de putere se decuplează des."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Se uzează. La un utilaj din 1990 sau mai nou, priza de putere se decuplează foarte des."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Este foarte uzat. La un utilaj din 1990 sau mai nou, priza de putere se decuplează întruna."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Începe să se uzeze. La un utilaj din 1990 sau mai nou, priza de putere se decuplează des; la unul mai vechi, ambreiajul patinează și unealta se oprește dacă cere aproape trei sferturi din puterea motorului."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Se uzează. La un utilaj din 1990 sau mai nou, priza de putere se decuplează foarte des; la unul mai vechi, ambreiajul patinează și unealta se oprește dacă cere jumătate din puterea motorului."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Este foarte uzat. La un utilaj din 1990 sau mai nou, priza de putere se decuplează întruna; la unul mai vechi, ambreiajul patinează și unealta se oprește dacă cere o treime din puterea motorului."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Nu mai ține: priza de putere nu se mai învârte."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Discurile lui încep să se lipească, deocamdată fără efect."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Discurile lui se lipesc tot mai mult, deocamdată fără efect."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="Priza de putere scârțâie puțin când se învârte."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="Priza de putere scârțâie clar când se învârte."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="Priza de putere scârțâie tare când se învârte."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Sunt uzați la limită, iar priza de putere scârțâie tare când se învârte."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Sunt distruși: o pocnitură, apoi priza de putere nu se mai învârte."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Se prelinge puțin ulei de transmisie, iar nivelul lui scade foarte încet."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="Uleiul de transmisie picură, iar nivelul lui scade încet."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="Uleiul de transmisie curge, iar nivelul lui scade."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="S-a rupt: unealta nu mai este antrenată."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Nu mai măsoară turația: din motive de siguranță, priza de putere se oprește."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Rămâne strânsă: priza de putere nu se mai învârte."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Începe să se uzeze. La un utilaj din 1990 sau mai nou, priza de putere față se decuplează des."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Se uzează. La un utilaj din 1990 sau mai nou, priza de putere față se decuplează foarte des."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Este foarte uzat. La un utilaj din 1990 sau mai nou, priza de putere față se decuplează întruna."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Începe să se uzeze. La un utilaj din 1990 sau mai nou, priza de putere față se decuplează des; la unul mai vechi, ambreiajul patinează și unealta se oprește dacă cere aproape trei sferturi din puterea motorului."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Se uzează. La un utilaj din 1990 sau mai nou, priza de putere față se decuplează foarte des; la unul mai vechi, ambreiajul patinează și unealta se oprește dacă cere jumătate din puterea motorului."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Este foarte uzat. La un utilaj din 1990 sau mai nou, priza de putere față se decuplează întruna; la unul mai vechi, ambreiajul patinează și unealta se oprește dacă cere o treime din puterea motorului."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Nu mai ține: priza de putere față nu se mai învârte. Cea din spate nu este afectată."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="Priza de putere nu cuplează"/>
         <text name="rms_fault_quick_fix_stage" text="Reparație provizorie"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="Pedala este moale, iar utilajul pierde cel puțin jumătate din frânare."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="La frânare, utilajul trage tare într-o parte."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="Pedala coboară mult. Utilajul frânează prost și tot mai slab."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Este uzată la limită: la frânare, utilajul trage tare într-o parte."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="O parte nu mai frânează: utilajul trage tare într-o parte și frânează doar pe jumătate."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="Pedala coboară fără rezistență, iar utilajul aproape că nu mai frânează."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="Remorca frânează mai slab."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="Remorca pierde cel puțin jumătate din frânare."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Nu mai încarcă: bateria se descarcă în timpul lucrului, iar în staționare o descarcă și o scurgere."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Se învârte mai încet: motorul pornește puțin mai greu."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Se învârte încet: motorul pornește cu greu, iar pe ger mare deloc."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Abia se învârte. Motorul mai pornește doar cald sau pe vreme blândă, apoi deloc."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Abia se învârte. Motorul mai pornește doar cald sau pe vreme blândă."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Nu mai pornește motorul. Un motor pornit merge în continuare, dar odată oprit nu mai pornește."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Motorul electric duduie puțin în mers și consumă puțin mai mult."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Motorul electric duduie clar în mers, consumă puțin mai mult și are puțin mai puțină putere."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Nu mai lasă combustibilul să treacă: motorul se oprește și nu mai pornește."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Măsoară puțin greșit presiunea. Motorul pornește mai greu și are puțin mai puțină putere."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Măsoară greșit presiunea. Motorul pornește mai prost, nu are destulă putere și dă rateuri la sarcină mare."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Măsoară foarte greșit presiunea. Motorul pornește prost, pierde aproape o treime din putere, dă rateuri la efort și se oprește des."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Nu mai măsoară nimic. Motorul pornește prost, pierde aproape o treime din putere, dă rateuri la efort și se oprește des."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Nu mai măsoară nimic. Motorul pornește prost, pierde aproape o treime din putere, dă rateuri la efort și se oprește des."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Lasă să scape puțină presiune. Motorul pornește mai greu și are puțin mai puțină putere."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Lasă să scape presiune. Motorul pornește mai prost, nu are destulă putere și dă rateuri la sarcină mare."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Lasă să scape multă presiune. Motorul pornește prost, pierde aproape o treime din putere, dă rateuri la efort și se oprește des."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Tamburul tocător cere mai multă putere."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Tamburul tocător cere mult mai multă putere, iar recoltarea se oprește din când în când din cauza unei înfundări."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Tamburul tocător este rupt: recoltarea este imposibilă."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Se tocesc. Pe o combină de furaje, cer puțin mai multă putere."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Sunt tocite. Pe o combină de furaje, cer mai multă putere."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Sunt foarte tocite, iar recoltarea se oprește din când în când din cauza unei înfundări. Pe o combină de furaje, cer mult mai multă putere."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Se tocesc și cer puțin mai multă putere."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Sunt tocite și cer mai multă putere."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Sunt foarte tocite, cer mult mai multă putere, iar recoltarea se oprește din când în când din cauza unei înfundări."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Un cuțit s-a rupt: recoltarea este imposibilă."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Se tocesc: combina înaintează puțin mai încet."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Sunt tocite și rup trestia: combina înaintează mai încet."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Sunt foarte tocite și rup trestia: combina înaintează mult mai încet, iar recoltarea se oprește din când în când din cauza unei înfundări."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Un cuțit s-a rupt: recoltarea este imposibilă."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Se tocește. Tăierea cere puțin mai multă putere."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Este tocit. Tăierea cere mai multă putere."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Este foarte tocit. Tăierea cere mult mai multă putere, iar recoltarea se oprește din când în când din cauza unei înfundări."/>

@@ -611,6 +611,13 @@ function RMS_Utils.hasHydraulicControllableTargetCapability(vehicle)
     return hasTarget(vehicle)
 end
 
+---Tells whether the PTO of a machine engages electrically, a worn clutch then dropping out instead of slipping
+-- @param table vehicle vehicle
+-- @return boolean isElectric true when it does
+function RMS_Utils.getHasElectricPtoEngagement(vehicle)
+    return vehicle.spec_RealisticMechanicalSystems.year >= RMS_Config.SYSTEMS.PTO.ELECTRIC_ENGAGEMENT_YEAR
+end
+
 ---Compares the PTO torque with the capacity the engine natively offers
 -- @param table vehicle vehicle
 -- @param float totalTorque PTO torque asked
@@ -874,10 +881,9 @@ local function collectConnectedPtoData(carriedObject, data, visited, isOutputCou
                 data.connectedVehicles[consumer] = true
 
                 local isEngaged = consumer:getIsPowerTakeOffActive()
-                local torque = 0
+                local torque, multiplier = 0, 1
                 if consumer.getConsumedPtoTorque ~= nil then
-                    local consumedTorque = consumer:getConsumedPtoTorque(nil, true)
-                    torque = tonumber(consumedTorque) or 0
+                    torque, multiplier = consumer:getConsumedPtoTorque(nil, true)
                 end
                 local measuredRpm = consumer.getPtoRpm ~= nil and (tonumber(consumer:getPtoRpm()) or 0) or 0
                 local configuredRpm = consumer.spec_powerConsumer ~= nil
@@ -905,6 +911,7 @@ local function collectConnectedPtoData(carriedObject, data, visited, isOutputCou
                     end
                     local side = data.sides[shaft == data.frontShaft and "front" or "rear"]
                     side.isTurning = true
+                    side.demandTorque = side.demandTorque + torque * multiplier
                     if consumer.spec_sprayer == nil then
                         side.wearsClutch = true
                         side.torque = side.torque + ratedTorque
@@ -920,7 +927,8 @@ end
 ---Returns what the PTO drives, on one side or both
 -- @param table vehicle vehicle
 -- @param string? side "front", "rear", or nil for all outputs
--- @return table data PTO torque, rpm, power, active state and what each side drives
+-- @return table data PTO torque, rpm, power, active state and what each side drives: the rated torque of the implements it
+-- starts and the torque they ask with their multiplier, out of their turn-on peak
 function RMS_Utils.getConnectedPtoData(vehicle, side)
     local data = {
         isActive = false,
@@ -928,7 +936,8 @@ function RMS_Utils.getConnectedPtoData(vehicle, side)
         rpm = 0,
         power = 0,
         connectedVehicles = {},
-        sides = { rear = { isTurning = false, wearsClutch = false, torque = 0 }, front = { isTurning = false, wearsClutch = false, torque = 0 } },
+        sides = { rear = { isTurning = false, wearsClutch = false, torque = 0, demandTorque = 0 },
+            front = { isTurning = false, wearsClutch = false, torque = 0, demandTorque = 0 } },
         rearShaft = { angle = 0, limit = RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         frontShaft = { angle = 0, limit = RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.limit, crossAngle = 0 },
         shaftWear = 0
@@ -2289,6 +2298,13 @@ function RMS_Utils.formatServiceState(status)
         return g_i18n:getText("rms_machine_state_bodywork")
     end
     return g_i18n:getText(status)
+end
+
+---Returns the warning that a service runs on the vehicle
+-- @param table vehicle vehicle under service
+-- @return string text name of the service and its progress word
+function RMS_Utils.getServiceUnderWayText(vehicle)
+    return RMS_Utils.formatServiceState(vehicle:getWorkshopStatus()) .. " " .. g_i18n:getText("rms_garage_under_way_message")
 end
 
 ---Returns the label, colour and icon of an intervention type

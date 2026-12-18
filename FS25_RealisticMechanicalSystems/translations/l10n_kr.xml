@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="핸들을 똑바로 잡으면 기계가 한쪽으로 조금 치우칩니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="핸들을 똑바로 잡으면 기계가 한쪽으로 확연히 치우칩니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="핸들을 똑바로 잡으면 기계가 한쪽으로 세게 치우칩니다."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="핸들을 똑바로 잡으면 기계가 한쪽으로 세게 치우칩니다. 조향 실린더가 더 이상 버티지 못합니다."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="조향을 점검하면 바퀴 하나가 자유롭게 흔들리거나 굴절 관절에 유격이 있습니다. 조향 실린더가 더 이상 버티지 못합니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="조향 실린더 로드가 조금 기름집니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="조향 실린더 로드에서 오일이 떨어집니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="조향 실린더 로드에서 오일이 흘러나옵니다."/>

@@ -105,23 +105,29 @@
         <volume indoor="1.0" outdoor="1.0" />
     </warning>
     <!-- Transmission -->
-    <gearGrind file="sounds/transmissionShiftFailed.ogg" linkNode="0>" innerRadius="1.0" outerRadius="3.0" isLocalSound="true" supportsReverb="false" volumeScale="0.85" >
-        <volume indoor="8.00" outdoor="0.30" />
+    <gearGrind file="sounds/transmissionShiftFailed.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" volumeScale="5.62" >
+        <volume indoor="0.7" outdoor="1" />
+        <lowpassGain indoor="0.3" outdoor="1" />
+        <lowpassCutoffFrequency indoor="250" outdoor="20000" />
         <randomization minVolume="-0.2" maxVolume="0.1" minPitch="-0.1" maxPitch="0.4" isInside="true" isOutside="false" />
         <randomization minVolume="-0.1" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="false" isOutside="true" />
     </gearGrind>
-    <gearDisengage file="$data/sounds/vehicles/gearShift/vehGearDisengaged_01.wav" linkNode="0>" innerRadius="1.0" outerRadius="3.0" isLocalSound="true" supportsReverb="false" >
+    <gearDisengage file="$data/sounds/vehicles/gearShift/vehGearDisengaged_01.wav" linkNode="0>" innerRadius="7.0" outerRadius="70.0" volumeScale="8.69" >
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_02.wav" />
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_03.wav" />
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_04.wav" />
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_05.wav" />
-        <volume indoor="8.00" outdoor="0.30" />
+        <volume indoor="0.7" outdoor="1" />
+        <lowpassGain indoor="0.3" outdoor="1" />
+        <lowpassCutoffFrequency indoor="250" outdoor="20000" />
         <pitch indoor="0.5" outdoor="0.7" />
         <randomization minVolume="-0.2" maxVolume="0.1" minPitch="-0.1" maxPitch="0.4" isInside="true" isOutside="false" />
         <randomization minVolume="-0.1" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="false" isOutside="true" />
     </gearDisengage>
-    <powershiftClunk file="sounds/powershiftClunk.ogg" linkNode="0>" innerRadius="1.0" outerRadius="3.0" isLocalSound="true" supportsReverb="false" volumeScale="1.43" >
-        <volume indoor="8.00" outdoor="0.30" />
+    <powershiftClunk file="sounds/powershiftClunk.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" volumeScale="11.13" >
+        <volume indoor="0.7" outdoor="1" />
+        <lowpassGain indoor="0.3" outdoor="1" />
+        <lowpassCutoffFrequency indoor="250" outdoor="20000" />
         <randomization minVolume="-0.2" maxVolume="0.1" minPitch="-0.1" maxPitch="0.4" isInside="true" isOutside="false" />
         <randomization minVolume="-0.1" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="false" isOutside="true" />
     </powershiftClunk>

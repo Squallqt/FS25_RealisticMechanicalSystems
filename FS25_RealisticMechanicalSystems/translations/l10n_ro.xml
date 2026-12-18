@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Cu volanul ținut drept, utilajul trage puțin într-o parte."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Cu volanul ținut drept, utilajul trage clar într-o parte."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Cu volanul ținut drept, utilajul trage tare într-o parte."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Cu volanul ținut drept, utilajul trage tare într-o parte: cilindrul de direcție nu mai ține."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="La proba direcției, o roată joacă liber sau articulația are joc: cilindrul de direcție nu mai ține."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Tija cilindrului de direcție este puțin unsă de ulei."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Uleiul picură de pe tija cilindrului de direcție."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Uleiul curge pe tija cilindrului de direcție."/>

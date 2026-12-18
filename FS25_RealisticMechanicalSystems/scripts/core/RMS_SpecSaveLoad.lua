@@ -640,7 +640,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     spec.ptoUtilization = 0
     spec.ptoSides = {}
     for side in pairs(RealisticMechanicalSystems.PTO_CLUTCHES) do
-        spec.ptoSides[side] = { isTurning = false, engagementCount = 0, engagementWear = 0, isShock = false }
+        spec.ptoSides[side] = { isTurning = false, engagementCount = 0, engagementWear = 0, isShock = false, demandTorque = 0 }
     end
     spec.ptoLastRpmShare = 0
     spec.ptoShaftAngle = 0

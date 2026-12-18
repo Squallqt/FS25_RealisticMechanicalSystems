@@ -354,7 +354,9 @@ RMS_Config = {
             SHAFT_TORQUE_EXPONENT = 3,
             SHAFT_WIDE_BOTH_ENDS = { walterscheidWWZ = true, walterscheidW_SC25 = true },
             ENGAGEMENT_SHOCK_RPM_THRESHOLD = 0.25,
-            ENGAGEMENT_MIN_SIZE = 0.25
+            ENGAGEMENT_MIN_SIZE = 0.25,
+            ELECTRIC_ENGAGEMENT_YEAR = 1990,
+            CLUTCH_SLIP_STALL_MS = 3000
         },
 
         HARVEST = {
@@ -368,6 +370,7 @@ RMS_Config = {
             MAIZE = { a = 35, c = 1.6 },
             FORAGE = { a = 6, c = 3.3 },
             WILTED_FORAGE = { a = 6, c = 4.0 },
+            SUGARCANE = { share = 0.60, c = 0.85 },
             WIDTH_POWER = { beet = { b = 4.2, draft = 5.6 }, potato = { b = 10.7, draft = 11.6 }, cotton = { b = 9.3, draft = 0 } },
             MOG_PER_GRAIN = { WHEAT = 1.23, BARLEY = 1.24, OAT = 1.24, CANOLA = 1.40, SOYBEAN = 1.0, SORGHUM = 0.6, RICE = 1.7,
                 RICELONGGRAIN = 1.7 },

@@ -331,7 +331,7 @@ local stagePartPrices = {
     FUEL_LINE_AIR_INTAKE = { 0.02487, 0.02487, 0.02487, 0.02487 },
     MECHANICAL_INJECTION_PUMP_MALFUNCTION = { 1.219, 1.219, 1.219, 1.219 },
     FUEL_METERING_VALVE_FAILURE = { 0.1858, 0.1858, 0.1858, 0.1858 },
-    RAIL_PRESSURE_SENSOR_FAILURE = { 0.1665, 0.1665, 0.1665, 0.1665 },
+    RAIL_PRESSURE_SENSOR_FAILURE = { 0.1665, 0.1665, 0.1665 },
     RAIL_PRESSURE_LIMITER_FAILURE = { 0.1474, 0.1474, 0.1474, 0.1474 },
     GAS_PRESSURE_REGULATOR_FAILURE = { 1.468, 1.468, 1.468, 1.468 },
     GAS_SHUTOFF_SOLENOID_FAILURE = { 0.1427, 0.1427, 0.1427, 0.1427 },
@@ -768,7 +768,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isElectric true when it does
 local function getHasElectricPtoEngagement(vehicle)
-    return isPtoBreakdownApplicable(vehicle) and vehicle.spec_RealisticMechanicalSystems.year >= 1990
+    return isPtoBreakdownApplicable(vehicle) and RMS_Utils.getHasElectricPtoEngagement(vehicle)
 end
 
 ---Tells whether the PTO carries a speed sensor
@@ -858,14 +858,15 @@ for aggregation, groupedEffects in pairs({
         "COOLANT_STEAM_NOISE_SYMPTOM", "CVT_MAX_RATIO_CHANGE", "CVT_SLIP_SYMPTOM", "DRIVE_LOSS_SYMPTOM",
         "ELECTRICAL_CONTACT_RESISTANCE_SYMPTOM", "ELECTRIC_MOTOR_BEARING_NOISE_SYMPTOM", "ENGINE_HARD_START_CHANGE",
         "ENGINE_KNOCKING_NOISE_SYMPTOM", "EXHAUST_OIL", "EXHAUST_SOOT", "EXHAUST_UNBURNT", "FAN_BLADE_NOISE_SYMPTOM",
-        "FAN_CLUTCH_NOISE_SYMPTOM", "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", "FRONT_SUSPENSION_LOCKED", "FRONT_SUSPENSION_SETTLED", "GAS_LEAK_NOISE_SYMPTOM", "GEARBOX_BEARING_NOISE_SYMPTOM",
+        "FAN_CLUTCH_NOISE_SYMPTOM", "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", "FRONT_PTO_CLUTCH_SLIP_SYMPTOM", "FRONT_SUSPENSION_LOCKED", "FRONT_SUSPENSION_SETTLED", "GAS_LEAK_NOISE_SYMPTOM", "GEARBOX_BEARING_NOISE_SYMPTOM",
         "GEAR_SHIFT_FAILURE_ODDS", "GEAR_WHINE_NOISE_SYMPTOM", "GLOW_PLUG_COLD_IDLE_SYMPTOM", "GLOW_PLUG_FAILURE",
         "GLOW_PLUG_HARD_START_CHANGE", "GUIDANCE_BLOCKED", "HARVEST_BEARING_NOISE_SYMPTOM", "HARVEST_THROUGHPUT_LIMIT", "HEADER_BELT_SQUEAL_NOISE_SYMPTOM", "HEADER_ENGAGE_BLOCKED",
         "HEADER_SHAFT_BREAK_NOISE_SYMPTOM", "HIGH_PRESSURE_PUMP_NOISE_SYMPTOM", "HOSE_BURST_NOISE_SYMPTOM", "HYDRAULIC_FLUID_LEAK_RATE",
         "HYDRAULIC_HOLD_DRIFT_SYMPTOM", "HYDRAULIC_PUMP_NOISE_SYMPTOM", "HYDROSTATIC_WHINE_NOISE_SYMPTOM", "IDLE_HUNTING_SYMPTOM",
         "INJECTOR_KNOCK_NOISE_SYMPTOM", "ISOBUS_IMPLEMENT_BLOCKED", "LOADER_PINS_NOISE_SYMPTOM", "MAX_SPEED_CHANGE", "PARK_BRAKE_AUTO_FAILURE", "PARK_BRAKE_DRAG_SYMPTOM",
         "PARK_BRAKE_DRAG_NOISE_SYMPTOM", "PISTON_SLAP_NOISE_SYMPTOM", "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM",
-        "PTO_BEARING_NOISE_SYMPTOM", "PTO_ENGAGEMENT_BLOCKED_ODDS", "PTO_SHAFT_BREAK_NOISE_SYMPTOM", "PTO_SPLINES_NOISE_SYMPTOM",
+        "PTO_BEARING_NOISE_SYMPTOM", "PTO_CLUTCH_SLIP_SYMPTOM", "PTO_ENGAGEMENT_BLOCKED_ODDS", "PTO_SHAFT_BREAK_NOISE_SYMPTOM",
+        "PTO_SPLINES_NOISE_SYMPTOM",
         "PTO_STUCK_ENGAGED_ODDS", "STEERING_KNUCKLE_NOISE_SYMPTOM", "STEERING_LINKAGE_NOISE_SYMPTOM",
         "STEERING_ORBITROL_NOISE_SYMPTOM", "STEERING_PLAY_SYMPTOM", "STEERING_STATIC_BIAS_SYMPTOM", "STEERING_WHEEL_FREE_SYMPTOM",
         "TRACK_CLATTER_NOISE_SYMPTOM", "TRACK_ROLLER_NOISE_SYMPTOM", "TRANSMISSION_OIL_LEAK_RATE",
@@ -964,10 +965,10 @@ local function buildStage(id, shape, index, count, declared)
         renews = declared.renews,
         effects = {}
     }
-    -- effect={effectKey, value, parameters, branch=}
+    -- effect={effectKey, value, parameters, branch=, easesTo=}, easesTo the value at the end of the stage in place of the next one
     for _, effect in ipairs(declared) do
         table.insert(stage.effects, { id = effect[1], value = effect[2], aggregation = AGGREGATIONS[effect[1]],
-            parameters = effect[3] ~= nil and RMS_Utils.cloneTable(effect[3]) or nil, branch = effect.branch })
+            parameters = effect[3] ~= nil and RMS_Utils.cloneTable(effect[3]) or nil, branch = effect.branch, easesTo = effect.easesTo })
     end
     if declared.lamps ~= nil then
         stage.indicators = {}
@@ -1266,7 +1267,7 @@ defineFault("STARTER_FAILURE", {
 }, {
     { { "STARTER_HEALTH_CHANGE", -0.2 }, { "ENGINE_HARD_START_CHANGE", 1 } },
     { { "STARTER_HEALTH_CHANGE", -0.4 }, { "ENGINE_HARD_START_CHANGE", 1 } },
-    { { "STARTER_HEALTH_CHANGE", -0.55 }, { "ENGINE_HARD_START_CHANGE", 1 } },
+    { { "STARTER_HEALTH_CHANGE", -0.55, easesTo = -0.58 }, { "ENGINE_HARD_START_CHANGE", 1 } },
     { { "STARTER_HEALTH_CHANGE", -1.0, { stopsWorker = true } }, { "ENGINE_HARD_START_CHANGE", 1 } }
 })
 
@@ -1639,15 +1640,15 @@ defineFault("TRANSMISSION_CONTROL_FAILURE", {
         component = "POWERSHIFT_REPLACEMENT_BUDGET", branches = 2, progress = 1.1, seenBy = "event"
 }, {
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", 0.2, branch = 1 },
-        { "GEAR_SHIFT_FAILURE_ODDS", 0.1, { duration = 1500 }, branch = 2 } },
+        { "GEAR_SHIFT_FAILURE_ODDS", 0.1, { duration = 1500, groups = true }, branch = 2 } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", 0.5, branch = 1 },
-        { "GEAR_SHIFT_FAILURE_ODDS", 0.2, { duration = 1800 }, branch = 2 },
+        { "GEAR_SHIFT_FAILURE_ODDS", 0.2, { duration = 1800, groups = true }, branch = 2 },
         lamps = { { db.GEARBOX, color.WARNING } } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", 0.99, branch = 1 },
-        { "GEAR_SHIFT_FAILURE_ODDS", 0.5, { duration = 2200 }, branch = 2 },
+        { "GEAR_SHIFT_FAILURE_ODDS", 0.5, { duration = 2200, groups = true }, branch = 2 },
         lamps = { { db.GEARBOX, color.CRITICAL } } },
     { { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", 1.0, { stopsWorker = true }, branch = 1 },
-        { "GEAR_SHIFT_FAILURE_ODDS", 1.0, { stopsWorker = true, duration = 2200 }, branch = 2 },
+        { "GEAR_SHIFT_FAILURE_ODDS", 1.0, { stopsWorker = true, duration = 2200, groups = true }, branch = 2 },
         lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
 
@@ -1656,10 +1657,10 @@ defineFault("TRANSMISSION_SENSOR_FAILURE", {
         getCanWorsen = getIsRolling, causes = { primary = { "hotf" }, secondary = { "ctf" } }, component = "TRANSDUCER",
         branches = 2, seenBy = "measure"
 }, {
-    { { "GEAR_SHIFT_FAILURE_ODDS", 0.2, { duration = 1800 }, branch = 1 },
+    { { "GEAR_SHIFT_FAILURE_ODDS", 0.2, { duration = 1800, groups = true }, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", 0.5, branch = 2 },
         severity = MODERATE, lamps = { { db.GEARBOX, color.WARNING } } },
-    { { "GEAR_SHIFT_FAILURE_ODDS", 0.5, { duration = 2200 }, branch = 1 },
+    { { "GEAR_SHIFT_FAILURE_ODDS", 0.5, { duration = 2200, groups = true }, branch = 1 },
         { "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM", 0.99, branch = 2 },
         severity = CRITICAL, lamps = { { db.GEARBOX, color.CRITICAL } } }
 })
@@ -2029,15 +2030,16 @@ defineFault("PTO_CLUTCH_WEAR", {
         causes = { primary = { "plf", "pef" }, secondary = { "sf" } }, component = "FRICTION_CLUTCH", branches = 2,
         hints = { [2] = "pto_clutch_wear_branch2" }, seenBy = "event"
 }, {
-    { { "PTO_AUTO_DISENGAGE_ODDS", 40, branch = 1 },
+    { { "PTO_AUTO_DISENGAGE_ODDS", 40, branch = 1 }, { "PTO_CLUTCH_SLIP_SYMPTOM", 0.2, branch = 1 },
         description = "rms_fault_pto_clutch_wear_stage1_description",
         lamps = { { db.PTO, color.WARNING, branch = 1 } }, hint = true,
         branchDescriptions = { "rms_fault_pto_clutch_wear_stage1_description", "rms_fault_pto_clutch_wear_branch2_stage1_description" } },
-    { { "PTO_AUTO_DISENGAGE_ODDS", 20, branch = 1 },
+    { { "PTO_AUTO_DISENGAGE_ODDS", 20, branch = 1 }, { "PTO_CLUTCH_SLIP_SYMPTOM", 0.4, branch = 1 },
         description = "rms_fault_pto_clutch_wear_stage2_description",
         lamps = { { db.PTO, color.WARNING, branch = 1 } }, hint = true,
         branchDescriptions = { "rms_fault_pto_clutch_wear_stage2_description", "rms_fault_pto_clutch_wear_branch2_stage2_description" } },
-    { { "PTO_AUTO_DISENGAGE_ODDS", 10, branch = 1 }, { "PTO_STUCK_ENGAGED_ODDS", 0.5, branch = 2 },
+    { { "PTO_AUTO_DISENGAGE_ODDS", 10, branch = 1 }, { "PTO_CLUTCH_SLIP_SYMPTOM", 0.6, branch = 1 },
+        { "PTO_STUCK_ENGAGED_ODDS", 0.5, branch = 2 },
         description = "rms_fault_pto_clutch_wear_stage3_description", lamps = { { db.PTO, color.CRITICAL } },
         branchDescriptions = { "rms_fault_pto_clutch_wear_stage3_description", "rms_fault_pto_clutch_wear_branch2_stage3_description" } },
     { { "PTO_FAILURE_SYMPTOM", 1.0, { stopsWorker = true }, branch = 1 },
@@ -2054,7 +2056,7 @@ defineFault("PTO_OUTPUT_BEARING_WEAR", {
     { { "PTO_BEARING_NOISE_SYMPTOM", 0.7 } },
     { { "PTO_BEARING_NOISE_SYMPTOM", 1.2 } },
     { { "PTO_BEARING_NOISE_SYMPTOM", 1.7 } },
-    { { "PTO_BEARING_NOISE_SYMPTOM", 1.7 } }
+    { { "PTO_FAILURE_SYMPTOM", 1.0, { stopsWorker = true } }, { "PTO_SHAFT_BREAK_NOISE_SYMPTOM", 1.0 } }
 })
 
 defineFault("PTO_OUTPUT_SEAL_LEAK", {
@@ -2127,9 +2129,9 @@ defineFault("FRONT_PTO_CLUTCH_FAILURE", {
         getCanWorsen = getIsFrontPtoTurning, causes = { primary = { "pef" }, secondary = { "plf", "sf" } },
         component = "FRICTION_CLUTCH", seenBy = "event"
 }, {
-    { { "FRONT_PTO_AUTO_DISENGAGE_ODDS", 40 }, lamps = { { db.PTO, color.WARNING } } },
-    { { "FRONT_PTO_AUTO_DISENGAGE_ODDS", 20 }, lamps = { { db.PTO, color.WARNING } } },
-    { { "FRONT_PTO_AUTO_DISENGAGE_ODDS", 10 }, lamps = { { db.PTO, color.CRITICAL } } },
+    { { "FRONT_PTO_AUTO_DISENGAGE_ODDS", 40 }, { "FRONT_PTO_CLUTCH_SLIP_SYMPTOM", 0.2 }, lamps = { { db.PTO, color.WARNING } } },
+    { { "FRONT_PTO_AUTO_DISENGAGE_ODDS", 20 }, { "FRONT_PTO_CLUTCH_SLIP_SYMPTOM", 0.4 }, lamps = { { db.PTO, color.WARNING } } },
+    { { "FRONT_PTO_AUTO_DISENGAGE_ODDS", 10 }, { "FRONT_PTO_CLUTCH_SLIP_SYMPTOM", 0.6 }, lamps = { { db.PTO, color.CRITICAL } } },
     { { "FRONT_PTO_FAILURE", 1.0, { stopsWorker = true } }, lamps = { { db.PTO, color.CRITICAL } } }
 })
 
@@ -2154,7 +2156,8 @@ defineFault("BRAKE_CONTROL_FAILURE", {
         lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
     { { "BRAKE_PULL_SYMPTOM", 1.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.56, branch = 2 },
         lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
-    { { "BRAKE_PULL_SYMPTOM", 1.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -1.0, { stopsWorker = true }, branch = 2 },
+    { { "BRAKE_PULL_SYMPTOM", 1.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.5, { isSilent = true }, branch = 1 },
+        { "BRAKE_FORCE_CHANGE", -1.0, { stopsWorker = true }, branch = 2 },
         lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true }
 })
 
@@ -2240,7 +2243,8 @@ defineFault("STEERING_CYLINDER_LEAK", {
     { { "STEERING_STATIC_BIAS_SYMPTOM", 0.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 2 }, hint = true },
     { { "STEERING_STATIC_BIAS_SYMPTOM", 0.5, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 }, hint = true },
     { { "STEERING_STATIC_BIAS_SYMPTOM", 1.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 }, hint = true },
-    { { "STEERING_STATIC_BIAS_SYMPTOM", 1.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 }, hint = true }
+    { { "STEERING_WHEEL_FREE_SYMPTOM", 1.0, { stopsWorker = true }, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 },
+        hint = true }
 })
 
 defineFault("GUIDANCE_ANGLE_SENSOR_FAILURE", {
@@ -2564,10 +2568,7 @@ defineFault("RAIL_PRESSURE_SENSOR_FAILURE", {
         lamps = { { db.ENGINE, color.WARNING } } },
     { { "ENGINE_TORQUE_CHANGE", -0.3 }, { "ENGINE_HARD_START_CHANGE", 6 }, { "ENGINE_STALLS_ODDS", 10.0 },
         { "ENGINE_HESITATION_ODDS", 0.2, { amplitude = 1.0, duration = 400, motorLoad = 0.7 } },
-        lamps = { { db.ENGINE, color.CRITICAL } } },
-    { { "ENGINE_TORQUE_CHANGE", -0.3 }, { "ENGINE_HARD_START_CHANGE", 6 }, { "ENGINE_STALLS_ODDS", 10.0 },
-        { "ENGINE_HESITATION_ODDS", 0.2, { amplitude = 1.0, duration = 400, motorLoad = 0.7 } },
-        lamps = { { db.ENGINE, color.CRITICAL } } }
+        severity = CRITICAL, lamps = { { db.ENGINE, color.CRITICAL } } }
 })
 
 defineFault("RAIL_PRESSURE_LIMITER_FAILURE", {
@@ -2888,6 +2889,8 @@ local function getHarvestSymptoms(profile)
         return { { powerDemand(0.03) }, { powerDemand(0.06) }, { powerDemand(0.10) }, { { "CHOPPER_FAILURE", 1.0 } } }
     elseif profile == "cutting" then
         return { { powerDemand(0.05) }, { powerDemand(0.10) }, { powerDemand(0.15), blockage(20) }, { stop() } }
+    elseif profile == "basecut" then
+        return { { throughput(0.11) }, { throughput(0.22) }, { throughput(0.33), blockage(20) }, { stop() } }
     elseif profile == "blower" then
         return { { throughput(0.05) }, { blockage(30) }, { blockage(10), grainLoss(0.01) }, { stop() } }
     elseif profile == "drive" then
@@ -3019,7 +3022,7 @@ addHarvestOrgan("MODULE_BUILDER_WEAR", { part = "module_builder", fitsMachine = 
     causes = causes({}), symptoms = "flow", texts = "harvest_unloading_wear" })
 
 addHarvestOrgan("BASE_CUTTER_WEAR", { part = "base_cutters", fitsMachine = isSugarcaneHarvester, component = "FORAGE_KNIVES",
-    causes = causes({ "hstf" }), symptoms = "cutting", texts = "forage_knife_wear" })
+    causes = causes({ "hstf" }), symptoms = "basecut", texts = "base_cutter_wear" })
 addHarvestOrgan("CANE_FEED_ROLL_WEAR", { part = "cane_feed_rolls", fitsMachine = isSugarcaneHarvester, component = "FEED_ROLLS",
     causes = causes({ "hstf" }), symptoms = "feed", texts = "feed_roll_wear" })
 addHarvestOrgan("CANE_CHOPPER_WEAR", { part = "cane_chopper", fitsMachine = isSugarcaneHarvester, component = "FORAGE_KNIVES",

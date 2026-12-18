@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="L'huile hydraulique goutte de la tige du vérin et le niveau baisse."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="La machine tire fort d'un côté."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="L'huile hydraulique coule de la tige du vérin et le niveau baisse vite."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Il ne tient plus la direction : la machine tire fort d'un côté."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="Il ne tient plus la direction : une roue directrice flotte librement, ou l'articulation prend du jeu, et la machine devient dangereuse à conduire."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="L'huile hydraulique s'échappe en masse de la tige du vérin et le niveau chute."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="Le bras claque un peu en bougeant."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="Le bras claque nettement en bougeant."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="Bougies de préchauffage"/>
         <text name="rms_fault_pto_auto_disengage_message" text="La prise de force a décroché"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="La prise de force avant a décroché"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="L'embrayage de prise de force a patiné : l'outil a calé"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="L'embrayage de prise de force avant a patiné : l'outil a calé"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="La prise de force ne s'arrête plus : coupez le moteur pour arrêter l'outil"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Il commence à s'user. Sur une machine de 1990 ou plus récente, la prise de force décroche souvent."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Il s'use. Sur une machine de 1990 ou plus récente, la prise de force décroche très souvent."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Il est très usé. Sur une machine de 1990 ou plus récente, la prise de force décroche sans arrêt."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="Il commence à s'user. Sur une machine de 1990 ou plus récente, la prise de force décroche souvent ; sur une plus ancienne, il patine et l'outil cale s'il demande près des trois quarts de la puissance du moteur."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="Il s'use. Sur une machine de 1990 ou plus récente, la prise de force décroche très souvent ; sur une plus ancienne, il patine et l'outil cale s'il demande la moitié de la puissance du moteur."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="Il est très usé. Sur une machine de 1990 ou plus récente, la prise de force décroche sans arrêt ; sur une plus ancienne, il patine et l'outil cale s'il demande le tiers de la puissance du moteur."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="Il ne tient plus : la prise de force ne tourne plus."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="Ses disques commencent à coller, sans effet pour l'instant."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="Ses disques collent de plus en plus, sans effet pour l'instant."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="La prise de force grince un peu quand elle tourne."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="La prise de force grince nettement quand elle tourne."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="La prise de force grince fort quand elle tourne."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Ils sont hors d'usage et la prise de force grince fort quand elle tourne."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="Ils sont détruits : un claquement, puis la prise de force ne tourne plus."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="Un peu d'huile de transmission suinte et son niveau baisse très lentement."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="L'huile de transmission goutte et son niveau baisse lentement."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="L'huile de transmission coule et son niveau baisse."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="Il a cassé : l'outil n'est plus entraîné."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="Il ne mesure plus le régime : par sécurité, la prise de force se coupe."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="Il reste serré : la prise de force ne tourne plus."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Il commence à s'user. Sur une machine de 1990 ou plus récente, la prise de force avant décroche souvent."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Il s'use. Sur une machine de 1990 ou plus récente, la prise de force avant décroche très souvent."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Il est très usé. Sur une machine de 1990 ou plus récente, la prise de force avant décroche sans arrêt."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="Il commence à s'user. Sur une machine de 1990 ou plus récente, la prise de force avant décroche souvent ; sur une plus ancienne, il patine et l'outil cale s'il demande près des trois quarts de la puissance du moteur."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="Il s'use. Sur une machine de 1990 ou plus récente, la prise de force avant décroche très souvent ; sur une plus ancienne, il patine et l'outil cale s'il demande la moitié de la puissance du moteur."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="Il est très usé. Sur une machine de 1990 ou plus récente, la prise de force avant décroche sans arrêt ; sur une plus ancienne, il patine et l'outil cale s'il demande le tiers de la puissance du moteur."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="Il ne tient plus : la prise de force avant ne tourne plus. Celle de l'arrière n'est pas touchée."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="La prise de force ne s'enclenche pas"/>
         <text name="rms_fault_quick_fix_stage" text="Réparation de fortune"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="La pédale est molle et la machine perd au moins la moitié de son freinage."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="Au freinage, la machine tire fort d'un côté."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="La pédale s'enfonce loin. La machine freine mal, et de moins en moins."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Elle est hors d'usage : au freinage, la machine tire fort d'un côté."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="Un côté ne freine plus : la machine tire fort d'un côté et ne freine plus qu'à moitié."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="La pédale s'enfonce sans résistance et la machine ne freine presque plus."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="La remorque freine moins bien."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="La remorque perd au moins la moitié de son freinage."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="Il ne charge plus : la batterie se vide au travail, et une fuite la vide aussi à l'arrêt."/>
         <text name="rms_fault_starter_failure_stage1_description" text="Il tourne moins vite : le moteur est un peu plus long à démarrer."/>
         <text name="rms_fault_starter_failure_stage2_description" text="Il tourne lentement : le moteur démarre difficilement, et pas du tout par grand froid."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="Il tourne à peine. Le moteur ne démarre encore qu'à chaud ou par temps doux, puis plus du tout."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="Il tourne à peine. Le moteur ne démarre encore qu'à chaud ou par temps doux."/>
         <text name="rms_fault_starter_failure_stage4_description" text="Il ne lance plus le moteur. Un moteur en marche continue de tourner, mais ne redémarre plus une fois arrêté."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="Le moteur gronde un peu en roulant et consomme un peu plus."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="Le moteur gronde nettement en roulant, consomme un peu plus et manque un peu de puissance."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="Elle ne laisse plus passer de carburant : le moteur s'arrête et ne redémarre pas."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="Il mesure un peu mal la pression. Le moteur est plus long à démarrer et manque un peu de puissance."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="Il mesure mal la pression. Le moteur démarre moins bien, manque de puissance et a des ratés à forte charge."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Il mesure très mal la pression. Le moteur démarre mal, perd près d'un tiers de sa puissance, a des ratés à l'effort et cale souvent."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="Il ne mesure plus rien. Le moteur démarre mal, perd près d'un tiers de sa puissance, a des ratés à l'effort et cale souvent."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="Il ne mesure plus rien. Le moteur démarre mal, perd près d'un tiers de sa puissance, a des ratés à l'effort et cale souvent."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="Il laisse fuir un peu de pression. Le moteur est plus long à démarrer et manque un peu de puissance."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="Il laisse fuir de la pression. Le moteur démarre moins bien, manque de puissance et a des ratés à forte charge."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="Il laisse fuir beaucoup de pression. Le moteur démarre mal, perd près d'un tiers de sa puissance, a des ratés à l'effort et cale souvent."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="Le rotor demande plus de puissance."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="Le rotor demande nettement plus de puissance et la récolte s'arrête de temps en temps sur un bourrage."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="Le rotor est cassé : la récolte est impossible."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="Ils s'émoussent. Sur une ensileuse, ils demandent un peu plus de puissance."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="Ils sont émoussés. Sur une ensileuse, ils demandent plus de puissance."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="Ils sont très émoussés et la récolte s'arrête de temps en temps sur un bourrage. Sur une ensileuse, ils demandent nettement plus de puissance."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="Ils s'émoussent et demandent un peu plus de puissance."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="Ils sont émoussés et demandent plus de puissance."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="Ils sont très émoussés, demandent nettement plus de puissance et la récolte s'arrête de temps en temps sur un bourrage."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="Un couteau a cassé : la récolte est impossible."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="Ils s'émoussent : la récolteuse avance un peu moins vite."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="Ils sont émoussés et déchirent la canne : la récolteuse avance moins vite."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="Ils sont très émoussés et déchirent la canne : la récolteuse avance bien moins vite et la récolte s'arrête de temps en temps sur un bourrage."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="Un couteau a cassé : la récolte est impossible."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="Il s'émousse. La coupe demande un peu plus de puissance."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="Il est émoussé. La coupe demande plus de puissance."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="Il est très émoussé. La coupe demande nettement plus de puissance et la récolte s'arrête de temps en temps sur un bourrage."/>

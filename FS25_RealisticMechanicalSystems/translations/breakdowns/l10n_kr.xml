@@ -33,7 +33,7 @@
         <text name="rms_fault_steering_cylinder_leak_branch2_stage2_description" text="실린더 로드에서 유압유가 떨어지고 줄어듭니다."/>
         <text name="rms_fault_steering_cylinder_leak_branch1_stage3_description" text="기계가 한쪽으로 세게 치우칩니다."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage3_description" text="실린더 로드에서 유압유가 흘러나오고 빨리 줄어듭니다."/>
-        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="더 이상 조향을 유지하지 못합니다. 기계가 한쪽으로 세게 치우칩니다."/>
+        <text name="rms_fault_steering_cylinder_leak_branch1_stage4_description" text="더 이상 조향을 유지하지 못합니다. 조향 바퀴 하나가 자유롭게 흔들리거나 굴절 관절에 유격이 생겨 운전이 위험해집니다."/>
         <text name="rms_fault_steering_cylinder_leak_branch2_stage4_description" text="실린더 로드에서 유압유가 대량으로 새어 나오고 급격히 줄어듭니다."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage1_description" text="로더 암이 움직일 때 조금 덜걱거립니다."/>
         <text name="rms_fault_loader_pivot_pin_wear_stage2_description" text="로더 암이 움직일 때 확연히 덜걱거립니다."/>
@@ -190,10 +190,12 @@
         <text name="rms_fault_part_glow_plugs" text="예열 플러그"/>
         <text name="rms_fault_pto_auto_disengage_message" text="PTO가 풀렸습니다"/>
         <text name="rms_fault_front_pto_auto_disengage_message" text="전방 PTO가 풀렸습니다"/>
+        <text name="rms_fault_pto_clutch_slip_message" text="PTO 클러치가 미끄러져 작업기가 멈췄습니다"/>
+        <text name="rms_fault_front_pto_clutch_slip_message" text="전방 PTO 클러치가 미끄러져 작업기가 멈췄습니다"/>
         <text name="rms_fault_pto_stuck_engaged_message" text="PTO가 멈추지 않습니다: 작업기를 멈추려면 엔진을 끄십시오"/>
-        <text name="rms_fault_pto_clutch_wear_stage1_description" text="마모되기 시작합니다. 1990년 이후 기계에서는 PTO가 자주 풀립니다."/>
-        <text name="rms_fault_pto_clutch_wear_stage2_description" text="마모되고 있습니다. 1990년 이후 기계에서는 PTO가 아주 자주 풀립니다."/>
-        <text name="rms_fault_pto_clutch_wear_stage3_description" text="많이 마모되었습니다. 1990년 이후 기계에서는 PTO가 계속 풀립니다."/>
+        <text name="rms_fault_pto_clutch_wear_stage1_description" text="마모되기 시작합니다. 1990년 이후 기계에서는 PTO가 자주 풀립니다. 그보다 오래된 기계에서는 미끄러지며, 엔진 출력의 4분의 3 가까이를 요구하는 작업기는 멈춰 섭니다."/>
+        <text name="rms_fault_pto_clutch_wear_stage2_description" text="마모되고 있습니다. 1990년 이후 기계에서는 PTO가 아주 자주 풀립니다. 그보다 오래된 기계에서는 미끄러지며, 엔진 출력의 절반을 요구하는 작업기는 멈춰 섭니다."/>
+        <text name="rms_fault_pto_clutch_wear_stage3_description" text="많이 마모되었습니다. 1990년 이후 기계에서는 PTO가 계속 풀립니다. 그보다 오래된 기계에서는 미끄러지며, 엔진 출력의 3분의 1을 요구하는 작업기는 멈춰 섭니다."/>
         <text name="rms_fault_pto_clutch_wear_stage4_description" text="더 이상 붙잡지 못합니다. PTO가 돌지 않습니다."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage1_description" text="디스크가 달라붙기 시작했지만 아직 영향은 없습니다."/>
         <text name="rms_fault_pto_clutch_wear_branch2_stage2_description" text="디스크가 점점 더 달라붙지만 아직 영향은 없습니다."/>
@@ -202,7 +204,7 @@
         <text name="rms_fault_pto_output_bearing_wear_stage1_description" text="PTO가 돌 때 조금 날카로운 소리를 냅니다."/>
         <text name="rms_fault_pto_output_bearing_wear_stage2_description" text="PTO가 돌 때 확연히 날카로운 소리를 냅니다."/>
         <text name="rms_fault_pto_output_bearing_wear_stage3_description" text="PTO가 돌 때 크게 날카로운 소리를 냅니다."/>
-        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="완전히 마모되어 PTO가 돌 때 크게 날카로운 소리를 냅니다."/>
+        <text name="rms_fault_pto_output_bearing_wear_stage4_description" text="파손되었습니다. 큰 소리가 난 뒤 PTO가 더 이상 돌지 않습니다."/>
         <text name="rms_fault_pto_output_seal_leak_stage1_description" text="변속기 오일이 조금 스며 나오고 아주 천천히 줄어듭니다."/>
         <text name="rms_fault_pto_output_seal_leak_stage2_description" text="변속기 오일이 떨어지고 천천히 줄어듭니다."/>
         <text name="rms_fault_pto_output_seal_leak_stage3_description" text="변속기 오일이 흘러나오고 줄어듭니다."/>
@@ -227,9 +229,9 @@
         <text name="rms_fault_pto_output_shaft_failure_branch2_stage1_description" text="부러졌습니다. 작업기가 더 이상 구동되지 않습니다."/>
         <text name="rms_fault_pto_speed_sensor_failure_stage1_description" text="더 이상 회전수를 측정하지 않습니다. 안전을 위해 PTO가 끊깁니다."/>
         <text name="rms_fault_pto_brake_failure_stage1_description" text="걸린 채로 있습니다. PTO가 더 이상 돌지 않습니다."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="마모되기 시작합니다. 1990년 이후 기계에서는 전방 PTO가 자주 풀립니다."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="마모되고 있습니다. 1990년 이후 기계에서는 전방 PTO가 아주 자주 풀립니다."/>
-        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="많이 마모되었습니다. 1990년 이후 기계에서는 전방 PTO가 계속 풀립니다."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage1_description" text="마모되기 시작합니다. 1990년 이후 기계에서는 전방 PTO가 자주 풀립니다. 그보다 오래된 기계에서는 미끄러지며, 엔진 출력의 4분의 3 가까이를 요구하는 작업기는 멈춰 섭니다."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage2_description" text="마모되고 있습니다. 1990년 이후 기계에서는 전방 PTO가 아주 자주 풀립니다. 그보다 오래된 기계에서는 미끄러지며, 엔진 출력의 절반을 요구하는 작업기는 멈춰 섭니다."/>
+        <text name="rms_fault_front_pto_clutch_failure_stage3_description" text="많이 마모되었습니다. 1990년 이후 기계에서는 전방 PTO가 계속 풀립니다. 그보다 오래된 기계에서는 미끄러지며, 엔진 출력의 3분의 1을 요구하는 작업기는 멈춰 섭니다."/>
         <text name="rms_fault_front_pto_clutch_failure_stage4_description" text="더 이상 붙잡지 못합니다. 전방 PTO가 돌지 않습니다. 후방 PTO는 영향이 없습니다."/>
         <text name="rms_fault_pto_engagement_blocked_message" text="PTO가 연결되지 않습니다"/>
         <text name="rms_fault_quick_fix_stage" text="임시 수리"/>
@@ -336,7 +338,7 @@
         <text name="rms_fault_brake_control_failure_branch2_stage2_description" text="페달이 물렁하고 기계가 제동력의 절반 이상을 잃습니다."/>
         <text name="rms_fault_brake_control_failure_branch1_stage3_description" text="제동할 때 기계가 한쪽으로 세게 치우칩니다."/>
         <text name="rms_fault_brake_control_failure_branch2_stage3_description" text="페달이 깊이 들어갑니다. 제동이 잘 되지 않고 점점 더 나빠집니다."/>
-        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="완전히 마모되었습니다. 제동할 때 기계가 한쪽으로 세게 치우칩니다."/>
+        <text name="rms_fault_brake_control_failure_branch1_stage4_description" text="한쪽이 더 이상 제동하지 않습니다. 기계가 한쪽으로 세게 치우치고 제동력이 절반으로 줄어듭니다."/>
         <text name="rms_fault_brake_control_failure_branch2_stage4_description" text="페달이 저항 없이 들어가고 기계가 거의 제동되지 않습니다."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage1_description" text="트레일러 제동력이 약해집니다."/>
         <text name="rms_fault_trailer_brake_valve_failure_stage2_description" text="트레일러가 제동력의 절반 이상을 잃습니다."/>
@@ -373,7 +375,7 @@
         <text name="rms_fault_alternator_branch2_stage4_description" text="더 이상 충전하지 않습니다. 작업 중에 배터리가 방전되고, 주차 중에도 누설 전류로 방전됩니다."/>
         <text name="rms_fault_starter_failure_stage1_description" text="회전이 더 느려집니다. 엔진 시동이 조금 오래 걸립니다."/>
         <text name="rms_fault_starter_failure_stage2_description" text="회전이 느립니다. 엔진 시동이 어렵고, 혹한에는 전혀 걸리지 않습니다."/>
-        <text name="rms_fault_starter_failure_stage3_description" text="거의 돌지 않습니다. 엔진이 따뜻하거나 날씨가 온화할 때만 시동이 걸리다가, 결국 전혀 걸리지 않습니다."/>
+        <text name="rms_fault_starter_failure_stage3_description" text="거의 돌지 않습니다. 엔진이 따뜻하거나 날씨가 온화할 때만 시동이 걸립니다."/>
         <text name="rms_fault_starter_failure_stage4_description" text="더 이상 엔진 시동을 걸지 못합니다. 돌고 있는 엔진은 계속 돌지만, 멈추면 다시 시동이 걸리지 않습니다."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage1_description" text="주행 중 모터가 조금 웅웅거리고 전력을 조금 더 소모합니다."/>
         <text name="rms_fault_electric_motor_bearing_wear_stage2_description" text="주행 중 모터가 확연히 웅웅거리고 전력을 조금 더 소모하며 힘이 조금 모자랍니다."/>
@@ -565,8 +567,7 @@
         <text name="rms_fault_fuel_metering_valve_failure_stage4_description" text="더 이상 연료를 통과시키지 않습니다. 엔진이 꺼지고 다시 시동이 걸리지 않습니다."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage1_description" text="압력을 조금 틀리게 측정합니다. 엔진 시동이 오래 걸리고 힘이 조금 모자랍니다."/>
         <text name="rms_fault_rail_pressure_sensor_failure_stage2_description" text="압력을 틀리게 측정합니다. 엔진 시동이 잘 걸리지 않고 힘이 모자라며 고부하에서 실화합니다."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="압력을 아주 틀리게 측정합니다. 엔진 시동이 잘 걸리지 않고 출력의 3분의 1 가까이 잃으며 부하가 걸리면 실화하고 자주 꺼집니다."/>
-        <text name="rms_fault_rail_pressure_sensor_failure_stage4_description" text="더 이상 아무것도 측정하지 않습니다. 엔진 시동이 잘 걸리지 않고 출력의 3분의 1 가까이 잃으며 부하가 걸리면 실화하고 자주 꺼집니다."/>
+        <text name="rms_fault_rail_pressure_sensor_failure_stage3_description" text="더 이상 아무것도 측정하지 않습니다. 엔진 시동이 잘 걸리지 않고 출력의 3분의 1 가까이 잃으며 부하가 걸리면 실화하고 자주 꺼집니다."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage1_description" text="압력이 조금 새어 나갑니다. 엔진 시동이 오래 걸리고 힘이 조금 모자랍니다."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage2_description" text="압력이 새어 나갑니다. 엔진 시동이 잘 걸리지 않고 힘이 모자라며 고부하에서 실화합니다."/>
         <text name="rms_fault_rail_pressure_limiter_failure_stage3_description" text="압력이 많이 새어 나갑니다. 엔진 시동이 잘 걸리지 않고 출력의 3분의 1 가까이 잃으며 부하가 걸리면 실화하고 자주 꺼집니다."/>
@@ -907,10 +908,14 @@
         <text name="rms_fault_cutterhead_wear_stage2_description" text="커터헤드가 더 많은 동력을 필요로 합니다."/>
         <text name="rms_fault_cutterhead_wear_stage3_description" text="커터헤드가 훨씬 더 많은 동력을 필요로 하고 이따금 막힘으로 수확이 중단됩니다."/>
         <text name="rms_fault_cutterhead_wear_stage4_description" text="커터헤드가 망가졌습니다. 수확할 수 없습니다."/>
-        <text name="rms_fault_forage_knife_wear_stage1_description" text="날이 무디어지기 시작합니다. 포리지 하베스터에서는 동력을 조금 더 필요로 합니다."/>
-        <text name="rms_fault_forage_knife_wear_stage2_description" text="날이 무디어졌습니다. 포리지 하베스터에서는 동력을 더 필요로 합니다."/>
-        <text name="rms_fault_forage_knife_wear_stage3_description" text="날이 아주 무디어졌고 이따금 막힘으로 수확이 중단됩니다. 포리지 하베스터에서는 동력을 훨씬 더 필요로 합니다."/>
+        <text name="rms_fault_forage_knife_wear_stage1_description" text="날이 무디어지기 시작해 동력을 조금 더 필요로 합니다."/>
+        <text name="rms_fault_forage_knife_wear_stage2_description" text="날이 무디어져 동력을 더 필요로 합니다."/>
+        <text name="rms_fault_forage_knife_wear_stage3_description" text="날이 아주 무디어져 동력을 훨씬 더 필요로 하고, 이따금 막힘으로 수확이 중단됩니다."/>
         <text name="rms_fault_forage_knife_wear_stage4_description" text="칼날 하나가 부러졌습니다. 수확할 수 없습니다."/>
+        <text name="rms_fault_base_cutter_wear_stage1_description" text="날이 무디어지기 시작해 수확기 속도가 조금 떨어집니다."/>
+        <text name="rms_fault_base_cutter_wear_stage2_description" text="날이 무디어져 사탕수수를 깨끗이 자르지 못하고, 수확기 속도가 떨어집니다."/>
+        <text name="rms_fault_base_cutter_wear_stage3_description" text="날이 아주 무디어져 사탕수수를 깨끗이 자르지 못하고, 수확기 속도가 크게 떨어지며 이따금 막힘으로 수확이 중단됩니다."/>
+        <text name="rms_fault_base_cutter_wear_stage4_description" text="칼날 하나가 부러졌습니다. 수확할 수 없습니다."/>
         <text name="rms_fault_shear_bar_wear_stage1_description" text="날이 무디어지기 시작합니다. 절단에 동력이 조금 더 필요합니다."/>
         <text name="rms_fault_shear_bar_wear_stage2_description" text="날이 무디어졌습니다. 절단에 동력이 더 필요합니다."/>
         <text name="rms_fault_shear_bar_wear_stage3_description" text="날이 아주 무디어졌습니다. 절단에 동력이 훨씬 더 필요하고 이따금 막힘으로 수확이 중단됩니다."/>

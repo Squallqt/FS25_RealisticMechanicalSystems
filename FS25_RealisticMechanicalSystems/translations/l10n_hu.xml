@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Egyenesen tartott kormánynál a gép kicsit félrehúz."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Egyenesen tartott kormánynál a gép érezhetően félrehúz."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Egyenesen tartott kormánynál a gép erősen félrehúz."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Egyenesen tartott kormánynál a gép erősen félrehúz: a kormányhenger már nem tart."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="A kormányzás próbájakor egy kerék szabadon lötyög, vagy a csukló kotyog: a kormányhenger már nem tart."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="A kormányhenger rúdja kicsit olajos."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olaj csöpög a kormányhenger rúdjáról."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olaj folyik a kormányhenger rúdjánál."/>

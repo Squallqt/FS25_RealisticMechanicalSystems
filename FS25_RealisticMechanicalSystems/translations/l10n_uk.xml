@@ -846,7 +846,7 @@
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Коли кермо тримають прямо, машину трохи тягне вбік."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Коли кермо тримають прямо, машину помітно тягне вбік."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Коли кермо тримають прямо, машину сильно тягне вбік."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Коли кермо тримають прямо, машину сильно тягне вбік: гідроциліндр рульового керування більше не тримає."/>
+        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Під час перевірки рульового керування одне колесо вільно бовтається або в шарнірі рами є люфт: гідроциліндр рульового керування більше не тримає."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Шток гідроциліндра рульового керування злегка замащений."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Зі штока гідроциліндра рульового керування капає олива."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="По штоку гідроциліндра рульового керування тече олива."/>
