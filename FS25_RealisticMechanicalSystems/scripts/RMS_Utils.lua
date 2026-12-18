@@ -2176,8 +2176,9 @@ function RMS_Utils.getServiceAccessKey(vehicle, storeItem, configurations)
     else
         local fillTypes = getStoreConsumerFillTypes(storeItem, configurations)
         local year = RMS_ProductionYear.getYear(storeItem)
-        isElectric = fillTypes.ELECTRICCHARGE == true and not RMS_Utils.getBurnsFuel(fillTypes)
-        hasControllers = RMS_Utils.getHasControllers(isElectric, fillTypes, year, getIsStoreCVTTractor, storeItem, configurations)
+        isElectric = fillTypes.ELECTRICCHARGE == true and fillTypes.DIESEL == nil and fillTypes.METHANE == nil
+        hasControllers = RMS_Utils.getHasControllers(isElectric, fillTypes.DEF == true, year, getIsStoreCVTTractor, storeItem,
+            configurations)
     end
     return isElectric and "COMPLEX" or hasControllers and "STANDARD" or "SIMPLE"
 end
@@ -3523,38 +3524,32 @@ function RMS_Utils.getIsElectricMachine(vehicle)
     return isElectric
 end
 
----Tells whether an engine burns diesel or methane
--- @param table fillTypes what the machine consumes, by fill type name
--- @return boolean burnsFuel true when it does
-function RMS_Utils.getBurnsFuel(fillTypes)
-    return fillTypes.DIESEL ~= nil or fillTypes.METHANE ~= nil
-end
-
----Tells whether a machine has an engine with an ECU, by what it consumes and its year
--- @param table fillTypes what the machine consumes, by fill type name
+---Tells whether a combustion engine has an ECU, by its AdBlue and its year
+-- @param boolean usesDef true when it burns AdBlue
 -- @param integer year production year
 -- @return boolean hasECU true with an ECU
-function RMS_Utils.getHasEngineECU(fillTypes, year)
-    return RMS_Utils.getBurnsFuel(fillTypes) and (fillTypes.DEF ~= nil or year >= 2000)
+function RMS_Utils.getHasEngineECU(usesDef, year)
+    return usesDef or year >= 2000
 end
 
----Tells whether a machine carries controllers, by its drive, what it consumes and its year
+---Tells whether a machine carries controllers, by its drive, its AdBlue and its year
 -- @param boolean isElectric true for an electric machine
--- @param table fillTypes what the machine consumes, by fill type name
+-- @param boolean usesDef true when it burns AdBlue
 -- @param integer year production year
 -- @param function getIsCVTTractor tells whether it is a tractor with a continuously variable transmission
 -- @param any ... arguments of that function
 -- @return boolean hasControllers true with controllers
-function RMS_Utils.getHasControllers(isElectric, fillTypes, year, getIsCVTTractor, ...)
-    return isElectric or RMS_Utils.getHasEngineECU(fillTypes, year)
-        or RMS_Utils.getBurnsFuel(fillTypes) and year >= RMS_Config.DIAGNOSTIC.CVT_CONTROLLERS_YEAR and getIsCVTTractor(...)
+function RMS_Utils.getHasControllers(isElectric, usesDef, year, getIsCVTTractor, ...)
+    return isElectric or RMS_Utils.getHasEngineECU(usesDef, year)
+        or year >= RMS_Config.DIAGNOSTIC.CVT_CONTROLLERS_YEAR and getIsCVTTractor(...)
 end
 
 ---Tells whether an engine uses the shared ECU profile
 -- @param table vehicle vehicle
 -- @return boolean usesProfile true when it does
 function RMS_Utils.getUsesEngineECUProfile(vehicle)
-    return RMS_Utils.getHasEngineECU(vehicle.spec_motorized.consumersByFillTypeName, vehicle.spec_RealisticMechanicalSystems.year)
+    return not RMS_Utils.getIsElectricMachine(vehicle)
+        and RMS_Utils.getHasEngineECU(vehicle.spec_motorized.consumersByFillTypeName.DEF ~= nil, vehicle.spec_RealisticMechanicalSystems.year)
 end
 
 ---Returns the fan drive type for the machine's generation
