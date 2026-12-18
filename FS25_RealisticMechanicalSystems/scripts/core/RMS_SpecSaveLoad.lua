@@ -517,7 +517,6 @@ function RealisticMechanicalSystems:onLoad(savegame)
 
     spec.reliability = 1.0
     spec.year = RMS_ProductionYear.DEFAULT_YEAR
-    spec.yearIsKnown = false
     spec.yearSource = RMS_ProductionYear.SOURCE.UNKNOWN
 
     spec.machineFaults = {}

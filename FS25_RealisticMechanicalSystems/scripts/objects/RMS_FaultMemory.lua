@@ -187,6 +187,16 @@ function RMS_FaultMemory.clearInactive(vehicle, ecu)
     return count
 end
 
+---Forgets the codes of a machine without controllers, on the server
+-- @param table vehicle machine
+function RMS_FaultMemory.dropWithoutControllers(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if spec.faultMemory ~= nil and not RMS_DiagnosticTool.getHasControllers(vehicle) then
+        spec.faultMemory = nil
+        markDirty(vehicle)
+    end
+end
+
 ---Formats the memory for the vehicle's savegame
 -- @param table vehicle machine
 -- @return string text stored faults

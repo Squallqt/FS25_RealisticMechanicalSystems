@@ -685,9 +685,8 @@ end
 
 ---Returns what a machine's dashboard shows
 -- @param table vehicle vehicle
--- @param boolean isRoadVehicle true for a road vehicle
 -- @return table content screen, windows, readings, drivetrain and panel of the dashboard
-function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
+function RMS_Hud.getDashboardContent(vehicle)
     local isFitted = RealisticMechanicalSystems.getIsTelltaleFitted
     local hasScreen = RMS_Hud.getHasScreen(vehicle)
     local family = hasScreen and "screen" or "plain"
@@ -713,7 +712,6 @@ function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
         drivetrain = RMS_Drivetrain.getState(vehicle)
     end
     local hasTile = drivetrain ~= nil and RMS_Drivetrain.getHasCenterDifferential(vehicle)
-    local hasSlip = hasScreen and not isRoadVehicle
     local hasBrakes = isFitted(vehicle, "brakes")
     local hasParkBrake = RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
     local row1 = (hasTile and "T" or "") .. (drivetrain ~= nil and "D" or "")
@@ -722,7 +720,7 @@ function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
     if hasScreen then
         row1 = (hasParkBrake and "P" or "") .. (hasBrakes and "B" or "") .. (drivetrain ~= nil and "D" or "")
         local hasPto = RMS_Utils.getHasPtoDisplay(vehicle)
-        row2 = (hasPto and "R" or "") .. (hasTile and "T" or "") .. (hasSlip and "S" or "")
+        row2 = (hasPto and "R" or "") .. (hasTile and "T" or "") .. "S"
     else
         local index = #windows + 1
         if hasBrakes and hasParkBrake and index % 3 == 0 then
@@ -1946,7 +1944,7 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
         or data.hasPto ~= hasPto or data.filter ~= spec.hasParticulateFilter then
         local isRoad = RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
         local isMachine = RMS_Drivetrain.getIsMachineCategory(vehicle)
-        local content = RMS_Hud.getDashboardContent(vehicle, isRoad)
+        local content = RMS_Hud.getDashboardContent(vehicle)
         local leftId = spec.isElectricMachine and "limitedPower" or "preheat"
         local rightId = spec.isElectricMachine and "tractionBattery" or "oil"
         -- with both side lamps, the warning sits above the middle of the row

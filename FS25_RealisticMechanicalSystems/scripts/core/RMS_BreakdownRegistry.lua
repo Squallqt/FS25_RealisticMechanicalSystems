@@ -760,8 +760,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean hasSensor true with one
 local function getHasLiftSensor(vehicle)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    return isHitchLiftBreakdownApplicable(vehicle) and spec.yearIsKnown and spec.year >= 2000
+    return isHitchLiftBreakdownApplicable(vehicle) and vehicle.spec_RealisticMechanicalSystems.year >= 2000
 end
 
 ---Tells whether the PTO engages electrically

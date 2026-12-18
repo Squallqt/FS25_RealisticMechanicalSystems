@@ -334,12 +334,13 @@ function RMS_EngineRemap.reset(vehicle)
     spec.remapGain = nil
 end
 
----Keeps a remap only on the engine it was made for
+---Keeps a remap only on the engine it was made for, one that burns fuel
 -- @param table vehicle vehicle
 function RMS_EngineRemap.validateLoadedEngine(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local _, index = getMotorItems(vehicle)
-    if spec.remapMotor > 0 and spec.remapMotor ~= index then
+    if spec.remapMotor > 0
+        and (spec.remapMotor ~= index or not RMS_Utils.getBurnsFuel(vehicle.spec_motorized.consumersByFillTypeName)) then
         RMS_EngineRemap.reset(vehicle)
     end
 end

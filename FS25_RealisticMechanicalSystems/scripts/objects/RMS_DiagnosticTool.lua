@@ -333,8 +333,8 @@ end
 -- @return boolean hasControllers true when the PC can read it
 function RMS_DiagnosticTool.getHasControllers(target)
     local spec = target.spec_RealisticMechanicalSystems
-    return RMS_Utils.getHasControllers(spec.isElectricMachine, target.spec_motorized.consumersByFillTypeName.DEF ~= nil,
-        spec.year, spec.yearIsKnown, getIsCVTTractor, target)
+    return RMS_Utils.getHasControllers(spec.isElectricMachine, target.spec_motorized.consumersByFillTypeName, spec.year,
+        getIsCVTTractor, target)
 end
 
 local FIRST_CYLINDER_SPN, LAST_CYLINDER_SPN = 1323, 1325

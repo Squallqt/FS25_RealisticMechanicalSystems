@@ -1678,7 +1678,7 @@ end
 -- @return float hours programmed hours
 function RealisticMechanicalSystems.getServiceProgramHours(vehicle, key)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if key == "engine" and spec.yearIsKnown then
+    if key == "engine" then
         for _, step in ipairs(RMS_Config.ENGINE_OIL_HOURS_BY_YEAR) do
             if spec.year < step.before then return step.hours end
         end

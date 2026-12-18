@@ -1352,7 +1352,6 @@ local function readMachineIdentity(vehicle, spec)
     local model = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
     if model ~= nil then
         spec.year, spec.yearSource = RMS_ProductionYear.getVehicleYear(vehicle, model)
-        spec.yearIsKnown = spec.yearSource ~= RMS_ProductionYear.SOURCE.UNKNOWN
         spec.electricalRating = RMS_Electrical.resolveRating(vehicle)
     end
     spec.hasParticulateFilter = RMS_Exhaust.getHasParticulateFilter(vehicle)
@@ -1375,6 +1374,7 @@ local function trackMachine(vehicle)
     if vehicle.isServer then
         vehicle:refreshOverallCondition()
         removeInapplicableBreakdowns(vehicle, spec)
+        RMS_FaultMemory.dropWithoutControllers(vehicle)
         if spec.isNewToRMS then
             initializeNewToRMS(vehicle, spec)
         end
