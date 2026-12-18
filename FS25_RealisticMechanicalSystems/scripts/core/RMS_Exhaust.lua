@@ -1894,7 +1894,7 @@ local function ensurePlumes(vehicle, state, effects)
     end
 end
 
----Returns the outlet position and updates its velocity, kept while the machine has not moved on
+---Returns the outlet position and updates its velocity, kept while the machine has not moved on, none for an outlet not followed the frame before
 -- @param table plume plume
 -- @param float dt time the machine moved for (ms)
 -- @return float x x of the outlet
@@ -1902,13 +1902,16 @@ end
 -- @return float z z of the outlet
 local function updatePipeVelocity(plume, dt)
     local x, y, z = getWorldTranslation(plume.linkNode)
-    if plume.lastPipeX ~= nil and dt > 0 then
+    if plume.lastPipeLoop ~= g_updateLoopIndex - 1 then
+        plume.pipeVelocityX, plume.pipeVelocityY, plume.pipeVelocityZ = 0, 0, 0
+    elseif dt > 0 then
         local seconds = dt / 1000
         plume.pipeVelocityX = (x - plume.lastPipeX) / seconds
         plume.pipeVelocityY = (y - plume.lastPipeY) / seconds
         plume.pipeVelocityZ = (z - plume.lastPipeZ) / seconds
     end
     plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ = x, y, z
+    plume.lastPipeLoop = g_updateLoopIndex
 
     return x, y, z
 end
@@ -2330,6 +2333,7 @@ local function resetState(state)
     state.burstRefractory = 0
     state.tuneTimer = 0
     state.isActive = false
+    state.hasRunUnseen = false
     state.emission = {}
     state.heatEmission = {}
 
@@ -2369,7 +2373,18 @@ function RMS_Exhaust.reset(vehicle)
     resetState(state)
 end
 
----Refreshes the emission targets and the burst drivers the renderer reads
+---Sets the smoke of a machine coming into range to what it makes now
+-- @param table state smoke state
+local function settleState(state)
+    state.soot, state.oil, state.unburnt, state.vapour = state.targetSoot, state.targetOil, state.targetUnburnt, state.targetVapour
+    state.red, state.green, state.blue = getTintMix(state.soot, state.oil, state.unburnt)
+    state.burst, state.burstRefractory = 0, 0
+    for _, key in ipairs(BURST_DRIVERS) do
+        state.slowDrivers[key] = state.drivers[key]
+    end
+end
+
+---Refreshes the emission targets and the burst drivers the renderer reads, in the range the smoke is drawn at
 -- @param table vehicle vehicle
 function RMS_Exhaust.update(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
@@ -2389,12 +2404,25 @@ function RMS_Exhaust.update(vehicle)
     if not getIsSmokeRendered(vehicle) then
         stopPlumes(state)
         state.isActive = false
+        state.hasRunUnseen = false
         return
     end
 
     resolveEmissionProfile(vehicle, state)
-
     local load = spec.engineWorkShare
+    state.load = load
+    ensurePlumes(vehicle, state, effects)
+    if state.plumes ~= nil and not state.isNativeOwned then
+        enforceNativeSilence(vehicle)
+    end
+
+    if not RMS_Utils.getIsInEffectRange(vehicle, config.PLUME_CLIP_DISTANCE) then
+        stopPlumes(state)
+        state.isActive = false
+        state.hasRunUnseen = true
+        return
+    end
+
     local motorState = vehicle:getMotorState()
     local wetStackingLevel = spec.fuelReading.wetStackingLevel
     local preheatSeverity = spec.preheatColdStartFaultSeverity
@@ -2428,7 +2456,6 @@ function RMS_Exhaust.update(vehicle)
     state.targetSoot = targets.soot
     state.targetOil = targets.oil
     state.targetUnburnt = targets.unburnt
-    state.load = load
     state.coolantTemp = coolantTemp
     state.airTempC = RMS_Utils.getAmbientTemperature()
     state.targetVapour, state.coldness = RMS_Exhaust.calculateVapourTarget({
@@ -2446,9 +2473,9 @@ function RMS_Exhaust.update(vehicle)
     drivers.fault = math.max(sootEffect, oilEffect, unburntEffect)
 
     state.isActive = true
-    ensurePlumes(vehicle, state, effects)
-    if state.plumes ~= nil and not state.isNativeOwned then
-        enforceNativeSilence(vehicle)
+    if state.hasRunUnseen then
+        settleState(state)
+        state.hasRunUnseen = false
     end
 end
 
@@ -2655,16 +2682,6 @@ local function updateEmission(vehicle, state, opacity, vapour, flow, burst, dt)
     return emission
 end
 
----Tells whether the outlet stands within heat sight of the camera
--- @param table state smoke state
--- @return boolean isInSight true within sight
-local function getIsHeatInSight(state)
-    local plume = state.plumes[1]
-
-    return getVectorLength(state.cameraX - plume.lastPipeX, state.cameraY - plume.lastPipeY, state.cameraZ - plume.lastPipeZ)
-        <= RMS_Config.EXHAUST.HEAT.CLIP_DISTANCE
-end
-
 local HEAT_JET_FIELDS = {"speed", "jetStart", "sizeStart", "windSpeed", "shelter", "dispersalSpeed", "ambientGrowth", "deltaT",
     "airTempC", "jetProfile", "rate"}
 
@@ -2680,7 +2697,7 @@ local function updateHeatEmission(state)
     end
 
     state.heatDeflection = RMS_Exhaust.getHeatDeflection(heat.deltaT, heat.airTempC)
-    heat.isVisible = state.heatDeflection > heatConfig.MIN_DEFLECTION and getIsHeatInSight(state)
+    heat.isVisible = state.heatDeflection > heatConfig.MIN_DEFLECTION
     if not heat.isVisible then
         return
     end
@@ -2790,17 +2807,14 @@ local function getConvectionRise(state, lineTemperature)
     return math.max(lineTemperature - state.airTempC, 0) * RMS_Config.EXHAUST.HEAT.CONVECTION_SHARE
 end
 
----Tells whether a stopped machine shimmers in sight of the camera
+---Tells whether a machine the game lets sleep shimmers within range of the camera
 -- @param table vehicle vehicle
--- @return boolean isInSight true when it shimmers in sight
+-- @return boolean isInSight true when it shimmers in range
 function RMS_Exhaust.getIsStoppedHeatInSight(vehicle)
     local state = vehicle.spec_RealisticMechanicalSystems.exhaustSmoke
-    if state.gasTemperature == nil or RMS_Exhaust.plumeSources.heatNode == nil then
-        return false
-    end
-
-    state.cameraX, state.cameraY, state.cameraZ = getWorldTranslation(getCamera())
-    if not getIsHeatInSight(state) then
+    local sources = RMS_Exhaust.plumeSources
+    if state.gasTemperature == nil or sources ~= nil and sources.heatNode == nil
+        or not RMS_Utils.getIsInEffectRange(vehicle, RMS_Config.EXHAUST.PLUME_CLIP_DISTANCE, true) then
         return false
     end
 
@@ -2828,7 +2842,7 @@ end
 local function emitConvection(vehicle, state, dt, motionMs)
     local deltaT = getConvectionRise(state, state.gasTemperature)
     state.heatDeflection = RMS_Exhaust.getHeatDeflection(deltaT, state.airTempC)
-    if not (state.heatDeflection > RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION and getIsHeatInSight(state)) then
+    if state.heatDeflection <= RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION then
         return false
     end
 
@@ -2840,27 +2854,45 @@ local function emitConvection(vehicle, state, dt, motionMs)
     return state.heatEmission.isVisible
 end
 
----Drives the smoke and heat puffs of the plume
+---Tells whether a plume still holds a puff slot, its puff alive or its sprite dying
+-- @param table state smoke state
+-- @return boolean isHeld true while one is held
+local function getHasHeldSlots(state)
+    for _, plume in ipairs(state.plumes) do
+        if #plume.pool > #plume.freeSlots or plume.heat ~= nil and #plume.heat.pool > #plume.heat.freeSlots then
+            return true
+        end
+    end
+    return false
+end
+
+---Drives the smoke and heat puffs of the plume in the range they are drawn at, the line heating wherever the engine runs
 -- @param table vehicle vehicle
 -- @param float dt time since the last frame (ms)
 function RMS_Exhaust.applyShader(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local state = spec.exhaustSmoke
-    -- the server moves the machine by the physics time, a client by the frame time: the smoke follows the same clock
-    local motionMs = vehicle.isServer and g_physicsDt or dt
-    updatePuffPools(vehicle, state, dt, motionMs)
-
     if state.plumes == nil then
         return
     end
 
     local config = RMS_Config.EXHAUST
-    local hasHeat = RMS_Exhaust.plumeSources.heatNode ~= nil
-    local isSmoking = state.isActive and getIsSmokeRendered(vehicle)
-    local flowScale = isSmoking and getFlow(vehicle, state) or 0
-    updateLineTemperature(vehicle, state, dt, isSmoking, flowScale)
+    local isRunning = getIsSmokeRendered(vehicle)
+    local flowScale = isRunning and getFlow(vehicle, state) or 0
+    updateLineTemperature(vehicle, state, dt, isRunning, flowScale)
 
-    local isConvecting = not isSmoking and hasHeat and emitConvection(vehicle, state, dt, motionMs)
+    local isInRange = RMS_Utils.getIsInEffectRange(vehicle, config.PLUME_CLIP_DISTANCE)
+    if not isInRange and not getHasHeldSlots(state) then
+        return
+    end
+
+    -- the server moves the machine by the physics time, a client by the frame time: the smoke follows the same clock
+    local motionMs = vehicle.isServer and g_physicsDt or dt
+    updatePuffPools(vehicle, state, dt, motionMs)
+
+    local hasHeat = RMS_Exhaust.plumeSources.heatNode ~= nil
+    local isSmoking = isInRange and state.isActive and isRunning
+    local isConvecting = isInRange and not isRunning and hasHeat and emitConvection(vehicle, state, dt, motionMs)
     if (isSmoking or isConvecting or state.activePuffs > 0 or state.activeHeatPuffs > 0) then
         vehicle:raiseActive()
     end

@@ -1049,7 +1049,7 @@ local function readExhaustRows(spec)
             item("shimmer", string.format("%.2f mrad", smoke.heatDeflection * 1000)), item("wind", string.format("%.1f m/s", smoke.windSpeed)),
             item("sheltered", pct(smoke.pipeShelter))}
     elseif smoke.gasTemperature ~= nil then
-        gasItems = {item("", "engine stopped"), item("line", string.format("%.0f °C", smoke.gasTemperature)),
+        gasItems = {item("", smoke.hasRunUnseen and "out of range" or "engine stopped"), item("line", string.format("%.0f °C", smoke.gasTemperature)),
             item("shimmer", string.format("%.2f mrad", smoke.heatDeflection * 1000))}
     end
     return itemsRow("Smoke", smokeItems), itemsRow("Exhaust gas", gasItems)

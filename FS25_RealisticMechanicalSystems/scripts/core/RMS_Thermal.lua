@@ -733,6 +733,7 @@ local function loadHoodDust(vehicle)
     local emitter = getChildAt(root, 0)
     link(shape, emitter)
     delete(root)
+    setClipDistance(emitter, getClipDistance(shape))
 
     local particles = {}
     ParticleUtil.loadParticleSystemFromNode(shape, particles, false, false, source.forceFullLifespan)
@@ -742,7 +743,7 @@ local function loadHoodDust(vehicle)
     return particles
 end
 
----Blows the dust of a reversal, thicker and longer the dirtier the radiator, none from a wet machine
+---Blows the dust of a reversal within the distance the game's dust is drawn at, thicker and longer the dirtier the radiator, none from a wet machine
 -- @param table vehicle vehicle
 -- @param boolean wasReversing true when the fan reversed before this update
 local function updateHoodDust(vehicle, wasReversing)
@@ -752,24 +753,24 @@ local function updateHoodDust(vehicle, wasReversing)
         if vehicle.getIsWet ~= nil and vehicle:getIsWet() then
             clogging = 0
         end
-        if spec.hoodDust == nil and clogging > 0 then
-            spec.hoodDust = loadHoodDust(vehicle)
-        end
-        if spec.hoodDust then
-            local strength = math.sqrt(clogging)
-            spec.hoodDust.strength = strength
-            spec.hoodDust.duration = strength * RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
-        end
+        spec.hoodDustStrength = math.sqrt(clogging)
     end
 
+    local strength = spec.hoodDustStrength
+    local isBlowing = spec.fanReversalTime > 0 and strength > 0
+        and RMS_Utils.getIsInEffectRange(vehicle, getClipDistance(g_particleSystemManager:getParticleSystem("wheel_dust").shape))
+    if spec.hoodDust == nil and isBlowing then
+        spec.hoodDust = loadHoodDust(vehicle)
+    end
     local dust = spec.hoodDust
     if not dust then
         return
     end
     local scale = 0
-    if dust.duration > 0 then
-        local share = math.max(1 - (RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS - spec.fanReversalTime) / dust.duration, 0)
-        scale = dust.strength * share * share
+    if isBlowing then
+        local reversalMs = RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
+        local share = math.max(1 - (reversalMs - spec.fanReversalTime) / (strength * reversalMs), 0)
+        scale = strength * share * share
     end
     ParticleUtil.setEmitCountScale(dust, scale)
     ParticleUtil.setEmittingState(dust, scale > 0)

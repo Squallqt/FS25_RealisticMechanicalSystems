@@ -585,6 +585,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
         self.price = self.price / (1 + RealisticMechanicalSystems.WARRANTY_PLANS[plan].rate)
     end
     spec.fanReversalTime = 0
+    spec.hoodDustStrength = 0
     spec.fanRunningSinceReversal = 0
     spec.thermostatOpening = 0.0
     spec.thermostatShare = 1.0
@@ -935,7 +936,7 @@ function RealisticMechanicalSystems:onPostLoad(savegame)
     end
 
     spec.footInspection, spec.isSheltered = {}, self:isSheltered()
-    spec.samples = loadMachineSamples(self)
+    spec.samples = self.isClient and loadMachineSamples(self) or {}
 
     RMS_Thermal.initializeEngineTemperature(self)
     spec.rawGearboxOilTemp = spec.gearboxOilTemp

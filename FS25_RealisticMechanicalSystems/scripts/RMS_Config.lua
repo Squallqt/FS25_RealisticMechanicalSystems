@@ -1290,7 +1290,6 @@ RMS_Config = {
             TURN_MS = 125,
             EDDY_SPREAD = 20, -- m
             SEEN_EDGE = 0.91, -- share of a sprite's half-width where the shader's gas falls to a tenth
-            CLIP_DISTANCE = 80,
             POOL_MAX = 200
         },
 
@@ -1334,7 +1333,7 @@ RMS_Config = {
 
         TUNE_INTERVAL = 80,
 
-        PLUME_CLIP_DISTANCE = 150,
+        PLUME_CLIP_DISTANCE = 100,
 
         TINT_TAU = 900,
         RISE_TAU = 250,

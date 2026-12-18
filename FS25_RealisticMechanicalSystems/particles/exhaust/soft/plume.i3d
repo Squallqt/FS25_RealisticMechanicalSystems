@@ -35,7 +35,7 @@
   </Dynamics>
 
   <Scene>
-    <Dynamic name="plumeEmitter" dynamicId="1" emitterShapeNodeId="9" clipDistance="150" nodeId="8" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="2">
+    <Dynamic name="plumeEmitter" dynamicId="1" emitterShapeNodeId="9" clipDistance="100" nodeId="8" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="2">
       <Shape name="emitShape" shapeId="2" nodeId="9" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
     </Dynamic>
   </Scene>

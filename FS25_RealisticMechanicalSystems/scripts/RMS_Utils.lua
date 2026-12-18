@@ -1630,6 +1630,19 @@ function RMS_Utils.getPrimaryKeyboardInputText(actionName, fallbackText)
     return fallbackText or ""
 end
 
+---Tells whether a machine stands within the distance an effect is drawn at, the player's draw distance counted
+-- @param table vehicle vehicle
+-- @param float clipDistance distance the effect is drawn at (m)
+-- @param boolean? isAsleep true for a machine the game does not update, whose distance it leaves at 0
+-- @return boolean isInRange true within it
+function RMS_Utils.getIsInEffectRange(vehicle, clipDistance, isAsleep)
+    local distance = vehicle.currentUpdateDistance
+    if isAsleep then
+        distance = calcDistanceFrom(vehicle.rootNode, g_cameraManager:getActiveCamera()) / vehicle.viewDistanceCoeff
+    end
+    return distance < clipDistance
+end
+
 ---Returns the ambient temperature of the current weather
 -- @return float temperature temperature (deg C)
 function RMS_Utils.getAmbientTemperature()
