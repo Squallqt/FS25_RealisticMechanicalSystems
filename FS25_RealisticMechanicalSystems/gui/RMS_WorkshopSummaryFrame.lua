@@ -62,12 +62,10 @@ end
 ---Writes the service ring and the figures it does not carry
 function RMS_WorkshopSummaryFrame:updateServiceCard()
     local vehicle = self.vehicle
-    local reading = RMS_Utils.getInspectionReading(vehicle)
-    self.reading = reading
-    self.countdownValue:setText(reading.serviceLine)
-    self.countdownValue:setTextColor(unpack(reading.serviceColor))
-    self.serviceOutdatedText:setVisible(reading.isOutdated)
-    self.serviceValueStack:invalidateLayout()
+    local nextService = vehicle:getNextService()
+    self.serviceShareLeft = nextService ~= nil and math.clamp(nextService.shareLeft, 0, 1) or 0
+    RMS_Utils.writeServiceRing(self.serviceValueStack, nextService)
+    self.countdownValue:setTextColor(RMS_Utils.getServiceColor(1 - self.serviceShareLeft))
 
     local newestMaintenanceDay = vehicle:getNewestMaintenanceDate()
     local rows = {
@@ -81,9 +79,7 @@ function RMS_WorkshopSummaryFrame:updateServiceCard()
     for index, entry in ipairs(rows) do
         RMS_Utils.writeRow(self.countdownRows[index], g_i18n:getText(entry[1]), entry[2])
     end
-    local schedule = vehicle:getServiceSchedule()
-    self.relAndMainLabel:setText(RMS_Utils.formatServiceReason(vehicle, schedule))
-    self.nextServiceValue:setText(RMS_Utils.formatServiceDeadline(schedule))
+    self.nextServiceValue:setText(nextService ~= nil and RMS_Utils.formatMaintenanceLevel(vehicle, nextService.maintenanceLevel, true) or "")
 end
 
 ---Writes the worst known breakdown, or the fault state
@@ -135,7 +131,7 @@ end
 
 ---Draws the service ring
 function RMS_WorkshopSummaryFrame:onDrawServiceRing()
-    RMS_ProgressRing.renderInArea(self.serviceRingArea, self.reading.serviceRatio, self.reading.isOutdated and RMS_Utils.COLOR.TEXT_DIM or nil)
+    RMS_ProgressRing.renderInArea(self.serviceRingArea, self.serviceShareLeft)
 end
 
 ---Columns of rows the focus moves over: the condition list

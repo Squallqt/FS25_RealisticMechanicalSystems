@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Procedure completed: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Work stopped: %s"/>
         <text name="rms_machine_maintenance_level" text="%s service"/>
+        <text name="rms_service_name" text="%s service"/>
+        <text name="rms_service_name_short" text="%s service"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s until %s"/>
         <text name="rms_machine_workshop_dealer" text="Dealer"/>
         <text name="rms_machine_workshop_own" text="Personal"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s months"/>
         <text name="rms_service_either" text="%s or %s"/>
         <text name="rms_service_month" text="%s month"/>
-        <text name="rms_service_calendar_due" text="To do this month"/>
+        <text name="rms_service_calendar_due" text="to do this month"/>
         <text name="rms_service_late" text="overdue by %s"/>
+        <text name="rms_service_due" text="Due"/>
         <text name="rms_service_program_estimated" text="Estimated schedule"/>
         <text name="rms_garage_levels_recommended_for" text="Recommended for this machine"/>
         <text name="rms_garage_levels_interval" text="Every %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="The machine can keep working. The workshop replaces the air filter from the %s service up."/>
         <text name="rms_footcheck_verdict_stop_title" text="Do not use"/>
         <text name="rms_footcheck_verdict_stop_message" text="Do not work the machine until the points listed have been dealt with."/>
-        <text name="rms_footcheck_service_due_in" text="%s in %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s overdue by %s"/>
         <text name="rms_footcheck_status_slightly_low" text="A Little Low"/>
         <text name="rms_footcheck_status_slightly_dirty" text="A Little Dirty"/>
         <text name="rms_footcheck_status_grease_due" text="Greasing Due"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Select another engine type"/>
         <text name="rms_diagnostic_technical_release" text="Show technical release"/>
         <text name="rms_diagnostic_select_all_services" text="Select all services"/>
-        <text name="rms_diagnostic_next_service" text="Next service: %s, in %s"/>
+        <text name="rms_diagnostic_next_service" text="Next service: %s"/>
         <text name="rms_diagnostic_step" text="Step %d: %s"/>
         <text name="rms_diagnostic_information" text="INFORMATION"/>
         <text name="rms_diagnostic_symptoms_hint" text="Select a symptom from the list to see where to look for its cause"/>

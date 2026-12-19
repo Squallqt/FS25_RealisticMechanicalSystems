@@ -113,10 +113,10 @@ RealisticMechanicalSystems.SYSTEMS_ORDER = {
 }
 
 RealisticMechanicalSystems.SERVICE_CLOCKS = {
-    { key = "engine", progressKey = "engineServiceIntervals", intervalFactor = 1, maintenanceLevel = "STANDARD", circuits = { "crankcaseOil" }, systems = { "engine", "fuel" } },
-    { key = "transmission", progressKey = "transmissionServiceIntervals", intervalFactor = 2, maintenanceLevel = "EXTENDED", circuits = { "gearboxOil" }, systems = { "transmission", "pto" } },
-    { key = "hydraulic", progressKey = "hydraulicServiceIntervals", intervalFactor = 2, maintenanceLevel = "EXTENDED", circuits = { "hydraulicOil" }, systems = { "hydraulics" } },
-    { key = "coolant", progressKey = "coolantServiceIntervals", intervalFactor = 4, maintenanceLevel = "PREVENTIVE", circuits = { "coolant" }, systems = { "cooling" } }
+    { key = "engine", progressKey = "engineServiceIntervals", maintenanceLevel = "STANDARD", circuits = { "crankcaseOil" }, systems = { "engine", "fuel" } },
+    { key = "transmission", progressKey = "transmissionServiceIntervals", maintenanceLevel = "EXTENDED", circuits = { "gearboxOil" }, systems = { "transmission", "pto" } },
+    { key = "hydraulic", progressKey = "hydraulicServiceIntervals", maintenanceLevel = "EXTENDED", circuits = { "hydraulicOil" }, systems = { "hydraulics" } },
+    { key = "coolant", progressKey = "coolantServiceIntervals", maintenanceLevel = "PREVENTIVE", circuits = { "coolant" }, systems = { "cooling" } }
 }
 
 RealisticMechanicalSystems.SERVICE_CHECKS = { "ACCESSORY_BELT_FAILURE", "HARVEST_DRIVE_BELT_WEAR", "HEADER_DRIVE_BELT_WEAR",
@@ -654,7 +654,7 @@ local LOG_CONDITION_ATTRIBUTES = {
     { "odometerKilometers", "FLOAT", "Odometer Reading (km)" },
     { "age", "FLOAT", "Age of the machine in months" },
     { "condition", "FLOAT", "Overall condition" },
-    { "serviceProgress", "FLOAT", "Intervals the most advanced service clock had run" },
+    { "serviceProgress", "FLOAT", "Progress toward the next service, 1 when due" },
     { "faultsThen", "STRING", "Breakdowns on the machine, encoded" },
     { "faultsTreated", "STRING", "Breakdowns chosen for repair" },
     { "effectsThen", "STRING", "Effects the breakdowns had" },
@@ -855,18 +855,13 @@ function RealisticMechanicalSystems.registerFunctions(vehicleType)
     
     SpecializationUtil.registerFunction(vehicleType, "recordServiceEntry", RealisticMechanicalSystems.recordServiceEntry)
     SpecializationUtil.registerFunction(vehicleType, "getReportedCondition", RealisticMechanicalSystems.getReportedCondition)
-    SpecializationUtil.registerFunction(vehicleType, "getReportedServiceProgress", RealisticMechanicalSystems.getReportedServiceProgress)
     SpecializationUtil.registerFunction(vehicleType, "getInspectionReportAge", RealisticMechanicalSystems.getInspectionReportAge)
     SpecializationUtil.registerFunction(vehicleType, "getNewestMaintenanceDate", RealisticMechanicalSystems.getNewestMaintenanceDate)
     SpecializationUtil.registerFunction(vehicleType, "getServiceReferenceInterval", RealisticMechanicalSystems.getServiceReferenceInterval)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClocks", RealisticMechanicalSystems.getServiceClocks)
     SpecializationUtil.registerFunction(vehicleType, "getServiceClockHours", RealisticMechanicalSystems.getServiceClockHours)
     SpecializationUtil.registerFunction(vehicleType, "readServiceClock", RealisticMechanicalSystems.readServiceClock)
-    SpecializationUtil.registerFunction(vehicleType, "getServiceProgress", RealisticMechanicalSystems.getServiceProgress)
-    SpecializationUtil.registerFunction(vehicleType, "getServiceSchedule", RealisticMechanicalSystems.getServiceSchedule)
-    SpecializationUtil.registerFunction(vehicleType, "getNextServiceClock", RealisticMechanicalSystems.getNextServiceClock)
-    SpecializationUtil.registerFunction(vehicleType, "getServiceCountdown", RealisticMechanicalSystems.getServiceCountdown)
-    SpecializationUtil.registerFunction(vehicleType, "getDueMaintenanceType", RealisticMechanicalSystems.getDueMaintenanceType)
+    SpecializationUtil.registerFunction(vehicleType, "getNextService", RealisticMechanicalSystems.getNextService)
     SpecializationUtil.registerFunction(vehicleType, "getMaintenanceTypes", RealisticMechanicalSystems.getMaintenanceTypes)
     SpecializationUtil.registerFunction(vehicleType, "getMaintenanceLevelInterval", RealisticMechanicalSystems.getMaintenanceLevelInterval)
     SpecializationUtil.registerFunction(vehicleType, "readMaintenanceLevel", RealisticMechanicalSystems.readMaintenanceLevel)

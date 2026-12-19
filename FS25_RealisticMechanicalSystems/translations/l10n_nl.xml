@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Procedure voltooid: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Werk gestopt: %s"/>
         <text name="rms_machine_maintenance_level" text="Onderhoud %s"/>
+        <text name="rms_service_name" text="Onderhoud om de %s"/>
+        <text name="rms_service_name_short" text="Onderhoud om de %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s tot %s"/>
         <text name="rms_machine_workshop_dealer" text="Dealer"/>
         <text name="rms_machine_workshop_own" text="Eigen"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s maanden"/>
         <text name="rms_service_either" text="%s of %s"/>
         <text name="rms_service_month" text="%s maand"/>
-        <text name="rms_service_calendar_due" text="Deze maand te doen"/>
-        <text name="rms_service_late" text="%s achterstallig"/>
+        <text name="rms_service_calendar_due" text="deze maand te doen"/>
+        <text name="rms_service_late" text="%s te laat"/>
+        <text name="rms_service_due" text="Te doen"/>
         <text name="rms_service_program_estimated" text="Geschat onderhoudsschema"/>
         <text name="rms_garage_levels_recommended_for" text="Aanbevolen voor deze machine"/>
         <text name="rms_garage_levels_interval" text="Elke %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="De machine kan nog worden gebruikt. De werkplaats vervangt het luchtfilter vanaf het onderhoud %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Niet gebruiken"/>
         <text name="rms_footcheck_verdict_stop_message" text="Laat de machine niet werken voordat de vermelde punten zijn verholpen."/>
-        <text name="rms_footcheck_service_due_in" text="%s over %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s: %s achterstallig"/>
         <text name="rms_footcheck_status_slightly_low" text="Iets te laag"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Een beetje vuil"/>
         <text name="rms_footcheck_status_grease_due" text="Smeren nodig"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Ander motortype selecteren"/>
         <text name="rms_diagnostic_technical_release" text="Technisch bulletin tonen"/>
         <text name="rms_diagnostic_select_all_services" text="Alle onderhoudsbeurten selecteren"/>
-        <text name="rms_diagnostic_next_service" text="Volgende onderhoudsbeurt: %s, over %s"/>
+        <text name="rms_diagnostic_next_service" text="Volgende onderhoudsbeurt: %s"/>
         <text name="rms_diagnostic_step" text="Stap %d: %s"/>
         <text name="rms_diagnostic_information" text="INFORMATIE"/>
         <text name="rms_diagnostic_symptoms_hint" text="Kies een symptoom uit de lijst om te zien waar de oorzaak te zoeken"/>

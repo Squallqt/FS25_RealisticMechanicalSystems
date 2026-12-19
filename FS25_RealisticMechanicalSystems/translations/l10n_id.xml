@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Prosedur selesai: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Pekerjaan dihentikan: %s"/>
         <text name="rms_machine_maintenance_level" text="Servis %s"/>
+        <text name="rms_service_name" text="Servis berkala %s"/>
+        <text name="rms_service_name_short" text="Servis %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s hingga %s"/>
         <text name="rms_machine_workshop_dealer" text="Dealer"/>
         <text name="rms_machine_workshop_own" text="Pribadi"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s bulan"/>
         <text name="rms_service_either" text="%s atau %s"/>
         <text name="rms_service_month" text="%s bulan"/>
-        <text name="rms_service_calendar_due" text="Lakukan bulan ini"/>
+        <text name="rms_service_calendar_due" text="lakukan bulan ini"/>
         <text name="rms_service_late" text="terlambat %s"/>
+        <text name="rms_service_due" text="Lakukan"/>
         <text name="rms_service_program_estimated" text="Jadwal perkiraan"/>
         <text name="rms_garage_levels_recommended_for" text="Disarankan untuk mesin ini"/>
         <text name="rms_garage_levels_interval" text="Setiap %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Mesin masih dapat bekerja. Bengkel mengganti filter udara mulai dari servis %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Jangan digunakan"/>
         <text name="rms_footcheck_verdict_stop_message" text="Jangan pakai kendaraan bekerja sebelum hal-hal yang ditandai ditangani."/>
-        <text name="rms_footcheck_service_due_in" text="%s dalam %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s terlambat %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Sedikit Rendah"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Sedikit Kotor"/>
         <text name="rms_footcheck_status_grease_due" text="Perlu Gemuk"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Pilih jenis mesin lain"/>
         <text name="rms_diagnostic_technical_release" text="Tampilkan buletin teknis"/>
         <text name="rms_diagnostic_select_all_services" text="Pilih semua servis"/>
-        <text name="rms_diagnostic_next_service" text="Servis berikutnya: %s, dalam %s"/>
+        <text name="rms_diagnostic_next_service" text="Servis berikutnya: %s"/>
         <text name="rms_diagnostic_step" text="Langkah %d: %s"/>
         <text name="rms_diagnostic_information" text="INFORMASI"/>
         <text name="rms_diagnostic_symptoms_hint" text="Pilih gejala dari daftar untuk melihat di mana mencari penyebabnya"/>

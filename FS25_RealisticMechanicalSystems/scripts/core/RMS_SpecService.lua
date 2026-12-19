@@ -1519,11 +1519,12 @@ RealisticMechanicalSystems.getWearExcess = getWearExcess
 function RealisticMechanicalSystems:recordServiceEntry(serviceKind, firstChoice, secondChoice, price, isCompleted, invoice)
     local spec = self.spec_RealisticMechanicalSystems
     local wearExcess, wearCauses = getWearExcess(spec.causeWear)
+    local nextService = self:getNextService()
     local machine = {
         age = self.age, operatingHours = getRealOperatingHours(self), odometerKilometers = RMS_Utils.getOdometerKilometers(self),
         condition = self:getOverallCondition(), systems = RMS_Utils.copySystemStates(spec.systems),
         partWear = RMS_Utils.copyEntries(spec.partWear), wearExcess = wearExcess, wearCauses = wearCauses,
-        serviceProgress = self:getServiceProgress(), batteryCharge = spec.batteryCharge,
+        serviceProgress = nextService ~= nil and 1 - nextService.shareLeft or 0, batteryCharge = spec.batteryCharge,
         faultsThen = RMS_Utils.cloneTable(self:getMachineFaults()), effectsThen = RMS_Utils.copyEntries(spec.faultEffects),
         faultsTreated = RMS_Utils.copyEntries(spec.handledFaults)
     }
@@ -1580,9 +1581,8 @@ local function getReportAge(vehicle, report)
 end
 
 ---Returns the report the screens read their figures from
--- @param boolean? forService true to stop at a maintenance, for the service level
 -- @return table? report log entry, nil without a report
-function RealisticMechanicalSystems:getReferenceReport(forService)
+function RealisticMechanicalSystems:getReferenceReport()
     local log = self.spec_RealisticMechanicalSystems.serviceRecords
     local newest = nil
     for index = #log, 1, -1 do
@@ -1592,8 +1592,6 @@ function RealisticMechanicalSystems:getReferenceReport(forService)
             if RealisticMechanicalSystems.getIsFullReport(entry) then
                 local _, isOutdated = getReportAge(self, entry)
                 return isOutdated and newest or entry
-            elseif forService and entry.type == RealisticMechanicalSystems.STATUS.MAINTENANCE then
-                return newest
             end
         end
     end
@@ -1630,17 +1628,6 @@ function RealisticMechanicalSystems:getReportedCondition()
     return 1.0
 end
 
----Returns how far the services had run when the reference report was made
--- @return float? progress intervals the most advanced service clock had run, nil without a report
--- @return boolean? isComplete true from a complete report, nil without a report
-function RealisticMechanicalSystems:getReportedServiceProgress()
-    local report = RealisticMechanicalSystems.getReferenceReport(self, true)
-    if report ~= nil then
-        return report.stateThen.serviceProgress, RealisticMechanicalSystems.getIsFullReport(report)
-    end
-    return nil, nil
-end
-
 ---Tells how old the newest inspection report is, and whether it still holds
 -- @return float? hours report age in hour-meter units, nil without report
 -- @return boolean isOutdated true when it no longer holds
@@ -1654,12 +1641,28 @@ function RealisticMechanicalSystems:getInspectionReportAge()
     return nil, false
 end
 
----Returns the date of the newest maintenance or overhaul carried out
+---Tells whether a log entry is a maintenance carried out, or an overhaul that changed an oil
+-- @param table entry log entry
+-- @return boolean isMaintenance true for either
+local function getIsMaintenanceDone(entry)
+    local STATUS = RealisticMechanicalSystems.STATUS
+    if entry.type ~= STATUS.OVERHAUL then
+        return entry.type == STATUS.MAINTENANCE and entry.isCompleted
+    end
+    for _, line in ipairs(entry.invoice or {}) do
+        if line.kind == "fluid" and line.mode == "replace" and line.key ~= "coolant" then
+            return entry.isCompleted
+        end
+    end
+    return false
+end
+
+---Returns the date of the newest maintenance carried out
 -- @return table? date day, month and year, nil without one
 function RealisticMechanicalSystems:getNewestMaintenanceDate()
-    local STATUS, log = RealisticMechanicalSystems.STATUS, self.spec_RealisticMechanicalSystems.serviceRecords
+    local log = self.spec_RealisticMechanicalSystems.serviceRecords
     for index = #log, 1, -1 do
-        if (log[index].type == STATUS.MAINTENANCE or log[index].type == STATUS.OVERHAUL) and log[index].isCompleted then
+        if getIsMaintenanceDone(log[index]) then
             return log[index].date
         end
     end
@@ -1753,78 +1756,51 @@ end
 
 ---Reads where a clock stands, the furthest of its hours and its months
 -- @param table clock service clock
--- @return table reading clock, hours run and interval, months run and limit, progress, overdue, neglected past the wear, months leading
+-- @return table reading clock, hours run and interval, months run and limit, progress, overdue and neglected past the wear
 function RealisticMechanicalSystems:readServiceClock(clock)
     local used, interval = self:getServiceClockHours(clock)
     local monthsRun = math.max(self.age - self.spec_RealisticMechanicalSystems.serviceCalendar[clock.key], 0)
-    local hourlyShare, calendarShare = used / interval, monthsRun / clock.months
-    local progress = math.max(hourlyShare, calendarShare)
+    local progress = math.max(used / interval, monthsRun / clock.months)
     return {clock = clock, used = used, interval = interval, monthsRun = monthsRun, months = clock.months,
-        progress = progress, overdue = progress >= 1, isNeglected = progress > clock.neglectedProgress,
-        isCalendarLeading = calendarShare > hourlyShare}
+        progress = progress, overdue = progress >= 1, isNeglected = progress > clock.neglectedProgress}
 end
 
----Returns how far the most advanced service clock has run
--- @return float progress intervals run, 1 at the due date, 0 without a clock
-function RealisticMechanicalSystems:getServiceProgress()
-    local progress = 0
-    for _, clock in ipairs(self:getServiceClocks()) do
-        progress = math.max(progress, self:readServiceClock(clock).progress)
-    end
-    return progress
-end
+local MAINTENANCE_LEVEL_KEYS = { "STANDARD", "EXTENDED", "PREVENTIVE" }
+local MAINTENANCE_LEVEL_RANKS = { STANDARD = 1, EXTENDED = 2, PREVENTIVE = 3 }
 
----Returns the next service to recommend: the clock falling due first, with those due nearer it than the service after
--- @return table? schedule clock reading and maintenance level, nil without a clock
-function RealisticMechanicalSystems:getServiceSchedule()
-    local readings, result, shortestInterval = {}, nil, math.huge
-    local ranks = {STANDARD = 1, EXTENDED = 2, PREVENTIVE = 3}
+---Reads the next service: the clock falling due first, with those due nearer it than the service after
+-- @return table? service maintenance level, interval, time left in its leading limit and at the pace of the machine, nil without a clock
+function RealisticMechanicalSystems:getNextService()
+    local readings, first = {}, nil
+    local interval, months, fewestHoursLeft = math.huge, math.huge, math.huge
     -- hours count as months at the pace of the machine, endless before its first hour
     local monthsPerHour = math.max(self.age, 1) / getRealOperatingHours(self)
     for _, clock in ipairs(self:getServiceClocks()) do
         local reading = self:readServiceClock(clock)
-        reading.rank = ranks[clock.maintenanceLevel]
-        reading.monthsLeft = math.min(reading.months - reading.monthsRun, (reading.interval - reading.used) * monthsPerHour)
-        shortestInterval = math.min(shortestInterval, reading.months, reading.interval * monthsPerHour)
+        reading.hoursLeft, reading.calendarLeft = reading.interval - reading.used, reading.months - reading.monthsRun
+        reading.monthsLeft = math.min(reading.calendarLeft, reading.hoursLeft * monthsPerHour)
+        interval, months = math.min(interval, reading.interval), math.min(months, reading.months)
+        fewestHoursLeft = math.min(fewestHoursLeft, reading.hoursLeft)
         table.insert(readings, reading)
-        if result == nil or reading.monthsLeft < result.monthsLeft then
-            result = reading
+        if first == nil or reading.monthsLeft < first.monthsLeft then
+            first = reading
         end
     end
-    if result == nil then return nil end
-    local requiredRank = result.rank
+    if first == nil then
+        return nil
+    end
+    local halfway = math.max(first.monthsLeft, 0) + math.min(months, interval * monthsPerHour) / 2
+    local rank = MAINTENANCE_LEVEL_RANKS[first.clock.maintenanceLevel]
     for _, reading in ipairs(readings) do
-        if reading.monthsLeft < math.max(result.monthsLeft, 0) + shortestInterval / 2 then
-            requiredRank = math.max(requiredRank, reading.rank)
+        if reading.monthsLeft < halfway then
+            rank = math.max(rank, MAINTENANCE_LEVEL_RANKS[reading.clock.maintenanceLevel])
         end
     end
-    result.maintenanceLevel = RealisticMechanicalSystems.MAINTENANCE_LEVELS[({"STANDARD", "EXTENDED", "PREVENTIVE"})[requiredRank]]
-    return result
-end
-
----Returns the next service clock, its hours run and interval
--- @return table? clock service clock, nil without one
--- @return float used hours run
--- @return float interval interval
-function RealisticMechanicalSystems:getNextServiceClock()
-    local schedule = self:getServiceSchedule()
-    if schedule == nil then return nil, 0, 0 end
-    return schedule.clock, schedule.used, schedule.interval
-end
-
----Returns the hours run and interval of the next service
--- @return float used hours run
--- @return float interval interval
-function RealisticMechanicalSystems:getServiceCountdown()
-    local _, used, interval = self:getNextServiceClock()
-    return used, interval
-end
-
----Returns the maintenance level the next service needs
--- @return string maintenanceLevel RealisticMechanicalSystems.MAINTENANCE_LEVELS
-function RealisticMechanicalSystems:getDueMaintenanceType()
-    local schedule = self:getServiceSchedule()
-    return schedule ~= nil and schedule.maintenanceLevel or RealisticMechanicalSystems.MAINTENANCE_LEVELS.STANDARD
+    local isByDate = first.calendarLeft < first.hoursLeft * monthsPerHour
+    local timeLeft = isByDate and first.calendarLeft or first.hoursLeft
+    return { maintenanceLevel = RealisticMechanicalSystems.MAINTENANCE_LEVELS[MAINTENANCE_LEVEL_KEYS[rank]], interval = interval,
+        months = months, hoursRun = interval - fewestHoursLeft, isByDate = isByDate, timeLeft = timeLeft, monthsLeft = first.monthsLeft,
+        shareLeft = timeLeft / (isByDate and months or interval), isOverdue = first.overdue }
 end
 
 ---Returns the maintenance levels the machine may take
@@ -1833,7 +1809,7 @@ function RealisticMechanicalSystems:getMaintenanceTypes()
     local clocks = self:getServiceClocks()
     local minimum = clocks[1] ~= nil and clocks[1].maintenanceLevel or "STANDARD"
     local result, include = {}, false
-    for _, key in ipairs({"STANDARD", "EXTENDED", "PREVENTIVE"}) do
+    for _, key in ipairs(MAINTENANCE_LEVEL_KEYS) do
         include = include or key == minimum
         if include then table.insert(result, RealisticMechanicalSystems.MAINTENANCE_LEVELS[key]) end
     end

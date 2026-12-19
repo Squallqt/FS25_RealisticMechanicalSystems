@@ -1689,10 +1689,6 @@ RMS_Utils.CONDITION_LEVELS = {0.8, 0.6, 0.4, 0.2}
 
 RMS_Utils.CONDITION_STATE_NAMES = {"EXCELLENT", "GOOD", "FAIR", "BAD", "TERRIBLE"}
 
-local SERVICE_TIER_PROGRESS = {RMS_Config.MACHINE.DUE_SOON_RATIO, 1}
-
-local SERVICE_STATE_NAMES = {"UP_TO_DATE", "DUE_SOON", "OVERDUE"}
-
 ---Returns the tier a condition falls in, 1 being the best
 -- @param float condition condition, 0 to 1
 -- @return integer tier tier
@@ -1727,38 +1723,14 @@ function RMS_Utils.getIntervalShareLeft(progress)
     return math.clamp(1 - progress, 0, 1)
 end
 
----Formats how far the services have run, exact after a complete inspection
--- @param float? progress intervals run, nil without a report
--- @param boolean? isFullReport true after a complete inspection, nil without a report
--- @return string text service state
-function RMS_Utils.describeService(progress, isFullReport)
-    local STATES = RealisticMechanicalSystems.STATES
-    if progress == nil then
-        return g_i18n:getText(STATES.UNKNOWN)
-    elseif not isFullReport then
-        return g_i18n:getText(STATES[RMS_Utils.getServiceStanding(progress)])
-    end
-    return writePercent(RMS_Utils.getIntervalShareLeft(progress))
-end
-
-
----Returns the tier a service progress falls in, 1 being the best
--- @param float progress intervals run
--- @return integer tier tier
-function RMS_Utils.getServiceTier(progress)
-    for tier, limit in ipairs(SERVICE_TIER_PROGRESS) do
-        if progress < limit then
-            return tier
-        end
-    end
-    return #SERVICE_TIER_PROGRESS + 1
-end
-
 ---Returns the state a service progress reads as
--- @param float progress intervals run
+-- @param float progress progress toward the next service, 1 when due
 -- @return string state key of RealisticMechanicalSystems.STATES
 function RMS_Utils.getServiceStanding(progress)
-    return SERVICE_STATE_NAMES[RMS_Utils.getServiceTier(progress)]
+    if progress >= 1 then
+        return "OVERDUE"
+    end
+    return progress >= RMS_Config.MACHINE.DUE_SOON_RATIO and "DUE_SOON" or "UP_TO_DATE"
 end
 
 
@@ -1782,21 +1754,6 @@ function RMS_Utils.getConditionRingRatio(condition, isFullReport)
         return getTierCeiling(RMS_Utils.CONDITION_LEVELS, RMS_Utils.getConditionTier(condition))
     end
     return math.clamp(tonumber(condition) or 0.0, 0.0, 1.0)
-end
-
-
----Returns the service ring ratio, exact after a complete inspection
--- @param float? progress intervals run, nil without a report
--- @param boolean? isFullReport true after a complete inspection, nil without a report
--- @return float ratio ratio, 0 to 1
-function RMS_Utils.getServiceRingRatio(progress, isFullReport)
-    if progress == nil then
-        return 0.0
-    elseif not isFullReport then
-        local tier = RMS_Utils.getServiceTier(progress)
-        return tier > 1 and 1 - SERVICE_TIER_PROGRESS[tier - 1] or 1
-    end
-    return RMS_Utils.getIntervalShareLeft(progress)
 end
 
 
@@ -1972,65 +1929,74 @@ function RMS_Utils.formatGreasingLeft(tier)
     return RMS_Utils.formatGreasingAmount(tier, math.max(tier.interval - tier.elapsed, 0))
 end
 
----Returns the circuit the next service is recommended for
+---Formats the hours and the months between two services, whichever comes first
+-- @param float interval interval in hours
+-- @param integer months interval in months
+-- @return string text interval
+function RMS_Utils.formatServiceInterval(interval, months)
+    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(interval), RMS_Utils.formatMonths(months))
+end
+
+local SHORTEST_SERVICE_HOURS = 0.1 -- the hours shown have one decimal
+
+---Returns the words around the time left before a service, or around its delay, and this time
+-- @param table service next service
+-- @return string words words with the place of the time
+-- @return string amount time in the limit reached first
+local function getServiceTimeParts(service)
+    local time = math.abs(service.timeLeft)
+    return g_i18n:getText(service.isOverdue and "rms_service_late" or "rms_fleet_greasing_in"),
+        service.isByDate and RMS_Utils.formatMonths(time) or RMS_Utils.formatHours(math.max(time, SHORTEST_SERVICE_HOURS))
+end
+
+---Tells whether a service is due without a delay to show yet
+-- @param table service next service
+-- @return boolean isDueNow true at its hours or in the month of its date
+local function getIsDueNow(service)
+    return service.isOverdue and math.abs(service.timeLeft) < SHORTEST_SERVICE_HOURS / 2
+end
+
+---Formats when the next service falls due, or its delay
+-- @param table service next service
+-- @param boolean? isShort true for the short text of a service due now
+-- @return string text time left
+function RMS_Utils.formatServiceTime(service, isShort)
+    if getIsDueNow(service) then
+        local dueText = g_i18n:getText("rms_service_due")
+        return isShort and dueText or service.isByDate and g_i18n:getText("rms_service_calendar_due") or utf8ToLower(dueText)
+    end
+    return string.format(getServiceTimeParts(service))
+end
+
+---Formats the name of the next service and when it falls due
 -- @param table vehicle vehicle
--- @param table schedule service schedule
--- @param boolean? compact true for the short name
--- @return string text circuit
-function RMS_Utils.formatServiceReason(vehicle, schedule, compact)
-    if schedule == nil then return "" end
-    return g_i18n:getText(RMS_Fluids.getCircuitTextKey(vehicle, schedule.clock.circuits[1], compact))
+-- @param table service next service
+-- @param boolean? isShort true for the short name
+-- @return string text next service
+function RMS_Utils.formatNextService(vehicle, service, isShort)
+    return string.format(g_i18n:getText("rms_service_and_time"), RMS_Utils.formatMaintenanceLevel(vehicle, service.maintenanceLevel, isShort),
+        RMS_Utils.formatServiceTime(service))
 end
 
----Formats the two limits of a service deadline
--- @param table? schedule service schedule
--- @param boolean? showInterval true for the interval instead of what is left
--- @return string text deadline
-function RMS_Utils.formatServiceDeadline(schedule, showInterval)
-    if schedule == nil then return "" end
-    if showInterval then
-        return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(schedule.interval), RMS_Utils.formatMonths(schedule.months))
-    elseif schedule.overdue then
-        return RMS_Utils.getIsCalendarLimitMonth(schedule) and g_i18n:getText("rms_service_calendar_due")
-            or string.format(g_i18n:getText("rms_service_late"), RMS_Utils.formatServiceAmount(schedule))
+---Writes when the next service falls due in its ring, the words above and under the time
+-- @param table stack texts of the ring: before, value and after
+-- @param table? service next service, nil to empty the ring
+function RMS_Utils.writeServiceRing(stack, service)
+    local texts = { before = "", value = "", after = "" }
+    if service ~= nil and getIsDueNow(service) then
+        texts.value = g_i18n:getText("rms_service_due")
+        texts.after = service.isByDate and utf8ToLower(g_i18n:getText("rms_machine_this_month")) or ""
+    elseif service ~= nil then
+        local words
+        words, texts.value = getServiceTimeParts(service)
+        texts.before, texts.after = string.match(words, "^(.-)%s*%%s%s*(.*)$")
     end
-    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(schedule.interval - schedule.used),
-        RMS_Utils.formatMonths(schedule.months - schedule.monthsRun))
-end
-
----Formats what is left of a service, or its delay once overdue, in the limit it reaches first
--- @param table schedule service schedule
--- @return string text hours, months, or this month in the month of its calendar limit
-function RMS_Utils.formatServiceAmount(schedule)
-    if RMS_Utils.getIsCalendarLimitMonth(schedule) then
-        return g_i18n:getText("rms_machine_this_month")
-    elseif schedule.isCalendarLeading then
-        return RMS_Utils.formatMonths(math.abs(schedule.months - schedule.monthsRun))
+    for name, text in pairs(texts) do
+        local element = stack:getDescendantByName(name)
+        element:setText(text)
+        element:setVisible(text ~= "")
     end
-    return RMS_Utils.formatHours(math.abs(schedule.interval - schedule.used))
-end
-
----Tells whether a service falls due this month by its calendar limit, not yet a month late
--- @param table schedule service schedule
--- @return boolean isLimitMonth true in the month of its calendar limit
-function RMS_Utils.getIsCalendarLimitMonth(schedule)
-    return schedule.isCalendarLeading and schedule.monthsRun == schedule.months
-end
-
----Returns which change the next service is for and when it falls due
--- @param table vehicle vehicle
--- @param table schedule service schedule
--- @param boolean? compact true for the short name
--- @return string text service due
-function RMS_Utils.formatServiceDue(vehicle, schedule, compact)
-    local reason = RMS_Utils.formatServiceReason(vehicle, schedule, compact)
-    if schedule ~= nil and schedule.overdue then
-        if RMS_Utils.getIsCalendarLimitMonth(schedule) then
-            return reason .. " · " .. g_i18n:getText("rms_service_calendar_due")
-        end
-        return string.format(g_i18n:getText("rms_footcheck_service_overdue"), reason, RMS_Utils.formatServiceAmount(schedule))
-    end
-    return string.format(g_i18n:getText("rms_footcheck_service_due_in"), reason, RMS_Utils.formatServiceDeadline(schedule))
+    stack:invalidateLayout()
 end
 
 ---Writes a duration short enough for a column, in hours and minutes
@@ -2049,9 +2015,10 @@ end
 ---Returns the name of a maintenance level, by the hours between two of them on the machine
 -- @param table vehicle vehicle
 -- @param string maintenanceLevel RealisticMechanicalSystems.MAINTENANCE_LEVELS
+-- @param boolean? isShort true for the short name
 -- @return string text maintenance level
-function RMS_Utils.formatMaintenanceLevel(vehicle, maintenanceLevel)
-    return string.format(g_i18n:getText("rms_machine_maintenance_level"),
+function RMS_Utils.formatMaintenanceLevel(vehicle, maintenanceLevel, isShort)
+    return string.format(g_i18n:getText(isShort and "rms_service_name_short" or "rms_service_name"),
         RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel)))
 end
 
@@ -2392,10 +2359,8 @@ end
 local SCALE_BEST = {0.12, 0.88, 0.0, 1.0}
 local SCALE_GOOD = {0.3, 0.7, 0.0, 1.0}
 
--- share of the interval left at each colour, by its figure and by its word
-local SERVICE_COLOR_LEVELS = {0.9, 0.5, 0.2, 0.001}
 local DUE_SOON_SHARE = 1 - RMS_Config.MACHINE.DUE_SOON_RATIO
-local SERVICE_STATE_COLOR_LEVELS = {DUE_SOON_SHARE, DUE_SOON_SHARE, DUE_SOON_SHARE, 0.001}
+local SERVICE_COLOR_LEVELS = {DUE_SOON_SHARE, DUE_SOON_SHARE, DUE_SOON_SHARE, 0.001}
 
 -- colours of a value scale, best band first
 local TEXT_SCALE = { SCALE_BEST, SCALE_GOOD, RMS_Utils.COLOR.STAGE[2], RMS_Utils.COLOR.STAGE[3], RMS_Utils.COLOR.STAGE[4] }
@@ -2701,20 +2666,14 @@ function RMS_Utils.reloadListTemplates(list)
     list:reloadData()
 end
 
----Returns the colour of a service progress, grey without a report
--- @param float? progress intervals run, nil without a report
--- @param boolean? isFullReport true after a complete inspection, nil without a report
+---Returns the colour of a service progress
+-- @param float progress progress toward the next service, 1 when due
 -- @return float r red
 -- @return float g green
 -- @return float b blue
 -- @return float a alpha
-function RMS_Utils.getServiceColor(progress, isFullReport)
-    if progress == nil then
-        return unpack(RMS_Utils.COLOR.TEXT_DIM)
-    end
-
-    local ideal, high, mid, low = unpack(isFullReport and SERVICE_COLOR_LEVELS or SERVICE_STATE_COLOR_LEVELS)
-    return RMS_Utils.getScaleColor(RMS_Utils.getIntervalShareLeft(progress), ideal, high, mid, low, isFullReport)
+function RMS_Utils.getServiceColor(progress)
+    return RMS_Utils.getScaleColor(RMS_Utils.getIntervalShareLeft(progress), unpack(SERVICE_COLOR_LEVELS))
 end
 
 ---Returns the colour of a value against four ascending thresholds
@@ -3952,14 +3911,10 @@ end
 -- @return table reading texts, colours and ratios of the reading
 function RMS_Utils.getInspectionReading(vehicle)
     local reportHours, isOutdated = vehicle:getInspectionReportAge()
-    local serviceProgress, isServiceComplete = vehicle:getReportedServiceProgress()
     local condition, isConditionComplete = vehicle:getReportedCondition()
     return {
         isOutdated = isOutdated,
         ageText = RMS_Utils.formatReportAge(reportHours),
-        serviceLine = RMS_Utils.describeService(serviceProgress, isServiceComplete),
-        serviceColor = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getServiceColor(serviceProgress, isServiceComplete) },
-        serviceRatio = RMS_Utils.getServiceRingRatio(serviceProgress, isServiceComplete),
         conditionLabel = RMS_Utils.describeCondition(condition, isConditionComplete),
         conditionTint = isOutdated and RMS_Utils.COLOR.TEXT_DIM or { RMS_Utils.getConditionTint(condition, isConditionComplete) },
         conditionRatio = RMS_Utils.getConditionRingRatio(condition, isConditionComplete)

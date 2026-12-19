@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Quy trình đã hoàn tất: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Công việc đã dừng: %s"/>
         <text name="rms_machine_maintenance_level" text="Bảo dưỡng %s"/>
+        <text name="rms_service_name" text="Bảo dưỡng %s"/>
+        <text name="rms_service_name_short" text="Bảo dưỡng %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s đến %s"/>
         <text name="rms_machine_workshop_dealer" text="Đại lý"/>
         <text name="rms_machine_workshop_own" text="Cá nhân"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s tháng"/>
         <text name="rms_service_either" text="%s hoặc %s"/>
         <text name="rms_service_month" text="%s tháng"/>
-        <text name="rms_service_calendar_due" text="Cần làm trong tháng này"/>
+        <text name="rms_service_calendar_due" text="cần làm trong tháng này"/>
         <text name="rms_service_late" text="quá hạn %s"/>
+        <text name="rms_service_due" text="Cần làm"/>
         <text name="rms_service_program_estimated" text="Lịch bảo dưỡng ước tính"/>
         <text name="rms_garage_levels_recommended_for" text="Khuyến nghị cho máy này"/>
         <text name="rms_garage_levels_interval" text="Mỗi %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Máy vẫn có thể làm việc. Xưởng thay bộ lọc không khí từ mức bảo dưỡng %s trở lên."/>
         <text name="rms_footcheck_verdict_stop_title" text="Không được sử dụng"/>
         <text name="rms_footcheck_verdict_stop_message" text="Đừng cho máy làm việc trước khi xử lý xong các điểm đã nêu."/>
-        <text name="rms_footcheck_service_due_in" text="%s sau %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s quá hạn %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Hơi thấp"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Hơi bẩn"/>
         <text name="rms_footcheck_status_grease_due" text="Cần bơm mỡ"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Chọn loại động cơ khác"/>
         <text name="rms_diagnostic_technical_release" text="Hiển thị thông báo kỹ thuật"/>
         <text name="rms_diagnostic_select_all_services" text="Chọn tất cả lần bảo dưỡng"/>
-        <text name="rms_diagnostic_next_service" text="Bảo dưỡng tiếp theo: %s, sau %s"/>
+        <text name="rms_diagnostic_next_service" text="Bảo dưỡng tiếp theo: %s"/>
         <text name="rms_diagnostic_step" text="Bước %d: %s"/>
         <text name="rms_diagnostic_information" text="THÔNG TIN"/>
         <text name="rms_diagnostic_symptoms_hint" text="Chọn một triệu chứng trong danh sách để xem cần tìm nguyên nhân ở đâu"/>

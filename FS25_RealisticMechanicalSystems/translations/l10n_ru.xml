@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Работа завершена: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Работы прекращены: %s"/>
         <text name="rms_machine_maintenance_level" text="ТО %s"/>
+        <text name="rms_service_name" text="ТО каждые %s"/>
+        <text name="rms_service_name_short" text="ТО каждые %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s до %s"/>
         <text name="rms_machine_workshop_dealer" text="Дилерская"/>
         <text name="rms_machine_workshop_own" text="Собственная"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s мес."/>
         <text name="rms_service_either" text="%s или %s"/>
         <text name="rms_service_month" text="%s мес."/>
-        <text name="rms_service_calendar_due" text="Сделать в этом месяце"/>
+        <text name="rms_service_calendar_due" text="сделать в этом месяце"/>
         <text name="rms_service_late" text="просрочка %s"/>
+        <text name="rms_service_due" text="Пора"/>
         <text name="rms_service_program_estimated" text="Ориентировочный график"/>
         <text name="rms_garage_levels_recommended_for" text="Рекомендуется для этой машины"/>
         <text name="rms_garage_levels_interval" text="Каждые %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Машина может работать. Мастерская заменяет воздушный фильтр начиная с ТО %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Не использовать"/>
         <text name="rms_footcheck_verdict_stop_message" text="Не работайте на машине, пока не устраните отмеченное."/>
-        <text name="rms_footcheck_service_due_in" text="%s через %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s: просрочка %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Немного низкий"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Немного грязный"/>
         <text name="rms_footcheck_status_grease_due" text="Пора смазать"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Выбрать другой тип двигателя"/>
         <text name="rms_diagnostic_technical_release" text="Показать технический бюллетень"/>
         <text name="rms_diagnostic_select_all_services" text="Выбрать все виды ТО"/>
-        <text name="rms_diagnostic_next_service" text="Следующее ТО: %s, через %s"/>
+        <text name="rms_diagnostic_next_service" text="Следующее ТО: %s"/>
         <text name="rms_diagnostic_step" text="Шаг %d: %s"/>
         <text name="rms_diagnostic_information" text="ИНФОРМАЦИЯ"/>
         <text name="rms_diagnostic_symptoms_hint" text="Выберите симптом в списке, чтобы увидеть, где искать его причину"/>

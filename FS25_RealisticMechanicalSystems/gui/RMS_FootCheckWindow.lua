@@ -336,9 +336,10 @@ end
 ---Writes the machine, its hours, its odometer and its next service
 function RMS_FootCheckWindow:updateIdentity()
     local vehicle = self.vehicle
+    local nextService = vehicle:getNextService()
     self.identityElement:setText(table.concat({ vehicle:getFullName(), RMS_Utils.formatHours(RMS_Utils.getHourMeter(vehicle)),
         "ODO " .. RMS_Utils.formatOdometerKilometers(RMS_Utils.getOdometerKilometers(vehicle)),
-        RMS_Utils.formatServiceDue(vehicle, vehicle:getServiceSchedule()) }, "  \194\183  "))
+        nextService ~= nil and RMS_Utils.formatNextService(vehicle, nextService) or nil }, "  \194\183  "))
     self.headerTextLayout:setSize(math.max(self.dialogTitleElement.size[1], self.identityElement.size[1]), nil)
     self.headerTextLayout:invalidateLayout()
     self.headerLayout:invalidateLayout()

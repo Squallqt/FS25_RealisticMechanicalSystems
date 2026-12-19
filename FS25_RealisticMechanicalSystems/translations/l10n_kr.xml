@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="작업 완료: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="멈춘 작업: %s"/>
         <text name="rms_machine_maintenance_level" text="%s 정비"/>
+        <text name="rms_service_name" text="%s 정기 정비"/>
+        <text name="rms_service_name_short" text="%s 정비"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s (%s까지)"/>
         <text name="rms_machine_workshop_dealer" text="대리점"/>
         <text name="rms_machine_workshop_own" text="자가"/>
@@ -298,6 +301,7 @@
         <text name="rms_service_month" text="%s개월"/>
         <text name="rms_service_calendar_due" text="이번 달에 할 일"/>
         <text name="rms_service_late" text="%s 초과"/>
+        <text name="rms_service_due" text="정비"/>
         <text name="rms_service_program_estimated" text="추정 정비 일정"/>
         <text name="rms_garage_levels_recommended_for" text="이 기계에 권장됨"/>
         <text name="rms_garage_levels_interval" text="%s마다"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="작업은 가능합니다. 정비소는 %s 정비부터 에어 필터를 교체합니다."/>
         <text name="rms_footcheck_verdict_stop_title" text="사용 금지"/>
         <text name="rms_footcheck_verdict_stop_message" text="표시된 항목을 처리하기 전에는 기계로 작업하지 마십시오."/>
-        <text name="rms_footcheck_service_due_in" text="%s까지 %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s %s 초과"/>
         <text name="rms_footcheck_status_slightly_low" text="조금 낮음"/>
         <text name="rms_footcheck_status_slightly_dirty" text="조금 더러움"/>
         <text name="rms_footcheck_status_grease_due" text="그리스 주입 필요"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="다른 엔진 유형 선택"/>
         <text name="rms_diagnostic_technical_release" text="기술 공지 표시"/>
         <text name="rms_diagnostic_select_all_services" text="모든 정비 선택"/>
-        <text name="rms_diagnostic_next_service" text="다음 정비: %s, %s 후"/>
+        <text name="rms_diagnostic_next_service" text="다음 정비: %s"/>
         <text name="rms_diagnostic_step" text="%d단계: %s"/>
         <text name="rms_diagnostic_information" text="정보"/>
         <text name="rms_diagnostic_symptoms_hint" text="목록에서 증상을 선택하여 원인을 찾을 곳을 확인하십시오"/>

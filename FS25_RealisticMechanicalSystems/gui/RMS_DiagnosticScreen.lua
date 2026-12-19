@@ -1152,23 +1152,31 @@ function RMS_DiagnosticScreen:refreshEcuMaintenancePage(target)
     self.actionCrossButton:setDisabled(not isPowered or state ~= "running")
 end
 
----Returns the maintenance levels of a machine with their deadlines
+---Formats the hours and the months a service clock ran, each on its limit
+-- @param table reading clock reading
+-- @return string text progress
+local function formatClockProgress(reading)
+    return string.format("%s / %s \194\183 %s / %s", g_i18n:formatNumber(reading.used, 1), RMS_Utils.formatHours(reading.interval),
+        g_i18n:formatNumber(reading.monthsRun, 0), RMS_Utils.formatMonths(reading.months))
+end
+
+---Returns the maintenance levels of a machine with how far each has run
 -- @param table target machine plugged into
 -- @param boolean isPowered true when the battery isolator is closed
--- @param table? schedule next service, nil without power
--- @return table rows level, name, deadline, overdue and recommended of each level
-local function getMaintenanceRows(target, isPowered, schedule)
+-- @param table? nextService next service, nil without power
+-- @return table rows level, name, progress, overdue and recommended of each level
+local function getMaintenanceRows(target, isPowered, nextService)
     local rows = {}
     for _, level in ipairs(target:getMaintenanceTypes()) do
         local reading = target:readMaintenanceLevel(level)
         local row = { level = level, name = RMS_Utils.formatMaintenanceLevel(target, level),
-            isRecommended = schedule ~= nil and schedule.maintenanceLevel == level, isOverdue = false }
+            isRecommended = nextService ~= nil and nextService.maintenanceLevel == level, isOverdue = false }
         if reading == nil then
-            row.deadline = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level)))
+            row.progress = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level)))
         elseif isPowered then
-            row.deadline, row.isOverdue = RMS_Utils.formatServiceDeadline(reading), reading.overdue
+            row.progress, row.isOverdue = formatClockProgress(reading), reading.overdue
         else
-            row.deadline = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatServiceDeadline(reading, true))
+            row.progress = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatServiceInterval(reading.interval, reading.months))
         end
         table.insert(rows, row)
     end
@@ -1181,7 +1189,7 @@ end
 -- @return table fields label and value of each field
 local function getMaintenanceFields(target, level)
     local reading = target:readMaintenanceLevel(level)
-    local interval = reading ~= nil and RMS_Utils.formatServiceDeadline(reading, true)
+    local interval = reading ~= nil and RMS_Utils.formatServiceInterval(reading.interval, reading.months)
         or RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level))
     local fields = { { g_i18n:getText("rms_page_header_interval"), interval } }
     for _, row in ipairs(RMS_WorkshopOrders.getMaintenanceRows(target)) do
@@ -1205,7 +1213,7 @@ end
 function RMS_DiagnosticScreen:refreshMaintenancePage(target)
     local isPowered = RMS_DiagnosticTool.getIsPowered(target)
     local isLicenceValid = RMS_DiagnosticTool.getIsLicenceValid(self.tool)
-    local schedule = isPowered and target:getServiceSchedule() or nil
+    local nextService = isPowered and target:getNextService() or nil
     self:setHeader(isLicenceValid and string.format(g_i18n:getText("rms_diagnostic_machine_type"), target:getFullName())
         or g_i18n:getText("rms_diagnostic_licence_expired"), "")
     self.maintenanceList:setVisible(isLicenceValid)
@@ -1213,10 +1221,10 @@ function RMS_DiagnosticScreen:refreshMaintenancePage(target)
         self.maintenancePanel:setVisible(false)
         return
     end
-    local rows = getMaintenanceRows(target, isPowered, schedule)
+    local rows = getMaintenanceRows(target, isPowered, nextService)
     local parts = {}
     for _, row in ipairs(rows) do
-        table.insert(parts, string.format("%s%s%s%s", row.level, row.deadline, tostring(row.isOverdue), tostring(row.isRecommended)))
+        table.insert(parts, string.format("%s%s%s%s", row.level, row.progress, tostring(row.isOverdue), tostring(row.isRecommended)))
     end
     local signature = table.concat(parts, "|")
     local isNewTarget = self.maintenanceTarget ~= target
@@ -1260,9 +1268,8 @@ function RMS_DiagnosticScreen:refreshMaintenancePage(target)
         self.maintenanceLayout:invalidateLayout()
     end
     local notes = {}
-    if schedule ~= nil then
-        table.insert(notes, string.format(g_i18n:getText("rms_diagnostic_next_service"),
-            RMS_Utils.formatMaintenanceLevel(target, schedule.maintenanceLevel), RMS_Utils.formatServiceDeadline(schedule)))
+    if nextService ~= nil then
+        table.insert(notes, string.format(g_i18n:getText("rms_diagnostic_next_service"), RMS_Utils.formatNextService(target, nextService)))
     end
     table.insert(notes, g_i18n:getText("rms_garage_levels_every_level"))
     if RMS_Fluids.getNeedsLowAshOil(target) then
@@ -1867,9 +1874,9 @@ function RMS_DiagnosticScreen:populateCellForItemInSection(list, section, index,
     elseif list == self.maintenanceList then
         local row = self.maintenanceRows[index]
         cell:getAttribute("maintenanceName"):setText(row.name)
-        local deadline = cell:getAttribute("maintenanceDeadline")
-        deadline:setText(row.isRecommended and string.format("%s · %s", row.deadline, g_i18n:getText("rms_machine_state_recommended")) or row.deadline)
-        deadline:setTextColor(unpack(getPaletteColor(row.isOverdue and "rms_diagColorRed" or "rms_diagColorTextGrey")))
+        local progress = cell:getAttribute("maintenanceProgress")
+        progress:setText(row.isRecommended and string.format("%s · %s", row.progress, g_i18n:getText("rms_machine_state_recommended")) or row.progress)
+        progress:setTextColor(unpack(getPaletteColor(row.isOverdue and "rms_diagColorRed" or "rms_diagColorTextGrey")))
     elseif list == self.symptomList then
         local symptom = self.symptomRows[index]
         cell:getAttribute("symptomName"):setText(g_i18n:getText("rms_diagnostic_symptom_" .. symptom.definition.name))

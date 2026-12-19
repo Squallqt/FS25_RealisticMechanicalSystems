@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Intervento completato: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Lavori fermati: %s"/>
         <text name="rms_machine_maintenance_level" text="Tagliando %s"/>
+        <text name="rms_service_name" text="Tagliando delle %s"/>
+        <text name="rms_service_name_short" text="Tagliando delle %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s fino alle %s"/>
         <text name="rms_machine_workshop_dealer" text="Concessionario"/>
         <text name="rms_machine_workshop_own" text="Propria"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s mesi"/>
         <text name="rms_service_either" text="%s o %s"/>
         <text name="rms_service_month" text="%s mese"/>
-        <text name="rms_service_calendar_due" text="Da fare questo mese"/>
+        <text name="rms_service_calendar_due" text="da fare questo mese"/>
         <text name="rms_service_late" text="ritardo di %s"/>
+        <text name="rms_service_due" text="Da fare"/>
         <text name="rms_service_program_estimated" text="Programma stimato"/>
         <text name="rms_garage_levels_recommended_for" text="Consigliato per questa macchina"/>
         <text name="rms_garage_levels_interval" text="Ogni %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="La macchina può lavorare. L'officina sostituisce il filtro dell'aria a partire dal tagliando %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Non utilizzare"/>
         <text name="rms_footcheck_verdict_stop_message" text="Non far lavorare la macchina prima di aver sistemato i punti segnalati."/>
-        <text name="rms_footcheck_service_due_in" text="%s tra %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s: ritardo di %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Un po' basso"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Un po' sporco"/>
         <text name="rms_footcheck_status_grease_due" text="Da ingrassare"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Seleziona un altro tipo di motore"/>
         <text name="rms_diagnostic_technical_release" text="Mostra nota tecnica"/>
         <text name="rms_diagnostic_select_all_services" text="Seleziona tutte le manutenzioni"/>
-        <text name="rms_diagnostic_next_service" text="Prossima manutenzione: %s, tra %s"/>
+        <text name="rms_diagnostic_next_service" text="Prossima manutenzione: %s"/>
         <text name="rms_diagnostic_step" text="Passo %d: %s"/>
         <text name="rms_diagnostic_information" text="INFORMAZIONE"/>
         <text name="rms_diagnostic_symptoms_hint" text="Scegli un sintomo dall'elenco per vedere dove cercarne la causa"/>

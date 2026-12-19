@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="作業完了：%s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="やめた作業：%s"/>
         <text name="rms_machine_maintenance_level" text="%s整備"/>
+        <text name="rms_service_name" text="%s定期整備"/>
+        <text name="rms_service_name_short" text="%s整備"/>
+        <text name="rms_service_and_time" text="%s、%s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s（%sまで）"/>
         <text name="rms_machine_workshop_dealer" text="ディーラー"/>
         <text name="rms_machine_workshop_own" text="個人"/>
@@ -298,6 +301,7 @@
         <text name="rms_service_month" text="%s か月"/>
         <text name="rms_service_calendar_due" text="今月中に実施"/>
         <text name="rms_service_late" text="%s超過"/>
+        <text name="rms_service_due" text="要整備"/>
         <text name="rms_service_program_estimated" text="推定整備計画"/>
         <text name="rms_garage_levels_recommended_for" text="この機械に推奨"/>
         <text name="rms_garage_levels_interval" text="%sごと"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="作業は可能です。エアフィルターはワークショップの%s整備以上で交換されます。"/>
         <text name="rms_footcheck_verdict_stop_title" text="使用禁止"/>
         <text name="rms_footcheck_verdict_stop_message" text="示した項目に対処するまで、この車両で作業しないでください。"/>
-        <text name="rms_footcheck_service_due_in" text="%sまで%s"/>
-        <text name="rms_footcheck_service_overdue" text="%sを%s超過"/>
         <text name="rms_footcheck_status_slightly_low" text="少し低い"/>
         <text name="rms_footcheck_status_slightly_dirty" text="少し汚れ"/>
         <text name="rms_footcheck_status_grease_due" text="グリース補給時期"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="別のエンジンタイプを選択"/>
         <text name="rms_diagnostic_technical_release" text="技術通報を表示"/>
         <text name="rms_diagnostic_select_all_services" text="すべての整備を選択"/>
-        <text name="rms_diagnostic_next_service" text="次回整備：%s（あと %s）"/>
+        <text name="rms_diagnostic_next_service" text="次回整備：%s"/>
         <text name="rms_diagnostic_step" text="ステップ %d：%s"/>
         <text name="rms_diagnostic_information" text="情報"/>
         <text name="rms_diagnostic_symptoms_hint" text="リストから現象を選び、原因を探す場所を確認してください"/>

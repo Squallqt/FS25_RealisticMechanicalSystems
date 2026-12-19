@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="作业完成：%s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="工作已停止：%s"/>
         <text name="rms_machine_maintenance_level" text="%s保养"/>
+        <text name="rms_service_name" text="%s定期保养"/>
+        <text name="rms_service_name_short" text="%s保养"/>
+        <text name="rms_service_and_time" text="%s，%s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s，有效至%s"/>
         <text name="rms_machine_workshop_dealer" text="经销商"/>
         <text name="rms_machine_workshop_own" text="自有"/>
@@ -298,6 +301,7 @@
         <text name="rms_service_month" text="%s 个月"/>
         <text name="rms_service_calendar_due" text="本月需完成"/>
         <text name="rms_service_late" text="已逾期%s"/>
+        <text name="rms_service_due" text="需保养"/>
         <text name="rms_service_program_estimated" text="推算保养计划"/>
         <text name="rms_garage_levels_recommended_for" text="建议用于本机"/>
         <text name="rms_garage_levels_interval" text="每 %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="机器可以继续作业。维修车间从%s保养起更换空气滤清器。"/>
         <text name="rms_footcheck_verdict_stop_title" text="请勿使用"/>
         <text name="rms_footcheck_verdict_stop_message" text="处理完所列项目前，请勿使用机器作业。"/>
-        <text name="rms_footcheck_service_due_in" text="距离%s还有%s"/>
-        <text name="rms_footcheck_service_overdue" text="%s已逾期%s"/>
         <text name="rms_footcheck_status_slightly_low" text="略低"/>
         <text name="rms_footcheck_status_slightly_dirty" text="略脏"/>
         <text name="rms_footcheck_status_grease_due" text="需要打黄油"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="选择其他发动机类型"/>
         <text name="rms_diagnostic_technical_release" text="显示技术通告"/>
         <text name="rms_diagnostic_select_all_services" text="选择所有保养"/>
-        <text name="rms_diagnostic_next_service" text="下次保养：%s，剩余 %s"/>
+        <text name="rms_diagnostic_next_service" text="下次保养：%s"/>
         <text name="rms_diagnostic_step" text="第 %d 步：%s"/>
         <text name="rms_diagnostic_information" text="信息"/>
         <text name="rms_diagnostic_symptoms_hint" text="从列表中选择一个故障现象，查看应在何处寻找原因"/>

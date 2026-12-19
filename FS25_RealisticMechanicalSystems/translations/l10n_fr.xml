@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Intervention terminée : %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Travaux arrêtés : %s"/>
         <text name="rms_machine_maintenance_level" text="Entretien %s"/>
+        <text name="rms_service_name" text="Entretien périodique des %s"/>
+        <text name="rms_service_name_short" text="Périodique des %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s jusqu'à %s"/>
         <text name="rms_machine_workshop_dealer" text="Concessionnaire"/>
         <text name="rms_machine_workshop_own" text="Personnel"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s mois"/>
         <text name="rms_service_either" text="%s ou %s"/>
         <text name="rms_service_month" text="%s mois"/>
-        <text name="rms_service_calendar_due" text="À faire ce mois-ci"/>
-        <text name="rms_service_late" text="en retard de %s"/>
+        <text name="rms_service_calendar_due" text="à faire ce mois-ci"/>
+        <text name="rms_service_late" text="retard de %s"/>
+        <text name="rms_service_due" text="À faire"/>
         <text name="rms_service_program_estimated" text="Programme estimé"/>
         <text name="rms_garage_levels_recommended_for" text="Recommandé pour cette machine"/>
         <text name="rms_garage_levels_interval" text="Toutes les %s"/>
@@ -548,7 +552,7 @@
         <text name="rms_sheet_recommendation_service_due" text="L'entretien approche, prévoyez-le."/>
         <text name="rms_sheet_recommendation_service_urgent" text="L'entretien aurait déjà dû être fait : ne le repoussez plus."/>
         <text name="rms_sheet_recommendation_system_overhaul" text="Système trop usé, à remettre à neuf : %s."/>
-        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Risque de panne accru sur ce système : %s. L'entretien %s en refait les réglages et le réduit."/>
+        <text name="rms_sheet_recommendation_system_preventive_maintenance" text="Risque de panne accru sur ce système : %s. L'entretien périodique des %s en refait les réglages et le réduit."/>
         <text name="rms_sheet_recommendation_overhaul" text="La machine est usée dans son ensemble : faites-la remettre à neuf."/>
         <text name="rms_sheet_recommendation_operating_conditions" text="La machine s'use plus vite que la normale, voyez les causes dans ce rapport."/>
         <text name="rms_sheet_recommendation_all_ok" text="Rien à faire : la machine est bonne pour le travail."/>
@@ -647,7 +651,7 @@
         <text name="rms_blower_action_air_filter" text="Nettoyer le filtre à air."/>
         <text name="rms_blower_action_short" text="Souffler"/>
         <text name="rms_blower_already_clean" text="%s : le radiateur et le filtre à air sont déjà propres"/>
-        <text name="rms_blower_filter_requires_maintenance" text="%s : le radiateur est propre. Le filtre à air est trop chargé : le souffler ne suffit plus. L'atelier le remplace à partir de l'entretien %s"/>
+        <text name="rms_blower_filter_requires_maintenance" text="%s : le radiateur est propre. Le filtre à air est trop chargé : le souffler ne suffit plus. L'atelier le remplace à partir de l'entretien périodique des %s"/>
         <text name="rms_blower_cleaning_not_require" text="%s : rien à souffler"/>
         <text name="rms_cables_name" text="Câbles de démarrage"/>
         <text name="rms_cables_function" text="Relient deux batteries pour démarrer une machine à plat"/>
@@ -746,11 +750,9 @@
         <text name="rms_footcheck_verdict_ok_message" text="Rien à signaler, la machine peut partir."/>
         <text name="rms_footcheck_verdict_watch_title" text="À surveiller"/>
         <text name="rms_footcheck_verdict_watch_message" text="La machine peut travailler, mais réglez aujourd'hui les points signalés."/>
-        <text name="rms_footcheck_verdict_air_filter_service_message" text="La machine peut travailler. L'atelier remplace le filtre à air à partir de l'entretien %s."/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="La machine peut travailler. L'atelier remplace le filtre à air à partir de l'entretien périodique des %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Ne pas utiliser"/>
         <text name="rms_footcheck_verdict_stop_message" text="Ne faites pas travailler la machine avant d'avoir réglé les points signalés."/>
-        <text name="rms_footcheck_service_due_in" text="%s dans %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s : en retard de %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Un peu bas"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Un peu sale"/>
         <text name="rms_footcheck_status_grease_due" text="À graisser"/>
@@ -800,7 +802,7 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage1" text="Le filtre à air est un peu sale."/>
         <text name="rms_footcheck_hint_air_filter_clogging_stage2" text="Le filtre à air est sale."/>
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Le filtre à air est plein de poussière."/>
-        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Le filtre à air est trop chargé : le souffler ne suffit plus. L'atelier le remplace à partir de l'entretien %s."/>
+        <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Le filtre à air est trop chargé : le souffler ne suffit plus. L'atelier le remplace à partir de l'entretien périodique des %s."/>
         <text name="rms_footcheck_hint_unidentified" text="Une panne reste à identifier : une inspection ou un entretien à l'atelier dira laquelle."/>
         <text name="rms_footcheck_hint_alternator_stage3" text="L'alternateur a chauffé : certains de ses raccords ont bruni."/>
         <text name="rms_footcheck_hint_alternator_stage4" text="L'alternateur et ses fils ont brûlé par endroits."/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Sélectionner un autre type de moteur"/>
         <text name="rms_diagnostic_technical_release" text="Afficher la note technique"/>
         <text name="rms_diagnostic_select_all_services" text="Sélectionner tous les entretiens"/>
-        <text name="rms_diagnostic_next_service" text="Prochain entretien : %s, dans %s"/>
+        <text name="rms_diagnostic_next_service" text="Prochain entretien : %s"/>
         <text name="rms_diagnostic_step" text="Étape %d : %s"/>
         <text name="rms_diagnostic_information" text="INFORMATION"/>
         <text name="rms_diagnostic_symptoms_hint" text="Choisissez un symptôme dans la liste pour voir où chercher sa cause"/>

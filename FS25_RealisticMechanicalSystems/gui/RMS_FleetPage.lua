@@ -38,6 +38,7 @@ local SUB_CATEGORY = RMS_FleetPage.SUB_CATEGORY
 local SORT = RMS_FleetPage.SORT
 local URGENCY = RMS_FleetPage.URGENCY
 local DEADLINE = RMS_FleetPage.DEADLINE
+local SERVICE_URGENCY = { UP_TO_DATE = URGENCY.NONE, DUE_SOON = URGENCY.SOON, OVERDUE = URGENCY.OVERDUE }
 local SORT_TEXT_KEYS = {"rms_fleet_sort_deadline", "rms_fleet_sort_name", "rms_fleet_sort_hours"}
 local TRACKED_SORTS = {SORT.DEADLINE, SORT.NAME, SORT.HOURS}
 local UNTRACKED_SORTS = {SORT.NAME, SORT.HOURS}
@@ -70,15 +71,6 @@ local function getUrgencyColor(urgency)
         return RMS_Breakdowns.COLORS.WARNING
     end
     return RMS_Utils.COLOR.HIGHLIGHT
-end
-
----Formats a service's progress through its hours and its months
--- @param table schedule service schedule
--- @return string text progress
-local function formatServiceProgress(schedule)
-    return string.format(g_i18n:getText("rms_service_either"),
-        g_i18n:formatNumber(schedule.used, 1) .. " / " .. RMS_Utils.formatHours(schedule.interval),
-        g_i18n:formatNumber(schedule.monthsRun, 0) .. " / " .. RMS_Utils.formatMonths(schedule.months))
 end
 
 ---Returns what every logged service of the machine cost
@@ -251,15 +243,13 @@ end
 
 ---Fills a row from the next service
 -- @param table row fleet row
--- @param table schedule service schedule
-local function showService(row, schedule)
-    row.urgency = schedule.overdue and URGENCY.OVERDUE
-        or schedule.progress >= RMS_Config.MACHINE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
-    row.status = formatServiceProgress(schedule)
+-- @param table nextService next service
+local function showService(row, nextService)
+    row.urgency = SERVICE_URGENCY[RMS_Utils.getServiceStanding(1 - nextService.shareLeft)]
+    row.status = RMS_Utils.formatNextService(row.vehicle, nextService, true)
     row.deadlineKind = DEADLINE.DAYS
-    row.deadline = math.min((schedule.interval - schedule.used) / RMS_Config.GREASING.DAY_HOURS,
-        (schedule.months - schedule.monthsRun) * g_currentMission.environment.daysPerPeriod)
-    if schedule.overdue then
+    row.deadline = nextService.monthsLeft * g_currentMission.environment.daysPerPeriod
+    if nextService.isOverdue then
         row.label = g_i18n:getText(RealisticMechanicalSystems.STATUS.MAINTENANCE)
         row.condition, row.conditionTint = g_i18n:getText("rms_fleet_overdue_label"), RMS_Utils.COLOR.ALERT
     end
@@ -304,7 +294,7 @@ local function buildRow(vehicle, isTracked)
     local reading = RMS_Utils.getInspectionReading(vehicle)
     row.label, row.condition, row.conditionTint = g_i18n:getText("rms_fleet_check"), reading.conditionLabel, reading.conditionTint
     row.isServicing = vehicle:getIsInWorkshop()
-    row.schedule = vehicle:getServiceSchedule()
+    row.nextService = vehicle:getNextService()
 
     if row.isServicing then
         local duration = vehicle:getWorkshopDuration()
@@ -313,10 +303,10 @@ local function buildRow(vehicle, isTracked)
         return row
     end
 
-    if row.schedule ~= nil then
-        showService(row, row.schedule)
+    if row.nextService ~= nil then
+        showService(row, row.nextService)
     end
-    row.serviceStatus, row.serviceUrgency = row.status, row.urgency
+    row.serviceUrgency = row.urgency
 
     -- grease points to do come before a service only nearing its interval
     local greasing = RMS_Greasing.read(vehicle)
@@ -1233,7 +1223,10 @@ function RMS_FleetPage:updateService(row)
         self.bannerDetail:setText(isKnownWorkshop and string.format("%s · %s", g_i18n:getText(spec.workshopKind), duration) or duration)
         self.bannerDetail:setTextColor(unpack(RMS_Utils.COLOR.TEXT_DIM))
         self.serviceCardTitle:setText(g_i18n:getText("rms_page_header_procedure"))
+        RMS_Utils.writeServiceRing(self.serviceValueStack, nil)
         self.countdownValue:setText(string.format("%d%%", math.floor(progress * 100)))
+        self.countdownValue:setVisible(true)
+        self.serviceValueStack:invalidateLayout()
         self.serviceRingRatio = progress
         rows = {
             {"rms_garage_label_committed_cost", g_i18n:formatMoney(getCommittedCost(vehicle), 0, true, false)},
@@ -1243,19 +1236,19 @@ function RMS_FleetPage:updateService(row)
         }
         foot = {"rms_garage_label_finish_time", RMS_Utils.describeFinish(vehicle:getWorkshopFinishTime())}
     else
-        self.bannerTitle:setText(RMS_Utils.formatMaintenanceLevel(vehicle, vehicle:getDueMaintenanceType()))
-        self.bannerDetail:setText(RMS_Utils.formatServiceReason(vehicle, row.schedule) .. " · " .. row.serviceStatus)
+        local nextService = row.nextService
+        self.bannerTitle:setText(nextService ~= nil and RMS_Utils.formatMaintenanceLevel(vehicle, nextService.maintenanceLevel) or "")
+        self.bannerDetail:setText(nextService ~= nil and RMS_Utils.formatServiceTime(nextService) or "")
         self.bannerDetail:setTextColor(unpack(color))
-        local schedule = row.schedule
         self.serviceCardTitle:setText(g_i18n:getText(row.serviceUrgency == URGENCY.OVERDUE and "rms_fleet_overdue_label" or "rms_fleet_next_service"))
-        self.countdownValue:setText(schedule ~= nil and RMS_Utils.formatServiceAmount(schedule) or "")
-        self.serviceRingRatio = math.clamp(1 - (row.schedule ~= nil and row.schedule.progress or 0), 0, 1)
+        RMS_Utils.writeServiceRing(self.serviceValueStack, nextService)
+        self.serviceRingRatio = nextService ~= nil and math.clamp(nextService.shareLeft, 0, 1) or 0
         self.serviceTrackColor = row.serviceUrgency == URGENCY.OVERDUE and color or nil
         rows = {
             breakdowns,
             {"rms_garage_label_overhaul_count", overhaulCount},
             {"rms_page_header_cost", totalCost},
-            {"rms_page_header_interval", RMS_Utils.formatServiceDeadline(row.schedule, true)}
+            {"rms_page_header_interval", nextService ~= nil and RMS_Utils.formatServiceInterval(nextService.interval, nextService.months) or ""}
         }
         if RMS_Greasing.getTiers(vehicle) ~= nil then
             local greasing = RMS_Greasing.read(vehicle)

@@ -284,7 +284,11 @@
                                 <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="273px 1px" />
                             </GuiElement>
                             <GuiElement profile="rms_workshopBlock" id="serviceRingArea" position="72px -51px" size="184px 184px" onDraw="onDrawServiceRing" />
-                            <Text profile="rms_ringValue" id="countdownValue" position="106px -115px" size="116px 56px" />
+                            <BoxLayout profile="rms_ringValueStack" id="serviceValueStack" position="106px -95px" size="116px 96px">
+                                <Text profile="rms_ringWords" name="before" />
+                                <Text profile="rms_ringValue" name="value" id="countdownValue" size="116px 40px" />
+                                <Text profile="rms_ringWords" name="after" />
+                            </BoxLayout>
                             <BoxLayout profile="rms_workshopStack" position="20px -242px" size="289px 222px" elementSpacing="8px">
                                 <GuiElement profile="rms_workshopBlock" id="serviceRowTemplate" size="289px 38px">
                                     <RoundCorner profile="rms_workshopSurfaceSoft" />

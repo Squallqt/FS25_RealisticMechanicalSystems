@@ -502,15 +502,15 @@
     </Profile>
     <Profile name="rms_workshopReadingRowLabel" extends="rms_workshopRowLabel">
         <position value="54px -9px"/>
-        <size value="94px 26px"/>
+        <size value="62px 26px"/>
     </Profile>
     <Profile name="rms_workshopReadingRowPill" extends="rms_workshopValuePill">
-        <position value="152px -8px"/>
-        <size value="112px 28px"/>
+        <position value="120px -8px"/>
+        <size value="144px 28px"/>
     </Profile>
     <Profile name="rms_workshopReadingRowValue" extends="rms_workshopPillValue">
-        <position value="164px -8px"/>
-        <size value="88px 28px"/>
+        <position value="132px -8px"/>
+        <size value="120px 28px"/>
     </Profile>
     <Profile name="rms_workshopServiceRow" extends="rms_workshopBlock">
         <size value="241px 40px"/>
@@ -611,6 +611,13 @@
         <textBold value="true"/>
         <textAlignment value="center"/>
         <textColor value="1 0.4287 0.0006 1"/>
+    </Profile>
+    <Profile name="rms_ringWords" extends="rms_workshopLabel">
+        <size value="116px 18px"/>
+        <textSize value="15px"/>
+        <textMinSize value="10px"/>
+        <textUpperCase value="false"/>
+        <textAlignment value="center"/>
     </Profile>
     <Profile name="rms_workshopPillValue" extends="rms_inspectionRowValue">
         <textMinSize value="10px"/>

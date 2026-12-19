@@ -54,7 +54,7 @@ local function getIntervalText(vehicle, circuit)
         if RMS_Utils.getEnumKey(clock.circuits, circuit) ~= nil then
             local _, interval = vehicle:getServiceClockHours(clock)
             return string.format(g_i18n:getText("rms_garage_levels_interval"),
-                RMS_Utils.formatServiceDeadline({ interval = interval, months = clock.months }, true))
+                RMS_Utils.formatServiceInterval(interval, clock.months))
         end
     end
     return ""
@@ -498,6 +498,14 @@ end
 
 local STATUS = RealisticMechanicalSystems.STATUS
 
+---Returns the maintenance level the next service needs, the lightest without a service clock
+-- @param table vehicle vehicle
+-- @return string maintenanceLevel RealisticMechanicalSystems.MAINTENANCE_LEVELS
+local function getAdvisedLevel(vehicle)
+    local nextService = vehicle:getNextService()
+    return nextService ~= nil and nextService.maintenanceLevel or vehicle:getMaintenanceTypes()[1]
+end
+
 RMS_WorkshopOrders.ORDERS = {
     [STATUS.INSPECTION] = {
         getChoices = function()
@@ -516,16 +524,19 @@ RMS_WorkshopOrders.ORDERS = {
     },
     [STATUS.MAINTENANCE] = {
         getChoices = function(vehicle) return vehicle:getMaintenanceTypes() end,
-        getDefaultChoice = function(vehicle) return vehicle:getDueMaintenanceType() end,
+        getDefaultChoice = getAdvisedLevel,
         promptKey = "rms_order_option_one_title_maintenance",
         getRows = getLevelRows,
         getCorner = function(vehicle)
-            return { label = "rms_garage_levels_recommended_for", name = RMS_Utils.formatMaintenanceLevel(vehicle, vehicle:getDueMaintenanceType()),
-                isHighlight = true, reason = RMS_Utils.formatServiceDue(vehicle, vehicle:getServiceSchedule(), true) }
+            local nextService = vehicle:getNextService()
+            return { label = "rms_garage_levels_recommended_for", name = RMS_Utils.formatMaintenanceLevel(vehicle, getAdvisedLevel(vehicle)),
+                isHighlight = true, reason = nextService ~= nil and RMS_Utils.formatServiceTime(nextService) or "" }
         end,
-        getColumnName = function(vehicle, choice) return RMS_Utils.formatMaintenanceLevel(vehicle, choice) end,
+        getColumnName = function(vehicle, choice)
+            return string.format(g_i18n:getText("rms_machine_maintenance_level"), RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(choice)))
+        end,
         getFrequency = function(vehicle, choice, choices) return getFrequencyText(vehicle, choice, choices[1]) end,
-        getBadge = function(vehicle, choice) return choice == vehicle:getDueMaintenanceType() and "rms_machine_state_recommended" or nil end,
+        getBadge = function(vehicle, choice) return choice == getAdvisedLevel(vehicle) and "rms_machine_state_recommended" or nil end,
         footerKeys = { "rms_garage_levels_every_level", "rms_service_program_estimated" },
         qualityPromptKey = "rms_order_option_two_title_maintenance"
     },

@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Eljárás befejezve: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Munka leállítva: %s"/>
         <text name="rms_machine_maintenance_level" text="%s karbantartás"/>
+        <text name="rms_service_name" text="%s karbantartás"/>
+        <text name="rms_service_name_short" text="%s karbantartás"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s eddig: %s"/>
         <text name="rms_machine_workshop_dealer" text="Kereskedő"/>
         <text name="rms_machine_workshop_own" text="Saját"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s hónap"/>
         <text name="rms_service_either" text="%s v. %s"/>
         <text name="rms_service_month" text="%s hónap"/>
-        <text name="rms_service_calendar_due" text="Ebben a hónapban esedékes"/>
+        <text name="rms_service_calendar_due" text="ebben a hónapban esedékes"/>
         <text name="rms_service_late" text="késés: %s"/>
+        <text name="rms_service_due" text="Esedékes"/>
         <text name="rms_service_program_estimated" text="Becsült karbantartási terv"/>
         <text name="rms_garage_levels_recommended_for" text="Ajánlott ehhez a géphez"/>
         <text name="rms_garage_levels_interval" text="Időköz: %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="A gép dolgozhat. A műhely a(z) %s karbantartástól kezdve cseréli a légszűrőt."/>
         <text name="rms_footcheck_verdict_stop_title" text="Ne használd"/>
         <text name="rms_footcheck_verdict_stop_message" text="Ne dolgoztasd a gépet, amíg a jelzett pontokat el nem intézted."/>
-        <text name="rms_footcheck_service_due_in" text="%s %s múlva"/>
-        <text name="rms_footcheck_service_overdue" text="%s késése: %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Kicsit alacsony"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Kicsit piszkos"/>
         <text name="rms_footcheck_status_grease_due" text="Zsírzás esedékes"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Másik motortípus kiválasztása"/>
         <text name="rms_diagnostic_technical_release" text="Műszaki közlemény megjelenítése"/>
         <text name="rms_diagnostic_select_all_services" text="Összes szerviz kiválasztása"/>
-        <text name="rms_diagnostic_next_service" text="Következő szerviz: %s, %s múlva"/>
+        <text name="rms_diagnostic_next_service" text="Következő szerviz: %s"/>
         <text name="rms_diagnostic_step" text="%d. lépés: %s"/>
         <text name="rms_diagnostic_information" text="INFORMÁCIÓ"/>
         <text name="rms_diagnostic_symptoms_hint" text="Válassz egy tünetet a listából, hogy lásd, hol kell keresni az okát"/>

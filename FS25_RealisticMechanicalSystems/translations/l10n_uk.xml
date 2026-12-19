@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Роботу завершено: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Роботи припинено: %s"/>
         <text name="rms_machine_maintenance_level" text="ТО %s"/>
+        <text name="rms_service_name" text="ТО кожні %s"/>
+        <text name="rms_service_name_short" text="ТО кожні %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s до %s"/>
         <text name="rms_machine_workshop_dealer" text="Дилер"/>
         <text name="rms_machine_workshop_own" text="Власна"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s міс."/>
         <text name="rms_service_either" text="%s або %s"/>
         <text name="rms_service_month" text="%s міс."/>
-        <text name="rms_service_calendar_due" text="Зробити цього місяця"/>
+        <text name="rms_service_calendar_due" text="зробити цього місяця"/>
         <text name="rms_service_late" text="затримка %s"/>
+        <text name="rms_service_due" text="Пора"/>
         <text name="rms_service_program_estimated" text="Орієнтовний графік"/>
         <text name="rms_garage_levels_recommended_for" text="Рекомендовано для цієї техніки"/>
         <text name="rms_garage_levels_interval" text="Кожні %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Машина може працювати. Майстерня замінює повітряний фільтр починаючи з ТО %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Не використовувати"/>
         <text name="rms_footcheck_verdict_stop_message" text="Не працюйте на машині, доки не усунете зазначене."/>
-        <text name="rms_footcheck_service_due_in" text="%s через %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s: затримка %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Трохи низький"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Трохи брудний"/>
         <text name="rms_footcheck_status_grease_due" text="Час змастити"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Вибрати інший тип двигуна"/>
         <text name="rms_diagnostic_technical_release" text="Показати технічний бюлетень"/>
         <text name="rms_diagnostic_select_all_services" text="Вибрати всі види ТО"/>
-        <text name="rms_diagnostic_next_service" text="Наступне ТО: %s, через %s"/>
+        <text name="rms_diagnostic_next_service" text="Наступне ТО: %s"/>
         <text name="rms_diagnostic_step" text="Крок %d: %s"/>
         <text name="rms_diagnostic_information" text="ІНФОРМАЦІЯ"/>
         <text name="rms_diagnostic_symptoms_hint" text="Виберіть симптом у списку, щоб побачити, де шукати його причину"/>

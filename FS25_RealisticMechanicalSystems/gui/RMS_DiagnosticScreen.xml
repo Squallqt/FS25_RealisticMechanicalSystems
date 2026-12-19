@@ -637,7 +637,7 @@
                     <ListItem profile="rms_diagFamilyRow" name="maintenanceRow">
                         <Bitmap profile="rms_diagRowEndLine" name="rowEndLine" />
                         <Text profile="rms_diagFamilyName" name="maintenanceName" position="16px -6px" size="330px 22px" />
-                        <Text profile="rms_diagSelectSub" name="maintenanceDeadline" />
+                        <Text profile="rms_diagSelectSub" name="maintenanceProgress" />
                     </ListItem>
                 </SmoothList>
                 <Bitmap profile="rms_diagLine" position="360px -50px" size="1px 592px" />

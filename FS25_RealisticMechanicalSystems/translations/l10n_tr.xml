@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="İşlem tamamlandı: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Çalışma durduruldu: %s"/>
         <text name="rms_machine_maintenance_level" text="%s bakımı"/>
+        <text name="rms_service_name" text="%s periyodik bakımı"/>
+        <text name="rms_service_name_short" text="%s bakımı"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s; bitiş: %s"/>
         <text name="rms_machine_workshop_dealer" text="Bayi"/>
         <text name="rms_machine_workshop_own" text="Kendi"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s ay"/>
         <text name="rms_service_either" text="%s veya %s"/>
         <text name="rms_service_month" text="%s ay"/>
-        <text name="rms_service_calendar_due" text="Bu ay yapılacak"/>
+        <text name="rms_service_calendar_due" text="bu ay yapılacak"/>
         <text name="rms_service_late" text="%s gecikti"/>
+        <text name="rms_service_due" text="Zamanı"/>
         <text name="rms_service_program_estimated" text="Tahmini bakım programı"/>
         <text name="rms_garage_levels_recommended_for" text="Bu makine için önerilen"/>
         <text name="rms_garage_levels_interval" text="Her %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Makine çalışabilir. Atölye hava filtresini %s bakımından itibaren değiştirir."/>
         <text name="rms_footcheck_verdict_stop_title" text="Kullanma"/>
         <text name="rms_footcheck_verdict_stop_message" text="Belirtilen noktaları halletmeden makineyi çalıştırma."/>
-        <text name="rms_footcheck_service_due_in" text="%s için %s kaldı"/>
-        <text name="rms_footcheck_service_overdue" text="%s %s gecikti"/>
         <text name="rms_footcheck_status_slightly_low" text="Biraz Düşük"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Biraz kirli"/>
         <text name="rms_footcheck_status_grease_due" text="Gresleme Gerekli"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Başka bir motor tipi seç"/>
         <text name="rms_diagnostic_technical_release" text="Teknik bülteni göster"/>
         <text name="rms_diagnostic_select_all_services" text="Tüm bakımları seç"/>
-        <text name="rms_diagnostic_next_service" text="Sonraki bakım: %s, %s sonra"/>
+        <text name="rms_diagnostic_next_service" text="Sonraki bakım: %s"/>
         <text name="rms_diagnostic_step" text="Adım %d: %s"/>
         <text name="rms_diagnostic_information" text="BİLGİ"/>
         <text name="rms_diagnostic_symptoms_hint" text="Nedenini nerede arayacağını görmek için listeden bir belirti seç"/>

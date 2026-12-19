@@ -39,8 +39,9 @@
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" id="serviceRingArea" position="48.5px -51px" size="184px 184px" onDraw="onDrawServiceRing" />
                     <BoxLayout profile="rms_ringValueStack" id="serviceValueStack" position="82.5px -95px" size="116px 96px">
-                        <Text profile="rms_ringValue" id="countdownValue" size="116px 40px" />
-                        <Text profile="rms_ringOutdated" id="serviceOutdatedText" size="116px 18px" text="$l10n_rms_garage_reading_outdated" />
+                        <Text profile="rms_ringWords" name="before" />
+                        <Text profile="rms_ringValue" name="value" id="countdownValue" size="116px 40px" />
+                        <Text profile="rms_ringWords" name="after" />
                     </BoxLayout>
                     <BoxLayout profile="rms_workshopStack" position="20px -242px" size="241px 224px" elementSpacing="6px">
                         <GuiElement profile="rms_workshopServiceRow" id="serviceRowTemplate">
@@ -51,7 +52,7 @@
                         </GuiElement>
                     </BoxLayout>
                     <GuiElement profile="rms_cardFoot" size="281px 56px">
-                        <Text profile="rms_workshopCenteredDetail" id="relAndMainLabel" position="20px 0px" size="241px 24px" textMaxNumLines="1" />
+                        <Text profile="rms_workshopCenteredDetail" position="20px 0px" size="241px 24px" textMaxNumLines="1" text="$l10n_rms_fleet_next_service" />
                         <RoundCorner profile="rms_workshopCenteredPillOnCard" position="40px -26px" size="201px 30px" />
                         <Text profile="rms_workshopPillValue" id="nextServiceValue" position="52px -26px" size="177px 30px" />
                     </GuiElement>

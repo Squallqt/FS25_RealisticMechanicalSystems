@@ -124,12 +124,21 @@ local function joinNames(names)
 end
 
 ---Returns the text key and the share of the gearbox state in the report
+-- @param table vehicle vehicle
 -- @param table effectsThen effects recorded in the report
 -- @return string textKey l10n key of the state
 -- @return float share share of the state
-local function readGearbox(effectsThen)
+local function readGearbox(vehicle, effectsThen)
+    ---Returns the value of an effect once it takes the row out of its best colour
+    -- @param string effectKey effect
+    -- @return float? value value of the effect, nil under it
+    local function getShown(effectKey)
+        local value = getRecorded(effectsThen, effectKey)
+        return value ~= nil and (1 - value) * 100 < RMS_ReportFrame.SHEET_SCALE.IDEAL and value or nil
+    end
+
     local failed = "rms_sheet_transmission_failed"
-    local value = getRecorded(effectsThen, "TRANSMISSION_SLIP_SYMPTOM")
+    local value = getShown("TRANSMISSION_SLIP_SYMPTOM")
     if value ~= nil then
         return value >= 1 and failed or "rms_sheet_transmission_slipping", 1 - value
     end
@@ -141,15 +150,16 @@ local function readGearbox(effectsThen)
     if value ~= nil then
         return value <= 3 and failed or "rms_sheet_transmission_gear_rejection", value / 20
     end
-    value = getRecorded(effectsThen, "POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
-    if value ~= nil then
+    -- a stepless gearbox has no gear to engage late
+    value = getShown("POWERSHIFT_ENGAGEMENT_LAG_AND_HARSH_SYMPTOM")
+    if value ~= nil and not RMS_Utils.hasSteplessGearbox(vehicle) then
         return value >= 1 and failed or "rms_sheet_transmission_shift_delay", 1 - value
     end
-    value = getRecorded(effectsThen, "CVT_SLIP_SYMPTOM")
+    value = getShown("CVT_SLIP_SYMPTOM")
     if value ~= nil then
         return value >= 1 and failed or "rms_sheet_transmission_cvt_slipping", 1 - value
     end
-    value = getRecorded(effectsThen, "CVT_MAX_RATIO_CHANGE")
+    value = getShown("CVT_MAX_RATIO_CHANGE")
     if value ~= nil then
         return value >= 0.8 and failed or "rms_sheet_transmission_cvt_ratio_limited", 1 - value
     end
@@ -320,7 +330,7 @@ function RMS_ReportFrame.buildVehicleSpecs(vehicle, stateThen)
     table.insert(rows, { key = batteryChargeKey, kind = "ratio", ratio = stateThen.batteryCharge, isPublic = true,
         isMeasured = true, scale = RMS_ReportFrame.BATTERY_CHARGE_SCALE })
 
-    local gearboxText, gearboxShare = readGearbox(effects)
+    local gearboxText, gearboxShare = readGearbox(vehicle, effects)
     table.insert(rows, { key = "rms_sheet_system_condition_transmission", kind = "text", textKey = gearboxText,
         ratio = math.clamp(gearboxShare, 0, 1) })
     addShare("rms_sheet_system_condition_cooling", math.min(getHealth(effects, "THERMOSTAT_HEALTH_CHANGE"),
@@ -413,8 +423,8 @@ function RMS_ReportFrame:writeScreen()
     local figures = self.summaryFigures
     figures.condition:setText(RMS_Utils.describeCondition(stateThen.condition, self.isFullReport))
     figures.condition:setTextColor(RMS_Utils.getConditionTint(stateThen.condition, self.isFullReport))
-    figures.service:setText(RMS_Utils.describeService(stateThen.serviceProgress, self.isFullReport))
-    figures.service:setTextColor(RMS_Utils.getServiceColor(stateThen.serviceProgress, self.isFullReport))
+    figures.service:setText(g_i18n:getText(RealisticMechanicalSystems.STATES[RMS_Utils.getServiceStanding(stateThen.serviceProgress)]))
+    figures.service:setTextColor(RMS_Utils.getServiceColor(stateThen.serviceProgress))
 
     local riskTier
     for systemId in pairs(stateThen.systems) do

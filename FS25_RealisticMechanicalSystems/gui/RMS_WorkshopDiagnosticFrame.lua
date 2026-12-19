@@ -13,7 +13,7 @@ local COVER_NAMES = { factory = "rms_garage_quote_cover_factory", part = "rms_ga
 
 local READING_ROWS = {
     { label = "rms_garage_label_condition", icon = "rms_workshopRowConditionIcon", text = "conditionLabel", color = "conditionTint" },
-    { label = "rms_garage_label_service", icon = "rms_workshopRowMaintenanceIcon", text = "serviceLine", color = "serviceColor" }
+    { label = "rms_garage_label_service", icon = "rms_workshopRowMaintenanceIcon", text = "serviceTime", color = "serviceColor" }
 }
 
 ---Creates the page
@@ -50,6 +50,9 @@ function RMS_WorkshopDiagnosticFrame:refresh(state)
     RMS_Utils.setVehicleIdentity(vehicle, self.diagnosticVehicleImage, self.diagnosticVehicleBrand, self.diagnosticVehicleName)
 
     local reading = RMS_Utils.getInspectionReading(vehicle)
+    local nextService = vehicle:getNextService()
+    reading.serviceTime = nextService ~= nil and RMS_Utils.formatServiceTime(nextService, true) or ""
+    reading.serviceColor = { RMS_Utils.getServiceColor(nextService ~= nil and 1 - nextService.shareLeft or 0) }
     self.diagnosticLastInspection:setText(reading.ageText)
     self.diagnosticLastInspection:setTextColor(unpack(reading.isOutdated and RMS_Breakdowns.COLORS.WARNING or self.lastCheckColor))
     for index, entry in ipairs(READING_ROWS) do

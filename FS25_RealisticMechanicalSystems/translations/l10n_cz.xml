@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Úkon dokončen: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Práce zastaveny: %s"/>
         <text name="rms_machine_maintenance_level" text="Údržba %s"/>
+        <text name="rms_service_name" text="Údržba po %s"/>
+        <text name="rms_service_name_short" text="Údržba po %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s do %s"/>
         <text name="rms_machine_workshop_dealer" text="Prodejce"/>
         <text name="rms_machine_workshop_own" text="Vlastní"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s měsíců"/>
         <text name="rms_service_either" text="%s nebo %s"/>
         <text name="rms_service_month" text="%s měs."/>
-        <text name="rms_service_calendar_due" text="Udělat tento měsíc"/>
+        <text name="rms_service_calendar_due" text="udělat tento měsíc"/>
         <text name="rms_service_late" text="zpoždění %s"/>
+        <text name="rms_service_due" text="Udělat"/>
         <text name="rms_service_program_estimated" text="Odhadovaný plán"/>
         <text name="rms_garage_levels_recommended_for" text="Doporučeno pro tento stroj"/>
         <text name="rms_garage_levels_interval" text="Každých %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Stroj může pracovat. Dílna vymění vzduchový filtr od údržby %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Nepoužívat"/>
         <text name="rms_footcheck_verdict_stop_message" text="Nepracuj se strojem, dokud uvedené body nevyřešíš."/>
-        <text name="rms_footcheck_service_due_in" text="%s za %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s: zpoždění %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Trochu nízká"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Trochu špinavý"/>
         <text name="rms_footcheck_status_grease_due" text="Namazat"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Vybrat jiný typ motoru"/>
         <text name="rms_diagnostic_technical_release" text="Zobrazit technický bulletin"/>
         <text name="rms_diagnostic_select_all_services" text="Vybrat všechny servisní prohlídky"/>
-        <text name="rms_diagnostic_next_service" text="Další servis: %s, za %s"/>
+        <text name="rms_diagnostic_next_service" text="Další servis: %s"/>
         <text name="rms_diagnostic_step" text="Krok %d: %s"/>
         <text name="rms_diagnostic_information" text="INFORMACE"/>
         <text name="rms_diagnostic_symptoms_hint" text="Vyberte ze seznamu příznak a zjistěte, kde hledat jeho příčinu"/>

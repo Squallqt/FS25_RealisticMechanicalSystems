@@ -450,12 +450,13 @@ end
 -- @param table vehicle vehicle
 -- @param integer motorState MotorState
 -- @param table cvtFaultColor rgba color of the gearbox fault CVT Addon reports
+-- @param table? nextService next service
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
 -- @param boolean? isUnpowered no current in the circuit, read when nil
 -- @return table lampColors colors by lamp
 -- @return table isRoutine routine lamps by lamp
-function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine, isUnpowered)
+function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, nextService, lampColors, isRoutine, isUnpowered)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
     local priority = RMS_Breakdowns.COLOR_RANK
@@ -523,8 +524,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
             lampColors.warning = colors.CRITICAL
         end
     end
-    local schedule = vehicle:getServiceSchedule()
-    if schedule ~= nil and schedule.overdue then
+    if nextService ~= nil and nextService.isOverdue then
         lampColors.service = colors.WARNING
     end
     if motorState == MotorState.ON then
@@ -784,15 +784,17 @@ end
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param string id reading
+-- @param table? nextService next service
 -- @return string figure figure
 -- @return string unit unit
-function RMS_Hud.getReading(vehicle, spec, id)
+function RMS_Hud.getReading(vehicle, spec, id, nextService)
     if id == "service" then
-        local used, interval = vehicle:getServiceCountdown()
-        if interval <= 0 then
+        if nextService == nil then
             return "-", ""
+        elseif nextService.isOverdue then
+            return g_i18n:getText("rms_service_due"), ""
         end
-        return formatTenths(used), "/" .. g_i18n:formatNumber(interval, 1) .. " " .. g_i18n:getText("rms_machine_op_hours_short")
+        return formatTenths(nextService.hoursRun), "/" .. RMS_Utils.formatHours(nextService.interval)
     elseif id == "transmission" then
         local temperature = math.min(spec.gearboxOilTemp, RMS_Config.THERMAL.OIL_GAUGE_MAX)
         return string.format("%.0f", g_i18n:getTemperature(temperature)), g_i18n:getTemperatureUnit()
@@ -2016,6 +2018,7 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
         self.vehicleDashboard = data
     end
     data.content.drivetrain = hasDrive and RMS_Drivetrain.getState(vehicle) or nil
+    data.content.nextService = vehicle:getNextService()
     return data
 end
 
@@ -2034,7 +2037,7 @@ function RMS_Hud:drawGaugePanel()
     local content, isRoadVehicle, isMachine = dashboard.content, dashboard.isRoad, dashboard.isMachine
     local isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
     local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle),
-        self.lampColors, self.routineLamps, isUnpowered)
+        content.nextService, self.lampColors, self.routineLamps, isUnpowered)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)
     local posX, posY = speedMeter.speedBg:getPosition()
@@ -2363,7 +2366,7 @@ function RMS_Hud:drawEngineBlock(posX, posY, content, lamp, vehicle, spec, isRoa
 
     for row, id in ipairs(content.readings) do
         local picto, color = self:getDashboardLamp(id, lamp, spec, isRoadVehicle, isMachine)
-        local value, unit = RMS_Hud.getReading(vehicle, spec, id)
+        local value, unit = RMS_Hud.getReading(vehicle, spec, id, content.nextService)
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(engine.rowStarts[row]), posY + self:scalePixelToScreenHeight(engine.rows[row]),
             picto, color, value, unit, getFigureColor(lamp[id]), isPowered, lamps, true)
     end
@@ -3055,12 +3058,12 @@ function RMS_Hud:addInfoLines(box)
 
     RMS_Hud.addAdBlueLine(self, box)
 
-    local schedule = self:getServiceSchedule()
+    local nextService = self:getNextService()
     local _, isReportOutdated = self:getInspectionReportAge()
     box:addLine(g_i18n:getText('rms_garage_label_condition'), RMS_Utils.describeCondition(self:getReportedCondition()), isReportOutdated)
-    if schedule ~= nil then
-        -- Native info-box rows cannot resize text
-        box:addLine(RMS_Utils.formatMaintenanceLevel(self, schedule.maintenanceLevel), RMS_Utils.formatServiceDeadline(schedule), schedule.overdue)
+    if nextService ~= nil then
+        box:addLine(RMS_Utils.formatMaintenanceLevel(self, nextService.maintenanceLevel), RMS_Utils.formatServiceTime(nextService),
+            nextService.isOverdue)
     end
     addGreasingLine(self, box)
 

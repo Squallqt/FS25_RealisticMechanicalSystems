@@ -107,21 +107,6 @@ local function itemsRow(label, items)
     return {label = label, kind = ROW.ITEMS, items = items}
 end
 
----Returns how far the service clock covering a system has run
--- @param table vehicle vehicle
--- @param string systemId key of the system
--- @return float progress intervals run, 0 without a clock
-local function getServiceProgress(vehicle, systemId)
-    for _, clock in ipairs(vehicle:getServiceClocks()) do
-        for _, covered in ipairs(clock.systems) do
-            if covered == systemId then
-                return vehicle:readServiceClock(clock).progress
-            end
-        end
-    end
-    return 0
-end
-
 ---Returns the name of the current weather
 -- @return string name weather, lower case
 local function getWeatherName()
@@ -170,7 +155,8 @@ end
 
 -- alias={name, short name, measure(factors, spec, vehicle, system)}
 local CAUSES = {
-    sf = {"Service overdue", "service", function(_, _, vehicle, systemId) return string.format("service %.2f intervals", getServiceProgress(vehicle, systemId)) end},
+    sf = {"Service overdue", "service", function(_, _, vehicle, systemId) return string.format("service %.2f intervals",
+        RealisticMechanicalSystems.getSystemServiceIntervals(vehicle, systemId)) end},
     mlf = {"Engine load", "load", function(f) return pct(f.engineWorkShare) .. " load" end},
     cmf = {"Cold engine worked", "cold", function(f) return string.format("%.0f °C engine", f.coolantTemp) end},
     hmf = {"Engine overheating", "overheating", function(f) return string.format("%.0f °C engine", f.coolantTemp) end},
@@ -390,6 +376,13 @@ local function readService(vehicle, spec, groups)
         end
         table.insert(rows, {label = names[clock.key], kind = ROW.CLOCK, remaining = RMS_Utils.getIntervalShareLeft(reading.progress),
             overdue = reading.overdue, left = left})
+    end
+    local nextService = vehicle:getNextService()
+    if nextService ~= nil then
+        table.insert(rows, itemsRow("Next service", {item("level", plainKey(nextService.maintenanceLevel)),
+            item("left", string.format(nextService.isByDate and "%d months" or "%.1f h", nextService.timeLeft)),
+            item("at its pace", string.format("%.1f months", nextService.monthsLeft)),
+            item("counter", string.format("%.1f / %.1f h", nextService.hoursRun, nextService.interval))}))
     end
     if spec.needsGreasing then
         table.insert(rows, itemsRow("Greasing", {item("points due", tostring(spec.greasingDuePoints or 0)),
@@ -699,7 +692,7 @@ local function readFaults(vehicle, spec, reading)
 
     local colors, LAMP = RMS_Breakdowns.COLORS, RMS_DebugReading.LAMP
     local lampOf = {[colors.CRITICAL] = LAMP.RED, [colors.WARNING] = LAMP.AMBER, [colors.COOL] = LAMP.BLUE, [RMS_Hud.GAME_GREEN_TINT] = LAMP.GREEN}
-    local lampColors = RMS_Hud.getLampColors(vehicle, vehicle:getMotorState(), RMS_Hud.getCvtFaultColor(vehicle), {}, {})
+    local lampColors = RMS_Hud.getLampColors(vehicle, vehicle:getMotorState(), RMS_Hud.getCvtFaultColor(vehicle), vehicle:getNextService(), {}, {})
     local lamps = {}
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
         if lampColors[id] ~= colors.DEFAULT and R.getIsTelltaleFitted(vehicle, id) then

@@ -153,20 +153,26 @@ local function getServiceWear(systemId, intervals, C)
     return math.min(severity * C.OVERDUE_SERVICE_WEAR * 2 ^ doublings, C.OVERDUE_SERVICE_WEAR_MAX)
 end
 
+---Returns how far the service clock of a system has run
+-- @param table vehicle vehicle
+-- @param string systemId key of the system
+-- @return float intervals intervals run, 0 when no circuit of the machine serves the system
+function RealisticMechanicalSystems.getSystemServiceIntervals(vehicle, systemId)
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        if table.hasElement(clock.systems, systemId) then
+            return vehicle:readServiceClock(clock).progress
+        end
+    end
+    return 0
+end
+
 ---Returns the wear an overdue service adds to a system
 -- @param table vehicle vehicle
 -- @param string systemId key of the system
 -- @param table C wear configuration
 -- @return float factor extra wear
 local function getOverdueServiceWear(vehicle, systemId, C)
-    -- intervals run by the clock of the system, none when no circuit of the machine serves it
-    local intervals = 0
-    for _, clock in ipairs(vehicle:getServiceClocks()) do
-        if table.hasElement(clock.systems, systemId) then
-            intervals = vehicle:readServiceClock(clock).progress
-        end
-    end
-    return getServiceWear(systemId, intervals, C)
+    return getServiceWear(systemId, RealisticMechanicalSystems.getSystemServiceIntervals(vehicle, systemId), C)
 end
 
 local MEAN_SERVICE_STEPS = 100

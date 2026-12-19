@@ -54,12 +54,23 @@ local function getDeposit(vehicle)
     return MathUtil.round(vehicle:getPrice() * EconomyManager.DEFAULT_LEASING_DEPOSIT_FACTOR, 0)
 end
 
+---Returns how far the most advanced service clock has run
+-- @param table vehicle vehicle
+-- @return float progress intervals run, 1 at the due date, 0 without a clock
+local function getServiceProgress(vehicle)
+    local progress = 0
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        progress = math.max(progress, vehicle:readServiceClock(clock).progress)
+    end
+    return progress
+end
+
 ---Returns the dealer price of the lightest maintenance, by how overdue it is
 -- @param table vehicle vehicle
 -- @return float cost cost
 local function getOverdueServiceCost(vehicle)
     local rms = RealisticMechanicalSystems
-    local overdue = math.clamp(vehicle:getServiceProgress() - 1, 0, 1)
+    local overdue = math.clamp(getServiceProgress(vehicle) - 1, 0, 1)
     if overdue == 0 then
         return 0
     end

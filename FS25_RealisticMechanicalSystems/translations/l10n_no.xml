@@ -237,6 +237,9 @@
         <text name="rms_machine_maintenance_complete_notification" text="Prosedyre fullført: %s"/>
         <text name="rms_machine_maintenance_cancelled_notification" text="Arbeidet stoppet: %s"/>
         <text name="rms_machine_maintenance_level" text="Service %s"/>
+        <text name="rms_service_name" text="Service %s"/>
+        <text name="rms_service_name_short" text="Service %s"/>
+        <text name="rms_service_and_time" text="%s, %s"/>
         <text name="rms_machine_last_maintenance_until_format" text="%s til %s"/>
         <text name="rms_machine_workshop_dealer" text="Forhandler"/>
         <text name="rms_machine_workshop_own" text="Eget"/>
@@ -296,8 +299,9 @@
         <text name="rms_service_months" text="%s måneder"/>
         <text name="rms_service_either" text="%s eller %s"/>
         <text name="rms_service_month" text="%s måned"/>
-        <text name="rms_service_calendar_due" text="Må gjøres denne måneden"/>
-        <text name="rms_service_late" text="overskredet med %s"/>
+        <text name="rms_service_calendar_due" text="må gjøres denne måneden"/>
+        <text name="rms_service_late" text="%s for sent"/>
+        <text name="rms_service_due" text="Utfør"/>
         <text name="rms_service_program_estimated" text="Anslått serviceplan"/>
         <text name="rms_garage_levels_recommended_for" text="Anbefalt for denne maskinen"/>
         <text name="rms_garage_levels_interval" text="Hver %s"/>
@@ -749,8 +753,6 @@
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Maskinen kan fortsatt arbeide. Verkstedet skifter luftfilteret fra service %s og oppover."/>
         <text name="rms_footcheck_verdict_stop_title" text="Skal ikke brukes"/>
         <text name="rms_footcheck_verdict_stop_message" text="Ikke la maskinen arbeide før punktene som er nevnt, er ordnet."/>
-        <text name="rms_footcheck_service_due_in" text="%s om %s"/>
-        <text name="rms_footcheck_service_overdue" text="%s overskredet med %s"/>
         <text name="rms_footcheck_status_slightly_low" text="Litt lavt"/>
         <text name="rms_footcheck_status_slightly_dirty" text="Litt skitten"/>
         <text name="rms_footcheck_status_grease_due" text="Må smøres"/>
@@ -1118,7 +1120,7 @@
         <text name="rms_diagnostic_other_engine" text="Velg en annen motortype"/>
         <text name="rms_diagnostic_technical_release" text="Vis teknisk melding"/>
         <text name="rms_diagnostic_select_all_services" text="Velg alle servicer"/>
-        <text name="rms_diagnostic_next_service" text="Neste service: %s, om %s"/>
+        <text name="rms_diagnostic_next_service" text="Neste service: %s"/>
         <text name="rms_diagnostic_step" text="Trinn %d: %s"/>
         <text name="rms_diagnostic_information" text="INFORMASJON"/>
         <text name="rms_diagnostic_symptoms_hint" text="Velg et symptom i listen for å se hvor årsaken skal letes etter"/>
