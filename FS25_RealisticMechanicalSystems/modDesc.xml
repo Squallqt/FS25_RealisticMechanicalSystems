@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="117" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>Squallqt</author>
-    <version>1.0.0.0-rc.1</version>
+    <version>1.0.0.0-beta.6</version>
     <title>
         <en>Realistic Mechanical Systems</en>
         <de>Realistische Mechaniksysteme</de>
@@ -24,7 +24,7 @@ The Pre-Shift Check, on foot around the machine, shows its fluid levels, the clo
 
 Machines of Their Era
 
-Each machine is equipped as its year allows: engine controllers and the lamps of their time, viscous then electronic fans, automatic four-wheel drive from 1993, an automatic parking brake on recent CVT and powershift tractors, AdBlue with its lamp on the engines that use it and a power reduction when it runs very low on Stage IV and V engines, and a particulate filter on Stage V diesels. Diesels need longer preheating in the cold. Battery, alternator and starter are sized for each machine, in 12 or 24 volts, and the battery ages with the calendar. Electric machines have an electric motor, a traction battery and power electronics, whose power depends on their temperature.
+Each machine is equipped as its year allows: engine controllers and the lamps of their time, viscous then electronic fans, automatic four-wheel drive from 1993, an automatic parking brake on recent CVT and powershift machines, AdBlue with its lamp on the engines that use it and a power reduction when it runs very low on Stage IV and V engines, and a particulate filter on Stage V diesels. Diesels need longer preheating in the cold. Battery, alternator and starter are sized for each machine, in 12 or 24 volts, and the battery ages with the calendar. Electric machines have an electric motor, a traction battery and power electronics, whose power depends on their temperature.
 
 Driving
 
@@ -40,7 +40,7 @@ Hired workers, including AutoDrive and Courseplay drivers, slow down when the en
 
 Compatibility
 
-Enhanced Vehicle, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting and Red Tape.
+CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting and Red Tape.
 
 Maintenance Shop Category
 
@@ -55,7 +55,7 @@ Engine, transmission and hydraulic oils and coolants from Motorex, Motul and Fuc
 
 Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog Version 1.0.0.0-rc.1:
+Changelog Version 1.0.0.0-beta.6:
 
 Mod for Farming Simulator
 
@@ -77,7 +77,7 @@ Die Kontrolle vor Schichtbeginn, zu Fuß rund um die Maschine, zeigt die Füllst
 
 Maschinen ihrer Zeit
 
-Jede Maschine ist so ausgestattet, wie es ihr Baujahr erlaubt: Steuergeräte und Kontrollleuchten ihrer Zeit, erst Visco-, dann elektronische Lüfter, automatischer Allradantrieb ab 1993, automatische Feststellbremse an neueren Traktoren mit stufenlosem Getriebe oder Lastschaltgetriebe, AdBlue mit Warnleuchte an den Motoren, die es benötigen, und Leistungsminderung bei fast leerem Tank an Stage-IV- und Stage-V-Motoren, und Partikelfilter an Stage-V-Dieseln. Dieselmotoren brauchen bei Kälte länger zum Vorglühen. Batterie, Lichtmaschine und Anlasser sind für jede Maschine ausgelegt, mit 12 oder 24 Volt, und die Batterie altert mit dem Kalender. Elektrische Maschinen haben einen Elektromotor, eine Traktionsbatterie und eine Leistungselektronik, deren Leistung von ihrer Temperatur abhängt.
+Jede Maschine ist so ausgestattet, wie es ihr Baujahr erlaubt: Steuergeräte und Kontrollleuchten ihrer Zeit, erst Visco-, dann elektronische Lüfter, automatischer Allradantrieb ab 1993, automatische Feststellbremse an neueren Maschinen mit stufenlosem Getriebe oder Lastschaltgetriebe, AdBlue mit Warnleuchte an den Motoren, die es benötigen, und Leistungsminderung bei fast leerem Tank an Stage-IV- und Stage-V-Motoren, und Partikelfilter an Stage-V-Dieseln. Dieselmotoren brauchen bei Kälte länger zum Vorglühen. Batterie, Lichtmaschine und Anlasser sind für jede Maschine ausgelegt, mit 12 oder 24 Volt, und die Batterie altert mit dem Kalender. Elektrische Maschinen haben einen Elektromotor, eine Traktionsbatterie und eine Leistungselektronik, deren Leistung von ihrer Temperatur abhängt.
 
 Fahren
 
@@ -93,7 +93,7 @@ Helfer, auch die Fahrer von AutoDrive und Courseplay, werden langsamer, wenn der
 
 Kompatibilität
 
-Enhanced Vehicle, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting und Red Tape.
+CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting und Red Tape.
 
 Shopkategorie Wartung
 
@@ -108,7 +108,7 @@ Motor-, Getriebe- und Hydrauliköle sowie Kühlmittel von Motorex, Motul und Fuc
 
 Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog Version 1.0.0.0-rc.1:
+Changelog Version 1.0.0.0-beta.6:
 
 Mod for Farming Simulator
 
@@ -118,7 +118,7 @@ Bitte lade diesen Mod ausschließlich aus dem offiziellen Farming Simulator ModH
 
 Usure et pannes
 
-Les pièces s'usent avec les heures de travail, et plus vite sous ce qui les éprouve sur une vraie machine : un moteur surchargé, un moteur sollicité avant d'être chaud, le patinage, un entretien en retard, les chocs ou la conduite frein de parc serré. Une pièce usée finit par lâcher, et la panne s'aggrave par étapes, perte de puissance, fumée, bruits ou fuites, jusqu'à l'arrêt de la machine. Le tableau de bord n'allume que les voyants dont la machine est équipée, pour ce qu'elle mesure ou ce que ses calculateurs détectent.
+Les pièces s'usent avec les heures de travail, et plus vite sous ce qui les éprouve sur une vraie machine : un moteur surchargé, un moteur sollicité avant d'être chaud, le patinage, un entretien en retard, les chocs ou la conduite frein de parking serré. Une pièce usée finit par lâcher, et la panne s'aggrave par étapes, perte de puissance, fumée, bruits ou fuites, jusqu'à l'arrêt de la machine. Le tableau de bord n'allume que les voyants dont la machine est équipée, pour ce qu'elle mesure ou ce que ses calculateurs détectent.
 
 Ateliers
 
@@ -130,11 +130,11 @@ Le contrôle avant prise de poste, à pied autour de la machine, montre les nive
 
 Des machines de leur époque
 
-Chaque machine est équipée comme son année le permet : calculateurs et voyants de son temps, ventilateur visqueux puis électronique, quatre roues motrices automatiques à partir de 1993, frein de parc automatique sur les tracteurs récents à variation continue et powershift, AdBlue avec son voyant sur les moteurs qui en utilisent et perte de puissance quand il est presque épuisé sur les Stage IV et V, filtre à particules sur les diesels Stage V. Les diesels demandent un préchauffage plus long par temps froid. Batterie, alternateur et démarreur sont dimensionnés pour chaque machine, en 12 ou 24 volts, et la batterie vieillit avec le calendrier. Les machines électriques ont un moteur électrique, une batterie de traction et une électronique de puissance, dont la puissance dépend de leur température.
+Chaque machine est équipée comme son année le permet : calculateurs et voyants de son temps, ventilateur visqueux puis électronique, quatre roues motrices automatiques à partir de 1993, frein de parking automatique sur les machines récentes à variation continue et powershift, AdBlue avec son voyant sur les moteurs qui en utilisent et perte de puissance quand il est presque épuisé sur les Stage IV et V, filtre à particules sur les diesels Stage V. Les diesels demandent un préchauffage plus long par temps froid. Batterie, alternateur et démarreur sont dimensionnés pour chaque machine, en 12 ou 24 volts, et la batterie vieillit avec le calendrier. Les machines électriques ont un moteur électrique, une batterie de traction et une électronique de puissance, dont la puissance dépend de leur température.
 
 Conduite
 
-Deux ou quatre roues motrices, blocages de différentiel et frein de parc sont entre vos mains, et la transmission force quand les deux ponts se contrarient dans un virage serré. Une direction usée prend du jeu, tire d'un côté et fait flotter les roues avant. Le tableau de bord RMS affiche les jauges de température et de puissance, les voyants de la machine et un ordinateur de bord avec consommation, surface travaillée et masse.
+Deux ou quatre roues motrices, blocages de différentiel et frein de parking sont entre vos mains, et la transmission force quand les deux ponts se contrarient dans un virage serré. Une direction usée prend du jeu, tire d'un côté et fait flotter les roues avant. Le tableau de bord RMS affiche les jauges de température et de puissance, les voyants de la machine et un ordinateur de bord avec consommation, surface travaillée et masse.
 
 Acheter, revendre et louer
 
@@ -146,7 +146,7 @@ Les ouvriers, y compris les chauffeurs d'AutoDrive et de Courseplay, ralentissen
 
 Compatibilité
 
-Enhanced Vehicle, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting et Red Tape.
+CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting et Red Tape.
 
 Catégorie Entretien du magasin
 
@@ -161,7 +161,7 @@ Huiles moteur, de transmission et hydrauliques et liquides de refroidissement Mo
 
 Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog Version 1.0.0.0-rc.1 :
+Changelog Version 1.0.0.0-beta.6 :
 
 Mod for Farming Simulator
 

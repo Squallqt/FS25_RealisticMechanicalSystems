@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Humo de escape"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Establece si el humo del escape sigue el estado real del motor: negro si falta aire, azul si quema aceite, blanco si sale combustible sin quemar, más denso bajo carga. Las máquinas antiguas echan mucho más humo que las modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestión del 4x4 y del bloqueo de diferencial"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Establece si el eje delantero y los bloqueos de diferencial de los tractores se controlan a mano. Esta opción sustituye la gestión de diferenciales de Enhanced Vehicle: para devolvérsela, desactiva la opción y reactiva los diferenciales en su menú."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Establece si el eje delantero y los bloqueos de diferencial de los tractores se controlan a mano."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Freno de estacionamiento"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Establece si las máquinas seguidas tienen freno de estacionamiento: automático en las recientes con transmisión CVT o Powershift, con su tecla en las demás. Esta opción sustituye el freno de estacionamiento de Enhanced Vehicle: para devolvérselo, desactiva la opción y reactiva su freno de estacionamiento en su menú."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Establece si las máquinas seguidas tienen freno de estacionamiento: automático en las recientes con transmisión CVT o Powershift, con su tecla en las demás."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Taller"/>
         <text name="rms_garage_tab_summary" text="Resumen"/>

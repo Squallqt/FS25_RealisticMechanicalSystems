@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="可见尾气"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="设置可见尾气是否随发动机实际状态变化：缺气时为黑色，烧机油时为蓝色，燃油未燃烧就排出时为白色，负荷增大时更浓。旧机器的可见尾气远多于现代机器。"/>
         <text name="rms_drivetrainEnabled_label" text="四轮驱动与差速锁管理"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="设置是否手动控制拖拉机的驱动前桥和差速锁。此选项取代Enhanced Vehicle的差速器控制；如需交还，关闭此选项，再在其菜单中重新启用差速器。"/>
+        <text name="rms_drivetrainEnabled_tooltip" text="设置是否手动控制拖拉机的驱动前桥和差速锁。"/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="停车制动"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="设置受管理的机器是否有停车制动：配备CVT或Powershift变速箱的新型机器自动控制，其他机器使用专用按键。此选项取代Enhanced Vehicle的停车制动；如需交还，关闭此选项，再在其菜单中重新启用停车制动。"/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="设置受管理的机器是否有停车制动：配备CVT或Powershift变速箱的新型机器自动控制，其他机器使用专用按键。"/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="维修车间"/>
         <text name="rms_garage_tab_summary" text="概览"/>

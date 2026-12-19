@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Eksosrøyk"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Angir hvorvidt eksosrøyken følger motorens faktiske tilstand: svart ved luftmangel, blå når den brenner olje, hvit når drivstoff slipper ut uforbrent, tettere under belastning. Gamle maskiner ryker langt mer enn moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring av firehjulstrekk og differensialsperre"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Angir hvorvidt traktorers foraksel og differensialsperrer styres manuelt. Innstillingen erstatter differensialstyringen i Enhanced Vehicle: slå av innstillingen og slå differensialene på igjen i menyen der for å gi styringen tilbake."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Angir hvorvidt traktorers foraksel og differensialsperrer styres manuelt."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkeringsbrems"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Bestemmer om fulgte maskiner har parkeringsbrems: automatisk på nyere med CVT- eller Powershift-transmisjon, med egen tast på de øvrige. Innstillingen erstatter parkeringsbremsen i Enhanced Vehicle: slå av innstillingen og slå på parkeringsbremsen dens igjen i menyen dens for å gi den tilbake."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Bestemmer om fulgte maskiner har parkeringsbrems: automatisk på nyere med CVT- eller Powershift-transmisjon, med egen tast på de øvrige."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Verksted"/>
         <text name="rms_garage_tab_summary" text="Oversikt"/>

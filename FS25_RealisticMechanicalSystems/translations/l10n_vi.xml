@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Xác định xem khói xả có theo tình trạng thực của động cơ hay không: đen khi thiếu không khí, xanh khi đốt dầu, trắng khi nhiên liệu thoát ra chưa cháy, đặc hơn khi chịu tải. Máy cũ thải nhiều khói hơn hẳn máy hiện đại."/>
         <text name="rms_drivetrainEnabled_label" text="Quản lý 4WD và khóa vi sai"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Xác định xem cầu trước và khóa vi sai trên máy kéo có được điều khiển thủ công hay không. Tùy chọn này thay thế điều khiển vi sai của Enhanced Vehicle: để trả lại, hãy tắt tùy chọn rồi bật lại vi sai trong menu của mod đó."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Xác định xem cầu trước và khóa vi sai trên máy kéo có được điều khiển thủ công hay không."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Phanh đỗ"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Xác định xem các máy được theo dõi có phanh đỗ hay không: tự động trên máy đời mới dùng hộp số CVT hoặc Powershift, dùng phím riêng trên máy khác. Tùy chọn thay thế phanh đỗ của Enhanced Vehicle: để trả lại, hãy tắt tùy chọn rồi bật lại phanh đỗ trong menu của mod đó."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Xác định xem các máy được theo dõi có phanh đỗ hay không: tự động trên máy đời mới dùng hộp số CVT hoặc Powershift, dùng phím riêng trên máy khác."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Xưởng"/>
         <text name="rms_garage_tab_summary" text="Tổng quan"/>

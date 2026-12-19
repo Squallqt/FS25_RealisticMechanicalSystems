@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="排気煙をエンジンの実際の状態に合わせるか設定します。空気不足では黒、オイルが燃えると青、未燃焼の燃料が出ると白になり、負荷がかかると濃くなります。古い機械は新しい機械よりはるかに多く煙を出します。"/>
         <text name="rms_drivetrainEnabled_label" text="4駆・デフロック管理"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="トラクターの前輪駆動とデフロックを手動で操作するか設定します。Enhanced Vehicleのデフ管理を置き換えます。管理を戻すには、この設定を無効にしてから同MODのメニューでデフを再び有効にします。"/>
+        <text name="rms_drivetrainEnabled_tooltip" text="トラクターの前輪駆動とデフロックを手動で操作するか設定します。"/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="駐車ブレーキ"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="管理対象の車両に駐車ブレーキを付けるか設定します。新しいCVT・Powershift車は自動、他は専用キーで操作します。Enhanced Vehicleの駐車ブレーキを置き換えます。戻すにはこの設定を無効にし、同MODのメニューで駐車ブレーキを再び有効にします。"/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="管理対象の車両に駐車ブレーキを付けるか設定します。新しいCVT・Powershift車は自動、他は専用キーで操作します。"/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="ワークショップ"/>
         <text name="rms_garage_tab_summary" text="概要"/>

@@ -863,11 +863,6 @@ end
 
 FSBaseMission.onStartMission = Utils.prependedFunction(FSBaseMission.onStartMission, RMS_Main.onStartMission)
 VehicleSystem.save = Utils.prependedFunction(VehicleSystem.save, RMS_Config.saveToXMLFile)
-Mission00.loadMission00Finished = Utils.appendedFunction(Mission00.loadMission00Finished, function()
-    if g_currentMission:getIsServer() then
-        RMS_Drivetrain.claimFromOtherMod()
-    end
-end)
 FSBaseMission.sendInitialClientState = Utils.appendedFunction(FSBaseMission.sendInitialClientState, function(_, connection, user)
     connection:sendEvent(RMS_SettingsSyncEvent.new())
     RMS_WelcomeEvent.sendToClient(connection, user)

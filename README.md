@@ -5,7 +5,7 @@
 
 In-depth vehicle wear, failure, diagnostics, maintenance, and repair system for Farming Simulator 25.
 
-[![Version](https://img.shields.io/badge/version-1.0.0.0--beta.5-blue.svg)](#)
+[![Version](https://img.shields.io/badge/version-1.0.0.0--beta.6-blue.svg)](#)
 [![FS25](https://img.shields.io/badge/FS25-compatible-green.svg)](https://farming-simulator.com/)
 ![Multiplayer](https://img.shields.io/badge/multiplayer-supported-success.svg)
 ![Languages](https://img.shields.io/badge/languages-27-blue.svg)
@@ -266,8 +266,6 @@ Tractors and other field machines get the drivetrain controls their axles allow;
 - **Trip meter** (`Left Alt + 4`): a short press switches the speedometer line between `ODO` and `TRIP`; hold it one second on `TRIP` to reset the trip meter. It is saved with the machine.
 - **Fuel consumption**: under the speedometer, what the engine burns now, then its average per hour and per hectare worked since the last trip meter reset. Hectares count only while an implement works.
 
-With Enhanced Vehicle installed, RMS drives the drivetrain, the parking brake and the odometer: it turns off Enhanced Vehicle's differential, parking brake and odometer functions, and Enhanced Vehicle keeps its guidance and hitch controls. To hand the differentials or the parking brake back, turn off the matching RMS setting, then turn the function back on in the Enhanced Vehicle menu.
-
 ## Electrical System
 
 Every machine has the battery, the alternator and the starter of its size and its age: an 80 hp tractor of 1985 carries 120 Ah and a 50 A alternator, a 300 hp tractor of 2018 carries 210 Ah and 220 A. There is nothing to set.
@@ -362,7 +360,6 @@ An electric machine is tracked like any other, with the parts it really has: an 
 
 ## Compatibility with Other Mods
 
-- **Enhanced Vehicle**: RMS drives the drivetrain, the parking brake and the odometer, and turns off Enhanced Vehicle's own; its other functions stay (see Drivetrain and Parking Brake).
 - **CVT Addon**: the mod keeps the wear of its gearbox, which RMS shows as a CVT Addon breakdown. A repair or an overhaul of the transmission puts it back as new; the overhaul adds the price of that breakdown. A `Quick Fix` is not offered for it: the mod drives its own warnings and limp mode from that wear, which a quick fix leaves in place.
 - **Extended Leasing**: the wash is billed once, and the deposit refund shows in the return window.
 - **AutoDrive** and **Courseplay**: their drivers slow down on an overload like the game's helpers, and a breakdown that stops the machine stops them too. A Courseplay driver pushing against an obstacle without moving stops like the game's helpers; AutoDrive keeps its own way out.

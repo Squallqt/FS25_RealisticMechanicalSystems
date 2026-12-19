@@ -242,7 +242,6 @@ function RMS_SettingsSection.applyChanges()
     end
     if changed.DRIVETRAIN then
         RMS_Drivetrain.refreshAllParkBrakePedals()
-        RMS_Drivetrain.claimFromOtherMod()
     end
     if isShared then
         RMS_SettingsSyncEvent.share()

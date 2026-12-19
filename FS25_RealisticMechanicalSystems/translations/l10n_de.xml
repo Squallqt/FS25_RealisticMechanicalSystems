@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Abgasrauch"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Legt fest, ob die Abgasfahne dem tatsächlichen Motorzustand folgt: schwarz bei Luftmangel, blau beim Verbrennen von Öl, weiß bei unverbrannt austretendem Kraftstoff, dichter unter Last. Alte Maschinen rauchen viel stärker als moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Verwaltung von Allrad und Differentialsperre"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Legt fest, ob Vorderachse und Differentialsperren von Traktoren von Hand bedient werden. Die Option ersetzt die Differentialverwaltung von Enhanced Vehicle: Um sie zurückzugeben, deaktiviere die Option und aktiviere die Differentiale wieder in dessen Menü."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Legt fest, ob Vorderachse und Differentialsperren von Traktoren von Hand bedient werden."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Feststellbremse"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Legt fest, ob betreute Maschinen eine Feststellbremse haben: automatisch bei neueren mit CVT- oder Powershift-Getriebe, per Taste bei den übrigen. Die Option ersetzt die Feststellbremse von Enhanced Vehicle: Um sie zurückzugeben, deaktiviere die Option und aktiviere seine Feststellbremse wieder in dessen Menü."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Legt fest, ob betreute Maschinen eine Feststellbremse haben: automatisch bei neueren mit CVT- oder Powershift-Getriebe, per Taste bei den übrigen."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Werkstatt"/>
         <text name="rms_garage_tab_summary" text="Übersicht"/>

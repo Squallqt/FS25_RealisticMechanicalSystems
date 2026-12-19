@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="배기 연기가 실제 엔진 상태를 따를지 설정합니다. 공기가 부족하면 검은색, 오일이 타면 파란색, 연료가 타지 않고 나오면 흰색이며 부하가 걸리면 더 진해집니다. 오래된 기계는 최신 기계보다 훨씬 많은 연기를 냅니다."/>
         <text name="rms_drivetrainEnabled_label" text="4WD / 차동 잠금 관리"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="트랙터의 전륜축과 차동 잠금을 수동으로 조작할지 설정합니다. 이 옵션은 Enhanced Vehicle의 차동 제어를 대체합니다. 제어를 돌려주려면 이 옵션을 끈 뒤 해당 모드의 메뉴에서 차동 기능을 다시 켜십시오."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="트랙터의 전륜축과 차동 잠금을 수동으로 조작할지 설정합니다."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="주차 브레이크"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="관리 대상 기계에 주차 브레이크를 적용할지 설정합니다. 최신 CVT 또는 Powershift 기계는 자동, 나머지는 전용 키로 조작합니다. Enhanced Vehicle의 주차 브레이크를 대체합니다. 돌려주려면 이 옵션을 끈 뒤 해당 모드 메뉴에서 주차 브레이크를 다시 켜십시오."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="관리 대상 기계에 주차 브레이크를 적용할지 설정합니다. 최신 CVT 또는 Powershift 기계는 자동, 나머지는 전용 키로 조작합니다."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="정비소"/>
         <text name="rms_garage_tab_summary" text="요약"/>

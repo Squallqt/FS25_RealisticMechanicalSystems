@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Mengatur apakah asap knalpot mengikuti kondisi mesin sebenarnya: hitam saat kekurangan udara, biru saat membakar oli, putih saat bahan bakar keluar tanpa terbakar, lebih pekat saat terbebani. Mesin tua jauh lebih berasap daripada mesin modern."/>
         <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Kunci Diferensial"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Mengatur apakah gandar depan dan pengunci diferensial traktor dikendalikan manual. Opsi ini menggantikan kontrol diferensial Enhanced Vehicle: untuk mengembalikannya, matikan opsi ini lalu aktifkan kembali diferensial di menunya."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Mengatur apakah gandar depan dan pengunci diferensial traktor dikendalikan manual."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Rem Parkir"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Mengatur apakah kendaraan yang dipantau memiliki rem parkir: otomatis pada yang baru bertransmisi CVT atau Powershift, dengan tombol tersendiri pada lainnya. Opsi ini menggantikan rem parkir Enhanced Vehicle: untuk mengembalikannya, matikan opsi ini lalu aktifkan kembali rem parkirnya di menunya."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Mengatur apakah kendaraan yang dipantau memiliki rem parkir: otomatis pada yang baru bertransmisi CVT atau Powershift, dengan tombol tersendiri pada lainnya."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Bengkel"/>
         <text name="rms_garage_tab_summary" text="Ringkasan"/>

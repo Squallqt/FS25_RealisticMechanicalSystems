@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Egzoz Dumanı"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Egzoz dumanının motorun gerçek durumunu izleyip izlemeyeceğini belirler: hava eksikliğinde siyah, yağ yakarken mavi, yakıt yanmadan çıkarken beyaz, yük altında daha yoğun. Eski makineler modern olanlardan çok daha fazla duman çıkarır."/>
         <text name="rms_drivetrainEnabled_label" text="4WD ve Diferansiyel Kilidi Yönetimi"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Traktörlerin ön aksı ve diferansiyel kilitlerinin elle kontrol edilip edilmeyeceğini belirler. Bu seçenek Enhanced Vehicle'ın diferansiyel yönetiminin yerini alır: geri vermek için seçeneği kapat, ardından onun menüsünde diferansiyelleri yeniden aç."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Traktörlerin ön aksı ve diferansiyel kilitlerinin elle kontrol edilip edilmeyeceğini belirler."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="El Freni"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="İzlenen makinelerde el freni olup olmayacağını belirler: CVT veya Powershift şanzımanlı yenilerde otomatik, diğerlerinde kendi tuşuyla. Seçenek Enhanced Vehicle'ın el freninin yerini alır: geri vermek için seçeneği kapat, ardından onun menüsünde el frenini yeniden aç."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="İzlenen makinelerde el freni olup olmayacağını belirler: CVT veya Powershift şanzımanlı yenilerde otomatik, diğerlerinde kendi tuşuyla."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Atölye"/>
         <text name="rms_garage_tab_summary" text="Özet"/>

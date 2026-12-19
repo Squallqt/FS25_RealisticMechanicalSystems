@@ -55,7 +55,6 @@ local function applySettings(event)
     end
     RealisticMechanicalSystems.finishInstantServices()
     RMS_Drivetrain.refreshAllParkBrakePedals()
-    RMS_Drivetrain.claimFromOtherMod()
     RMS_Main:forceWorkshopUpdate(true)
 end
 

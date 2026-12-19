@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Uitlaatrook"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Bepaalt of de uitlaatrook de werkelijke motorconditie volgt: zwart bij luchtgebrek, blauw bij olieverbranding, wit bij onverbrande brandstof, dikker onder belasting. Oude machines roken veel meer dan moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Beheer van vierwielaandrijving en differentieelslot"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Bepaalt of de vooras en differentieelsloten van tractoren met de hand worden bediend. Deze optie vervangt de differentieelbesturing van Enhanced Vehicle: schakel de optie uit en de differentiëlen weer in via zijn menu om de besturing terug te geven."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Bepaalt of de vooras en differentieelsloten van tractoren met de hand worden bediend."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkeerrem"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Bepaalt of gevolgde machines een parkeerrem hebben: automatisch op recente met CVT- of Powershift-transmissie, met een eigen toets op de overige. De optie vervangt de parkeerrem van Enhanced Vehicle: schakel de optie uit en zijn parkeerrem weer in via zijn menu om die terug te geven."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Bepaalt of gevolgde machines een parkeerrem hebben: automatisch op recente met CVT- of Powershift-transmissie, met een eigen toets op de overige."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Werkplaats"/>
         <text name="rms_garage_tab_summary" text="Overzicht"/>

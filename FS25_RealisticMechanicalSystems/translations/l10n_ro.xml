@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Fum de eșapament"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilește dacă fumul de evacuare urmează starea reală a motorului: negru când lipsește aerul, albastru când arde ulei, alb când iese combustibil nears, mai dens sub sarcină. Utilajele vechi scot mult mai mult fum decât cele moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestionarea 4x4 și a blocării diferențialului"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Stabilește dacă puntea față și blocările diferențialului tractoarelor se comandă manual. Opțiunea înlocuiește gestionarea diferențialelor din Enhanced Vehicle: pentru a o reda, dezactivează opțiunea și reactivează diferențialele în meniul acestuia."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Stabilește dacă puntea față și blocările diferențialului tractoarelor se comandă manual."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Frână de parcare"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Stabilește dacă utilajele urmărite au frână de parcare: automată pe cele recente cu transmisie CVT sau Powershift, cu tastă proprie pe celelalte. Opțiunea înlocuiește frâna de parcare din Enhanced Vehicle: pentru a o reda, dezactivează opțiunea și reactivează frâna de parcare în meniul acestuia."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Stabilește dacă utilajele urmărite au frână de parcare: automată pe cele recente cu transmisie CVT sau Powershift, cu tastă proprie pe celelalte."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Atelier"/>
         <text name="rms_garage_tab_summary" text="Sinteză"/>

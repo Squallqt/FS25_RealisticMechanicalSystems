@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Meghatározza, hogy a kipufogófüst kövesse-e a motor valós állapotát: levegőhiánynál fekete, olajégetésnél kék, elégetlen üzemanyagnál fehér, terhelés alatt sűrűbb. A régi gépek sokkal jobban füstölnek a moderneknél."/>
         <text name="rms_drivetrainEnabled_label" text="Az összkerékhajtás és a differenciálzár kezelése"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Meghatározza, hogy kézzel vezérelhetők-e a traktorok első hídjai és differenciálzárai. Az opció átveszi az Enhanced Vehicle differenciálkezelését: visszaadáshoz kapcsold ki az opciót, majd a menüjében kapcsold vissza a differenciálokat."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Meghatározza, hogy kézzel vezérelhetők-e a traktorok első hídjai és differenciálzárai."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Rögzítőfék"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Meghatározza, hogy a követett gépeknek van-e rögzítőféke: automatikus a CVT- vagy Powershift-váltós újabbakon, saját gombbal a többin. Ez a beállítás az Enhanced Vehicle rögzítőfékét váltja ki: hogy visszaadd neki, kapcsold ki a beállítást, majd a saját menüjében kapcsold vissza a rögzítőfékét."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Meghatározza, hogy a követett gépeknek van-e rögzítőféke: automatikus a CVT- vagy Powershift-váltós újabbakon, saját gombbal a többin."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Műhely"/>
         <text name="rms_garage_tab_summary" text="Összegzés"/>

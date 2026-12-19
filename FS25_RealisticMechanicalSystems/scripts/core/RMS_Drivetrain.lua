@@ -32,28 +32,6 @@ local function getConfig()
     return RMS_Config.DRIVETRAIN
 end
 
----Asks the other drivetrain mod to switch off the functions RMS drives
-function RMS_Drivetrain.claimFromOtherMod()
-    if not g_modIsLoaded["FS25_EnhancedVehicle"] then
-        return
-    end
-
-    local otherMod = FS25_EnhancedVehicle.FS25_EnhancedVehicle
-    if otherMod == nil or otherMod.functionEnable == nil then
-        return
-    end
-
-    if getConfig().ENABLED and otherMod:functionStatus("differential") then
-        otherMod:functionEnable("differential", false)
-    end
-    if getConfig().PARKBRAKE_ENABLED and otherMod:functionStatus("park") then
-        otherMod:functionEnable("park", false)
-    end
-    if otherMod:functionStatus("odometer") then
-        otherMod:functionEnable("odometer", false)
-    end
-end
-
 ---Returns what a table gives the first store category of an item it names
 -- @param table storeItem store item
 -- @param table values value by upper case category name

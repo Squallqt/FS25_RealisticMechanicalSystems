@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Pakokaasusavu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Määrittää, seuraako pakokaasusavu moottorin todellista kuntoa: mustaa ilman puuttuessa, sinistä öljyn palaessa, valkoista polttoaineen poistuessa palamatta, paksumpaa kuormitettuna. Vanhat koneet savuttavat paljon enemmän kuin nykyaikaiset."/>
         <text name="rms_drivetrainEnabled_label" text="Nelivedon ja tasauspyörästön lukon hallinta"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Määrittää, ohjataanko traktorien etuakselia ja tasauspyörästön lukkoja käsin. Asetus korvaa Enhanced Vehicle -modin tasauspyörästöjen hallinnan: palauta se poistamalla asetus käytöstä ja ottamalla tasauspyörästöt taas käyttöön sen valikossa."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Määrittää, ohjataanko traktorien etuakselia ja tasauspyörästön lukkoja käsin."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Seisontajarru"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Määrittää, onko seuratuissa koneissa seisontajarru: automaattinen uusissa CVT- tai Powershift-vaihteisissa, omalla näppäimellä muissa. Asetus korvaa Enhanced Vehicle -modin seisontajarrun: palauta se poistamalla asetus käytöstä ja ottamalla sen seisontajarru taas käyttöön sen valikossa."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Määrittää, onko seuratuissa koneissa seisontajarru: automaattinen uusissa CVT- tai Powershift-vaihteisissa, omalla näppäimellä muissa."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Korjaamo"/>
         <text name="rms_garage_tab_summary" text="Yhteenveto"/>

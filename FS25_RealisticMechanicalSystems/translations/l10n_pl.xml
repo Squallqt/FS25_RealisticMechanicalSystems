@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Określa, czy dym z wydechu odpowiada rzeczywistemu stanowi silnika: czarny przy braku powietrza, niebieski przy spalaniu oleju, biały przy wydostawaniu się niespalonego paliwa, gęstszy pod obciążeniem. Stare maszyny dymią znacznie bardziej niż nowoczesne."/>
         <text name="rms_drivetrainEnabled_label" text="Sterowanie 4WD i blokadą mechanizmu różnicowego"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Określa, czy przedni most i blokady mechanizmu różnicowego ciągników są sterowane ręcznie. Opcja zastępuje sterowanie mechanizmami różnicowymi w Enhanced Vehicle: aby je przywrócić, wyłącz opcję, a potem włącz mechanizmy różnicowe w jego menu."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Określa, czy przedni most i blokady mechanizmu różnicowego ciągników są sterowane ręcznie."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Hamulec postojowy"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Określa, czy śledzone maszyny mają hamulec postojowy: automatyczny w nowszych z przekładnią CVT lub Powershift, na osobnym klawiszu w pozostałych. Opcja zastępuje hamulec postojowy Enhanced Vehicle: aby go przywrócić, wyłącz opcję i włącz jego hamulec postojowy w jego menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Określa, czy śledzone maszyny mają hamulec postojowy: automatyczny w nowszych z przekładnią CVT lub Powershift, na osobnym klawiszu w pozostałych."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Warsztat"/>
         <text name="rms_garage_tab_summary" text="Podsumowanie"/>

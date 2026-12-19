@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Fumaça do escapamento"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Define se a fumaça do escapamento segue o estado real do motor: preta quando falta ar, azul quando queima óleo, branca quando o combustível sai sem queimar, mais densa sob carga. Máquinas antigas fumaçam muito mais que as modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestão do 4x4 e do bloqueio do diferencial"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Define se o eixo dianteiro e os bloqueios do diferencial dos tratores são controlados manualmente. Esta opção substitui a gestão de diferenciais do Enhanced Vehicle: para devolvê-la, desative a opção e reative os diferenciais no menu dele."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Define se o eixo dianteiro e os bloqueios do diferencial dos tratores são controlados manualmente."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Freio de estacionamento"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Define se as máquinas monitoradas têm freio de estacionamento: automático nas recentes com transmissão CVT ou Powershift, por tecla nas demais. Esta opção substitui o freio de estacionamento do Enhanced Vehicle: para devolvê-lo, desative a opção e reative o freio de estacionamento no menu dele."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Define se as máquinas monitoradas têm freio de estacionamento: automático nas recentes com transmissão CVT ou Powershift, por tecla nas demais."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Oficina"/>
         <text name="rms_garage_tab_summary" text="Resumo"/>

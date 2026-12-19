@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Exhaust Smoke"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Sets whether the exhaust smoke follows the real state of the engine: black when it lacks air, blue when it burns oil, white when fuel leaves unburnt, thicker under load. Older machines smoke far more than modern ones."/>
         <text name="rms_drivetrainEnabled_label" text="4WD and Differential Lock Management"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Sets whether the front axle and differential locks of tractors are controlled by hand. This option replaces the differential control of Enhanced Vehicle: to hand it back, turn this option off, then turn the differentials back on in its menu."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Sets whether the front axle and differential locks of tractors are controlled by hand."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parking Brake"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Sets whether tracked machines have a parking brake: automatic on recent ones with a CVT or Powershift transmission, on its own key binding on the others. This option replaces the parking brake of Enhanced Vehicle: to hand it back, turn this option off, then turn its parking brake back on in its menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Sets whether tracked machines have a parking brake: automatic on recent ones with a CVT or Powershift transmission, on its own key binding on the others."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Workshop"/>
         <text name="rms_garage_tab_summary" text="Summary"/>

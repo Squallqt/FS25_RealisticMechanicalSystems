@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Fumée d'échappement"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Détermine si la fumée d'échappement suit l'état réel du moteur : noire quand il manque d'air, bleue quand il brûle de l'huile, blanche quand du carburant part imbrûlé, plus épaisse sous l'effort. Les machines anciennes fument bien plus que les modernes."/>
         <text name="rms_drivetrainEnabled_label" text="Gestion des 4RM et du blocage de différentiel"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Détermine si le pont avant et les blocages de différentiel des tracteurs se commandent à la main. Cette option remplace la gestion des différentiels d'Enhanced Vehicle : pour la lui rendre, désactivez-la puis réactivez les différentiels dans son menu."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Détermine si le pont avant et les blocages de différentiel des tracteurs se commandent à la main."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Frein de stationnement"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Détermine si les machines suivies ont un frein de stationnement : automatique sur les récentes à transmission CVT ou Powershift, à sa touche sur les autres. Cette option remplace le frein de stationnement d'Enhanced Vehicle : pour le lui rendre, désactivez-la puis réactivez son frein de stationnement dans son menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Détermine si les machines suivies ont un frein de stationnement : automatique sur les récentes à transmission CVT ou Powershift, à sa touche sur les autres."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Atelier"/>
         <text name="rms_garage_tab_summary" text="Synthèse"/>

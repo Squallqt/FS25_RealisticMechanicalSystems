@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo di scarico"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilisce se il fumo di scarico segue lo stato reale del motore: nero quando manca aria, blu quando brucia olio, bianco quando esce carburante incombusto, più denso sotto sforzo. Le macchine vecchie fumano molto più di quelle moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestione della trazione integrale e del blocco del differenziale"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Stabilisce se l'assale anteriore e i bloccaggi del differenziale dei trattori si comandano a mano. L'opzione sostituisce la gestione dei differenziali di Enhanced Vehicle: per restituirgliela, disattiva l'opzione e riattiva i differenziali nel suo menu."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Stabilisce se l'assale anteriore e i bloccaggi del differenziale dei trattori si comandano a mano."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Freno di stazionamento"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Stabilisce se le macchine seguite hanno un freno di stazionamento: automatico su quelle recenti con cambio CVT o Powershift, con il suo tasto sulle altre. L'opzione sostituisce il freno di stazionamento di Enhanced Vehicle: per restituirglielo, disattiva l'opzione e riattiva il suo freno di stazionamento nel suo menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Stabilisce se le macchine seguite hanno un freno di stazionamento: automatico su quelle recenti con cambio CVT o Powershift, con il suo tasto sulle altre."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Officina"/>
         <text name="rms_garage_tab_summary" text="Riepilogo"/>

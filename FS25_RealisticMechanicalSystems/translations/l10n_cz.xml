@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Určuje, zda kouř z výfuku odpovídá skutečnému stavu motoru: černý při nedostatku vzduchu, modrý při spalování oleje, bílý při úniku nespáleného paliva, hustší při zatížení. Staré stroje kouří mnohem více než moderní."/>
         <text name="rms_drivetrainEnabled_label" text="Správa 4x4 a uzávěrky diferenciálu"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Určuje, zda se přední náprava a uzávěrky diferenciálu traktorů ovládají ručně. Tato možnost nahrazuje správu diferenciálů v Enhanced Vehicle: chceš-li ji vrátit, vypni tuto možnost a pak znovu zapni diferenciály v jeho menu."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Určuje, zda se přední náprava a uzávěrky diferenciálu traktorů ovládají ručně."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkovací brzda"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Určuje, zda mají sledované stroje parkovací brzdu: automatickou u novějších s převodovkou CVT nebo Powershift, ovládanou klávesou u ostatních. Tato možnost nahrazuje brzdu v Enhanced Vehicle: chceš-li ji vrátit, vypni tuto možnost a znovu zapni parkovací brzdu v jeho menu."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Určuje, zda mají sledované stroje parkovací brzdu: automatickou u novějších s převodovkou CVT nebo Powershift, ovládanou klávesou u ostatních."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Dílna"/>
         <text name="rms_garage_tab_summary" text="Přehled"/>

@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Avgasrök"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Avgör huruvida avgasröken följer motorns verkliga skick: svart vid luftbrist, blå när olja bränns, vit när bränsle kommer ut oförbränt, tätare under belastning. Gamla maskiner ryker mycket mer än moderna."/>
         <text name="rms_drivetrainEnabled_label" text="Hantering av fyrhjulsdrift och differentialspärr"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Avgör huruvida traktorers framaxel och differentialspärrar styrs manuellt. Inställningen ersätter differentialstyrningen i Enhanced Vehicle: slå av inställningen och slå sedan på differentialerna igen i dess meny för att lämna tillbaka styrningen."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Avgör huruvida traktorers framaxel och differentialspärrar styrs manuellt."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Parkeringsbroms"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Avgör huruvida följda maskiner har parkeringsbroms: automatisk på nyare med CVT- eller Powershift-transmission, med egen tangent på de övriga. Inställningen ersätter parkeringsbromsen i Enhanced Vehicle: slå av inställningen och slå på dess parkeringsbroms igen i dess meny för att lämna tillbaka den."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Avgör huruvida följda maskiner har parkeringsbroms: automatisk på nyare med CVT- eller Powershift-transmission, med egen tangent på de övriga."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Verkstad"/>
         <text name="rms_garage_tab_summary" text="Översikt"/>

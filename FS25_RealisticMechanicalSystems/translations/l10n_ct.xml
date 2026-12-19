@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="排氣煙霧"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="設定排氣煙霧是否隨發動機實際狀態變化：缺氣時為黑色，燒機油時為藍色，燃油未燃燒就排出時為白色，負荷增大時更濃。舊機器的煙霧遠多於現代機器。"/>
         <text name="rms_drivetrainEnabled_label" text="四輪驅動與差速鎖管理"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="設定是否手動控制拖拉機的驅動前軸和差速鎖。此選項取代Enhanced Vehicle的差速器控制；如需交還，關閉此選項，再在其選單中重新啟用差速器。"/>
+        <text name="rms_drivetrainEnabled_tooltip" text="設定是否手動控制拖拉機的驅動前軸和差速鎖。"/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="駐車煞車"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="設定受管理的機器是否有駐車煞車：配備CVT或Powershift變速箱的新型機器自動控制，其他機器使用專用按鍵。此選項取代Enhanced Vehicle的駐車煞車；如需交還，關閉此選項，再在其選單中重新啟用駐車煞車。"/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="設定受管理的機器是否有駐車煞車：配備CVT或Powershift變速箱的新型機器自動控制，其他機器使用專用按鍵。"/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="維修廠"/>
         <text name="rms_garage_tab_summary" text="概覽"/>

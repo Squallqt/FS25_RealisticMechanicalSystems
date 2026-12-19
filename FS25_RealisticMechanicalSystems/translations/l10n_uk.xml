@@ -67,9 +67,9 @@
         <text name="rms_exhaustSmokeEnabled_label" text="Вихлопний дим"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Визначає, чи відповідає вихлопний дим фактичному стану двигуна: чорний за браку повітря, синій при спалюванні оливи, білий при виході незгорілого палива, густіший під навантаженням. Стара техніка димить значно більше за сучасну."/>
         <text name="rms_drivetrainEnabled_label" text="Керування 4WD і блокуванням диференціала"/>
-        <text name="rms_drivetrainEnabled_tooltip" text="Визначає, чи керуються передній міст і блокування диференціалів тракторів вручну. Опція замінює керування диференціалами Enhanced Vehicle: щоб повернути його, вимкніть опцію, а потім знову ввімкніть диференціали в його меню."/>
+        <text name="rms_drivetrainEnabled_tooltip" text="Визначає, чи керуються передній міст і блокування диференціалів тракторів вручну."/>
         <text name="rms_drivetrainParkBrakeEnabled_label" text="Стоянкове гальмо"/>
-        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Визначає, чи мають відстежувані машини стоянкове гальмо: автоматичне в нових із CVT або Powershift, з окремою клавішею в інших. Налаштування замінює стоянкове гальмо Enhanced Vehicle: щоб повернути його, вимкніть налаштування та знову ввімкніть його стоянкове гальмо в його меню."/>
+        <text name="rms_drivetrainParkBrakeEnabled_tooltip" text="Визначає, чи мають відстежувані машини стоянкове гальмо: автоматичне в нових із CVT або Powershift, з окремою клавішею в інших."/>
         <!-- Workshop -->
         <text name="rms_garage_header_title" text="Майстерня"/>
         <text name="rms_garage_tab_summary" text="Зведення"/>
