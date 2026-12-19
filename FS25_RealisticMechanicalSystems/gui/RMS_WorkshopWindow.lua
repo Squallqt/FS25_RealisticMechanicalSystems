@@ -90,9 +90,6 @@ end
 ---
 function RMS_WorkshopWindow:onClose()
     g_messageCenter:unsubscribeAll(self)
-    for _, page in ipairs(self.pages) do
-        page:setVehicle(nil, nil)
-    end
     for _, moneyType in ipairs({ MoneyType.VEHICLE_RUNNING_COSTS, MoneyType.SHOP_VEHICLE_BUY, MoneyType.SHOP_VEHICLE_SELL }) do
         g_currentMission:showMoneyChange(moneyType)
     end
@@ -115,11 +112,13 @@ function RMS_WorkshopWindow:update(dt)
     end
 end
 
----Updates the order which received a server stock reply
+---Updates the order which received a server stock reply, dropped once the dialog is closed
 -- @param integer requestId id of the stock check
 -- @param table shortages liters missing by circuit
 function RMS_WorkshopWindow:onStockQuote(requestId, shortages)
-    self.pages[RMS_WorkshopWindow.TAB.INTERVENTIONS]:onStockQuote(requestId, shortages)
+    if self.isOpen then
+        self.pages[RMS_WorkshopWindow.TAB.INTERVENTIONS]:onStockQuote(requestId, shortages)
+    end
 end
 
 ---Writes the workshop state into the header and every page
