@@ -573,8 +573,9 @@ end
 local function getOutdoorWearRate(vehicle)
     local C = RMS_Config.MACHINE
     local class = C.RESALE.PROFILE_CLASSES[RMS_Fluids.getProfileName(vehicle)]
+    local isHarvester = class == "COMBINE" or class == "FORAGE_HARVESTER" or class == "ROOT_HARVESTER"
     local hoursPerYear = 12 * g_currentMission.environment.daysPerPeriod * 24
-    return C.OUTDOOR_LIFE_SHARE_PER_YEAR[class == "COMBINE" and "COMBINE" or "TRACTOR"] / hoursPerYear * C.LIFE_METER_HOURS
+    return C.OUTDOOR_LIFE_SHARE_PER_YEAR[isHarvester and "COMBINE" or "TRACTOR"] / hoursPerYear * C.LIFE_METER_HOURS
         * g_currentMission:getEffectiveTimeScale()
 end
 

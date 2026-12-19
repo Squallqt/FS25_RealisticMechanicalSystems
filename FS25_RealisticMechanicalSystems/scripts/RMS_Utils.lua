@@ -2932,12 +2932,10 @@ function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
     local C = RMS_Config.MACHINE.RESALE
     local categoryName = RMS_Fluids.getStoreCategory(storeItem)
     local profileName = RMS_Fluids.CATEGORY_PROFILES[categoryName]
-    local class = C.CLASSES[C.PROFILE_CLASSES[profileName]
-        or power < C.TRACTOR_MEDIUM_POWER and "TRACTOR_SMALL" or power <= C.TRACTOR_LARGE_POWER and "TRACTOR_MEDIUM" or "TRACTOR_LARGE"]
+    local class = C.CLASSES[C.CATEGORY_CLASSES[categoryName] or C.PROFILE_CLASSES[profileName] or "TRACTOR"]
     -- the hour meter spends a whole life, shorter on a harvester
     local workHours = hours / RMS_Config.MACHINE.LIFE_METER_HOURS * (C.LIFE_HOURS[categoryName] or RMS_Config.MACHINE.MACHINE_LIFE_HOURS)
     local years = math.max(age, workHours / class.hoursPerYear)
-    local hoursPerYear = years > 0 and workHours / years or class.hoursPerYear
 
     -- the shop price of an old model already is a used one: it starts down the curve of its new equivalent
     local priceWhenNew, startYears = price, 0
@@ -2950,8 +2948,19 @@ function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
         end
     end
 
-    local root = math.max(class.c1 - class.c2 * math.sqrt(startYears + years) - class.c3 * math.sqrt(hoursPerYear), 0)
-    return math.min(priceWhenNew * root * root, price * C.NEW_SHARE)
+    -- the curve starts at one year, its hours averaged over the whole life
+    local startHours = startYears * class.hoursPerYear
+    local totalYears = math.max(startYears + years, 1)
+    local hoursPerYear = (startHours + workHours) / totalYears
+    local root = math.max(class.c1 - class.c2 * math.sqrt(totalYears) - class.c3 * math.sqrt(hoursPerYear), 0)
+    local share = root * root
+    if class.lateLoss ~= nil then
+        -- late hours cost more, until the end of a life
+        local lateHours = math.clamp(startHours + workHours, class.lateHours, class.lastHours)
+            - math.clamp(startHours, class.lateHours, class.lastHours)
+        share = share * math.exp(-class.lateLoss * lateHours)
+    end
+    return math.min(priceWhenNew * share, price * C.NEW_SHARE)
 end
 
 ---Returns the market value of a machine, its repairs taken off
