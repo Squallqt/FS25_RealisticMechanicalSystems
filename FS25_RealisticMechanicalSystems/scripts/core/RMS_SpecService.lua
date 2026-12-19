@@ -1774,48 +1774,27 @@ function RealisticMechanicalSystems:getServiceProgress()
     return progress
 end
 
----Tells whether another clock falls due first, sooner in hours or months and not later in the other
--- @param table reading clock reading
--- @param table other other clock reading
--- @return boolean isDueAfter true when the other falls due first
-local function getIsDueAfter(reading, other)
-    local hoursLeft, otherHoursLeft = reading.interval - reading.used, other.interval - other.used
-    local monthsLeft, otherMonthsLeft = reading.months - reading.monthsRun, other.months - other.monthsRun
-    return otherHoursLeft <= hoursLeft and otherMonthsLeft <= monthsLeft
-        and (otherHoursLeft < hoursLeft or otherMonthsLeft < monthsLeft)
-end
-
----Returns the next service to recommend: the clock falling due first, the furthest along when hours and months disagree
+---Returns the next service to recommend: the clock falling due first, with those due nearer it than the service after
 -- @return table? schedule clock reading and maintenance level, nil without a clock
 function RealisticMechanicalSystems:getServiceSchedule()
-    local readings, result = {}, nil
+    local readings, result, shortestInterval = {}, nil, math.huge
     local ranks = {STANDARD = 1, EXTENDED = 2, PREVENTIVE = 3}
+    -- hours count as months at the pace of the machine, endless before its first hour
+    local monthsPerHour = math.max(self.age, 1) / getRealOperatingHours(self)
     for _, clock in ipairs(self:getServiceClocks()) do
         local reading = self:readServiceClock(clock)
         reading.rank = ranks[clock.maintenanceLevel]
+        reading.monthsLeft = math.min(reading.months - reading.monthsRun, (reading.interval - reading.used) * monthsPerHour)
+        shortestInterval = math.min(shortestInterval, reading.months, reading.interval * monthsPerHour)
         table.insert(readings, reading)
-    end
-    for _, reading in ipairs(readings) do
-        local isBeaten = false
-        for _, other in ipairs(readings) do
-            isBeaten = isBeaten or getIsDueAfter(reading, other)
-        end
-        if not isBeaten and (result == nil or reading.progress > result.progress + 0.000001
-            or (math.abs(reading.progress - result.progress) <= 0.000001 and reading.rank > result.rank)) then
+        if result == nil or reading.monthsLeft < result.monthsLeft then
             result = reading
         end
     end
     if result == nil then return nil end
-    -- an oil due nearer this service than the next one, in hours or in months, is changed with it
-    local lightestHours, lightestMonths = math.huge, math.huge
-    for _, reading in ipairs(readings) do
-        lightestHours, lightestMonths = math.min(lightestHours, reading.interval), math.min(lightestMonths, reading.months)
-    end
-    local hoursLimit = math.max(result.interval - result.used, 0) + lightestHours / 2 + 0.000001
-    local monthsLimit = math.max(result.months - result.monthsRun, 0) + lightestMonths / 2
     local requiredRank = result.rank
     for _, reading in ipairs(readings) do
-        if reading.interval - reading.used <= hoursLimit or reading.months - reading.monthsRun <= monthsLimit then
+        if reading.monthsLeft < math.max(result.monthsLeft, 0) + shortestInterval / 2 then
             requiredRank = math.max(requiredRank, reading.rank)
         end
     end

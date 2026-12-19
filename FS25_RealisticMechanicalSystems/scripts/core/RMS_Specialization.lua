@@ -972,15 +972,37 @@ function RealisticMechanicalSystems.resetTripMeter(vehicle, noEventSend)
     RMS_TripResetEvent.sendEvent(vehicle, noEventSend)
 end
 
----Returns the hours an owner of a care runs a clock between services, and the hours of its interval
--- @param table clock service clock
+---Returns the hours an owner of a care runs a machine between two preventive maintenances
+-- @param table vehicle vehicle
 -- @param string care care of the owner
--- @return float period hours between services
--- @return float interval hours of an interval of the clock
-local function getOwnerServicePeriod(clock, care)
-    local C = RMS_Config.MACHINE
-    local interval = C.SERVICE_INTERVAL_HOURS * clock.intervalFactor
-    return C.USED_VEHICLE_HISTORY.OWNERS[care].serviceIntervals * interval, interval
+-- @return float period hours between them
+local function getPreventivePeriod(vehicle, care)
+    return RMS_Config.MACHINE.USED_VEHICLE_HISTORY.OWNERS[care].serviceIntervals
+        * vehicle:getMaintenanceLevelInterval(RealisticMechanicalSystems.MAINTENANCE_LEVELS.PREVENTIVE)
+end
+
+---Dates the last change of each fluid of a used machine, made by its owner at the first limit reached
+-- @param table vehicle vehicle
+-- @param string care care of the owner
+-- @param float hours operating hours
+-- @return float sinceService hours run since the newest change
+local function seedServiceClocks(vehicle, care, hours)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local serviceIntervals = RMS_Config.MACHINE.USED_VEHICLE_HISTORY.OWNERS[care].serviceIntervals
+    local months = math.max(vehicle.age, 1)
+    local hoursPerMonth = hours / months
+    local sinceService = hours
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        local _, interval = vehicle:getServiceClockHours(clock)
+        local period = math.min(clock.months, interval / hoursPerMonth) * serviceIntervals
+        -- whole services counted in the unit of each limit, a remainder of the months would round
+        local servicesDone = math.max(math.floor(hours / (interval * serviceIntervals)), math.floor(months / (clock.months * serviceIntervals)))
+        local monthsRun = math.max(months - servicesDone * period, 0)
+        spec[clock.progressKey] = monthsRun * hoursPerMonth / interval
+        spec.serviceCalendar[clock.key] = math.max(vehicle.age - math.floor(monthsRun), 0)
+        sinceService = math.min(sinceService, monthsRun * hoursPerMonth)
+    end
+    return sinceService
 end
 
 ---Returns the causes that wear a machine beyond the normal rate under an owner of a care
@@ -1121,18 +1143,7 @@ function RealisticMechanicalSystems.initializeUsedVehicle(vehicle, care, withBre
     local C = RMS_Config.MACHINE
     local hours = vehicle:getOperatingTime() / 3600000
 
-    local sinceService, preventivePeriod = hours, math.huge
-    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        local period, interval = getOwnerServicePeriod(clock, care)
-        local since = hours % period
-        spec[clock.progressKey] = since / interval
-        if clock.key == "engine" then
-            sinceService = since
-        end
-        if clock.maintenanceLevel == "PREVENTIVE" then
-            preventivePeriod = period
-        end
-    end
+    local sinceService, preventivePeriod = seedServiceClocks(vehicle, care, hours), getPreventivePeriod(vehicle, care)
 
     local parts, causes = {}, getHistoryCauses(vehicle, care)
     for systemId, systemParts in pairs(spec.systemParts) do
@@ -1209,12 +1220,7 @@ end
 -- @return table wear wear by part id
 local function getAverageMachineWear(vehicle, hours, care)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local preventivePeriod = math.huge
-    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        if clock.maintenanceLevel == "PREVENTIVE" then
-            preventivePeriod = getOwnerServicePeriod(clock, care)
-        end
-    end
+    local preventivePeriod = getPreventivePeriod(vehicle, care)
 
     local wear, causes = {}, getHistoryCauses(vehicle, care)
     for systemId, systemParts in pairs(spec.systemParts) do
