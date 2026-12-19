@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Usure"/>
         <text name="rms_fleet_wear_condition" text="État de la machine"/>
         <text name="rms_fleet_wear_working" text="Usure au travail"/>
-        <text name="rms_fleet_wear_after_greasing" text="Après graissage"/>
         <text name="rms_fleet_wear_normal" text="Usure normale"/>
-        <text name="rms_fleet_wear_extra" text="d’usure"/>
+        <text name="rms_fleet_wear_slightly_faster" text="S'use un peu plus vite"/>
+        <text name="rms_fleet_wear_faster" text="S'use %s× plus vite"/>
+        <text name="rms_fleet_wear_worn_out" text="Usé à fond"/>
         <text name="rms_fleet_wear_repair" text="Réparation à l'atelier, graissage compris"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Retour de la machine louée"/>

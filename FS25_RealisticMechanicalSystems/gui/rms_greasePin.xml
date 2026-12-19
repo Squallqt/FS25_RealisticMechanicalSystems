@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<texture>
+    <meta>
+        <filename>rms_greasePin.dds</filename>
+        <size width="1024" height="1024"/>
+    </meta>
+    <slices>
+        <slice id="back" uvs="8px 8px 626px 334px"/>
+        <slice id="glow" uvs="642px 8px 192px 128px"/>
+        <slice id="heat" uvs="8px 350px 192px 128px"/>
+        <slice id="beadsDone" uvs="208px 350px 32px 120px"/>
+        <slice id="beadsDue" uvs="248px 350px 32px 120px"/>
+        <slice id="beadsSoon" uvs="288px 350px 32px 120px"/>
+        <slice id="greaserDone" uvs="328px 350px 88px 120px"/>
+        <slice id="greaserDry" uvs="424px 350px 88px 120px"/>
+        <slice id="greaserDue" uvs="520px 350px 88px 120px"/>
+        <slice id="greaserLate" uvs="616px 350px 88px 120px"/>
+        <slice id="pin" uvs="8px 486px 574px 112px"/>
+        <slice id="dustLeft1" uvs="590px 486px 26px 76px"/>
+        <slice id="dustLeft2" uvs="624px 486px 26px 76px"/>
+        <slice id="dustLeft3" uvs="658px 486px 26px 76px"/>
+        <slice id="dustLeft4" uvs="692px 486px 26px 76px"/>
+        <slice id="dustLeft5" uvs="726px 486px 26px 76px"/>
+        <slice id="dustRight1" uvs="760px 486px 26px 76px"/>
+        <slice id="dustRight2" uvs="794px 486px 26px 76px"/>
+        <slice id="dustRight3" uvs="828px 486px 26px 76px"/>
+        <slice id="dustRight4" uvs="862px 486px 26px 76px"/>
+        <slice id="dustRight5" uvs="896px 486px 26px 76px"/>
+        <slice id="scratches1" uvs="8px 606px 378px 76px"/>
+        <slice id="scratches2" uvs="394px 606px 378px 76px"/>
+        <slice id="scratches3" uvs="8px 690px 378px 76px"/>
+        <slice id="scratches4" uvs="394px 690px 378px 76px"/>
+        <slice id="scratches5" uvs="8px 774px 378px 76px"/>
+        <slice id="scratches6" uvs="394px 774px 378px 76px"/>
+        <slice id="scratches7" uvs="8px 858px 378px 76px"/>
+        <slice id="scratches8" uvs="394px 858px 378px 76px"/>
+        <slice id="filmDone" uvs="8px 942px 378px 16px"/>
+        <slice id="filmDue" uvs="394px 942px 378px 16px"/>
+        <slice id="filmLate" uvs="780px 942px 180px 16px"/>
+        <slice id="filmSoon" uvs="8px 966px 378px 16px"/>
+        <slice id="greaserSoon" uvs="328px 350px 88px 120px"/>
+    </slices>
+</texture>

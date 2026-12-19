@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Desgaste"/>
         <text name="rms_fleet_wear_condition" text="Estado da máquina"/>
         <text name="rms_fleet_wear_working" text="Desgaste em trabalho"/>
-        <text name="rms_fleet_wear_after_greasing" text="Após a lubrificação"/>
         <text name="rms_fleet_wear_normal" text="Desgaste normal"/>
-        <text name="rms_fleet_wear_extra" text="de desgaste"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Gasta-se algo mais depressa"/>
+        <text name="rms_fleet_wear_faster" text="Gasta-se %s× mais depressa"/>
+        <text name="rms_fleet_wear_worn_out" text="Totalmente gasto"/>
         <text name="rms_fleet_wear_repair" text="Reparação na oficina, lubrificação incluída"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Devolução da máquina alugada"/>

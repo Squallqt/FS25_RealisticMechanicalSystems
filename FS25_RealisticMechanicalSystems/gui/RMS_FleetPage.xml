@@ -246,26 +246,37 @@
                                 <Text profile="rms_ringValue" id="wearValue" size="116px 40px" />
                                 <Text profile="rms_fleetWearConditionLabel" size="136px 18px" text="$l10n_rms_fleet_wear_condition" />
                             </BoxLayout>
-                            <GuiElement profile="rms_workshopBlock" position="20px -242px" size="289px 144px">
+                            <GuiElement profile="rms_workshopBlock" position="20px -242px" size="289px 227px">
                                 <Text profile="rms_workshopSectionTitle" size="289px 16px" text="$l10n_rms_fleet_wear_working" />
-                                <GuiElement profile="rms_workshopBlock" id="wearNormalReading" position="0px -24px" size="289px 38px">
+                                <GuiElement profile="rms_workshopBlock" position="0px -24px" size="289px 203px">
                                     <RoundCorner profile="rms_workshopSurfaceSoft" />
-                                    <Text profile="rms_fleetWearLabel" id="wearNormalStatus" position="12px 0px" size="151px 38px" />
-                                    <Text profile="rms_fleetWearNormalLabel" name="normalWear" position="171px 0px" size="106px 38px" text="$l10n_rms_fleet_wear_normal" />
-                                </GuiElement>
-                                <GuiElement profile="rms_workshopBlock" id="wearExtraReading" position="0px -24px" size="289px 120px" visible="false">
-                                    <RoundCorner profile="rms_workshopSurfaceSoft" />
-                                    <Text profile="rms_workshopRowLabel" position="12px -9px" size="265px 16px" textSize="12px" textBold="true" text="$l10n_rms_sheet_wear_lubrication" />
-                                    <Text profile="rms_fleetWearExtraValue" id="wearExtraValue" position="12px -25px" size="128px 32px" />
-                                    <Text profile="rms_fleetWearLabel" id="wearExtraLabel" position="147px -30px" size="130px 32px" text="$l10n_rms_fleet_wear_extra" />
-                                    <GuiElement profile="rms_workshopBlock" id="wearChart" position="12px -64px" size="265px 21px">
-                                        <Bitmap profile="rms_fleetWearBar" id="wearBaseBar" size="265px 6px" />
-                                        <Bitmap profile="rms_fleetWearBar" id="wearExtraBar" size="265px 6px" />
-                                        <Bitmap profile="rms_fleetWearBar" id="wearBarGuide" position="0px -6px" size="1px 9px" />
-                                        <Bitmap profile="rms_fleetWearNormalBar" id="wearNormalBar" position="0px -15px" size="265px 6px" />
+                                    <GuiElement profile="rms_workshopBlock" id="pinDrawing" size="289px 154.19px" clipping="true">
+                                        <Bitmap profile="rms_greasePinPart" size="289px 154.19px" imageSliceId="rms_GreasePin.back" />
+                                        <Bitmap profile="rms_greasePinPart" id="pinFilms[1]" position="57.25px -61.86px" size="174.51px 7.39px" imageSliceId="rms_GreasePin.filmDone" />
+                                        <Bitmap profile="rms_greasePinPart" id="pinFilms[2]" position="57.25px -104.34px" size="174.51px 7.39px" imageSliceId="rms_GreasePin.filmDone" />
+                                        <GuiElement profile="rms_workshopBlock" id="pinGlow" size="289px 154.19px">
+                                            <Bitmap profile="rms_greasePinPart" id="pinGlows[1]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.glow" />
+                                            <Bitmap profile="rms_greasePinPart" id="pinGlows[2]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.glow" />
+                                            <Bitmap profile="rms_greasePinPart" id="pinGlows[3]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.glow" />
+                                            <Bitmap profile="rms_greasePinPart" id="pinGlows[4]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.glow" />
+                                        </GuiElement>
+                                        <Bitmap profile="rms_greasePinPart" id="pinAxle" position="12px -60.94px" size="264.99px 51.71px" imageSliceId="rms_GreasePin.pin" />
+                                        <GuiElement profile="rms_workshopBlock" id="pinSurface" position="57.25px -69.25px" size="174.51px 35.09px" clipping="true">
+                                            <GuiElement profile="rms_workshopBlock" id="pinHeat" size="174.51px 35.09px">
+                                                <Bitmap profile="rms_greasePinPart" id="pinHeats[1]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.heat" />
+                                                <Bitmap profile="rms_greasePinPart" id="pinHeats[2]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.heat" />
+                                                <Bitmap profile="rms_greasePinPart" id="pinHeats[3]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.heat" />
+                                                <Bitmap profile="rms_greasePinPart" id="pinHeats[4]" size="91.41px 60.02px" imageSliceId="rms_GreasePin.heat" />
+                                            </GuiElement>
+                                            <Bitmap profile="rms_greasePinPart" id="pinScratches" size="174.51px 35.09px" imageSliceId="rms_GreasePin.scratches1" />
+                                        </GuiElement>
+                                        <Bitmap profile="rms_greasePinPart" id="pinBeads[1]" position="48.01px -59.09px" size="14.77px 55.4px" imageSliceId="rms_GreasePin.beadsDone" />
+                                        <Bitmap profile="rms_greasePinPart" id="pinBeads[2]" position="226.21px -59.09px" size="14.77px 55.4px" imageSliceId="rms_GreasePin.beadsDone" />
+                                        <Bitmap profile="rms_greasePinPart" id="pinDust[1]" position="46.17px -107.11px" size="12px 35.09px" imageSliceId="rms_GreasePin.dustLeft1" />
+                                        <Bitmap profile="rms_greasePinPart" id="pinDust[2]" position="230.83px -107.11px" size="12px 35.09px" imageSliceId="rms_GreasePin.dustRight1" />
+                                        <Bitmap profile="rms_greasePinPart" id="pinGreaser" position="124.19px -6.46px" size="40.63px 55.4px" imageSliceId="rms_GreasePin.greaserDone" />
                                     </GuiElement>
-                                    <Text profile="rms_fleetWearLabel" position="12px -93px" size="151px 17px" text="$l10n_rms_fleet_wear_after_greasing" />
-                                    <Text profile="rms_fleetWearNormalLabel" name="normalWear" position="171px -93px" size="106px 17px" text="$l10n_rms_fleet_wear_normal" />
+                                    <Text profile="rms_fleetWearRate" id="wearRate" position="12px -161.5px" size="265px 34px" />
                                 </GuiElement>
                             </GuiElement>
                             <GuiElement profile="rms_cardFoot" size="329px 56px">

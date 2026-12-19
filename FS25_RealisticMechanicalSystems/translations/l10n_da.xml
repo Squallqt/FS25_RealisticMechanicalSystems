@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Slid"/>
         <text name="rms_fleet_wear_condition" text="Maskinens tilstand"/>
         <text name="rms_fleet_wear_working" text="Slid under arbejde"/>
-        <text name="rms_fleet_wear_after_greasing" text="Efter smøring"/>
         <text name="rms_fleet_wear_normal" text="Normalt slid"/>
-        <text name="rms_fleet_wear_extra" text="slid"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Slides lidt hurtigere"/>
+        <text name="rms_fleet_wear_faster" text="Slides %s× hurtigere"/>
+        <text name="rms_fleet_wear_worn_out" text="Helt udslidt"/>
         <text name="rms_fleet_wear_repair" text="Reparation på værksted, smøring inkluderet"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Aflevering af den leasede maskine"/>

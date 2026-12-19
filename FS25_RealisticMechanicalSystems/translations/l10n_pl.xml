@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Zużycie"/>
         <text name="rms_fleet_wear_condition" text="Stan maszyny"/>
         <text name="rms_fleet_wear_working" text="Zużycie podczas pracy"/>
-        <text name="rms_fleet_wear_after_greasing" text="Po smarowaniu"/>
         <text name="rms_fleet_wear_normal" text="Normalne zużycie"/>
-        <text name="rms_fleet_wear_extra" text="zużycia"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Zużywa się nieco szybciej"/>
+        <text name="rms_fleet_wear_faster" text="Zużywa się %s× szybciej"/>
+        <text name="rms_fleet_wear_worn_out" text="Całkowite zużycie"/>
         <text name="rms_fleet_wear_repair" text="Naprawa w warsztacie, smarowanie w cenie"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Zwrot wynajętej maszyny"/>

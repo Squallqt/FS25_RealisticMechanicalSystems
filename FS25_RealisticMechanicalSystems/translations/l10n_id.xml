@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Keausan"/>
         <text name="rms_fleet_wear_condition" text="Kondisi alat"/>
         <text name="rms_fleet_wear_working" text="Keausan saat bekerja"/>
-        <text name="rms_fleet_wear_after_greasing" text="Setelah pelumasan"/>
         <text name="rms_fleet_wear_normal" text="Keausan normal"/>
-        <text name="rms_fleet_wear_extra" text="keausan"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Aus sedikit lebih cepat"/>
+        <text name="rms_fleet_wear_faster" text="Aus %s× lebih cepat"/>
+        <text name="rms_fleet_wear_worn_out" text="Aus total"/>
         <text name="rms_fleet_wear_repair" text="Perbaikan di bengkel, termasuk pelumasan"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Pengembalian Kendaraan Sewaan"/>

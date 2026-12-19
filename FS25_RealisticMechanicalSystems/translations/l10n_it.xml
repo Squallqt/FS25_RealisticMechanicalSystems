@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Usura"/>
         <text name="rms_fleet_wear_condition" text="Stato della macchina"/>
         <text name="rms_fleet_wear_working" text="Usura durante il lavoro"/>
-        <text name="rms_fleet_wear_after_greasing" text="Dopo l'ingrassaggio"/>
         <text name="rms_fleet_wear_normal" text="Usura normale"/>
-        <text name="rms_fleet_wear_extra" text="di usura"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Si usura un po' più in fretta"/>
+        <text name="rms_fleet_wear_faster" text="Si usura %s× più in fretta"/>
+        <text name="rms_fleet_wear_worn_out" text="Completamente usurato"/>
         <text name="rms_fleet_wear_repair" text="Riparazione in officina, ingrassaggio incluso"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Restituzione della macchina in leasing"/>

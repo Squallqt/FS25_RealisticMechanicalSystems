@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Kopás"/>
         <text name="rms_fleet_wear_condition" text="A gép állapota"/>
         <text name="rms_fleet_wear_working" text="Kopás munka közben"/>
-        <text name="rms_fleet_wear_after_greasing" text="Kenés után"/>
         <text name="rms_fleet_wear_normal" text="Normál kopás"/>
-        <text name="rms_fleet_wear_extra" text="kopás"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Kicsit gyorsabban kopik"/>
+        <text name="rms_fleet_wear_faster" text="%s× gyorsabban kopik"/>
+        <text name="rms_fleet_wear_worn_out" text="Teljesen elkopott"/>
         <text name="rms_fleet_wear_repair" text="Műhelyi javítás, zsírzással együtt"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="A bérelt gép visszaadása"/>

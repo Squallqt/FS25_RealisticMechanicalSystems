@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Slitasje"/>
         <text name="rms_fleet_wear_condition" text="Maskinens tilstand"/>
         <text name="rms_fleet_wear_working" text="Slitasje under arbeid"/>
-        <text name="rms_fleet_wear_after_greasing" text="Etter smøring"/>
         <text name="rms_fleet_wear_normal" text="Normal slitasje"/>
-        <text name="rms_fleet_wear_extra" text="slitasje"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Slites litt raskere"/>
+        <text name="rms_fleet_wear_faster" text="Slites %s× raskere"/>
+        <text name="rms_fleet_wear_worn_out" text="Helt utslitt"/>
         <text name="rms_fleet_wear_repair" text="Reparasjon på verksted, smøring inkludert"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Innlevering av den leasede maskinen"/>

@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Hao mòn"/>
         <text name="rms_fleet_wear_condition" text="Tình trạng máy"/>
         <text name="rms_fleet_wear_working" text="Hao mòn khi làm việc"/>
-        <text name="rms_fleet_wear_after_greasing" text="Sau khi bơm mỡ"/>
         <text name="rms_fleet_wear_normal" text="Hao mòn bình thường"/>
-        <text name="rms_fleet_wear_extra" text="hao mòn"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Mòn nhanh hơn một chút"/>
+        <text name="rms_fleet_wear_faster" text="Mòn nhanh gấp %s lần"/>
+        <text name="rms_fleet_wear_worn_out" text="Đã mòn hẳn"/>
         <text name="rms_fleet_wear_repair" text="Sửa chữa tại xưởng, gồm bơm mỡ"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Trả lại máy thuê"/>

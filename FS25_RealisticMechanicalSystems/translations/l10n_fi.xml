@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Kuluminen"/>
         <text name="rms_fleet_wear_condition" text="Koneen kunto"/>
         <text name="rms_fleet_wear_working" text="Kuluminen työssä"/>
-        <text name="rms_fleet_wear_after_greasing" text="Voitelun jälkeen"/>
         <text name="rms_fleet_wear_normal" text="Normaali kuluminen"/>
-        <text name="rms_fleet_wear_extra" text="kulumista"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Kuluu hieman nopeammin"/>
+        <text name="rms_fleet_wear_faster" text="Kuluu %s× nopeammin"/>
+        <text name="rms_fleet_wear_worn_out" text="Kulunut loppuun"/>
         <text name="rms_fleet_wear_repair" text="Korjaus korjaamolla, rasvaus sisältyy"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Leasingkoneen palautus"/>

@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Uzură"/>
         <text name="rms_fleet_wear_condition" text="Starea utilajului"/>
         <text name="rms_fleet_wear_working" text="Uzură în timpul lucrului"/>
-        <text name="rms_fleet_wear_after_greasing" text="După ungere"/>
         <text name="rms_fleet_wear_normal" text="Uzură normală"/>
-        <text name="rms_fleet_wear_extra" text="uzură"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Se uzează puțin mai repede"/>
+        <text name="rms_fleet_wear_faster" text="Se uzează de %s× mai repede"/>
+        <text name="rms_fleet_wear_worn_out" text="Uzat complet"/>
         <text name="rms_fleet_wear_repair" text="Reparație la atelier, gresare inclusă"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Returnarea utilajului închiriat"/>

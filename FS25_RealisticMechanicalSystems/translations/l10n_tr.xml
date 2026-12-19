@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Aşınma"/>
         <text name="rms_fleet_wear_condition" text="Makinenin durumu"/>
         <text name="rms_fleet_wear_working" text="Çalışma sırasında aşınma"/>
-        <text name="rms_fleet_wear_after_greasing" text="Yağlamadan sonra"/>
         <text name="rms_fleet_wear_normal" text="Normal aşınma"/>
-        <text name="rms_fleet_wear_extra" text="aşınma"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Biraz daha hızlı aşınıyor"/>
+        <text name="rms_fleet_wear_faster" text="%s× daha hızlı aşınıyor"/>
+        <text name="rms_fleet_wear_worn_out" text="Tamamen aşınmış"/>
         <text name="rms_fleet_wear_repair" text="Atölyede onarım, gresleme dahil"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Kiralık Makinenin İadesi"/>

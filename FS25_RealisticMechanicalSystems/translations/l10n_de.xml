@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Verschleiß"/>
         <text name="rms_fleet_wear_condition" text="Zustand des Geräts"/>
         <text name="rms_fleet_wear_working" text="Verschleiß bei der Arbeit"/>
-        <text name="rms_fleet_wear_after_greasing" text="Nach dem Abschmieren"/>
         <text name="rms_fleet_wear_normal" text="Normaler Verschleiß"/>
-        <text name="rms_fleet_wear_extra" text="Verschleiß"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Verschleißt etwas schneller"/>
+        <text name="rms_fleet_wear_faster" text="Verschleißt %s× schneller"/>
+        <text name="rms_fleet_wear_worn_out" text="Völlig verschlissen"/>
         <text name="rms_fleet_wear_repair" text="Reparatur in der Werkstatt, inkl. Schmierung"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Rückgabe der Leasingmaschine"/>

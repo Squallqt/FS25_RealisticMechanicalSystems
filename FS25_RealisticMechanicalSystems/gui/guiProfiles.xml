@@ -1673,24 +1673,13 @@
         <textUpperCase value="true"/>
         <textColor value="$preset_fs25_colorMainHighlight"/>
     </Profile>
-    <Profile name="rms_fleetWearLabel" extends="rms_workshopDetail">
-        <textSize value="13px"/>
-        <textMaxNumLines value="1"/>
-        <textColor value="$preset_fs25_colorMainLight"/>
+    <Profile name="rms_fleetWearRate" extends="rms_workshopValue">
+        <textSize value="24px"/>
+        <textAlignment value="center"/>
     </Profile>
-    <Profile name="rms_fleetWearNormalLabel" extends="rms_fleetWearLabel">
-        <textAlignment value="right"/>
-        <textBold value="true"/>
-        <textColor value="$preset_fs25_colorMainHighlight"/>
-    </Profile>
-    <Profile name="rms_fleetWearExtraValue" extends="rms_workshopValue">
-        <textSize value="26px"/>
-    </Profile>
-    <Profile name="rms_fleetWearBar" extends="baseReference" with="anchorTopLeft">
-        <imageColor value="$preset_fs25_colorGreyLight"/>
-    </Profile>
-    <Profile name="rms_fleetWearNormalBar" extends="rms_fleetWearBar">
-        <imageColor value="$preset_fs25_colorMainHighlight"/>
+    <Profile name="rms_greasePinPart" extends="baseReference" with="anchorTopLeft">
+        <imageSliceId value="rms_GreasePin.back"/>
+        <imageColor value="$preset_colorWhite"/>
     </Profile>
     <Profile name="rms_fleetSystemName" extends="rms_workshopSystemName">
         <textSize value="14px"/>

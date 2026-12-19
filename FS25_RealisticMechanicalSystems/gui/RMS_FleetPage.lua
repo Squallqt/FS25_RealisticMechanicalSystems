@@ -48,6 +48,28 @@ local GREASING_STATE = {
     due = { value = "rms_footcheck_status_grease_due", banner = "rms_footcheck_status_grease_due" },
     late = { value = "rms_footcheck_status_grease_late", banner = "rms_sheet_wear_lubrication" }
 }
+local PIN = {
+    WIDTH = 313,
+    HEIGHT = 167,
+    CENTER_X = 156.5,
+    HALF_LENGTH = 94.5,
+    MIN_GREASED_LENGTH = 4,
+    SLEEVE_Y = 67,
+    SURFACE_Y = 75,
+    HEAD_HEIGHT = 9,
+    MAX_PLAY = 5.5,
+    DRY_EXPONENT = 0.7,
+    SCRATCH_LEVELS = 8,
+    SCRATCH_EXPONENT = 0.65,
+    DUST_LEVELS = 5,
+    UPPER_GLOW_Y = 69,
+    LOWER_GLOW_Y = 119,
+    GLOW_HALF_WIDTH = { 20, 94 },
+    GLOW_HALF_HEIGHT = { 24, 47 },
+    GLOW_OFFSET = { 94.5, 52 },
+    GLOW_ALPHA = { 0.53, 1 }
+}
+local PIN_LOOKS = { done = "Done", due = "Due", late = "Late" }
 -- each footer button of the page: its input, its text, its method
 local MENU_BUTTONS = {
     levelUp = { "MENU_BACK", nil, "onClickBack" },
@@ -403,8 +425,6 @@ function RMS_FleetPage:initialize()
     self.conditionCard:initialize()
     self.factRows = RMS_Utils.cloneTemplate(self.factRowTemplate, 4)
     self.countdownRows = RMS_Utils.cloneTemplate(self.serviceRowTemplate, 5)
-    self.wearExtraValue:setTextColor(unpack(RMS_Utils.COLOR.ALERT))
-    self.wearExtraBar:setImageColor(nil, unpack(RMS_Utils.COLOR.ALERT))
 
     self.locationButton.getIsSelected = function()
         return self.showMap
@@ -1144,36 +1164,100 @@ function RMS_FleetPage:updateImplementDossier(row)
     self:updateImplementWear(vehicle, greasing)
 end
 
----Shows the implement's condition and the wear added by late greasing
+---Returns how fast an implement wears, in words
+-- @param boolean isWornOut true at 0 % of condition
+-- @param float factor wear factor of the greasing
+-- @param string state greasing state, "done", "due" or "late"
+-- @return string text wear rate
+local function getWearRateText(isWornOut, factor, state)
+    if isWornOut then
+        return g_i18n:getText("rms_fleet_wear_worn_out")
+    elseif factor >= 1.5 then
+        local decimals = MathUtil.round(factor, 1) < 2 and 1 or 0
+        return string.format(g_i18n:getText("rms_fleet_wear_faster"), g_i18n:formatNumber(MathUtil.round(factor, decimals), decimals))
+    elseif state == "late" then
+        return g_i18n:getText("rms_fleet_wear_slightly_faster")
+    end
+    return g_i18n:getText(state == "due" and "rms_footcheck_status_grease_due" or "rms_fleet_wear_normal")
+end
+
+---Shows the implement's condition, its greased pin and how fast it wears
 -- @param table vehicle implement
 -- @param table greasing current greasing reading
 function RMS_FleetPage:updateImplementWear(vehicle, greasing)
     self.wearCondition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1)
-    self.wearValue:setText(string.format("%.0f%%", self.wearCondition * 100))
+    local percent = MathUtil.round(self.wearCondition * 100)
+    self.wearValue:setText(string.format("%d%%", percent))
 
     local factor = RMS_Greasing.getWearFactor(vehicle)
-    local hasExtraWear = factor > 1
-    self.wearNormalReading:setVisible(not hasExtraWear)
-    self.wearExtraReading:setVisible(hasExtraWear)
-    if hasExtraWear then
-        local extra = (factor - 1) * 100
-        local decimals = extra < 0.5 and 3 or 0
-        self.wearExtraValue:setText("+" .. g_i18n:formatNumber(MathUtil.round(extra, decimals), decimals) .. " %")
-        local labelX = self.wearExtraValue.position[1] + self.wearExtraValue:getTextWidth() + GuiUtils.getNormalizedXValue("6px")
-        self.wearExtraLabel:setPosition(labelX)
-        self.wearExtraLabel:setSize(self.wearChart.position[1] + self.wearChart.size[1] - labelX)
-
-        local chartWidth = self.wearChart.size[1]
-        local normalWidth = chartWidth / factor
-        self.wearBaseBar:setSize(normalWidth)
-        self.wearNormalBar:setSize(normalWidth)
-        self.wearExtraBar:setPosition(normalWidth)
-        self.wearExtraBar:setSize(chartWidth - normalWidth)
-        self.wearBarGuide:setPosition(normalWidth - self.wearBarGuide.size[1])
-    else
-        self.wearNormalStatus:setText(g_i18n:getText(GREASING_STATE[greasing.state].banner))
-    end
+    self:updatePinDrawing(greasing, factor)
+    self.wearRate:setText(getWearRateText(percent == 0, factor, greasing.state))
+    self.wearRate:setTextColor(unpack(percent == 0 and RMS_Utils.COLOR.ALERT or getGreasingColor(greasing.state)))
     RMS_Utils.fitValuePill(self.wearFootPill, self.wearFootValue, "center", g_i18n:formatMoney(vehicle:getRepairPrice(), 0, true, false))
+end
+
+---Updates the pin drawing from the greasing and the implement's condition
+-- @param table greasing current greasing reading
+-- @param float factor wear factor of the greasing
+function RMS_FleetPage:updatePinDrawing(greasing, factor)
+    local isLate = greasing.state == "late"
+    local look = greasing.state == "done" and getGreasingUrgency(greasing) == URGENCY.SOON and "Soon" or PIN_LOOKS[greasing.state]
+    local unitX, unitY = self.pinDrawing.size[1] / PIN.WIDTH, self.pinDrawing.size[2] / PIN.HEIGHT
+    local wear = 1 - self.wearCondition
+    local surfaceY = PIN.SURFACE_Y + PIN.MAX_PLAY * wear
+    local dryShare = (math.log(factor) / math.log(RMS_Config.GREASING.DRY_WEAR_FACTOR)) ^ PIN.DRY_EXPONENT
+    local greasedLength = PIN.HALF_LENGTH * (1 - dryShare)
+    local hasGrease = greasedLength > PIN.MIN_GREASED_LENGTH
+
+    for index, film in ipairs(self.pinFilms) do
+        film:setVisible(hasGrease)
+        film:setImageSlice(nil, "rms_GreasePin.film" .. look)
+        film:setPosition((PIN.CENTER_X - greasedLength) * unitX)
+        -- the play opens above the pin, which hides the lower film
+        film:setSize(2 * greasedLength * unitX, index == 1 and (surfaceY - PIN.SLEEVE_Y) * unitY or nil)
+    end
+    for _, beads in ipairs(self.pinBeads) do
+        beads:setVisible(not isLate)
+        if not isLate then
+            beads:setImageSlice(nil, "rms_GreasePin.beads" .. look)
+        end
+    end
+    self.pinGreaser:setImageSlice(nil, "rms_GreasePin.greaser" .. (hasGrease and look or "Dry"))
+
+    self.pinAxle:setPosition(nil, -(surfaceY - PIN.HEAD_HEIGHT) * unitY)
+    self.pinSurface:setPosition(nil, -surfaceY * unitY)
+    local scratchLevel = MathUtil.round(PIN.SCRATCH_LEVELS * wear ^ PIN.SCRATCH_EXPONENT)
+    self.pinScratches:setVisible(scratchLevel > 0)
+    if scratchLevel > 0 then
+        self.pinScratches:setImageSlice(nil, "rms_GreasePin.scratches" .. scratchLevel)
+    end
+
+    self.pinGlow:setVisible(isLate)
+    self.pinHeat:setVisible(isLate)
+    self.pinDust[1]:setVisible(isLate)
+    self.pinDust[2]:setVisible(isLate)
+    if isLate then
+        local dustLevel = math.max(MathUtil.round(PIN.DUST_LEVELS * dryShare), 1)
+        self.pinDust[1]:setImageSlice(nil, "rms_GreasePin.dustLeft" .. dustLevel)
+        self.pinDust[2]:setImageSlice(nil, "rms_GreasePin.dustRight" .. dustLevel)
+
+        local halfWidth = MathUtil.lerp(PIN.GLOW_HALF_WIDTH[1], PIN.GLOW_HALF_WIDTH[2], dryShare)
+        local halfHeight = MathUtil.lerp(PIN.GLOW_HALF_HEIGHT[1], PIN.GLOW_HALF_HEIGHT[2], dryShare)
+        local offset = MathUtil.lerp(PIN.GLOW_OFFSET[1], PIN.GLOW_OFFSET[2], dryShare)
+        local alpha = MathUtil.lerp(PIN.GLOW_ALPHA[1], PIN.GLOW_ALPHA[2], dryShare)
+        -- one glow at each end of the two films, again on the pin, cut at its edges
+        for index, glow in ipairs(self.pinGlows) do
+            local x = PIN.CENTER_X + (index % 2 == 0 and offset or -offset) - halfWidth
+            local y = (index <= 2 and PIN.UPPER_GLOW_Y or PIN.LOWER_GLOW_Y) - halfHeight
+            local heat = self.pinHeats[index]
+            glow:setPosition(x * unitX, -y * unitY)
+            heat:setPosition((x - PIN.CENTER_X + PIN.HALF_LENGTH) * unitX, (surfaceY - y) * unitY)
+            glow:setSize(2 * halfWidth * unitX, 2 * halfHeight * unitY)
+            heat:setSize(2 * halfWidth * unitX, 2 * halfHeight * unitY)
+            glow:setImageColor(nil, nil, nil, nil, alpha)
+            heat:setImageColor(nil, nil, nil, nil, alpha)
+        end
+    end
 end
 
 ---Draws the implement's remaining condition

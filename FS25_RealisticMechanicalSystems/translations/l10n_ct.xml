@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="磨損"/>
         <text name="rms_fleet_wear_condition" text="機具狀態"/>
         <text name="rms_fleet_wear_working" text="作業磨損"/>
-        <text name="rms_fleet_wear_after_greasing" text="打黃油後"/>
         <text name="rms_fleet_wear_normal" text="正常磨損"/>
-        <text name="rms_fleet_wear_extra" text="額外磨損"/>
+        <text name="rms_fleet_wear_slightly_faster" text="磨損略快"/>
+        <text name="rms_fleet_wear_faster" text="磨損速度為%s倍"/>
+        <text name="rms_fleet_wear_worn_out" text="已完全磨損"/>
         <text name="rms_fleet_wear_repair" text="維修廠修理，含打黃油"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="归還租賃機器"/>

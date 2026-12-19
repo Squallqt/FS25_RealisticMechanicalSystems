@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Знос"/>
         <text name="rms_fleet_wear_condition" text="Стан машини"/>
         <text name="rms_fleet_wear_working" text="Знос під час роботи"/>
-        <text name="rms_fleet_wear_after_greasing" text="Після змащування"/>
         <text name="rms_fleet_wear_normal" text="Нормальний знос"/>
-        <text name="rms_fleet_wear_extra" text="до зношення"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Зношується трохи швидше"/>
+        <text name="rms_fleet_wear_faster" text="Зношується в %s× швидше"/>
+        <text name="rms_fleet_wear_worn_out" text="Повний знос"/>
         <text name="rms_fleet_wear_repair" text="Ремонт у майстерні, змащування включено"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Повернення орендованої машини"/>

@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="摩耗"/>
         <text name="rms_fleet_wear_condition" text="機械の状態"/>
         <text name="rms_fleet_wear_working" text="作業時の摩耗"/>
-        <text name="rms_fleet_wear_after_greasing" text="グリース作業後"/>
         <text name="rms_fleet_wear_normal" text="通常の摩耗"/>
-        <text name="rms_fleet_wear_extra" text="の摩耗"/>
+        <text name="rms_fleet_wear_slightly_faster" text="摩耗が少し速い"/>
+        <text name="rms_fleet_wear_faster" text="摩耗が%s倍速い"/>
+        <text name="rms_fleet_wear_worn_out" text="摩耗しきった状態"/>
         <text name="rms_fleet_wear_repair" text="ワークショップで修理（グリース込み）"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="リース車両の返却"/>

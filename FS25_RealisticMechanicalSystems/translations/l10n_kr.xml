@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="마모"/>
         <text name="rms_fleet_wear_condition" text="기계 상태"/>
         <text name="rms_fleet_wear_working" text="작업 중 마모"/>
-        <text name="rms_fleet_wear_after_greasing" text="윤활 후"/>
         <text name="rms_fleet_wear_normal" text="정상 마모"/>
-        <text name="rms_fleet_wear_extra" text="마모"/>
+        <text name="rms_fleet_wear_slightly_faster" text="조금 더 빨리 마모됨"/>
+        <text name="rms_fleet_wear_faster" text="%s배 빨리 마모됨"/>
+        <text name="rms_fleet_wear_worn_out" text="완전히 마모됨"/>
         <text name="rms_fleet_wear_repair" text="정비소 수리, 그리스 주입 포함"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="임대 기계 반납"/>

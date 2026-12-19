@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Wear"/>
         <text name="rms_fleet_wear_condition" text="Machine condition"/>
         <text name="rms_fleet_wear_working" text="Wear during work"/>
-        <text name="rms_fleet_wear_after_greasing" text="After greasing"/>
         <text name="rms_fleet_wear_normal" text="Normal wear"/>
-        <text name="rms_fleet_wear_extra" text="wear"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Wears slightly faster"/>
+        <text name="rms_fleet_wear_faster" text="Wears %s× faster"/>
+        <text name="rms_fleet_wear_worn_out" text="Fully worn"/>
         <text name="rms_fleet_wear_repair" text="Workshop repair, greasing included"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Return of the Leased Machine"/>

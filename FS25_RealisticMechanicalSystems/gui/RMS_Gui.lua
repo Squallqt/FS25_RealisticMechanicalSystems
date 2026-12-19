@@ -15,7 +15,8 @@ RMS_Gui.ATLASES = {
     { "rms_HudGlass", "hud/rms_hudGlass.xml" },
     { "rms_LampGlow", "hud/rms_lampGlow.xml" },
     { "rms_ProgressRing", "hud/rms_progressRing.xml" },
-    { "rms_ChartLine", "gui/rms_chartLine.xml" }
+    { "rms_ChartLine", "gui/rms_chartLine.xml" },
+    { "rms_GreasePin", "gui/rms_greasePin.xml" }
 }
 
 -- a frame loads before anything that references it

@@ -958,9 +958,10 @@
         <text name="rms_fleet_wear" text="Slijtage"/>
         <text name="rms_fleet_wear_condition" text="Staat van de machine"/>
         <text name="rms_fleet_wear_working" text="Slijtage tijdens gebruik"/>
-        <text name="rms_fleet_wear_after_greasing" text="Na het smeren"/>
         <text name="rms_fleet_wear_normal" text="Normale slijtage"/>
-        <text name="rms_fleet_wear_extra" text="slijtage"/>
+        <text name="rms_fleet_wear_slightly_faster" text="Slijt iets sneller"/>
+        <text name="rms_fleet_wear_faster" text="Slijt %s× zo snel"/>
+        <text name="rms_fleet_wear_worn_out" text="Helemaal versleten"/>
         <text name="rms_fleet_wear_repair" text="Reparatie in de werkplaats, smeren inbegrepen"/>
         <!-- Sell Dialog -->
         <text name="rms_leasereturn_title" text="Inleveren van de leasemachine"/>
