@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----AdBlue of a followed machine: brand use, own refill, a shown level
+---AdBlue of a machine: its tank, its use and its derate
 RMS_AdBlue = {}
 
 RMS_AdBlue.FAULT_ID = "ADBLUE_TANK_LEVEL"
@@ -131,7 +131,110 @@ function RMS_AdBlue.callWithoutTank(vehicle, func)
     return result
 end
 
--- the diesel nozzle no longer fills the AdBlue of a machine RMS follows
+---Returns the capacity, the products and the first fill each tank of a machine has from its file
+-- @param table vehicle vehicle
+-- @return table tanks capacity, fill types and first fill by fill unit index
+local function getDeclaredTanks(vehicle)
+    local tanks = {}
+    for index, fillUnit in ipairs(vehicle:getFillUnits()) do
+        local fillTypes = {}
+        for fillType in pairs(fillUnit.supportedFillTypes) do
+            fillTypes[fillType] = true
+        end
+        tanks[index] = { capacity = fillUnit.capacity, fillTypes = fillTypes,
+            startFillLevel = fillUnit.startFillLevel, startFillTypeIndex = fillUnit.startFillTypeIndex }
+    end
+    return tanks
+end
+
+---
+local function removeAdBlue(vehicle, declaredTanks)
+    local motorized = vehicle.spec_motorized
+    local consumers, tankIndices = {}, {}
+    for _, consumer in ipairs(motorized.consumers) do
+        if consumer.fillType == FillType.DEF then
+            tankIndices[consumer.fillUnitIndex] = true
+        else
+            table.insert(consumers, consumer)
+        end
+    end
+    motorized.consumers = consumers
+    motorized.consumersByFillTypeName.DEF = nil
+    motorized.consumersByFillType[FillType.DEF] = nil
+
+    for index in pairs(tankIndices) do
+        local tank, declared = vehicle:getFillUnitByIndex(index), declaredTanks[index]
+        local fillTypes = declared.fillTypes
+        tank.capacity, tank.startFillLevel, tank.startFillTypeIndex = declared.capacity, nil, nil
+        if declared.startFillTypeIndex ~= FillType.DEF then
+            tank.startFillLevel, tank.startFillTypeIndex = declared.startFillLevel, declared.startFillTypeIndex
+        end
+        -- the other consumers of the tank, read as the game reads them
+        for _, consumer in ipairs(consumers) do
+            if consumer.fillUnitIndex == index then
+                if fillTypes[consumer.fillType] == nil then
+                    fillTypes = { [consumer.fillType] = true }
+                end
+                tank.capacity = consumer.capacity or tank.capacity
+                tank.startFillLevel, tank.startFillTypeIndex = tank.capacity, consumer.fillType
+            end
+        end
+        fillTypes[FillType.DEF] = nil
+        tank.rmsIsAdBlueTank = true
+        if next(fillTypes) ~= nil then
+            tank.supportedFillTypes = fillTypes
+        else
+            tank.supportedToolTypes = {}
+            tank.alarmTriggers = {}
+            tank.showOnHud = false
+        end
+    end
+end
+
+---
+Motorized.loadConsumerConfiguration = Utils.overwrittenFunction(Motorized.loadConsumerConfiguration,
+    function(self, superFunc, ...)
+        -- the game rewrites the tanks while it reads the consumers
+        local declaredTanks = getDeclaredTanks(self)
+        superFunc(self, ...)
+        local motorized = self.spec_motorized
+        motorized.rmsDeclaresAdBlue = motorized.consumersByFillType[FillType.DEF] ~= nil
+        local storeItem = g_storeManager:getItemByXMLFilename(self.configFileName)
+        if motorized.rmsDeclaresAdBlue and storeItem ~= nil and RMS_ProductionYear.getPredatesAdBlue(storeItem) then
+            removeAdBlue(self, declaredTanks)
+        end
+    end)
+
+---Tells whether a gauge is the one of an AdBlue taken off the machine
+-- @param table vehicle vehicle
+-- @param table xmlFile file of the gauge
+-- @param string key key of the gauge
+-- @param table dashboard gauge
+-- @param table? valueType what the gauge reads
+-- @return boolean isRemoved true for such a gauge
+local function getIsRemovedAdBlueGauge(vehicle, xmlFile, key, dashboard, valueType)
+    local motorized = vehicle.spec_motorized
+    if valueType == nil or valueType.specName ~= "fillUnit" or motorized == nil
+        or not motorized.rmsDeclaresAdBlue or motorized.consumersByFillType[FillType.DEF] ~= nil then
+        return false
+    end
+    return string.upper(xmlFile:getValue(key .. "#fillType", "")) == "DEF" or (dashboard.fillUnit or valueType.valueObject).rmsIsAdBlueTank == true
+end
+
+---
+Dashboard.loadDashboardFromXML = Utils.overwrittenFunction(Dashboard.loadDashboardFromXML,
+    function(self, superFunc, xmlFile, key, dashboard, valueType, ...)
+        local isLoaded = superFunc(self, xmlFile, key, dashboard, valueType, ...)
+        -- a group never active holds the gauge at its idle value
+        if isLoaded and getIsRemovedAdBlueGauge(self, xmlFile, key, dashboard, valueType) then
+            dashboard.idleValue = 0
+            dashboard.lastInterpolationValue = 0
+            table.insert(dashboard.groups, { isActive = false })
+        end
+        return isLoaded
+    end)
+
+---
 Motorized.onFillUnitFillLevelChanged = Utils.overwrittenFunction(Motorized.onFillUnitFillLevelChanged,
     function(self, superFunc, fillUnitIndex, fillLevelDelta, fillType, ...)
         if fillType == FillType.DIESEL and RMS_AdBlue.getTank(self) ~= nil then

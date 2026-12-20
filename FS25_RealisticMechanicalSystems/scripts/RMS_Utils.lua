@@ -3497,23 +3497,23 @@ function RMS_Utils.getIsElectricMachine(vehicle)
     return isElectric
 end
 
----Tells whether a combustion engine has an ECU, by its AdBlue and its year
--- @param boolean usesDef true when it burns AdBlue
+---Tells whether a combustion engine has an ECU, by the AdBlue its file declares and its year
+-- @param boolean declaresDef true when its file declares AdBlue
 -- @param integer year production year
 -- @return boolean hasECU true with an ECU
-function RMS_Utils.getHasEngineECU(usesDef, year)
-    return usesDef or year >= 2000
+function RMS_Utils.getHasEngineECU(declaresDef, year)
+    return declaresDef or year >= 2000
 end
 
----Tells whether a machine carries controllers, by its drive, its AdBlue and its year
+---Tells whether a machine carries controllers, by its drive, the AdBlue its file declares and its year
 -- @param boolean isElectric true for an electric machine
--- @param boolean usesDef true when it burns AdBlue
+-- @param boolean declaresDef true when its file declares AdBlue
 -- @param integer year production year
 -- @param function getIsCVTTractor tells whether it is a tractor with a continuously variable transmission
 -- @param any ... arguments of that function
 -- @return boolean hasControllers true with controllers
-function RMS_Utils.getHasControllers(isElectric, usesDef, year, getIsCVTTractor, ...)
-    return isElectric or RMS_Utils.getHasEngineECU(usesDef, year)
+function RMS_Utils.getHasControllers(isElectric, declaresDef, year, getIsCVTTractor, ...)
+    return isElectric or RMS_Utils.getHasEngineECU(declaresDef, year)
         or year >= RMS_Config.DIAGNOSTIC.CVT_CONTROLLERS_YEAR and getIsCVTTractor(...)
 end
 
@@ -3522,7 +3522,7 @@ end
 -- @return boolean usesProfile true when it does
 function RMS_Utils.getUsesEngineECUProfile(vehicle)
     return not RMS_Utils.getIsElectricMachine(vehicle)
-        and RMS_Utils.getHasEngineECU(vehicle.spec_motorized.consumersByFillTypeName.DEF ~= nil, vehicle.spec_RealisticMechanicalSystems.year)
+        and RMS_Utils.getHasEngineECU(vehicle.spec_motorized.rmsDeclaresAdBlue, vehicle.spec_RealisticMechanicalSystems.year)
 end
 
 ---Returns the fan drive type for the machine's generation

@@ -333,7 +333,7 @@ end
 -- @return boolean hasControllers true when the PC can read it
 function RMS_DiagnosticTool.getHasControllers(target)
     local spec = target.spec_RealisticMechanicalSystems
-    return RMS_Utils.getHasControllers(spec.isElectricMachine, target.spec_motorized.consumersByFillTypeName.DEF ~= nil,
+    return RMS_Utils.getHasControllers(spec.isElectricMachine, target.spec_motorized.rmsDeclaresAdBlue,
         spec.year, getIsCVTTractor, target)
 end
 

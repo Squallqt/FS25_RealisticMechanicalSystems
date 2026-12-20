@@ -514,9 +514,9 @@ local function resolveEmissionProfile(vehicle, state)
 
     state.isTurbocharged = getPeakPowerKw(vehicle) >= RMS_Config.MACHINE.TURBO_MIN_POWER_KW
 
-    local consumers = vehicle.spec_motorized.consumersByFillTypeName
-    state.hasDEF = consumers["DEF"] ~= nil
-    state.isMethane = consumers["METHANE"] ~= nil
+    local motorized = vehicle.spec_motorized
+    state.hasDEF = motorized.rmsDeclaresAdBlue
+    state.isMethane = motorized.consumersByFillTypeName.METHANE ~= nil
     state.profileResolved = true
 end
 

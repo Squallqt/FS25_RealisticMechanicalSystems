@@ -286,7 +286,7 @@ end
 function RMS_Consumables.syncFilterBreakdowns(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
-        local stage = RMS_Consumables.getFilterStage(spec[filter.stateKey])
+        local stage = RMS_Consumables.getHasFilter(vehicle, filter) and RMS_Consumables.getFilterStage(spec[filter.stateKey]) or 0
         local breakdown = spec.machineFaults[filter.faultId]
 
         if stage == 0 then

@@ -1458,6 +1458,21 @@ RMS_Config = {
                 MERCEDESBENZTRUCKS = 0.0220
             },
             DEFAULT_RATIO = 0.0586,
+            BRAND_FIRST_YEARS = {
+                MASSEYFERGUSON = 2008,
+                VALTRA = 2008,
+                FENDT = 2009,
+                CASEIH = 2010,
+                NEWHOLLAND = 2010,
+                DEUTZFAHR = 2010,
+                CLAAS = 2011,
+                JOHNDEERE = 2013
+            },
+            ROAD_FIRST_YEARS = {
+                TRUCKS = 2005,
+                CARS = 2008
+            },
+            DEFAULT_FIRST_YEAR = 2008,
             WARNING_LEVEL = 0.10,
             INDUCEMENT_LEVEL = 0.025,
             EMPTY_BLINK_FACTOR = 0.5,

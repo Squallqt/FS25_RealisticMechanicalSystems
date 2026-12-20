@@ -1387,6 +1387,7 @@ local function trackMachine(vehicle)
         vehicle:refreshOverallCondition()
         removeInapplicableBreakdowns(vehicle, spec)
         RMS_FaultMemory.dropWithoutControllers(vehicle)
+        RMS_FaultMemory.dropWithoutAdBlue(vehicle)
         if spec.isNewToRMS then
             initializeNewToRMS(vehicle, spec)
         end

@@ -1031,6 +1031,7 @@ local function defineFault(id, def, stages)
         system = def.system,
         part = getPartText(def.part),
         fitsMachine = def.system ~= nil and getIsApplicableInSystem(def.system, def.fitsMachine) or def.fitsMachine,
+        isAdBlueFault = def.fitsMachine == isAdBlueApplicable,
         getCanWorsen = def.getCanWorsen,
         isCanRepair = def.isCanRepair,
         isCanQuickFix = def.isCanQuickFix ~= false,

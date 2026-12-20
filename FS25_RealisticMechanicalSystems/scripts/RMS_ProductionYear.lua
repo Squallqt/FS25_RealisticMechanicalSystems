@@ -130,25 +130,39 @@ function RMS_ProductionYear.getModelAge(storeItem)
     return newestYear - RMS_ProductionYear.getYear(storeItem)
 end
 
----Returns the production year, raised to the SCR era with AdBlue
+---Returns the production year, raised to the SCR era when the file of the machine declares AdBlue
 -- @param table storeItem store item
--- @param boolean usesDef true when the machine burns AdBlue
+-- @param boolean declaresDef true when the file of the machine declares AdBlue
 -- @return integer year production year
 -- @return string source RMS_ProductionYear.SOURCE of the year
-function RMS_ProductionYear.getRaisedYear(storeItem, usesDef)
+function RMS_ProductionYear.getRaisedYear(storeItem, declaresDef)
     local year, source = RMS_ProductionYear.getYear(storeItem)
-    if usesDef and year < RMS_ProductionYear.SCR_MIN_YEAR then
+    if declaresDef and year < RMS_ProductionYear.SCR_MIN_YEAR then
         return RMS_ProductionYear.SCR_MIN_YEAR, source
     end
 
     return year, source
 end
 
----Returns the vehicle year, raised to the SCR era with AdBlue
+---Returns the vehicle year, raised to the SCR era when its file declares AdBlue
 -- @param table vehicle vehicle
 -- @param table storeItem store item
 -- @return integer year production year
 -- @return string source RMS_ProductionYear.SOURCE of the year
 function RMS_ProductionYear.getVehicleYear(vehicle, storeItem)
-    return RMS_ProductionYear.getRaisedYear(storeItem, vehicle.spec_motorized.consumersByFillTypeName.DEF ~= nil)
+    return RMS_ProductionYear.getRaisedYear(storeItem, vehicle.spec_motorized.rmsDeclaresAdBlue)
+end
+
+---Tells whether a mod machine is older than the AdBlue of its kind
+-- @param table storeItem store item
+-- @return boolean predatesAdBlue true when it is, false without a known year
+function RMS_ProductionYear.getPredatesAdBlue(storeItem)
+    if not storeItem.isMod then
+        return false
+    end
+    local year, source = RMS_ProductionYear.getYear(storeItem)
+    local config = RMS_Config.EXHAUST.ADBLUE
+    local firstYear = RMS_Drivetrain.getStoreItemCategoryValue(storeItem, config.ROAD_FIRST_YEARS)
+        or config.BRAND_FIRST_YEARS[g_brandManager:getBrandByIndex(storeItem.brandIndex).name] or config.DEFAULT_FIRST_YEAR
+    return source ~= RMS_ProductionYear.SOURCE.UNKNOWN and year < firstYear
 end

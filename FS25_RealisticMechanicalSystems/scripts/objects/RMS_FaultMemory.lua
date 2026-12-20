@@ -197,6 +197,28 @@ function RMS_FaultMemory.dropWithoutControllers(vehicle)
     end
 end
 
+---Forgets the AdBlue codes of a machine without AdBlue, on the server
+-- @param table vehicle machine
+function RMS_FaultMemory.dropWithoutAdBlue(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if spec.faultMemory == nil or RMS_Fluids.getTankFillUnitIndex(vehicle, "adBlue") ~= nil then
+        return
+    end
+    local hasDropped, kept = false, {}
+    for key, entry in pairs(spec.faultMemory) do
+        local definition = RMS_Breakdowns.DEFINITIONS[entry.faultId]
+        if entry.faultId == RMS_AdBlue.FAULT_ID or definition ~= nil and definition.isAdBlueFault then
+            hasDropped = true
+        else
+            kept[key] = entry
+        end
+    end
+    if hasDropped then
+        spec.faultMemory = next(kept) ~= nil and kept or nil
+        markDirty(vehicle)
+    end
+end
+
 ---Formats the memory for the vehicle's savegame
 -- @param table vehicle machine
 -- @return string text stored faults

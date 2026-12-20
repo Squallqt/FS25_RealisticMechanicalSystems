@@ -679,7 +679,7 @@ end
 -- @return boolean needsLowAsh true when low ash oil is needed
 function RMS_Fluids.getNeedsLowAshOil(vehicle)
     return vehicle.spec_RealisticMechanicalSystems.hasParticulateFilter == true
-        or vehicle.spec_motorized.consumersByFillTypeName.DEF ~= nil
+        or vehicle.spec_motorized.rmsDeclaresAdBlue
 end
 
 ---Tells whether a product is the oil the machine asks for
