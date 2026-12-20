@@ -266,6 +266,7 @@ Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Si
         <action name="RMS_TOGGLE_DEBUG_WINDOW" category="SYSTEM" displayCategory="GAME"/>
         <action name="RMS_TOGGLE_BATTERY_ISOLATOR" displayCategory="PLAYER_INTERACTIVE"/>
         <action name="RMS_TOGGLE_FLUID_CAN" displayCategory="PLAYER_INTERACTIVE"/>
+        <action name="RMS_WORKSHOP_TYRES" category="SYSTEM" displayCategory="GAME"/>
     </actions>
     <inputBinding>
         <actionBinding action="RMS_FIELD_INSPECTION">
@@ -293,6 +294,9 @@ Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Si
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lalt KEY_5"/>
         </actionBinding>
         <actionBinding action="RMS_TOGGLE_FLUID_CAN">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_r"/>
+        </actionBinding>
+        <actionBinding action="RMS_WORKSHOP_TYRES">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_r"/>
         </actionBinding>
     </inputBinding>

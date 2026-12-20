@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Debug-Fenster"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Batterietrennschalter"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Kanister: tragen, einfüllen"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Reifen und Raupen"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS-EINSTELLUNGEN"/>
         <text name="rms_setup_admin_required" text="Im Mehrspielermodus kann nur ein Administrator diese Einstellungen ändern."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Legt fest, ob mechanische Überholungen in der Werkstatt sofort abgeschlossen werden, auch bereits laufende."/>
         <text name="rms_instantRemap_label" text="Sofortige Motoroptimierung"/>
         <text name="rms_instantRemap_tooltip" text="Legt fest, ob die Motoroptimierung und die Rückrüstung auf den Serienstand sofort abgeschlossen werden, auch bereits laufende."/>
+        <text name="rms_instantTyres_label" text="Sofortiger Reifen- und Raupenwechsel"/>
+        <text name="rms_instantTyres_tooltip" text="Legt fest, ob der Wechsel von Reifen und Raupen in der Werkstatt sofort abgeschlossen wird, auch ein bereits laufender."/>
+        <text name="rms_instantRefill_label" text="Sofortiges Nachfüllen der Flüssigkeiten"/>
+        <text name="rms_instantRefill_tooltip" text="Legt fest, ob das Nachfüllen der Flüssigkeiten in der Werkstatt sofort abgeschlossen wird, auch ein bereits laufendes."/>
         <text name="rms_debugWindow_label" text="Debug-Fenster"/>
         <text name="rms_debugWindow_tooltip" text="Legt fest, ob das Debugfenster in der gefahrenen Maschine erscheint. Die Taste %s öffnet es ebenfalls; im Mehrspielermodus sehen es nur Administratoren."/>
         <text name="rms_debugLog_label" text="Detailliertes Protokoll"/>

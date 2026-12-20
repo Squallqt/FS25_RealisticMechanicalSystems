@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Janela de depuração"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Chave geral da bateria"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Levar ou despejar o galão"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Pneus e esteiras"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="CONFIGURAÇÕES RMS"/>
         <text name="rms_setup_admin_required" text="No multijogador, só um administrador pode mudar estas configurações."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Define se os recondicionamentos na oficina terminam instantaneamente, inclusive os que estão em andamento."/>
         <text name="rms_instantRemap_label" text="Remapeamento do motor instantâneo"/>
         <text name="rms_instantRemap_tooltip" text="Define se o remapeamento do motor e a volta ao original terminam instantaneamente, inclusive os que estão em andamento."/>
+        <text name="rms_instantTyres_label" text="Pneus e esteiras instantâneos"/>
+        <text name="rms_instantTyres_tooltip" text="Define se a troca de pneus e esteiras na oficina termina instantaneamente, inclusive a que está em andamento."/>
+        <text name="rms_instantRefill_label" text="Reposição de fluidos instantânea"/>
+        <text name="rms_instantRefill_tooltip" text="Define se a reposição de fluidos na oficina termina instantaneamente, inclusive a que está em andamento."/>
         <text name="rms_debugWindow_label" text="Janela de depuração"/>
         <text name="rms_debugWindow_tooltip" text="Define se a janela de depuração aparece na máquina conduzida. A tecla %s também a abre; no multijogador, só administradores a veem."/>
         <text name="rms_debugLog_label" text="Registro detalhado"/>

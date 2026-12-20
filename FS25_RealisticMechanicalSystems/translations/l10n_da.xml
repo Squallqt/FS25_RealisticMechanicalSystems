@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Debugvindue"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Batteriets hovedafbryder"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bær dunken eller påfyld"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Dæk og bælter"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS-INDSTILLINGER"/>
         <text name="rms_setup_admin_required" text="I multiplayer kan kun en administrator ændre disse indstillinger."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Afgør, om mekaniske renoveringer på værkstedet afsluttes øjeblikkeligt, også dem, der er i gang."/>
         <text name="rms_instantRemap_label" text="Øjeblikkelig motoroptimering"/>
         <text name="rms_instantRemap_tooltip" text="Afgør, om motoroptimering og gendannelse af original software afsluttes øjeblikkeligt, også det, der er i gang."/>
+        <text name="rms_instantTyres_label" text="Øjeblikkeligt skift af dæk og bælter"/>
+        <text name="rms_instantTyres_tooltip" text="Afgør, om skift af dæk og bælter på værkstedet afsluttes øjeblikkeligt, også det, der er i gang."/>
+        <text name="rms_instantRefill_label" text="Øjeblikkelig påfyldning af væsker"/>
+        <text name="rms_instantRefill_tooltip" text="Afgør, om påfyldning af væsker på værkstedet afsluttes øjeblikkeligt, også den, der er i gang."/>
         <text name="rms_debugWindow_label" text="Debugvindue"/>
         <text name="rms_debugWindow_tooltip" text="Afgør, om debugvinduet vises i den maskine, du kører. Tasten %s åbner det også; i multiplayer ser kun administratorer det."/>
         <text name="rms_debugLog_label" text="Detaljeret log"/>

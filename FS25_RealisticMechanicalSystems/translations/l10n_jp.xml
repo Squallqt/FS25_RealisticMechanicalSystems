@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="デバッグウィンドウ"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="バッテリー遮断スイッチ"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="容器の運搬・補給"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="タイヤとクローラー"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS設定"/>
         <text name="rms_setup_admin_required" text="マルチプレイでは、管理者だけがこの設定を変更できます。"/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="ワークショップの機械オーバーホールを、進行中のものも含めて即座に完了するか設定します。"/>
         <text name="rms_instantRemap_label" text="即時エンジン書き換え"/>
         <text name="rms_instantRemap_tooltip" text="エンジン書き換えと純正に戻す作業を、進行中のものも含めて即座に完了するか設定します。"/>
+        <text name="rms_instantTyres_label" text="即時タイヤ・クローラー交換"/>
+        <text name="rms_instantTyres_tooltip" text="ワークショップのタイヤとクローラーの交換を、進行中のものも含めて即座に完了するか設定します。"/>
+        <text name="rms_instantRefill_label" text="即時油水類補給"/>
+        <text name="rms_instantRefill_tooltip" text="ワークショップの油水類の補給を、進行中のものも含めて即座に完了するか設定します。"/>
         <text name="rms_debugWindow_label" text="デバッグウィンドウ"/>
         <text name="rms_debugWindow_tooltip" text="運転中の車両にデバッグ画面を表示するか設定します。%sキーでも開けます。マルチプレイでは管理者だけに表示されます。"/>
         <text name="rms_debugLog_label" text="詳細ログ"/>

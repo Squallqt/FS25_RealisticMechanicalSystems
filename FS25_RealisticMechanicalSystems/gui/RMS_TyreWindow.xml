@@ -95,6 +95,8 @@
         </GuiElement>
 
         <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonActivate" id="refitButton" text="$l10n_rms_tyre_refit_action" onClick="onClickStart" />
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
             <Button profile="buttonBack" text="$l10n_button_close" onClick="onClickBack" />
         </BoxLayout>
     </GuiElement>

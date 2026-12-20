@@ -632,8 +632,12 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
     if connection:getIsServer() then
         -- state
         if streamReadBool(streamId) then
+            local previousState = spec.currentState
             spec.currentState = streamReadString(streamId)
             self.propertyState = VehiclePropertyState.readStream(streamId)
+            if spec.currentState ~= previousState then
+                g_messageCenter:publish(MessageType.RMS_VEHICLE_SERVICE_CHANGED, self)
+            end
         end
 
         -- service context

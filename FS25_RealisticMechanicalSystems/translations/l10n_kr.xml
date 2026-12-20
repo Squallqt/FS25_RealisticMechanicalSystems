@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="디버그 창"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="배터리 차단 스위치"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="용기 운반 또는 보충"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="타이어와 트랙"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS 설정"/>
         <text name="rms_setup_admin_required" text="멀티플레이어에서는 관리자만 이 설정을 바꿀 수 있습니다."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="정비소의 기계 오버홀을 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
         <text name="rms_instantRemap_label" text="즉시 엔진 맵핑"/>
         <text name="rms_instantRemap_tooltip" text="엔진 맵핑과 순정 복원을 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
+        <text name="rms_instantTyres_label" text="즉시 타이어와 트랙 교체"/>
+        <text name="rms_instantTyres_tooltip" text="정비소의 타이어와 트랙 교체를 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
+        <text name="rms_instantRefill_label" text="즉시 유체 보충"/>
+        <text name="rms_instantRefill_tooltip" text="정비소의 유체 보충을 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
         <text name="rms_debugWindow_label" text="디버그 창"/>
         <text name="rms_debugWindow_tooltip" text="운전 중인 기계에 디버그 창을 표시할지 설정합니다. %s 키로도 열 수 있습니다. 멀티플레이에서는 관리자만 볼 수 있습니다."/>
         <text name="rms_debugLog_label" text="상세 로그"/>

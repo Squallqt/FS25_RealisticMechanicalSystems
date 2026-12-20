@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Вікно налагодження"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Вимикач маси"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Нести каністру, долити"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Шини й гусениці"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="НАЛАШТУВАННЯ RMS"/>
         <text name="rms_setup_admin_required" text="У мережевій грі ці налаштування може змінювати лише адміністратор."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Визначає, чи завершується механічний капітальний ремонт у майстерні миттєво, включно з уже розпочатим."/>
         <text name="rms_instantRemap_label" text="Миттєвий чип-тюнінг двигуна"/>
         <text name="rms_instantRemap_tooltip" text="Визначає, чи завершуються чип-тюнінг двигуна та повернення заводської прошивки миттєво, включно з уже розпочатими."/>
+        <text name="rms_instantTyres_label" text="Миттєва заміна шин і гусениць"/>
+        <text name="rms_instantTyres_tooltip" text="Визначає, чи завершується заміна шин і гусениць у майстерні миттєво, включно з уже розпочатою."/>
+        <text name="rms_instantRefill_label" text="Миттєве доливання рідин"/>
+        <text name="rms_instantRefill_tooltip" text="Визначає, чи завершується доливання рідин у майстерні миттєво, включно з уже розпочатим."/>
         <text name="rms_debugWindow_label" text="Вікно налагодження"/>
         <text name="rms_debugWindow_tooltip" text="Визначає, чи показується вікно налагодження в керованій машині. Клавіша %s теж відкриває його; у багатокористувацькій грі його бачать лише адміністратори."/>
         <text name="rms_debugLog_label" text="Докладний журнал"/>

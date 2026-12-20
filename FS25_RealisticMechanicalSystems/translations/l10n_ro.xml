@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Fereastră de depanare"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Întrerupător general al bateriei"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Cară canistra sau toarnă"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Anvelope și șenile"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="SETĂRI RMS"/>
         <text name="rms_setup_admin_required" text="În multiplayer, doar un administrator poate schimba aceste setări."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Stabilește dacă recondiționările mecanice din atelier se încheie instantaneu, inclusiv cele în curs."/>
         <text name="rms_instantRemap_label" text="Resoftare motor instantanee"/>
         <text name="rms_instantRemap_tooltip" text="Stabilește dacă resoftarea motorului și revenirea la original se încheie instantaneu, inclusiv cele în curs."/>
+        <text name="rms_instantTyres_label" text="Schimbare anvelope și șenile instantanee"/>
+        <text name="rms_instantTyres_tooltip" text="Stabilește dacă schimbarea anvelopelor și șenilelor din atelier se încheie instantaneu, inclusiv cea în curs."/>
+        <text name="rms_instantRefill_label" text="Completarea fluidelor instantanee"/>
+        <text name="rms_instantRefill_tooltip" text="Stabilește dacă completarea fluidelor din atelier se încheie instantaneu, inclusiv cea în curs."/>
         <text name="rms_debugWindow_label" text="Fereastră de depanare"/>
         <text name="rms_debugWindow_tooltip" text="Stabilește dacă fereastra de depanare apare în utilajul condus. Și tasta %s o deschide; în multiplayer, doar administratorii o văd."/>
         <text name="rms_debugLog_label" text="Jurnal detaliat"/>

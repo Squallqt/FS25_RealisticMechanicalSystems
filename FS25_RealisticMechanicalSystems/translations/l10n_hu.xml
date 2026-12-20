@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Hibakeresési ablak"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Akkumulátor-főkapcsoló"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Kanna vitele vagy betöltés"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Gumik és lánctalpak"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS BEÁLLÍTÁSOK"/>
         <text name="rms_setup_admin_required" text="Többjátékos módban ezeket a beállításokat csak rendszergazda módosíthatja."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Meghatározza, hogy azonnal befejeződjenek-e a műhelybeli mechanikai nagyjavítások, a folyamatban lévők is."/>
         <text name="rms_instantRemap_label" text="Azonnali motoroptimalizálás"/>
         <text name="rms_instantRemap_tooltip" text="Meghatározza, hogy azonnal befejeződjön-e a motoroptimalizálás és a gyári állapot visszaállítása, a folyamatban lévők is."/>
+        <text name="rms_instantTyres_label" text="Azonnali gumi- és lánctalpcsere"/>
+        <text name="rms_instantTyres_tooltip" text="Meghatározza, hogy azonnal befejeződjön-e a műhelybeli gumi- és lánctalpcsere, a folyamatban lévő is."/>
+        <text name="rms_instantRefill_label" text="Azonnali folyadék-utántöltés"/>
+        <text name="rms_instantRefill_tooltip" text="Meghatározza, hogy azonnal befejeződjön-e a műhelybeli folyadék-utántöltés, a folyamatban lévő is."/>
         <text name="rms_debugWindow_label" text="Hibakeresési ablak"/>
         <text name="rms_debugWindow_tooltip" text="Meghatározza, hogy megjelenjen-e a hibakereső ablak a vezetett gépben. A %s billentyű is megnyitja; többjátékos módban csak az adminisztrátorok látják."/>
         <text name="rms_debugLog_label" text="Részletes napló"/>

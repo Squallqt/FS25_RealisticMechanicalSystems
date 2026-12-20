@@ -63,6 +63,7 @@ end
 function RMS_WorkshopStatusEvent:run(connection)
     if self.vehicle ~= nil and self.vehicle:getIsSynchronized() then
         local spec = self.vehicle.spec_RealisticMechanicalSystems
+        local previousState = spec.currentState
         spec.currentState = self.currentState
         spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
         spec.serviceStepsDone = self.progressStepIndex
@@ -70,6 +71,9 @@ function RMS_WorkshopStatusEvent:run(connection)
         spec.serviceWorkDone = self.progressElapsedTime
         if spec.currentState == RealisticMechanicalSystems.STATUS.READY then
             RMS_Bodywork.syncPreview(self.vehicle)
+        end
+        if spec.currentState ~= previousState then
+            g_messageCenter:publish(MessageType.RMS_VEHICLE_SERVICE_CHANGED, self.vehicle)
         end
 
         if self.serializedLogEntry ~= "" then

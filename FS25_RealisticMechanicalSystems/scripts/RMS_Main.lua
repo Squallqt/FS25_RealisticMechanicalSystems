@@ -344,7 +344,8 @@ function RMS_Main:onStartMission()
 end
 
 
----
+---Follows the services and resale changes the workshop screen of the game shows
+-- @param table screen workshop screen of the game
 function RMS_Main.subscribeWorkshopMessages(screen)
     g_messageCenter:subscribe(MessageType.RMS_VEHICLE_RESALE_CHANGED, RMS_Main.onWorkshopResaleChanged, screen)
     g_messageCenter:subscribe(MessageType.RMS_VEHICLE_SERVICE_CHANGED, RMS_Main.onWorkshopServiceChanged, screen)
@@ -393,6 +394,25 @@ end
 -- @param table screenInstance workshop screen of the game
 function RMS_Main.onWorkshopButton(screenInstance)
     RMS_WorkshopWindow.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance))
+end
+
+---Prepares the workshop screen of the game as it opens
+-- @param table screen screen opened
+function RMS_Main.onScreenOpen(screen)
+    if screen:isa(WorkshopScreen) then
+        RMS_Main.subscribeWorkshopMessages(screen)
+        RMS_TyreWorkshop.onScreenOpen(screen)
+    end
+end
+
+---Releases what the workshop screen of the game held once it closes
+-- @param table screen screen closed
+function RMS_Main.onScreenClose(screen)
+    if screen:isa(WorkshopScreen) then
+        g_messageCenter:unsubscribe(MessageType.RMS_VEHICLE_RESALE_CHANGED, screen)
+        g_messageCenter:unsubscribe(MessageType.RMS_VEHICLE_SERVICE_CHANGED, screen)
+        RMS_TyreWorkshop.onScreenClose(screen)
+    end
 end
 
 ---Redirects the game's repair button to the workshop dialog
@@ -895,7 +915,6 @@ FSBaseMission.sendInitialClientState = Utils.appendedFunction(FSBaseMission.send
     connection:sendEvent(RMS_SettingsSyncEvent.new())
     RMS_WelcomeEvent.sendToClient(connection, user)
 end)
-WorkshopScreen.onOpen = Utils.appendedFunction(WorkshopScreen.onOpen, RMS_Main.subscribeWorkshopMessages)
 LoadTrigger.update = Utils.overwrittenFunction(LoadTrigger.update, function(trigger, superFunc, dt)
     RMS_ElectricDrive.updateLoadTrigger(trigger, superFunc, dt)
 end)
@@ -903,6 +922,9 @@ WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RM
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.hookRepaintButton)
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.holdSaleDuringService)
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_TyreWorkshop.updateScreenButton)
+-- the game binds the open of its own screens before the mods load
+ScreenElement.onOpen = Utils.appendedFunction(ScreenElement.onOpen, RMS_Main.onScreenOpen)
+ScreenElement.onClose = Utils.appendedFunction(ScreenElement.onClose, RMS_Main.onScreenClose)
 WearableRepaintEvent.run = Utils.overwrittenFunction(WearableRepaintEvent.run, RMS_Main.runNativeRepaintEvent)
 InGameMenuStatisticsFrame.populateCellForItemInSection = Utils.overwrittenFunction(InGameMenuStatisticsFrame.populateCellForItemInSection, RMS_Main.populateCellForItemInSection)
 HandToolHolder.getCanPickupHandToolFromMenu = Utils.overwrittenFunction(HandToolHolder.getCanPickupHandToolFromMenu, RMS_Main.getCanPickupHandToolFromMenu)

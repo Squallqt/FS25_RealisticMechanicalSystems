@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Finestra di debug"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Staccabatteria"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Porta o versa la tanica"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Pneumatici e cingoli"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="IMPOSTAZIONI RMS"/>
         <text name="rms_setup_admin_required" text="In multigiocatore, solo un amministratore può cambiare queste impostazioni."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Stabilisce se le revisioni meccaniche in officina terminano all'istante, comprese quelle in corso."/>
         <text name="rms_instantRemap_label" text="Rimappatura motore istantanea"/>
         <text name="rms_instantRemap_tooltip" text="Stabilisce se la rimappatura motore e il ritorno all&apos;originale terminano all&apos;istante, compresi quelli in corso."/>
+        <text name="rms_instantTyres_label" text="Cambio pneumatici e cingoli istantaneo"/>
+        <text name="rms_instantTyres_tooltip" text="Stabilisce se il cambio di pneumatici e cingoli in officina termina all'istante, compreso quello in corso."/>
+        <text name="rms_instantRefill_label" text="Rabbocco dei fluidi istantaneo"/>
+        <text name="rms_instantRefill_tooltip" text="Stabilisce se il rabbocco dei fluidi in officina termina all'istante, compreso quello in corso."/>
         <text name="rms_debugWindow_label" text="Finestra di debug"/>
         <text name="rms_debugWindow_tooltip" text="Stabilisce se la finestra di debug appare nella macchina che guidi. Anche il tasto %s la apre; in multigiocatore, la vedono solo gli amministratori."/>
         <text name="rms_debugLog_label" text="Registro dettagliato"/>

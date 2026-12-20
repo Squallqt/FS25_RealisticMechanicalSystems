@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Cửa sổ gỡ lỗi"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Công tắc ngắt ắc quy"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Mang bình hoặc đổ"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Lốp và xích"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="CÀI ĐẶT RMS"/>
         <text name="rms_setup_admin_required" text="Trong chế độ nhiều người chơi, chỉ quản trị viên mới đổi được các thiết lập này."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Xác định xem đại tu cơ khí tại xưởng có hoàn tất ngay lập tức hay không, kể cả những việc đang tiến hành."/>
         <text name="rms_instantRemap_label" text="Tinh chỉnh động cơ tức thì"/>
         <text name="rms_instantRemap_tooltip" text="Xác định xem tinh chỉnh động cơ và việc về nguyên bản có hoàn tất ngay lập tức hay không, kể cả những việc đang tiến hành."/>
+        <text name="rms_instantTyres_label" text="Thay lốp và xích tức thì"/>
+        <text name="rms_instantTyres_tooltip" text="Xác định xem việc thay lốp và xích tại xưởng có hoàn tất ngay lập tức hay không, kể cả việc đang tiến hành."/>
+        <text name="rms_instantRefill_label" text="Bổ sung chất lỏng tức thì"/>
+        <text name="rms_instantRefill_tooltip" text="Xác định xem việc bổ sung chất lỏng tại xưởng có hoàn tất ngay lập tức hay không, kể cả việc đang tiến hành."/>
         <text name="rms_debugWindow_label" text="Cửa sổ gỡ lỗi"/>
         <text name="rms_debugWindow_tooltip" text="Xác định xem có hiển thị cửa sổ gỡ lỗi trên máy đang lái hay không. Phím %s cũng mở cửa sổ; trong nhiều người chơi, chỉ quản trị viên nhìn thấy."/>
         <text name="rms_debugLog_label" text="Nhật ký chi tiết"/>

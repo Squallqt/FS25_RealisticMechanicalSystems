@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="除錯視窗"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="電池總開關"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="搬運容器或加注"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="輪胎和履帶"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS設定"/>
         <text name="rms_setup_admin_required" text="多人遊戲中，只有管理員可以更改這些設定。"/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="設定維修廠的機械大修是否立即完成，包括正在進行的大修。"/>
         <text name="rms_instantRemap_label" text="即時發動機電腦調校"/>
         <text name="rms_instantRemap_tooltip" text="設定發動機電腦調校和恢復原廠是否立即完成，包括正在進行的作業。"/>
+        <text name="rms_instantTyres_label" text="即時更換輪胎和履帶"/>
+        <text name="rms_instantTyres_tooltip" text="設定維修廠的輪胎和履帶更換是否立即完成，包括正在進行的更換。"/>
+        <text name="rms_instantRefill_label" text="即時補充油液"/>
+        <text name="rms_instantRefill_tooltip" text="設定維修廠的油液補充是否立即完成，包括正在進行的補充。"/>
         <text name="rms_debugWindow_label" text="除錯視窗"/>
         <text name="rms_debugWindow_tooltip" text="設定是否在駕駛的機器中顯示除錯視窗。%s鍵也可開啟視窗；多人遊戲中僅管理員可見。"/>
         <text name="rms_debugLog_label" text="詳細記錄"/>

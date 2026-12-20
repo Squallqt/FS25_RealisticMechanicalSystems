@@ -444,7 +444,8 @@ local IMMEDIATE_SETTINGS = {
     [RealisticMechanicalSystems.STATUS.OVERHAUL] = "IMMEDIATE_OVERHAUL",
     [RealisticMechanicalSystems.STATUS.BODYWORK] = "IMMEDIATE_BODYWORK",
     [RealisticMechanicalSystems.STATUS.REMAP] = "IMMEDIATE_REMAP",
-    [RealisticMechanicalSystems.STATUS.TYRES] = "IMMEDIATE_MAINTENANCE_REPAIR"
+    [RealisticMechanicalSystems.STATUS.TYRES] = "IMMEDIATE_TYRES",
+    [RealisticMechanicalSystems.STATUS.REFILL] = "IMMEDIATE_REFILL"
 }
 
 ---Tells whether the settings finish a service at once

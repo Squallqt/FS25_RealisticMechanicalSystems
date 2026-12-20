@@ -525,8 +525,14 @@ function RMS_TyreWorkshop.refit(vehicle, choice, workshopKind)
     RMS_TyreWorkshop.fit(vehicle, choice)
 end
 
--- keys the button may take, the first the screen leaves free
-local BUTTON_ACTIONS = { "MENU_EXTRA_2", "MENU_EXTRA_1", "MENU_ACTIVATE", "MENU_CANCEL" }
+---Lets the tyre key press the tyre button while it shows
+-- @param table screenInstance workshop screen of the game
+local function showTyreKey(screenInstance)
+    local button = screenInstance.rmsTyreButton
+    if screenInstance.rmsTyreEventId ~= nil then
+        g_inputBinding:setActionEventActive(screenInstance.rmsTyreEventId, button ~= nil and button:getIsVisible())
+    end
+end
 
 ---Shows the tyre button of the game's workshop on a trailer or an implement
 -- @param table screenInstance workshop screen of the game
@@ -536,24 +542,32 @@ function RMS_TyreWorkshop.updateScreenButton(screenInstance, vehicle)
     if button == nil then
         button = screenInstance.repairButton:clone(screenInstance.repairButton.parent)
         button:setText(g_i18n:getText("rms_machine_state_tyres"))
+        button:setInputAction(InputAction.RMS_WORKSHOP_TYRES)
         button.onClickCallback = function()
             RMS_TyreWindow.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance))
-        end
-        local takenActions = {}
-        for _, element in ipairs(button.parent.elements) do
-            if element ~= button and element.inputActionName ~= nil then
-                takenActions[element.inputActionName] = true
-            end
-        end
-        for _, action in ipairs(BUTTON_ACTIONS) do
-            if not takenActions[action] then
-                button:setInputAction(action)
-                break
-            end
         end
         screenInstance.rmsTyreButton = button
     end
     button:setDisabled(false)
     button:setVisible(getIsRefittedByGame(vehicle))
     button.parent:invalidateLayout()
+    showTyreKey(screenInstance)
+end
+
+---Listens to the tyre key while the workshop screen of the game is open
+-- @param table screenInstance workshop screen of the game
+function RMS_TyreWorkshop.onScreenOpen(screenInstance)
+    local _, eventId = g_inputBinding:registerActionEvent(InputAction.RMS_WORKSHOP_TYRES, RMS_TyreWorkshop, function()
+        screenInstance.rmsTyreButton:sendAction()
+    end, false, true, false, false)
+    g_inputBinding:setActionEventTextVisibility(eventId, false)
+    screenInstance.rmsTyreEventId = eventId
+    showTyreKey(screenInstance)
+end
+
+---Stops listening to the tyre key once the workshop screen closes
+-- @param table screenInstance workshop screen of the game
+function RMS_TyreWorkshop.onScreenClose(screenInstance)
+    g_inputBinding:removeActionEventsByTarget(RMS_TyreWorkshop)
+    screenInstance.rmsTyreEventId = nil
 end

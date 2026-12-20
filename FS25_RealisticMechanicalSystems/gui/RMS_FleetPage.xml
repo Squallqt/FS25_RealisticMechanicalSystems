@@ -388,15 +388,6 @@
                     <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_instantMaintenanceRepair_label"/>
                 </Bitmap>
                 <Bitmap profile="fs25_multiTextOptionContainer">
-                    <BinaryOption profile="fs25_settingsBinaryOption" id="rmsInstantBodywork" onClick="onClickRmsOption" useYesNoTexts="true">
-                        <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_instantBodywork_tooltip"/>
-                    </BinaryOption>
-                    <Button profile="fs25_settingsMultiTextOptionLocked" name="rowPadlock" onClick="onClickLockedIcon" onFocus="onFocusLockedIcon">
-                        <Text profile="fs25_multiTextOptionTooltip" name="reason" position="940px 0px"/>
-                    </Button>
-                    <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_instantBodywork_label"/>
-                </Bitmap>
-                <Bitmap profile="fs25_multiTextOptionContainer">
                     <BinaryOption profile="fs25_settingsBinaryOption" id="rmsInstantOverhaul" onClick="onClickRmsOption" useYesNoTexts="true">
                         <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_instantOverhaul_tooltip"/>
                     </BinaryOption>
@@ -404,6 +395,33 @@
                         <Text profile="fs25_multiTextOptionTooltip" name="reason" position="940px 0px"/>
                     </Button>
                     <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_instantOverhaul_label"/>
+                </Bitmap>
+                <Bitmap profile="fs25_multiTextOptionContainer">
+                    <BinaryOption profile="fs25_settingsBinaryOption" id="rmsInstantRefill" onClick="onClickRmsOption" useYesNoTexts="true">
+                        <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_instantRefill_tooltip"/>
+                    </BinaryOption>
+                    <Button profile="fs25_settingsMultiTextOptionLocked" name="rowPadlock" onClick="onClickLockedIcon" onFocus="onFocusLockedIcon">
+                        <Text profile="fs25_multiTextOptionTooltip" name="reason" position="940px 0px"/>
+                    </Button>
+                    <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_instantRefill_label"/>
+                </Bitmap>
+                <Bitmap profile="fs25_multiTextOptionContainer">
+                    <BinaryOption profile="fs25_settingsBinaryOption" id="rmsInstantTyres" onClick="onClickRmsOption" useYesNoTexts="true">
+                        <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_instantTyres_tooltip"/>
+                    </BinaryOption>
+                    <Button profile="fs25_settingsMultiTextOptionLocked" name="rowPadlock" onClick="onClickLockedIcon" onFocus="onFocusLockedIcon">
+                        <Text profile="fs25_multiTextOptionTooltip" name="reason" position="940px 0px"/>
+                    </Button>
+                    <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_instantTyres_label"/>
+                </Bitmap>
+                <Bitmap profile="fs25_multiTextOptionContainer">
+                    <BinaryOption profile="fs25_settingsBinaryOption" id="rmsInstantBodywork" onClick="onClickRmsOption" useYesNoTexts="true">
+                        <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_instantBodywork_tooltip"/>
+                    </BinaryOption>
+                    <Button profile="fs25_settingsMultiTextOptionLocked" name="rowPadlock" onClick="onClickLockedIcon" onFocus="onFocusLockedIcon">
+                        <Text profile="fs25_multiTextOptionTooltip" name="reason" position="940px 0px"/>
+                    </Button>
+                    <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_instantBodywork_label"/>
                 </Bitmap>
                 <Bitmap profile="fs25_multiTextOptionContainer">
                     <BinaryOption profile="fs25_settingsBinaryOption" id="rmsInstantRemap" onClick="onClickRmsOption" useYesNoTexts="true">

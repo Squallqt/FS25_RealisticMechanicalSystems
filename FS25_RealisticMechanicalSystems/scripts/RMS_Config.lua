@@ -475,6 +475,8 @@ RMS_Config = {
         IMMEDIATE_BODYWORK = false,
         IMMEDIATE_OVERHAUL = false,
         IMMEDIATE_REMAP = false,
+        IMMEDIATE_TYRES = false,
+        IMMEDIATE_REFILL = false,
 
         REFILL_TIME = 0.25 * 3600000,
         INSPECTION_HOURS = {
@@ -1883,6 +1885,8 @@ RMS_Config.SHARED_SETTINGS = {
     { name = "immediateBodywork", group = "SERVICES", field = "IMMEDIATE_BODYWORK" },
     { name = "immediateOverhaul", group = "SERVICES", field = "IMMEDIATE_OVERHAUL" },
     { name = "immediateRemap", group = "SERVICES", field = "IMMEDIATE_REMAP" },
+    { name = "immediateTyres", group = "SERVICES", field = "IMMEDIATE_TYRES" },
+    { name = "immediateRefill", group = "SERVICES", field = "IMMEDIATE_REFILL" },
     { name = "dealerAlwaysOpen", group = "WORKSHOPS", field = "DEALER_ALWAYS_OPEN" },
     { name = "mobileAlwaysOpen", group = "WORKSHOPS", field = "MOBILE_ALWAYS_OPEN" },
     { name = "ownAlwaysOpen", group = "WORKSHOPS", field = "OWN_ALWAYS_OPEN" },

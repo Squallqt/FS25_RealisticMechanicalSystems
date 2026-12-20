@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Fenêtre de débogage"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Coupe-batterie"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Porter ou verser le bidon"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Pneus et chenilles"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="PARAMÈTRES RMS"/>
         <text name="rms_setup_admin_required" text="En multijoueur, seul un administrateur peut changer ces paramètres."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Détermine si les remises à neuf à l'atelier se terminent instantanément, celles en cours comprises."/>
         <text name="rms_instantRemap_label" text="Reprogrammation moteur instantanée"/>
         <text name="rms_instantRemap_tooltip" text="Détermine si la reprogrammation moteur et le retour à l&apos;origine se terminent instantanément, ceux en cours compris."/>
+        <text name="rms_instantTyres_label" text="Pneus et chenilles instantanés"/>
+        <text name="rms_instantTyres_tooltip" text="Détermine si le changement des pneus et des chenilles à l'atelier se termine instantanément, celui en cours compris."/>
+        <text name="rms_instantRefill_label" text="Appoint des fluides instantané"/>
+        <text name="rms_instantRefill_tooltip" text="Détermine si l'appoint des fluides à l'atelier se termine instantanément, celui en cours compris."/>
         <text name="rms_debugWindow_label" text="Fenêtre de débogage"/>
         <text name="rms_debugWindow_tooltip" text="Détermine si la fenêtre de débogage s'affiche dans la machine conduite. La touche %s l'ouvre aussi ; en multijoueur, seuls les administrateurs la voient."/>
         <text name="rms_debugLog_label" text="Journal détaillé"/>

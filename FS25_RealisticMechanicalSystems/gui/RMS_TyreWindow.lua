@@ -77,10 +77,12 @@ function RMS_TyreWindow:writeOrder()
         return RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind)
     end)
     local groups = {}
+    local callOut = RealisticMechanicalSystems.getCallOutPrice(workshopKind)
+    local price = callOut
     for _, line in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, self.choice, workshopKind)) do
         table.insert(groups, RMS_TyreWorkshop.getQuoteGroup(line))
+        price = price + line.price
     end
-    local callOut = RealisticMechanicalSystems.getCallOutPrice(workshopKind)
     if callOut > 0 then
         table.insert(groups, { label = g_i18n:getText("rms_garage_quote_call_out"), price = callOut, lines = {} })
     end
@@ -89,9 +91,10 @@ function RMS_TyreWindow:writeOrder()
     self.quoteSliderBox:setVisible(height > QUOTE_LIST)
     RMS_Utils.reloadListTemplates(self.quoteList)
 
-    local price = RMS_TyreWorkshop.getRefitPrice(vehicle, self.choice, workshopKind)
     self.totalAmount:setText(g_i18n:formatMoney(price, 0, true, false))
-    self.startButton:setDisabled(g_currentMission:getMoney() < price)
+    local isTooDear = g_currentMission:getMoney() < price
+    self.startButton:setDisabled(isTooDear)
+    self.refitButton:setDisabled(isTooDear)
 end
 
 ---

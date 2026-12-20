@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="调试窗口"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="电池总开关"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="搬运容器或加注"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="轮胎和履带"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS设置"/>
         <text name="rms_setup_admin_required" text="多人游戏中，只有管理员可以更改这些设置。"/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="设置维修车间的机械大修是否立即完成，包括正在进行的大修。"/>
         <text name="rms_instantRemap_label" text="即时发动机刷写"/>
         <text name="rms_instantRemap_tooltip" text="设置发动机刷写和恢复原厂是否立即完成，包括正在进行的作业。"/>
+        <text name="rms_instantTyres_label" text="即时更换轮胎和履带"/>
+        <text name="rms_instantTyres_tooltip" text="设置维修车间的轮胎和履带更换是否立即完成，包括正在进行的更换。"/>
+        <text name="rms_instantRefill_label" text="即时补充油液"/>
+        <text name="rms_instantRefill_tooltip" text="设置维修车间的油液补充是否立即完成，包括正在进行的补充。"/>
         <text name="rms_debugWindow_label" text="调试窗口"/>
         <text name="rms_debugWindow_tooltip" text="设置是否在驾驶的机器中显示调试窗口。%s键也可打开窗口；多人游戏中仅管理员可见。"/>
         <text name="rms_debugLog_label" text="详细日志"/>

@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Okno ladění"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Odpojovač baterie"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Nést kanystr nebo doplnit"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Pneumatiky a pásy"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="NASTAVENÍ RMS"/>
         <text name="rms_setup_admin_required" text="Ve hře více hráčů může tato nastavení měnit jen správce."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Určuje, zda se generální opravy v dílně dokončí okamžitě, včetně již probíhajících."/>
         <text name="rms_instantRemap_label" text="Okamžitý chiptuning motoru"/>
         <text name="rms_instantRemap_tooltip" text="Určuje, zda se chiptuning motoru a návrat do série dokončí okamžitě, včetně již probíhajících."/>
+        <text name="rms_instantTyres_label" text="Okamžitá výměna pneumatik a pásů"/>
+        <text name="rms_instantTyres_tooltip" text="Určuje, zda se výměna pneumatik a pásů v dílně dokončí okamžitě, včetně již probíhající."/>
+        <text name="rms_instantRefill_label" text="Okamžité doplnění kapalin"/>
+        <text name="rms_instantRefill_tooltip" text="Určuje, zda se doplnění kapalin v dílně dokončí okamžitě, včetně již probíhajícího."/>
         <text name="rms_debugWindow_label" text="Okno ladění"/>
         <text name="rms_debugWindow_tooltip" text="Určuje, zda se v řízeném stroji zobrazuje ladicí okno. Otevírá ho i klávesa %s; ve hře více hráčů ho vidí jen správci."/>
         <text name="rms_debugLog_label" text="Podrobné záznamy"/>

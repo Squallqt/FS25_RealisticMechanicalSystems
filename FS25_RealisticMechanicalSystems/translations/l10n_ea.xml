@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Ventana de depuración"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Desconectador de batería"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Llevar o verter el bidón"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Llantas y orugas"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="AJUSTES DE RMS"/>
         <text name="rms_setup_admin_required" text="En multijugador, solo un administrador puede cambiar estos ajustes."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Establece si los reacondicionamientos en el taller terminan al instante, incluidos los que están en curso."/>
         <text name="rms_instantRemap_label" text="Reprogramación del motor instantánea"/>
         <text name="rms_instantRemap_tooltip" text="Establece si la reprogramación del motor y la vuelta al original terminan al instante, incluidas las que están en curso."/>
+        <text name="rms_instantTyres_label" text="Cambio de llantas y orugas instantáneo"/>
+        <text name="rms_instantTyres_tooltip" text="Establece si el cambio de llantas y orugas en el taller termina al instante, incluido el que está en curso."/>
+        <text name="rms_instantRefill_label" text="Reposición de fluidos instantánea"/>
+        <text name="rms_instantRefill_tooltip" text="Establece si la reposición de fluidos en el taller termina al instante, incluida la que está en curso."/>
         <text name="rms_debugWindow_label" text="Ventana de depuración"/>
         <text name="rms_debugWindow_tooltip" text="Establece si la ventana de depuración se muestra en la máquina que conduces. La tecla %s también la abre; en multijugador, solo la ven los administradores."/>
         <text name="rms_debugLog_label" text="Registro detallado"/>

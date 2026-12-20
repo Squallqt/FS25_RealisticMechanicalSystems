@@ -53,9 +53,9 @@ local MENU_BUTTONS = {
     levelUp = { "MENU_BACK", nil, "onClickBack" },
     nextPage = { "MENU_PAGE_NEXT", "ui_ingameMenuNext", "onPageNext" },
     prevPage = { "MENU_PAGE_PREV", "ui_ingameMenuPrev", "onPagePrevious" },
+    location = { "MENU_ACTIVATE", "rms_fleet_location", "onClickLocation" },
     boardMachine = { "MENU_EXTRA_2", "button_enterVehicle", "onBoardMachine" },
     sellMachine = { "MENU_CANCEL", "ui_sellItem", "onSellMachine" },
-    serviceRecord = { "MENU_ACTIVATE", "rms_garage_label_maintenance_log", "onShowServiceRecord" },
     exclusion = { "MENU_EXTRA_1", nil, "onToggleExclusion" }
 }
 
@@ -1315,9 +1315,7 @@ function RMS_FleetPage:refreshFooterButtons()
     local vehicle = self:getFooterMachine()
 
     if vehicle ~= nil then
-        local spec = vehicle.spec_RealisticMechanicalSystems
-        local isTracked = spec ~= nil and not spec.isUntracked
-
+        table.insert(buttons, self.locationButtonInfo)
         if not RMS_Leasing.getIsInService(vehicle) then
             -- only an enterable machine has the method
             if vehicle.getIsEnterableFromMenu ~= nil then
@@ -1326,9 +1324,6 @@ function RMS_FleetPage:refreshFooterButtons()
             end
             self.sellMachineButtonInfo.text = g_i18n:getText(vehicle.propertyState == VehiclePropertyState.LEASED and "ui_returnThis" or "ui_sellItem")
             table.insert(buttons, self.sellMachineButtonInfo)
-        end
-        if isTracked then
-            table.insert(buttons, self.serviceRecordButtonInfo)
         end
         local exclusionSpec = RMS_Greasing.getExclusionSpec(vehicle)
         if exclusionSpec ~= nil then

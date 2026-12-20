@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Debugvenster"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Accuschakelaar"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Kan dragen of bijvullen"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Banden en rupsen"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS-INSTELLINGEN"/>
         <text name="rms_setup_admin_required" text="In multiplayer kan alleen een beheerder deze instellingen wijzigen."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Bepaalt of mechanische revisies in de werkplaats direct worden voltooid, ook lopende revisies."/>
         <text name="rms_instantRemap_label" text="Directe motortuning"/>
         <text name="rms_instantRemap_tooltip" text="Bepaalt of motortuning en het terugzetten naar origineel direct worden voltooid, ook als ze al lopen."/>
+        <text name="rms_instantTyres_label" text="Banden en rupsen direct wisselen"/>
+        <text name="rms_instantTyres_tooltip" text="Bepaalt of het wisselen van banden en rupsen in de werkplaats direct wordt voltooid, ook als het al loopt."/>
+        <text name="rms_instantRefill_label" text="Vloeistoffen direct bijvullen"/>
+        <text name="rms_instantRefill_tooltip" text="Bepaalt of het bijvullen van vloeistoffen in de werkplaats direct wordt voltooid, ook als het al loopt."/>
         <text name="rms_debugWindow_label" text="Debugvenster"/>
         <text name="rms_debugWindow_tooltip" text="Bepaalt of het debugvenster in de bestuurde machine verschijnt. De toets %s opent het ook; in multiplayer zien alleen beheerders het."/>
         <text name="rms_debugLog_label" text="Gedetailleerd logboek"/>

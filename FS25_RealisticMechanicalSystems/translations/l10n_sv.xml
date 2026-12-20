@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Felsökningsfönster"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Huvudströmbrytare"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bär dunken eller fyll på"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Däck och band"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS-INSTÄLLNINGAR"/>
         <text name="rms_setup_admin_required" text="I flerspelarläge kan bara en administratör ändra de här inställningarna."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Avgör huruvida mekaniska renoveringar på verkstaden slutförs omedelbart, även pågående renoveringar."/>
         <text name="rms_instantRemap_label" text="Omedelbar motoroptimering"/>
         <text name="rms_instantRemap_tooltip" text="Avgör huruvida motoroptimering och återställning till originalprogramvaran slutförs omedelbart, även pågående arbeten."/>
+        <text name="rms_instantTyres_label" text="Omedelbart byte av däck och band"/>
+        <text name="rms_instantTyres_tooltip" text="Avgör huruvida byte av däck och band på verkstaden slutförs omedelbart, även pågående byte."/>
+        <text name="rms_instantRefill_label" text="Omedelbar påfyllning av vätskor"/>
+        <text name="rms_instantRefill_tooltip" text="Avgör huruvida påfyllning av vätskor på verkstaden slutförs omedelbart, även pågående påfyllning."/>
         <text name="rms_debugWindow_label" text="Felsökningsfönster"/>
         <text name="rms_debugWindow_tooltip" text="Avgör huruvida felsökningsfönstret visas i maskinen du kör. Tangenten %s öppnar det också; i flerspelarläge ser bara administratörer det."/>
         <text name="rms_debugLog_label" text="Detaljerad logg"/>

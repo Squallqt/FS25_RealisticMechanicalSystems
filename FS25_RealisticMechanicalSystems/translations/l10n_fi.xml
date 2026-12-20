@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Virheenkorjausikkuna"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Päävirtakytkin"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Kanna kanisteria tai lisää"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Renkaat ja telat"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS-ASETUKSET"/>
         <text name="rms_setup_admin_required" text="Moninpelissä vain ylläpitäjä voi muuttaa näitä asetuksia."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Määrittää, valmistuvatko korjaamon mekaaniset peruskorjaukset heti, myös jo käynnissä olevat."/>
         <text name="rms_instantRemap_label" text="Välitön moottoriohjelmointi"/>
         <text name="rms_instantRemap_tooltip" text="Määrittää, valmistuvatko moottoriohjelmointi ja palautus alkuperäiseen heti, myös jo käynnissä olevat."/>
+        <text name="rms_instantTyres_label" text="Välitön renkaiden ja telojen vaihto"/>
+        <text name="rms_instantTyres_tooltip" text="Määrittää, valmistuuko renkaiden ja telojen vaihto korjaamolla heti, myös jo käynnissä oleva."/>
+        <text name="rms_instantRefill_label" text="Välitön nesteiden täydennys"/>
+        <text name="rms_instantRefill_tooltip" text="Määrittää, valmistuuko nesteiden täydennys korjaamolla heti, myös jo käynnissä oleva."/>
         <text name="rms_debugWindow_label" text="Virheenkorjausikkuna"/>
         <text name="rms_debugWindow_tooltip" text="Määrittää, näkyykö virheenkorjausikkuna ajettavassa koneessa. Näppäin %s avaa sen myös; moninpelissä sen näkevät vain ylläpitäjät."/>
         <text name="rms_debugLog_label" text="Tarkka loki"/>

@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Debug window"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Battery disconnect switch"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Carry or pour container"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Tyres and Tracks"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS SETTINGS"/>
         <text name="rms_setup_admin_required" text="In multiplayer, only an administrator can change these settings."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Sets whether workshop mechanical overhauls finish instantly, including those in progress."/>
         <text name="rms_instantRemap_label" text="Instant Engine Remapping"/>
         <text name="rms_instantRemap_tooltip" text="Sets whether engine remapping and going back to stock finish instantly, including any in progress."/>
+        <text name="rms_instantTyres_label" text="Instant Tyres and Tracks"/>
+        <text name="rms_instantTyres_tooltip" text="Sets whether changing tyres and tracks at the workshop finishes instantly, including any in progress."/>
+        <text name="rms_instantRefill_label" text="Instant Fluid Top-Up"/>
+        <text name="rms_instantRefill_tooltip" text="Sets whether a fluid top-up at the workshop finishes instantly, including any in progress."/>
         <text name="rms_debugWindow_label" text="Debug Window"/>
         <text name="rms_debugWindow_tooltip" text="Sets whether the debug window is shown in the vehicle you drive. The %s key opens it too; in multiplayer, only administrators see it."/>
         <text name="rms_debugLog_label" text="Detailed Log"/>

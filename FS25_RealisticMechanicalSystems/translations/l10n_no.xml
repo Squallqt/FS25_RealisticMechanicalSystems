@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Feilsøkingsvindu"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Hovedstrømbryter"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bær kannen eller fyll på"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Dekk og belter"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS-INNSTILLINGER"/>
         <text name="rms_setup_admin_required" text="I flerspiller kan bare en administrator endre disse innstillingene."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Angir hvorvidt mekaniske overhalinger på verkstedet fullføres øyeblikkelig, også de som pågår."/>
         <text name="rms_instantRemap_label" text="Øyeblikkelig motoroptimalisering"/>
         <text name="rms_instantRemap_tooltip" text="Angir hvorvidt motoroptimalisering og tilbakestilling til originalprogramvaren fullføres øyeblikkelig, også arbeid som pågår."/>
+        <text name="rms_instantTyres_label" text="Øyeblikkelig bytte av dekk og belter"/>
+        <text name="rms_instantTyres_tooltip" text="Angir hvorvidt bytte av dekk og belter på verkstedet fullføres øyeblikkelig, også arbeid som pågår."/>
+        <text name="rms_instantRefill_label" text="Øyeblikkelig påfylling av væsker"/>
+        <text name="rms_instantRefill_tooltip" text="Angir hvorvidt påfylling av væsker på verkstedet fullføres øyeblikkelig, også den som pågår."/>
         <text name="rms_debugWindow_label" text="Feilsøkingsvindu"/>
         <text name="rms_debugWindow_tooltip" text="Angir hvorvidt feilsøkingsvinduet vises i maskinen du kjører. Tasten %s åpner det også; i flerspiller ser bare administratorer det."/>
         <text name="rms_debugLog_label" text="Detaljert logg"/>

@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Hata ayıklama penceresi"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Akü şalteri"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bidonu taşı veya ekle"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Lastikler ve Paletler"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="RMS AYARLARI"/>
         <text name="rms_setup_admin_required" text="Çok oyunculu modda bu ayarları yalnızca bir yönetici değiştirebilir."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Atölyedeki mekanik revizyonların, devam edenler dahil, anında tamamlanıp tamamlanmayacağını belirler."/>
         <text name="rms_instantRemap_label" text="Anında Motor Yazılımı"/>
         <text name="rms_instantRemap_tooltip" text="Motor yazılımının ve fabrika yazılımına dönüşün, devam edenler dahil, anında tamamlanıp tamamlanmayacağını belirler."/>
+        <text name="rms_instantTyres_label" text="Anında Lastik ve Palet Değişimi"/>
+        <text name="rms_instantTyres_tooltip" text="Atölyedeki lastik ve palet değişiminin, devam eden dahil, anında tamamlanıp tamamlanmayacağını belirler."/>
+        <text name="rms_instantRefill_label" text="Anında Sıvı Tamamlama"/>
+        <text name="rms_instantRefill_tooltip" text="Atölyedeki sıvı tamamlamanın, devam eden dahil, anında tamamlanıp tamamlanmayacağını belirler."/>
         <text name="rms_debugWindow_label" text="Hata Ayıklama Penceresi"/>
         <text name="rms_debugWindow_tooltip" text="Sürülen makinede hata ayıklama penceresinin gösterilip gösterilmeyeceğini belirler. %s tuşu da pencereyi açar; çok oyunculuda yalnızca yöneticiler görür."/>
         <text name="rms_debugLog_label" text="Ayrıntılı Günlük"/>

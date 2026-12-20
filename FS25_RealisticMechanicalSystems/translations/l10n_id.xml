@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Jendela debug"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Sakelar pemutus baterai"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Bawa wadah atau tuang"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Ban dan Trek"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="PENGATURAN RMS"/>
         <text name="rms_setup_admin_required" text="Dalam multipemain, hanya administrator yang dapat mengubah pengaturan ini."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Mengatur apakah rekondisi mekanis di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
         <text name="rms_instantRemap_label" text="Remap Mesin Seketika"/>
         <text name="rms_instantRemap_tooltip" text="Mengatur apakah remap mesin dan kembali ke bawaan langsung selesai, termasuk yang sedang berlangsung."/>
+        <text name="rms_instantTyres_label" text="Ganti Ban dan Trek Seketika"/>
+        <text name="rms_instantTyres_tooltip" text="Mengatur apakah penggantian ban dan trek di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
+        <text name="rms_instantRefill_label" text="Penambahan Fluida Seketika"/>
+        <text name="rms_instantRefill_tooltip" text="Mengatur apakah penambahan fluida di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
         <text name="rms_debugWindow_label" text="Jendela Debug"/>
         <text name="rms_debugWindow_tooltip" text="Mengatur apakah jendela debug muncul di mesin yang kamu kemudikan. Tombol %s juga membukanya; dalam multipemain, hanya administrator yang melihatnya."/>
         <text name="rms_debugLog_label" text="Log Terperinci"/>

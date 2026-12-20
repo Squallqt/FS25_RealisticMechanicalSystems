@@ -29,6 +29,7 @@
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Okno debugowania"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Odłącznik akumulatora"/>
         <text name="input_RMS_TOGGLE_FLUID_CAN" text="Nieś kanister lub wlej"/>
+        <text name="input_RMS_WORKSHOP_TYRES" text="Opony i gąsienice"/>
         <!-- Settings -->
         <text name="rms_setup_title" text="USTAWIENIA RMS"/>
         <text name="rms_setup_admin_required" text="W grze wieloosobowej te ustawienia może zmieniać tylko administrator."/>
@@ -58,6 +59,10 @@
         <text name="rms_instantOverhaul_tooltip" text="Określa, czy remonty kapitalne w warsztacie kończą się natychmiast, również te w toku."/>
         <text name="rms_instantRemap_label" text="Natychmiastowy chiptuning silnika"/>
         <text name="rms_instantRemap_tooltip" text="Określa, czy chiptuning silnika i powrót do serii kończą się natychmiast, również te w toku."/>
+        <text name="rms_instantTyres_label" text="Natychmiastowa wymiana opon i gąsienic"/>
+        <text name="rms_instantTyres_tooltip" text="Określa, czy wymiana opon i gąsienic w warsztacie kończy się natychmiast, również ta w toku."/>
+        <text name="rms_instantRefill_label" text="Natychmiastowe uzupełnienie płynów"/>
+        <text name="rms_instantRefill_tooltip" text="Określa, czy uzupełnienie płynów w warsztacie kończy się natychmiast, również to w toku."/>
         <text name="rms_debugWindow_label" text="Okno debugowania"/>
         <text name="rms_debugWindow_tooltip" text="Określa, czy okno debugowania pojawia się w prowadzonej maszynie. Klawisz %s także je otwiera; w grze wieloosobowej widzą je tylko administratorzy."/>
         <text name="rms_debugLog_label" text="Szczegółowy dziennik"/>
