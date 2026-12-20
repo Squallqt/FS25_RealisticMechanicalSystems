@@ -23,10 +23,13 @@
         <imageColor value="$preset_fs25_colorMainDark"/>
     </Profile>
     <Profile name="rms_footCheckDialog" extends="fs25_dialogBg">
-        <size value="1200px 900px"/>
+        <size value="1200px 984px"/>
+    </Profile>
+    <Profile name="rms_tyreDialog" extends="fs25_dialogBg">
+        <size value="1200px 756px"/>
     </Profile>
     <Profile name="rms_leaseReturnDialog" extends="fs25_dialogBg">
-        <size value="880px 571px"/>
+        <size value="880px 619px"/>
     </Profile>
 
     <Profile name="rms_inspectionHeaderLayout" extends="emptyPanel" with="anchorTopLeft">
@@ -104,53 +107,89 @@
         <imageSliceId value="gui.rectangle_center"/>
         <imageColor value="$preset_fs25_colorMainLight"/>
     </Profile>
-    <Profile name="rms_inspectionVerdictLayout" extends="emptyPanel" with="anchorTopLeft">
-        <flowDirection value="horizontal"/>
-        <alignmentX value="center"/>
-        <alignmentY value="middle"/>
-        <numFlows value="1"/>
-        <elementSpacing value="24px"/>
-        <autoValidateLayout value="true"/>
-        <wrapAround value="false"/>
-    </Profile>
-    <Profile name="rms_inspectionVerdictBadge" extends="rms_inspectionHeaderIconPlate" with="anchorTopLeft">
-        <cornerSize value="0.5"/>
-    </Profile>
-    <Profile name="rms_inspectionVerdictBadgeText" extends="baseReference" with="anchorTopLeft">
-        <textSize value="16px"/>
-        <textMinSize value="13px"/>
-        <textBold value="true"/>
-        <textUpperCase value="true"/>
-        <textAlignment value="center"/>
-        <textVerticalAlignment value="middle"/>
-        <textMaxNumLines value="1"/>
-        <textLayoutMode value="resize"/>
-        <textColor value="$preset_fs25_colorMainDark"/>
-    </Profile>
     <Profile name="rms_inspectionVerdictTitle" extends="baseReference" with="anchorTopLeft">
-        <textSize value="28px"/>
-        <textMinSize value="18px"/>
+        <textSize value="26px"/>
+        <textMinSize value="16px"/>
         <textBold value="true"/>
         <textUpperCase value="true"/>
         <textAlignment value="left"/>
         <textVerticalAlignment value="middle"/>
         <textMaxNumLines value="1"/>
-        <textMaxWidth value="320px"/>
-        <textAutoWidth value="true"/>
         <textLayoutMode value="resize"/>
         <textColor value="$preset_fs25_colorMainLight"/>
     </Profile>
     <Profile name="rms_inspectionVerdictMessage" extends="baseReference" with="anchorTopLeft">
-        <textSize value="16px"/>
-        <textMinSize value="13px"/>
+        <textSize value="14px"/>
+        <textMinSize value="11px"/>
         <textAlignment value="left"/>
-        <textVerticalAlignment value="middle"/>
+        <textVerticalAlignment value="top"/>
         <textLineHeightScale value="1.15"/>
         <textMaxNumLines value="2"/>
-        <textMaxWidth value="642px"/>
-        <textAutoWidth value="true"/>
         <textLayoutMode value="resize"/>
         <textColor value="$preset_fs25_colorMainLight"/>
+    </Profile>
+    <Profile name="rms_checkTitle" extends="rms_workshopTitle">
+        <textBold value="true"/>
+        <textUpperCase value="true"/>
+        <textAlignment value="center"/>
+    </Profile>
+    <Profile name="rms_checkGlow" extends="baseReference" with="anchorTopLeft">
+        <imageSliceId value="rms_LampGlow.glow"/>
+        <imageColor value="$preset_colorWhite"/>
+    </Profile>
+    <Profile name="rms_checkShadow" extends="rms_checkGlow">
+        <imageColor value="$preset_colorBlack50"/>
+    </Profile>
+    <Profile name="rms_checkDot" extends="baseReference" with="anchorTopLeft">
+        <imageSliceId value="rms_ProgressRing.disc"/>
+        <imageColor value="$preset_colorWhite"/>
+    </Profile>
+    <Profile name="rms_checkIdentity" extends="rms_workshopStack">
+        <elementSpacing value="6px"/>
+    </Profile>
+    <Profile name="rms_checkMaker" extends="rms_inspectionRowTitle">
+        <textBold value="true"/>
+        <textUpperCase value="true"/>
+        <textColor value="$preset_fs25_colorGreyLight"/>
+    </Profile>
+    <Profile name="rms_checkModel" extends="baseReference" with="anchorTopLeft">
+        <textSize value="30px"/>
+        <textMinSize value="18px"/>
+        <textBold value="true"/>
+        <textUpperCase value="true"/>
+        <textAlignment value="left"/>
+        <textVerticalAlignment value="top"/>
+        <textLineHeightScale value="1.1"/>
+        <textMaxNumLines value="2"/>
+        <textAutoHeight value="true"/>
+        <textLayoutMode value="resize"/>
+        <textColor value="$preset_fs25_colorMainLight"/>
+    </Profile>
+    <Profile name="rms_checkFactIcon" extends="rms_workshopIcon">
+        <size value="22px 22px"/>
+        <imageColor value="$preset_fs25_colorMainLight"/>
+    </Profile>
+    <Profile name="rms_checkServiceIcon" extends="rms_checkFactIcon">
+        <imageSliceId value="rms_Hud.maintenance"/>
+    </Profile>
+    <Profile name="rms_checkFact" extends="rms_inspectionRowTitle">
+        <textSize value="15px"/>
+        <textBold value="true"/>
+    </Profile>
+    <Profile name="rms_checkService" extends="rms_checkFact">
+        <textSize value="14px"/>
+        <textLineHeightScale value="1.05"/>
+        <textMaxNumLines value="2"/>
+    </Profile>
+    <Profile name="rms_checkFactLabel" extends="rms_checkFact">
+        <textSize value="13px"/>
+        <textAlignment value="center"/>
+    </Profile>
+    <Profile name="rms_checkRemarks" extends="rms_inspectionObservationsLayout">
+        <elementSpacing value="5px"/>
+    </Profile>
+    <Profile name="rms_checkNoRemark" extends="rms_inspectionVerdictMessage">
+        <textSize value="15px"/>
     </Profile>
     <Profile name="rms_workshopSectionAccent" extends="baseReference" with="anchorMiddleLeft">
         <size value="4px 22px"/>
@@ -194,6 +233,12 @@
         <textBold value="true"/>
         <textAlignment value="right"/>
     </Profile>
+    <Profile name="rms_inspectionTyreLegend" extends="rms_inspectionRowTitle">
+        <textSize value="14px"/>
+        <textMinSize value="10px"/>
+        <textAlignment value="right"/>
+        <textColor value="$preset_fs25_colorGreyLight"/>
+    </Profile>
     <Profile name="rms_workshopGaugeTrack" extends="baseReference" with="anchorTopLeft">
         <imageSliceId value="gui.colorPreset"/>
         <imageColor value="$preset_fs25_colorGrey"/>
@@ -230,11 +275,11 @@
     </Profile>
     <Profile name="rms_listScrollTrack" extends="fs25_listSliderBox" with="anchorTopRight"/>
     <Profile name="rms_footCheckRemarks" extends="fs25_dialogText" with="anchorTopLeft">
-        <textSize value="16px"/>
+        <textSize value="14px"/>
         <textAlignment value="left"/>
         <textVerticalAlignment value="top"/>
         <textLineHeightScale value="1.15"/>
-        <textMaxNumLines value="2"/>
+        <textMaxNumLines value="8"/>
         <textLayoutMode value="overflow"/>
         <textAutoHeight value="true"/>
         <textColor value="$preset_fs25_colorMainLight"/>
@@ -699,6 +744,9 @@
     <Profile name="rms_workshopFluidIconLubrication" extends="rms_workshopFluidIcon">
         <imageSliceId value="rms_WorkshopFluids.lubrication"/>
     </Profile>
+    <Profile name="rms_workshopFluidIconTyre" extends="rms_workshopFluidIcon">
+        <imageSliceId value="rms_WorkshopFluids.tyre"/>
+    </Profile>
     <Profile name="rms_workshopLevelIconFaultSearch" extends="rms_workshopFluidIcon">
         <imageSliceId value="gui.icon_vehicleDealer_search"/>
     </Profile>
@@ -868,6 +916,33 @@
         <colorFocused value="0.0685 0.0685 0.0685 1"/>
         <colorHighlighted value="0.0685 0.0685 0.0685 1"/>
         <cornerSize value="0.45"/>
+    </Profile>
+    <Profile name="rms_workshopTyreCardFrame" extends="rms_workshopLevelColumnFrame">
+        <cornerSize value="0.3"/>
+    </Profile>
+    <Profile name="rms_workshopTyreCardBg" extends="rms_workshopLevelColumnBg">
+        <colorSelected value="0.0123 0.0123 0.0123 1"/>
+        <cornerSize value="0.25"/>
+    </Profile>
+    <Profile name="rms_workshopTyreName" extends="rms_inspectionRowTitle">
+        <textSize value="17px"/>
+        <textMinSize value="12px"/>
+        <textBold value="true"/>
+    </Profile>
+    <Profile name="rms_workshopTyreDetail" extends="rms_inspectionRowTitle">
+        <textSize value="13px"/>
+        <textMinSize value="10px"/>
+        <textColor value="$preset_fs25_colorGreyLight"/>
+    </Profile>
+    <Profile name="rms_workshopTyrePrice" extends="rms_workshopTyreName">
+        <textAlignment value="right"/>
+        <textSelectedColor value="$preset_fs25_colorMainHighlight"/>
+    </Profile>
+    <Profile name="rms_workshopTyreNote" extends="rms_inspectionRowTitle">
+        <textSize value="14px"/>
+        <textMinSize value="10px"/>
+        <textAlignment value="center"/>
+        <textColor value="$preset_fs25_colorGreyLight"/>
     </Profile>
     <Profile name="rms_workshopLevelBadge" extends="baseReference" with="anchorTopLeft">
         <color value="$preset_fs25_colorMainHighlight"/>
@@ -1160,6 +1235,9 @@
     </Profile>
     <Profile name="rms_workshopOilActionIcon" extends="rms_workshopActionIcon">
         <imageSliceId value="rms_WorkshopFluids.crankcaseOil"/>
+    </Profile>
+    <Profile name="rms_workshopTyreActionIcon" extends="rms_workshopActionIcon">
+        <imageSliceId value="rms_WorkshopFluids.tyre"/>
     </Profile>
     <Profile name="rms_workshopMaintenanceActionIcon" extends="rms_workshopActionIcon">
         <imageSliceId value="rms_Hud.maintenance"/>

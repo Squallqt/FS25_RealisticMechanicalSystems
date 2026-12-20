@@ -10,7 +10,8 @@ RealisticMechanicalSystems = {
         REFILL = 'rms_machine_state_refill',
         OVERHAUL = 'rms_machine_state_overhaul',
         BODYWORK = 'button_repaint',
-        REMAP = 'rms_machine_state_remap'
+        REMAP = 'rms_machine_state_remap',
+        TYRES = 'rms_machine_state_tyres'
     },
 
     LOG_DIAGNOSTIC_READING = 'rms_diagnostic_log_title',
@@ -302,6 +303,7 @@ function RealisticMechanicalSystems:setRMSUserExcluded(isExcluded)
     end
 
     self:updateFaultEffects()
+    RMS_TyreWear.refresh(self)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP_ALL)
     if self.isServer then
         RMS_TrackingChoiceEvent.sendToClients(self, spec.playerExclusion)
@@ -894,6 +896,14 @@ function RealisticMechanicalSystems:onPreRegisterActionEvents(isActiveForInput, 
     end
 end
 
+---Names the odometer key by what it does: pressed, it shows the trip; held on the trip, it resets it
+-- @param table spec RMS specialization of the vehicle
+local function updateOdometerHelp(spec)
+    g_inputBinding:setActionEventText(spec.odometerActionEvents[InputAction.RMS_TOGGLE_ODOMETER].actionEventId,
+        g_i18n:getText(spec.odometerShowsTrip and "rms_trip_reset" or "input_RMS_TOGGLE_ODOMETER"))
+    RMS_HeldKeys.set(InputAction.RMS_TOGGLE_ODOMETER, spec.odometerShowsTrip)
+end
+
 ---
 function RealisticMechanicalSystems:onRegisterActionEvents(isActiveForInput, isActiveForInputIgnoreSelection)
     if not self.isClient then
@@ -914,7 +924,7 @@ function RealisticMechanicalSystems:onRegisterActionEvents(isActiveForInput, isA
         local _, odometerEventId = self:addActionEvent(spec.odometerActionEvents, InputAction.RMS_TOGGLE_ODOMETER, self,
             RealisticMechanicalSystems.onOdometerAction, true, true, true, true, nil)
         if odometerEventId ~= nil then
-            g_inputBinding:setActionEventText(odometerEventId, g_i18n:getText("input_RMS_TOGGLE_ODOMETER"))
+            updateOdometerHelp(spec)
             g_inputBinding:setActionEventTextPriority(odometerEventId, GS_PRIO_HIGH)
             g_inputBinding:setActionEventTextVisibility(odometerEventId, true)
         end
@@ -945,6 +955,7 @@ function RealisticMechanicalSystems:onOdometerAction(actionName, inputValue)
     if inputValue == 0 then
         if not spec.odometerHoldHandled then
             spec.odometerShowsTrip = not spec.odometerShowsTrip
+            updateOdometerHelp(spec)
         end
         spec.odometerHoldTime = 0
         spec.odometerHoldHandled = false

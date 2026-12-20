@@ -8,19 +8,23 @@
         <fr>Systèmes Mécaniques Réalistes</fr>
     </title>
     <description>
-        <en><![CDATA[Realistic Mechanical Systems gives the machines you drive the mechanics of real ones. Instead of a single damage value, each one is made of its systems: engine, transmission, hydraulics, cooling system, fuel system, electrical system, chassis, and the PTO or the harvesting parts. Each system is made of the parts that fail in it, and each part wears from the way the machine is used. Implements keep the wear of the game, faster when their greasing is late: the Mechanical Dashboard shows it on a cutaway pin.
+        <en><![CDATA[Realistic Mechanical Systems gives the machines you drive the mechanics of real ones. Instead of a single damage value, each one is made of its systems: engine, transmission, hydraulics, cooling system, fuel system, electrical system, chassis, and the PTO or the harvesting parts. Each system is made of the parts that fail in it, and each part wears from the way the machine is used. Implements keep the wear of the game, faster when their greasing is late: the Mechanical Dashboard shows it on a cutaway pin. Their tyres wear like those of the machines.
 
 Wear and Breakdowns
 
 Parts wear with the operating hours, and faster under what strains them on a real machine: an overloaded engine, an engine worked before it warms up, wheel slip, a late service, hard impacts or driving against the parking brake. A worn part ends up failing, and the fault grows step by step, through loss of power, smoke, noises or leaks, until the machine stops. The dashboard only lights the lamps the machine is fitted with, for what it measures or what its controllers detect.
 
+Tyres and Tracks
+
+Every tyre and track wears on its own, on machines, trailers and implements, and faster on roads, when it slips or when it carries more than its size allows. Its lugs get shorter until the tread is smooth, and it loses grip in the field once three quarters of them are gone. Rubber also cracks with age. On foot, the wheel you look at shows its brand, its size, the lug left and the hours before its replacement. New tyres and tracks are fitted axle by axle, and a set of wheels put back on a machine keeps its wear. How long they last follows the Machine Service Life setting.
+
 Workshops
 
-The dealer, your personal workshop and the mobile workshop offer inspection, maintenance, repair, overhaul, fluid top-up, repainting and engine remapping. Price, duration and result depend on the work and the options chosen, and every quote lists the parts it replaces, in used, aftermarket or original quality. A new machine comes with a factory warranty of 24 months or 2,000 hours, which can be extended at purchase. The dealer and the mobile workshop repair a covered fault; a neglected service or misuse leaves the fault it caused uncovered.
+The dealer, your personal workshop and the mobile workshop offer inspection, maintenance, repair, overhaul, fluid top-up, tyre replacement, repainting and engine remapping. Price, duration and result depend on the work and the options chosen, and every quote lists the parts it replaces, in used, aftermarket or original quality. A new machine comes with a factory warranty of 24 months or 2,000 hours, which can be extended at purchase. The dealer and the mobile workshop repair a covered fault; a neglected service or misuse leaves the fault it caused uncovered.
 
 Care on the Farm
 
-The Pre-Shift Check, on foot around the machine, shows its fluid levels, the clogging of its radiator and air filter and the grease points due, then tells whether it is fit for service. Every machine and implement that needs greasing has its own points and intervals for the grease gun, and the air blower clears the radiator and the dust of the air filter. Oils, coolants and AdBlue come in cans and drums, and a wrong product contaminates its circuit. The diagnostic trolley charges batteries and, with its diagnostic tool option, reads and clears fault codes, shows live readings, tests components and regenerates the particulate filter. Jumper cables start a machine from another one, and the tow bar brings a broken-down tractor home.
+The Pre-Use Check, on foot around the machine, shows its fluid levels, the clogging of its radiator and air filter, the state of its tyres and the grease points due, then tells whether it is fit for service. Trailers and implements have their own too: greasing, wear and tyres. Every machine and implement that needs greasing has its own points and intervals for the grease gun, and the air blower clears the radiator and the dust of the air filter. Oils, coolants and AdBlue come in cans and drums, and a wrong product contaminates its circuit. The diagnostic trolley charges batteries and, with its diagnostic tool option, reads and clears fault codes, shows live readings, tests components and regenerates the particulate filter. Jumper cables start a machine from another one, and the tow bar brings a broken-down tractor home.
 
 Machines of Their Era
 
@@ -32,7 +36,7 @@ Two- or four-wheel drive, differential locks and the parking brake are yours to 
 
 Buying, Selling and Leasing
 
-Used machines are priced on their age and operating hours, and come with the wear left by their previous owner. A machine sells for what it is worth, less the repairs it needs. A leased machine returns with its overdue service, repairs and washing billed.
+Used machines are priced on their age and operating hours, and come with the wear left by their previous owner. A machine sells for what it is worth, less the repairs it needs and its worn tyres. A leased machine returns with its overdue service, repairs, worn tyres and washing billed.
 
 Workers, Multiplayer and Settings
 
@@ -40,7 +44,7 @@ Hired workers, including AutoDrive and Courseplay drivers, slow down when the en
 
 Compatibility
 
-CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting and Red Tape.
+CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting, Red Tape and Use Up Your Tyres.
 
 Maintenance Shop Category
 
@@ -61,19 +65,23 @@ Mod for Farming Simulator
 
 Please download this mod only from the official Farming Simulator ModHub and keep the original link. Reuploading, redistribution, modification or copying of this mod or any of its files, in whole or in part, is not permitted without the author's written consent.]]></en>
 
-        <de><![CDATA[Realistic Mechanical Systems gibt den Maschinen, die ihr fahrt, die Mechanik echter Maschinen. Statt eines einzigen Schadenswerts besteht jede aus ihren Systemen: Motor, Getriebe, Hydraulik, Kühlsystem, Kraftstoffsystem, Elektrik, Fahrwerk sowie Zapfwelle oder Erntetechnik. Jedes System besteht aus den Teilen, die in ihm ausfallen, und jedes Teil verschleißt je nachdem, wie ihr die Maschine einsetzt. Anbaugeräte behalten den Verschleiß des Spiels, der bei überfälliger Schmierung schneller wird: Die Technikübersicht zeigt es an einem Bolzen im Schnitt.
+        <de><![CDATA[Realistic Mechanical Systems gibt den Maschinen, die ihr fahrt, die Mechanik echter Maschinen. Statt eines einzigen Schadenswerts besteht jede aus ihren Systemen: Motor, Getriebe, Hydraulik, Kühlsystem, Kraftstoffsystem, Elektrik, Fahrwerk sowie Zapfwelle oder Erntetechnik. Jedes System besteht aus den Teilen, die in ihm ausfallen, und jedes Teil verschleißt je nachdem, wie ihr die Maschine einsetzt. Anbaugeräte behalten den Verschleiß des Spiels, der bei überfälliger Schmierung schneller wird: Die Technikübersicht zeigt es an einem Bolzen im Schnitt. Ihre Reifen verschleißen wie die der Maschinen.
 
 Verschleiß und Defekte
 
 Teile verschleißen mit den Betriebsstunden, und schneller unter dem, was sie an einer echten Maschine belastet: ein überlasteter Motor, ein Motor, der vor dem Warmlaufen gefordert wird, Radschlupf, eine überfällige Wartung, harte Stöße oder Fahren gegen die angezogene Feststellbremse. Ein verschlissenes Teil fällt irgendwann aus, und der Defekt verschlimmert sich Schritt für Schritt, mit Leistungsverlust, Rauch, Geräuschen oder Undichtigkeiten, bis die Maschine stehen bleibt. Das Armaturenbrett zeigt nur die Kontrollleuchten, die die Maschine besitzt, für das, was sie misst oder ihre Steuergeräte erkennen.
 
+Reifen und Raupen
+
+Jeder Reifen und jede Raupe verschleißt für sich, an Maschinen, Anhängern und Geräten, und schneller auf der Straße, bei Schlupf oder unter mehr Last, als die Größe erlaubt. Die Stollen werden kürzer, bis das Profil glatt ist, und sobald drei Viertel davon fehlen, sinkt der Grip auf dem Feld. Gummi wird zudem mit dem Alter rissig. Zu Fuß zeigt das Rad, das ihr anseht, Marke, Größe, verbleibende Stollenhöhe und die Stunden bis zum Wechsel. Neue Reifen und Raupen werden achsweise montiert, und ein wieder montierter Radsatz behält seinen Verschleiß. Wie lange sie halten, folgt der Einstellung „Lebensdauer einer Maschine“.
+
 Werkstätten
 
-Der Händler, eure eigene Werkstatt und die mobile Werkstatt bieten Inspektion, Wartung, Reparatur, Überholung, Nachfüllen, Lackierung und Motoroptimierung an. Preis, Dauer und Ergebnis hängen von der Arbeit und den gewählten Optionen ab, und jeder Kostenvoranschlag nennt die Teile, die er ersetzt, als Gebraucht-, Nachbau- oder Originalteil. Eine neue Maschine hat eine Herstellergarantie von 24 Monaten oder 2.000 Stunden, die sich beim Kauf verlängern lässt. Der Händler und die mobile Werkstatt reparieren einen gedeckten Defekt; eine vernachlässigte Wartung oder ein falscher Einsatz lässt den dadurch verursachten Defekt ohne Garantie.
+Der Händler, eure eigene Werkstatt und die mobile Werkstatt bieten Inspektion, Wartung, Reparatur, Überholung, Nachfüllen, Reifenwechsel, Lackierung und Motoroptimierung an. Preis, Dauer und Ergebnis hängen von der Arbeit und den gewählten Optionen ab, und jeder Kostenvoranschlag nennt die Teile, die er ersetzt, als Gebraucht-, Nachbau- oder Originalteil. Eine neue Maschine hat eine Herstellergarantie von 24 Monaten oder 2.000 Stunden, die sich beim Kauf verlängern lässt. Der Händler und die mobile Werkstatt reparieren einen gedeckten Defekt; eine vernachlässigte Wartung oder ein falscher Einsatz lässt den dadurch verursachten Defekt ohne Garantie.
 
 Pflege auf dem Hof
 
-Die Kontrolle vor Schichtbeginn, zu Fuß rund um die Maschine, zeigt die Füllstände, die Verschmutzung von Kühler und Luftfilter und die fälligen Schmierstellen und sagt dann, ob die Maschine einsatzbereit ist. Jede Maschine und jedes Gerät, das geschmiert werden muss, hat eigene Schmierstellen und Intervalle für die Fettpresse, und das Druckluftgebläse befreit den Kühler und den Luftfilter von Staub. Öle, Kühlmittel und AdBlue gibt es in Kanistern und Fässern, und ein falsches Produkt verunreinigt seinen Kreislauf. Der Diagnosewagen lädt Batterien und liest mit seinem optionalen Diagnosegerät Fehlercodes aus, löscht sie, zeigt Live-Messwerte, testet Bauteile und regeneriert den Partikelfilter. Starthilfekabel starten eine Maschine von einer anderen aus, und die Abschleppstange bringt einen liegengebliebenen Traktor nach Hause.
+Die Kontrolle vor dem Einsatz, zu Fuß rund um die Maschine, zeigt die Füllstände, die Verschmutzung von Kühler und Luftfilter, den Zustand der Reifen und die fälligen Schmierstellen und sagt dann, ob die Maschine einsatzbereit ist. Auch Anhänger und Geräte haben ihre eigene: Schmierung, Verschleiß und Reifen. Jede Maschine und jedes Gerät, das geschmiert werden muss, hat eigene Schmierstellen und Intervalle für die Fettpresse, und das Druckluftgebläse befreit den Kühler und den Luftfilter von Staub. Öle, Kühlmittel und AdBlue gibt es in Kanistern und Fässern, und ein falsches Produkt verunreinigt seinen Kreislauf. Der Diagnosewagen lädt Batterien und liest mit seinem optionalen Diagnosegerät Fehlercodes aus, löscht sie, zeigt Live-Messwerte, testet Bauteile und regeneriert den Partikelfilter. Starthilfekabel starten eine Maschine von einer anderen aus, und die Abschleppstange bringt einen liegengebliebenen Traktor nach Hause.
 
 Maschinen ihrer Zeit
 
@@ -85,7 +93,7 @@ Zwei- oder Allradantrieb, Differenzialsperren und Feststellbremse liegen in eure
 
 Kaufen, Verkaufen und Leasen
 
-Gebrauchte Maschinen werden nach Alter und Betriebsstunden bewertet und kommen mit dem Verschleiß, den ihr Vorbesitzer hinterlassen hat. Eine Maschine wird zu ihrem Wert verkauft, abzüglich der Reparaturen, die sie braucht. Eine geleaste Maschine geht mit überfälliger Wartung, Reparaturen und Wäsche in Rechnung zurück.
+Gebrauchte Maschinen werden nach Alter und Betriebsstunden bewertet und kommen mit dem Verschleiß, den ihr Vorbesitzer hinterlassen hat. Eine Maschine wird zu ihrem Wert verkauft, abzüglich der Reparaturen, die sie braucht, und ihrer abgefahrenen Reifen. Eine geleaste Maschine geht mit überfälliger Wartung, Reparaturen, abgefahrenen Reifen und Wäsche in Rechnung zurück.
 
 Helfer, Mehrspieler und Einstellungen
 
@@ -93,7 +101,7 @@ Helfer, auch die Fahrer von AutoDrive und Courseplay, werden langsamer, wenn der
 
 Kompatibilität
 
-CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting und Red Tape.
+CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting, Red Tape und Use Up Your Tyres.
 
 Shopkategorie Wartung
 
@@ -114,19 +122,23 @@ Mod for Farming Simulator
 
 Bitte lade diesen Mod ausschließlich aus dem offiziellen Farming Simulator ModHub herunter und behalte den originalen Link bei. Das erneute Hochladen, die Weitergabe, Veränderung oder das Kopieren dieses Mods oder seiner Dateien, ganz oder teilweise, ist ohne die schriftliche Zustimmung des Autors nicht gestattet.]]></de>
 
-        <fr><![CDATA[Realistic Mechanical Systems donne aux machines que vous conduisez la mécanique des vraies. Au lieu d'une valeur unique de dégâts, chacune est faite de ses systèmes : moteur, transmission, hydraulique, système de refroidissement, système de carburant, système électrique, châssis, et la prise de force ou les organes de récolte. Chaque système est fait des pièces qui y tombent en panne, et chaque pièce s'use selon la façon dont la machine est menée. Les outils gardent l'usure du jeu, plus rapide quand leur graissage est en retard : le Tableau de bord mécanique le montre sur un axe en coupe.
+        <fr><![CDATA[Realistic Mechanical Systems donne aux machines que vous conduisez la mécanique des vraies. Au lieu d'une valeur unique de dégâts, chacune est faite de ses systèmes : moteur, transmission, hydraulique, système de refroidissement, système de carburant, système électrique, châssis, et la prise de force ou les organes de récolte. Chaque système est fait des pièces qui y tombent en panne, et chaque pièce s'use selon la façon dont la machine est menée. Les outils gardent l'usure du jeu, plus rapide quand leur graissage est en retard : le Tableau de bord mécanique le montre sur un axe en coupe. Leurs pneus s'usent comme ceux des machines.
 
 Usure et pannes
 
 Les pièces s'usent avec les heures de travail, et plus vite sous ce qui les éprouve sur une vraie machine : un moteur surchargé, un moteur sollicité avant d'être chaud, le patinage, un entretien en retard, les chocs ou la conduite frein de parking serré. Une pièce usée finit par lâcher, et la panne s'aggrave par étapes, perte de puissance, fumée, bruits ou fuites, jusqu'à l'arrêt de la machine. Le tableau de bord n'allume que les voyants dont la machine est équipée, pour ce qu'elle mesure ou ce que ses calculateurs détectent.
 
+Pneus et chenilles
+
+Chaque pneu et chaque chenille s'use séparément, sur les machines, les remorques et les outils, et plus vite sur la route, en patinant ou sous une charge que sa taille ne permet pas. Ses crampons raccourcissent jusqu'à ce qu'il soit lisse, et il perd de l'adhérence au champ dès qu'il en manque les trois quarts. La gomme se craquelle aussi avec l'âge. À pied, la roue que vous regardez indique sa marque, sa taille, la hauteur de crampon restante et les heures avant son remplacement. Les pneus et les chenilles neufs se montent par essieu, et un jeu de roues remis sur une machine garde son usure. Leur durée suit le réglage « Longévité d'une machine ».
+
 Ateliers
 
-Le concessionnaire, votre atelier personnel et l'atelier mobile proposent inspection, entretien, réparation, remise à neuf, appoint des fluides, peinture et reprogrammation moteur. Le prix, la durée et le résultat dépendent du travail et des options choisies, et chaque devis liste les pièces qu'il remplace, en qualité occasion, adaptable ou origine. Une machine neuve a une garantie constructeur de 24 mois ou 2 000 heures, prolongeable à l'achat. Le concessionnaire et l'atelier mobile réparent une panne couverte ; un entretien négligé ou une mauvaise utilisation laisse sans garantie la panne qu'il a causée.
+Le concessionnaire, votre atelier personnel et l'atelier mobile proposent inspection, entretien, réparation, remise à neuf, appoint des fluides, changement de pneus, peinture et reprogrammation moteur. Le prix, la durée et le résultat dépendent du travail et des options choisies, et chaque devis liste les pièces qu'il remplace, en qualité occasion, adaptable ou origine. Une machine neuve a une garantie constructeur de 24 mois ou 2 000 heures, prolongeable à l'achat. Le concessionnaire et l'atelier mobile réparent une panne couverte ; un entretien négligé ou une mauvaise utilisation laisse sans garantie la panne qu'il a causée.
 
 L'entretien à la ferme
 
-Le contrôle avant prise de poste, à pied autour de la machine, montre les niveaux des fluides, l'encrassement du radiateur et du filtre à air et les points de graissage dus, puis dit si elle est bonne pour le service. Chaque machine et chaque outil à graisser a ses propres points et intervalles pour le pistolet à graisse, et le souffleur d'air comprimé dégage le radiateur et la poussière du filtre à air. Huiles, liquides de refroidissement et AdBlue se vendent en bidons et en fûts, et un mauvais produit contamine son circuit. Le chariot de diagnostic recharge les batteries et, avec son option valise de diagnostic, lit et efface les codes défaut, affiche les mesures en direct, teste les composants et régénère le filtre à particules. Les câbles de démarrage relancent une machine depuis une autre, et la barre de remorquage ramène un tracteur en panne.
+Le contrôle avant utilisation, à pied autour de la machine, montre les niveaux des fluides, l'encrassement du radiateur et du filtre à air, l'état des pneus et les points de graissage dus, puis dit si elle est bonne pour le service. Les remorques et les outils ont aussi le leur : graissage, usure et pneus. Chaque machine et chaque outil à graisser a ses propres points et intervalles pour le pistolet à graisse, et le souffleur d'air comprimé dégage le radiateur et la poussière du filtre à air. Huiles, liquides de refroidissement et AdBlue se vendent en bidons et en fûts, et un mauvais produit contamine son circuit. Le chariot de diagnostic recharge les batteries et, avec son option valise de diagnostic, lit et efface les codes défaut, affiche les mesures en direct, teste les composants et régénère le filtre à particules. Les câbles de démarrage relancent une machine depuis une autre, et la barre de remorquage ramène un tracteur en panne.
 
 Des machines de leur époque
 
@@ -138,7 +150,7 @@ Deux ou quatre roues motrices, blocages de différentiel et frein de parking son
 
 Acheter, revendre et louer
 
-Les machines d'occasion sont estimées sur leur âge et leurs heures, et arrivent avec l'usure laissée par leur ancien propriétaire. Une machine se revend ce qu'elle vaut, moins les réparations qu'elle demande. Une machine louée revient avec son entretien en retard, ses réparations et son lavage facturés.
+Les machines d'occasion sont estimées sur leur âge et leurs heures, et arrivent avec l'usure laissée par leur ancien propriétaire. Une machine se revend ce qu'elle vaut, moins les réparations qu'elle demande et ses pneus usés. Une machine louée revient avec son entretien en retard, ses réparations, ses pneus usés et son lavage facturés.
 
 Ouvriers, multijoueur et réglages
 
@@ -146,7 +158,7 @@ Les ouvriers, y compris les chauffeurs d'AutoDrive et de Courseplay, ralentissen
 
 Compatibilité
 
-CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting et Red Tape.
+CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting, Red Tape et Use Up Your Tyres.
 
 Catégorie Entretien du magasin
 

@@ -15,7 +15,7 @@
                         <Text profile="rms_workshopSectionTitle" position="16px 0px" size="294px 32px" text="$l10n_rms_garage_section_choose_intervention" />
                         <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="294px 1px" />
                     </GuiElement>
-                    <BoxLayout profile="rms_workshopActionList" position="20px -62px" size="310px 422px">
+                    <BoxLayout profile="rms_workshopActionList" position="20px -62px" size="310px 484px">
                         <Button profile="rms_workshopActionChoice" id="actionButtonTemplate" size="310px 50px" onClick="onClickAction">
                             <RoundCorner profile="rms_workshopActionBg" name="background" />
                             <Bitmap profile="rms_workshopActionIcon" name="icon" />
@@ -151,6 +151,27 @@
                     <ThreePartBitmap profile="rms_listScrollTrack" id="orderSliderBox" position="-20px -60px" size="6px 486px">
                         <Slider profile="fs25_listSlider" dataElementId="orderScroll" id="orderSlider" />
                     </ThreePartBitmap>
+
+                    <!-- Tyres and tracks -->
+                    <GuiElement profile="rms_workshopBlock" id="tyrePanel" size="687px 566px" visible="false">
+                        <GuiElement profile="rms_workshopBlock" id="tyreVehicle" position="20px -60px" size="176px 420px" onDraw="onDrawTyreVehicle" />
+                        <Button profile="rms_workshopLevelColumn" id="tyreCardTemplate" position="212px -60px" size="455px 178px" onClick="onClickTyreCard">
+                            <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 178px" />
+                            <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 174px" />
+                            <Text profile="rms_workshopTyreName" name="name" position="16px -8px" size="270px 24px" />
+                            <Text profile="rms_workshopTyreDetail" name="tyre" position="16px -32px" size="423px 18px" />
+                            <Text profile="rms_workshopTyrePrice" name="price" position="293px -8px" size="146px 24px" />
+                            <GuiElement profile="rms_workshopBlock" name="sides" position="16px -60px" size="423px 106px" onDraw="onDrawTyreSides" />
+                        </Button>
+                        <Button profile="rms_workshopLevelColumn" id="tyreAllButton" position="212px -432px" size="455px 48px" onClick="onClickTyreAll">
+                            <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 48px" />
+                            <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 44px" />
+                            <Text profile="rms_workshopTyreName" name="name" position="16px -12px" size="260px 24px" />
+                            <Text profile="rms_workshopTyrePrice" name="price" position="293px -12px" size="146px 24px" />
+                        </Button>
+                        <Text profile="rms_workshopTyreNote" position="20px -494px" size="647px 20px" text="$l10n_rms_tyre_refit_note" />
+                        <Text profile="rms_workshopTyreNote" id="tyreGain" position="20px -518px" size="647px 20px" text="$l10n_rms_tyre_refit_gain" />
+                    </GuiElement>
 
                     <GuiElement profile="rms_workshopBlock" id="remapPanel" size="687px 566px" visible="false">
                         <GuiElement profile="rms_workshopBlock" id="remapTiles" position="20px -60px" size="647px 84px">

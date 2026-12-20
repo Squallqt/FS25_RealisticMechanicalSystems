@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Drivläge"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Differentialspärr"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Parkeringsbroms"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (håll: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Reversera fläkt"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Felsökningsfönster"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Huvudströmbrytare"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Verkstäderna stänger kl."/>
         <text name="rms_closesAtHour_tooltip" text="Anger verkstädernas stängningstid: pågående arbeten avbryts och återupptas vid öppning."/>
         <text name="rms_workshopHours_locked" text="Den här inställningen kräver minst en verkstad som inte har öppet dygnet runt."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres sköter redan däckslitaget. Ta bort den för att använda slitaget i RMS."/>
         <text name="rms_dealerIgnoresHours_label" text="Återförsäljare öppen dygnet runt"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Avgör huruvida återförsäljarens verkstad håller öppet dygnet runt."/>
         <text name="rms_mobileIgnoresHours_label" text="Mobil service dygnet runt"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Avstånd mellan service"/>
         <text name="rms_serviceSpacing_tooltip" text="Anger timmarna mellan två motoroljebyten på en modell som lanserats från 2010 eller har okänt år. En äldre modell får oljebyte oftare:&#10;2000 till 2009: %s&#10;1980 till 1999: %s&#10;1960 till 1979: %s&#10;Före 1960: %s"/>
         <text name="rms_machineLife_label" text="En maskins livslängd"/>
-        <text name="rms_machineLife_tooltip" text="Anger drifttimmarna efter vilka en maskins skick når 0 %; ju närmare den kommer, desto mindre pålitlig blir den och desto mer sjunker värdet. En ändring gäller framåt: maskinerna behåller sitt skick, bara värdet räknas om."/>
+        <text name="rms_machineLife_tooltip" text="Anger drifttimmarna efter vilka en maskins skick når 0 %; ju närmare den kommer, desto mindre pålitlig blir den och desto mer sjunker värdet. Däck och band håller i samma proportion. En ändring gäller framåt: maskinerna behåller sitt skick, bara värdet räknas om."/>
+        <text name="rms_tyreWearEnabled_label" text="Slitage på däck och band"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Avgör om däck och band slits på fältet och på vägen, tappar grepp och byts på verkstaden. Avstängt beter de sig som nya och slitaget sparas."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Avgasrök"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Avgör huruvida avgasröken följer motorns verkliga skick: svart vid luftbrist, blå när olja bränns, vit när bränsle kommer ut oförbränt, tätare under belastning. Gamla maskiner ryker mycket mer än moderna."/>
         <text name="rms_drivetrainEnabled_label" text="Hantering av fyrhjulsdrift och differentialspärr"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Renovering"/>
         <text name="rms_machine_state_bodywork" text="Lackering"/>
         <text name="rms_machine_state_remap" text="Motoroptimering"/>
+        <text name="rms_machine_state_tyres" text="Däck och band"/>
         <text name="rms_machine_state_overdue" text="Överskridet"/>
         <text name="rms_machine_state_up_to_date" text="I ordning"/>
         <text name="rms_machine_state_bad" text="Dåligt"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Åtgärden kan inte starta just nu."/>
         <text name="rms_fluid_service_consumption_failed" text="Vätskorna kunde inte hämtas: åtgärden avbryts."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Kontrollera (håll)"/>
+        <text name="rms_footcheck_run_start" text="Kontrollera"/>
         <text name="rms_footcheck_run_progress" text="Kontroll pågår"/>
         <text name="rms_footcheck_run_cancelled" text="Kontroll avbruten"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Stäng av motorn före kontrollen"/>
-        <text name="rms_footcheck_dialog_title" text="Kontroll före skiftstart"/>
+        <text name="rms_footcheck_dialog_title" text="Kontroll före användning"/>
         <text name="rms_footcheck_section_fluids" text="Nivåer"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Rengöring och smörjning"/>
-        <text name="rms_footcheck_section_additional" text="Anmärkningar"/>
         <text name="rms_footcheck_verdict_ok_title" text="Klar att användas"/>
         <text name="rms_footcheck_verdict_ok_message" text="Inget att anmärka på. Maskinen kan sättas i arbete."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Inget att anmärka på. Arbetet kan börja."/>
         <text name="rms_footcheck_verdict_watch_title" text="Håll ett öga på det"/>
         <text name="rms_footcheck_verdict_watch_message" text="Maskinen kan arbeta, men åtgärda de angivna punkterna i dag."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Det går att arbeta, men åtgärda de angivna punkterna i dag."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Maskinen kan fortfarande arbeta. Verkstaden byter luftfiltret från service %s och uppåt."/>
         <text name="rms_footcheck_verdict_stop_title" text="Får inte användas"/>
         <text name="rms_footcheck_verdict_stop_message" text="Låt inte maskinen arbeta förrän de angivna punkterna är åtgärdade."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Byte försenat"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Byte långt försenat"/>
         <text name="rms_footcheck_status_replacement_due" text="Byte krävs"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Slitet"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Sprucket"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Slätt"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Lite kylvätska sipprar ut vid kretsens kopplingar och nivån börjar sjunka."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Kylvätska droppar från kretsens kopplingar och nivån sjunker."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Kylvätska rinner ut vid kretsens kopplingar och nivån sjunker snabbt."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Kylvätskan forsar ut vid kretsens kopplingar. Nivån rasar och överhettning hotar."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Kylvätskenivån sjunker utan synligt läckage: vätskan går in i en cylinder genom ett sprucket foder."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Kylvätskenivån sjunker snabbt utan synligt läckage: vätskan går in i en cylinder genom ett sprucket foder."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Kylvätskenivån rasar utan synligt läckage: vätskan går in i en cylinder genom ett sprucket foder. Överhettning hotar."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Kylvätska droppar från det spruckna topplocket och nivån sjunker."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Kylvätska rinner ur det spruckna topplocket och nivån sjunker snabbt."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Kylvätskan forsar ur det spruckna topplocket. Nivån rasar och överhettning hotar."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Luftfiltret är fullt av damm."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Luftfiltret är för smutsigt: det räcker inte längre att blåsa det. Verkstaden byter det från service %s och uppåt."/>
         <text name="rms_footcheck_hint_unidentified" text="Ett fel återstår att fastställa: en inspektion eller en service på verkstaden visar vilket."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Generatorn har gått varm: några av dess kopplingar har blivit bruna."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Generatorn och dess kablar är brända på sina ställen."/>
         <text name="rms_footcheck_hint_grease_due" text="Smörjnipplar att smörja: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: har kärvat fast av stillestående, smörj skärbordet före arbetet."/>
+        <text name="rms_footcheck_hint_worn_out" text="Helt utslitet: måste repareras på verkstaden."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Lite olja sipprar ut runt transmissionen."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Olja droppar under transmissionen."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Olja rinner ur transmissionen."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Oljan forsar ur transmissionen och bildar en pöl under maskinen."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="En kardanknut i framaxelns drivaxel har lite glapp."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="En kardanknut i framaxelns drivaxel har glapp."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="En kardanknut i framaxelns drivaxel har mycket glapp."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="En kardanknut i framaxelns drivaxel har gått av."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Ett axellager har lite glapp."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Ett axellager har glapp."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Oljan i en axel innehåller flisor från ett lager."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Ett axellager har gett sig och skadat kuggarna i kronhjul och pinjong."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Lite olja sipprar ut vid kraftuttagets utgång."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olja droppar vid kraftuttagets utgång."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olja rinner ut vid kraftuttagets utgång."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olja rinner ut kraftigt vid kraftuttagets utgång."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Kraftuttagets lameller börjar klibba."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Kraftuttagets lameller klibbar allt mer."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Vid provet drar maskinen lite åt ena sidan när den bromsar."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Bromspedalen går lite längre ner än vanligt."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Vid provet drar maskinen tydligt åt ena sidan när den bromsar."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Bromspedalen är mjuk och går för långt ner."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Vid provet drar maskinen kraftigt åt ena sidan när den bromsar."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Bromspedalen går nästan ner till golvet."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Vid provet drar maskinen alltid kraftigt åt ena sidan när den bromsar."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Bromspedalen går ner till golvet utan motstånd."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Släpvagnen får lite mindre bromsverkan än maskinen."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Släpvagnen får högst halva sin bromsverkan."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Släpvagnen får allt mindre bromsverkan."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Släpvagnen får ingen bromsverkan längre."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Spindeltappen på ett styrande hjul har lite glapp."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Spindeltappen på ett styrande hjul har glapp."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Spindeltappen på ett styrande hjul har mycket glapp."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Spindeltappen på ett styrande hjul är utsliten."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Hjulen följer ratten med lite fördröjning."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Hjulen följer ratten med fördröjning."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Hjulen följer ratten dåligt."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Hjulen följer ratten mycket dåligt."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Med ratten rakt drar maskinen lite åt ena sidan."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Med ratten rakt drar maskinen tydligt åt ena sidan."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Med ratten rakt drar maskinen kraftigt åt ena sidan."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="När styrningen provas slänger ett hjul fritt eller midjeleden har glapp: styrcylindern håller inte längre."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Styrcylinderns kolvstång är lite oljig."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olja droppar från styrcylinderns kolvstång."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olja rinner från styrcylinderns kolvstång."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Oljan forsar ut vid styrcylinderns kolvstång."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="En löprulle eller ett ledarhjul går lite trögt."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="En löprulle eller ett ledarhjul går trögt."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="En löprulle eller ett ledarhjul går mycket trögt."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="En löprulle eller ett ledarhjul har skurit och låser bandet."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Ett band är lite slakt."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Ett band är slakt och hänger mellan löprullarna."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Ett band hänger mycket lågt och sitter knappt kvar."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Lastarens tappar har lite glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Lastarens tappar har glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Lastarens tappar har mycket glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Lastarens tappar är utslitna."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Mastens tappar har lite glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Mastens tappar har glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Mastens tappar har mycket glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Mastens tappar är utslitna."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Bommens tappar har lite glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Bommens tappar har glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Bommens tappar har mycket glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Bommens tappar är utslitna."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Fräsarmens tappar har lite glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Fräsarmens tappar har glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Fräsarmens tappar har mycket glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Fräsarmens tappar är utslitna."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Bladarmens tappar har lite glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Bladarmens tappar har glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Bladarmens tappar har mycket glapp."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Bladarmens tappar är utslitna."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="En hyttstötdämpare är lite oljig."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="En hyttstötdämpare droppar."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Olja rinner ur en hyttstötdämpare."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="En hyttstötdämpare har tömts på all sin olja."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbon och dess slangar är oljiga."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbon är täckt av olja och sot."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Lite kylvätska sipprar ut genom en spricka i expansionskärlet."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Kylvätska droppar från en spricka i expansionskärlet."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Kylvätska rinner ut genom en spricka i expansionskärlet."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Kylvätskan forsar ut genom en spricka i expansionskärlet."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Vattenpumpen har skurit och kylvätska sipprar ut ur den."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Kolvstången på en hydraulcylinder är lite oljig."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Olja droppar från kolvstången på en hydraulcylinder."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Olja rinner från kolvstången på en hydraulcylinder."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Oljan forsar ut från kolvstången på en hydraulcylinder."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="En hydraulkoppling är lite oljig."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Olja droppar från en hydraulkoppling."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Olja rinner från en hydraulkoppling."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Oljan forsar ut från en hydraulkoppling."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Hydrauloljekylaren är lite oljig."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Olja droppar från hydrauloljekylaren."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Olja rinner från hydrauloljekylaren."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Oljan forsar ut från hydrauloljekylaren."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Aggregatremmen är lite sprucken."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Aggregatremmen är mycket sprucken och fransar sig."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Aggregatremmen har gått av."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="En drivrem är lite sprucken."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="En drivrem är mycket sprucken och fransar sig."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="En drivrem har gått av."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Skärbordets drivrem är lite sprucken."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Skärbordets drivrem är mycket sprucken och fransar sig."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Skärbordets drivrem har gått av."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="En kylarslang är hårt hopklämd."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="En kylarslang är helt tillplattad."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="En styrled har gett sig."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Maskinens framdel har sjunkit ner på fjädringen."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Ett fläktblad har gått av."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="En bränsleledning har lossnat."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="En bränsleledning är hårt klämd."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="En bränsleledning är hopklämd."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Splinesen på kraftuttagets axel är avslitna."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Kraftuttagets axel har gått av."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="En knut i skärbordets kardanaxel har gått av."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Halmhackens knivar är mycket slitna."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Några av halmhackens knivar har gått av."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Bottenknivarna är mycket slöa."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="En bottenkniv har gått av."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Upptagningsskären är mycket slitna."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Ett upptagningsskär har gått av."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="En tand på rensturbinerna har gått av."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Flera tänder på rensturbinerna har gått av."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Utkastarröret har ett hål."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Utkastarröret är helt genomslitet."/>
+        <text name="rms_footcheck_hint_broken_part" text="Trasig del: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="Under MIN-märket: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Mycket låg nivå: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Fyll på från dunken eller hos återförsäljaren."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Transmissionsoljebytet är försenat: gammal olja sliter snabbare på allt den smörjer. Den service verkstaden rekommenderar gör det, inklusive filtret."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Hydrauloljebytet är försenat: gammal olja sliter snabbare på systemet. Den service verkstaden rekommenderar gör det, inklusive filtret."/>
         <text name="rms_footcheck_hint_service_coolant" text="Kylvätskan behöver bytas: gammal vätska sliter snabbare på kylsystemet. Den service verkstaden rekommenderar byter den."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: %s mm mönster kvar, byts vid %s mm."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: gummit är sprucket av ålder, ska bytas."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: helt utslitet, ska bytas."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: byts snart, %s mm mönster kvar vid en gräns på %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Däcken på en axel byts tillsammans."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: slits fort, den här maskinen kör mycket på väg."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: slits fort, det här hjulet spinner mycket."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: slits fort, lasten är högre än storleken tillåter."/>
         <text name="rms_footcheck_radiator" text="Kylare"/>
         <text name="rms_footcheck_air_filter" text="Luftfilter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Inget ovanligt"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Däck"/>
+        <text name="rms_tyre_name_front" text="Framdäck"/>
+        <text name="rms_tyre_name_rear" text="Bakdäck"/>
+        <text name="rms_tyre_name_support" text="Stödhjul"/>
+        <text name="rms_track_name" text="Band"/>
+        <text name="rms_track_name_front" text="Främre band"/>
+        <text name="rms_track_name_rear" text="Bakre band"/>
+        <text name="rms_tyre_order_front" text="Fram"/>
+        <text name="rms_tyre_order_rear" text="Bak"/>
+        <text name="rms_tyre_quote_parts" text="Material"/>
+        <text name="rms_tyre_place_front_left" text="Vänster framdäck"/>
+        <text name="rms_tyre_place_front_right" text="Höger framdäck"/>
+        <text name="rms_tyre_place_front_middle" text="Framdäck"/>
+        <text name="rms_tyre_place_rear_left" text="Vänster bakdäck"/>
+        <text name="rms_tyre_place_rear_right" text="Höger bakdäck"/>
+        <text name="rms_tyre_place_rear_middle" text="Bakdäck"/>
+        <text name="rms_tyre_place_left" text="Vänster däck"/>
+        <text name="rms_tyre_place_right" text="Höger däck"/>
+        <text name="rms_tyre_place_middle" text="Mittdäck"/>
+        <text name="rms_tyre_place_support_left" text="Vänster stödhjul"/>
+        <text name="rms_tyre_place_support_right" text="Höger stödhjul"/>
+        <text name="rms_tyre_place_support_middle" text="Stödhjul"/>
+        <text name="rms_track_place_front_left" text="Vänster främre band"/>
+        <text name="rms_track_place_front_right" text="Höger främre band"/>
+        <text name="rms_track_place_rear_left" text="Vänster bakre band"/>
+        <text name="rms_track_place_rear_right" text="Höger bakre band"/>
+        <text name="rms_track_place_left" text="Vänster band"/>
+        <text name="rms_track_place_right" text="Höger band"/>
+        <text name="rms_tyre_axle_left" text="Axel %d, vänster"/>
+        <text name="rms_tyre_axle_right" text="Axel %d, höger"/>
+        <text name="rms_tyre_axle_middle" text="Axel %d"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="Gott skick"/>
+        <text name="rms_tyre_hours_left" text="ca %d h kvar"/>
+        <text name="rms_tyre_hours_last" text="under en timme kvar"/>
+        <text name="rms_tyre_cause_road" text="mest slitet av väg"/>
+        <text name="rms_tyre_cause_slip" text="mest slitet av hjulspinn"/>
+        <text name="rms_tyre_cause_load" text="mest slitet av överlast"/>
+        <text name="rms_tyre_cause_age" text="gummit är för gammalt"/>
+        <text name="rms_tyre_cause_hours" text="normalt slitage"/>
+        <text name="rms_tyre_effect_none" text="Greppar som nytt."/>
+        <text name="rms_tyre_effect_due" text="Greppar ännu, men inte länge till."/>
+        <text name="rms_tyre_effect_less" text="Greppar sämre på fältet."/>
+        <text name="rms_tyre_effect_half" text="Greppar bara hälften så bra på fältet."/>
+        <text name="rms_tyre_effect_cracked" text="Gummit har spruckit av ålder."/>
+        <text name="rms_tyre_legend" text="Vit linje: bytesgräns"/>
+        <text name="rms_tyre_side_left" text="Vänster"/>
+        <text name="rms_tyre_side_right" text="Höger"/>
+        <text name="rms_tyre_refit_note" text="I grönt: det nya mönstret. Däcken på en axel byts tillsammans."/>
+        <text name="rms_tyre_refit_gain" text="Nytt mönster ger tillbaka greppet på fältet, och maskinen säljs för mer."/>
+        <text name="rms_tyre_refit_action" text="Byt däcken"/>
+        <text name="rms_tyre_order_all" text="Alla axlar"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mekanisk översikt"/>
         <text name="rms_page_section_active" text="Maskinpark"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Laddning avbruten. %s"/>
         <text name="rms_charger_status" text="Status"/>
         <text name="rms_charger_battery" text="Batteri"/>
-        <text name="rms_charger_voltage" text="Spänning"/>
-        <text name="rms_charger_current" text="Levererad ström"/>
         <text name="rms_charger_consumers" text="Stäng av lampor och tillbehör."/>
         <text name="rms_charger_error_unavailable" text="Maskinen saknas eller stöds inte."/>
         <text name="rms_charger_error_access" text="Den här maskinen tillhör en annan gård."/>

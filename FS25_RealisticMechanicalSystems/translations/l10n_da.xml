@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Trækmodus"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Differentialespærre"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Parkeringsbremse"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (hold: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Vend ventilator"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Debugvindue"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Batteriets hovedafbryder"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Værkstederne lukker kl."/>
         <text name="rms_closesAtHour_tooltip" text="Fastsætter værkstedernes lukketid: igangværende arbejde standses og genoptages ved åbning."/>
         <text name="rms_workshopHours_locked" text="Denne indstilling kræver mindst ét værksted, der ikke har åbent 24/7."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres styrer allerede dækslitagen. Fjern den for at bruge slitagen i RMS."/>
         <text name="rms_dealerIgnoresHours_label" text="Forhandler åben dag og nat"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Afgør, om forhandlerens værksted holder åbent hele døgnet."/>
         <text name="rms_mobileIgnoresHours_label" text="Mobil service dag og nat"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Afstand mellem service"/>
         <text name="rms_serviceSpacing_tooltip" text="Fastsætter timerne mellem to motorolieskift på en model lanceret fra 2010 eller med ukendt år. En ældre model får olieskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
         <text name="rms_machineLife_label" text="En maskines levetid"/>
-        <text name="rms_machineLife_tooltip" text="Angiver de driftstimer, hvorefter en maskines tilstand når 0 %; jo tættere den kommer på, desto mindre pålidelig bliver den, og desto mere falder værdien. En ændring gælder fra da af: maskinerne beholder deres tilstand, kun værdien genberegnes."/>
+        <text name="rms_machineLife_tooltip" text="Angiver de driftstimer, hvorefter en maskines tilstand når 0 %; jo tættere den kommer på, desto mindre pålidelig bliver den, og desto mere falder værdien. Dæk og bælter holder i samme forhold. En ændring gælder fra da af: maskinerne beholder deres tilstand, kun værdien genberegnes."/>
+        <text name="rms_tyreWearEnabled_label" text="Slid på dæk og bælter"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Afgør, om dæk og bælter slides i marken og på vejen, mister vejgreb og udskiftes på værkstedet. Slået fra opfører de sig som nye, og deres slid gemmes."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Udstødningsrøg"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Afgør, om udstødningsrøgen følger motorens faktiske tilstand: sort ved luftmangel, blå når den brænder olie, hvid når brændstof slipper ud uforbrændt, tættere under belastning. Ældre maskiner ryger langt mere end moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring af firehjulstræk og differentialespærre"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Renovering"/>
         <text name="rms_machine_state_bodywork" text="Lakarbejde"/>
         <text name="rms_machine_state_remap" text="Motoroptimering"/>
+        <text name="rms_machine_state_tyres" text="Dæk og bælter"/>
         <text name="rms_machine_state_overdue" text="Overskredet"/>
         <text name="rms_machine_state_up_to_date" text="I orden"/>
         <text name="rms_machine_state_bad" text="Dårlig"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Arbejdet kan ikke starte lige nu."/>
         <text name="rms_fluid_service_consumption_failed" text="Væskerne kunne ikke hentes: arbejdet er annulleret."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Kontrollér (hold)"/>
+        <text name="rms_footcheck_run_start" text="Kontrollér"/>
         <text name="rms_footcheck_run_progress" text="Kontrol i gang"/>
         <text name="rms_footcheck_run_cancelled" text="Kontrol annulleret"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Sluk motoren før kontrollen"/>
-        <text name="rms_footcheck_dialog_title" text="Kontrol før vagtstart"/>
+        <text name="rms_footcheck_dialog_title" text="Kontrol før brug"/>
         <text name="rms_footcheck_section_fluids" text="Niveauer"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Rengøring og smøring"/>
-        <text name="rms_footcheck_section_additional" text="Bemærkninger"/>
         <text name="rms_footcheck_verdict_ok_title" text="Klar til brug"/>
         <text name="rms_footcheck_verdict_ok_message" text="Intet at bemærke. Maskinen kan komme i arbejde."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Intet at bemærke. Arbejdet kan begynde."/>
         <text name="rms_footcheck_verdict_watch_title" text="Hold øje med det"/>
         <text name="rms_footcheck_verdict_watch_message" text="Maskinen kan arbejde, men klar de nævnte punkter i dag."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Der kan arbejdes, men klar de nævnte punkter i dag."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Maskinen kan arbejde. Værkstedet udskifter luftfilteret fra service %s og opefter."/>
         <text name="rms_footcheck_verdict_stop_title" text="Må ikke bruges"/>
         <text name="rms_footcheck_verdict_stop_message" text="Lad ikke maskinen arbejde, før de nævnte punkter er klaret."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Skift forsinket"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Skift langt forsinket"/>
         <text name="rms_footcheck_status_replacement_due" text="Skal udskiftes"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Slidt"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Krakeleret"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Glat"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Lidt kølervæske siver ud ved kredsløbets samlinger, og niveauet begynder at falde."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Kølervæske drypper fra kredsløbets samlinger, og niveauet falder."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Kølervæske løber ud ved kredsløbets samlinger, og niveauet falder hurtigt."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Kølervæsken vælter ud ved kredsløbets samlinger. Niveauet styrtdykker, og overophedning truer."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Kølervæskeniveauet falder uden synlig utæthed: væsken løber ind i en cylinder gennem en revnet foring."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Kølervæskeniveauet falder hurtigt uden synlig utæthed: væsken løber ind i en cylinder gennem en revnet foring."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Kølervæskeniveauet styrtdykker uden synlig utæthed: væsken løber ind i en cylinder gennem en revnet foring. Overophedning truer."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Kølervæske drypper fra det revnede topstykke, og niveauet falder."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Kølervæske løber ud af det revnede topstykke, og niveauet falder hurtigt."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Kølervæsken vælter ud af det revnede topstykke. Niveauet styrtdykker, og overophedning truer."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Luftfilteret er fuldt af støv."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Luftfilteret er for snavset: det er ikke længere nok at blæse det. Værkstedet udskifter det fra service %s og opefter."/>
         <text name="rms_footcheck_hint_unidentified" text="En fejl mangler stadig at blive fastslået: en inspektion eller et service på værkstedet viser hvilken."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Generatoren er blevet varm: nogle af dens forbindelser er blevet brune."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Generatoren og dens ledninger er brændt nogle steder."/>
         <text name="rms_footcheck_hint_grease_due" text="Smørenipler, der skal smøres: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: har sat sig fast efter stilstand, smør skærebordet før arbejdet."/>
+        <text name="rms_footcheck_hint_worn_out" text="Helt udslidt: skal repareres på værkstedet."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Lidt olie siver ud omkring transmissionen."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Olie drypper under transmissionen."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Olie løber ud af transmissionen."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Olien vælter ud af transmissionen og laver en pøl under maskinen."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Et kardankryds i forakslens drivaksel har lidt slør."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Et kardankryds i forakslens drivaksel har slør."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Et kardankryds i forakslens drivaksel har meget slør."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Et kardankryds i forakslens drivaksel er knækket."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Et akselleje har lidt slør."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Et akselleje har slør."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Olien i en aksel indeholder spåner fra et leje."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Et akselleje har givet efter og beskadiget tænderne i keglehjulssættet."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Lidt olie siver ud ved kraftudtagets udgang."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olie drypper ved kraftudtagets udgang."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olie løber ud ved kraftudtagets udgang."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olie løber kraftigt ud ved kraftudtagets udgang."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Kraftudtagets lameller begynder at klæbe."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Kraftudtagets lameller klæber mere og mere."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Under prøven trækker maskinen lidt til den ene side, når den bremser."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Bremsepedalen går lidt længere ned end normalt."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Under prøven trækker maskinen tydeligt til den ene side, når den bremser."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Bremsepedalen er blød og går for langt ned."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Under prøven trækker maskinen kraftigt til den ene side, når den bremser."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Bremsepedalen går næsten ned til gulvet."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Under prøven trækker maskinen altid kraftigt til den ene side, når den bremser."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Bremsepedalen går ned til gulvet uden modstand."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Anhængeren får lidt mindre bremsekraft end maskinen."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Anhængeren får højst halvdelen af bremsekraften."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Anhængeren får mindre og mindre bremsekraft."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Anhængeren får slet ingen bremsekraft længere."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Styrespindelbolten på et styrende hjul har lidt slør."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Styrespindelbolten på et styrende hjul har slør."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Styrespindelbolten på et styrende hjul har meget slør."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Styrespindelbolten på et styrende hjul er udslidt."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Hjulene følger rattet med lidt forsinkelse."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Hjulene følger rattet med forsinkelse."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Hjulene følger rattet dårligt."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Hjulene følger rattet meget dårligt."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Med rattet holdt lige trækker maskinen lidt til den ene side."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Med rattet holdt lige trækker maskinen tydeligt til den ene side."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Med rattet holdt lige trækker maskinen kraftigt til den ene side."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Når styringen afprøves, slingrer et hjul frit, eller knækleddet har slør: styrecylinderen holder ikke længere."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Styrecylinderens stempelstang er lidt olieret."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olie drypper fra styrecylinderens stempelstang."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olie løber fra styrecylinderens stempelstang."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Olien vælter ud ved styrecylinderens stempelstang."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="En løberulle eller et ledehjul drejer lidt tungt."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="En løberulle eller et ledehjul drejer tungt."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="En løberulle eller et ledehjul drejer meget tungt."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="En løberulle eller et ledehjul er skåret fast og blokerer bæltet."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Et bælte er lidt slapt."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Et bælte er slapt og hænger mellem løberullerne."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Et bælte hænger meget lavt og sidder knap fast."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Læsserens bolte har lidt slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Læsserens bolte har slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Læsserens bolte har meget slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Læsserens bolte er udslidte."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Mastens bolte har lidt slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Mastens bolte har slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Mastens bolte har meget slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Mastens bolte er udslidte."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Bommens bolte har lidt slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Bommens bolte har slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Bommens bolte har meget slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Bommens bolte er udslidte."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Fræsearmens bolte har lidt slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Fræsearmens bolte har slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Fræsearmens bolte har meget slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Fræsearmens bolte er udslidte."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Bladarmens bolte har lidt slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Bladarmens bolte har slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Bladarmens bolte har meget slør."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Bladarmens bolte er udslidte."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="En kabinestøddæmper er lidt olieret."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="En kabinestøddæmper drypper."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Olie løber ud af en kabinestøddæmper."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="En kabinestøddæmper har mistet al sin olie."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turboen og dens slanger er olierede."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turboen er dækket af olie og sod."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Lidt kølervæske siver ud af en revne i ekspansionsbeholderen."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Kølervæske drypper fra en revne i ekspansionsbeholderen."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Kølervæske løber ud af en revne i ekspansionsbeholderen."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Kølervæsken vælter ud af en revne i ekspansionsbeholderen."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Vandpumpen er skåret fast, og der siver kølervæske ud af den."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Stempelstangen på en hydraulikcylinder er lidt olieret."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Olie drypper fra stempelstangen på en hydraulikcylinder."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Olie løber fra stempelstangen på en hydraulikcylinder."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Olien vælter ud fra stempelstangen på en hydraulikcylinder."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="En hydraulisk kobling er lidt olieret."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Olie drypper fra en hydraulisk kobling."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Olie løber fra en hydraulisk kobling."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Olien vælter ud fra en hydraulisk kobling."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Hydraulikoliekøleren er lidt olieret."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Olie drypper fra hydraulikoliekøleren."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Olie løber fra hydraulikoliekøleren."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Olien vælter ud fra hydraulikoliekøleren."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Multiremmen er lidt revnet."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Multiremmen er meget revnet og flosser."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Multiremmen er knækket."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="En drivrem er lidt revnet."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="En drivrem er meget revnet og flosser."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="En drivrem er knækket."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Skærebordets drivrem er lidt revnet."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Skærebordets drivrem er meget revnet og flosser."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Skærebordets drivrem er knækket."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="En kølerslange er hårdt klemt."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="En kølerslange er helt fladtrykt."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="En styrekugle har givet efter."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Maskinens front er sunket ned på affjedringen."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="En ventilatorvinge er knækket."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="En brændstofledning har løsnet sig."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="En brændstofledning er hårdt klemt."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="En brændstofledning er mast flad."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Noterne på kraftudtagets aksel er revet af."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Kraftudtagets aksel er knækket."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Et krydsled i skærebordets kardanaksel er knækket."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Halmsnitterens knive er meget slidte."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Nogle af halmsnitterens knive er knækket."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Bundknivene er meget sløve."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="En bundkniv er knækket."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Optagerskærene er meget slidte."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Et optagerskær er knækket."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="En tand på renseturbinerne er knækket."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Flere tænder på renseturbinerne er knækket."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Udkastertuden har et hul."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Udkastertuden er hullet helt igennem."/>
+        <text name="rms_footcheck_hint_broken_part" text="Knækket del: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="Under MIN-mærket: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Meget lavt niveau: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Fyld op fra dunken eller hos forhandleren."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Transmissionsolieskiftet er forsinket: gammel olie slider hurtigere på alt, hvad den smører. Det service, værkstedet anbefaler, gør det, filteret medregnet."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Hydraulikolieskiftet er forsinket: gammel olie slider hurtigere på kredsløbet. Det service, værkstedet anbefaler, gør det, filteret medregnet."/>
         <text name="rms_footcheck_hint_service_coolant" text="Kølervæsken skal skiftes: gammel væske slider hurtigere på kølesystemet. Det service, værkstedet anbefaler, udskifter den."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: %s mm mønster tilbage, udskiftes ved %s mm."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: gummiet er krakeleret af ælde, skal udskiftes."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: helt slidt ned, skal udskiftes."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: skal snart udskiftes, %s mm mønster tilbage ved en grænse på %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Dækkene på en aksel udskiftes sammen."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: slides hurtigt, denne maskine kører meget på vej."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: slides hurtigt, dette hjul spinner meget."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: slides hurtigt, lasten er højere, end størrelsen tillader."/>
         <text name="rms_footcheck_radiator" text="Køler"/>
         <text name="rms_footcheck_air_filter" text="Luftfilter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Intet usædvanligt"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Dæk"/>
+        <text name="rms_tyre_name_front" text="Fordæk"/>
+        <text name="rms_tyre_name_rear" text="Bagdæk"/>
+        <text name="rms_tyre_name_support" text="Støttehjul"/>
+        <text name="rms_track_name" text="Bælter"/>
+        <text name="rms_track_name_front" text="Forreste bælter"/>
+        <text name="rms_track_name_rear" text="Bageste bælter"/>
+        <text name="rms_tyre_order_front" text="For"/>
+        <text name="rms_tyre_order_rear" text="Bag"/>
+        <text name="rms_tyre_quote_parts" text="Materiale"/>
+        <text name="rms_tyre_place_front_left" text="Venstre fordæk"/>
+        <text name="rms_tyre_place_front_right" text="Højre fordæk"/>
+        <text name="rms_tyre_place_front_middle" text="Fordæk"/>
+        <text name="rms_tyre_place_rear_left" text="Venstre bagdæk"/>
+        <text name="rms_tyre_place_rear_right" text="Højre bagdæk"/>
+        <text name="rms_tyre_place_rear_middle" text="Bagdæk"/>
+        <text name="rms_tyre_place_left" text="Venstre dæk"/>
+        <text name="rms_tyre_place_right" text="Højre dæk"/>
+        <text name="rms_tyre_place_middle" text="Midterste dæk"/>
+        <text name="rms_tyre_place_support_left" text="Venstre støttehjul"/>
+        <text name="rms_tyre_place_support_right" text="Højre støttehjul"/>
+        <text name="rms_tyre_place_support_middle" text="Støttehjul"/>
+        <text name="rms_track_place_front_left" text="Venstre forreste bælte"/>
+        <text name="rms_track_place_front_right" text="Højre forreste bælte"/>
+        <text name="rms_track_place_rear_left" text="Venstre bageste bælte"/>
+        <text name="rms_track_place_rear_right" text="Højre bageste bælte"/>
+        <text name="rms_track_place_left" text="Venstre bælte"/>
+        <text name="rms_track_place_right" text="Højre bælte"/>
+        <text name="rms_tyre_axle_left" text="Aksel %d, venstre"/>
+        <text name="rms_tyre_axle_right" text="Aksel %d, højre"/>
+        <text name="rms_tyre_axle_middle" text="Aksel %d"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="God stand"/>
+        <text name="rms_tyre_hours_left" text="ca. %d t. tilbage"/>
+        <text name="rms_tyre_hours_last" text="under en time tilbage"/>
+        <text name="rms_tyre_cause_road" text="mest slidt af vej"/>
+        <text name="rms_tyre_cause_slip" text="mest slidt af hjulspin"/>
+        <text name="rms_tyre_cause_load" text="mest slidt af overlast"/>
+        <text name="rms_tyre_cause_age" text="gummiet er for gammelt"/>
+        <text name="rms_tyre_cause_hours" text="normalt slid"/>
+        <text name="rms_tyre_effect_none" text="Griber som nyt."/>
+        <text name="rms_tyre_effect_due" text="Griber stadig, men ikke længe endnu."/>
+        <text name="rms_tyre_effect_less" text="Griber dårligere i marken."/>
+        <text name="rms_tyre_effect_half" text="Griber kun halvt så godt i marken."/>
+        <text name="rms_tyre_effect_cracked" text="Gummiet er revnet af alder."/>
+        <text name="rms_tyre_legend" text="Hvid streg: udskiftningshøjde"/>
+        <text name="rms_tyre_side_left" text="Venstre"/>
+        <text name="rms_tyre_side_right" text="Højre"/>
+        <text name="rms_tyre_refit_note" text="Med grønt: det nye mønster. Dækkene på en aksel udskiftes sammen."/>
+        <text name="rms_tyre_refit_gain" text="Nyt mønster giver grebet i marken tilbage, og maskinen sælges for mere."/>
+        <text name="rms_tyre_refit_action" text="Udskift dækkene"/>
+        <text name="rms_tyre_order_all" text="Alle aksler"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mekanisk oversigt"/>
         <text name="rms_page_section_active" text="Maskinpark"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Opladning afbrudt. %s"/>
         <text name="rms_charger_status" text="Status"/>
         <text name="rms_charger_battery" text="Batteri"/>
-        <text name="rms_charger_voltage" text="Spænding"/>
-        <text name="rms_charger_current" text="Leveret strøm"/>
         <text name="rms_charger_consumers" text="Sluk lys og tilbehør."/>
         <text name="rms_charger_error_unavailable" text="Maskinen mangler eller understøttes ikke."/>
         <text name="rms_charger_error_access" text="Denne maskine tilhører en anden gård."/>

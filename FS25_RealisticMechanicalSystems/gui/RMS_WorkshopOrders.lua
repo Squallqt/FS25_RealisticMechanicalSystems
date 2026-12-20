@@ -621,6 +621,10 @@ RMS_WorkshopOrders.ORDERS = {
             return nil
         end
     },
+    [STATUS.TYRES] = {
+        getChoices = RMS_TyreWorkshop.getChoices,
+        getDefaultChoice = RMS_TyreWorkshop.getDefaultChoice
+    },
     [STATUS.REFILL] = {},
     [STATUS.REMAP] = {}
 }

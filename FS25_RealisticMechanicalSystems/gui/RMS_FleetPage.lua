@@ -48,28 +48,6 @@ local GREASING_STATE = {
     due = { value = "rms_footcheck_status_grease_due", banner = "rms_footcheck_status_grease_due" },
     late = { value = "rms_footcheck_status_grease_late", banner = "rms_sheet_wear_lubrication" }
 }
-local PIN = {
-    WIDTH = 313,
-    HEIGHT = 167,
-    CENTER_X = 156.5,
-    HALF_LENGTH = 94.5,
-    MIN_GREASED_LENGTH = 4,
-    SLEEVE_Y = 67,
-    SURFACE_Y = 75,
-    HEAD_HEIGHT = 9,
-    MAX_PLAY = 5.5,
-    DRY_EXPONENT = 0.7,
-    SCRATCH_LEVELS = 8,
-    SCRATCH_EXPONENT = 0.65,
-    DUST_LEVELS = 5,
-    UPPER_GLOW_Y = 69,
-    LOWER_GLOW_Y = 119,
-    GLOW_HALF_WIDTH = { 20, 94 },
-    GLOW_HALF_HEIGHT = { 24, 47 },
-    GLOW_OFFSET = { 94.5, 52 },
-    GLOW_ALPHA = { 0.53, 1 }
-}
-local PIN_LOOKS = { done = "Done", due = "Due", late = "Late" }
 -- each footer button of the page: its input, its text, its method
 local MENU_BUTTONS = {
     levelUp = { "MENU_BACK", nil, "onClickBack" },
@@ -132,55 +110,6 @@ local function canDisplayVehicle(vehicle, farmId)
         and vehicle:getOwnerFarmId() == farmId
         and vehicle:getShowInVehiclesOverview()
         and g_storeManager:getItemByXMLFilename(vehicle.configFileName) ~= nil
-end
-
----Returns the colour of a greasing state
--- @param string state "done", "due" or "late"
--- @return table color rgba color
-local function getGreasingColor(state)
-    if state == "late" then
-        return RMS_Utils.COLOR.ALERT
-    elseif state == "due" then
-        return RMS_Breakdowns.COLORS.WARNING
-    end
-    return RMS_Utils.COLOR.HIGHLIGHT
-end
-
----Formats the interval of a greasing tier
--- @param table tier greasing tier
--- @return string text interval
-local function formatTierPeriod(tier)
-    if tier.unit == "months" then
-        return tier.interval == 1 and g_i18n:getText("rms_fleet_greasing_period_month")
-            or string.format(g_i18n:getText("rms_fleet_greasing_period_months"), tier.interval)
-    elseif tier.unit == "bales" then
-        return string.format(g_i18n:getText("rms_fleet_greasing_period_bales"), tier.interval)
-    elseif tier.interval > 1 then
-        return string.format(g_i18n:getText("rms_fleet_greasing_period_days"), tier.interval)
-    end
-    return g_i18n:getText("rms_fleet_greasing_period_day")
-end
-
----Formats how late a greasing tier is
--- @param table tier greasing tier
--- @param float delay delay in the unit of the tier
--- @return string text delay
-local function formatTierDelay(tier, delay)
-    local count = math.ceil(delay)
-    if tier.unit == "months" then
-        return string.format(g_i18n:getText("rms_fleet_months_late"), count)
-    elseif tier.unit == "bales" then
-        return string.format(g_i18n:getText("rms_fleet_bales_late"), count)
-    end
-    return string.format(g_i18n:getText(count == 1 and "rms_fleet_day_late" or "rms_fleet_days_late"), count)
-end
-
----Formats the countdown to the next greasing
--- @param string? amount time until next greasing
--- @return string text time left or the daily interval
-local function formatGreasingCountdown(amount)
-    return amount ~= nil and string.format(g_i18n:getText("rms_fleet_greasing_in"), amount)
-        or g_i18n:getText("rms_fleet_greasing_period_day")
 end
 
 ---Returns an amount of a greasing interval as a deadline, rounded up
@@ -248,7 +177,7 @@ local function getGreasingUrgency(greasing)
     if greasing.due > 0 then
         return greasing.state == "late" and URGENCY.OVERDUE or URGENCY.SOON
     end
-    return greasing.progress >= RMS_Config.MACHINE.DUE_SOON_RATIO and URGENCY.SOON or URGENCY.NONE
+    return RMS_Greasing.getIsDueSoon(greasing) and URGENCY.SOON or URGENCY.NONE
 end
 
 ---Fills a row from a greasing
@@ -257,9 +186,9 @@ end
 local function showGreasing(row, greasing)
     row.urgency = getGreasingUrgency(greasing)
     row.label = g_i18n:getText("rms_grease_hud_title")
-    row.condition, row.conditionTint = g_i18n:getText(GREASING_STATE[greasing.state].value), getGreasingColor(greasing.state)
+    row.condition, row.conditionTint = g_i18n:getText(GREASING_STATE[greasing.state].value), RMS_Greasing.getColor(greasing.state)
     row.status = greasing.due > 0 and string.format(g_i18n:getText("rms_greaser_points"), greasing.due)
-        or formatGreasingCountdown(RMS_Greasing.formatNext(greasing))
+        or RMS_Greasing.formatCountdown(RMS_Greasing.formatNext(greasing))
     row.deadlineKind, row.deadline = getGreasingDeadline(greasing)
 end
 
@@ -274,6 +203,23 @@ local function showService(row, nextService)
     if nextService.isOverdue then
         row.label = g_i18n:getText(RealisticMechanicalSystems.STATUS.MAINTENANCE)
         row.condition, row.conditionTint = g_i18n:getText("rms_fleet_overdue_label"), RMS_Utils.COLOR.ALERT
+    end
+end
+
+---Writes the most worn tyres or tracks as the status of a row
+-- @param table row fleet row
+-- @param table vehicle vehicle
+-- @param boolean onlyDue true to leave the row as it is while none calls its replacement
+local function showTyres(row, vehicle, onlyDue)
+    local worst = nil
+    for _, reading in ipairs(RMS_TyreWorkshop.readGroups(vehicle)) do
+        if worst == nil or reading.replacementShare > worst.replacementShare then
+            worst = reading
+        end
+    end
+    if worst ~= nil and (worst.isDue or not onlyDue) then
+        row.status = string.format("%s · %s", worst.name, g_i18n:getText(worst.status))
+        row.urgency = worst.isDue and URGENCY.SOON or row.urgency
     end
 end
 
@@ -307,8 +253,12 @@ local function buildRow(vehicle, isTracked)
         if implementSpec ~= nil and implementSpec.needsGreasing then
             row.isImplement, row.greasing = true, RMS_Greasing.read(vehicle)
             showGreasing(row, row.greasing)
+            if row.urgency == URGENCY.NONE then
+                showTyres(row, vehicle, true)
+            end
         else
             row.status = g_i18n:getText(RealisticMechanicalSystems.getExclusionReason(vehicle))
+            showTyres(row, vehicle, false)
         end
         return row
     end
@@ -335,6 +285,9 @@ local function buildRow(vehicle, isTracked)
     local greasingUrgency = getGreasingUrgency(greasing)
     if greasingUrgency > row.urgency or greasingUrgency == URGENCY.SOON and row.urgency == URGENCY.SOON and greasing.due > 0 then
         showGreasing(row, greasing)
+    end
+    if row.urgency == URGENCY.NONE then
+        showTyres(row, vehicle, true)
     end
 
     return row
@@ -437,7 +390,7 @@ function RMS_FleetPage:initialize()
 
     RMS_SettingsSection.initializeControls(self)
     self.settingsContainer:setVisible(false)
-    self:setMenuButtonInfo({self.backButtonInfo, self.prevPageButtonInfo, self.nextPageButtonInfo})
+    self:setMenuButtonInfo({self.backButtonInfo, self.nextPageButtonInfo, self.prevPageButtonInfo})
 end
 
 ---Tells whether the navigator shows a view opened from another one
@@ -871,13 +824,8 @@ end
 function RMS_FleetPage:populateCellForItemInSection(list, _section, index, cell)
     if list == self.greasingList then
         local tier = self.greasingTiers[index]
-        local value = tier.unit == "day" and tier.interval == 1 and g_i18n:getText("rms_grease_hud_done")
-            or formatGreasingCountdown(RMS_Utils.formatGreasingLeft(tier))
-        if tier.due > 0 then
-            value = string.format(g_i18n:getText("rms_fleet_greasing_to_do"), tier.due)
-        end
-        RMS_Utils.writeRow(cell, formatTierPeriod(tier), value)
-        cell:getDescendantByName("value"):setTextColor(unpack(getGreasingColor(tier.due == 0 and "done" or tier.late > 0 and "late" or "due")))
+        RMS_Utils.writeRow(cell, RMS_Greasing.formatPeriod(tier), RMS_Greasing.formatTier(tier))
+        cell:getDescendantByName("value"):setTextColor(unpack(RMS_Greasing.getColor(RMS_Greasing.getTierStatus(tier))))
         return
     end
     if list == self.machineList then
@@ -1098,7 +1046,7 @@ function RMS_FleetPage:updateIdentity(row)
             self.greasingPointsValue:setText(tostring(row.greasing.total))
             self.greasingIntervalLabel:setText(g_i18n:getText(#row.greasing.tiers > 1 and "rms_fleet_greasing_most_frequent"
                 or "rms_page_header_interval"))
-            self.greasingIntervalValue:setText(tier.unit == "day" and tier.interval == 1 and formatTierPeriod(tier)
+            self.greasingIntervalValue:setText(tier.unit == "day" and tier.interval == 1 and RMS_Greasing.formatPeriod(tier)
                 or RMS_Utils.formatGreasingAmount(tier, tier.interval))
         end
     end
@@ -1123,18 +1071,18 @@ end
 -- @param table row fleet row of the implement
 function RMS_FleetPage:updateImplementDossier(row)
     local vehicle, greasing = row.vehicle, row.greasing
-    local color = getGreasingColor(greasing.state)
+    local color = RMS_Greasing.getColor(greasing.state)
 
     self.bannerIcons[1]:setVisible(false)
     self.bannerIcons[2]:setVisible(false)
     self.bannerTitle:setText(g_i18n:getText(GREASING_STATE[greasing.state].banner))
     local nextAmount = RMS_Greasing.formatNext(greasing)
-    local nextText = formatGreasingCountdown(nextAmount)
+    local nextText = RMS_Greasing.formatCountdown(nextAmount)
     local detail = nextText
     if greasing.due > 0 then
         detail = string.format(g_i18n:getText("rms_fleet_greasing_to_do"), greasing.due)
         if greasing.latest.late > 0 then
-            detail = string.format("%s · %s", detail, formatTierDelay(greasing.latest, greasing.latest.late))
+            detail = string.format("%s · %s", detail, RMS_Greasing.formatDelay(greasing.latest))
         end
     elseif nextAmount ~= nil then
         detail = string.format("%s · %s", g_i18n:getText("rms_fleet_greasing_next"), nextText)
@@ -1164,100 +1112,15 @@ function RMS_FleetPage:updateImplementDossier(row)
     self:updateImplementWear(vehicle, greasing)
 end
 
----Returns how fast an implement wears, in words
--- @param boolean isWornOut true at 0 % of condition
--- @param float factor wear factor of the greasing
--- @param string state greasing state, "done", "due" or "late"
--- @return string text wear rate
-local function getWearRateText(isWornOut, factor, state)
-    if isWornOut then
-        return g_i18n:getText("rms_fleet_wear_worn_out")
-    elseif factor >= 1.5 then
-        local decimals = MathUtil.round(factor, 1) < 2 and 1 or 0
-        return string.format(g_i18n:getText("rms_fleet_wear_faster"), g_i18n:formatNumber(MathUtil.round(factor, decimals), decimals))
-    elseif state == "late" then
-        return g_i18n:getText("rms_fleet_wear_slightly_faster")
-    end
-    return g_i18n:getText(state == "due" and "rms_footcheck_status_grease_due" or "rms_fleet_wear_normal")
-end
-
 ---Shows the implement's condition, its greased pin and how fast it wears
 -- @param table vehicle implement
 -- @param table greasing current greasing reading
 function RMS_FleetPage:updateImplementWear(vehicle, greasing)
-    self.wearCondition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1)
-    local percent = MathUtil.round(self.wearCondition * 100)
-    self.wearValue:setText(string.format("%d%%", percent))
-
-    local factor = RMS_Greasing.getWearFactor(vehicle)
-    self:updatePinDrawing(greasing, factor)
-    self.wearRate:setText(getWearRateText(percent == 0, factor, greasing.state))
-    self.wearRate:setTextColor(unpack(percent == 0 and RMS_Utils.COLOR.ALERT or getGreasingColor(greasing.state)))
+    local wear = RMS_Greasing.readWear(vehicle)
+    self.wearCondition = wear.condition
+    self.wearValue:setText(string.format("%d%%", wear.percent))
+    self.wearPin:write(greasing, wear.condition, wear.factor, wear.rateText, wear.color)
     RMS_Utils.fitValuePill(self.wearFootPill, self.wearFootValue, "center", g_i18n:formatMoney(vehicle:getRepairPrice(), 0, true, false))
-end
-
----Updates the pin drawing from the greasing and the implement's condition
--- @param table greasing current greasing reading
--- @param float factor wear factor of the greasing
-function RMS_FleetPage:updatePinDrawing(greasing, factor)
-    local isLate = greasing.state == "late"
-    local look = greasing.state == "done" and getGreasingUrgency(greasing) == URGENCY.SOON and "Soon" or PIN_LOOKS[greasing.state]
-    local unitX, unitY = self.pinDrawing.size[1] / PIN.WIDTH, self.pinDrawing.size[2] / PIN.HEIGHT
-    local wear = 1 - self.wearCondition
-    local surfaceY = PIN.SURFACE_Y + PIN.MAX_PLAY * wear
-    local dryShare = (math.log(factor) / math.log(RMS_Config.GREASING.DRY_WEAR_FACTOR)) ^ PIN.DRY_EXPONENT
-    local greasedLength = PIN.HALF_LENGTH * (1 - dryShare)
-    local hasGrease = greasedLength > PIN.MIN_GREASED_LENGTH
-
-    for index, film in ipairs(self.pinFilms) do
-        film:setVisible(hasGrease)
-        film:setImageSlice(nil, "rms_GreasePin.film" .. look)
-        film:setPosition((PIN.CENTER_X - greasedLength) * unitX)
-        -- the play opens above the pin, which hides the lower film
-        film:setSize(2 * greasedLength * unitX, index == 1 and (surfaceY - PIN.SLEEVE_Y) * unitY or nil)
-    end
-    for _, beads in ipairs(self.pinBeads) do
-        beads:setVisible(not isLate)
-        if not isLate then
-            beads:setImageSlice(nil, "rms_GreasePin.beads" .. look)
-        end
-    end
-    self.pinGreaser:setImageSlice(nil, "rms_GreasePin.greaser" .. (hasGrease and look or "Dry"))
-
-    self.pinAxle:setPosition(nil, -(surfaceY - PIN.HEAD_HEIGHT) * unitY)
-    self.pinSurface:setPosition(nil, -surfaceY * unitY)
-    local scratchLevel = MathUtil.round(PIN.SCRATCH_LEVELS * wear ^ PIN.SCRATCH_EXPONENT)
-    self.pinScratches:setVisible(scratchLevel > 0)
-    if scratchLevel > 0 then
-        self.pinScratches:setImageSlice(nil, "rms_GreasePin.scratches" .. scratchLevel)
-    end
-
-    self.pinGlow:setVisible(isLate)
-    self.pinHeat:setVisible(isLate)
-    self.pinDust[1]:setVisible(isLate)
-    self.pinDust[2]:setVisible(isLate)
-    if isLate then
-        local dustLevel = math.max(MathUtil.round(PIN.DUST_LEVELS * dryShare), 1)
-        self.pinDust[1]:setImageSlice(nil, "rms_GreasePin.dustLeft" .. dustLevel)
-        self.pinDust[2]:setImageSlice(nil, "rms_GreasePin.dustRight" .. dustLevel)
-
-        local halfWidth = MathUtil.lerp(PIN.GLOW_HALF_WIDTH[1], PIN.GLOW_HALF_WIDTH[2], dryShare)
-        local halfHeight = MathUtil.lerp(PIN.GLOW_HALF_HEIGHT[1], PIN.GLOW_HALF_HEIGHT[2], dryShare)
-        local offset = MathUtil.lerp(PIN.GLOW_OFFSET[1], PIN.GLOW_OFFSET[2], dryShare)
-        local alpha = MathUtil.lerp(PIN.GLOW_ALPHA[1], PIN.GLOW_ALPHA[2], dryShare)
-        -- one glow at each end of the two films, again on the pin, cut at its edges
-        for index, glow in ipairs(self.pinGlows) do
-            local x = PIN.CENTER_X + (index % 2 == 0 and offset or -offset) - halfWidth
-            local y = (index <= 2 and PIN.UPPER_GLOW_Y or PIN.LOWER_GLOW_Y) - halfHeight
-            local heat = self.pinHeats[index]
-            glow:setPosition(x * unitX, -y * unitY)
-            heat:setPosition((x - PIN.CENTER_X + PIN.HALF_LENGTH) * unitX, (surfaceY - y) * unitY)
-            glow:setSize(2 * halfWidth * unitX, 2 * halfHeight * unitY)
-            heat:setSize(2 * halfWidth * unitX, 2 * halfHeight * unitY)
-            glow:setImageColor(nil, nil, nil, nil, alpha)
-            heat:setImageColor(nil, nil, nil, nil, alpha)
-        end
-    end
 end
 
 ---Draws the implement's remaining condition
@@ -1337,7 +1200,7 @@ function RMS_FleetPage:updateService(row)
         if RMS_Greasing.getTiers(vehicle) ~= nil then
             local greasing = RMS_Greasing.read(vehicle)
             table.insert(rows, {"rms_grease_hud_title", greasing.due > 0 and string.format(g_i18n:getText("rms_fleet_greasing_to_do"), greasing.due)
-                or g_i18n:getText("rms_grease_hud_done"), getGreasingColor(greasing.state)})
+                or g_i18n:getText("rms_grease_hud_done"), RMS_Greasing.getColor(greasing.state)})
         end
         foot = {"rms_garage_label_last_maintenance", RMS_Utils.describeTimeAgo(vehicle:getNewestMaintenanceDate())}
     end
@@ -1437,16 +1300,6 @@ function RMS_FleetPage:getFooterMachine()
     return row.vehicle
 end
 
----Returns the specialization holding the exclusion of a machine or of an implement with grease points
--- @param table vehicle vehicle
--- @return table? spec specialization, nil when RMS has nothing to leave out
-local function getExclusionSpec(vehicle)
-    if vehicle.spec_rmsImplementGreasing ~= nil and RMS_Greasing.getTiers(vehicle) == nil then
-        return nil
-    end
-    return RMS_Greasing.getSpec(vehicle)
-end
-
 ---Shows the footer buttons at once
 -- @param table page fleet page
 -- @param table buttons buttons of the footer
@@ -1458,7 +1311,7 @@ end
 ---Builds the footer buttons for the selected machine
 function RMS_FleetPage:refreshFooterButtons()
     local buttons = {self:getIsNestedView() and self.levelUpButtonInfo or self.backButtonInfo,
-        self.prevPageButtonInfo, self.nextPageButtonInfo}
+        self.nextPageButtonInfo, self.prevPageButtonInfo}
     local vehicle = self:getFooterMachine()
 
     if vehicle ~= nil then
@@ -1477,7 +1330,7 @@ function RMS_FleetPage:refreshFooterButtons()
         if isTracked then
             table.insert(buttons, self.serviceRecordButtonInfo)
         end
-        local exclusionSpec = getExclusionSpec(vehicle)
+        local exclusionSpec = RMS_Greasing.getExclusionSpec(vehicle)
         if exclusionSpec ~= nil then
             local isExcluding = not exclusionSpec.isUntracked
             self.exclusionButtonInfo.text = g_i18n:getText(isExcluding and "rms_page_exclude" or "rms_page_include")
@@ -1492,7 +1345,7 @@ end
 ---Includes the selected machine or implement in RMS or excludes it, through the server
 function RMS_FleetPage:onToggleExclusion()
     local vehicle = self:getFooterMachine()
-    local spec = vehicle ~= nil and getExclusionSpec(vehicle) or nil
+    local spec = vehicle ~= nil and RMS_Greasing.getExclusionSpec(vehicle) or nil
     if spec == nil or not RealisticMechanicalSystems.getCanSetUserExclusion(vehicle, not spec.isUntracked) then
         return
     end

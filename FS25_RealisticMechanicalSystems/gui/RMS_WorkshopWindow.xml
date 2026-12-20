@@ -50,21 +50,11 @@
         <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
             <Button profile="buttonCancel" text="$l10n_rms_garage_action_cancel_service" onClick="onClickAbortService" id="abortServiceButton" />
             <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonMenuPrev" text="$l10n_rms_garage_action_inspection" onClick="onClickShortcut" id="shortcuts[1]" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonMenuNext" text="$l10n_rms_garage_action_maintenance" onClick="onClickShortcut" id="shortcuts[2]" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonOK" inputAction="MENU_EXTRA_2" text="$l10n_rms_garage_action_repair" onClick="onClickShortcut" id="shortcuts[3]" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonOK" text="$l10n_rms_garage_action_overhaul" onClick="onClickShortcut" id="shortcuts[4]" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonActivate" text="$l10n_rms_garage_action_refill" onClick="onClickShortcut" id="shortcuts[5]" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonExtra1" text="$l10n_rms_machine_state_bodywork" onClick="onClickShortcut" id="shortcuts[6]" handleFocus="false" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
-            <Button profile="buttonActivate" text="$l10n_rms_garage_action_choice_remap" onClick="onClickShortcut" id="shortcuts[7]" />
-            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
             <Button profile="buttonActivate" onClick="onClickPageAction" id="pageActionButton" />
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
+            <Button profile="buttonMenuPrev" text="$l10n_ui_ingameMenuPrev" onClick="onPagePrevious" id="previousTabButton" />
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
+            <Button profile="buttonMenuNext" text="$l10n_ui_ingameMenuNext" onClick="onPageNext" id="nextTabButton" />
             <Bitmap profile="fs25_dialogButtonBoxSeparator" />
             <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" />
         </BoxLayout>

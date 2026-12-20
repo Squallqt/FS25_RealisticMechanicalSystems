@@ -10,6 +10,17 @@ function RMS_Greasing.getSpec(vehicle)
     return vehicle.spec_RealisticMechanicalSystems or vehicle.spec_rmsImplementGreasing
 end
 
+---Returns the specialization a player leaves a vehicle out of RMS with, nil on one that has neither grease points nor tyres to follow
+-- @param table vehicle vehicle
+-- @return table? spec specialization, nil when RMS has nothing to leave out
+function RMS_Greasing.getExclusionSpec(vehicle)
+    if vehicle.spec_rmsImplementGreasing ~= nil and RMS_Greasing.getTiers(vehicle) == nil
+        and (vehicle.spec_rmsTyreWear == nil or #vehicle.spec_rmsTyreWear.parts == 0) then
+        return nil
+    end
+    return RMS_Greasing.getSpec(vehicle)
+end
+
 ---Returns what an interval counts: worked days, months or bales
 -- @param table tier greasing interval
 -- @return string unit "day", "months" or "bales"
@@ -521,7 +532,8 @@ function RMS_Greasing.getTiers(vehicle)
                 or C.CATEGORY_FAMILIES[RMS_Fluids.getVehicleCategory(vehicle)]
             spec.greasingTiers = family ~= nil and C.FAMILIES[family] or false
         else
-            spec.greasingTiers = getImplementTiers(vehicle)
+            -- late greasing wears an implement through the game's own wear, which a few types lack
+            spec.greasingTiers = vehicle.spec_attachable ~= nil and vehicle.spec_wearable ~= nil and getImplementTiers(vehicle)
         end
     end
     return spec.greasingTiers or nil
@@ -842,6 +854,7 @@ function RMS_Greasing.setIntervalLeft(vehicle, share)
         state.due[index], state.late[index] = share == 0 and tier.points or 0, 0
         state.elapsed[index] = share == 0 and 0 or (1 - share) * RMS_Greasing.getInterval(tier)
     end
+    releaseLimiter(vehicle)
     refresh(vehicle, true)
 end
 
@@ -866,6 +879,13 @@ local UNIT_RANK = { day = 1, months = 2, bales = 3 }
 function RMS_Greasing.read(vehicle)
     local greasing = { tiers = RMS_Greasing.getTierStates(vehicle), total = RMS_Greasing.getTotalPoints(vehicle),
         due = RMS_Greasing.getDuePoints(vehicle), state = RMS_Greasing.getStatus(vehicle), nextByUnit = {}, progress = 0 }
+    -- the most frequent first
+    table.sort(greasing.tiers, function(a, b)
+        if a.unit ~= b.unit then
+            return UNIT_RANK[a.unit] < UNIT_RANK[b.unit]
+        end
+        return a.interval < b.interval
+    end)
     for _, tier in ipairs(greasing.tiers) do
         if tier.due > 0 then
             if greasing.latest == nil or tier.late / tier.interval > greasing.latest.late / greasing.latest.interval then
@@ -900,6 +920,102 @@ function RMS_Greasing.formatNext(greasing)
         end
     end
     return text
+end
+
+---Tells whether the next points fall due soon, none being due
+-- @param table greasing reading of read
+-- @return boolean isDueSoon true near the end of an interval
+function RMS_Greasing.getIsDueSoon(greasing)
+    return greasing.due == 0 and greasing.progress >= RMS_Config.MACHINE.DUE_SOON_RATIO
+end
+
+---Returns the status of an interval
+-- @param table tier interval of read
+-- @return string status "done", "due" or "late"
+function RMS_Greasing.getTierStatus(tier)
+    return tier.due == 0 and "done" or tier.late > 0 and "late" or "due"
+end
+
+---Returns the colour of a greasing status
+-- @param string status "done", "due" or "late"
+-- @return table color rgba color
+function RMS_Greasing.getColor(status)
+    if status == "late" then
+        return RMS_Utils.COLOR.ALERT
+    elseif status == "due" then
+        return RMS_Breakdowns.COLORS.WARNING
+    end
+    return RMS_Utils.COLOR.HIGHLIGHT
+end
+
+---Formats how often an interval comes back
+-- @param table tier interval of read
+-- @return string text interval
+function RMS_Greasing.formatPeriod(tier)
+    if tier.unit == "months" then
+        return tier.interval == 1 and g_i18n:getText("rms_fleet_greasing_period_month")
+            or string.format(g_i18n:getText("rms_fleet_greasing_period_months"), tier.interval)
+    elseif tier.unit == "bales" then
+        return string.format(g_i18n:getText("rms_fleet_greasing_period_bales"), tier.interval)
+    elseif tier.interval > 1 then
+        return string.format(g_i18n:getText("rms_fleet_greasing_period_days"), tier.interval)
+    end
+    return g_i18n:getText("rms_fleet_greasing_period_day")
+end
+
+---Formats how late an interval is
+-- @param table tier interval of read
+-- @return string text delay
+function RMS_Greasing.formatDelay(tier)
+    local count = math.ceil(tier.late)
+    if tier.unit == "months" then
+        return string.format(g_i18n:getText("rms_fleet_months_late"), count)
+    elseif tier.unit == "bales" then
+        return string.format(g_i18n:getText("rms_fleet_bales_late"), count)
+    end
+    return string.format(g_i18n:getText(count == 1 and "rms_fleet_day_late" or "rms_fleet_days_late"), count)
+end
+
+---Formats the countdown to the next greasing
+-- @param string? amount time until next greasing
+-- @return string text time left or the daily interval
+function RMS_Greasing.formatCountdown(amount)
+    return amount ~= nil and string.format(g_i18n:getText("rms_fleet_greasing_in"), amount)
+        or g_i18n:getText("rms_fleet_greasing_period_day")
+end
+
+---Formats what an interval calls: its points to grease, else the time left before them
+-- @param table tier interval of read
+-- @return string text points or time left
+function RMS_Greasing.formatTier(tier)
+    if tier.due > 0 then
+        return string.format(g_i18n:getText("rms_fleet_greasing_to_do"), tier.due)
+    elseif tier.unit == "day" and tier.interval == 1 then
+        return g_i18n:getText("rms_grease_hud_done")
+    end
+    return RMS_Greasing.formatCountdown(RMS_Utils.formatGreasingLeft(tier))
+end
+
+---Reads the condition of an implement and how fast its greasing lets it wear
+-- @param table vehicle implement with the game's wear
+-- @return table wear condition, percent, factor, rateText and color
+function RMS_Greasing.readWear(vehicle)
+    local wear = { condition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1), factor = RMS_Greasing.getWearFactor(vehicle) }
+    local status = RMS_Greasing.getStatus(vehicle)
+    wear.percent = MathUtil.round(wear.condition * 100)
+    wear.color = wear.percent == 0 and RMS_Utils.COLOR.ALERT or RMS_Greasing.getColor(status)
+    if wear.percent == 0 then
+        wear.rateText = g_i18n:getText("rms_fleet_wear_worn_out")
+    elseif wear.factor >= 1.5 then
+        local decimals = MathUtil.round(wear.factor, 1) < 2 and 1 or 0
+        wear.rateText = string.format(g_i18n:getText("rms_fleet_wear_faster"),
+            g_i18n:formatNumber(MathUtil.round(wear.factor, decimals), decimals))
+    elseif status == "late" then
+        wear.rateText = g_i18n:getText("rms_fleet_wear_slightly_faster")
+    else
+        wear.rateText = g_i18n:getText(status == "due" and "rms_footcheck_status_grease_due" or "rms_fleet_wear_normal")
+    end
+    return wear
 end
 
 ---Returns all the grease points of a machine, every interval together

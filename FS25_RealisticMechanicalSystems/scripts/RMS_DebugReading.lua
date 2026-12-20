@@ -1225,6 +1225,26 @@ local function getActiveDraft(vehicle)
     return maxForce, force
 end
 
+---Adds a row for each tyre and track of a vehicle and of what it tows
+-- @param table vehicle vehicle
+-- @param table rows rows of the group
+local function addTyreRows(vehicle, rows)
+    for _, child in ipairs(vehicle:getChildVehicles()) do
+        local tyreSpec = child.spec_rmsTyreWear
+        for _, part in ipairs(tyreSpec ~= nil and RMS_TyreWear.getIsFollowed(child) and tyreSpec.parts or {}) do
+            local left = 1 - RMS_TyreWear.getTreadLost(part)
+            local entry = part.wheels[1]
+            table.insert(rows, itemsRow(string.format("%s %s %s", child == vehicle and "Own" or child:getName(), part.position, part.key), {
+                item(string.lower(string.gsub(part.kind, "_", " ")), part.height ~= nil and string.format("%.1f of %.1f mm", left * part.height, part.height)
+                    or pct(left)),
+                item("wear", pct(part.wear)), item("on roads", pct(part.roadShare)),
+                item("now", string.format("x%.1f", part.wearFactor or 0)), item("grip", pct(entry ~= nil and entry.gripShare or 1)),
+                item("radius", string.format("-%.0f mm", entry ~= nil and entry.lostHeight or 0)),
+                item("rubber", string.format("%d of %d months", child.age - part.fittedAge, tyreSpec.ageLimit)) }))
+        end
+    end
+end
+
 ---Reads the motor, load, drive train, tow bar, axles, traction, chassis and overload
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
@@ -1290,6 +1310,7 @@ local function readDrive(vehicle, spec, groups)
 
     table.insert(rows, itemsRow("Overload", {item("", spec.overloadLevel > 0
         and pct(spec.overloadLevel / RMS_Config.MACHINE.AI_WORKER.SLOW_DOWN_LEVEL) .. " of what slows a helper" or "none")}))
+    addTyreRows(vehicle, rows)
     groups["Drive"] = {rows = rows}
 end
 

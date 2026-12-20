@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="驅動模式"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="差速鎖"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="駐車煞車"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP（按住:TRIP=0）"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="風扇反轉"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="除錯視窗"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="電池總開關"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="車間關門時間"/>
         <text name="rms_closesAtHour_tooltip" text="設定維修廠的關門時間：正在進行的作業此時暫停，開門後繼續。"/>
         <text name="rms_workshopHours_locked" text="此設定要求至少一個維修廠不是全天開放。"/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres 已負責輪胎磨損。移除該模組後即可使用 RMS 的磨損。"/>
         <text name="rms_dealerIgnoresHours_label" text="經銷商日夜營業"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="設定經銷商維修廠是否全天開放。"/>
         <text name="rms_mobileIgnoresHours_label" text="到場服務日夜可用"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="保養間隔"/>
         <text name="rms_serviceSpacing_tooltip" text="設定2010年及以後推出或年份不明的車型兩次更換發動機機油之間的小時數。較舊的車型換油更頻繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
         <text name="rms_machineLife_label" text="一台機器的使用年限"/>
-        <text name="rms_machineLife_tooltip" text="設定機器狀況降至0%所需的運作小時數；越接近此時數，機器越不可靠，價值也越低。變更自此刻起生效：機器保持目前狀況，僅重新計算價值。"/>
+        <text name="rms_machineLife_tooltip" text="設定機器狀況降至0%所需的運作小時數；越接近此時數，機器越不可靠，價值也越低。輪胎和履帶的使用時間按相同比例變化。變更自此刻起生效：機器保持目前狀況，僅重新計算價值。"/>
+        <text name="rms_tyreWearEnabled_label" text="輪胎和履帶磨損"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="決定輪胎和履帶是否會在田間和道路上磨損、抓地力下降並需在維修廠更換。關閉後，它們的表現與全新時相同，磨損程度會保留。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排氣煙霧"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="設定排氣煙霧是否隨發動機實際狀態變化：缺氣時為黑色，燒機油時為藍色，燃油未燃燒就排出時為白色，負荷增大時更濃。舊機器的煙霧遠多於現代機器。"/>
         <text name="rms_drivetrainEnabled_label" text="四輪驅動與差速鎖管理"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="大修"/>
         <text name="rms_machine_state_bodywork" text="噴漆"/>
         <text name="rms_machine_state_remap" text="發動機電腦調校"/>
+        <text name="rms_machine_state_tyres" text="輪胎和履帶"/>
         <text name="rms_machine_state_overdue" text="逾期"/>
         <text name="rms_machine_state_up_to_date" text="未到期"/>
         <text name="rms_machine_state_bad" text="差"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="作業暫時無法開始。"/>
         <text name="rms_fluid_service_consumption_failed" text="無法取用液體：作業已取消。"/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="檢查（按住）"/>
+        <text name="rms_footcheck_run_start" text="檢查"/>
         <text name="rms_footcheck_run_progress" text="正在進行作業前檢查"/>
         <text name="rms_footcheck_run_cancelled" text="作業前檢查已取消"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="作業前檢查前請停止發動機"/>
-        <text name="rms_footcheck_dialog_title" text="作業前檢查"/>
+        <text name="rms_footcheck_dialog_title" text="使用前檢查"/>
         <text name="rms_footcheck_section_fluids" text="液位"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s/%s%s"/>
         <text name="rms_footcheck_section_field_care" text="清潔與加注黃油"/>
-        <text name="rms_footcheck_section_additional" text="備註"/>
         <text name="rms_footcheck_verdict_ok_title" text="可以使用"/>
         <text name="rms_footcheck_verdict_ok_message" text="沒有異常，機器可以投入作業。"/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="沒有異常，可以開始作業。"/>
         <text name="rms_footcheck_verdict_watch_title" text="需要留意"/>
         <text name="rms_footcheck_verdict_watch_message" text="機器可以作業，但請今天處理所列項目。"/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="可以作業，但請今天處理所列項目。"/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="機器可以繼續作業。維修廠從%s保養起更換空氣濾清器。"/>
         <text name="rms_footcheck_verdict_stop_title" text="請勿使用"/>
         <text name="rms_footcheck_verdict_stop_message" text="處理完所列項目前，請勿使用機器作業。"/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="更換超期"/>
         <text name="rms_footcheck_status_change_long_overdue" text="更換嚴重超期"/>
         <text name="rms_footcheck_status_replacement_due" text="需要更換"/>
+        <text name="rms_footcheck_status_tyre_worn" text="磨損"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="龜裂"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="磨平"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="少量冷卻液從回路接頭漏出，液位開始下降。"/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="冷卻液從回路接頭持續漏出，液位下降。"/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="冷卻液從回路接頭流出，液位迅速下降。"/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="冷卻液從回路接頭大量噴出。液位驟降，有過熱危險。"/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="冷卻液液位下降，卻看不到漏漏：冷卻液經開裂的缸套進入汽缸。"/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="冷卻液液位迅速下降，卻看不到漏漏：冷卻液經開裂的缸套進入汽缸。"/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="冷卻液液位驟降，卻看不到漏漏：冷卻液經開裂的缸套進入汽缸。有過熱危險。"/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="冷卻液從開裂的缸蓋持續漏出，液位下降。"/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="冷卻液從開裂的缸蓋流出，液位迅速下降。"/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="冷卻液從開裂的缸蓋大量噴出。液位驟降，有過熱危險。"/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="空氣濾清器滿是灰土。"/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="空氣濾清器太髒：吹掃已不夠。維修廠從%s保養起更換濾清器。"/>
         <text name="rms_footcheck_hint_unidentified" text="還有一個故障有待確認：在維修廠檢查或保養後即可知道是哪一個。"/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="發馬達曾過熱：部分接頭已變成褐色。"/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="發馬達及其線束有幾處燒焦。"/>
         <text name="rms_footcheck_hint_grease_due" text="待加注黃油嘴：%d。"/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s：因長期停放而卡死，作業前請為割台加注黃油。"/>
+        <text name="rms_footcheck_hint_worn_out" text="已完全磨損：請到維修廠修理。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="變速箱周圍漏出少量油。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="變速箱下方漏油。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="變速箱流出油。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="變速箱大量漏油，機器下方積成一片油。"/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="前橋傳動軸的一個萬向節略有間隙。"/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="前橋傳動軸的一個萬向節有間隙。"/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="前橋傳動軸的一個萬向節間隙很大。"/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="前橋傳動軸的一個萬向節已斷裂。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="一個車橋軸承略有間隙。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="一個車橋軸承有間隙。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="一個車橋的油中有軸承碎屑。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="一個車橋軸承已損壞，損傷了錐齒輪的齒。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="動力輸出軸出口漏出少量油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="動力輸出軸出口漏油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="動力輸出軸出口流出油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="動力輸出軸出口大量漏油。"/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="動力輸出軸離合器離合片開始黏連。"/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="動力輸出軸離合器離合片黏連加重。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="試車時，煞車時機器略微偏向一側。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="煞車踏板比平時踩得稍深。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="試車時，煞車時機器明顯偏向一側。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="煞車踏板發軟，踩得太深。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="試車時，煞車時機器嚴重偏向一側。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="煞車踏板幾乎踩到地板。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="試車時，煞車時機器總是嚴重偏向一側。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="煞車踏板毫無阻力地踩到地板。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="拖車得到的煞車比機器稍弱。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="拖車最多只能得到一半煞車力。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="拖車得到的煞車力越來越少。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="拖車完全得不到煞車力。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="一個轉向輪的主銷略有間隙。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="一個轉向輪的主銷有間隙。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="一個轉向輪的主銷間隙很大。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="一個轉向輪的主銷已完全磨損。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="車輪跟隨方向盤稍慢一些。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="車輪跟隨方向盤慢一些。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="車輪跟隨方向盤很差。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="車輪跟隨方向盤非常差。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="方向盤保持正直時，機器略微偏向一側。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="方向盤保持正直時，機器明顯偏向一側。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="方向盤保持正直時，機器嚴重偏向一側。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="檢查轉向時，一個車輪自由擺動或車架關節有間隙：轉向油缸無法再保持。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="轉向油缸活塞桿略有油污。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="轉向油缸活塞桿漏油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="轉向油缸活塞桿流出油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="轉向油缸活塞桿大量漏油。"/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="一個支重輪或導向輪轉動略顯沉重。"/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="一個支重輪或導向輪轉動沉重。"/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="一個支重輪或導向輪轉動非常沉重。"/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="一個支重輪或導向輪卡死，鎖住履帶。"/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="一側履帶略鬆。"/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="一側履帶變鬆，在支重輪之間下垂。"/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="一側履帶下垂很低，幾乎脫落。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="裝載機銷軸略有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="裝載機銷軸有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="裝載機銷軸間隙很大。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="裝載機銷軸已完全磨損。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="門架銷軸略有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="門架銷軸有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="門架銷軸間隙很大。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="門架銷軸已完全磨損。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="吊臂銷軸略有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="吊臂銷軸有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="吊臂銷軸間隙很大。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="吊臂銷軸已完全磨損。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="青貯取料臂銷軸略有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="青貯取料臂銷軸有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="青貯取料臂銷軸間隙很大。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="青貯取料臂銷軸已完全磨損。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="鏟刀臂銷軸略有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="鏟刀臂銷軸有間隙。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="鏟刀臂銷軸間隙很大。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="鏟刀臂銷軸已完全磨損。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="一個駕駛室減振器略有油污。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="一個駕駛室減振器漏油。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="一個駕駛室減振器流出油。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="一個駕駛室減振器的油已全部漏光。"/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="增壓器及其軟管帶有機油。"/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="增壓器上覆蓋著機油和炭黑。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="少量冷卻液從副水箱的裂紋漏出。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="冷卻液從副水箱的裂紋持續漏出。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="冷卻液從副水箱的裂紋流出。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="冷卻液從副水箱的裂紋大量噴出。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="水泵已卡死，並有冷卻液漏出。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="一個液壓缸的活塞桿略有油污。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="一個液壓缸的活塞桿漏油。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="一個液壓缸的活塞桿流出油。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="一個液壓缸的活塞桿大量漏油。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="一個液壓快速接頭略有油污。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="一個液壓快速接頭漏油。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="一個液壓快速接頭流出油。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="一個液壓快速接頭大量漏油。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="液壓油冷卻器略有油污。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="液壓油冷卻器漏油。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="液壓油冷卻器流出油。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="液壓油冷卻器大量漏油。"/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="附件皮帶略有裂紋。"/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="附件皮帶嚴重開裂並起毛。"/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="附件皮帶已斷裂。"/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="一根傳動帶略有裂紋。"/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="一根傳動帶嚴重開裂並起毛。"/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="一根傳動帶已斷裂。"/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="割台驅動皮帶略有裂紋。"/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="割台驅動皮帶嚴重開裂並起毛。"/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="割台驅動皮帶已斷裂。"/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="一根冷卻水管嚴重受擠壓。"/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="一根冷卻水管已完全壓壞。"/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="一個轉向球頭已脫開。"/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="車頭在懸吊上下沉。"/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="一片風扇葉片已斷裂。"/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="一根燃油管路已脫落。"/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="一根燃油管路嚴重受擠壓。"/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="一根燃油管路已壓壞。"/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="動力輸出軸的花鍵已磨平。"/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="動力輸出軸已斷裂。"/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="割台傳動軸的一個十字軸已斷裂。"/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="秸稈切碎器的刀片嚴重磨損。"/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="秸稈切碎器的部分刀片已斷裂。"/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="根部切割刀的切口嚴重變差。"/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="一把根部切割刀已斷裂。"/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="挖掘鏟嚴重磨損。"/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="一個挖掘鏟已斷裂。"/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="清選葉輪的一根齒已斷裂。"/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="清選葉輪的多根齒已斷裂。"/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="拋送筒有破洞。"/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="拋送筒已完全穿透。"/>
+        <text name="rms_footcheck_hint_broken_part" text="斷裂的部件：%s。"/>
         <text name="rms_footcheck_hint_fluid_low" text="低於MIN標記：%s。"/>
         <text name="rms_footcheck_hint_fluid_very_low" text="液位很低：%s。"/>
         <text name="rms_footcheck_hint_fluid_top_up" text="用容器補充，或在經銷商處補充。"/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="變速箱油更換已逾期：舊油會加快其潤滑的所有零件的磨損。維修廠建議的保養會連同濾清器一起更換。"/>
         <text name="rms_footcheck_hint_service_hydraulic" text="液壓油更換已逾期：舊油會加快液壓回路的磨損。維修廠建議的保養會連同濾清器一起更換。"/>
         <text name="rms_footcheck_hint_service_coolant" text="冷卻液需要更換：舊冷卻液會加快冷卻系統的磨損。維修廠建議的保養會更換冷卻液。"/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s：花紋剩餘 %s mm，到 %s mm時更換。"/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s：橡膠老化龜裂，需要更換。"/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s：完全磨損，需要更換。"/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s：即將需要更換，花紋剩餘 %s mm，極限為 %s mm。"/>
+        <text name="rms_footcheck_hint_tyre_axle" text="同一車軸的輪胎一起更換。"/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s：磨損很快，這台機器經常在公路上行駛。"/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s：磨損很快，這個車輪經常打滑。"/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s：磨損很快，載荷超過其尺寸允許的範圍。"/>
         <text name="rms_footcheck_radiator" text="散熱器"/>
         <text name="rms_footcheck_air_filter" text="空氣濾清器"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="沒有異常"/>
         <text name="rms_footcheck_ok" text="確定"/>
+        <text name="rms_tyre_name" text="輪胎"/>
+        <text name="rms_tyre_name_front" text="前輪胎"/>
+        <text name="rms_tyre_name_rear" text="後輪胎"/>
+        <text name="rms_tyre_name_support" text="支撐輪"/>
+        <text name="rms_track_name" text="履帶"/>
+        <text name="rms_track_name_front" text="前履帶"/>
+        <text name="rms_track_name_rear" text="後履帶"/>
+        <text name="rms_tyre_order_front" text="前"/>
+        <text name="rms_tyre_order_rear" text="後"/>
+        <text name="rms_tyre_quote_parts" text="材料"/>
+        <text name="rms_tyre_place_front_left" text="左前輪胎"/>
+        <text name="rms_tyre_place_front_right" text="右前輪胎"/>
+        <text name="rms_tyre_place_front_middle" text="前輪胎"/>
+        <text name="rms_tyre_place_rear_left" text="左後輪胎"/>
+        <text name="rms_tyre_place_rear_right" text="右後輪胎"/>
+        <text name="rms_tyre_place_rear_middle" text="後輪胎"/>
+        <text name="rms_tyre_place_left" text="左輪胎"/>
+        <text name="rms_tyre_place_right" text="右輪胎"/>
+        <text name="rms_tyre_place_middle" text="中間輪胎"/>
+        <text name="rms_tyre_place_support_left" text="左支撐輪"/>
+        <text name="rms_tyre_place_support_right" text="右支撐輪"/>
+        <text name="rms_tyre_place_support_middle" text="支撐輪"/>
+        <text name="rms_track_place_front_left" text="左前履帶"/>
+        <text name="rms_track_place_front_right" text="右前履帶"/>
+        <text name="rms_track_place_rear_left" text="左後履帶"/>
+        <text name="rms_track_place_rear_right" text="右後履帶"/>
+        <text name="rms_track_place_left" text="左履帶"/>
+        <text name="rms_track_place_right" text="右履帶"/>
+        <text name="rms_tyre_axle_left" text="第 %d 軸左側"/>
+        <text name="rms_tyre_axle_right" text="第 %d 軸右側"/>
+        <text name="rms_tyre_axle_middle" text="第 %d 軸"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="狀況良好"/>
+        <text name="rms_tyre_hours_left" text="約剩 %d 小時"/>
+        <text name="rms_tyre_hours_last" text="剩餘不足一小時"/>
+        <text name="rms_tyre_cause_road" text="主要因公路行駛磨損"/>
+        <text name="rms_tyre_cause_slip" text="主要因打滑磨損"/>
+        <text name="rms_tyre_cause_load" text="主要因超載磨損"/>
+        <text name="rms_tyre_cause_age" text="橡膠過舊"/>
+        <text name="rms_tyre_cause_hours" text="正常磨損"/>
+        <text name="rms_tyre_effect_none" text="抓地力如新。"/>
+        <text name="rms_tyre_effect_due" text="仍有抓地力，但不會太久。"/>
+        <text name="rms_tyre_effect_less" text="在田間抓地力下降。"/>
+        <text name="rms_tyre_effect_half" text="在田間只剩一半抓地力。"/>
+        <text name="rms_tyre_effect_cracked" text="橡膠因老化而開裂。"/>
+        <text name="rms_tyre_legend" text="白線：更換高度"/>
+        <text name="rms_tyre_side_left" text="左"/>
+        <text name="rms_tyre_side_right" text="右"/>
+        <text name="rms_tyre_refit_note" text="綠色：新花紋。同一車軸的輪胎一起更換。"/>
+        <text name="rms_tyre_refit_gain" text="新花紋可恢復田間抓地力，機器也能賣得更好。"/>
+        <text name="rms_tyre_refit_action" text="更換輪胎"/>
+        <text name="rms_tyre_order_all" text="所有車軸"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="機械儀表板"/>
         <text name="rms_page_section_active" text="設備車隊"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="充電中斷。%s"/>
         <text name="rms_charger_status" text="狀態"/>
         <text name="rms_charger_battery" text="電池"/>
-        <text name="rms_charger_voltage" text="電壓"/>
-        <text name="rms_charger_current" text="輸出電流"/>
         <text name="rms_charger_consumers" text="關閉燈光和配件。"/>
         <text name="rms_charger_error_unavailable" text="機器不存在或不受支持。"/>
         <text name="rms_charger_error_access" text="此機器屬於另一個農場。"/>

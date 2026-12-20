@@ -7,7 +7,7 @@ RMS_OnFootKeys.HOLD_TIME = 600
 RMS_OnFootKeys.CANCEL_MESSAGE_TIME = 1500
 RMS_OnFootKeys.WARNING_DURATION = 2000
 
-local state = { machine = nil, inspected = nil, held = nil, heldTime = 0, isHoldDone = false, isKeyConsumed = false }
+local state = { machine = nil, inspected = nil, walk = nil, held = nil, heldTime = 0, isHoldDone = false, isKeyConsumed = false }
 local inspectionEventId, isolatorEventId
 
 ---Tells whether the player stands on foot with empty hands
@@ -30,6 +30,41 @@ local function getFacedMachine(player)
     return machine
 end
 
+---Returns the trailer or implement the player faces and may inspect, one with grease points or tyres RMS follows, nil without one
+-- @param table player player
+-- @return table? implement trailer or implement faced
+local function getFacedImplement(player)
+    local target = player.targeter:getClosestTargetedNodeFromType(PlayerInputComponent)
+    local implement = target ~= nil and g_currentMission:getNodeObject(target) or nil
+    if implement == nil or implement.spec_RealisticMechanicalSystems ~= nil then
+        return nil
+    end
+    local spec = RMS_Greasing.getExclusionSpec(implement)
+    if spec == nil or spec.isUntracked or not g_currentMission.accessHandler:canPlayerAccess(implement, player) then
+        return nil
+    end
+    return implement
+end
+
+---Returns what the player faces and may inspect
+-- @param table player player
+-- @return table? vehicle machine, trailer or implement faced
+local function getFacedVehicle(player)
+    return getFacedMachine(player) or getFacedImplement(player)
+end
+
+---Tells whether the player on foot may look at a wheel, hands empty or holding a flashlight
+-- @param table player player
+-- @return boolean canLook true when a look shows the tyre
+local function getCanLook(player)
+    if not RMS_TyreWear.getIsActive() then
+        return false
+    end
+    local tool = player:getHeldHandTool()
+    return player.isControlled and not player:getIsInVehicle() and not player:getAreHandsHoldingObject() and state.inspected == nil
+        and (tool == nil or tool.spec_flashlight ~= nil)
+end
+
 ---Forgets the key held on a machine
 local function forgetHold()
     state.held, state.heldTime, state.isHoldDone = nil, 0, false
@@ -40,8 +75,10 @@ end
 -- @param string? reasonKey l10n key of the cancel message
 local function endInspection(isComplete, reasonKey)
     local machine = state.inspected
-    state.inspected = nil
-    RMS_FieldInspectionEvent.send(machine, false)
+    state.inspected, state.walk = nil, nil
+    if not machine.isDeleted then
+        RMS_FieldInspectionEvent.send(machine, false)
+    end
     RMS_Hud.showInspectionProgress(nil)
     if isComplete then
         RMS_FootCheckWindow.show(machine)
@@ -55,10 +92,10 @@ end
 -- @param float dt time since the last frame (ms)
 local function followInspection(player, dt)
     local machine = state.inspected
-    local inspection = machine.spec_RealisticMechanicalSystems.footInspection
+    local inspection = state.walk or machine.spec_RealisticMechanicalSystems.footInspection
     if not player.isControlled then
         endInspection(false)
-    elseif not getIsFreeOnFoot(player) or getFacedMachine(player) ~= machine then
+    elseif not getIsFreeOnFoot(player) or getFacedVehicle(player) ~= machine then
         endInspection(false, "rms_footcheck_run_cancelled")
     else
         inspection.elapsedTime = inspection.elapsedTime + dt
@@ -100,7 +137,10 @@ local function onInspectionInput(inputComponent, actionName, inputValue)
     state.heldTime = state.heldTime + g_currentDt
     if state.heldTime >= RMS_OnFootKeys.HOLD_TIME then
         state.isHoldDone, state.isKeyConsumed = true, true
-        if state.held:beginFieldInspection() then
+        if state.held.spec_RealisticMechanicalSystems == nil then
+            state.inspected, state.walk = state.held, { elapsedTime = 0, duration = RMS_Config.UPKEEP.WALK_AROUND_MS }
+            RMS_FieldInspectionEvent.send(state.inspected, true)
+        elseif state.held:beginFieldInspection() then
             state.inspected = state.held
         end
     end
@@ -124,7 +164,7 @@ end
 ---Offers the battery isolator of the machine faced
 -- @param table? machine machine faced
 local function showIsolatorAction(machine)
-    local hasIsolator = machine ~= nil
+    local hasIsolator = machine ~= nil and machine.spec_RealisticMechanicalSystems ~= nil
     g_inputBinding:setActionEventActive(isolatorEventId, hasIsolator)
     if hasIsolator then
         g_inputBinding:setActionEventText(isolatorEventId,
@@ -141,8 +181,10 @@ local function update(component, superFunc, dt)
 
     local player = component.player
     if g_inputBinding:getContextName() ~= PlayerInputComponent.INPUT_CONTEXT_NAME then
+        RMS_TyreAim.clear()
         return
     end
+    RMS_TyreAim.update(player, dt, getCanLook(player))
 
     if state.inspected ~= nil then
         g_inputBinding:setActionEventActive(inspectionEventId, true)
@@ -151,7 +193,7 @@ local function update(component, superFunc, dt)
         return
     end
 
-    local machine = getIsFreeOnFoot(player) and getFacedMachine(player) or nil
+    local machine = getIsFreeOnFoot(player) and getFacedVehicle(player) or nil
     if machine ~= state.machine then
         forgetHold()
     end
@@ -161,7 +203,7 @@ local function update(component, superFunc, dt)
     local isActive = machine ~= nil or state.isKeyConsumed
     g_inputBinding:setActionEventActive(inspectionEventId, isActive)
     if isActive then
-        g_inputBinding:setActionEventText(inspectionEventId, g_i18n:getText("rms_footcheck_run_hold_to_start"))
+        g_inputBinding:setActionEventText(inspectionEventId, g_i18n:getText("rms_footcheck_run_start"))
     else
         forgetHold()
     end
@@ -176,6 +218,7 @@ local function registerActionEvents(inputComponent)
         true, true, true, true, nil, true)
     g_inputBinding:setActionEventActive(inspectionEventId, false)
     g_inputBinding:setActionEventTextPriority(inspectionEventId, GS_PRIO_NORMAL)
+    RMS_HeldKeys.set(InputAction.RMS_FIELD_INSPECTION, true)
     _, isolatorEventId = g_inputBinding:registerActionEvent(InputAction.RMS_TOGGLE_BATTERY_ISOLATOR, inputComponent, onIsolatorInput,
         false, true, false, true, nil, true)
     g_inputBinding:setActionEventActive(isolatorEventId, false)

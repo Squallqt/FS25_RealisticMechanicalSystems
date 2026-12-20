@@ -429,6 +429,8 @@ function RealisticMechanicalSystems.getServiceWorkHours(vehicle, serviceKind, fi
         return (RMS_Bodywork.getDurationMs(vehicle, firstChoice) or 0) / 3600000
     elseif serviceKind == states.REMAP then
         return RMS_EngineRemap.getDurationHours(firstChoice)
+    elseif serviceKind == states.TYRES then
+        return RMS_TyreWorkshop.getWorkHours(vehicle, firstChoice)
     elseif serviceKind == states.REFILL then
         return C.REFILL_TIME / 3600000
     end
@@ -441,7 +443,8 @@ local IMMEDIATE_SETTINGS = {
     [RealisticMechanicalSystems.STATUS.REPAIR] = "IMMEDIATE_MAINTENANCE_REPAIR",
     [RealisticMechanicalSystems.STATUS.OVERHAUL] = "IMMEDIATE_OVERHAUL",
     [RealisticMechanicalSystems.STATUS.BODYWORK] = "IMMEDIATE_BODYWORK",
-    [RealisticMechanicalSystems.STATUS.REMAP] = "IMMEDIATE_REMAP"
+    [RealisticMechanicalSystems.STATUS.REMAP] = "IMMEDIATE_REMAP",
+    [RealisticMechanicalSystems.STATUS.TYRES] = "IMMEDIATE_MAINTENANCE_REPAIR"
 }
 
 ---Tells whether the settings finish a service at once
@@ -664,6 +667,8 @@ local function getIsServiceTaken(vehicle, serviceKind, workshopKind, firstChoice
         return RMS_Bodywork.isAllowed(vehicle, workshopKind, firstChoice, secondChoice)
     elseif serviceKind == STATUS.REMAP then
         return RMS_EngineRemap.getAvailability(vehicle, workshopKind, firstChoice)
+    elseif serviceKind == STATUS.TYRES then
+        return RMS_TyreWear.getIsFollowed(vehicle)
     end
     return true
 end
@@ -1033,7 +1038,7 @@ function RealisticMechanicalSystems.getInspectionFindsDormant(inspectionType)
     return inspectionType == RealisticMechanicalSystems.INSPECTION_LEVELS.COMPLETE
 end
 
----Tells whether a maintenance looks for a fault: by what it shows on foot, by what its level checks, or by its code
+---Tells whether a maintenance looks for a fault: by what it shows, by what its level checks, or by its code
 -- @param string faultId breakdown
 -- @param table breakdown state of the breakdown
 -- @param string maintenanceLevel maintenance level
@@ -1041,7 +1046,9 @@ end
 -- @return boolean isChecked true when the maintenance looks for it
 function RealisticMechanicalSystems.getMaintenanceChecksBreakdown(faultId, breakdown, maintenanceLevel, readsCodes)
     local R = RealisticMechanicalSystems
-    if #R.getBreakdownFieldHints(faultId, breakdown) > 0 then
+    local serviced = RMS_Breakdowns.DEFINITIONS[faultId].stages[breakdown.stage].serviced
+    if #R.getBreakdownFieldHints(faultId, breakdown) > 0
+        or serviced ~= nil and breakdown.isActive and (serviced == true or serviced == breakdown.branch) then
         return true
     elseif R.getBreakdownNeedsDiagnosticTool(faultId) then
         return readsCodes
@@ -1347,6 +1354,8 @@ function RealisticMechanicalSystems:finishWorkshopService()
         finishRepair(self, spec)
     elseif serviceKind == STATUS.REMAP then
         RMS_EngineRemap.complete(self, spec.serviceChoice)
+    elseif serviceKind == STATUS.TYRES then
+        RMS_TyreWorkshop.fit(self, spec.serviceChoice)
     elseif serviceKind == STATUS.BODYWORK and not finishBodywork(self, spec) then
         self:abortWorkshopService()
         return
@@ -1774,7 +1783,8 @@ function RealisticMechanicalSystems:getNextService()
     local readings, first = {}, nil
     local interval, months, fewestHoursLeft = math.huge, math.huge, math.huge
     -- hours count as months at the pace of the machine, endless before its first hour
-    local monthsPerHour = math.max(self.age, 1) / getRealOperatingHours(self)
+    local hours = getRealOperatingHours(self)
+    local monthsPerHour = hours > 0 and math.max(self.age, 1) / hours or math.huge
     for _, clock in ipairs(self:getServiceClocks()) do
         local reading = self:readServiceClock(clock)
         reading.hoursLeft, reading.calendarLeft = reading.interval - reading.used, reading.months - reading.monthsRun
@@ -2188,6 +2198,7 @@ local function getBilledPrice(realPrice)
     local cents = math.floor(RMS_Utils.getGamePrice(realPrice) * 100 + 0.5)
     return math.ceil(cents / 1000) * 10
 end
+RealisticMechanicalSystems.getBilledPrice = getBilledPrice
 
 ---Returns the price of labour hours at a workshop
 -- @param float hours labour hours
@@ -2197,6 +2208,7 @@ local function getLabourPrice(hours, workshopKind)
     local share = workshopKind == RealisticMechanicalSystems.WORKSHOP.OWN and RMS_Config.WORKSHOPS.OWN_LABOUR_SHARE or 1
     return getBilledPrice(hours * RMS_Config.SERVICES.LABOUR_RATE * share)
 end
+RealisticMechanicalSystems.getLabourPrice = getLabourPrice
 
 ---Returns the call-out a workshop bills for coming to the farm
 -- @param string workshopKind workshop
@@ -2574,6 +2586,8 @@ function RealisticMechanicalSystems:getWorkshopPrice(serviceKind, firstChoice, s
         return RMS_Bodywork.getPrice(self, firstChoice or spec.serviceChoice, workshopKind) or 0
     elseif serviceKind == R.STATUS.REMAP then
         return RMS_EngineRemap.getPrice(self, firstChoice or spec.serviceChoice)
+    elseif serviceKind == R.STATUS.TYRES then
+        return RMS_TyreWorkshop.getPrice(self, firstChoice or spec.serviceChoice, workshopKind) + R.getCallOutPrice(workshopKind)
     end
     return 0
 end

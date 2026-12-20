@@ -146,6 +146,12 @@ source(g_currentModDirectory .. "scripts/RMS_FluidWorkshop.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProgressRing.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProductionYearData.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProductionYear.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyreTreadData.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyreLabel.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyreLook.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyreWorkshop.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyrePanel.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyreAim.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_BatteryChargerAimData.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_FaultMemory.lua")
 source(g_currentModDirectory .. "scripts/RMS_DebugReading.lua")
@@ -154,9 +160,12 @@ source(g_currentModDirectory .. "scripts/RMS_Leasing.lua")
 source(g_currentModDirectory .. "scripts/RMS_Welcome.lua")
 source(g_currentModDirectory .. "scripts/RMS_HudLayout.lua")
 source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
+source(g_currentModDirectory .. "scripts/RMS_HeldKeys.lua")
+source(g_currentModDirectory .. "scripts/RMS_ToolCheckSound.lua")
 source(g_currentModDirectory .. "scripts/RMS_OnFootKeys.lua")
 source(g_currentModDirectory .. "events/RMS_WorkshopStatusEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceRequestEvent.lua")
+source(g_currentModDirectory .. "events/RMS_TyreFitEvent.lua")
 source(g_currentModDirectory .. "events/RMS_RepairPickEvent.lua")
 source(g_currentModDirectory .. "events/RMS_BodyworkColorEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceResultEvent.lua")
@@ -188,12 +197,14 @@ local SPECIALIZATIONS = {
     rmsImplementGreasing = { "RMS_ImplementGreasing", "scripts/RMS_ImplementGreasing.lua" },
     rmsHarvestLoad = { "RMS_HarvestLoad", "scripts/RMS_HarvestLoad.lua" },
     rmsToolPower = { "RMS_ToolPower", "scripts/RMS_ToolPower.lua" },
+    rmsTyreWear = { "RMS_TyreWear", "scripts/core/RMS_TyreWear.lua" },
     RealisticMechanicalSystems = { "RealisticMechanicalSystems", "scripts/core/RMS_Specialization.lua" }
 }
 
 ---Declares the specializations of the mod, the vehicle types taking theirs once the game has them all
 local function declareSpecializations()
-    for _, name in ipairs({ "RealisticMechanicalSystems", "rmsImplementGreasing", "rmsHarvestLoad", "rmsToolPower" }) do
+    for _, name in ipairs({ "RealisticMechanicalSystems", "rmsImplementGreasing", "rmsHarvestLoad", "rmsToolPower",
+        "rmsTyreWear" }) do
         local className, filename = unpack(SPECIALIZATIONS[name])
         g_specializationManager:addSpecialization(name, className, modDirectory .. filename, "")
     end
@@ -228,12 +239,24 @@ local function getIsTypeManagedByRMS(vehicleType)
 	return true
 end
 
----Tells whether a vehicle type is an implement taking the greasing
+---Tells whether RMS wears the tyres and tracks of a vehicle type
+-- @param table specializations specializations of the type, by name
+-- @return boolean isWearing true with wheels on the ground, a train, a motorbike or a machine pushed by hand not
+local function getHasTyreWear(specializations)
+	for _, name in ipairs(RMS_REJECTED_SPECIALIZATIONS) do
+		if specializations[name] ~= nil then
+			return false
+		end
+	end
+	return specializations.wheels ~= nil and specializations.splineVehicle == nil
+end
+
+---Tells whether a vehicle type takes the greasing or the tyre wear without being a machine RMS manages
 -- @param table vehicleType vehicle type
--- @return boolean isImplement true for such an implement
+-- @return boolean isImplement true for such a type
 local function getIsImplementType(vehicleType)
 	local specializations = vehicleType.specializationsByName
-	return specializations.attachable ~= nil and specializations.wearable ~= nil
+	return (specializations.attachable ~= nil and specializations.wearable ~= nil or getHasTyreWear(specializations))
 		and specializations.RealisticMechanicalSystems == nil and specializations.rmsImplementGreasing == nil
 end
 
@@ -268,6 +291,9 @@ function RMS_Main.addSpecializationsToTypes()
 		end
 		if vehicleType.specializationsByName.powerConsumer ~= nil and vehicleType.specializationsByName.rmsToolPower == nil then
 			addSpecialization(vehicleType, "rmsToolPower")
+		end
+		if vehicleType.specializationsByName.rmsTyreWear == nil and getHasTyreWear(vehicleType.specializationsByName) then
+			addSpecialization(vehicleType, "rmsTyreWear")
 		end
 	end
 end
@@ -614,25 +640,27 @@ function RMS_Main.getShopCondition(storeItem, realItem, saleItem)
     end
 end
 
----Keeps a sold machine's RMS state on the used offer it becomes
+---Keeps the RMS state of a sold machine, trailer or implement on the used offer it becomes
 -- @param table saleSystem used vehicle sale system
 -- @param function superFunc original function
 -- @param table vehicle vehicle sold
--- @return any result what the game's function returns, on a machine RMS leaves alone
+-- @return any result what the game's function returns
 function RMS_Main.onVehicleWillSell(saleSystem, superFunc, vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec == nil or spec.isUntracked or spec.isNewToRMS then
+    local isMachineFollowed = spec ~= nil and not spec.isUntracked and not spec.isNewToRMS
+    if not isMachineFollowed and vehicle.spec_rmsTyreWear == nil then
         return superFunc(saleSystem, vehicle)
     end
     local items = saleSystem:getItems()
     local count = #items
-    if vehicle.setDamageAmount ~= nil then
+    if isMachineFollowed and vehicle.setDamageAmount ~= nil then
         vehicle:setDamageAmount(RMS_Utils.getOwnerCareDamage(RMS_Utils.getSellerCare(vehicle)), true)
     end
-    superFunc(saleSystem, vehicle)
+    local result = superFunc(saleSystem, vehicle)
     if #items > count then
-        items[#items].rmsState = RealisticMechanicalSystems.saveStateToMemory(vehicle)
+        items[#items].rmsState = RealisticMechanicalSystems.saveStateToMemory(vehicle, isMachineFollowed)
     end
+    return result
 end
 
 ---Prices a drawn used offer as RMS will value its machine, the game's margin added
@@ -874,6 +902,7 @@ end)
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.addWorkshopButton)
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.hookRepaintButton)
 WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_Main.holdSaleDuringService)
+WorkshopScreen.setVehicle = Utils.appendedFunction(WorkshopScreen.setVehicle, RMS_TyreWorkshop.updateScreenButton)
 WearableRepaintEvent.run = Utils.overwrittenFunction(WearableRepaintEvent.run, RMS_Main.runNativeRepaintEvent)
 InGameMenuStatisticsFrame.populateCellForItemInSection = Utils.overwrittenFunction(InGameMenuStatisticsFrame.populateCellForItemInSection, RMS_Main.populateCellForItemInSection)
 HandToolHolder.getCanPickupHandToolFromMenu = Utils.overwrittenFunction(HandToolHolder.getCanPickupHandToolFromMenu, RMS_Main.getCanPickupHandToolFromMenu)
@@ -922,6 +951,7 @@ source(g_currentModDirectory .. "gui/RMS_Chart.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopOrders.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopPage.lua")
 source(g_currentModDirectory .. "gui/RMS_ConditionCardFrame.lua")
+source(g_currentModDirectory .. "gui/RMS_GreasePinFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopStatusFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_ReportFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopSummaryFrame.lua")
@@ -930,6 +960,7 @@ source(g_currentModDirectory .. "gui/RMS_WorkshopInterventionsFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopRecordFrame.lua")
 source(g_currentModDirectory .. "gui/RMS_WorkshopWindow.lua")
 source(g_currentModDirectory .. "gui/RMS_FootCheckWindow.lua")
+source(g_currentModDirectory .. "gui/RMS_TyreWindow.lua")
 source(g_currentModDirectory .. "gui/RMS_LeaseReturnWindow.lua")
 source(g_currentModDirectory .. "gui/RMS_FleetPage.lua")
 source(g_currentModDirectory .. "gui/RMS_DiagnosticScreen.lua")
@@ -1054,6 +1085,8 @@ end
 ---
 function RMS_Main:onHourChanged()
     self:forceWorkshopUpdate()
+    -- rubber cracks by its age
+    RMS_TyreWear.refreshAll()
     if not g_currentMission:getIsServer() then
         return
     end

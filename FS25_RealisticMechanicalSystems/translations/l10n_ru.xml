@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Режим привода"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Блокировка дифф."/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Стояночный тормоз"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (держать: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Реверс вентилятора"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Окно отладки"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Выключатель массы"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Мастерские закрываются в"/>
         <text name="rms_closesAtHour_tooltip" text="Задаёт час закрытия мастерских: текущие работы прерываются и возобновляются при открытии."/>
         <text name="rms_workshopHours_locked" text="Для этой настройки хотя бы одна мастерская не должна работать круглосуточно."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres уже отвечает за износ шин. Удалите его, чтобы включить износ RMS."/>
         <text name="rms_dealerIgnoresHours_label" text="Дилер открыт днём и ночью"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Определяет, остаётся ли мастерская дилера открытой в любое время."/>
         <text name="rms_mobileIgnoresHours_label" text="Выездной мастер днём и ночью"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Периодичность обслуживания"/>
         <text name="rms_serviceSpacing_tooltip" text="Задаёт часы между двумя заменами моторного масла у модели, представленной с 2010 года, или с неизвестным годом. Более старой модели замена нужна чаще:&#10;С 2000 по 2009 год: %s&#10;С 1980 по 1999 год: %s&#10;С 1960 по 1979 год: %s&#10;До 1960 года: %s"/>
         <text name="rms_machineLife_label" text="Долговечность машины"/>
-        <text name="rms_machineLife_tooltip" text="Задаёт моточасы, после которых состояние машины достигает 0%; чем ближе к этому сроку, тем ниже её надёжность и стоимость. Изменение действует с этого момента: машины сохраняют своё состояние, пересчитывается только их стоимость."/>
+        <text name="rms_machineLife_tooltip" text="Задаёт моточасы, после которых состояние машины достигает 0%; чем ближе к этому сроку, тем ниже её надёжность и стоимость. Срок службы шин и гусениц меняется пропорционально. Изменение действует с этого момента: машины сохраняют своё состояние, пересчитывается только их стоимость."/>
+        <text name="rms_tyreWearEnabled_label" text="Износ шин и гусениц"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Определяет, изнашиваются ли шины и гусеницы в поле и на дороге, теряют ли сцепление и меняются ли в мастерской. Если выключено, они ведут себя как новые, а их износ сохраняется."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Выхлопной дым"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Определяет, соответствует ли выхлопной дым реальному состоянию двигателя: чёрный при нехватке воздуха, синий при сгорании масла, белый при выходе несгоревшего топлива, гуще под нагрузкой. Старая техника дымит гораздо сильнее современной."/>
         <text name="rms_drivetrainEnabled_label" text="Управление 4WD и блокировкой дифференциала"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Капитальный ремонт"/>
         <text name="rms_machine_state_bodywork" text="Покраска"/>
         <text name="rms_machine_state_remap" text="Чип-тюнинг двигателя"/>
+        <text name="rms_machine_state_tyres" text="Шины и гусеницы"/>
         <text name="rms_machine_state_overdue" text="Просрочено"/>
         <text name="rms_machine_state_up_to_date" text="В срок"/>
         <text name="rms_machine_state_bad" text="Плохое"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Работу пока нельзя начать."/>
         <text name="rms_fluid_service_consumption_failed" text="Не удалось взять жидкости: работа отменена."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Проверить (держать)"/>
+        <text name="rms_footcheck_run_start" text="Проверить"/>
         <text name="rms_footcheck_run_progress" text="Выполняется предсменная проверка"/>
         <text name="rms_footcheck_run_cancelled" text="Предсменная проверка отменена"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Заглушите двигатель перед предсменной проверкой"/>
-        <text name="rms_footcheck_dialog_title" text="Предсменная проверка"/>
+        <text name="rms_footcheck_dialog_title" text="Проверка перед использованием"/>
         <text name="rms_footcheck_section_fluids" text="Уровни"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Очистка и смазка"/>
-        <text name="rms_footcheck_section_additional" text="Замечания"/>
         <text name="rms_footcheck_verdict_ok_title" text="Можно эксплуатировать"/>
         <text name="rms_footcheck_verdict_ok_message" text="Замечаний нет, машина может выезжать."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Замечаний нет, можно приступать к работе."/>
         <text name="rms_footcheck_verdict_watch_title" text="Под наблюдением"/>
         <text name="rms_footcheck_verdict_watch_message" text="Машина может работать, но устраните отмеченное сегодня."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Работать можно, но устраните отмеченное сегодня."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Машина может работать. Мастерская заменяет воздушный фильтр начиная с ТО %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Не использовать"/>
         <text name="rms_footcheck_verdict_stop_message" text="Не работайте на машине, пока не устраните отмеченное."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Замена просрочена"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Замена сильно просрочена"/>
         <text name="rms_footcheck_status_replacement_due" text="Требует замены"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Изношены"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Потрескались"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Гладкие"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="На соединениях контура сочится немного охлаждающей жидкости, её уровень начинает падать."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="С соединений контура капает охлаждающая жидкость, её уровень падает."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Из соединений контура течёт охлаждающая жидкость, её уровень быстро падает."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Охлаждающая жидкость льётся потоком из соединений контура. Её уровень стремительно падает, грозит перегрев."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Уровень охлаждающей жидкости падает без видимой утечки: она уходит в цилиндр через треснувшую гильзу."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Уровень охлаждающей жидкости быстро падает без видимой утечки: она уходит в цилиндр через треснувшую гильзу."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Уровень охлаждающей жидкости стремительно падает без видимой утечки: она уходит в цилиндр через треснувшую гильзу. Грозит перегрев."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Из треснувшей головки блока капает охлаждающая жидкость, её уровень падает."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Из треснувшей головки блока течёт охлаждающая жидкость, её уровень быстро падает."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Охлаждающая жидкость льётся потоком из треснувшей головки блока. Её уровень стремительно падает, грозит перегрев."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Воздушный фильтр полон пыли."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Воздушный фильтр слишком забит: продувки уже недостаточно. Мастерская заменяет его начиная с ТО %s."/>
         <text name="rms_footcheck_hint_unidentified" text="Есть неисправность, которую ещё нужно определить: осмотр или ТО в мастерской покажет, какая."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Генератор перегревался: некоторые его соединения потемнели."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Генератор и его провода местами обгорели."/>
         <text name="rms_footcheck_hint_grease_due" text="Пресс-маслёнок для смазки: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: закисла от простоя, смажьте жатку перед работой."/>
+        <text name="rms_footcheck_hint_worn_out" text="Полный износ: нужен ремонт в мастерской."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Вокруг трансмиссии сочится немного масла."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Под трансмиссией капает масло."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Из трансмиссии течёт масло."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Масло льётся из трансмиссии, под машиной лужа."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Крестовина карданного вала переднего моста имеет небольшой люфт."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Крестовина карданного вала переднего моста имеет люфт."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Крестовина карданного вала переднего моста имеет большой люфт."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Крестовина карданного вала переднего моста сломана."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="У одного подшипника моста небольшой люфт."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="У одного подшипника моста есть люфт."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="В масле одного моста есть осколки подшипника."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Один подшипник моста не выдержал и повредил зубья конической пары."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="На выходе ВОМ сочится немного масла."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="На выходе ВОМ капает масло."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="На выходе ВОМ течёт масло."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="На выходе ВОМ сильно течёт масло."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Диски муфты ВОМ начинают залипать."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Диски муфты ВОМ залипают всё сильнее."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="При проверке машину немного тянет в сторону при торможении."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Педаль тормоза уходит чуть дальше обычного."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="При проверке машину заметно тянет в сторону при торможении."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Педаль тормоза мягкая и уходит слишком далеко."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="При проверке машину сильно тянет в сторону при торможении."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Педаль тормоза уходит почти до пола."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="При проверке машину каждый раз сильно тянет в сторону при торможении."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Педаль тормоза уходит до пола без сопротивления."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Прицеп тормозит чуть слабее машины."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Прицеп получает в лучшем случае половину тормозной силы."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Прицеп получает всё меньше тормозной силы."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Прицеп больше совсем не тормозится."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Шкворень одного управляемого колеса имеет небольшой люфт."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Шкворень одного управляемого колеса имеет люфт."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Шкворень одного управляемого колеса имеет большой люфт."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Шкворень одного управляемого колеса изношен до предела."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Колёса следуют за рулём с небольшим запаздыванием."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Колёса следуют за рулём с запаздыванием."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Колёса плохо следуют за рулём."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Колёса очень плохо следуют за рулём."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Когда руль держат прямо, машину немного тянет в сторону."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Когда руль держат прямо, машину заметно тянет в сторону."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Когда руль держат прямо, машину сильно тянет в сторону."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="При проверке рулевого управления одно колесо болтается свободно или в шарнире рамы есть люфт: гидроцилиндр рулевого управления больше не держит."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Шток гидроцилиндра рулевого управления слегка замаслен."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Со штока гидроцилиндра рулевого управления капает масло."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="По штоку гидроцилиндра рулевого управления течёт масло."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Со штока гидроцилиндра рулевого управления масло льётся потоком."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Один каток или направляющее колесо вращается чуть туго."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Один каток или направляющее колесо вращается туго."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Один каток или направляющее колесо вращается очень туго."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Один каток или направляющее колесо заклинило, и гусеница заблокирована."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Одна гусеница немного ослабла."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Одна гусеница ослабла и провисает между катками."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Одна гусеница провисает очень низко и едва держится."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Пальцы погрузчика имеют небольшой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Пальцы погрузчика имеют люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Пальцы погрузчика имеют большой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Пальцы погрузчика изношены до предела."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Пальцы мачты имеют небольшой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Пальцы мачты имеют люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Пальцы мачты имеют большой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Пальцы мачты изношены до предела."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Пальцы манипулятора имеют небольшой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Пальцы манипулятора имеют люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Пальцы манипулятора имеют большой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Пальцы манипулятора изношены до предела."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Пальцы фрезерной стрелы имеют небольшой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Пальцы фрезерной стрелы имеют люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Пальцы фрезерной стрелы имеют большой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Пальцы фрезерной стрелы изношены до предела."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Пальцы рамы отвала имеют небольшой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Пальцы рамы отвала имеют люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Пальцы рамы отвала имеют большой люфт."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Пальцы рамы отвала изношены до предела."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Один амортизатор кабины слегка замаслен."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="С одного амортизатора кабины капает масло."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Из одного амортизатора кабины течёт масло."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Из одного амортизатора кабины вытекло всё масло."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Турбокомпрессор и его патрубки в масле."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Турбокомпрессор покрыт маслом и сажей."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Через трещину в расширительном бачке сочится немного охлаждающей жидкости."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Из трещины в расширительном бачке капает охлаждающая жидкость."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Из трещины в расширительном бачке течёт охлаждающая жидкость."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Из трещины в расширительном бачке охлаждающая жидкость льётся потоком."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Водяной насос заклинило, из него сочится охлаждающая жидкость."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Шток одного гидроцилиндра слегка замаслен."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Со штока гидроцилиндра капает масло."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Со штока гидроцилиндра течёт масло."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Со штока гидроцилиндра масло льётся потоком."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Один гидравлический быстроразъём слегка замаслен."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Из гидравлического быстроразъёма капает масло."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Из гидравлического быстроразъёма течёт масло."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Из гидравлического быстроразъёма масло льётся потоком."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Охладитель гидравлического масла слегка замаслен."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Из охладителя гидравлического масла капает масло."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Из охладителя гидравлического масла течёт масло."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Из охладителя гидравлического масла масло льётся потоком."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Ремень привода агрегатов слегка потрескался."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Ремень привода агрегатов сильно потрескался и растрепался."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Ремень привода агрегатов порвался."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Один приводной ремень слегка потрескался."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Один приводной ремень сильно потрескался и растрепался."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Один приводной ремень порвался."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Приводной ремень жатки слегка потрескался."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Приводной ремень жатки сильно потрескался и растрепался."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Приводной ремень жатки порвался."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Один шланг охлаждения сильно сдавлен."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Один шланг охлаждения полностью сплющен."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Один шарнир рулевого управления не выдержал."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Передок машины осел на подвеске."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Одна лопасть вентилятора сломана."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Топливная магистраль отсоединилась."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Топливная магистраль сильно пережата."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Топливная магистраль раздавлена."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Шлицы вала ВОМ сорваны."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Вал ВОМ сломан."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Крестовина карданного вала жатки сломана."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Ножи измельчителя соломы сильно изношены."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Некоторые ножи измельчителя соломы сломаны."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Нижние ножи очень тупые."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Один нижний нож сломан."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Копачи сильно изношены."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Один копач сломан."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Один палец очистительных турбин сломан."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Несколько пальцев очистительных турбин сломано."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Силосопровод пробит."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Силосопровод пробит насквозь."/>
+        <text name="rms_footcheck_hint_broken_part" text="Сломанная деталь: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="Ниже метки MIN: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Очень низкий уровень: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Долейте из канистры или у дилера."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Замена трансмиссионного масла просрочена: старое масло быстрее изнашивает всё, что смазывает. Её делают при рекомендованном в мастерской ТО, вместе с фильтром."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Замена гидравлического масла просрочена: старое масло быстрее изнашивает гидросистему. Её делают при рекомендованном в мастерской ТО, вместе с фильтром."/>
         <text name="rms_footcheck_hint_service_coolant" text="Охлаждающую жидкость пора заменить: старая жидкость быстрее изнашивает систему охлаждения. Её заменяют при рекомендованном в мастерской ТО."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: осталось %s мм протектора, замена при %s мм."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: резина потрескалась от старости, нужна замена."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: полный износ, нужна замена."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: скоро замена, осталось %s мм протектора при пределе %s мм."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Шины одной оси меняют вместе."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: быстро изнашивается, эта машина много ездит по дорогам."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: быстро изнашивается, это колесо много буксует."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: быстро изнашивается, нагрузка больше, чем допускает размер."/>
         <text name="rms_footcheck_radiator" text="Радиатор"/>
         <text name="rms_footcheck_air_filter" text="Воздушный фильтр"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Ничего необычного"/>
         <text name="rms_footcheck_ok" text="ОК"/>
+        <text name="rms_tyre_name" text="Шины"/>
+        <text name="rms_tyre_name_front" text="Передние шины"/>
+        <text name="rms_tyre_name_rear" text="Задние шины"/>
+        <text name="rms_tyre_name_support" text="Опорные колёса"/>
+        <text name="rms_track_name" text="Гусеницы"/>
+        <text name="rms_track_name_front" text="Передние гусеницы"/>
+        <text name="rms_track_name_rear" text="Задние гусеницы"/>
+        <text name="rms_tyre_order_front" text="Перед"/>
+        <text name="rms_tyre_order_rear" text="Зад"/>
+        <text name="rms_tyre_quote_parts" text="Материалы"/>
+        <text name="rms_tyre_place_front_left" text="Передняя левая шина"/>
+        <text name="rms_tyre_place_front_right" text="Передняя правая шина"/>
+        <text name="rms_tyre_place_front_middle" text="Передняя шина"/>
+        <text name="rms_tyre_place_rear_left" text="Задняя левая шина"/>
+        <text name="rms_tyre_place_rear_right" text="Задняя правая шина"/>
+        <text name="rms_tyre_place_rear_middle" text="Задняя шина"/>
+        <text name="rms_tyre_place_left" text="Левая шина"/>
+        <text name="rms_tyre_place_right" text="Правая шина"/>
+        <text name="rms_tyre_place_middle" text="Средняя шина"/>
+        <text name="rms_tyre_place_support_left" text="Левое опорное колесо"/>
+        <text name="rms_tyre_place_support_right" text="Правое опорное колесо"/>
+        <text name="rms_tyre_place_support_middle" text="Опорное колесо"/>
+        <text name="rms_track_place_front_left" text="Передняя левая гусеница"/>
+        <text name="rms_track_place_front_right" text="Передняя правая гусеница"/>
+        <text name="rms_track_place_rear_left" text="Задняя левая гусеница"/>
+        <text name="rms_track_place_rear_right" text="Задняя правая гусеница"/>
+        <text name="rms_track_place_left" text="Левая гусеница"/>
+        <text name="rms_track_place_right" text="Правая гусеница"/>
+        <text name="rms_tyre_axle_left" text="Ось %d, слева"/>
+        <text name="rms_tyre_axle_right" text="Ось %d, справа"/>
+        <text name="rms_tyre_axle_middle" text="Ось %d"/>
+        <text name="rms_tyre_unit" text="мм"/>
+        <text name="rms_tyre_status_good" text="Хорошее состояние"/>
+        <text name="rms_tyre_hours_left" text="осталось около %d ч"/>
+        <text name="rms_tyre_hours_last" text="осталось меньше часа"/>
+        <text name="rms_tyre_cause_road" text="износ в основном от дорог"/>
+        <text name="rms_tyre_cause_slip" text="износ в основном от буксования"/>
+        <text name="rms_tyre_cause_load" text="износ в основном от перегрузки"/>
+        <text name="rms_tyre_cause_age" text="слишком старая резина"/>
+        <text name="rms_tyre_cause_hours" text="обычный износ"/>
+        <text name="rms_tyre_effect_none" text="Держит как новая."/>
+        <text name="rms_tyre_effect_due" text="Пока держит, но уже недолго."/>
+        <text name="rms_tyre_effect_less" text="В поле держит хуже."/>
+        <text name="rms_tyre_effect_half" text="В поле держит лишь наполовину."/>
+        <text name="rms_tyre_effect_cracked" text="Резина потрескалась от старости."/>
+        <text name="rms_tyre_legend" text="Белая линия: высота для замены"/>
+        <text name="rms_tyre_side_left" text="Слева"/>
+        <text name="rms_tyre_side_right" text="Справа"/>
+        <text name="rms_tyre_refit_note" text="Зелёным: новый протектор. Шины одной оси меняют вместе."/>
+        <text name="rms_tyre_refit_gain" text="Новый протектор возвращает сцепление в поле, и машина продаётся дороже."/>
+        <text name="rms_tyre_refit_action" text="Заменить шины"/>
+        <text name="rms_tyre_order_all" text="Все оси"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Панель состояния техники"/>
         <text name="rms_page_section_active" text="Парк техники"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Зарядка прервана. %s"/>
         <text name="rms_charger_status" text="Состояние"/>
         <text name="rms_charger_battery" text="Аккумулятор"/>
-        <text name="rms_charger_voltage" text="Напряжение"/>
-        <text name="rms_charger_current" text="Выходной ток"/>
         <text name="rms_charger_consumers" text="Выключите фары и допоборудование."/>
         <text name="rms_charger_error_unavailable" text="Машина отсутствует или не поддерживается."/>
         <text name="rms_charger_error_access" text="Эта машина принадлежит другой ферме."/>

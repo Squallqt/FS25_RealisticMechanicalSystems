@@ -301,6 +301,73 @@ local function setSoot(vehicle, word)
     return string.format("Particulate filter of %s at %.2f of soot", vehicle:getFullName(), soot)
 end
 
+local TYRE_PLACES = { front = true, rear = true, support = true, towed = true, left = true, right = true }
+
+---Runs a function on the tyres and tracks an order names, on the machine and on what it tows
+-- @param table vehicle vehicle
+-- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
+-- @param function change called with a vehicle and each of its tyres and tracks
+-- @return string answer one line for each vehicle changed
+local function changeTyres(vehicle, place, change)
+    local wanted = {}
+    for word in string.gmatch(place or "", "[^%-]+") do
+        if not TYRE_PLACES[word] then
+            return "Error: the places are front, rear, support, towed, left and right, joined by a dash (front-left), nothing for all"
+        end
+        wanted[word] = true
+    end
+    local lines, namesAxle = {}, wanted.front or wanted.rear or wanted.support
+    for _, child in ipairs(vehicle:getChildVehicles()) do
+        local isOwn = child == vehicle
+        if RMS_TyreWear.getIsFollowed(child) and (place == nil or isOwn ~= (wanted.towed == true)) then
+            local names = {}
+            for _, part in ipairs(child.spec_rmsTyreWear.parts) do
+                if (not namesAxle or wanted[part.position]) and (wanted.left == wanted.right or wanted[part.side > 0 and "left" or "right"]) then
+                    change(child, part)
+                    table.insert(names, string.format("%s %.0f%% left", part.key, (1 - RMS_TyreWear.getTreadLost(part)) * 100))
+                end
+            end
+            RMS_TyreWear.share(child)
+            if #names > 0 then
+                table.insert(lines, string.format("%s: %s", child:getFullName(), table.concat(names, ", ")))
+            end
+        end
+    end
+    return #lines > 0 and table.concat(lines, "\n") or "Error: no tyre or track of the kind here"
+end
+
+---Sets the tread gone from the tyres and tracks
+-- @param table vehicle vehicle
+-- @param string? word share of the tread gone, 1 when smooth
+-- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
+-- @param string? roadWord share of the wear taken on roads
+-- @return string answer answer
+local function setTyreWear(vehicle, word, place, roadWord)
+    local treadLost, roadShare = readNumber(word, 1), readNumber(roadWord, 1)
+    if treadLost == nil or roadWord ~= nil and roadShare == nil then
+        return "Error: give the tread gone from 0 (new) to 1 (smooth), then front, rear, support, towed, left or right, then the share worn on roads from 0 to 1"
+    end
+    return changeTyres(vehicle, place, function(_, part)
+        part.wear = treadLost / (1 - part.wornShare)
+        part.roadShare = roadShare or part.roadShare
+    end)
+end
+
+---Sets the age of the rubber of the tyres and tracks
+-- @param table vehicle vehicle
+-- @param string? word age in years
+-- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
+-- @return string answer answer
+local function setTyreAge(vehicle, word, place)
+    local years = readNumber(word, 50)
+    if years == nil then
+        return "Error: give an age in years, from 0"
+    end
+    return changeTyres(vehicle, place, function(child, part)
+        part.fittedAge = math.floor(child.age - years * Environment.PERIODS_IN_YEAR)
+    end)
+end
+
 local COMMANDS = {
     rms_listFaults = { run = listFaults, needsVehicle = false, help = "", description = "Lists the breakdowns of the mod" },
     rms_addFault = { run = addFault, needsVehicle = true, help = "[id]; [stage]; [way]",
@@ -317,6 +384,10 @@ local COMMANDS = {
         description = "Sets the greasing left on the machine and its implements" },
     rms_setClogging = { run = setClogging, needsVehicle = true, help = "clogging (0-1); [radiator|airfilter]",
         description = "Clogs the radiator and the air filter" },
+    rms_setTyreWear = { run = setTyreWear, needsVehicle = true, help = "tread gone (0-1); [front|rear|support|towed|left|right, as front-left]; [road share (0-1)]",
+        description = "Sets the tread gone from the tyres and tracks: 0 new, 0.75 to replace, 1 fully smooth" },
+    rms_setTyreAge = { run = setTyreAge, needsVehicle = true, help = "years; [front|rear|support|towed|left|right, as front-left]",
+        description = "Sets the age of the rubber, cracking from 10 to 14 years, 7 to 10 on a harvester" },
     rms_setSoot = { run = setSoot, needsVehicle = true, help = "soot (0-1.44)", description = "Sets the soot of the particulate filter, 1 calling a regeneration" }
 }
 

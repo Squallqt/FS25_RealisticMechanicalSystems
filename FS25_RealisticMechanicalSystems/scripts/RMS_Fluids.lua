@@ -379,8 +379,8 @@ function RMS_Fluids.getProfileName(vehicle)
     local profileName = RMS_Fluids.CATEGORY_PROFILES[category]
     if profileName == nil then
         profileName = "TRACTOR"
-        local filename = vehicle.configFileName
-        if not vehicle.spec_RealisticMechanicalSystems.isUntracked and not RMS_Fluids._warnedUnknownVehicles[filename] then
+        local filename, spec = vehicle.configFileName, vehicle.spec_RealisticMechanicalSystems
+        if spec ~= nil and not spec.isUntracked and not RMS_Fluids._warnedUnknownVehicles[filename] then
             RMS_Fluids._warnedUnknownVehicles[filename] = true
             Logging.warning("RMS: no fluid capacity profile for category '%s' (%s); using TRACTOR", category, filename)
         end

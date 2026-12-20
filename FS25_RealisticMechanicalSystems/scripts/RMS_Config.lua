@@ -853,6 +853,68 @@ RMS_Config = {
         }
     },
 
+    TYRES = {
+        ENABLED = true,
+        STEP_MS = 500,
+        ROLLING_SPEED = 0.1,
+        RUNNING_SHARE = 0.76,
+        ROAD_SHARE = 0.2,
+        ROAD_WEAR = 3,
+        HOURLY_DISTANCE = 10.9,
+        ROAD_DISTANCE_SHARE = 0.56,
+        NORMAL_SLIP = 0.15,
+        OVERLOAD_EXPONENT = 2.8,
+        COVERED_WEAR = 0.125,
+        WORN_SHARE = 0.25,
+        LUG_MIN = 10,
+        ROAD_MIN = 1.6,
+        GRIP = { start = 0.75, finish = 0.85, share = 0.5 },
+        AGE_LIMIT = 168,
+        HARVEST_AGE_LIMIT = 120,
+        CRACK_AGE = 120,
+        HARVEST_CRACK_AGE = 84,
+        LUG_LINES = {
+            TRACTOR = { base = 15.2, radius = 27.1, width = 24.6 },
+            HARVESTER = { base = -4.0, radius = 54.1, width = 8.4 }
+        },
+        HEIGHTS = { BLOCK = 29, TRAILER = 23, INDUSTRIAL = 25, RUBBER_TRACK = 64, STEEL_TRACK = 25, TRUCK = 17.5, CAR = 9.5 },
+        TRUCK_RADIUS = 0.42,
+        TRACK_RADIUS = 0.9,
+        LOADS = {
+            LUG = { scale = 16, radius = 0.26, width = 1.66 },
+            LOW = { scale = 15, radius = 0.45, width = 1.22 }
+        },
+        KINDS = {
+            TRACTOR = "TRACTOR", HARVESTER = "HARVESTER", FORESTRY = "TRACTOR", TRACTOR_COMMUNAL = "INDUSTRIAL",
+            TELEHANDLER = "BLOCK", SKIDSTEER = "BLOCK", WHEELLOADER = "BLOCK", FORKLIFT = "BLOCK", TRAILER = "TRAILER", MISC = "TRAILER",
+            TRUCK = "ROAD", CAR = "ROAD", ATV = "ROAD"
+        },
+        LARGE_TRACTOR_POWER = 180,
+        LIVES = {
+            SMALL_TRACTOR = { front = 3000, rear = 5000 },
+            LARGE_TRACTOR = { front = 2500, rear = 4000 },
+            TELEHANDLER = { front = 4500, rear = 4500 },
+            WHEEL_LOADER = { front = 4500, rear = 4500 },
+            LOADER_COMPACT = { front = 4500, rear = 4500 },
+            SPRAYER = { front = 4500, rear = 4500 },
+            FORESTRY = { front = 3750, rear = 3750 },
+            HARVEST = { front = 4000, rear = 4000 },
+            INDUSTRIAL = { front = 8100, rear = 9900, roadShare = 0.31 },
+            RUBBER_TRACK = { front = 4000, rear = 4000 },
+            STEEL_TRACK = { front = 5500, rear = 5500 }
+        },
+        DISTANCES = { ROAD_HEAVY = 220000, ROAD_LIGHT = 40000, TOWED = 120000 },
+        MODEL_WEAR = { traxionXXL = { front = 0.523, rear = 0.588 } },
+        PRICE = { scale = 3355, exponent = 0.96 },
+        LABOUR = { scale = 2.91, exponent = 0.64 },
+        RUBBER_TRACK_PRICE = 3450,
+        RUBBER_TRACK_WIDTH = 0.66,
+        STEEL_TRACK_PRICE = 4600,
+        TRACK_LABOUR = 4,
+        TRACK_FITTERS = 2,
+        LEASE_FREE_SHARE = 0.5
+    },
+
     UPKEEP = {
         BLOW_OUT_SECONDS = 10,
         AIR_FILTER_STAGES = { 0.31, 0.61, 0.94 },
@@ -1814,6 +1876,7 @@ RMS_Config.SHARED_SETTINGS = {
     { name = "closingHour", group = "WORKSHOPS", field = "CLOSING_HOUR", isDecimal = true },
     { name = "drivetrainEnabled", group = "DRIVETRAIN", field = "ENABLED" },
     { name = "parkBrakeEnabled", group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED" },
+    { name = "tyreWearEnabled", group = "TYRES", field = "ENABLED" },
     { name = "detailedLog", field = "DETAILED_LOG" }
 }
 

@@ -592,8 +592,8 @@ end
 function RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, workPrice, requirements, isFluidBilled,
     readsCodes)
     local lines = {}
-    local callOut = (serviceKind == RealisticMechanicalSystems.STATUS.INSPECTION or serviceKind == RealisticMechanicalSystems.STATUS.REPAIR)
-        and RealisticMechanicalSystems.getCallOutPrice(workshopKind) or 0
+    local callOut = (serviceKind == RealisticMechanicalSystems.STATUS.INSPECTION or serviceKind == RealisticMechanicalSystems.STATUS.REPAIR
+        or serviceKind == RealisticMechanicalSystems.STATUS.TYRES) and RealisticMechanicalSystems.getCallOutPrice(workshopKind) or 0
 
     if serviceKind == RealisticMechanicalSystems.STATUS.REPAIR then
         for _, repairLine in ipairs(vehicle:getRepairPriceLines(firstChoice, secondChoice, workshopKind)) do
@@ -618,6 +618,12 @@ function RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firs
     elseif serviceKind == RealisticMechanicalSystems.STATUS.MAINTENANCE then
         for _, maintenanceLine in ipairs(vehicle:getMaintenancePriceLines(firstChoice, secondChoice, workshopKind)) do
             table.insert(lines, { kind = maintenanceLine.kind, key = maintenanceLine.key or "", liters = 0, price = maintenanceLine.price })
+        end
+    elseif serviceKind == RealisticMechanicalSystems.STATUS.TYRES then
+        for _, tyreLine in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, firstChoice, workshopKind)) do
+            table.insert(lines, { kind = "tyres", key = tyreLine.group, liters = 0, price = tyreLine.price, labour = tyreLine.labour,
+                hours = tyreLine.hours, parts = tyreLine.parts, kit = 0, worn = 0, gross = tyreLine.price, ownParts = {}, kitParts = {},
+                wornParts = {} })
         end
     elseif serviceKind ~= RealisticMechanicalSystems.STATUS.REFILL then
         table.insert(lines, { kind = "service", key = "", liters = 0, price = workPrice - callOut })
@@ -887,6 +893,8 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceKind, firstChoice, sec
                 table.insert(group.lines, { kind = "bullet", label = RMS_Utils.getBreakdownPartName("SPARK_PLUG_WEAR", vehicle) })
             end
             table.insert(groups, group)
+        elseif line.kind == "tyres" then
+            table.insert(groups, RMS_TyreWorkshop.getQuoteGroup(line))
         elseif line.kind == "service" then
             local labelKey = (serviceKind == R.STATUS.BODYWORK or serviceKind == R.STATUS.REMAP) and firstChoice or "rms_record_invoice_workshop_flat_rate"
             table.insert(groups, { label = g_i18n:getText(labelKey), price = price, lines = {} })

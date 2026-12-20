@@ -10,8 +10,12 @@ RMS_Leasing.WASH_DEPOSIT_SHARE = 0.3
 RMS_Leasing.CHARGES = {
     { key = "lateMaintenance", label = "rms_leasereturn_overdue_maintenance_penalty" },
     { key = "repair", label = "rms_leasereturn_repair_penalty" },
+    { key = "tyres", label = "rms_machine_state_tyres" },
     { key = "washing", label = "rms_leasereturn_washing_penalty" }
 }
+
+-- vehicle and total of the last return shown
+local shownCharge = nil
 
 ---Tells whether the extended leasing mod is loaded
 -- @return boolean isLoaded true when it is loaded
@@ -33,11 +37,11 @@ function RMS_Leasing.getIsLeased(vehicle)
     return vehicle.propertyState == VehiclePropertyState.LEASED
 end
 
----Tells whether the vehicle is both leased and tracked by RMS
+---Tells whether RMS bills the return of the vehicle: a leased machine it tracks, or anything leased with worn tyres
 -- @param table vehicle vehicle
--- @return boolean isSupported true when it is both
+-- @return boolean isSupported true when it does
 function RMS_Leasing.getIsFollowedLease(vehicle)
-    return RMS_Leasing.isRMSVehicle(vehicle) and RMS_Leasing.getIsLeased(vehicle)
+    return RMS_Leasing.getIsLeased(vehicle) and (RMS_Leasing.isRMSVehicle(vehicle) or RMS_TyreWorkshop.getLeaseCharge(vehicle) > 0)
 end
 
 ---Tells whether an RMS service runs on the vehicle, which holds back its sale and its return
@@ -83,15 +87,20 @@ local function getOverdueServiceCost(vehicle)
     return overdue * price
 end
 
----Returns what the machine owes on return, before any mod takes a part over
+---Returns what the vehicle owes on return, before any mod takes a part over
 -- @param table vehicle vehicle
--- @return table costs cost by charge key
+-- @return table costs cost by charge key, its tyres alone on a trailer or an implement, none without tyre wear
 local function getCosts(vehicle)
+    local tyres = RMS_TyreWear.getIsFollowed(vehicle) and RMS_TyreWorkshop.getLeaseCharge(vehicle) or nil
+    if not RMS_Leasing.isRMSVehicle(vehicle) then
+        return { tyres = tyres }
+    end
     local rms = RealisticMechanicalSystems
     local dirt = vehicle.getDirtAmount ~= nil and vehicle:getDirtAmount() or 0
     return {
         lateMaintenance = getOverdueServiceCost(vehicle),
         repair = vehicle:getWorkshopPrice(rms.STATUS.REPAIR, rms.REPAIR_METHODS.MEDIUM, rms.PART_QUALITIES.OEM, rms.WORKSHOP.DEALER, true),
+        tyres = tyres,
         washing = getDeposit(vehicle) * RMS_Leasing.WASH_DEPOSIT_SHARE * dirt
     }
 end
@@ -109,14 +118,16 @@ function RMS_Leasing.getReturnBill(vehicle)
 
     for _, charge in ipairs(RMS_Leasing.CHARGES) do
         local cost = costs[charge.key]
-        local billed = -cost
-        -- Extended Leasing bills the wash itself
-        if charge.key == "washing" and isExtended then
-            billed = 0
+        if cost ~= nil then
+            local billed = -cost
+            -- Extended Leasing bills the wash itself
+            if charge.key == "washing" and isExtended then
+                billed = 0
+            end
+            breakdown.display.total = breakdown.display.total - cost
+            breakdown.charge.total = breakdown.charge.total + billed
+            table.insert(breakdown.rows, { label = charge.label, value = -cost })
         end
-        breakdown.display.total = breakdown.display.total - cost
-        breakdown.charge.total = breakdown.charge.total + billed
-        table.insert(breakdown.rows, { label = charge.label, value = -cost })
     end
 
     -- Extended Leasing refunds the deposit itself
@@ -135,12 +146,41 @@ function RMS_Leasing.sellThroughShop(self, superFunc, storeItem, soldItem, isDir
         InfoDialog.show(RMS_Utils.getServiceUnderWayText(soldItem), nil, nil, DialogElement.TYPE_WARNING)
         return
     elseif not RMS_Leasing.getIsFollowedLease(soldItem) then
+        shownCharge = { vehicle = soldItem, total = 0 }
         superFunc(self, storeItem, soldItem, isDirectSell)
         return
     end
 
     self.isSelling, self.currentSellStoreItem, self.currentSellItem = true, storeItem, soldItem
+    shownCharge = { vehicle = soldItem, total = RMS_Leasing.getReturnBill(soldItem).charge.total }
     RMS_LeaseReturnWindow.show(soldItem, self.onSellCallback, self, isDirectSell)
+end
+
+---Forgets the total shown once the player declines
+-- @param table _self shop controller
+-- @param boolean isConfirmed true when the player sells or returns the vehicle
+function RMS_Leasing.onSellAnswered(_self, isConfirmed)
+    if not isConfirmed then
+        shownCharge = nil
+    end
+end
+
+---
+function RMS_Leasing.writeSellVehicleStream(self, superFunc, streamId, connection)
+    if streamWriteBool(streamId, shownCharge ~= nil and shownCharge.vehicle == self.vehicle) then
+        streamWriteFloat32(streamId, shownCharge.total)
+        shownCharge = nil
+    end
+    superFunc(self, streamId, connection)
+end
+
+---
+function RMS_Leasing.readSellVehicleStream(self, superFunc, streamId, connection)
+    -- ahead of the game's own part, which runs the event once read
+    if streamReadBool(streamId) then
+        self.rmsShownCharge = streamReadFloat32(streamId)
+    end
+    superFunc(self, streamId, connection)
 end
 
 ---
@@ -172,6 +212,8 @@ function RMS_Leasing.runSellVehicleEvent(self, superFunc, connection)
     -- read before the game deletes the vehicle
     local isReturned = isAllowed and not vehicle:getIsInUse(connection)
     local total = isReturned and RMS_Leasing.getReturnBill(vehicle).charge.total or 0
+    -- the wear of a vehicle still rolling reaches the player late, who never pays more than shown
+    total = math.max(total, self.rmsShownCharge or total)
 
     superFunc(self, connection)
 
@@ -182,5 +224,8 @@ end
 
 Mission00.load = Utils.prependedFunction(Mission00.load, function()
     ShopController.sell = Utils.overwrittenFunction(ShopController.sell, RMS_Leasing.sellThroughShop)
+    ShopController.onSellCallback = Utils.prependedFunction(ShopController.onSellCallback, RMS_Leasing.onSellAnswered)
+    SellVehicleEvent.writeStream = Utils.overwrittenFunction(SellVehicleEvent.writeStream, RMS_Leasing.writeSellVehicleStream)
+    SellVehicleEvent.readStream = Utils.overwrittenFunction(SellVehicleEvent.readStream, RMS_Leasing.readSellVehicleStream)
     SellVehicleEvent.run = Utils.overwrittenFunction(SellVehicleEvent.run, RMS_Leasing.runSellVehicleEvent)
 end)

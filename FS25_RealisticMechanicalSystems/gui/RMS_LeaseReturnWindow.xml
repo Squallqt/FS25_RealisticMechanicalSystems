@@ -29,9 +29,9 @@
                 <Text profile="rms_sellSectionTitle" position="16px 0px" size="268px 32px" text="$l10n_rms_leasereturn_section_vehicle"/>
                 <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="284px 1px"/>
             </GuiElement>
-            <GuiElement profile="rms_workshopBlock" position="28px -164px" size="300px 300px">
-                <RoundCorner profile="rms_inspectionCardSurface" size="300px 300px"/>
-                <Bitmap profile="rms_workshopHeroImage" id="returnedMachineImage" position="30px -30px" size="240px 240px"/>
+            <GuiElement profile="rms_workshopBlock" position="28px -164px" size="300px 348px">
+                <RoundCorner profile="rms_inspectionCardSurface" size="300px 348px"/>
+                <Bitmap profile="rms_workshopHeroImage" id="returnedMachineImage" position="30px -54px" size="240px 240px"/>
             </GuiElement>
 
             <!-- Return penalties -->
@@ -40,9 +40,9 @@
                 <Text profile="rms_sellSectionTitle" position="16px 0px" size="453px 32px" text="$l10n_rms_leasereturn_section_penalties"/>
                 <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="469px 1px"/>
             </GuiElement>
-            <GuiElement profile="rms_workshopBlock" position="346px -164px" size="485px 210px">
-                <RoundCorner profile="rms_inspectionCardSurface" size="485px 210px"/>
-                <SmoothList profile="rms_inspectionList" id="returnList" position="14px -12px" size="457px 186px">
+            <GuiElement profile="rms_workshopBlock" position="346px -164px" size="485px 258px">
+                <RoundCorner profile="rms_inspectionCardSurface" size="485px 258px"/>
+                <SmoothList profile="rms_inspectionList" id="returnList" position="14px -12px" size="457px 234px">
                     <ListItem profile="rms_inspectionRow" name="returnedCostRow" size="457px 42px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" size="457px 42px"/>
                         <Text profile="rms_sellCostBullet" position="18px 0px" size="8px 42px" text="·"/>
@@ -54,7 +54,7 @@
             </GuiElement>
 
             <!-- Return total -->
-            <GuiElement profile="rms_workshopBlock" position="346px -392px" size="485px 72px">
+            <GuiElement profile="rms_workshopBlock" position="346px -440px" size="485px 72px">
                 <RoundCorner profile="rms_inspectionSurface" size="485px 72px"/>
                 <ThreePartBitmap profile="rms_sellTotalEdge" size="485px 3dp"/>
                 <Text profile="rms_sellTotalLabel" position="24px 0px" size="213px 72px" text="$l10n_rms_leasereturn_total"/>

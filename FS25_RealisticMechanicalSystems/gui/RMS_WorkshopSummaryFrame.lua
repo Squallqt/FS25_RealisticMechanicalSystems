@@ -140,6 +140,18 @@ function RMS_WorkshopSummaryFrame:getFocusColumns()
     return { { { self.conditionCard.stateList } } }
 end
 
+---Button the page puts in the bar: the way to the interventions
+-- @return string? text text of the button
+-- @return boolean isDisabled false
+function RMS_WorkshopSummaryFrame:getAction()
+    return g_i18n:getText("rms_garage_tab_interventions"), false
+end
+
+---Opens the interventions
+function RMS_WorkshopSummaryFrame:onAction()
+    self.dialog:setTab(RMS_WorkshopWindow.TAB.INTERVENTIONS)
+end
+
 ---Element the focus enters the page on: the tab selector
 -- @return table element tab selector
 function RMS_WorkshopSummaryFrame:getFocusEntry()

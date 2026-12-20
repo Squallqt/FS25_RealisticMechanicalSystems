@@ -8,103 +8,170 @@
         <ThreePartBitmap profile="fs25_dialogBgBottom" />
 
         <GuiElement profile="fs25_dialogContentContainer">
-            <!-- Machine identity -->
-            <GuiElement profile="rms_workshopBlock" position="28px -28px" size="1123px 78px">
-                <RoundCorner profile="rms_inspectionSurface" size="1123px 78px" />
-                <ThreePartBitmap profile="rms_inspectionHeaderEdge" size="1123px 3dp" />
-                <BoxLayout profile="rms_inspectionHeaderLayout" id="headerLayout" size="1123px 78px">
-                    <RoundCorner profile="rms_inspectionHeaderIconPlate" size="58px 58px">
-                        <Bitmap profile="rms_inspectionHeaderIcon" />
-                    </RoundCorner>
-                    <BoxLayout profile="rms_inspectionHeaderTextLayout" id="headerTextLayout" size="0px 58px">
-                        <Text profile="rms_inspectionDialogTitle" id="dialogTitleElement" size="0px 32px" text="$l10n_rms_footcheck_dialog_title" />
-                        <Text profile="rms_preShiftInspectionIdentity" id="identityElement" size="0px 24px" />
-                    </BoxLayout>
+            <!-- Stage -->
+            <GuiElement profile="rms_workshopBlock" position="28px -20px" size="1123px 287px" clipping="true">
+                <RoundCorner profile="rms_inspectionSurface" size="1123px 287px" />
+                <Bitmap profile="rms_checkGlow" id="heroHalo" position="241.5px -98px" size="640px 248px" />
+                <GuiElement profile="rms_workshopBlock" position="349.5px -177px" size="424px 90px" onDraw="onDrawStageBack" />
+                <Bitmap profile="rms_checkShadow" position="421.5px -222px" size="280px 52px" />
+                <Bitmap profile="rms_workshopVehiclePicture" id="heroPicture" position="411.5px -1px" size="300px 253.1px" />
+                <GuiElement profile="rms_workshopBlock" position="349.5px -177px" size="424px 90px" onDraw="onDrawStageFront" />
+                <Text profile="rms_checkTitle" position="0px -10px" size="1123px 32px" text="$l10n_rms_footcheck_dialog_title" />
+
+                <!-- Identity -->
+                <BoxLayout profile="rms_checkIdentity" id="identityStack" position="28px -46px" size="310px 234px">
+                    <Text profile="rms_checkMaker" id="makerText" size="310px 20px" />
+                    <Text profile="rms_checkModel" id="modelText" size="310px 34px" />
+                    <GuiElement profile="rms_workshopBlock" size="310px 36px">
+                        <RoundCorner profile="rms_workshopSurfaceSoft" size="310px 36px" />
+                        <Bitmap profile="rms_checkFactIcon" position="14px -7px" imageSliceId="gui.storeAttribute_operatingHours" />
+                        <Text profile="rms_checkFact" id="hoursText" position="54px 0px" size="244px 36px" />
+                    </GuiElement>
+                    <GuiElement profile="rms_workshopBlock" size="310px 36px">
+                        <RoundCorner profile="rms_workshopSurfaceSoft" size="310px 36px" />
+                        <Bitmap profile="rms_checkFactIcon" id="ageIcon" position="14px -7px" imageSliceId="gui.icon_calendar" />
+                        <Text profile="rms_checkFactLabel" id="odometerLabel" position="4px 0px" size="42px 36px" text="ODO" />
+                        <Text profile="rms_checkFact" id="distanceText" position="54px 0px" size="244px 36px" />
+                    </GuiElement>
+                    <GuiElement profile="rms_workshopBlock" id="serviceRow" size="310px 36px">
+                        <RoundCorner profile="rms_workshopSurfaceSoft" size="310px 36px" />
+                        <Bitmap profile="rms_checkServiceIcon" position="14px -7px" />
+                        <Text profile="rms_checkService" id="serviceText" position="54px 0px" size="244px 36px" />
+                    </GuiElement>
                 </BoxLayout>
+
+                <!-- Verdict and remarks -->
+                <GuiElement profile="rms_workshopBlock" position="785px -46px" size="322px 234px">
+                    <Text profile="rms_checkMaker" id="pointCount" size="322px 20px" />
+                    <Text profile="rms_inspectionVerdictTitle" id="verdictTitle" position="0px -21px" size="322px 32px" />
+                    <Text profile="rms_inspectionVerdictMessage" id="verdictMessage" position="0px -55px" size="322px 36px" />
+                    <Bitmap profile="rms_workshopRule" position="0px -96px" size="322px 1px" />
+                    <ScrollingLayout profile="rms_checkRemarks" id="remarksList" position="0px -103px" size="308px 130px">
+                        <GuiElement profile="rms_workshopBlock" id="remarkRow" size="306px 18px">
+                            <Bitmap profile="rms_checkDot" position="0px -5px" size="8px 8px" />
+                            <Text profile="rms_footCheckRemarks" position="15px 0px" size="291px 18px" />
+                        </GuiElement>
+                    </ScrollingLayout>
+                    <Text profile="rms_checkNoRemark" id="noFindingsText" position="0px -103px" size="322px 130px" text="$l10n_rms_footcheck_no_suspicious_symptoms" />
+                    <ThreePartBitmap profile="rms_listScrollTrack" id="remarksSliderBox" position="0px -103px" size="6px 130px">
+                        <Slider profile="fs25_listSlider" dataElementId="remarksList" />
+                    </ThreePartBitmap>
+                </GuiElement>
+                <ThreePartBitmap profile="rms_inspectionHeaderEdge" id="heroEdge" size="1123px 3dp" />
             </GuiElement>
 
-            <!-- Overall verdict -->
-            <GuiElement profile="rms_workshopBlock" position="28px -122px" size="1123px 88px">
-                <RoundCorner profile="rms_inspectionSurface" size="1123px 88px" />
-                <BoxLayout profile="rms_inspectionVerdictLayout" position="0px 0px" size="1123px 88px">
-                    <RoundCorner profile="rms_inspectionVerdictBadge" id="verdictBadge" size="40px 40px">
-                        <Text profile="rms_inspectionVerdictBadgeText" id="verdictBadgeText" size="40px 40px" />
-                    </RoundCorner>
-                    <Text profile="rms_inspectionVerdictTitle" id="verdictTitle" size="0px 56px" />
-                    <Bitmap profile="rms_workshopRule" size="1px 48px" />
-                    <Text profile="rms_inspectionVerdictMessage" id="verdictMessage" size="0px 56px" />
-                </BoxLayout>
+            <!-- Machine points -->
+            <GuiElement profile="rms_workshopBlock" id="machineCards" position="28px -317px" size="1123px 268px">
+                <!-- Technical fluids -->
+                <GuiElement profile="rms_workshopBlock" position="0px 0px" size="360px 32px">
+                    <RoundCorner profile="rms_workshopSectionAccent" />
+                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="328px 32px" text="$l10n_rms_footcheck_section_fluids" />
+                    <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="344px 1px" />
+                </GuiElement>
+                <GuiElement profile="rms_workshopBlock" position="0px -38px" size="360px 230px">
+                    <RoundCorner profile="rms_inspectionCardSurface" size="360px 230px" />
+                    <SmoothList profile="rms_inspectionList" id="fluidGaugeList" position="14px -12px" size="332px 206px">
+                        <ListItem profile="rms_inspectionRow" name="fluidGaugeRowTemplate" size="332px 47px">
+                            <RoundCorner profile="rms_workshopSurfaceSoft" size="332px 47px" />
+                            <Bitmap profile="rms_workshopFluidIconEngineOil" position="18px -10.5px" size="26px 26px" name="inspectionIcon" />
+                            <Text profile="rms_inspectionRowTitle" position="52px -1px" size="260px 21px" name="checkTitle" />
+                            <Bitmap profile="rms_workshopGaugeTrack" position="52px -24px" size="260px 10px" name="inspectionGaugeTrack" />
+                            <Bitmap profile="rms_fluidGaugeFill" position="52px -24px" size="260px 10px" name="inspectionGaugeFill" />
+                            <Bitmap profile="rms_fluidGaugeUnder" position="52px -24px" size="6px 10px" name="inspectionGaugeUnder" visible="false" />
+                            <Bitmap profile="rms_inspectionGaugeZone" position="156px -24px" size="104px 10px" name="inspectionGaugeZone" />
+                            <Bitmap profile="rms_fluidGaugeMark" position="155px -21px" size="2px 16px" name="inspectionGaugeMinMark" />
+                            <Bitmap profile="rms_fluidGaugeMark" position="259px -21px" size="2px 16px" name="inspectionGaugeMaxMark" />
+                            <Text profile="rms_inspectionRowTitle" position="126px -35px" size="60px 11px" name="inspectionGaugeMinLabel" text="MIN" textSize="11px" textAlignment="center" />
+                            <Text profile="rms_inspectionRowTitle" position="230px -35px" size="60px 11px" name="inspectionGaugeMaxLabel" text="MAX" textSize="11px" textAlignment="center" />
+                        </ListItem>
+                    </SmoothList>
+                </GuiElement>
+
+                <!-- Cleaning and lubrication -->
+                <GuiElement profile="rms_workshopBlock" position="384px 0px" size="739px 32px">
+                    <RoundCorner profile="rms_workshopSectionAccent" />
+                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="707px 32px" text="$l10n_rms_footcheck_section_field_care" />
+                    <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="723px 1px" />
+                </GuiElement>
+                <GuiElement profile="rms_workshopBlock" position="384px -38px" size="739px 230px">
+                    <RoundCorner profile="rms_inspectionCardSurface" size="739px 230px" />
+                    <SmoothList profile="rms_inspectionList" id="fieldCareList" position="14px -12px" size="383px 206px">
+                        <ListItem profile="rms_inspectionRow" name="fieldCareRowTemplate" size="383px 45px">
+                            <RoundCorner profile="rms_workshopSurfaceSoft" size="383px 45px" />
+                            <Bitmap profile="rms_workshopFluidIconAirFilter" position="14px -9.5px" size="26px 26px" name="inspectionIcon" />
+                            <Text profile="rms_inspectionRowTitle" position="48px 0px" size="148px 45px" name="checkTitle" />
+                            <RoundCorner profile="rms_inspectionValuePill" position="209px -8px" size="156px 28px" name="inspectionValuePill" />
+                            <Text profile="rms_inspectionRowValue" position="221px -8px" size="132px 28px" name="checkValue" />
+                        </ListItem>
+                        <ListItem profile="rms_inspectionRow" name="fieldCareGreasingRowTemplate" size="383px 58px">
+                            <RoundCorner profile="rms_workshopSurfaceSoft" size="383px 58px" />
+                            <Bitmap profile="rms_workshopFluidIconLubrication" position="14px -16px" size="26px 26px" name="inspectionIcon" />
+                            <Text profile="rms_inspectionRowTitle" position="48px -6px" size="148px 28px" name="checkTitle" />
+                            <RoundCorner profile="rms_inspectionValuePill" position="209px -6px" size="156px 28px" name="inspectionValuePill" />
+                            <Text profile="rms_inspectionRowValue" position="221px -6px" size="132px 28px" name="checkValue" />
+                            <Text profile="rms_workshopLabel" position="196px -6px" size="60px 28px" name="inspectionCount" />
+                            <GuiElement profile="rms_workshopBlock" position="48px -42px" size="317px 10px" name="inspectionSegments" onDraw="onDrawGreasingSegments" />
+                        </ListItem>
+                    </SmoothList>
+                    <GuiElement profile="rms_workshopBlock" position="430px -13.5px" size="289px 203px">
+                        <FrameReference ref="RMS_GreasePinFrame" id="machinePin" />
+                    </GuiElement>
+                </GuiElement>
             </GuiElement>
 
-            <!-- Technical fluids -->
-            <GuiElement profile="rms_workshopBlock" position="28px -228px" size="688px 32px">
-                <RoundCorner profile="rms_workshopSectionAccent" />
-                <Text profile="rms_workshopSectionTitle" position="16px 0px" size="656px 32px" text="$l10n_rms_footcheck_section_fluids" />
-                <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="672px 1px" />
-            </GuiElement>
-            <GuiElement profile="rms_workshopBlock" position="28px -270px" size="688px 274px">
-                <RoundCorner profile="rms_inspectionCardSurface" id="technicalFluidsCard" size="688px 274px" />
-                <SmoothList profile="rms_inspectionList" id="fluidGaugeList" position="14px -12px" size="660px 250px">
-                    <ListItem profile="rms_inspectionRow" name="fluidGaugeRowTemplate" size="660px 58px">
-                        <RoundCorner profile="rms_workshopSurfaceSoft" size="660px 58px" />
-                        <Bitmap profile="rms_workshopFluidIconEngineOil" position="18px -16px" size="26px 26px" name="inspectionIcon" />
-                        <Text profile="rms_inspectionRowTitle" position="52px -3px" size="588px 22px" name="checkTitle" />
-                        <Bitmap profile="rms_workshopGaugeTrack" position="52px -30px" size="588px 10px" name="inspectionGaugeTrack" />
-                        <Bitmap profile="rms_fluidGaugeFill" position="52px -30px" size="588px 10px" name="inspectionGaugeFill" />
-                        <Bitmap profile="rms_fluidGaugeUnder" position="52px -30px" size="6px 10px" name="inspectionGaugeUnder" visible="false" />
-                        <Bitmap profile="rms_inspectionGaugeZone" position="287.2px -30px" size="235.2px 10px" name="inspectionGaugeZone" />
-                        <Bitmap profile="rms_fluidGaugeMark" position="286.2px -27px" size="2px 16px" name="inspectionGaugeMinMark" />
-                        <Bitmap profile="rms_fluidGaugeMark" position="521.4px -27px" size="2px 16px" name="inspectionGaugeMaxMark" />
-                        <Text profile="rms_inspectionRowTitle" position="257.2px -43px" size="60px 12px" name="inspectionGaugeMinLabel" text="MIN" textSize="11px" textAlignment="center" />
-                        <Text profile="rms_inspectionRowTitle" position="492.4px -43px" size="60px 12px" name="inspectionGaugeMaxLabel" text="MAX" textSize="11px" textAlignment="center" />
-                    </ListItem>
-                </SmoothList>
+            <!-- Implement points -->
+            <GuiElement profile="rms_workshopBlock" id="toolCards" position="28px -317px" size="1123px 268px">
+                <!-- Greasing -->
+                <GuiElement profile="rms_workshopBlock" id="toolGreasingBlock" size="764px 268px">
+                    <GuiElement profile="rms_workshopBlock" size="764px 32px">
+                        <RoundCorner profile="rms_workshopSectionAccent" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="628px 32px" text="$l10n_rms_grease_hud_title" />
+                        <Text profile="rms_inspectionTyreLegend" id="toolGreasingCount" position="664px 0px" size="100px 32px" />
+                        <Bitmap profile="rms_workshopSectionLine" id="toolGreasingLine" position="16px 0px" size="748px 1px" />
+                    </GuiElement>
+                    <RoundCorner profile="rms_inspectionCardSurface" id="toolGreasingCard" position="0px -38px" size="764px 230px" />
+                    <SmoothList profile="rms_inspectionList" id="toolGreasingList" position="14px -50px" size="736px 206px">
+                        <ListItem profile="rms_inspectionRow" name="toolGreasingRowTemplate" size="736px 46px">
+                            <RoundCorner profile="rms_workshopSurfaceSoft" size="736px 46px" />
+                            <Text profile="rms_inspectionRowTitle" position="16px -4px" size="530px 24px" name="checkTitle" />
+                            <RoundCorner profile="rms_inspectionValuePill" position="554px -4px" size="166px 24px" name="inspectionValuePill" />
+                            <Text profile="rms_inspectionRowValue" position="564px -4px" size="146px 24px" name="checkValue" />
+                            <GuiElement profile="rms_workshopBlock" position="16px -33px" size="704px 8px" name="inspectionSegments" onDraw="onDrawGreasingSegments" />
+                        </ListItem>
+                    </SmoothList>
+                    <Text profile="rms_inspectionNoFindingsText" id="noGreasingText" position="0px -38px" size="764px 230px" text="$l10n_rms_footcheck_status_not_required" />
+                    <ThreePartBitmap profile="rms_listScrollTrack" id="toolGreasingSliderBox" position="-4px -50px" size="6px 206px">
+                        <Slider profile="fs25_listSlider" dataElementId="toolGreasingList" />
+                    </ThreePartBitmap>
+                </GuiElement>
+
+                <!-- Wear -->
+                <GuiElement profile="rms_workshopBlock" id="toolWearBlock" position="788px 0px" size="335px 268px">
+                    <GuiElement profile="rms_workshopBlock" size="335px 32px">
+                        <RoundCorner profile="rms_workshopSectionAccent" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="130px 32px" text="$l10n_rms_fleet_wear" />
+                        <Text profile="rms_inspectionTyreLegend" id="toolCondition" position="155px 0px" size="180px 32px" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="319px 1px" />
+                    </GuiElement>
+                    <RoundCorner profile="rms_inspectionCardSurface" position="0px -38px" size="335px 230px" />
+                    <GuiElement profile="rms_workshopBlock" position="23px -51.5px" size="289px 203px">
+                        <FrameReference ref="RMS_GreasePinFrame" id="toolWearPin" />
+                    </GuiElement>
+                </GuiElement>
             </GuiElement>
 
-            <!-- Cleaning and lubrication -->
-            <GuiElement profile="rms_workshopBlock" position="740px -228px" size="411px 32px">
-                <RoundCorner profile="rms_workshopSectionAccent" />
-                <Text profile="rms_workshopSectionTitle" position="16px 0px" size="379px 32px" text="$l10n_rms_footcheck_section_field_care" />
-                <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="395px 1px" />
-            </GuiElement>
-            <GuiElement profile="rms_workshopBlock" position="740px -270px" size="411px 184px">
-                <RoundCorner profile="rms_inspectionCardSurface" id="fieldCareCard" size="411px 184px" />
-                <SmoothList profile="rms_inspectionList" id="fieldCareList" position="14px -12px" size="383px 160px">
-                    <ListItem profile="rms_inspectionRow" name="fieldCareRowTemplate" size="383px 45px">
-                        <RoundCorner profile="rms_workshopSurfaceSoft" size="383px 45px" />
-                        <Bitmap profile="rms_workshopFluidIconAirFilter" position="14px -9.5px" size="26px 26px" name="inspectionIcon" />
-                        <Text profile="rms_inspectionRowTitle" position="48px 0px" size="148px 45px" name="checkTitle" />
-                        <RoundCorner profile="rms_inspectionValuePill" position="209px -8px" size="156px 28px" name="inspectionValuePill" />
-                        <Text profile="rms_inspectionRowValue" position="221px -8px" size="132px 28px" name="checkValue" />
-                    </ListItem>
-                    <ListItem profile="rms_inspectionRow" name="fieldCareGreasingRowTemplate" size="383px 58px">
-                        <RoundCorner profile="rms_workshopSurfaceSoft" size="383px 58px" />
-                        <Bitmap profile="rms_workshopFluidIconLubrication" position="14px -16px" size="26px 26px" name="inspectionIcon" />
-                        <Text profile="rms_inspectionRowTitle" position="48px -6px" size="148px 28px" name="checkTitle" />
-                        <RoundCorner profile="rms_inspectionValuePill" position="209px -6px" size="156px 28px" name="inspectionValuePill" />
-                        <Text profile="rms_inspectionRowValue" position="221px -6px" size="132px 28px" name="checkValue" />
-                        <Text profile="rms_workshopLabel" position="196px -6px" size="60px 28px" name="inspectionCount" />
-                        <GuiElement profile="rms_workshopBlock" position="48px -42px" size="317px 10px" name="inspectionSegments" onDraw="onDrawGreasingSegments" />
-                    </ListItem>
-                </SmoothList>
+            <!-- Tyres and tracks -->
+            <GuiElement profile="rms_workshopBlock" id="tyreBlock" position="28px -595px" size="1123px 292px">
+                <GuiElement profile="rms_workshopBlock" size="1123px 32px">
+                    <RoundCorner profile="rms_workshopSectionAccent" />
+                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="560px 32px" id="tyreTitle" />
+                    <Text profile="rms_inspectionTyreLegend" position="583px 0px" size="540px 32px" text="$l10n_rms_tyre_legend" />
+                    <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="1107px 1px" />
+                </GuiElement>
+                <RoundCorner profile="rms_inspectionCardSurface" position="0px -38px" size="1123px 254px" />
+                <GuiElement profile="rms_workshopBlock" id="tyrePanel" position="12px -48px" size="1099px 234px" onDraw="onDrawTyres" />
             </GuiElement>
 
-            <!-- Additional observations -->
-            <GuiElement profile="rms_workshopBlock" position="28px -562px" size="1123px 32px">
-                <RoundCorner profile="rms_workshopSectionAccent" />
-                <Text profile="rms_workshopSectionTitle" position="16px 0px" size="1091px 32px" text="$l10n_rms_footcheck_section_additional" />
-                <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="1107px 1px" />
-            </GuiElement>
-            <GuiElement profile="rms_workshopBlock" position="28px -604px" size="1123px 189px">
-                <RoundCorner profile="rms_inspectionCardSurface" size="1123px 189px" />
-                <ScrollingLayout profile="rms_inspectionObservationsLayout" id="additionalScroll" position="24px -15px" size="1051px 159px">
-                    <Text profile="rms_footCheckRemarks" id="remarksText" size="1051px 20px" />
-                </ScrollingLayout>
-                <Text profile="rms_inspectionNoFindingsText" id="noFindingsText" position="24px -15px" size="1075px 159px" text="$l10n_rms_footcheck_no_suspicious_symptoms" />
-                <ThreePartBitmap profile="rms_listScrollTrack" id="additionalSliderBox" position="-24px -15px" size="6px 159px">
-                    <Slider profile="fs25_listSlider" dataElementId="additionalScroll" />
-                </ThreePartBitmap>
-            </GuiElement>
         </GuiElement>
 
         <BoxLayout profile="fs25_dialogButtonBox">

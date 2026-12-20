@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Tryb napędu"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Blokada dyferencjału"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Hamulec postojowy"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (trzymaj: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Rewers wentylatora"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Okno debugowania"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Odłącznik akumulatora"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Warsztaty zamykają o"/>
         <text name="rms_closesAtHour_tooltip" text="Określa godzinę zamknięcia warsztatów: trwające czynności są przerywane i wznawiane przy otwarciu."/>
         <text name="rms_workshopHours_locked" text="To ustawienie wymaga co najmniej jednego warsztatu, który nie jest otwarty 24/7."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres już obsługuje zużycie opon. Usuń go, aby używać zużycia z RMS."/>
         <text name="rms_dealerIgnoresHours_label" text="Dealer czynny dzień i noc"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Określa, czy warsztat sprzedawcy pozostaje otwarty o każdej porze."/>
         <text name="rms_mobileIgnoresHours_label" text="Serwis mobilny dzień i noc"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Odstęp między przeglądami"/>
         <text name="rms_serviceSpacing_tooltip" text="Określa godziny między dwiema wymianami oleju silnikowego w modelu wprowadzonym od 2010 roku lub o nieznanym roku. Starszy model wymaga wymiany częściej:&#10;Od 2000 do 2009: %s&#10;Od 1980 do 1999: %s&#10;Od 1960 do 1979: %s&#10;Przed 1960: %s"/>
         <text name="rms_machineLife_label" text="Długowieczność maszyny"/>
-        <text name="rms_machineLife_tooltip" text="Określa godziny pracy, po których stan maszyny osiąga 0%; im bliżej tej granicy, tym maszyna jest mniej niezawodna i tym bardziej spada jej wartość. Zmiana dotyczy przyszłości: maszyny zachowują swój stan, przeliczana jest tylko ich wartość."/>
+        <text name="rms_machineLife_tooltip" text="Określa godziny pracy, po których stan maszyny osiąga 0%; im bliżej tej granicy, tym maszyna jest mniej niezawodna i tym bardziej spada jej wartość. Trwałość opon i gąsienic zmienia się proporcjonalnie. Zmiana dotyczy przyszłości: maszyny zachowują swój stan, przeliczana jest tylko ich wartość."/>
+        <text name="rms_tyreWearEnabled_label" text="Zużycie opon i gąsienic"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Określa, czy opony i gąsienice zużywają się w polu i na drodze, tracą przyczepność i są wymieniane w warsztacie. Po wyłączeniu zachowują się jak nowe, a ich zużycie pozostaje zapisane."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Określa, czy dym z wydechu odpowiada rzeczywistemu stanowi silnika: czarny przy braku powietrza, niebieski przy spalaniu oleju, biały przy wydostawaniu się niespalonego paliwa, gęstszy pod obciążeniem. Stare maszyny dymią znacznie bardziej niż nowoczesne."/>
         <text name="rms_drivetrainEnabled_label" text="Sterowanie 4WD i blokadą mechanizmu różnicowego"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Remont kapitalny"/>
         <text name="rms_machine_state_bodywork" text="Lakierowanie"/>
         <text name="rms_machine_state_remap" text="Chiptuning silnika"/>
+        <text name="rms_machine_state_tyres" text="Opony i gąsienice"/>
         <text name="rms_machine_state_overdue" text="Zaległa"/>
         <text name="rms_machine_state_up_to_date" text="Na bieżąco"/>
         <text name="rms_machine_state_bad" text="Zły"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Na razie nie można rozpocząć tej pracy."/>
         <text name="rms_fluid_service_consumption_failed" text="Nie udało się pobrać płynów: praca została anulowana."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Sprawdź (przytrzymaj)"/>
+        <text name="rms_footcheck_run_start" text="Sprawdź"/>
         <text name="rms_footcheck_run_progress" text="Wykonywanie kontroli"/>
         <text name="rms_footcheck_run_cancelled" text="Kontrola anulowana"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Wyłącz silnik przed rozpoczęciem kontroli"/>
-        <text name="rms_footcheck_dialog_title" text="Kontrola przed rozpoczęciem pracy"/>
+        <text name="rms_footcheck_dialog_title" text="Kontrola przed użyciem"/>
         <text name="rms_footcheck_section_fluids" text="Poziomy"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Czyszczenie i smarowanie"/>
-        <text name="rms_footcheck_section_additional" text="Uwagi"/>
         <text name="rms_footcheck_verdict_ok_title" text="Gotowa do pracy"/>
         <text name="rms_footcheck_verdict_ok_message" text="Nic do zgłoszenia, maszyna może wyjechać."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Nic do zgłoszenia, można zaczynać pracę."/>
         <text name="rms_footcheck_verdict_watch_title" text="Do obserwacji"/>
         <text name="rms_footcheck_verdict_watch_message" text="Maszyna może pracować, ale dziś zajmij się wskazanymi punktami."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Można pracować, ale dziś zajmij się wskazanymi punktami."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Maszyna może pracować. Warsztat wymienia filtr powietrza od przeglądu %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Nie używać"/>
         <text name="rms_footcheck_verdict_stop_message" text="Nie pracuj tą maszyną, dopóki nie zajmiesz się wskazanymi punktami."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Wymiana spóźniona"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Wymiana mocno spóźniona"/>
         <text name="rms_footcheck_status_replacement_due" text="Do wymiany"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Zużyte"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Spękane"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Gładkie"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Trochę płynu chłodzącego sączy się ze złączy układu, a jego poziom zaczyna spadać."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Płyn chłodzący kapie ze złączy układu, a jego poziom spada."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Płyn chłodzący cieknie ze złączy układu, a jego poziom szybko spada."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Płyn chłodzący leje się ze złączy układu. Jego poziom gwałtownie spada i grozi przegrzanie."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Poziom płynu chłodzącego spada bez widocznego wycieku: płyn ucieka do cylindra przez pękniętą tuleję."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Poziom płynu chłodzącego szybko spada bez widocznego wycieku: płyn ucieka do cylindra przez pękniętą tuleję."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Poziom płynu chłodzącego gwałtownie spada bez widocznego wycieku: płyn ucieka do cylindra przez pękniętą tuleję. Grozi przegrzanie."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Płyn chłodzący kapie z pękniętej głowicy, a jego poziom spada."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Płyn chłodzący cieknie z pękniętej głowicy, a jego poziom szybko spada."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Płyn chłodzący leje się z pękniętej głowicy. Jego poziom gwałtownie spada i grozi przegrzanie."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Filtr powietrza jest pełen kurzu."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Filtr powietrza jest zbyt zapchany: przedmuchanie już nie wystarcza. Warsztat wymienia go od obsługi %s."/>
         <text name="rms_footcheck_hint_unidentified" text="Jedna awaria jest jeszcze nierozpoznana: przegląd lub obsługa techniczna w warsztacie pokaże, jaka."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Alternator się przegrzał: niektóre jego złącza zbrązowiały."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Alternator i jego przewody są miejscami spalone."/>
         <text name="rms_footcheck_hint_grease_due" text="Smarowniczki do nasmarowania: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: zatarte od postoju, przed pracą nasmaruj heder."/>
+        <text name="rms_footcheck_hint_worn_out" text="Całkowite zużycie: potrzebna naprawa w warsztacie."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Trochę oleju sączy się wokół przekładni."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Olej kapie pod przekładnią."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Olej cieknie z przekładni."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Olej leje się z przekładni i tworzy kałużę pod maszyną."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Krzyżak wału przedniego mostu ma trochę luzu."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Krzyżak wału przedniego mostu ma luz."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Krzyżak wału przedniego mostu ma duży luz."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Krzyżak wału przedniego mostu jest złamany."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Łożysko mostu ma trochę luzu."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Łożysko mostu ma luz."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="W oleju mostu są odłamki łożyska."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Łożysko mostu puściło i uszkodziło zęby pary stożkowej."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Trochę oleju sączy się przy wyjściu WOM."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olej kapie przy wyjściu WOM."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olej cieknie przy wyjściu WOM."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olej mocno cieknie przy wyjściu WOM."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Tarcze sprzęgła WOM zaczynają się kleić."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Tarcze sprzęgła WOM kleją się coraz bardziej."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="W próbie maszyna lekko ściąga na bok przy hamowaniu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Pedał hamulca wpada trochę głębiej niż zwykle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="W próbie maszyna wyraźnie ściąga na bok przy hamowaniu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Pedał hamulca jest miękki i wpada za głęboko."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="W próbie maszyna mocno ściąga na bok przy hamowaniu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Pedał hamulca wpada prawie do podłogi."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="W próbie maszyna stale mocno ściąga na bok przy hamowaniu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Pedał hamulca wpada do podłogi bez oporu."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Przyczepa dostaje trochę mniej siły hamowania niż maszyna."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Przyczepa dostaje najwyżej połowę siły hamowania."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Przyczepa dostaje coraz mniej siły hamowania."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Przyczepa nie dostaje już siły hamowania."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Sworzeń zwrotnicy koła skrętnego ma trochę luzu."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Sworzeń zwrotnicy koła skrętnego ma luz."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Sworzeń zwrotnicy koła skrętnego ma duży luz."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Sworzeń zwrotnicy koła skrętnego jest do wymiany."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Koła reagują na kierownicę z lekkim opóźnieniem."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Koła reagują na kierownicę z opóźnieniem."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Koła źle reagują na kierownicę."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Koła bardzo źle reagują na kierownicę."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Przy prosto trzymanej kierownicy maszyna lekko ściąga na bok."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Przy prosto trzymanej kierownicy maszyna wyraźnie ściąga na bok."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Przy prosto trzymanej kierownicy maszyna mocno ściąga na bok."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Przy próbie układu kierowniczego jedno koło lata swobodnie albo przegub łamany ma luz: siłownik skrętu już nie trzyma."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Tłoczysko siłownika skrętu jest trochę zaolejone."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olej kapie z tłoczyska siłownika skrętu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olej cieknie po tłoczysku siłownika skrętu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Olej leje się strumieniem po tłoczysku siłownika skrętu."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Rolka lub koło napinające obraca się trochę ciężko."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Rolka lub koło napinające obraca się ciężko."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Rolka lub koło napinające obraca się bardzo ciężko."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Rolka lub koło napinające się zatarło i blokuje gąsienicę."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Gąsienica jest trochę luźna."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Gąsienica jest luźna i zwisa między rolkami."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Gąsienica zwisa bardzo nisko i ledwo się trzyma."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Sworznie ładowacza mają trochę luzu."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Sworznie ładowacza mają luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Sworznie ładowacza mają duży luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Sworznie ładowacza są do wymiany."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Sworznie masztu mają trochę luzu."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Sworznie masztu mają luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Sworznie masztu mają duży luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Sworznie masztu są do wymiany."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Sworznie wysięgnika mają trochę luzu."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Sworznie wysięgnika mają luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Sworznie wysięgnika mają duży luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Sworznie wysięgnika są do wymiany."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Sworznie ramienia frezującego mają trochę luzu."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Sworznie ramienia frezującego mają luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Sworznie ramienia frezującego mają duży luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Sworznie ramienia frezującego są do wymiany."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Sworznie ramienia lemiesza mają trochę luzu."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Sworznie ramienia lemiesza mają luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Sworznie ramienia lemiesza mają duży luz."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Sworznie ramienia lemiesza są do wymiany."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Amortyzator kabiny jest trochę zaolejony."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Amortyzator kabiny kapie."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Olej cieknie z amortyzatora kabiny."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Z amortyzatora kabiny wyciekł cały olej."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbosprężarka i jej przewody są tłuste od oleju."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbosprężarka jest pokryta olejem i sadzą."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Trochę płynu chłodzącego sączy się przez pęknięcie zbiornika wyrównawczego."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Płyn chłodzący kapie z pęknięcia zbiornika wyrównawczego."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Płyn chłodzący cieknie z pęknięcia zbiornika wyrównawczego."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Płyn chłodzący leje się z pęknięcia zbiornika wyrównawczego."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Pompa wody się zatarła i sączy się z niej płyn chłodzący."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Tłoczysko siłownika hydraulicznego jest trochę zaolejone."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Olej kapie z tłoczyska siłownika hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Olej cieknie z tłoczyska siłownika hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Olej leje się strumieniem z tłoczyska siłownika hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Szybkozłącze hydrauliczne jest trochę zaolejone."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Olej kapie z szybkozłącza hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Olej cieknie z szybkozłącza hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Olej leje się strumieniem z szybkozłącza hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Chłodnica oleju hydraulicznego jest trochę zaolejona."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Olej kapie z chłodnicy oleju hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Olej cieknie z chłodnicy oleju hydraulicznego."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Olej leje się strumieniem z chłodnicy oleju hydraulicznego."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Pasek osprzętu jest trochę popękany."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Pasek osprzętu jest mocno popękany i się strzępi."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Pasek osprzętu się zerwał."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Jeden pas napędowy jest trochę popękany."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Jeden pas napędowy jest mocno popękany i się strzępi."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Jeden pas napędowy się zerwał."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Pas napędu hedera jest trochę popękany."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Pas napędu hedera jest mocno popękany i się strzępi."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Pas napędu hedera się zerwał."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Przewód płynu chłodzącego jest mocno zgnieciony."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Przewód płynu chłodzącego jest całkowicie spłaszczony."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Przegub kulowy układu kierowniczego puścił."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Przód maszyny osiadł na zawieszeniu."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Łopatka wentylatora jest złamana."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Przewód paliwowy się odłączył."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Przewód paliwowy jest mocno przyciśnięty."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Przewód paliwowy jest zgnieciony."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Wielowypust wału WOM jest zerwany."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Wał WOM jest złamany."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Krzyżak wału hedera jest złamany."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Noże rozdrabniacza słomy są mocno zużyte."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Niektóre noże rozdrabniacza słomy są złamane."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Noże podstawowe są bardzo tępe."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Jeden nóż podstawowy jest złamany."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Lemiesze wyorujące są mocno zużyte."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Jeden lemiesz wyorujący jest złamany."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Jeden palec turbin czyszczących jest złamany."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Kilka palców turbin czyszczących jest złamanych."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Rura wyrzutowa jest dziurawa."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Rura wyrzutowa jest dziurawa na wylot."/>
+        <text name="rms_footcheck_hint_broken_part" text="Złamana część: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="Poniżej oznaczenia MIN: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Bardzo niski poziom: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Uzupełnij z kanistra lub u dealera."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Wymiana oleju przekładniowego jest spóźniona: stary olej szybciej zużywa wszystko, co smaruje. Robi ją obsługa zalecana w warsztacie, razem z filtrem."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Wymiana oleju hydraulicznego jest spóźniona: stary olej szybciej zużywa układ. Robi ją obsługa zalecana w warsztacie, razem z filtrem."/>
         <text name="rms_footcheck_hint_service_coolant" text="Płyn chłodzący trzeba wymienić: stary szybciej zużywa układ chłodzenia. Wymienia go obsługa zalecana w warsztacie."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: zostało %s mm bieżnika, wymiana przy %s mm."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: guma spękana ze starości, do wymiany."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: całkowicie zużyte, do wymiany."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: wkrótce do wymiany, zostało %s mm bieżnika przy granicy %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Opony jednej osi wymienia się razem."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: szybko się zużywa, ta maszyna dużo jeździ po drogach."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: szybko się zużywa, to koło mocno się ślizga."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: szybko się zużywa, obciążenie przekracza to, na co pozwala rozmiar."/>
         <text name="rms_footcheck_radiator" text="Chłodnica"/>
         <text name="rms_footcheck_air_filter" text="Filtr powietrza"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nic nienormalnego"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Opony"/>
+        <text name="rms_tyre_name_front" text="Opony przednie"/>
+        <text name="rms_tyre_name_rear" text="Opony tylne"/>
+        <text name="rms_tyre_name_support" text="Koła podporowe"/>
+        <text name="rms_track_name" text="Gąsienice"/>
+        <text name="rms_track_name_front" text="Gąsienice przednie"/>
+        <text name="rms_track_name_rear" text="Gąsienice tylne"/>
+        <text name="rms_tyre_order_front" text="Przód"/>
+        <text name="rms_tyre_order_rear" text="Tył"/>
+        <text name="rms_tyre_quote_parts" text="Materiał"/>
+        <text name="rms_tyre_place_front_left" text="Opona przednia lewa"/>
+        <text name="rms_tyre_place_front_right" text="Opona przednia prawa"/>
+        <text name="rms_tyre_place_front_middle" text="Opona przednia"/>
+        <text name="rms_tyre_place_rear_left" text="Opona tylna lewa"/>
+        <text name="rms_tyre_place_rear_right" text="Opona tylna prawa"/>
+        <text name="rms_tyre_place_rear_middle" text="Opona tylna"/>
+        <text name="rms_tyre_place_left" text="Opona lewa"/>
+        <text name="rms_tyre_place_right" text="Opona prawa"/>
+        <text name="rms_tyre_place_middle" text="Opona środkowa"/>
+        <text name="rms_tyre_place_support_left" text="Lewe koło podporowe"/>
+        <text name="rms_tyre_place_support_right" text="Prawe koło podporowe"/>
+        <text name="rms_tyre_place_support_middle" text="Koło podporowe"/>
+        <text name="rms_track_place_front_left" text="Gąsienica przednia lewa"/>
+        <text name="rms_track_place_front_right" text="Gąsienica przednia prawa"/>
+        <text name="rms_track_place_rear_left" text="Gąsienica tylna lewa"/>
+        <text name="rms_track_place_rear_right" text="Gąsienica tylna prawa"/>
+        <text name="rms_track_place_left" text="Gąsienica lewa"/>
+        <text name="rms_track_place_right" text="Gąsienica prawa"/>
+        <text name="rms_tyre_axle_left" text="Oś %d, lewa strona"/>
+        <text name="rms_tyre_axle_right" text="Oś %d, prawa strona"/>
+        <text name="rms_tyre_axle_middle" text="Oś %d"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="Dobry stan"/>
+        <text name="rms_tyre_hours_left" text="jeszcze około %d h"/>
+        <text name="rms_tyre_hours_last" text="jeszcze poniżej godziny"/>
+        <text name="rms_tyre_cause_road" text="zużyta głównie na drodze"/>
+        <text name="rms_tyre_cause_slip" text="zużyta głównie poślizgiem"/>
+        <text name="rms_tyre_cause_load" text="zużyta głównie przeciążeniem"/>
+        <text name="rms_tyre_cause_age" text="za stara guma"/>
+        <text name="rms_tyre_cause_hours" text="normalne zużycie"/>
+        <text name="rms_tyre_effect_none" text="Trzyma jak nowa."/>
+        <text name="rms_tyre_effect_due" text="Jeszcze trzyma, ale już niedługo."/>
+        <text name="rms_tyre_effect_less" text="Słabiej trzyma na polu."/>
+        <text name="rms_tyre_effect_half" text="Na polu trzyma już tylko w połowie."/>
+        <text name="rms_tyre_effect_cracked" text="Guma popękała ze starości."/>
+        <text name="rms_tyre_legend" text="Biała linia: wysokość do wymiany"/>
+        <text name="rms_tyre_side_left" text="Lewa"/>
+        <text name="rms_tyre_side_right" text="Prawa"/>
+        <text name="rms_tyre_refit_note" text="Na zielono: nowy bieżnik. Opony jednej osi wymienia się razem."/>
+        <text name="rms_tyre_refit_gain" text="Nowy bieżnik przywraca przyczepność na polu, a maszyna jest więcej warta."/>
+        <text name="rms_tyre_refit_action" text="Wymień opony"/>
+        <text name="rms_tyre_order_all" text="Wszystkie osie"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Panel mechaniczny"/>
         <text name="rms_page_section_active" text="Park maszyn"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Ładowanie przerwane. %s"/>
         <text name="rms_charger_status" text="Stan"/>
         <text name="rms_charger_battery" text="Akumulator"/>
-        <text name="rms_charger_voltage" text="Napięcie"/>
-        <text name="rms_charger_current" text="Prąd ładowania"/>
         <text name="rms_charger_consumers" text="Wyłącz światła i akcesoria."/>
         <text name="rms_charger_error_unavailable" text="Maszyny nie ma lub nie jest obsługiwana."/>
         <text name="rms_charger_error_access" text="Ta maszyna należy do innego gospodarstwa."/>

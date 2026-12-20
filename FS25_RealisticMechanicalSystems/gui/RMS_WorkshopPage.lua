@@ -32,7 +32,7 @@ function RMS_WorkshopPage:getFocusEntry()
     return nil
 end
 
----Button the page puts in the bar in place of the shortcuts
+---Button the page puts in the bar
 -- @return string? text text of the button, nil for none
 -- @return boolean isDisabled true when the button is disabled
 function RMS_WorkshopPage:getAction()

@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Hajtásmód"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Differenciálzár"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Rögzítőfék"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (tartsd: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Ventilátor irányváltás"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Hibakeresési ablak"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Akkumulátor-főkapcsoló"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="A műhelyek zárnak"/>
         <text name="rms_closesAtHour_tooltip" text="Meghatározza a műhelyek zárási óráját: a folyamatban lévő eljárások ekkor leállnak, és nyitáskor folytatódnak."/>
         <text name="rms_workshopHours_locked" text="Ehhez a beállításhoz legalább egy olyan műhely kell, amely nincs éjjel-nappal nyitva."/>
+        <text name="rms_tyreWear_locked" text="A Use Up Your Tyres már kezeli a gumik kopását. Távolítsd el, ha az RMS kopását szeretnéd használni."/>
         <text name="rms_dealerIgnoresHours_label" text="Márkakereskedő éjjel-nappal nyitva"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Meghatározza, hogy a kereskedő műhelye bármely órában nyitva legyen-e."/>
         <text name="rms_mobileIgnoresHours_label" text="Kiszálló szerviz éjjel-nappal"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Karbantartások távolsága"/>
         <text name="rms_serviceSpacing_tooltip" text="Meghatározza a két motorolajcsere közötti órákat a 2010-ben vagy később bevezetett, illetve ismeretlen évű modelleknél. A régebbi modellek gyakrabban kapnak olajcserét:&#10;2000 és 2009 között: %s&#10;1980 és 1999 között: %s&#10;1960 és 1979 között: %s&#10;1960 előtt: %s"/>
         <text name="rms_machineLife_label" text="Egy gép élettartama"/>
-        <text name="rms_machineLife_tooltip" text="Meghatározza, hány üzemóra után éri el egy gép állapota a 0%-ot; minél közelebb jár hozzá, annál kevésbé megbízható, és annál jobban csökken az értéke. A változás onnantól érvényes: a gépek megtartják állapotukat, csak az értéküket számolja újra."/>
+        <text name="rms_machineLife_tooltip" text="Meghatározza, hány üzemóra után éri el egy gép állapota a 0%-ot; minél közelebb jár hozzá, annál kevésbé megbízható, és annál jobban csökken az értéke. A gumik és a lánctalpak élettartama ezzel arányos. A változás onnantól érvényes: a gépek megtartják állapotukat, csak az értéküket számolja újra."/>
+        <text name="rms_tyreWearEnabled_label" text="Gumik és lánctalpak kopása"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Meghatározza, hogy a gumiabroncsok és a lánctalpak kopnak-e a földön és az úton, veszítenek-e a tapadásukból, és a műhelyben cserélendők-e. Kikapcsolva újként viselkednek, kopásuk pedig megőrződik."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Meghatározza, hogy a kipufogófüst kövesse-e a motor valós állapotát: levegőhiánynál fekete, olajégetésnél kék, elégetlen üzemanyagnál fehér, terhelés alatt sűrűbb. A régi gépek sokkal jobban füstölnek a moderneknél."/>
         <text name="rms_drivetrainEnabled_label" text="Az összkerékhajtás és a differenciálzár kezelése"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Nagyjavítás"/>
         <text name="rms_machine_state_bodywork" text="Fényezés"/>
         <text name="rms_machine_state_remap" text="Motoroptimalizálás"/>
+        <text name="rms_machine_state_tyres" text="Gumik és lánctalpak"/>
         <text name="rms_machine_state_overdue" text="Lejárt"/>
         <text name="rms_machine_state_up_to_date" text="Naprakész"/>
         <text name="rms_machine_state_bad" text="Rossz"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="A munka egyelőre nem kezdhető el."/>
         <text name="rms_fluid_service_consumption_failed" text="A folyadékokat nem sikerült elvenni: a munka elmarad."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Ellenőrzés (tartsd)"/>
+        <text name="rms_footcheck_run_start" text="Ellenőrzés"/>
         <text name="rms_footcheck_run_progress" text="Ellenőrzés folyamatban"/>
         <text name="rms_footcheck_run_cancelled" text="Ellenőrzés megszakítva"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Ellenőrzés előtt állítsd le a motort"/>
-        <text name="rms_footcheck_dialog_title" text="Műszak előtti ellenőrzés"/>
+        <text name="rms_footcheck_dialog_title" text="Használat előtti ellenőrzés"/>
         <text name="rms_footcheck_section_fluids" text="Szintek"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Tisztítás és kenés"/>
-        <text name="rms_footcheck_section_additional" text="Megjegyzések"/>
         <text name="rms_footcheck_verdict_ok_title" text="Munkára kész"/>
         <text name="rms_footcheck_verdict_ok_message" text="Nincs észrevétel, a gép indulhat."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Nincs észrevétel, kezdődhet a munka."/>
         <text name="rms_footcheck_verdict_watch_title" text="Figyelni kell"/>
         <text name="rms_footcheck_verdict_watch_message" text="A gép dolgozhat, de a jelzett pontokat még ma intézd el."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Lehet vele dolgozni, de a jelzett pontokat még ma intézd el."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="A gép dolgozhat. A műhely a(z) %s karbantartástól kezdve cseréli a légszűrőt."/>
         <text name="rms_footcheck_verdict_stop_title" text="Ne használd"/>
         <text name="rms_footcheck_verdict_stop_message" text="Ne dolgoztasd a gépet, amíg a jelzett pontokat el nem intézted."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Csere késésben"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Csere nagy késésben"/>
         <text name="rms_footcheck_status_replacement_due" text="Csere szükséges"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Kopott"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Repedezett"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Sima"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="A kör csatlakozásainál kevés hűtőfolyadék szivárog, és a szintje kezd csökkenni."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="A kör csatlakozásainál csöpög a hűtőfolyadék, és a szintje csökken."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="A kör csatlakozásainál folyik a hűtőfolyadék, és a szintje gyorsan csökken."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="A kör csatlakozásainál ömlik a hűtőfolyadék. A szintje zuhan, és túlmelegedés fenyeget."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="A hűtőfolyadék szintje látható szivárgás nélkül csökken: egy repedt perselyen át egy hengerbe jut."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="A hűtőfolyadék szintje látható szivárgás nélkül gyorsan csökken: egy repedt perselyen át egy hengerbe jut."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="A hűtőfolyadék szintje látható szivárgás nélkül zuhan: egy repedt perselyen át egy hengerbe jut. Túlmelegedés fenyeget."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="A repedt hengerfejből csöpög a hűtőfolyadék, és a szintje csökken."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="A repedt hengerfejből folyik a hűtőfolyadék, és a szintje gyorsan csökken."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="A repedt hengerfejből ömlik a hűtőfolyadék. A szintje zuhan, és túlmelegedés fenyeget."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="A légszűrő tele van porral."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="A légszűrő túlságosan eltömődött: a kifúvás már nem elég. A műhely a(z) %s karbantartástól kezdve cseréli."/>
         <text name="rms_footcheck_hint_unidentified" text="Egy meghibásodást még azonosítani kell: a műhelyben egy átvizsgálás vagy karbantartás megmutatja, melyik az."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="A generátor túlmelegedett: néhány csatlakozása megbarnult."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="A generátor és a vezetékei helyenként megégtek."/>
         <text name="rms_footcheck_hint_grease_due" text="Kenésre váró zsírzószemek: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: beragadt az állástól, munka előtt zsírozd meg a vágóasztalt."/>
+        <text name="rms_footcheck_hint_worn_out" text="Teljesen elkopott: javíttasd meg a műhelyben."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Kevés olaj szivárog a hajtómű körül."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Olaj csöpög a hajtómű alatt."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Olaj folyik a hajtóműből."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Ömlik az olaj a hajtóműből, és tócsában áll a gép alatt."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Az elsőhíd-hajtótengely egyik kardánkeresztje kicsit lötyög."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Az elsőhíd-hajtótengely egyik kardánkeresztje lötyög."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Az elsőhíd-hajtótengely egyik kardánkeresztje nagyon lötyög."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Az elsőhíd-hajtótengely egyik kardánkeresztje eltört."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Az egyik hídcsapágy kicsit lötyög."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Az egyik hídcsapágy lötyög."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Az egyik híd olajában csapágyszilánkok vannak."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Tönkrement egy hídcsapágy, és megrongálta a kúpfogaskerekek fogait."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Kevés olaj szivárog a TLT kimeneténél."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olaj csöpög a TLT kimeneténél."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olaj folyik a TLT kimeneténél."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Erősen folyik az olaj a TLT kimeneténél."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="A TLT-kuplung tárcsái kezdenek összetapadni."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="A TLT-kuplung tárcsái egyre jobban összetapadnak."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="A próbán a gép fékezéskor kicsit félrehúz."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="A fékpedál kicsit mélyebbre megy a szokásosnál."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="A próbán a gép fékezéskor érezhetően félrehúz."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="A fékpedál puha, és túl mélyre megy."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="A próbán a gép fékezéskor erősen félrehúz."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="A fékpedál majdnem a padlóig megy."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="A próbán a gép fékezéskor mindig erősen félrehúz."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="A fékpedál ellenállás nélkül a padlóig megy."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="A pótkocsi kicsit gyengébben fékez, mint a gép."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="A pótkocsi legfeljebb a fékerő felét kapja."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="A pótkocsi egyre kevesebb fékerőt kap."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="A pótkocsi már egyáltalán nem kap fékerőt."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Egy kormányzott kerék függőcsapszege kicsit lötyög."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Egy kormányzott kerék függőcsapszege lötyög."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Egy kormányzott kerék függőcsapszege nagyon lötyög."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Egy kormányzott kerék függőcsapszege teljesen elkopott."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="A kerekek kis késéssel követik a kormányt."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="A kerekek késéssel követik a kormányt."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="A kerekek rosszul követik a kormányt."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="A kerekek nagyon rosszul követik a kormányt."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Egyenesen tartott kormánynál a gép kicsit félrehúz."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Egyenesen tartott kormánynál a gép érezhetően félrehúz."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Egyenesen tartott kormánynál a gép erősen félrehúz."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="A kormányzás próbájakor egy kerék szabadon lötyög, vagy a csukló kotyog: a kormányhenger már nem tart."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="A kormányhenger rúdja kicsit olajos."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olaj csöpög a kormányhenger rúdjáról."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olaj folyik a kormányhenger rúdjánál."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Ömlik az olaj a kormányhenger rúdjánál."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Egy futógörgő vagy vezetőkerék kicsit nehezen forog."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Egy futógörgő vagy vezetőkerék nehezen forog."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Egy futógörgő vagy vezetőkerék nagyon nehezen forog."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Egy futógörgő vagy vezetőkerék megszorult, és megállítja a lánctalpat."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Az egyik lánctalp kicsit laza."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Az egyik lánctalp laza, és belóg a görgők közé."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Az egyik lánctalp nagyon belóg, és alig marad a helyén."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="A rakodó csapjai kicsit lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="A rakodó csapjai lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="A rakodó csapjai nagyon lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="A rakodó csapjai teljesen elkoptak."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Az oszlop csapjai kicsit lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Az oszlop csapjai lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Az oszlop csapjai nagyon lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Az oszlop csapjai teljesen elkoptak."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="A daru csapjai kicsit lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="A daru csapjai lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="A daru csapjai nagyon lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="A daru csapjai teljesen elkoptak."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="A silómarókar csapjai kicsit lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="A silómarókar csapjai lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="A silómarókar csapjai nagyon lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="A silómarókar csapjai teljesen elkoptak."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="A tolólapkar csapjai kicsit lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="A tolólapkar csapjai lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="A tolólapkar csapjai nagyon lötyögnek."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="A tolólapkar csapjai teljesen elkoptak."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="A fülke egyik lengéscsillapítója kicsit olajos."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="A fülke egyik lengéscsillapítója csöpög."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Olaj folyik a fülke egyik lengéscsillapítójából."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="A fülke egyik lengéscsillapítójából az összes olaj kifolyt."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="A turbó és a csövei olajosak."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="A turbót olaj és korom borítja."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="A kiegyenlítőtartály repedésén kevés hűtőfolyadék szivárog."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="A kiegyenlítőtartály repedéséből csöpög a hűtőfolyadék."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="A kiegyenlítőtartály repedéséből folyik a hűtőfolyadék."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="A kiegyenlítőtartály repedéséből ömlik a hűtőfolyadék."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="A vízszivattyú megszorult, és hűtőfolyadék szivárog belőle."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Az egyik hidraulikahenger rúdja kicsit olajos."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Olaj csöpög az egyik hidraulikahenger rúdjánál."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Olaj folyik az egyik hidraulikahenger rúdjánál."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Ömlik az olaj az egyik hidraulikahenger rúdjánál."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Az egyik hidraulikus gyorscsatlakozó kicsit olajos."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Olaj csöpög az egyik hidraulikus gyorscsatlakozónál."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Olaj folyik az egyik hidraulikus gyorscsatlakozónál."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Ömlik az olaj az egyik hidraulikus gyorscsatlakozónál."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="A hidraulikaolaj-hűtő kicsit olajos."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Olaj csöpög a hidraulikaolaj-hűtőnél."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Olaj folyik a hidraulikaolaj-hűtőnél."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Ömlik az olaj a hidraulikaolaj-hűtőnél."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="A segédberendezés-szíj kicsit repedezett."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="A segédberendezés-szíj nagyon repedezett és foszlik."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="A segédberendezés-szíj elszakadt."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Az egyik hajtószíj kicsit repedezett."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Az egyik hajtószíj nagyon repedezett és foszlik."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Az egyik hajtószíj elszakadt."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="A vágóasztal hajtószíja kicsit repedezett."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="A vágóasztal hajtószíja nagyon repedezett és foszlik."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="A vágóasztal hajtószíja elszakadt."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Egy hűtőfolyadék-tömlő nagyon összenyomódott."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Egy hűtőfolyadék-tömlő teljesen ellapult."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Eltört egy kormánygömbfej."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="A gép eleje leült a rugózásán."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Eltört egy ventilátorlapát."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Levált egy üzemanyagvezeték."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Egy üzemanyagvezeték nagyon becsípődött."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Egy üzemanyagvezeték összelapult."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Letépődtek a TLT-tengely bordái."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Eltört a TLT-tengely."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Eltört a vágóasztal kardántengelyének egyik keresztcsuklója."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="A szalmaszecskázó kései nagyon kopottak."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="A szalmaszecskázó néhány kése eltört."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Az alapvágó kések nagyon életlenek."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Eltört egy alapvágó kés."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="A kiemelő ekevasak nagyon kopottak."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Eltört egy kiemelő ekevas."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Eltört a tisztítóturbinák egyik foga."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="A tisztítóturbinák több foga eltört."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="A kidobócső lyukas."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="A kidobócső teljesen átlyukadt."/>
+        <text name="rms_footcheck_hint_broken_part" text="Törött alkatrész: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="A MIN jelzés alatt: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Nagyon alacsony szint: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Töltsd után kannából vagy a kereskedőnél."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="A váltóolajcsere késésben van: az elhasznált olaj gyorsabban koptat mindent, amit ken. A műhelyben ajánlott karbantartás elvégzi, a szűrővel együtt."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="A hidraulikaolaj-csere késésben van: az elhasznált olaj gyorsabban koptatja a rendszert. A műhelyben ajánlott karbantartás elvégzi, a szűrővel együtt."/>
         <text name="rms_footcheck_hint_service_coolant" text="A hűtőfolyadékot cserélni kell: az elhasznált folyadék gyorsabban koptatja a hűtőrendszert. A műhelyben ajánlott karbantartás kicseréli."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: %s mm profil maradt, csere %s mm-nél."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: a gumi az idő miatt repedezett, cserélendő."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: teljesen elkopott, cserélendő."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: hamarosan cserélendő, %s mm profil maradt, a határ %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Egy tengely gumijait együtt cserélik."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: gyorsan kopik, ez a gép sokat jár úton."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: gyorsan kopik, ez a kerék sokat csúszik."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: gyorsan kopik, a terhelés több, mint amit a mérete enged."/>
         <text name="rms_footcheck_radiator" text="Hűtő"/>
         <text name="rms_footcheck_air_filter" text="Légszűrő"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Semmi szokatlan"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Gumiabroncsok"/>
+        <text name="rms_tyre_name_front" text="Első gumik"/>
+        <text name="rms_tyre_name_rear" text="Hátsó gumik"/>
+        <text name="rms_tyre_name_support" text="Támasztókerekek"/>
+        <text name="rms_track_name" text="Lánctalpak"/>
+        <text name="rms_track_name_front" text="Első lánctalpak"/>
+        <text name="rms_track_name_rear" text="Hátsó lánctalpak"/>
+        <text name="rms_tyre_order_front" text="Elöl"/>
+        <text name="rms_tyre_order_rear" text="Hátul"/>
+        <text name="rms_tyre_quote_parts" text="Anyag"/>
+        <text name="rms_tyre_place_front_left" text="Bal első gumi"/>
+        <text name="rms_tyre_place_front_right" text="Jobb első gumi"/>
+        <text name="rms_tyre_place_front_middle" text="Első gumi"/>
+        <text name="rms_tyre_place_rear_left" text="Bal hátsó gumi"/>
+        <text name="rms_tyre_place_rear_right" text="Jobb hátsó gumi"/>
+        <text name="rms_tyre_place_rear_middle" text="Hátsó gumi"/>
+        <text name="rms_tyre_place_left" text="Bal gumi"/>
+        <text name="rms_tyre_place_right" text="Jobb gumi"/>
+        <text name="rms_tyre_place_middle" text="Középső gumi"/>
+        <text name="rms_tyre_place_support_left" text="Bal támasztókerék"/>
+        <text name="rms_tyre_place_support_right" text="Jobb támasztókerék"/>
+        <text name="rms_tyre_place_support_middle" text="Támasztókerék"/>
+        <text name="rms_track_place_front_left" text="Bal első lánctalp"/>
+        <text name="rms_track_place_front_right" text="Jobb első lánctalp"/>
+        <text name="rms_track_place_rear_left" text="Bal hátsó lánctalp"/>
+        <text name="rms_track_place_rear_right" text="Jobb hátsó lánctalp"/>
+        <text name="rms_track_place_left" text="Bal lánctalp"/>
+        <text name="rms_track_place_right" text="Jobb lánctalp"/>
+        <text name="rms_tyre_axle_left" text="%d. tengely, bal"/>
+        <text name="rms_tyre_axle_right" text="%d. tengely, jobb"/>
+        <text name="rms_tyre_axle_middle" text="%d. tengely"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="Jó állapot"/>
+        <text name="rms_tyre_hours_left" text="még kb. %d óra"/>
+        <text name="rms_tyre_hours_last" text="még egy óránál kevesebb"/>
+        <text name="rms_tyre_cause_road" text="főleg az úton kopott"/>
+        <text name="rms_tyre_cause_slip" text="főleg a csúszástól kopott"/>
+        <text name="rms_tyre_cause_load" text="főleg a túlterheléstől kopott"/>
+        <text name="rms_tyre_cause_age" text="túl öreg gumi"/>
+        <text name="rms_tyre_cause_hours" text="normál kopás"/>
+        <text name="rms_tyre_effect_none" text="Úgy kapaszkodik, mint az új."/>
+        <text name="rms_tyre_effect_due" text="Még kapaszkodik, de már nem sokáig."/>
+        <text name="rms_tyre_effect_less" text="A földön gyengébben kapaszkodik."/>
+        <text name="rms_tyre_effect_half" text="A földön már csak félig kapaszkodik."/>
+        <text name="rms_tyre_effect_cracked" text="A gumi az évek alatt megrepedezett."/>
+        <text name="rms_tyre_legend" text="Fehér vonal: cseremagasság"/>
+        <text name="rms_tyre_side_left" text="Bal"/>
+        <text name="rms_tyre_side_right" text="Jobb"/>
+        <text name="rms_tyre_refit_note" text="Zölddel: az új profil. Egy tengely gumijait együtt cserélik."/>
+        <text name="rms_tyre_refit_gain" text="Az új profil visszaadja a tapadást a földön, és a gép többet ér eladáskor."/>
+        <text name="rms_tyre_refit_action" text="Gumik cseréje"/>
+        <text name="rms_tyre_order_all" text="Minden tengely"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Gépészeti áttekintés"/>
         <text name="rms_page_section_active" text="Géppark"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Töltés megszakítva. %s"/>
         <text name="rms_charger_status" text="Állapot"/>
         <text name="rms_charger_battery" text="Akkumulátor"/>
-        <text name="rms_charger_voltage" text="Feszültség"/>
-        <text name="rms_charger_current" text="Töltőáram"/>
         <text name="rms_charger_consumers" text="Kapcsold ki a lámpákat és a tartozékokat."/>
         <text name="rms_charger_error_unavailable" text="A gép hiányzik vagy nem támogatott."/>
         <text name="rms_charger_error_access" text="Ez a gép másik gazdasághoz tartozik."/>

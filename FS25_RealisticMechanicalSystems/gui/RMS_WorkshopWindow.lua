@@ -14,8 +14,6 @@ RMS_WorkshopWindow.TAB = {
 
 RMS_WorkshopWindow.REFRESH_DELAY_MS = 5000
 
-local SHORTCUT_SERVICES = { "INSPECTION", "MAINTENANCE", "REPAIR", "OVERHAUL", "REFILL", "BODYWORK", "REMAP" }
-
 ---Resale value quoted here, the dealer paying its direct sale bonus
 -- @param table self workshop dialog
 -- @return float? value resale value, nil when the machine is not owned
@@ -179,19 +177,13 @@ function RMS_WorkshopWindow:setTab(tabIndex)
     self:updateFocusLinks()
 end
 
----Shows the intervention shortcuts, or the action of the page
+---Shows the page keys and the action of the page
 function RMS_WorkshopWindow:updateButtons()
     local actionText, isActionDisabled = self.pages[self.currentTab]:getAction()
     local isRecord = self.workshopKind == nil
-    -- one activate key: the dealer tops up, the tuner remaps elsewhere
-    local offers = { REFILL = not isRecord and RMS_FluidWorkshop.getIsTopUpOffered(self.workshopKind),
-        REMAP = not isRecord and not RMS_FluidWorkshop.getIsTopUpOffered(self.workshopKind) }
     self.abortServiceButton:setVisible(self.state.isInWorkshop)
-    for index, button in ipairs(self.shortcuts) do
-        button:setVisible(actionText == nil and not isRecord and not self.state.isInWorkshop
-            and offers[SHORTCUT_SERVICES[index]] ~= false)
-        button:setDisabled(not self.state.isOpen)
-    end
+    self.nextTabButton:setVisible(not isRecord)
+    self.previousTabButton:setVisible(not isRecord)
     self.pageActionButton:setVisible(actionText ~= nil)
     if actionText ~= nil then
         self.pageActionButton:setText(actionText)
@@ -227,14 +219,22 @@ function RMS_WorkshopWindow:onTabPagingChanged()
     self:setTab(self.tabPaging:getState())
 end
 
----Opens the intervention of a shortcut
--- @param table button shortcut clicked
-function RMS_WorkshopWindow:onClickShortcut(button)
-    for index, shortcut in ipairs(self.shortcuts) do
-        if shortcut == button then
-            self:selectService(RealisticMechanicalSystems.STATUS[SHORTCUT_SERVICES[index]])
-        end
-    end
+---Shows the page a number of tabs away, round the last one
+-- @param table self workshop dialog
+-- @param integer step tabs to move by
+local function turnTab(self, step)
+    self:setTab((self.currentTab - 1 + step) % #self.tabs + 1)
+    FocusManager:setFocus(self.focusEntry)
+end
+
+---
+function RMS_WorkshopWindow:onPageNext()
+    turnTab(self, 1)
+end
+
+---
+function RMS_WorkshopWindow:onPagePrevious()
+    turnTab(self, -1)
 end
 
 ---Opens an intervention on the interventions page

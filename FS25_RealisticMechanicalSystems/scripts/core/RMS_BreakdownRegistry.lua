@@ -807,6 +807,10 @@ local function getIsPtoTurning(vehicle) return vehicle.spec_RealisticMechanicalS
 -- @param table vehicle vehicle
 -- @return boolean isTurning true while it turns
 local function getIsFrontPtoTurning(vehicle) return RMS_Utils.getConnectedPtoData(vehicle, "front").isActive end
+---Tells whether a driveshaft covers the rear PTO
+-- @param table vehicle vehicle
+-- @return boolean isCovered true with one
+local function getIsRearPtoCovered(vehicle) return next(RMS_Utils.getConnectedPtoData(vehicle, "rear").connectedVehicles) ~= nil end
 
 ---Tells whether the lift holds or moves an implement
 -- @param table vehicle vehicle
@@ -923,30 +927,30 @@ local function getBranchTexts(shape, variant, index)
     return texts
 end
 
----Returns the inspection hints of a stage
+---Returns what a stage shows to a check on foot
 -- @param table shape shape of the breakdown
 -- @param integer index stage
--- @param boolean|integer which true for every way, or the way showing it
+-- @param boolean|string|table shown true for the text of each way, the name of a text, or either by way
+-- @param boolean stopsUse true when the machine is not to be used
 -- @return table hints inspection hints
-local function getHints(shape, index, which)
+local function getHints(shape, index, shown, stopsUse)
     local hints = {}
     for slot = 0, shape.branches or 0 do
-        local texts = shape.hints[slot]
-        if texts ~= nil and (which == true or which == slot) then
-            local hint = { additional = string.format("rms_footcheck_hint_%s_stage%d", texts, index), branch = slot > 0 and slot or nil }
-            if shape.variantHints then
-                hint.variantAdditional = {}
-                for variant in pairs(shape.variantParts) do
-                    hint.variantAdditional[variant] = string.format("rms_footcheck_hint_%s_%s_stage%d", texts, variant, index)
-                end
-            end
-            table.insert(hints, hint)
+        local text = shown
+        if type(shown) == "table" then
+            text = shown[slot]
+        end
+        if text == true then
+            text = shape.hints[slot] ~= nil and string.format("%s_stage%d", shape.hints[slot], index)
+        end
+        if text then
+            table.insert(hints, { textKey = "rms_footcheck_hint_" .. text, branch = slot > 0 and slot or nil, stopsUse = stopsUse })
         end
     end
     return hints
 end
 
----Builds a stage, declared {effect..., lamps = {lamp...}, hint, stage overrides}
+---Builds a stage, declared {effect..., lamps = {lamp...}, hint, serviced, stage overrides}
 -- @param string id breakdown
 -- @param table shape shape of the breakdown
 -- @param integer index stage
@@ -978,10 +982,11 @@ local function buildStage(id, shape, index, count, declared)
                 branch = lamp.branch, blinkWhileActive = lamp.blink })
         end
     end
-    -- hint=true for the hint of each way, or the one way showing it
     if declared.hint ~= nil then
-        stage.inspection = getHints(shape, index, declared.hint)
+        stage.inspection = getHints(shape, index, declared.hint, stage.severity == CRITICAL and not shape.remainsUsable)
     end
+    -- true, or the way, a maintenance finds though nothing shows on foot
+    stage.serviced = declared.serviced
     if shape.branches ~= nil and shape.isPartFault then
         stage.branchDescriptions = declared.branchDescriptions or getBranchTexts(shape, nil, index)
     end
@@ -1016,7 +1021,7 @@ local function getPartText(name)
     return "rms_fault_part_" .. name
 end
 
----Adds a breakdown to the registry, def {texts, progress, hints, variantHints, electric, entry fields}
+---Adds a breakdown to the registry, def {texts, progress, hints, remainsUsable, electric, entry fields}
 -- @param string id breakdown
 -- @param table def definition
 -- @param table stages stages as declared
@@ -1039,6 +1044,7 @@ local function defineFault(id, def, stages)
         wearsWhileDriven = def.wearsWhileDriven,
         wearsByCausesOnly = def.wearsByCausesOnly,
         seenBy = def.seenBy,
+        getIsCovered = def.getIsCovered,
         stages = {}
     }
     local shape = {
@@ -1050,7 +1056,7 @@ local function defineFault(id, def, stages)
         variantParts = def.variantParts,
         -- hints[0] names the hint of a part failing a single way
         hints = type(def.hints) == "table" and def.hints or { [0] = def.hints or string.lower(id) },
-        variantHints = def.variantHints
+        remainsUsable = def.remainsUsable
     }
     for index, declared in ipairs(stages) do
         entry.stages[index] = buildStage(id, shape, index, #stages, declared)
@@ -1253,12 +1259,12 @@ defineFault("GLOW_PLUG_FAILURE", {
 defineFault("ALTERNATOR", {
     system = systems.ELECTRICAL, part = "alternator", fitsMachine = getHasEngine,
         causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "DC_MOTOR",
-        branches = 2, progress = 1.1, hints = { [1] = "alternator" }
+        branches = 2, progress = 1.1
 }, {
     { { "ALTERNATOR_HEALTH_CHANGE", -0.2 }, { "ELECTRICAL_LEAKAGE_SYMPTOM", 1, branch = 2 } },
     { { "ALTERNATOR_HEALTH_CHANGE", -0.5 }, { "ELECTRICAL_LEAKAGE_SYMPTOM", 2, branch = 2 } },
-    { { "ALTERNATOR_HEALTH_CHANGE", -0.7 }, { "ELECTRICAL_LEAKAGE_SYMPTOM", 4, branch = 2 }, hint = true },
-    { { "ALTERNATOR_HEALTH_CHANGE", -1.0 }, { "ELECTRICAL_LEAKAGE_SYMPTOM", 8, branch = 2 }, hint = true }
+    { { "ALTERNATOR_HEALTH_CHANGE", -0.7 }, { "ELECTRICAL_LEAKAGE_SYMPTOM", 4, branch = 2 }, serviced = 1 },
+    { { "ALTERNATOR_HEALTH_CHANGE", -1.0 }, { "ELECTRICAL_LEAKAGE_SYMPTOM", 8, branch = 2 }, serviced = 1 }
 })
 
 defineFault("STARTER_FAILURE", {
@@ -1323,10 +1329,10 @@ defineFault("TURBOCHARGER_SHAFT_PLAY", {
         { "EXHAUST_SOOT", 0.4 }, { "EXHAUST_OIL", 0.25 }, lamps = { { db.ENGINE, color.WARNING } } },
     { { "ENGINE_TORQUE_CHANGE", -0.35 }, { "FUEL_CONSUMPTION_CHANGE", 0.2 }, { "ENGINE_STALLS_ODDS", 10.0 },
         { "TURBO_WHISTLE_NOISE_SYMPTOM", 0.6 }, { "EXHAUST_SOOT", 0.65 }, { "EXHAUST_OIL", 0.5 },
-        lamps = { { db.ENGINE, color.CRITICAL } }, hint = true },
+        lamps = { { db.ENGINE, color.CRITICAL } }, serviced = true },
     { { "ENGINE_TORQUE_CHANGE", -0.5 }, { "FUEL_CONSUMPTION_CHANGE", 0.3 }, { "ENGINE_STALLS_ODDS", 10.0 },
         { "EXHAUST_SOOT", 0.9 }, { "EXHAUST_OIL", 0.7 },
-        lamps = { { db.ENGINE, color.CRITICAL }, { db.WARNING, color.CRITICAL } }, hint = true }
+        lamps = { { db.ENGINE, color.CRITICAL }, { db.WARNING, color.CRITICAL } }, serviced = true }
 })
 
 defineFault("OIL_PUMP_WEAR", {
@@ -1381,19 +1387,19 @@ defineFault("PISTON_RINGS", {
 defineFault("CYLINDER_LINERS", {
     system = systems.ENGINE, part = "cylinder_liners", fitsMachine = getHasEngine,
         causes = { primary = { "sf", "cmf", "hmf" }, secondary = { "mlf", "lf" } }, component = "CYLINDER_LINER",
-        branches = 2, progress = 1.4, hints = { [2] = "cylinder_liners" }
+        branches = 2, progress = 1.4
 }, {
     { renews = { "PISTONS", "PISTON_RINGS" } },
     { renews = { "PISTONS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "EXHAUST_OIL", 0.25, branch = 1 }, { "ENGINE_TORQUE_CHANGE", -0.04, branch = 1 },
-        { "COOLANT_LEAK_RATE", 0.08, branch = 2 }, { "PISTON_SLAP_NOISE_SYMPTOM", 0.5, branch = 1 }, hint = true },
+        { "COOLANT_LEAK_RATE", 0.08, branch = 2 }, { "PISTON_SLAP_NOISE_SYMPTOM", 0.5, branch = 1 }, serviced = 2 },
     { renews = { "PISTONS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "EXHAUST_OIL", 0.5, branch = 1 }, { "ENGINE_TORQUE_CHANGE", -0.09, branch = 1 },
         { "COOLANT_LEAK_RATE", 0.25, branch = 2 }, { "EXHAUST_UNBURNT", 0.3, branch = 2 },
-        { "PISTON_SLAP_NOISE_SYMPTOM", 0.8, branch = 1 }, hint = true },
+        { "PISTON_SLAP_NOISE_SYMPTOM", 0.8, branch = 1 }, serviced = 2 },
     { renews = { "PISTONS", "PISTON_RINGS", "CYLINDER_HEAD_GASKET" },
         { "ENGINE_FAILURE_SYMPTOM", 1.0, { stopsWorker = true, starter = true }, branch = 1 },
-        { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, { "EXHAUST_UNBURNT", 0.5, branch = 2 }, hint = true }
+        { "COOLANT_LEAK_RATE", 0.8, branch = 2 }, { "EXHAUST_UNBURNT", 0.5, branch = 2 }, serviced = 2 }
 })
 
 defineFault("INLET_VALVES", {
@@ -1796,9 +1802,9 @@ defineFault("FRONT_AXLE_SHAFT_WEAR", {
         getCanWorsen = getIsRolling, causes = { primary = { "pof", "dwf" }, secondary = { "sf" } },
         component = "COUPLING", progress = 1.2
 }, {
-    { { "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", 0.3 }, hint = true },
-    { { "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", 0.5 }, hint = true },
-    { { "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", 0.8 }, hint = true },
+    { { "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", 0.3 }, serviced = true },
+    { { "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", 0.5 }, serviced = true },
+    { { "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", 0.8 }, serviced = true },
     { { "FOUR_WD_ENGAGE_FAILURE", 1 }, hint = true }
 })
 
@@ -1807,10 +1813,10 @@ defineFault("AXLE_BEARING_WEAR", {
         causes = { primary = { "pof" }, secondary = { "sf", "hfbf" } }, component = "ROLLER_BEARING",
         progress = 1.2
 }, {
-    { { "GEAR_WHINE_NOISE_SYMPTOM", 0.3 }, hint = true },
-    { { "GEAR_WHINE_NOISE_SYMPTOM", 0.5 }, hint = true },
-    { { "GEAR_WHINE_NOISE_SYMPTOM", 0.8 }, hint = true },
-    { { "DRIVE_LOSS_SYMPTOM", 1, { stopsWorker = true } }, hint = true }
+    { { "GEAR_WHINE_NOISE_SYMPTOM", 0.3 }, serviced = true },
+    { { "GEAR_WHINE_NOISE_SYMPTOM", 0.5 }, serviced = true },
+    { { "GEAR_WHINE_NOISE_SYMPTOM", 0.8 }, serviced = true },
+    { { "DRIVE_LOSS_SYMPTOM", 1, { stopsWorker = true } }, serviced = true }
 })
 
 defineFault("DIFF_LOCK_CONTROL_FAILURE", {
@@ -1950,39 +1956,40 @@ defineFault("LOADER_CONTROL_FAILURE", {
 defineFault("HYDRAULIC_CYLINDER_SEAL_WEAR", {
     system = systems.HYDRAULICS, part = "hydraulic_cylinder", fitsMachine = isHydraulicLiftBreakdownApplicable,
         getCanWorsen = getIsLiftWorking, causes = { primary = { "hlf", "of", "vf" }, secondary = { "hfbf" } },
-        component = "O_RING", branches = 2, progress = 0.6
+        component = "O_RING", branches = 2, progress = 0.6, hints = { [2] = "hydraulic_cylinder_leak_rod_seal" }
 }, {
     { { "HYDRAULIC_HOLD_DRIFT_SYMPTOM", 0.01, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 2 },
         description = "rms_fault_hydraulic_cylinder_seal_wear_stage1_description",
-        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage1_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage1_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage1_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage1_description" }, hint = true },
     { { "HYDRAULIC_HOLD_DRIFT_SYMPTOM", 0.03, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 },
         description = "rms_fault_hydraulic_cylinder_seal_wear_stage2_description",
-        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage2_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage2_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage2_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage2_description" }, hint = true },
     { { "HYDRAULIC_HOLD_DRIFT_SYMPTOM", 0.05, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 },
         description = "rms_fault_hydraulic_cylinder_seal_wear_stage3_description",
-        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage3_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage3_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage3_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage3_description" }, hint = true },
     { { "HYDRAULIC_HOLD_DRIFT_SYMPTOM", 1.0, branch = 1 },
         { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 },
         description = "rms_fault_hydraulic_cylinder_seal_wear_stage4_description",
-        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage4_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage4_description" } }
+        branchDescriptions = { "rms_fault_hydraulic_cylinder_seal_wear_stage4_description", "rms_fault_hydraulic_cylinder_seal_wear_branch2_stage4_description" }, hint = true }
 })
 
 defineFault("HYDRAULIC_QUICK_COUPLER_FAILURE", {
     system = systems.HYDRAULICS, part = "hydraulic_quick_couplers",
         fitsMachine = isHydraulicActuatorBreakdownApplicable,
         getCanWorsen = getWearsWhileFlowing("HYDRAULIC_QUICK_COUPLER_FAILURE"),
-        causes = { primary = { "hlf", "vf" }, secondary = {} }, component = "O_RING", branches = 2, progress = 0.8
+        causes = { primary = { "hlf", "vf" }, secondary = {} }, component = "O_RING", branches = 2, progress = 0.8,
+        hints = { [1] = "hydraulic_quick_coupler_leak" }
 }, {
-    { { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM", 1, branch = 2 } },
+    { { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM", 1, branch = 2 }, hint = true },
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM", 1, branch = 2 },
-        branchDescriptions = { "rms_fault_hydraulic_quick_coupler_failure_branch1_stage2_description", "rms_fault_hydraulic_quick_coupler_failure_branch2_stage1_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_quick_coupler_failure_branch1_stage2_description", "rms_fault_hydraulic_quick_coupler_failure_branch2_stage1_description" }, hint = true },
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM", 1, branch = 2 },
-        branchDescriptions = { "rms_fault_hydraulic_quick_coupler_failure_branch1_stage3_description", "rms_fault_hydraulic_quick_coupler_failure_branch2_stage1_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_quick_coupler_failure_branch1_stage3_description", "rms_fault_hydraulic_quick_coupler_failure_branch2_stage1_description" }, hint = true },
     { { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 1 }, { "HYDRAULIC_FUNCTION_BLOCKED_SYMPTOM", 1, branch = 2 },
-        branchDescriptions = { "rms_fault_hydraulic_quick_coupler_failure_branch1_stage4_description", "rms_fault_hydraulic_quick_coupler_failure_branch2_stage1_description" } }
+        branchDescriptions = { "rms_fault_hydraulic_quick_coupler_failure_branch1_stage4_description", "rms_fault_hydraulic_quick_coupler_failure_branch2_stage1_description" }, hint = true }
 })
 
 defineFault("HYDRAULIC_HOSE_EXTERNAL_LEAK", {
@@ -2009,34 +2016,34 @@ defineFault("HYDRAULIC_FILTER_CLOGGING", {
 defineFault("HYDRAULIC_OIL_COOLER_MALFUNCTION", {
     system = systems.HYDRAULICS, part = "hydraulic_oil_cooler", fitsMachine = isHydraulicBreakdownApplicable,
         getCanWorsen = getIsHydraulicsWorking, causes = { primary = { "hof", "sf", "of" }, secondary = { "vf" } },
-        component = "HEAT_EXCHANGER", branches = 2, progress = 0.9
+        component = "HEAT_EXCHANGER", branches = 2, progress = 0.9, hints = { [2] = "hydraulic_oil_cooler_leak" }
 }, {
     { { "HYDRAULIC_HEAT_CHANGE", 0.05, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 2 },
         description = "rms_fault_hydraulic_oil_cooler_malfunction_stage1_description",
-        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage1_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage1_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage1_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage1_description" }, hint = true },
     { { "HYDRAULIC_HEAT_CHANGE", 0.1, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 },
         description = "rms_fault_hydraulic_oil_cooler_malfunction_stage2_description",
-        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage2_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage2_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage2_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage2_description" }, hint = true },
     { { "HYDRAULIC_HEAT_CHANGE", 0.15, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 },
         description = "rms_fault_hydraulic_oil_cooler_malfunction_stage3_description",
-        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage3_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage3_description" } },
+        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage3_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage3_description" }, hint = true },
     { { "HYDRAULIC_HEAT_CHANGE", 0.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 },
         description = "rms_fault_hydraulic_oil_cooler_malfunction_stage4_description",
-        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage4_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage4_description" } }
+        branchDescriptions = { "rms_fault_hydraulic_oil_cooler_malfunction_stage4_description", "rms_fault_hydraulic_oil_cooler_malfunction_branch2_stage4_description" }, hint = true }
 })
 
 defineFault("PTO_CLUTCH_WEAR", {
     system = systems.PTO, part = "pto_clutch", fitsMachine = isPtoBreakdownApplicable, getCanWorsen = getIsPtoTurning,
         causes = { primary = { "plf", "pef" }, secondary = { "sf" } }, component = "FRICTION_CLUTCH", branches = 2,
-        hints = { [2] = "pto_clutch_wear_branch2" }, seenBy = "event"
+        seenBy = "event"
 }, {
     { { "PTO_AUTO_DISENGAGE_ODDS", 40, branch = 1 }, { "PTO_CLUTCH_SLIP_SYMPTOM", 0.2, branch = 1 },
         description = "rms_fault_pto_clutch_wear_stage1_description",
-        lamps = { { db.PTO, color.WARNING, branch = 1 } }, hint = true,
+        lamps = { { db.PTO, color.WARNING, branch = 1 } }, serviced = 2,
         branchDescriptions = { "rms_fault_pto_clutch_wear_stage1_description", "rms_fault_pto_clutch_wear_branch2_stage1_description" } },
     { { "PTO_AUTO_DISENGAGE_ODDS", 20, branch = 1 }, { "PTO_CLUTCH_SLIP_SYMPTOM", 0.4, branch = 1 },
         description = "rms_fault_pto_clutch_wear_stage2_description",
-        lamps = { { db.PTO, color.WARNING, branch = 1 } }, hint = true,
+        lamps = { { db.PTO, color.WARNING, branch = 1 } }, serviced = 2,
         branchDescriptions = { "rms_fault_pto_clutch_wear_stage2_description", "rms_fault_pto_clutch_wear_branch2_stage2_description" } },
     { { "PTO_AUTO_DISENGAGE_ODDS", 10, branch = 1 }, { "PTO_CLUTCH_SLIP_SYMPTOM", 0.6, branch = 1 },
         { "PTO_STUCK_ENGAGED_ODDS", 0.5, branch = 2 },
@@ -2103,11 +2110,12 @@ defineFault("PTO_ENGAGEMENT_SWITCH_FAILURE", {
 defineFault("PTO_OUTPUT_SHAFT_FAILURE", {
     system = systems.PTO, part = "pto_output_shaft", fitsMachine = isPtoBreakdownApplicable,
         causes = { primary = { "plf", "sf", "prf" }, secondary = { "pef" } }, component = "PTO_OUTPUT_SHARED_BUDGET", branches = 2,
-        seenBy = "event"
+        hints = { [1] = "pto_output_shaft_splines", [2] = "pto_output_shaft_broken" },
+        getIsCovered = getIsRearPtoCovered, seenBy = "event"
 }, {
     { { "PTO_FAILURE_SYMPTOM", 1.0, { stopsWorker = true }, branch = 1 }, { "PTO_FAILURE_SYMPTOM", 1.0, { stopsWorker = true }, branch = 2 },
         { "PTO_SPLINES_NOISE_SYMPTOM", 1.0, branch = 1 }, { "PTO_SHAFT_BREAK_NOISE_SYMPTOM", 1.0, branch = 2 },
-        severity = CRITICAL, lamps = { { db.PTO, color.CRITICAL } } }
+        severity = CRITICAL, lamps = { { db.PTO, color.CRITICAL } }, hint = true }
 })
 
 defineFault("PTO_SPEED_SENSOR_FAILURE", {
@@ -2149,16 +2157,16 @@ defineFault("BRAKE_DISC_WEAR", {
 defineFault("BRAKE_CONTROL_FAILURE", {
     system = systems.CHASSIS, part = "brake_control", fitsMachine = isServiceBrakeBreakdownApplicable,
         getCanWorsen = getIsRolling, causes = { primary = { "bmf" }, secondary = {} }, component = "BRAKE_SERVICE_BUDGET",
-        branches = 2, progress = 0.9, hints = { [1] = "brake_control_failure", [2] = "brake_control_failure_soft_pedal" }
+        branches = 2, progress = 0.9
 }, {
-    { { "BRAKE_PULL_SYMPTOM", 0.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.29, branch = 2 }, hint = true },
+    { { "BRAKE_PULL_SYMPTOM", 0.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.29, branch = 2 }, serviced = true },
     { { "BRAKE_PULL_SYMPTOM", 0.5, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.5, branch = 2 },
-        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
+        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, serviced = true },
     { { "BRAKE_PULL_SYMPTOM", 1.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.56, branch = 2 },
-        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true },
+        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, serviced = true },
     { { "BRAKE_PULL_SYMPTOM", 1.2, branch = 1 }, { "BRAKE_FORCE_CHANGE", -0.5, { isSilent = true }, branch = 1 },
         { "BRAKE_FORCE_CHANGE", -1.0, { stopsWorker = true }, branch = 2 },
-        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, hint = true }
+        lamps = { { db.BRAKES, color.CRITICAL, branch = 2 } }, serviced = true }
 })
 
 defineFault("TRAILER_BRAKE_VALVE_FAILURE", {
@@ -2166,10 +2174,10 @@ defineFault("TRAILER_BRAKE_VALVE_FAILURE", {
         getCanWorsen = getIsRolling, causes = { primary = {}, secondary = {} }, component = "TRAILER_BRAKE_VALVE",
         progress = 0.9, seenBy = "measure"
 }, {
-    { { "TRAILER_BRAKE_FAILURE", -0.29 }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -0.5 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -0.56 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true },
-    { { "TRAILER_BRAKE_FAILURE", -1.0 }, lamps = { { db.BRAKES, color.WARNING } }, hint = true }
+    { { "TRAILER_BRAKE_FAILURE", -0.29 }, serviced = true },
+    { { "TRAILER_BRAKE_FAILURE", -0.5 }, lamps = { { db.BRAKES, color.WARNING } }, serviced = true },
+    { { "TRAILER_BRAKE_FAILURE", -0.56 }, lamps = { { db.BRAKES, color.WARNING } }, serviced = true },
+    { { "TRAILER_BRAKE_FAILURE", -1.0 }, lamps = { { db.BRAKES, color.WARNING } }, serviced = true }
 })
 
 defineFault("PARK_BRAKE_MALFUNCTION", {
@@ -2208,7 +2216,7 @@ defineFault("STEERING_LINKAGE_PLAY", {
     { { "STEERING_STATIC_BIAS_SYMPTOM", 0.2 }, { "STEERING_PLAY_SYMPTOM", 0.5 }, { "STEERING_LINKAGE_NOISE_SYMPTOM", 0.3 } },
     { { "STEERING_STATIC_BIAS_SYMPTOM", 0.5 }, { "STEERING_PLAY_SYMPTOM", 1.2 }, { "STEERING_LINKAGE_NOISE_SYMPTOM", 0.5 } },
     { { "STEERING_STATIC_BIAS_SYMPTOM", 1.2 }, { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_LINKAGE_NOISE_SYMPTOM", 0.8 } },
-    { { "STEERING_WHEEL_FREE_SYMPTOM", 1.0, { stopsWorker = true } }, { "STEERING_LINKAGE_NOISE_SYMPTOM", 1.0 } }
+    { { "STEERING_WHEEL_FREE_SYMPTOM", 1.0, { stopsWorker = true } }, { "STEERING_LINKAGE_NOISE_SYMPTOM", 1.0 }, hint = true }
 })
 
 defineFault("STEERING_KNUCKLE_PIVOT_WEAR", {
@@ -2216,10 +2224,10 @@ defineFault("STEERING_KNUCKLE_PIVOT_WEAR", {
         getCanWorsen = getIsRolling, causes = { primary = { "slf", "tif" }, secondary = { "vf", "lubf" } },
         component = "STEERING_COMPONENT_BUDGET", progress = 1.2
 }, {
-    { { "STEERING_PLAY_SYMPTOM", 0.5 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 0.3 }, hint = true },
-    { { "STEERING_PLAY_SYMPTOM", 1.2 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 0.5 }, hint = true },
-    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 0.8 }, hint = true },
-    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 1.0 }, hint = true }
+    { { "STEERING_PLAY_SYMPTOM", 0.5 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 0.3 }, serviced = true },
+    { { "STEERING_PLAY_SYMPTOM", 1.2 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 0.5 }, serviced = true },
+    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 0.8 }, serviced = true },
+    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_KNUCKLE_NOISE_SYMPTOM", 1.0 }, serviced = true }
 })
 
 defineFault("STEERING_ORBITROL_MALFUNCTION", {
@@ -2229,22 +2237,22 @@ defineFault("STEERING_ORBITROL_MALFUNCTION", {
         causes = { primary = { "slf", "tif" }, secondary = { "vf", "lubf" } }, component = "STEERING_COMPONENT_BUDGET",
         progress = 1.2
 }, {
-    { { "STEERING_PLAY_SYMPTOM", 0.5 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 0.3 }, hint = true },
-    { { "STEERING_PLAY_SYMPTOM", 1.2 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 0.5 }, hint = true },
-    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 0.8 }, hint = true },
-    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 1.0 }, hint = true }
+    { { "STEERING_PLAY_SYMPTOM", 0.5 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 0.3 }, serviced = true },
+    { { "STEERING_PLAY_SYMPTOM", 1.2 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 0.5 }, serviced = true },
+    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 0.8 }, serviced = true },
+    { { "STEERING_PLAY_SYMPTOM", 2.5 }, { "STEERING_ORBITROL_NOISE_SYMPTOM", 1.0 }, serviced = true }
 })
 
 defineFault("STEERING_CYLINDER_LEAK", {
     system = systems.CHASSIS, part = "steering_cylinder", fitsMachine = getHasSteeringCylinder,
         getCanWorsen = getIsRolling, causes = { primary = {}, secondary = {} }, component = "STEERING_COMPONENT_BUDGET",
-        branches = 2, progress = 1.2, hints = { [1] = "steering_cylinder_leak", [2] = "steering_cylinder_leak_rod_seal" }
+        branches = 2, progress = 1.2, hints = { [2] = "steering_cylinder_leak_rod_seal" }
 }, {
-    { { "STEERING_STATIC_BIAS_SYMPTOM", 0.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 2 }, hint = true },
-    { { "STEERING_STATIC_BIAS_SYMPTOM", 0.5, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 }, hint = true },
-    { { "STEERING_STATIC_BIAS_SYMPTOM", 1.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 }, hint = true },
+    { { "STEERING_STATIC_BIAS_SYMPTOM", 0.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.02, branch = 2 }, hint = true, serviced = 1 },
+    { { "STEERING_STATIC_BIAS_SYMPTOM", 0.5, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.08, branch = 2 }, hint = true, serviced = 1 },
+    { { "STEERING_STATIC_BIAS_SYMPTOM", 1.2, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.25, branch = 2 }, hint = true, serviced = 1 },
     { { "STEERING_WHEEL_FREE_SYMPTOM", 1.0, { stopsWorker = true }, branch = 1 }, { "HYDRAULIC_FLUID_LEAK_RATE", 0.8, branch = 2 },
-        hint = true }
+        hint = true, serviced = 1 }
 })
 
 defineFault("GUIDANCE_ANGLE_SENSOR_FAILURE", {
@@ -2258,18 +2266,18 @@ defineFault("LOADER_PIVOT_PIN_WEAR", {
     system = systems.CHASSIS, part = "loader_pins_and_bushings", fitsMachine = isFrontLoaderPivotBreakdownApplicable,
         getCanWorsen = getIsRolling, getNameVariant = getLoaderVariant,
         variantParts = { arm = "milling_arm_pins_and_bushings", blade = "blade_arm_pins_and_bushings", boom = "boom_pins_and_bushings", mast = "mast_pins_and_bushings" },
-        causes = { primary = {}, secondary = {} }, component = "PIN", progress = 1.2, variantHints = true
+        causes = { primary = {}, secondary = {} }, component = "PIN", progress = 1.2
 }, {
-    { { "LOADER_PINS_NOISE_SYMPTOM", 0.3 }, hint = true },
-    { { "LOADER_PINS_NOISE_SYMPTOM", 0.5 }, hint = true },
-    { { "LOADER_PINS_NOISE_SYMPTOM", 0.8 }, hint = true },
-    { { "LOADER_PINS_NOISE_SYMPTOM", 1.0 }, hint = true }
+    { { "LOADER_PINS_NOISE_SYMPTOM", 0.3 }, serviced = true },
+    { { "LOADER_PINS_NOISE_SYMPTOM", 0.5 }, serviced = true },
+    { { "LOADER_PINS_NOISE_SYMPTOM", 0.8 }, serviced = true },
+    { { "LOADER_PINS_NOISE_SYMPTOM", 1.0 }, serviced = true }
 })
 
 defineFault("CAB_SUSPENSION_DAMPER_LEAK", {
     system = systems.CHASSIS, part = "cab_suspension", fitsMachine = isCabSuspensionApplicable,
         getCanWorsen = getIsRolling, causes = { primary = { "vf" }, secondary = { "tif" } }, component = "MECHANICAL_SEAL",
-        progress = 1.2
+        progress = 1.2, remainsUsable = true
 }, {
     { { "CAB_DAMPING_CHANGE", -0.3 }, hint = true },
     { { "CAB_DAMPING_CHANGE", -0.55 }, hint = true },
@@ -2289,8 +2297,8 @@ defineFault("FRONT_SUSPENSION_CYLINDER_LEAK", {
         getCanWorsen = getIsRolling, causes = { primary = { "vf" }, secondary = { "tif" } }, component = "MECHANICAL_SEAL",
         progress = 1.2, seenBy = "measure"
 }, {
-    { { "FRONT_SUSPENSION_SETTLED", 1, { whileParked = true } } },
-    { { "FRONT_SUSPENSION_SETTLED", 1 }, lamps = { { db.WARNING, color.WARNING } } }
+    { { "FRONT_SUSPENSION_SETTLED", 1, { whileParked = true } }, hint = true },
+    { { "FRONT_SUSPENSION_SETTLED", 1 }, lamps = { { db.WARNING, color.WARNING } }, hint = "front_suspension_cylinder_leak_stage1" }
 })
 
 defineFault("TRACK_ROLLER_BEARING_WEAR", {
@@ -2298,10 +2306,10 @@ defineFault("TRACK_ROLLER_BEARING_WEAR", {
         getCanWorsen = getIsRolling, causes = { primary = {}, secondary = {} }, component = "ROLLER_BEARING",
         progress = 1.2
 }, {
-    { { "TRACK_ROLLER_NOISE_SYMPTOM", 1.0 }, { "MAX_SPEED_CHANGE", 0.05 }, { "ENGINE_TORQUE_CHANGE", -0.03 }, hint = true },
-    { { "TRACK_ROLLER_NOISE_SYMPTOM", 1.5 }, { "MAX_SPEED_CHANGE", 0.1 }, { "ENGINE_TORQUE_CHANGE", -0.05 }, hint = true },
+    { { "TRACK_ROLLER_NOISE_SYMPTOM", 1.0 }, { "MAX_SPEED_CHANGE", 0.05 }, { "ENGINE_TORQUE_CHANGE", -0.03 }, serviced = true },
+    { { "TRACK_ROLLER_NOISE_SYMPTOM", 1.5 }, { "MAX_SPEED_CHANGE", 0.1 }, { "ENGINE_TORQUE_CHANGE", -0.05 }, serviced = true },
     { { "TRACK_ROLLER_NOISE_SYMPTOM", 2.0 }, { "MAX_SPEED_CHANGE", 0.2 }, { "ENGINE_TORQUE_CHANGE", -0.07 },
-        { "WHEEL_SEIZURE_GRIND_NOISE_SYMPTOM", 0.3 }, hint = true },
+        { "WHEEL_SEIZURE_GRIND_NOISE_SYMPTOM", 0.3 }, serviced = true },
     { { "WHEEL_SEIZURE_GRIND_NOISE_SYMPTOM", 2.5 }, { "WHEEL_SEIZURE_SYMPTOM", 1.0, { stopsWorker = true } },
         hint = true }
 })
@@ -2315,7 +2323,7 @@ defineFault("TRACK_TENSIONER_WEAR", {
     { { "STEERING_STATIC_BIAS_SYMPTOM", 0.5 },
         { "ENGINE_HESITATION_ODDS", 0.3, { amplitude = 0.6, duration = 400, motorLoad = 0.2 } },
         { "ENGINE_TORQUE_CHANGE", -0.05 }, { "TRACK_CLATTER_NOISE_SYMPTOM", 1.5 },
-        { "WHEEL_SEIZURE_GRIND_NOISE_SYMPTOM", 1.0 }, { "MAX_SPEED_CHANGE", 0.06 }, hint = true },
+        { "WHEEL_SEIZURE_GRIND_NOISE_SYMPTOM", 1.0 }, { "MAX_SPEED_CHANGE", 0.06 }, serviced = true },
     { { "STEERING_STATIC_BIAS_SYMPTOM", 1.5 },
         { "ENGINE_HESITATION_ODDS", 0.1, { amplitude = 0.6, duration = 500, motorLoad = 0.2 } },
         { "ENGINE_TORQUE_CHANGE", -0.1 }, { "TRACK_CLATTER_NOISE_SYMPTOM", 2.0 },
@@ -2341,12 +2349,12 @@ defineFault("THERMOSTAT_STICKING", {
 defineFault("COOLANT_HOSE_FAILURE", {
     system = systems.COOLING, part = "coolant_hoses", fitsMachine = always,
         causes = { primary = { "ohf" }, secondary = {} }, component = "HYDRAULIC_GASKET", branches = 2, progress = 0.6,
-        hints = { [1] = "coolant_leak" }
+        hints = { [1] = "coolant_leak", [2] = "coolant_hose_crushed" }
 }, {
     { { "COOLANT_LEAK_RATE", 0.02, branch = 1 }, { "RADIATOR_HEALTH_CHANGE", -0.2, branch = 2 },
-        { "COOLANT_STEAM_NOISE_SYMPTOM", 0.3, branch = 1 }, hint = true },
+        { "COOLANT_STEAM_NOISE_SYMPTOM", 0.3, branch = 1 }, hint = { true } },
     { { "COOLANT_LEAK_RATE", 0.08, branch = 1 }, { "RADIATOR_HEALTH_CHANGE", -0.4, branch = 2 },
-        { "COOLANT_STEAM_NOISE_SYMPTOM", 0.5, branch = 1 }, hint = true },
+        { "COOLANT_STEAM_NOISE_SYMPTOM", 0.5, branch = 1 }, hint = { true } },
     { { "COOLANT_LEAK_RATE", 0.25, branch = 1 }, { "RADIATOR_HEALTH_CHANGE", -0.6, branch = 2 },
         { "COOLANT_STEAM_NOISE_SYMPTOM", 0.8, branch = 1 }, hint = true },
     { { "COOLANT_LEAK_RATE", 0.8, branch = 1 }, { "RADIATOR_HEALTH_CHANGE", -0.85, branch = 2 },
@@ -2356,7 +2364,7 @@ defineFault("COOLANT_HOSE_FAILURE", {
 defineFault("EXPANSION_TANK_FAILURE", {
     system = systems.COOLING, part = "expansion_tank", fitsMachine = always,
         causes = { primary = { "ohf" }, secondary = {} }, component = "HYDRAULIC_GASKET", branches = 2, progress = 0.6,
-        hints = { [1] = "coolant_leak", [2] = "coolant_leak" }
+        hints = { [1] = "expansion_tank_crack", [2] = "coolant_leak" }
 }, {
     { { "COOLANT_LEAK_RATE", 0.02, branch = 1 }, { "COOLANT_LEAK_RATE", 0.02, branch = 2 }, hint = true },
     { { "COOLANT_LEAK_RATE", 0.08, branch = 1 }, { "COOLANT_LEAK_RATE", 0.08, branch = 2 }, hint = true },
@@ -2369,9 +2377,9 @@ defineFault("ACCESSORY_BELT_FAILURE", {
         causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "DRIVE_BELT", progress = 1.1
 }, {
     { { "ALTERNATOR_HEALTH_CHANGE", -0.2 }, { "RADIATOR_HEALTH_CHANGE", -0.2 }, { "BELT_SQUEAL_NOISE_SYMPTOM", 0.3 } },
-    { { "ALTERNATOR_HEALTH_CHANGE", -0.5 }, { "RADIATOR_HEALTH_CHANGE", -0.4 }, { "BELT_SQUEAL_NOISE_SYMPTOM", 0.5 } },
-    { { "ALTERNATOR_HEALTH_CHANGE", -0.7 }, { "RADIATOR_HEALTH_CHANGE", -0.6 }, { "BELT_SQUEAL_NOISE_SYMPTOM", 0.8 } },
-    { { "ALTERNATOR_HEALTH_CHANGE", -1.0 }, { "RADIATOR_HEALTH_CHANGE", -0.85 } }
+    { { "ALTERNATOR_HEALTH_CHANGE", -0.5 }, { "RADIATOR_HEALTH_CHANGE", -0.4 }, { "BELT_SQUEAL_NOISE_SYMPTOM", 0.5 }, hint = true },
+    { { "ALTERNATOR_HEALTH_CHANGE", -0.7 }, { "RADIATOR_HEALTH_CHANGE", -0.6 }, { "BELT_SQUEAL_NOISE_SYMPTOM", 0.8 }, hint = true },
+    { { "ALTERNATOR_HEALTH_CHANGE", -1.0 }, { "RADIATOR_HEALTH_CHANGE", -0.85 }, hint = true }
 })
 
 defineFault("FAN_BLADE_FAILURE", {
@@ -2381,7 +2389,7 @@ defineFault("FAN_BLADE_FAILURE", {
     { { "FAN_CLUTCH_CHANGE", -0.1 }, { "FAN_BLADE_NOISE_SYMPTOM", 0.3 } },
     { { "FAN_CLUTCH_CHANGE", -0.2 }, { "FAN_BLADE_NOISE_SYMPTOM", 0.5 } },
     { { "FAN_CLUTCH_CHANGE", -0.3 }, { "FAN_BLADE_NOISE_SYMPTOM", 0.8 } },
-    { { "FAN_CLUTCH_CHANGE", -0.5 }, { "FAN_BLADE_NOISE_SYMPTOM", 1.0 }, renews = { "RADIATOR_CORE" } }
+    { { "FAN_CLUTCH_CHANGE", -0.5 }, { "FAN_BLADE_NOISE_SYMPTOM", 1.0 }, renews = { "RADIATOR_CORE" }, hint = true }
 })
 
 defineFault("ELECTRIC_COOLING_FAN_FAILURE", {
@@ -2426,10 +2434,11 @@ defineFault("THERMAL_WATER_PUMP", {
     { { "RADIATOR_HEALTH_CHANGE", -0.4, branch = 1 }, { "COOLANT_LEAK_RATE", 0.08, branch = 2 },
         { "WATER_PUMP_BEARING_NOISE_SYMPTOM", 0.5, branch = 3 }, hint = true },
     { { "RADIATOR_HEALTH_CHANGE", -0.6, branch = 1 }, { "COOLANT_LEAK_RATE", 0.25, branch = 2 },
-        { "WATER_PUMP_BEARING_NOISE_SYMPTOM", 0.8, branch = 3 }, { "COOLANT_LEAK_RATE", 0.02, branch = 3 }, hint = true },
+        { "WATER_PUMP_BEARING_NOISE_SYMPTOM", 0.8, branch = 3 }, { "COOLANT_LEAK_RATE", 0.02, branch = 3 },
+        hint = { [2] = true, [3] = "thermal_water_pump_stage1" } },
     { { "RADIATOR_HEALTH_CHANGE", -0.85, branch = 1 }, { "COOLANT_LEAK_RATE", 0.8, branch = 2 },
         { "RADIATOR_HEALTH_CHANGE", -1.0, branch = 3 }, { "BELT_SQUEAL_NOISE_SYMPTOM", 1.0, branch = 3 },
-        { "COOLANT_LEAK_RATE", 0.02, branch = 3 }, hint = true }
+        { "COOLANT_LEAK_RATE", 0.02, branch = 3 }, hint = { [2] = true, [3] = "thermal_water_pump_seized" } }
 })
 
 defineFault("RADIATOR_CORE", {
@@ -2515,7 +2524,8 @@ defineFault("FUEL_FILTER_PLUGGED", {
 
 defineFault("FUEL_LINE_AIR_INTAKE", {
     system = systems.FUEL, part = "fuel_line", fitsMachine = getHasDieselFuelSystem,
-        causes = { primary = {}, secondary = { "sf" } }, component = "O_RING", branches = 2, progress = 0.8
+        causes = { primary = {}, secondary = { "sf" } }, component = "O_RING", branches = 2, progress = 0.8,
+        hints = { [1] = "fuel_line_air_intake", [2] = "fuel_line_pinched" }
 }, {
     { { "ENGINE_HARD_START_CHANGE", 1, branch = 1 }, { "ENGINE_STALLS_ODDS", 40.0, branch = 2 } },
     { { "ENGINE_HESITATION_ODDS", 0.3, { amplitude = 0.6, duration = 300, motorLoad = 0.5 }, branch = 1 },
@@ -2523,9 +2533,9 @@ defineFault("FUEL_LINE_AIR_INTAKE", {
         { "EXHAUST_UNBURNT", 0.2, branch = 1 }, { "ENGINE_STALLS_ODDS", 20.0, branch = 2 } },
     { { "ENGINE_HESITATION_ODDS", 0.2, { amplitude = 0.7, duration = 500, motorLoad = 0.5 }, branch = 1 },
         { "ENGINE_HARD_START_CHANGE", 3, branch = 1 }, { "ENGINE_STALLS_ODDS", 10.0, branch = 1 },
-        { "EXHAUST_UNBURNT", 0.35, branch = 1 }, { "ENGINE_STALLS_ODDS", 10.0, branch = 2 } },
+        { "EXHAUST_UNBURNT", 0.35, branch = 1 }, { "ENGINE_STALLS_ODDS", 10.0, branch = 2 }, hint = { [2] = true } },
     { { "ENGINE_FAILURE_SYMPTOM", 1.0, { stopsWorker = true, starter = true }, branch = 1 },
-        { "ENGINE_FAILURE_SYMPTOM", 1.0, { stopsWorker = true, starter = true }, branch = 2 } }
+        { "ENGINE_FAILURE_SYMPTOM", 1.0, { stopsWorker = true, starter = true }, branch = 2 }, hint = true }
 })
 
 defineFault("MECHANICAL_INJECTION_PUMP_MALFUNCTION", {
@@ -2909,18 +2919,19 @@ local function getHarvestSymptoms(profile)
     return { { grainLoss(0.01) }, { grainLoss(0.02), powerDemand(0.05) }, { grainLoss(0.04), powerDemand(0.10) }, { stop() } }
 end
 
----Adds a harvest organ to the registry, def {part, fitsMachine, component, causes, symptoms, texts, ...}
+---Adds a harvest organ to the registry, def {part, fitsMachine, component, causes, symptoms, texts, shown by stage, ...}
 -- @param string id breakdown
 -- @param table def definition
 local function addHarvestOrgan(id, def)
     local stages = getHarvestSymptoms(def.symptoms)
-    for _, stage in ipairs(def.lamps ~= nil and stages or {}) do
+    for index, stage in ipairs(stages) do
         stage.lamps = def.lamps
+        stage.hint = def.shown ~= nil and def.shown[index] or nil
     end
     defineFault(id, { system = systems.HARVEST, part = def.part, fitsMachine = def.fitsMachine,
         getCanWorsen = def.getCanWorsen or isHarvestRunning, causes = def.causes, component = def.component, texts = def.texts,
         progress = def.progress, wearsWhileDriven = def.wearsWhileDriven, wearsByCausesOnly = def.wearsByCausesOnly,
-        seenBy = def.seenBy }, stages)
+        seenBy = def.seenBy, remainsUsable = def.remainsUsable }, stages)
 end
 
 ---Returns the causes of a harvest organ, harvest effort first
@@ -2933,20 +2944,22 @@ local function causes(primary, secondary)
 end
 
 addHarvestOrgan("HARVEST_DRIVE_BELT_WEAR", { part = "harvest_drive_belts", fitsMachine = isAnyHarvester, component = "DRIVE_BELT",
-    causes = causes({ "hwf" }), symptoms = "drive", texts = "harvest_drive_belt_wear" })
+    causes = causes({ "hwf" }), symptoms = "drive", texts = "harvest_drive_belt_wear",
+    shown = { [2] = true, [3] = true, [4] = true } })
 addHarvestOrgan("HARVEST_DRIVE_BEARING_WEAR", { part = "harvest_drive_bearings", fitsMachine = isAnyHarvester, component = "ROLLER_BEARING",
     causes = causes({ "lubf" }), symptoms = "bearing", texts = "harvest_drive_bearing_wear", progress = 1.2 })
 
 addHarvestOrgan("HEADER_DRIVE_BELT_WEAR", { part = "header_drive_belt", fitsMachine = isHeaderDriveOrgan, component = "DRIVE_BELT",
     causes = { primary = {}, secondary = {} }, symptoms = "belt", texts = "header_drive_belt_wear",
-    getCanWorsen = getIsHeaderTurning, wearsWhileDriven = getIsHeaderTurning })
+    getCanWorsen = getIsHeaderTurning, wearsWhileDriven = getIsHeaderTurning, shown = { [2] = true, [3] = true, [4] = true } })
 addHarvestOrgan("HEADER_SLIP_CLUTCH_WEAR", { part = "header_slip_clutch", fitsMachine = isHeaderDriveOrgan, component = "FRICTION_CLUTCH",
     causes = { primary = { "hdef", "hdlf" }, secondary = {} }, symptoms = "drive", texts = "header_slip_clutch_wear",
     getCanWorsen = getIsHeaderTurning, wearsByCausesOnly = true })
 addHarvestOrgan("HEADER_DRIVE_SHAFT_WEAR", { part = "header_drive_shaft",
     fitsMachine = function(vehicle) return RMS_Utils.getIsSelfPropelledMower(vehicle) or isHeaderDriveOrgan(vehicle) end,
     component = "PTO_OUTPUT_SHARED_BUDGET", causes = { primary = { "hdlf" }, secondary = {} }, symptoms = "driveline",
-    texts = "header_drive_shaft_wear", progress = 1.2, getCanWorsen = getIsHeaderTurning, wearsWhileDriven = getIsHeaderTurning })
+    texts = "header_drive_shaft_wear", progress = 1.2, getCanWorsen = getIsHeaderTurning, wearsWhileDriven = getIsHeaderTurning,
+    shown = { [4] = true } })
 
 addHarvestOrgan("FEEDER_CHAIN_WEAR", { part = "feeder_chain", fitsMachine = isGrainHarvester, component = "FEEDER_CHAIN",
     causes = causes({ "hstf", "lubf" }), symptoms = "feed", texts = "feeder_chain_wear" })
@@ -2963,7 +2976,8 @@ addHarvestOrgan("CLEANING_SIEVE_WEAR", { part = "cleaning_sieves", fitsMachine =
 addHarvestOrgan("GRAIN_ELEVATOR_WEAR", { part = "grain_elevators", fitsMachine = isGrainHarvester, component = "GRAIN_ELEVATOR",
     causes = causes({ "hgf" }, { "lubf" }), symptoms = "flow", texts = "grain_elevator_wear" })
 addHarvestOrgan("STRAW_CHOPPER_WEAR", { part = "straw_chopper", fitsMachine = isStrawChopperOrgan, component = "STRAW_CHOPPER_KNIVES",
-    causes = causes({ "hsf", "hwf" }, { "hstf" }), symptoms = "chopper", texts = "straw_chopper_wear" })
+    causes = causes({ "hsf", "hwf" }, { "hstf" }), symptoms = "chopper", texts = "straw_chopper_wear",
+    shown = { [3] = true, [4] = true }, remainsUsable = true })
 
 addHarvestOrgan("FEED_ROLL_WEAR", { part = "feed_rolls", fitsMachine = isForageHarvester, component = "FEED_ROLLS",
     causes = causes({ "hstf" }), symptoms = "feed", texts = "feed_roll_wear" })
@@ -2995,20 +3009,21 @@ addHarvestOrgan("CROP_PROCESSOR_WEAR", { part = "crop_processor", fitsMachine = 
 addHarvestOrgan("CROP_ACCELERATOR_WEAR", { part = "crop_accelerator", fitsMachine = isForageHarvester, component = "CROP_ACCELERATOR",
     causes = causes({ "hgf" }), symptoms = "blower", texts = "crop_accelerator_wear" })
 addHarvestOrgan("DISCHARGE_SPOUT_WEAR", { part = "discharge_spout", fitsMachine = isForageHarvester, component = "DISCHARGE_SPOUT",
-    causes = causes({ "hgf" }), symptoms = "blower", texts = "discharge_spout_wear" })
+    causes = causes({ "hgf" }), symptoms = "blower", texts = "discharge_spout_wear", shown = { [3] = true, [4] = true } })
 
 addHarvestOrgan("BEET_TOPPER_WEAR", { part = "beet_topper", fitsMachine = isBeetHeadOrgan, component = "STRAW_CHOPPER_KNIVES",
-    causes = causes({ "hstf" }), symptoms = "loss", texts = "harvest_pickup_wear" })
+    causes = causes({ "hstf" }), symptoms = "loss", texts = "harvest_pickup_wear", shown = { [4] = "broken_part" } })
 addHarvestOrgan("LIFTING_SHARE_WEAR", { part = "lifting_shares", fitsMachine = isLiftingShareOrgan, component = "SEPARATION_ELEMENTS",
-    causes = causes({ "hstf" }), symptoms = "shares", texts = "lifting_share_wear" })
+    causes = causes({ "hstf" }), symptoms = "shares", texts = "lifting_share_wear", shown = { [3] = true, [4] = true } })
 addHarvestOrgan("BEET_CLEANING_WEAR", { part = "beet_cleaning", fitsMachine = isBeetHarvester, component = "CONCAVE",
-    causes = causes({ "hstf" }, { "hwf" }), symptoms = "loss", texts = "harvest_cleaning_wear" })
+    causes = causes({ "hstf" }, { "hwf" }), symptoms = "loss", texts = "harvest_cleaning_wear",
+    shown = { [3] = true, [4] = true } })
 addHarvestOrgan("ROOT_ELEVATOR_WEAR", { part = "root_elevator", fitsMachine = isBeetHarvester, component = "FEEDER_CHAIN",
-    causes = causes({ "hstf" }, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear" })
+    causes = causes({ "hstf" }, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear", shown = { [4] = "broken_part" } })
 addHarvestOrgan("HOPPER_FLOOR_WEAR", { part = "hopper_floor", fitsMachine = isRootHarvester, component = "GRAIN_ELEVATOR",
     causes = causes({}, { "lubf" }), symptoms = "flow", texts = "harvest_unloading_wear" })
 addHarvestOrgan("SIEVE_WEB_WEAR", { part = "sieve_webs", fitsMachine = isPotatoHarvester, component = "FEEDER_CHAIN",
-    causes = causes({ "hstf" }, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear" })
+    causes = causes({ "hstf" }, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear", shown = { [4] = "broken_part" } })
 addHarvestOrgan("HAULM_SEPARATOR_WEAR", { part = "haulm_separator", fitsMachine = isPotatoHarvester, component = "CONCAVE",
     causes = causes({ "hstf" }, { "hwf" }), symptoms = "loss", texts = "harvest_cleaning_wear" })
 
@@ -3022,7 +3037,7 @@ addHarvestOrgan("MODULE_BUILDER_WEAR", { part = "module_builder", fitsMachine = 
     causes = causes({}), symptoms = "flow", texts = "harvest_unloading_wear" })
 
 addHarvestOrgan("BASE_CUTTER_WEAR", { part = "base_cutters", fitsMachine = isSugarcaneHarvester, component = "FORAGE_KNIVES",
-    causes = causes({ "hstf" }), symptoms = "basecut", texts = "base_cutter_wear" })
+    causes = causes({ "hstf" }), symptoms = "basecut", texts = "base_cutter_wear", shown = { [3] = true, [4] = true } })
 addHarvestOrgan("CANE_FEED_ROLL_WEAR", { part = "cane_feed_rolls", fitsMachine = isSugarcaneHarvester, component = "FEED_ROLLS",
     causes = causes({ "hstf" }), symptoms = "feed", texts = "feed_roll_wear" })
 addHarvestOrgan("CANE_CHOPPER_WEAR", { part = "cane_chopper", fitsMachine = isSugarcaneHarvester, component = "FORAGE_KNIVES",
@@ -3030,12 +3045,12 @@ addHarvestOrgan("CANE_CHOPPER_WEAR", { part = "cane_chopper", fitsMachine = isSu
 addHarvestOrgan("CANE_EXTRACTOR_WEAR", { part = "cane_extractor", fitsMachine = isSugarcaneHarvester, component = "CROP_ACCELERATOR",
     causes = causes({}), symptoms = "loss", texts = "harvest_cleaning_wear" })
 addHarvestOrgan("CANE_ELEVATOR_WEAR", { part = "cane_elevator", fitsMachine = isSugarcaneHarvester, component = "GRAIN_ELEVATOR",
-    causes = causes({}, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear" })
+    causes = causes({}, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear", shown = { [4] = "broken_part" } })
 
 addHarvestOrgan("SHAKER_WEAR", { part = "shaker", fitsMachine = isGrapeHarvester, component = "THRESHING_BARS",
-    causes = causes({}), symptoms = "loss", texts = "harvest_pickup_wear" })
+    causes = causes({}), symptoms = "loss", texts = "harvest_pickup_wear", shown = { [4] = "broken_part" } })
 addHarvestOrgan("CATCHING_SCALE_WEAR", { part = "catching_scales", fitsMachine = isGrapeHarvester, component = "GRAIN_ELEVATOR",
-    causes = causes({}), symptoms = "loss", texts = "harvest_pickup_wear" })
+    causes = causes({}), symptoms = "loss", texts = "harvest_pickup_wear", shown = { [4] = "broken_part" } })
 addHarvestOrgan("BUCKET_CONVEYOR_WEAR", { part = "bucket_conveyors", fitsMachine = isGrapeHarvester, component = "GRAIN_ELEVATOR",
     causes = causes({}, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear" })
 addHarvestOrgan("CLEANING_FAN_WEAR", { part = "cleaning_fans", fitsMachine = isGrapeHarvester, component = "CLEANING_SIEVES",
@@ -3044,8 +3059,8 @@ addHarvestOrgan("DESTEMMER_WEAR", { part = "destemmer", fitsMachine = isGrapeHar
     causes = causes({}), symptoms = "loss", texts = "harvest_cleaning_wear" })
 
 addHarvestOrgan("VEGETABLE_PICKER_WEAR", { part = "vegetable_picker", fitsMachine = isVegetableHarvester, component = "THRESHING_BARS",
-    causes = causes({}), symptoms = "loss", texts = "harvest_pickup_wear" })
+    causes = causes({}), symptoms = "loss", texts = "harvest_pickup_wear", shown = { [4] = "broken_part" } })
 addHarvestOrgan("VEGETABLE_CLEANING_WEAR", { part = "vegetable_cleaning", fitsMachine = isVegetableHarvester, component = "CLEANING_SIEVES",
     causes = causes({}), symptoms = "loss", texts = "harvest_cleaning_wear" })
 addHarvestOrgan("VEGETABLE_ELEVATOR_WEAR", { part = "vegetable_elevators", fitsMachine = isVegetableHarvester, component = "GRAIN_ELEVATOR",
-    causes = causes({}, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear" })
+    causes = causes({}, { "lubf" }), symptoms = "feed", texts = "harvest_conveyor_wear", shown = { [4] = "broken_part" } })

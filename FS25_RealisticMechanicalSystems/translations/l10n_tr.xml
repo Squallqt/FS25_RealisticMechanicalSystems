@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Çekiş modu"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Diferansiyel kilidi"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Park freni"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (tut: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Fanı ters çevir"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Hata ayıklama penceresi"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Akü şalteri"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Atölyelerin kapandığı saat"/>
         <text name="rms_closesAtHour_tooltip" text="Atölyelerin kapanış saatini belirler: devam eden işlemler durur ve açılışta sürer."/>
         <text name="rms_workshopHours_locked" text="Bu ayar, en az bir atölyenin 7/24 açık olmamasını gerektirir."/>
+        <text name="rms_tyreWear_locked" text="Lastik aşınmasını zaten Use Up Your Tyres yönetiyor. RMS'nin aşınmasını kullanmak için onu kaldırın."/>
         <text name="rms_dealerIgnoresHours_label" text="Bayi gece gündüz açık"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Bayinin atölyesinin her saatte açık kalıp kalmayacağını belirler."/>
         <text name="rms_mobileIgnoresHours_label" text="Gezici servis gece gündüz"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Bakımlar arası süre"/>
         <text name="rms_serviceSpacing_tooltip" text="2010'dan itibaren piyasaya sürülen veya yılı bilinmeyen bir modelde iki motor yağı değişimi arasındaki saati belirler. Daha eski modellerde yağ daha sık değiştirilir:&#10;2000 ile 2009 arası: %s&#10;1980 ile 1999 arası: %s&#10;1960 ile 1979 arası: %s&#10;1960'tan önce: %s"/>
         <text name="rms_machineLife_label" text="Bir makinenin ömrü"/>
-        <text name="rms_machineLife_tooltip" text="Bir makinenin durumunun %0'a ulaştığı çalışma saatini belirler; bu sınıra yaklaştıkça makine daha az güvenilir olur ve değeri düşer. Değişiklik o andan itibaren geçerlidir: makineler durumlarını korur, yalnızca değerleri yeniden hesaplanır."/>
+        <text name="rms_machineLife_tooltip" text="Bir makinenin durumunun %0'a ulaştığı çalışma saatini belirler; bu sınıra yaklaştıkça makine daha az güvenilir olur ve değeri düşer. Lastikler ve paletler de aynı oranda dayanır. Değişiklik o andan itibaren geçerlidir: makineler durumlarını korur, yalnızca değerleri yeniden hesaplanır."/>
+        <text name="rms_tyreWearEnabled_label" text="Lastik ve Palet Aşınması"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Lastiklerin ve paletlerin tarlada ve yolda aşınıp aşınmayacağını, tutunma kaybedip atölyede değiştirilip değiştirilmeyeceğini belirler. Kapalıyken yeni gibi davranırlar ve aşınmaları bellekte kalır."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Egzoz Dumanı"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Egzoz dumanının motorun gerçek durumunu izleyip izlemeyeceğini belirler: hava eksikliğinde siyah, yağ yakarken mavi, yakıt yanmadan çıkarken beyaz, yük altında daha yoğun. Eski makineler modern olanlardan çok daha fazla duman çıkarır."/>
         <text name="rms_drivetrainEnabled_label" text="4WD ve Diferansiyel Kilidi Yönetimi"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Revizyon"/>
         <text name="rms_machine_state_bodywork" text="Boyama"/>
         <text name="rms_machine_state_remap" text="Motor Yazılımı"/>
+        <text name="rms_machine_state_tyres" text="Lastikler ve Paletler"/>
         <text name="rms_machine_state_overdue" text="Vadesi Geçmiş"/>
         <text name="rms_machine_state_up_to_date" text="Güncel"/>
         <text name="rms_machine_state_bad" text="Kötü"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="İşlem şu an başlatılamıyor."/>
         <text name="rms_fluid_service_consumption_failed" text="Sıvılar alınamadı: işlem iptal edildi."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Kontrol et (basılı tut)"/>
+        <text name="rms_footcheck_run_start" text="Kontrol et"/>
         <text name="rms_footcheck_run_progress" text="Kontrol yapılıyor"/>
         <text name="rms_footcheck_run_cancelled" text="Kontrol iptal edildi"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Kontrol için motoru kapat"/>
-        <text name="rms_footcheck_dialog_title" text="Vardiya Öncesi Kontrol"/>
+        <text name="rms_footcheck_dialog_title" text="Kullanım Öncesi Kontrol"/>
         <text name="rms_footcheck_section_fluids" text="Seviyeler"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Temizlik ve Gresleme"/>
-        <text name="rms_footcheck_section_additional" text="Notlar"/>
         <text name="rms_footcheck_verdict_ok_title" text="Çalışmaya Hazır"/>
         <text name="rms_footcheck_verdict_ok_message" text="Bildirilecek bir şey yok, makine çıkabilir."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Bildirilecek bir şey yok, işe başlanabilir."/>
         <text name="rms_footcheck_verdict_watch_title" text="İzlenmeli"/>
         <text name="rms_footcheck_verdict_watch_message" text="Makine çalışabilir, ama belirtilen noktaları bugün hallet."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Çalışılabilir, ama belirtilen noktaları bugün hallet."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Makine çalışabilir. Atölye hava filtresini %s bakımından itibaren değiştirir."/>
         <text name="rms_footcheck_verdict_stop_title" text="Kullanma"/>
         <text name="rms_footcheck_verdict_stop_message" text="Belirtilen noktaları halletmeden makineyi çalıştırma."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Değişim Gecikti"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Değişim Çok Gecikti"/>
         <text name="rms_footcheck_status_replacement_due" text="Değişim Gerekli"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Aşınmış"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Çatlamış"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Düz"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Devrenin bağlantılarından biraz soğutma sıvısı sızıyor ve seviyesi düşmeye başlıyor."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Devrenin bağlantılarından soğutma sıvısı damlıyor ve seviyesi düşüyor."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Devrenin bağlantılarından soğutma sıvısı akıyor ve seviyesi hızla düşüyor."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Devrenin bağlantılarından soğutma sıvısı fışkırıyor. Seviyesi hızla çöküyor ve aşırı ısınma tehdidi var."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Soğutma sıvısı seviyesi görünür bir kaçak olmadan düşüyor: sıvı çatlak bir gömlekten bir silindire geçiyor."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Soğutma sıvısı seviyesi görünür bir kaçak olmadan hızla düşüyor: sıvı çatlak bir gömlekten bir silindire geçiyor."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Soğutma sıvısı seviyesi görünür bir kaçak olmadan hızla çöküyor: sıvı çatlak bir gömlekten bir silindire geçiyor. Aşırı ısınma tehdidi var."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Çatlak silindir kapağından soğutma sıvısı damlıyor ve seviyesi düşüyor."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Çatlak silindir kapağından soğutma sıvısı akıyor ve seviyesi hızla düşüyor."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Çatlak silindir kapağından soğutma sıvısı fışkırıyor. Seviyesi hızla çöküyor ve aşırı ısınma tehdidi var."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Hava filtresi tozla dolu."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Hava filtresi fazla kirli: üflemek artık yetmiyor. Atölye onu %s bakımından itibaren değiştirir."/>
         <text name="rms_footcheck_hint_unidentified" text="Bir arıza henüz tespit edilmedi: atölyede bir muayene veya bakım hangisi olduğunu gösterecek."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Alternatör ısınmış: bazı bağlantıları kahverengileşmiş."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Alternatör ve kabloları yer yer yanmış."/>
         <text name="rms_footcheck_hint_grease_due" text="Greslenecek gresörlük: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: uzun süre durmaktan sıkışmış, işe başlamadan önce tablayı gresle."/>
+        <text name="rms_footcheck_hint_worn_out" text="Tamamen aşınmış: atölyede onarılmalı."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Şanzımanın çevresinden biraz yağ sızıyor."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Şanzımanın altından yağ damlıyor."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Şanzımandan yağ akıyor."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Şanzımandan yağ fışkırıyor ve makinenin altında bir birikinti oluşuyor."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Ön aks tahrik milinin bir istavrozunda biraz boşluk var."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Ön aks tahrik milinin bir istavrozunda boşluk var."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Ön aks tahrik milinin bir istavrozunda çok boşluk var."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Ön aks tahrik milinin bir istavrozu kırık."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Bir aks rulmanında biraz boşluk var."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Bir aks rulmanında boşluk var."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Bir aksın yağında rulman parçacıkları var."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Bir aks rulmanı dağılmış ve konik dişli takımının dişlerine zarar vermiş."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Kuyruk mili çıkışından biraz yağ sızıyor."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Kuyruk mili çıkışından yağ damlıyor."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Kuyruk mili çıkışından yağ akıyor."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Kuyruk mili çıkışından kuvvetle yağ akıyor."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Kuyruk mili kavramasının diskleri yapışmaya başlıyor."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Kuyruk mili kavramasının diskleri giderek daha çok yapışıyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Denemede makine frenlerken biraz bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Fren pedalı her zamankinden biraz daha aşağı iniyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Denemede makine frenlerken belirgin şekilde bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Fren pedalı yumuşak ve fazla aşağı iniyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Denemede makine frenlerken sert bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Fren pedalı neredeyse tabana kadar iniyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Denemede makine frenlerken her seferinde sert bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Fren pedalı dirençsiz tabana kadar iniyor."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Römork makineden biraz daha az frenleme alıyor."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Römork frenlemesinin en fazla yarısını alıyor."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Römork giderek daha az frenleme alıyor."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Römork artık hiç frenleme almıyor."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Yönlendirilen bir tekerleğin akson piminde biraz boşluk var."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Yönlendirilen bir tekerleğin akson piminde boşluk var."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Yönlendirilen bir tekerleğin akson piminde çok boşluk var."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Yönlendirilen bir tekerleğin akson pimi tamamen aşınmış."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Tekerlekler direksiyonu hafif bir gecikmeyle izliyor."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Tekerlekler direksiyonu gecikmeyle izliyor."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Tekerlekler direksiyonu kötü izliyor."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Tekerlekler direksiyonu çok kötü izliyor."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Direksiyon düz tutulunca makine biraz bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Direksiyon düz tutulunca makine belirgin şekilde bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Direksiyon düz tutulunca makine sert bir yana çekiyor."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Direksiyon denendiğinde bir tekerlek serbestçe oynuyor ya da şasi mafsalında boşluk var: direksiyon silindiri artık tutmuyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Direksiyon silindirinin mili biraz yağlı."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Direksiyon silindirinin milinden yağ damlıyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Direksiyon silindirinin milinden yağ akıyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Direksiyon silindirinin milinden yağ fışkırıyor."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Bir makara veya avara tekerleği biraz zor dönüyor."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Bir makara veya avara tekerleği zor dönüyor."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Bir makara veya avara tekerleği çok zor dönüyor."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Bir makara veya avara tekerleği sıkışmış ve paleti kilitliyor."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Bir palet biraz gevşek."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Bir palet gevşek ve makaralar arasında sarkıyor."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Bir palet çok aşağı sarkıyor ve zar zor yerinde duruyor."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Yükleyici pimlerinde biraz boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Yükleyici pimlerinde boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Yükleyici pimlerinde çok boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Yükleyici pimleri tamamen aşınmış."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Direk pimlerinde biraz boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Direk pimlerinde boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Direk pimlerinde çok boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Direk pimleri tamamen aşınmış."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Bom pimlerinde biraz boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Bom pimlerinde boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Bom pimlerinde çok boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Bom pimleri tamamen aşınmış."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Freze kolu pimlerinde biraz boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Freze kolu pimlerinde boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Freze kolu pimlerinde çok boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Freze kolu pimleri tamamen aşınmış."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Bıçak kolu pimlerinde biraz boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Bıçak kolu pimlerinde boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Bıçak kolu pimlerinde çok boşluk var."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Bıçak kolu pimleri tamamen aşınmış."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Bir kabin amortisörü biraz yağlı."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Bir kabin amortisörü damlatıyor."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Bir kabin amortisöründen yağ akıyor."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Bir kabin amortisörünün bütün yağı boşalmış."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo ve hortumları yağlı."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo yağ ve isle kaplı."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Genleşme kabındaki bir çatlaktan biraz soğutma sıvısı sızıyor."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Genleşme kabındaki bir çatlaktan soğutma sıvısı damlıyor."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Genleşme kabındaki bir çatlaktan soğutma sıvısı akıyor."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Genleşme kabındaki bir çatlaktan soğutma sıvısı fışkırıyor."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Su pompası sıkışmış ve içinden soğutma sıvısı sızıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Bir hidrolik silindirin mili biraz yağlı."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Bir hidrolik silindirin milinden yağ damlıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Bir hidrolik silindirin milinden yağ akıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Bir hidrolik silindirin milinden yağ fışkırıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Bir hidrolik hızlı bağlantı biraz yağlı."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Bir hidrolik hızlı bağlantıdan yağ damlıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Bir hidrolik hızlı bağlantıdan yağ akıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Bir hidrolik hızlı bağlantıdan yağ fışkırıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Hidrolik yağ soğutucusu biraz yağlı."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Hidrolik yağ soğutucusundan yağ damlıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Hidrolik yağ soğutucusundan yağ akıyor."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Hidrolik yağ soğutucusundan yağ fışkırıyor."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Aksesuar kayışı biraz çatlamış."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Aksesuar kayışı çok çatlamış ve lif lif ayrılıyor."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Aksesuar kayışı kopmuş."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Bir tahrik kayışı biraz çatlamış."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Bir tahrik kayışı çok çatlamış ve lif lif ayrılıyor."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Bir tahrik kayışı kopmuş."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Tabla tahrik kayışı biraz çatlamış."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Tabla tahrik kayışı çok çatlamış ve lif lif ayrılıyor."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Tabla tahrik kayışı kopmuş."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Bir soğutma hortumu çok ezilmiş."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Bir soğutma hortumu tamamen yassılaşmış."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Bir rot başı dağılmış."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Makinenin önü süspansiyonunun üzerine çökmüş."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Bir fan kanadı kırık."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Bir yakıt hattı yerinden çıkmış."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Bir yakıt hattı çok sıkışmış."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Bir yakıt hattı ezilmiş."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Kuyruk milinin kanalları sıyrılmış."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Kuyruk mili kırık."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Tabla kardan milinin bir istavrozu kırık."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Saman parçalayıcının bıçakları çok aşınmış."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Saman parçalayıcının bazı bıçakları kırık."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Taban bıçakları çok körelmiş."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Bir taban bıçağı kırık."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Söküm uçları çok aşınmış."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Bir söküm ucu kırık."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Temizleme türbinlerinin bir dişi kırık."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Temizleme türbinlerinin birkaç dişi kırık."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Boşaltma borusu delinmiş."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Boşaltma borusu baştan başa delinmiş."/>
+        <text name="rms_footcheck_hint_broken_part" text="Kırık parça: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="MIN işaretinin altında: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Çok düşük seviye: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Bidonla veya bayide tamamla."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Şanzıman yağı değişimi gecikti: eski yağ yağladığı her şeyi daha hızlı aşındırır. Atölyede önerilen bakım bunu filtresiyle birlikte yapar."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Hidrolik yağı değişimi gecikti: eski yağ devreyi daha hızlı aşındırır. Atölyede önerilen bakım bunu filtresiyle birlikte yapar."/>
         <text name="rms_footcheck_hint_service_coolant" text="Soğutma sıvısının değişmesi gerekiyor: eski sıvı soğutma sistemini daha hızlı aşındırır. Atölyede önerilen bakım onu değiştirir."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: %s mm diş kaldı, %s mm'de değiştirilmeli."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: kauçuk yaşlanıp çatlamış, değiştirilmeli."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: tamamen aşınmış, değiştirilmeli."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: yakında değiştirilmeli, %s mm diş kaldı, sınır %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Bir aksın lastikleri birlikte değiştirilir."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: hızlı aşınıyor, bu makine yolda çok gidiyor."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: hızlı aşınıyor, bu tekerlek çok patinaj yapıyor."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: hızlı aşınıyor, yük ebadının izin verdiğinden fazla."/>
         <text name="rms_footcheck_radiator" text="Radyatör"/>
         <text name="rms_footcheck_air_filter" text="Hava Filtresi"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Olağandışı bir şey yok"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Lastikler"/>
+        <text name="rms_tyre_name_front" text="Ön Lastikler"/>
+        <text name="rms_tyre_name_rear" text="Arka Lastikler"/>
+        <text name="rms_tyre_name_support" text="Destek Tekerlekleri"/>
+        <text name="rms_track_name" text="Paletler"/>
+        <text name="rms_track_name_front" text="Ön Paletler"/>
+        <text name="rms_track_name_rear" text="Arka Paletler"/>
+        <text name="rms_tyre_order_front" text="Ön"/>
+        <text name="rms_tyre_order_rear" text="Arka"/>
+        <text name="rms_tyre_quote_parts" text="Malzeme"/>
+        <text name="rms_tyre_place_front_left" text="Sol ön lastik"/>
+        <text name="rms_tyre_place_front_right" text="Sağ ön lastik"/>
+        <text name="rms_tyre_place_front_middle" text="Ön lastik"/>
+        <text name="rms_tyre_place_rear_left" text="Sol arka lastik"/>
+        <text name="rms_tyre_place_rear_right" text="Sağ arka lastik"/>
+        <text name="rms_tyre_place_rear_middle" text="Arka lastik"/>
+        <text name="rms_tyre_place_left" text="Sol lastik"/>
+        <text name="rms_tyre_place_right" text="Sağ lastik"/>
+        <text name="rms_tyre_place_middle" text="Orta lastik"/>
+        <text name="rms_tyre_place_support_left" text="Sol destek tekerleği"/>
+        <text name="rms_tyre_place_support_right" text="Sağ destek tekerleği"/>
+        <text name="rms_tyre_place_support_middle" text="Destek tekerleği"/>
+        <text name="rms_track_place_front_left" text="Sol ön palet"/>
+        <text name="rms_track_place_front_right" text="Sağ ön palet"/>
+        <text name="rms_track_place_rear_left" text="Sol arka palet"/>
+        <text name="rms_track_place_rear_right" text="Sağ arka palet"/>
+        <text name="rms_track_place_left" text="Sol palet"/>
+        <text name="rms_track_place_right" text="Sağ palet"/>
+        <text name="rms_tyre_axle_left" text="%d. aks, sol"/>
+        <text name="rms_tyre_axle_right" text="%d. aks, sağ"/>
+        <text name="rms_tyre_axle_middle" text="%d. aks"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="İyi durumda"/>
+        <text name="rms_tyre_hours_left" text="yaklaşık %d sa kaldı"/>
+        <text name="rms_tyre_hours_last" text="bir saatten az kaldı"/>
+        <text name="rms_tyre_cause_road" text="en çok yolda aşındı"/>
+        <text name="rms_tyre_cause_slip" text="en çok patinajdan aşındı"/>
+        <text name="rms_tyre_cause_load" text="en çok aşırı yükten aşındı"/>
+        <text name="rms_tyre_cause_age" text="lastik çok eski"/>
+        <text name="rms_tyre_cause_hours" text="normal aşınma"/>
+        <text name="rms_tyre_effect_none" text="Yenisi gibi tutunuyor."/>
+        <text name="rms_tyre_effect_due" text="Hâlâ tutunuyor ama fazla sürmez."/>
+        <text name="rms_tyre_effect_less" text="Tarlada daha az tutunuyor."/>
+        <text name="rms_tyre_effect_half" text="Tarlada ancak yarı yarıya tutunuyor."/>
+        <text name="rms_tyre_effect_cracked" text="Kauçuk yaşlanıp çatlamış."/>
+        <text name="rms_tyre_legend" text="Beyaz çizgi: değişim yüksekliği"/>
+        <text name="rms_tyre_side_left" text="Sol"/>
+        <text name="rms_tyre_side_right" text="Sağ"/>
+        <text name="rms_tyre_refit_note" text="Yeşil: yeni diş. Bir aksın lastikleri birlikte değiştirilir."/>
+        <text name="rms_tyre_refit_gain" text="Yeni diş tarladaki tutunmayı geri getirir ve makine daha iyi fiyata satılır."/>
+        <text name="rms_tyre_refit_action" text="Lastikleri değiştir"/>
+        <text name="rms_tyre_order_all" text="Tüm akslar"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mekanik gösterge paneli"/>
         <text name="rms_page_section_active" text="Makine parkı"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Şarj kesildi. %s"/>
         <text name="rms_charger_status" text="Durum"/>
         <text name="rms_charger_battery" text="Akü"/>
-        <text name="rms_charger_voltage" text="Gerilim"/>
-        <text name="rms_charger_current" text="Çıkış Akımı"/>
         <text name="rms_charger_consumers" text="Farları ve aksesuarları kapat."/>
         <text name="rms_charger_error_unavailable" text="Makine yok veya desteklenmiyor."/>
         <text name="rms_charger_error_access" text="Bu makine başka bir çiftliğe ait."/>

@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Chế độ dẫn động"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Khóa vi sai"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Phanh đỗ"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (giữ: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Đảo chiều quạt"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Cửa sổ gỡ lỗi"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Công tắc ngắt ắc quy"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Các xưởng đóng cửa lúc"/>
         <text name="rms_closesAtHour_tooltip" text="Đặt giờ đóng cửa của các xưởng: công việc đang tiến hành sẽ dừng và tiếp tục khi mở cửa."/>
         <text name="rms_workshopHours_locked" text="Cài đặt này yêu cầu ít nhất một xưởng không mở 24/24."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres đã quản lý độ mòn lốp. Hãy gỡ mod đó để dùng độ mòn của RMS."/>
         <text name="rms_dealerIgnoresHours_label" text="Đại lý mở cửa ngày đêm"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Xác định xem xưởng đại lý có mở cửa vào mọi giờ hay không."/>
         <text name="rms_mobileIgnoresHours_label" text="Dịch vụ lưu động ngày đêm"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Khoảng cách bảo dưỡng"/>
         <text name="rms_serviceSpacing_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010 hoặc không rõ năm. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
         <text name="rms_machineLife_label" text="Tuổi thọ của một máy"/>
-        <text name="rms_machineLife_tooltip" text="Đặt số giờ hoạt động để tình trạng của một máy đạt 0%; càng gần mốc này, máy càng kém tin cậy và giá trị càng giảm. Thay đổi có hiệu lực từ lúc đó: máy giữ nguyên tình trạng, chỉ giá trị được tính lại."/>
+        <text name="rms_machineLife_tooltip" text="Đặt số giờ hoạt động để tình trạng của một máy đạt 0%; càng gần mốc này, máy càng kém tin cậy và giá trị càng giảm. Lốp và xích bền theo cùng tỷ lệ. Thay đổi có hiệu lực từ lúc đó: máy giữ nguyên tình trạng, chỉ giá trị được tính lại."/>
+        <text name="rms_tyreWearEnabled_label" text="Độ mòn lốp và xích"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Quyết định lốp và xích có mòn trên đồng và trên đường, mất độ bám và được thay tại xưởng hay không. Khi tắt, chúng hoạt động như mới và độ mòn vẫn được lưu."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Xác định xem khói xả có theo tình trạng thực của động cơ hay không: đen khi thiếu không khí, xanh khi đốt dầu, trắng khi nhiên liệu thoát ra chưa cháy, đặc hơn khi chịu tải. Máy cũ thải nhiều khói hơn hẳn máy hiện đại."/>
         <text name="rms_drivetrainEnabled_label" text="Quản lý 4WD và khóa vi sai"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Đại tu"/>
         <text name="rms_machine_state_bodywork" text="Sơn xe"/>
         <text name="rms_machine_state_remap" text="Tinh chỉnh động cơ"/>
+        <text name="rms_machine_state_tyres" text="Lốp và xích"/>
         <text name="rms_machine_state_overdue" text="Quá hạn"/>
         <text name="rms_machine_state_up_to_date" text="Đúng hạn"/>
         <text name="rms_machine_state_bad" text="Kém"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Công việc chưa thể bắt đầu lúc này."/>
         <text name="rms_fluid_service_consumption_failed" text="Không lấy được chất lỏng: công việc bị hủy."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Kiểm tra (giữ)"/>
+        <text name="rms_footcheck_run_start" text="Kiểm tra"/>
         <text name="rms_footcheck_run_progress" text="Đang kiểm tra"/>
         <text name="rms_footcheck_run_cancelled" text="Đã hủy kiểm tra"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Hãy tắt động cơ trước khi kiểm tra"/>
-        <text name="rms_footcheck_dialog_title" text="Kiểm tra trước ca"/>
+        <text name="rms_footcheck_dialog_title" text="Kiểm tra trước khi sử dụng"/>
         <text name="rms_footcheck_section_fluids" text="Các mức chất lỏng"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Vệ sinh và bôi trơn"/>
-        <text name="rms_footcheck_section_additional" text="Ghi chú"/>
         <text name="rms_footcheck_verdict_ok_title" text="Đủ điều kiện hoạt động"/>
         <text name="rms_footcheck_verdict_ok_message" text="Không có gì cần báo cáo, máy có thể hoạt động."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Không có gì cần báo cáo, có thể bắt đầu làm việc."/>
         <text name="rms_footcheck_verdict_watch_title" text="Cần theo dõi"/>
         <text name="rms_footcheck_verdict_watch_message" text="Máy vẫn làm việc được, nhưng hãy xử lý các điểm đã nêu trong hôm nay."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Vẫn làm việc được, nhưng hãy xử lý các điểm đã nêu trong hôm nay."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Máy vẫn có thể làm việc. Xưởng thay bộ lọc không khí từ mức bảo dưỡng %s trở lên."/>
         <text name="rms_footcheck_verdict_stop_title" text="Không được sử dụng"/>
         <text name="rms_footcheck_verdict_stop_message" text="Đừng cho máy làm việc trước khi xử lý xong các điểm đã nêu."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Thay dầu trễ"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Thay dầu trễ lâu"/>
         <text name="rms_footcheck_status_replacement_due" text="Cần thay"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Mòn"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Nứt"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Trơn"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Một ít nước làm mát rỉ ra từ các đầu nối của hệ thống và mức nước bắt đầu giảm."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Nước làm mát nhỏ giọt từ các đầu nối của hệ thống và mức nước giảm."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Nước làm mát chảy ra từ các đầu nối của hệ thống và mức nước giảm nhanh."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Nước làm mát phun ồ ạt từ các đầu nối của hệ thống. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Mức nước làm mát giảm mà không thấy rò rỉ: nước lọt vào một xi lanh qua một ống lót bị nứt."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Mức nước làm mát giảm nhanh mà không thấy rò rỉ: nước lọt vào một xi lanh qua một ống lót bị nứt."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Mức nước làm mát tụt mạnh mà không thấy rò rỉ: nước lọt vào một xi lanh qua một ống lót bị nứt. Nguy cơ quá nhiệt."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Nước làm mát nhỏ giọt từ nắp máy bị nứt và mức nước giảm."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Nước làm mát chảy ra từ nắp máy bị nứt và mức nước giảm nhanh."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Nước làm mát phun ồ ạt từ nắp máy bị nứt. Mức nước tụt mạnh và nguy cơ quá nhiệt."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Bộ lọc không khí đầy bụi."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Bộ lọc không khí quá bẩn: thổi không còn đủ nữa. Xưởng thay bộ lọc từ mức bảo dưỡng %s trở lên."/>
         <text name="rms_footcheck_hint_unidentified" text="Còn một hỏng hóc cần xác định: kiểm tra hoặc bảo dưỡng tại xưởng sẽ cho biết đó là gì."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Máy phát đã bị nóng: một số đầu nối của nó đã ngả màu nâu."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Máy phát và dây điện của nó bị cháy xém vài chỗ."/>
         <text name="rms_footcheck_hint_grease_due" text="Đầu bơm mỡ cần bơm: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: bị kẹt do để lâu, hãy bơm mỡ bàn cắt trước khi làm việc."/>
+        <text name="rms_footcheck_hint_worn_out" text="Đã mòn hẳn: cần sửa chữa tại xưởng."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Một ít dầu rỉ ra quanh hộp số."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Dầu nhỏ giọt dưới hộp số."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Dầu chảy ra từ hộp số."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Dầu phun ồ ạt từ hộp số và đọng thành vũng dưới máy."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Một khớp chữ thập của trục truyền động cầu trước hơi rơ."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Một khớp chữ thập của trục truyền động cầu trước bị rơ."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Một khớp chữ thập của trục truyền động cầu trước rơ nhiều."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Một khớp chữ thập của trục truyền động cầu trước bị gãy."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Một ổ bi cầu hơi rơ."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Một ổ bi cầu bị rơ."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Dầu của một cầu có lẫn mảnh vụn ổ bi."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Một ổ bi cầu đã hỏng hẳn và làm hỏng răng của cặp bánh răng côn."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Một ít dầu rỉ ra ở đầu ra PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Dầu nhỏ giọt ở đầu ra PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Dầu chảy ra ở đầu ra PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Dầu chảy mạnh ở đầu ra PTO."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Các đĩa ly hợp PTO bắt đầu dính."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Các đĩa ly hợp PTO dính ngày càng nhiều."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Khi thử, máy bị kéo lệch nhẹ về một bên khi phanh."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Bàn đạp phanh lún sâu hơn bình thường một chút."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Khi thử, máy bị kéo lệch rõ về một bên khi phanh."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Bàn đạp phanh mềm và lún quá sâu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Khi thử, máy bị kéo lệch mạnh về một bên khi phanh."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Bàn đạp phanh lún gần chạm sàn."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Khi thử, máy bị kéo lệch luôn mạnh về một bên khi phanh."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Bàn đạp phanh lún chạm sàn không lực cản."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Rơ moóc nhận lực phanh ít hơn máy một chút."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Rơ moóc chỉ nhận tối đa một nửa lực phanh."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Rơ moóc nhận lực phanh ngày càng ít."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Rơ moóc không còn nhận chút lực phanh nào."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Chốt quay của một bánh dẫn hướng hơi rơ."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Chốt quay của một bánh dẫn hướng bị rơ."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Chốt quay của một bánh dẫn hướng rơ nhiều."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Chốt quay của một bánh dẫn hướng đã mòn hẳn."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Bánh xe theo vô lăng hơi trễ."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Bánh xe theo vô lăng bị trễ."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Bánh xe theo vô lăng kém."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Bánh xe theo vô lăng rất kém."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Khi giữ thẳng vô lăng, máy lệch nhẹ về một bên."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Khi giữ thẳng vô lăng, máy lệch rõ về một bên."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Khi giữ thẳng vô lăng, máy lệch mạnh về một bên."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Khi thử hệ thống lái, một bánh xe lắc tự do hoặc khớp gập bị rơ: xi lanh lái không còn giữ được."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Cần xi lanh lái hơi dính dầu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Dầu nhỏ giọt từ cần xi lanh lái."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Dầu chảy ra từ cần xi lanh lái."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Dầu phun ồ ạt từ cần xi lanh lái."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Một con lăn hoặc bánh dẫn hướng quay hơi nặng."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Một con lăn hoặc bánh dẫn hướng quay nặng."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Một con lăn hoặc bánh dẫn hướng quay rất nặng."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Một con lăn hoặc bánh dẫn hướng bị bó kẹt và khóa xích."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Một dải xích hơi chùng."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Một dải xích bị chùng và võng giữa các con lăn."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Một dải xích võng rất thấp và gần như tuột."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Các chốt của tay nâng hơi rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Các chốt của tay nâng bị rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Các chốt của tay nâng rơ nhiều."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Các chốt của tay nâng đã mòn hẳn."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Các chốt của cột nâng hơi rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Các chốt của cột nâng bị rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Các chốt của cột nâng rơ nhiều."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Các chốt của cột nâng đã mòn hẳn."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Các chốt của cần cẩu hơi rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Các chốt của cần cẩu bị rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Các chốt của cần cẩu rơ nhiều."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Các chốt của cần cẩu đã mòn hẳn."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Các chốt của tay cắt ủ chua hơi rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Các chốt của tay cắt ủ chua bị rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Các chốt của tay cắt ủ chua rơ nhiều."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Các chốt của tay cắt ủ chua đã mòn hẳn."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Các chốt của tay lưỡi ủi hơi rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Các chốt của tay lưỡi ủi bị rơ."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Các chốt của tay lưỡi ủi rơ nhiều."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Các chốt của tay lưỡi ủi đã mòn hẳn."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Một giảm chấn ca bin hơi dính dầu."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Một giảm chấn ca bin bị nhỏ giọt."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Dầu chảy ra từ một giảm chấn ca bin."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Một giảm chấn ca bin đã chảy hết dầu."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo và các ống của nó dính dầu."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo bị phủ dầu và muội than."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Một ít nước làm mát rỉ ra từ vết nứt của bình giãn nở."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Nước làm mát nhỏ giọt từ vết nứt của bình giãn nở."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Nước làm mát chảy ra từ vết nứt của bình giãn nở."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Nước làm mát phun ồ ạt từ vết nứt của bình giãn nở."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Bơm nước bị bó kẹt và nước làm mát rỉ ra từ đó."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Cần của một xi lanh thủy lực hơi dính dầu."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Dầu nhỏ giọt từ cần của một xi lanh thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Dầu chảy ra từ cần của một xi lanh thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Dầu phun ồ ạt từ cần của một xi lanh thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Một khớp nối nhanh thủy lực hơi dính dầu."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Dầu nhỏ giọt từ một khớp nối nhanh thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Dầu chảy ra từ một khớp nối nhanh thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Dầu phun ồ ạt từ một khớp nối nhanh thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Bộ làm mát dầu thủy lực hơi dính dầu."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Dầu nhỏ giọt từ bộ làm mát dầu thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Dầu chảy ra từ bộ làm mát dầu thủy lực."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Dầu phun ồ ạt từ bộ làm mát dầu thủy lực."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Dây đai phụ trợ hơi bị nứt."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Dây đai phụ trợ bị nứt nặng và tưa sợi."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Dây đai phụ trợ đã bị đứt."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Một dây đai truyền động hơi bị nứt."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Một dây đai truyền động bị nứt nặng và tưa sợi."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Một dây đai truyền động đã bị đứt."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Dây đai truyền động bàn cắt hơi bị nứt."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Dây đai truyền động bàn cắt bị nứt nặng và tưa sợi."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Dây đai truyền động bàn cắt đã bị đứt."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Một ống nước làm mát bị bẹp nặng."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Một ống nước làm mát bị bẹp hoàn toàn."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Một rô tuyn lái đã hỏng hẳn."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Phần đầu máy bị hạ thấp trên hệ treo."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Một cánh quạt bị gãy."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Một đường ống nhiên liệu bị tuột."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Một đường ống nhiên liệu bị kẹp nặng."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Một đường ống nhiên liệu bị bẹp."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Rãnh then của trục PTO bị tòe."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Trục PTO bị gãy."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Một khớp chữ thập của trục các-đăng bàn cắt bị gãy."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Dao của máy băm rơm bị mòn nặng."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Một số dao của máy băm rơm bị gãy."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Dao cắt gốc bị cùn nặng."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Một dao cắt gốc bị gãy."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Lưỡi đào bị mòn nặng."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Một lưỡi đào bị gãy."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Một răng của tuabin làm sạch bị gãy."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Nhiều răng của tuabin làm sạch bị gãy."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Ống xả bị thủng."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Ống xả bị thủng xuyên."/>
+        <text name="rms_footcheck_hint_broken_part" text="Bộ phận bị gãy: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="Dưới vạch MIN: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Mức rất thấp: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Bổ sung bằng bình, hoặc tại đại lý."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Đã quá hạn thay dầu hộp số: dầu cũ làm mọi bộ phận được nó bôi trơn mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay, kèm bộ lọc."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Đã quá hạn thay dầu thủy lực: dầu cũ làm hệ thống mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay, kèm bộ lọc."/>
         <text name="rms_footcheck_hint_service_coolant" text="Đã đến lúc thay nước làm mát: nước cũ làm hệ thống làm mát mòn nhanh hơn. Mức bảo dưỡng được khuyến nghị tại xưởng sẽ thay."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: gai lốp còn %s mm, cần thay ở %s mm."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: cao su bị nứt do tuổi, cần thay."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: mòn hoàn toàn, cần thay."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: sắp phải thay, gai lốp còn %s mm, giới hạn %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Các lốp cùng một trục được thay cùng lúc."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: mòn nhanh, máy này chạy nhiều trên đường."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: mòn nhanh, bánh này trượt nhiều."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: mòn nhanh, tải vượt quá mức kích cỡ cho phép."/>
         <text name="rms_footcheck_radiator" text="Két tản nhiệt"/>
         <text name="rms_footcheck_air_filter" text="Bộ lọc không khí"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Không có gì bất thường"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Lốp"/>
+        <text name="rms_tyre_name_front" text="Lốp trước"/>
+        <text name="rms_tyre_name_rear" text="Lốp sau"/>
+        <text name="rms_tyre_name_support" text="Bánh đỡ"/>
+        <text name="rms_track_name" text="Xích"/>
+        <text name="rms_track_name_front" text="Xích trước"/>
+        <text name="rms_track_name_rear" text="Xích sau"/>
+        <text name="rms_tyre_order_front" text="Trước"/>
+        <text name="rms_tyre_order_rear" text="Sau"/>
+        <text name="rms_tyre_quote_parts" text="Vật tư"/>
+        <text name="rms_tyre_place_front_left" text="Lốp trước bên trái"/>
+        <text name="rms_tyre_place_front_right" text="Lốp trước bên phải"/>
+        <text name="rms_tyre_place_front_middle" text="Lốp trước"/>
+        <text name="rms_tyre_place_rear_left" text="Lốp sau bên trái"/>
+        <text name="rms_tyre_place_rear_right" text="Lốp sau bên phải"/>
+        <text name="rms_tyre_place_rear_middle" text="Lốp sau"/>
+        <text name="rms_tyre_place_left" text="Lốp trái"/>
+        <text name="rms_tyre_place_right" text="Lốp phải"/>
+        <text name="rms_tyre_place_middle" text="Lốp giữa"/>
+        <text name="rms_tyre_place_support_left" text="Bánh đỡ bên trái"/>
+        <text name="rms_tyre_place_support_right" text="Bánh đỡ bên phải"/>
+        <text name="rms_tyre_place_support_middle" text="Bánh đỡ"/>
+        <text name="rms_track_place_front_left" text="Xích trước bên trái"/>
+        <text name="rms_track_place_front_right" text="Xích trước bên phải"/>
+        <text name="rms_track_place_rear_left" text="Xích sau bên trái"/>
+        <text name="rms_track_place_rear_right" text="Xích sau bên phải"/>
+        <text name="rms_track_place_left" text="Xích trái"/>
+        <text name="rms_track_place_right" text="Xích phải"/>
+        <text name="rms_tyre_axle_left" text="Trục %d, bên trái"/>
+        <text name="rms_tyre_axle_right" text="Trục %d, bên phải"/>
+        <text name="rms_tyre_axle_middle" text="Trục %d"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="Tình trạng tốt"/>
+        <text name="rms_tyre_hours_left" text="còn khoảng %d giờ"/>
+        <text name="rms_tyre_hours_last" text="còn chưa đến một giờ"/>
+        <text name="rms_tyre_cause_road" text="mòn chủ yếu do đường"/>
+        <text name="rms_tyre_cause_slip" text="mòn chủ yếu do trượt bánh"/>
+        <text name="rms_tyre_cause_load" text="mòn chủ yếu do quá tải"/>
+        <text name="rms_tyre_cause_age" text="cao su quá cũ"/>
+        <text name="rms_tyre_cause_hours" text="mòn bình thường"/>
+        <text name="rms_tyre_effect_none" text="Bám như mới."/>
+        <text name="rms_tyre_effect_due" text="Vẫn còn bám, nhưng không lâu nữa."/>
+        <text name="rms_tyre_effect_less" text="Bám kém hơn trên ruộng."/>
+        <text name="rms_tyre_effect_half" text="Trên ruộng chỉ còn bám một nửa."/>
+        <text name="rms_tyre_effect_cracked" text="Cao su đã nứt vì lâu năm."/>
+        <text name="rms_tyre_legend" text="Vạch trắng: độ cao cần thay"/>
+        <text name="rms_tyre_side_left" text="Trái"/>
+        <text name="rms_tyre_side_right" text="Phải"/>
+        <text name="rms_tyre_refit_note" text="Màu xanh: gai mới. Các lốp cùng một trục được thay cùng lúc."/>
+        <text name="rms_tyre_refit_gain" text="Gai mới lấy lại độ bám trên ruộng, và máy bán lại được giá hơn."/>
+        <text name="rms_tyre_refit_action" text="Thay lốp"/>
+        <text name="rms_tyre_order_all" text="Tất cả các trục"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Bảng theo dõi máy móc"/>
         <text name="rms_page_section_active" text="Đội máy"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Sạc bị gián đoạn. %s"/>
         <text name="rms_charger_status" text="Trạng thái"/>
         <text name="rms_charger_battery" text="Ắc quy"/>
-        <text name="rms_charger_voltage" text="Điện áp"/>
-        <text name="rms_charger_current" text="Dòng điện cấp"/>
         <text name="rms_charger_consumers" text="Tắt đèn và các phụ kiện."/>
         <text name="rms_charger_error_unavailable" text="Không có máy hoặc máy không được hỗ trợ."/>
         <text name="rms_charger_error_access" text="Máy này thuộc trang trại khác."/>

@@ -55,6 +55,7 @@ local function applySettings(event)
     end
     RealisticMechanicalSystems.finishInstantServices()
     RMS_Drivetrain.refreshAllParkBrakePedals()
+    RMS_TyreWear.refreshAll()
     RMS_Main:forceWorkshopUpdate(true)
 end
 

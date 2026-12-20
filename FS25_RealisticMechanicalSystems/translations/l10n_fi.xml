@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Vetotila"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Tasauspyörästön lukko"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Seisontajarru"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (pidä: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Tuulettimen suunnanvaihto"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Virheenkorjausikkuna"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Päävirtakytkin"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Korjaamot suljetaan klo"/>
         <text name="rms_closesAtHour_tooltip" text="Määrittää korjaamojen sulkemisajan: käynnissä olevat toimenpiteet keskeytyvät ja jatkuvat korjaamon auetessa."/>
         <text name="rms_workshopHours_locked" text="Tämä asetus edellyttää, että vähintään yksi korjaamo ei ole auki 24/7."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres hoitaa jo renkaiden kulumisen. Poista se, jos haluat käyttää RMS:n kulumista."/>
         <text name="rms_dealerIgnoresHours_label" text="Jälleenmyyjä auki yötä päivää"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Määrittää, onko jälleenmyyjän korjaamo auki kaikkina vuorokaudenaikoina."/>
         <text name="rms_mobileIgnoresHours_label" text="Liikkuva huolto yötä päivää"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Huoltojen väli"/>
         <text name="rms_serviceSpacing_tooltip" text="Määrittää tunnit kahden moottoriöljynvaihdon välillä vuonna 2010 tai myöhemmin julkaistussa mallissa tai mallissa, jonka vuosi on tuntematon. Vanhempi malli tarvitsee öljynvaihdon useammin:&#10;2000–2009: %s&#10;1980–1999: %s&#10;1960–1979: %s&#10;Ennen vuotta 1960: %s"/>
         <text name="rms_machineLife_label" text="Koneen kestoikä"/>
-        <text name="rms_machineLife_tooltip" text="Määrittää käyttötunnit, joiden jälkeen koneen kunto saavuttaa 0 %; mitä lähemmäs niitä tullaan, sitä epäluotettavampi kone on ja sitä enemmän sen arvo laskee. Muutos koskee tulevaa: koneiden kunto säilyy, vain arvo lasketaan uudelleen."/>
+        <text name="rms_machineLife_tooltip" text="Määrittää käyttötunnit, joiden jälkeen koneen kunto saavuttaa 0 %; mitä lähemmäs niitä tullaan, sitä epäluotettavampi kone on ja sitä enemmän sen arvo laskee. Renkaat ja telat kestävät samassa suhteessa. Muutos koskee tulevaa: koneiden kunto säilyy, vain arvo lasketaan uudelleen."/>
+        <text name="rms_tyreWearEnabled_label" text="Renkaiden ja telojen kuluminen"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Määrittää, kuluvatko renkaat ja telat pellolla ja tiellä, menettävätkö ne pitoa ja vaihdetaanko ne korjaamolla. Pois päältä ne toimivat kuin uudet ja niiden kuluma säilyy muistissa."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Pakokaasusavu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Määrittää, seuraako pakokaasusavu moottorin todellista kuntoa: mustaa ilman puuttuessa, sinistä öljyn palaessa, valkoista polttoaineen poistuessa palamatta, paksumpaa kuormitettuna. Vanhat koneet savuttavat paljon enemmän kuin nykyaikaiset."/>
         <text name="rms_drivetrainEnabled_label" text="Nelivedon ja tasauspyörästön lukon hallinta"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Peruskorjaus"/>
         <text name="rms_machine_state_bodywork" text="Maalaus"/>
         <text name="rms_machine_state_remap" text="Moottoriohjelmointi"/>
+        <text name="rms_machine_state_tyres" text="Renkaat ja telat"/>
         <text name="rms_machine_state_overdue" text="Myöhässä"/>
         <text name="rms_machine_state_up_to_date" text="Ajan tasalla"/>
         <text name="rms_machine_state_bad" text="Huono"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Toimenpidettä ei voi aloittaa juuri nyt."/>
         <text name="rms_fluid_service_consumption_failed" text="Nesteitä ei voitu ottaa: toimenpide peruutetaan."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Tarkista (pidä)"/>
+        <text name="rms_footcheck_run_start" text="Tarkista"/>
         <text name="rms_footcheck_run_progress" text="Tarkistus käynnissä"/>
         <text name="rms_footcheck_run_cancelled" text="Tarkistus keskeytetty"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Tarkistus vaatii sammutetun moottorin"/>
-        <text name="rms_footcheck_dialog_title" text="Tarkistus ennen vuoroa"/>
+        <text name="rms_footcheck_dialog_title" text="Tarkistus ennen käyttöä"/>
         <text name="rms_footcheck_section_fluids" text="Nestetasot"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Puhdistus ja voitelu"/>
-        <text name="rms_footcheck_section_additional" text="Huomautukset"/>
         <text name="rms_footcheck_verdict_ok_title" text="Ajokunnossa"/>
         <text name="rms_footcheck_verdict_ok_message" text="Ei huomautettavaa, kone voi lähteä töihin."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Ei huomautettavaa, työ voi alkaa."/>
         <text name="rms_footcheck_verdict_watch_title" text="Pidä silmällä"/>
         <text name="rms_footcheck_verdict_watch_message" text="Kone voi työskennellä, mutta hoida mainitut kohdat tänään."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Työskennellä voi, mutta hoida mainitut kohdat tänään."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Kone voi työskennellä. Korjaamo vaihtaa ilmansuodattimen %s huollosta alkaen."/>
         <text name="rms_footcheck_verdict_stop_title" text="Älä käytä"/>
         <text name="rms_footcheck_verdict_stop_message" text="Älä käytä konetta työhön, ennen kuin mainitut kohdat on hoidettu."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Vaihto myöhässä"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Vaihto pahasti myöhässä"/>
         <text name="rms_footcheck_status_replacement_due" text="Vaihdettava"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Kulunut"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Halkeillut"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Sileä"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Piirin liitoksista tihkuu hieman jäähdytysnestettä, ja sen pinta alkaa laskea."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Piirin liitoksista tippuu jäähdytysnestettä, ja sen pinta laskee."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Piirin liitoksista valuu jäähdytysnestettä, ja sen pinta laskee nopeasti."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Piirin liitoksista purkautuu jäähdytysnestettä runsaasti. Sen pinta romahtaa, ja ylikuumeneminen uhkaa."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Jäähdytysnesteen pinta laskee ilman näkyvää vuotoa: neste menee sylinteriin haljenneen holkin kautta."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Jäähdytysnesteen pinta laskee nopeasti ilman näkyvää vuotoa: neste menee sylinteriin haljenneen holkin kautta."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Jäähdytysnesteen pinta romahtaa ilman näkyvää vuotoa: neste menee sylinteriin haljenneen holkin kautta. Ylikuumeneminen uhkaa."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Haljenneesta sylinterikannesta tippuu jäähdytysnestettä, ja sen pinta laskee."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Haljenneesta sylinterikannesta valuu jäähdytysnestettä, ja sen pinta laskee nopeasti."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Haljenneesta sylinterikannesta purkautuu jäähdytysnestettä runsaasti. Sen pinta romahtaa, ja ylikuumeneminen uhkaa."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Ilmansuodatin on täynnä pölyä."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Ilmansuodatin on liian likainen: puhaltaminen ei enää riitä. Korjaamo vaihtaa sen %s huollosta alkaen."/>
         <text name="rms_footcheck_hint_unidentified" text="Yksi vika on vielä toteamatta: tarkastus tai huolto korjaamolla näyttää, mikä se on."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Laturi on kuumentunut: osa sen liitoksista on ruskistunut."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Laturi ja sen johdot ovat palaneet paikoin."/>
         <text name="rms_footcheck_hint_grease_due" text="Rasvattavia rasvanippoja: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: jumiutunut seisonnassa, rasvaa leikkuupöytä ennen työtä."/>
+        <text name="rms_footcheck_hint_worn_out" text="Kulunut loppuun: korjauta korjaamolla."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Voimansiirron ympäriltä tihkuu hieman öljyä."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Voimansiirron alta tippuu öljyä."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Voimansiirrosta valuu öljyä."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Voimansiirrosta purkautuu öljyä, ja koneen alle muodostuu lätäkkö."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Etuakselin vetoakselin yhdessä ristinivelessä on hieman välystä."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Etuakselin vetoakselin yhdessä ristinivelessä on välystä."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Etuakselin vetoakselin yhdessä ristinivelessä on paljon välystä."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Etuakselin vetoakselin yksi ristinivel on katkennut."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Yhdessä akselilaakerissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Yhdessä akselilaakerissa on välystä."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="Yhden akselin öljyssä on laakerin siruja."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Yksi akselilaakeri on pettänyt ja vaurioittanut kartiohammaspyöräparin hampaita."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="Voimanoton ulostulosta tihkuu hieman öljyä."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Voimanoton ulostulosta tippuu öljyä."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Voimanoton ulostulosta valuu öljyä."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Voimanoton ulostulosta valuu runsaasti öljyä."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Voimanottokytkimen lamellit alkavat tarttua."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Voimanottokytkimen lamellit tarttuvat yhä enemmän."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Koeajossa kone vetää jarrutettaessa hieman sivulle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Jarrupoljin painuu hieman tavallista syvemmälle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Koeajossa kone vetää jarrutettaessa selvästi sivulle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Jarrupoljin on pehmeä ja painuu liian syvälle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Koeajossa kone vetää jarrutettaessa voimakkaasti sivulle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Jarrupoljin painuu lähes lattiaan asti."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Koeajossa kone vetää jarrutettaessa aina voimakkaasti sivulle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Jarrupoljin painuu lattiaan asti ilman vastusta."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Perävaunu saa hieman vähemmän jarrutusta kuin kone."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Perävaunu saa enintään puolet jarrutuksestaan."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Perävaunu saa yhä vähemmän jarrutusta."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Perävaunu ei enää saa lainkaan jarrutusta."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Yhden ohjaavan pyörän olkatapissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Yhden ohjaavan pyörän olkatapissa on välystä."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Yhden ohjaavan pyörän olkatapissa on paljon välystä."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Yhden ohjaavan pyörän olkatappi on kulunut loppuun."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Pyörät seuraavat ohjauspyörää pienellä viiveellä."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Pyörät seuraavat ohjauspyörää viiveellä."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Pyörät seuraavat ohjauspyörää huonosti."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Pyörät seuraavat ohjauspyörää hyvin huonosti."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa hieman."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa selvästi."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="Kun ohjauspyörää pidetään suorassa, kone puoltaa voimakkaasti."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Ohjausta kokeiltaessa yksi pyörä heiluu vapaasti tai runko-ohjauksen nivelessä on välystä: ohjaussylinteri ei enää pidä."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Ohjaussylinterin männänvarsi on hieman öljyinen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Ohjaussylinterin männänvarresta tippuu öljyä."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Ohjaussylinterin männänvarresta valuu öljyä."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Ohjaussylinterin männänvarresta purkautuu öljyä runsaasti."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Yksi tukirulla tai johtopyörä pyörii hieman jäykästi."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Yksi tukirulla tai johtopyörä pyörii jäykästi."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Yksi tukirulla tai johtopyörä pyörii hyvin jäykästi."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Yksi tukirulla tai johtopyörä on leikannut kiinni ja lukitsee telan."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Yksi tela on hieman löysällä."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Yksi tela on löysällä ja roikkuu tukirullien välissä."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Yksi tela roikkuu hyvin alhaalla ja pysyy tuskin paikallaan."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Kuormaimen tapeissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Kuormaimen tapeissa on välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Kuormaimen tapeissa on paljon välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Kuormaimen tapit ovat kuluneet loppuun."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Maston tapeissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Maston tapeissa on välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Maston tapeissa on paljon välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Maston tapit ovat kuluneet loppuun."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Nosturin tapeissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Nosturin tapeissa on välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Nosturin tapeissa on paljon välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Nosturin tapit ovat kuluneet loppuun."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Jyrsinvarren tapeissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Jyrsinvarren tapeissa on välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Jyrsinvarren tapeissa on paljon välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Jyrsinvarren tapit ovat kuluneet loppuun."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Teränvarren tapeissa on hieman välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Teränvarren tapeissa on välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Teränvarren tapeissa on paljon välystä."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Teränvarren tapit ovat kuluneet loppuun."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Yksi ohjaamon iskunvaimennin on hieman öljyinen."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Yksi ohjaamon iskunvaimennin tiputtaa öljyä."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Yhdestä ohjaamon iskunvaimentimesta valuu öljyä."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Yksi ohjaamon iskunvaimennin on tyhjentynyt öljystään."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo ja sen letkut ovat öljyisiä."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo on öljyn ja noen peitossa."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Paisuntasäiliön halkeamasta tihkuu hieman jäähdytysnestettä."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Paisuntasäiliön halkeamasta tippuu jäähdytysnestettä."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Paisuntasäiliön halkeamasta valuu jäähdytysnestettä."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Paisuntasäiliön halkeamasta purkautuu jäähdytysnestettä runsaasti."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Vesipumppu on leikannut kiinni, ja siitä tihkuu jäähdytysnestettä."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Yhden hydraulisylinterin männänvarsi on hieman öljyinen."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Hydraulisylinterin männänvarresta tippuu öljyä."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Hydraulisylinterin männänvarresta valuu öljyä."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Hydraulisylinterin männänvarresta purkautuu öljyä runsaasti."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Yksi hydrauliikan pikaliitin on hieman öljyinen."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Hydrauliikan pikaliittimestä tippuu öljyä."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Hydrauliikan pikaliittimestä valuu öljyä."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Hydrauliikan pikaliittimestä purkautuu öljyä runsaasti."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Hydrauliöljyn jäähdytin on hieman öljyinen."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Hydrauliöljyn jäähdyttimestä tippuu öljyä."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Hydrauliöljyn jäähdyttimestä valuu öljyä."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Hydrauliöljyn jäähdyttimestä purkautuu öljyä runsaasti."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Apulaitehihna on hieman halkeillut."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Apulaitehihna on pahasti halkeillut ja rispaantuu."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Apulaitehihna on katkennut."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Yksi vetohihna on hieman halkeillut."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Yksi vetohihna on pahasti halkeillut ja rispaantuu."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Yksi vetohihna on katkennut."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Leikkuupöydän käyttöhihna on hieman halkeillut."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Leikkuupöydän käyttöhihna on pahasti halkeillut ja rispaantuu."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Leikkuupöydän käyttöhihna on katkennut."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Yksi jäähdytysnesteletku on pahasti puristuksissa."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Yksi jäähdytysnesteletku on puristunut aivan litteäksi."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Yksi ohjauksen pallonivel on pettänyt."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Koneen keula on painunut alas jousituksensa varaan."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Yksi tuulettimen siipi on katkennut."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Yksi polttoaineputki on irronnut."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Yksi polttoaineputki on pahasti puristuksissa."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Yksi polttoaineputki on litistynyt."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Voimanottoakselin urat ovat repeytyneet."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Voimanottoakseli on katkennut."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Leikkuupöydän nivelakselin yksi ristinivel on katkennut."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Olkisilppurin terät ovat hyvin kuluneet."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Osa olkisilppurin teristä on katkennut."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Pohjaterät ovat hyvin tylsiä."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Yksi pohjaterä on katkennut."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Nostovantaat ovat hyvin kuluneet."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Yksi nostovannas on katkennut."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Yksi puhdistusturbiinien piikki on katkennut."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Useita puhdistusturbiinien piikkejä on katkennut."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Heittotorvessa on reikä."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Heittotorvi on puhjennut läpi."/>
+        <text name="rms_footcheck_hint_broken_part" text="Rikkoutunut osa: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="MIN-merkin alapuolella: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Hyvin matala taso: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Täydennä kanisterista tai jälleenmyyjällä."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Vaihteistoöljyn vaihto on myöhässä: vanha öljy kuluttaa nopeammin kaikkea, mitä se voitelee. Korjaamon suosittelema huolto tekee sen suodattimineen."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Hydrauliöljyn vaihto on myöhässä: vanha öljy kuluttaa järjestelmää nopeammin. Korjaamon suosittelema huolto tekee sen suodattimineen."/>
         <text name="rms_footcheck_hint_service_coolant" text="Jäähdytysneste on vaihdettava: vanha neste kuluttaa jäähdytysjärjestelmää nopeammin. Korjaamon suosittelema huolto vaihtaa sen."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: kuviota jäljellä %s mm, vaihto %s mm:ssä."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: kumi halkeillut iän vuoksi, vaihdettava."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: täysin kulunut, vaihdettava."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: vaihdettava pian, kuviota jäljellä %s mm, raja %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Saman akselin renkaat vaihdetaan yhdessä."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: kuluu nopeasti, tällä koneella ajetaan paljon tiellä."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: kuluu nopeasti, tämä pyörä luistaa paljon."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: kuluu nopeasti, kuorma ylittää renkaan koon salliman."/>
         <text name="rms_footcheck_radiator" text="Jäähdytin"/>
         <text name="rms_footcheck_air_filter" text="Ilmasuodatin"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Ei mitään tavallisesta poikkeavaa"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Renkaat"/>
+        <text name="rms_tyre_name_front" text="Eturenkaat"/>
+        <text name="rms_tyre_name_rear" text="Takarenkaat"/>
+        <text name="rms_tyre_name_support" text="Tukipyörät"/>
+        <text name="rms_track_name" text="Telat"/>
+        <text name="rms_track_name_front" text="Etutelat"/>
+        <text name="rms_track_name_rear" text="Takatelat"/>
+        <text name="rms_tyre_order_front" text="Edessä"/>
+        <text name="rms_tyre_order_rear" text="Takana"/>
+        <text name="rms_tyre_quote_parts" text="Tarvikkeet"/>
+        <text name="rms_tyre_place_front_left" text="Vasen eturengas"/>
+        <text name="rms_tyre_place_front_right" text="Oikea eturengas"/>
+        <text name="rms_tyre_place_front_middle" text="Eturengas"/>
+        <text name="rms_tyre_place_rear_left" text="Vasen takarengas"/>
+        <text name="rms_tyre_place_rear_right" text="Oikea takarengas"/>
+        <text name="rms_tyre_place_rear_middle" text="Takarengas"/>
+        <text name="rms_tyre_place_left" text="Vasen rengas"/>
+        <text name="rms_tyre_place_right" text="Oikea rengas"/>
+        <text name="rms_tyre_place_middle" text="Keskirengas"/>
+        <text name="rms_tyre_place_support_left" text="Vasen tukipyörä"/>
+        <text name="rms_tyre_place_support_right" text="Oikea tukipyörä"/>
+        <text name="rms_tyre_place_support_middle" text="Tukipyörä"/>
+        <text name="rms_track_place_front_left" text="Vasen etutela"/>
+        <text name="rms_track_place_front_right" text="Oikea etutela"/>
+        <text name="rms_track_place_rear_left" text="Vasen takatela"/>
+        <text name="rms_track_place_rear_right" text="Oikea takatela"/>
+        <text name="rms_track_place_left" text="Vasen tela"/>
+        <text name="rms_track_place_right" text="Oikea tela"/>
+        <text name="rms_tyre_axle_left" text="Akseli %d, vasen"/>
+        <text name="rms_tyre_axle_right" text="Akseli %d, oikea"/>
+        <text name="rms_tyre_axle_middle" text="Akseli %d"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="Hyvä kunto"/>
+        <text name="rms_tyre_hours_left" text="jäljellä noin %d h"/>
+        <text name="rms_tyre_hours_last" text="jäljellä alle tunti"/>
+        <text name="rms_tyre_cause_road" text="kulunut eniten tiellä"/>
+        <text name="rms_tyre_cause_slip" text="kulunut eniten luistosta"/>
+        <text name="rms_tyre_cause_load" text="kulunut eniten ylikuormasta"/>
+        <text name="rms_tyre_cause_age" text="liian vanha kumi"/>
+        <text name="rms_tyre_cause_hours" text="normaali kuluminen"/>
+        <text name="rms_tyre_effect_none" text="Pitää kuin uusi."/>
+        <text name="rms_tyre_effect_due" text="Pitää vielä, mutta ei enää kauan."/>
+        <text name="rms_tyre_effect_less" text="Pitää pellolla huonommin."/>
+        <text name="rms_tyre_effect_half" text="Pitää pellolla enää puoliksi."/>
+        <text name="rms_tyre_effect_cracked" text="Kumi on halkeillut iän myötä."/>
+        <text name="rms_tyre_legend" text="Valkoinen viiva: vaihtokorkeus"/>
+        <text name="rms_tyre_side_left" text="Vasen"/>
+        <text name="rms_tyre_side_right" text="Oikea"/>
+        <text name="rms_tyre_refit_note" text="Vihreällä: uusi kuvio. Saman akselin renkaat vaihdetaan yhdessä."/>
+        <text name="rms_tyre_refit_gain" text="Uusi kuvio palauttaa pidon pellolla, ja koneen jälleenmyyntiarvo nousee."/>
+        <text name="rms_tyre_refit_action" text="Vaihda renkaat"/>
+        <text name="rms_tyre_order_all" text="Kaikki akselit"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Koneiden hallintapaneeli"/>
         <text name="rms_page_section_active" text="Konekalusto"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Lataus keskeytynyt. %s"/>
         <text name="rms_charger_status" text="Tila"/>
         <text name="rms_charger_battery" text="Akku"/>
-        <text name="rms_charger_voltage" text="Jännite"/>
-        <text name="rms_charger_current" text="Latausvirta"/>
         <text name="rms_charger_consumers" text="Sammuta valot ja lisälaitteet."/>
         <text name="rms_charger_error_unavailable" text="Kone puuttuu tai sitä ei tueta."/>
         <text name="rms_charger_error_access" text="Tämä kone kuuluu toiselle tilalle."/>

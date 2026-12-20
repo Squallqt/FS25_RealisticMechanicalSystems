@@ -252,6 +252,7 @@ function RMS_Hud:draw()
 
     local vehicle = self.vehicle
     self:drawInspectionProgress()
+    RMS_TyreAim.draw()
     RMS_DebugWindow.draw(vehicle)
     if vehicle ~= nil then
         self:drawGaugePanel()
@@ -3006,24 +3007,6 @@ function RMS_Hud.drawFillLevels(display, superFunc)
     display:setPosition(gameX, gameY)
 end
 
----Adds the grease points due, else what is left before the next ones
--- @param table vehicle vehicle
--- @param table box info box
-local function addGreasingLine(vehicle, box)
-    local spec = RMS_Greasing.getSpec(vehicle)
-    if spec == nil or not spec.needsGreasing then
-        return
-    end
-
-    local greasing = RMS_Greasing.read(vehicle)
-    if greasing.due > 0 then
-        box:addLine(g_i18n:getText("rms_footcheck_status_grease_due"), tostring(greasing.due), greasing.state == "late")
-    else
-        box:addLine(g_i18n:getText("rms_fleet_greasing_next"), RMS_Greasing.formatNext(greasing)
-            or g_i18n:getText("rms_fleet_greasing_period_day"))
-    end
-end
-
 ---Adds the AdBlue tank the game keeps out of the info box
 -- @param table vehicle vehicle
 -- @param table box info box
@@ -3049,24 +3032,14 @@ end
 -- @param table box info box
 function RMS_Hud:addInfoLines(box)
     local spec = self.spec_RealisticMechanicalSystems
-    if spec == nil then
-        addGreasingLine(self, box)
-        return
-    elseif spec.isUntracked then
+    if spec == nil or spec.isUntracked then
         return
     end
 
     RMS_Hud.addAdBlueLine(self, box)
 
-    local nextService = self:getNextService()
     local _, isReportOutdated = self:getInspectionReportAge()
     box:addLine(g_i18n:getText('rms_garage_label_condition'), RMS_Utils.describeCondition(self:getReportedCondition()), isReportOutdated)
-    if nextService ~= nil then
-        box:addLine(RMS_Utils.formatMaintenanceLevel(self, nextService.maintenanceLevel), RMS_Utils.formatServiceTime(nextService),
-            nextService.isOverdue)
-    end
-    addGreasingLine(self, box)
-
     if spec.batteryIsolated then
         box:addLine(g_i18n:getText("rms_battery_isolator_info"), nil, true)
     end

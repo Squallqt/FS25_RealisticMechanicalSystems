@@ -9,6 +9,8 @@ RMS_Gui.ATLASES = {
     { "rms_pageIcon", "images/menuIcon.xml" },
     { "rms_WorkshopFluids", "gui/rms_workshopFluids.xml" },
     { "rms_LevelGauge", "gui/rms_levelGauge.xml" },
+    { "rms_Tyres", "gui/rms_tyres.xml" },
+    { "rms_Machines", "gui/rms_machines.xml" },
     { "rms_Diagnostic", "gui/rms_diagnostic.xml" },
     { "rms_DiagnosticPc", "gui/rms_diagnosticPc.xml" },
     { "rms_Hud", "hud/rms_hud.xml" },
@@ -22,6 +24,7 @@ RMS_Gui.ATLASES = {
 -- a frame loads before anything that references it
 RMS_Gui.FRAMES = {
     { RMS_ConditionCardFrame, "gui/RMS_ConditionCardFrame.xml" },
+    { RMS_GreasePinFrame, "gui/RMS_GreasePinFrame.xml" },
     { RMS_WorkshopStatusFrame, "gui/RMS_WorkshopStatusFrame.xml" },
     { RMS_ReportFrame, "gui/RMS_ReportFrame.xml" },
     { RMS_WorkshopSummaryFrame, "gui/RMS_WorkshopSummaryFrame.xml" },
@@ -33,6 +36,7 @@ RMS_Gui.FRAMES = {
 RMS_Gui.DIALOGS = {
     { RMS_WorkshopWindow, "gui/RMS_WorkshopWindow.xml" },
     { RMS_FootCheckWindow, "gui/RMS_FootCheckWindow.xml" },
+    { RMS_TyreWindow, "gui/RMS_TyreWindow.xml" },
     { RMS_LeaseReturnWindow, "gui/RMS_LeaseReturnWindow.xml" },
     { RMS_DiagnosticScreen, "gui/RMS_DiagnosticScreen.xml" },
     { RMS_DebugScreen, "gui/RMS_DebugScreen.xml" }
@@ -68,6 +72,7 @@ function RMS_Gui.loadScreens()
         entry[1].INSTANCE = dialog
     end
     RMS_ProgressRing.createOverlays()
+    RMS_TyrePanel.createOverlays()
     RMS_Chart.createOverlays()
 end
 
@@ -86,5 +91,6 @@ function RMS_Gui.deleteScreens()
         end
     end
     RMS_ProgressRing.deleteOverlays()
+    RMS_TyrePanel.deleteOverlays()
     RMS_Chart.deleteOverlays()
 end

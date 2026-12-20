@@ -5,8 +5,7 @@ RMS_ImplementGreasing = {}
 
 ---
 function RMS_ImplementGreasing.prerequisitesPresent(specializations)
-    return SpecializationUtil.hasSpecialization(Attachable, specializations)
-        and SpecializationUtil.hasSpecialization(Wearable, specializations)
+    return true
 end
 
 ---
@@ -41,7 +40,7 @@ end
 
 ---
 function RMS_ImplementGreasing.registerEventListeners(vehicleType)
-    for _, name in ipairs({ "onLoad", "onPostLoad", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream",
+    for _, name in ipairs({ "onLoad", "onPostLoad", "onDelete", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream",
         "onFoldStateChanged" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_ImplementGreasing)
     end
@@ -71,9 +70,17 @@ function RMS_ImplementGreasing:onPostLoad(savegame)
 end
 
 ---
+function RMS_ImplementGreasing:onDelete()
+    RMS_ToolCheckSound.delete(self)
+end
+
+---
 function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
+    local spec = self.spec_rmsImplementGreasing
+    if spec.isUntracked then
+        xmlFile:setValue(key .. "#userExclusion", true)
+    end
     if RMS_Greasing.getTiers(self) ~= nil then
-        local spec = self.spec_rmsImplementGreasing
         xmlFile:setValue(key .. "#greasing", RMS_Greasing.serialize(self))
         if spec.headerTurnedHour ~= nil then
             xmlFile:setValue(key .. "#headerTurnedHour", spec.headerTurnedHour)
@@ -81,22 +88,23 @@ function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
         if spec.isLimiterSeized then
             xmlFile:setValue(key .. "#limiterSeized", true)
         end
-        if spec.isUntracked then
-            xmlFile:setValue(key .. "#userExclusion", true)
-        end
     end
 end
 
 ---
 function RMS_ImplementGreasing:onReadStream(streamId, connection)
-    self.spec_rmsImplementGreasing.isUntracked = streamReadBool(streamId)
+    local spec = self.spec_rmsImplementGreasing
+    spec.isUntracked, spec.isLimiterSeized = streamReadBool(streamId), streamReadBool(streamId)
     RMS_Greasing.initialize(self)
     RMS_Greasing.deserialize(self, streamReadString(streamId))
+    RMS_TyreWear.refresh(self)
 end
 
 ---
 function RMS_ImplementGreasing:onWriteStream(streamId, connection)
-    streamWriteBool(streamId, self.spec_rmsImplementGreasing.isUntracked)
+    local spec = self.spec_rmsImplementGreasing
+    streamWriteBool(streamId, spec.isUntracked)
+    streamWriteBool(streamId, spec.isLimiterSeized == true)
     streamWriteString(streamId, RMS_Greasing.serialize(self))
 end
 
@@ -135,6 +143,7 @@ function RMS_ImplementGreasing:setRMSUserExcluded(isExcluded)
     local spec = self.spec_rmsImplementGreasing
     spec.isUntracked = isExcluded
     RMS_Greasing.initialize(self)
+    RMS_TyreWear.refresh(self)
     self:raiseDirtyFlags(spec.dirtyFlag)
 end
 
@@ -142,7 +151,7 @@ end
 -- @param table vehicle implement
 -- @return boolean isTurning true while it turns
 local function getIsTurningHeader(vehicle)
-    local harvester = vehicle:getAttacherVehicle()
+    local harvester = vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() or nil
     local spec = harvester ~= nil and harvester.spec_RealisticMechanicalSystems or nil
     return spec ~= nil and spec.headerDrive ~= nil and harvester.spec_combine.attachedCutters[vehicle] ~= nil
         and vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn()

@@ -984,12 +984,18 @@ end
 local SALE_STATE_KEY = "vehicles.vehicle(0)"
 RealisticMechanicalSystems.SALE_STATE_KEY = SALE_STATE_KEY .. ".RealisticMechanicalSystems"
 
----Writes the RMS state of a vehicle to a string
+---Writes the RMS state of a vehicle to a string, its tyres and tracks with it
 -- @param table vehicle vehicle
+-- @param boolean isMachineFollowed true for a machine RMS tracks
 -- @return string state RMS state saved
-function RealisticMechanicalSystems.saveStateToMemory(vehicle)
+function RealisticMechanicalSystems.saveStateToMemory(vehicle, isMachineFollowed)
     local xmlFile = XMLFile.create("rmsSaleState", "", "vehicles", Vehicle.xmlSchemaSavegame)
-    RealisticMechanicalSystems.saveToXMLFile(vehicle, xmlFile, RealisticMechanicalSystems.SALE_STATE_KEY, {})
+    if isMachineFollowed then
+        RealisticMechanicalSystems.saveToXMLFile(vehicle, xmlFile, RealisticMechanicalSystems.SALE_STATE_KEY, {})
+    end
+    if vehicle.spec_rmsTyreWear ~= nil then
+        RMS_TyreWear.saveToXMLFile(vehicle, xmlFile, RMS_TyreWear.SALE_STATE_KEY, {})
+    end
     local state = saveXMLFileToMemory(xmlFile.handle)
     xmlFile:delete()
     return state
@@ -1004,6 +1010,11 @@ function RealisticMechanicalSystems:onSaleItemSet(saleItem)
     local spec = self.spec_RealisticMechanicalSystems
     local xmlFile = XMLFile.wrap(loadXMLFileFromMemory("rmsSaleState", saleItem.rmsState), Vehicle.xmlSchemaSavegame)
     local key = RealisticMechanicalSystems.SALE_STATE_KEY
+    -- an offer may carry its tyres and tracks alone
+    if not xmlFile:hasProperty(key) then
+        xmlFile:delete()
+        return
+    end
     spec.playerExclusion = xmlFile:getValue(key .. "#userExclusion")
     refreshExclusionState(spec)
     loadSavedState(self, xmlFile, key, SALE_STATE_KEY, saleItem.operatingTime)

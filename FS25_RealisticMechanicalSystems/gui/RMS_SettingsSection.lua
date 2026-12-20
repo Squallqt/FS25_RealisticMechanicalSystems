@@ -25,6 +25,12 @@ local function hasWorkshopHours(values)
     return not (values.dealerIgnoresHours and values.mobileIgnoresHours and values.ownIgnoresHours)
 end
 
+---Tells whether the wear of the tyres is up to RMS
+-- @return boolean isNeeded false while another mod wears them
+local function hasTyreWear()
+    return not RMS_TyreWear.getIsWornByOtherMod()
+end
+
 local SETTINGS = {
     { row = "rmsDebugWindow", key = "debugWindow", isPersonal = true },
     { row = "rmsDebugLog", key = "debugLog", field = "DETAILED_LOG" },
@@ -32,6 +38,8 @@ local SETTINGS = {
         hours = listHours({ { 1, 20, 1 }, { 22, 50, 2 }, { 55, 100, 5 }, { 200, 1000, 100 } }) },
     { row = "rmsConditionWear", key = "lifeMeterHours", group = "MACHINE", field = "LIFE_METER_HOURS",
         hours = listHours({ { 40, 200, 10 }, { 220, 500, 20 }, { 550, 1000, 50 }, { 2000, 10000, 1000 }, { 20000, 50000, 10000 } }) },
+    { row = "rmsTyreWearEnabled", key = "tyreWearEnabled", group = "TYRES", field = "ENABLED",
+        isNeeded = hasTyreWear, lockReason = "rms_tyreWear_locked" },
     { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },
     { row = "rmsInstantInspection", key = "inspectsAtOnce", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
     { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
@@ -187,7 +195,9 @@ function RMS_SettingsSection.show(page)
         if setting.hours ~= nil then
             option:setState(getClosestState(setting, pending[setting.key]))
         else
-            option:setIsChecked(pending[setting.key], true)
+            option:setIsChecked(pending[setting.key] and (setting.isNeeded == nil or setting.isNeeded(pending)), true)
+            -- the game never moves the switch of a locked row
+            option:update(0)
         end
     end
 
@@ -242,6 +252,9 @@ function RMS_SettingsSection.applyChanges()
     end
     if changed.DRIVETRAIN then
         RMS_Drivetrain.refreshAllParkBrakePedals()
+    end
+    if changed.TYRES then
+        RMS_TyreWear.refreshAll()
     end
     if isShared then
         RMS_SettingsSyncEvent.share()

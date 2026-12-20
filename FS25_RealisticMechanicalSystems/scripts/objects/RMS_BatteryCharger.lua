@@ -651,9 +651,7 @@ function RMS_BatteryCharger:onReadUpdateStream(streamId, timestamp, connection)
     end
 end
 
----Adds the state and measurements of the charger to the info box
--- @param function superFunc original function
--- @param table box info box
+---
 function RMS_BatteryCharger:showInfo(superFunc, box)
     superFunc(self, box)
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
@@ -675,8 +673,6 @@ function RMS_BatteryCharger:showInfo(superFunc, box)
     box:addLine(g_i18n:getText("rms_charger_status"), state)
     if spec.targetUniqueId ~= "" then
         box:addLine(g_i18n:getText("rms_charger_battery"), string.format("%d%%", math.floor(spec.soc * 100)))
-        box:addLine(g_i18n:getText("rms_charger_voltage"), g_i18n:formatNumber(spec.voltage, 1) .. " V")
-        box:addLine(g_i18n:getText("rms_charger_current"), g_i18n:formatNumber(spec.current, 1) .. " A")
     end
 end
 

@@ -203,6 +203,18 @@ function RMS_WorkshopDiagnosticFrame:onOrderRepair()
     self.dialog:selectService(RealisticMechanicalSystems.STATUS.REPAIR)
 end
 
+---Button the page puts in the bar: the one under its estimate
+-- @return string? text text of the button
+-- @return boolean isDisabled true with nothing to repair
+function RMS_WorkshopDiagnosticFrame:getAction()
+    return g_i18n:getText("rms_garage_button_configure_repair"), self.diagnosticConfigureButton:getIsDisabled()
+end
+
+---
+function RMS_WorkshopDiagnosticFrame:onAction()
+    self:onOrderRepair()
+end
+
 ---Columns of rows the focus moves over: the breakdown list, then the estimate button
 -- @return table columns columns of rows of elements
 function RMS_WorkshopDiagnosticFrame:getFocusColumns()

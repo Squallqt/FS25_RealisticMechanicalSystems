@@ -1148,10 +1148,11 @@ end
 
 ---Returns the hours of real work that hours of the hour meter stand for, at the life set
 -- @param float meterHours hours of the hour meter
+-- @param string? categoryName store category, for the life of its family
 -- @return float workHours hours of real work
-function RMS_Utils.getWorkHours(meterHours)
+function RMS_Utils.getWorkHours(meterHours, categoryName)
     local C = RMS_Config.MACHINE
-    return meterHours * C.MACHINE_LIFE_HOURS / C.LIFE_METER_HOURS
+    return meterHours * (C.RESALE.LIFE_HOURS[categoryName or ""] or C.MACHINE_LIFE_HOURS) / C.LIFE_METER_HOURS
 end
 
 ---Returns the life law factor past the rated level, wear growing as the ratio to the exponent
@@ -2310,6 +2311,8 @@ function RMS_Utils.getLogTypePresentation(entry)
         return g_i18n:getText("rms_machine_state_bodywork"), {1, 1, 1, 1}, "gui.icon_vehicleDealer_machines"
     elseif entryKind == status.REMAP then
         return g_i18n:getText("rms_machine_state_remap"), RMS_Utils.COLOR.HIGHLIGHT, "gui.storeAttribute_power"
+    elseif entryKind == status.TYRES then
+        return g_i18n:getText(status.TYRES), RMS_Utils.COLOR.HIGHLIGHT, "rms_WorkshopFluids.tyre"
     elseif entryKind == RealisticMechanicalSystems.LOG_DIAGNOSTIC_READING then
         return g_i18n:getText("rms_diagnostic_log_title"), {1, 1, 1, 1}, "rms_Diagnostic.stethoscope"
     elseif entryKind == RealisticMechanicalSystems.LOG_DIAGNOSTIC_CLEAR then
@@ -2893,7 +2896,7 @@ function RMS_Utils.getAverageValue(storeItem, price, power, age, hours)
     local profileName = RMS_Fluids.CATEGORY_PROFILES[categoryName]
     local class = C.CLASSES[C.CATEGORY_CLASSES[categoryName] or C.PROFILE_CLASSES[profileName] or "TRACTOR"]
     -- the hour meter spends a whole life, shorter on a harvester
-    local workHours = hours / RMS_Config.MACHINE.LIFE_METER_HOURS * (C.LIFE_HOURS[categoryName] or RMS_Config.MACHINE.MACHINE_LIFE_HOURS)
+    local workHours = RMS_Utils.getWorkHours(hours, categoryName)
     local years = math.max(age, workHours / class.hoursPerYear)
 
     -- the shop price of an old model already is a used one: it starts down the curve of its new equivalent
@@ -2944,6 +2947,7 @@ function RMS_Utils.getMarketValue(vehicle)
     if deduction > 0 then
         deduction = math.min(deduction, vehicle:getWorkshopPrice(R.STATUS.OVERHAUL, R.OVERHAUL_EXTENTS.FULL, nil, R.WORKSHOP.DEALER))
     end
+    deduction = deduction + RMS_TyreWorkshop.getResaleDeduction(vehicle)
     return math.max(value - deduction, price * RMS_Config.MACHINE.RESALE.MIN_SHARE)
 end
 
@@ -3043,6 +3047,7 @@ RMS_Utils.ICON_DRAWINGS = {
     ["ui_elements.currency_pound"] = { 48, 48, 38 },
     ["rms_Hud.maintenance"] = { 72, 72, 59 },
     ["rms_WorkshopFluids.crankcaseOil"] = { 128, 128, 111 },
+    ["rms_WorkshopFluids.tyre"] = { 128, 128, 113 },
     ["rms_Diagnostic.stethoscope"] = { 160, 160, 142 }
 }
 -- share of its slot the drawing fills

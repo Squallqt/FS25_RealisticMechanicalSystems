@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="Režim pohonu"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="Uzávěrka diferenciálu"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="Parkovací brzda"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (drž: TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="Reverzace ventilátoru"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="Okno ladění"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="Odpojovač baterie"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="Dílny zavírají v"/>
         <text name="rms_closesAtHour_tooltip" text="Určuje zavírací hodinu dílen: probíhající úkony se v tuto hodinu přeruší a pokračují při otevření."/>
         <text name="rms_workshopHours_locked" text="Toto nastavení vyžaduje alespoň jednu dílnu, která není otevřená 24/7."/>
+        <text name="rms_tyreWear_locked" text="Use Up Your Tyres už opotřebení pneumatik řeší. Odeberte ho, chcete-li používat opotřebení z RMS."/>
         <text name="rms_dealerIgnoresHours_label" text="Prodejce otevřen ve dne v noci"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="Určuje, zda dílna prodejce zůstává otevřená v každou hodinu."/>
         <text name="rms_mobileIgnoresHours_label" text="Mobilní servis ve dne v noci"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="Rozestupy údržby"/>
         <text name="rms_serviceSpacing_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010 nebo s neznámým rokem. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
         <text name="rms_machineLife_label" text="Dlouhověkost stroje"/>
-        <text name="rms_machineLife_tooltip" text="Určuje provozní hodiny, po kterých stav stroje dosáhne 0 %; čím je jim blíže, tím je méně spolehlivý a tím více klesá jeho hodnota. Změna platí od té chvíle: stroje si zachovají stav, přepočítá se jen jejich hodnota."/>
+        <text name="rms_machineLife_tooltip" text="Určuje provozní hodiny, po kterých stav stroje dosáhne 0 %; čím je jim blíže, tím je méně spolehlivý a tím více klesá jeho hodnota. Životnost pneumatik a pásů se mění ve stejném poměru. Změna platí od té chvíle: stroje si zachovají stav, přepočítá se jen jejich hodnota."/>
+        <text name="rms_tyreWearEnabled_label" text="Opotřebení pneumatik a pásů"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="Určuje, zda se pneumatiky a pásy opotřebovávají na poli i na silnici, ztrácejí přilnavost a vyměňují se v dílně. Při vypnutí se chovají jako nové a jejich opotřebení zůstává uložené."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Určuje, zda kouř z výfuku odpovídá skutečnému stavu motoru: černý při nedostatku vzduchu, modrý při spalování oleje, bílý při úniku nespáleného paliva, hustší při zatížení. Staré stroje kouří mnohem více než moderní."/>
         <text name="rms_drivetrainEnabled_label" text="Správa 4x4 a uzávěrky diferenciálu"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="Generální oprava"/>
         <text name="rms_machine_state_bodywork" text="Lakování"/>
         <text name="rms_machine_state_remap" text="Chiptuning motoru"/>
+        <text name="rms_machine_state_tyres" text="Pneumatiky a pásy"/>
         <text name="rms_machine_state_overdue" text="Po termínu"/>
         <text name="rms_machine_state_up_to_date" text="Aktuální"/>
         <text name="rms_machine_state_bad" text="Špatný"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="Práci teď nelze zahájit."/>
         <text name="rms_fluid_service_consumption_failed" text="Kapaliny se nepodařilo odebrat: práce je zrušená."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="Zkontrolovat (drž)"/>
+        <text name="rms_footcheck_run_start" text="Zkontrolovat"/>
         <text name="rms_footcheck_run_progress" text="Probíhá kontrola před směnou"/>
         <text name="rms_footcheck_run_cancelled" text="Kontrola před směnou zrušena"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="Před kontrolou vypni motor"/>
-        <text name="rms_footcheck_dialog_title" text="Kontrola před směnou"/>
+        <text name="rms_footcheck_dialog_title" text="Kontrola před použitím"/>
         <text name="rms_footcheck_section_fluids" text="Hladiny"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="Čištění a mazání"/>
-        <text name="rms_footcheck_section_additional" text="Poznámky"/>
         <text name="rms_footcheck_verdict_ok_title" text="Připraveno k provozu"/>
         <text name="rms_footcheck_verdict_ok_message" text="Není co hlásit, stroj může vyjet."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="Není co hlásit, práce může začít."/>
         <text name="rms_footcheck_verdict_watch_title" text="Sledovat"/>
         <text name="rms_footcheck_verdict_watch_message" text="Stroj může pracovat, ale uvedené body vyřeš ještě dnes."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="Pracovat se dá, ale uvedené body vyřeš ještě dnes."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="Stroj může pracovat. Dílna vymění vzduchový filtr od údržby %s."/>
         <text name="rms_footcheck_verdict_stop_title" text="Nepoužívat"/>
         <text name="rms_footcheck_verdict_stop_message" text="Nepracuj se strojem, dokud uvedené body nevyřešíš."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="Výměna po termínu"/>
         <text name="rms_footcheck_status_change_long_overdue" text="Výměna dlouho po termínu"/>
         <text name="rms_footcheck_status_replacement_due" text="Nutná výměna"/>
+        <text name="rms_footcheck_status_tyre_worn" text="Opotřebené"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="Popraskané"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="Hladké"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="Ze spojů okruhu prosakuje trochu chladicí kapaliny a její hladina začíná klesat."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="Ze spojů okruhu kape chladicí kapalina a její hladina klesá."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="Ze spojů okruhu teče chladicí kapalina a její hladina rychle klesá."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="Ze spojů okruhu teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="Hladina chladicí kapaliny klesá bez viditelného úniku: kapalina odchází do válce prasklou vložkou."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="Hladina chladicí kapaliny rychle klesá bez viditelného úniku: kapalina odchází do válce prasklou vložkou."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="Hladina chladicí kapaliny prudce klesá bez viditelného úniku: kapalina odchází do válce prasklou vložkou. Hrozí přehřátí."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="Z prasklé hlavy válců kape chladicí kapalina a její hladina klesá."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="Z prasklé hlavy válců teče chladicí kapalina a její hladina rychle klesá."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="Z prasklé hlavy válců teče chladicí kapalina proudem. Její hladina prudce klesá a hrozí přehřátí."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="Vzduchový filtr je plný prachu."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="Vzduchový filtr je příliš zanesený: profouknutí už nestačí. Dílna ho vymění od údržby %s."/>
         <text name="rms_footcheck_hint_unidentified" text="Jednu poruchu je ještě třeba zjistit: prohlídka nebo údržba v dílně ukáže, kterou."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="Alternátor se přehřál: některé jeho spoje zhnědly."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="Alternátor a jeho dráty jsou místy spálené."/>
         <text name="rms_footcheck_hint_grease_due" text="Maznice k namazání: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: zadřená stáním, před prací adaptér namaž."/>
+        <text name="rms_footcheck_hint_worn_out" text="Úplné opotřebení: nech opravit v dílně."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="Kolem převodového ústrojí prosakuje trochu oleje."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="Pod převodovým ústrojím kape olej."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="Z převodového ústrojí teče olej."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="Z převodového ústrojí teče olej proudem a pod strojem je louže."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="Křížový kloub hřídele přední nápravy má trochu vůli."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="Křížový kloub hřídele přední nápravy má vůli."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="Křížový kloub hřídele přední nápravy má velkou vůli."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="Křížový kloub hřídele přední nápravy je zlomený."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="Ložisko nápravy má trochu vůli."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="Ložisko nápravy má vůli."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="V oleji nápravy jsou úlomky ložiska."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="Ložisko nápravy povolilo a poškodilo zuby kuželového soukolí."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="U výstupu vývodového hřídele prosakuje trochu oleje."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="U výstupu vývodového hřídele kape olej."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="U výstupu vývodového hřídele teče olej."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="U výstupu vývodového hřídele silně teče olej."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="Lamely spojky vývodového hřídele se začínají lepit."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="Lamely spojky vývodového hřídele se lepí čím dál víc."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="Při zkoušce stroj při brzdění lehce táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="Brzdový pedál se propadá o něco víc než obvykle."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="Při zkoušce stroj při brzdění zřetelně táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="Brzdový pedál je měkký a propadá se příliš."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="Při zkoušce stroj při brzdění silně táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="Brzdový pedál se propadá téměř k podlaze."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="Při zkoušce stroj při brzdění stále silně táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="Brzdový pedál se bez odporu propadá až k podlaze."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="Přívěs dostává o něco menší brzdný účinek než stroj."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="Přívěs dostává nejvýš polovinu svého brzdného účinku."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="Přívěs dostává čím dál menší brzdný účinek."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="Přívěs už nedostává žádný brzdný účinek."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="Svislý čep řízeného kola má trochu vůli."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="Svislý čep řízeného kola má vůli."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="Svislý čep řízeného kola má velkou vůli."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="Svislý čep řízeného kola je na odpis."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="Kola sledují volant s malým zpožděním."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="Kola sledují volant se zpožděním."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="Kola sledují volant špatně."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="Kola sledují volant velmi špatně."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="S volantem drženým rovně stroj lehce táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="S volantem drženým rovně stroj zřetelně táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="S volantem drženým rovně stroj silně táhne na jednu stranu."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="Při zkoušce řízení jedno kolo volně plave nebo má kloub rámu vůli: válec řízení už nedrží."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Pístnice válce řízení je trochu mastná."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Z pístnice válce řízení kape olej."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Po pístnici válce řízení teče olej."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="Po pístnici válce řízení teče olej proudem."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="Kladka nebo vodicí kolo se točí trochu ztuha."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="Kladka nebo vodicí kolo se točí ztuha."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="Kladka nebo vodicí kolo se točí velmi ztuha."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="Kladka nebo vodicí kolo se zadřelo a blokuje pás."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="Pás je trochu volný."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="Pás je volný a visí mezi kladkami."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="Pás visí velmi nízko a sotva drží."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="Čepy nakladače mají trochu vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="Čepy nakladače mají vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="Čepy nakladače mají velkou vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="Čepy nakladače jsou na odpis."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="Čepy stožáru mají trochu vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="Čepy stožáru mají vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="Čepy stožáru mají velkou vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="Čepy stožáru jsou na odpis."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="Čepy výložníku mají trochu vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="Čepy výložníku mají vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="Čepy výložníku mají velkou vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="Čepy výložníku jsou na odpis."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="Čepy frézovacího ramene mají trochu vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="Čepy frézovacího ramene mají vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="Čepy frézovacího ramene mají velkou vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="Čepy frézovacího ramene jsou na odpis."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="Čepy ramene radlice mají trochu vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="Čepy ramene radlice mají vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="Čepy ramene radlice mají velkou vůli."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="Čepy ramene radlice jsou na odpis."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="Tlumič kabiny je trochu mastný."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="Z tlumiče kabiny kape."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="Z tlumiče kabiny teče olej."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="Z tlumiče kabiny vytekl všechen olej."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="Turbo a jeho hadice jsou mastné od oleje."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="Turbo je pokryté olejem a sazemi."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="Prasklinou v expanzní nádobce prosakuje trochu chladicí kapaliny."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="Z praskliny v expanzní nádobce kape chladicí kapalina."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="Z praskliny v expanzní nádobce teče chladicí kapalina."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="Z praskliny v expanzní nádobce teče chladicí kapalina proudem."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="Vodní čerpadlo se zadřelo a prosakuje z něj chladicí kapalina."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="Pístnice hydraulického válce je trochu mastná."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="Z pístnice hydraulického válce kape olej."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="Z pístnice hydraulického válce teče olej."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="Z pístnice hydraulického válce teče olej proudem."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="Hydraulická rychlospojka je trochu mastná."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="Z hydraulické rychlospojky kape olej."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="Z hydraulické rychlospojky teče olej."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="Z hydraulické rychlospojky teče olej proudem."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="Chladič hydraulického oleje je trochu mastný."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="Z chladiče hydraulického oleje kape olej."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="Z chladiče hydraulického oleje teče olej."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="Z chladiče hydraulického oleje teče olej proudem."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="Řemen příslušenství je trochu popraskaný."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="Řemen příslušenství je hodně popraskaný a třepí se."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="Řemen příslušenství praskl."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="Jeden hnací řemen je trochu popraskaný."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="Jeden hnací řemen je hodně popraskaný a třepí se."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="Jeden hnací řemen praskl."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="Řemen pohonu adaptéru je trochu popraskaný."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="Řemen pohonu adaptéru je hodně popraskaný a třepí se."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="Řemen pohonu adaptéru praskl."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="Hadice chladicí kapaliny je hodně přimáčknutá."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="Hadice chladicí kapaliny je úplně zploštělá."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="Kulový kloub řízení povolil."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="Předek stroje je pokleslý na odpružení."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="Lopatka ventilátoru je zlomená."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="Palivové vedení se uvolnilo."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="Palivové vedení je hodně přiskřípnuté."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="Palivové vedení je rozmáčknuté."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="Drážkování vývodového hřídele je utržené."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="Vývodový hřídel je zlomený."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="Kříž kloubového hřídele adaptéru je zlomený."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="Nože drtiče slámy jsou velmi opotřebené."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="Některé nože drtiče slámy jsou zlomené."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="Spodní nože jsou velmi tupé."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="Jeden spodní nůž je zlomený."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="Vyorávací radličky jsou velmi opotřebené."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="Jedna vyorávací radlička je zlomená."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="Jeden prst čisticích turbín je zlomený."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="Několik prstů čisticích turbín je zlomených."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="Metací komín je děravý."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="Metací komín je děravý skrz naskrz."/>
+        <text name="rms_footcheck_hint_broken_part" text="Zlomený díl: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="Pod značkou MIN: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="Velmi nízká hladina: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="Doplň z kanystru, nebo u prodejce."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="Výměna převodového oleje je po termínu: starý olej rychleji opotřebovává všechno, co maže. Provede ji údržba doporučená v dílně, i s filtrem."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="Výměna hydraulického oleje je po termínu: starý olej rychleji opotřebovává okruh. Provede ji údržba doporučená v dílně, i s filtrem."/>
         <text name="rms_footcheck_hint_service_coolant" text="Chladicí kapalinu je třeba vyměnit: stará rychleji opotřebovává chladicí okruh. Vymění ji údržba doporučená v dílně."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: zbývá %s mm dezénu, výměna při %s mm."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: guma popraskaná stářím, nutná výměna."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: zcela opotřebené, nutná výměna."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: brzy k výměně, zbývá %s mm dezénu při mezi %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="Pneumatiky jedné nápravy se mění společně."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: rychle se opotřebovává, tento stroj hodně jezdí po silnici."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: rychle se opotřebovává, toto kolo hodně prokluzuje."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: rychle se opotřebovává, zatížení překračuje to, co dovoluje její rozměr."/>
         <text name="rms_footcheck_radiator" text="Chladič"/>
         <text name="rms_footcheck_air_filter" text="Vzduchový filtr"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nic neobvyklého"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="Pneumatiky"/>
+        <text name="rms_tyre_name_front" text="Přední pneumatiky"/>
+        <text name="rms_tyre_name_rear" text="Zadní pneumatiky"/>
+        <text name="rms_tyre_name_support" text="Opěrná kola"/>
+        <text name="rms_track_name" text="Pásy"/>
+        <text name="rms_track_name_front" text="Přední pásy"/>
+        <text name="rms_track_name_rear" text="Zadní pásy"/>
+        <text name="rms_tyre_order_front" text="Přední"/>
+        <text name="rms_tyre_order_rear" text="Zadní"/>
+        <text name="rms_tyre_quote_parts" text="Materiál"/>
+        <text name="rms_tyre_place_front_left" text="Levá přední pneumatika"/>
+        <text name="rms_tyre_place_front_right" text="Pravá přední pneumatika"/>
+        <text name="rms_tyre_place_front_middle" text="Přední pneumatika"/>
+        <text name="rms_tyre_place_rear_left" text="Levá zadní pneumatika"/>
+        <text name="rms_tyre_place_rear_right" text="Pravá zadní pneumatika"/>
+        <text name="rms_tyre_place_rear_middle" text="Zadní pneumatika"/>
+        <text name="rms_tyre_place_left" text="Levá pneumatika"/>
+        <text name="rms_tyre_place_right" text="Pravá pneumatika"/>
+        <text name="rms_tyre_place_middle" text="Střední pneumatika"/>
+        <text name="rms_tyre_place_support_left" text="Levé opěrné kolo"/>
+        <text name="rms_tyre_place_support_right" text="Pravé opěrné kolo"/>
+        <text name="rms_tyre_place_support_middle" text="Opěrné kolo"/>
+        <text name="rms_track_place_front_left" text="Levý přední pás"/>
+        <text name="rms_track_place_front_right" text="Pravý přední pás"/>
+        <text name="rms_track_place_rear_left" text="Levý zadní pás"/>
+        <text name="rms_track_place_rear_right" text="Pravý zadní pás"/>
+        <text name="rms_track_place_left" text="Levý pás"/>
+        <text name="rms_track_place_right" text="Pravý pás"/>
+        <text name="rms_tyre_axle_left" text="Náprava %d, vlevo"/>
+        <text name="rms_tyre_axle_right" text="Náprava %d, vpravo"/>
+        <text name="rms_tyre_axle_middle" text="Náprava %d"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="Dobrý stav"/>
+        <text name="rms_tyre_hours_left" text="ještě asi %d h"/>
+        <text name="rms_tyre_hours_last" text="ještě méně než hodinu"/>
+        <text name="rms_tyre_cause_road" text="hlavně jízdou po silnici"/>
+        <text name="rms_tyre_cause_slip" text="hlavně prokluzem"/>
+        <text name="rms_tyre_cause_load" text="hlavně přetížením"/>
+        <text name="rms_tyre_cause_age" text="příliš stará guma"/>
+        <text name="rms_tyre_cause_hours" text="běžné opotřebení"/>
+        <text name="rms_tyre_effect_none" text="Zabírá jako nová."/>
+        <text name="rms_tyre_effect_due" text="Ještě zabírá, ale už ne dlouho."/>
+        <text name="rms_tyre_effect_less" text="Na poli zabírá hůř."/>
+        <text name="rms_tyre_effect_half" text="Na poli zabírá už jen z poloviny."/>
+        <text name="rms_tyre_effect_cracked" text="Guma je popraskaná stářím."/>
+        <text name="rms_tyre_legend" text="Bílá čára: výška pro výměnu"/>
+        <text name="rms_tyre_side_left" text="Vlevo"/>
+        <text name="rms_tyre_side_right" text="Vpravo"/>
+        <text name="rms_tyre_refit_note" text="Zeleně: nový dezén. Pneumatiky jedné nápravy se mění společně."/>
+        <text name="rms_tyre_refit_gain" text="Nový dezén vrátí záběr na poli a stroj se lépe prodá."/>
+        <text name="rms_tyre_refit_action" text="Vyměnit pneumatiky"/>
+        <text name="rms_tyre_order_all" text="Všechny nápravy"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mechanický přehled"/>
         <text name="rms_page_section_active" text="Strojový park"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="Nabíjení přerušeno. %s"/>
         <text name="rms_charger_status" text="Stav"/>
         <text name="rms_charger_battery" text="Baterie"/>
-        <text name="rms_charger_voltage" text="Napětí"/>
-        <text name="rms_charger_current" text="Dodávaný proud"/>
         <text name="rms_charger_consumers" text="Vypni světla a příslušenství."/>
         <text name="rms_charger_error_unavailable" text="Stroj chybí nebo není podporován."/>
         <text name="rms_charger_error_access" text="Tento stroj patří jiné farmě."/>

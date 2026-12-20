@@ -14,6 +14,7 @@ local ACTIONS = {
     { service = STATUS.REPAIR, label = "rms_garage_action_choice_repair", icon = "rms_workshopActionIcon", slice = "gui.contextAction_icon_repairAlert" },
     { service = STATUS.OVERHAUL, label = "rms_garage_action_choice_overhaul", icon = "rms_workshopActionIcon", slice = "gui.icon_ingameMenu_options" },
     { service = STATUS.REFILL, label = "rms_garage_action_choice_refill", icon = "rms_workshopOilActionIcon" },
+    { service = STATUS.TYRES, label = STATUS.TYRES, icon = "rms_workshopTyreActionIcon" },
     { service = STATUS.BODYWORK, label = "rms_garage_action_choice_bodywork", icon = "rms_workshopActionIcon", slice = "gui.icon_vehicleDealer_machines" },
     { service = STATUS.REMAP, label = "rms_garage_action_choice_remap", icon = "rms_workshopActionIcon", slice = "gui.storeAttribute_power" }
 }
@@ -234,7 +235,7 @@ function RMS_WorkshopInterventionsFrame:initialize(dialog)
     for index, card in ipairs(self.qualityCards) do
         card:setPosition((index - 1) * (QUALITY_WIDTH + QUALITY_GAP) * self.unitX, 0)
     end
-    for _, cards in ipairs({ self.systemCards, self.qualityCards }) do
+    for _, cards in ipairs({ self.systemCards, self.qualityCards, { self.tyreAllButton } }) do
         for _, card in ipairs(cards) do
             RMS_Utils.insetCardBackground(card)
         end
@@ -254,6 +255,7 @@ function RMS_WorkshopInterventionsFrame:initialize(dialog)
         note:setPosition((index - 1) * (self.remapNotes.size[1] - note.size[1]), 0)
     end
     self:buildRemapLegend()
+    self.tyreCards = cloneTemplate(self.tyreCardTemplate, RMS_TyrePanel.MAX_CARDS)
 
     self.actionButtons = cloneTemplate(self.actionButtonTemplate, #ACTIONS)
     for index, entry in ipairs(ACTIONS) do
@@ -270,7 +272,7 @@ function RMS_WorkshopInterventionsFrame:initialize(dialog)
     RMS_Utils.fitIcon(self.refillEmptyIcon)
     self.recapFigures = cloneTemplate(self.recapFigureTemplate, #RECAP_FIGURES)
 
-    for _, group in ipairs({ self.actionButtons, self.tableColumns, self.systemCards, self.qualityCards }) do
+    for _, group in ipairs({ self.actionButtons, self.tableColumns, self.systemCards, self.qualityCards, self.tyreCards, { self.tyreAllButton } }) do
         for _, button in ipairs(group) do
             RMS_Utils.mirrorSelectionToChildren(button)
         end
@@ -372,6 +374,10 @@ end
 function RMS_WorkshopInterventionsFrame:refresh(state)
     self.state = state
     self.statusBar:setStatus(state)
+    -- the setting may leave the tyres out while the page is open
+    if self.serviceKind == STATUS.TYRES and not RMS_TyreWear.getIsFollowed(self.vehicle) then
+        self.serviceKind = nil
+    end
     if self.serviceKind ~= nil and RMS_WorkshopInterventionsFrame.getUnavailableText(self.vehicle, self.serviceKind, self.workshopKind) ~= nil then
         self:selectService(self.serviceKind)
     end
@@ -380,7 +386,8 @@ function RMS_WorkshopInterventionsFrame:refresh(state)
     self.readyPanel:setVisible(not hasOrder and not state.isInWorkshop)
     self.progressPanel:setVisible(state.isInWorkshop)
     self.remapPanel:setVisible(hasOrder and self.serviceKind == STATUS.REMAP)
-    self.orderScroll:setVisible(hasOrder and self.serviceKind ~= STATUS.REMAP)
+    self.tyrePanel:setVisible(hasOrder and self.serviceKind == STATUS.TYRES)
+    self.orderScroll:setVisible(hasOrder and self.serviceKind ~= STATUS.REMAP and self.serviceKind ~= STATUS.TYRES)
     self.orderSliderBox:setVisible(false)
     self.startButton:setVisible(hasOrder or self.refusedService ~= nil and not state.isInWorkshop)
     if state.isInWorkshop then
@@ -389,6 +396,8 @@ function RMS_WorkshopInterventionsFrame:refresh(state)
         self:updateReady()
     elseif self.serviceKind == STATUS.REMAP then
         self:updateRemap()
+    elseif self.serviceKind == STATUS.TYRES then
+        self:updateTyres()
     else
         self:updateOrder()
     end
@@ -399,6 +408,7 @@ end
 function RMS_WorkshopInterventionsFrame:updateActions()
     for index, button in ipairs(self.actionButtons) do
         local serviceKind = ACTIONS[index].service
+        button:setVisible(serviceKind ~= STATUS.TYRES or RMS_TyreWear.getIsFollowed(self.vehicle))
         local isRefused = RMS_WorkshopInterventionsFrame.getIsRefusedHere(self.vehicle, serviceKind, self.workshopKind)
         local suffix = isRefused and "Refused" or ""
         button:applyProfile("rms_workshopActionChoice" .. suffix, true)
@@ -1257,6 +1267,44 @@ function RMS_WorkshopInterventionsFrame:updateRemap()
     self.startButton:setDisabled(not self.state.isOpen or offer.refusal ~= nil)
 end
 
+---Writes the axles to refit, the new lugs over the worn ones, and the recap
+function RMS_WorkshopInterventionsFrame:updateTyres()
+    local vehicle, workshopKind, tyres = self.vehicle, self.workshopKind, STATUS.TYRES
+    self.choices = RMS_TyreWorkshop.getChoices(vehicle)
+    if RMS_Utils.getEnumKey(self.choices, self.choice) == nil then
+        self.choice = RMS_TyreWorkshop.getDefaultChoice(vehicle)
+    end
+    RMS_TyrePanel.writeOrder(self, vehicle, self.choice, function(choice)
+        return RMS_FluidWorkshop.getTransactionPrice(vehicle, tyres, workshopKind, choice, nil)
+    end)
+    local price = RMS_FluidWorkshop.getTransactionPrice(vehicle, tyres, workshopKind, self.choice, nil)
+    self:writeRecap({
+        type = RMS_Utils.formatServiceState(tyres),
+        options = self:getRecapOptions(nil),
+        price = g_i18n:formatMoney(price, 0, true, false),
+        duration = formatServiceDuration(tyres, vehicle:getWorkshopDuration(tyres, self.choice, nil, workshopKind), RMS_Utils.formatShortDuration),
+        finish = RMS_Utils.describeFinish(vehicle:getWorkshopFinishTime(tyres, self.choice, nil, workshopKind)),
+        quote = self:getQuote(nil, nil)
+    })
+    self.startButton:setDisabled(not self.state.isOpen)
+    for _, button in ipairs(self.tyreCards) do
+        keepInPlaceOnFocus(button)
+    end
+    keepInPlaceOnFocus(self.tyreAllButton)
+end
+
+---Draws the machine from above, the axles to refit lit
+-- @param table element element of the machine
+function RMS_WorkshopInterventionsFrame:onDrawTyreVehicle(element)
+    RMS_TyrePanel.drawOrderVehicle(element, self.tyreView, self.choice)
+end
+
+---Draws both sides of an axle
+-- @param table element element of the drawing, in its card
+function RMS_WorkshopInterventionsFrame:onDrawTyreSides(element)
+    RMS_TyrePanel.drawOrderSides(element)
+end
+
 ---Draws the stroke of a legend entry, dashed for torque
 -- @param table element swatch element
 function RMS_WorkshopInterventionsFrame:onDrawLegendSwatch(element)
@@ -1433,6 +1481,19 @@ function RMS_WorkshopInterventionsFrame:onClickColumn(button)
     self.dialog:refresh()
 end
 
+---Picks the axle of a clicked card
+-- @param table button axle card clicked
+function RMS_WorkshopInterventionsFrame:onClickTyreCard(button)
+    self.choice = self.tyreChoices[button.templateIndex]
+    self.dialog:refresh()
+end
+
+---Picks every axle
+function RMS_WorkshopInterventionsFrame:onClickTyreAll()
+    self.choice = RMS_TyreWorkshop.ALL
+    self.dialog:refresh()
+end
+
 ---
 function RMS_WorkshopInterventionsFrame:onClickSystem(button)
     local clicked, names = self.systemValues[button.templateIndex], {}
@@ -1567,6 +1628,21 @@ function RMS_WorkshopInterventionsFrame:startOrder()
     end
 end
 
+---Button the page puts in the bar: the start of the open order, none without any
+-- @return string? text text of the button, nil for none
+-- @return boolean isDisabled true when the order cannot start
+function RMS_WorkshopInterventionsFrame:getAction()
+    if not self.startButton:getIsVisibleNonRec() then
+        return nil, true
+    end
+    return g_i18n:getText("rms_order_start_text"), self.startButton:getIsDisabled()
+end
+
+---
+function RMS_WorkshopInterventionsFrame:onAction()
+    self:onClickStart()
+end
+
 ---Leaves the open order for the choice list
 -- @return boolean isHandled true when an order was left
 function RMS_WorkshopInterventionsFrame:goBack()
@@ -1591,6 +1667,10 @@ function RMS_WorkshopInterventionsFrame:getFocusColumns()
         table.insert(systemGauges[math.ceil(index / SYSTEMS_PER_ROW)], card)
     end
     local order = { self.tableColumns, systemGauges[1], systemGauges[2], self.qualityCards }
+    for _, card in ipairs(self.tyreCards) do
+        table.insert(order, { card })
+    end
+    table.insert(order, { self.tyreAllButton })
     for _, row in pairs(self.colorRows) do
         table.insert(order, { row:getDescendantByName("button") })
     end

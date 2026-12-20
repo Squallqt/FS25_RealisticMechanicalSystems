@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="駆動モード"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="デフロック"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="駐車ブレーキ"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP（長押し:TRIP=0）"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="ファン逆回転"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="デバッグウィンドウ"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="バッテリー遮断スイッチ"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="工場の閉まる時刻"/>
         <text name="rms_closesAtHour_tooltip" text="ワークショップの閉店時刻を設定します。進行中の作業は中断し、開店時に再開します。"/>
         <text name="rms_workshopHours_locked" text="この設定を変更するには、少なくとも1つのワークショップが24時間営業でない必要があります。"/>
+        <text name="rms_tyreWear_locked" text="タイヤの摩耗は Use Up Your Tyres が管理しています。RMS の摩耗を使うには、このMODを外してください。"/>
         <text name="rms_dealerIgnoresHours_label" text="ディーラーは昼も夜も営業"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="ディーラーのワークショップを常時営業にするか設定します。"/>
         <text name="rms_mobileIgnoresHours_label" text="出張サービスは昼も夜も対応"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="整備の間隔"/>
         <text name="rms_serviceSpacing_tooltip" text="2010年以降に発売されたモデル、または発売年不明のモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
         <text name="rms_machineLife_label" text="機械1台の使える年数"/>
-        <text name="rms_machineLife_tooltip" text="車両の状態が0%に達する稼働時間を設定します。その時間に近づくほど信頼性が下がり、価値も下がります。変更はその時点以降に適用され、車両の状態は維持され、価値だけが再計算されます。"/>
+        <text name="rms_machineLife_tooltip" text="車両の状態が0%に達する稼働時間を設定します。その時間に近づくほど信頼性が下がり、価値も下がります。タイヤとクローラーの使える年数も同じ割合で変わります。変更はその時点以降に適用され、車両の状態は維持され、価値だけが再計算されます。"/>
+        <text name="rms_tyreWearEnabled_label" text="タイヤとクローラーの摩耗"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="タイヤとクローラーが畑や道路で摩耗し、グリップが落ち、整備工場で交換するかどうかを決めます。オフの場合は新品同様に働き、摩耗は記録されたままです。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="排気煙をエンジンの実際の状態に合わせるか設定します。空気不足では黒、オイルが燃えると青、未燃焼の燃料が出ると白になり、負荷がかかると濃くなります。古い機械は新しい機械よりはるかに多く煙を出します。"/>
         <text name="rms_drivetrainEnabled_label" text="4駆・デフロック管理"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="オーバーホール"/>
         <text name="rms_machine_state_bodywork" text="塗装"/>
         <text name="rms_machine_state_remap" text="エンジン書き換え"/>
+        <text name="rms_machine_state_tyres" text="タイヤとクローラー"/>
         <text name="rms_machine_state_overdue" text="期限超過"/>
         <text name="rms_machine_state_up_to_date" text="実施済み"/>
         <text name="rms_machine_state_bad" text="不良"/>
@@ -737,20 +742,21 @@
         <text name="rms_fluid_service_refused" text="作業は今は開始できません。"/>
         <text name="rms_fluid_service_consumption_failed" text="液体を確保できなかったため、作業は取り消されました。"/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="点検（長押し）"/>
+        <text name="rms_footcheck_run_start" text="点検"/>
         <text name="rms_footcheck_run_progress" text="点検中"/>
         <text name="rms_footcheck_run_cancelled" text="点検キャンセル"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="点検前にエンジンを停止してください"/>
-        <text name="rms_footcheck_dialog_title" text="作業前点検"/>
+        <text name="rms_footcheck_dialog_title" text="使用前点検"/>
         <text name="rms_footcheck_section_fluids" text="液の量"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s/%s%s"/>
         <text name="rms_footcheck_section_field_care" text="清掃とグリース補給"/>
-        <text name="rms_footcheck_section_additional" text="メモ"/>
         <text name="rms_footcheck_verdict_ok_title" text="使用可能"/>
         <text name="rms_footcheck_verdict_ok_message" text="異常はありません。車両を使用できます。"/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="異常はありません。作業を始められます。"/>
         <text name="rms_footcheck_verdict_watch_title" text="要経過観察"/>
         <text name="rms_footcheck_verdict_watch_message" text="作業はできますが、示した項目は今日中に対処してください。"/>
-        <text name="rms_footcheck_verdict_air_filter_service_message" text="作業は可能です。エアフィルターはワークショップの%s整備以上で交換されます。"/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="作業はできますが、示した項目は今日中に対処してください。"/>
+        <text name="rms_footcheck_verdict_air_filter_service_message" text="作業は可能です。 エアフィルターはワークショップの%s整備以上で交換されます。"/>
         <text name="rms_footcheck_verdict_stop_title" text="使用禁止"/>
         <text name="rms_footcheck_verdict_stop_message" text="示した項目に対処するまで、この車両で作業しないでください。"/>
         <text name="rms_footcheck_status_slightly_low" text="少し低い"/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="交換期限超過"/>
         <text name="rms_footcheck_status_change_long_overdue" text="交換期限を大幅超過"/>
         <text name="rms_footcheck_status_replacement_due" text="要交換"/>
+        <text name="rms_footcheck_status_tyre_worn" text="摩耗"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="ひび割れ"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="すり減り"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="回路の継手から冷却水が少しにじみ、量が減り始めます。"/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="回路の継手から冷却水がしたたり、減っていきます。"/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="回路の継手から冷却水が流れ出し、早く減ります。"/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="回路の継手から冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="見える漏れがないのに冷却水が減っていきます。ひびの入ったライナーからシリンダーに入っています。"/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="見える漏れがないのに冷却水が早く減ります。ひびの入ったライナーからシリンダーに入っています。"/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="見える漏れがないのに冷却水が一気に減ります。ひびの入ったライナーからシリンダーに入っています。オーバーヒートのおそれがあります。"/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="ひびの入ったシリンダーヘッドから冷却水がしたたり、減っていきます。"/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="ひびの入ったシリンダーヘッドから冷却水が流れ出し、早く減ります。"/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="ひびの入ったシリンダーヘッドから冷却水が大量に噴き出します。一気に減り、オーバーヒートのおそれがあります。"/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="エアフィルターがほこりでいっぱいです。"/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="エアフィルターが汚れすぎています。エアブローではもう足りません。ワークショップの%s整備以上で交換されます。"/>
         <text name="rms_footcheck_hint_unidentified" text="まだ特定されていない故障があります。ワークショップで点検か整備をすると、どの故障か分かります。"/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="オルタネーターが過熱しています。一部の接続部が茶色く変色しています。"/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="オルタネーターと配線がところどころ焼けています。"/>
         <text name="rms_footcheck_hint_grease_due" text="グリース補給が必要なニップル：%d。"/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s：長期間の停止で固着しています。作業前にヘッダーへグリースを補給してください。"/>
+        <text name="rms_footcheck_hint_worn_out" text="摩耗しきった状態です。ワークショップで修理してください。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="変速機の周りに油が少しにじんでいます。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="変速機の下に油がしたたっています。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="変速機から油が流れています。"/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="変速機から油が大量に漏れ、車両の下に水たまりができています。"/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="前輪駆動シャフトの自在継手の1つに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="前輪駆動シャフトの自在継手の1つにガタがあります。"/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="前輪駆動シャフトの自在継手の1つに大きなガタがあります。"/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="前輪駆動シャフトの自在継手の1つが折れています。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="アクスルベアリングの1つに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="アクスルベアリングの1つにガタがあります。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="アクスルの1つのオイルにベアリングの破片が混じっています。"/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="アクスルベアリングの1つが壊れ、ベベルギアを傷めています。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="PTOの出口に油が少しにじんでいます。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="PTOの出口から油がしたたっています。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="PTOの出口から油が流れています。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="PTOの出口から油が激しく流れています。"/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="PTOクラッチのディスクが張り付き始めています。"/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="PTOクラッチのディスクの張り付きが進んでいます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="試してみると、ブレーキ時に車両が少し片側に引っ張られます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="ブレーキペダルがいつもより少し深く沈みます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="試してみると、ブレーキ時に車両がはっきり片側に引っ張られます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="ブレーキペダルが柔らかく、深く沈みすぎます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="試してみると、ブレーキ時に車両が強く片側に引っ張られます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="ブレーキペダルが床近くまで沈みます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="試してみると、ブレーキ時に車両がいつも強く片側に引っ張られます。"/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="ブレーキペダルが抵抗なく床まで沈みます。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="トレーラーのブレーキが車両より少し弱くなっています。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="トレーラーには最大でも半分のブレーキ力しか届きません。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="トレーラーに届くブレーキ力がどんどん減っています。"/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="トレーラーにブレーキ力がまったく届きません。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="操舵輪の1つのキングピンに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="操舵輪の1つのキングピンにガタがあります。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="操舵輪の1つのキングピンに大きなガタがあります。"/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="操舵輪の1つのキングピンが摩耗しきっています。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="車輪が少し遅れてハンドルに従います。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="車輪が遅れてハンドルに従います。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="車輪がハンドルにうまく従いません。"/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="車輪がハンドルにまったくうまく従いません。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="ハンドルをまっすぐ持つと、車両が少し片側に流れます。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="ハンドルをまっすぐ持つと、車両がはっきり片側に流れます。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="ハンドルをまっすぐ持つと、車両が強く片側に流れます。"/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="ステアリングを点検すると、車輪の1つが自由に揺れるか、関節部にガタがあります。ステアリングシリンダーが保持できなくなっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="ステアリングシリンダーのロッドが少し油っぽくなっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="ステアリングシリンダーのロッドから油がしたたっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="ステアリングシリンダーのロッドから油が流れています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="ステアリングシリンダーのロッドから油が大量に漏れています。"/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="ローラーかアイドラーの1つが少し重く回ります。"/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="ローラーかアイドラーの1つが重く回ります。"/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="ローラーかアイドラーの1つがとても重く回ります。"/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="ローラーかアイドラーの1つが焼き付き、クローラーをロックしています。"/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="クローラーの1本が少したるんでいます。"/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="クローラーの1本がたるみ、ローラーの間で垂れ下がっています。"/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="クローラーの1本が大きく垂れ下がり、外れかけています。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="ローダーのピンに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="ローダーのピンにガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="ローダーのピンに大きなガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="ローダーのピンが摩耗しきっています。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="マストのピンに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="マストのピンにガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="マストのピンに大きなガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="マストのピンが摩耗しきっています。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="ブームのピンに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="ブームのピンにガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="ブームのピンに大きなガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="ブームのピンが摩耗しきっています。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="サイレージカッターアームのピンに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="サイレージカッターアームのピンにガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="サイレージカッターアームのピンに大きなガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="サイレージカッターアームのピンが摩耗しきっています。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="ブレードアームのピンに少しガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="ブレードアームのピンにガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="ブレードアームのピンに大きなガタがあります。"/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="ブレードアームのピンが摩耗しきっています。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="キャビンダンパーの1本が少し油っぽくなっています。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="キャビンダンパーの1本から油がしたたっています。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="キャビンダンパーの1本から油が流れています。"/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="キャビンダンパーの1本から油がすべて抜けています。"/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="ターボとそのホースが油で汚れています。"/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="ターボが油とすすで覆われています。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="リザーブタンクのひびから冷却水が少しにじんでいます。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="リザーブタンクのひびから冷却水がしたたっています。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="リザーブタンクのひびから冷却水が流れ出しています。"/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="リザーブタンクのひびから冷却水が大量に噴き出しています。"/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="ウォーターポンプが焼き付き、冷却水がにじんでいます。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="油圧シリンダーのロッドが少し油っぽくなっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="油圧シリンダーのロッドから油がしたたっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="油圧シリンダーのロッドから油が流れています。"/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="油圧シリンダーのロッドから油が大量に漏れています。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="油圧クイックカプラーの1つが少し油っぽくなっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="油圧クイックカプラーの1つから油がしたたっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="油圧クイックカプラーの1つから油が流れています。"/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="油圧クイックカプラーの1つから油が大量に漏れています。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="作動油クーラーが少し油っぽくなっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="作動油クーラーから油がしたたっています。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="作動油クーラーから油が流れています。"/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="作動油クーラーから油が大量に漏れています。"/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="補機ベルトに少しひびが入っています。"/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="補機ベルトに大きなひびが入り、ほつれています。"/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="補機ベルトが切れています。"/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="駆動ベルトの1本に少しひびが入っています。"/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="駆動ベルトの1本に大きなひびが入り、ほつれています。"/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="駆動ベルトの1本が切れています。"/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="ヘッダー駆動ベルトに少しひびが入っています。"/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="ヘッダー駆動ベルトに大きなひびが入り、ほつれています。"/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="ヘッダー駆動ベルトが切れています。"/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="冷却ホースの1つがひどくつぶれています。"/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="冷却ホースの1つが完全につぶれています。"/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="ステアリングのボールジョイントの1つが外れています。"/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="機械の前部がサスペンションで沈んでいます。"/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="ファンブレードの1つが折れています。"/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="燃料配管の1つが外れています。"/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="燃料配管の1つがひどくつぶれています。"/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="燃料配管の1つが完全につぶれています。"/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="PTO軸のスプラインがなめています。"/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="PTO軸が折れています。"/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="ヘッダーのドライブシャフトの自在継手の1つが折れています。"/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="ストローチョッパーのナイフがひどく摩耗しています。"/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="ストローチョッパーのナイフがいくつか折れています。"/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="ベースカッターの切れ味がひどく落ちています。"/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="ベースカッターのナイフの1つが折れています。"/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="掘取りシェアがひどく摩耗しています。"/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="掘取りシェアの1つが折れています。"/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="清選タービンのタインの1つが折れています。"/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="清選タービンのタインがいくつか折れています。"/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="排出シュートに穴が開いています。"/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="排出シュートに大きな穴が開いています。"/>
+        <text name="rms_footcheck_hint_broken_part" text="破損した部品：%s。"/>
         <text name="rms_footcheck_hint_fluid_low" text="MIN基準線以下：%s。"/>
         <text name="rms_footcheck_hint_fluid_very_low" text="量がとても少ない：%s。"/>
         <text name="rms_footcheck_hint_fluid_top_up" text="容器で補給するか、ディーラーで補給してください。"/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="ミッションオイルの交換時期を過ぎています。古いオイルは潤滑するすべての部分の摩耗を早めます。ワークショップの推奨整備でフィルターごと交換されます。"/>
         <text name="rms_footcheck_hint_service_hydraulic" text="作動油の交換時期を過ぎています。古いオイルは油圧回路の摩耗を早めます。ワークショップの推奨整備でフィルターごと交換されます。"/>
         <text name="rms_footcheck_hint_service_coolant" text="冷却水の交換時期です。古い冷却水は冷却系の摩耗を早めます。ワークショップの推奨整備で交換されます。"/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s：トレッド残り %s mm、交換の目安は %s mm。"/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s：ゴムが経年でひび割れ、要交換。"/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s：完全に摩耗、要交換。"/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s：まもなく交換、トレッド残り %s mm、交換の目安は %s mm。"/>
+        <text name="rms_footcheck_hint_tyre_axle" text="同じ車軸のタイヤは一緒に交換します。"/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s：摩耗が早いです。この機械は道路をよく走ります。"/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s：摩耗が早いです。この車輪はよくスリップします。"/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s：摩耗が早いです。荷重がサイズの許容を超えています。"/>
         <text name="rms_footcheck_radiator" text="ラジエーター"/>
         <text name="rms_footcheck_air_filter" text="エアフィルター"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="変わったところはありません"/>
         <text name="rms_footcheck_ok" text="OK"/>
+        <text name="rms_tyre_name" text="タイヤ"/>
+        <text name="rms_tyre_name_front" text="前タイヤ"/>
+        <text name="rms_tyre_name_rear" text="後タイヤ"/>
+        <text name="rms_tyre_name_support" text="支持輪"/>
+        <text name="rms_track_name" text="クローラー"/>
+        <text name="rms_track_name_front" text="前クローラー"/>
+        <text name="rms_track_name_rear" text="後クローラー"/>
+        <text name="rms_tyre_order_front" text="前"/>
+        <text name="rms_tyre_order_rear" text="後"/>
+        <text name="rms_tyre_quote_parts" text="部品代"/>
+        <text name="rms_tyre_place_front_left" text="左前タイヤ"/>
+        <text name="rms_tyre_place_front_right" text="右前タイヤ"/>
+        <text name="rms_tyre_place_front_middle" text="前タイヤ"/>
+        <text name="rms_tyre_place_rear_left" text="左後タイヤ"/>
+        <text name="rms_tyre_place_rear_right" text="右後タイヤ"/>
+        <text name="rms_tyre_place_rear_middle" text="後タイヤ"/>
+        <text name="rms_tyre_place_left" text="左タイヤ"/>
+        <text name="rms_tyre_place_right" text="右タイヤ"/>
+        <text name="rms_tyre_place_middle" text="中央タイヤ"/>
+        <text name="rms_tyre_place_support_left" text="左支持輪"/>
+        <text name="rms_tyre_place_support_right" text="右支持輪"/>
+        <text name="rms_tyre_place_support_middle" text="支持輪"/>
+        <text name="rms_track_place_front_left" text="左前クローラー"/>
+        <text name="rms_track_place_front_right" text="右前クローラー"/>
+        <text name="rms_track_place_rear_left" text="左後クローラー"/>
+        <text name="rms_track_place_rear_right" text="右後クローラー"/>
+        <text name="rms_track_place_left" text="左クローラー"/>
+        <text name="rms_track_place_right" text="右クローラー"/>
+        <text name="rms_tyre_axle_left" text="第%d軸・左"/>
+        <text name="rms_tyre_axle_right" text="第%d軸・右"/>
+        <text name="rms_tyre_axle_middle" text="第%d軸"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="良好"/>
+        <text name="rms_tyre_hours_left" text="残り約%d時間"/>
+        <text name="rms_tyre_hours_last" text="残り1時間未満"/>
+        <text name="rms_tyre_cause_road" text="主に道路走行で摩耗"/>
+        <text name="rms_tyre_cause_slip" text="主にスリップで摩耗"/>
+        <text name="rms_tyre_cause_load" text="主に過荷重で摩耗"/>
+        <text name="rms_tyre_cause_age" text="ゴムが古すぎます"/>
+        <text name="rms_tyre_cause_hours" text="通常の摩耗"/>
+        <text name="rms_tyre_effect_none" text="新品同様のグリップです。"/>
+        <text name="rms_tyre_effect_due" text="まだグリップしますが、長くは持ちません。"/>
+        <text name="rms_tyre_effect_less" text="畑でのグリップが落ちています。"/>
+        <text name="rms_tyre_effect_half" text="畑でのグリップは半分だけです。"/>
+        <text name="rms_tyre_effect_cracked" text="ゴムが経年でひび割れています。"/>
+        <text name="rms_tyre_legend" text="白線：交換の目安の高さ"/>
+        <text name="rms_tyre_side_left" text="左"/>
+        <text name="rms_tyre_side_right" text="右"/>
+        <text name="rms_tyre_refit_note" text="緑：新品のトレッド。同じ車軸のタイヤは一緒に交換します。"/>
+        <text name="rms_tyre_refit_gain" text="新品のトレッドで畑のグリップが戻り、機械も高く売れます。"/>
+        <text name="rms_tyre_refit_action" text="タイヤを交換"/>
+        <text name="rms_tyre_order_all" text="すべての車軸"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="機械ダッシュボード"/>
         <text name="rms_page_section_active" text="保有機械"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="充電中断。%s"/>
         <text name="rms_charger_status" text="状態"/>
         <text name="rms_charger_battery" text="バッテリー"/>
-        <text name="rms_charger_voltage" text="電圧"/>
-        <text name="rms_charger_current" text="出力電流"/>
         <text name="rms_charger_consumers" text="ライトとアクセサリーを切ってください。"/>
         <text name="rms_charger_error_unavailable" text="車両がないか、対応していません。"/>
         <text name="rms_charger_error_access" text="この車両は別の農場のものです。"/>

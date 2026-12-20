@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Event telling the server which player inspects a machine on foot
+---Event telling which player inspects a vehicle on foot, the server for a machine, every player for the sound of a tool
 RMS_FieldInspectionEvent = {}
 local RMS_FieldInspectionEvent_mt = Class(RMS_FieldInspectionEvent, Event)
 
@@ -43,6 +43,14 @@ function RMS_FieldInspectionEvent:run(connection)
         return
     end
 
+    if vehicle.spec_RealisticMechanicalSystems == nil then
+        RMS_ToolCheckSound.setChecking(vehicle, self.isActive)
+        if not connection:getIsServer() then
+            g_server:broadcastEvent(self, false, connection)
+        end
+        return
+    end
+
     local player = g_currentMission.connectionsToPlayer[connection]
     if player ~= nil then
         vehicle:setFieldInspectionPlayerActive(player, self.isActive)
@@ -53,9 +61,15 @@ end
 -- @param table vehicle vehicle
 -- @param boolean isActive true while the player inspects it
 function RMS_FieldInspectionEvent.send(vehicle, isActive)
-    if g_server ~= nil then
-        vehicle:setFieldInspectionPlayerActive(g_localPlayer, isActive)
-    else
+    local isTool = vehicle.spec_RealisticMechanicalSystems == nil
+    if isTool then
+        RMS_ToolCheckSound.setChecking(vehicle, isActive)
+    end
+    if g_server == nil then
         g_client:getServerConnection():sendEvent(RMS_FieldInspectionEvent.new(vehicle, isActive))
+    elseif isTool then
+        g_server:broadcastEvent(RMS_FieldInspectionEvent.new(vehicle, isActive))
+    else
+        vehicle:setFieldInspectionPlayerActive(g_localPlayer, isActive)
     end
 end

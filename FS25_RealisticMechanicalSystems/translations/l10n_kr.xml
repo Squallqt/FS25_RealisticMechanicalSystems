@@ -23,7 +23,8 @@
         <text name="input_RMS_TOGGLE_4WD" text="구동 모드"/>
         <text name="input_RMS_TOGGLE_DIFFLOCK" text="차동 잠금"/>
         <text name="input_RMS_TOGGLE_PARKBRAKE" text="주차 브레이크"/>
-        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP (길게:TRIP=0)"/>
+        <text name="input_RMS_TOGGLE_ODOMETER" text="ODO/TRIP"/>
+        <text name="rms_trip_reset" text="TRIP = 0"/>
         <text name="input_RMS_REVERSE_FAN" text="팬 역회전"/>
         <text name="input_RMS_TOGGLE_DEBUG_WINDOW" text="디버그 창"/>
         <text name="input_RMS_TOGGLE_BATTERY_ISOLATOR" text="배터리 차단 스위치"/>
@@ -38,6 +39,7 @@
         <text name="rms_closesAtHour_label" text="작업장 닫는 시각"/>
         <text name="rms_closesAtHour_tooltip" text="정비소의 폐점 시간을 설정합니다. 진행 중인 작업은 중단되고 개점 시 재개됩니다."/>
         <text name="rms_workshopHours_locked" text="이 설정을 사용하려면 24/7 운영하지 않는 정비소가 하나 이상 있어야 합니다."/>
+        <text name="rms_tyreWear_locked" text="타이어 마모는 이미 Use Up Your Tyres가 관리합니다. RMS의 마모를 사용하려면 해당 모드를 제거하세요."/>
         <text name="rms_dealerIgnoresHours_label" text="대리점 밤낮으로 영업"/>
         <text name="rms_dealerIgnoresHours_tooltip" text="판매점 정비소를 언제나 열어 둘지 설정합니다."/>
         <text name="rms_mobileIgnoresHours_label" text="이동 정비 밤낮으로 가능"/>
@@ -63,7 +65,9 @@
         <text name="rms_serviceSpacing_label" text="정비 간격"/>
         <text name="rms_serviceSpacing_tooltip" text="2010년부터 출시된 모델 또는 출시 연도를 알 수 없는 모델의 엔진 오일 교환 간격을 시간으로 설정합니다. 더 오래된 모델은 더 자주 교환합니다.&#10;2000년부터 2009년까지: %s&#10;1980년부터 1999년까지: %s&#10;1960년부터 1979년까지: %s&#10;1960년 이전: %s"/>
         <text name="rms_machineLife_label" text="기계 한 대의 수명"/>
-        <text name="rms_machineLife_tooltip" text="기계 상태가 0%에 도달하는 작동 시간을 설정합니다. 이 시간에 가까워질수록 작동 안정성과 가치가 떨어집니다. 변경은 그 시점부터 적용되며 기계 상태는 유지되고 가치만 다시 계산됩니다."/>
+        <text name="rms_machineLife_tooltip" text="기계 상태가 0%에 도달하는 작동 시간을 설정합니다. 이 시간에 가까워질수록 작동 안정성과 가치가 떨어집니다. 타이어와 트랙의 수명도 같은 비율로 달라집니다. 변경은 그 시점부터 적용되며 기계 상태는 유지되고 가치만 다시 계산됩니다."/>
+        <text name="rms_tyreWearEnabled_label" text="타이어와 트랙 마모"/>
+        <text name="rms_tyreWearEnabled_tooltip" text="타이어와 트랙이 밭과 도로에서 마모되고 접지력을 잃으며 정비소에서 교체되는지 정합니다. 끄면 새것처럼 작동하고 마모 상태는 그대로 저장됩니다."/>
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="배기 연기가 실제 엔진 상태를 따를지 설정합니다. 공기가 부족하면 검은색, 오일이 타면 파란색, 연료가 타지 않고 나오면 흰색이며 부하가 걸리면 더 진해집니다. 오래된 기계는 최신 기계보다 훨씬 많은 연기를 냅니다."/>
         <text name="rms_drivetrainEnabled_label" text="4WD / 차동 잠금 관리"/>
@@ -265,6 +269,7 @@
         <text name="rms_machine_state_overhaul" text="오버홀"/>
         <text name="rms_machine_state_bodywork" text="도장"/>
         <text name="rms_machine_state_remap" text="엔진 맵핑"/>
+        <text name="rms_machine_state_tyres" text="타이어와 트랙"/>
         <text name="rms_machine_state_overdue" text="기한 지남"/>
         <text name="rms_machine_state_up_to_date" text="완료"/>
         <text name="rms_machine_state_bad" text="나쁨"/>
@@ -737,19 +742,20 @@
         <text name="rms_fluid_service_refused" text="지금은 작업을 시작할 수 없습니다."/>
         <text name="rms_fluid_service_consumption_failed" text="액체를 가져오지 못해 작업이 취소되었습니다."/>
         <!-- Inspection Dialog -->
-        <text name="rms_footcheck_run_hold_to_start" text="점검 (길게 누름)"/>
+        <text name="rms_footcheck_run_start" text="점검"/>
         <text name="rms_footcheck_run_progress" text="점검 수행 중"/>
         <text name="rms_footcheck_run_cancelled" text="점검을 그만두었습니다"/>
         <text name="rms_footcheck_run_engine_must_be_stopped" text="점검하려면 먼저 엔진을 끄십시오"/>
-        <text name="rms_footcheck_dialog_title" text="운행 전 점검"/>
+        <text name="rms_footcheck_dialog_title" text="사용 전 점검"/>
         <text name="rms_footcheck_section_fluids" text="액체 높이"/>
         <text name="rms_footcheck_fluid_quantity_format" text="%s / %s %s"/>
         <text name="rms_footcheck_section_field_care" text="청소 및 그리스"/>
-        <text name="rms_footcheck_section_additional" text="비고"/>
         <text name="rms_footcheck_verdict_ok_title" text="운행 가능"/>
         <text name="rms_footcheck_verdict_ok_message" text="이상 없음, 장비를 운행해도 됩니다."/>
+        <text name="rms_footcheck_verdict_tool_ok_message" text="이상 없음, 작업을 시작해도 됩니다."/>
         <text name="rms_footcheck_verdict_watch_title" text="관찰 필요"/>
         <text name="rms_footcheck_verdict_watch_message" text="작업은 할 수 있지만 표시된 항목은 오늘 처리하십시오."/>
+        <text name="rms_footcheck_verdict_tool_watch_message" text="작업은 할 수 있지만 표시된 항목은 오늘 처리하십시오."/>
         <text name="rms_footcheck_verdict_air_filter_service_message" text="작업은 가능합니다. 정비소는 %s 정비부터 에어 필터를 교체합니다."/>
         <text name="rms_footcheck_verdict_stop_title" text="사용 금지"/>
         <text name="rms_footcheck_verdict_stop_message" text="표시된 항목을 처리하기 전에는 기계로 작업하지 마십시오."/>
@@ -767,13 +773,13 @@
         <text name="rms_footcheck_status_change_overdue" text="교환 시기 초과"/>
         <text name="rms_footcheck_status_change_long_overdue" text="교환 시기 크게 초과"/>
         <text name="rms_footcheck_status_replacement_due" text="교체 필요"/>
+        <text name="rms_footcheck_status_tyre_worn" text="마모됨"/>
+        <text name="rms_footcheck_status_tyre_cracked" text="갈라짐"/>
+        <text name="rms_footcheck_status_tyre_smooth" text="매끈함"/>
         <text name="rms_footcheck_hint_coolant_leak_stage1" text="회로 이음부에서 열 교환액이 조금 스며 나오고 줄기 시작합니다."/>
         <text name="rms_footcheck_hint_coolant_leak_stage2" text="회로 이음부에서 열 교환액이 떨어지고 줄어듭니다."/>
         <text name="rms_footcheck_hint_coolant_leak_stage3" text="회로 이음부에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
         <text name="rms_footcheck_hint_coolant_leak_stage4" text="회로 이음부에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage2" text="보이는 누출 없이 열 교환액이 줄어듭니다. 금 간 라이너를 통해 실린더로 들어갑니다."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage3" text="보이는 누출 없이 열 교환액이 빨리 줄어듭니다. 금 간 라이너를 통해 실린더로 들어갑니다."/>
-        <text name="rms_footcheck_hint_cylinder_liners_stage4" text="보이는 누출 없이 열 교환액이 급격히 줄어듭니다. 금 간 라이너를 통해 실린더로 들어갑니다. 과열 위험이 있습니다."/>
         <text name="rms_footcheck_hint_cylinder_head_stage2" text="금 간 실린더 헤드에서 열 교환액이 떨어지고 줄어듭니다."/>
         <text name="rms_footcheck_hint_cylinder_head_stage3" text="금 간 실린더 헤드에서 열 교환액이 흘러나오고 빨리 줄어듭니다."/>
         <text name="rms_footcheck_hint_cylinder_head_stage4" text="금 간 실린더 헤드에서 열 교환액이 대량으로 새어 나옵니다. 급격히 줄고 과열 위험이 있습니다."/>
@@ -804,88 +810,77 @@
         <text name="rms_footcheck_hint_air_filter_clogging_stage3" text="에어 필터가 먼지로 가득합니다."/>
         <text name="rms_footcheck_hint_air_filter_blowout_limit" text="에어 필터가 너무 더럽습니다. 불어내는 것으로는 더 이상 부족합니다. 정비소는 %s 정비부터 필터를 교체합니다."/>
         <text name="rms_footcheck_hint_unidentified" text="아직 확인할 고장이 하나 있습니다. 정비소에서 점검이나 정비를 하면 어떤 고장인지 알 수 있습니다."/>
-        <text name="rms_footcheck_hint_alternator_stage3" text="발전기가 과열되었습니다. 일부 연결부가 갈색으로 변했습니다."/>
-        <text name="rms_footcheck_hint_alternator_stage4" text="발전기와 배선이 군데군데 탔습니다."/>
         <text name="rms_footcheck_hint_grease_due" text="그리스 주입이 필요한 주입구: %d."/>
+        <text name="rms_footcheck_hint_slip_clutch_seized" text="%s: 오래 세워 두어 고착됨, 작업 전에 헤더에 그리스를 주입하십시오."/>
+        <text name="rms_footcheck_hint_worn_out" text="완전히 마모됨: 정비소에서 수리하십시오."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage1" text="변속기 주변에 오일이 조금 스며 있습니다."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage2" text="변속기 아래로 오일이 떨어집니다."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage3" text="변속기에서 오일이 흘러나옵니다."/>
         <text name="rms_footcheck_hint_transmission_oil_leak_stage4" text="변속기에서 오일이 대량으로 새어 기계 아래에 웅덩이가 생깁니다."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage1" text="앞차축 구동축의 유니버설 조인트 하나에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage2" text="앞차축 구동축의 유니버설 조인트 하나에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_front_axle_shaft_wear_stage3" text="앞차축 구동축의 유니버설 조인트 하나에 유격이 큽니다."/>
         <text name="rms_footcheck_hint_front_axle_shaft_wear_stage4" text="앞차축 구동축의 유니버설 조인트 하나가 부러졌습니다."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage1" text="차축 베어링 하나에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage2" text="차축 베어링 하나에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage3" text="차축 하나의 오일에 베어링 파편이 섞여 있습니다."/>
-        <text name="rms_footcheck_hint_axle_bearing_wear_stage4" text="차축 베어링 하나가 망가져 베벨 기어 이가 손상되었습니다."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage1" text="PTO 출구에 오일이 조금 스며 있습니다."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="PTO 출구에서 오일이 떨어집니다."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="PTO 출구에서 오일이 흘러나옵니다."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="PTO 출구에서 오일이 세게 흘러나옵니다."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage1" text="PTO 클러치 디스크가 달라붙기 시작합니다."/>
-        <text name="rms_footcheck_hint_pto_clutch_wear_branch2_stage2" text="PTO 클러치 디스크가 점점 더 달라붙습니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage1" text="시험해 보면 제동할 때 기계가 한쪽으로 조금 치우칩니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage1" text="브레이크 페달이 평소보다 조금 더 깊이 들어갑니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage2" text="시험해 보면 제동할 때 기계가 한쪽으로 확연히 치우칩니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage2" text="브레이크 페달이 물렁하고 너무 깊이 들어갑니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage3" text="시험해 보면 제동할 때 기계가 한쪽으로 세게 치우칩니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage3" text="브레이크 페달이 바닥 가까이까지 들어갑니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_stage4" text="시험해 보면 제동할 때 기계가 한쪽으로 늘 세게 치우칩니다."/>
-        <text name="rms_footcheck_hint_brake_control_failure_soft_pedal_stage4" text="브레이크 페달이 저항 없이 바닥까지 들어갑니다."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage1" text="트레일러가 기계보다 조금 약한 제동을 받습니다."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage2" text="트레일러가 많아야 절반의 제동만 받습니다."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage3" text="트레일러가 받는 제동이 점점 줄어듭니다."/>
-        <text name="rms_footcheck_hint_trailer_brake_valve_failure_stage4" text="트레일러가 더 이상 제동을 전혀 받지 않습니다."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage1" text="조향 바퀴 하나의 킹핀에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage2" text="조향 바퀴 하나의 킹핀에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage3" text="조향 바퀴 하나의 킹핀에 유격이 큽니다."/>
-        <text name="rms_footcheck_hint_steering_knuckle_pivot_wear_stage4" text="조향 바퀴 하나의 킹핀이 완전히 마모되었습니다."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage1" text="바퀴가 핸들을 조금 늦게 따라갑니다."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage2" text="바퀴가 핸들을 늦게 따라갑니다."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage3" text="바퀴가 핸들을 잘 따라가지 못합니다."/>
-        <text name="rms_footcheck_hint_steering_orbitrol_malfunction_stage4" text="바퀴가 핸들을 아주 잘 따라가지 못합니다."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage1" text="핸들을 똑바로 잡으면 기계가 한쪽으로 조금 치우칩니다."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage2" text="핸들을 똑바로 잡으면 기계가 한쪽으로 확연히 치우칩니다."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage3" text="핸들을 똑바로 잡으면 기계가 한쪽으로 세게 치우칩니다."/>
-        <text name="rms_footcheck_hint_steering_cylinder_leak_stage4" text="조향을 점검하면 바퀴 하나가 자유롭게 흔들리거나 굴절 관절에 유격이 있습니다. 조향 실린더가 더 이상 버티지 못합니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="조향 실린더 로드가 조금 기름집니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="조향 실린더 로드에서 오일이 떨어집니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="조향 실린더 로드에서 오일이 흘러나옵니다."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage4" text="조향 실린더 로드에서 오일이 대량으로 새어 나옵니다."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage1" text="롤러나 아이들러 하나가 조금 무겁게 회전합니다."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage2" text="롤러나 아이들러 하나가 무겁게 회전합니다."/>
-        <text name="rms_footcheck_hint_track_roller_bearing_wear_stage3" text="롤러나 아이들러 하나가 아주 무겁게 회전합니다."/>
         <text name="rms_footcheck_hint_track_roller_bearing_wear_stage4" text="롤러나 아이들러 하나가 눌어붙어 트랙을 잠급니다."/>
-        <text name="rms_footcheck_hint_track_tensioner_wear_stage2" text="트랙 하나가 조금 느슨합니다."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage3" text="트랙 하나가 느슨하고 롤러 사이로 처집니다."/>
         <text name="rms_footcheck_hint_track_tensioner_wear_stage4" text="트랙 하나가 아주 낮게 처져 겨우 붙어 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage1" text="로더 핀에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage2" text="로더 핀에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage3" text="로더 핀에 유격이 큽니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_stage4" text="로더 핀이 완전히 마모되었습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage1" text="마스트 핀에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage2" text="마스트 핀에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage3" text="마스트 핀에 유격이 큽니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_mast_stage4" text="마스트 핀이 완전히 마모되었습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage1" text="크레인 핀에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage2" text="크레인 핀에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage3" text="크레인 핀에 유격이 큽니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_boom_stage4" text="크레인 핀이 완전히 마모되었습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage1" text="사일리지 커터 암 핀에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage2" text="사일리지 커터 암 핀에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage3" text="사일리지 커터 암 핀에 유격이 큽니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_arm_stage4" text="사일리지 커터 암 핀이 완전히 마모되었습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage1" text="블레이드 암 핀에 유격이 조금 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage2" text="블레이드 암 핀에 유격이 있습니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage3" text="블레이드 암 핀에 유격이 큽니다."/>
-        <text name="rms_footcheck_hint_loader_pivot_pin_wear_blade_stage4" text="블레이드 암 핀이 완전히 마모되었습니다."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage1" text="운전실 충격 흡수기 하나가 조금 기름집니다."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage2" text="운전실 충격 흡수기 하나에서 오일이 떨어집니다."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage3" text="운전실 충격 흡수기 하나에서 오일이 흘러나옵니다."/>
         <text name="rms_footcheck_hint_cab_suspension_damper_leak_stage4" text="운전실 충격 흡수기 하나의 오일이 모두 빠졌습니다."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage3" text="터보와 호스가 오일로 기름집니다."/>
-        <text name="rms_footcheck_hint_turbocharger_shaft_play_stage4" text="터보가 오일과 그을음으로 덮였습니다."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage1" text="팽창 탱크의 금 간 곳에서 열 교환액이 조금 스며 나옵니다."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage2" text="팽창 탱크의 금 간 곳에서 열 교환액이 떨어집니다."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage3" text="팽창 탱크의 금 간 곳에서 열 교환액이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_expansion_tank_crack_stage4" text="팽창 탱크의 금 간 곳에서 열 교환액이 대량으로 새어 나옵니다."/>
+        <text name="rms_footcheck_hint_thermal_water_pump_seized" text="워터 펌프가 눌어붙어 열 교환액이 스며 나옵니다."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage1" text="유압 실린더 하나의 로드가 조금 기름집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage2" text="유압 실린더 하나의 로드에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage3" text="유압 실린더 하나의 로드에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_hydraulic_cylinder_leak_rod_seal_stage4" text="유압 실린더 하나의 로드에서 오일이 대량으로 새어 나옵니다."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage1" text="유압 신속 연결기 하나가 조금 기름집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage2" text="유압 신속 연결기 하나에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage3" text="유압 신속 연결기 하나에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_hydraulic_quick_coupler_leak_stage4" text="유압 신속 연결기 하나에서 오일이 대량으로 새어 나옵니다."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage1" text="유압 오일 열 교환기가 조금 기름집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage2" text="유압 오일 열 교환기에서 오일이 떨어집니다."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage3" text="유압 오일 열 교환기에서 오일이 흘러나옵니다."/>
+        <text name="rms_footcheck_hint_hydraulic_oil_cooler_leak_stage4" text="유압 오일 열 교환기에서 오일이 대량으로 새어 나옵니다."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage2" text="보조 벨트에 금이 조금 갔습니다."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage3" text="보조 벨트에 금이 많이 가고 올이 풀립니다."/>
+        <text name="rms_footcheck_hint_accessory_belt_failure_stage4" text="보조 벨트가 끊어졌습니다."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage2" text="구동 벨트 하나에 금이 조금 갔습니다."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage3" text="구동 벨트 하나에 금이 많이 가고 올이 풀립니다."/>
+        <text name="rms_footcheck_hint_harvest_drive_belt_wear_stage4" text="구동 벨트 하나가 끊어졌습니다."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage2" text="헤더 구동 벨트에 금이 조금 갔습니다."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage3" text="헤더 구동 벨트에 금이 많이 가고 올이 풀립니다."/>
+        <text name="rms_footcheck_hint_header_drive_belt_wear_stage4" text="헤더 구동 벨트가 끊어졌습니다."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage3" text="열 교환액 호스 하나가 심하게 눌렸습니다."/>
+        <text name="rms_footcheck_hint_coolant_hose_crushed_stage4" text="열 교환액 호스 하나가 완전히 납작해졌습니다."/>
+        <text name="rms_footcheck_hint_steering_linkage_play_stage4" text="조향 볼 조인트 하나가 빠졌습니다."/>
+        <text name="rms_footcheck_hint_front_suspension_cylinder_leak_stage1" text="기계 앞부분이 서스펜션 위로 내려앉았습니다."/>
+        <text name="rms_footcheck_hint_fan_blade_failure_stage4" text="팬 블레이드 하나가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_fuel_line_air_intake_stage4" text="연료 라인 하나가 빠졌습니다."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage3" text="연료 라인 하나가 심하게 눌렸습니다."/>
+        <text name="rms_footcheck_hint_fuel_line_pinched_stage4" text="연료 라인 하나가 납작해졌습니다."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_splines_stage1" text="PTO 축의 스플라인이 뭉개졌습니다."/>
+        <text name="rms_footcheck_hint_pto_output_shaft_broken_stage1" text="PTO 축이 부러졌습니다."/>
+        <text name="rms_footcheck_hint_header_drive_shaft_wear_stage4" text="헤더 구동축의 유니버설 조인트 하나가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage3" text="짚 초퍼의 날이 심하게 마모되었습니다."/>
+        <text name="rms_footcheck_hint_straw_chopper_wear_stage4" text="짚 초퍼의 날 몇 개가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage3" text="베이스 커터의 날이 아주 무딥니다."/>
+        <text name="rms_footcheck_hint_base_cutter_wear_stage4" text="베이스 커터의 날 하나가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage3" text="굴취 날이 심하게 마모되었습니다."/>
+        <text name="rms_footcheck_hint_lifting_share_wear_stage4" text="굴취 날 하나가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage3" text="선별 터빈의 이 하나가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_beet_cleaning_wear_stage4" text="선별 터빈의 이 여러 개가 부러졌습니다."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage3" text="배출 슈트에 구멍이 났습니다."/>
+        <text name="rms_footcheck_hint_discharge_spout_wear_stage4" text="배출 슈트에 구멍이 크게 났습니다."/>
+        <text name="rms_footcheck_hint_broken_part" text="부러진 부품: %s."/>
         <text name="rms_footcheck_hint_fluid_low" text="MIN 기준선 아래: %s."/>
         <text name="rms_footcheck_hint_fluid_very_low" text="아주 낮은 수준: %s."/>
         <text name="rms_footcheck_hint_fluid_top_up" text="용기로 보충하거나 대리점에서 보충하십시오."/>
@@ -893,10 +888,70 @@
         <text name="rms_footcheck_hint_service_transmission" text="변속기 오일 교환 시기가 지났습니다. 오래된 오일은 윤활하는 모든 부분을 더 빨리 마모시킵니다. 정비소가 권장하는 정비에서 필터와 함께 교환합니다."/>
         <text name="rms_footcheck_hint_service_hydraulic" text="유압유 교환 시기가 지났습니다. 오래된 오일은 유압 회로를 더 빨리 마모시킵니다. 정비소가 권장하는 정비에서 필터와 함께 교환합니다."/>
         <text name="rms_footcheck_hint_service_coolant" text="열 교환액을 교환할 때입니다. 오래된 열 교환액은 열 교환 계통을 더 빨리 마모시킵니다. 정비소가 권장하는 정비에서 교환합니다."/>
+        <text name="rms_footcheck_hint_tyre_due" text="%s: 트레드 %s mm 남음, %s mm에서 교체."/>
+        <text name="rms_footcheck_hint_tyre_cracked" text="%s: 고무가 오래되어 갈라짐, 교체 필요."/>
+        <text name="rms_footcheck_hint_tyre_pattern_gone" text="%s: 완전히 마모됨, 교체 필요."/>
+        <text name="rms_footcheck_hint_tyre_soon" text="%s: 곧 교체해야 합니다. 트레드 %s mm 남음, 한계 %s mm."/>
+        <text name="rms_footcheck_hint_tyre_axle" text="같은 차축의 타이어는 함께 교체합니다."/>
+        <text name="rms_footcheck_hint_tyre_road" text="%s: 빨리 마모됩니다. 이 기계는 도로를 많이 달립니다."/>
+        <text name="rms_footcheck_hint_tyre_slip" text="%s: 빨리 마모됩니다. 이 바퀴는 자주 미끄러집니다."/>
+        <text name="rms_footcheck_hint_tyre_load" text="%s: 빨리 마모됩니다. 하중이 규격이 허용하는 값을 넘습니다."/>
         <text name="rms_footcheck_radiator" text="라디에이터"/>
         <text name="rms_footcheck_air_filter" text="에어 필터"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="별다른 이상 없음"/>
         <text name="rms_footcheck_ok" text="정상"/>
+        <text name="rms_tyre_name" text="타이어"/>
+        <text name="rms_tyre_name_front" text="앞 타이어"/>
+        <text name="rms_tyre_name_rear" text="뒤 타이어"/>
+        <text name="rms_tyre_name_support" text="지지 바퀴"/>
+        <text name="rms_track_name" text="트랙"/>
+        <text name="rms_track_name_front" text="앞 트랙"/>
+        <text name="rms_track_name_rear" text="뒤 트랙"/>
+        <text name="rms_tyre_order_front" text="앞"/>
+        <text name="rms_tyre_order_rear" text="뒤"/>
+        <text name="rms_tyre_quote_parts" text="부품"/>
+        <text name="rms_tyre_place_front_left" text="왼쪽 앞 타이어"/>
+        <text name="rms_tyre_place_front_right" text="오른쪽 앞 타이어"/>
+        <text name="rms_tyre_place_front_middle" text="앞 타이어"/>
+        <text name="rms_tyre_place_rear_left" text="왼쪽 뒤 타이어"/>
+        <text name="rms_tyre_place_rear_right" text="오른쪽 뒤 타이어"/>
+        <text name="rms_tyre_place_rear_middle" text="뒤 타이어"/>
+        <text name="rms_tyre_place_left" text="왼쪽 타이어"/>
+        <text name="rms_tyre_place_right" text="오른쪽 타이어"/>
+        <text name="rms_tyre_place_middle" text="가운데 타이어"/>
+        <text name="rms_tyre_place_support_left" text="왼쪽 지지 바퀴"/>
+        <text name="rms_tyre_place_support_right" text="오른쪽 지지 바퀴"/>
+        <text name="rms_tyre_place_support_middle" text="지지 바퀴"/>
+        <text name="rms_track_place_front_left" text="왼쪽 앞 트랙"/>
+        <text name="rms_track_place_front_right" text="오른쪽 앞 트랙"/>
+        <text name="rms_track_place_rear_left" text="왼쪽 뒤 트랙"/>
+        <text name="rms_track_place_rear_right" text="오른쪽 뒤 트랙"/>
+        <text name="rms_track_place_left" text="왼쪽 트랙"/>
+        <text name="rms_track_place_right" text="오른쪽 트랙"/>
+        <text name="rms_tyre_axle_left" text="%d번 차축 왼쪽"/>
+        <text name="rms_tyre_axle_right" text="%d번 차축 오른쪽"/>
+        <text name="rms_tyre_axle_middle" text="%d번 차축"/>
+        <text name="rms_tyre_unit" text="mm"/>
+        <text name="rms_tyre_status_good" text="상태 양호"/>
+        <text name="rms_tyre_hours_left" text="약 %d시간 남음"/>
+        <text name="rms_tyre_hours_last" text="한 시간도 남지 않음"/>
+        <text name="rms_tyre_cause_road" text="주로 도로 주행으로 마모"/>
+        <text name="rms_tyre_cause_slip" text="주로 미끄러짐으로 마모"/>
+        <text name="rms_tyre_cause_load" text="주로 과적으로 마모"/>
+        <text name="rms_tyre_cause_age" text="너무 오래된 고무"/>
+        <text name="rms_tyre_cause_hours" text="정상 마모"/>
+        <text name="rms_tyre_effect_none" text="새것처럼 접지합니다."/>
+        <text name="rms_tyre_effect_due" text="아직 접지하지만 오래가지 못합니다."/>
+        <text name="rms_tyre_effect_less" text="밭에서 접지력이 떨어집니다."/>
+        <text name="rms_tyre_effect_half" text="밭에서 접지력이 절반뿐입니다."/>
+        <text name="rms_tyre_effect_cracked" text="고무가 오래되어 갈라졌습니다."/>
+        <text name="rms_tyre_legend" text="흰 선: 교체 높이"/>
+        <text name="rms_tyre_side_left" text="왼쪽"/>
+        <text name="rms_tyre_side_right" text="오른쪽"/>
+        <text name="rms_tyre_refit_note" text="초록색: 새 트레드. 같은 차축의 타이어는 함께 교체합니다."/>
+        <text name="rms_tyre_refit_gain" text="새 트레드는 밭에서 접지력을 되찾아 주고 기계도 더 비싸게 팔립니다."/>
+        <text name="rms_tyre_refit_action" text="타이어 교체"/>
+        <text name="rms_tyre_order_all" text="모든 차축"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="기계 대시보드"/>
         <text name="rms_page_section_active" text="보유 장비"/>
@@ -1259,8 +1314,6 @@
         <text name="rms_charger_interrupted_reason" text="충전 중단. %s"/>
         <text name="rms_charger_status" text="상태"/>
         <text name="rms_charger_battery" text="배터리"/>
-        <text name="rms_charger_voltage" text="전압"/>
-        <text name="rms_charger_current" text="출력 전류"/>
         <text name="rms_charger_consumers" text="조명과 액세서리를 끄십시오."/>
         <text name="rms_charger_error_unavailable" text="기계가 없거나 지원되지 않습니다."/>
         <text name="rms_charger_error_access" text="이 기계는 다른 농장 소유입니다."/>

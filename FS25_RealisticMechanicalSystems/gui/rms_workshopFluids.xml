@@ -14,5 +14,6 @@
         <slice id="adjustments" uvs="256px 128px 128px 128px" />
         <slice id="radiator" uvs="0px 256px 128px 128px" />
         <slice id="lubrication" uvs="128px 256px 128px 128px" />
+        <slice id="tyre" uvs="256px 256px 128px 128px" />
     </slices>
 </texture>
