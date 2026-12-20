@@ -27,15 +27,24 @@ local function getStoreItemKey(storeItem)
     return string.lower(prefix .. string.gsub(storeItem.rawXMLFilename, "\\", "/"))
 end
 
----Returns the year and the English name the vehicle file declares
+---Returns the year, the English name and the power the vehicle file declares
 -- @param string xmlFilename vehicle file
 -- @return integer? year year declared
 -- @return string? name English name
+-- @return float? power highest power the shop offers (hp)
 local function getDeclaredData(xmlFilename)
     local xmlFile = XMLFile.load("RMS_ProductionYear", xmlFilename)
     local year = tonumber(xmlFile:getString("vehicle.storeData.year"))
     local name = xmlFile:getString("vehicle.storeData.name.en") or xmlFile:getString("vehicle.storeData.name")
     local params = xmlFile:getString("vehicle.storeData.name#params")
+    local power = nil
+    for _, key in xmlFile:iterator("vehicle.motorized.motorConfigurations.motorConfiguration") do
+        if xmlFile:getBool(key .. "#isSelectable", true) then
+            local hp = xmlFile:getFloat(key .. "#hp")
+            power = hp ~= nil and math.max(power or 0, hp) or power
+        end
+    end
+    power = power or xmlFile:getFloat("vehicle.storeData.specs.power")
     xmlFile:delete()
 
     local seriesName = name ~= nil and RMS_ProductionYear.SERIES_NAMES[string.match(name, "^%$l10n_(.+)$") or ""] or nil
@@ -46,22 +55,40 @@ local function getDeclaredData(xmlFilename)
         end
         name = string.format(seriesName, unpack(values))
     end
-    return year, name
+    return year, name, power
 end
 
----Returns the key of a DLC machine, by brand and English shop name
--- @param table storeItem store item
--- @param string? name English name
--- @return string? key key in the year table
-local function getDlcNameKey(storeItem, name)
-    local brand = g_brandManager:getBrandByIndex(storeItem.brandIndex)
-    if name == nil or string.find(name, "^%$l10n_") ~= nil then
-        return nil
-    end
+---Returns a name in lower case, letters and digits only
+-- @param string name name
+-- @return string simpleName simple name
+local function getSimpleName(name)
+    return (string.gsub(string.lower(name), "[^%w]", ""))
+end
 
-    local brandPart = string.gsub(string.lower(brand.name), "[^%w]", "")
-    local namePart = string.gsub(string.lower(name), "[^%w]", "")
-    return "pdlc:" .. brandPart .. "|" .. namePart
+---Returns the year of a DLC machine, by brand and name, else the closest in power, its brand first
+-- @param table storeItem store item
+-- @param table machines machines of the DLC
+-- @param string? name English name
+-- @param float? power highest power (hp)
+-- @return integer? year production year
+local function getDlcYear(storeItem, machines, name, power)
+    local brandName = getSimpleName(g_brandManager:getBrandByIndex(storeItem.brandIndex).name)
+    local machineName = getSimpleName(name or "")
+    local hasBrand, closest, year = false, math.huge, nil
+    for _, machine in ipairs(machines) do
+        local isSameBrand = machine.brand == brandName
+        if isSameBrand and machine.name == machineName then
+            return machine.year
+        end
+
+        if power ~= nil then
+            local distance = math.abs(machine.power - power)
+            if isSameBrand and not hasBrand or isSameBrand == hasBrand and distance < closest then
+                hasBrand, closest, year = isSameBrand, distance, machine.year
+            end
+        end
+    end
+    return year
 end
 
 ---Returns the production year of a store item, caching the result
@@ -74,14 +101,11 @@ function RMS_ProductionYear.getYear(storeItem)
 
     if entry == nil then
         local SOURCE = RMS_ProductionYear.SOURCE
-        local declaredYear, name = getDeclaredData(storeItem.xmlFilename)
+        local declaredYear, name, power = getDeclaredData(storeItem.xmlFilename)
         entry = { year = declaredYear, source = SOURCE.FILE }
         if entry.year == nil then
-            local referenceKey = key
-            if string.find(storeItem.baseDir, "pdlc") ~= nil then
-                referenceKey = getDlcNameKey(storeItem, name)
-            end
-            entry.year = referenceKey ~= nil and RMS_ProductionYearData[referenceKey] or nil
+            local dlcMachines = RMS_ProductionYearDlc[storeItem.customEnvironment or ""]
+            entry.year = dlcMachines ~= nil and getDlcYear(storeItem, dlcMachines, name, power) or RMS_ProductionYearData[key]
             entry.source = SOURCE.REFERENCE
         end
         if entry.year == nil then
