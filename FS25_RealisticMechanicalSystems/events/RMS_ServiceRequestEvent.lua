@@ -90,7 +90,7 @@ function RMS_ServiceRequestEvent:run(connection)
                 self.serviceKind, self.workshopKind, self.firstChoice, self.secondChoice)
             local shortages = RMS_FluidWorkshop.getStockShortages(self.vehicle, sellingPoint, self.workshopKind,
                 { { serviceKind = self.serviceKind, requirements = requirements } })
-            connection:sendEvent(RMS_ServiceResultEvent.new(nil, self.stockRequestId, shortages))
+            connection:sendEvent(RMS_ServiceResultEvent.new(nil, self.stockRequestId, shortages, requirements))
             return
         end
 

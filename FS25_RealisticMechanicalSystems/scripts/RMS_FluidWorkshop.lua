@@ -749,9 +749,10 @@ end
 -- @param string? firstChoice first option of the service
 -- @param string? secondChoice second option of the service
 -- @param boolean readsCodes true when the workshop reads the fault codes
+-- @param table? requirements fluid requirements the server counted, the vehicle's own when nil
 -- @return table? lines invoice lines, nil when the price is unknown
-function RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, readsCodes)
-    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
+function RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, readsCodes, requirements)
+    requirements = requirements or RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
     local isFluidBilled = getIsFluidBilled(vehicle, serviceKind, workshopKind)
     if isFluidBilled and RMS_FluidWorkshop.getDealerFluidPrice(vehicle, requirements) == nil then
         return nil

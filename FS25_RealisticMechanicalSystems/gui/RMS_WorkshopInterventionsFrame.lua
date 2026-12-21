@@ -488,11 +488,12 @@ end
 
 ---Returns the fluids an order needs, circuit by circuit, as one comparable text
 -- @param table requirements fluid requirements of the order
--- @return string text circuit, mode and liters of each requirement
+-- @return string text circuit, mode, liters and breakdowns of each requirement
 local function getFluidText(requirements)
     local parts = {}
     for _, requirement in ipairs(requirements) do
-        table.insert(parts, string.format("%s %s %.17g", requirement.circuit, requirement.mode, requirement.liters))
+        table.insert(parts, string.format("%s %s %.17g %s", requirement.circuit, requirement.mode, requirement.liters,
+            table.concat(requirement.listedFaults, ",")))
     end
     return table.concat(parts, ";")
 end
@@ -1065,14 +1066,16 @@ end
 function RMS_WorkshopInterventionsFrame:requestStock()
     local quote = self.stockQuote
     nextStockRequestId = (nextStockRequestId + 1) % 4294967296
-    quote.requestId = nextStockRequestId
+    quote.requestId, quote.requestTime = nextStockRequestId, g_time
+    quote.firstRequestId = quote.firstRequestId or nextStockRequestId
     RMS_ServiceRequestEvent.send(self.vehicle, quote.serviceKind, self.workshopKind, quote.firstChoice, quote.secondChoice,
         self.dialog.sellingPoint, quote.requestId)
 end
 
----Asks the server again for the stock of the open order, which it checks against its own fluid levels, unless it is checking it
+---Asks the server again for the stock of the open order, which it checks against its own fluid levels, unless asked this frame
 function RMS_WorkshopInterventionsFrame:renewStockQuote()
-    if self.stockQuote ~= nil and self.stockQuote.shortages ~= nil then
+    local quote = self.stockQuote
+    if quote ~= nil and quote.requestTime ~= g_time then
         self:requestStock()
     end
 end
@@ -1096,24 +1099,32 @@ function RMS_WorkshopInterventionsFrame:getQuoteShortages(secondChoice, requirem
         return {}
     end
     local quote, fluidText = self.stockQuote, getFluidText(requirements)
-    if quote == nil or quote.serviceKind ~= serviceKind or quote.firstChoice ~= self.choice or quote.secondChoice ~= secondChoice
-        or quote.fluidText ~= fluidText then
+    if quote == nil or quote.serviceKind ~= serviceKind or quote.firstChoice ~= self.choice or quote.secondChoice ~= secondChoice then
         quote = { serviceKind = serviceKind, firstChoice = self.choice, secondChoice = secondChoice, fluidText = fluidText }
         self.stockQuote = quote
+        self:requestStock()
+    elseif quote.fluidText ~= fluidText then
+        -- the last answer is kept until the next one
+        quote.fluidText = fluidText
         self:requestStock()
     end
     return quote.shortages
 end
 
----Applies a reply only to the order that asked for it
+---Applies a reply only to the order that asked for it, the latest it has received
 -- @param integer requestId id of the stock check
 -- @param table shortages liters missing by circuit
-function RMS_WorkshopInterventionsFrame:onStockQuote(requestId, shortages)
+-- @param table requirements fluid requirements the server counted them on
+function RMS_WorkshopInterventionsFrame:onStockQuote(requestId, shortages, requirements)
     local quote = self.stockQuote
-    if quote == nil or requestId ~= quote.requestId or self.serviceKind ~= quote.serviceKind or self.state.isInWorkshop then
+    -- any answer about the open order counts, a later one never replaced by an earlier
+    if quote == nil or requestId < quote.firstRequestId or requestId > quote.requestId or requestId <= (quote.answeredId or -1)
+        or self.serviceKind ~= quote.serviceKind or self.state.isInWorkshop then
         return
     end
-    local changed = quote.shortages == nil
+    quote.answeredId = requestId
+    local changed = quote.shortages == nil or getFluidText(requirements) ~= getFluidText(quote.requirements)
+    quote.requirements = requirements
     if not changed then
         for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
             if quote.shortages[circuit] ~= shortages[circuit] then
@@ -1129,15 +1140,18 @@ function RMS_WorkshopInterventionsFrame:onStockQuote(requestId, shortages)
     end
 end
 
----Lines of the quote of the open order, gathered by group
+---Returns the lines of the quote of the open order, gathered by group
 -- @param string? secondChoice second option
 -- @param string? coverKey "warranty" or "lease"
 -- @param table? requirements fluid requirements of the order
 -- @return table groups label, price and lines of each group
 function RMS_WorkshopInterventionsFrame:getQuote(secondChoice, coverKey, requirements)
     local vehicle, serviceKind, workshopKind = self.vehicle, self.serviceKind, self.workshopKind
-    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceKind, workshopKind, self.choice, secondChoice, self.readsCodes)
     local shortages = self:getQuoteShortages(secondChoice, requirements or {})
+    -- on a client, the fluids the server counted its shortages on
+    local counted = self.stockQuote ~= nil and self.stockQuote.requirements or requirements
+    local invoice = RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceKind, workshopKind, self.choice, secondChoice, self.readsCodes,
+        counted)
     self.isStockPending = shortages == nil
     shortages = shortages or {}
     self.hasStockShortage = next(shortages) ~= nil

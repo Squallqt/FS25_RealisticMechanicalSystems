@@ -116,9 +116,10 @@ end
 ---Updates the order which received a server stock reply, dropped once the dialog is closed
 -- @param integer requestId id of the stock check
 -- @param table shortages liters missing by circuit
-function RMS_WorkshopWindow:onStockQuote(requestId, shortages)
+-- @param table requirements fluid requirements the server counted them on
+function RMS_WorkshopWindow:onStockQuote(requestId, shortages, requirements)
     if self.isOpen then
-        self.pages[RMS_WorkshopWindow.TAB.INTERVENTIONS]:onStockQuote(requestId, shortages)
+        self.pages[RMS_WorkshopWindow.TAB.INTERVENTIONS]:onStockQuote(requestId, shortages, requirements)
     end
 end
 
