@@ -94,8 +94,7 @@ function RMS_WorkshopWindow:onClose()
     RMS_WorkshopWindow:superClass().onClose(self)
 end
 
----Refreshes the pages on a change of the status, the invoice or the resale value
--- @param float dt time since the last frame (ms)
+---
 function RMS_WorkshopWindow:update(dt)
     RMS_WorkshopWindow:superClass().update(self, dt)
     self.valueTimerMs = self.valueTimerMs - dt
@@ -105,8 +104,12 @@ function RMS_WorkshopWindow:update(dt)
     end
     if self.vehicle:getWorkshopStatus() ~= self.observedStatus
         or self.vehicle.spec_RealisticMechanicalSystems.pendingServiceInvoice ~= self.observedInvoice
-        or isValueDue and (getResaleValue(self) ~= self.observedResaleValue or getDiagnosticRefusal(self) ~= self.observedDiagnosticRefusal) then
+        or isValueDue and (getResaleValue(self) ~= self.observedResaleValue or getDiagnosticRefusal(self) ~= self.observedDiagnosticRefusal
+            or self.pages[RMS_WorkshopWindow.TAB.INTERVENTIONS]:getIsOrderFluidOutdated()) then
         self:refresh()
+    end
+    if isValueDue then
+        self.pages[RMS_WorkshopWindow.TAB.INTERVENTIONS]:renewStockQuote()
     end
 end
 

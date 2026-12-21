@@ -396,6 +396,21 @@ local syncGroups = nil
 -- the same groups by their bit
 local syncGroupsByBit = {}
 
+---Returns the leaks that owe fluid, their liters sent with the level of the circuit they drain
+-- @param table _ vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @return string ids breakdowns joined by semicolons
+local function readOwingLeaks(_, spec)
+    local ids = {}
+    for faultId, debt in pairs(spec.fluidLeakLossDebt) do
+        if debt > 0 then
+            table.insert(ids, faultId)
+        end
+    end
+    table.sort(ids)
+    return table.concat(ids, ";")
+end
+
 ---Builds the sync groups once the fluids and filters are known
 -- @return table groups sync groups in update order
 local function getSyncGroups()
@@ -414,8 +429,7 @@ local function getSyncGroups()
         watch("radiatorDirt", 0.005), watch("airFilterDirt", 0.005), watch("airFilterResidue", 0.005),
         watch("greaseShare", 0.005), watch("greasingDuePoints"), watch("engineOilLevel", 0.005),
         watch("coolantLevel", 0.005), watch("transmissionOilLevel", 0.005), watch("hydraulicFluidLevel", 0.005),
-        watch(function(_, spec) return RMS_Fluids.serializeLeakDebt(spec.fluidLeakLossDebt) end),
-        watch("fieldInspectionSoundActive")
+        watch(readOwingLeaks), watch("fieldInspectionSoundActive")
     }
     for _, circuit in ipairs(RMS_Fluids.PICKUP_CIRCUITS) do
         table.insert(fieldcare, watch(function(_, spec) return spec.pickupUncovered[circuit] == true end))
@@ -1255,7 +1269,7 @@ local function getAverageMachineWear(vehicle, hours, care)
     return wear
 end
 
----Returns the price of the parts worn beyond an average machine
+---Returns the price of the parts worn beyond an average machine, those wearing unseen left out
 -- @param table vehicle vehicle
 -- @param float hours operating hours
 -- @param table partsDone true by part a repair already renews
@@ -1266,7 +1280,8 @@ function RealisticMechanicalSystems.getCatchUpPrice(vehicle, hours, partsDone)
     local price = 0
     for partId, averageWear in pairs(average) do
         local ahead = spec.partWear[partId] - averageWear
-        if ahead > 0 and spec.machineFaults[partId] == nil and not partsDone[partId] then
+        if ahead > 0 and spec.machineFaults[partId] == nil and not partsDone[partId]
+            and not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen then
             price = price + RealisticMechanicalSystems.getPartReplacementPrice(vehicle, partId) * math.min(ahead, 1)
         end
     end

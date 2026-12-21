@@ -373,6 +373,7 @@ end
 -- @param table state state of the workshop dialog
 function RMS_WorkshopInterventionsFrame:refresh(state)
     self.state = state
+    self.shownFluidText = nil
     self.statusBar:setStatus(state)
     -- the setting may leave the tyres out while the page is open
     if self.serviceKind == STATUS.TYRES and not RMS_TyreWear.getIsFollowed(self.vehicle) then
@@ -485,6 +486,28 @@ function RMS_WorkshopInterventionsFrame:onDrawProgressRing()
     RMS_ProgressRing.renderInArea(self.progressRingArea, percent / 100)
 end
 
+---Returns the fluids an order needs, circuit by circuit, as one comparable text
+-- @param table requirements fluid requirements of the order
+-- @return string text circuit, mode and liters of each requirement
+local function getFluidText(requirements)
+    local parts = {}
+    for _, requirement in ipairs(requirements) do
+        table.insert(parts, string.format("%s %s %.17g", requirement.circuit, requirement.mode, requirement.liters))
+    end
+    return table.concat(parts, ";")
+end
+
+---Tells whether the fluids the open order needs have changed since it was written
+-- @return boolean isOutdated true once they have
+function RMS_WorkshopInterventionsFrame:getIsOrderFluidOutdated()
+    if self.shownFluidText == nil then
+        return false
+    end
+    local requirements = RMS_FluidWorkshop.getTransactionRequirements(self.vehicle, self.serviceKind, self.workshopKind, self.choice,
+        self:getOptionTwo(self.choice))
+    return getFluidText(requirements) ~= self.shownFluidText
+end
+
 ---Writes every part of the order the open intervention shows
 function RMS_WorkshopInterventionsFrame:updateOrder()
     local vehicle, workshopKind, serviceKind = self.vehicle, self.workshopKind, self.serviceKind
@@ -544,6 +567,7 @@ function RMS_WorkshopInterventionsFrame:updateOrder()
         typeText = g_i18n:getText("rms_fluid_refill_work_order")
     end
     local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, self.choice, secondChoice)
+    self.shownFluidText = getFluidText(requirements)
     self:writeRecap({
         type = typeText,
         options = self:getRecapOptions(secondChoice),
@@ -1046,6 +1070,13 @@ function RMS_WorkshopInterventionsFrame:requestStock()
         self.dialog.sellingPoint, quote.requestId)
 end
 
+---Asks the server again for the stock of the open order, which it checks against its own fluid levels, unless it is checking it
+function RMS_WorkshopInterventionsFrame:renewStockQuote()
+    if self.stockQuote ~= nil and self.stockQuote.shortages ~= nil then
+        self:requestStock()
+    end
+end
+
 ---Returns the shortages of the open order, nil while the server checks the stock
 -- @param string? secondChoice second option
 -- @param table requirements fluid requirements of the order
@@ -1053,17 +1084,21 @@ end
 function RMS_WorkshopInterventionsFrame:getQuoteShortages(secondChoice, requirements)
     local vehicle, serviceKind, workshopKind = self.vehicle, self.serviceKind, self.workshopKind
     local sellingPoint = self.dialog.sellingPoint
-    if not RMS_FluidWorkshop.getNeedsStock(vehicle, workshopKind, serviceKind, requirements) then
-        self.stockQuote = nil
-        return {}
-    end
-    if g_server ~= nil then
+    local needsStock = RMS_FluidWorkshop.getNeedsStock(vehicle, workshopKind, serviceKind, requirements)
+    if g_server ~= nil and needsStock then
         return RMS_FluidWorkshop.getStockShortages(vehicle, sellingPoint, workshopKind,
             { { serviceKind = serviceKind, requirements = requirements } })
     end
-    local quote = self.stockQuote
-    if quote == nil or quote.serviceKind ~= serviceKind or quote.firstChoice ~= self.choice or quote.secondChoice ~= secondChoice then
-        quote = { serviceKind = serviceKind, firstChoice = self.choice, secondChoice = secondChoice }
+    -- the fluid a leak lost is the server's to count: a client asks it about a repair even when it sees none
+    local isAsked = g_server == nil and serviceKind == STATUS.REPAIR and RMS_FluidWorkshop.getDrawsStock(vehicle, workshopKind, serviceKind)
+    if not needsStock and not isAsked then
+        self.stockQuote = nil
+        return {}
+    end
+    local quote, fluidText = self.stockQuote, getFluidText(requirements)
+    if quote == nil or quote.serviceKind ~= serviceKind or quote.firstChoice ~= self.choice or quote.secondChoice ~= secondChoice
+        or quote.fluidText ~= fluidText then
+        quote = { serviceKind = serviceKind, firstChoice = self.choice, secondChoice = secondChoice, fluidText = fluidText }
         self.stockQuote = quote
         self:requestStock()
     end

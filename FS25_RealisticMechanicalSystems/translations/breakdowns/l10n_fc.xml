@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Galets et roues folles"/>
         <text name="rms_fault_part_thermostat" text="Thermostat"/>
         <text name="rms_fault_part_oil_pump" text="Pompe à huile"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Joint de carter d'huile"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Joint arrière de vilebrequin"/>
         <text name="rms_fault_part_synchronizer" text="Synchroniseur"/>
         <text name="rms_fault_part_steering_linkage" text="Rotules et barres de direction"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Axes et bagues des articulations du chargeur"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="La pression d'huile est basse. Sur un moteur à calculateur, le voyant d'huile peut s'allumer au ralenti, moteur chaud."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="La pression d'huile est très basse. Le voyant d'huile s'allume de plus en plus, jusqu'à rester allumé."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Il n'y a plus de pression d'huile : le moteur s'arrête et ne redémarre pas."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Un peu d'huile moteur suinte et son niveau baisse lentement."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="L'huile moteur goutte et son niveau baisse."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="L'huile moteur coule et son niveau baisse vite."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="L'huile moteur s'échappe en masse et son niveau chute."/>
         <text name="rms_fault_engine_stalled_message" text="Moteur calé"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Le moteur manque un peu de puissance et fume légèrement noir. Le voyant moteur s'allume à pleine charge."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Le moteur manque nettement de puissance, consomme plus et fume noir."/>

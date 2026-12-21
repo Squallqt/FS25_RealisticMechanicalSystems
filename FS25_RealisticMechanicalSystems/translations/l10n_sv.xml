@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olja droppar vid kraftuttagets utgång."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olja rinner ut vid kraftuttagets utgång."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olja rinner ut kraftigt vid kraftuttagets utgång."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Lite olja sipprar ut runt oljetråget."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Olja droppar under motorn."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Olja rinner ut under motorn."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Oljan forsar ut under motorn och bildar en pöl under maskinen."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Lite olja sipprar ut mellan motorn och växellådan."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Olja droppar mellan motorn och växellådan."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Olja rinner ut mellan motorn och växellådan."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Oljan forsar ut mellan motorn och växellådan och bildar en pöl under maskinen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Styrcylinderns kolvstång är lite oljig."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olja droppar från styrcylinderns kolvstång."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olja rinner från styrcylinderns kolvstång."/>

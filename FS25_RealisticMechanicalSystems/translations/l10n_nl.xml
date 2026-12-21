@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Er druppelt olie bij de uitgang van de aftakas."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Er loopt olie bij de uitgang van de aftakas."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Er loopt veel olie bij de uitgang van de aftakas."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Er sijpelt wat olie rond het carter."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Er druppelt olie onder de motor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Er loopt olie onder de motor uit."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="De olie stroomt onder de motor uit en vormt een plas onder de machine."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Er sijpelt wat olie tussen de motor en de versnellingsbak."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Er druppelt olie tussen de motor en de versnellingsbak."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Er loopt olie uit tussen de motor en de versnellingsbak."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="De olie stroomt uit tussen de motor en de versnellingsbak en vormt een plas onder de machine."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="De stang van de stuurcilinder is een beetje vettig."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Er druppelt olie van de stang van de stuurcilinder."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Er loopt olie langs de stang van de stuurcilinder."/>

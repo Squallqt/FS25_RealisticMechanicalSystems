@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Uleiul picură la ieșirea prizei de putere."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Uleiul curge la ieșirea prizei de putere."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Uleiul curge tare la ieșirea prizei de putere."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Puțin ulei se prelinge în jurul băii de ulei."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Uleiul picură sub motor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Uleiul curge de sub motor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Uleiul țâșnește de sub motor și face o baltă sub utilaj."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Puțin ulei se prelinge între motor și cutia de viteze."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Uleiul picură între motor și cutia de viteze."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Uleiul curge între motor și cutia de viteze."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Uleiul țâșnește între motor și cutia de viteze și face o baltă sub utilaj."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Tija cilindrului de direcție este puțin unsă de ulei."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Uleiul picură de pe tija cilindrului de direcție."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Uleiul curge pe tija cilindrului de direcție."/>

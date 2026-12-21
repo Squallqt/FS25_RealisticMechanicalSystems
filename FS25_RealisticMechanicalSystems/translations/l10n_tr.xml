@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Kuyruk mili çıkışından yağ damlıyor."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Kuyruk mili çıkışından yağ akıyor."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Kuyruk mili çıkışından kuvvetle yağ akıyor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Karterin çevresinden biraz yağ sızıyor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Motorun altından yağ damlıyor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Motorun altından yağ akıyor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Motorun altından yağ fışkırıyor ve makinenin altında bir birikinti oluşuyor."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Motorla şanzımanın arasından biraz yağ sızıyor."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Motorla şanzımanın arasından yağ damlıyor."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Motorla şanzımanın arasından yağ akıyor."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Motorla şanzımanın arasından yağ fışkırıyor ve makinenin altında bir birikinti oluşuyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Direksiyon silindirinin mili biraz yağlı."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Direksiyon silindirinin milinden yağ damlıyor."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Direksiyon silindirinin milinden yağ akıyor."/>

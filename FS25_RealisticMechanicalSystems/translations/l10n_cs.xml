@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="动力输出轴出口漏油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="动力输出轴出口流出油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="动力输出轴出口大量漏油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="油底壳周围漏出少量油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="发动机下方漏油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="发动机下方流出油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="发动机下方大量漏油，机器下方积成一片油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="发动机与变速箱之间漏出少量油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="发动机与变速箱之间漏油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="发动机与变速箱之间流出油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="发动机与变速箱之间大量漏油，机器下方积成一片油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="转向油缸活塞杆略有油污。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="转向油缸活塞杆漏油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="转向油缸活塞杆流出油。"/>

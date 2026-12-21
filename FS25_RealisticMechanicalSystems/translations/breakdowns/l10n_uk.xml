@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Котки та напрямні колеса"/>
         <text name="rms_fault_part_thermostat" text="Термостат"/>
         <text name="rms_fault_part_oil_pump" text="Оливний насос"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Прокладка оливного піддона"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Задній сальник колінвала"/>
         <text name="rms_fault_part_synchronizer" text="Синхронізатор"/>
         <text name="rms_fault_part_steering_linkage" text="Шарніри та рульові тяги"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Пальці та втулки шарнірів навантажувача"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Тиск оливи низький. На двигуні з електронним керуванням індикатор оливи може засвічуватися на холостому ході, коли двигун прогрітий."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Тиск оливи дуже низький. Індикатор оливи засвічується дедалі частіше, а потім горить постійно."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Тиску оливи більше немає: двигун глухне й більше не заводиться."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Моторна олива злегка сочиться, її рівень повільно падає."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Моторна олива капає, її рівень падає."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Моторна олива тече, її рівень швидко падає."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Моторна олива ллється потоком, її рівень стрімко падає."/>
         <text name="rms_fault_engine_stalled_message" text="Двигун заглох"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Двигуну трохи бракує потужності, і він злегка димить чорним. За повного навантаження засвічується індикатор двигуна."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Двигуну помітно бракує потужності, він витрачає більше палива й димить чорним."/>

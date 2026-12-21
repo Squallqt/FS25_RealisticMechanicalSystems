@@ -507,6 +507,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
     spec.fluidLeakLossDebt = {}
     spec.pendingFluidRequirements = {}
     spec.coolantLeakRate = 0
+    spec.engineOilLeakRate = 0
     spec.transmissionOilLeakRate = 0
     spec.hydraulicFluidLeakRate = 0
     spec.oilPressureLoss = 0

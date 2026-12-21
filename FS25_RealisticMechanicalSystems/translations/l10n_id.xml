@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Oli menetes di keluaran PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Oli mengalir di keluaran PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Oli mengalir deras di keluaran PTO."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Sedikit oli merembes di sekitar karter oli."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Oli menetes di bawah mesin."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Oli mengalir dari bawah mesin."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Oli menyembur dari bawah mesin dan membentuk genangan di bawah kendaraan."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Sedikit oli merembes di antara mesin dan transmisi."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Oli menetes di antara mesin dan transmisi."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Oli mengalir dari antara mesin dan transmisi."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Oli menyembur dari antara mesin dan transmisi dan membentuk genangan di bawah kendaraan."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Batang silinder kemudi sedikit berminyak."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Oli menetes dari batang silinder kemudi."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Oli mengalir dari batang silinder kemudi."/>

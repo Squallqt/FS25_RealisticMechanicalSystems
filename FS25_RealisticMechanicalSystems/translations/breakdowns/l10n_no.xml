@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Løperuller og ledehjul"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Oljepumpe"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Bunnpannepakning"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Bakre veivakselpakning"/>
         <text name="rms_fault_part_synchronizer" text="Synkronring"/>
         <text name="rms_fault_part_steering_linkage" text="Styrekuler og styrestag"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Bolter og foringer i lasterens ledd"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Oljetrykket er lavt. På en motor med styreenhet kan oljelampen tennes på tomgang når motoren er varm."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Oljetrykket er svært lavt. Oljelampen tennes stadig oftere, til den lyser hele tiden."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Det er ikke noe oljetrykk igjen: motoren stopper og starter ikke igjen."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Litt motorolje siver ut, og nivået synker sakte."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Motorolje drypper, og nivået synker."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorolje renner ut, og nivået synker raskt."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Motoroljen fosser ut, og nivået stuper."/>
         <text name="rms_fault_engine_stalled_message" text="Motoren stoppet"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Motoren har litt mindre kraft og ryker litt svart. Motorlampen tennes ved full belastning."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motoren mangler tydelig kraft, bruker mer og ryker svart."/>

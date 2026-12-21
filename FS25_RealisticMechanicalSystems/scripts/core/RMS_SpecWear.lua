@@ -8,17 +8,18 @@ local isMissionVehicle = RealisticMechanicalSystems.isMissionVehicle
 local toFiniteNumber = RealisticMechanicalSystems.toFiniteNumber
 
 
----Returns the condition of a system with its parts at a wear
+---Returns the condition of a system with its parts at a wear, those wearing unseen left out
 -- @param table spec RMS specialization of the vehicle
 -- @param string systemId key of the system
 -- @return float condition condition
 local function readSystemCondition(spec, systemId)
-    local parts = spec.systemParts[systemId]
-    local totalWear = 0
-    for _, partId in ipairs(parts) do
-        totalWear = totalWear + math.min(spec.partWear[partId], 1)
+    local totalWear, count = 0, 0
+    for _, partId in ipairs(spec.systemParts[systemId]) do
+        if not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen then
+            totalWear, count = totalWear + math.min(spec.partWear[partId], 1), count + 1
+        end
     end
-    return math.clamp(1 - totalWear / #parts, 0.001, 1.0)
+    return math.clamp(1 - totalWear / count, 0.001, 1.0)
 end
 
 ---Sets the condition of a system from the wear of its parts
@@ -93,8 +94,11 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle, isLoading)
         table.sort(parts)
 
         local meanWear = getMeanRecordedWear(parts, recordedWear)
-        local weights = {}
+        local weights, seenCount = {}, 0
         for index, partId in ipairs(parts) do
+            if not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen then
+                seenCount = seenCount + 1
+            end
             local causes = RMS_Breakdowns.DEFINITIONS[partId].causes
             for _, alias in ipairs(causes.primary) do
                 weights[alias] = weights[alias] or {}
@@ -114,15 +118,18 @@ function RealisticMechanicalSystems.buildSystemParts(vehicle, isLoading)
             end
         end
 
+        -- shares as without the parts wearing unseen
         local shares = {}
         for alias, partWeights in pairs(weights) do
             local total = 0
-            for index = 1, #parts do
-                total = total + (partWeights[index] or 0)
+            for index, partId in ipairs(parts) do
+                if not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen then
+                    total = total + (partWeights[index] or 0)
+                end
             end
             shares[alias] = {}
             for index = 1, #parts do
-                shares[alias][index] = (partWeights[index] or 0) * #parts / total
+                shares[alias][index] = (partWeights[index] or 0) * seenCount / total
             end
         end
 
@@ -1527,14 +1534,33 @@ local DIRECT_FAILURES = {
         getLevels = function(_, spec) return spec.frontPtoShaftLimit, RMS_Config.MACHINE.DIRECT_FAILURES.PTO_SHAFT_ANGLE.release end },
 }
 
----Fails a part one stage for each span of air its pump has drawn or of oil pressure its engine has run short of
+---Returns the stage a part has reached after the time its pump has drawn air or its engine has run short of oil pressure
+-- @param string circuit fluid circuit of the pump
+-- @param float seconds time drawn or run short (s)
+-- @param integer stageCount stages of the part's breakdown
+-- @return integer stage stage reached, 0 for none
+local function getAirDrawnStage(circuit, seconds, stageCount)
+    local C = RMS_Config.FLUIDS
+    if circuit ~= "crankcaseOil" then
+        return math.min(math.floor(seconds / C.PICKUP_STAGE_SECONDS), stageCount)
+    end
+    local stage = 0
+    for index, threshold in ipairs(C.STARVED_ENGINE_STAGE_SECONDS) do
+        if seconds >= threshold then
+            stage = index
+        end
+    end
+    return stage
+end
+
+---Fails the part each sump starves, the crankshaft bearings for the engine, to the stage its time without oil or oil pressure has reached
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 local function failAirDrawingParts(vehicle, spec)
     local C = RMS_Config.FLUIDS
     for circuit, partId in pairs(RMS_Fluids.PICKUP_PARTS) do
         local definition = RMS_Breakdowns.DEFINITIONS[partId]
-        local stage = math.min(math.floor((spec.pickupAirTime[partId] or 0) / C.PICKUP_STAGE_SECONDS), #definition.stages)
+        local stage = getAirDrawnStage(circuit, spec.pickupAirTime[partId] or 0, #definition.stages)
         local breakdown = spec.machineFaults[partId]
         if stage > (breakdown ~= nil and breakdown.stage or 0) and definition.fitsMachine(vehicle) then
             local isStarved = circuit == "crankcaseOil" and RMS_Fluids.getLevel(vehicle, circuit) >= C.LEVEL_MIN_MARK

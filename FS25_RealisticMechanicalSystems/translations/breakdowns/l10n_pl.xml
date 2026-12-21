@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Rolki i koła napinające"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Pompa oleju"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Uszczelka miski olejowej"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Tylny uszczelniacz wału korbowego"/>
         <text name="rms_fault_part_synchronizer" text="Synchronizator"/>
         <text name="rms_fault_part_steering_linkage" text="Przeguby kulowe i drążki kierownicze"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Sworznie i tuleje przegubów ładowacza"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Ciśnienie oleju jest niskie. W silniku ze sterownikiem kontrolka oleju może się zapalić na biegu jałowym, gdy silnik jest ciepły."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Ciśnienie oleju jest bardzo niskie. Kontrolka oleju zapala się coraz częściej, aż świeci stale."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Nie ma już ciśnienia oleju: silnik gaśnie i nie daje się uruchomić."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Sączy się trochę oleju silnikowego, a jego poziom powoli spada."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Olej silnikowy kapie, a jego poziom spada."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Olej silnikowy cieknie, a jego poziom szybko spada."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Olej silnikowy leje się strumieniem, a jego poziom gwałtownie spada."/>
         <text name="rms_fault_engine_stalled_message" text="Silnik zgasł"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Silnik ma trochę mniej mocy i lekko dymi na czarno. Przy pełnym obciążeniu zapala się kontrolka silnika."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Silnik ma wyraźnie mniej mocy, pali więcej i dymi na czarno."/>

@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Roletes e rodas-guia"/>
         <text name="rms_fault_part_thermostat" text="Termostato"/>
         <text name="rms_fault_part_oil_pump" text="Bomba de óleo"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Junta do cárter"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Retentor traseiro do virabrequim"/>
         <text name="rms_fault_part_synchronizer" text="Sincronizador"/>
         <text name="rms_fault_part_steering_linkage" text="Terminais e barras da direção"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Pinos e buchas das articulações do carregador"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="A pressão do óleo está baixa. Em um motor com unidade de controle, a luz do óleo pode acender em marcha lenta, com o motor quente."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="A pressão do óleo está muito baixa. A luz do óleo acende cada vez mais, até ficar acesa."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Não há pressão de óleo: o motor para e não volta a pegar."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Sai um pouco de óleo do motor e o nível baixa devagar."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="O óleo do motor pinga e o nível baixa."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="O óleo do motor escorre e o nível baixa rápido."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="O óleo do motor sai em força e o nível despenca."/>
         <text name="rms_fault_engine_stalled_message" text="Motor apagou"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="O motor tem um pouco menos de potência e solta um pouco de fumaça preta. A luz do motor acende em plena carga."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="O motor tem claramente menos potência, consome mais e solta fumaça preta."/>

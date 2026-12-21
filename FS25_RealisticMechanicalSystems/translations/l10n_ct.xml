@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="動力輸出軸出口漏油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="動力輸出軸出口流出油。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="動力輸出軸出口大量漏油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="油底盤周圍漏出少量油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="發動機下方漏油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="發動機下方流出油。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="發動機下方大量漏油，機器下方積成一片油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="發動機與變速箱之間漏出少量油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="發動機與變速箱之間漏油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="發動機與變速箱之間流出油。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="發動機與變速箱之間大量漏油，機器下方積成一片油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="轉向油缸活塞桿略有油污。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="轉向油缸活塞桿漏油。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="轉向油缸活塞桿流出油。"/>

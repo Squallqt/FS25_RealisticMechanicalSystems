@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="트랙 롤러와 아이들러"/>
         <text name="rms_fault_part_thermostat" text="온도 조절 밸브"/>
         <text name="rms_fault_part_oil_pump" text="오일 펌프"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="오일 팬 개스킷"/>
+        <text name="rms_fault_part_crankshaft_seal" text="엔진 후방 오일 씰"/>
         <text name="rms_fault_part_synchronizer" text="싱크로나이저"/>
         <text name="rms_fault_part_steering_linkage" text="조향 볼 조인트와 로드"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="로더 관절 핀과 부싱"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="유압이 낮습니다. 전자 제어 엔진은 엔진이 뜨거울 때 공회전 중에 오일 경고등이 켜질 수 있습니다."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="유압이 아주 낮습니다. 오일 경고등이 점점 더 자주 켜지다가 결국 계속 켜져 있습니다."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="유압이 더 이상 없습니다. 엔진이 꺼지고 다시 시동이 걸리지 않습니다."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="엔진 오일이 조금 스며 나오고 천천히 줄어듭니다."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="엔진 오일이 떨어지고 줄어듭니다."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="엔진 오일이 흘러나오고 빨리 줄어듭니다."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="엔진 오일이 대량으로 새어 나오고 급격히 줄어듭니다."/>
         <text name="rms_fault_engine_stalled_message" text="엔진 정지됨"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="엔진 힘이 조금 모자라고 검은 연기가 조금 납니다. 전부하에서 엔진 경고등이 켜집니다."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="엔진 힘이 확연히 모자라고 연료를 더 소모하며 검은 연기가 납니다."/>

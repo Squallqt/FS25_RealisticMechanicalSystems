@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Rulli e ruote folli"/>
         <text name="rms_fault_part_thermostat" text="Termostato"/>
         <text name="rms_fault_part_oil_pump" text="Pompa dell'olio"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Guarnizione della coppa dell'olio"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Paraolio posteriore dell'albero motore"/>
         <text name="rms_fault_part_synchronizer" text="Sincronizzatore"/>
         <text name="rms_fault_part_steering_linkage" text="Testine e barre dello sterzo"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Perni e boccole delle articolazioni del caricatore"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="La pressione dell'olio è bassa. Su un motore con centralina, la spia dell'olio può accendersi al minimo a motore caldo."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="La pressione dell'olio è molto bassa. La spia dell'olio si accende sempre più spesso, fino a restare accesa."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Non c'è più pressione dell'olio: il motore si ferma e non riparte."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Un po' d'olio motore trasuda e il suo livello cala lentamente."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="L'olio motore gocciola e il suo livello cala."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="L'olio motore cola e il suo livello cala in fretta."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="L'olio motore fuoriesce in massa e il suo livello crolla."/>
         <text name="rms_fault_engine_stalled_message" text="Motore in stallo"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Il motore manca un po' di potenza e fa un leggero fumo nero. La spia motore si accende a pieno carico."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Il motore manca nettamente di potenza, consuma di più e fa fumo nero."/>

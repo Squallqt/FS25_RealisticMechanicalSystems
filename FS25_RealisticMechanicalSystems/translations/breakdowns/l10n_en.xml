@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Track Rollers and Idlers"/>
         <text name="rms_fault_part_thermostat" text="Thermostat"/>
         <text name="rms_fault_part_oil_pump" text="Oil Pump"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Oil Pan Gasket"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Rear Crankshaft Seal"/>
         <text name="rms_fault_part_synchronizer" text="Synchronizer"/>
         <text name="rms_fault_part_steering_linkage" text="Steering Ball Joints and Rods"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Front Loader Pins and Bushings"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Oil pressure is low. On an engine with a controller, the oil lamp may come on at idle when hot."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Oil pressure is very low. The oil lamp comes on more and more, until it stays on."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="There is no oil pressure left: the engine stops and will not restart."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="A little engine oil seeps out and its level drops slowly."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Engine oil drips and its level drops."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Engine oil runs out and its level drops quickly."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Engine oil pours out and its level plummets."/>
         <text name="rms_fault_engine_stalled_message" text="Engine stalled"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="The engine is slightly down on power and smokes slightly black. The engine lamp comes on at full load."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="The engine clearly lacks power, burns more fuel and smokes black."/>

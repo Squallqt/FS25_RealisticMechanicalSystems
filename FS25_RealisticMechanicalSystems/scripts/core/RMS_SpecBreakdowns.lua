@@ -441,9 +441,14 @@ local function gatherEffects(vehicle)
         if fault.isActive then
             local definition = RMS_Breakdowns.DEFINITIONS[faultId]
             local progress = getStageProgress(definition, fault)
+            -- the rate a leak loss is counted at
+            fault.leakRate = nil
             for _, effect in ipairs(RMS_Utils.getBranchItems(definition.stages[fault.stage].effects, fault)) do
-                foldEffect(effects, effect,
-                    getStageEffectValue(vehicle, faultId, fault, effect, definition.stages[fault.stage + 1], progress))
+                local value = getStageEffectValue(vehicle, faultId, fault, effect, definition.stages[fault.stage + 1], progress)
+                if RMS_Fluids.LEAK_EFFECTS[effect.id] then
+                    fault.leakRate = value
+                end
+                foldEffect(effects, effect, value)
             end
         end
     end

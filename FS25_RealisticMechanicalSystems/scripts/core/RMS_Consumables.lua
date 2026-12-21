@@ -405,8 +405,10 @@ function RMS_Consumables:updateFluidLevels(engineRunMs)
     end
 
     if spec.systems.engine.enabled and not spec.isElectricMachine then
-        local rate = RMS_Consumables.getEngineOilBurnRate(self)
-        RMS_Fluids.removeLiters(self, "crankcaseOil", rate * hours * RMS_Fluids.getCapacity(self, "crankcaseOil"))
+        local capacity = RMS_Fluids.getCapacity(self, "crankcaseOil")
+        RMS_Fluids.removeLiters(self, "crankcaseOil", RMS_Consumables.getEngineOilBurnRate(self) * hours * capacity)
+        local lost = RMS_Fluids.removeLiters(self, "crankcaseOil", spec.engineOilLeakRate * hours * capacity)
+        RMS_Fluids.recordLeakLoss(self, "crankcaseOil", lost)
     end
 
     if spec.systems.cooling.enabled then

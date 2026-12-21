@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Voimanoton ulostulosta tippuu öljyä."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Voimanoton ulostulosta valuu öljyä."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Voimanoton ulostulosta valuu runsaasti öljyä."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Öljypohjan ympäriltä tihkuu hieman öljyä."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Moottorin alta tippuu öljyä."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Moottorin alta valuu öljyä."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Moottorin alta purkautuu öljyä, ja koneen alle muodostuu lätäkkö."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Moottorin ja vaihteiston välistä tihkuu hieman öljyä."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Moottorin ja vaihteiston välistä tippuu öljyä."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Moottorin ja vaihteiston välistä valuu öljyä."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Moottorin ja vaihteiston välistä purkautuu öljyä, ja koneen alle muodostuu lätäkkö."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Ohjaussylinterin männänvarsi on hieman öljyinen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Ohjaussylinterin männänvarresta tippuu öljyä."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Ohjaussylinterin männänvarresta valuu öljyä."/>

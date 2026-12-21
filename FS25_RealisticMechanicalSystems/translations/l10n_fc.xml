@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="De l'huile goutte à la sortie de la prise de force."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="De l'huile coule à la sortie de la prise de force."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="L'huile coule fort à la sortie de la prise de force."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Un peu d'huile suinte autour du carter d'huile."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="De l'huile goutte sous le moteur."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="De l'huile coule sous le moteur."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="L'huile s'échappe sous le moteur et fait une flaque sous la machine."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Un peu d'huile suinte entre le moteur et la boîte."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="De l'huile goutte entre le moteur et la boîte."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="De l'huile coule entre le moteur et la boîte."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="L'huile s'échappe entre le moteur et la boîte et fait une flaque sous la machine."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="La tige du vérin de direction est un peu grasse."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="De l'huile goutte de la tige du vérin de direction."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="De l'huile coule de la tige du vérin de direction."/>

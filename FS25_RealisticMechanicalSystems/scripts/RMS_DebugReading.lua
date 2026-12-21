@@ -1015,8 +1015,8 @@ local function readFluids(vehicle, spec, groups)
             table.insert(losses, item("oil burnt", string.format("%.2f L/h of play",
                 RMS_Consumables.getEngineOilBurnRate(vehicle) * RMS_Fluids.getCapacity(vehicle, "crankcaseOil"))))
         end
-        for _, leak in ipairs({{"coolant", "coolant", spec.coolantLeakRate}, {"transmission", "gearboxOil", spec.transmissionOilLeakRate},
-            {"hydraulic", "hydraulicOil", spec.hydraulicFluidLeakRate}}) do
+        for _, leak in ipairs({{"engine oil", "crankcaseOil", spec.engineOilLeakRate}, {"coolant", "coolant", spec.coolantLeakRate},
+            {"transmission", "gearboxOil", spec.transmissionOilLeakRate}, {"hydraulic", "hydraulicOil", spec.hydraulicFluidLeakRate}}) do
             if leak[3] > 0 then
                 table.insert(losses, item(leak[1] .. " leak", string.format("%.2f L/h of play", leak[3] * RMS_Fluids.getCapacity(vehicle, leak[2]))))
             end

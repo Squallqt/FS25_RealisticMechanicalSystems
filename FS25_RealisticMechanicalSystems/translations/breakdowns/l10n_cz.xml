@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Pojezdové kladky a vodicí kola"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Olejové čerpadlo"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Těsnění olejové vany"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Zadní těsnění klikového hřídele"/>
         <text name="rms_fault_part_synchronizer" text="Synchronizátor"/>
         <text name="rms_fault_part_steering_linkage" text="Kulové klouby a táhla řízení"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Čepy a pouzdra kloubů nakladače"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Tlak oleje je nízký. U motoru s řídicí jednotkou se může kontrolka oleje rozsvítit při volnoběhu zahřátého motoru."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Tlak oleje je velmi nízký. Kontrolka oleje se rozsvěcí stále častěji, až zůstane svítit."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Tlak oleje už není: motor se zastaví a už nenastartuje."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Prosakuje trochu motorového oleje a jeho hladina pomalu klesá."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Motorový olej kape a jeho hladina klesá."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorový olej teče a jeho hladina rychle klesá."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Motorový olej teče proudem a jeho hladina prudce klesá."/>
         <text name="rms_fault_engine_stalled_message" text="Motor zhasl"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Motor má o něco menší výkon a lehce černě kouří. Při plném zatížení se rozsvítí kontrolka motoru."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motor má zřetelně menší výkon, bere víc a černě kouří."/>

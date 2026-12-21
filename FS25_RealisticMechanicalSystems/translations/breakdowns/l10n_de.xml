@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Laufrollen und Leiträder"/>
         <text name="rms_fault_part_thermostat" text="Thermostat"/>
         <text name="rms_fault_part_oil_pump" text="Ölpumpe"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Ölwannendichtung"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Hinterer Kurbelwellendichtring"/>
         <text name="rms_fault_part_synchronizer" text="Synchronring"/>
         <text name="rms_fault_part_steering_linkage" text="Lenkkugelgelenke und Lenkstangen"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Bolzen und Buchsen der Frontladergelenke"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Der Öldruck ist niedrig. Bei einem Motor mit Steuergerät kann die Öldruckleuchte im warmen Leerlauf angehen."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Der Öldruck ist sehr niedrig. Die Öldruckleuchte geht immer öfter an, bis sie an bleibt."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Es gibt keinen Öldruck mehr: Der Motor geht aus und springt nicht mehr an."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Etwas Motoröl sickert heraus und sein Stand sinkt langsam."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Motoröl tropft und sein Stand sinkt."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Motoröl läuft aus und sein Stand sinkt schnell."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Das Motoröl strömt heraus und sein Stand fällt rapide."/>
         <text name="rms_fault_engine_stalled_message" text="Motor abgewürgt"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Der Motor hat etwas weniger Leistung und raucht leicht schwarz. Bei Volllast geht die Motorleuchte an."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Der Motor hat deutlich weniger Leistung, verbraucht mehr und raucht schwarz."/>

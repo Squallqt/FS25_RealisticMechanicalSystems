@@ -164,7 +164,7 @@ function RealisticMechanicalSystems.getRepairFittedParts(vehicle, faultId, stage
         end
         local systemId = RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, definition.system)
         for _, partId in ipairs(vehicle.spec_RealisticMechanicalSystems.systemParts[systemId]) do
-            if RMS_Utils.getIsPartWorn(partId, partWear[partId]) then
+            if not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen and RMS_Utils.getIsPartWorn(partId, partWear[partId]) then
                 fit(partId)
             end
         end

@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Løberuller og ledehjul"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Oliepumpe"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Bundkarpakning"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Bageste krumtapakselpakning"/>
         <text name="rms_fault_part_synchronizer" text="Synkronring"/>
         <text name="rms_fault_part_steering_linkage" text="Styrekugler og styrestænger"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Bolte og bøsninger i læsserens led"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Olietrykket er lavt. På en motor med styreenhed kan olielampen tænde i tomgang, når motoren er varm."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Olietrykket er meget lavt. Olielampen tænder oftere og oftere, til den lyser hele tiden."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Der er ikke noget olietryk tilbage: motoren går i stå og starter ikke igen."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Lidt motorolie siver ud, og niveauet falder langsomt."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Motorolie drypper, og niveauet falder."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorolie løber ud, og niveauet falder hurtigt."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Motorolien vælter ud, og niveauet styrtdykker."/>
         <text name="rms_fault_engine_stalled_message" text="Motoren gik i stå"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Motoren har lidt mindre kraft og ryger lidt sort. Motorlampen tænder ved fuld belastning."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motoren mangler tydeligt kraft, bruger mere og ryger sort."/>

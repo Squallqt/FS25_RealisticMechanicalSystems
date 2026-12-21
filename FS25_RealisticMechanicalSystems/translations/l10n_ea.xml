@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Gotea aceite en la salida de la toma de fuerza."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Sale aceite en la salida de la toma de fuerza."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Sale mucho aceite en la salida de la toma de fuerza."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Rezuma un poco de aceite alrededor del cárter de aceite."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Gotea aceite debajo del motor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Sale aceite por debajo del motor."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="El aceite sale a chorro por debajo del motor y forma un charco debajo de la máquina."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Rezuma un poco de aceite entre el motor y la caja de cambios."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Gotea aceite entre el motor y la caja de cambios."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Sale aceite entre el motor y la caja de cambios."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="El aceite sale a chorro entre el motor y la caja de cambios y forma un charco debajo de la máquina."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="El vástago del cilindro de dirección está un poco grasiento."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Gotea aceite del vástago del cilindro de dirección."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Sale aceite del vástago del cilindro de dirección."/>

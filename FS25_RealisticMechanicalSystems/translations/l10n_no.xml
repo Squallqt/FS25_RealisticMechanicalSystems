@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olje drypper ved utgangen på kraftuttaket."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olje renner ut ved utgangen på kraftuttaket."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olje renner kraftig ut ved utgangen på kraftuttaket."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Litt olje siver ut rundt bunnpannen."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Olje drypper under motoren."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Olje renner ut under motoren."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Oljen fosser ut under motoren og lager en dam under maskinen."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Litt olje siver ut mellom motoren og girkassen."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Olje drypper mellom motoren og girkassen."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Olje renner ut mellom motoren og girkassen."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Oljen fosser ut mellom motoren og girkassen og lager en dam under maskinen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Stempelstangen på styresylinderen er litt oljete."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olje drypper fra stempelstangen på styresylinderen."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olje renner fra stempelstangen på styresylinderen."/>

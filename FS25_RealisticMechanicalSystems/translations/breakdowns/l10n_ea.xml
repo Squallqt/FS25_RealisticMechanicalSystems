@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Rodillos y ruedas guía"/>
         <text name="rms_fault_part_thermostat" text="Termostato"/>
         <text name="rms_fault_part_oil_pump" text="Bomba de aceite"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Junta del cárter de aceite"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Retén trasero del cigüeñal"/>
         <text name="rms_fault_part_synchronizer" text="Sincronizador"/>
         <text name="rms_fault_part_steering_linkage" text="Rótulas y barras de dirección"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Bulones y casquillos del cargador"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="La presión de aceite es baja. En un motor con unidad de control, el testigo de aceite puede encenderse al ralentí con el motor caliente."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="La presión de aceite es muy baja. El testigo de aceite se enciende cada vez más, hasta quedarse encendido."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Ya no hay presión de aceite: el motor se para y no vuelve a arrancar."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Rezuma un poco de aceite de motor y su nivel baja despacio."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="El aceite de motor gotea y su nivel baja."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="El aceite de motor se sale y su nivel baja rápido."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="El aceite de motor sale a chorro y su nivel se desploma."/>
         <text name="rms_fault_engine_stalled_message" text="Motor calado"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Al motor le falta un poco de potencia y echa algo de humo negro. El testigo del motor se enciende a plena carga."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Al motor le falta claramente potencia, consume más y echa humo negro."/>

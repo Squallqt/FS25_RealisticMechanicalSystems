@@ -503,6 +503,15 @@ local function getIsFluidSupplied(vehicle, serviceKind, workshopKind)
         or serviceKind == RealisticMechanicalSystems.STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopKind)
 end
 
+---Tells whether a workshop takes the fluids of an order from the farm's stock
+-- @param table vehicle vehicle
+-- @param string? workshopKind workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @return boolean drawsStock true when it takes them from the stock
+function RMS_FluidWorkshop.getDrawsStock(vehicle, workshopKind, serviceKind)
+    return not getIsFluidSupplied(vehicle, serviceKind, workshopKind)
+end
+
 ---Tells whether the order needs fluid from the farm's stock
 -- @param table vehicle vehicle
 -- @param string? workshopKind workshop

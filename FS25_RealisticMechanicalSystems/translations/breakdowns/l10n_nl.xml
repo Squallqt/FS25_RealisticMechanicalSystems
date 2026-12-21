@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Looprollen en geleidewielen"/>
         <text name="rms_fault_part_thermostat" text="Thermostaat"/>
         <text name="rms_fault_part_oil_pump" text="Oliepomp"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Carterpakking"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Achterste krukaskeerring"/>
         <text name="rms_fault_part_synchronizer" text="Synchronisator"/>
         <text name="rms_fault_part_steering_linkage" text="Stuurkogels en stuurstangen"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Pennen en bussen van de voorladergewrichten"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="De oliedruk is laag. Op een motor met regeleenheid kan het oliedruklampje stationair aangaan als de motor warm is."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="De oliedruk is heel laag. Het oliedruklampje gaat steeds vaker aan, tot het aan blijft."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Er is geen oliedruk meer: de motor stopt en start niet meer."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Er sijpelt wat motorolie weg en het peil daalt langzaam."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Er druppelt motorolie en het peil daalt."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Er loopt motorolie weg en het peil daalt snel."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="De motorolie stroomt weg en het peil keldert."/>
         <text name="rms_fault_engine_stalled_message" text="Motor afgeslagen"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="De motor heeft iets minder vermogen en rookt licht zwart. Het motorlampje gaat aan bij volle belasting."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="De motor heeft duidelijk minder vermogen, verbruikt meer en rookt zwart."/>

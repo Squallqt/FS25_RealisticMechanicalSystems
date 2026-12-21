@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Olej kapie przy wyjściu WOM."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Olej cieknie przy wyjściu WOM."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Olej mocno cieknie przy wyjściu WOM."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Trochę oleju sączy się wokół miski olejowej."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Olej kapie spod silnika."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Olej cieknie spod silnika."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Olej leje się spod silnika i tworzy kałużę pod maszyną."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Trochę oleju sączy się między silnikiem a skrzynią biegów."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Olej kapie między silnikiem a skrzynią biegów."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Olej cieknie między silnikiem a skrzynią biegów."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Olej leje się między silnikiem a skrzynią biegów i tworzy kałużę pod maszyną."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Tłoczysko siłownika skrętu jest trochę zaolejone."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Olej kapie z tłoczyska siłownika skrętu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Olej cieknie po tłoczysku siłownika skrętu."/>

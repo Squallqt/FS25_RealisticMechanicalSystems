@@ -16,6 +16,7 @@ RMS_Fluids.CIRCUITS = {
     crankcaseOil = {
         levelKey = "engineOilLevel",
         systemId = "engine",
+        leakEffectId = "ENGINE_OIL_LEAK_RATE",
         icon = "rms_workshopFluidIconEngineOil"
     },
     coolant = {
@@ -37,6 +38,12 @@ RMS_Fluids.CIRCUITS = {
         icon = "rms_workshopFluidIconHydraulicFluid"
     }
 }
+
+-- true by the effect of a circuit's leak
+RMS_Fluids.LEAK_EFFECTS = {}
+for _, circuitDefinition in pairs(RMS_Fluids.CIRCUITS) do
+    RMS_Fluids.LEAK_EFFECTS[circuitDefinition.leakEffectId] = true
+end
 
 RMS_Fluids.SYSTEM_TO_CIRCUIT = {
     engine = "crankcaseOil",
@@ -868,41 +875,23 @@ function RMS_Fluids.replaceCircuit(vehicle, circuit, winterGrade)
     RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end
 
----Returns the leak rate of an active breakdown on its way
--- @param string faultId breakdown
--- @param table breakdown state of the breakdown
--- @param string circuit fluid circuit it drains
--- @return float rate normalized circuit share per hour
-function RMS_Fluids.getBreakdownLeakRate(faultId, breakdown, circuit)
-    local leakEffectId = RMS_Fluids.CIRCUITS[circuit].leakEffectId
-    local stage = RMS_Breakdowns.DEFINITIONS[faultId].stages[breakdown.stage]
-    for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
-        if effect.id == leakEffectId then
-            return effect.value
-        end
-    end
-    return 0
-end
-
----Assigns actual lost liters to the active leak or tied dominant leaks
+---Assigns lost liters to the leak draining its circuit the most, shared between leaks draining it alike
 -- @param table vehicle vehicle
 -- @param string circuit fluid circuit
 -- @param float liters liters lost
 function RMS_Fluids.recordLeakLoss(vehicle, circuit, liters)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if liters <= RMS_Fluids.EPSILON then
+    if liters <= 0 then
         return
     end
 
-    local dominantRate = 0
-    local dominantIds = {}
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local dominantRate, dominantIds = 0, {}
     for faultId, breakdown in pairs(spec.machineFaults) do
         if getLeakCircuit(faultId) == circuit and breakdown.isActive then
-            local rate = RMS_Fluids.getBreakdownLeakRate(faultId, breakdown, circuit)
-            if rate > dominantRate + RMS_Fluids.EPSILON then
-                dominantRate = rate
-                dominantIds = { faultId }
-            elseif rate > RMS_Fluids.EPSILON and math.abs(rate - dominantRate) <= RMS_Fluids.EPSILON then
+            local rate = breakdown.leakRate or 0
+            if rate > dominantRate then
+                dominantRate, dominantIds = rate, { faultId }
+            elseif rate > 0 and rate == dominantRate then
                 table.insert(dominantIds, faultId)
             end
         end
@@ -1016,7 +1005,7 @@ end
 function RMS_Fluids.serializeLeakDebt(debts)
     local ids = {}
     for faultId, debt in pairs(debts) do
-        if debt > RMS_Fluids.EPSILON then
+        if debt > 0 then
             table.insert(ids, faultId)
         end
     end
@@ -1024,7 +1013,7 @@ function RMS_Fluids.serializeLeakDebt(debts)
 
     local values = {}
     for _, faultId in ipairs(ids) do
-        table.insert(values, string.format("%s:%.6f", faultId, debts[faultId]))
+        table.insert(values, string.format("%s:%.10f", faultId, debts[faultId]))
     end
     return table.concat(values, ";")
 end
@@ -1037,7 +1026,7 @@ function RMS_Fluids.deserializeLeakDebt(serialized)
     for item in string.gmatch(serialized, "[^;]+") do
         local faultId, valueStr = string.match(item, "^([^:]+):([%+%-%.%d]+)$")
         local value = valueStr ~= nil and tonumber(valueStr) or nil
-        if faultId ~= nil and value ~= nil and value > RMS_Fluids.EPSILON then
+        if faultId ~= nil and value ~= nil and value > 0 then
             debts[faultId] = value
         end
     end

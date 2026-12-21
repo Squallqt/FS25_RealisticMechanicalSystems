@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Rol dan Roda Pemandu Trek"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Pompa Oli"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Gasket Karter Oli"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Seal Belakang Poros Engkol"/>
         <text name="rms_fault_part_synchronizer" text="Sinkroniser"/>
         <text name="rms_fault_part_steering_linkage" text="Sendi Bola dan Batang Kemudi"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Pin dan Busing Sendi Pemuat Depan"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Tekanan oli rendah. Pada mesin dengan unit kontrol, lampu oli bisa menyala saat langsam ketika mesin panas."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Tekanan oli sangat rendah. Lampu oli makin sering menyala, sampai menyala terus."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Tidak ada tekanan oli lagi: mesin mati dan tidak bisa menyala lagi."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Sedikit oli mesin merembes dan levelnya turun perlahan."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Oli mesin menetes dan levelnya turun."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Oli mesin mengalir dan levelnya turun cepat."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Oli mesin menyembur keluar dan levelnya anjlok."/>
         <text name="rms_fault_engine_stalled_message" text="Mesin mati"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Mesin sedikit kurang bertenaga dan sedikit berasap hitam. Lampu mesin menyala saat beban penuh."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Mesin jelas kurang bertenaga, lebih boros, dan berasap hitam."/>

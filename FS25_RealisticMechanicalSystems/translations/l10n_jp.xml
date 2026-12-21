@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="PTOの出口から油がしたたっています。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="PTOの出口から油が流れています。"/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="PTOの出口から油が激しく流れています。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="オイルパンの周りに油が少しにじんでいます。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="エンジンの下に油がしたたっています。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="エンジンの下から油が流れています。"/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="エンジンの下から油が大量に漏れ、車両の下に水たまりができています。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="エンジンと変速機の間に油が少しにじんでいます。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="エンジンと変速機の間から油がしたたっています。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="エンジンと変速機の間から油が流れています。"/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="エンジンと変速機の間から油が大量に漏れ、車両の下に水たまりができています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="ステアリングシリンダーのロッドが少し油っぽくなっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="ステアリングシリンダーのロッドから油がしたたっています。"/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="ステアリングシリンダーのロッドから油が流れています。"/>

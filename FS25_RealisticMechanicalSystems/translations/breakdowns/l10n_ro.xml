@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Role și roți de ghidare"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Pompă de ulei"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Garnitura băii de ulei"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Simering spate al arborelui cotit"/>
         <text name="rms_fault_part_synchronizer" text="Sincronizator"/>
         <text name="rms_fault_part_steering_linkage" text="Capete de bară și bare de direcție"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Bolțuri și bucșe ale articulațiilor încărcătorului"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Presiunea uleiului este mică. La un motor cu calculator, martorul de ulei se poate aprinde la ralanti, cu motorul cald."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Presiunea uleiului este foarte mică. Martorul de ulei se aprinde tot mai des, până rămâne aprins."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Nu mai există presiune a uleiului: motorul se oprește și nu mai pornește."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Se prelinge puțin ulei de motor, iar nivelul lui scade încet."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Uleiul de motor picură, iar nivelul lui scade."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Uleiul de motor curge, iar nivelul lui scade repede."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Uleiul de motor țâșnește, iar nivelul lui se prăbușește."/>
         <text name="rms_fault_engine_stalled_message" text="Motor oprit"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorul are puțin mai puțină putere și scoate puțin fum negru. Martorul motor se aprinde la sarcină plină."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motorului îi lipsește clar putere, consumă mai mult și scoate fum negru."/>

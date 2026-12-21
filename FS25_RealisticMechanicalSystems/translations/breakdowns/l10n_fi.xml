@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Tukirullat ja johtopyörät"/>
         <text name="rms_fault_part_thermostat" text="Termostaatti"/>
         <text name="rms_fault_part_oil_pump" text="Öljypumppu"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Öljypohjan tiiviste"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Kampiakselin takatiiviste"/>
         <text name="rms_fault_part_synchronizer" text="Synkronointirengas"/>
         <text name="rms_fault_part_steering_linkage" text="Ohjauksen pallonivelet ja raidetangot"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Kuormaimen nivelten tapit ja holkit"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Öljynpaine on matala. Ohjainlaitteella varustetussa moottorissa öljyn merkkivalo voi syttyä tyhjäkäynnillä moottorin ollessa lämmin."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Öljynpaine on hyvin matala. Öljyn merkkivalo syttyy yhä useammin, kunnes se palaa jatkuvasti."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Öljynpainetta ei enää ole: moottori sammuu eikä käynnisty enää."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Moottoriöljyä tihkuu hieman, ja sen pinta laskee hitaasti."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Moottoriöljyä tippuu, ja sen pinta laskee."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Moottoriöljyä valuu, ja sen pinta laskee nopeasti."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Moottoriöljyä purkautuu runsaasti, ja sen pinta romahtaa."/>
         <text name="rms_fault_engine_stalled_message" text="Moottori sammunut"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Moottorista puuttuu hieman tehoa, ja se savuttaa hieman mustaa. Moottorin merkkivalo syttyy täydellä kuormalla."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Moottorista puuttuu selvästi tehoa, se kuluttaa enemmän ja savuttaa mustaa."/>

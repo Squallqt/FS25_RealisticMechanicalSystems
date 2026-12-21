@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Löprullar och ledarhjul"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Oljepump"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Oljetrågspackning"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Bakre vevaxeltätning"/>
         <text name="rms_fault_part_synchronizer" text="Synkring"/>
         <text name="rms_fault_part_steering_linkage" text="Styrleder och styrstag"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Tappar och bussningar i lastarens leder"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Oljetrycket är lågt. På en motor med styrenhet kan oljelampan tändas på tomgång när motorn är varm."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Oljetrycket är mycket lågt. Oljelampan tänds allt oftare, tills den lyser hela tiden."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Det finns inget oljetryck kvar: motorn stannar och startar inte igen."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Lite motorolja sipprar ut och nivån sjunker långsamt."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Motorolja droppar och nivån sjunker."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorolja rinner ut och nivån sjunker snabbt."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Motoroljan forsar ut och nivån rasar."/>
         <text name="rms_fault_engine_stalled_message" text="Motorn stannade"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorn har lite mindre kraft och ryker lätt svart. Motorlampan tänds vid full belastning."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motorn saknar tydligt kraft, drar mer och ryker svart."/>

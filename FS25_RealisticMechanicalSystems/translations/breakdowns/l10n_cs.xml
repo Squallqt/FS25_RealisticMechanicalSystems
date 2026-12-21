@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="支重轮和引导轮"/>
         <text name="rms_fault_part_thermostat" text="节温器"/>
         <text name="rms_fault_part_oil_pump" text="机油泵"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="油底壳密封垫"/>
+        <text name="rms_fault_part_crankshaft_seal" text="曲轴后油封"/>
         <text name="rms_fault_part_synchronizer" text="同步器"/>
         <text name="rms_fault_part_steering_linkage" text="转向球头和拉杆"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="装载机关节销轴和衬套"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="机油压力偏低。电控发动机热机空转时机油指示灯可能亮起。"/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="机油压力很低。机油指示灯亮起越来越频繁，最后常亮。"/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="机油压力消失：发动机停机，无法再次启动。"/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="少量机油漏出，油位缓慢下降。"/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="机油持续漏出，油位下降。"/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="机油流出，油位迅速下降。"/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="机油大量喷出，油位骤降。"/>
         <text name="rms_fault_engine_stalled_message" text="发动机停止运转"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="发动机动力略有不足，冒少量黑气。满负荷时发动机指示灯亮起。"/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="发动机动力明显不足，更费油，冒黑气。"/>

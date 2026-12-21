@@ -248,6 +248,8 @@ local stagePartPrices = {
     CYLINDER_HEAD_GASKET = { 0.4442, 0.4442, 0.4442, 1.17 },
     MAIN_BEARINGS = { 0.07768, 0.07768, 0.07768, 0.6997 },
     CONROD_BEARINGS = { 0.09872, 0.09872, 0.09872, 0.6695 },
+    OIL_PAN_GASKET_LEAK = { 0.07198, 0.07198, 0.07198, 0.07198 },
+    CRANKSHAFT_SEAL_LEAK = { 0.04476, 0.04476, 0.04476, 0.04476 },
     ELECTRIC_MOTOR_BEARING_WEAR = { 20.23, 20.23, 20.23, 20.23 },
     ELECTRIC_MOTOR_WINDING_FAULT = { 20.23, 20.23, 20.23, 20.23 },
     MOTOR_POSITION_SENSOR_FAULT = { 0.4285, 0.4285, 0.4285, 0.4285 },
@@ -859,7 +861,7 @@ for aggregation, groupedEffects in pairs({
         "STARTER_HEALTH_CHANGE", "THERMOSTAT_HEALTH_CHANGE", "THERMOSTAT_STUCK_SYMPTOM", "TRAILER_BRAKE_FAILURE" },
     max = { "BELT_SQUEAL_NOISE_SYMPTOM", "BRAKE_PULL_SYMPTOM", "CAB_DAMPER_NOISE_SYMPTOM", "COOLANT_LEAK_RATE",
         "COOLANT_STEAM_NOISE_SYMPTOM", "CVT_MAX_RATIO_CHANGE", "CVT_SLIP_SYMPTOM", "DRIVE_LOSS_SYMPTOM",
-        "ELECTRICAL_CONTACT_RESISTANCE_SYMPTOM", "ELECTRIC_MOTOR_BEARING_NOISE_SYMPTOM", "ENGINE_HARD_START_CHANGE",
+        "ELECTRICAL_CONTACT_RESISTANCE_SYMPTOM", "ELECTRIC_MOTOR_BEARING_NOISE_SYMPTOM", "ENGINE_HARD_START_CHANGE", "ENGINE_OIL_LEAK_RATE",
         "ENGINE_KNOCKING_NOISE_SYMPTOM", "EXHAUST_OIL", "EXHAUST_SOOT", "EXHAUST_UNBURNT", "FAN_BLADE_NOISE_SYMPTOM",
         "FAN_CLUTCH_NOISE_SYMPTOM", "FRONT_AXLE_SHAFT_NOISE_SYMPTOM", "FRONT_PTO_CLUTCH_SLIP_SYMPTOM", "FRONT_SUSPENSION_LOCKED",
         "FRONT_SUSPENSION_SETTLED", "GAS_LEAK_NOISE_SYMPTOM", "GEARBOX_BEARING_NOISE_SYMPTOM",
@@ -1044,6 +1046,7 @@ local function defineFault(id, def, stages)
         wearsWhile = def.wearsWhile,
         wearsWhileDriven = def.wearsWhileDriven,
         wearsByCausesOnly = def.wearsByCausesOnly,
+        wearsUnseen = def.wearsUnseen,
         seenBy = def.seenBy,
         getIsCovered = def.getIsCovered,
         stages = {}
@@ -1519,6 +1522,28 @@ defineFault("CONROD_BEARINGS", {
     { { "OIL_PRESSURE_LOSS", 0.4 } },
     { { "OIL_PRESSURE_LOSS", 1.2 }, { "ENGINE_KNOCKING_NOISE_SYMPTOM", 0.8 } },
     { { "OIL_PRESSURE_LOSS", 15 }, stopEngine({ starter = true }) }
+})
+
+defineFault("OIL_PAN_GASKET_LEAK", {
+    system = systems.ENGINE, part = "oil_pan_gasket", fitsMachine = getHasEngine, getCanWorsen = getIsMotorStarted,
+        causes = { primary = { "hmf" }, secondary = {} }, component = "O_RING", texts = "engine_oil_leak", progress = 0.8,
+        wearsUnseen = true
+}, {
+    { { "ENGINE_OIL_LEAK_RATE", 0.02 }, hint = true },
+    { { "ENGINE_OIL_LEAK_RATE", 0.08 }, hint = true },
+    { { "ENGINE_OIL_LEAK_RATE", 0.25 }, hint = true },
+    { { "ENGINE_OIL_LEAK_RATE", 0.8 }, hint = true }
+})
+
+defineFault("CRANKSHAFT_SEAL_LEAK", {
+    system = systems.ENGINE, part = "crankshaft_seal", fitsMachine = getHasEngine, getCanWorsen = getIsMotorStarted,
+        causes = { primary = { "hmf" }, secondary = {} }, component = "MECHANICAL_SEAL", texts = "engine_oil_leak", progress = 0.8,
+        wearsUnseen = true
+}, {
+    { { "ENGINE_OIL_LEAK_RATE", 0.02 }, hint = true },
+    { { "ENGINE_OIL_LEAK_RATE", 0.08 }, hint = true },
+    { { "ENGINE_OIL_LEAK_RATE", 0.25 }, hint = true },
+    { { "ENGINE_OIL_LEAK_RATE", 0.8 }, hint = true }
 })
 
 defineFault("ELECTRIC_MOTOR_BEARING_WEAR", {

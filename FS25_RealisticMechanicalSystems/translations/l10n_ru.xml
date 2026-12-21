@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="На выходе ВОМ капает масло."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="На выходе ВОМ течёт масло."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="На выходе ВОМ сильно течёт масло."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Вокруг масляного поддона сочится немного масла."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Под двигателем капает масло."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Из-под двигателя течёт масло."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Масло льётся из-под двигателя, под машиной лужа."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Между двигателем и коробкой передач сочится немного масла."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Между двигателем и коробкой передач капает масло."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Между двигателем и коробкой передач течёт масло."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Масло льётся между двигателем и коробкой передач, под машиной лужа."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Шток гидроцилиндра рулевого управления слегка замаслен."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Со штока гидроцилиндра рулевого управления капает масло."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="По штоку гидроцилиндра рулевого управления течёт масло."/>

@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Futógörgők és vezetőkerekek"/>
         <text name="rms_fault_part_thermostat" text="Termosztát"/>
         <text name="rms_fault_part_oil_pump" text="Olajszivattyú"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Olajteknő-tömítés"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Hátsó főtengely-tömítés"/>
         <text name="rms_fault_part_synchronizer" text="Szinkrongyűrű"/>
         <text name="rms_fault_part_steering_linkage" text="Kormánygömbfejek és kormányrudak"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Rakodócsuklók csapjai és perselyei"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Az olajnyomás alacsony. Elektronikus vezérlésű motornál meleg motorral, alapjáraton kigyulladhat az olajlámpa."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Az olajnyomás nagyon alacsony. Az olajlámpa egyre többször kigyullad, végül folyamatosan ég."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Nincs többé olajnyomás: a motor leáll, és többé nem indul be."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Kevés motorolaj szivárog, és a szintje lassan csökken."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Csöpög a motorolaj, és a szintje csökken."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Folyik a motorolaj, és a szintje gyorsan csökken."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Ömlik a motorolaj, és a szintje zuhan."/>
         <text name="rms_fault_engine_stalled_message" text="A motor lefulladt"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="A motor kicsit erőtlenebb, és enyhén feketén füstöl. Teljes terhelésnél kigyullad a motorjelző lámpa."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="A motor érezhetően erőtlenebb, többet fogyaszt, és feketén füstöl."/>

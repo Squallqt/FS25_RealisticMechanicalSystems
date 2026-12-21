@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Con lăn và bánh dẫn hướng xích"/>
         <text name="rms_fault_part_thermostat" text="Van hằng nhiệt"/>
         <text name="rms_fault_part_oil_pump" text="Bơm dầu"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Gioăng các-te dầu"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Phớt đuôi trục khuỷu"/>
         <text name="rms_fault_part_synchronizer" text="Bộ đồng tốc"/>
         <text name="rms_fault_part_steering_linkage" text="Rô-tuyn và thanh kéo lái"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Chốt và bạc lót khớp bộ nạp trước"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Áp suất dầu thấp. Trên động cơ có bộ điều khiển, đèn dầu có thể sáng khi chạy không tải lúc máy nóng."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Áp suất dầu rất thấp. Đèn dầu sáng ngày càng thường xuyên, cho đến khi sáng liên tục."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Không còn áp suất dầu: động cơ chết máy và không nổ lại được."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Một ít dầu động cơ rỉ ra và mức dầu giảm chậm."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Dầu động cơ nhỏ giọt và mức dầu giảm."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Dầu động cơ chảy ra và mức dầu giảm nhanh."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Dầu động cơ phun ồ ạt ra ngoài và mức dầu tụt mạnh."/>
         <text name="rms_fault_engine_stalled_message" text="Động cơ chết máy"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Động cơ hơi yếu và xả khói hơi đen. Đèn động cơ sáng khi đầy tải."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Động cơ yếu rõ rệt, tốn nhiên liệu hơn và xả khói đen."/>

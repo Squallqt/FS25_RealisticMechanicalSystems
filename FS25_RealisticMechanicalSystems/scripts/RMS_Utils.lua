@@ -1240,7 +1240,7 @@ end
 
 RMS_Utils.WORN_PARTS_SHOWN = 3
 
----Lists the worn parts a complete report found, most at risk first
+---Lists the worn parts a complete report found, most at risk first, those wearing unseen left out
 -- @param table vehicle vehicle
 -- @param table stateThen condition data of the report
 -- @param integer count most parts listed
@@ -1257,8 +1257,8 @@ function RMS_Utils.getWornPartEntries(vehicle, stateThen, count, isKept)
         if system.enabled then
             for _, partId in ipairs(systemParts[systemId]) do
                 local wear = stateThen.partWear[partId]
-                if wear ~= nil and faultsThen[partId] == nil and RMS_Utils.getIsPartWorn(partId, wear)
-                    and (isKept == nil or isKept(partId)) then
+                if wear ~= nil and faultsThen[partId] == nil and not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen
+                    and RMS_Utils.getIsPartWorn(partId, wear) and (isKept == nil or isKept(partId)) then
                     table.insert(worn, { partId = partId, systemId = systemId, ratio = RMS_Utils.getPartRiskRatio(partId, wear) })
                 end
             end
@@ -1307,7 +1307,7 @@ function RMS_Utils.getPartB10Wear(partId)
     return life.scale * (-math.log(1 - C.WORN_PART_FAILED_SHARE)) ^ (1 / life.shape) / C.MACHINE_LIFE_HOURS
 end
 
----Returns a system's risk over the wear ahead, as a multiple of new
+---Returns a system's risk over the wear ahead, as a multiple of new, its parts wearing unseen left out
 -- @param table vehicle vehicle
 -- @param string systemId key of the system
 -- @param table partWear wear of each part
@@ -1315,7 +1315,7 @@ end
 function RMS_Utils.getSystemRiskRatio(vehicle, systemId, partWear)
     local survival, newSurvival = nil, 1
     for _, partId in ipairs(vehicle.spec_RealisticMechanicalSystems.systemParts[systemId]) do
-        if partWear[partId] ~= nil then
+        if partWear[partId] ~= nil and not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen then
             local horizon = RMS_Utils.getPartRiskHorizon(partId)
             survival = (survival or 1) * (1 - RMS_Utils.getPartFailureChance(partId, partWear[partId], partWear[partId] + horizon))
             newSurvival = newSurvival * (1 - RMS_Utils.getPartFailureChance(partId, 0, horizon))
@@ -2551,13 +2551,15 @@ function RMS_Utils.getConditionRows(vehicle, report, systems, isMeasured, isOutd
                 local partRows = {}
                 local failed = partsReport.stateThen.faultsThen
                 for _, partId in ipairs(parts) do
-                    local wear = partsReport.stateThen.partWear[partId]
-                    if fitted[partId] then
-                        table.insert(partRows, {kind = "part", name = RMS_Utils.getBreakdownPartName(partId, vehicle), isReplaced = true})
-                    else
-                        table.insert(partRows, {kind = "part", name = RMS_Utils.getBreakdownPartName(partId, vehicle),
-                            condition = wear ~= nil and 1 - math.min(wear, 1) or nil, isFailed = wear ~= nil and failed[partId] ~= nil,
-                            isWorn = wear ~= nil and RMS_Utils.getIsPartWorn(partId, wear)})
+                    if not RMS_Breakdowns.DEFINITIONS[partId].wearsUnseen then
+                        local wear = partsReport.stateThen.partWear[partId]
+                        if fitted[partId] then
+                            table.insert(partRows, {kind = "part", name = RMS_Utils.getBreakdownPartName(partId, vehicle), isReplaced = true})
+                        else
+                            table.insert(partRows, {kind = "part", name = RMS_Utils.getBreakdownPartName(partId, vehicle),
+                                condition = wear ~= nil and 1 - math.min(wear, 1) or nil, isFailed = wear ~= nil and failed[partId] ~= nil,
+                                isWorn = wear ~= nil and RMS_Utils.getIsPartWorn(partId, wear)})
+                        end
                     end
                 end
                 table.sort(partRows, function(a, b)

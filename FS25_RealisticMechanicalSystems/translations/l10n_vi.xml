@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="Dầu nhỏ giọt ở đầu ra PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="Dầu chảy ra ở đầu ra PTO."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="Dầu chảy mạnh ở đầu ra PTO."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Một ít dầu rỉ ra quanh các-te dầu."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Dầu nhỏ giọt dưới động cơ."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Dầu chảy ra từ dưới động cơ."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Dầu phun ồ ạt từ dưới động cơ và đọng thành vũng dưới máy."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Một ít dầu rỉ ra giữa động cơ và hộp số."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Dầu nhỏ giọt giữa động cơ và hộp số."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Dầu chảy ra giữa động cơ và hộp số."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Dầu phun ồ ạt giữa động cơ và hộp số và đọng thành vũng dưới máy."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Cần xi lanh lái hơi dính dầu."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Dầu nhỏ giọt từ cần xi lanh lái."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Dầu chảy ra từ cần xi lanh lái."/>

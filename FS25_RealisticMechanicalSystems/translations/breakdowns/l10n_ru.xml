@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Катки и направляющие колёса"/>
         <text name="rms_fault_part_thermostat" text="Термостат"/>
         <text name="rms_fault_part_oil_pump" text="Масляный насос"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Прокладка масляного поддона"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Задний сальник коленвала"/>
         <text name="rms_fault_part_synchronizer" text="Синхронизатор"/>
         <text name="rms_fault_part_steering_linkage" text="Шарниры и рулевые тяги"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Пальцы и втулки шарниров погрузчика"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Давление масла низкое. На двигателе с электронным управлением индикатор масла может загораться на холостом ходу, когда двигатель прогрет."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Давление масла очень низкое. Индикатор масла загорается всё чаще, а потом горит постоянно."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Давления масла больше нет: двигатель глохнет и больше не заводится."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Моторное масло слегка сочится, его уровень медленно падает."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Моторное масло капает, его уровень падает."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Моторное масло течёт, его уровень быстро падает."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Моторное масло льётся потоком, его уровень стремительно падает."/>
         <text name="rms_fault_engine_stalled_message" text="Двигатель заглох"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Двигателю немного не хватает мощности, и он слегка дымит чёрным. При полной нагрузке загорается индикатор двигателя."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Двигателю заметно не хватает мощности, он расходует больше топлива и дымит чёрным."/>

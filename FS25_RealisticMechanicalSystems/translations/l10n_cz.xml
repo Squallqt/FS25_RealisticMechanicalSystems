@@ -827,6 +827,14 @@
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage2" text="U výstupu vývodového hřídele kape olej."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage3" text="U výstupu vývodového hřídele teče olej."/>
         <text name="rms_footcheck_hint_pto_output_seal_leak_stage4" text="U výstupu vývodového hřídele silně teče olej."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage1" text="Kolem olejové vany prosakuje trochu oleje."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage2" text="Pod motorem kape olej."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage3" text="Zpod motoru teče olej."/>
+        <text name="rms_footcheck_hint_oil_pan_gasket_leak_stage4" text="Zpod motoru teče olej proudem a pod strojem je louže."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage1" text="Mezi motorem a převodovkou prosakuje trochu oleje."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage2" text="Mezi motorem a převodovkou kape olej."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage3" text="Mezi motorem a převodovkou teče olej."/>
+        <text name="rms_footcheck_hint_crankshaft_seal_leak_stage4" text="Mezi motorem a převodovkou teče olej proudem a pod strojem je louže."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage1" text="Pístnice válce řízení je trochu mastná."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage2" text="Z pístnice válce řízení kape olej."/>
         <text name="rms_footcheck_hint_steering_cylinder_leak_rod_seal_stage3" text="Po pístnici válce řízení teče olej."/>

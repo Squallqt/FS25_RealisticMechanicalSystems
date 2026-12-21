@@ -138,6 +138,8 @@
         <text name="rms_fault_part_track_rollers" text="Palet Makaraları ve Avare Tekerlekler"/>
         <text name="rms_fault_part_thermostat" text="Termostat"/>
         <text name="rms_fault_part_oil_pump" text="Yağ Pompası"/>
+        <text name="rms_fault_part_oil_pan_gasket" text="Karter Contası"/>
+        <text name="rms_fault_part_crankshaft_seal" text="Arka Krank Keçesi"/>
         <text name="rms_fault_part_synchronizer" text="Senkronizör"/>
         <text name="rms_fault_part_steering_linkage" text="Rot Başları ve Rot Kolları"/>
         <text name="rms_fault_part_loader_pins_and_bushings" text="Yükleyici Mafsal Pimleri ve Burçları"/>
@@ -275,6 +277,10 @@
         <text name="rms_fault_oil_pump_wear_stage2_description" text="Yağ basıncı düşük. Elektronik kontrollü bir motorda, motor sıcakken rölantide yağ lambası yanabiliyor."/>
         <text name="rms_fault_oil_pump_wear_stage3_description" text="Yağ basıncı çok düşük. Yağ lambası giderek daha sık yanıyor, sonunda sürekli yanık kalıyor."/>
         <text name="rms_fault_oil_pump_wear_stage4_description" text="Artık yağ basıncı yok: motor stop ediyor ve bir daha çalışmıyor."/>
+        <text name="rms_fault_engine_oil_leak_stage1_description" text="Biraz motor yağı sızıyor ve seviyesi yavaşça düşüyor."/>
+        <text name="rms_fault_engine_oil_leak_stage2_description" text="Motor yağı damlıyor ve seviyesi düşüyor."/>
+        <text name="rms_fault_engine_oil_leak_stage3_description" text="Motor yağı akıyor ve seviyesi hızla düşüyor."/>
+        <text name="rms_fault_engine_oil_leak_stage4_description" text="Motor yağı fışkırıyor ve seviyesi hızla çöküyor."/>
         <text name="rms_fault_engine_stalled_message" text="Motor durdu"/>
         <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorun gücü biraz eksik ve hafif siyah duman atıyor. Tam yükte motor lambası yanıyor."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motorun gücü belirgin şekilde eksik, daha çok yakıt harcıyor ve siyah duman atıyor."/>

@@ -1958,6 +1958,7 @@ local SPEC_VALUES = {
     ELECTRICAL_LEAKAGE_SYMPTOM = { "circuitLeakageFactor", 0 },
     ELECTRICAL_CONTACT_RESISTANCE_SYMPTOM = { "circuitResistanceFactor", 0 },
     COOLANT_LEAK_RATE = { "coolantLeakRate", 0 },
+    ENGINE_OIL_LEAK_RATE = { "engineOilLeakRate", 0 },
     TRANSMISSION_OIL_LEAK_RATE = { "transmissionOilLeakRate", 0 },
     HYDRAULIC_FLUID_LEAK_RATE = { "hydraulicFluidLeakRate", 0 },
     OIL_PRESSURE_LOSS = { "oilPressureLoss", 0 },
