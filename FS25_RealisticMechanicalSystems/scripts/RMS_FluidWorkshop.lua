@@ -478,7 +478,9 @@ function RMS_FluidWorkshop.allocateStock(vehicle, sellingPoint, farmId, requirem
             table.insert(allocations, {
                 container = container.object,
                 index = container.index,
-                liters = amount
+                liters = amount,
+                productKey = container.productKey,
+                circuit = requirement.circuit
             })
             container.available = container.available - amount
             remaining = remaining - amount
@@ -546,20 +548,57 @@ end
 -- @param table vehicle vehicle
 -- @param string circuit fluid circuit
 -- @return float? price price per litre, nil without a drum
+-- @return string? productKey product of that drum
 local function getDealerPricePerLiter(vehicle, circuit)
-    local cheapestPerLiter = nil
+    local cheapestPerLiter, cheapestProduct = nil, nil
     for productKey, product in pairs(RMS_Fluids.PRODUCTS) do
         if product.compatibleCircuits[circuit]
             and RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit) then
             for _, capacity in ipairs(product.capacities) do
                 if capacity >= 200 then
                     local perLiter = product.storePrices[capacity] / capacity
-                    cheapestPerLiter = cheapestPerLiter == nil and perLiter or math.min(cheapestPerLiter, perLiter)
+                    if cheapestPerLiter == nil or perLiter < cheapestPerLiter then
+                        cheapestPerLiter, cheapestProduct = perLiter, productKey
+                    end
                 end
             end
         end
     end
-    return cheapestPerLiter ~= nil and RMS_Utils.getGamePrice(cheapestPerLiter) or nil
+    return cheapestPerLiter ~= nil and RMS_Utils.getGamePrice(cheapestPerLiter) or nil, cheapestProduct
+end
+
+---Returns the winter grade of the engine oil the dealer pours in a machine
+-- @param table vehicle vehicle
+-- @return float grade winter grade
+function RMS_FluidWorkshop.getDealerWinterGrade(vehicle)
+    local _, productKey = getDealerPricePerLiter(vehicle, "crankcaseOil")
+    return RMS_Fluids.getWinterGrade(productKey)
+end
+
+---Sets the winter grade of the engine oil a service pours: the drums it draws from, the dealer's oil for the rest
+-- @param table vehicle vehicle
+-- @param table requirements fluid requirements of the running service
+-- @param table allocations litres drawn from the drums of the farm
+local function setPouredWinterGrade(vehicle, requirements, allocations)
+    local liters = 0
+    for _, requirement in ipairs(requirements) do
+        if requirement.circuit == "crankcaseOil" then
+            liters = liters + requirement.liters
+        end
+    end
+
+    local grade = RMS_FluidWorkshop.getDealerWinterGrade(vehicle)
+    local poured = grade
+    for _, allocation in ipairs(allocations) do
+        if allocation.circuit == "crankcaseOil" then
+            poured = poured + (RMS_Fluids.getWinterGrade(allocation.productKey) - grade) * allocation.liters / liters
+        end
+    end
+    for _, requirement in ipairs(requirements) do
+        if requirement.circuit == "crankcaseOil" then
+            requirement.winterGrade = poured
+        end
+    end
 end
 
 ---Returns the dealer price of the reserved fluids
@@ -1118,6 +1157,7 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceKind, w
     for container in pairs(touched) do
         container:endRMSFluidTransaction(true)
     end
+    setPouredWinterGrade(vehicle, vehicle.spec_RealisticMechanicalSystems.pendingFluidRequirements, allocations)
     vehicle.spec_RealisticMechanicalSystems.agreedPrice = totalPrice
     vehicle.spec_RealisticMechanicalSystems.pendingServiceInvoice = invoice
     if totalPrice > 0 then

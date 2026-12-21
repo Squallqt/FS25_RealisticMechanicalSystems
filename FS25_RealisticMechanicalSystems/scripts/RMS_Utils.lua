@@ -1166,14 +1166,16 @@ end
 ---Returns the wear of a cold circuit, by its start temperature
 -- @param float temperature temperature (deg C)
 -- @param float reference temperature the wear starts under (deg C)
+-- @param float? warmerBy degrees an oil thinner than the measured one adds past the measured range
 -- @return float factor extra wear
-function RMS_Utils.getColdWearFactor(temperature, reference)
+function RMS_Utils.getColdWearFactor(temperature, reference, warmerBy)
     local C = RMS_Config.SYSTEMS.ENGINE
     if temperature >= reference then
         return 0
     end
     local measured = C.COLD_TEMPERATURE - C.COLD_MEASURED_MIN
-    return math.exp(C.COLD_WEAR_SLOPE * math.min(reference - temperature, measured)) - 1
+    local below = math.min(reference - temperature, measured) - (warmerBy or 0)
+    return below > 0 and math.exp(C.COLD_WEAR_SLOPE * below) - 1 or 0
 end
 
 ---Returns the wear past a temperature, life halved every HEAT_HALVING_K
@@ -1894,11 +1896,26 @@ function RMS_Utils.formatOdometerKilometers(kilometers)
 end
 
 
+---Returns the hour meter hours between two services
+-- @param float programHours hours of the service program
+-- @param float referenceInterval hour meter hours of the reference service the player set
+-- @return float hours hours between two services
+function RMS_Utils.getServiceIntervalHours(programHours, referenceInterval)
+    return referenceInterval * programHours / RMS_Config.SERVICE_REFERENCE_HOURS
+end
+
 ---Formats hour-meter values and hourly deadlines
 -- @param float? hours hours
 -- @return string text hours
 function RMS_Utils.formatHours(hours)
     return string.format("%s %s", g_i18n:formatNumber(tonumber(hours) or 0, 1), g_i18n:getText("rms_machine_op_hours_short"))
+end
+
+---Formats the hours between two services, shown in whole hours, one at least
+-- @param float interval hours between two services
+-- @return string text hours
+function RMS_Utils.formatIntervalHours(interval)
+    return RMS_Utils.formatHours(math.max(math.floor(interval + 0.5), 1))
 end
 
 
@@ -1935,7 +1952,7 @@ end
 -- @param integer months interval in months
 -- @return string text interval
 function RMS_Utils.formatServiceInterval(interval, months)
-    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatHours(interval), RMS_Utils.formatMonths(months))
+    return string.format(g_i18n:getText("rms_service_either"), RMS_Utils.formatIntervalHours(interval), RMS_Utils.formatMonths(months))
 end
 
 local SHORTEST_SERVICE_HOURS = 0.1 -- the hours shown have one decimal
@@ -2020,7 +2037,7 @@ end
 -- @return string text maintenance level
 function RMS_Utils.formatMaintenanceLevel(vehicle, maintenanceLevel, isShort)
     return string.format(g_i18n:getText(isShort and "rms_service_name_short" or "rms_service_name"),
-        RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel)))
+        RMS_Utils.formatIntervalHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel)))
 end
 
 ---Formats an engine power
@@ -2053,7 +2070,7 @@ end
 function RMS_Utils.formatAirFilterServiceHours(vehicle)
     for _, maintenanceLevel in ipairs(vehicle:getMaintenanceTypes()) do
         if RealisticMechanicalSystems.getMaintenanceRenewsAirFilter(maintenanceLevel) then
-            return RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel))
+            return RMS_Utils.formatIntervalHours(vehicle:getMaintenanceLevelInterval(maintenanceLevel))
         end
     end
 end
@@ -2145,7 +2162,8 @@ function RMS_Utils.getServiceAccessKey(vehicle, storeItem, configurations)
         local fillTypes = getStoreConsumerFillTypes(storeItem, configurations)
         local year = RMS_ProductionYear.getYear(storeItem)
         isElectric = fillTypes.ELECTRICCHARGE == true and fillTypes.DIESEL == nil and fillTypes.METHANE == nil
-        hasControllers = RMS_Utils.getHasControllers(isElectric, fillTypes.DEF == true, year, getIsStoreCVTTractor, storeItem,
+        local burnsDef = fillTypes.DEF == true and not RMS_ProductionYear.getPredatesAdBlue(storeItem)
+        hasControllers = RMS_Utils.getHasControllers(isElectric, burnsDef, year, getIsStoreCVTTractor, storeItem,
             configurations)
     end
     return isElectric and "COMPLEX" or hasControllers and "STANDARD" or "SIMPLE"
@@ -3497,23 +3515,23 @@ function RMS_Utils.getIsElectricMachine(vehicle)
     return isElectric
 end
 
----Tells whether a combustion engine has an ECU, by the AdBlue its file declares and its year
--- @param boolean declaresDef true when its file declares AdBlue
+---Tells whether a combustion engine has an ECU, by the AdBlue it burns and its year
+-- @param boolean burnsDef true when it burns AdBlue
 -- @param integer year production year
 -- @return boolean hasECU true with an ECU
-function RMS_Utils.getHasEngineECU(declaresDef, year)
-    return declaresDef or year >= 2000
+function RMS_Utils.getHasEngineECU(burnsDef, year)
+    return burnsDef or year >= 2000
 end
 
----Tells whether a machine carries controllers, by its drive, the AdBlue its file declares and its year
+---Tells whether a machine carries controllers, by its drive, the AdBlue it burns and its year
 -- @param boolean isElectric true for an electric machine
--- @param boolean declaresDef true when its file declares AdBlue
+-- @param boolean burnsDef true when it burns AdBlue
 -- @param integer year production year
 -- @param function getIsCVTTractor tells whether it is a tractor with a continuously variable transmission
 -- @param any ... arguments of that function
 -- @return boolean hasControllers true with controllers
-function RMS_Utils.getHasControllers(isElectric, declaresDef, year, getIsCVTTractor, ...)
-    return isElectric or RMS_Utils.getHasEngineECU(declaresDef, year)
+function RMS_Utils.getHasControllers(isElectric, burnsDef, year, getIsCVTTractor, ...)
+    return isElectric or RMS_Utils.getHasEngineECU(burnsDef, year)
         or year >= RMS_Config.DIAGNOSTIC.CVT_CONTROLLERS_YEAR and getIsCVTTractor(...)
 end
 
@@ -3522,7 +3540,7 @@ end
 -- @return boolean usesProfile true when it does
 function RMS_Utils.getUsesEngineECUProfile(vehicle)
     return not RMS_Utils.getIsElectricMachine(vehicle)
-        and RMS_Utils.getHasEngineECU(vehicle.spec_motorized.rmsDeclaresAdBlue, vehicle.spec_RealisticMechanicalSystems.year)
+        and RMS_Utils.getHasEngineECU(vehicle.spec_motorized.consumersByFillTypeName.DEF ~= nil, vehicle.spec_RealisticMechanicalSystems.year)
 end
 
 ---Returns the fan drive type for the machine's generation
@@ -3534,7 +3552,7 @@ function RMS_Utils.getFanDrive(vehicle)
     end
     local years = RMS_Config.THERMAL.FAN_DRIVE_YEARS
     local year = vehicle.spec_RealisticMechanicalSystems.year
-    if year >= years.ELECTRONIC then
+    if year >= years.ELECTRONIC or RMS_DiagnosticTool.getHasFullBus(vehicle) then
         return "ELECTRONIC"
     elseif year >= years.VISCOUS then
         return "VISCOUS"

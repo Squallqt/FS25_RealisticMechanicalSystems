@@ -1685,18 +1685,15 @@ function RealisticMechanicalSystems:getServiceReferenceInterval()
     return RMS_Config.MACHINE.SERVICE_INTERVAL_HOURS
 end
 
----Returns the programmed hours of a clock, engine oil by its year
+---Returns the programmed hours of each clock, by the year of the machine
 -- @param table vehicle vehicle
--- @param string key key of the clock
--- @return float hours programmed hours
-function RealisticMechanicalSystems.getServiceProgramHours(vehicle, key)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if key == "engine" then
-        for _, step in ipairs(RMS_Config.ENGINE_OIL_HOURS_BY_YEAR) do
-            if spec.year < step.before then return step.hours end
-        end
+-- @return table program real hours by key of the clock
+function RealisticMechanicalSystems.getServiceProgram(vehicle)
+    local year, eras = vehicle.spec_RealisticMechanicalSystems.year, RMS_Config.SERVICE_HOURS_BY_YEAR
+    for _, era in ipairs(eras) do
+        if year < era.before then return era end
     end
-    return RMS_Config.SERVICE_PROGRAM[key].hours
+    return eras[#eras]
 end
 
 ---Returns the progress past which an overdue clock starts wearing a system it serves
@@ -1717,27 +1714,25 @@ end
 -- @return table clocks service clocks
 function RealisticMechanicalSystems:getServiceClocks()
     local spec = self.spec_RealisticMechanicalSystems
-    local engineHours = RealisticMechanicalSystems.getServiceProgramHours(self, "engine")
-    if spec.serviceClocks ~= nil and spec.serviceClocksCapacities == spec.fluidCapacities and spec.serviceClocksEngineHours == engineHours
+    local program = RealisticMechanicalSystems.getServiceProgram(self)
+    if spec.serviceClocks ~= nil and spec.serviceClocksCapacities == spec.fluidCapacities and spec.serviceClocksProgram == program
         and spec.serviceClocksFilename == self.configFileName then return spec.serviceClocks end
-    local referenceHours = RMS_Config.SERVICE_REFERENCE_HOURS
     local clocks, bySump = {}, {}
     for _, definition in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
-        local limits = RMS_Config.SERVICE_PROGRAM[definition.key]
-        local hours = RealisticMechanicalSystems.getServiceProgramHours(self, definition.key)
+        local hours, months = program[definition.key], RMS_Config.SERVICE_MONTHS[definition.key]
         for sump in pairs(getServiceClockSumps(self, definition)) do
             local clock = bySump[sump]
             if clock == nil then
                 clock = RMS_Utils.copyEntries(definition)
-                clock.intervalFactor = hours / referenceHours
-                clock.months = limits.months
+                clock.programHours = hours
+                clock.months = months
                 clock.circuits = {sump}
                 clock.systems = RMS_Utils.copyEntries(definition.systems)
                 bySump[sump] = clock
                 table.insert(clocks, clock)
             else
-                clock.intervalFactor = math.min(clock.intervalFactor, hours / referenceHours)
-                clock.months = math.min(clock.months, limits.months)
+                clock.programHours = math.min(clock.programHours, hours)
+                clock.months = math.min(clock.months, months)
                 for _, systemId in ipairs(definition.systems) do table.insert(clock.systems, systemId) end
             end
         end
@@ -1747,10 +1742,11 @@ function RealisticMechanicalSystems:getServiceClocks()
         -- a missing calendar date must not reset hourly progress
         if spec.serviceCalendar[clock.key] == nil then spec.serviceCalendar[clock.key] = self.age end
     end
+    spec.serviceCalendar.engineOil = spec.serviceCalendar.engineOil or spec.serviceCalendar.engine
     spec.serviceClocks = clocks
     spec.serviceClocksFilename = self.configFileName
     spec.serviceClocksCapacities = spec.fluidCapacities
-    spec.serviceClocksEngineHours = engineHours
+    spec.serviceClocksProgram = program
     return clocks
 end
 
@@ -1760,8 +1756,17 @@ end
 -- @return float interval interval
 function RealisticMechanicalSystems:getServiceClockHours(clock)
     local spec = self.spec_RealisticMechanicalSystems
-    local interval = self:getServiceReferenceInterval() * clock.intervalFactor
+    local interval = RMS_Utils.getServiceIntervalHours(clock.programHours, self:getServiceReferenceInterval())
     return spec[clock.progressKey] * interval, interval
+end
+
+---Returns how far the engine oil has aged, the furthest of its age at the pace of the fuel burnt and its months
+-- @param table vehicle vehicle
+-- @return float progress intervals run
+function RealisticMechanicalSystems.getEngineOilAgeProgress(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local clock = vehicle:getServiceClocks()[1]
+    return math.max(spec.engineOilAge, (vehicle.age - spec.serviceCalendar.engineOil) / clock.months)
 end
 
 ---Reads where a clock stands, the furthest of its hours and its months
@@ -1778,16 +1783,18 @@ end
 local MAINTENANCE_LEVEL_KEYS = { "STANDARD", "EXTENDED", "PREVENTIVE" }
 local MAINTENANCE_LEVEL_RANKS = { STANDARD = 1, EXTENDED = 2, PREVENTIVE = 3 }
 
----Reads the next service: the clock falling due first, with those due nearer it than the service after
--- @return table? service maintenance level, interval, time left in its leading limit and at the pace of the machine, nil without a clock
-function RealisticMechanicalSystems:getNextService()
+---Reads the service clocks with the time left on each at the pace of the machine
+-- @param table vehicle vehicle
+-- @return table? pace readings, the first falling due, the shortest hours and months between two services, the fewest hours left,
+-- the months an hour counts for, and half the time between two services, nil without a clock
+local function readServicePace(vehicle)
     local readings, first = {}, nil
     local interval, months, fewestHoursLeft = math.huge, math.huge, math.huge
     -- hours count as months at the pace of the machine, endless before its first hour
-    local hours = getRealOperatingHours(self)
-    local monthsPerHour = hours > 0 and math.max(self.age, 1) / hours or math.huge
-    for _, clock in ipairs(self:getServiceClocks()) do
-        local reading = self:readServiceClock(clock)
+    local hours = getRealOperatingHours(vehicle)
+    local monthsPerHour = hours > 0 and math.max(vehicle.age, 1) / hours or math.huge
+    for _, clock in ipairs(vehicle:getServiceClocks()) do
+        local reading = vehicle:readServiceClock(clock)
         reading.hoursLeft, reading.calendarLeft = reading.interval - reading.used, reading.months - reading.monthsRun
         reading.monthsLeft = math.min(reading.calendarLeft, reading.hoursLeft * monthsPerHour)
         interval, months = math.min(interval, reading.interval), math.min(months, reading.months)
@@ -1800,18 +1807,47 @@ function RealisticMechanicalSystems:getNextService()
     if first == nil then
         return nil
     end
-    local halfway = math.max(first.monthsLeft, 0) + math.min(months, interval * monthsPerHour) / 2
+    return { readings = readings, first = first, interval = interval, months = months, fewestHoursLeft = fewestHoursLeft,
+        monthsPerHour = monthsPerHour, halfSpacing = math.min(months, interval * monthsPerHour) / 2 }
+end
+
+---Reads the next service: the clock falling due first, with those due nearer it than the service after
+-- @return table? service maintenance level, interval, time left in its leading limit and at the pace of the machine, nil without a clock
+function RealisticMechanicalSystems:getNextService()
+    local pace = readServicePace(self)
+    if pace == nil then
+        return nil
+    end
+    local first, interval, months = pace.first, pace.interval, pace.months
+    local halfway = math.max(first.monthsLeft, 0) + pace.halfSpacing
     local rank = MAINTENANCE_LEVEL_RANKS[first.clock.maintenanceLevel]
-    for _, reading in ipairs(readings) do
+    for _, reading in ipairs(pace.readings) do
         if reading.monthsLeft < halfway then
             rank = math.max(rank, MAINTENANCE_LEVEL_RANKS[reading.clock.maintenanceLevel])
         end
     end
-    local isByDate = first.calendarLeft < first.hoursLeft * monthsPerHour
+    local isByDate = first.calendarLeft < first.hoursLeft * pace.monthsPerHour
     local timeLeft = isByDate and first.calendarLeft or first.hoursLeft
     return { maintenanceLevel = RealisticMechanicalSystems.MAINTENANCE_LEVELS[MAINTENANCE_LEVEL_KEYS[rank]], interval = interval,
-        months = months, hoursRun = interval - fewestHoursLeft, isByDate = isByDate, timeLeft = timeLeft, monthsLeft = first.monthsLeft,
+        months = months, hoursRun = interval - pace.fewestHoursLeft, isByDate = isByDate, timeLeft = timeLeft, monthsLeft = first.monthsLeft,
         shareLeft = timeLeft / (isByDate and months or interval), isOverdue = first.overdue }
+end
+
+---Tells whether the change of a circuit falls due nearer a service done now than the service after
+-- @param table vehicle vehicle
+-- @param string circuit fluid circuit holding the oil
+-- @return boolean isDue true when it does
+function RealisticMechanicalSystems.getIsFluidChangeDue(vehicle, circuit)
+    local pace = readServicePace(vehicle)
+    if pace == nil then
+        return false
+    end
+    for _, reading in ipairs(pace.readings) do
+        if table.hasElement(reading.clock.circuits, circuit) then
+            return reading.monthsLeft < pace.halfSpacing
+        end
+    end
+    return false
 end
 
 ---Returns the maintenance levels the machine may take
@@ -1831,18 +1867,18 @@ end
 -- @param string maintenanceLevel RealisticMechanicalSystems.MAINTENANCE_LEVELS
 -- @return float hours interval in the hour meter's units
 function RealisticMechanicalSystems:getMaintenanceLevelInterval(maintenanceLevel)
+    local program = RealisticMechanicalSystems.getServiceProgram(self)
     local held, programmed = math.huge, math.huge
     for _, definition in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         if RealisticMechanicalSystems.MAINTENANCE_LEVELS[definition.maintenanceLevel] == maintenanceLevel then
-            local hours = RealisticMechanicalSystems.getServiceProgramHours(self, definition.key)
+            local hours = program[definition.key]
             programmed = math.min(programmed, hours)
             if next(getServiceClockSumps(self, definition)) ~= nil then
                 held = math.min(held, hours)
             end
         end
     end
-    return self:getServiceReferenceInterval() * (held < math.huge and held or programmed)
-        / RMS_Config.SERVICE_REFERENCE_HOURS
+    return RMS_Utils.getServiceIntervalHours(held < math.huge and held or programmed, self:getServiceReferenceInterval())
 end
 
 ---Reads the clock a maintenance level is the first to change, the furthest along of them

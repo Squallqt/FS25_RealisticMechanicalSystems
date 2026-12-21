@@ -618,7 +618,7 @@ function RMS_Thermal.getTakesReversibleFan(xmlFile, storeItem)
     if RMS_Drivetrain.getIsStoreItemInCategories(storeItem, RMS_Config.DRIVETRAIN.EXCLUDED_CATEGORIES) then
         return false
     end
-    local burnsFuel, usesDef = false, false
+    local burnsFuel = false
     local configurationIndex = 0
     while xmlFile:hasProperty(string.format("vehicle.motorized.consumerConfigurations.consumerConfiguration(%d)", configurationIndex)) do
         local consumerIndex = 0
@@ -630,12 +630,11 @@ function RMS_Thermal.getTakesReversibleFan(xmlFile, storeItem)
             end
             fillType = string.upper(fillType)
             burnsFuel = burnsFuel or fillType == "DIESEL" or fillType == "METHANE"
-            usesDef = usesDef or fillType == "DEF"
             consumerIndex = consumerIndex + 1
         end
         configurationIndex = configurationIndex + 1
     end
-    return burnsFuel and RMS_ProductionYear.getRaisedYear(storeItem, usesDef) >= RMS_Config.THERMAL.REVERSIBLE_FAN.MIN_YEAR
+    return burnsFuel
 end
 
 ---Registers the reversible fan option and adds it to the items taking it
@@ -809,7 +808,7 @@ function RMS_Thermal.startFanReversal(vehicle)
     end
 end
 
----Called on update: runs the fan reversal, triggered on its interval on recent machines
+---Called on update: runs the fan reversal, triggered on its interval
 -- @param float dt time of the step (ms)
 function RMS_Thermal:updateFanReversal(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -821,11 +820,9 @@ function RMS_Thermal:updateFanReversal(dt)
         return
     end
     if spec.fanReversalTime <= 0 then
-        if spec.year >= RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_MIN_YEAR then
-            spec.fanRunningSinceReversal = spec.fanRunningSinceReversal + dt
-            if spec.fanRunningSinceReversal >= RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS then
-                RMS_Thermal.startFanReversal(self)
-            end
+        spec.fanRunningSinceReversal = spec.fanRunningSinceReversal + dt
+        if spec.fanRunningSinceReversal >= RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS then
+            RMS_Thermal.startFanReversal(self)
         end
         return
     end

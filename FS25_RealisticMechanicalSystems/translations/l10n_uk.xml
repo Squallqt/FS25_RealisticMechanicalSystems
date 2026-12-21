@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Докладний журнал"/>
         <text name="rms_debugLog_tooltip" text="Визначає, чи отримує консоль докладні журнали RMS для звіту про помилку, без відкриття вікна налагодження."/>
         <text name="rms_serviceSpacing_label" text="Періодичність обслуговування"/>
-        <text name="rms_serviceSpacing_tooltip" text="Задає години між двома замінами моторної оливи в моделі, представленої з 2010 року, або з невідомим роком. Старішій моделі заміна потрібна частіше:&#10;З 2000 по 2009 рік: %s&#10;З 1980 по 1999 рік: %s&#10;З 1960 по 1979 рік: %s&#10;До 1960 року: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Задає години між двома замінами моторної оливи в моделі, представленої з 2010 року. Старішій моделі заміна потрібна частіше:&#10;З 2000 по 2009 рік: %s&#10;З 1980 по 1999 рік: %s&#10;З 1960 по 1979 рік: %s&#10;До 1960 року: %s"/>
         <text name="rms_machineLife_label" text="Довговічність машини"/>
         <text name="rms_machineLife_tooltip" text="Задає мотогодини, після яких стан машини досягає 0%; що ближче до цього строку, то нижчі її надійність і вартість. Строк служби шин і гусениць змінюється пропорційно. Зміна діє з цього моменту: машини зберігають свій стан, перераховується лише їхня вартість."/>
         <text name="rms_tyreWearEnabled_label" text="Знос шин і гусениць"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Каністра з рідиною"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Моторна олива, для всіх машин, зокрема з AdBlue і сажовим фільтром"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Моторна олива, для машин без AdBlue і сажового фільтра"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Моторна олива, для машин без AdBlue і сажового фільтра, не нижче -10 °C"/>
         <text name="rms_fluid_function_utto" text="Трансмісійна та гідравлічна олива для ручного доливання"/>
         <text name="rms_fluid_function_coolant" text="Охолоджувальна рідина для ручного доливання"/>
         <text name="rms_fluid_function_adblue" text="AdBlue для бака AdBlue машин, які його мають"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Вимірювання"/>
         <text name="rms_diagnostic_menu_maintenance" text="Дані обслуговування"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="З AdBlue або сажовим фільтром потрібна моторна олива %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Нижче -10 °C — 10W-40: 15W-40 сильніше зношує холодний двигун."/>
         <text name="rms_diagnostic_connect" text="Під’єднати"/>
         <text name="rms_diagnostic_disconnect" text="Від’єднати"/>
         <text name="rms_diagnostic_licence_expired" text="Ліцензія закінчилася"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Виберіть спеціальну функцію зі списку та натисніть Під’єднати (Варіанти: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Об’єм"/>
         <text name="rms_diagnostic_data_viscosity" text="В’язкість"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (вище -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Якість"/>
         <text name="rms_diagnostic_data_low_ash" text="Малозольна (AdBlue або сажовий фільтр)"/>
         <text name="rms_diagnostic_data_product" text="Продукт"/>

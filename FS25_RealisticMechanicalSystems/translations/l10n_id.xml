@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Log Terperinci"/>
         <text name="rms_debugLog_tooltip" text="Mengatur apakah konsol menerima log terperinci RMS untuk dilampirkan pada laporan bug, tanpa membuka jendela debug."/>
         <text name="rms_serviceSpacing_label" text="Jarak antarperawatan"/>
-        <text name="rms_serviceSpacing_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010 atau yang tahunnya tidak diketahui. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
         <text name="rms_machineLife_label" text="Umur sebuah mesin"/>
         <text name="rms_machineLife_tooltip" text="Mengatur jam operasi hingga kondisi sebuah kendaraan mencapai 0%; makin mendekati batas ini, makin rendah keandalan dan nilainya. Umur ban dan trek mengikuti secara proporsional. Perubahan berlaku sejak saat itu: kondisi kendaraan tetap, hanya nilainya yang dihitung ulang."/>
         <text name="rms_tyreWearEnabled_label" text="Keausan Ban dan Trek"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Wadah Fluida"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Oli mesin, untuk semua mesin, termasuk yang memakai AdBlue dan filter partikulat"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Oli mesin, untuk mesin tanpa AdBlue maupun filter partikulat"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Oli mesin, untuk mesin tanpa AdBlue maupun filter partikulat, hindari di bawah -10 °C"/>
         <text name="rms_fluid_function_utto" text="Oli transmisi dan hidraulis untuk penambahan manual"/>
         <text name="rms_fluid_function_coolant" text="Cairan pendingin untuk penambahan manual"/>
         <text name="rms_fluid_function_adblue" text="AdBlue untuk tangki AdBlue pada mesin yang memilikinya"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Pengukuran"/>
         <text name="rms_diagnostic_menu_maintenance" text="Data Perawatan"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Dengan AdBlue atau filter partikulat, gunakan oli mesin %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Di bawah -10 °C, 10W-40: 15W-40 lebih mengausi mesin dingin."/>
         <text name="rms_diagnostic_connect" text="Hubungkan"/>
         <text name="rms_diagnostic_disconnect" text="Putuskan"/>
         <text name="rms_diagnostic_licence_expired" text="Lisensi kedaluwarsa"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Pilih fungsi khusus dari daftar lalu klik Hubungkan (Opsi: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Kapasitas"/>
         <text name="rms_diagnostic_data_viscosity" text="Viskositas"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (di atas -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Kualitas"/>
         <text name="rms_diagnostic_data_low_ash" text="Rendah abu (AdBlue atau filter partikulat)"/>
         <text name="rms_diagnostic_data_product" text="Produk"/>

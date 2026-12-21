@@ -400,6 +400,8 @@ function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
         xmlFile:setValue(key .. "#transmissionOilCompatibility", spec.fluidCompatibility.gearboxOil)
         xmlFile:setValue(key .. "#hydraulicFluidCompatibility", spec.fluidCompatibility.hydraulicOil)
         xmlFile:setValue(key .. "#engineOilSuitedShare", spec.engineOilSuitedShare)
+        xmlFile:setValue(key .. "#engineOilWinterGrade", spec.engineOilWinterGrade)
+        xmlFile:setValue(key .. "#engineOilAge", spec.engineOilAge)
         xmlFile:setValue(key .. "#fluidLeakLossDebt", RMS_Fluids.serializeLeakDebt(spec.fluidLeakLossDebt))
         xmlFile:setValue(key .. "#wetStackingLevel", spec.fuelReading.wetStackingLevel)
         xmlFile:setValue(key .. "#particulateFilterLevel", spec.fuelReading.particulateFilterLevel)
@@ -500,6 +502,8 @@ function RealisticMechanicalSystems:onLoad(savegame)
         hydraulicOil = 1.0
     }
     spec.engineOilSuitedShare = 1
+    spec.engineOilWinterGrade = 0
+    spec.engineOilAge = 0
     spec.fluidLeakLossDebt = {}
     spec.pendingFluidRequirements = {}
     spec.coolantLeakRate = 0
@@ -813,6 +817,9 @@ local function loadSavedState(self, xmlFile, key, vehicleKey, gameOperatingTime)
         hydraulicOil = math.clamp(xmlFile:getValue(key .. "#hydraulicFluidCompatibility", 1), 0, 1)
     }
     spec.engineOilSuitedShare = math.clamp(xmlFile:getValue(key .. "#engineOilSuitedShare", 1), 0, 1)
+    spec.engineOilWinterGrade = RealisticMechanicalSystems.toFiniteNumber(xmlFile:getValue(key .. "#engineOilWinterGrade", 0), 0, 0)
+    spec.engineOilAge = RealisticMechanicalSystems.toFiniteNumber(xmlFile:getValue(key .. "#engineOilAge", spec.engineServiceIntervals),
+        spec.engineServiceIntervals, 0)
     spec.fluidLeakLossDebt = keepKnownKeys(RMS_Fluids.deserializeLeakDebt(xmlFile:getValue(key .. "#fluidLeakLossDebt", "")))
     spec.pendingFluidRequirements = RMS_Fluids.deserializeServiceRequirements(xmlFile:getValue(key .. "#pendingFluidRequirements", ""))
     spec.fuelReading.wetStackingLevel = RealisticMechanicalSystems.toFiniteNumber(xmlFile:getValue(key .. "#wetStackingLevel", spec.fuelReading.wetStackingLevel), 0, 0, 1)

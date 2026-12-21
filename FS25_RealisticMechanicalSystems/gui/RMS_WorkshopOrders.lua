@@ -70,7 +70,7 @@ local function getFrequencyText(vehicle, level, lightest)
     local ratio = interval / vehicle:getMaintenanceLevelInterval(lightest)
     local count = math.floor(ratio + 0.5)
     if math.abs(ratio - count) > 0.01 then
-        return string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatHours(interval))
+        return string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatIntervalHours(interval))
     elseif count <= 1 then
         return g_i18n:getText("rms_garage_levels_every_service")
     end
@@ -200,7 +200,7 @@ function RMS_WorkshopOrders.getMaintenanceRows(vehicle)
             table.insert(rows, { text = getOilName(vehicle, fluid.circuit), detailText = getIntervalText(vehicle, fluid.circuit),
                 icon = RMS_Fluids.CIRCUITS[fluid.circuit].icon, circuit = fluid.circuit,
                 getCell = function(level)
-                    if RMS_Fluids.getMaintenanceMode(level, fluid.circuit) == "replace" then
+                    if RMS_Fluids.getMaintenanceMode(vehicle, level, fluid.circuit) == "replace" then
                         return g_i18n:getText("rms_garage_levels_drain"), 2
                     end
                     return g_i18n:getText("rms_garage_levels_top_up"), 1
@@ -533,7 +533,7 @@ RMS_WorkshopOrders.ORDERS = {
                 isHighlight = true, reason = nextService ~= nil and RMS_Utils.formatServiceTime(nextService) or "" }
         end,
         getColumnName = function(vehicle, choice)
-            return string.format(g_i18n:getText("rms_machine_maintenance_level"), RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(choice)))
+            return string.format(g_i18n:getText("rms_machine_maintenance_level"), RMS_Utils.formatIntervalHours(vehicle:getMaintenanceLevelInterval(choice)))
         end,
         getFrequency = function(vehicle, choice, choices) return getFrequencyText(vehicle, choice, choices[1]) end,
         getBadge = function(vehicle, choice) return choice == getAdvisedLevel(vehicle) and "rms_machine_state_recommended" or nil end,

@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Registro detallado"/>
         <text name="rms_debugLog_tooltip" text="Establece si la consola recibe los registros detallados de RMS, para adjuntarlos a un informe de error, sin abrir la ventana de depuración."/>
         <text name="rms_serviceSpacing_label" text="Espaciado del mantenimiento"/>
-        <text name="rms_serviceSpacing_tooltip" text="Establece las horas entre dos cambios de aceite del motor de un modelo lanzado desde 2010 o de año desconocido. Un modelo más antiguo cambia el aceite más a menudo:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Establece las horas entre dos cambios de aceite del motor de un modelo lanzado desde 2010. Un modelo más antiguo cambia el aceite más a menudo:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevidad de una máquina"/>
         <text name="rms_machineLife_tooltip" text="Establece las horas de funcionamiento tras las que el estado de una máquina alcanza el 0 %; cuanto más se acerca, menos confiable es y más baja su valor. Las llantas y las orugas duran en la misma proporción. Un cambio se aplica desde ese momento: las máquinas conservan su estado, solo se recalcula su valor."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de llantas y orugas"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Bidón de fluido"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Aceite de motor, para todas las máquinas, también con AdBlue y filtro de partículas"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Aceite de motor, para máquinas sin AdBlue ni filtro de partículas"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Aceite de motor, para máquinas sin AdBlue ni filtro de partículas, evitar por debajo de -10 °C"/>
         <text name="rms_fluid_function_utto" text="Aceite de transmisión e hidráulico para la reposición manual"/>
         <text name="rms_fluid_function_coolant" text="Refrigerante para la reposición manual"/>
         <text name="rms_fluid_function_adblue" text="AdBlue para el depósito de AdBlue de las máquinas que lo tienen"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Mediciones"/>
         <text name="rms_diagnostic_menu_maintenance" text="Datos de mantenimiento"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Con AdBlue o filtro de partículas, hace falta aceite de motor %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Por debajo de -10 °C, 10W-40: el 15W-40 desgasta más el motor en frío."/>
         <text name="rms_diagnostic_connect" text="Conectar"/>
         <text name="rms_diagnostic_disconnect" text="Desconectar"/>
         <text name="rms_diagnostic_licence_expired" text="Licencia vencida"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Seleccione una función especial de la lista y haga clic en Conectar (Opciones: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Capacidad"/>
         <text name="rms_diagnostic_data_viscosity" text="Viscosidad"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (por encima de -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Calidad"/>
         <text name="rms_diagnostic_data_low_ash" text="Bajo en cenizas (AdBlue o filtro de partículas)"/>
         <text name="rms_diagnostic_data_product" text="Producto"/>

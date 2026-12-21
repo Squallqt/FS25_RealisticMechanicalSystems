@@ -473,14 +473,6 @@ local function getPeakPowerKw(vehicle)
     return getNumber(vehicle:getMotor().peakMotorPower, 0, 0)
 end
 
----Returns how far the engine oil has run, the furthest of its hours and its months
--- @param table vehicle vehicle
--- @return float progress intervals run
-local function getEngineOilServiceProgress(vehicle)
-    -- a combustion engine's first clock is its engine oil's
-    return vehicle:readServiceClock(vehicle:getServiceClocks()[1]).progress
-end
-
 ---Tells whether the combustion engine of a machine falls under Stage IV
 -- @param table vehicle vehicle
 -- @return boolean isStageIV true when it does
@@ -504,7 +496,7 @@ function RMS_Exhaust.getHasParticulateFilter(vehicle)
     return vehicle.spec_RealisticMechanicalSystems.isDieselVehicle and RMS_Exhaust.getIsVehicleStageV(vehicle)
 end
 
----Resolves once the turbo, the AdBlue and the methane of the engine
+---Resolves once the turbo and the methane of the engine
 -- @param table vehicle vehicle
 -- @param table state smoke state
 local function resolveEmissionProfile(vehicle, state)
@@ -514,9 +506,7 @@ local function resolveEmissionProfile(vehicle, state)
 
     state.isTurbocharged = getPeakPowerKw(vehicle) >= RMS_Config.MACHINE.TURBO_MIN_POWER_KW
 
-    local motorized = vehicle.spec_motorized
-    state.hasDEF = motorized.rmsDeclaresAdBlue
-    state.isMethane = motorized.consumersByFillTypeName.METHANE ~= nil
+    state.isMethane = vehicle.spec_motorized.consumersByFillTypeName.METHANE ~= nil
     state.profileResolved = true
 end
 
@@ -2353,7 +2343,6 @@ function RMS_Exhaust.prepareState(vehicle)
     local state = {
         profileResolved = false,
         isTurbocharged = false,
-        hasDEF = false,
         isMethane = false,
         isNativeOwned = true
     }
@@ -2434,13 +2423,13 @@ function RMS_Exhaust.update(vehicle)
     local targets = RMS_Exhaust.calculateTargets({
         year = spec.year,
         peakPowerKw = getPeakPowerKw(vehicle),
-        hasDEF = state.hasDEF,
+        hasDEF = spec.hasExhaustTreatment == true,
         isMethane = state.isMethane,
         load = load,
         isTurbocharged = state.isTurbocharged,
         boost = getBoost(vehicle, state),
         airFilterDirt = spec.airFilterDirt,
-        serviceProgress = getEngineOilServiceProgress(vehicle),
+        serviceProgress = RealisticMechanicalSystems.getEngineOilAgeProgress(vehicle),
         coolantTemp = coolantTemp,
         isStarting = motorState == MotorState.STARTING,
         preheatSeverity = preheatSeverity,

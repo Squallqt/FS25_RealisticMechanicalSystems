@@ -239,6 +239,24 @@ local function getSpecialFunctions(vehicle)
     return functions
 end
 
+---Returns the engine oil grades of a machine, the thicker ones first with the temperature they ask for
+-- @param table vehicle machine
+-- @return string text grades
+local function getEngineOilGradeText(vehicle)
+    local thick, thin = {}, {}
+    for _, grade in ipairs(RMS_Fluids.getEngineOilGrades(vehicle)) do
+        if tonumber(string.match(grade, "^(%d+)W")) >= RMS_Config.FLUIDS.REFERENCE_WINTER_GRADE then
+            table.insert(thick, string.format(g_i18n:getText("rms_diagnostic_data_viscosity_cold"), grade))
+        else
+            table.insert(thin, grade)
+        end
+    end
+    for _, grade in ipairs(thin) do
+        table.insert(thick, grade)
+    end
+    return table.concat(thick, " / ")
+end
+
 ---Returns the fluids of a machine with their capacity, grades and suited products
 -- @param table vehicle machine
 -- @return table types name and label and value rows of each fluid
@@ -257,7 +275,7 @@ local function getTechnicalTypes(vehicle)
             local rows = { { g_i18n:getText("rms_diagnostic_data_capacity"),
                 RMS_FluidWorkshop.formatLiters(capacity) .. " " .. g_i18n:getText("unit_literShort") } }
             if circuit == "crankcaseOil" then
-                table.insert(rows, { g_i18n:getText("rms_diagnostic_data_viscosity"), table.concat(RMS_Fluids.getEngineOilGrades(vehicle), " / ") })
+                table.insert(rows, { g_i18n:getText("rms_diagnostic_data_viscosity"), getEngineOilGradeText(vehicle) })
                 if RMS_Fluids.getNeedsLowAshOil(vehicle) then
                     table.insert(rows, { g_i18n:getText("rms_diagnostic_data_quality"), g_i18n:getText("rms_diagnostic_data_low_ash") })
                 end
@@ -1156,7 +1174,7 @@ end
 -- @param table reading clock reading
 -- @return string text progress
 local function formatClockProgress(reading)
-    return string.format("%s / %s \194\183 %s / %s", g_i18n:formatNumber(reading.used, 1), RMS_Utils.formatHours(reading.interval),
+    return string.format("%s / %s \194\183 %s / %s", g_i18n:formatNumber(reading.used, 1), RMS_Utils.formatIntervalHours(reading.interval),
         g_i18n:formatNumber(reading.monthsRun, 0), RMS_Utils.formatMonths(reading.months))
 end
 
@@ -1172,7 +1190,7 @@ local function getMaintenanceRows(target, isPowered, nextService)
         local row = { level = level, name = RMS_Utils.formatMaintenanceLevel(target, level),
             isRecommended = nextService ~= nil and nextService.maintenanceLevel == level, isOverdue = false }
         if reading == nil then
-            row.progress = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level)))
+            row.progress = string.format(g_i18n:getText("rms_garage_levels_interval"), RMS_Utils.formatIntervalHours(target:getMaintenanceLevelInterval(level)))
         elseif isPowered then
             row.progress, row.isOverdue = formatClockProgress(reading), reading.overdue
         else
@@ -1190,15 +1208,15 @@ end
 local function getMaintenanceFields(target, level)
     local reading = target:readMaintenanceLevel(level)
     local interval = reading ~= nil and RMS_Utils.formatServiceInterval(reading.interval, reading.months)
-        or RMS_Utils.formatHours(target:getMaintenanceLevelInterval(level))
+        or RMS_Utils.formatIntervalHours(target:getMaintenanceLevelInterval(level))
     local fields = { { g_i18n:getText("rms_page_header_interval"), interval } }
     for _, row in ipairs(RMS_WorkshopOrders.getMaintenanceRows(target)) do
         local value, kind = row.getCell(level)
-        if row.circuit ~= nil and RMS_Fluids.getMaintenanceMode(level, row.circuit) == "replace" then
+        if row.circuit ~= nil and RMS_Fluids.getMaintenanceMode(target, level, row.circuit) == "replace" then
             value = string.format("%s · %s %s", value, RMS_FluidWorkshop.formatLiters(RMS_Fluids.getCapacity(target, row.circuit)),
                 g_i18n:getText("unit_literShort"))
             if row.circuit == "crankcaseOil" then
-                value = string.format("%s · %s", value, table.concat(RMS_Fluids.getEngineOilGrades(target), " / "))
+                value = string.format("%s · %s", value, getEngineOilGradeText(target))
             end
         elseif row.detail ~= nil and kind > 0 then
             value = string.format("%s · %s", value, g_i18n:getText(row.detail))
@@ -1275,6 +1293,8 @@ function RMS_DiagnosticScreen:refreshMaintenancePage(target)
     if RMS_Fluids.getNeedsLowAshOil(target) then
         table.insert(notes, string.format(g_i18n:getText("rms_diagnostic_maintenance_oil_grade"),
             table.concat(RMS_Fluids.getEngineOilGrades(target), " / ")))
+    elseif RMS_Fluids.hasCircuit(target, "crankcaseOil") then
+        table.insert(notes, g_i18n:getText("rms_diagnostic_maintenance_oil_cold"))
     end
     setText(self.maintenanceNote, table.concat(notes, "\n"))
 end

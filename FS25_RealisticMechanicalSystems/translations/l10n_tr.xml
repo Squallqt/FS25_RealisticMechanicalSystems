@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Ayrıntılı Günlük"/>
         <text name="rms_debugLog_tooltip" text="Hata ayıklama penceresi açılmadan konsola RMS'nin ayrıntılı günlüklerinin gönderilip gönderilmeyeceğini belirler; bunlar bir hata raporuna eklenebilir."/>
         <text name="rms_serviceSpacing_label" text="Bakımlar arası süre"/>
-        <text name="rms_serviceSpacing_tooltip" text="2010'dan itibaren piyasaya sürülen veya yılı bilinmeyen bir modelde iki motor yağı değişimi arasındaki saati belirler. Daha eski modellerde yağ daha sık değiştirilir:&#10;2000 ile 2009 arası: %s&#10;1980 ile 1999 arası: %s&#10;1960 ile 1979 arası: %s&#10;1960'tan önce: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="2010'dan itibaren piyasaya sürülen bir modelde iki motor yağı değişimi arasındaki saati belirler. Daha eski modellerde yağ daha sık değiştirilir:&#10;2000 ile 2009 arası: %s&#10;1980 ile 1999 arası: %s&#10;1960 ile 1979 arası: %s&#10;1960'tan önce: %s"/>
         <text name="rms_machineLife_label" text="Bir makinenin ömrü"/>
         <text name="rms_machineLife_tooltip" text="Bir makinenin durumunun %0'a ulaştığı çalışma saatini belirler; bu sınıra yaklaştıkça makine daha az güvenilir olur ve değeri düşer. Lastikler ve paletler de aynı oranda dayanır. Değişiklik o andan itibaren geçerlidir: makineler durumlarını korur, yalnızca değerleri yeniden hesaplanır."/>
         <text name="rms_tyreWearEnabled_label" text="Lastik ve Palet Aşınması"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Sıvı bidonu"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motor yağı, AdBlue ve partikül filtreli olanlar dahil tüm makineler için"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Motor yağı, AdBlue ve partikül filtresi olmayan makineler için"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Motor yağı, AdBlue ve partikül filtresi olmayan makineler için, -10 °C altında kullanılmamalı"/>
         <text name="rms_fluid_function_utto" text="Manuel takviye için şanzıman ve hidrolik yağı"/>
         <text name="rms_fluid_function_coolant" text="Manuel soğutma sıvısı takviyesi için"/>
         <text name="rms_fluid_function_adblue" text="AdBlue deposu olan makineler için AdBlue"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Ölçümler"/>
         <text name="rms_diagnostic_menu_maintenance" text="Bakım Verileri"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue veya partikül filtresi olan motorda %s motor yağı gerekir."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="-10 °C altında 10W-40: 15W-40 soğuk motoru daha çok aşındırır."/>
         <text name="rms_diagnostic_connect" text="Bağla"/>
         <text name="rms_diagnostic_disconnect" text="Bağlantıyı Kes"/>
         <text name="rms_diagnostic_licence_expired" text="Lisans süresi doldu"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Listeden bir özel işlev seçin ve Bağla düğmesine tıklayın (Seçenekler: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Kapasite"/>
         <text name="rms_diagnostic_data_viscosity" text="Viskozite"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (-10 °C üzerinde)"/>
         <text name="rms_diagnostic_data_quality" text="Kalite"/>
         <text name="rms_diagnostic_data_low_ash" text="Düşük küllü (AdBlue veya partikül filtresi)"/>
         <text name="rms_diagnostic_data_product" text="Ürün"/>

@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="詳細ログ"/>
         <text name="rms_debugLog_tooltip" text="デバッグ画面を開かずに、RMSの詳細なログをコンソールに出力するか設定します。不具合の報告に添付できます。"/>
         <text name="rms_serviceSpacing_label" text="整備の間隔"/>
-        <text name="rms_serviceSpacing_tooltip" text="2010年以降に発売されたモデル、または発売年不明のモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
+        <text name="rms_serviceSpacing_tooltip" text="2010年以降に発売されたモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
         <text name="rms_machineLife_label" text="機械1台の使える年数"/>
         <text name="rms_machineLife_tooltip" text="車両の状態が0%に達する稼働時間を設定します。その時間に近づくほど信頼性が下がり、価値も下がります。タイヤとクローラーの使える年数も同じ割合で変わります。変更はその時点以降に適用され、車両の状態は維持され、価値だけが再計算されます。"/>
         <text name="rms_tyreWearEnabled_label" text="タイヤとクローラーの摩耗"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="油水類容器"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="エンジンオイル、AdBlueや粒子状物質フィルター付きを含むすべての機械に"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="エンジンオイル、AdBlueと粒子状物質フィルターのない機械用"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="エンジンオイル、AdBlueと粒子状物質フィルターのない機械用、-10 °C未満では使用を避ける"/>
         <text name="rms_fluid_function_utto" text="手動補給用ミッション・作動油"/>
         <text name="rms_fluid_function_coolant" text="手動補給用冷却液"/>
         <text name="rms_fluid_function_adblue" text="AdBlueタンクを備えた機械用のAdBlue"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="測定値"/>
         <text name="rms_diagnostic_menu_maintenance" text="メンテナンスデータ"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlueまたは粒子状物質フィルター付きのエンジンには、%sのエンジンオイルが必要です。"/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="-10 °C未満は10W-40：15W-40は冷えたエンジンをより摩耗させる。"/>
         <text name="rms_diagnostic_connect" text="接続"/>
         <text name="rms_diagnostic_disconnect" text="切断"/>
         <text name="rms_diagnostic_licence_expired" text="ライセンス期限切れ"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="リストから特殊機能を選択し、接続をクリックしてください（選択肢：%d/%d）"/>
         <text name="rms_diagnostic_data_capacity" text="容量"/>
         <text name="rms_diagnostic_data_viscosity" text="粘度"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (-10 °C以上)"/>
         <text name="rms_diagnostic_data_quality" text="品質"/>
         <text name="rms_diagnostic_data_low_ash" text="低灰分（AdBlue または粒子状物質フィルター）"/>
         <text name="rms_diagnostic_data_product" text="製品"/>

@@ -49,6 +49,15 @@ function RMS_AdBlue.getStage(level)
     return STAGE.NORMAL
 end
 
+---Tells whether the engine has the exhaust treatment of its era: AdBlue kept, or declared on a machine of the AdBlue era
+-- @param table vehicle vehicle
+-- @return boolean hasTreatment true when it has it
+function RMS_AdBlue.getHasExhaustTreatment(vehicle)
+    local motorized = vehicle.spec_motorized
+    return motorized.consumersByFillTypeName.DEF ~= nil
+        or motorized.rmsDeclaresAdBlue and vehicle.spec_RealisticMechanicalSystems.year >= RMS_ProductionYear.SCR_MIN_YEAR
+end
+
 ---Tells whether a low tank derates the engine, from Stage IV on
 -- @param table vehicle vehicle
 -- @return boolean hasInducement true when it derates

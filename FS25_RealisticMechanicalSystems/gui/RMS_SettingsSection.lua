@@ -138,10 +138,10 @@ end
 local function updateServiceTooltip(page)
     local hours = RMS_SettingsSection.pending.serviceIntervalHours
     local eraHours = {}
-    -- eras run oldest first, the text lists them newest first
-    local eras = RMS_Config.ENGINE_OIL_HOURS_BY_YEAR
-    for i = #eras, 1, -1 do
-        table.insert(eraHours, RMS_Utils.formatHours(hours * eras[i].hours / RMS_Config.SERVICE_REFERENCE_HOURS))
+    -- eras run oldest first, the text lists them newest first, the recent one being the setting itself
+    local eras = RMS_Config.SERVICE_HOURS_BY_YEAR
+    for i = #eras - 1, 1, -1 do
+        table.insert(eraHours, RMS_Utils.formatIntervalHours(RMS_Utils.getServiceIntervalHours(eras[i].engine, hours)))
     end
     page.serviceWearTooltip:setText(string.format(g_i18n:getText("rms_serviceSpacing_tooltip"), unpack(eraHours)))
 end

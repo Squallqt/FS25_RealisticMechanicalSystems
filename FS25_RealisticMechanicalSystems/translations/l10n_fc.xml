@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Journal détaillé"/>
         <text name="rms_debugLog_tooltip" text="Détermine si la console reçoit les journaux détaillés de RMS, à joindre à un rapport de bug, sans ouvrir la fenêtre de débogage."/>
         <text name="rms_serviceSpacing_label" text="Espacement des entretiens"/>
-        <text name="rms_serviceSpacing_tooltip" text="Définit les heures entre deux vidanges moteur d'un modèle lancé depuis 2010 ou d'année inconnue. Un modèle plus ancien est vidangé plus souvent :&#10;2000 à 2009 : %s&#10;1980 à 1999 : %s&#10;1960 à 1979 : %s&#10;Avant 1960 : %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Définit les heures entre deux vidanges moteur d'un modèle lancé depuis 2010. Un modèle plus ancien est vidangé plus souvent :&#10;2000 à 2009 : %s&#10;1980 à 1999 : %s&#10;1960 à 1979 : %s&#10;Avant 1960 : %s"/>
         <text name="rms_machineLife_label" text="Longévité d'une machine"/>
         <text name="rms_machineLife_tooltip" text="Définit les heures de fonctionnement après lesquelles l'état d'une machine atteint 0 % ; plus elle s'en approche, moins elle est fiable et plus sa valeur baisse. Les pneus et les chenilles durent à proportion. Un changement vaut pour la suite : les machines gardent leur état, seule leur valeur est recalculée."/>
         <text name="rms_tyreWearEnabled_label" text="Usure des pneus et des chenilles"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Bidon de fluide"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Huile moteur, pour toutes les machines, AdBlue et filtre à particules compris"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Huile moteur, pour machines sans AdBlue ni filtre à particules"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Huile moteur, pour machines sans AdBlue ni filtre à particules, à éviter sous -10 °C"/>
         <text name="rms_fluid_function_utto" text="Huile de transmission et hydraulique pour l'appoint manuel"/>
         <text name="rms_fluid_function_coolant" text="Liquide de refroidissement pour l'appoint manuel"/>
         <text name="rms_fluid_function_adblue" text="AdBlue pour le réservoir d'AdBlue des machines qui en ont un"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Mesures"/>
         <text name="rms_diagnostic_menu_maintenance" text="Données d'entretien"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Avec l'AdBlue ou un filtre à particules, il faut de l'huile moteur %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Sous -10 °C, 10W-40 : la 15W-40 use plus le moteur froid."/>
         <text name="rms_diagnostic_connect" text="Connecter"/>
         <text name="rms_diagnostic_disconnect" text="Déconnecter"/>
         <text name="rms_diagnostic_licence_expired" text="Licence expirée"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Sélectionnez une fonction spéciale dans la liste et cliquez sur Connecter (Options : %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Capacité"/>
         <text name="rms_diagnostic_data_viscosity" text="Viscosité"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (au-dessus de -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Qualité"/>
         <text name="rms_diagnostic_data_low_ash" text="Pauvre en cendres (AdBlue ou filtre à particules)"/>
         <text name="rms_diagnostic_data_product" text="Produit"/>

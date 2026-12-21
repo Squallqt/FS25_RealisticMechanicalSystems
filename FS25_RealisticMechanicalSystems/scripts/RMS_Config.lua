@@ -736,7 +736,7 @@ RMS_Config = {
         FAN_AIRFLOW_EXPONENT = 0.39,
         FAN_DRIVE_YEARS = { VISCOUS = 1992, ELECTRONIC = 2006 },
         FULL_COOLING_OPENING = 0.95,
-        REVERSIBLE_FAN = { KIT_PRICE = 2176, REVERSAL_MS = 15000, AUTO_INTERVAL_MS = 1200000, MIN_YEAR = 2007, AUTO_MIN_YEAR = 2008,
+        REVERSIBLE_FAN = { KIT_PRICE = 2176, REVERSAL_MS = 15000, AUTO_INTERVAL_MS = 1200000,
             DUST_CATEGORIES = { TRACTORSS = true, TRACTORSM = true, TRACTORSL = true }, DUST_EMIT_SCALE = 0.2, DUST_VELOCITY_SCALE = 0,
             DUST_FACE_STEP = 0.05, DUST_FACE_ALIGNMENT = 0.9 },
         PROFILES = {
@@ -1180,6 +1180,8 @@ RMS_Config = {
         PICKUP_HYSTERESIS_ANGLE = 3,
         PICKUP_HYDRAULIC_SPEED = 0.5,
         UNSUITED_ENGINE_OIL_INTERVAL = 0.5,
+        REFERENCE_WINTER_GRADE = 15,
+        ENGINE_OIL_AGE = { AVERAGE_LOAD = 0.28, THINNING = 0.15 },
 
         OIL_PRESSURE = {
             IDLE_KPA = 210,
@@ -1630,7 +1632,7 @@ RMS_Config = {
         LICENCE_PRICE = 595,
         SCAN_DURATION_MS = 120000,
         CVT_CONTROLLERS_YEAR = 1996,
-        FULL_BUS_YEAR = 2006,
+        FULL_BUS_YEAR = 2003,
         SLIP_LIMIT_RATIO = 0.7,
         ACTUATION = {
             PREHEAT_MS = 15000,
@@ -1858,17 +1860,13 @@ RMS_Config = {
         STANDARD = {label = "rms_service_access_average", shopLabel = "rms_shop_service_access_average", tier = 2},
         COMPLEX = {label = "rms_service_access_demanding", shopLabel = "rms_shop_service_access_demanding", tier = 3}
     },
-    SERVICE_PROGRAM = {
-        engine = { hours = 500, months = 12 },
-        transmission = { hours = 1000, months = 24 },
-        hydraulic = { hours = 1000, months = 24 },
-        coolant = { hours = 2000, months = 24 }
-    },
-    ENGINE_OIL_HOURS_BY_YEAR = {
-        { before = 1960, hours = 100 },
-        { before = 1980, hours = 220 },
-        { before = 2000, hours = 250 },
-        { before = 2010, hours = 400 }
+    SERVICE_MONTHS = { engine = 12, transmission = 24, hydraulic = 24, coolant = 24 },
+    SERVICE_HOURS_BY_YEAR = {
+        { before = 1960, engine = 100, transmission = 1000, hydraulic = 1000, coolant = 1200 },
+        { before = 1980, engine = 200, transmission = 1000, hydraulic = 1000, coolant = 1200 },
+        { before = 2000, engine = 250, transmission = 1000, hydraulic = 1000, coolant = 2000 },
+        { before = 2010, engine = 400, transmission = 1200, hydraulic = 1200, coolant = 2000 },
+        { before = math.huge, engine = 500, transmission = 1500, hydraulic = 1500, coolant = 2000 }
     }
 }
 

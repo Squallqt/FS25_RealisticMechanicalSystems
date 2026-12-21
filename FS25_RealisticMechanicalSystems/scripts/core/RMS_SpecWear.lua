@@ -160,7 +160,8 @@ end
 function RealisticMechanicalSystems.getSystemServiceIntervals(vehicle, systemId)
     for _, clock in ipairs(vehicle:getServiceClocks()) do
         if table.hasElement(clock.systems, systemId) then
-            return vehicle:readServiceClock(clock).progress
+            return systemId == "engine" and RealisticMechanicalSystems.getEngineOilAgeProgress(vehicle)
+                or vehicle:readServiceClock(clock).progress
         end
     end
     return 0
@@ -216,6 +217,25 @@ local function getFilterBypassFactor(vehicle, wearPace, stateKey)
     return wearPace * RMS_Config.SYSTEMS.HYDRAULICS.FILTER_BYPASS_MULTIPLIER
 end
 
+---Returns the fuel the game burns at a share of the power and of the engine speed, as Motorized.updateConsumers counts it
+-- @param float powerShare share of the power
+-- @param float rpmShare share of the speed range
+-- @return float factor fuel factor
+local function getFuelFactor(powerShare, rpmShare)
+    return 0.5 * (0.2 * (0.5 + rpmShare * 0.5) + 1.8 * powerShare)
+end
+
+---Returns the fuel the engine burns now, against what it burns at the average load of a farm engine
+-- @param table vehicle vehicle
+-- @return float share fuel burnt, 1 at the average load
+local function getFuelBurnShare(vehicle)
+    local motorized = vehicle.spec_motorized
+    local motor = motorized.motor
+    local rpmShare = math.clamp((motor.lastMotorRpm - motor.minRpm) / (motor.maxRpm - motor.minRpm), 0, 1)
+    local powerShare = math.max(RMS_EngineRemap.getStockLoad(vehicle, motorized.smoothedLoadPercentage) * rpmShare, 0)
+    return getFuelFactor(powerShare, rpmShare) / getFuelFactor(RMS_Config.FLUIDS.ENGINE_OIL_AGE.AVERAGE_LOAD, 1)
+end
+
 ---Runs the hourly service clocks while the engine runs, past their due date as far as they run
 -- @param float dt time of the step (ms)
 function RealisticMechanicalSystems:advanceServiceClocks(dt)
@@ -227,7 +247,11 @@ function RealisticMechanicalSystems:advanceServiceClocks(dt)
     local hours = dt / 3600000
     for _, clock in ipairs(self:getServiceClocks()) do
         local oilShare = clock.key == "engine" and RMS_Fluids.getEngineOilIntervalShare(self) or 1
-        spec[clock.progressKey] = spec[clock.progressKey] + hours / (RMS_Config.MACHINE.SERVICE_INTERVAL_HOURS * clock.intervalFactor * oilShare)
+        local _, interval = self:getServiceClockHours(clock)
+        spec[clock.progressKey] = spec[clock.progressKey] + hours / (interval * oilShare)
+        if clock.key == "engine" then
+            spec.engineOilAge = spec.engineOilAge + hours * getFuelBurnShare(self) / (interval * oilShare)
+        end
     end
 end
 

@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Jurnal detaliat"/>
         <text name="rms_debugLog_tooltip" text="Stabilește dacă consola primește jurnalele detaliate RMS, de atașat la un raport de eroare, fără a deschide fereastra de depanare."/>
         <text name="rms_serviceSpacing_label" text="Distanța dintre întrețineri"/>
-        <text name="rms_serviceSpacing_tooltip" text="Stabilește orele între două schimburi de ulei de motor la un model lansat din 2010 încoace sau cu an necunoscut. Un model mai vechi are nevoie de schimb mai des:&#10;Între 2000 și 2009: %s&#10;Între 1980 și 1999: %s&#10;Între 1960 și 1979: %s&#10;Înainte de 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Stabilește orele între două schimburi de ulei de motor la un model lansat din 2010 încoace. Un model mai vechi are nevoie de schimb mai des:&#10;Între 2000 și 2009: %s&#10;Între 1980 și 1999: %s&#10;Între 1960 și 1979: %s&#10;Înainte de 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevitatea unui utilaj"/>
         <text name="rms_machineLife_tooltip" text="Stabilește orele de funcționare după care starea unui utilaj ajunge la 0%; cu cât se apropie, cu atât e mai puțin fiabil și valoarea lui scade. Anvelopele și șenilele țin în aceeași proporție. O schimbare se aplică de atunci înainte: utilajele își păstrează starea, doar valoarea se recalculează."/>
         <text name="rms_tyreWearEnabled_label" text="Uzura anvelopelor și șenilelor"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Canistră de fluid"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Ulei de motor, pentru toate utilajele, inclusiv cu AdBlue și filtru de particule"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Ulei de motor, pentru utilaje fără AdBlue și fără filtru de particule"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Ulei de motor, pentru utilaje fără AdBlue și fără filtru de particule, de evitat sub -10 °C"/>
         <text name="rms_fluid_function_utto" text="Ulei hidraulic și de transmisie pentru completare manuală"/>
         <text name="rms_fluid_function_coolant" text="Lichid de răcire pentru completare manuală"/>
         <text name="rms_fluid_function_adblue" text="AdBlue pentru rezervorul de AdBlue al mașinilor care au unul"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Măsurători"/>
         <text name="rms_diagnostic_menu_maintenance" text="Date de întreținere"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Cu AdBlue sau filtru de particule, este nevoie de ulei de motor %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Sub -10 °C, 10W-40: 15W-40 uzează mai mult motorul rece."/>
         <text name="rms_diagnostic_connect" text="Conectează"/>
         <text name="rms_diagnostic_disconnect" text="Deconectează"/>
         <text name="rms_diagnostic_licence_expired" text="Licență expirată"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Selectați o funcție specială din listă și faceți clic pe Conectează (Opțiuni: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Capacitate"/>
         <text name="rms_diagnostic_data_viscosity" text="Vâscozitate"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (peste -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Calitate"/>
         <text name="rms_diagnostic_data_low_ash" text="Cu conținut redus de cenușă (AdBlue sau filtru de particule)"/>
         <text name="rms_diagnostic_data_product" text="Produs"/>

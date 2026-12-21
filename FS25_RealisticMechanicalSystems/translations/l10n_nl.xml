@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Gedetailleerd logboek"/>
         <text name="rms_debugLog_tooltip" text="Bepaalt of de console de gedetailleerde logboeken van RMS ontvangt, om bij een foutmelding te voegen, zonder het debugvenster te openen."/>
         <text name="rms_serviceSpacing_label" text="Onderhoudsafstand"/>
-        <text name="rms_serviceSpacing_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht of waarvan het jaar onbekend is. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
         <text name="rms_machineLife_label" text="Levensduur van een machine"/>
         <text name="rms_machineLife_tooltip" text="Stelt de bedrijfsuren in waarna de staat van een machine 0% bereikt; hoe dichter hij daarbij komt, hoe onbetrouwbaarder hij is en hoe meer de waarde daalt. Banden en rupsen gaan naar verhouding mee. Een wijziging geldt voortaan: machines behouden hun staat, alleen hun waarde wordt herberekend."/>
         <text name="rms_tyreWearEnabled_label" text="Slijtage van banden en rupsen"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Vloeistofkan"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolie, voor alle machines, ook met AdBlue en roetfilter"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Motorolie, voor machines zonder AdBlue of roetfilter"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Motorolie, voor machines zonder AdBlue of roetfilter, niet onder -10 °C"/>
         <text name="rms_fluid_function_utto" text="Transmissie- en hydrauliekolie voor handmatig bijvullen"/>
         <text name="rms_fluid_function_coolant" text="Koelvloeistof voor handmatig bijvullen"/>
         <text name="rms_fluid_function_adblue" text="AdBlue voor de AdBlue-tank van machines die er een hebben"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Metingen"/>
         <text name="rms_diagnostic_menu_maintenance" text="Onderhoudsgegevens"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Met AdBlue of een roetfilter is motorolie %s nodig."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Onder -10 °C 10W-40: 15W-40 slijt een koude motor meer."/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Loskoppelen"/>
         <text name="rms_diagnostic_licence_expired" text="Licentie verlopen"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Selecteer een speciale functie uit de lijst en klik op Verbinden (Opties: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Inhoud"/>
         <text name="rms_diagnostic_data_viscosity" text="Viscositeit"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (boven -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Kwaliteit"/>
         <text name="rms_diagnostic_data_low_ash" text="Asarm (AdBlue of roetfilter)"/>
         <text name="rms_diagnostic_data_product" text="Product"/>

@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Detaljerad logg"/>
         <text name="rms_debugLog_tooltip" text="Avgör huruvida konsolen får de detaljerade loggarna från RMS att bifoga till en felrapport, utan att felsökningsfönstret öppnas."/>
         <text name="rms_serviceSpacing_label" text="Avstånd mellan service"/>
-        <text name="rms_serviceSpacing_tooltip" text="Anger timmarna mellan två motoroljebyten på en modell som lanserats från 2010 eller har okänt år. En äldre modell får oljebyte oftare:&#10;2000 till 2009: %s&#10;1980 till 1999: %s&#10;1960 till 1979: %s&#10;Före 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Anger timmarna mellan två motoroljebyten på en modell som lanserats från 2010. En äldre modell får oljebyte oftare:&#10;2000 till 2009: %s&#10;1980 till 1999: %s&#10;1960 till 1979: %s&#10;Före 1960: %s"/>
         <text name="rms_machineLife_label" text="En maskins livslängd"/>
         <text name="rms_machineLife_tooltip" text="Anger drifttimmarna efter vilka en maskins skick når 0 %; ju närmare den kommer, desto mindre pålitlig blir den och desto mer sjunker värdet. Däck och band håller i samma proportion. En ändring gäller framåt: maskinerna behåller sitt skick, bara värdet räknas om."/>
         <text name="rms_tyreWearEnabled_label" text="Slitage på däck och band"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Vätskedunk"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolja, för alla maskiner, även med AdBlue och partikelfilter"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Motorolja, för maskiner utan AdBlue och partikelfilter"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Motorolja, för maskiner utan AdBlue och partikelfilter, undviks under -10 °C"/>
         <text name="rms_fluid_function_utto" text="Transmissions- och hydraulolja för manuell påfyllning"/>
         <text name="rms_fluid_function_coolant" text="Kylvätska för manuell påfyllning"/>
         <text name="rms_fluid_function_adblue" text="AdBlue till AdBlue-tanken på maskiner som har en"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Mätvärden"/>
         <text name="rms_diagnostic_menu_maintenance" text="Underhållsdata"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Med AdBlue eller partikelfilter krävs motorolja %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Under -10 °C 10W-40: 15W-40 sliter mer på en kall motor."/>
         <text name="rms_diagnostic_connect" text="Anslut"/>
         <text name="rms_diagnostic_disconnect" text="Koppla från"/>
         <text name="rms_diagnostic_licence_expired" text="Licensen har gått ut"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Välj en specialfunktion i listan och klicka på Anslut (Alternativ: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Volym"/>
         <text name="rms_diagnostic_data_viscosity" text="Viskositet"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (över -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Kvalitet"/>
         <text name="rms_diagnostic_data_low_ash" text="Lågaska (AdBlue eller partikelfilter)"/>
         <text name="rms_diagnostic_data_product" text="Produkt"/>

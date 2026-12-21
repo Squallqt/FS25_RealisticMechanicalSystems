@@ -228,7 +228,7 @@ function RMS_Consumables.getIsFilterDue(vehicle, filter)
     if filter.hours == nil then
         return true
     end
-    local nextService = RealisticMechanicalSystems.getServiceProgramHours(vehicle, "engine") / filter.hours
+    local nextService = RealisticMechanicalSystems.getServiceProgram(vehicle).engine / filter.hours
     return vehicle.spec_RealisticMechanicalSystems[filter.stateKey] + nextService > 1
 end
 

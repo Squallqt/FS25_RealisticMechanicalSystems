@@ -242,7 +242,7 @@ function RMS_ReportFrame.getRecommendations(vehicle, stateThen, findings, isComp
         end
         if riskiestKey ~= nil then
             advise("rms_sheet_recommendation_system_preventive_maintenance", getSystemName(vehicle, riskiestKey),
-                RMS_Utils.formatHours(vehicle:getMaintenanceLevelInterval(RealisticMechanicalSystems.MAINTENANCE_LEVELS.PREVENTIVE)))
+                RMS_Utils.formatIntervalHours(vehicle:getMaintenanceLevelInterval(RealisticMechanicalSystems.MAINTENANCE_LEVELS.PREVENTIVE)))
         end
     end
 

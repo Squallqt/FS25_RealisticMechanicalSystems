@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Registro dettagliato"/>
         <text name="rms_debugLog_tooltip" text="Stabilisce se la console riceve i registri dettagliati di RMS, da allegare a una segnalazione di bug, senza aprire la finestra di debug."/>
         <text name="rms_serviceSpacing_label" text="Distanza tra manutenzioni"/>
-        <text name="rms_serviceSpacing_tooltip" text="Definisce le ore tra due cambi dell'olio motore di un modello lanciato dal 2010 in poi o di anno sconosciuto. Un modello più vecchio cambia l'olio più spesso:&#10;Dal 2000 al 2009: %s&#10;Dal 1980 al 1999: %s&#10;Dal 1960 al 1979: %s&#10;Prima del 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Definisce le ore tra due cambi dell'olio motore di un modello lanciato dal 2010 in poi. Un modello più vecchio cambia l'olio più spesso:&#10;Dal 2000 al 2009: %s&#10;Dal 1980 al 1999: %s&#10;Dal 1960 al 1979: %s&#10;Prima del 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevità di una macchina"/>
         <text name="rms_machineLife_tooltip" text="Definisce le ore di funzionamento dopo le quali lo stato di una macchina raggiunge lo 0%; più si avvicina, meno è affidabile e più scende il suo valore. Pneumatici e cingoli durano in proporzione. Una modifica vale da quel momento: le macchine mantengono il loro stato, viene ricalcolato solo il valore."/>
         <text name="rms_tyreWearEnabled_label" text="Usura di pneumatici e cingoli"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Tanica di fluido"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Olio motore, per tutte le macchine, anche con AdBlue e filtro antiparticolato"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Olio motore, per macchine senza AdBlue né filtro antiparticolato"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Olio motore, per macchine senza AdBlue né filtro antiparticolato, da evitare sotto -10 °C"/>
         <text name="rms_fluid_function_utto" text="Olio per trasmissione e impianto idraulico per il rabbocco manuale"/>
         <text name="rms_fluid_function_coolant" text="Liquido di raffreddamento per il rabbocco manuale"/>
         <text name="rms_fluid_function_adblue" text="AdBlue per il serbatoio AdBlue delle macchine che ne hanno uno"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Misurazioni"/>
         <text name="rms_diagnostic_menu_maintenance" text="Dati di manutenzione"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Con AdBlue o filtro antiparticolato serve olio motore %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Sotto -10 °C, 10W-40: il 15W-40 usura di più il motore freddo."/>
         <text name="rms_diagnostic_connect" text="Collega"/>
         <text name="rms_diagnostic_disconnect" text="Scollega"/>
         <text name="rms_diagnostic_licence_expired" text="Licenza scaduta"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Selezionare una funzione speciale dall'elenco e fare clic su Collega (Opzioni: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Capacità"/>
         <text name="rms_diagnostic_data_viscosity" text="Viscosità"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (sopra -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Qualità"/>
         <text name="rms_diagnostic_data_low_ash" text="A basso contenuto di ceneri (AdBlue o filtro antiparticolato)"/>
         <text name="rms_diagnostic_data_product" text="Prodotto"/>

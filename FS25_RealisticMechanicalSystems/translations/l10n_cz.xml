@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Podrobné záznamy"/>
         <text name="rms_debugLog_tooltip" text="Určuje, zda konzole dostává podrobné záznamy RMS k přiložení k hlášení chyby, aniž by se otevřelo ladicí okno."/>
         <text name="rms_serviceSpacing_label" text="Rozestupy údržby"/>
-        <text name="rms_serviceSpacing_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010 nebo s neznámým rokem. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
         <text name="rms_machineLife_label" text="Dlouhověkost stroje"/>
         <text name="rms_machineLife_tooltip" text="Určuje provozní hodiny, po kterých stav stroje dosáhne 0 %; čím je jim blíže, tím je méně spolehlivý a tím více klesá jeho hodnota. Životnost pneumatik a pásů se mění ve stejném poměru. Změna platí od té chvíle: stroje si zachovají stav, přepočítá se jen jejich hodnota."/>
         <text name="rms_tyreWearEnabled_label" text="Opotřebení pneumatik a pásů"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Kanystr na kapalinu"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorový olej, pro všechny stroje, i s AdBlue a filtrem pevných částic"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Motorový olej, pro stroje bez AdBlue a filtru pevných částic"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Motorový olej, pro stroje bez AdBlue a filtru pevných částic, nepoužívat pod -10 °C"/>
         <text name="rms_fluid_function_utto" text="Převodový a hydraulický olej pro ruční doplnění"/>
         <text name="rms_fluid_function_coolant" text="Chladicí kapalina pro ruční doplnění"/>
         <text name="rms_fluid_function_adblue" text="AdBlue do nádrže AdBlue strojů, které ji mají"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Měření"/>
         <text name="rms_diagnostic_menu_maintenance" text="Údaje o údržbě"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="S AdBlue nebo filtrem pevných částic je nutný motorový olej %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Pod -10 °C 10W-40: 15W-40 více opotřebovává studený motor."/>
         <text name="rms_diagnostic_connect" text="Připojit"/>
         <text name="rms_diagnostic_disconnect" text="Odpojit"/>
         <text name="rms_diagnostic_licence_expired" text="Licence vypršela"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Vyberte speciální funkci ze seznamu a klikněte na Připojit (Možnosti: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Objem náplně"/>
         <text name="rms_diagnostic_data_viscosity" text="Viskozita"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (nad -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Kvalita"/>
         <text name="rms_diagnostic_data_low_ash" text="Nízkopopelnatý (AdBlue nebo filtr pevných částic)"/>
         <text name="rms_diagnostic_data_product" text="Produkt"/>

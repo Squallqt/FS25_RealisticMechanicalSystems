@@ -795,7 +795,7 @@ function RMS_Hud.getReading(vehicle, spec, id, nextService)
         elseif nextService.isOverdue then
             return g_i18n:getText("rms_service_due"), ""
         end
-        return formatTenths(nextService.hoursRun), "/" .. RMS_Utils.formatHours(nextService.interval)
+        return formatTenths(nextService.hoursRun), "/" .. RMS_Utils.formatIntervalHours(nextService.interval)
     elseif id == "transmission" then
         local temperature = math.min(spec.gearboxOilTemp, RMS_Config.THERMAL.OIL_GAUGE_MAX)
         return string.format("%.0f", g_i18n:getTemperature(temperature)), g_i18n:getTemperatureUnit()

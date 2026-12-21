@@ -450,7 +450,7 @@ local function getSyncGroups()
             watch("preheatLampTestActive"), watch("preheatWasRequired"), watch("preheatColdStartFaultSeverity"), watch("isStarterHot") } },
         { group = GROUP.FIELDCARE, watches = fieldcare },
         { group = GROUP.WEAR, watches = {
-            watch("engineServiceIntervals", 0.001), watch("transmissionServiceIntervals", 0.001), watch("coolantServiceIntervals", 0.001),
+            watch("engineServiceIntervals", 0.001), watch("engineOilAge", 0.001), watch("transmissionServiceIntervals", 0.001), watch("coolantServiceIntervals", 0.001),
             watch("hydraulicServiceIntervals", 0.001), mapText("serviceCalendar"), mapText("partWarranty"), mapText("usedPartWarranty"),
             watch("warrantyPlan"), watch("warrantyVoided"), watch("remapMotor"), watch("remapAge"), watch("remapByDealer"), watch("machineCondition", 0.001),
             watch("isHeaderSlipping"), watch("isPtoShaftBent"),
@@ -593,6 +593,8 @@ local SAVEGAME_ATTRIBUTES = {
     { "transmissionOilCompatibility", "FLOAT", "Transmission oil mixture compatibility" },
     { "hydraulicFluidCompatibility", "FLOAT", "Hydraulic fluid mixture compatibility" },
     { "engineOilSuitedShare", "FLOAT", "Share of the engine oil its manual asks for" },
+    { "engineOilWinterGrade", "FLOAT", "Winter grade of the engine oil, mixed by the litre, 0 until the machine is read" },
+    { "engineOilAge", "FLOAT", "Intervals the engine oil has aged at the pace of the fuel burnt, 0 when fresh" },
     { "fluidLeakLossDebt", "STRING", "Unreplenished fluid loss by leak" },
     { "pendingFluidRequirements", "STRING", "Physical fluid reserved for the running service" },
     { "wetStackingLevel", "FLOAT", "Wet stacking deposit level" },
@@ -1005,6 +1007,10 @@ local function seedServiceClocks(vehicle, care, hours)
         local servicesDone = math.max(math.floor(hours / (interval * serviceIntervals)), math.floor(months / (clock.months * serviceIntervals)))
         local monthsRun = math.max(months - servicesDone * period, 0)
         spec[clock.progressKey] = monthsRun * hoursPerMonth / interval
+        if clock.key == "engine" then
+            spec.engineOilAge = spec[clock.progressKey]
+            spec.serviceCalendar.engineOil = math.max(vehicle.age - math.floor(monthsRun), 0)
+        end
         spec.serviceCalendar[clock.key] = math.max(vehicle.age - math.floor(monthsRun), 0)
         sinceService = math.min(sinceService, monthsRun * hoursPerMonth)
     end
@@ -1367,6 +1373,7 @@ local function readMachineIdentity(vehicle, spec)
         spec.electricalRating = RMS_Electrical.resolveRating(vehicle)
     end
     spec.hasParticulateFilter = RMS_Exhaust.getHasParticulateFilter(vehicle)
+    spec.hasExhaustTreatment = RMS_AdBlue.getHasExhaustTreatment(vehicle)
 end
 
 ---Puts a farm vehicle under RMS once, its data read and checked
@@ -1380,6 +1387,19 @@ local function trackMachine(vehicle)
     readMachineIdentity(vehicle, spec)
     if vehicle.isServer then
         RMS_Drivetrain.analyzeLayout(vehicle)
+        -- the oil it came with is the dealer's, the unsuited engine oil poured since of the reference grade, a wrong fluid of none
+        if spec.engineOilWinterGrade == 0 then
+            local dealer, oil = RMS_FluidWorkshop.getDealerWinterGrade(vehicle), RMS_Fluids.getCompatibility(vehicle, "crankcaseOil")
+            local unsuited = oil > 0 and math.clamp((oil - spec.engineOilSuitedShare) / oil, 0, 1) or 0
+            spec.engineOilWinterGrade = dealer + (RMS_Config.FLUIDS.REFERENCE_WINTER_GRADE - dealer) * unsuited
+        end
+        -- a saved unsuited share on an engine that takes every oil
+        if spec.engineOilSuitedShare < 1 and not RMS_Fluids.getNeedsLowAshOil(vehicle) then
+            local share = RMS_Fluids.getEngineOilIntervalShare(vehicle)
+            spec.engineServiceIntervals = spec.engineServiceIntervals * share
+            spec.engineOilAge = spec.engineOilAge * share
+            spec.engineOilSuitedShare = 1
+        end
     end
     RealisticMechanicalSystems.buildSystemParts(vehicle)
 
@@ -1458,21 +1478,16 @@ local function stopForbiddenWorkers(vehicle)
     end
 end
 
----Returns the wear a cold engine adds, at any load
+---Returns the wear a cold engine adds, at any load, by the winter grade of its oil
 -- @param table vehicle vehicle
 -- @return float stress extra wear, 0 when warm, stopped or driven by a helper
 local function getColdEngineStress(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.SYSTEMS.ENGINE
-    local coolantTemp = spec.rawCoolantTemp
-
-    if not vehicle:getIsMotorStarted()
-            or vehicle:getIsAIActive()
-            or coolantTemp >= C.COLD_TEMPERATURE then
+    if not vehicle:getIsMotorStarted() or vehicle:getIsAIActive() then
         return 0
     end
-    local below = C.COLD_TEMPERATURE - math.max(coolantTemp, C.COLD_MEASURED_MIN)
-    return math.exp(C.COLD_WEAR_SLOPE * below) - 1
+    return RMS_Utils.getColdWearFactor(spec.rawCoolantTemp, RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE,
+        RMS_Config.FLUIDS.REFERENCE_WINTER_GRADE - spec.engineOilWinterGrade)
 end
 RealisticMechanicalSystems.getColdEngineStress = getColdEngineStress
 

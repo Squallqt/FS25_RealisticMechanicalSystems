@@ -4,6 +4,8 @@
 RMS_DebugReading = {}
 
 local SEP = "  ·  "
+local THIN_WINTER_GRADE = 10
+local MIN_SHOWN_SHARE = 0.005
 
 local SYSTEMS = {
     {key = "engine", name = "Engine", electricName = "Electric motor", electricWord = "electric motor"},
@@ -408,7 +410,9 @@ local function readService(vehicle, spec, groups)
     end
     local built = {item("year", tostring(spec.year)), item("dated by", provenance)}
     if not spec.isElectricMachine then
-        table.insert(built, item("engine oil every", string.format("%d h", R.getServiceProgramHours(vehicle, "engine"))))
+        local program = R.getServiceProgram(vehicle)
+        table.insert(built, item("engine / gearbox / coolant every",
+            string.format("%d / %d / %d h", program.engine, program.transmission, program.coolant)))
     end
     table.insert(rows, itemsRow("Built", built))
     local controllers = {}
@@ -815,8 +819,6 @@ local function getReversibleFanText(spec)
             return "reversing, dust " .. pct(getEmitCountScale(dust.geometry))
         end
         return "reversing"
-    elseif spec.year < fan.AUTO_MIN_YEAR then
-        return "from the cab only"
     end
     return string.format("next in %d min", math.ceil((fan.AUTO_INTERVAL_MS - spec.fanRunningSinceReversal) / 60000))
 end
@@ -957,27 +959,53 @@ local function readFluids(vehicle, spec, groups)
     local function gauge(label, share, notes, isAlert)
         return {label = label, share = share, value = pct(share), note = table.concat(notes or {}, SEP), alert = isAlert == true}
     end
+    ---Notes the share of a circuit filled with a product it is not made for
+    -- @param table notes notes of the circuit
+    -- @param string circuit fluid circuit
+    -- @return table notes notes of the circuit
+    local function noteWrongFluid(notes, circuit)
+        local share = 1 - RMS_Fluids.getCompatibility(vehicle, circuit)
+        if share >= MIN_SHOWN_SHARE then
+            table.insert(notes, pct(share) .. " wrong fluid")
+        end
+        return notes
+    end
     local gauges = {}
+    local mixture = {}
     if RMS_Fluids.hasCircuit(vehicle, "crankcaseOil") then
         local notes, isAir = pickup("crankcaseOil")
         if RMS_Fluids.getNeedsLowAshOil(vehicle) then
             table.insert(notes, pct(spec.engineOilSuitedShare) .. " suited")
         end
-        table.insert(gauges, gauge("engine oil", spec.engineOilLevel, notes, isAir))
+        table.insert(gauges, gauge("engine oil", spec.engineOilLevel, noteWrongFluid(notes, "crankcaseOil"), isAir))
+        local reference = RMS_Config.FLUIDS.REFERENCE_WINTER_GRADE
+        local oilShare = RMS_Fluids.getCompatibility(vehicle, "crankcaseOil")
+        local thinShare = (reference - spec.engineOilWinterGrade) / (reference - THIN_WINTER_GRADE)
+        for _, part in ipairs({{THIN_WINTER_GRADE, thinShare}, {reference, 1 - thinShare}}) do
+            if part[2] >= MIN_SHOWN_SHARE then
+                table.insert(mixture, item(string.format("%dW-40", part[1]), pct(part[2] * oilShare)))
+            end
+        end
+        table.insert(mixture, item("aged", string.format("%.2f intervals", RealisticMechanicalSystems.getEngineOilAgeProgress(vehicle))))
     end
     if spec.systems.cooling.enabled then
-        table.insert(gauges, gauge("coolant", spec.coolantLevel))
+        table.insert(gauges, gauge("coolant", spec.coolantLevel, noteWrongFluid({}, "coolant")))
     end
     if spec.systems.transmission.enabled then
         local notes, isAir = pickup("gearboxOil")
+        noteWrongFluid(notes, "gearboxOil")
         table.insert(gauges, gauge("transmission", spec.transmissionOilLevel, notes, isAir))
     end
     if spec.systems.hydraulics.enabled then
         local notes, isAir = pickup("hydraulicOil")
+        noteWrongFluid(notes, "hydraulicOil")
         table.insert(gauges, gauge("hydraulic", RMS_Fluids.getLevel(vehicle, "hydraulicOil"), notes, isAir))
     end
     local rows = {{label = "Levels", kind = ROW.GAUGES, gauges = gauges},
         itemsRow("", {item("oil leans", string.format("%.0f°", math.deg(math.atan(RMS_Fluids.getSumpLean(vehicle)))))})}
+    if #mixture > 0 then
+        table.insert(rows, itemsRow("Engine oil", mixture))
+    end
 
     local losses = {}
     if not vehicle:getIsMotorStarted() then

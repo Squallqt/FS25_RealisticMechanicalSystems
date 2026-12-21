@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Nhật ký chi tiết"/>
         <text name="rms_debugLog_tooltip" text="Xác định xem có gửi nhật ký chi tiết của RMS đến bảng điều khiển để đính kèm báo cáo lỗi mà không mở cửa sổ gỡ lỗi hay không."/>
         <text name="rms_serviceSpacing_label" text="Khoảng cách bảo dưỡng"/>
-        <text name="rms_serviceSpacing_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010 hoặc không rõ năm. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
         <text name="rms_machineLife_label" text="Tuổi thọ của một máy"/>
         <text name="rms_machineLife_tooltip" text="Đặt số giờ hoạt động để tình trạng của một máy đạt 0%; càng gần mốc này, máy càng kém tin cậy và giá trị càng giảm. Lốp và xích bền theo cùng tỷ lệ. Thay đổi có hiệu lực từ lúc đó: máy giữ nguyên tình trạng, chỉ giá trị được tính lại."/>
         <text name="rms_tyreWearEnabled_label" text="Độ mòn lốp và xích"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Bình chứa chất lỏng"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Dầu động cơ, cho mọi máy, kể cả máy có AdBlue và bộ lọc hạt"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Dầu động cơ, cho máy không có AdBlue và bộ lọc hạt"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Dầu động cơ, cho máy không có AdBlue và bộ lọc hạt, tránh dùng dưới -10 °C"/>
         <text name="rms_fluid_function_utto" text="Dầu hộp số và thủy lực để bổ sung thủ công"/>
         <text name="rms_fluid_function_coolant" text="Nước làm mát để bổ sung thủ công"/>
         <text name="rms_fluid_function_adblue" text="AdBlue cho bình AdBlue của các máy có trang bị"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Giá trị đo"/>
         <text name="rms_diagnostic_menu_maintenance" text="Dữ liệu bảo dưỡng"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Với AdBlue hoặc bộ lọc hạt, cần dầu động cơ %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Dưới -10 °C dùng 10W-40: 15W-40 làm mòn động cơ nguội nhiều hơn."/>
         <text name="rms_diagnostic_connect" text="Kết nối"/>
         <text name="rms_diagnostic_disconnect" text="Ngắt kết nối"/>
         <text name="rms_diagnostic_licence_expired" text="Giấy phép đã hết hạn"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Chọn một chức năng đặc biệt trong danh sách và nhấn Kết nối (Tùy chọn: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Dung tích"/>
         <text name="rms_diagnostic_data_viscosity" text="Độ nhớt"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (trên -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Chất lượng"/>
         <text name="rms_diagnostic_data_low_ash" text="Ít tro (AdBlue hoặc bộ lọc hạt)"/>
         <text name="rms_diagnostic_data_product" text="Sản phẩm"/>

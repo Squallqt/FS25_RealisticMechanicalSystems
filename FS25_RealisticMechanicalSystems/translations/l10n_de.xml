@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Detailliertes Protokoll"/>
         <text name="rms_debugLog_tooltip" text="Legt fest, ob die Konsole die detaillierten Protokolle von RMS erhält, zum Anhängen an einen Fehlerbericht, ohne das Debugfenster zu öffnen."/>
         <text name="rms_serviceSpacing_label" text="Wartungsabstände"/>
-        <text name="rms_serviceSpacing_tooltip" text="Legt die Stunden zwischen zwei Motorölwechseln bei einem ab 2010 eingeführten Modell oder einem Modell unbekannten Jahres fest. Ältere Modelle bekommen den Ölwechsel öfter:&#10;2000 bis 2009: %s&#10;1980 bis 1999: %s&#10;1960 bis 1979: %s&#10;Vor 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Legt die Stunden zwischen zwei Motorölwechseln bei einem ab 2010 eingeführten Modell fest. Ältere Modelle bekommen den Ölwechsel öfter:&#10;2000 bis 2009: %s&#10;1980 bis 1999: %s&#10;1960 bis 1979: %s&#10;Vor 1960: %s"/>
         <text name="rms_machineLife_label" text="Lebensdauer einer Maschine"/>
         <text name="rms_machineLife_tooltip" text="Legt die Betriebsstunden fest, nach denen der Zustand einer Maschine 0 % erreicht; je näher sie diesem Wert kommt, desto unzuverlässiger wird sie und desto stärker sinkt ihr Wert. Reifen und Raupen halten im gleichen Verhältnis. Eine Änderung gilt ab dann: Die Maschinen behalten ihren Zustand, nur ihr Wert wird neu berechnet."/>
         <text name="rms_tyreWearEnabled_label" text="Reifen- und Raupenverschleiß"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Flüssigkeitskanister"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motoröl, für alle Maschinen, auch mit AdBlue und Partikelfilter"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Motoröl, für Maschinen ohne AdBlue und Partikelfilter"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Motoröl, für Maschinen ohne AdBlue und Partikelfilter, nicht unter -10 °C"/>
         <text name="rms_fluid_function_utto" text="Getriebe- und Hydrauliköl zum manuellen Nachfüllen"/>
         <text name="rms_fluid_function_coolant" text="Kühlmittel zum manuellen Nachfüllen"/>
         <text name="rms_fluid_function_adblue" text="AdBlue für den AdBlue-Tank der Maschinen, die einen haben"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Messwerte"/>
         <text name="rms_diagnostic_menu_maintenance" text="Wartungsdaten"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Mit AdBlue oder Partikelfilter ist Motoröl %s nötig."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Unter -10 °C 10W-40: 15W-40 verschleißt den kalten Motor stärker."/>
         <text name="rms_diagnostic_connect" text="Verbinden"/>
         <text name="rms_diagnostic_disconnect" text="Trennen"/>
         <text name="rms_diagnostic_licence_expired" text="Lizenz abgelaufen"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Wählen Sie eine Sonderfunktion aus der Liste und klicken Sie auf Verbinden (Optionen: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Füllmenge"/>
         <text name="rms_diagnostic_data_viscosity" text="Viskosität"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (über -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Qualität"/>
         <text name="rms_diagnostic_data_low_ash" text="Aschearm (AdBlue oder Partikelfilter)"/>
         <text name="rms_diagnostic_data_product" text="Produkt"/>

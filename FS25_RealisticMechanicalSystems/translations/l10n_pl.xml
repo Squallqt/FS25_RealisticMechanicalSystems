@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Szczegółowy dziennik"/>
         <text name="rms_debugLog_tooltip" text="Określa, czy konsola otrzymuje szczegółowe dzienniki RMS do dołączenia do zgłoszenia błędu, bez otwierania okna debugowania."/>
         <text name="rms_serviceSpacing_label" text="Odstęp między przeglądami"/>
-        <text name="rms_serviceSpacing_tooltip" text="Określa godziny między dwiema wymianami oleju silnikowego w modelu wprowadzonym od 2010 roku lub o nieznanym roku. Starszy model wymaga wymiany częściej:&#10;Od 2000 do 2009: %s&#10;Od 1980 do 1999: %s&#10;Od 1960 do 1979: %s&#10;Przed 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Określa godziny między dwiema wymianami oleju silnikowego w modelu wprowadzonym od 2010 roku. Starszy model wymaga wymiany częściej:&#10;Od 2000 do 2009: %s&#10;Od 1980 do 1999: %s&#10;Od 1960 do 1979: %s&#10;Przed 1960: %s"/>
         <text name="rms_machineLife_label" text="Długowieczność maszyny"/>
         <text name="rms_machineLife_tooltip" text="Określa godziny pracy, po których stan maszyny osiąga 0%; im bliżej tej granicy, tym maszyna jest mniej niezawodna i tym bardziej spada jej wartość. Trwałość opon i gąsienic zmienia się proporcjonalnie. Zmiana dotyczy przyszłości: maszyny zachowują swój stan, przeliczana jest tylko ich wartość."/>
         <text name="rms_tyreWearEnabled_label" text="Zużycie opon i gąsienic"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Kanister z płynem"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Olej silnikowy, do wszystkich maszyn, także z AdBlue i filtrem cząstek stałych"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Olej silnikowy, do maszyn bez AdBlue i filtra cząstek stałych"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Olej silnikowy, do maszyn bez AdBlue i filtra cząstek stałych, unikać poniżej -10 °C"/>
         <text name="rms_fluid_function_utto" text="Olej przekładniowy i hydrauliczny do ręcznego uzupełniania"/>
         <text name="rms_fluid_function_coolant" text="Płyn chłodniczy do ręcznego uzupełniania"/>
         <text name="rms_fluid_function_adblue" text="AdBlue do zbiornika AdBlue maszyn, które go mają"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Pomiary"/>
         <text name="rms_diagnostic_menu_maintenance" text="Dane obsługowe"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="Przy AdBlue lub filtrze cząstek stałych potrzebny jest olej silnikowy %s."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Poniżej -10 °C 10W-40: 15W-40 bardziej zużywa zimny silnik."/>
         <text name="rms_diagnostic_connect" text="Połącz"/>
         <text name="rms_diagnostic_disconnect" text="Rozłącz"/>
         <text name="rms_diagnostic_licence_expired" text="Licencja wygasła"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Wybierz funkcję specjalną z listy i kliknij Połącz (Opcje: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Pojemność"/>
         <text name="rms_diagnostic_data_viscosity" text="Lepkość"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (powyżej -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Jakość"/>
         <text name="rms_diagnostic_data_low_ash" text="Niskopopiołowy (AdBlue lub filtr cząstek stałych)"/>
         <text name="rms_diagnostic_data_product" text="Produkt"/>

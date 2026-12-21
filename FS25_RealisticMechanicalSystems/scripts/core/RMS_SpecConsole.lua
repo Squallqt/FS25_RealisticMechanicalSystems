@@ -224,6 +224,9 @@ local function setServiceIntervals(vehicle, word, clockKey)
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         if clockKey == nil or clockKey == clock.key then
             vehicle.spec_RealisticMechanicalSystems[clock.progressKey] = intervals
+            if clock.key == "engine" then
+                vehicle.spec_RealisticMechanicalSystems.engineOilAge = intervals
+            end
             table.insert(keys, clock.key)
         end
     end
@@ -231,6 +234,42 @@ local function setServiceIntervals(vehicle, word, clockKey)
         return "Error: the clocks are engine, transmission, hydraulic and coolant"
     end
     return string.format("%s at %.2f intervals run: %s", vehicle:getFullName(), intervals, table.concat(keys, ", "))
+end
+
+local LEVEL_CIRCUITS = { { "engine", "crankcaseOil" }, { "coolant", "coolant" }, { "transmission", "gearboxOil" }, { "hydraulic", "hydraulicOil" } }
+
+---Sets the level of the fluid circuits, the fluid in them unchanged
+-- @param table vehicle vehicle
+-- @param string? word level, 1 full
+-- @param string? circuitWord engine, transmission, hydraulic or coolant, every one when nil
+-- @return string answer answer
+local function setFluidLevel(vehicle, word, circuitWord)
+    local level = readNumber(word, 1)
+    local wanted = circuitWord ~= nil and string.lower(circuitWord) or nil
+    local isKnown = wanted == nil
+    for _, entry in ipairs(LEVEL_CIRCUITS) do
+        isKnown = isKnown or entry[1] == wanted
+    end
+    if level == nil or not isKnown then
+        return "Error: give a level from 0 to 1, then engine, transmission, hydraulic, coolant or nothing for all"
+    end
+
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local names, done = {}, {}
+    for _, entry in ipairs(LEVEL_CIRCUITS) do
+        local sump = RMS_Fluids.getSumpCircuit(vehicle, entry[2])
+        local capacity = RMS_Fluids.getCapacity(vehicle, sump)
+        if (wanted == nil or wanted == entry[1]) and capacity > 0 and not done[sump] then
+            done[sump] = true
+            spec[RMS_Fluids.CIRCUITS[sump].levelKey] = level
+            table.insert(names, string.format("%s %.1f of %.1f L%s", entry[1], level * capacity, capacity,
+                sump ~= entry[2] and ", the gearbox sump" or ""))
+        end
+    end
+    if #names == 0 then
+        return string.format("Error: %s has no such fluid", vehicle:getFullName())
+    end
+    return string.format("%s at %.2f: %s", vehicle:getFullName(), level, table.concat(names, ", "))
 end
 
 ---Sets the greasing left on the machine and on its implements
@@ -380,6 +419,8 @@ local COMMANDS = {
     rms_setPartWear = { run = setPartWear, needsVehicle = true, help = "id; wear", description = "Sets the wear of a part, 1 being the life of the machine" },
     rms_setServiceIntervals = { run = setServiceIntervals, needsVehicle = true,
         help = "[intervals]; [engine|transmission|hydraulic|coolant]", description = "Sets the service intervals run since the last service" },
+    rms_setFluidLevel = { run = setFluidLevel, needsVehicle = true, help = "level (0-1); [engine|transmission|hydraulic|coolant]",
+        description = "Sets the level of the fluids, the fluid in them unchanged: 1 full, 0.85 at the minimum mark" },
     rms_setGreasing = { run = setGreasing, needsVehicle = true, help = "share (0-1)",
         description = "Sets the greasing left on the machine and its implements" },
     rms_setClogging = { run = setClogging, needsVehicle = true, help = "clogging (0-1); [radiator|airfilter]",

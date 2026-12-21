@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Részletes napló"/>
         <text name="rms_debugLog_tooltip" text="Meghatározza, hogy a konzol megkapja-e az RMS részletes naplóit hibajelentéshez csatolásra, a hibakereső ablak megnyitása nélkül."/>
         <text name="rms_serviceSpacing_label" text="Karbantartások távolsága"/>
-        <text name="rms_serviceSpacing_tooltip" text="Meghatározza a két motorolajcsere közötti órákat a 2010-ben vagy később bevezetett, illetve ismeretlen évű modelleknél. A régebbi modellek gyakrabban kapnak olajcserét:&#10;2000 és 2009 között: %s&#10;1980 és 1999 között: %s&#10;1960 és 1979 között: %s&#10;1960 előtt: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Meghatározza a két motorolajcsere közötti órákat a 2010-ben vagy később bevezetett modelleknél. A régebbi modellek gyakrabban kapnak olajcserét:&#10;2000 és 2009 között: %s&#10;1980 és 1999 között: %s&#10;1960 és 1979 között: %s&#10;1960 előtt: %s"/>
         <text name="rms_machineLife_label" text="Egy gép élettartama"/>
         <text name="rms_machineLife_tooltip" text="Meghatározza, hány üzemóra után éri el egy gép állapota a 0%-ot; minél közelebb jár hozzá, annál kevésbé megbízható, és annál jobban csökken az értéke. A gumik és a lánctalpak élettartama ezzel arányos. A változás onnantól érvényes: a gépek megtartják állapotukat, csak az értéküket számolja újra."/>
         <text name="rms_tyreWearEnabled_label" text="Gumik és lánctalpak kopása"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Folyadékos kanna"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolaj, minden géphez, AdBlue-val és részecskeszűrővel is"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Motorolaj, AdBlue és részecskeszűrő nélküli gépekhez"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Motorolaj, AdBlue és részecskeszűrő nélküli gépekhez, -10 °C alatt kerülendő"/>
         <text name="rms_fluid_function_utto" text="Hajtómű- és hidraulikaolaj kézi utántöltéshez"/>
         <text name="rms_fluid_function_coolant" text="Hűtőfolyadék kézi utántöltéshez"/>
         <text name="rms_fluid_function_adblue" text="AdBlue az AdBlue-tartállyal rendelkező gépekhez"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Mérések"/>
         <text name="rms_diagnostic_menu_maintenance" text="Karbantartási adatok"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="AdBlue vagy részecskeszűrő esetén %s motorolaj szükséges."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="-10 °C alatt 10W-40: a 15W-40 jobban koptatja a hideg motort."/>
         <text name="rms_diagnostic_connect" text="Csatlakoztatás"/>
         <text name="rms_diagnostic_disconnect" text="Leválasztás"/>
         <text name="rms_diagnostic_licence_expired" text="A licenc lejárt"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Válasszon különleges funkciót a listából, és kattintson a Csatlakoztatás gombra (Lehetőségek: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Kapacitás"/>
         <text name="rms_diagnostic_data_viscosity" text="Viszkozitás"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (-10 °C felett)"/>
         <text name="rms_diagnostic_data_quality" text="Minőség"/>
         <text name="rms_diagnostic_data_low_ash" text="Alacsony hamutartalmú (AdBlue vagy részecskeszűrő)"/>
         <text name="rms_diagnostic_data_product" text="Termék"/>

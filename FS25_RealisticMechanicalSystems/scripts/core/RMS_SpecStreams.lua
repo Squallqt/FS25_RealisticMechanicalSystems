@@ -253,6 +253,7 @@ local function writeWearState(spec, streamId)
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         streamWriteFloat32(streamId, spec[clock.progressKey])
     end
+    streamWriteFloat32(streamId, spec.engineOilAge)
     streamWriteString(streamId, RMS_Utils.numbersToText(spec.serviceCalendar))
     streamWriteUInt8(streamId, spec.warrantyPlan)
     streamWriteString(streamId, RMS_Utils.numbersToText(spec.partWarranty))
@@ -273,6 +274,7 @@ local function readWearState(spec, streamId)
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         spec[clock.progressKey] = streamReadFloat32(streamId)
     end
+    spec.engineOilAge = streamReadFloat32(streamId)
     spec.serviceCalendar = RMS_Utils.numbersFromText(streamReadString(streamId))
     spec.warrantyPlan = streamReadUInt8(streamId)
     spec.partWarranty = RMS_Utils.numbersFromText(streamReadString(streamId))

@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Detailed Log"/>
         <text name="rms_debugLog_tooltip" text="Sets whether the console receives the detailed RMS logs, to attach to a bug report, without opening the debug window."/>
         <text name="rms_serviceSpacing_label" text="Maintenance spacing"/>
-        <text name="rms_serviceSpacing_tooltip" text="Sets the hours between two engine oil changes on a model launched in 2010 or later, or of unknown year. An older model has its oil changed more often:&#10;2000 to 2009: %s&#10;1980 to 1999: %s&#10;1960 to 1979: %s&#10;Before 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Sets the hours between two engine oil changes on a model launched in 2010 or later. An older model has its oil changed more often:&#10;2000 to 2009: %s&#10;1980 to 1999: %s&#10;1960 to 1979: %s&#10;Before 1960: %s"/>
         <text name="rms_machineLife_label" text="Machine Service Life"/>
         <text name="rms_machineLife_tooltip" text="Sets the operating hours after which a machine's condition reaches 0%; the closer it gets, the less reliable it is and the lower its value. Tyres and tracks last in proportion. A change applies from then on: machines keep their condition, only their value is recalculated."/>
         <text name="rms_tyreWearEnabled_label" text="Tyre and Track Wear"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Fluid Container"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Engine oil, for every machine, AdBlue and particulate filter included"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Engine oil, for machines without AdBlue or particulate filter"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Engine oil, for machines without AdBlue or particulate filter, avoid below -10 °C"/>
         <text name="rms_fluid_function_utto" text="Transmission and hydraulic oil for manual top-up"/>
         <text name="rms_fluid_function_coolant" text="Coolant for manual top-up"/>
         <text name="rms_fluid_function_adblue" text="AdBlue for the AdBlue tank of machines that have one"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Measurements"/>
         <text name="rms_diagnostic_menu_maintenance" text="Maintenance Data"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="With AdBlue or a particulate filter, the engine needs %s oil."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Below -10 °C, 10W-40: a 15W-40 wears a cold engine more."/>
         <text name="rms_diagnostic_connect" text="Connect"/>
         <text name="rms_diagnostic_disconnect" text="Disconnect"/>
         <text name="rms_diagnostic_licence_expired" text="License expired"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Select a special function from the list and click on Connect (Options: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Capacity"/>
         <text name="rms_diagnostic_data_viscosity" text="Viscosity"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (above -10 °C)"/>
         <text name="rms_diagnostic_data_quality" text="Quality"/>
         <text name="rms_diagnostic_data_low_ash" text="Low ash (AdBlue or particulate filter)"/>
         <text name="rms_diagnostic_data_product" text="Product"/>

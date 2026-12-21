@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="詳細記錄"/>
         <text name="rms_debugLog_tooltip" text="設定是否向主控台輸出RMS的詳細記錄，可附在錯誤回報中，無需開啟除錯視窗。"/>
         <text name="rms_serviceSpacing_label" text="保養間隔"/>
-        <text name="rms_serviceSpacing_tooltip" text="設定2010年及以後推出或年份不明的車型兩次更換發動機機油之間的小時數。較舊的車型換油更頻繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
+        <text name="rms_serviceSpacing_tooltip" text="設定2010年及以後推出的車型兩次更換發動機機油之間的小時數。較舊的車型換油更頻繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
         <text name="rms_machineLife_label" text="一台機器的使用年限"/>
         <text name="rms_machineLife_tooltip" text="設定機器狀況降至0%所需的運作小時數；越接近此時數，機器越不可靠，價值也越低。輪胎和履帶的使用時間按相同比例變化。變更自此刻起生效：機器保持目前狀況，僅重新計算價值。"/>
         <text name="rms_tyreWearEnabled_label" text="輪胎和履帶磨損"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="油液容器"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="發動機機油，適用於所有機械，包括帶 AdBlue 和微粒過濾器的機械"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="發動機機油，適用於沒有 AdBlue 和微粒過濾器的機械"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="發動機機油，適用於沒有 AdBlue 和微粒過濾器的機械，-10 °C 以下避免使用"/>
         <text name="rms_fluid_function_utto" text="手動補充用變速箱與液壓油"/>
         <text name="rms_fluid_function_coolant" text="手動補充用冷卻液"/>
         <text name="rms_fluid_function_adblue" text="供配備AdBlue罐的機具使用的AdBlue"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="測量值"/>
         <text name="rms_diagnostic_menu_maintenance" text="保養數據"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="使用 AdBlue 或裝有微粒過濾器的發動機必須使用 %s 機油。"/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="-10 °C 以下用 10W-40：15W-40 對冷機磨損更大。"/>
         <text name="rms_diagnostic_connect" text="連接"/>
         <text name="rms_diagnostic_disconnect" text="中斷連接"/>
         <text name="rms_diagnostic_licence_expired" text="授權已過期"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="從清單中選擇特殊功能並點擊連接（選項：%d/%d）"/>
         <text name="rms_diagnostic_data_capacity" text="容量"/>
         <text name="rms_diagnostic_data_viscosity" text="黏度"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (-10 °C 以上)"/>
         <text name="rms_diagnostic_data_quality" text="品質"/>
         <text name="rms_diagnostic_data_low_ash" text="低灰分（AdBlue 或微粒過濾器）"/>
         <text name="rms_diagnostic_data_product" text="產品"/>

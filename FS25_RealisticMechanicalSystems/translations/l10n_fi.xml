@@ -68,7 +68,7 @@
         <text name="rms_debugLog_label" text="Tarkka loki"/>
         <text name="rms_debugLog_tooltip" text="Määrittää, saako konsoli RMS:n tarkat lokitiedot virheraporttiin liitettäviksi avaamatta virheenkorjausikkunaa."/>
         <text name="rms_serviceSpacing_label" text="Huoltojen väli"/>
-        <text name="rms_serviceSpacing_tooltip" text="Määrittää tunnit kahden moottoriöljynvaihdon välillä vuonna 2010 tai myöhemmin julkaistussa mallissa tai mallissa, jonka vuosi on tuntematon. Vanhempi malli tarvitsee öljynvaihdon useammin:&#10;2000–2009: %s&#10;1980–1999: %s&#10;1960–1979: %s&#10;Ennen vuotta 1960: %s"/>
+        <text name="rms_serviceSpacing_tooltip" text="Määrittää tunnit kahden moottoriöljynvaihdon välillä vuonna 2010 tai myöhemmin julkaistussa mallissa. Vanhempi malli tarvitsee öljynvaihdon useammin:&#10;2000–2009: %s&#10;1980–1999: %s&#10;1960–1979: %s&#10;Ennen vuotta 1960: %s"/>
         <text name="rms_machineLife_label" text="Koneen kestoikä"/>
         <text name="rms_machineLife_tooltip" text="Määrittää käyttötunnit, joiden jälkeen koneen kunto saavuttaa 0 %; mitä lähemmäs niitä tullaan, sitä epäluotettavampi kone on ja sitä enemmän sen arvo laskee. Renkaat ja telat kestävät samassa suhteessa. Muutos koskee tulevaa: koneiden kunto säilyy, vain arvo lasketaan uudelleen."/>
         <text name="rms_tyreWearEnabled_label" text="Renkaiden ja telojen kuluminen"/>
@@ -682,7 +682,7 @@
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Nestekanisteri"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Moottoriöljy, kaikkiin koneisiin, myös AdBlue- ja hiukkassuodatinkoneisiin"/>
-        <text name="rms_fluid_function_engine_oil_standard" text="Moottoriöljy, koneisiin ilman AdBluea tai hiukkassuodatinta"/>
+        <text name="rms_fluid_function_engine_oil_standard" text="Moottoriöljy, koneisiin ilman AdBluea tai hiukkassuodatinta, vältettävä alle -10 °C:ssa"/>
         <text name="rms_fluid_function_utto" text="Vaihteisto- ja hydrauliöljy käsin tehtävään täydennykseen"/>
         <text name="rms_fluid_function_coolant" text="Jäähdytysneste käsin tehtävään täydennykseen"/>
         <text name="rms_fluid_function_adblue" text="AdBlue koneiden AdBlue-säiliöön"/>
@@ -1046,6 +1046,7 @@
         <text name="rms_diagnostic_menu_measurements" text="Mittaukset"/>
         <text name="rms_diagnostic_menu_maintenance" text="Huoltotiedot"/>
         <text name="rms_diagnostic_maintenance_oil_grade" text="AdBluen tai hiukkassuodattimen kanssa tarvitaan %s-moottoriöljyä."/>
+        <text name="rms_diagnostic_maintenance_oil_cold" text="Alle -10 °C:ssa 10W-40: 15W-40 kuluttaa kylmää moottoria enemmän."/>
         <text name="rms_diagnostic_connect" text="Yhdistä"/>
         <text name="rms_diagnostic_disconnect" text="Katkaise"/>
         <text name="rms_diagnostic_licence_expired" text="Lisenssi vanhentunut"/>
@@ -1147,6 +1148,7 @@
         <text name="rms_diagnostic_special_hint" text="Valitse erikoistoiminto luettelosta ja napsauta Yhdistä (Vaihtoehdot: %d/%d)"/>
         <text name="rms_diagnostic_data_capacity" text="Tilavuus"/>
         <text name="rms_diagnostic_data_viscosity" text="Viskositeetti"/>
+        <text name="rms_diagnostic_data_viscosity_cold" text="%s (yli -10 °C:ssa)"/>
         <text name="rms_diagnostic_data_quality" text="Laatu"/>
         <text name="rms_diagnostic_data_low_ash" text="Vähätuhkainen (AdBlue tai hiukkassuodatin)"/>
         <text name="rms_diagnostic_data_product" text="Tuote"/>
