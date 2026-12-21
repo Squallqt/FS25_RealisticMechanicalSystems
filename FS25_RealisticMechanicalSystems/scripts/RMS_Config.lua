@@ -57,10 +57,10 @@ RMS_Config = {
             ENGINE_TO_DRAWBAR = 0.648,
             ROTOR = { EMPTY = 2.65, PER_SPEED = 2.66 }, -- kW per m, per m and m/s
             WIDTH_POWER = { mower = 5.0, tedder = 1.5, windrower = 2.0, mulcher = 10 }, -- kW per m
-            SQUARE_BALER = { BASE = 4, PER_TON = 1.3, STRAW_MULTIPLIER = 1.2, PEAK_SHARE = 0.2704, DECAY = 0.277, PERIOD = 1304 },
+            SQUARE_BALER = { BASE = 4, PER_TON = 1.3, FULL_RATE = 65.5, STRAW_MULTIPLIER = 1.2, PEAK_SHARE = 0.2704, DECAY = 0.277, PERIOD = 1304 },
             ROUND_BALER = { EMPTY = 5, START = 20, FULL = { GRASS_WINDROW = 45, DRYGRASS_WINDROW = 35, STRAW = 40 } }, -- kW
             INTAKE_WINDOW = 2000, -- ms
-            FORAGE_WAGON = { EMPTY = 3.4, BASE = 17.2, PER_DRY_TON = 4.0, UNLOADING = 18.8 },
+            FORAGE_WAGON = { EMPTY = 3.4, BASE = 17.2, FULL = 218, SHOP_POWER = 230, UNLOADING = 18.8 },
             DRY_MATTER = { GRASS_WINDROW = 0.35, DRYGRASS_WINDROW = 0.86, STRAW = 0.86 },
             MIXER = { EMPTY = 12.8, PER_TON = 7.5 },
             SPREADER_PER_KG_MIN = 0.0312,

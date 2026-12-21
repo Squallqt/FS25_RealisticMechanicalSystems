@@ -53,6 +53,12 @@ function RMS_ToolPower:onLoad(savegame)
             or RMS_Drivetrain.getIsInCategories(self, SPRAYER_CATEGORIES) and "liquid"
             or RMS_Drivetrain.getIsInCategories(self, MANURE_SPREADER_CATEGORIES) and "manure" or nil
     end
+    if self.spec_forageWagon ~= nil then
+        local C = RMS_Config.MACHINE.TOOL_POWER
+        spec.fullIntake = self.spec_forageWagon.maxPickupLitersPerSecond
+            * g_fillTypeManager:getFillTypeByIndex(FillType.GRASS_WINDROW).massPerLiter * C.DRY_MATTER.GRASS_WINDROW
+        spec.wagonSize = spec.shopPowerHp ~= nil and spec.shopPowerHp > 0 and spec.shopPowerHp / C.FORAGE_WAGON.SHOP_POWER or 1
+    end
 end
 
 ---Returns the soil family of the tool's draft, nil when the game's draft stays
@@ -163,7 +169,7 @@ local function getBaleMassPerLiter(xmlFilename, fillTypeIndex)
     return baleMassPerLiter[key]
 end
 
----Returns the power of a baler, by ram stroke or by chamber filling
+---Returns the power of a baler, by ram stroke up to a full rate or by chamber filling
 -- @param table vehicle vehicle
 -- @return float? power power (kW), nil for a crop without a figure
 local function getBalerPower(vehicle)
@@ -204,17 +210,18 @@ local function getBalerPower(vehicle)
     end
     local rate = getIntakeRate(vehicle, baler.fillUnitIndex, math.max(C.INTAKE_WINDOW, 2 * stroke.period))
     local tonsPerHour = rate * getBaleMassPerLiter(baler.currentBaleXMLFilename, spec.lastFillTypeIndex or FillType.UNKNOWN) * 3600
-    local average = (S.BASE + S.PER_TON * tonsPerHour) * (fillTypeName == "STRAW" and S.STRAW_MULTIPLIER or 1)
+    local average = (S.BASE + S.PER_TON * math.min(tonsPerHour, S.FULL_RATE)) * (fillTypeName == "STRAW" and S.STRAW_MULTIPLIER or 1)
     return average / S.PEAK_SHARE * math.exp(-(g_time - stroke.startTime) / (S.DECAY * stroke.period))
 end
 
----Returns the power of a forage wagon by the dry matter it takes in, or of its unloading
+---Returns the power of a forage wagon by its share of a full intake of grass and its size, or of its unloading
 -- @param table vehicle vehicle
 -- @return float? power power (kW), nil for a crop without a figure
 local function getForageWagonPower(vehicle)
-    local F = RMS_Config.MACHINE.TOOL_POWER.FORAGE_WAGON
+    local C = RMS_Config.MACHINE.TOOL_POWER
+    local F = C.FORAGE_WAGON
     local forageWagon = vehicle.spec_forageWagon
-    local rate = getIntakeRate(vehicle, forageWagon.fillUnitIndex, RMS_Config.MACHINE.TOOL_POWER.INTAKE_WINDOW)
+    local rate = getIntakeRate(vehicle, forageWagon.fillUnitIndex, C.INTAKE_WINDOW)
     if vehicle.getDischargeState ~= nil and vehicle:getDischargeState() ~= Dischargeable.DISCHARGE_STATE_OFF then
         return F.UNLOADING
     elseif rate <= 0 then
@@ -224,11 +231,14 @@ local function getForageWagonPower(vehicle)
     if fillTypeIndex == FillType.UNKNOWN then
         fillTypeIndex = vehicle:getFillUnitFillType(forageWagon.fillUnitIndex)
     end
-    local dryMatter = RMS_Config.MACHINE.TOOL_POWER.DRY_MATTER[g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)]
+    local dryMatter = C.DRY_MATTER[g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)]
     if dryMatter == nil then
         return nil
     end
-    return F.BASE + F.PER_DRY_TON * rate * g_fillTypeManager:getFillTypeByIndex(fillTypeIndex).massPerLiter * dryMatter * 3600
+    local intake = rate * g_fillTypeManager:getFillTypeByIndex(fillTypeIndex).massPerLiter * dryMatter
+    local spec = vehicle.spec_rmsToolPower
+    -- the pickup of the game has no limit, only the power stops at a full intake
+    return (F.BASE + (F.FULL - F.BASE) * math.min(intake / spec.fullIntake, 1)) * spec.wagonSize
 end
 
 ---Returns the power of a spreader or sprayer by what it spreads
