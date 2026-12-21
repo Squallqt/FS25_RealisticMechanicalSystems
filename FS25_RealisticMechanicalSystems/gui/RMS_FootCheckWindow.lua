@@ -747,12 +747,24 @@ function RMS_FootCheckWindow:onDrawTyres(element)
     RMS_TyrePanel.drawAxles(element.absPosition[1], element.absPosition[2], element.absSize[1], element.absSize[2], self.tyreView, self.axles)
 end
 
+---Returns the area an element is cut to when drawn, by the lists and frames around it
+-- @param table? element gui element
+-- @return float? clipX1 left (screen), nil when nothing cuts
+-- @return float? clipY1 bottom (screen)
+-- @return float? clipX2 right (screen)
+-- @return float? clipY2 top (screen)
+local function getClipArea(element)
+    if element ~= nil then
+        return element:getClipArea(getClipArea(element.parent))
+    end
+end
+
 ---
 function RMS_FootCheckWindow:onDrawGreasingSegments(element)
     local greasing = element.rmsGreasing
     local gap = RMS_Utils.getSegmentGap(greasing.total, self.isTool and TOOL_GAP or MACHINE_GAP)
     RMS_Utils.drawSegments(element.absPosition[1], element.absPosition[2], element.absSize[1], element.absSize[2], greasing.total,
-        greasing.greased, RMS_Utils.COLOR.HIGHLIGHT, element.rmsRestColor, gap * g_pixelSizeScaledX)
+        greasing.greased, RMS_Utils.COLOR.HIGHLIGHT, element.rmsRestColor, gap * g_pixelSizeScaledX, getClipArea(element))
 end
 
 ---

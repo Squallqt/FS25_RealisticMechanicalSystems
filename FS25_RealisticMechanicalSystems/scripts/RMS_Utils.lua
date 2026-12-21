@@ -1023,8 +1023,13 @@ end
 -- @param float y bottom (screen)
 -- @param float height height (screen)
 -- @param table color rgba color
-local function fillPixels(left, width, y, height, color)
-    drawFilledRect(left * g_pixelSizeX, y, width * g_pixelSizeX, height, color[1], color[2], color[3], color[4] or 1)
+-- @param float? clipX1 left of the area drawn in (screen), nil for the whole screen
+-- @param float? clipY1 bottom of the area drawn in (screen)
+-- @param float? clipX2 right of the area drawn in (screen)
+-- @param float? clipY2 top of the area drawn in (screen)
+local function fillPixels(left, width, y, height, color, clipX1, clipY1, clipX2, clipY2)
+    drawFilledRect(left * g_pixelSizeX, y, width * g_pixelSizeX, height, color[1], color[2], color[3], color[4] or 1,
+        clipX1, clipY1, clipX2, clipY2)
 end
 
 ---Draws a row of segments on whole pixels, the first ones lit
@@ -1037,26 +1042,30 @@ end
 -- @param table litColor rgba color of the lit segments
 -- @param table restColor rgba color of the others
 -- @param float gap gap between segments (screen)
+-- @param float? clipX1 left of the area drawn in (screen), nil for the whole screen
+-- @param float? clipY1 bottom of the area drawn in (screen)
+-- @param float? clipX2 right of the area drawn in (screen)
+-- @param float? clipY2 top of the area drawn in (screen)
 -- @return float? x of the first unlit segment, nil on a bar too dense to split
 -- @return float? y bottom of the segment (screen)
 -- @return float? width width of the segment (screen)
 -- @return float? height height of the segment (screen)
-function RMS_Utils.drawSegments(x, y, width, height, count, lit, litColor, restColor, gap)
+function RMS_Utils.drawSegments(x, y, width, height, count, lit, litColor, restColor, gap, clipX1, clipY1, clipX2, clipY2)
     local left, total = math.floor(x / g_pixelSizeX + 0.5), math.floor(width / g_pixelSizeX + 0.5)
     y, height = math.floor(y / g_pixelSizeY + 0.5) * g_pixelSizeY, math.floor(height / g_pixelSizeY + 0.5) * g_pixelSizeY
     local gapPixels = math.floor(gap / g_pixelSizeX + 0.5)
     local segment = math.floor((total - gapPixels * (count - 1)) / count)
     if gapPixels == 0 or segment < 2 then
         local litWidth = math.floor(total * lit / count + 0.5)
-        fillPixels(left, litWidth, y, height, litColor)
-        fillPixels(left + litWidth, total - litWidth, y, height, restColor)
+        fillPixels(left, litWidth, y, height, litColor, clipX1, clipY1, clipX2, clipY2)
+        fillPixels(left + litWidth, total - litWidth, y, height, restColor, clipX1, clipY1, clipX2, clipY2)
         return
     end
 
     local extra, position, nextX, nextWidth = total - segment * count - gapPixels * (count - 1), left, nil, nil
     for index = 1, count do
         local segmentWidth = segment + (index <= extra and 1 or 0)
-        fillPixels(position, segmentWidth, y, height, index <= lit and litColor or restColor)
+        fillPixels(position, segmentWidth, y, height, index <= lit and litColor or restColor, clipX1, clipY1, clipX2, clipY2)
         if index == lit + 1 then
             nextX, nextWidth = position * g_pixelSizeX, segmentWidth * g_pixelSizeX
         end
