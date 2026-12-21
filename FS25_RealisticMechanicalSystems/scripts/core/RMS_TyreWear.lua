@@ -797,6 +797,26 @@ local function setGripShare(entry, share)
     entry.wheel.physics.isFrictionDirty = true
 end
 
+---Has Variable Tire Pressure squash a wheel again, from its new radius
+-- @param table vehicle vehicle
+-- @param table physics physics of the wheel
+local function setPressureBaseRadius(vehicle, physics)
+    local pressure = vehicle.spec_variableTirePressure
+    if pressure == nil then
+        return
+    end
+    local groups = pressure._vtpTractorGroups or {}
+    local front, rear = groups.front or {}, groups.rear or {}
+    for _, list in ipairs({ pressure._wheelPhys or {}, front.wheelPhys or {}, rear.wheelPhys or {} }) do
+        for _, item in ipairs(list) do
+            if item.physics == physics then
+                item.r0 = physics.radiusOriginal
+            end
+        end
+    end
+    pressure._lastPhysicsDeltaW = nil
+end
+
 ---Lowers the radius of a wheel by the tread gone, past a step
 -- @param table entry wheel entry
 -- @param float lostHeight tread gone (mm)
@@ -804,10 +824,13 @@ local function setLostHeight(entry, lostHeight)
     if math.abs(entry.lostHeight - lostHeight) < RADIUS_STEP and (lostHeight > 0 or entry.lostHeight == 0) then
         return
     end
+    local drop = (lostHeight - entry.lostHeight) / 1000 -- m
     entry.lostHeight = lostHeight
     local physics = entry.wheel.physics
-    physics.radius = physics.radiusOriginal - lostHeight / 1000
+    physics.radiusOriginal = physics.radiusOriginal - drop
+    physics.radius = physics.radius - drop
     physics.isPositionDirty = true
+    setPressureBaseRadius(entry.wheel.vehicle, physics)
 end
 
 ---Gives the tyres and tracks the radius, the grip and the look of their wear, those of new ones on a vehicle left out

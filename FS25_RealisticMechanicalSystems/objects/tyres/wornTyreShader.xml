@@ -1075,7 +1075,7 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
     #endif
     {   // with motion blur support
         #if defined( TIRE_PRESSURE_DEFORMATION )
-            return getTirePressureDeformation(instance,getWornPosition(In.position.xyz,In.normal.xyz,object),object.morphPos);
+            return getTirePressureDeformation(instance,In.position.xyz,object.morphPos)+getWornPosition(In.position.xyz,In.normal.xyz,object)-In.position.xyz;
         #endif
         #if defined( MOTION_PATH ) || defined( MOTION_PATH_RUBBER ) || defined( VERTEX_ROTATE )
             return getMotionPathPos(In, object, In.gPosition, In.gOrient);
@@ -1123,7 +1123,7 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
     #endif
     {   // with motion blur support
         #if defined( TIRE_PRESSURE_DEFORMATION )
-            return getTirePressureDeformation(instance,getWornPosition(In.position.xyz,In.normal.xyz,object),object.prevMorphPos);
+            return getTirePressureDeformation(instance,In.position.xyz,object.prevMorphPos)+getWornPosition(In.position.xyz,In.normal.xyz,object)-In.position.xyz;
         #endif
         #if defined( MOTION_PATH ) || defined( MOTION_PATH_RUBBER ) || defined( VERTEX_ROTATE )
             return getMotionPathPos(In, object, In.gPrevPosition, In.gPrevOrient);
