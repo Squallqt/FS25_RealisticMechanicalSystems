@@ -1854,7 +1854,12 @@ function RealisticMechanicalSystems:runRoundStep(dt)
     end
 
     RealisticMechanicalSystems.markSyncGroupsDirty(self, spec)
-    RealisticMechanicalSystems.updateResalePrice(self)
+    -- priced when asked, sent to the other players on an interval
+    spec.resaleSyncTimer = spec.resaleSyncTimer - dt
+    if RMS_Main.getIsWorkshopShowing(self) or g_currentMission.missionDynamicInfo.isMultiplayer and spec.resaleSyncTimer <= 0 then
+        spec.resaleSyncTimer = RMS_Config.RESALE_SYNC_MS
+        RealisticMechanicalSystems.updateResalePrice(self)
+    end
 end
 
 ---Replaces the game's damage with the RMS condition

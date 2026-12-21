@@ -375,6 +375,10 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
         -- a first receiver resets the last state sent
         spec.rmsLastSync = nil
     end
+    -- the price joins the first stream, the players already here told once it moved
+    if not spec.isUntracked then
+        RealisticMechanicalSystems.updateResalePrice(self)
+    end
     spec.rmsPendingByConnection[connection] = 0
 
     if streamWriteBool(streamId, spec.playerExclusion ~= nil) then
@@ -441,7 +445,7 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     streamWriteBool(streamId, spec.fuelReading.isForcedRegeneration)
 
     -- resale price
-    writeResalePrice(streamId, RMS_Utils.getMarketValue(self))
+    writeResalePrice(streamId, spec.networkResaleValue)
 
     -- the game sends its odometer only with a cruise control
     streamWriteFloat32(streamId, (RMS_Utils.getOdometerKilometers(self) or 0) - spec.tripStartKilometers)

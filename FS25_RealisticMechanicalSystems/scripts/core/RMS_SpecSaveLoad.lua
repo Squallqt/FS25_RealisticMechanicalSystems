@@ -718,6 +718,7 @@ function RealisticMechanicalSystems:onLoad(savegame)
 
     if self.isServer then
         spec.faultMemoryTimer = 0
+        spec.resaleSyncTimer = 0
         spec.rmsDirtyFlag = self:getNextDirtyFlag()
         spec.rmsPendingByConnection = {}
     end

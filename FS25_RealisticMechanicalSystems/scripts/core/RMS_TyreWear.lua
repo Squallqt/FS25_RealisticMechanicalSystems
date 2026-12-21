@@ -40,6 +40,13 @@ end
 ---
 function RMS_TyreWear.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getSellPrice", RMS_TyreWear.getSellPrice)
+    SpecializationUtil.registerOverwrittenFunction(vehicleType, "periodChanged", RMS_TyreWear.periodChanged)
+end
+
+---
+function RMS_TyreWear.periodChanged(vehicle, superFunc)
+    superFunc(vehicle)
+    RMS_TyreWear.refresh(vehicle)
 end
 
 ---

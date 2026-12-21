@@ -396,19 +396,27 @@ function RMS_Main.onWorkshopButton(screenInstance)
     RMS_WorkshopWindow.show(screenInstance.vehicle, RMS_Main.getWorkshopType(screenInstance))
 end
 
----Prepares the workshop screen of the game as it opens
--- @param table screen screen opened
+---
 function RMS_Main.onScreenOpen(screen)
     if screen:isa(WorkshopScreen) then
+        RMS_Main.workshopScreen = screen
         RMS_Main.subscribeWorkshopMessages(screen)
         RMS_TyreWorkshop.onScreenOpen(screen)
     end
 end
 
----Releases what the workshop screen of the game held once it closes
--- @param table screen screen closed
+---Tells whether the workshop screen of the game lists a vehicle
+-- @param table vehicle vehicle
+-- @return boolean isListed true while its list holds it
+function RMS_Main.getIsWorkshopShowing(vehicle)
+    local screen = RMS_Main.workshopScreen
+    return screen ~= nil and table.hasElement(screen.vehicles, vehicle)
+end
+
+---
 function RMS_Main.onScreenClose(screen)
     if screen:isa(WorkshopScreen) then
+        RMS_Main.workshopScreen = nil
         g_messageCenter:unsubscribe(MessageType.RMS_VEHICLE_RESALE_CHANGED, screen)
         g_messageCenter:unsubscribe(MessageType.RMS_VEHICLE_SERVICE_CHANGED, screen)
         RMS_TyreWorkshop.onScreenClose(screen)
@@ -1107,8 +1115,6 @@ end
 ---
 function RMS_Main:onHourChanged()
     self:forceWorkshopUpdate()
-    -- rubber cracks by its age
-    RMS_TyreWear.refreshAll()
     if not g_currentMission:getIsServer() then
         return
     end
