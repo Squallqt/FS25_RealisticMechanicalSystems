@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Folyik a motorolaj, és a szintje gyorsan csökken."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Ömlik a motorolaj, és a szintje zuhan."/>
         <text name="rms_fault_engine_stalled_message" text="A motor lefulladt"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="A motor kicsit erőtlenebb, és enyhén feketén füstöl. Teljes terhelésnél kigyullad a motorjelző lámpa."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="A motor kicsit erőtlenebb, és enyhén feketén füstöl."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="A motor érezhetően erőtlenebb, többet fogyaszt, és feketén füstöl."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="A motor elveszíti ereje harmadát, többet fogyaszt, és erősen, feketén füstöl. Lassabban indul, és gyakran lefullad."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="A motor leáll, és többé nem indul be, pedig az indítómotor forog."/>

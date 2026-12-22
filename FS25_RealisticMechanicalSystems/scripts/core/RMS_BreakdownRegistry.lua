@@ -662,13 +662,6 @@ local function getIsAtFullLoad(vehicle)
     return vehicle:getIsMotorStarted() and RMS_Utils.getEngineLoadShare(vehicle) > 0.95
 end
 
----Tells whether the engine runs below half load
--- @param table vehicle vehicle
--- @return boolean isBelowHalf true at half load or less
-local function getIsBelowHalfLoad(vehicle)
-    return vehicle:getIsMotorStarted() and RMS_Utils.getEngineLoadShare(vehicle) <= 0.5
-end
-
 ---Tells whether the engine burns a fill type
 -- @param table vehicle vehicle
 -- @param string fillTypeName fill type name
@@ -1139,7 +1132,7 @@ defineFault("ECU_BREAKDOWN", {
         causes = { primary = { "ohf" }, secondary = { "vf" } }, component = "SOLID_STATE_CONTROLLER", seenBy = "measure"
 }, {
     { { "ENGINE_TORQUE_CHANGE", -0.09 }, { "EXHAUST_SOOT", 0.25 },
-        lamps = { { db.ENGINE, color.WARNING, getIsAtFullLoad, getIsBelowHalfLoad } } },
+        lamps = { { db.ENGINE, color.WARNING } } },
     { { "ENGINE_TORQUE_CHANGE", -0.22 }, { "FUEL_CONSUMPTION_CHANGE", 0.09 }, { "EXHAUST_SOOT", 0.45 },
         lamps = { { db.ENGINE, color.WARNING } } },
     { { "ENGINE_TORQUE_CHANGE", -0.33 }, { "FUEL_CONSUMPTION_CHANGE", 0.25 }, { "ENGINE_STALLS_ODDS", 10.0 },

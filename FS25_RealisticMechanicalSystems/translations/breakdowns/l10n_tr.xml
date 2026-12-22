@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Motor yağı akıyor ve seviyesi hızla düşüyor."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Motor yağı fışkırıyor ve seviyesi hızla çöküyor."/>
         <text name="rms_fault_engine_stalled_message" text="Motor durdu"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorun gücü biraz eksik ve hafif siyah duman atıyor. Tam yükte motor lambası yanıyor."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorun gücü biraz eksik ve hafif siyah duman atıyor."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motorun gücü belirgin şekilde eksik, daha çok yakıt harcıyor ve siyah duman atıyor."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Motor gücünün üçte birini kaybediyor, daha çok yakıt harcıyor ve yoğun siyah duman atıyor. Daha geç çalışıyor ve sık sık stop ediyor."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Marş motoru dönse de motor stop ediyor ve bir daha çalışmıyor."/>

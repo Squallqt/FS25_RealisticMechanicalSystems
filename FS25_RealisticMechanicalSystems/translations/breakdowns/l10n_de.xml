@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Motoröl läuft aus und sein Stand sinkt schnell."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Das Motoröl strömt heraus und sein Stand fällt rapide."/>
         <text name="rms_fault_engine_stalled_message" text="Motor abgewürgt"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Der Motor hat etwas weniger Leistung und raucht leicht schwarz. Bei Volllast geht die Motorleuchte an."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Der Motor hat etwas weniger Leistung und raucht leicht schwarz."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Der Motor hat deutlich weniger Leistung, verbraucht mehr und raucht schwarz."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Der Motor verliert ein Drittel seiner Leistung, verbraucht mehr und raucht sehr schwarz. Er springt langsamer an und geht oft aus."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Der Motor geht aus und springt nicht mehr an, obwohl der Starter dreht."/>

@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="O óleo do motor escorre e o nível baixa rápido."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="O óleo do motor sai em força e o nível despenca."/>
         <text name="rms_fault_engine_stalled_message" text="Motor apagou"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="O motor tem um pouco menos de potência e solta um pouco de fumaça preta. A luz do motor acende em plena carga."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="O motor tem um pouco menos de potência e solta um pouco de fumaça preta."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="O motor tem claramente menos potência, consome mais e solta fumaça preta."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="O motor perde um terço da potência, consome mais e solta fumaça muito preta. Pega mais devagar e apaga muitas vezes."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="O motor para e não volta a pegar, mesmo que o motor de partida gire."/>

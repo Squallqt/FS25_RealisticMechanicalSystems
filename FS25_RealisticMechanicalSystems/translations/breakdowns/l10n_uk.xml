@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Моторна олива тече, її рівень швидко падає."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Моторна олива ллється потоком, її рівень стрімко падає."/>
         <text name="rms_fault_engine_stalled_message" text="Двигун заглох"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Двигуну трохи бракує потужності, і він злегка димить чорним. За повного навантаження засвічується індикатор двигуна."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Двигуну трохи бракує потужності, і він злегка димить чорним."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Двигуну помітно бракує потужності, він витрачає більше палива й димить чорним."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Двигун втрачає третину потужності, витрачає більше палива й сильно димить чорним. Він заводиться повільніше й часто глухне."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Двигун глухне й більше не заводиться, хоча стартер крутить."/>

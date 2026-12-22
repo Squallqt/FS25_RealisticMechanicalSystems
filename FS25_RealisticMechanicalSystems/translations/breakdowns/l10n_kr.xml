@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="엔진 오일이 흘러나오고 빨리 줄어듭니다."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="엔진 오일이 대량으로 새어 나오고 급격히 줄어듭니다."/>
         <text name="rms_fault_engine_stalled_message" text="엔진 정지됨"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="엔진 힘이 조금 모자라고 검은 연기가 조금 납니다. 전부하에서 엔진 경고등이 켜집니다."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="엔진 힘이 조금 모자라고 검은 연기가 조금 납니다."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="엔진 힘이 확연히 모자라고 연료를 더 소모하며 검은 연기가 납니다."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="엔진이 출력의 3분의 1을 잃고 연료를 더 소모하며 진한 검은 연기가 납니다. 시동이 느려지고 자주 꺼집니다."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="스타터는 돌아가지만 엔진이 꺼지고 다시 시동이 걸리지 않습니다."/>

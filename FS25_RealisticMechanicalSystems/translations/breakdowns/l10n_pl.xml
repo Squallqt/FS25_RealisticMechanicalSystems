@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Olej silnikowy cieknie, a jego poziom szybko spada."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Olej silnikowy leje się strumieniem, a jego poziom gwałtownie spada."/>
         <text name="rms_fault_engine_stalled_message" text="Silnik zgasł"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Silnik ma trochę mniej mocy i lekko dymi na czarno. Przy pełnym obciążeniu zapala się kontrolka silnika."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Silnik ma trochę mniej mocy i lekko dymi na czarno."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Silnik ma wyraźnie mniej mocy, pali więcej i dymi na czarno."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Silnik traci jedną trzecią mocy, pali więcej i mocno dymi na czarno. Wolniej się uruchamia i często gaśnie."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Silnik gaśnie i już się nie uruchamia, choć rozrusznik się obraca."/>

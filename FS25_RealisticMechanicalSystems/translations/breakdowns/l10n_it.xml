@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="L'olio motore cola e il suo livello cala in fretta."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="L'olio motore fuoriesce in massa e il suo livello crolla."/>
         <text name="rms_fault_engine_stalled_message" text="Motore in stallo"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Il motore manca un po' di potenza e fa un leggero fumo nero. La spia motore si accende a pieno carico."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Il motore manca un po' di potenza e fa un leggero fumo nero."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Il motore manca nettamente di potenza, consuma di più e fa fumo nero."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Il motore perde un terzo della potenza, consuma di più e fa fumo molto nero. Si avvia più lentamente e si spegne spesso."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Il motore si ferma e non riparte più, anche se il motorino di avviamento gira."/>

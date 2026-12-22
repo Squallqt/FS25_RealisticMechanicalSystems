@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Oli mesin mengalir dan levelnya turun cepat."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Oli mesin menyembur keluar dan levelnya anjlok."/>
         <text name="rms_fault_engine_stalled_message" text="Mesin mati"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Mesin sedikit kurang bertenaga dan sedikit berasap hitam. Lampu mesin menyala saat beban penuh."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Mesin sedikit kurang bertenaga dan sedikit berasap hitam."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Mesin jelas kurang bertenaga, lebih boros, dan berasap hitam."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Mesin kehilangan sepertiga dayanya, lebih boros, dan berasap hitam pekat. Mesin lebih lambat menyala dan sering mati."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Mesin mati dan tidak bisa menyala lagi, meskipun starter berputar."/>

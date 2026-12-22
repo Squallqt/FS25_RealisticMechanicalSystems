@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorový olej teče a jeho hladina rychle klesá."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Motorový olej teče proudem a jeho hladina prudce klesá."/>
         <text name="rms_fault_engine_stalled_message" text="Motor zhasl"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motor má o něco menší výkon a lehce černě kouří. Při plném zatížení se rozsvítí kontrolka motoru."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motor má o něco menší výkon a lehce černě kouří."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motor má zřetelně menší výkon, bere víc a černě kouří."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Motor ztrácí třetinu výkonu, bere víc a hodně černě kouří. Startuje pomaleji a často zhasne."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Motor se zastaví a už nenastartuje, i když se startér točí."/>

@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Engine oil runs out and its level drops quickly."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Engine oil pours out and its level plummets."/>
         <text name="rms_fault_engine_stalled_message" text="Engine stalled"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="The engine is slightly down on power and smokes slightly black. The engine lamp comes on at full load."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="The engine is slightly down on power and smokes slightly black."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="The engine clearly lacks power, burns more fuel and smokes black."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="The engine loses a third of its power, burns more fuel and smokes very black. It starts more slowly and often stalls."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="The engine stops and will not start again, even though the starter turns."/>

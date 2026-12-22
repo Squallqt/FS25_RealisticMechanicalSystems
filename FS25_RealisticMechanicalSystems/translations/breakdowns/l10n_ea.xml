@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="El aceite de motor se sale y su nivel baja rápido."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="El aceite de motor sale a chorro y su nivel se desploma."/>
         <text name="rms_fault_engine_stalled_message" text="Motor calado"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Al motor le falta un poco de potencia y echa algo de humo negro. El testigo del motor se enciende a plena carga."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Al motor le falta un poco de potencia y echa algo de humo negro."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Al motor le falta claramente potencia, consume más y echa humo negro."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="El motor pierde un tercio de su potencia, consume más y echa un humo muy negro. Arranca más despacio y se cala a menudo."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="El motor se para y no vuelve a arrancar, aunque el motor de arranque gire."/>

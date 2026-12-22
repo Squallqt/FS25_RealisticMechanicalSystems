@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="エンジンオイルが流れ出し、早く減ります。"/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="エンジンオイルが大量に噴き出し、一気に減ります。"/>
         <text name="rms_fault_engine_stalled_message" text="エンスト"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="エンジンの力が少し足りず、少し黒煙が出ます。全負荷でエンジン警告灯が点灯します。"/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="エンジンの力が少し足りず、少し黒煙が出ます。"/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="エンジンの力がはっきり足りず、燃料を多く使い、黒煙が出ます。"/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="エンジンが出力の3分の1を失い、燃料を多く使い、濃い黒煙が出ます。始動が遅くなり、たびたびエンストします。"/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="スターターは回っても、エンジンが止まり、再始動できません。"/>

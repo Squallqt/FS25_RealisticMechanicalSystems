@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Dầu động cơ chảy ra và mức dầu giảm nhanh."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Dầu động cơ phun ồ ạt ra ngoài và mức dầu tụt mạnh."/>
         <text name="rms_fault_engine_stalled_message" text="Động cơ chết máy"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Động cơ hơi yếu và xả khói hơi đen. Đèn động cơ sáng khi đầy tải."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Động cơ hơi yếu và xả khói hơi đen."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Động cơ yếu rõ rệt, tốn nhiên liệu hơn và xả khói đen."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Động cơ mất một phần ba công suất, tốn nhiên liệu hơn và xả khói rất đen. Động cơ nổ chậm hơn và thường chết máy."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Động cơ chết máy và không nổ lại được, dù máy đề vẫn quay."/>

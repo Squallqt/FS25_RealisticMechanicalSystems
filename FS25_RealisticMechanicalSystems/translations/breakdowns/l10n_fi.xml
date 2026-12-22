@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Moottoriöljyä valuu, ja sen pinta laskee nopeasti."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Moottoriöljyä purkautuu runsaasti, ja sen pinta romahtaa."/>
         <text name="rms_fault_engine_stalled_message" text="Moottori sammunut"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Moottorista puuttuu hieman tehoa, ja se savuttaa hieman mustaa. Moottorin merkkivalo syttyy täydellä kuormalla."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Moottorista puuttuu hieman tehoa, ja se savuttaa hieman mustaa."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Moottorista puuttuu selvästi tehoa, se kuluttaa enemmän ja savuttaa mustaa."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Moottori menettää kolmanneksen tehostaan, kuluttaa enemmän ja savuttaa paljon mustaa. Se käynnistyy hitaammin ja sammuu usein."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Moottori sammuu eikä käynnisty enää, vaikka käynnistin pyörii."/>

@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="L'huile moteur coule et son niveau baisse vite."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="L'huile moteur s'échappe en masse et son niveau chute."/>
         <text name="rms_fault_engine_stalled_message" text="Moteur calé"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Le moteur manque un peu de puissance et fume légèrement noir. Le voyant moteur s'allume à pleine charge."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Le moteur manque un peu de puissance et fume légèrement noir."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Le moteur manque nettement de puissance, consomme plus et fume noir."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Le moteur perd un tiers de sa puissance, consomme plus et fume très noir. Il démarre moins vite et cale souvent."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Le moteur s'arrête et ne repart plus, même si le démarreur tourne."/>

@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorolie løber ud, og niveauet falder hurtigt."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Motorolien vælter ud, og niveauet styrtdykker."/>
         <text name="rms_fault_engine_stalled_message" text="Motoren gik i stå"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motoren har lidt mindre kraft og ryger lidt sort. Motorlampen tænder ved fuld belastning."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motoren har lidt mindre kraft og ryger lidt sort."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motoren mangler tydeligt kraft, bruger mere og ryger sort."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Motoren mister en tredjedel af kraften, bruger mere og ryger kraftigt sort. Den starter langsommere og går ofte i stå."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Motoren går i stå og starter ikke igen, selv om startmotoren drejer rundt."/>

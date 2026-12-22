@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Er loopt motorolie weg en het peil daalt snel."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="De motorolie stroomt weg en het peil keldert."/>
         <text name="rms_fault_engine_stalled_message" text="Motor afgeslagen"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="De motor heeft iets minder vermogen en rookt licht zwart. Het motorlampje gaat aan bij volle belasting."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="De motor heeft iets minder vermogen en rookt licht zwart."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="De motor heeft duidelijk minder vermogen, verbruikt meer en rookt zwart."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="De motor verliest een derde van zijn vermogen, verbruikt meer en rookt erg zwart. Hij start langzamer en slaat vaak af."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="De motor stopt en start niet meer, ook al draait de startmotor."/>

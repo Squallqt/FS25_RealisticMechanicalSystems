@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Motorolje renner ut, og nivået synker raskt."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Motoroljen fosser ut, og nivået stuper."/>
         <text name="rms_fault_engine_stalled_message" text="Motoren stoppet"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motoren har litt mindre kraft og ryker litt svart. Motorlampen tennes ved full belastning."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motoren har litt mindre kraft og ryker litt svart."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motoren mangler tydelig kraft, bruker mer og ryker svart."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Motoren mister en tredjedel av kraften, bruker mer og ryker kraftig svart. Den starter saktere og stopper ofte."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Motoren stopper og starter ikke igjen, selv om startmotoren går rundt."/>

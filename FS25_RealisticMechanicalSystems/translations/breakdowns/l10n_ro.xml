@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="Uleiul de motor curge, iar nivelul lui scade repede."/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="Uleiul de motor țâșnește, iar nivelul lui se prăbușește."/>
         <text name="rms_fault_engine_stalled_message" text="Motor oprit"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorul are puțin mai puțină putere și scoate puțin fum negru. Martorul motor se aprinde la sarcină plină."/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="Motorul are puțin mai puțină putere și scoate puțin fum negru."/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="Motorului îi lipsește clar putere, consumă mai mult și scoate fum negru."/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="Motorul pierde o treime din putere, consumă mai mult și scoate mult fum negru. Pornește mai încet și se oprește des."/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="Motorul se oprește și nu mai pornește, chiar dacă demarorul se învârte."/>

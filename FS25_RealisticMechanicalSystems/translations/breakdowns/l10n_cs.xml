@@ -282,7 +282,7 @@
         <text name="rms_fault_engine_oil_leak_stage3_description" text="机油流出，油位迅速下降。"/>
         <text name="rms_fault_engine_oil_leak_stage4_description" text="机油大量喷出，油位骤降。"/>
         <text name="rms_fault_engine_stalled_message" text="发动机停止运转"/>
-        <text name="rms_fault_ecu_breakdown_stage1_description" text="发动机动力略有不足，冒少量黑气。满负荷时发动机指示灯亮起。"/>
+        <text name="rms_fault_ecu_breakdown_stage1_description" text="发动机动力略有不足，冒少量黑气。"/>
         <text name="rms_fault_ecu_breakdown_stage2_description" text="发动机动力明显不足，更费油，冒黑气。"/>
         <text name="rms_fault_ecu_breakdown_stage3_description" text="发动机失去三分之一功率，更费油，冒浓黑气。启动变慢，经常停机。"/>
         <text name="rms_fault_ecu_breakdown_stage4_description" text="即使启动机在转，发动机也会停机，无法再次启动。"/>
