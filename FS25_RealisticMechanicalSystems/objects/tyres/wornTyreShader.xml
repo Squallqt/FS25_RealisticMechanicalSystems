@@ -58,6 +58,7 @@
         <Parameter name="wearLook"                    target="wearLook"                    type="float4" group="tyreWear"             defaultValue="0.0 0.0 0.3 0.0"      minValue="0.0 0.0 0.01 0.0"         maxValue="1.0 1.0 2.0 1.0"                      description="X - share of the wear taken on roads\nY - cracks of the rubber\nZ - half width of the tread (m)\nW - drop of the grooves at the edge of the tread (m)"/>
         <Parameter name="wearFlank"                   target="wearFlank"                   type="float4" group="tyreWear"             defaultValue="0.0 0.0 0.0 0.0"      minValue="0.0 0.0 0.0 0.0"          maxValue="1.0 1.0 2.0 2.0"                      description="X - half width of the shoulder where the tread ends (m), 0 without lugs on it\nY - half width of the sidewall where the lugs end (m)\nZ - radius where the tread ends (m)\nW - radius where the lugs end (m)"/>
         <Parameter name="wearFoot"                    target="wearFoot"                    type="float"  group="tyreWear"             defaultValue="0.0"                  minValue="-1.0"                     maxValue="2.0"                                  description="Radius of the foot of the lugs painted on the sidewall (m), 0 without any, negative for steel links"/>
+        <Parameter name="wearRim"                     target="wearRim"                     type="float"  group="tyreWear"             defaultValue="0.0"                  minValue="0.0"                      maxValue="2.0"                                  description="Radius of the rim (m)"/>
     </Parameters>
     <UvUsages>
         <UvUsage textureName="baseMap"         uvType="uv0" uvScale="1.0"/>
@@ -183,6 +184,7 @@
     float4 wearLook;
     float4 wearFlank;
     float  wearFoot;
+    float  wearRim;
 /*
     ssrParameters.X - ssrClearCoatThreshold
     ssrParameters.X - If the clear coat intensity at a pixel is above this threshold, this pixels clear coat data (instead of the base layer) is used for screen space reflections
@@ -1293,7 +1295,9 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
 #include "$data/shaders/sharedFunctions_fs.gsl"
 // Random value of a cell, the same at every frame
 float2 getWearNoise(float2 cell){
-    return frac(sin(float2(dot(cell, float2(127.1, 311.7)), dot(cell, float2(269.5, 183.3)))) * 43758.5453);
+    float3 scramble = frac(cell.xyx * float3(0.1031, 0.1030, 0.0973));
+    scramble += dot(scramble, scramble.yzx + 33.33);
+    return frac((scramble.xx + scramble.yz) * scramble.zy);
 }
 // Random values blended between cells, 0 to 1
 float getWearBlend(float2 position){
@@ -1302,23 +1306,54 @@ float getWearBlend(float2 position){
     return lerp(lerp(getWearNoise(cell).x, getWearNoise(cell + float2(1.0, 0.0)).x, place.x),
                 lerp(getWearNoise(cell + float2(0.0, 1.0)).x, getWearNoise(cell + float2(1.0, 1.0)).x, place.x), place.y);
 }
-// Cracks of old rubber: the edges of random cells, 1 in a crack
-float getCracks(float2 position, float width){
+// Random values blended between cells, melting into their mean 0.5 below a pixel
+float getWearBlendSeen(float2 position, float footprint){
+    if (footprint >= 1.0) {
+        return 0.5;
+    }
+    return lerp(getWearBlend(position), 0.5, smoothstep(0.5, 1.0, footprint));
+}
+// Mean shade of the cracks of a width over the whole pattern, with a share of those across
+float getCrackShade(float width, float crossing){
+    return width * (0.7689 + width * (-0.3601 + width * 0.0482)) + crossing * width * (0.5432 + width * (-0.2524 + width * 0.0325));
+}
+// Cracks, 1 in a crack, along the rows and a share across: finer than a pixel, as wide as one and paler, then their mean shade
+float getCracks(float2 position, float width, float footprint, float crossing){
+    float shade = getCrackShade(width, crossing);
+    if (footprint >= 1.0) {
+        return shade;
+    }
     float2 cell = floor(position), place = frac(position);
     float first = 8.0, second = 8.0;
+    float2 closest = float2(0.0, 0.0), runnerUp = float2(0.0, 0.0);
     for (int y = -1; y <= 1; y++) {
         for (int x = -1; x <= 1; x++) {
-            float2 offset = float2(x, y);
-            float reach = length(offset + getWearNoise(cell + offset) - place);
+            float2 seed = float2(x, y) + getWearNoise(cell + float2(x, y));
+            float reach = dot(seed - place, seed - place);
             if (reach < first) {
                 second = first;
+                runnerUp = closest;
                 first = reach;
-            } else {
-                second = min(second, reach);
+                closest = seed;
+            } else if (reach < second) {
+                second = reach;
+                runnerUp = seed;
             }
         }
     }
-    return 1.0 - smoothstep(0.0, width, second - first);
+    first = sqrt(first);
+    second = sqrt(second);
+    // the edge between two cells of rows apart runs along the rows; one between two cells of a row crosses, kept in a share of them
+    float2 apart = runnerUp - closest;
+    float along = smoothstep(0.45, 0.75, abs(apart.y) / max(length(apart), 0.0001));
+    float kept = lerp(step(getWearNoise(2.0 * cell + floor(closest) + floor(runnerUp) + 47.3).x, crossing), 1.0, along);
+    float wide = max(width, footprint);
+    float lines = (1.0 - smoothstep(0.0, wide, second - first)) * kept * shade / getCrackShade(wide, crossing);
+    return lerp(lines, shade, smoothstep(0.5, 1.0, footprint));
+}
+// Size of a pixel in cells of a pattern, the larger of the two screen directions
+float getWearFootprint(float2 stepX, float2 stepY){
+    return max(length(stepX), length(stepY));
 }
 // Extra functions related to the vehicleShader only
 
@@ -1436,34 +1471,72 @@ float getCracks(float2 position, float width){
     #endif
     // the lugs painted on the sidewall go with their ends, the letters under their foot stay
     float wearPainted = smoothstep(0.85, 1.0, wearLost) * step(0.001, object.wearFoot) * smoothstep(object.wearFoot - 0.008, object.wearFoot - 0.002, In.vs.wearPosition.z);
-    float wearTop = max(smoothstep(0.6, 0.9, wearHeight) * wearTread * smoothstep(0.0, 0.06, wearLost), wearClosed);
+    float wearLugTop = smoothstep(0.6, 0.9, wearHeight) * wearTread * smoothstep(0.0, 0.06, wearLost);
+    float wearTop = max(wearLugTop, wearClosed);
     // the edges, the fine pattern and the shade of the lugs go with the tread
     float wearFlat = max(wearTop * lerp(smoothstep(0.1, 0.9, wearLost), smoothstep(0.0, 0.5, wearLost), wearRoad),
         max(smoothstep(-0.25, 0.1, wearHeight) * wearTread * 0.85 * smoothstep(0.35, 1.0, wearLost), max(wearClosed, wearPainted)));
     // whole, as the undersides of overhanging lugs are painted upside down
     globals.gOriginalNormal = lerp(globals.gOriginalNormal, float3(0.0, 0.0, 0.5), wearFlat);
     mBakedAO = lerp(mBakedAO, 1.0, wearFlat * lerp(0.8, 1.0, wearClosed));
-    globals.gDirtMask *= 1.0 - 0.45 * wearTop;
+    // dirt left on the rubbed tops: less on tyres, where a groove counts once almost closed, than on tracks and steel links
+    float wearClean = 0.45 * wearTop;
+    #if defined( TIRE_PRESSURE_DEFORMATION )
+    float wearRubbed = max(wearLugTop, smoothstep(0.75, 1.0, wearClosed));
+    if (object.wearFoot >= 0.0) {
+        wearClean = 0.85 * wearRubbed;
+    }
+    #endif
+    globals.gDirtMask *= 1.0 - wearClean;
     float wearCrack = 0.0, wearScuff = 0.0;
     #if defined( TIRE_PRESSURE_DEFORMATION )
     {
         float radius = In.vs.wearPosition.z;
-        float2 around = float2(atan2(In.vs.localPosition.y, In.vs.localPosition.z) * radius, radius);
+        float2 wearYZ = In.vs.localPosition.yz;
+        float wearAngle = atan2(wearYZ.x, wearYZ.y);
+        float2 around = float2(wearAngle * radius, radius);
+        // steps across a pixel, out of any branch; the step of the angle comes from the position
+        float wearTurn = max(dot(wearYZ, wearYZ), 0.0001);
+        float2 aroundX = float2(radius * (wearYZ.y * ddx(wearYZ.x) - wearYZ.x * ddx(wearYZ.y)) / wearTurn + wearAngle * ddx(radius), ddx(radius));
+        float2 aroundY = float2(radius * (wearYZ.y * ddy(wearYZ.x) - wearYZ.x * ddy(wearYZ.y)) / wearTurn + wearAngle * ddy(radius), ddy(radius));
+        float acrossX = ddx(In.vs.localPosition.x) / 3.0, acrossY = ddy(In.vs.localPosition.x) / 3.0;
+        float2 heightStep = float2(ddx(wearHeight), ddy(wearHeight)) * object.wearShape.y;
         // the grain shows where the ground rubs alone
         if (wearTop > 0.0) {
-            wearScuff = getWearBlend(float2(around.x, In.vs.localPosition.x / 3.0) * 60.0) * 0.6 + getWearBlend(float2(around.x, In.vs.localPosition.x / 3.0) * 190.0) * 0.4;
+            float grainStep = getWearFootprint(float2(aroundX.x, acrossX), float2(aroundY.x, acrossY));
+            wearScuff = getWearBlendSeen(float2(around.x, In.vs.localPosition.x / 3.0) * 60.0, grainStep * 60.0) * 0.6
+                + getWearBlendSeen(float2(around.x, In.vs.localPosition.x / 3.0) * 190.0, grainStep * 190.0) * 0.4;
         }
-        // a band of fine lines around the sidewall where it flexes
-        float depth = -wearHeight * object.wearShape.y;
-        float flex = smoothstep(0.05, 0.085, depth) * smoothstep(0.25, 0.16, depth);
-        if (object.wearLook.y > 0.0 && flex > 0.0) {
-            float bend = (getWearBlend(around * float2(45.0, 70.0)) - 0.5) * 0.010 + (getWearBlend(around * float2(150.0, 200.0)) - 0.5) * 0.004;
-            // the age widens the cells' edges, adds patches, then the finer cells
-            float age = object.wearLook.y;
-            float patches = smoothstep(0.8 - 0.6 * age, 1.2 - 0.6 * age, getWearBlend(around * float2(7.0, 22.0)));
-            float lines = max(getCracks((around + float2(0.0, bend)) * float2(17.0, 120.0), 0.08 + 0.12 * age),
-                0.85 * smoothstep(0.3, 1.0, age) * getCracks((around - float2(0.0, bend)) * float2(45.0, 260.0), 0.22));
-            wearCrack = lines * flex * lerp(patches, 1.0, 0.35 * age) * saturate(4.0 * age);
+        // zones of the cracks: the sidewall from the rim, denser near it and in its middle, and the foot of the lugs
+        float age = object.wearLook.y;
+        if (age > 0.0) {
+            float depth = -wearHeight * object.wearShape.y;
+            float rim = object.wearRim + 0.015;
+            float side = saturate((radius - rim) / max(object.wearShape.z - object.wearShape.y - rim, 0.05));
+            float onSide = step(rim, radius) * smoothstep(0.01, 0.03, depth);
+            float nearRim = 1.0 - smoothstep(0.0, 0.25, side);
+            float lettering = smoothstep(0.3, 0.42, side) * (1.0 - smoothstep(0.58, 0.7, side));
+            float foot = wearTread * smoothstep(0.0, 0.04, wearHeight) * (1.0 - smoothstep(0.12, 0.3, wearHeight)) * (1.0 - wearClosed);
+            float zone = max(onSide * max(0.2, max(nearRim, 0.7 * lettering)), foot);
+            if (zone > 0.0) {
+                // cracked patches spread with the age, over the whole of the strongest zones; none drawn outside them
+                float patches = smoothstep(1.0 - 0.4 * age - 0.5 * zone, 1.3 - 0.4 * age - 0.5 * zone, getWearBlend(around * float2(7.0, 22.0)));
+                float coarse = 0.0, fine = 0.0;
+                if (patches > 0.0) {
+                    // rows across the height over the floor of the tread, the same as the rim and the foot of the lugs; cells long around the tyre
+                    float2 crackPlace = float2(around.x, wearHeight * object.wearShape.y);
+                    float2 crackX = float2(aroundX.x, heightStep.x), crackY = float2(aroundY.x, heightStep.y);
+                    float crossing = 0.1 + 0.2 * age;
+                    coarse = getCracks(crackPlace * float2(17.0, 120.0), 0.08 + 0.12 * age,
+                        getWearFootprint(crackX * float2(17.0, 120.0), crackY * float2(17.0, 120.0)), crossing);
+                    float fineShare = 0.85 * smoothstep(0.3, 1.0, age) * max(onSide * nearRim, foot);
+                    if (fineShare > 0.0) {
+                        fine = fineShare * getCracks(crackPlace * float2(45.0, 260.0) + 0.37, 0.22,
+                            getWearFootprint(crackX * float2(45.0, 260.0), crackY * float2(45.0, 260.0)), crossing);
+                    }
+                }
+                wearCrack = (1.0 - (1.0 - coarse) * (1.0 - fine)) * patches * saturate(4.0 * age);
+            }
         }
     }
     #endif
@@ -1514,7 +1587,7 @@ float getCracks(float2 position, float width){
         globals.gDetailSpecular.b *= object.metalnessScale.x; // metalness
         // COLOR_MASK is always enabled right now
         globals.gDetailDiffuse *= mDiffuseColor * object.colorScale.rgb;
-        // Worn rubber is dull, grey and nicked in the fields, smooth and darker on roads; worn steel shines
+        // Look of the rubbed rubber by its share of road, and of worn steel
         if (wearSteel) {
             float wearPolish = wearTop * (1.0 - 0.65 * wearClosed);
             globals.gDetailDiffuse = lerp(globals.gDetailDiffuse, float3(0.56, 0.55, 0.53), wearPolish);
@@ -1522,9 +1595,16 @@ float getCracks(float2 position, float width){
             globals.gDetailNormal.xy = lerp(globals.gDetailNormal.xy, float2(0.5, 0.5), wearPolish * 0.6);
         } else {
             float wearField = wearTop * (1.0 - wearRoad);
+            // grey and smoothness of the rubbed tops: darker and smoother on tyres
+            #if defined( TIRE_PRESSURE_DEFORMATION )
+            float3 wearGrey = float3(0.085, 0.082, 0.078) * lerp(0.4 + lerp(0.6, 0.25, wearClosed) * wearScuff, 0.45 + 0.2 * wearScuff, wearRoad);
+            float wearSmooth = 0.8 + 0.3 * wearScuff;
+            #else
             float3 wearGrey = float3(0.085, 0.082, 0.078) * lerp(0.55 + lerp(0.9, 0.3, wearClosed) * wearScuff, 0.45 + 0.2 * wearScuff, wearRoad);
+            float wearSmooth = 0.6 + 0.4 * wearScuff;
+            #endif
             globals.gDetailDiffuse = lerp(globals.gDetailDiffuse, max(globals.gDetailDiffuse, wearGrey), wearTop * lerp(0.85, 0.6, wearRoad));
-            globals.gDetailSpecular.r *= lerp(1.0, lerp(0.6 + 0.4 * wearScuff, 1.3, wearRoad), wearTop);
+            globals.gDetailSpecular.r *= lerp(1.0, lerp(wearSmooth, 1.3, wearRoad), wearTop);
             globals.gDetailSpecular.g *= 1.0 - 0.5 * wearField * smoothstep(0.62, 0.75, wearScuff);
             globals.gDetailNormal.xy = lerp(globals.gDetailNormal.xy, float2(0.5, 0.5), wearTop * wearRoad * 0.7);
             globals.gDetailDiffuse *= 1.0 - 0.95 * wearCrack;

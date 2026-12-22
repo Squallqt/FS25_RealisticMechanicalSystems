@@ -11,6 +11,7 @@ local MIN_DRAWN_HEIGHT = 10 -- mm
 local USUAL_SHAPE = { drop = 0.08, width = 0.45, floor = 0.257 }
 local USUAL_TRACKS = { [true] = { top = 87, height = 50 }, [false] = { top = 107, height = 42 } } -- mm, rubber or steel
 local MUD_FREE_SHARE = 0.5
+local RIM_SHARE, RIM_LIMITS = 0.5, { 0.3, 0.75 } -- share of the radius of the tyre
 local NO_FLANK = { 0, 0, 0, 0 }
 local STEEL_FOOT = -1
 local LOST_STEP, ROAD_STEP = 0.0004, 0.03 -- m, share
@@ -38,13 +39,34 @@ local function getWornMaterials()
     return wornMaterials
 end
 
+---Returns the radius of the rim of a tyre: the diameter of its outer rim given by the game, else the one read in the name of its file
+-- @param table visualWheel visual wheel of the tyre
+-- @return float rim radius of the rim (m)
+local function getRimRadius(visualWheel)
+    local inches = visualWheel.rimDiameter
+    if inches == nil then
+        local size = string.match(visualWheel.externalXMLFilename or "", "([^/]+)%.xml$") or ""
+        local whole, tenth = string.match(size, "[Rr](%d+)_?(%d?)")
+        if whole == nil then
+            whole, tenth = string.match(size, "__(%d+)_?(%d?)$")
+        end
+        inches = whole ~= nil and tonumber(whole) + (tenth ~= "" and tonumber(tenth) / 10 or 0) or nil
+    end
+    local radius = visualWheel.radius
+    local rim = inches ~= nil and inches * 0.0254 / 2 or nil
+    if rim == nil or rim < RIM_LIMITS[1] * radius or rim > RIM_LIMITS[2] * radius then
+        return RIM_SHARE * radius
+    end
+    return rim
+end
+
 ---Returns the shape of the tread of a tyre
 -- @param table? model tread of the model in RMS_TyreTreadData
 -- @param string? size size of the tyre
 -- @param float? height tread height new (mm)
 -- @param table visualWheel visual wheel of the tyre
 -- @return table? shape top, height, drop and drop of the grooves at the edge, half width of the tread, ends of the lugs on the sidewall and
--- foot of those painted on it (m)
+-- foot of those painted on it, radius of the rim (m)
 function RMS_TyreLook.getTyreShape(model, size, height, visualWheel)
     local sizes = model ~= nil and model.sizes[size] or nil
     local drawnHeight = sizes ~= nil and sizes[2] or height
@@ -54,7 +76,7 @@ function RMS_TyreLook.getTyreShape(model, size, height, visualWheel)
     local usual = model or USUAL_SHAPE
     local halfWidth = usual.width * visualWheel.width
     local shape = { top = visualWheel.radius + CROWN, height = math.max(drawnHeight, MIN_DRAWN_HEIGHT) / 1000, drop = usual.drop * halfWidth,
-        floor = usual.floor * halfWidth, halfWidth = halfWidth, flank = NO_FLANK, foot = 0 }
+        floor = usual.floor * halfWidth, halfWidth = halfWidth, flank = NO_FLANK, foot = 0, rim = getRimRadius(visualWheel) }
     if sizes ~= nil then
         -- the ends of the lugs run down the sidewall, from the worn edge of the tread
         local edge = shape.top - shape.height - (shape.drop + shape.floor) / 2
@@ -239,6 +261,7 @@ function RMS_TyreLook.apply(part, treadLost, cracks)
         setShaderParameter(entry.node, "wearLook", part.roadShare, cracks, tread.halfWidth, tread.floor, false)
         setShaderParameter(entry.node, "wearFlank", tread.flank[1], tread.flank[2], tread.flank[3], tread.flank[4], false)
         setShaderParameter(entry.node, "wearFoot", tread.foot, 0, 0, 0, false)
+        setShaderParameter(entry.node, "wearRim", tread.rim or 0, 0, 0, 0, false)
     end
     -- the mud of a tyre sinks with its lugs, low lugs of a track hold none
     for _, entry in ipairs(look.mudNodes) do
