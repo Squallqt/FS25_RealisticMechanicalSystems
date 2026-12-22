@@ -881,10 +881,11 @@ local function getChangeColor(key, value, isWhole)
 end
 
 ---Forgets what the last layouts kept once the player drives another machine
--- @param table vehicle vehicle
-local function follow(vehicle)
-    if kept.vehicle ~= vehicle then
+-- @param table? vehicle vehicle driven, nil on foot
+function RMS_DebugWindow.follow(vehicle)
+    if vehicle ~= nil and kept.vehicle ~= vehicle then
         kept = {vehicle = vehicle, changes = {}, history = {size = HISTORY_SIZE}}
+        RMS_DebugWindow.refreshTime = -math.huge
     end
 end
 
@@ -893,7 +894,7 @@ end
 -- @param table reading reading
 -- @return table view reading, vehicle, train and history shown
 function RMS_DebugWindow.newView(vehicle, reading)
-    follow(vehicle)
+    RMS_DebugWindow.follow(vehicle)
     addToHistory(kept.history, reading.trace)
     local tyres = {}
     for _, tyre in ipairs(reading.tyres) do
@@ -965,18 +966,15 @@ InputHelpDisplay.getVisible = Utils.overwrittenFunction(InputHelpDisplay.getVisi
 ---Draws the window under the HUD of the machine driven, read again on its interval
 -- @param table? vehicle vehicle driven
 function RMS_DebugWindow.draw(vehicle)
-    if vehicle ~= nil then
-        follow(vehicle)
-    end
     if not getIsShown(vehicle) then
         return
     end
     local window = RMS_DebugWindow
     window.drawnLoop = g_updateLoopIndex
-    if g_time >= window.refreshTime or window.vehicle ~= vehicle then
+    if g_time >= window.refreshTime then
         local reading = getReading(vehicle)
-        window.vehicle, window.refreshTime = vehicle, g_time + REFRESH_MS
         window.view, window.commands = reading ~= nil and window.newView(vehicle, reading) or nil, nil
+        window.refreshTime = g_time + REFRESH_MS
     end
     window.commands = window.commands or window.layout(window.view)
     C.render(window.commands)

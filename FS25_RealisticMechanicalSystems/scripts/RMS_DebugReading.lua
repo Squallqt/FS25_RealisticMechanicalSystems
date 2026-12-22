@@ -1011,21 +1011,27 @@ end
 
 ---Returns the lean of the oil in the sumps, across the machine or along it, whichever is the steeper
 -- @param table vehicle vehicle
--- @return float lean tangent of the lean, positive when the oil runs to the left or to the front
--- @return string side side it runs to, empty on level ground
+-- @return float slope tangent of the lean, positive when the oil runs to the left or to the front, 0 when neither way leans
+-- @return string text angle, then the side the oil runs to
 local function getSumpLean(vehicle)
-    local spec, lean = vehicle.spec_RealisticMechanicalSystems, RMS_Fluids.getSumpLean(vehicle)
-    local across, along = spec.sumpLeanX or 0, spec.sumpLeanZ or 0
-    local isAcross = math.abs(across) >= math.abs(along)
-    local isFirst = (isAcross and across or along) > 0
-    local side = isAcross and (isFirst and " left" or " right") or (isFirst and " front" or " rear")
-    return isFirst and lean or -lean, lean > MIN_SHOWN_LEAN and side or ""
+    local lean, slope, side = RMS_Fluids.getSumpLean(vehicle), 0, ""
+    local _, sideY = localDirectionToWorld(vehicle.rootNode, 1, 0, 0)
+    local _, frontY = localDirectionToWorld(vehicle.rootNode, 0, 0, 1)
+    local isAcross = math.abs(sideY) >= math.abs(frontY)
+    local rise = isAcross and sideY or frontY
+    if math.abs(rise) > MIN_SHOWN_LEAN then
+        local isFirst = rise < 0
+        slope = isFirst and lean or -lean
+        side = isAcross and (isFirst and " left" or " right") or (isFirst and " front" or " rear")
+    end
+    return slope, string.format("%.0f°%s", math.deg(math.atan(lean)), side)
 end
 
 ---Reads the fluid levels, losses, filters and dirt
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table groups groups of the machine view by title
+-- @return float slope slope of the oil in the sumps, as getSumpLean gives it
 local function readFluids(vehicle, spec, groups)
     ---Returns the notes of a pump, the lean it stays covered to and the air it drew, and whether it draws air
     -- @param string circuit fluid circuit
@@ -1101,9 +1107,8 @@ local function readFluids(vehicle, spec, groups)
         noteWrongFluid(notes, "hydraulicOil")
         table.insert(gauges, gauge("hydraulic", RMS_Fluids.getLevel(vehicle, "hydraulicOil"), notes, isAir))
     end
-    local lean, side = getSumpLean(vehicle)
-    local rows = {{label = "Levels", kind = ROW.GAUGES, gauges = gauges},
-        itemsRow("", {item("oil leans", string.format("%.0f°%s", math.deg(math.atan(math.abs(lean))), side))})}
+    local slope, lean = getSumpLean(vehicle)
+    local rows = {{label = "Levels", kind = ROW.GAUGES, gauges = gauges}, itemsRow("", {item("oil leans", lean)})}
     if #mixture > 0 then
         table.insert(rows, itemsRow("Engine oil", mixture))
     end
@@ -1151,6 +1156,7 @@ local function readFluids(vehicle, spec, groups)
     groups["Filters and dirt"] = {rows = {{label = "Filters", kind = ROW.GAUGES, gauges = filters, caption = "clogged"},
         itemsRow("Dirt", {item("machine", dirt), item("debris", yesNo(spec.raisesCropDust)),
             item("clogging rate", string.format("×%.1f", math.max(spec.radiatorCloggingRate, spec.airFilterCloggingRate)))})}}
+    return slope
 end
 
 ---Returns the smoke and exhaust gas rows
@@ -1651,7 +1657,7 @@ local function readMachine(vehicle, spec, reading, readCodes)
     readHeat(vehicle, spec, groups)
     readAround(vehicle, spec, groups)
     readService(vehicle, spec, groups)
-    readFluids(vehicle, spec, groups)
+    reading.lean = readFluids(vehicle, spec, groups)
     readWarranty(vehicle, spec, groups)
     readExhaust(vehicle, spec, groups)
     readElectrical(spec, groups, reading.alerts.lamps, readCodes)
@@ -1674,7 +1680,6 @@ local function readMachine(vehicle, spec, reading, readCodes)
         end
     end
     reading.isRunning, reading.isElectric = isStarted, spec.isElectricMachine == true
-    reading.lean = getSumpLean(vehicle)
     reading.trace = {engine = spec.coolantTemp, oil = spec.rawGearboxOilTemp or -99, load = isStarted and spec.engineWorkShare or 0}
     reading.tyres, reading.tools = readTyres(vehicle), readTools(vehicle, {})
     reading.hitch = #reading.tools > 0 and (spec.raisingMass > 0 and string.format("lifting %.1f t", spec.raisingMass)

@@ -1854,9 +1854,10 @@ function RealisticMechanicalSystems:runRoundStep(dt)
     end
 
     RealisticMechanicalSystems.markSyncGroupsDirty(self, spec)
-    -- priced when asked, sent to the other players on an interval
+    -- priced when asked, followed while the workshop screen lists it, sent to the other players on an interval
     spec.resaleSyncTimer = spec.resaleSyncTimer - dt
-    if RMS_Main.getIsWorkshopShowing(self) or g_currentMission.missionDynamicInfo.isMultiplayer and spec.resaleSyncTimer <= 0 then
+    if spec.resaleSyncTimer <= RMS_Config.RESALE_SYNC_MS - RMS_Config.RESALE_SHOWN_MS and RMS_Main.getIsWorkshopShowing(self)
+        or spec.resaleSyncTimer <= 0 and g_currentMission.missionDynamicInfo.isMultiplayer then
         spec.resaleSyncTimer = RMS_Config.RESALE_SYNC_MS
         RealisticMechanicalSystems.updateResalePrice(self)
     end
