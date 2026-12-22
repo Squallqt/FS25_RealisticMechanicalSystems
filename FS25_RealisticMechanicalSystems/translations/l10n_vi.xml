@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Bổ sung chất lỏng tức thì"/>
         <text name="rms_instantRefill_tooltip" text="Xác định xem việc bổ sung chất lỏng tại xưởng có hoàn tất ngay lập tức hay không, kể cả việc đang tiến hành."/>
         <text name="rms_debugWindow_label" text="Cửa sổ gỡ lỗi"/>
-        <text name="rms_debugWindow_tooltip" text="Xác định xem có hiển thị cửa sổ gỡ lỗi trên máy đang lái hay không. Phím %s cũng mở cửa sổ; trong nhiều người chơi, chỉ quản trị viên nhìn thấy."/>
+        <text name="rms_debugWindow_tooltip" text="Xác định xem có hiển thị cửa sổ gỡ lỗi trên máy đang lái hay không. Phím %s mở cửa sổ, chuyển trang rồi đóng; trong nhiều người chơi, chỉ quản trị viên nhìn thấy."/>
         <text name="rms_debugLog_label" text="Nhật ký chi tiết"/>
         <text name="rms_debugLog_tooltip" text="Xác định xem có gửi nhật ký chi tiết của RMS đến bảng điều khiển để đính kèm báo cáo lỗi mà không mở cửa sổ gỡ lỗi hay không."/>
         <text name="rms_serviceSpacing_label" text="Khoảng cách bảo dưỡng"/>

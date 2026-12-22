@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="즉시 유체 보충"/>
         <text name="rms_instantRefill_tooltip" text="정비소의 유체 보충을 진행 중인 것까지 포함하여 즉시 완료할지 설정합니다."/>
         <text name="rms_debugWindow_label" text="디버그 창"/>
-        <text name="rms_debugWindow_tooltip" text="운전 중인 기계에 디버그 창을 표시할지 설정합니다. %s 키로도 열 수 있습니다. 멀티플레이에서는 관리자만 볼 수 있습니다."/>
+        <text name="rms_debugWindow_tooltip" text="운전 중인 기계에 디버그 창을 표시할지 설정합니다. %s 키로 열고 페이지를 넘긴 뒤 닫습니다. 멀티플레이에서는 관리자만 볼 수 있습니다."/>
         <text name="rms_debugLog_label" text="상세 로그"/>
         <text name="rms_debugLog_tooltip" text="디버그 창을 열지 않고 RMS의 상세 로그를 콘솔에 보낼지 설정합니다. 오류 보고에 첨부할 수 있습니다."/>
         <text name="rms_serviceSpacing_label" text="정비 간격"/>

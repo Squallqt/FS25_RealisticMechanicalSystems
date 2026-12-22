@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Reposición de fluidos instantánea"/>
         <text name="rms_instantRefill_tooltip" text="Establece si la reposición de fluidos en el taller termina al instante, incluida la que está en curso."/>
         <text name="rms_debugWindow_label" text="Ventana de depuración"/>
-        <text name="rms_debugWindow_tooltip" text="Establece si la ventana de depuración se muestra en la máquina que conduces. La tecla %s también la abre; en multijugador, solo la ven los administradores."/>
+        <text name="rms_debugWindow_tooltip" text="Establece si la ventana de depuración se muestra en la máquina que conduces. La tecla %s la abre, pasa de página y la cierra; en multijugador, solo la ven los administradores."/>
         <text name="rms_debugLog_label" text="Registro detallado"/>
         <text name="rms_debugLog_tooltip" text="Establece si la consola recibe los registros detallados de RMS, para adjuntarlos a un informe de error, sin abrir la ventana de depuración."/>
         <text name="rms_serviceSpacing_label" text="Espaciado del mantenimiento"/>

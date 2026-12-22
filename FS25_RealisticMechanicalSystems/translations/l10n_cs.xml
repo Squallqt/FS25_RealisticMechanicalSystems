@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="即时补充油液"/>
         <text name="rms_instantRefill_tooltip" text="设置维修车间的油液补充是否立即完成，包括正在进行的补充。"/>
         <text name="rms_debugWindow_label" text="调试窗口"/>
-        <text name="rms_debugWindow_tooltip" text="设置是否在驾驶的机器中显示调试窗口。%s键也可打开窗口；多人游戏中仅管理员可见。"/>
+        <text name="rms_debugWindow_tooltip" text="设置是否在驾驶的机器中显示调试窗口。%s键可打开窗口、翻页并关闭；多人游戏中仅管理员可见。"/>
         <text name="rms_debugLog_label" text="详细日志"/>
         <text name="rms_debugLog_tooltip" text="设置是否向控制台输出RMS的详细日志，可附在错误报告中，无需打开调试窗口。"/>
         <text name="rms_serviceSpacing_label" text="保养间隔"/>

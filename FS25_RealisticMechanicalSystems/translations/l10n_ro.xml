@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Completarea fluidelor instantanee"/>
         <text name="rms_instantRefill_tooltip" text="Stabilește dacă completarea fluidelor din atelier se încheie instantaneu, inclusiv cea în curs."/>
         <text name="rms_debugWindow_label" text="Fereastră de depanare"/>
-        <text name="rms_debugWindow_tooltip" text="Stabilește dacă fereastra de depanare apare în utilajul condus. Și tasta %s o deschide; în multiplayer, doar administratorii o văd."/>
+        <text name="rms_debugWindow_tooltip" text="Stabilește dacă fereastra de depanare apare în utilajul condus. Tasta %s o deschide, schimbă pagina și o închide; în multiplayer, doar administratorii o văd."/>
         <text name="rms_debugLog_label" text="Jurnal detaliat"/>
         <text name="rms_debugLog_tooltip" text="Stabilește dacă consola primește jurnalele detaliate RMS, de atașat la un raport de eroare, fără a deschide fereastra de depanare."/>
         <text name="rms_serviceSpacing_label" text="Distanța dintre întrețineri"/>

@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Sofortiges Nachfüllen der Flüssigkeiten"/>
         <text name="rms_instantRefill_tooltip" text="Legt fest, ob das Nachfüllen der Flüssigkeiten in der Werkstatt sofort abgeschlossen wird, auch ein bereits laufendes."/>
         <text name="rms_debugWindow_label" text="Debug-Fenster"/>
-        <text name="rms_debugWindow_tooltip" text="Legt fest, ob das Debugfenster in der gefahrenen Maschine erscheint. Die Taste %s öffnet es ebenfalls; im Mehrspielermodus sehen es nur Administratoren."/>
+        <text name="rms_debugWindow_tooltip" text="Legt fest, ob das Debugfenster in der gefahrenen Maschine erscheint. Die Taste %s öffnet es, blättert um und schließt es; im Mehrspielermodus sehen es nur Administratoren."/>
         <text name="rms_debugLog_label" text="Detailliertes Protokoll"/>
         <text name="rms_debugLog_tooltip" text="Legt fest, ob die Konsole die detaillierten Protokolle von RMS erhält, zum Anhängen an einen Fehlerbericht, ohne das Debugfenster zu öffnen."/>
         <text name="rms_serviceSpacing_label" text="Wartungsabstände"/>

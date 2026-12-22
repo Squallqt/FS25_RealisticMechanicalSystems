@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Azonnali folyadék-utántöltés"/>
         <text name="rms_instantRefill_tooltip" text="Meghatározza, hogy azonnal befejeződjön-e a műhelybeli folyadék-utántöltés, a folyamatban lévő is."/>
         <text name="rms_debugWindow_label" text="Hibakeresési ablak"/>
-        <text name="rms_debugWindow_tooltip" text="Meghatározza, hogy megjelenjen-e a hibakereső ablak a vezetett gépben. A %s billentyű is megnyitja; többjátékos módban csak az adminisztrátorok látják."/>
+        <text name="rms_debugWindow_tooltip" text="Meghatározza, hogy megjelenjen-e a hibakereső ablak a vezetett gépben. A %s billentyű megnyitja, lapoz benne, majd bezárja; többjátékos módban csak az adminisztrátorok látják."/>
         <text name="rms_debugLog_label" text="Részletes napló"/>
         <text name="rms_debugLog_tooltip" text="Meghatározza, hogy a konzol megkapja-e az RMS részletes naplóit hibajelentéshez csatolásra, a hibakereső ablak megnyitása nélkül."/>
         <text name="rms_serviceSpacing_label" text="Karbantartások távolsága"/>

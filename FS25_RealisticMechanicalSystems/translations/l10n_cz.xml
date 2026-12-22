@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Okamžité doplnění kapalin"/>
         <text name="rms_instantRefill_tooltip" text="Určuje, zda se doplnění kapalin v dílně dokončí okamžitě, včetně již probíhajícího."/>
         <text name="rms_debugWindow_label" text="Okno ladění"/>
-        <text name="rms_debugWindow_tooltip" text="Určuje, zda se v řízeném stroji zobrazuje ladicí okno. Otevírá ho i klávesa %s; ve hře více hráčů ho vidí jen správci."/>
+        <text name="rms_debugWindow_tooltip" text="Určuje, zda se v řízeném stroji zobrazuje ladicí okno. Klávesa %s ho otevírá, přepíná stránky a zavírá; ve hře více hráčů ho vidí jen správci."/>
         <text name="rms_debugLog_label" text="Podrobné záznamy"/>
         <text name="rms_debugLog_tooltip" text="Určuje, zda konzole dostává podrobné záznamy RMS k přiložení k hlášení chyby, aniž by se otevřelo ladicí okno."/>
         <text name="rms_serviceSpacing_label" text="Rozestupy údržby"/>

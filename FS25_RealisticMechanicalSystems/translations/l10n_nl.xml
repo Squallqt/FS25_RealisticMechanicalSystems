@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Vloeistoffen direct bijvullen"/>
         <text name="rms_instantRefill_tooltip" text="Bepaalt of het bijvullen van vloeistoffen in de werkplaats direct wordt voltooid, ook als het al loopt."/>
         <text name="rms_debugWindow_label" text="Debugvenster"/>
-        <text name="rms_debugWindow_tooltip" text="Bepaalt of het debugvenster in de bestuurde machine verschijnt. De toets %s opent het ook; in multiplayer zien alleen beheerders het."/>
+        <text name="rms_debugWindow_tooltip" text="Bepaalt of het debugvenster in de bestuurde machine verschijnt. De toets %s opent het, bladert verder en sluit het; in multiplayer zien alleen beheerders het."/>
         <text name="rms_debugLog_label" text="Gedetailleerd logboek"/>
         <text name="rms_debugLog_tooltip" text="Bepaalt of de console de gedetailleerde logboeken van RMS ontvangt, om bij een foutmelding te voegen, zonder het debugvenster te openen."/>
         <text name="rms_serviceSpacing_label" text="Onderhoudsafstand"/>

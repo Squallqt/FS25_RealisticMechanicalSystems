@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Appoint des fluides instantané"/>
         <text name="rms_instantRefill_tooltip" text="Détermine si l'appoint des fluides à l'atelier se termine instantanément, celui en cours compris."/>
         <text name="rms_debugWindow_label" text="Fenêtre de débogage"/>
-        <text name="rms_debugWindow_tooltip" text="Détermine si la fenêtre de débogage s'affiche dans la machine conduite. La touche %s l'ouvre aussi ; en multijoueur, seuls les administrateurs la voient."/>
+        <text name="rms_debugWindow_tooltip" text="Détermine si la fenêtre de débogage s'affiche dans la machine conduite. La touche %s l'ouvre, change de page puis la ferme ; en multijoueur, seuls les administrateurs la voient."/>
         <text name="rms_debugLog_label" text="Journal détaillé"/>
         <text name="rms_debugLog_tooltip" text="Détermine si la console reçoit les journaux détaillés de RMS, à joindre à un rapport de bug, sans ouvrir la fenêtre de débogage."/>
         <text name="rms_serviceSpacing_label" text="Espacement des entretiens"/>

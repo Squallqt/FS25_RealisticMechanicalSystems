@@ -84,13 +84,25 @@ end
 -- @param float height height (screen)
 -- @param float px thickness (reference pixels)
 -- @param table color rgba color
-local function drawFrame(x, y, width, height, px, color)
+-- @param function? paint draws a rectangle, on the screen when nil
+local function drawFrame(x, y, width, height, px, color, paint)
+    paint = paint or drawRect
     local thickX, thickY = px * g_pixelSizeScaledX, px * g_pixelSizeScaledY
-    drawRect(x, y, width, thickY, color)
-    drawRect(x, y + height - thickY, width, thickY, color)
-    drawRect(x, y, thickX, height, color)
-    drawRect(x + width - thickX, y, thickX, height, color)
+    paint(x, y, width, thickY, color)
+    paint(x, y + height - thickY, width, thickY, color)
+    paint(x, y, thickX, height, color)
+    paint(x + width - thickX, y, thickX, height, color)
 end
+
+local SCREEN = {
+    rect = drawRect,
+    body = function(slice, x, y, width, height)
+        drawImage(overlays.body, slice, x, y, width, height, WHITE)
+    end,
+    tyre = function(slice, x, y, width, height)
+        drawImage(overlays.tyre, slice, x, y, width, height, WHITE)
+    end
+}
 
 ---Draws a text shrunk to its room
 -- @param float x left, or right of a text aligned right (screen)
@@ -234,42 +246,44 @@ function RMS_TyrePanel.readView(vehicle)
         bodyFront = bodyFront, bodyRear = bodyRear, halfBody = math.max(inner * 0.94, bodyReach * 0.42) / HULLS[body], body = "rms_Machines." .. body }
 end
 
----Draws a vehicle from above, front up, its wheels where they stand and as worn as they are
--- @param float x left (screen)
--- @param float y bottom (screen)
--- @param float width width (screen)
--- @param float height height (screen)
+---Draws a vehicle from above at a scale, front up, its wheels where they stand and as worn as they are
+-- @param float centre x of its middle (screen)
+-- @param float top y of its front (screen)
+-- @param float scaleX width of a metre (screen)
+-- @param float scaleY height of a metre (screen)
 -- @param table view view of readView
 -- @param function? getFrameColor colour of the frame of a part, the one of its state when nil
+-- @param table? painter draws a rectangle, a body and a tyre, on the screen when nil
 -- @return table anchors outer side of the outer wheels by axle and side, x and y (screen)
-local function drawVehicle(x, y, width, height, view, getFrameColor)
-    local front, rear, reach = view.front, view.rear, view.reach
-    local aspect = g_screenAspectRatio
-    local scaleY = math.min(height / (front - rear), width * aspect / (reach * 2))
-    local scaleX = scaleY / aspect
-    local centre, top = x + width / 2, y + (height + (front - rear) * scaleY) / 2
+function RMS_TyrePanel.drawView(centre, top, scaleX, scaleY, view, getFrameColor, painter)
+    painter = painter or SCREEN
+    ---Returns where a point of the vehicle stands on the screen
+    -- @param float across place across the vehicle (m), left positive
+    -- @param float along place along the vehicle (m), front positive
+    -- @return float x x (screen)
+    -- @return float y y (screen)
     local function place(across, along)
-        return centre - across * scaleX, top - (front - along) * scaleY
+        return centre - across * scaleX, top - (view.front - along) * scaleY
     end
 
     for _, axle in pairs(view.axles) do
         local left, middle = place(axle.left, axle.z)
         local right = place(axle.right, axle.z)
-        drawRect(left, middle - 4 * g_pixelSizeScaledY, right - left, 8 * g_pixelSizeScaledY, STEEL)
+        painter.rect(left, middle - 4 * g_pixelSizeScaledY, right - left, 8 * g_pixelSizeScaledY, STEEL)
     end
     local bodyX, bodyY = place(view.halfBody, view.bodyRear)
-    drawImage(overlays.body, view.body, bodyX, bodyY, view.halfBody * 2 * scaleX, (view.bodyFront - view.bodyRear) * scaleY, WHITE)
+    painter.body(view.body, bodyX, bodyY, view.halfBody * 2 * scaleX, (view.bodyFront - view.bodyRear) * scaleY)
 
     local anchors = {}
     for _, wheel in ipairs(view.wheels) do
         local part = wheel.part
         local wheelX, wheelY = place(wheel.x + wheel.width / 2, wheel.z - wheel.length / 2)
         local wheelWidth, wheelHeight = wheel.width * scaleX, wheel.length * scaleY
-        drawRect(wheelX, wheelY, wheelWidth, wheelHeight, CARD)
-        drawImage(overlays.tyre, wheel.image, wheelX, wheelY, wheelWidth, wheelHeight, WHITE)
+        painter.rect(wheelX, wheelY, wheelWidth, wheelHeight, CARD)
+        painter.tyre(wheel.image, wheelX, wheelY, wheelWidth, wheelHeight)
         local color = getFrameColor ~= nil and getFrameColor(part) or wheel.color
         drawFrame(wheelX - 2 * g_pixelSizeScaledX, wheelY - 2 * g_pixelSizeScaledY, wheelWidth + 4 * g_pixelSizeScaledX,
-            wheelHeight + 4 * g_pixelSizeScaledY, 2, color)
+            wheelHeight + 4 * g_pixelSizeScaledY, 2, color, painter.rect)
 
         local wheelMiddle = wheelY + wheelHeight / 2
         local sides = anchors[part.axle] or { left = { x = math.huge }, right = { x = -math.huge } }
@@ -282,6 +296,20 @@ local function drawVehicle(x, y, width, height, view, getFrameColor)
         anchors[part.axle] = sides
     end
     return anchors
+end
+
+---Draws a vehicle from above, as large as its room allows
+-- @param float x left (screen)
+-- @param float y bottom (screen)
+-- @param float width width (screen)
+-- @param float height height (screen)
+-- @param table view view of readView
+-- @param function? getFrameColor colour of the frame of a part, the one of its state when nil
+-- @return table anchors outer side of the outer wheels by axle and side, x and y (screen)
+local function drawVehicle(x, y, width, height, view, getFrameColor)
+    local length, aspect = view.front - view.rear, g_screenAspectRatio
+    local scaleY = math.min(height / length, width * aspect / (view.reach * 2))
+    return RMS_TyrePanel.drawView(x + width / 2, y + (height + length * scaleY) / 2, scaleY / aspect, scaleY, view, getFrameColor)
 end
 
 ---Writes a card too low for lines one under the other: its name over its state, the figure beside its lug

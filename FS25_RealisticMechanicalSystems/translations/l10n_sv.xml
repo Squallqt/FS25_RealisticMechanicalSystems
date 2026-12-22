@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Omedelbar påfyllning av vätskor"/>
         <text name="rms_instantRefill_tooltip" text="Avgör huruvida påfyllning av vätskor på verkstaden slutförs omedelbart, även pågående påfyllning."/>
         <text name="rms_debugWindow_label" text="Felsökningsfönster"/>
-        <text name="rms_debugWindow_tooltip" text="Avgör huruvida felsökningsfönstret visas i maskinen du kör. Tangenten %s öppnar det också; i flerspelarläge ser bara administratörer det."/>
+        <text name="rms_debugWindow_tooltip" text="Avgör huruvida felsökningsfönstret visas i maskinen du kör. Tangenten %s öppnar det, byter sida och stänger det; i flerspelarläge ser bara administratörer det."/>
         <text name="rms_debugLog_label" text="Detaljerad logg"/>
         <text name="rms_debugLog_tooltip" text="Avgör huruvida konsolen får de detaljerade loggarna från RMS att bifoga till en felrapport, utan att felsökningsfönstret öppnas."/>
         <text name="rms_serviceSpacing_label" text="Avstånd mellan service"/>

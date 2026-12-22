@@ -253,7 +253,6 @@ function RMS_Hud:draw()
     local vehicle = self.vehicle
     self:drawInspectionProgress()
     RMS_TyreAim.draw()
-    RMS_DebugWindow.draw(vehicle)
     if vehicle ~= nil then
         self:drawGaugePanel()
         self:drawTelemetryCards()

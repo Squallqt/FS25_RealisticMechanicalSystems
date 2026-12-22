@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Atesto de fluidos instantâneo"/>
         <text name="rms_instantRefill_tooltip" text="Define se o atesto de fluidos na oficina termina instantaneamente, incluindo o que está em curso."/>
         <text name="rms_debugWindow_label" text="Janela de depuração"/>
-        <text name="rms_debugWindow_tooltip" text="Define se a janela de depuração aparece na máquina que conduzes. A tecla %s também a abre; no multijogador, só os administradores a veem."/>
+        <text name="rms_debugWindow_tooltip" text="Define se a janela de depuração aparece na máquina que conduzes. A tecla %s abre-a, muda de página e fecha-a; no multijogador, só os administradores a veem."/>
         <text name="rms_debugLog_label" text="Registo detalhado"/>
         <text name="rms_debugLog_tooltip" text="Define se a consola recebe os registos detalhados do RMS, para anexar a um relatório de erro, sem abrir a janela de depuração."/>
         <text name="rms_serviceSpacing_label" text="Espaçamento das manutenções"/>

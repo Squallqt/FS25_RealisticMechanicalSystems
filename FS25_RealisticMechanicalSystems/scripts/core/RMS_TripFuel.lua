@@ -68,6 +68,17 @@ local function getFuelConsumer(motorized)
     return consumers[FillType.DIESEL] or consumers[FillType.ELECTRICCHARGE] or consumers[FillType.METHANE]
 end
 
+---Returns the unit the counters of a machine are in
+-- @param table vehicle vehicle
+-- @return string unit unit
+function RMS_TripFuel.getUnit(vehicle)
+    local fuel, consumers = getFuelConsumer(vehicle.spec_motorized), vehicle.spec_motorized.consumersByFillType
+    if fuel == nil or fuel == consumers[FillType.DIESEL] then
+        return "l"
+    end
+    return fuel == consumers[FillType.ELECTRICCHARGE] and "kWh" or "kg"
+end
+
 ---Counts the fuel the engine burns, and the ground it works
 -- @param table vehicle vehicle
 -- @param function superFunc original function

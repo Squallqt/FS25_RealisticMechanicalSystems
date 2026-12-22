@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Rabbocco dei fluidi istantaneo"/>
         <text name="rms_instantRefill_tooltip" text="Stabilisce se il rabbocco dei fluidi in officina termina all'istante, compreso quello in corso."/>
         <text name="rms_debugWindow_label" text="Finestra di debug"/>
-        <text name="rms_debugWindow_tooltip" text="Stabilisce se la finestra di debug appare nella macchina che guidi. Anche il tasto %s la apre; in multigiocatore, la vedono solo gli amministratori."/>
+        <text name="rms_debugWindow_tooltip" text="Stabilisce se la finestra di debug appare nella macchina che guidi. Il tasto %s la apre, cambia pagina e la chiude; in multigiocatore, la vedono solo gli amministratori."/>
         <text name="rms_debugLog_label" text="Registro dettagliato"/>
         <text name="rms_debugLog_tooltip" text="Stabilisce se la console riceve i registri dettagliati di RMS, da allegare a una segnalazione di bug, senza aprire la finestra di debug."/>
         <text name="rms_serviceSpacing_label" text="Distanza tra manutenzioni"/>

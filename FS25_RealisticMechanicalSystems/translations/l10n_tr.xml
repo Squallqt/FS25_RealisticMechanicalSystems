@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Anında Sıvı Tamamlama"/>
         <text name="rms_instantRefill_tooltip" text="Atölyedeki sıvı tamamlamanın, devam eden dahil, anında tamamlanıp tamamlanmayacağını belirler."/>
         <text name="rms_debugWindow_label" text="Hata Ayıklama Penceresi"/>
-        <text name="rms_debugWindow_tooltip" text="Sürülen makinede hata ayıklama penceresinin gösterilip gösterilmeyeceğini belirler. %s tuşu da pencereyi açar; çok oyunculuda yalnızca yöneticiler görür."/>
+        <text name="rms_debugWindow_tooltip" text="Sürülen makinede hata ayıklama penceresinin gösterilip gösterilmeyeceğini belirler. %s tuşu pencereyi açar, sayfa değiştirir ve kapatır; çok oyunculuda yalnızca yöneticiler görür."/>
         <text name="rms_debugLog_label" text="Ayrıntılı Günlük"/>
         <text name="rms_debugLog_tooltip" text="Hata ayıklama penceresi açılmadan konsola RMS'nin ayrıntılı günlüklerinin gönderilip gönderilmeyeceğini belirler; bunlar bir hata raporuna eklenebilir."/>
         <text name="rms_serviceSpacing_label" text="Bakımlar arası süre"/>

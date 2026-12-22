@@ -419,13 +419,12 @@ Implements with grease points are listed in `Equipment fleet`, in their category
 
 ## Debug Window
 
-`Debug Window` in the RMS settings, or `Alt Gr + F5` (`Ctrl + Right Alt + F5`, which can be reassigned in the controls), opens a window over the machine you drive, if RMS tracks it, and lends it the mouse:
+`Debug Window` in the RMS settings, or `Alt Gr + F5` (`Ctrl + Right Alt + F5`, which can be reassigned in the controls), opens a window over the machine you drive, if RMS tracks it. It never takes the mouse: you keep driving. The same key turns its pages, then closes it:
 
-- `Overview`: the condition of each system and its part most at risk, what wears the machine right now and why, its faults and what comes next, or the work in progress in a workshop, and the lamps, codes and fault effects of its dashboard.
-- `Parts`: every part of every system with its wear, its chance of failing and what wore it since it was fitted, a dot marking the parts a cause wears beyond their normal rate right now.
-- `Machine`: every reading of the machine in five columns by theme, from temperatures, services and fluids to filters, exhaust, battery, starting, drivetrain and work.
+- `Live`: the machine and what it tows seen from above, each wheel beside what it reads, and around them everything the machine lives right now by theme, from electrics, fluids and heat to drivetrain, work, lamps and codes, with the condition of each system, its part most at risk, what wears it and why, and its faults. A line runs from the machine to each theme: green while it runs, grey at rest, orange when something is wrong, red for a fault you already see or a red lamp. A value that changes state lights up green for three seconds, a wrong one stays orange. A chart keeps the last five minutes, as long as the window stays open on the machine; in a workshop, the work in progress takes its place.
+- `Parts`: every part of every system with its wear, its chance of failing, what wore it since it was fitted and the cover it still has, a dot marking the parts a cause wears beyond their normal rate right now. The services and the warranty stand beside them.
 
-Click a view to show it; a view longer than the screen, or the machine sheet beside it under a long name, scrolls with the wheel or its bar, and each view keeps its place. A right click gives the mouse back and keeps the window on screen while you drive; the key lends the mouse again, and `Esc` or `Close` closes the window. It never opens by itself when a game loads. In multiplayer only admins see it, each opening and closing their own, the server sending the reading twice a second while it is open. Its texts are in English only.
+Everything shows at once and nothing scrolls. When a machine has too many faults or tows too many wheels for one page, the rest goes on the next, reached with the same key. The window never opens by itself when a game loads. In multiplayer only admins see it, each opening and closing their own, the server sending the reading twice a second while it is open. Its texts are in English only.
 
 `Detailed Log` in the same settings writes the detailed RMS logs to the console, to attach to a bug report, without opening the window; it is saved with the game and shared with every player of a server.
 

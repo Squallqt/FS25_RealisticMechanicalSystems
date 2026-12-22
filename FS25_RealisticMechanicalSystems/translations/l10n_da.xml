@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Øjeblikkelig påfyldning af væsker"/>
         <text name="rms_instantRefill_tooltip" text="Afgør, om påfyldning af væsker på værkstedet afsluttes øjeblikkeligt, også den, der er i gang."/>
         <text name="rms_debugWindow_label" text="Debugvindue"/>
-        <text name="rms_debugWindow_tooltip" text="Afgør, om debugvinduet vises i den maskine, du kører. Tasten %s åbner det også; i multiplayer ser kun administratorer det."/>
+        <text name="rms_debugWindow_tooltip" text="Afgør, om debugvinduet vises i den maskine, du kører. Tasten %s åbner det, skifter side og lukker det; i multiplayer ser kun administratorer det."/>
         <text name="rms_debugLog_label" text="Detaljeret log"/>
         <text name="rms_debugLog_tooltip" text="Afgør, om konsollen får RMS' detaljerede logfiler, som kan vedlægges en fejlrapport, uden at åbne debugvinduet."/>
         <text name="rms_serviceSpacing_label" text="Afstand mellem service"/>

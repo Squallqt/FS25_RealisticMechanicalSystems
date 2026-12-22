@@ -155,6 +155,8 @@ source(g_currentModDirectory .. "scripts/RMS_TyreAim.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_BatteryChargerAimData.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_FaultMemory.lua")
 source(g_currentModDirectory .. "scripts/RMS_DebugReading.lua")
+source(g_currentModDirectory .. "scripts/RMS_DebugCanvas.lua")
+source(g_currentModDirectory .. "scripts/RMS_DebugZones.lua")
 source(g_currentModDirectory .. "scripts/RMS_DebugWindow.lua")
 source(g_currentModDirectory .. "scripts/RMS_Leasing.lua")
 source(g_currentModDirectory .. "scripts/RMS_Welcome.lua")
@@ -330,6 +332,12 @@ function RMS_Main:onStartMission()
     end)
     gameHud.drawControlledEntityHUD = Utils.appendedFunction(gameHud.drawControlledEntityHUD, function()
         hud:draw()
+    end)
+    -- the meter and the fill levels stay over the debug window
+    gameHud.drawControlledEntityHUD = Utils.prependedFunction(gameHud.drawControlledEntityHUD, function()
+        if gameHud.isVisible then
+            RMS_DebugWindow.draw(hud.vehicle)
+        end
     end)
 
     local condition = g_storeManager:getSpecTypeByName("wearable")
@@ -994,7 +1002,6 @@ source(g_currentModDirectory .. "gui/RMS_TyreWindow.lua")
 source(g_currentModDirectory .. "gui/RMS_LeaseReturnWindow.lua")
 source(g_currentModDirectory .. "gui/RMS_FleetPage.lua")
 source(g_currentModDirectory .. "gui/RMS_DiagnosticScreen.lua")
-source(g_currentModDirectory .. "gui/RMS_DebugScreen.lua")
 source(g_currentModDirectory .. "gui/RMS_SettingsSection.lua")
 source(g_currentModDirectory .. "gui/RMS_Gui.lua")
 
@@ -1160,10 +1167,6 @@ end
 
 ---
 function RMS_Main:update(dt)
-    if g_currentMission:getIsClient() then
-        RMS_DebugWindow.update()
-    end
-
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         local spec = vehicle.spec_RealisticMechanicalSystems
         if spec ~= nil and not spec.isUntracked and vehicle.isActive ~= true then

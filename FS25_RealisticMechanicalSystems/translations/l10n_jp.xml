@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="即時油水類補給"/>
         <text name="rms_instantRefill_tooltip" text="ワークショップの油水類の補給を、進行中のものも含めて即座に完了するか設定します。"/>
         <text name="rms_debugWindow_label" text="デバッグウィンドウ"/>
-        <text name="rms_debugWindow_tooltip" text="運転中の車両にデバッグ画面を表示するか設定します。%sキーでも開けます。マルチプレイでは管理者だけに表示されます。"/>
+        <text name="rms_debugWindow_tooltip" text="運転中の車両にデバッグ画面を表示するか設定します。%sキーで開き、ページを切り替え、閉じます。マルチプレイでは管理者だけに表示されます。"/>
         <text name="rms_debugLog_label" text="詳細ログ"/>
         <text name="rms_debugLog_tooltip" text="デバッグ画面を開かずに、RMSの詳細なログをコンソールに出力するか設定します。不具合の報告に添付できます。"/>
         <text name="rms_serviceSpacing_label" text="整備の間隔"/>

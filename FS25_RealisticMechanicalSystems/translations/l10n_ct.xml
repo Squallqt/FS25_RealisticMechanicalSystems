@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="即時補充油液"/>
         <text name="rms_instantRefill_tooltip" text="設定維修廠的油液補充是否立即完成，包括正在進行的補充。"/>
         <text name="rms_debugWindow_label" text="除錯視窗"/>
-        <text name="rms_debugWindow_tooltip" text="設定是否在駕駛的機器中顯示除錯視窗。%s鍵也可開啟視窗；多人遊戲中僅管理員可見。"/>
+        <text name="rms_debugWindow_tooltip" text="設定是否在駕駛的機器中顯示除錯視窗。%s鍵可開啟視窗、翻頁並關閉；多人遊戲中僅管理員可見。"/>
         <text name="rms_debugLog_label" text="詳細記錄"/>
         <text name="rms_debugLog_tooltip" text="設定是否向主控台輸出RMS的詳細記錄，可附在錯誤回報中，無需開啟除錯視窗。"/>
         <text name="rms_serviceSpacing_label" text="保養間隔"/>

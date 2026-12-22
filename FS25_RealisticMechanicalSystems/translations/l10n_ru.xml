@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Мгновенный долив жидкостей"/>
         <text name="rms_instantRefill_tooltip" text="Определяет, завершается ли долив жидкостей в мастерской мгновенно, включая уже начатый."/>
         <text name="rms_debugWindow_label" text="Окно отладки"/>
-        <text name="rms_debugWindow_tooltip" text="Определяет, показывается ли окно отладки в управляемой машине. Клавиша %s тоже открывает его; в сетевой игре его видят только администраторы."/>
+        <text name="rms_debugWindow_tooltip" text="Определяет, показывается ли окно отладки в управляемой машине. Клавиша %s открывает его, листает страницы и закрывает; в сетевой игре его видят только администраторы."/>
         <text name="rms_debugLog_label" text="Подробный журнал"/>
         <text name="rms_debugLog_tooltip" text="Определяет, получает ли консоль подробные журналы RMS для отчёта об ошибке, не открывая окно отладки."/>
         <text name="rms_serviceSpacing_label" text="Периодичность обслуживания"/>

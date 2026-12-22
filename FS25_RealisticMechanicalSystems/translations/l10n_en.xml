@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Instant Fluid Top-Up"/>
         <text name="rms_instantRefill_tooltip" text="Sets whether a fluid top-up at the workshop finishes instantly, including any in progress."/>
         <text name="rms_debugWindow_label" text="Debug Window"/>
-        <text name="rms_debugWindow_tooltip" text="Sets whether the debug window is shown in the vehicle you drive. The %s key opens it too; in multiplayer, only administrators see it."/>
+        <text name="rms_debugWindow_tooltip" text="Sets whether the debug window is shown in the vehicle you drive. The %s key opens it, turns its pages and closes it; in multiplayer, only administrators see it."/>
         <text name="rms_debugLog_label" text="Detailed Log"/>
         <text name="rms_debugLog_tooltip" text="Sets whether the console receives the detailed RMS logs, to attach to a bug report, without opening the debug window."/>
         <text name="rms_serviceSpacing_label" text="Maintenance spacing"/>

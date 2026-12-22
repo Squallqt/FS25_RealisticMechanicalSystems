@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Natychmiastowe uzupełnienie płynów"/>
         <text name="rms_instantRefill_tooltip" text="Określa, czy uzupełnienie płynów w warsztacie kończy się natychmiast, również to w toku."/>
         <text name="rms_debugWindow_label" text="Okno debugowania"/>
-        <text name="rms_debugWindow_tooltip" text="Określa, czy okno debugowania pojawia się w prowadzonej maszynie. Klawisz %s także je otwiera; w grze wieloosobowej widzą je tylko administratorzy."/>
+        <text name="rms_debugWindow_tooltip" text="Określa, czy okno debugowania pojawia się w prowadzonej maszynie. Klawisz %s otwiera je, zmienia stronę i je zamyka; w grze wieloosobowej widzą je tylko administratorzy."/>
         <text name="rms_debugLog_label" text="Szczegółowy dziennik"/>
         <text name="rms_debugLog_tooltip" text="Określa, czy konsola otrzymuje szczegółowe dzienniki RMS do dołączenia do zgłoszenia błędu, bez otwierania okna debugowania."/>
         <text name="rms_serviceSpacing_label" text="Odstęp między przeglądami"/>

@@ -244,7 +244,7 @@ function RMS_SettingsSection.applyChanges()
     end
 
     if changed.debugWindow then
-        RMS_DebugWindow.setOpen(edited.debugWindow, true)
+        RMS_DebugWindow.setOpen(edited.debugWindow)
     end
     if changed.SERVICES then
         RealisticMechanicalSystems.finishInstantServices()

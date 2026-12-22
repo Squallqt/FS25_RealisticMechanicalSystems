@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Välitön nesteiden täydennys"/>
         <text name="rms_instantRefill_tooltip" text="Määrittää, valmistuuko nesteiden täydennys korjaamolla heti, myös jo käynnissä oleva."/>
         <text name="rms_debugWindow_label" text="Virheenkorjausikkuna"/>
-        <text name="rms_debugWindow_tooltip" text="Määrittää, näkyykö virheenkorjausikkuna ajettavassa koneessa. Näppäin %s avaa sen myös; moninpelissä sen näkevät vain ylläpitäjät."/>
+        <text name="rms_debugWindow_tooltip" text="Määrittää, näkyykö virheenkorjausikkuna ajettavassa koneessa. Näppäin %s avaa sen, vaihtaa sivua ja sulkee sen; moninpelissä sen näkevät vain ylläpitäjät."/>
         <text name="rms_debugLog_label" text="Tarkka loki"/>
         <text name="rms_debugLog_tooltip" text="Määrittää, saako konsoli RMS:n tarkat lokitiedot virheraporttiin liitettäviksi avaamatta virheenkorjausikkunaa."/>
         <text name="rms_serviceSpacing_label" text="Huoltojen väli"/>

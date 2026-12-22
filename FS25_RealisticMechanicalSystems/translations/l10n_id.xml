@@ -64,7 +64,7 @@
         <text name="rms_instantRefill_label" text="Penambahan Fluida Seketika"/>
         <text name="rms_instantRefill_tooltip" text="Mengatur apakah penambahan fluida di bengkel langsung selesai, termasuk yang sedang berlangsung."/>
         <text name="rms_debugWindow_label" text="Jendela Debug"/>
-        <text name="rms_debugWindow_tooltip" text="Mengatur apakah jendela debug muncul di mesin yang kamu kemudikan. Tombol %s juga membukanya; dalam multipemain, hanya administrator yang melihatnya."/>
+        <text name="rms_debugWindow_tooltip" text="Mengatur apakah jendela debug muncul di mesin yang kamu kemudikan. Tombol %s membukanya, berpindah halaman, lalu menutupnya; dalam multipemain, hanya administrator yang melihatnya."/>
         <text name="rms_debugLog_label" text="Log Terperinci"/>
         <text name="rms_debugLog_tooltip" text="Mengatur apakah konsol menerima log terperinci RMS untuk dilampirkan pada laporan bug, tanpa membuka jendela debug."/>
         <text name="rms_serviceSpacing_label" text="Jarak antarperawatan"/>

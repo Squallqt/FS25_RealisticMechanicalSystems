@@ -38,8 +38,7 @@ RMS_Gui.DIALOGS = {
     { RMS_FootCheckWindow, "gui/RMS_FootCheckWindow.xml" },
     { RMS_TyreWindow, "gui/RMS_TyreWindow.xml" },
     { RMS_LeaseReturnWindow, "gui/RMS_LeaseReturnWindow.xml" },
-    { RMS_DiagnosticScreen, "gui/RMS_DiagnosticScreen.xml" },
-    { RMS_DebugScreen, "gui/RMS_DebugScreen.xml" }
+    { RMS_DiagnosticScreen, "gui/RMS_DiagnosticScreen.xml" }
 }
 
 ---Returns the file name of a layout, without its folder and extension
@@ -73,6 +72,7 @@ function RMS_Gui.loadScreens()
     end
     RMS_ProgressRing.createOverlays()
     RMS_TyrePanel.createOverlays()
+    RMS_DebugCanvas.createOverlays()
     RMS_Chart.createOverlays()
 end
 
@@ -92,5 +92,6 @@ function RMS_Gui.deleteScreens()
     end
     RMS_ProgressRing.deleteOverlays()
     RMS_TyrePanel.deleteOverlays()
+    RMS_DebugCanvas.deleteOverlays()
     RMS_Chart.deleteOverlays()
 end
