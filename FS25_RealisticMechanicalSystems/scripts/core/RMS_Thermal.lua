@@ -65,13 +65,10 @@ function RMS_Thermal.getNativeThermalInputs(vehicle, isMotorStarted)
     local rpm = maxRpm > 0 and toFiniteNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0
     local ratedRpm = toFiniteNumber(motor.peakMotorPowerRotSpeed, 0, 0) * 30 / math.pi
     local fanSpeed = ratedRpm > 0 and toFiniteNumber(motorRpm / ratedRpm, 0, 0, 1) or 0
-    local applied = toFiniteNumber(motor:getMotorAppliedTorque(), 0, 0)
-    local external = toFiniteNumber(motor:getMotorExternalTorque(), 0, 0)
-    local externalShare = applied > 0 and math.clamp(external / math.max(applied, external), 0, 1) or 0
-    local externalLoad = load * externalShare
+    local drive = toFiniteNumber(RMS_EngineRemap.getStockLoad(vehicle, spec.driveMotorLoad), 0, 0, load)
     return {
         motorStarted = isMotorStarted,
-        load = load, rpm = rpm, fanSpeed = fanSpeed, external = externalLoad, drive = load - externalLoad,
+        load = load, rpm = rpm, fanSpeed = fanSpeed, external = load - drive, drive = drive,
         speed = math.min(math.abs(vehicle:getLastSpeed()) / 50, 1),
         hydraulic = spec.isHydraulicActive and getSystemEnabled(spec, "hydraulics") and 1 or 0
     }
@@ -433,7 +430,8 @@ local function getWarmupPower(vehicle)
     if peakPower <= 0 then
         return nil
     end
-    local work = math.min(vehicle.spec_RealisticMechanicalSystems.workMotorLoad, 1) * motor:getTorqueCurveValue(rpm) * rpm
+    local work = math.min(vehicle.spec_RealisticMechanicalSystems.workMotorLoad, 1)
+        * RMS_Breakdowns.getUncappedTorque(motor, rpm) * rpm
     local friction, accessories = RMS_Utils.getEngineLossTorque(motor, rpm)
     local idleFriction = RMS_Utils.getEngineLossTorque(motor, motor.minRpm)
     local losses = (friction + accessories) * rpm - (idleFriction + accessories) * motor.minRpm

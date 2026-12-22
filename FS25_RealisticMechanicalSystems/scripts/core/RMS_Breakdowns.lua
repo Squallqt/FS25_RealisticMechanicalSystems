@@ -892,18 +892,34 @@ function RMS_Breakdowns.updateEngineDerate(vehicle, dt)
     end
 end
 
----Returns the share of its torque the heat protection, the derates and the hot electric drive leave the engine at a speed
+---Returns the share of its torque the heat protection, the derates and the hot electric drive leave the engine
+-- @param table vehicle vehicle
+-- @return float share share, 0 to 1
+function RMS_Breakdowns.getTorqueLimit(vehicle)
+    return RMS_Thermal.getEngineTorqueFactor(vehicle) * vehicle.spec_RealisticMechanicalSystems.engineTorqueCap
+        * RMS_ElectricDrive.getTractionShare(vehicle)
+end
+
+---Returns the share of its torque the speed cap of a derate leaves the engine at a speed
 -- @param table vehicle vehicle
 -- @param float rpm engine speed (rpm)
 -- @return float share share, 0 to 1
-function RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local share = RMS_Thermal.getEngineTorqueFactor(vehicle) * spec.engineTorqueCap * RMS_ElectricDrive.getTractionShare(vehicle)
+local function getSpeedCapShare(vehicle, rpm)
+    local rpmCap = vehicle.spec_RealisticMechanicalSystems.engineRpmCap
+    return rpmCap ~= nil and math.clamp((rpmCap - rpm) / RPM_CAP_RAMP, 0, 1) or 1
+end
+
+---Returns the torque an engine can give at a speed, the speed cap of a derate left out
+-- @param table motor motor
+-- @param float rpm engine speed (rpm)
+-- @return float torque torque (kNm)
+function RMS_Breakdowns.getUncappedTorque(motor, rpm)
+    local spec = motor.vehicle.spec_RealisticMechanicalSystems
     local rpmCap = spec.engineRpmCap
-    if rpmCap ~= nil and rpm > rpmCap - RPM_CAP_RAMP then
-        share = share * math.clamp((rpmCap - rpm) / RPM_CAP_RAMP, 0, 1)
-    end
-    return share
+    spec.engineRpmCap = nil
+    local torque = motor:getTorqueCurveValue(rpm)
+    spec.engineRpmCap = rpmCap
+    return torque
 end
 
 ---Returns the engine speed the turning implements hold, the run-up of a regeneration left out
@@ -916,14 +932,17 @@ end
 
 ---
 PowerConsumer.getMaxPtoRpm = Utils.overwrittenFunction(PowerConsumer.getMaxPtoRpm, function(vehicle, superFunc)
-    if not getIsRunningUp(vehicle) then
+    local spec = getLoadedSpec(vehicle)
+    local isRunningUp = getIsRunningUp(vehicle)
+    if not isRunningUp and (spec == nil or spec.engineRpmCap == nil) then
         return superFunc(vehicle)
     end
     local motor = vehicle.spec_motorized.motor
-    -- the AdBlue speed cap stays, below its ramp where the engine still has all its torque
-    local rpm = motor.maxRpm * RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_RPM_SHARE
-    return math.min(rpm, (vehicle.spec_RealisticMechanicalSystems.engineRpmCap or math.huge) - RPM_CAP_RAMP)
-        / motor:getPtoMotorRpmRatio()
+    local ptoRatio = motor:getPtoMotorRpmRatio()
+    local rpm = isRunningUp and motor.maxRpm * RMS_Config.EXHAUST.PARTICULATE_FILTER.REGENERATION_RPM_SHARE
+        or superFunc(vehicle) * ptoRatio
+    -- a speed cap leaves the engine all its torque only below its ramp
+    return math.min(rpm, (spec.engineRpmCap or math.huge) - RPM_CAP_RAMP) / ptoRatio
 end)
 
 ---
@@ -936,7 +955,8 @@ VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTor
         if effect ~= nil then
             torque = torque * math.max((1 + effect.value), 0.2)
         end
-        torque = torque * RMS_EngineRemap.getTorqueFactor(vehicle) * RMS_Breakdowns.getTorqueLimit(vehicle, rpm)
+        torque = torque * RMS_EngineRemap.getTorqueFactor(vehicle) * RMS_Breakdowns.getTorqueLimit(vehicle)
+            * getSpeedCapShare(vehicle, rpm)
     end
     return torque
 end)
@@ -3328,7 +3348,7 @@ VehicleMotor.findGearChangeTargetGearPrediction = Utils.overwrittenFunction(Vehi
         -- the game divides by the best power of the gears, none when the limit leaves nothing in the current one
         local differentialRpm = math.max(self.differentialRotSpeed * gearSign, 0.0001) * 30 / math.pi
         local clutchRpm = differentialRpm * math.abs(gears[curGear].ratio * self:getGearRatioMultiplier())
-        if RMS_Breakdowns.getTorqueLimit(self.vehicle, clutchRpm) == 0 then
+        if RMS_Breakdowns.getTorqueLimit(self.vehicle) * getSpeedCapShare(self.vehicle, clutchRpm) == 0 then
             return curGear
         end
         -- every gear is kept in during a grind, an instant shift refused by chance

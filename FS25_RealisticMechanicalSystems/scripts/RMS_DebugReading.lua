@@ -1393,8 +1393,10 @@ local function readDrive(vehicle, spec, groups)
     local isRunning = vehicle:getIsMotorStarted()
     local stopped = spec.isElectricMachine and "motor off" or "engine stopped"
     local motor = vehicle:getMotor()
-    local drivePower = isRunning and motor:getMotorRotSpeed() * (motor:getMotorAppliedTorque() - motor:getMotorExternalTorque()) or 0
-    local otherPower = isRunning and motor:getMotorRotSpeed() * motor:getMotorExternalTorque() or 0
+    local rpm = motor:getLastRealMotorRpm()
+    local fullPower = RMS_Breakdowns.getUncappedTorque(motor, rpm) * rpm * math.pi / 30
+    local drivePower = spec.driveMotorLoad * fullPower
+    local otherPower = (spec.workMotorLoad - spec.driveMotorLoad) * fullPower
     table.insert(rows, itemsRow("Motor", {item("speed", string.format("%.1f km/h", vehicle:getLastSpeed())),
         item(spec.isElectricMachine and "motor" or "engine", string.format("%.0f rpm", motor:getLastModulatedMotorRpm())), item("gear", getGear(motor)),
         item("to the transmission", string.format("%.0f kW", drivePower)), item("to PTO and hydraulics", string.format("%.0f kW", otherPower))}))

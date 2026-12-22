@@ -118,8 +118,7 @@ end
 -- @param float load native load share
 -- @return float stockLoad share of the stock torque
 function RMS_EngineRemap.getStockLoad(vehicle, load)
-    return load * RMS_EngineRemap.getTorqueFactor(vehicle)
-        * RMS_Breakdowns.getTorqueLimit(vehicle, vehicle:getMotor():getLastRealMotorRpm())
+    return load * RMS_EngineRemap.getTorqueFactor(vehicle) * RMS_Breakdowns.getTorqueLimit(vehicle)
 end
 
 ---Returns the power of the strongest engine of the store item over the one fitted

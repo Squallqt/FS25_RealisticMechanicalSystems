@@ -303,8 +303,10 @@ RMS_Config = {
             FULL_LOAD = 1.0,
             SHOWN_LOAD_TAU = 0.45,
             FRICTION_TORQUE = { { 850, 0.06 }, { 1000, 0.07 }, { 1200, 0.07 }, { 1300, 0.08 }, { 1500, 0.08 }, { 1600, 0.09 },
-                { 1700, 0.09 }, { 1800, 0.10 }, { 1900, 0.10 }, { 2000, 0.11 }, { 2100, 0.12 } }, -- rpm, share of the peak torque
+                { 1700, 0.09 }, { 1800, 0.10 }, { 1900, 0.10 }, { 2000, 0.11 }, { 2100, 0.12 } },
             ACCESSORY_TORQUE = 0.07,
+            DRIVE_RESISTANCE = { GEARED = 0.023, STEPLESS = 0.033, ELECTRIC = 0.014, TOWED = 0.007, FIELD = 0.035 },
+            MAX_LOSS_SHARE = 0.8,
             VARIATOR_DROOP = 0.04,
             VARIATOR_DROOP_RATE = 2,
             VARIATOR_DROOP_LOAD = 0.97,

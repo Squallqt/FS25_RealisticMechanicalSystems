@@ -615,7 +615,11 @@ function RealisticMechanicalSystems:onLoad(savegame)
     spec.roofWasStationary = false
     spec.engineWorkShare = 0
     spec.workMotorLoad = 0
+    spec.driveMotorLoad = 0
     spec.motorDemand = 0
+    spec.sentPedal = 0
+    spec.previousSentPedal = 0
+    spec.torquePedal = 0
     spec.rpmDrop = 0
     spec.starterTurns = false
     spec.drivenWheelSlip = 0

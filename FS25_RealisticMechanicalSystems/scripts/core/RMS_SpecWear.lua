@@ -744,12 +744,7 @@ function RealisticMechanicalSystems:wearTransmission(dt)
     end
 
     local C = RMS_Config.SYSTEMS.TRANSMISSION
-    local motor = self.spec_motorized.motor
-    -- other consumers load the engine, not the drive
-    local applied = toFiniteNumber(motor:getMotorAppliedTorque(), 0, 0)
-    local external = toFiniteNumber(motor:getMotorExternalTorque(), 0, 0)
-    local driveShare = applied > 0 and math.clamp((applied - external) / applied, 0, 1) or 0
-    local driveLoad = RMS_EngineRemap.getStockLoad(self, math.min(spec.workMotorLoad, 1)) * driveShare
+    local driveLoad = RMS_EngineRemap.getStockLoad(self, math.min(spec.driveMotorLoad, 1))
     local gearboxTemp = math.clamp(spec.rawGearboxOilTemp, -99, 180)
     local isRunning = self:getIsMotorStarted()
     local wear = startWear(1.0, TRANSMISSION_CAUSES)
