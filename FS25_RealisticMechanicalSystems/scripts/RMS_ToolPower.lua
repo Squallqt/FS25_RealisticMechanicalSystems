@@ -28,6 +28,7 @@ end
 ---
 function RMS_ToolPower.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RMS_ToolPower)
+    SpecializationUtil.registerEventListener(vehicleType, "onPostAttach", RMS_ToolPower)
     SpecializationUtil.registerEventListener(vehicleType, "onUpdate", RMS_ToolPower)
 end
 
@@ -66,7 +67,7 @@ end
 -- @return string? family family of TOOL_POWER.SOIL
 local function getSoilFamily(vehicle)
     local spec = vehicle.spec_rmsToolPower
-    if vehicle.spec_plow ~= nil then
+    if vehicle.spec_plow ~= nil and not spec.isForestryMulcher then
         return "plough"
     end
     local cultivator = vehicle.spec_cultivator
@@ -295,6 +296,14 @@ local function getPtoPower(vehicle)
         return C.WIDTH_POWER.windrower * spec.width
     end
     return nil
+end
+
+---
+function RMS_ToolPower:onPostAttach(attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
+    local powerConsumer = self.spec_powerConsumer
+    if powerConsumer.forceNode ~= nil and getSoilFamily(self) == "plough" then
+        powerConsumer.forceNode = self:getInputAttacherJoints()[inputJointDescIndex].rootNode
+    end
 end
 
 ---
