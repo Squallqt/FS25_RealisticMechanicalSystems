@@ -14,20 +14,34 @@ end
 
 ---Returns the force the brakes of a vehicle and of what it tows put on the ground
 -- @param table vehicle vehicle
+-- @param float? pedal brake pedal of every wheel, nil for the one each wheel on the ground has
 -- @return float force force (kN)
-local function getBrakingForce(vehicle)
+function RealisticMechanicalSystems.getBrakingForce(vehicle, pedal)
     local force = 0
     for _, child in ipairs(vehicle.childVehicles) do
         if child.spec_wheels ~= nil then
             local brakeForce = child:getBrakeForce()
             for _, wheel in ipairs(child.spec_wheels.wheels) do
-                if wheel.brakePedal > 0 and wheel.physics.hasGroundContact then
-                    force = force + brakeForce * wheel.brakePedal * wheel.physics.brakeFactor / wheel.physics.radius
+                if pedal ~= nil or wheel.physics.hasGroundContact then
+                    force = force + brakeForce * (pedal or wheel.brakePedal) * wheel.physics.brakeFactor / wheel.physics.radius
                 end
             end
         end
     end
     return force
+end
+
+---Returns the force the tyres, gearbox and axles of a vehicle and of what it tows oppose that the physics leaves out
+-- @param table vehicle vehicle
+-- @return float force force (kN)
+function RealisticMechanicalSystems.getMissingDragForce(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local C = RMS_Config.SYSTEMS.ENGINE.DRIVE_RESISTANCE
+    local hard = spec.avgGroundSurfaceFactor
+    local mass = vehicle:getTotalMass()
+    local ownMass = vehicle:getTotalMass(true)
+    local ownShare = spec.isElectricMachine and C.ELECTRIC or RMS_Utils.hasSteplessGearbox(vehicle) and C.STEPLESS or C.GEARED
+    return 9.81 * ((ownMass * ownShare + (mass - ownMass) * C.TOWED) * hard + mass * C.FIELD * (1 - hard))
 end
 
 ---Returns the drag of the tyres, gearbox and axles the physics leaves out, less what a slope pushes
@@ -36,16 +50,10 @@ end
 -- @param float rotSpeed engine speed (rad/s)
 -- @return float drag torque (kNm)
 local function getMissingDrag(vehicle, push, rotSpeed)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local C = RMS_Config.SYSTEMS.ENGINE.DRIVE_RESISTANCE
-    local hard = spec.avgGroundSurfaceFactor
-    local mass = vehicle:getTotalMass()
-    local ownMass = vehicle:getTotalMass(true)
-    local ownShare = spec.isElectricMachine and C.ELECTRIC or RMS_Utils.hasSteplessGearbox(vehicle) and C.STEPLESS or C.GEARED
-    local force = 9.81 * ((ownMass * ownShare + (mass - ownMass) * C.TOWED) * hard + mass * C.FIELD * (1 - hard))
+    local force = RealisticMechanicalSystems.getMissingDragForce(vehicle)
     local travel = math.abs(vehicle.lastSpeedReal) * 1000 / rotSpeed -- m per radian of the engine
     if push < 0 then
-        return math.max((force - getBrakingForce(vehicle)) * travel + push, 0)
+        return math.max((force - RealisticMechanicalSystems.getBrakingForce(vehicle)) * travel + push, 0)
     end
     return force * travel
 end

@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Dialog that replaces the tyres and tracks of a trailer or an implement at a workshop
+---Dialog of the work a workshop does on the tyres and tracks of a trailer or an implement
 RMS_TyreWindow = {}
 
 local RMS_TyreWindow_mt = Class(RMS_TyreWindow, MessageDialog)
@@ -17,23 +17,19 @@ end
 function RMS_TyreWindow:onCreate()
     RMS_TyreWindow:superClass().onCreate(self)
     self.quoteUnitX = self.quoteList.size[1] / QUOTE_WIDTH
-    self.tyreCards = RMS_Utils.cloneTemplate(self.tyreCardTemplate, RMS_TyrePanel.MAX_CARDS)
-    for _, card in ipairs(self.tyreCards) do
-        RMS_Utils.mirrorSelectionToChildren(card)
-    end
-    RMS_Utils.insetCardBackground(self.tyreAllButton)
-    RMS_Utils.mirrorSelectionToChildren(self.tyreAllButton)
+    RMS_TyrePanel.buildCards(self)
     self.quoteList:setDataSource(self)
     self.quoteList:setDelegate(self)
 end
 
 ---Opens the dialog on a trailer or an implement
 -- @param table vehicle trailer or implement
--- @param string workshopKind workshop that replaces its tyres
+-- @param string workshopKind workshop that works on its tyres
 function RMS_TyreWindow.show(vehicle, workshopKind)
     local self = RMS_TyreWindow.INSTANCE
     self.vehicle, self.workshopKind = vehicle, workshopKind
     self.choice = RMS_TyreWorkshop.getDefaultChoice(vehicle)
+    self.job = RMS_TyreWorkshop.getDefaultJob(vehicle, self.choice)
     self.quoteLines = {}
     self:writeScreen()
     g_gui:showDialog("RMS_TyreWindow")
@@ -60,7 +56,7 @@ function RMS_TyreWindow:onTyresChanged(vehicle)
     end
 end
 
----Writes the vehicle, the axles to refit and their quote
+---Writes the vehicle, its axles, the job done on them and their quote
 function RMS_TyreWindow:writeScreen()
     self.dialogTitleElement:setText(RMS_TyreWorkshop.getTitle(self.vehicle))
     self.identityElement:setText(self.vehicle:getFullName())
@@ -70,16 +66,19 @@ function RMS_TyreWindow:writeScreen()
     self:writeOrder()
 end
 
----Writes the axles to refit and their quote
+---Writes the axles, the job done on them and their quote
 function RMS_TyreWindow:writeOrder()
-    local vehicle, workshopKind = self.vehicle, self.workshopKind
-    RMS_TyrePanel.writeOrder(self, vehicle, self.choice, function(choice)
-        return RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind)
+    local vehicle, workshopKind, JOB = self.vehicle, self.workshopKind, RMS_TyreWorkshop.JOB
+    if not RMS_TyreWorkshop.getIsJobUseful(vehicle, self.choice, self.job) then
+        self.job = RMS_TyreWorkshop.getDefaultJob(vehicle, self.choice)
+    end
+    RMS_TyrePanel.writeOrder(self, vehicle, self.choice, self.job, function(choice, job)
+        return RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind, job)
     end)
     local groups = {}
     local callOut = RealisticMechanicalSystems.getCallOutPrice(workshopKind)
     local price = callOut
-    for _, line in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, self.choice, workshopKind)) do
+    for _, line in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, self.choice, workshopKind, self.job)) do
         table.insert(groups, RMS_TyreWorkshop.getQuoteGroup(line))
         price = price + line.price
     end
@@ -93,8 +92,11 @@ function RMS_TyreWindow:writeOrder()
 
     self.totalAmount:setText(g_i18n:formatMoney(price, 0, true, false))
     local isTooDear = g_currentMission:getMoney() < price
-    self.startButton:setDisabled(isTooDear)
-    self.refitButton:setDisabled(isTooDear)
+    local isRefit = self.job == JOB.NEW or self.job == JOB.USED
+    for _, button in ipairs({ self.startButton, self.refitButton }) do
+        button:setText(g_i18n:getText(isRefit and "rms_tyre_refit_action" or "rms_order_start_text"))
+        button:setDisabled(isTooDear)
+    end
 end
 
 ---
@@ -112,10 +114,9 @@ function RMS_TyreWindow:populateCellForItemInSection(_list, _section, index, cel
     RMS_FluidWorkshop.populateQuoteCell(cell, self.quoteLines[index], self.quoteUnitX, QUOTE_WIDTH)
 end
 
----Draws the vehicle from above, the axles to refit lit
--- @param table element element of the vehicle
+---
 function RMS_TyreWindow:onDrawTyreVehicle(element)
-    RMS_TyrePanel.drawOrderVehicle(element, self.tyreView, self.choice)
+    RMS_TyrePanel.drawOrderVehicle(element, self.tyreView)
 end
 
 ---Draws both sides of an axle
@@ -137,9 +138,15 @@ function RMS_TyreWindow:onClickTyreAll()
     self:writeOrder()
 end
 
----Orders the new tyres and tracks
+---
+function RMS_TyreWindow:onClickTyreJob(button)
+    self.job = self.tyreJobs[button.templateIndex]
+    self:writeOrder()
+end
+
+---
 function RMS_TyreWindow:onClickStart()
-    RMS_TyreFitEvent.request(self.vehicle, self.choice, self.workshopKind)
+    RMS_TyreFitEvent.request(self.vehicle, self.choice, self.workshopKind, self.job)
     self:close()
 end
 

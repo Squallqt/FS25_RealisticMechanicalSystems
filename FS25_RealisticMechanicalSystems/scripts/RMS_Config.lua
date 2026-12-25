@@ -922,11 +922,58 @@ RMS_Config = {
         STEEL_TRACK_PRICE = 4600,
         TRACK_LABOUR = 4,
         TRACK_FITTERS = 2,
-        LEASE_FREE_SHARE = 0.5
+        LEASE_FREE_SHARE = 0.5,
+        PRESSURE = {
+            DUAL_LOAD_SHARE = 0.88,
+            TOWED_SPEED = 40,
+            TRUCK_SPEED = 80,
+            SPEED_LOSS = 0.003,
+            TRUCK_LOAD_SCALE = 2.37,
+            FIELD_SPEEDS = { 10, 30 },
+            FIELD_MIN = 0.8,
+            FIELD_SHARE = 0.9,
+            HIGH_SHARE = 1.1,
+            MONTHLY_LOSS = 0.069,
+            TRACTION = { limit = 30.4, slope = 2.88, low = 0.7, high = 2.4 },
+            REST_MS = 2000,
+            CRUISE_MS = 5000,
+            CRUISE_SPREAD = 1,
+            FLAT_SLOPE = 0.03,
+            STEADY_SHARE = 0.03
+        },
+        PUNCTURE = {
+            WORK_HOURS = 200616,
+            STONE_FACTOR = 2,
+            SLOW_LEAK_HOURS = 10,
+            REPAIR_LABOUR = 1.08
+        },
+        AIR = {
+            ATMOSPHERE = 1.013,
+            VOLUME = { scale = 1625, radius = 2.01, width = 1.18 },
+            PURGE = { flow = 610, volume = 859, exponent = 0.307 },
+            TRACTOR_FLOW = 240,
+            COMPRESSOR_FLOW = 480,
+            INFLATOR_LIMIT = 3.5,
+            HOSE_LENGTH = 10,
+            TANK = { volume = 200, low = 8, high = 10, flow = 310 },
+            CHECK_MINUTES = 1
+        },
+        PLUGS = { COUNT = 10, SECONDS = 10 },
+        SQUASH = { share = 0.19, flange = 0.0255, fold = 0.039, halfRim = 0.41, speed = 0.1, carcass = 0.2 },
+        USED = {
+            TREADS = {
+                { 30, 3 }, { 37, 1 }, { 38, 2 }, { 40, 8 }, { 42, 1 }, { 45, 1 }, { 48, 1 }, { 49, 1 }, { 50, 8 }, { 52, 1 },
+                { 53, 1 }, { 54, 1 }, { 55, 4 }, { 56, 1 }, { 58, 1 }, { 60, 9 }, { 61, 2 }, { 64, 1 }, { 65, 1 }, { 70, 2 },
+                { 72, 1 }, { 74, 1 }, { 75, 2 }, { 76, 1 }, { 77, 3 }, { 80, 7 }, { 83, 1 }, { 85, 2 }, { 86, 1 }, { 90, 8 },
+                { 93, 1 }, { 95, 6 }, { 96, 1 }, { 97, 1 }, { 99, 8 }, { 100, 25 }
+            },
+            PRICES = { { 90, 0.84 }, { 70, 0.5 }, { 50, 0.28 }, { 30, 0.17 } }
+        }
     },
 
     UPKEEP = {
         BLOW_OUT_SECONDS = 10,
+        BLOWER_FLOW = 160,
         AIR_FILTER_STAGES = { 0.31, 0.61, 0.94 },
         AIR_FILTER_BLOWOUT_RESIDUE_SHARE = 0.25,
         AIR_FILTER_REPLACEMENT_RESIDUE = 0.35,
@@ -1262,7 +1309,6 @@ RMS_Config = {
         PARKBRAKE_AUTO_STANDSTILL_MS = 45000,
         PARKBRAKE_LEVER_HOLD = 0.5,
         PARKBRAKE_AIR_HOLD = 1.0,
-        PARKBRAKE_ROLLING_RESISTANCE = 0.03, 
         PARKBRAKE_DRAG_WEAR_MULTIPLIER = 5.0 
     },
 

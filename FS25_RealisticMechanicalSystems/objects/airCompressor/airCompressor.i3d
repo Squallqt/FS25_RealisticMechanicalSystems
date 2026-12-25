@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="airCompressor" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="5" filename="airCompressor_vmask.png"/>
+    <File fileId="36" filename="compressorBelt_diffuse.png"/>
+    <File fileId="9" filename="compressorHammered_diffuse.png"/>
+    <File fileId="8" filename="compressorHammered_normal.png"/>
+    <File fileId="22" filename="compressorLabels_diffuse.png"/>
+    <File fileId="28" filename="compressorPanel_diffuse.png"/>
+    <File fileId="19" filename="compressorSticker_diffuse.png"/>
+    <File fileId="34" filename="compressorTyre_diffuse.png"/>
+    <File fileId="35" filename="compressorTyre_normal.png"/>
+    <File fileId="6" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="4" filename="$data/shared/default_normal.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_specular.png"/>
+    <File fileId="15" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="24" filename="$data/shared/detailLibrary/metallic/clear_diffuse.png"/>
+    <File fileId="23" filename="$data/shared/detailLibrary/metallic/clear_specular.png"/>
+    <File fileId="27" filename="$data/shared/detailLibrary/metallic/rough_specular.png"/>
+    <File fileId="21" filename="$data/shared/detailLibrary/metallic/scratched_diffuse.png"/>
+    <File fileId="20" filename="$data/shared/detailLibrary/metallic/scratched_specular.png"/>
+    <File fileId="26" filename="$data/shared/detailLibrary/metallic/silverBumpy_normal.png"/>
+    <File fileId="25" filename="$data/shared/detailLibrary/metallic/silverBumpy_specular.png"/>
+    <File fileId="33" filename="$data/shared/detailLibrary/metallic/silverScratched_diffuse.png"/>
+    <File fileId="32" filename="$data/shared/detailLibrary/metallic/silverScratched_specular.png"/>
+    <File fileId="16" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png"/>
+    <File fileId="18" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="17" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="31" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.png"/>
+    <File fileId="30" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.png"/>
+    <File fileId="29" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.png"/>
+    <File fileId="3" filename="$data/shared/white_diffuse.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="ailettes" materialId="16" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="27"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="24"/>
+      <CustomParameter name="colorScale" value="0.56 0.4 0.2"/>
+      <CustomParameter name="metalnessScale" value="0.6"/>
+    </Material>
+    <Material name="alu" materialId="14" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="25"/>
+      <Custommap name="detailNormal" fileId="26"/>
+      <Custommap name="detailDiffuse" fileId="24"/>
+      <CustomParameter name="colorScale" value="0.7 0.71 0.73"/>
+      <CustomParameter name="metalnessScale" value="0.5"/>
+    </Material>
+    <Material name="alu_poli" materialId="22" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="32"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="33"/>
+      <CustomParameter name="colorScale" value="0.84 0.85 0.87"/>
+      <CustomParameter name="metalnessScale" value="0.6"/>
+    </Material>
+    <Material name="autocollant" materialId="5" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="19"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+    </Material>
+    <Material name="boitier" materialId="17" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="colorScale" value="0.016 0.019 0.021"/>
+      <CustomParameter name="clearCoatIntensity" value="0.7"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.8"/>
+    </Material>
+    <Material name="caoutchouc" materialId="24" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="29"/>
+      <Custommap name="detailNormal" fileId="30"/>
+      <Custommap name="detailDiffuse" fileId="31"/>
+      <CustomParameter name="colorScale" value="0.45 0.45 0.45"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="chrome" materialId="11" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="23"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="24"/>
+      <CustomParameter name="colorScale" value="0.76 0.76 0.76"/>
+      <CustomParameter name="smoothnessScale" value="0.9"/>
+      <CustomParameter name="metalnessScale" value="0.85"/>
+    </Material>
+    <Material name="collision" materialId="1" diffuseColor="0.501961 0.501961 0.501961 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="courroie" materialId="25" customShaderId="6" customShaderVariation="uvTransform_vmaskUV2">
+      <Texture fileId="36"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="29"/>
+      <Custommap name="detailNormal" fileId="30"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="cuivre" materialId="15" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="20"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.72 0.36 0.19"/>
+      <CustomParameter name="metalnessScale" value="0.7"/>
+    </Material>
+    <Material name="cuve" materialId="2" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="7"/>
+      <Custommap name="detailNormal" fileId="8"/>
+      <Custommap name="detailDiffuse" fileId="9"/>
+      <CustomParameter name="colorScale" value="0.106 0.107 0.111"/>
+      <CustomParameter name="clearCoatIntensity" value="0.5"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.7"/>
+    </Material>
+    <Material name="etiquettes" materialId="8" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="22"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="colorScale" value="0.92 0.92 0.92"/>
+    </Material>
+    <Material name="fond" materialId="4" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="colorScale" value="0.003 0.003 0.003"/>
+      <CustomParameter name="smoothnessScale" value="0.4"/>
+    </Material>
+    <Material name="fonte" materialId="10" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="8"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.01 0.01 0.011"/>
+      <CustomParameter name="clearCoatIntensity" value="0.35"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.6"/>
+    </Material>
+    <Material name="gaine" materialId="21" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="29"/>
+      <Custommap name="detailNormal" fileId="30"/>
+      <Custommap name="detailDiffuse" fileId="31"/>
+      <CustomParameter name="colorScale" value="0.6 0.6 0.6"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="laiton" materialId="6" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="20"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.72 0.5 0.19"/>
+      <CustomParameter name="metalnessScale" value="0.7"/>
+    </Material>
+    <Material name="moteur" materialId="9" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.215 0.213 0.205"/>
+    </Material>
+    <Material name="nickel" materialId="20" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="20"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.52 0.47 0.37"/>
+      <CustomParameter name="metalnessScale" value="0.7"/>
+    </Material>
+    <Material name="noir" materialId="3" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.006 0.006 0.0065"/>
+      <CustomParameter name="smoothnessScale" value="1.3"/>
+      <CustomParameter name="clearCoatIntensity" value="1"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.9"/>
+    </Material>
+    <Material name="orange" materialId="12" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="colorScale" value="0.86 0.22 0.01"/>
+    </Material>
+    <Material name="panneau" materialId="19" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="28"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+    </Material>
+    <Material name="plastique" materialId="18" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.013"/>
+    </Material>
+    <Material name="pneu" materialId="23" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="34"/>
+      <Normalmap fileId="35"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="29"/>
+      <Custommap name="detailNormal" fileId="30"/>
+      <Custommap name="detailDiffuse" fileId="31"/>
+      <CustomParameter name="colorScale" value="0.48 0.48 0.48"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="rouge" materialId="13" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="17"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="18"/>
+      <CustomParameter name="colorScale" value="0.6 0.012 0.01"/>
+    </Material>
+    <Material name="zingue" materialId="7" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="20"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.66 0.67 0.68"/>
+      <CustomParameter name="metalnessScale" value="0.55"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="airCompressor.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="airCompressor_main_component1" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="61" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1">
+      <TransformGroup name="airCompressor_vis" nodeId="62">
+        <TransformGroup name="body" lodDistance="0 12 35" nodeId="63">
+          <Shape name="body_LOD0" shapeId="2" clipDistance="150" nodeId="64" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,8,20,21"/>
+          <Shape name="body_LOD1" shapeId="3" clipDistance="150" nodeId="65" castsShadows="true" receiveShadows="true" materialIds="2,4,5,6,9,10,7,11,12,13,14,3,15,16,17,18,20,21,8,19,8"/>
+          <Shape name="body_LOD2" shapeId="4" clipDistance="150" nodeId="66" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,10,7,12,13,14,15,16,9,17,18,11,20,21,8,19,8"/>
+        </TransformGroup>
+        <TransformGroup name="flywheel" translation="-0.135265 0.820955 0.224956" lodDistance="0 12" nodeId="67">
+          <Shape name="flywheel_LOD0" shapeId="5" clipDistance="150" nodeId="68" castsShadows="true" receiveShadows="true" materialIds="22,14,6,7"/>
+          <Shape name="flywheel_LOD1" shapeId="6" clipDistance="150" nodeId="69" castsShadows="true" receiveShadows="true" materialIds="22,14,6,7"/>
+        </TransformGroup>
+        <TransformGroup name="motorPulley" translation="-0.135265 0.772883 -0.0843846" lodDistance="0 12" nodeId="70">
+          <Shape name="motorPulley_LOD0" shapeId="7" clipDistance="150" nodeId="71" castsShadows="true" receiveShadows="true" materialIds="22,7"/>
+          <Shape name="motorPulley_LOD1" shapeId="8" clipDistance="150" nodeId="72" castsShadows="true" receiveShadows="true" materialIds="22,7"/>
+        </TransformGroup>
+        <TransformGroup name="tankGauge" translation="0.08324 0.866815 -0.440826" rotation="-28 -180 5.00896e-06" nodeId="73">
+          <Shape name="tankNeedle" translation="0 4.47035e-08 0" rotation="0 -2.03555e-13 -4.07111e-13" shapeId="9" clipDistance="15" nodeId="74" castsShadows="true" receiveShadows="true" materialIds="18"/>
+        </TransformGroup>
+        <TransformGroup name="wheelLeft" translation="0.262206 0.13 0.40465" nodeId="75">
+          <TransformGroup name="wheelLeftLod" lodDistance="0 12 35" nodeId="76">
+            <Shape name="wheelLeftLod_LOD0" shapeId="10" clipDistance="150" nodeId="77" castsShadows="true" receiveShadows="true" materialIds="23,3,7"/>
+            <Shape name="wheelLeftLod_LOD1" shapeId="11" clipDistance="150" nodeId="78" castsShadows="true" receiveShadows="true" materialIds="23,3,7"/>
+            <Shape name="wheelLeftLod_LOD2" shapeId="12" clipDistance="150" nodeId="79" castsShadows="true" receiveShadows="true" materialIds="23,3,7"/>
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="wheelRight" translation="-0.262206 0.13 0.40465" nodeId="80">
+          <TransformGroup name="wheelRightLod" lodDistance="0 12 35" nodeId="81">
+            <Shape name="wheelRightLod_LOD0" shapeId="13" clipDistance="150" nodeId="82" castsShadows="true" receiveShadows="true" materialIds="23,3,7"/>
+            <Shape name="wheelRightLod_LOD1" shapeId="14" clipDistance="150" nodeId="83" castsShadows="true" receiveShadows="true" materialIds="23,3,7"/>
+            <Shape name="wheelRightLod_LOD2" shapeId="15" clipDistance="150" nodeId="84" castsShadows="true" receiveShadows="true" materialIds="23,3,7"/>
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="castorRot" translation="0 0.049996 -0.369273" nodeId="85">
+          <TransformGroup name="castor" translation="0 0 -0.035377" nodeId="86">
+            <TransformGroup name="castorLod" lodDistance="0 12 35" nodeId="87">
+              <Shape name="castorLod_LOD0" shapeId="16" clipDistance="150" nodeId="88" castsShadows="true" receiveShadows="true" materialIds="7,24,18"/>
+              <Shape name="castorLod_LOD1" shapeId="17" clipDistance="150" nodeId="89" castsShadows="true" receiveShadows="true" materialIds="7,24,18"/>
+              <Shape name="castorLod_LOD2" shapeId="18" clipDistance="150" nodeId="90" castsShadows="true" receiveShadows="true" materialIds="7,24,18"/>
+            </TransformGroup>
+          </TransformGroup>
+          <TransformGroup name="castorForkLod" lodDistance="0 12 35" nodeId="91">
+            <Shape name="castorForkLod_LOD0" shapeId="19" clipDistance="150" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="7"/>
+            <Shape name="castorForkLod_LOD1" shapeId="20" clipDistance="150" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="7"/>
+            <Shape name="castorForkLod_LOD2" shapeId="21" clipDistance="150" nodeId="94" castsShadows="true" receiveShadows="true" materialIds="7"/>
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="airOutlet" translation="0.052025 0.826742 -0.509742" rotation="-28 -180 5.00896e-06" nodeId="95"/>
+        <TransformGroup name="inflatorHolder" translation="0.155347 0.871003 -0.496318" rotation="90 90 0" nodeId="96"/>
+        <TransformGroup name="cameraRaycastNode1" translation="0 1.05 0.2" nodeId="97"/>
+        <TransformGroup name="cameraRaycastNode2" translation="0 1 -0.38" nodeId="98"/>
+        <TransformGroup name="exitPoint" translation="0 0 -1.21907" nodeId="99"/>
+        <Camera name="indoorCamera1" translation="0 1.62 -1.24907" rotation="-18 -180 -3.88526e-14" nodeId="100" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+        <TransformGroup name="outdoorCameraTarget" translation="0 0.8 0" rotation="-24 -180 -5.42413e-15" nodeId="101">
+          <Camera name="outdoorCamera1" translation="7.04634e-14 0 5" rotation="-7.62712e-06 -2.20619e-15 4.95519e-15" nodeId="102" fov="54.432" nearClip="0.3" farClip="5000" orthographicHeight="1"/>
+        </TransformGroup>
+        <TransformGroup name="player" translation="0 0 -0.849069" nodeId="103">
+          <Shape name="playerCollision01" translation="0 0.55 0.849069" shapeId="22" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" clipDistance="100" nodeId="104" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1">
+            <Shape name="playerCollision02" shapeId="23" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" clipDistance="100" nodeId="105" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+          </Shape>
+          <TransformGroup name="playerNode" nodeId="106">
+            <TransformGroup name="skeleton" translation="0 -0.01 0" nodeId="107"/>
+          </TransformGroup>
+          <TransformGroup name="raycast01" translation="0 0.75 0" rotation="-10 -0 0" nodeId="108"/>
+          <TransformGroup name="raycast02" translation="0 0.75 0" rotation="10 -0 0" nodeId="109"/>
+        </TransformGroup>
+        <TransformGroup name="playerLeftHandTarget" translation="0.062 0.748541 -0.631069" rotation="90 -17.354 -90" nodeId="110"/>
+        <TransformGroup name="playerRightHandTarget" translation="-0.062 0.748541 -0.631069" rotation="90 17.354 90" nodeId="111"/>
+        <Shape name="shadowFocusBox" shapeId="24" clipDistance="150" nodeId="112" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+        <Shape name="fan" translation="0.156075 0.773091 -0.0842805" shapeId="25" clipDistance="25" nodeId="113" castsShadows="false" receiveShadows="true" materialIds="9,7"/>
+        <Shape name="belt" translation="-0.135265 0.795982 0.0716904" shapeId="26" clipDistance="60" nodeId="114" castsShadows="true" receiveShadows="true" materialIds="25"/>
+        <TransformGroup name="blowerHolder" translation="-0.1677 0.8681 -0.4401" rotation="70.216 2.52991e-07 -173.55" nodeId="115"/>
+      </TransformGroup>
+      <Shape name="pumpCollision" shapeId="27" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="116" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="motorCollision" shapeId="28" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="117" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="guardCollision" shapeId="29" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="118" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="panelCollision" shapeId="30" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="119" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="handleCollision" shapeId="31" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="120" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="reelCollision" shapeId="32" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="100" nodeId="121" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="inflatorPlayerTrigger" shapeId="33" visibility="false" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="122" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+      <Shape name="blowerPlayerTrigger" shapeId="33" visibility="false" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="123" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="1"/>
+    </Shape>
+  </Scene>
+
+</i3D>

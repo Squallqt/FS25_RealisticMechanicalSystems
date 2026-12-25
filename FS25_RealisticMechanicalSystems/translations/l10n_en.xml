@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Air Blower"/>
         <text name="rms_blower_no_vehicle" text="No machine in front of the blower"/>
-        <text name="rms_blower_function" text="Blows the dust out of radiators and air filters"/>
+        <text name="rms_blower_function" text="Blows the dust out of radiators and air filters. It must be connected to a tractor or a compressor."/>
         <text name="rms_blower_action" text="Clean radiator and air filter."/>
         <text name="rms_blower_action_radiator" text="Clean radiator."/>
         <text name="rms_blower_action_air_filter" text="Clean air filter."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: wears fast, this machine drives a lot on roads."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: wears fast, this wheel slips a lot."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: wears fast, its load is more than its size allows."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: field pressure. Inflate them to %s bar before going on the road."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar instead of %s bar. Inflate it."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar instead of %s bar. Have the pressure set at the workshop."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar instead of %s bar. Let some air out."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar instead of %s bar. Set the pressure from the cab."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: the tread is punctured and the tyre is losing air. Repair it."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: the tread is punctured and the tyre is flat. Repair it before driving."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: the tyre is flat. Inflate it before driving."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: the tyre is cut and must be replaced."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: the tyre was driven flat and must be replaced."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: the tyre is punctured and too old to be repaired. Replace it."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: temporary repair. Have the tyre repaired at the workshop."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: wears fast, its pressure is too low for the road."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: load too high. Do not exceed %s or reduce the load."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: load too high. Reduce it."/>
         <text name="rms_footcheck_radiator" text="Radiator"/>
         <text name="rms_footcheck_air_filter" text="Air Filter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nothing unusual"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Axle %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Good condition"/>
-        <text name="rms_tyre_hours_left" text="about %d h left"/>
-        <text name="rms_tyre_hours_last" text="less than an hour left"/>
-        <text name="rms_tyre_cause_road" text="worn mostly by roads"/>
-        <text name="rms_tyre_cause_slip" text="worn mostly by wheel slip"/>
-        <text name="rms_tyre_cause_load" text="worn mostly by overload"/>
-        <text name="rms_tyre_cause_age" text="rubber too old"/>
-        <text name="rms_tyre_cause_hours" text="normal wear"/>
-        <text name="rms_tyre_effect_none" text="Grips like new."/>
-        <text name="rms_tyre_effect_due" text="Still grips, but not for long."/>
-        <text name="rms_tyre_effect_less" text="Grips less in the field."/>
-        <text name="rms_tyre_effect_half" text="Grips only half as well in the field."/>
+        <text name="rms_tyre_hours_left" text="About %d h left"/>
+        <text name="rms_tyre_hours_last" text="Less than an hour left"/>
+        <text name="rms_tyre_cause_road" text="Worn by road driving"/>
+        <text name="rms_tyre_cause_slip" text="Worn by wheel slip"/>
+        <text name="rms_tyre_cause_load" text="Worn by overload"/>
+        <text name="rms_tyre_cause_age" text="Rubber too old"/>
+        <text name="rms_tyre_cause_hours" text="Normal wear"/>
+        <text name="rms_tyre_effect_none" text="Optimal grip."/>
+        <text name="rms_tyre_effect_due" text="Grip will soon decrease."/>
+        <text name="rms_tyre_effect_less" text="Reduced grip in the field."/>
+        <text name="rms_tyre_effect_half" text="Grip halved in the field."/>
         <text name="rms_tyre_effect_cracked" text="The rubber is cracked with age."/>
         <text name="rms_tyre_legend" text="White line: replacement height"/>
         <text name="rms_tyre_side_left" text="Left"/>
         <text name="rms_tyre_side_right" text="Right"/>
-        <text name="rms_tyre_refit_note" text="In green: the new tread. The tyres of an axle are replaced together."/>
-        <text name="rms_tyre_refit_gain" text="New tread brings field grip back, and the machine sells for more."/>
         <text name="rms_tyre_refit_action" text="Replace the tyres"/>
         <text name="rms_tyre_order_all" text="All axles"/>
+        <text name="rms_tyre_job_new" text="New"/>
+        <text name="rms_tyre_job_used" text="Used"/>
+        <text name="rms_tyre_job_repair" text="Repair"/>
+        <text name="rms_tyre_job_pressure" text="Pressure"/>
+        <text name="rms_tyre_job_wear" text="Wear"/>
+        <text name="rms_tyre_job_age" text="Age: %s"/>
+        <text name="rms_tyre_year" text="%d year"/>
+        <text name="rms_tyre_years_few" text="%d years"/>
+        <text name="rms_tyre_years" text="%d years"/>
+        <text name="rms_tyre_job_delta" text="%s vs new"/>
+        <text name="rms_tyre_job_repair_same" text="No replacement"/>
+        <text name="rms_tyre_job_repair_none" text="No tyre to repair"/>
+        <text name="rms_tyre_job_minutes" text="%d min per tyre"/>
+        <text name="rms_tyre_job_repair_first" text="Repair the tyre first"/>
+        <text name="rms_tyre_job_pressure_right" text="Pressure already correct"/>
+        <text name="rms_tyre_job_lost" text="Tyre to be replaced"/>
+        <text name="rms_tyre_job_pressure_cab" text="Set from the cab"/>
+        <text name="rms_tyre_order_result" text="In green: the condition after the job."/>
+        <text name="rms_tyre_order_lost" text="A tyre that is cut or was driven flat must be replaced."/>
+        <text name="rms_tyre_quote_used" text="Used: %d%% wear, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Used, axle %d: %d%% wear, %s"/>
+        <text name="rms_tyre_quote_repair" text="Puncture in the tread"/>
+        <text name="rms_tyre_quote_pressure" text="Pressure adjustment"/>
+        <text name="rms_tyre_quote_check" text="Tyre pressure check and adjustment"/>
+        <text name="rms_tyre_quote_leaking" text="Punctured tyre: to be repaired separately"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Correct"/>
+        <text name="rms_tyre_air_field" text="Field"/>
+        <text name="rms_tyre_air_low" text="Under-inflated"/>
+        <text name="rms_tyre_air_high" text="Over-inflated"/>
+        <text name="rms_tyre_air_overloaded" text="Overloaded"/>
+        <text name="rms_tyre_air_leak" text="Leak"/>
+        <text name="rms_tyre_air_flat" text="Flat"/>
+        <text name="rms_tyre_air_road" text="Road: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Field: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Field: %s to %s bar"/>
+        <text name="rms_tyre_air_repair" text="Repair it with a plug or at the workshop"/>
+        <text name="rms_tyre_air_replace" text="To be replaced at the workshop"/>
+        <text name="rms_tyre_air_allowed_speed" text="Maximum speed: %s"/>
+        <text name="rms_tyre_air_unload" text="Reduce the load."/>
+        <text name="rms_tyre_air_effect_field" text="Inflate the tyre before going on the road."/>
+        <text name="rms_tyre_air_effect_low" text="An under-inflated tyre wears faster."/>
+        <text name="rms_tyre_air_effect_high" text="An over-inflated tyre grips less in the field."/>
+        <text name="rms_tyre_air_effect_overloaded" text="The load is too high to drive fast."/>
+        <text name="rms_tyre_air_effect_workshop" text="This pressure can only be set at the workshop."/>
+        <text name="rms_tyre_air_effect_leak" text="The tyre is punctured and losing air."/>
+        <text name="rms_tyre_air_effect_old_leak" text="The tyre is punctured and too old to be repaired."/>
+        <text name="rms_tyre_air_effect_cut" text="The tyre is cut and must be replaced."/>
+        <text name="rms_tyre_air_effect_flat" text="Inflate the tyre before driving."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Do not drive on a flat tyre."/>
+        <text name="rms_tyre_air_effect_ruined" text="The tyre was driven flat and must be replaced."/>
+        <text name="rms_tyre_air_effect_plug" text="Temporary repair. Have the tyre repaired at the workshop."/>
+        <text name="rms_inflator_name" text="Tyre inflation kit"/>
+        <text name="rms_inflator_function" text="With this kit, you can check and set the pressure of your tyres. It must be connected to a tractor or a compressor."/>
+        <text name="rms_inflator_inflate" text="Inflate"/>
+        <text name="rms_inflator_deflate" text="Deflate"/>
+        <text name="rms_inflator_inflating" text="Inflating..."/>
+        <text name="rms_inflator_deflating" text="Deflating..."/>
+        <text name="rms_inflator_time_left" text="Time left: %s"/>
+        <text name="rms_hose_plug" text="Connect the hose"/>
+        <text name="rms_hose_unplug" text="Disconnect the hose"/>
+        <text name="rms_hose_missing" text="First connect the hose to the red air coupling of a tractor or to a compressor."/>
+        <text name="rms_hose_engine_off" text="The engine of the tractor is off. Start it to supply air."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="This kit cannot go above %s bar. Have the pressure set at the workshop."/>
+        <text name="rms_inflator_lost" text="This tyre must be replaced."/>
+        <text name="rms_inflator_cab" text="The pressure of this tyre is set from the cab."/>
+        <text name="rms_hose_reach" text="The air hose restricts you from going any further. Disconnecting in %.1f m!"/>
+        <text name="rms_plugkit_name" text="Tyre plug kit"/>
+        <text name="rms_plugkit_function" text="This kit repairs a punctured tyre without removing the wheel. It contains 10 plugs."/>
+        <text name="rms_plugkit_action" text="Fit a plug"/>
+        <text name="rms_plugkit_working" text="Repairing..."/>
+        <text name="rms_plugkit_left" text="Plugs left: %d"/>
+        <text name="rms_plugkit_no_hole" text="This tyre is not punctured."/>
+        <text name="rms_plugkit_lost" text="This tyre cannot be repaired. It must be replaced."/>
+        <text name="rms_plugkit_empty" text="This kit has no plugs left."/>
+        <text name="rms_compressor_name" text="Compressor 200 l"/>
+        <text name="rms_compressor_function" text="This compressor supplies the inflation kit and the air blower with air to inflate the tyres and clean the radiators of your vehicles and equipment."/>
+        <text name="rms_compressor_pressure" text="Tank pressure"/>
+        <text name="rms_tyre_cause_pressure" text="Worn by too low a pressure"/>
+        <text name="rms_tyre_legend_air" text="Green zone: field and road pressures"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mechanical Dashboard"/>
         <text name="rms_page_section_active" text="Equipment fleet"/>

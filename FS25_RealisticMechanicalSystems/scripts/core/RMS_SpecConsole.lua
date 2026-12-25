@@ -342,12 +342,35 @@ end
 
 local TYRE_PLACES = { front = true, rear = true, support = true, towed = true, left = true, right = true }
 
+---Tells what is left of the tread of a tyre or track
+-- @param table _vehicle vehicle
+-- @param table part tyre or track
+-- @return string text tread left
+local function describeTread(_vehicle, part)
+    return string.format("%s %.0f%% left", part.key, (1 - RMS_TyreWear.getTreadLost(part)) * 100)
+end
+
+---Tells the pressure of the tyres of a wheel
+-- @param table vehicle vehicle
+-- @param table part tyre or track
+-- @return string text pressure of each tyre, the one of roads and its hole
+local function describeAir(vehicle, part)
+    local texts = {}
+    for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+        local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
+        table.insert(texts, pressure == nil and "not weighed yet" or string.format("%.2f bar, %.1f on roads%s", pressure, tyre.roadPressure,
+            tyre.isRuined and ", driven flat" or tyre.leak ~= nil and ", leaking" or ""))
+    end
+    return string.format("%s %s", part.key, #texts > 0 and table.concat(texts, " and ") or "without air")
+end
+
 ---Runs a function on the tyres and tracks an order names, on the machine and on what it tows
 -- @param table vehicle vehicle
 -- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
 -- @param function change called with a vehicle and each of its tyres and tracks
+-- @param function? describe called with a vehicle and a tyre or track changed, returns what the answer tells of it, its tread when nil
 -- @return string answer one line for each vehicle changed
-local function changeTyres(vehicle, place, change)
+local function changeTyres(vehicle, place, change, describe)
     local wanted = {}
     for word in string.gmatch(place or "", "[^%-]+") do
         if not TYRE_PLACES[word] then
@@ -363,7 +386,7 @@ local function changeTyres(vehicle, place, change)
             for _, part in ipairs(child.spec_rmsTyreWear.parts) do
                 if (not namesAxle or wanted[part.position]) and (wanted.left == wanted.right or wanted[part.side > 0 and "left" or "right"]) then
                     change(child, part)
-                    table.insert(names, string.format("%s %.0f%% left", part.key, (1 - RMS_TyreWear.getTreadLost(part)) * 100))
+                    table.insert(names, (describe or describeTread)(child, part))
                 end
             end
             RMS_TyreWear.share(child)
@@ -407,6 +430,50 @@ local function setTyreAge(vehicle, word, place)
     end)
 end
 
+---Sets the pressure of the tyres, those Variable Tire Pressure sets left to it
+-- @param table vehicle vehicle
+-- @param string? word pressure in bar, road or field
+-- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
+-- @return string answer answer
+local function setTyreAir(vehicle, word, place)
+    local pressure = readNumber(word, 10)
+    if pressure == nil and word ~= "road" and word ~= "field" then
+        return "Error: give a pressure in bar, or road, or field, then front, rear, support, towed, left or right"
+    end
+    return changeTyres(vehicle, place, function(child, part)
+        for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+            if tyre.roadPressure ~= nil and not RMS_TyreAir.getIsSetFromCab(child, part) then
+                local wanted = pressure or word == "road" and tyre.roadPressure or tyre.fieldPressures[1]
+                RMS_TyreAir.addAir(child, part, tyre, wanted - RMS_TyreAir.getPressure(child, part, tyre))
+            end
+        end
+    end, describeAir)
+end
+
+---Makes a hole in the tyres, or makes them whole again
+-- @param table vehicle vehicle
+-- @param string? word slow, fast or none
+-- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
+-- @return string answer answer
+local function setPuncture(vehicle, word, place)
+    local LEAK = RMS_TyreAir.LEAK
+    local leak = word == "slow" and LEAK.TREAD or word == "fast" and LEAK.STONE or nil
+    if leak == nil and word ~= "none" then
+        return "Error: give slow, fast or none, then front, rear, support, towed, left or right"
+    end
+    return changeTyres(vehicle, place, function(child, part)
+        for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+            if leak == nil then
+                RMS_TyreAir.closeHole(child, part, tyre, false)
+                RMS_TyreAir.setRoadPressure(part, tyre)
+                tyre.isRuined = false
+            elseif tyre.roadPressure ~= nil then
+                RMS_TyreAir.puncture(child, part, tyre, leak)
+            end
+        end
+    end, describeAir)
+end
+
 local COMMANDS = {
     rms_listFaults = { run = listFaults, needsVehicle = false, help = "", description = "Lists the breakdowns of the mod" },
     rms_addFault = { run = addFault, needsVehicle = true, help = "[id]; [stage]; [way]",
@@ -429,6 +496,10 @@ local COMMANDS = {
         description = "Sets the tread gone from the tyres and tracks: 0 new, 0.75 to replace, 1 fully smooth" },
     rms_setTyreAge = { run = setTyreAge, needsVehicle = true, help = "years; [front|rear|support|towed|left|right, as front-left]",
         description = "Sets the age of the rubber, cracking from 10 to 14 years, 7 to 10 on a harvester" },
+    rms_setTyreAir = { run = setTyreAir, needsVehicle = true, help = "bar|road|field; [front|rear|support|towed|left|right, as front-left]",
+        description = "Sets the pressure of the tyres: in bar, the one of roads, or the lowest one of fields" },
+    rms_setPuncture = { run = setPuncture, needsVehicle = true, help = "slow|fast|none; [front|rear|support|towed|left|right, as front-left]",
+        description = "Makes a hole in the tyres: slow empties them in ten hours, fast in minutes and cannot be repaired, none makes them whole" },
     rms_setSoot = { run = setSoot, needsVehicle = true, help = "soot (0-1.44)", description = "Sets the soot of the particulate filter, 1 calling a regeneration" }
 }
 

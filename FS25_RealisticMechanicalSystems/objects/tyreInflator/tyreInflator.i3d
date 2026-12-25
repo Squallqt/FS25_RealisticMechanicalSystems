@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="tyreInflator" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="23" filename="airHose_diffuse.png"/>
+    <File fileId="22" filename="gaugeDial_diffuse.png"/>
+    <File fileId="3" filename="tyreInflator_vmask.png"/>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="2" filename="$data/shared/default_normal.png"/>
+    <File fileId="13" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/metallic/clear_diffuse.png"/>
+    <File fileId="18" filename="$data/shared/detailLibrary/metallic/clear_specular.png"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/metallic/scratched_diffuse.png"/>
+    <File fileId="12" filename="$data/shared/detailLibrary/metallic/scratched_specular.png"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/metallic/silverBumpy_normal.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/metallic/silverBumpy_specular.png"/>
+    <File fileId="20" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="19" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="17" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.png"/>
+    <File fileId="21" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_diffuse.png"/>
+    <File fileId="16" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.png"/>
+    <File fileId="15" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.png"/>
+    <File fileId="1" filename="$data/shared/white_diffuse.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="cadran" materialId="12" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="22"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+      <CustomParameter name="colorScale" value="0.92 0.92 0.92"/>
+    </Material>
+    <Material name="caoutchouc" materialId="7" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="15"/>
+      <Custommap name="detailNormal" fileId="16"/>
+      <Custommap name="detailDiffuse" fileId="17"/>
+      <CustomParameter name="colorScale" value="0.55 0.55 0.55"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="chrome" materialId="3" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.7 0.67 0.6"/>
+      <CustomParameter name="smoothnessScale" value="0.88"/>
+    </Material>
+    <Material name="coque_bleue" materialId="8" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="15"/>
+      <Custommap name="detailNormal" fileId="16"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.042 0.14 0.46"/>
+      <CustomParameter name="porosity" value="0.3"/>
+    </Material>
+    <Material name="fond_noir" materialId="11" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+      <CustomParameter name="colorScale" value="0.004 0.004 0.004"/>
+      <CustomParameter name="smoothnessScale" value="0.4"/>
+    </Material>
+    <Material name="fonte" materialId="6" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.42 0.42 0.4"/>
+    </Material>
+    <Material name="laiton" materialId="5" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="12"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.78 0.52 0.17"/>
+    </Material>
+    <Material name="nickel" materialId="1" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="12"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.6 0.52 0.39"/>
+    </Material>
+    <Material name="nickel_brut" materialId="2" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.52 0.45 0.33"/>
+    </Material>
+    <Material name="plastique_noir" materialId="9" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+      <CustomParameter name="colorScale" value="0.01 0.01 0.011"/>
+    </Material>
+    <Material name="plastique_rouge" materialId="10" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+      <CustomParameter name="colorScale" value="0.72 0.02 0.008"/>
+    </Material>
+    <Material name="tuyau" materialId="13" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="23"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+    </Material>
+    <Material name="zingue" materialId="4" customShaderId="4" customShaderVariation="vmaskUV2">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="12"/>
+      <Custommap name="detailNormal" fileId="13"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.62 0.65 0.66"/>
+      <CustomParameter name="smoothnessScale" value="0.95"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="tyreInflator.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="tyreInflator" nodeId="22">
+      <TransformGroup name="graphics" nodeId="23">
+        <TransformGroup name="handle" lodDistance="0 3 10" nodeId="24">
+          <Shape name="handle_LOD0" shapeId="1" clipDistance="60" nodeId="25" castsShadows="true" receiveShadows="true" materialIds="2,1,4,7,3,11,5,8,9,12"/>
+          <Shape name="handle_LOD1" shapeId="2" clipDistance="60" nodeId="26" castsShadows="true" receiveShadows="true" materialIds="2,1,4,7,3,11,5,8,9,12"/>
+          <Shape name="handle_LOD2" shapeId="3" clipDistance="60" nodeId="27" castsShadows="true" receiveShadows="true" materialIds="2,1,4,7,3,11,5,8,9,12"/>
+        </TransformGroup>
+        <TransformGroup name="gauge" translation="0 0.071 0" rotation="0 90 0" nodeId="28">
+          <Shape name="needle" shapeId="4" clipDistance="15" nodeId="29" castsShadows="true" receiveShadows="true" materialIds="9,5"/>
+        </TransformGroup>
+        <Shape name="valveHandle" translation="0 0 -0.044" shapeId="5" clipDistance="30" nodeId="30" castsShadows="true" receiveShadows="true" materialIds="9,4"/>
+        <Shape name="hoseCoupler" shapeId="6" clipDistance="30" nodeId="31" castsShadows="true" receiveShadows="true" materialIds="3,11,4,13">
+          <TransformGroup name="hoseInlet" translation="0 0 -0.146" nodeId="32"/>
+        </Shape>
+      </TransformGroup>
+      <TransformGroup name="handNode" translation="0 0.09 -0.077" rotation="-152.302 10.1778 94.6556" nodeId="33"/>
+      <TransformGroup name="firstPersonNode" translation="0.618562 0.0766779 -0.306576" rotation="-5.53867 -42.1177 -8.29352" nodeId="34"/>
+      <Shape name="brakeHead" shapeId="7" visibility="false" clipDistance="80" nodeId="35" castsShadows="true" receiveShadows="true" materialIds="6,7,4,10,3,11,13">
+        <TransformGroup name="headOutlet" translation="0 0 -0.137" rotation="180 0 90" nodeId="36"/>
+      </Shape>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

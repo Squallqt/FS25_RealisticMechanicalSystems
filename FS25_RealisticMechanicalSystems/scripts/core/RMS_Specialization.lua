@@ -899,7 +899,7 @@ end
 
 ---
 function RealisticMechanicalSystems:onDeactivate()
-    RMS_Drivetrain.restoreFreeRolling(self)
+    RMS_Drivetrain.refreshParkBrakePedal(self)
 end
 
 ---

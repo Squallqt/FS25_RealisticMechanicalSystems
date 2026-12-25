@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Tryckluftsblåsare"/>
         <text name="rms_blower_no_vehicle" text="Ingen maskin framför blåsaren"/>
-        <text name="rms_blower_function" text="Blåser dammet ur kylare och luftfilter"/>
+        <text name="rms_blower_function" text="Blåser dammet ur kylare och luftfilter. Den måste anslutas till en traktor eller en kompressor."/>
         <text name="rms_blower_action" text="Rengör kylaren och luftfiltret."/>
         <text name="rms_blower_action_radiator" text="Rengör kylaren."/>
         <text name="rms_blower_action_air_filter" text="Rengör luftfiltret."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slits fort, den här maskinen kör mycket på väg."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slits fort, det här hjulet spinner mycket."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slits fort, lasten är högre än storleken tillåter."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: fälttryck. Pumpa dem till %s bar innan du kör ut på vägen."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stället för %s bar. Pumpa däcket."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stället för %s bar. Låt verkstaden ställa in trycket."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stället för %s bar. Släpp ut lite luft."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar i stället för %s bar. Ställ in trycket från hytten."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: slitbanan har ett hål och däcket läcker luft. Reparera det."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: slitbanan har ett hål och däcket är platt. Reparera det innan du kör."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: däcket är platt. Pumpa det innan du kör."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: däcket är uppskuret och måste bytas."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: däcket har körts platt och måste bytas."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: däcket har ett hål och är för gammalt för att repareras. Byt det."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: tillfällig reparation. Låt verkstaden reparera däcket."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: slits fort, trycket är för lågt för vägen."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: för hög last. Kör inte fortare än %s eller minska lasten."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: för hög last. Minska den."/>
         <text name="rms_footcheck_radiator" text="Kylare"/>
         <text name="rms_footcheck_air_filter" text="Luftfilter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Inget ovanligt"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Axel %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Gott skick"/>
-        <text name="rms_tyre_hours_left" text="ca %d h kvar"/>
-        <text name="rms_tyre_hours_last" text="under en timme kvar"/>
-        <text name="rms_tyre_cause_road" text="mest slitet av väg"/>
-        <text name="rms_tyre_cause_slip" text="mest slitet av hjulspinn"/>
-        <text name="rms_tyre_cause_load" text="mest slitet av överlast"/>
-        <text name="rms_tyre_cause_age" text="gummit är för gammalt"/>
-        <text name="rms_tyre_cause_hours" text="normalt slitage"/>
-        <text name="rms_tyre_effect_none" text="Greppar som nytt."/>
-        <text name="rms_tyre_effect_due" text="Greppar ännu, men inte länge till."/>
-        <text name="rms_tyre_effect_less" text="Greppar sämre på fältet."/>
-        <text name="rms_tyre_effect_half" text="Greppar bara hälften så bra på fältet."/>
+        <text name="rms_tyre_hours_left" text="Cirka %d h kvar"/>
+        <text name="rms_tyre_hours_last" text="Under en timme kvar"/>
+        <text name="rms_tyre_cause_road" text="Slitage av väg"/>
+        <text name="rms_tyre_cause_slip" text="Slitage av hjulspinn"/>
+        <text name="rms_tyre_cause_load" text="Slitage av överlast"/>
+        <text name="rms_tyre_cause_age" text="För gammalt gummi"/>
+        <text name="rms_tyre_cause_hours" text="Normalt slitage"/>
+        <text name="rms_tyre_effect_none" text="Optimalt grepp."/>
+        <text name="rms_tyre_effect_due" text="Greppet minskar snart."/>
+        <text name="rms_tyre_effect_less" text="Sämre grepp på fältet."/>
+        <text name="rms_tyre_effect_half" text="Halverat grepp på fältet."/>
         <text name="rms_tyre_effect_cracked" text="Gummit har spruckit av ålder."/>
         <text name="rms_tyre_legend" text="Vit linje: bytesgräns"/>
         <text name="rms_tyre_side_left" text="Vänster"/>
         <text name="rms_tyre_side_right" text="Höger"/>
-        <text name="rms_tyre_refit_note" text="I grönt: det nya mönstret. Däcken på en axel byts tillsammans."/>
-        <text name="rms_tyre_refit_gain" text="Nytt mönster ger tillbaka greppet på fältet, och maskinen säljs för mer."/>
         <text name="rms_tyre_refit_action" text="Byt däcken"/>
         <text name="rms_tyre_order_all" text="Alla axlar"/>
+        <text name="rms_tyre_job_new" text="Nytt"/>
+        <text name="rms_tyre_job_used" text="Begagnat"/>
+        <text name="rms_tyre_job_repair" text="Reparation"/>
+        <text name="rms_tyre_job_pressure" text="Tryck"/>
+        <text name="rms_tyre_job_wear" text="Slitage"/>
+        <text name="rms_tyre_job_age" text="Ålder: %s"/>
+        <text name="rms_tyre_year" text="%d år"/>
+        <text name="rms_tyre_years_few" text="%d år"/>
+        <text name="rms_tyre_years" text="%d år"/>
+        <text name="rms_tyre_job_delta" text="%s mot nytt"/>
+        <text name="rms_tyre_job_repair_same" text="Utan byte"/>
+        <text name="rms_tyre_job_repair_none" text="Inget däck att reparera"/>
+        <text name="rms_tyre_job_minutes" text="%d min per däck"/>
+        <text name="rms_tyre_job_repair_first" text="Reparera däcket först"/>
+        <text name="rms_tyre_job_pressure_right" text="Trycket är redan rätt"/>
+        <text name="rms_tyre_job_lost" text="Däcket måste bytas"/>
+        <text name="rms_tyre_job_pressure_cab" text="Ställs in från hytten"/>
+        <text name="rms_tyre_order_result" text="I grönt: skicket efter arbetet."/>
+        <text name="rms_tyre_order_lost" text="Ett däck som är uppskuret eller har körts platt måste bytas."/>
+        <text name="rms_tyre_quote_used" text="Begagnat: slitage %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Begagnat, axel %d: slitage %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Hål i slitbanan"/>
+        <text name="rms_tyre_quote_pressure" text="Inställning av trycket"/>
+        <text name="rms_tyre_quote_check" text="Kontroll och inställning av däcktrycket"/>
+        <text name="rms_tyre_quote_leaking" text="Punkterat däck: repareras separat"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Rätt"/>
+        <text name="rms_tyre_air_field" text="Fält"/>
+        <text name="rms_tyre_air_low" text="För lågt"/>
+        <text name="rms_tyre_air_high" text="För högt"/>
+        <text name="rms_tyre_air_overloaded" text="Överlastat"/>
+        <text name="rms_tyre_air_leak" text="Läcka"/>
+        <text name="rms_tyre_air_flat" text="Platt"/>
+        <text name="rms_tyre_air_road" text="Väg: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Fält: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Fält: %s till %s bar"/>
+        <text name="rms_tyre_air_repair" text="Repareras med en plugg eller på verkstaden"/>
+        <text name="rms_tyre_air_replace" text="Byts på verkstaden"/>
+        <text name="rms_tyre_air_allowed_speed" text="Högsta hastighet: %s"/>
+        <text name="rms_tyre_air_unload" text="Minska lasten."/>
+        <text name="rms_tyre_air_effect_field" text="Pumpa däcket innan du kör ut på vägen."/>
+        <text name="rms_tyre_air_effect_low" text="Ett däck med för lågt tryck slits fortare."/>
+        <text name="rms_tyre_air_effect_high" text="Ett däck med för högt tryck greppar sämre på fältet."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Lasten är för hög för att köra fort."/>
+        <text name="rms_tyre_air_effect_workshop" text="Det här trycket kan bara ställas in på verkstaden."/>
+        <text name="rms_tyre_air_effect_leak" text="Däcket har ett hål och läcker luft."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Däcket har ett hål och är för gammalt för att repareras."/>
+        <text name="rms_tyre_air_effect_cut" text="Däcket är uppskuret och måste bytas."/>
+        <text name="rms_tyre_air_effect_flat" text="Pumpa däcket innan du kör."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Kör inte med platt däck."/>
+        <text name="rms_tyre_air_effect_ruined" text="Däcket har körts platt och måste bytas."/>
+        <text name="rms_tyre_air_effect_plug" text="Tillfällig reparation. Låt verkstaden reparera däcket."/>
+        <text name="rms_inflator_name" text="Däckpumpsats"/>
+        <text name="rms_inflator_function" text="Med den här satsen kan du kontrollera och ställa in trycket i dina däck. Den måste anslutas till en traktor eller en kompressor."/>
+        <text name="rms_inflator_inflate" text="Pumpa"/>
+        <text name="rms_inflator_deflate" text="Släpp ut luft"/>
+        <text name="rms_inflator_inflating" text="Pumpar..."/>
+        <text name="rms_inflator_deflating" text="Släpper ut luft..."/>
+        <text name="rms_inflator_time_left" text="Återstående tid: %s"/>
+        <text name="rms_hose_plug" text="Anslut slangen"/>
+        <text name="rms_hose_unplug" text="Koppla ur slangen"/>
+        <text name="rms_hose_missing" text="Anslut först slangen till den röda luftkopplingen på en traktor eller till en kompressor."/>
+        <text name="rms_hose_engine_off" text="Traktorns motor är avstängd. Starta den för att få luft."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Den här satsen kan inte gå över %s bar. Låt verkstaden ställa in trycket."/>
+        <text name="rms_inflator_lost" text="Det här däcket måste bytas."/>
+        <text name="rms_inflator_cab" text="Trycket i det här däcket ställs in från hytten."/>
+        <text name="rms_hose_reach" text="Luftslangen hindrar dig från att gå längre. Kopplas från om %.1f m!"/>
+        <text name="rms_plugkit_name" text="Däcklagningssats med pluggar"/>
+        <text name="rms_plugkit_function" text="Med den här satsen kan du laga ett däck med hål utan att ta av hjulet. Den innehåller 10 pluggar."/>
+        <text name="rms_plugkit_action" text="Sätt i en plugg"/>
+        <text name="rms_plugkit_working" text="Lagar..."/>
+        <text name="rms_plugkit_left" text="Återstående pluggar: %d"/>
+        <text name="rms_plugkit_no_hole" text="Det här däcket har inget hål."/>
+        <text name="rms_plugkit_lost" text="Det här däcket kan inte lagas. Det måste bytas."/>
+        <text name="rms_plugkit_empty" text="Den här satsen har inga pluggar kvar."/>
+        <text name="rms_compressor_name" text="Kompressor 200 l"/>
+        <text name="rms_compressor_function" text="Den här kompressorn ger luft till däckpumpsatsen och tryckluftsblåsaren så att du kan pumpa däcken och rengöra kylarna på dina fordon och redskap."/>
+        <text name="rms_compressor_pressure" text="Tanktryck"/>
+        <text name="rms_tyre_cause_pressure" text="Slitage av för lågt tryck"/>
+        <text name="rms_tyre_legend_air" text="Grön zon: tryck för fält och väg"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mekanisk översikt"/>
         <text name="rms_page_section_active" text="Maskinpark"/>

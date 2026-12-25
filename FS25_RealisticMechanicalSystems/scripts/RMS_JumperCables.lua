@@ -53,6 +53,18 @@ local function putLeftPairBack(spec)
     setRotation(spec.firstClamps, unpack(spec.leftPairRotation))
 end
 
+---Plays the clamps put on or taken off, at the cables or at a clamped machine once these are put away
+-- @param table cables jumper cables
+-- @param table? sample sample
+-- @param table? machine clamped machine
+local function playClamps(cables, sample, machine)
+    local node = cables[specName].raycastNode
+    if machine ~= nil and not machine.isDeleted and not getEffectiveVisibility(node) then
+        node = machine.rootNode
+    end
+    RMS_SoundManager.playSampleAt(sample, node)
+end
+
 ---Sends a state of the cables to every player, the server included
 -- @param table cables jumper cables
 -- @param string state change of the cables
@@ -76,12 +88,14 @@ local function unclamp(cables)
 end
 
 ---Warns the carrier of the length left on cables clamped to one machine, the clamps coming off past their end
--- @param table cables jumper cables, held
+-- @param table cables jumper cables, held or in the pocket
 -- @param table machine clamped machine
 local function updateReach(cables, machine)
     local left = -1
     if not machine.isDeleted then
-        local x, _, z = cables:getCarryingPlayer():getPosition()
+        local carrier = cables:getCarryingPlayer()
+        local vehicle = carrier:getCurrentVehicle()
+        local x, _, z = getWorldTranslation(vehicle ~= nil and vehicle.rootNode or carrier.rootNode)
         left = RMS_Electrical.getCableLeft(machine, x, z)
     end
 
@@ -145,10 +159,10 @@ function RMS_JumperCables:onLoad(xmlFile, baseDirectory)
 
     if self.isClient then
         local soundsFile = loadXMLFile("rmsJumperCablesSounds", modDirectory .. "sounds/rms_sounds.xml")
-        spec.connectSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "clampFastened", modDirectory, self.components,
-            1, AudioGroup.VEHICLE, self.i3dMappings, self)
-        spec.disconnectSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "clampReleased", modDirectory,
-            self.components, 1, AudioGroup.VEHICLE, self.i3dMappings, self)
+        spec.connectSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "clampFastened", modDirectory, getRootNode(),
+            1, AudioGroup.VEHICLE, nil, self)
+        spec.disconnectSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "clampReleased", modDirectory, getRootNode(),
+            1, AudioGroup.VEHICLE, nil, self)
         delete(soundsFile)
     end
 end
@@ -315,9 +329,9 @@ function RMS_JumperCables:setRMSJumperCablesState(state, target, machineA, machi
     showClamps(spec)
 
     if state == "clampsStarted" or state == "clampsJoined" then
-        RMS_SoundManager.playSample(spec.connectSample)
+        playClamps(self, spec.connectSample, target)
     elseif state == "clampsTakenOff" or state == "clampsPulledOff" then
-        RMS_SoundManager.playSample(spec.disconnectSample)
+        playClamps(self, spec.disconnectSample, target)
     end
     if RMS_Utils.getLocalCarrier(self) == nil then
         return
@@ -364,13 +378,18 @@ function RMS_JumperCables:onUpdate(dt)
     end
 
     if self.isServer and spec.machineA ~= nil and spec.machineB ~= nil and not getAreLinked(spec.machineA, spec.machineB) then
+        local machine = spec.machineA.isDeleted and spec.machineB or spec.machineA
         spec.machineA, spec.machineB = nil, nil
-        tell(self, "clampsPulledOff", nil)
+        tell(self, "clampsPulledOff", not machine.isDeleted and machine or nil)
     end
 
     local machine = spec.machineA or spec.machineB
-    if machine ~= nil and (spec.machineA == nil or spec.machineB == nil) and self:getIsHeld()
-        and (self.isServer or RMS_Utils.getLocalCarrier(self) ~= nil) then
-        updateReach(self, machine)
+    if machine ~= nil then
+        -- followed in the pocket of their carrier too
+        self:raiseActive()
+        if (spec.machineA == nil or spec.machineB == nil) and self:getIsCarried()
+            and (self.isServer or RMS_Utils.getLocalCarrier(self) ~= nil) then
+            updateReach(self, machine)
+        end
     end
 end

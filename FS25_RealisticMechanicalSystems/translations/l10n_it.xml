@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Soffiatore ad aria compressa"/>
         <text name="rms_blower_no_vehicle" text="Nessuna macchina davanti al soffiatore"/>
-        <text name="rms_blower_function" text="Scaccia la polvere da radiatori e filtri dell'aria"/>
+        <text name="rms_blower_function" text="Scaccia la polvere da radiatori e filtri dell'aria. Va collegato a un trattore o a un compressore."/>
         <text name="rms_blower_action" text="Pulisci radiatore e filtro dell'aria."/>
         <text name="rms_blower_action_radiator" text="Pulisci il radiatore."/>
         <text name="rms_blower_action_air_filter" text="Pulisci il filtro dell'aria."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: si usura in fretta, questa macchina viaggia molto su strada."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: si usura in fretta, questa ruota slitta molto."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: si usura in fretta, il carico supera quanto permette la sua misura."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: pressione da campo. Gonfiare a %s bar prima di andare su strada."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar invece di %s bar. Gonfiare il pneumatico."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar invece di %s bar. Far regolare la pressione in officina."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar invece di %s bar. Togliere un po' d'aria."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar invece di %s bar. Regolare la pressione dalla cabina."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: il battistrada è forato e il pneumatico perde aria. Ripararlo."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: il battistrada è forato e il pneumatico è a terra. Ripararlo prima di muoversi."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: il pneumatico è a terra. Gonfiarlo prima di muoversi."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: il pneumatico è tagliato e va sostituito."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: il pneumatico è stato usato a terra e va sostituito."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: il pneumatico è forato e troppo vecchio per essere riparato. Sostituirlo."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: riparazione provvisoria. Far riparare il pneumatico in officina."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: si usura in fretta, la pressione è troppo bassa per la strada."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: carico troppo alto. Non superare %s o ridurre il carico."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: carico troppo alto. Ridurlo."/>
         <text name="rms_footcheck_radiator" text="Radiatore"/>
         <text name="rms_footcheck_air_filter" text="Filtro dell'aria"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Niente di anomalo"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Asse %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Buono stato"/>
-        <text name="rms_tyre_hours_left" text="ancora %d h circa"/>
-        <text name="rms_tyre_hours_last" text="ancora meno di un'ora"/>
-        <text name="rms_tyre_cause_road" text="usurato dalla strada"/>
-        <text name="rms_tyre_cause_slip" text="usurato dallo slittamento"/>
-        <text name="rms_tyre_cause_load" text="usurato dal sovraccarico"/>
-        <text name="rms_tyre_cause_age" text="gomma troppo vecchia"/>
-        <text name="rms_tyre_cause_hours" text="usura normale"/>
-        <text name="rms_tyre_effect_none" text="Aderisce come nuovo."/>
-        <text name="rms_tyre_effect_due" text="Aderisce ancora, ma non per molto."/>
-        <text name="rms_tyre_effect_less" text="Aderisce meno nel campo."/>
-        <text name="rms_tyre_effect_half" text="Nel campo aderisce solo per metà."/>
+        <text name="rms_tyre_hours_left" text="Restano circa %d h"/>
+        <text name="rms_tyre_hours_last" text="Resta meno di un'ora"/>
+        <text name="rms_tyre_cause_road" text="Usura da strada"/>
+        <text name="rms_tyre_cause_slip" text="Usura da slittamento"/>
+        <text name="rms_tyre_cause_load" text="Usura da sovraccarico"/>
+        <text name="rms_tyre_cause_age" text="Gomma troppo vecchia"/>
+        <text name="rms_tyre_cause_hours" text="Usura normale"/>
+        <text name="rms_tyre_effect_none" text="Aderenza ottimale."/>
+        <text name="rms_tyre_effect_due" text="L'aderenza diminuirà presto."/>
+        <text name="rms_tyre_effect_less" text="Aderenza ridotta nel campo."/>
+        <text name="rms_tyre_effect_half" text="Aderenza dimezzata nel campo."/>
         <text name="rms_tyre_effect_cracked" text="La gomma è screpolata dall'età."/>
         <text name="rms_tyre_legend" text="Linea bianca: altezza di sostituzione"/>
         <text name="rms_tyre_side_left" text="Sinistra"/>
         <text name="rms_tyre_side_right" text="Destra"/>
-        <text name="rms_tyre_refit_note" text="In verde: il battistrada nuovo. I pneumatici di un asse si cambiano insieme."/>
-        <text name="rms_tyre_refit_gain" text="Un battistrada nuovo ridà aderenza nel campo, e la macchina si rivende meglio."/>
         <text name="rms_tyre_refit_action" text="Cambia i pneumatici"/>
         <text name="rms_tyre_order_all" text="Tutti gli assi"/>
+        <text name="rms_tyre_job_new" text="Nuovo"/>
+        <text name="rms_tyre_job_used" text="Usato"/>
+        <text name="rms_tyre_job_repair" text="Riparazione"/>
+        <text name="rms_tyre_job_pressure" text="Pressione"/>
+        <text name="rms_tyre_job_wear" text="Usura"/>
+        <text name="rms_tyre_job_age" text="Età: %s"/>
+        <text name="rms_tyre_year" text="%d anno"/>
+        <text name="rms_tyre_years_few" text="%d anni"/>
+        <text name="rms_tyre_years" text="%d anni"/>
+        <text name="rms_tyre_job_delta" text="%s sul nuovo"/>
+        <text name="rms_tyre_job_repair_same" text="Senza sostituzione"/>
+        <text name="rms_tyre_job_repair_none" text="Nessun pneumatico da riparare"/>
+        <text name="rms_tyre_job_minutes" text="%d min per pneumatico"/>
+        <text name="rms_tyre_job_repair_first" text="Riparare prima il pneumatico"/>
+        <text name="rms_tyre_job_pressure_right" text="Pressione già corretta"/>
+        <text name="rms_tyre_job_lost" text="Pneumatico da sostituire"/>
+        <text name="rms_tyre_job_pressure_cab" text="Regolazione dalla cabina"/>
+        <text name="rms_tyre_order_result" text="In verde: lo stato dopo l'intervento."/>
+        <text name="rms_tyre_order_lost" text="Un pneumatico tagliato o usato a terra va sostituito."/>
+        <text name="rms_tyre_quote_used" text="Usato: usura %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Usato, asse %d: usura %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Foratura del battistrada"/>
+        <text name="rms_tyre_quote_pressure" text="Regolazione della pressione"/>
+        <text name="rms_tyre_quote_check" text="Controllo e regolazione della pressione dei pneumatici"/>
+        <text name="rms_tyre_quote_leaking" text="Pneumatico forato: da riparare a parte"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Corretta"/>
+        <text name="rms_tyre_air_field" text="Campo"/>
+        <text name="rms_tyre_air_low" text="Poco gonfio"/>
+        <text name="rms_tyre_air_high" text="Troppo gonfio"/>
+        <text name="rms_tyre_air_overloaded" text="Sovraccarico"/>
+        <text name="rms_tyre_air_leak" text="Perdita"/>
+        <text name="rms_tyre_air_flat" text="A terra"/>
+        <text name="rms_tyre_air_road" text="Strada: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Campo: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Campo: da %s a %s bar"/>
+        <text name="rms_tyre_air_repair" text="Da riparare con una striscia o in officina"/>
+        <text name="rms_tyre_air_replace" text="Da sostituire in officina"/>
+        <text name="rms_tyre_air_allowed_speed" text="Velocità massima: %s"/>
+        <text name="rms_tyre_air_unload" text="Ridurre il carico."/>
+        <text name="rms_tyre_air_effect_field" text="Gonfiare il pneumatico prima di andare su strada."/>
+        <text name="rms_tyre_air_effect_low" text="Un pneumatico poco gonfio si usura più in fretta."/>
+        <text name="rms_tyre_air_effect_high" text="Un pneumatico troppo gonfio aderisce meno nel campo."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Il carico è troppo alto per viaggiare veloci."/>
+        <text name="rms_tyre_air_effect_workshop" text="Questa pressione si regola solo in officina."/>
+        <text name="rms_tyre_air_effect_leak" text="Il pneumatico è forato e perde aria."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Il pneumatico è forato e troppo vecchio per essere riparato."/>
+        <text name="rms_tyre_air_effect_cut" text="Il pneumatico è tagliato e va sostituito."/>
+        <text name="rms_tyre_air_effect_flat" text="Gonfiare il pneumatico prima di muoversi."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Non viaggiare con un pneumatico a terra."/>
+        <text name="rms_tyre_air_effect_ruined" text="Il pneumatico è stato usato a terra e va sostituito."/>
+        <text name="rms_tyre_air_effect_plug" text="Riparazione provvisoria. Far riparare il pneumatico in officina."/>
+        <text name="rms_inflator_name" text="Kit di gonfiaggio"/>
+        <text name="rms_inflator_function" text="Con questo kit è possibile controllare e regolare la pressione dei pneumatici. Va collegato a un trattore o a un compressore."/>
+        <text name="rms_inflator_inflate" text="Gonfiare"/>
+        <text name="rms_inflator_deflate" text="Sgonfiare"/>
+        <text name="rms_inflator_inflating" text="Gonfiaggio in corso..."/>
+        <text name="rms_inflator_deflating" text="Sgonfiaggio in corso..."/>
+        <text name="rms_inflator_time_left" text="Tempo rimanente: %s"/>
+        <text name="rms_hose_plug" text="Collegare il tubo"/>
+        <text name="rms_hose_unplug" text="Scollegare il tubo"/>
+        <text name="rms_hose_missing" text="Collegare prima il tubo all'attacco rosso dell'aria di un trattore o a un compressore."/>
+        <text name="rms_hose_engine_off" text="Il motore del trattore è spento. Avviarlo per fornire aria."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Questo kit non supera %s bar. Far regolare la pressione in officina."/>
+        <text name="rms_inflator_lost" text="Questo pneumatico va sostituito."/>
+        <text name="rms_inflator_cab" text="La pressione di questo pneumatico si regola dalla cabina."/>
+        <text name="rms_hose_reach" text="Il tubo dell'aria ti impedisce di andare oltre. Disattivazione tra %.1f m!"/>
+        <text name="rms_plugkit_name" text="Kit di riparazione a strisce"/>
+        <text name="rms_plugkit_function" text="Questo kit permette di riparare un pneumatico forato senza smontare la ruota. Contiene 10 strisce."/>
+        <text name="rms_plugkit_action" text="Inserire una striscia"/>
+        <text name="rms_plugkit_working" text="Riparazione in corso..."/>
+        <text name="rms_plugkit_left" text="Strisce rimanenti: %d"/>
+        <text name="rms_plugkit_no_hole" text="Questo pneumatico non è forato."/>
+        <text name="rms_plugkit_lost" text="Questo pneumatico non può essere riparato. Va sostituito."/>
+        <text name="rms_plugkit_empty" text="Questo kit non contiene più strisce."/>
+        <text name="rms_compressor_name" text="Compressore 200 l"/>
+        <text name="rms_compressor_function" text="Questo compressore fornisce aria al kit di gonfiaggio e al soffiatore per gonfiare i pneumatici e pulire i radiatori di veicoli e attrezzi."/>
+        <text name="rms_compressor_pressure" text="Pressione del serbatoio"/>
+        <text name="rms_tyre_cause_pressure" text="Usura da pressione troppo bassa"/>
+        <text name="rms_tyre_legend_air" text="Zona verde: pressioni da campo e da strada"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Cruscotto meccanico"/>
         <text name="rms_page_section_active" text="Parco macchine"/>

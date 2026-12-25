@@ -10,6 +10,12 @@ RMS_TyreWorkshop.SUPPORT = "rms_tyre_name_support"
 RMS_TyreWorkshop.ALL = "rms_tyre_order_all"
 RMS_TyreWorkshop.SIDES = { "left", "middle", "right" }
 
+RMS_TyreWorkshop.JOB = { NEW = "rms_tyre_job_new", USED = "rms_tyre_job_used", REPAIR = "rms_tyre_job_repair", PRESSURE = "rms_tyre_job_pressure" }
+RMS_TyreWorkshop.JOB_ORDER = { RMS_TyreWorkshop.JOB.NEW, RMS_TyreWorkshop.JOB.USED, RMS_TyreWorkshop.JOB.REPAIR, RMS_TyreWorkshop.JOB.PRESSURE }
+
+local JOB = RMS_TyreWorkshop.JOB
+local AXLE_NOTE, LOST_NOTE = "rms_footcheck_hint_tyre_axle", "rms_tyre_order_lost"
+
 RMS_TyreWorkshop.STATUS = {
     GOOD = "rms_footcheck_ok",
     WORN = "rms_footcheck_status_tyre_worn",
@@ -31,6 +37,17 @@ local NAME_KEYS = {
 local CENTRE_WIDTH = 0.2 -- m
 local TENTHS_HEIGHT = 20 -- mm, new lugs under which a gauge is read to the tenth
 local ROAD_CAUSE_SHARE, OTHER_CAUSE_SHARE = 0.6, 0.25
+local FINE, WATCH, SETTLE = 0, 1, 2 -- nothing to do, to watch, to settle now
+local AIR_STATES = {
+    right = { name = "rms_tyre_air_right", level = FINE },
+    field = { name = "rms_tyre_air_field", level = FINE },
+    low = { name = "rms_tyre_air_low", level = WATCH },
+    high = { name = "rms_tyre_air_high", level = WATCH },
+    overloaded = { name = "rms_tyre_air_overloaded", level = WATCH },
+    leak = { name = "rms_tyre_air_leak", level = SETTLE },
+    flat = { name = "rms_tyre_air_flat", level = SETTLE }
+}
+local PRESSURE_STEP = 0.05 -- bar, half of what a gauge reads
 
 ---Returns the name of a group of tyres or tracks
 -- @param string groupName name of the group
@@ -79,19 +96,28 @@ local function formatHeight(height, newHeight)
     return g_i18n:formatNumber(MathUtil.round(height, decimals), decimals)
 end
 
----Returns the name of a tyre or track: its place, with the number of its axle past two of them or on two that stand together
+---Returns the l10n key of the name of a tyre or track: its place, or its axle past two of them or on two that stand together
 -- @param table reading reading of readPart
--- @return string text name
-local function getPartName(reading)
+-- @return string key l10n key
+-- @return integer? axle number of the axle its text names, nil for a place
+local function getPartNameKey(reading)
     if not reading.part.isSupport and (reading.axleCount > 2 or reading.axleCount == 2 and reading.part.position == "single") then
-        return string.format(g_i18n:getText("rms_tyre_axle_" .. reading.side), reading.axle)
+        return "rms_tyre_axle_" .. reading.side, reading.axle
     end
     if reading.isTrack and reading.side == "middle" then
-        return g_i18n:getText("rms_track_name")
+        return "rms_track_name", nil
     end
     local position = reading.part.position
     local place = position == "single" and "" or position .. "_"
-    return g_i18n:getText((reading.isTrack and "rms_track_place_" or "rms_tyre_place_") .. place .. reading.side)
+    return (reading.isTrack and "rms_track_place_" or "rms_tyre_place_") .. place .. reading.side, nil
+end
+
+---Returns the name of a tyre or track
+-- @param table reading reading of readPart
+-- @return string text name
+local function getPartName(reading)
+    local key, axle = getPartNameKey(reading)
+    return string.format(g_i18n:getText(key), axle)
 end
 
 ---Returns the state of a tyre or track in a word
@@ -104,7 +130,7 @@ end
 ---Returns what wore a tyre or track the most
 -- @param table vehicle vehicle
 -- @param table reading reading of readPart
--- @return string cause road, slip, load, age or hours
+-- @return string cause road, slip, load, pressure, age or hours
 local function getCause(vehicle, reading)
     local part = reading.part
     if reading.wear < 1 and RMS_TyreWear.getIsCracked(vehicle, part) then
@@ -114,7 +140,8 @@ local function getCause(vehicle, reading)
     local roadAdded = part.hourWear ~= nil and part.roadShare >= ROAD_CAUSE_SHARE and part.roadShare * (1 - 1 / RMS_Config.TYRES.ROAD_WEAR) or 0
     local cause, share = "hours", 0
     for name, added in pairs({ road = roadAdded, slip = part.slipShare >= OTHER_CAUSE_SHARE and part.slipShare or 0,
-        load = part.loadShare >= OTHER_CAUSE_SHARE and part.loadShare or 0 }) do
+        load = part.loadShare >= OTHER_CAUSE_SHARE and part.loadShare or 0,
+        pressure = part.pressureShare >= OTHER_CAUSE_SHARE and part.pressureShare or 0 }) do
         if added > share then
             cause, share = name, added
         end
@@ -151,12 +178,146 @@ local function getEffectText(vehicle, reading)
     return g_i18n:getText(reading.isDue and "rms_tyre_effect_due" or "rms_tyre_effect_none")
 end
 
+---Returns a pressure as a gauge reads it, with the tenth the game drops from a whole number
+-- @param float pressure pressure (bar)
+-- @return string text pressure to the tenth
+function RMS_TyreWorkshop.formatPressure(pressure)
+    return (string.gsub(string.format("%.1f", pressure), "%.", g_i18n.decimalSeparator))
+end
+
+---Returns a speed in the unit of the player
+-- @param float speed speed (km/h)
+-- @return string text speed
+local function formatSpeed(speed)
+    return string.format("%d %s", math.floor(g_i18n:getSpeed(speed)), g_i18n:getSpeedMeasuringUnit())
+end
+
+---Returns the state of the air of a tyre
+-- @param table tyre tyre of RMS_TyreWear
+-- @param float pressure pressure as a gauge reads it (bar)
+-- @return string state key of AIR_STATES
+local function getAirState(tyre, pressure)
+    local C = RMS_Config.TYRES.PRESSURE
+    if pressure <= 0 then
+        return "flat"
+    elseif tyre.leak ~= nil then
+        return "leak"
+    elseif tyre.allowedSpeed ~= nil then
+        return "overloaded"
+    elseif pressure >= tyre.roadPressure * C.FIELD_SHARE then
+        return pressure > tyre.roadPressure * C.HIGH_SHARE and "high" or "right"
+    end
+    return pressure < tyre.fieldPressures[1] and "low" or "field"
+end
+
+---Returns why a tyre is lost, whatever its tread
+-- @param table tyre lost tyre of RMS_TyreWear
+-- @return string reason ruined by rolling flat, cut, or a leak in rubber too old to be repaired
+local function getLossReason(tyre)
+    return tyre.isRuined and "ruined" or tyre.leak == RMS_TyreAir.LEAK.STONE and "cut" or "old_leak"
+end
+
+---Returns what the air of a tyre does to it, and what to do about it
+-- @param table air reading of readAir
+-- @param table tyre tyre of RMS_TyreWear
+-- @return string? effect effect, nil when its air is right
+-- @return string? detail what to do, nil when the hours left tell enough
+-- @return string? advice sentence for the air it lacks that only a workshop gives, nil on a tyre to repair or fill first
+local function getAirTexts(air, tyre)
+    local texts = g_i18n
+    local advice = air.isWorkshopOnly and air.pressure < air.road - PRESSURE_STEP and texts:getText("rms_tyre_air_effect_workshop") or nil
+    if air.isLost then
+        return texts:getText("rms_tyre_air_effect_" .. getLossReason(tyre)), texts:getText("rms_tyre_air_replace")
+    elseif tyre.leak ~= nil then
+        return texts:getText(air.state == "flat" and "rms_tyre_air_effect_flat_pierced" or "rms_tyre_air_effect_leak"),
+            texts:getText("rms_tyre_air_repair")
+    elseif air.state == "flat" then
+        return texts:getText("rms_tyre_air_effect_flat"), nil
+    elseif tyre.isPlugged then
+        return texts:getText("rms_tyre_air_effect_plug"), nil, advice
+    elseif air.state == "overloaded" then
+        return texts:getText("rms_tyre_air_effect_overloaded"), tyre.allowedSpeed > 0
+            and string.format(texts:getText("rms_tyre_air_allowed_speed"), formatSpeed(tyre.allowedSpeed)) or texts:getText("rms_tyre_air_unload"),
+            advice
+    elseif air.state == "high" then
+        return air.isPulling and texts:getText("rms_tyre_air_effect_high") or nil, nil
+    elseif advice ~= nil then
+        return advice, nil, advice
+    elseif air.state == "low" or air.state == "field" and not air.isSetFromCab then
+        return texts:getText("rms_tyre_air_effect_" .. air.state), nil
+    end
+    return nil, nil
+end
+
+---Reads the air of a tyre
+-- @param table vehicle vehicle
+-- @param table part tyre of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return table? air pressure, those of roads and fields (bar), state and its level, nil for a tyre without air to follow or not weighed yet
+local function readAir(vehicle, part, tyre)
+    local pressure = part.hasAir and tyre.roadPressure ~= nil and RMS_TyreAir.getPressure(vehicle, part, tyre) or nil
+    if pressure == nil then
+        return nil
+    end
+    local isSetFromCab = RMS_TyreAir.getIsSetFromCab(vehicle, part)
+    local air = { tyre = tyre, pressure = pressure, state = getAirState(tyre, MathUtil.round(pressure, 1)), road = tyre.roadPressure,
+        low = tyre.fieldPressures[1], isLost = RMS_TyreAir.getIsLost(vehicle, part, tyre), isSetFromCab = isSetFromCab,
+        isPulling = vehicle.spec_rmsTyreWear.topSpeed ~= nil,
+        isWorkshopOnly = not isSetFromCab and tyre.roadPressure > RMS_Config.TYRES.AIR.INFLATOR_LIMIT }
+    air.level = air.isLost and SETTLE or math.max(AIR_STATES[air.state].level, tyre.isPlugged and WATCH or FINE)
+    return air
+end
+
+---Reads the tyre of a wheel whose air calls for the most, twin tyres each having their own
+-- @param table vehicle vehicle
+-- @param table part tyre of RMS_TyreWear
+-- @return table? air reading of readAir
+-- @return boolean isFlat true once no tyre of the wheel has air left
+local function readWorstAir(vehicle, part)
+    local worst, isFlat = nil, true
+    for _, tyre in ipairs(part.tyres) do
+        local air = readAir(vehicle, part, tyre)
+        if air ~= nil then
+            isFlat = isFlat and air.state == "flat"
+            if worst == nil or air.level > worst.level or air.level == worst.level and air.pressure < worst.pressure then
+                worst = air
+            end
+        end
+    end
+    return worst, worst ~= nil and isFlat
+end
+
+---Writes the texts of the air of a tyre
+-- @param table? air reading of readAir
+-- @return table? air reading with its figure, unit, state, pressures of roads and fields, effect, detail and advice
+local function describeAir(air)
+    if air == nil then
+        return nil
+    end
+    local state, low, high = AIR_STATES[air.state], unpack(air.tyre.fieldPressures)
+    air.text, air.unit = RMS_TyreWorkshop.formatPressure(air.pressure), g_i18n:getText("rms_tyre_air_unit")
+    air.name = g_i18n:getText(state.name)
+    air.roadText = string.format(g_i18n:getText("rms_tyre_air_road"), RMS_TyreWorkshop.formatPressure(air.road))
+    local lowText, highText = RMS_TyreWorkshop.formatPressure(low), RMS_TyreWorkshop.formatPressure(high)
+    air.fieldText = lowText == highText and string.format(g_i18n:getText("rms_tyre_air_field_one"), lowText)
+        or string.format(g_i18n:getText("rms_tyre_air_field_range"), lowText, highText)
+    air.effect, air.detail, air.advice = getAirTexts(air, air.tyre)
+    return air
+end
+
+---Returns how much a tyre or track calls for a workshop, its air before its tread
+-- @param table reading reading of readPart
+-- @return float urgency urgency, 1 once it is due
+local function getUrgency(reading)
+    return math.max(reading.replacementShare, reading.air ~= nil and reading.air.level or 0)
+end
+
 ---Reads a tyre or track as the screens show it
 -- @param table vehicle vehicle
 -- @param table part tyre or track of RMS_TyreWear
 -- @param table? tyre tyre of the part looked at, the one due first when nil
--- @return table reading axle, side, wear, status, shares of the tread left and at the replacement, hours left, and its texts: label, name, heights,
--- unit, state, detail and effect
+-- @return table reading axle, side, wear, status, shares of the tread left and at the replacement, hours left, its air, and its texts: label, name,
+-- heights, unit, state, detail and effect
 function RMS_TyreWorkshop.readPart(vehicle, part, tyre)
     local shownTyre = tyre or part.firstDueTyre
     local wornShare = shownTyre ~= nil and shownTyre.wornShare or part.wornShare
@@ -168,6 +329,8 @@ function RMS_TyreWorkshop.readPart(vehicle, part, tyre)
         hoursLeft = RMS_TyreWear.getHoursLeft(vehicle, part, tyre), gripShare = RMS_TyreWear.getGripShare(part),
         label = part.isTrack and "" or RMS_TyreLabel.getText(shownTyre) }
     reading.isDue = reading.replacementShare >= 1
+    local air, isFlat = readWorstAir(vehicle, part)
+    reading.air, reading.isFlat = describeAir(tyre ~= nil and readAir(vehicle, part, tyre) or air), isFlat
     reading.height, reading.wornHeight = formatHeight(height, height), formatHeight(wornShare * height, height)
     reading.leftHeight, reading.unit = formatHeight(left * height, height), g_i18n:getText("rms_tyre_unit")
     reading.name, reading.statusText = getPartName(reading), getStatusText(reading)
@@ -188,7 +351,7 @@ function RMS_TyreWorkshop.readAxles(vehicle)
             local reading = RMS_TyreWorkshop.readPart(vehicle, part)
             local axle = axles[part.axle] or { position = part.position }
             local worst = axle[reading.side]
-            if worst == nil or reading.replacementShare > worst.replacementShare then
+            if worst == nil or getUrgency(reading) > getUrgency(worst) then
                 axle[reading.side] = reading
             end
             axles[part.axle] = axle
@@ -222,7 +385,7 @@ function RMS_TyreWorkshop.readPosition(vehicle, position)
             for _, part in ipairs(group.parts) do
                 local reading = RMS_TyreWorkshop.readPart(vehicle, part)
                 local worst = sides[reading.side]
-                if worst == nil or reading.replacementShare > worst.replacementShare then
+                if worst == nil or getUrgency(reading) > getUrgency(worst) then
                     sides[reading.side] = reading
                 end
             end
@@ -231,53 +394,100 @@ function RMS_TyreWorkshop.readPosition(vehicle, position)
     return sides, name
 end
 
+---Tells what a check finds on the air of a tyre
+-- @param table reading reading of readPart
+-- @param function note called with the level of a line, its l10n key and the values of its format
+local function noteAir(reading, note)
+    local air, name = reading.air, reading.name
+    local tyre = air.tyre
+    if air.isLost then
+        note(SETTLE, "rms_footcheck_hint_tyre_" .. getLossReason(tyre), name)
+    elseif tyre.leak ~= nil then
+        note(SETTLE, air.state == "flat" and "rms_footcheck_hint_tyre_flat_pierced" or "rms_footcheck_hint_tyre_leak", name)
+    elseif air.state == "flat" then
+        note(SETTLE, "rms_footcheck_hint_tyre_flat", name)
+    elseif air.state == "overloaded" then
+        if tyre.allowedSpeed > 0 then
+            note(WATCH, "rms_footcheck_hint_tyre_overloaded", name, formatSpeed(tyre.allowedSpeed))
+        else
+            note(WATCH, "rms_footcheck_hint_tyre_unload", name)
+        end
+    elseif (air.state == "low" or air.state == "high") and not air.isSetFromCab then
+        local suffix = air.isWorkshopOnly and "_workshop" or air.state == "high" and "_high" or ""
+        note(WATCH, "rms_footcheck_hint_tyre_inflate" .. suffix, name, air.text, RMS_TyreWorkshop.formatPressure(air.road))
+    end
+    if tyre.isPlugged and not air.isLost then
+        note(WATCH, "rms_footcheck_hint_tyre_plug", name)
+    end
+end
+
 ---Tells what a check finds on the tyres and tracks: a line for each wheel to replace or soon to, then why the worst one wears
 -- @param table vehicle vehicle
 -- @param table axles readings of readAxles
--- @param function note called with the reading a line is about, nil for advice, its l10n key and the values of its format
+-- @param function note called with the level of a line, 0 for advice, 1 to watch, 2 to settle now, its l10n key and the values of its format
 function RMS_TyreWorkshop.noteRemarks(vehicle, axles, note)
     local STATUS, worst, isRefitDue = RMS_TyreWorkshop.STATUS, nil, false
     for _, axle in ipairs(axles) do
+        local axleReading = nil
         for _, side in ipairs(RMS_TyreWorkshop.SIDES) do
             local reading = axle[side]
+            if reading ~= nil and reading.air ~= nil then
+                local air = reading.air
+                noteAir(reading, note)
+                -- a line for the axle where both its tyres are set at once, or call for the same later
+                if air.isSetFromCab and (air.state == "low" or air.state == "high")
+                    or air.state == "field" and not air.isSetFromCab and not air.isWorkshopOnly then
+                    axleReading = reading
+                end
+            end
             if reading ~= nil and reading.status ~= STATUS.GOOD then
-                local name = reading.name
+                local name, level = reading.name, reading.isDue and SETTLE or WATCH
                 if reading.status == STATUS.CRACKED then
-                    note(reading, "rms_footcheck_hint_tyre_cracked", name)
+                    note(level, "rms_footcheck_hint_tyre_cracked", name)
                 elseif reading.status == STATUS.SMOOTH then
-                    note(reading, "rms_footcheck_hint_tyre_pattern_gone", name)
+                    note(level, "rms_footcheck_hint_tyre_pattern_gone", name)
                 else
-                    note(reading, reading.isDue and "rms_footcheck_hint_tyre_due" or "rms_footcheck_hint_tyre_soon", name, reading.leftHeight,
+                    note(level, reading.isDue and "rms_footcheck_hint_tyre_due" or "rms_footcheck_hint_tyre_soon", name, reading.leftHeight,
                         reading.wornHeight)
                 end
                 isRefitDue = isRefitDue or reading.isDue
                 worst = (worst == nil or reading.replacementShare > worst.replacementShare) and reading or worst
             end
         end
+        if axleReading ~= nil then
+            local name, road = RMS_TyreWorkshop.getName(axleReading.part.position .. "Tyre"), RMS_TyreWorkshop.formatPressure(axleReading.air.road)
+            if axleReading.air.isSetFromCab then
+                note(WATCH, "rms_footcheck_hint_tyre_inflate_cab", name, axleReading.air.text, road)
+            else
+                note(FINE, "rms_footcheck_hint_tyre_field", name, road)
+            end
+        end
     end
     local cause = worst ~= nil and getCause(vehicle, worst) or nil
-    if cause == "road" or cause == "slip" or cause == "load" then
-        note(worst, "rms_footcheck_hint_tyre_" .. cause, worst.name)
+    if cause == "road" or cause == "slip" or cause == "load" or cause == "pressure" then
+        note(worst.isDue and SETTLE or WATCH, "rms_footcheck_hint_tyre_" .. cause, worst.name)
     end
     if isRefitDue then
-        note(nil, "rms_footcheck_hint_tyre_axle")
+        note(FINE, "rms_footcheck_hint_tyre_axle")
     end
 end
 
----Reads a group at its most worn tyre or track
+---Reads a group at its most worn tyre or track, one that lost its air first
 -- @param table vehicle vehicle
 -- @param table group group of RMS_TyreWear
 -- @return table reading name, position, status, isDue and share of its life
 function RMS_TyreWorkshop.readGroup(vehicle, group)
-    local worst, worstShare = nil, -1
+    local worst, worstShare, status = nil, -1, nil
     for _, part in ipairs(group.parts) do
-        local share = RMS_TyreWear.getReplacementShare(vehicle, part)
+        local share, air = RMS_TyreWear.getReplacementShare(vehicle, part), readWorstAir(vehicle, part)
+        local airStatus = air ~= nil and air.level == SETTLE and AIR_STATES[air.state].name or nil
+        share = airStatus ~= nil and math.max(share, SETTLE) or share
         if share > worstShare or share == worstShare and part.wear > worst.wear then
-            worst, worstShare = part, share
+            worst, worstShare, status = part, share, airStatus
         end
     end
     return { name = RMS_TyreWorkshop.getName(group.name), position = group.position, isTrack = group.isTrack,
-        status = getStatus(vehicle, worst), isDue = worstShare >= 1, replacementShare = worstShare }
+        status = status or getStatus(vehicle, worst), isDue = worstShare >= 1, replacementShare = worstShare }
 end
 
 ---Reads the groups a player sees, the tyres a steel track covers only once due
@@ -297,18 +507,194 @@ function RMS_TyreWorkshop.readGroups(vehicle)
     return readings
 end
 
+---Tells whether a tyre is to be set to the pressure of roads
+-- @param table vehicle vehicle
+-- @param table part tyre of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return boolean isOff false for a tyre with a hole, one driven flat and one set from the cab
+local function getIsPressureOff(vehicle, part, tyre)
+    return tyre.roadPressure ~= nil and tyre.leak == nil and not tyre.isRuined and not RMS_TyreAir.getIsSetFromCab(vehicle, part)
+        and math.abs(RMS_TyreAir.getPressure(vehicle, part, tyre) - tyre.roadPressure) >= PRESSURE_STEP
+end
+
+---Lists what a job works on in a group
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return table items part and tyre of each, a track without tyre
+local function getJobItems(vehicle, group, job)
+    local items = {}
+    for _, part in ipairs(group.parts) do
+        if part.isTrack and job == JOB.NEW then
+            table.insert(items, { part = part })
+        end
+        for _, tyre in ipairs(part.tyres) do
+            local isTaken = job == JOB.NEW or job == JOB.USED
+            if job == JOB.REPAIR then
+                isTaken = part.hasAir and RMS_TyreAir.getIsRepairable(vehicle, part, tyre)
+            elseif job == JOB.PRESSURE then
+                isTaken = part.hasAir and getIsPressureOff(vehicle, part, tyre)
+            end
+            if isTaken and not tyre.isCopy then
+                table.insert(items, { part = part, tyre = tyre })
+            end
+        end
+    end
+    return items
+end
+
 ---Tells whether an order covers a group
 -- @param table vehicle vehicle
 -- @param table group group of RMS_TyreWear
 -- @param string? choice choice of getChoices
--- @return boolean isOrdered true when its tyres or tracks are replaced
-function RMS_TyreWorkshop.getIsOrdered(vehicle, group, choice)
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return boolean isOrdered true when the job has work on it
+local function getIsOrdered(vehicle, group, choice, job)
     local position = RMS_TyreWorkshop.getPosition(choice)
     if position ~= nil and group.position ~= position then
         return false
     end
     -- a tyre under a steel track stays as long as it is good
-    return not group.parts[1].isCovered or RMS_TyreWorkshop.readGroup(vehicle, group).isDue
+    return #getJobItems(vehicle, group, job) > 0 and (not group.parts[1].isCovered or RMS_TyreWorkshop.readGroup(vehicle, group).isDue)
+end
+
+---Lists the tyres and tracks a job works on
+-- @param table vehicle vehicle
+-- @param string? choice choice of getChoices
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return table ordered true by part of RMS_TyreWear
+function RMS_TyreWorkshop.readOrderedParts(vehicle, choice, job)
+    local ordered = {}
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        if getIsOrdered(vehicle, group, choice, job) then
+            for _, item in ipairs(getJobItems(vehicle, group, job)) do
+                ordered[item.part] = true
+            end
+        end
+    end
+    return ordered
+end
+
+---Tells whether a job has work on the tyres and tracks of an order
+-- @param table vehicle vehicle
+-- @param string? choice choice of getChoices
+-- @param string? job RMS_TyreWorkshop.JOB, new tyres when nil
+-- @return boolean isUseful true when it has
+function RMS_TyreWorkshop.getIsJobUseful(vehicle, choice, job)
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        if getIsOrdered(vehicle, group, choice, job or JOB.NEW) then
+            return true
+        end
+    end
+    return false
+end
+
+---Returns the job the tyres of an order call for
+-- @param table vehicle vehicle
+-- @param string? choice choice of getChoices
+-- @return string job RMS_TyreWorkshop.JOB
+function RMS_TyreWorkshop.getDefaultJob(vehicle, choice)
+    local hasRepair, hasLoss, isLow = false, false, false
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        local position = RMS_TyreWorkshop.getPosition(choice)
+        for _, part in ipairs((position == nil or group.position == position) and group.parts or {}) do
+            hasLoss = hasLoss or RMS_TyreWear.getReplacementShare(vehicle, part) >= 1
+            for _, tyre in ipairs(part.tyres) do
+                local air = readAir(vehicle, part, tyre)
+                if air ~= nil then
+                    hasLoss = hasLoss or air.isLost
+                    hasRepair = hasRepair or RMS_TyreAir.getIsRepairable(vehicle, part, tyre)
+                    isLow = isLow or air.state == "low" or air.state == "high" or air.state == "flat"
+                end
+            end
+        end
+    end
+    local job = hasLoss and JOB.NEW or hasRepair and JOB.REPAIR or isLow and JOB.PRESSURE or JOB.NEW
+    return RMS_TyreWorkshop.getIsJobUseful(vehicle, choice, job) and job or JOB.NEW
+end
+
+---Draws used tyres for an axle
+-- @param table axle tyres of the axle
+-- @return integer tread tread left on them (%), more than a tyre of this axle is replaced at
+local function drawUsedTread(axle)
+    local offers, total, wornShare = {}, 0, 0
+    for _, part in ipairs(axle) do
+        wornShare = math.max(wornShare, part.wornShare)
+    end
+    for _, offer in ipairs(RMS_Config.TYRES.USED.TREADS) do
+        if offer[1] / 100 > wornShare then
+            table.insert(offers, offer)
+            total = total + offer[2]
+        end
+    end
+    local draw, index = math.random(total) - offers[1][2], 1
+    while draw > 0 do
+        index = index + 1
+        draw = draw - offers[index][2]
+    end
+    return offers[index][1]
+end
+
+---Draws the used tyres a workshop has for each axle without any, on the server
+-- @param table vehicle vehicle
+function RMS_TyreWorkshop.drawUsedOffers(vehicle)
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        for _, axle in ipairs(not group.isTrack and group.axles or {}) do
+            local tread = axle[1].usedTread or drawUsedTread(axle)
+            for _, part in ipairs(axle) do
+                part.usedTread = tread
+            end
+        end
+    end
+end
+
+---Reads the used tyres a workshop has for the axle of a tyre
+-- @param table vehicle vehicle
+-- @param table part tyre of RMS_TyreWear
+-- @return table offer tread gone (%), wear, age (months) and share of the price new
+local function readUsedOffer(vehicle, part)
+    local offer = { lost = 100 - part.usedTread, wear = (1 - part.usedTread / 100) / (1 - part.wornShare) }
+    offer.age = RMS_TyreWear.getUsedAge(vehicle, part, offer.wear)
+    for _, step in ipairs(RMS_Config.TYRES.USED.PRICES) do
+        if part.usedTread >= step[1] then
+            offer.priceShare = step[2]
+            break
+        end
+    end
+    return offer
+end
+
+---Returns an age in years, in months under one
+-- @param integer months age (months)
+-- @return string text age
+function RMS_TyreWorkshop.formatAge(months)
+    local years = MathUtil.round(months / Environment.PERIODS_IN_YEAR)
+    if years < 1 then
+        return RMS_Utils.formatMonths(months)
+    end
+    return string.format(g_i18n:getText(years == 1 and "rms_tyre_year" or years < 5 and "rms_tyre_years_few" or "rms_tyre_years"), years)
+end
+
+---Reads a tyre or track as a job leaves it
+-- @param table vehicle vehicle
+-- @param table reading reading of readPart
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return float? left share of its new height, nil when the job leaves its tread as it is
+-- @return string? height that height
+-- @return string? pressure pressure set (bar), nil when it reads the same after
+function RMS_TyreWorkshop.readAfter(vehicle, reading, job)
+    local part, air, left, height = reading.part, reading.air, nil, nil
+    if job == JOB.NEW then
+        left, height = 1, reading.height
+    elseif job == JOB.USED and not reading.isTrack then
+        left = part.usedTread / 100
+        height = formatHeight(left * part.firstDueTyre.height, part.firstDueTyre.height)
+    end
+    local isSet = air ~= nil and (left ~= nil and not air.isSetFromCab
+        or job == JOB.REPAIR and RMS_TyreAir.getIsRepairable(vehicle, part, air.tyre)
+        or job == JOB.PRESSURE and getIsPressureOff(vehicle, part, air.tyre))
+    local pressure = isSet and RMS_TyreWorkshop.formatPressure(air.road) or nil
+    return left, height, pressure ~= nil and pressure ~= air.text and pressure or nil
 end
 
 ---Returns the axles a vehicle may have refitted
@@ -331,7 +717,7 @@ function RMS_TyreWorkshop.getChoices(vehicle)
     return choices
 end
 
----Returns the axles that call new tyres or tracks, the most worn one without any
+---Returns the axles that call for work, the most worn one without any
 -- @param table vehicle vehicle
 -- @return string choice choice of getChoices
 function RMS_TyreWorkshop.getDefaultChoice(vehicle)
@@ -350,29 +736,44 @@ function RMS_TyreWorkshop.getDefaultChoice(vehicle)
     return (dueCount > 1 or #RMS_TyreWorkshop.getChoices(vehicle) == 1) and RMS_TyreWorkshop.ALL or worst
 end
 
----Returns what new tyres or tracks of a group cost
+---Returns what a job costs on a tyre or track
+-- @param table item part and tyre of getJobItems
+-- @param string job RMS_TyreWorkshop.JOB
+-- @param float priceShare share of the price new
+-- @return float price price of the tyre or track, fitting left out
+-- @return float labourHours hours of work
+-- @return float hours hours the work lasts
+local function getItemCost(item, job, priceShare)
+    local C, part = RMS_Config.TYRES, item.part
+    if item.tyre == nil then
+        local price = part.kind == "RUBBER_TRACK" and C.RUBBER_TRACK_PRICE * part.wheels[1].wheel.physics.width / C.RUBBER_TRACK_WIDTH
+            or C.STEEL_TRACK_PRICE * part.beltCount
+        return price, C.TRACK_LABOUR * part.beltCount, C.TRACK_LABOUR * part.beltCount / C.TRACK_FITTERS
+    elseif job == JOB.PRESSURE then
+        local hours = C.AIR.CHECK_MINUTES / 60
+        return 0, hours, hours
+    end
+    local size = item.tyre.visualWheel.radius ^ 2 * item.tyre.visualWheel.width
+    local fitting = C.LABOUR.scale * size ^ C.LABOUR.exponent
+    if job == JOB.REPAIR then
+        return 0, fitting * C.PUNCTURE.REPAIR_LABOUR, fitting * C.PUNCTURE.REPAIR_LABOUR
+    end
+    return C.PRICE.scale * size ^ C.PRICE.exponent * priceShare, fitting, fitting
+end
+
+---Returns what a job costs on a group
+-- @param table vehicle vehicle
 -- @param table group group of RMS_TyreWear
+-- @param string job RMS_TyreWorkshop.JOB
 -- @return float price price of the tyres or tracks, fitting left out
 -- @return float labourHours hours of work
 -- @return float hours hours the work lasts
-local function getGroupCost(group)
-    local C = RMS_Config.TYRES
+local function getGroupCost(vehicle, group, job)
     local price, labourHours, hours = 0, 0, 0
-    for _, part in ipairs(group.parts) do
-        if part.isTrack then
-            price = price + (part.kind == "RUBBER_TRACK" and C.RUBBER_TRACK_PRICE * part.wheels[1].wheel.physics.width / C.RUBBER_TRACK_WIDTH
-                or C.STEEL_TRACK_PRICE * part.beltCount)
-            labourHours = labourHours + C.TRACK_LABOUR * part.beltCount
-            hours = hours + C.TRACK_LABOUR * part.beltCount / C.TRACK_FITTERS
-        end
-        for _, tyre in ipairs(part.tyres) do
-            if not tyre.isCopy then
-                local size = tyre.visualWheel.radius ^ 2 * tyre.visualWheel.width
-                local fitting = C.LABOUR.scale * size ^ C.LABOUR.exponent
-                price = price + C.PRICE.scale * size ^ C.PRICE.exponent
-                labourHours, hours = labourHours + fitting, hours + fitting
-            end
-        end
+    for _, item in ipairs(getJobItems(vehicle, group, job)) do
+        local priceShare = job == JOB.USED and readUsedOffer(vehicle, item.part).priceShare or 1
+        local itemPrice, itemLabour, itemHours = getItemCost(item, job, priceShare)
+        price, labourHours, hours = price + itemPrice, labourHours + itemLabour, hours + itemHours
     end
     return price, labourHours, hours
 end
@@ -380,31 +781,96 @@ end
 ---Returns the hours an order keeps the vehicle
 -- @param table vehicle vehicle
 -- @param string? choice choice of getChoices
+-- @param string? job RMS_TyreWorkshop.JOB, new tyres when nil
 -- @return float hours hours
-function RMS_TyreWorkshop.getWorkHours(vehicle, choice)
+function RMS_TyreWorkshop.getWorkHours(vehicle, choice, job)
     local total = 0
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
-        if RMS_TyreWorkshop.getIsOrdered(vehicle, group, choice) then
-            local _, _, hours = getGroupCost(group)
+        if getIsOrdered(vehicle, group, choice, job or JOB.NEW) then
+            local _, _, hours = getGroupCost(vehicle, group, job or JOB.NEW)
             total = total + hours
         end
     end
     return total
 end
 
+---Returns the hours a maintenance spends on the pressure of the tyres
+-- @param table vehicle vehicle
+-- @return float hours hours, 0 without tyres to check
+function RMS_TyreWorkshop.getCheckHours(vehicle)
+    local count = 0
+    for _, part in ipairs(RMS_TyreWear.getIsFollowed(vehicle) and vehicle.spec_rmsTyreWear.parts or {}) do
+        count = count + (part.hasAir and not RMS_TyreAir.getIsSetFromCab(vehicle, part) and #part.tyres or 0)
+    end
+    return count * RMS_Config.TYRES.AIR.CHECK_MINUTES / 60
+end
+
+---Tells whether a tyre of a vehicle has a hole a maintenance leaves to a repair
+-- @param table vehicle vehicle
+-- @return boolean isLeaking true with such a tyre
+function RMS_TyreWorkshop.getIsLeaking(vehicle)
+    for _, part in ipairs(RMS_TyreWear.getIsFollowed(vehicle) and vehicle.spec_rmsTyreWear.parts or {}) do
+        for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+            if tyre.leak ~= nil then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+---Sets the tyres of a vehicle to the pressure of roads, those with a hole left as they are, on the server
+-- @param table vehicle vehicle
+function RMS_TyreWorkshop.setPressures(vehicle)
+    if not RMS_TyreWear.getIsFollowed(vehicle) then
+        return
+    end
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        for _, item in ipairs(getJobItems(vehicle, group, JOB.PRESSURE)) do
+            RMS_TyreAir.setRoadPressure(item.part, item.tyre)
+        end
+    end
+    RMS_TyreWear.share(vehicle)
+end
+
+---Returns what a job writes in the bill of a group, for its quote
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return string mode job, then the wear and age of used tyres, and their axle past one, or the name and axle of the one tyre repaired
+local function getLineMode(vehicle, group, job)
+    if job == JOB.USED then
+        local fields = { job }
+        for _, axle in ipairs(group.axles) do
+            local offer = readUsedOffer(vehicle, axle[1])
+            table.insert(fields, string.format(#group.axles > 1 and "%d:%d:%d" or "%d:%d", offer.lost, offer.age, axle[1].axle or 0))
+        end
+        return table.concat(fields, ":")
+    end
+    local items = getJobItems(vehicle, group, job)
+    if job == JOB.REPAIR and #items == 1 then
+        local key, axle = getPartNameKey(RMS_TyreWorkshop.readPart(vehicle, items[1].part))
+        return string.format("%s:%s:%d", job, key, axle or 0)
+    end
+    return job
+end
+
 ---Returns the price of an order, group by group
 -- @param table vehicle vehicle
 -- @param string? choice choice of getChoices
 -- @param string workshopKind workshop
--- @return table lines group, parts, labour, hours and price of each line
-function RMS_TyreWorkshop.getPriceLines(vehicle, choice, workshopKind)
+-- @param string? job RMS_TyreWorkshop.JOB, new tyres when nil
+-- @return table lines group, mode, parts, labour, hours and price of each line
+function RMS_TyreWorkshop.getPriceLines(vehicle, choice, workshopKind, job)
     local lines = {}
+    job = job or JOB.NEW
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
-        if RMS_TyreWorkshop.getIsOrdered(vehicle, group, choice) then
-            local price, labourHours = getGroupCost(group)
+        if getIsOrdered(vehicle, group, choice, job) then
+            local price, labourHours = getGroupCost(vehicle, group, job)
             local parts = RealisticMechanicalSystems.getBilledPrice(price)
             local labour = RealisticMechanicalSystems.getLabourPrice(labourHours, workshopKind)
-            table.insert(lines, { group = group.name, parts = parts, labour = labour, hours = labourHours, price = parts + labour })
+            table.insert(lines, { group = group.name, mode = getLineMode(vehicle, group, job), parts = parts, labour = labour, hours = labourHours,
+                price = parts + labour })
         end
     end
     return lines
@@ -414,82 +880,261 @@ end
 -- @param table line line of getPriceLines, or the one a bill keeps of it
 -- @return table quoteGroup label, price and lines
 function RMS_TyreWorkshop.getQuoteGroup(line)
-    return { label = RMS_TyreWorkshop.getName(line.group or line.key), price = line.price, lines = {
-        { kind = "sub", label = g_i18n:getText("rms_tyre_quote_parts"), price = line.parts },
-        { kind = "sub", label = RMS_FluidWorkshop.formatLabour(line.hours), price = line.labour } } }
+    local fields = {}
+    for field in string.gmatch(line.mode or JOB.NEW, "[^:]+") do
+        table.insert(fields, field)
+    end
+    local job, group = fields[1], { label = RMS_TyreWorkshop.getName(line.group or line.key), price = line.price, lines = {} }
+    if job == JOB.NEW or job == JOB.USED then
+        table.insert(group.lines, { kind = "sub", label = g_i18n:getText("rms_tyre_quote_parts"), price = line.parts })
+    end
+    if job == JOB.USED then
+        for index = 2, #fields, 3 do
+            local lost, age, axle = tonumber(fields[index]), RMS_TyreWorkshop.formatAge(tonumber(fields[index + 1])), tonumber(fields[index + 2])
+            local label = axle ~= nil and string.format(g_i18n:getText("rms_tyre_quote_used_axle"), axle, lost, age)
+                or string.format(g_i18n:getText("rms_tyre_quote_used"), lost, age)
+            table.insert(group.lines, { kind = "bullet", label = label })
+        end
+    elseif job == JOB.REPAIR then
+        group.label = fields[2] ~= nil and string.format(g_i18n:getText(fields[2]), tonumber(fields[3])) or group.label
+        table.insert(group.lines, { kind = "bullet", label = g_i18n:getText("rms_tyre_quote_repair") })
+    elseif job == JOB.PRESSURE then
+        table.insert(group.lines, { kind = "bullet", label = g_i18n:getText("rms_tyre_quote_pressure") })
+    end
+    table.insert(group.lines, { kind = "sub", label = RMS_FluidWorkshop.formatLabour(line.hours), price = line.labour })
+    return group
 end
 
 ---Returns the price of an order
 -- @param table vehicle vehicle
 -- @param string? choice choice of getChoices
 -- @param string workshopKind workshop
+-- @param string? job RMS_TyreWorkshop.JOB, new tyres when nil
 -- @return float price price, call-out left out
-function RMS_TyreWorkshop.getPrice(vehicle, choice, workshopKind)
+function RMS_TyreWorkshop.getPrice(vehicle, choice, workshopKind, job)
     local total = 0
-    for _, line in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, choice, workshopKind)) do
+    for _, line in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, choice, workshopKind, job)) do
         total = total + line.price
     end
     return total
 end
 
----Fits the new tyres or tracks of an order, on the server
+---Returns the jobs a workshop may ever do on a vehicle
+-- @param table vehicle vehicle
+-- @return table jobs RMS_TyreWorkshop.JOB, in the order of the cards
+function RMS_TyreWorkshop.getJobs(vehicle)
+    local spec, jobs, hasTyres = vehicle.spec_rmsTyreWear, {}, false
+    for _, group in ipairs(spec.groups) do
+        hasTyres = hasTyres or not group.isTrack
+    end
+    for _, job in ipairs(RMS_TyreWorkshop.JOB_ORDER) do
+        if job == JOB.NEW or job == JOB.USED and hasTyres or (job == JOB.REPAIR or job == JOB.PRESSURE) and spec.hasAir then
+            table.insert(jobs, job)
+        end
+    end
+    return jobs
+end
+
+---Lists what a job works on in an order
 -- @param table vehicle vehicle
 -- @param string? choice choice of getChoices
-function RMS_TyreWorkshop.fit(vehicle, choice)
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return table items items of getJobItems
+-- @return table groups groups they belong to
+local function getOrderItems(vehicle, choice, job)
+    local items, groups = {}, {}
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
-        if RMS_TyreWorkshop.getIsOrdered(vehicle, group, choice) then
-            for _, part in ipairs(group.parts) do
-                RMS_TyreWear.renew(vehicle, part)
+        if getIsOrdered(vehicle, group, choice, job) then
+            table.insert(groups, group)
+            for _, item in ipairs(getJobItems(vehicle, group, job)) do
+                table.insert(items, item)
             end
         end
     end
+    return items, groups
+end
+
+---Tells why no tyre of an order may be set to the pressure of roads
+-- @param table vehicle vehicle
+-- @param string? choice choice of getChoices
+-- @return string text reason, empty for an order without air
+local function getPressureRefusal(vehicle, choice)
+    local position, reason, rank = RMS_TyreWorkshop.getPosition(choice), nil, 0
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        for _, tyre in ipairs(part.hasAir and (position == nil or part.position == position) and part.tyres or {}) do
+            local isLost = RMS_TyreAir.getIsLost(vehicle, part, tyre)
+            local key, keyRank = "rms_tyre_job_pressure_right", 1
+            if isLost or tyre.leak ~= nil then
+                key, keyRank = isLost and "rms_tyre_job_lost" or "rms_tyre_job_repair_first", isLost and 4 or 3
+            elseif RMS_TyreAir.getIsSetFromCab(vehicle, part) then
+                key, keyRank = "rms_tyre_job_pressure_cab", 2
+            end
+            if keyRank > rank then
+                reason, rank = key, keyRank
+            end
+        end
+    end
+    return reason ~= nil and g_i18n:getText(reason) or ""
+end
+
+---Reads a job of an order, for its card
+-- @param table vehicle vehicle
+-- @param string? choice choice of getChoices
+-- @param string job RMS_TyreWorkshop.JOB
+-- @param function getPrice called with a job, returns its price
+-- @return table card isUseful, wear of the tyres it fits (%), nil without any, line under the price and detail at the bottom
+function RMS_TyreWorkshop.readJob(vehicle, choice, job, getPrice)
+    local texts, items, groups = g_i18n, getOrderItems(vehicle, choice, job)
+    local card = { isUseful = #items > 0, line = "", detail = "" }
+    if job == JOB.NEW then
+        card.wear, card.detail = 0, texts:getText("rms_garage_quality_reference")
+    elseif job == JOB.USED and card.isUseful then
+        local age = 0
+        card.wear = 0
+        for _, item in ipairs(items) do
+            local offer = readUsedOffer(vehicle, item.part)
+            card.wear, age = math.max(card.wear, offer.lost), math.max(age, offer.age)
+        end
+        card.line = string.format(texts:getText("rms_tyre_job_age"), RMS_TyreWorkshop.formatAge(age))
+        card.detail = string.format(texts:getText("rms_tyre_job_delta"),
+            "-" .. texts:formatMoney(getPrice(JOB.NEW) - getPrice(JOB.USED), 0, true, false))
+    elseif job == JOB.REPAIR then
+        card.line = not card.isUseful and texts:getText("rms_tyre_job_repair_none")
+            or #items == 1 and getPartName(RMS_TyreWorkshop.readPart(vehicle, items[1].part))
+            or #groups == 1 and RMS_TyreWorkshop.getName(groups[1].name) or texts:getText(RMS_TyreWorkshop.ALL)
+        card.detail = card.isUseful and texts:getText("rms_tyre_job_repair_same") or ""
+    elseif job == JOB.PRESSURE and not card.isUseful then
+        card.line = getPressureRefusal(vehicle, choice)
+    elseif job == JOB.PRESSURE then
+        local pressures, isListed = {}, {}
+        for _, item in ipairs(items) do
+            local pressure = RMS_TyreWorkshop.formatPressure(item.tyre.roadPressure)
+            if not isListed[pressure] then
+                isListed[pressure] = true
+                table.insert(pressures, pressure)
+            end
+        end
+        card.line = string.format(texts:getText("rms_tyre_air_road"), table.concat(pressures, " · "))
+        card.detail = string.format(texts:getText("rms_tyre_job_minutes"), RMS_Config.TYRES.AIR.CHECK_MINUTES)
+    end
+    return card
+end
+
+---Returns the note under the cards of an order
+-- @param string job RMS_TyreWorkshop.JOB
+-- @return string text note
+function RMS_TyreWorkshop.getOrderNote(job)
+    local note, more = g_i18n:getText("rms_tyre_order_result"), (job == JOB.NEW or job == JOB.USED) and AXLE_NOTE or job == JOB.REPAIR and LOST_NOTE
+    return more and note .. " " .. g_i18n:getText(more) or note
+end
+
+---Does the job of an order, on the server
+-- @param table vehicle vehicle
+-- @param string? choice choice of getChoices
+-- @param string? job RMS_TyreWorkshop.JOB, new tyres when nil
+function RMS_TyreWorkshop.fit(vehicle, choice, job)
+    job = job or JOB.NEW
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        if getIsOrdered(vehicle, group, choice, job) then
+            local fitted = nil
+            for _, item in ipairs(getJobItems(vehicle, group, job)) do
+                if job == JOB.NEW or job == JOB.USED then
+                    -- twin tyres follow each other and are fitted together
+                    if item.part ~= fitted then
+                        RMS_TyreWear.renew(vehicle, item.part, job == JOB.USED and readUsedOffer(vehicle, item.part) or nil)
+                    end
+                    fitted = item.part
+                else
+                    if job == JOB.REPAIR then
+                        RMS_TyreAir.closeHole(vehicle, item.part, item.tyre, false)
+                    end
+                    RMS_TyreAir.setRoadPressure(item.part, item.tyre)
+                end
+            end
+            for _, part in ipairs(job == JOB.USED and group.parts or {}) do
+                part.usedTread = nil
+            end
+        end
+    end
+    RMS_TyreWorkshop.drawUsedOffers(vehicle)
     RMS_TyreWear.share(vehicle)
     g_messageCenter:publish(MessageType.RMS_VEHICLE_RESALE_CHANGED, vehicle)
 end
 
----Returns the price of the tyres and tracks worn beyond those of an average vehicle of the same hours
+---Returns what the dealer asks for new tyres or tracks of a group
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @return float price price, fitting included
+local function getDealerPrice(vehicle, group)
+    local price, labourHours = getGroupCost(vehicle, group, JOB.NEW)
+    return RealisticMechanicalSystems.getBilledPrice(price)
+        + RealisticMechanicalSystems.getLabourPrice(labourHours, RealisticMechanicalSystems.WORKSHOP.DEALER)
+end
+
+---Returns what the holes of a vehicle take off its value: the repair of each tyre that takes one, the replacement of each other
+-- @param table vehicle vehicle with tyre wear
+-- @param boolean isWearPaid true when a worn out tyre is paid as a new one, that needs no repair
+-- @return float price price
+local function getHolesPrice(vehicle, isWearPaid)
+    local total = 0
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        local isReplaced = isWearPaid and RMS_TyreWear.getReplacementShare(vehicle, part) >= 1
+        for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+            local isLost = RMS_TyreAir.getIsLost(vehicle, part, tyre)
+            if isLost or not isReplaced and RMS_TyreAir.getIsRepairable(vehicle, part, tyre) then
+                local price, labourHours = getItemCost({ part = part, tyre = tyre }, isLost and JOB.NEW or JOB.REPAIR, 1)
+                total = total + RealisticMechanicalSystems.getBilledPrice(price)
+                    + RealisticMechanicalSystems.getLabourPrice(labourHours, RealisticMechanicalSystems.WORKSHOP.DEALER)
+            end
+        end
+    end
+    return total
+end
+
+---Returns the price of the wear of a group, each tyre or track at its own, those replaced for their hole left out
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @param function getShare called with a tyre or track, returns the share of its price its wear takes
+-- @return float price price, negative with shares under 0
+local function getWearPrice(vehicle, group, getShare)
+    local worn, total = 0, 0
+    for _, item in ipairs(getJobItems(vehicle, group, JOB.NEW)) do
+        local price, labourHours = getItemCost(item, JOB.NEW, 1)
+        local cost = price + labourHours * RMS_Config.SERVICES.LABOUR_RATE
+        local isLost = item.part.hasAir and RMS_TyreAir.getIsLost(vehicle, item.part, item.tyre)
+        worn, total = worn + (isLost and 0 or cost * getShare(item.part)), total + cost
+    end
+    return worn / total * getDealerPrice(vehicle, group)
+end
+
+---Returns the price of the tyres and tracks worn beyond those of an average vehicle of the same hours, and of their holes
 -- @param table vehicle vehicle
 -- @return float price price, 0 on a vehicle without tyre wear
 function RMS_TyreWorkshop.getResaleDeduction(vehicle)
-    local deduction = 0
     if not RMS_TyreWear.getIsFollowed(vehicle) then
-        return deduction
+        return 0
     end
+    local deduction = getHolesPrice(vehicle, false)
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
-        local wear, usualWear = 0, 0
-        for _, part in ipairs(group.parts) do
-            wear = wear + math.min(RMS_TyreWear.getReplacementShare(vehicle, part), 1) / #group.parts
-            usualWear = usualWear + RMS_TyreWear.getUsualWear(vehicle, part) / #group.parts
-        end
-        if wear > usualWear then
-            local price, labourHours = getGroupCost(group)
-            deduction = deduction + (wear - usualWear) * (RealisticMechanicalSystems.getBilledPrice(price)
-                + RealisticMechanicalSystems.getLabourPrice(labourHours, RealisticMechanicalSystems.WORKSHOP.DEALER))
-        end
+        deduction = deduction + math.max(getWearPrice(vehicle, group, function(part)
+            return math.min(RMS_TyreWear.getReplacementShare(vehicle, part), 1) - RMS_TyreWear.getUsualWear(vehicle, part)
+        end), 0)
     end
     return deduction
 end
 
----Returns what the return of a leased vehicle bills for its tyres and tracks, from half their tread gone
+---Returns what the return of a leased vehicle bills for its tyres and tracks, from half their tread gone, and for their holes
 -- @param table vehicle vehicle
 -- @return float price price, 0 on a vehicle without tyre wear
 function RMS_TyreWorkshop.getLeaseCharge(vehicle)
-    local charge = 0
     if not RMS_TyreWear.getIsFollowed(vehicle) then
-        return charge
+        return 0
     end
-    local freeShare = RMS_Config.TYRES.LEASE_FREE_SHARE
+    local charge, freeShare = getHolesPrice(vehicle, true), RMS_Config.TYRES.LEASE_FREE_SHARE
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
-        local share = 0
-        for _, part in ipairs(group.parts) do
-            share = share + math.clamp((RMS_TyreWear.getTreadLost(part) - freeShare) / math.max(1 - part.wornShare - freeShare, 0.01), 0, 1)
-                / #group.parts
-        end
-        if share > 0 then
-            local price, labourHours = getGroupCost(group)
-            charge = charge + share * (RealisticMechanicalSystems.getBilledPrice(price)
-                + RealisticMechanicalSystems.getLabourPrice(labourHours, RealisticMechanicalSystems.WORKSHOP.DEALER))
-        end
+        charge = charge + getWearPrice(vehicle, group, function(part)
+            return math.clamp((RMS_TyreWear.getTreadLost(part) - freeShare) / math.max(1 - part.wornShare - freeShare, 0.01), 0, 1)
+        end)
     end
     return charge
 end
@@ -506,23 +1151,27 @@ end
 -- @param table vehicle trailer or implement
 -- @param string choice choice of getChoices
 -- @param string workshopKind workshop
+-- @param string job RMS_TyreWorkshop.JOB
 -- @return float price price, call-out included
-function RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind)
-    return RMS_TyreWorkshop.getPrice(vehicle, choice, workshopKind) + RealisticMechanicalSystems.getCallOutPrice(workshopKind)
+function RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind, job)
+    return RMS_TyreWorkshop.getPrice(vehicle, choice, workshopKind, job) + RealisticMechanicalSystems.getCallOutPrice(workshopKind)
 end
 
----Refits a trailer or an implement at once and bills its farm, on the server
+---Does a job on a trailer or an implement at once and bills its farm, on the server
 -- @param table vehicle trailer or implement
 -- @param string choice choice of getChoices
 -- @param string workshopKind workshop
-function RMS_TyreWorkshop.refit(vehicle, choice, workshopKind)
-    local farmId = vehicle:getOwnerFarmId()
-    local price = RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind)
-    if not getIsRefittedByGame(vehicle) or g_currentMission:getMoney(farmId) < price then
+-- @param string job RMS_TyreWorkshop.JOB
+function RMS_TyreWorkshop.refit(vehicle, choice, workshopKind, job)
+    if not getIsRefittedByGame(vehicle) or not RMS_TyreWorkshop.getIsJobUseful(vehicle, choice, job) then
+        return
+    end
+    local farmId, price = vehicle:getOwnerFarmId(), RMS_TyreWorkshop.getRefitPrice(vehicle, choice, workshopKind, job)
+    if g_currentMission:getMoney(farmId) < price then
         return
     end
     g_currentMission:addMoney(-price, farmId, MoneyType.VEHICLE_REPAIR, true, true)
-    RMS_TyreWorkshop.fit(vehicle, choice)
+    RMS_TyreWorkshop.fit(vehicle, choice, job)
 end
 
 ---Lets the tyre key press the tyre button while it shows

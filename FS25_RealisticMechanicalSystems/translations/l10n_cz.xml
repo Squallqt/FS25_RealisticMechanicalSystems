@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Ofukovací pistole"/>
         <text name="rms_blower_no_vehicle" text="Žádný stroj před ofukovací pistolí"/>
-        <text name="rms_blower_function" text="Vyhání prach z chladičů a vzduchových filtrů"/>
+        <text name="rms_blower_function" text="Vyhání prach z chladičů a vzduchových filtrů. Musí být připojena k traktoru nebo ke kompresoru."/>
         <text name="rms_blower_action" text="Vyčistit chladič a vzduchový filtr."/>
         <text name="rms_blower_action_radiator" text="Vyčistit chladič."/>
         <text name="rms_blower_action_air_filter" text="Vyčistit vzduchový filtr."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: rychle se opotřebovává, tento stroj hodně jezdí po silnici."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: rychle se opotřebovává, toto kolo hodně prokluzuje."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: rychle se opotřebovává, zatížení překračuje to, co dovoluje její rozměr."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: tlak pro pole. Před jízdou po silnici je dohustěte na %s bar."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar místo %s bar. Dohustěte ji."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar místo %s bar. Nechte tlak nastavit v dílně."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar místo %s bar. Upusťte trochu vzduchu."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar místo %s bar. Nastavte tlak z kabiny."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: běhoun je proražený a z pneumatiky uniká vzduch. Opravte ji."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: běhoun je proražený a pneumatika je prázdná. Před jízdou ji opravte."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: pneumatika je prázdná. Před jízdou ji nahustěte."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: pneumatika je proříznutá a musí se vyměnit."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: pneumatika jela prázdná a musí se vyměnit."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: pneumatika je proražená a na opravu příliš stará. Vyměňte ji."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: dočasná oprava. Nechte pneumatiku opravit v dílně."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: rychle se opotřebovává, tlak je pro silnici příliš nízký."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: příliš vysoké zatížení. Nepřekračujte %s, nebo snižte zatížení."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: příliš vysoké zatížení. Snižte ho."/>
         <text name="rms_footcheck_radiator" text="Chladič"/>
         <text name="rms_footcheck_air_filter" text="Vzduchový filtr"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nic neobvyklého"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Náprava %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Dobrý stav"/>
-        <text name="rms_tyre_hours_left" text="ještě asi %d h"/>
-        <text name="rms_tyre_hours_last" text="ještě méně než hodinu"/>
-        <text name="rms_tyre_cause_road" text="hlavně jízdou po silnici"/>
-        <text name="rms_tyre_cause_slip" text="hlavně prokluzem"/>
-        <text name="rms_tyre_cause_load" text="hlavně přetížením"/>
-        <text name="rms_tyre_cause_age" text="příliš stará guma"/>
-        <text name="rms_tyre_cause_hours" text="běžné opotřebení"/>
-        <text name="rms_tyre_effect_none" text="Zabírá jako nová."/>
-        <text name="rms_tyre_effect_due" text="Ještě zabírá, ale už ne dlouho."/>
-        <text name="rms_tyre_effect_less" text="Na poli zabírá hůř."/>
-        <text name="rms_tyre_effect_half" text="Na poli zabírá už jen z poloviny."/>
+        <text name="rms_tyre_hours_left" text="Zbývá asi %d h"/>
+        <text name="rms_tyre_hours_last" text="Zbývá méně než hodina"/>
+        <text name="rms_tyre_cause_road" text="Opotřebení jízdou po silnici"/>
+        <text name="rms_tyre_cause_slip" text="Opotřebení prokluzem"/>
+        <text name="rms_tyre_cause_load" text="Opotřebení přetížením"/>
+        <text name="rms_tyre_cause_age" text="Příliš stará guma"/>
+        <text name="rms_tyre_cause_hours" text="Běžné opotřebení"/>
+        <text name="rms_tyre_effect_none" text="Optimální přilnavost."/>
+        <text name="rms_tyre_effect_due" text="Přilnavost se brzy zhorší."/>
+        <text name="rms_tyre_effect_less" text="Snížená přilnavost na poli."/>
+        <text name="rms_tyre_effect_half" text="Přilnavost na poli snížená na polovinu."/>
         <text name="rms_tyre_effect_cracked" text="Guma je popraskaná stářím."/>
         <text name="rms_tyre_legend" text="Bílá čára: výška pro výměnu"/>
         <text name="rms_tyre_side_left" text="Vlevo"/>
         <text name="rms_tyre_side_right" text="Vpravo"/>
-        <text name="rms_tyre_refit_note" text="Zeleně: nový dezén. Pneumatiky jedné nápravy se mění společně."/>
-        <text name="rms_tyre_refit_gain" text="Nový dezén vrátí záběr na poli a stroj se lépe prodá."/>
         <text name="rms_tyre_refit_action" text="Vyměnit pneumatiky"/>
         <text name="rms_tyre_order_all" text="Všechny nápravy"/>
+        <text name="rms_tyre_job_new" text="Nové"/>
+        <text name="rms_tyre_job_used" text="Použité"/>
+        <text name="rms_tyre_job_repair" text="Oprava"/>
+        <text name="rms_tyre_job_pressure" text="Tlak"/>
+        <text name="rms_tyre_job_wear" text="Opotřebení"/>
+        <text name="rms_tyre_job_age" text="Stáří: %s"/>
+        <text name="rms_tyre_year" text="%d rok"/>
+        <text name="rms_tyre_years_few" text="%d roky"/>
+        <text name="rms_tyre_years" text="%d let"/>
+        <text name="rms_tyre_job_delta" text="%s oproti nové"/>
+        <text name="rms_tyre_job_repair_same" text="Bez výměny"/>
+        <text name="rms_tyre_job_repair_none" text="Žádná pneumatika k opravě"/>
+        <text name="rms_tyre_job_minutes" text="%d min na pneumatiku"/>
+        <text name="rms_tyre_job_repair_first" text="Nejprve opravte pneumatiku"/>
+        <text name="rms_tyre_job_pressure_right" text="Tlak je již správný"/>
+        <text name="rms_tyre_job_lost" text="Pneumatika k výměně"/>
+        <text name="rms_tyre_job_pressure_cab" text="Nastavení z kabiny"/>
+        <text name="rms_tyre_order_result" text="Zeleně: stav po zásahu."/>
+        <text name="rms_tyre_order_lost" text="Pneumatika proříznutá nebo ježděná prázdná se musí vyměnit."/>
+        <text name="rms_tyre_quote_used" text="Použité: opotřebení %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Použité, náprava %d: opotřebení %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Proražený běhoun"/>
+        <text name="rms_tyre_quote_pressure" text="Nastavení tlaku"/>
+        <text name="rms_tyre_quote_check" text="Kontrola a nastavení tlaku v pneumatikách"/>
+        <text name="rms_tyre_quote_leaking" text="Proražená pneumatika: opravit zvlášť"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Správný"/>
+        <text name="rms_tyre_air_field" text="Pole"/>
+        <text name="rms_tyre_air_low" text="Příliš nízký"/>
+        <text name="rms_tyre_air_high" text="Příliš vysoký"/>
+        <text name="rms_tyre_air_overloaded" text="Přetížená"/>
+        <text name="rms_tyre_air_leak" text="Únik"/>
+        <text name="rms_tyre_air_flat" text="Prázdná"/>
+        <text name="rms_tyre_air_road" text="Silnice: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Pole: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Pole: %s až %s bar"/>
+        <text name="rms_tyre_air_repair" text="Opravit knotem nebo v dílně"/>
+        <text name="rms_tyre_air_replace" text="Vyměnit v dílně"/>
+        <text name="rms_tyre_air_allowed_speed" text="Nejvyšší rychlost: %s"/>
+        <text name="rms_tyre_air_unload" text="Snižte zatížení."/>
+        <text name="rms_tyre_air_effect_field" text="Před jízdou po silnici pneumatiku dohustěte."/>
+        <text name="rms_tyre_air_effect_low" text="Podhuštěná pneumatika se opotřebovává rychleji."/>
+        <text name="rms_tyre_air_effect_high" text="Přehuštěná pneumatika má na poli horší přilnavost."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Zatížení je příliš vysoké pro rychlou jízdu."/>
+        <text name="rms_tyre_air_effect_workshop" text="Tento tlak lze nastavit pouze v dílně."/>
+        <text name="rms_tyre_air_effect_leak" text="Pneumatika je proražená a uniká z ní vzduch."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Pneumatika je proražená a na opravu příliš stará."/>
+        <text name="rms_tyre_air_effect_cut" text="Pneumatika je proříznutá a musí se vyměnit."/>
+        <text name="rms_tyre_air_effect_flat" text="Před jízdou pneumatiku nahustěte."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Nejezděte s prázdnou pneumatikou."/>
+        <text name="rms_tyre_air_effect_ruined" text="Pneumatika jela prázdná a musí se vyměnit."/>
+        <text name="rms_tyre_air_effect_plug" text="Dočasná oprava. Nechte pneumatiku opravit v dílně."/>
+        <text name="rms_inflator_name" text="Sada na huštění pneumatik"/>
+        <text name="rms_inflator_function" text="S touto sadou můžete zkontrolovat a nastavit tlak v pneumatikách. Musí být připojena k traktoru nebo ke kompresoru."/>
+        <text name="rms_inflator_inflate" text="Nahustit"/>
+        <text name="rms_inflator_deflate" text="Upustit"/>
+        <text name="rms_inflator_inflating" text="Probíhá huštění..."/>
+        <text name="rms_inflator_deflating" text="Probíhá upouštění..."/>
+        <text name="rms_inflator_time_left" text="Zbývající čas: %s"/>
+        <text name="rms_hose_plug" text="Připojit hadici"/>
+        <text name="rms_hose_unplug" text="Odpojit hadici"/>
+        <text name="rms_hose_missing" text="Nejprve připojte hadici k červené vzduchové spojce traktoru nebo ke kompresoru."/>
+        <text name="rms_hose_engine_off" text="Motor traktoru je vypnutý. Nastartujte ho, aby dodával vzduch."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Tato sada nepřekročí %s bar. Nechte tlak nastavit v dílně."/>
+        <text name="rms_inflator_lost" text="Tato pneumatika se musí vyměnit."/>
+        <text name="rms_inflator_cab" text="Tlak této pneumatiky se nastavuje z kabiny."/>
+        <text name="rms_hose_reach" text="Vzduchová hadice vám nedovolí jít dál. Odpojení za %.1f m!"/>
+        <text name="rms_plugkit_name" text="Opravná sada s knoty"/>
+        <text name="rms_plugkit_function" text="S touto sadou opravíte proraženou pneumatiku bez demontáže kola. Obsahuje 10 knotů."/>
+        <text name="rms_plugkit_action" text="Zasunout knot"/>
+        <text name="rms_plugkit_working" text="Probíhá oprava..."/>
+        <text name="rms_plugkit_left" text="Zbývající knoty: %d"/>
+        <text name="rms_plugkit_no_hole" text="Tato pneumatika není proražená."/>
+        <text name="rms_plugkit_lost" text="Tuto pneumatiku nelze opravit. Musí se vyměnit."/>
+        <text name="rms_plugkit_empty" text="V této sadě už nejsou žádné knoty."/>
+        <text name="rms_compressor_name" text="Kompresor 200 l"/>
+        <text name="rms_compressor_function" text="Tento kompresor dodává vzduch sadě na huštění a ofukovací pistoli, abyste mohli nahustit pneumatiky a vyčistit chladiče svých vozidel a strojů."/>
+        <text name="rms_compressor_pressure" text="Tlak v nádrži"/>
+        <text name="rms_tyre_cause_pressure" text="Opotřebení příliš nízkým tlakem"/>
+        <text name="rms_tyre_legend_air" text="Zelené pole: tlaky pro pole a silnici"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mechanický přehled"/>
         <text name="rms_page_section_active" text="Strojový park"/>

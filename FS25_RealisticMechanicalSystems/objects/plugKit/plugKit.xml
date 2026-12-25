@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<handTool type="plugKit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/handTool.xsd">
+    <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
+    <storeData>
+        <name>$l10n_rms_plugkit_name</name>
+        <functions>
+            <function>$l10n_rms_plugkit_function</function>
+        </functions>
+        <image>objects/plugKit/store_plugKit.png</image>
+        <price>14</price>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>HANDTOOL</species>
+        <category>rmsMaintenance</category>
+        <storeIconRendering>
+            <settings cameraXRot="-50" cameraYRot="-35" zoomFactor="0.85"/>
+        </storeIconRendering>
+    </storeData>
+
+    <base>
+        <filename>objects/plugKit/plugKit.i3d</filename>
+        <typeDesc>$l10n_rms_plugkit_name</typeDesc>
+        <graphics node="graphics" lockFirstPerson="true"/>
+        <handNode node="handNode"/>
+        <firstPersonNode node="firstPersonNode"/>
+    </base>
+
+    <i3dMappings>
+        <i3dMapping id="graphics" node="0>0"/>
+        <i3dMapping id="plug" node="0>0|1"/>
+        <i3dMapping id="handNode" node="0>1"/>
+        <i3dMapping id="firstPersonNode" node="0>2"/>
+    </i3dMappings>
+</handTool>

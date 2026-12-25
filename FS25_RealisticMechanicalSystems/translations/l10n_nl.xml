@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Persluchtblazer"/>
         <text name="rms_blower_no_vehicle" text="Geen machine voor de blazer"/>
-        <text name="rms_blower_function" text="Blaast het stof uit radiateurs en luchtfilters"/>
+        <text name="rms_blower_function" text="Blaast het stof uit radiateurs en luchtfilters. De blazer moet op een tractor of een compressor worden aangesloten."/>
         <text name="rms_blower_action" text="Radiateur en luchtfilter reinigen."/>
         <text name="rms_blower_action_radiator" text="Radiateur reinigen."/>
         <text name="rms_blower_action_air_filter" text="Luchtfilter reinigen."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slijt snel, deze machine rijdt veel op de weg."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slijt snel, dit wiel slipt veel."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slijt snel, de last is hoger dan de maat toelaat."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: velddruk. Pomp ze op tot %s bar voordat je de weg op gaat."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar in plaats van %s bar. Pomp de band op."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar in plaats van %s bar. Laat de druk instellen in de werkplaats."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar in plaats van %s bar. Laat wat lucht ontsnappen."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar in plaats van %s bar. Stel de druk in vanuit de cabine."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: het loopvlak heeft een gat en de band verliest lucht. Repareer de band."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: het loopvlak heeft een gat en de band is plat. Repareer de band voordat je gaat rijden."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: de band is plat. Pomp de band op voordat je gaat rijden."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: de band is ingesneden en moet worden vervangen."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: de band is plat gereden en moet worden vervangen."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: de band heeft een gat en is te oud voor reparatie. Vervang de band."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: tijdelijke reparatie. Laat de band repareren in de werkplaats."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: slijt snel, de druk is te laag voor de weg."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: last te hoog. Rijd niet sneller dan %s of verlaag de last."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: last te hoog. Verlaag de last."/>
         <text name="rms_footcheck_radiator" text="Radiateur"/>
         <text name="rms_footcheck_air_filter" text="Luchtfilter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Niets ongewoons"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="As %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Goede staat"/>
-        <text name="rms_tyre_hours_left" text="nog ongeveer %d u"/>
-        <text name="rms_tyre_hours_last" text="nog minder dan een uur"/>
-        <text name="rms_tyre_cause_road" text="vooral door de weg"/>
-        <text name="rms_tyre_cause_slip" text="vooral door wielslip"/>
-        <text name="rms_tyre_cause_load" text="vooral door overbelasting"/>
-        <text name="rms_tyre_cause_age" text="rubber te oud"/>
-        <text name="rms_tyre_cause_hours" text="normale slijtage"/>
-        <text name="rms_tyre_effect_none" text="Grijpt als nieuw."/>
-        <text name="rms_tyre_effect_due" text="Grijpt nog, maar niet lang meer."/>
-        <text name="rms_tyre_effect_less" text="Grijpt minder goed op het veld."/>
-        <text name="rms_tyre_effect_half" text="Grijpt op het veld nog maar half zo goed."/>
+        <text name="rms_tyre_hours_left" text="Nog ongeveer %d u"/>
+        <text name="rms_tyre_hours_last" text="Nog minder dan een uur"/>
+        <text name="rms_tyre_cause_road" text="Slijtage door de weg"/>
+        <text name="rms_tyre_cause_slip" text="Slijtage door wielslip"/>
+        <text name="rms_tyre_cause_load" text="Slijtage door overbelasting"/>
+        <text name="rms_tyre_cause_age" text="Rubber te oud"/>
+        <text name="rms_tyre_cause_hours" text="Normale slijtage"/>
+        <text name="rms_tyre_effect_none" text="Optimale grip."/>
+        <text name="rms_tyre_effect_due" text="De grip neemt binnenkort af."/>
+        <text name="rms_tyre_effect_less" text="Minder grip op het veld."/>
+        <text name="rms_tyre_effect_half" text="Nog maar half zoveel grip op het veld."/>
         <text name="rms_tyre_effect_cracked" text="Het rubber is gebarsten door ouderdom."/>
         <text name="rms_tyre_legend" text="Witte lijn: vervangingshoogte"/>
         <text name="rms_tyre_side_left" text="Links"/>
         <text name="rms_tyre_side_right" text="Rechts"/>
-        <text name="rms_tyre_refit_note" text="In het groen: het nieuwe profiel. De banden van een as worden samen vervangen."/>
-        <text name="rms_tyre_refit_gain" text="Nieuw profiel geeft de grip op het veld terug, en de machine brengt meer op."/>
         <text name="rms_tyre_refit_action" text="Banden vervangen"/>
         <text name="rms_tyre_order_all" text="Alle assen"/>
+        <text name="rms_tyre_job_new" text="Nieuw"/>
+        <text name="rms_tyre_job_used" text="Gebruikt"/>
+        <text name="rms_tyre_job_repair" text="Reparatie"/>
+        <text name="rms_tyre_job_pressure" text="Druk"/>
+        <text name="rms_tyre_job_wear" text="Slijtage"/>
+        <text name="rms_tyre_job_age" text="Leeftijd: %s"/>
+        <text name="rms_tyre_year" text="%d jaar"/>
+        <text name="rms_tyre_years_few" text="%d jaar"/>
+        <text name="rms_tyre_years" text="%d jaar"/>
+        <text name="rms_tyre_job_delta" text="%s t.o.v. nieuw"/>
+        <text name="rms_tyre_job_repair_same" text="Zonder vervanging"/>
+        <text name="rms_tyre_job_repair_none" text="Geen band te repareren"/>
+        <text name="rms_tyre_job_minutes" text="%d min per band"/>
+        <text name="rms_tyre_job_repair_first" text="Repareer eerst de band"/>
+        <text name="rms_tyre_job_pressure_right" text="Druk is al juist"/>
+        <text name="rms_tyre_job_lost" text="Band te vervangen"/>
+        <text name="rms_tyre_job_pressure_cab" text="Instelling in de cabine"/>
+        <text name="rms_tyre_order_result" text="In het groen: de toestand na de beurt."/>
+        <text name="rms_tyre_order_lost" text="Een band die is ingesneden of plat is gereden, moet worden vervangen."/>
+        <text name="rms_tyre_quote_used" text="Gebruikt: slijtage %d%%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Gebruikt, as %d: slijtage %d%%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Gat in het loopvlak"/>
+        <text name="rms_tyre_quote_pressure" text="Druk instellen"/>
+        <text name="rms_tyre_quote_check" text="Bandenspanning controleren en instellen"/>
+        <text name="rms_tyre_quote_leaking" text="Lekke band: apart te repareren"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Juist"/>
+        <text name="rms_tyre_air_field" text="Veld"/>
+        <text name="rms_tyre_air_low" text="Te zacht"/>
+        <text name="rms_tyre_air_high" text="Te hard"/>
+        <text name="rms_tyre_air_overloaded" text="Overbelast"/>
+        <text name="rms_tyre_air_leak" text="Lek"/>
+        <text name="rms_tyre_air_flat" text="Plat"/>
+        <text name="rms_tyre_air_road" text="Weg: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Veld: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Veld: %s tot %s bar"/>
+        <text name="rms_tyre_air_repair" text="Te repareren met een plug of in de werkplaats"/>
+        <text name="rms_tyre_air_replace" text="Te vervangen in de werkplaats"/>
+        <text name="rms_tyre_air_allowed_speed" text="Maximumsnelheid: %s"/>
+        <text name="rms_tyre_air_unload" text="Verlaag de last."/>
+        <text name="rms_tyre_air_effect_field" text="Pomp de band op voordat je de weg op gaat."/>
+        <text name="rms_tyre_air_effect_low" text="Een te zachte band slijt sneller."/>
+        <text name="rms_tyre_air_effect_high" text="Een te harde band heeft minder grip op het veld."/>
+        <text name="rms_tyre_air_effect_overloaded" text="De last is te hoog om snel te rijden."/>
+        <text name="rms_tyre_air_effect_workshop" text="Deze druk is alleen in de werkplaats in te stellen."/>
+        <text name="rms_tyre_air_effect_leak" text="De band heeft een gat en verliest lucht."/>
+        <text name="rms_tyre_air_effect_old_leak" text="De band heeft een gat en is te oud voor reparatie."/>
+        <text name="rms_tyre_air_effect_cut" text="De band is ingesneden en moet worden vervangen."/>
+        <text name="rms_tyre_air_effect_flat" text="Pomp de band op voordat je gaat rijden."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Rijd niet met een platte band."/>
+        <text name="rms_tyre_air_effect_ruined" text="De band is plat gereden en moet worden vervangen."/>
+        <text name="rms_tyre_air_effect_plug" text="Tijdelijke reparatie. Laat de band repareren in de werkplaats."/>
+        <text name="rms_inflator_name" text="Bandenpompset"/>
+        <text name="rms_inflator_function" text="Met deze set kun je de druk van je banden controleren en instellen. De set moet op een tractor of een compressor worden aangesloten."/>
+        <text name="rms_inflator_inflate" text="Oppompen"/>
+        <text name="rms_inflator_deflate" text="Lucht aflaten"/>
+        <text name="rms_inflator_inflating" text="Bezig met oppompen..."/>
+        <text name="rms_inflator_deflating" text="Bezig met lucht aflaten..."/>
+        <text name="rms_inflator_time_left" text="Resterende tijd: %s"/>
+        <text name="rms_hose_plug" text="Slang aansluiten"/>
+        <text name="rms_hose_unplug" text="Slang loskoppelen"/>
+        <text name="rms_hose_missing" text="Sluit de slang eerst aan op de rode luchtkoppeling van een tractor of op een compressor."/>
+        <text name="rms_hose_engine_off" text="De motor van de tractor staat uit. Start hem om lucht te leveren."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Deze set gaat niet hoger dan %s bar. Laat de druk in de werkplaats instellen."/>
+        <text name="rms_inflator_lost" text="Deze band moet worden vervangen."/>
+        <text name="rms_inflator_cab" text="De druk van deze band stel je in de cabine in."/>
+        <text name="rms_hose_reach" text="De luchtslang houdt je tegen. Loskoppeling over %.1f m!"/>
+        <text name="rms_plugkit_name" text="Reparatieset met pluggen"/>
+        <text name="rms_plugkit_function" text="Met deze set repareer je een lekke band zonder het wiel te demonteren. De set bevat 10 pluggen."/>
+        <text name="rms_plugkit_action" text="Plug plaatsen"/>
+        <text name="rms_plugkit_working" text="Bezig met repareren..."/>
+        <text name="rms_plugkit_left" text="Resterende pluggen: %d"/>
+        <text name="rms_plugkit_no_hole" text="Deze band is niet lek."/>
+        <text name="rms_plugkit_lost" text="Deze band kan niet worden gerepareerd. Hij moet worden vervangen."/>
+        <text name="rms_plugkit_empty" text="Deze set bevat geen pluggen meer."/>
+        <text name="rms_compressor_name" text="Compressor 200 l"/>
+        <text name="rms_compressor_function" text="Deze compressor levert lucht aan de bandenpompset en de persluchtblazer om de banden van je voertuigen en werktuigen op te pompen en hun radiateurs schoon te blazen."/>
+        <text name="rms_compressor_pressure" text="Tankdruk"/>
+        <text name="rms_tyre_cause_pressure" text="Slijtage door te lage druk"/>
+        <text name="rms_tyre_legend_air" text="Groene zone: druk voor veld en weg"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mechanisch dashboard"/>
         <text name="rms_page_section_active" text="Machinepark"/>

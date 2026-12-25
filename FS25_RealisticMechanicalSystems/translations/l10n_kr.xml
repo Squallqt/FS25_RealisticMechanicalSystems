@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="에어 블로워"/>
         <text name="rms_blower_no_vehicle" text="블로워 앞에 기계가 없음"/>
-        <text name="rms_blower_function" text="라디에이터와 에어 필터의 먼지를 불어 냅니다"/>
+        <text name="rms_blower_function" text="라디에이터와 에어 필터의 먼지를 불어 냅니다. 트랙터나 컴프레서에 연결해야 합니다."/>
         <text name="rms_blower_action" text="라디에이터 및 에어 필터 청소."/>
         <text name="rms_blower_action_radiator" text="라디에이터 청소."/>
         <text name="rms_blower_action_air_filter" text="에어 필터 청소."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: 빨리 마모됩니다. 이 기계는 도로를 많이 달립니다."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: 빨리 마모됩니다. 이 바퀴는 자주 미끄러집니다."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: 빨리 마모됩니다. 하중이 규격이 허용하는 값을 넘습니다."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: 밭 공기압입니다. 도로에 나가기 전에 %s bar까지 공기를 넣으십시오."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, 적정 %s bar. 공기를 넣으십시오."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, 적정 %s bar. 정비소에서 공기압을 조절하십시오."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, 적정 %s bar. 공기를 조금 빼십시오."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, 적정 %s bar. 운전실에서 공기압을 조절하십시오."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: 트레드에 구멍이 나서 공기가 새고 있습니다. 수리하십시오."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: 트레드에 구멍이 나서 바람이 빠졌습니다. 주행하기 전에 수리하십시오."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: 바람이 빠졌습니다. 주행하기 전에 공기를 넣으십시오."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: 타이어가 잘려 교체해야 합니다."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: 바람이 빠진 채 주행하여 교체해야 합니다."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: 타이어에 구멍이 났고 너무 오래되어 수리할 수 없습니다. 교체하십시오."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: 임시 수리입니다. 정비소에서 타이어를 수리하십시오."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: 빨리 마모됩니다. 도로를 달리기에는 공기압이 너무 낮습니다."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: 하중이 너무 큽니다. %s를 넘지 말거나 하중을 줄이십시오."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: 하중이 너무 큽니다. 줄이십시오."/>
         <text name="rms_footcheck_radiator" text="라디에이터"/>
         <text name="rms_footcheck_air_filter" text="에어 필터"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="별다른 이상 없음"/>
@@ -947,24 +962,104 @@
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="상태 양호"/>
         <text name="rms_tyre_hours_left" text="약 %d시간 남음"/>
-        <text name="rms_tyre_hours_last" text="한 시간도 남지 않음"/>
-        <text name="rms_tyre_cause_road" text="주로 도로 주행으로 마모"/>
-        <text name="rms_tyre_cause_slip" text="주로 미끄러짐으로 마모"/>
-        <text name="rms_tyre_cause_load" text="주로 과적으로 마모"/>
+        <text name="rms_tyre_hours_last" text="한 시간 미만 남음"/>
+        <text name="rms_tyre_cause_road" text="도로 주행으로 인한 마모"/>
+        <text name="rms_tyre_cause_slip" text="미끄러짐으로 인한 마모"/>
+        <text name="rms_tyre_cause_load" text="과적으로 인한 마모"/>
         <text name="rms_tyre_cause_age" text="너무 오래된 고무"/>
         <text name="rms_tyre_cause_hours" text="정상 마모"/>
-        <text name="rms_tyre_effect_none" text="새것처럼 접지합니다."/>
-        <text name="rms_tyre_effect_due" text="아직 접지하지만 오래가지 못합니다."/>
-        <text name="rms_tyre_effect_less" text="밭에서 접지력이 떨어집니다."/>
-        <text name="rms_tyre_effect_half" text="밭에서 접지력이 절반뿐입니다."/>
+        <text name="rms_tyre_effect_none" text="최적의 접지력입니다."/>
+        <text name="rms_tyre_effect_due" text="접지력이 곧 떨어집니다."/>
+        <text name="rms_tyre_effect_less" text="밭에서 접지력이 떨어졌습니다."/>
+        <text name="rms_tyre_effect_half" text="밭에서 접지력이 절반으로 줄었습니다."/>
         <text name="rms_tyre_effect_cracked" text="고무가 오래되어 갈라졌습니다."/>
         <text name="rms_tyre_legend" text="흰 선: 교체 높이"/>
         <text name="rms_tyre_side_left" text="왼쪽"/>
         <text name="rms_tyre_side_right" text="오른쪽"/>
-        <text name="rms_tyre_refit_note" text="초록색: 새 트레드. 같은 차축의 타이어는 함께 교체합니다."/>
-        <text name="rms_tyre_refit_gain" text="새 트레드는 밭에서 접지력을 되찾아 주고 기계도 더 비싸게 팔립니다."/>
         <text name="rms_tyre_refit_action" text="타이어 교체"/>
         <text name="rms_tyre_order_all" text="모든 차축"/>
+        <text name="rms_tyre_job_new" text="새 제품"/>
+        <text name="rms_tyre_job_used" text="중고"/>
+        <text name="rms_tyre_job_repair" text="수리"/>
+        <text name="rms_tyre_job_pressure" text="공기압"/>
+        <text name="rms_tyre_job_wear" text="마모"/>
+        <text name="rms_tyre_job_age" text="사용 연수: %s"/>
+        <text name="rms_tyre_year" text="%d년"/>
+        <text name="rms_tyre_years_few" text="%d년"/>
+        <text name="rms_tyre_years" text="%d년"/>
+        <text name="rms_tyre_job_delta" text="새 제품 대비 %s"/>
+        <text name="rms_tyre_job_repair_same" text="교체 없음"/>
+        <text name="rms_tyre_job_repair_none" text="수리할 타이어 없음"/>
+        <text name="rms_tyre_job_minutes" text="타이어당 %d분"/>
+        <text name="rms_tyre_job_repair_first" text="먼저 타이어를 수리하십시오"/>
+        <text name="rms_tyre_job_pressure_right" text="공기압이 이미 적정함"/>
+        <text name="rms_tyre_job_lost" text="교체할 타이어"/>
+        <text name="rms_tyre_job_pressure_cab" text="운전실에서 조절"/>
+        <text name="rms_tyre_order_result" text="초록색: 작업 후 상태."/>
+        <text name="rms_tyre_order_lost" text="잘렸거나 바람이 빠진 채 주행한 타이어는 교체해야 합니다."/>
+        <text name="rms_tyre_quote_used" text="중고: 마모 %d%%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="중고, %d번 차축: 마모 %d%%, %s"/>
+        <text name="rms_tyre_quote_repair" text="트레드 구멍"/>
+        <text name="rms_tyre_quote_pressure" text="공기압 조절"/>
+        <text name="rms_tyre_quote_check" text="타이어 공기압 점검 및 조절"/>
+        <text name="rms_tyre_quote_leaking" text="구멍 난 타이어: 따로 수리"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="적정"/>
+        <text name="rms_tyre_air_field" text="밭"/>
+        <text name="rms_tyre_air_low" text="너무 낮음"/>
+        <text name="rms_tyre_air_high" text="너무 높음"/>
+        <text name="rms_tyre_air_overloaded" text="과적"/>
+        <text name="rms_tyre_air_leak" text="공기 누출"/>
+        <text name="rms_tyre_air_flat" text="바람 빠짐"/>
+        <text name="rms_tyre_air_road" text="도로: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="밭: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="밭: %s~%s bar"/>
+        <text name="rms_tyre_air_repair" text="플러그로 또는 정비소에서 수리"/>
+        <text name="rms_tyre_air_replace" text="정비소에서 교체"/>
+        <text name="rms_tyre_air_allowed_speed" text="최고 속도: %s"/>
+        <text name="rms_tyre_air_unload" text="하중을 줄이십시오."/>
+        <text name="rms_tyre_air_effect_field" text="도로에 나가기 전에 타이어에 공기를 넣으십시오."/>
+        <text name="rms_tyre_air_effect_low" text="공기압이 낮은 타이어는 더 빨리 마모됩니다."/>
+        <text name="rms_tyre_air_effect_high" text="공기압이 너무 높은 타이어는 밭에서 접지력이 떨어집니다."/>
+        <text name="rms_tyre_air_effect_overloaded" text="하중이 너무 커서 빨리 달릴 수 없습니다."/>
+        <text name="rms_tyre_air_effect_workshop" text="이 공기압은 정비소에서만 조절할 수 있습니다."/>
+        <text name="rms_tyre_air_effect_leak" text="타이어에 구멍이 나서 공기가 새고 있습니다."/>
+        <text name="rms_tyre_air_effect_old_leak" text="타이어에 구멍이 났고 너무 오래되어 수리할 수 없습니다."/>
+        <text name="rms_tyre_air_effect_cut" text="타이어가 잘려 교체해야 합니다."/>
+        <text name="rms_tyre_air_effect_flat" text="주행하기 전에 타이어에 공기를 넣으십시오."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="바람 빠진 타이어로 주행하지 마십시오."/>
+        <text name="rms_tyre_air_effect_ruined" text="바람이 빠진 채 주행하여 교체해야 합니다."/>
+        <text name="rms_tyre_air_effect_plug" text="임시 수리입니다. 정비소에서 타이어를 수리하십시오."/>
+        <text name="rms_inflator_name" text="타이어 공기 주입 키트"/>
+        <text name="rms_inflator_function" text="이 키트로 타이어 공기압을 확인하고 조절할 수 있습니다. 트랙터나 컴프레서에 연결해야 합니다."/>
+        <text name="rms_inflator_inflate" text="공기 넣기"/>
+        <text name="rms_inflator_deflate" text="공기 빼기"/>
+        <text name="rms_inflator_inflating" text="공기를 넣는 중..."/>
+        <text name="rms_inflator_deflating" text="공기를 빼는 중..."/>
+        <text name="rms_inflator_time_left" text="남은 시간: %s"/>
+        <text name="rms_hose_plug" text="호스 연결"/>
+        <text name="rms_hose_unplug" text="호스 분리"/>
+        <text name="rms_hose_missing" text="먼저 호스를 트랙터의 빨간색 에어 커플링이나 컴프레서에 연결하십시오."/>
+        <text name="rms_hose_engine_off" text="트랙터 엔진이 꺼져 있습니다. 공기를 공급하려면 시동을 거십시오."/>
+        <text name="rms_inflator_minutes" text="%d분 %d초"/>
+        <text name="rms_inflator_seconds" text="%d초"/>
+        <text name="rms_inflator_limit" text="이 키트는 %s bar를 넘을 수 없습니다. 정비소에서 공기압을 조절하십시오."/>
+        <text name="rms_inflator_lost" text="이 타이어는 교체해야 합니다."/>
+        <text name="rms_inflator_cab" text="이 타이어의 공기압은 운전실에서 조절합니다."/>
+        <text name="rms_hose_reach" text="에어 호스 때문에 더 이상 갈 수 없습니다. %.1f m 후 분리됩니다!"/>
+        <text name="rms_plugkit_name" text="타이어 플러그 수리 키트"/>
+        <text name="rms_plugkit_function" text="이 키트로 바퀴를 분리하지 않고 구멍 난 타이어를 수리할 수 있습니다. 플러그 10개가 들어 있습니다."/>
+        <text name="rms_plugkit_action" text="플러그 끼우기"/>
+        <text name="rms_plugkit_working" text="수리 중..."/>
+        <text name="rms_plugkit_left" text="남은 플러그: %d"/>
+        <text name="rms_plugkit_no_hole" text="이 타이어에는 구멍이 없습니다."/>
+        <text name="rms_plugkit_lost" text="이 타이어는 수리할 수 없습니다. 교체해야 합니다."/>
+        <text name="rms_plugkit_empty" text="이 키트에는 플러그가 남아 있지 않습니다."/>
+        <text name="rms_compressor_name" text="컴프레서 200 L"/>
+        <text name="rms_compressor_function" text="이 컴프레서는 공기 주입 키트와 에어 블로워에 공기를 공급하여 차량과 장비의 타이어에 공기를 넣고 라디에이터를 청소합니다."/>
+        <text name="rms_compressor_pressure" text="탱크 압력"/>
+        <text name="rms_tyre_cause_pressure" text="낮은 공기압으로 인한 마모"/>
+        <text name="rms_tyre_legend_air" text="초록색 구간: 밭과 도로 공기압"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="기계 대시보드"/>
         <text name="rms_page_section_active" text="보유 장비"/>

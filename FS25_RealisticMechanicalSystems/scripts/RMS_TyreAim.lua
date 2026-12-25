@@ -3,7 +3,9 @@
 ---Tyre or track a player on foot looks at
 RMS_TyreAim = {}
 
-local REACH = 4 -- m
+RMS_TyreAim.REACH = 4 -- m
+
+local REACH = RMS_TyreAim.REACH
 local VEHICLE_RANGE = 15 -- m
 local PARALLEL = 0.000001
 local INTERVAL = 100 -- ms
@@ -172,6 +174,17 @@ local function getOutline(part, tyre)
     return node, points
 end
 
+---Returns the tyre looked at whose air a tool may move
+-- @return table? vehicle vehicle, nil without such a tyre
+-- @return table? part tyre part of RMS_TyreWear
+-- @return table? tyre tyre of the part
+function RMS_TyreAim.getTyre()
+    if target == nil or target.vehicle.isDeleted or target.reading.air == nil then
+        return nil
+    end
+    return target.vehicle, target.part, target.tyre
+end
+
 ---Forgets the tyre or track looked at
 function RMS_TyreAim.clear()
     target = nil
@@ -191,26 +204,53 @@ function RMS_TyreAim.update(player, dt, canLook)
         return
     end
     timer = 0
-    local vehicle, part, tyre = RMS_TyreAim.getLookedAt(player)
+    -- the card of a tyre a tool works on stays, wherever the player looks
+    local tool, vehicle, part, tyre = player:getHeldHandTool(), nil, nil, nil
+    local isTyreTool = tool ~= nil and tool.writeRMSTyreWork ~= nil
+    if isTyreTool then
+        vehicle, part, tyre = tool:getRMSTyreAtWork()
+    end
+    if vehicle == nil or vehicle.isDeleted then
+        vehicle, part, tyre = RMS_TyreAim.getLookedAt(player)
+    end
     if vehicle == nil then
         target = nil
         return
     end
     local node, points = getOutline(part, tyre)
-    target = { vehicle = vehicle, node = node, points = points, reading = RMS_TyreWorkshop.readPart(vehicle, part, tyre) }
+    target = { vehicle = vehicle, node = node, points = points, part = part, tyre = tyre,
+        reading = RMS_TyreWorkshop.readPart(vehicle, part, tyre) }
+    if isTyreTool and RMS_TyreAim.getTyre() ~= nil then
+        tool:writeRMSTyreWork(target.reading)
+    end
+end
+
+---Returns the ground a tyre stands on, that its full radius would sink under once it is squashed
+-- @param table part tyre or track of RMS_TyreWear
+-- @param table? tyre tyre of the part, nil for a track
+-- @return float height height in the world (m), under anything for a track and a support wheel
+local function getGroundHeight(part, tyre)
+    local entry = part.wheels[1]
+    if tyre == nil or entry == nil then
+        return -math.huge
+    end
+    local _, hubY = getWorldTranslation(tyre.visualPart.node)
+    return hubY - entry.wheel.physics.radius + part.drop + tyre.visualPart.deformation - (part.look ~= nil and part.look.space or 0)
 end
 
 ---Returns the frame of an outline on the screen
 -- @param entityId node node of the points
 -- @param table points points (m)
+-- @param float ground height in the world the outline stops at (m)
 -- @return float? left left (screen), nil when a part of it stands behind the camera
 -- @return float? right right (screen)
 -- @return float? bottom bottom (screen)
 -- @return float? top top (screen)
-local function getScreenFrame(node, points)
+local function getScreenFrame(node, points, ground)
     local left, right, bottom, top = 1, 0, 1, 0
     for _, point in ipairs(points) do
-        local x, y, z = project(localToWorld(node, point[1], point[2], point[3]))
+        local worldX, worldY, worldZ = localToWorld(node, point[1], point[2], point[3])
+        local x, y, z = project(worldX, math.max(worldY, ground), worldZ)
         if z > 1 then
             return nil
         end
@@ -228,5 +268,5 @@ function RMS_TyreAim.draw()
     if target == nil or target.vehicle.isDeleted or g_gui:getIsGuiVisible() then
         return
     end
-    RMS_TyrePanel.drawLookedAt(target.reading, getScreenFrame(target.node, target.points))
+    RMS_TyrePanel.drawLookedAt(target.reading, getScreenFrame(target.node, target.points, getGroundHeight(target.part, target.tyre)))
 end

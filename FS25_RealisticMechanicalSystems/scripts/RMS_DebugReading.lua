@@ -1172,7 +1172,7 @@ local function readExhaustRows(spec)
     end
     -- shimmer: light deflection at the outlet, in mrad
     local gasItems = {item("", "no plume")}
-    if smoke.isActive then
+    if smoke.isActive and smoke.gasTemperature ~= nil then
         gasItems = {item("temperature", string.format("%.0f °C", smoke.gasTemperature)), item("speed", string.format("%.1f m/s", smoke.exitSpeed)),
             item("shimmer", string.format("%.2f mrad", smoke.heatDeflection * 1000)), item("wind", string.format("%.1f m/s", smoke.windSpeed)),
             item("sheltered", pct(smoke.pipeShelter))}
@@ -1361,6 +1361,30 @@ local function getActiveDraft(vehicle)
     return maxForce, force
 end
 
+---Reads the air of a wheel, twin tyres by the one that has the least
+-- @param table vehicle vehicle
+-- @param table part tyre or track of RMS_TyreWear
+-- @return table pressure item of its pressure over the one of roads, a dash on a wheel without air
+-- @return table items its pressures of fields, its loads at rest and on roads, and its hole or the chance of one, empty without air
+local function readTyreAir(vehicle, part)
+    local lowest, least, hole = nil, math.huge, nil
+    for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+        local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
+        if pressure ~= nil and pressure < least then
+            lowest, least = tyre, pressure
+        end
+        hole = tyre.isRuined and "driven flat" or tyre.leak == RMS_TyreAir.LEAK.STONE and "cut" or tyre.leak ~= nil and "slow leak"
+            or tyre.isPlugged and "plugged" or hole
+    end
+    if lowest == nil or part.restLoad == nil or part.refLoad == nil then
+        return item("bar/road", "-"), {}
+    end
+    return item("bar/road", string.format("%.1f/%.1f", least, lowest.roadPressure)),
+        {item("field", string.format("%.1f-%.1f bar", lowest.fieldPressures[1], lowest.fieldPressures[2])),
+            item("rest/road", string.format("%.1f/%.1f t", part.restLoad, part.refLoad)),
+            item("hole", hole or string.format("1 in %.0f h", RMS_TyreAir.getPunctureHours(vehicle)), hole ~= nil)}
+end
+
 ---Reads each tyre and track of a vehicle and of what it tows
 -- @param table vehicle vehicle
 -- @return table tyres tyres and tracks
@@ -1371,6 +1395,7 @@ local function readTyres(vehicle)
         for _, part in ipairs(tyreSpec ~= nil and RMS_TyreWear.getIsFollowed(child) and tyreSpec.parts or {}) do
             local left = 1 - RMS_TyreWear.getTreadLost(part)
             local entry, state = part.wheels[1], RMS_TyreWorkshop.readPart(child, part)
+            local pressure, air = readTyreAir(child, part)
             table.insert(tyres, {
                 vehicle = NetworkUtil.getObjectId(child),
                 key = part.key,
@@ -1379,11 +1404,13 @@ local function readTyres(vehicle)
                 kind = string.lower(string.gsub(part.kind, "_", " ")),
                 tread = part.height ~= nil and string.format("%.1f of %.1f mm", left * part.height, part.height) or pct(left),
                 left = math.max(1 - part.wear, 0),
-                tone = state.isDue and TONE.CRITICAL or state.status ~= RMS_TyreWorkshop.STATUS.GOOD and TONE.ALERT or TONE.NONE,
+                tone = (state.isDue or state.air ~= nil and state.air.level == 2) and TONE.CRITICAL
+                    or (state.status ~= RMS_TyreWorkshop.STATUS.GOOD or state.air ~= nil and state.air.level == 1) and TONE.ALERT or TONE.NONE,
                 items = {item("wear", pct(part.wear)), item("on roads", pct(part.roadShare)), item("now", string.format("x%.1f", part.wearFactor or 0)),
                     item("grip", pct(entry ~= nil and entry.gripShare or 1)),
                     item("radius", string.format("-%.0f mm", entry ~= nil and entry.lostHeight or 0)),
-                    item("rubber", string.format("%d/%d mo", child.age - part.fittedAge, tyreSpec.ageLimit))}
+                    item("rubber mo", string.format("%d/%d", child.age - part.fittedAge, tyreSpec.ageLimit)), pressure},
+                air = air
             })
         end
     end
@@ -1771,7 +1798,7 @@ local SCHEMA = {fields = {
     {"work", {fields = {{"isActive", "bool"}, {"title", "string"}, {"chips", STRINGS}, {"price", "string"}, {"progress", "float"},
         {"progressText", "string"}, {"repairs", STRINGS}, {"inspections", STRINGS}, {"renewed", ITEMS}}}},
     {"tyres", {list = {fields = {{"vehicle", "object"}, {"key", "string"}, {"owner", "string"}, {"place", "string"}, {"kind", "string"},
-        {"tread", "string"}, {"left", "float"}, {"tone", "byte"}, {"items", ITEMS}}}}},
+        {"tread", "string"}, {"left", "float"}, {"tone", "byte"}, {"items", ITEMS}, {"air", ITEMS}}}}},
     {"tools", {list = {fields = {{"name", "string"}, {"items", ITEMS}}}}},
     {"hitch", "string"},
     {"machine", {list = {fields = {{"title", "string"}, {"state", "byte"},

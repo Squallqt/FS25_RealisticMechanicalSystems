@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Légfúvó"/>
         <text name="rms_blower_no_vehicle" text="Nincs gép a légfúvó előtt"/>
-        <text name="rms_blower_function" text="Kifújja a port a hűtőkből és a légszűrőkből"/>
+        <text name="rms_blower_function" text="Kifújja a port a hűtőkből és a légszűrőkből. Traktorhoz vagy kompresszorhoz kell csatlakoztatni."/>
         <text name="rms_blower_action" text="Hűtő és légszűrő tisztítása."/>
         <text name="rms_blower_action_radiator" text="Hűtő tisztítása."/>
         <text name="rms_blower_action_air_filter" text="Légszűrő tisztítása."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: gyorsan kopik, ez a gép sokat jár úton."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: gyorsan kopik, ez a kerék sokat csúszik."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: gyorsan kopik, a terhelés több, mint amit a mérete enged."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: földi nyomás. Útra hajtás előtt fújja fel őket %s barra."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar %s bar helyett. Fújja fel."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar %s bar helyett. Állíttassa be a nyomást a műhelyben."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar %s bar helyett. Engedjen ki egy kis levegőt."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar %s bar helyett. Állítsa be a nyomást a fülkéből."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: a futófelület kilyukadt, a gumi ereszti a levegőt. Javítsa meg."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: a futófelület kilyukadt, a gumi lapos. Javítsa meg indulás előtt."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: a gumi lapos. Fújja fel indulás előtt."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: a gumi felhasadt, ki kell cserélni."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: a gumi laposan futott, ki kell cserélni."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: a gumi kilyukadt és túl öreg a javításhoz. Cserélje ki."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: ideiglenes javítás. Javíttassa meg a gumit a műhelyben."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: gyorsan kopik, a nyomás túl alacsony az útra."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: túl nagy terhelés. Ne lépje túl a következőt: %s, vagy csökkentse a terhelést."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: túl nagy terhelés. Csökkentse."/>
         <text name="rms_footcheck_radiator" text="Hűtő"/>
         <text name="rms_footcheck_air_filter" text="Légszűrő"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Semmi szokatlan"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="%d. tengely"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Jó állapot"/>
-        <text name="rms_tyre_hours_left" text="még kb. %d óra"/>
-        <text name="rms_tyre_hours_last" text="még egy óránál kevesebb"/>
-        <text name="rms_tyre_cause_road" text="főleg az úton kopott"/>
-        <text name="rms_tyre_cause_slip" text="főleg a csúszástól kopott"/>
-        <text name="rms_tyre_cause_load" text="főleg a túlterheléstől kopott"/>
-        <text name="rms_tyre_cause_age" text="túl öreg gumi"/>
-        <text name="rms_tyre_cause_hours" text="normál kopás"/>
-        <text name="rms_tyre_effect_none" text="Úgy kapaszkodik, mint az új."/>
-        <text name="rms_tyre_effect_due" text="Még kapaszkodik, de már nem sokáig."/>
-        <text name="rms_tyre_effect_less" text="A földön gyengébben kapaszkodik."/>
-        <text name="rms_tyre_effect_half" text="A földön már csak félig kapaszkodik."/>
+        <text name="rms_tyre_hours_left" text="Még kb. %d óra"/>
+        <text name="rms_tyre_hours_last" text="Még egy óránál kevesebb"/>
+        <text name="rms_tyre_cause_road" text="Kopás az úti használattól"/>
+        <text name="rms_tyre_cause_slip" text="Kopás a csúszástól"/>
+        <text name="rms_tyre_cause_load" text="Kopás a túlterheléstől"/>
+        <text name="rms_tyre_cause_age" text="Túl öreg gumi"/>
+        <text name="rms_tyre_cause_hours" text="Normál kopás"/>
+        <text name="rms_tyre_effect_none" text="Optimális tapadás."/>
+        <text name="rms_tyre_effect_due" text="A tapadás hamarosan csökken."/>
+        <text name="rms_tyre_effect_less" text="Csökkent tapadás a földön."/>
+        <text name="rms_tyre_effect_half" text="Felére csökkent tapadás a földön."/>
         <text name="rms_tyre_effect_cracked" text="A gumi az évek alatt megrepedezett."/>
         <text name="rms_tyre_legend" text="Fehér vonal: cseremagasság"/>
         <text name="rms_tyre_side_left" text="Bal"/>
         <text name="rms_tyre_side_right" text="Jobb"/>
-        <text name="rms_tyre_refit_note" text="Zölddel: az új profil. Egy tengely gumijait együtt cserélik."/>
-        <text name="rms_tyre_refit_gain" text="Az új profil visszaadja a tapadást a földön, és a gép többet ér eladáskor."/>
         <text name="rms_tyre_refit_action" text="Gumik cseréje"/>
         <text name="rms_tyre_order_all" text="Minden tengely"/>
+        <text name="rms_tyre_job_new" text="Új"/>
+        <text name="rms_tyre_job_used" text="Használt"/>
+        <text name="rms_tyre_job_repair" text="Javítás"/>
+        <text name="rms_tyre_job_pressure" text="Nyomás"/>
+        <text name="rms_tyre_job_wear" text="Kopás"/>
+        <text name="rms_tyre_job_age" text="Kor: %s"/>
+        <text name="rms_tyre_year" text="%d év"/>
+        <text name="rms_tyre_years_few" text="%d év"/>
+        <text name="rms_tyre_years" text="%d év"/>
+        <text name="rms_tyre_job_delta" text="%s az újhoz képest"/>
+        <text name="rms_tyre_job_repair_same" text="Csere nélkül"/>
+        <text name="rms_tyre_job_repair_none" text="Nincs javítandó gumi"/>
+        <text name="rms_tyre_job_minutes" text="%d perc gumionként"/>
+        <text name="rms_tyre_job_repair_first" text="Előbb javítsa meg a gumit"/>
+        <text name="rms_tyre_job_pressure_right" text="A nyomás már megfelelő"/>
+        <text name="rms_tyre_job_lost" text="Cserélendő gumi"/>
+        <text name="rms_tyre_job_pressure_cab" text="Állítás a fülkéből"/>
+        <text name="rms_tyre_order_result" text="Zölddel: a munka utáni állapot."/>
+        <text name="rms_tyre_order_lost" text="A felhasadt vagy laposan járatott gumit ki kell cserélni."/>
+        <text name="rms_tyre_quote_used" text="Használt: kopás %d%%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Használt, %d. tengely: kopás %d%%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Lyuk a futófelületen"/>
+        <text name="rms_tyre_quote_pressure" text="Nyomás beállítása"/>
+        <text name="rms_tyre_quote_check" text="Guminyomás ellenőrzése és beállítása"/>
+        <text name="rms_tyre_quote_leaking" text="Defektes gumi: külön javítandó"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Megfelelő"/>
+        <text name="rms_tyre_air_field" text="Föld"/>
+        <text name="rms_tyre_air_low" text="Túl alacsony"/>
+        <text name="rms_tyre_air_high" text="Túl magas"/>
+        <text name="rms_tyre_air_overloaded" text="Túlterhelt"/>
+        <text name="rms_tyre_air_leak" text="Szivárgás"/>
+        <text name="rms_tyre_air_flat" text="Lapos"/>
+        <text name="rms_tyre_air_road" text="Út: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Föld: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Föld: %s–%s bar"/>
+        <text name="rms_tyre_air_repair" text="Javítás gumidugóval vagy a műhelyben"/>
+        <text name="rms_tyre_air_replace" text="Csere a műhelyben"/>
+        <text name="rms_tyre_air_allowed_speed" text="Legnagyobb sebesség: %s"/>
+        <text name="rms_tyre_air_unload" text="Csökkentse a terhelést."/>
+        <text name="rms_tyre_air_effect_field" text="Fújja fel a gumit, mielőtt útra hajt."/>
+        <text name="rms_tyre_air_effect_low" text="Az alacsony nyomású gumi gyorsabban kopik."/>
+        <text name="rms_tyre_air_effect_high" text="A túl magas nyomású gumi rosszabbul tapad a földön."/>
+        <text name="rms_tyre_air_effect_overloaded" text="A terhelés túl nagy a gyors haladáshoz."/>
+        <text name="rms_tyre_air_effect_workshop" text="Ez a nyomás csak a műhelyben állítható be."/>
+        <text name="rms_tyre_air_effect_leak" text="A gumi kilyukadt és ereszti a levegőt."/>
+        <text name="rms_tyre_air_effect_old_leak" text="A gumi kilyukadt és túl öreg a javításhoz."/>
+        <text name="rms_tyre_air_effect_cut" text="A gumi felhasadt, ki kell cserélni."/>
+        <text name="rms_tyre_air_effect_flat" text="Fújja fel a gumit indulás előtt."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Ne közlekedjen lapos gumival."/>
+        <text name="rms_tyre_air_effect_ruined" text="A gumi laposan futott, ki kell cserélni."/>
+        <text name="rms_tyre_air_effect_plug" text="Ideiglenes javítás. Javíttassa meg a gumit a műhelyben."/>
+        <text name="rms_inflator_name" text="Gumifújó készlet"/>
+        <text name="rms_inflator_function" text="Ezzel a készlettel ellenőrizheti és beállíthatja a gumik nyomását. Traktorhoz vagy kompresszorhoz kell csatlakoztatni."/>
+        <text name="rms_inflator_inflate" text="Felfújás"/>
+        <text name="rms_inflator_deflate" text="Leeresztés"/>
+        <text name="rms_inflator_inflating" text="Felfújás folyamatban..."/>
+        <text name="rms_inflator_deflating" text="Leeresztés folyamatban..."/>
+        <text name="rms_inflator_time_left" text="Hátralévő idő: %s"/>
+        <text name="rms_hose_plug" text="Tömlő csatlakoztatása"/>
+        <text name="rms_hose_unplug" text="Tömlő leválasztása"/>
+        <text name="rms_hose_missing" text="Először csatlakoztassa a tömlőt egy traktor piros levegőcsatlakozójához vagy egy kompresszorhoz."/>
+        <text name="rms_hose_engine_off" text="A traktor motorja áll. Indítsa be, hogy levegőt adjon."/>
+        <text name="rms_inflator_minutes" text="%d p %d mp"/>
+        <text name="rms_inflator_seconds" text="%d mp"/>
+        <text name="rms_inflator_limit" text="Ez a készlet legfeljebb %s bar nyomást ad. Állíttassa be a nyomást a műhelyben."/>
+        <text name="rms_inflator_lost" text="Ezt a gumit ki kell cserélni."/>
+        <text name="rms_inflator_cab" text="Ennek a guminak a nyomása a fülkéből állítható be."/>
+        <text name="rms_hose_reach" text="A levegőtömlő nem enged tovább menni. Lecsatlakozás %.1f m múlva!"/>
+        <text name="rms_plugkit_name" text="Gumijavító készlet dugókkal"/>
+        <text name="rms_plugkit_function" text="Ezzel a készlettel a kerék leszerelése nélkül megjavíthatja a kilyukadt gumit. 10 gumidugót tartalmaz."/>
+        <text name="rms_plugkit_action" text="Gumidugó behelyezése"/>
+        <text name="rms_plugkit_working" text="Javítás folyamatban..."/>
+        <text name="rms_plugkit_left" text="Hátralévő gumidugók: %d"/>
+        <text name="rms_plugkit_no_hole" text="Ez a gumi nem lyukas."/>
+        <text name="rms_plugkit_lost" text="Ezt a gumit nem lehet megjavítani. Ki kell cserélni."/>
+        <text name="rms_plugkit_empty" text="Ebben a készletben nincs több gumidugó."/>
+        <text name="rms_compressor_name" text="Kompresszor 200 l"/>
+        <text name="rms_compressor_function" text="Ez a kompresszor levegőt ad a gumifújó készletnek és a légfúvónak, hogy felfújja járművei és munkagépei gumijait, és kitisztítsa a hűtőiket."/>
+        <text name="rms_compressor_pressure" text="Tartálynyomás"/>
+        <text name="rms_tyre_cause_pressure" text="Kopás a túl alacsony nyomástól"/>
+        <text name="rms_tyre_legend_air" text="Zöld sáv: földi és úti nyomás"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Gépészeti áttekintés"/>
         <text name="rms_page_section_active" text="Géppark"/>

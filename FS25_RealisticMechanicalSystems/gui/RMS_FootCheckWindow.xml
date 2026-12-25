@@ -164,8 +164,8 @@
             <GuiElement profile="rms_workshopBlock" id="tyreBlock" position="28px -595px" size="1123px 292px">
                 <GuiElement profile="rms_workshopBlock" size="1123px 32px">
                     <RoundCorner profile="rms_workshopSectionAccent" />
-                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="560px 32px" id="tyreTitle" />
-                    <Text profile="rms_inspectionTyreLegend" position="583px 0px" size="540px 32px" text="$l10n_rms_tyre_legend" />
+                    <Text profile="rms_workshopSectionTitle" position="16px 0px" size="380px 32px" id="tyreTitle" />
+                    <Text profile="rms_inspectionTyreLegend" position="403px 0px" size="720px 32px" id="tyreLegend" />
                     <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="1107px 1px" />
                 </GuiElement>
                 <RoundCorner profile="rms_inspectionCardSurface" position="0px -38px" size="1123px 254px" />

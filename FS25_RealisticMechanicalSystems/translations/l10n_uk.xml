@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="В"/>
         <text name="rms_blower_name" text="Повітродувка"/>
         <text name="rms_blower_no_vehicle" text="Немає машини перед повітродувкою"/>
-        <text name="rms_blower_function" text="Видуває пил з радіаторів і повітряних фільтрів"/>
+        <text name="rms_blower_function" text="Видуває пил з радіаторів і повітряних фільтрів. Її треба під'єднати до трактора або компресора."/>
         <text name="rms_blower_action" text="Очистити радіатор та повітряний фільтр."/>
         <text name="rms_blower_action_radiator" text="Очистити радіатор."/>
         <text name="rms_blower_action_air_filter" text="Очистити повітряний фільтр."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: швидко зношується, ця машина багато їздить дорогами."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: швидко зношується, це колесо багато буксує."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: швидко зношується, навантаження більше, ніж дозволяє розмір."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: тиск для поля. Підкачайте їх до %s бар перед виїздом на дорогу."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s бар замість %s бар. Підкачайте шину."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s бар замість %s бар. Налаштуйте тиск у майстерні."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s бар замість %s бар. Випустіть трохи повітря."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s бар замість %s бар. Налаштуйте тиск із кабіни."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: протектор проколотий, шина втрачає повітря. Полагодьте її."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: протектор проколотий, шина спущена. Полагодьте її, перш ніж їхати."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: шина спущена. Накачайте її, перш ніж їхати."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: шина розрізана, її треба замінити."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: шина їхала без повітря, її треба замінити."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: шина проколота і надто стара для ремонту. Замініть її."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: тимчасовий ремонт. Полагодьте шину в майстерні."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: швидко зношується, тиск занизький для дороги."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: завелике навантаження. Не перевищуйте %s або зменште навантаження."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: завелике навантаження. Зменште його."/>
         <text name="rms_footcheck_radiator" text="Радіатор"/>
         <text name="rms_footcheck_air_filter" text="Повітряний фільтр"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Нічого незвичного"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Вісь %d"/>
         <text name="rms_tyre_unit" text="мм"/>
         <text name="rms_tyre_status_good" text="Добрий стан"/>
-        <text name="rms_tyre_hours_left" text="залишилося близько %d год"/>
-        <text name="rms_tyre_hours_last" text="залишилося менше години"/>
-        <text name="rms_tyre_cause_road" text="знос переважно від доріг"/>
-        <text name="rms_tyre_cause_slip" text="знос переважно від буксування"/>
-        <text name="rms_tyre_cause_load" text="знос переважно від перевантаження"/>
-        <text name="rms_tyre_cause_age" text="надто стара гума"/>
-        <text name="rms_tyre_cause_hours" text="звичайний знос"/>
-        <text name="rms_tyre_effect_none" text="Тримає як нова."/>
-        <text name="rms_tyre_effect_due" text="Ще тримає, але вже недовго."/>
-        <text name="rms_tyre_effect_less" text="У полі тримає гірше."/>
-        <text name="rms_tyre_effect_half" text="У полі тримає лише наполовину."/>
+        <text name="rms_tyre_hours_left" text="Залишилося близько %d год"/>
+        <text name="rms_tyre_hours_last" text="Залишилося менше години"/>
+        <text name="rms_tyre_cause_road" text="Знос від їзди дорогами"/>
+        <text name="rms_tyre_cause_slip" text="Знос від буксування"/>
+        <text name="rms_tyre_cause_load" text="Знос від перевантаження"/>
+        <text name="rms_tyre_cause_age" text="Надто стара гума"/>
+        <text name="rms_tyre_cause_hours" text="Звичайний знос"/>
+        <text name="rms_tyre_effect_none" text="Найкраще зчеплення."/>
+        <text name="rms_tyre_effect_due" text="Зчеплення скоро погіршиться."/>
+        <text name="rms_tyre_effect_less" text="Зчеплення в полі знижене."/>
+        <text name="rms_tyre_effect_half" text="Зчеплення в полі знижене вдвічі."/>
         <text name="rms_tyre_effect_cracked" text="Гума потріскалася від старості."/>
         <text name="rms_tyre_legend" text="Біла лінія: висота для заміни"/>
         <text name="rms_tyre_side_left" text="Ліворуч"/>
         <text name="rms_tyre_side_right" text="Праворуч"/>
-        <text name="rms_tyre_refit_note" text="Зеленим: новий протектор. Шини однієї осі міняють разом."/>
-        <text name="rms_tyre_refit_gain" text="Новий протектор повертає зчеплення в полі, і машина продається дорожче."/>
         <text name="rms_tyre_refit_action" text="Замінити шини"/>
         <text name="rms_tyre_order_all" text="Усі осі"/>
+        <text name="rms_tyre_job_new" text="Нові"/>
+        <text name="rms_tyre_job_used" text="Вживані"/>
+        <text name="rms_tyre_job_repair" text="Ремонт"/>
+        <text name="rms_tyre_job_pressure" text="Тиск"/>
+        <text name="rms_tyre_job_wear" text="Знос"/>
+        <text name="rms_tyre_job_age" text="Вік: %s"/>
+        <text name="rms_tyre_year" text="%d рік"/>
+        <text name="rms_tyre_years_few" text="%d роки"/>
+        <text name="rms_tyre_years" text="%d років"/>
+        <text name="rms_tyre_job_delta" text="%s до нових"/>
+        <text name="rms_tyre_job_repair_same" text="Без заміни"/>
+        <text name="rms_tyre_job_repair_none" text="Немає шин для ремонту"/>
+        <text name="rms_tyre_job_minutes" text="%d хв на шину"/>
+        <text name="rms_tyre_job_repair_first" text="Спершу полагодьте шину"/>
+        <text name="rms_tyre_job_pressure_right" text="Тиск уже в нормі"/>
+        <text name="rms_tyre_job_lost" text="Шину треба замінити"/>
+        <text name="rms_tyre_job_pressure_cab" text="Налаштування з кабіни"/>
+        <text name="rms_tyre_order_result" text="Зеленим: стан після роботи."/>
+        <text name="rms_tyre_order_lost" text="Розрізану шину або ту, що їхала без повітря, треба замінити."/>
+        <text name="rms_tyre_quote_used" text="Вживані: знос %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Вживані, вісь %d: знос %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Прокол протектора"/>
+        <text name="rms_tyre_quote_pressure" text="Налаштування тиску"/>
+        <text name="rms_tyre_quote_check" text="Перевірка й налаштування тиску в шинах"/>
+        <text name="rms_tyre_quote_leaking" text="Проколота шина: ремонтується окремо"/>
+        <text name="rms_tyre_air_unit" text="бар"/>
+        <text name="rms_tyre_air_right" text="У нормі"/>
+        <text name="rms_tyre_air_field" text="Поле"/>
+        <text name="rms_tyre_air_low" text="Низький"/>
+        <text name="rms_tyre_air_high" text="Високий"/>
+        <text name="rms_tyre_air_overloaded" text="Перевантаження"/>
+        <text name="rms_tyre_air_leak" text="Витік"/>
+        <text name="rms_tyre_air_flat" text="Спущена"/>
+        <text name="rms_tyre_air_road" text="Дорога: %s бар"/>
+        <text name="rms_tyre_air_field_one" text="Поле: %s бар"/>
+        <text name="rms_tyre_air_field_range" text="Поле: від %s до %s бар"/>
+        <text name="rms_tyre_air_repair" text="Полагодити джгутом або в майстерні"/>
+        <text name="rms_tyre_air_replace" text="Замінити в майстерні"/>
+        <text name="rms_tyre_air_allowed_speed" text="Макс. швидкість: %s"/>
+        <text name="rms_tyre_air_unload" text="Зменште навантаження."/>
+        <text name="rms_tyre_air_effect_field" text="Підкачайте шину перед виїздом на дорогу."/>
+        <text name="rms_tyre_air_effect_low" text="Недокачана шина зношується швидше."/>
+        <text name="rms_tyre_air_effect_high" text="Перекачана шина гірше тримає в полі."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Навантаження завелике для швидкої їзди."/>
+        <text name="rms_tyre_air_effect_workshop" text="Цей тиск налаштовують лише в майстерні."/>
+        <text name="rms_tyre_air_effect_leak" text="Шина проколота і втрачає повітря."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Шина проколота і надто стара для ремонту."/>
+        <text name="rms_tyre_air_effect_cut" text="Шина розрізана, її треба замінити."/>
+        <text name="rms_tyre_air_effect_flat" text="Накачайте шину, перш ніж їхати."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Не їздіть на спущеній шині."/>
+        <text name="rms_tyre_air_effect_ruined" text="Шина їхала без повітря, її треба замінити."/>
+        <text name="rms_tyre_air_effect_plug" text="Тимчасовий ремонт. Полагодьте шину в майстерні."/>
+        <text name="rms_inflator_name" text="Набір для підкачки шин"/>
+        <text name="rms_inflator_function" text="За допомогою цього набору можна перевірити й налаштувати тиск у шинах. Його треба під'єднати до трактора або компресора."/>
+        <text name="rms_inflator_inflate" text="Накачати"/>
+        <text name="rms_inflator_deflate" text="Спустити"/>
+        <text name="rms_inflator_inflating" text="Триває накачування..."/>
+        <text name="rms_inflator_deflating" text="Триває спускання повітря..."/>
+        <text name="rms_inflator_time_left" text="Залишилося часу: %s"/>
+        <text name="rms_hose_plug" text="Підключити шланг"/>
+        <text name="rms_hose_unplug" text="Від'єднати шланг"/>
+        <text name="rms_hose_missing" text="Спочатку під'єднайте шланг до червоного пневмороз'єму трактора або до компресора."/>
+        <text name="rms_hose_engine_off" text="Двигун трактора вимкнено. Запустіть його, щоб подати повітря."/>
+        <text name="rms_inflator_minutes" text="%d хв %d с"/>
+        <text name="rms_inflator_seconds" text="%d с"/>
+        <text name="rms_inflator_limit" text="Цей набір не піднімає тиск вище %s бар. Налаштуйте тиск у майстерні."/>
+        <text name="rms_inflator_lost" text="Цю шину треба замінити."/>
+        <text name="rms_inflator_cab" text="Тиск у цій шині налаштовують із кабіни."/>
+        <text name="rms_hose_reach" text="Повітряний шланг не дає відійти далі. Від'єднання через %.1f м!"/>
+        <text name="rms_plugkit_name" text="Набір джгутів для шин"/>
+        <text name="rms_plugkit_function" text="За допомогою цього набору можна полагодити проколоту шину, не знімаючи колеса. У ньому 10 джгутів."/>
+        <text name="rms_plugkit_action" text="Вставити джгут"/>
+        <text name="rms_plugkit_working" text="Триває ремонт..."/>
+        <text name="rms_plugkit_left" text="Залишилося джгутів: %d"/>
+        <text name="rms_plugkit_no_hole" text="Ця шина не проколота."/>
+        <text name="rms_plugkit_lost" text="Цю шину не можна полагодити. Її треба замінити."/>
+        <text name="rms_plugkit_empty" text="У цьому наборі більше немає джгутів."/>
+        <text name="rms_compressor_name" text="Компресор 200 л"/>
+        <text name="rms_compressor_function" text="Цей компресор подає повітря до набору для підкачки та повітродувки, щоб накачати шини й продути радіатори вашої техніки та обладнання."/>
+        <text name="rms_compressor_pressure" text="Тиск у баку"/>
+        <text name="rms_tyre_cause_pressure" text="Знос від низького тиску"/>
+        <text name="rms_tyre_legend_air" text="Зелена зона: тиск для поля й дороги"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Панель стану техніки"/>
         <text name="rms_page_section_active" text="Парк техніки"/>

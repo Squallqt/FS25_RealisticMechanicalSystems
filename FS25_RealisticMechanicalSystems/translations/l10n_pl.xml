@@ -653,9 +653,9 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="r/min"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_blower_name" text="Dmuchawa sprężonego powietrza"/>
+        <text name="rms_blower_name" text="Dmuchawa powietrzna"/>
         <text name="rms_blower_no_vehicle" text="Brak maszyny przed dmuchawą"/>
-        <text name="rms_blower_function" text="Wydmuchuje kurz z chłodnic i filtrów powietrza"/>
+        <text name="rms_blower_function" text="Wydmuchuje kurz z chłodnic i filtrów powietrza. Trzeba ją podłączyć do ciągnika lub kompresora."/>
         <text name="rms_blower_action" text="Wyczyść chłodnicę i filtr powietrza."/>
         <text name="rms_blower_action_radiator" text="Wyczyść chłodnicę."/>
         <text name="rms_blower_action_air_filter" text="Wyczyść filtr powietrza."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: szybko się zużywa, ta maszyna dużo jeździ po drogach."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: szybko się zużywa, to koło mocno się ślizga."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: szybko się zużywa, obciążenie przekracza to, na co pozwala rozmiar."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: ciśnienie na pole. Dopompuj je do %s bar przed wyjazdem na drogę."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar zamiast %s bar. Dopompuj ją."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar zamiast %s bar. Zleć regulację ciśnienia w warsztacie."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar zamiast %s bar. Spuść trochę powietrza."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar zamiast %s bar. Ustaw ciśnienie z kabiny."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: bieżnik jest przebity i opona traci powietrze. Napraw ją."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: bieżnik jest przebity i w oponie nie ma powietrza. Napraw ją przed jazdą."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: w oponie nie ma powietrza. Napompuj ją przed jazdą."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: opona jest przecięta i trzeba ją wymienić."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: opona jechała bez powietrza i trzeba ją wymienić."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: opona jest przebita i za stara na naprawę. Wymień ją."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: naprawa tymczasowa. Oddaj oponę do naprawy w warsztacie."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: szybko się zużywa, ciśnienie jest za niskie na drogę."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: za duże obciążenie. Nie przekraczaj %s lub zmniejsz obciążenie."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: za duże obciążenie. Zmniejsz je."/>
         <text name="rms_footcheck_radiator" text="Chłodnica"/>
         <text name="rms_footcheck_air_filter" text="Filtr powietrza"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nic nienormalnego"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Oś %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Dobry stan"/>
-        <text name="rms_tyre_hours_left" text="jeszcze około %d h"/>
-        <text name="rms_tyre_hours_last" text="jeszcze poniżej godziny"/>
-        <text name="rms_tyre_cause_road" text="zużyta głównie na drodze"/>
-        <text name="rms_tyre_cause_slip" text="zużyta głównie poślizgiem"/>
-        <text name="rms_tyre_cause_load" text="zużyta głównie przeciążeniem"/>
-        <text name="rms_tyre_cause_age" text="za stara guma"/>
-        <text name="rms_tyre_cause_hours" text="normalne zużycie"/>
-        <text name="rms_tyre_effect_none" text="Trzyma jak nowa."/>
-        <text name="rms_tyre_effect_due" text="Jeszcze trzyma, ale już niedługo."/>
-        <text name="rms_tyre_effect_less" text="Słabiej trzyma na polu."/>
-        <text name="rms_tyre_effect_half" text="Na polu trzyma już tylko w połowie."/>
+        <text name="rms_tyre_hours_left" text="Zostało około %d h"/>
+        <text name="rms_tyre_hours_last" text="Zostało mniej niż godzina"/>
+        <text name="rms_tyre_cause_road" text="Zużycie przez jazdę po drodze"/>
+        <text name="rms_tyre_cause_slip" text="Zużycie przez poślizg"/>
+        <text name="rms_tyre_cause_load" text="Zużycie przez przeciążenie"/>
+        <text name="rms_tyre_cause_age" text="Za stara guma"/>
+        <text name="rms_tyre_cause_hours" text="Normalne zużycie"/>
+        <text name="rms_tyre_effect_none" text="Optymalna przyczepność."/>
+        <text name="rms_tyre_effect_due" text="Przyczepność wkrótce się pogorszy."/>
+        <text name="rms_tyre_effect_less" text="Mniejsza przyczepność na polu."/>
+        <text name="rms_tyre_effect_half" text="Przyczepność na polu mniejsza o połowę."/>
         <text name="rms_tyre_effect_cracked" text="Guma popękała ze starości."/>
         <text name="rms_tyre_legend" text="Biała linia: wysokość do wymiany"/>
         <text name="rms_tyre_side_left" text="Lewa"/>
         <text name="rms_tyre_side_right" text="Prawa"/>
-        <text name="rms_tyre_refit_note" text="Na zielono: nowy bieżnik. Opony jednej osi wymienia się razem."/>
-        <text name="rms_tyre_refit_gain" text="Nowy bieżnik przywraca przyczepność na polu, a maszyna jest więcej warta."/>
         <text name="rms_tyre_refit_action" text="Wymień opony"/>
         <text name="rms_tyre_order_all" text="Wszystkie osie"/>
+        <text name="rms_tyre_job_new" text="Nowe"/>
+        <text name="rms_tyre_job_used" text="Używane"/>
+        <text name="rms_tyre_job_repair" text="Naprawa"/>
+        <text name="rms_tyre_job_pressure" text="Ciśnienie"/>
+        <text name="rms_tyre_job_wear" text="Zużycie"/>
+        <text name="rms_tyre_job_age" text="Wiek: %s"/>
+        <text name="rms_tyre_year" text="%d rok"/>
+        <text name="rms_tyre_years_few" text="%d lata"/>
+        <text name="rms_tyre_years" text="%d lat"/>
+        <text name="rms_tyre_job_delta" text="%s wobec nowych"/>
+        <text name="rms_tyre_job_repair_same" text="Bez wymiany"/>
+        <text name="rms_tyre_job_repair_none" text="Brak opony do naprawy"/>
+        <text name="rms_tyre_job_minutes" text="%d min na oponę"/>
+        <text name="rms_tyre_job_repair_first" text="Najpierw napraw oponę"/>
+        <text name="rms_tyre_job_pressure_right" text="Ciśnienie jest już prawidłowe"/>
+        <text name="rms_tyre_job_lost" text="Opona do wymiany"/>
+        <text name="rms_tyre_job_pressure_cab" text="Regulacja z kabiny"/>
+        <text name="rms_tyre_order_result" text="Na zielono: stan po usłudze."/>
+        <text name="rms_tyre_order_lost" text="Oponę przeciętą lub zniszczoną jazdą bez powietrza trzeba wymienić."/>
+        <text name="rms_tyre_quote_used" text="Używane: zużycie %d%%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Używane, oś %d: zużycie %d%%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Przebity bieżnik"/>
+        <text name="rms_tyre_quote_pressure" text="Regulacja ciśnienia"/>
+        <text name="rms_tyre_quote_check" text="Kontrola i regulacja ciśnienia w oponach"/>
+        <text name="rms_tyre_quote_leaking" text="Przebita opona: do osobnej naprawy"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Prawidłowe"/>
+        <text name="rms_tyre_air_field" text="Pole"/>
+        <text name="rms_tyre_air_low" text="Za niskie"/>
+        <text name="rms_tyre_air_high" text="Za wysokie"/>
+        <text name="rms_tyre_air_overloaded" text="Przeciążona"/>
+        <text name="rms_tyre_air_leak" text="Wyciek"/>
+        <text name="rms_tyre_air_flat" text="Bez powietrza"/>
+        <text name="rms_tyre_air_road" text="Droga: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Pole: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Pole: %s do %s bar"/>
+        <text name="rms_tyre_air_repair" text="Do naprawy kołkiem lub w warsztacie"/>
+        <text name="rms_tyre_air_replace" text="Do wymiany w warsztacie"/>
+        <text name="rms_tyre_air_allowed_speed" text="Prędkość maksymalna: %s"/>
+        <text name="rms_tyre_air_unload" text="Zmniejsz obciążenie."/>
+        <text name="rms_tyre_air_effect_field" text="Dopompuj oponę przed wyjazdem na drogę."/>
+        <text name="rms_tyre_air_effect_low" text="Opona ze zbyt niskim ciśnieniem zużywa się szybciej."/>
+        <text name="rms_tyre_air_effect_high" text="Opona ze zbyt wysokim ciśnieniem gorzej trzyma na polu."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Obciążenie jest za duże na szybką jazdę."/>
+        <text name="rms_tyre_air_effect_workshop" text="To ciśnienie można ustawić tylko w warsztacie."/>
+        <text name="rms_tyre_air_effect_leak" text="Opona jest przebita i traci powietrze."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Opona jest przebita i za stara na naprawę."/>
+        <text name="rms_tyre_air_effect_cut" text="Opona jest przecięta i trzeba ją wymienić."/>
+        <text name="rms_tyre_air_effect_flat" text="Napompuj oponę przed jazdą."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Nie jedź na oponie bez powietrza."/>
+        <text name="rms_tyre_air_effect_ruined" text="Opona jechała bez powietrza i trzeba ją wymienić."/>
+        <text name="rms_tyre_air_effect_plug" text="Naprawa tymczasowa. Oddaj oponę do naprawy w warsztacie."/>
+        <text name="rms_inflator_name" text="Zestaw do pompowania opon"/>
+        <text name="rms_inflator_function" text="Dzięki temu zestawowi sprawdzisz i ustawisz ciśnienie w oponach. Trzeba go podłączyć do ciągnika lub kompresora."/>
+        <text name="rms_inflator_inflate" text="Napompuj"/>
+        <text name="rms_inflator_deflate" text="Spuść powietrze"/>
+        <text name="rms_inflator_inflating" text="Pompowanie..."/>
+        <text name="rms_inflator_deflating" text="Spuszczanie powietrza..."/>
+        <text name="rms_inflator_time_left" text="Pozostały czas: %s"/>
+        <text name="rms_hose_plug" text="Podłącz wąż"/>
+        <text name="rms_hose_unplug" text="Odłącz wąż"/>
+        <text name="rms_hose_missing" text="Najpierw podłącz wąż do czerwonego złącza powietrza w ciągniku lub do kompresora."/>
+        <text name="rms_hose_engine_off" text="Silnik ciągnika jest wyłączony. Uruchom go, aby dostarczał powietrze."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Ten zestaw nie przekroczy %s bar. Zleć ustawienie ciśnienia w warsztacie."/>
+        <text name="rms_inflator_lost" text="Tę oponę trzeba wymienić."/>
+        <text name="rms_inflator_cab" text="Ciśnienie w tej oponie ustawia się z kabiny."/>
+        <text name="rms_hose_reach" text="Wąż powietrza nie pozwala ci odejść dalej. Odłączenie za %.1f m!"/>
+        <text name="rms_plugkit_name" text="Zestaw naprawczy z kołkami"/>
+        <text name="rms_plugkit_function" text="Ten zestaw pozwala naprawić przebitą oponę bez zdejmowania koła. Zawiera 10 kołków."/>
+        <text name="rms_plugkit_action" text="Załóż kołek"/>
+        <text name="rms_plugkit_working" text="Naprawa..."/>
+        <text name="rms_plugkit_left" text="Pozostałe kołki: %d"/>
+        <text name="rms_plugkit_no_hole" text="Ta opona nie jest przebita."/>
+        <text name="rms_plugkit_lost" text="Tej opony nie da się naprawić. Trzeba ją wymienić."/>
+        <text name="rms_plugkit_empty" text="W tym zestawie nie ma już kołków."/>
+        <text name="rms_compressor_name" text="Kompresor 200 l"/>
+        <text name="rms_compressor_function" text="Ten kompresor dostarcza powietrze do zestawu do pompowania i dmuchawy, aby napompować opony i oczyścić chłodnice pojazdów i maszyn."/>
+        <text name="rms_compressor_pressure" text="Ciśnienie w zbiorniku"/>
+        <text name="rms_tyre_cause_pressure" text="Zużycie przez zbyt niskie ciśnienie"/>
+        <text name="rms_tyre_legend_air" text="Zielone pole: ciśnienia na pole i na drogę"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Panel mechaniczny"/>
         <text name="rms_page_section_active" text="Park maszyn"/>

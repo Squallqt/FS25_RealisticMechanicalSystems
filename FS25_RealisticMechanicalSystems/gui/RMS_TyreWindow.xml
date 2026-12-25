@@ -32,23 +32,37 @@
                         <Text profile="rms_workshopSectionTitle" position="16px 0px" size="631px 32px" text="$l10n_rms_garage_section_work_order" />
                         <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="631px 1px" />
                     </GuiElement>
-                    <GuiElement profile="rms_workshopBlock" id="tyreVehicle" position="20px -60px" size="176px 420px" onDraw="onDrawTyreVehicle" />
-                    <Button profile="rms_workshopLevelColumn" id="tyreCardTemplate" position="212px -60px" size="455px 178px" onClick="onClickTyreCard">
-                        <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 178px" />
-                        <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 174px" />
+                    <GuiElement profile="rms_workshopBlock" id="tyreVehicle" position="20px -60px" size="176px 328px" onDraw="onDrawTyreVehicle" />
+                    <Button profile="rms_workshopLevelColumn" id="tyreCardTemplate" position="212px -60px" size="455px 136px" onClick="onClickTyreCard">
+                        <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 136px" />
+                        <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 132px" />
                         <Text profile="rms_workshopTyreName" name="name" position="16px -8px" size="270px 24px" />
                         <Text profile="rms_workshopTyreDetail" name="tyre" position="16px -32px" size="423px 18px" />
                         <Text profile="rms_workshopTyrePrice" name="price" position="293px -8px" size="146px 24px" />
-                        <GuiElement profile="rms_workshopBlock" name="sides" position="16px -60px" size="423px 106px" onDraw="onDrawTyreSides" />
+                        <GuiElement profile="rms_workshopBlock" name="sides" position="16px -54px" size="430px 74px" onDraw="onDrawTyreSides" />
                     </Button>
-                    <Button profile="rms_workshopLevelColumn" id="tyreAllButton" position="212px -432px" size="455px 48px" onClick="onClickTyreAll">
-                        <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 48px" />
-                        <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 44px" />
-                        <Text profile="rms_workshopTyreName" name="name" position="16px -12px" size="260px 24px" />
-                        <Text profile="rms_workshopTyrePrice" name="price" position="293px -12px" size="146px 24px" />
+                    <Button profile="rms_workshopLevelColumn" id="tyreAllButton" position="212px -348px" size="455px 40px" onClick="onClickTyreAll">
+                        <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 40px" />
+                        <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 36px" />
+                        <Text profile="rms_workshopTyreName" name="name" position="16px -8px" size="260px 24px" />
+                        <Text profile="rms_workshopTyrePrice" name="price" position="293px -8px" size="146px 24px" />
                     </Button>
-                    <Text profile="rms_workshopTyreNote" position="20px -494px" size="647px 20px" text="$l10n_rms_tyre_refit_note" />
-                    <Text profile="rms_workshopTyreNote" id="tyreGain" position="20px -518px" size="647px 20px" text="$l10n_rms_tyre_refit_gain" />
+                    <GuiElement profile="rms_workshopBlock" id="tyreJobRow" position="20px -398px" size="647px 128px">
+                        <Button profile="rms_workshopQualityCard" id="tyreJobTemplate" size="155.75px 128px" onClick="onClickTyreJob">
+                            <RoundCorner profile="rms_workshopLevelColumnFrame" name="frame" position="0px 0px" size="155.75px 128px" />
+                            <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="151.75px 124px" />
+                            <Text profile="rms_workshopQualityName" name="name" position="7px -9px" size="141.75px 20px" />
+                            <Text profile="rms_workshopLevelPrice" name="price" position="7px -30px" size="141.75px 24px" />
+                            <Text profile="rms_workshopQualityRiskLabel" name="wearLabel" position="12px -55px" size="91px 16px" text="$l10n_rms_tyre_job_wear" />
+                            <Text profile="rms_workshopQualityRiskValue" name="wear" position="103px -55px" size="40.75px 16px" />
+                            <RoundCorner profile="rms_workshopQualityGaugeTrack" name="gaugeTrack" position="12px -72px" size="131.75px 4px" />
+                            <RoundCorner profile="rms_workshopQualityGaugeFill" name="gauge" position="12px -72px" size="131.75px 4px" />
+                            <Text profile="rms_workshopQualityOrigin" name="line" position="7px -79px" size="141.75px 16px" />
+                            <Bitmap profile="rms_workshopRule" name="rule" position="12px -101px" size="131.75px 1px" />
+                            <Text profile="rms_workshopQualityDelta" name="detail" position="7px -105px" size="141.75px 16px" />
+                        </Button>
+                    </GuiElement>
+                    <Text profile="rms_workshopTyreNote" id="tyreNote" position="20px -533px" size="647px 20px" />
                 </GuiElement>
                 <GuiElement profile="rms_workshopBlock" position="703px 0px" size="420px 560px">
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
@@ -87,7 +101,7 @@
                         <Text profile="rms_workshopRecapLabel" position="12px -10px" size="356px 18px" text="$l10n_rms_order_price_text" />
                         <Text profile="rms_workshopRecapAmount" id="totalAmount" position="12px -32px" size="356px 40px" />
                     </GuiElement>
-                    <Button profile="rms_workshopPrimaryButton" id="startButton" position="20px -488px" size="380px 50px" text="$l10n_rms_tyre_refit_action" onClick="onClickStart" focusInit="onOpen">
+                    <Button profile="rms_workshopPrimaryButton" id="startButton" position="20px -488px" size="380px 50px" onClick="onClickStart" focusInit="onOpen">
                         <RoundCorner profile="rms_workshopPrimaryButtonBg" />
                     </Button>
                 </GuiElement>
@@ -95,7 +109,7 @@
         </GuiElement>
 
         <BoxLayout profile="fs25_dialogButtonBox">
-            <Button profile="buttonActivate" id="refitButton" text="$l10n_rms_tyre_refit_action" onClick="onClickStart" />
+            <Button profile="buttonActivate" id="refitButton" onClick="onClickStart" />
             <Bitmap profile="fs25_dialogButtonBoxSeparator" />
             <Button profile="buttonBack" text="$l10n_button_close" onClick="onClickBack" />
         </BoxLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<texture>
+    <meta>
+        <filename>rms_gauge.dds</filename>
+        <size width="512" height="512"/>
+    </meta>
+    <slices>
+        <slice id="face4" uvs="8px 8px 240px 240px"/>
+        <slice id="face10" uvs="264px 8px 240px 240px"/>
+        <slice id="needle" uvs="8px 264px 240px 240px"/>
+        <slice id="zone" uvs="264px 264px 240px 240px"/>
+    </slices>
+</texture>

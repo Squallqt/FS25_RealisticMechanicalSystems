@@ -1000,7 +1000,11 @@ local function drawWheelNote(view, x, y, w, tyre)
     local width = label(x, y + 32, left, 21, tyre.tone == TONE.NONE and COLOR.text or color, LEFT, true)
     label(x + width + 5, y + 34, new, NOTE, COLOR.label)
     bar(x + w - 62, y + 31, 62, 5, tyre.left, color)
-    return y + 45 + writeInline(view, x, y + 45, w, tyre.items, "Tyre" .. tyre.vehicle .. tyre.key, 16) - top
+    y = y + 45 + writeInline(view, x, y + 45, w, tyre.items, "Tyre" .. tyre.vehicle .. tyre.key, 16)
+    if #tyre.air > 0 then
+        y = y + writeInline(view, x, y, w, tyre.air, "Air" .. tyre.vehicle .. tyre.key, 16)
+    end
+    return y - top
 end
 
 local NOTE_GAP = 11

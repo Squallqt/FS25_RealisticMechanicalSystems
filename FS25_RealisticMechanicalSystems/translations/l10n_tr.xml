@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Hava Üfleyici"/>
         <text name="rms_blower_no_vehicle" text="Üfleyicinin önünde makine yok"/>
-        <text name="rms_blower_function" text="Radyatörlerin ve hava filtrelerinin tozunu üfler"/>
+        <text name="rms_blower_function" text="Radyatörlerin ve hava filtrelerinin tozunu üfler. Bir traktöre veya kompresöre bağlanmalıdır."/>
         <text name="rms_blower_action" text="Radyatörü ve hava filtresini temizle."/>
         <text name="rms_blower_action_radiator" text="Radyatörü temizle."/>
         <text name="rms_blower_action_air_filter" text="Hava filtresini temizle."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: hızlı aşınıyor, bu makine yolda çok gidiyor."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: hızlı aşınıyor, bu tekerlek çok patinaj yapıyor."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: hızlı aşınıyor, yük ebadının izin verdiğinden fazla."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: tarla basıncı. Yola çıkmadan önce %s bara şişirin."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, olması gereken %s bar. Şişirin."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, olması gereken %s bar. Basıncı atölyede ayarlatın."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, olması gereken %s bar. Biraz hava boşaltın."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, olması gereken %s bar. Basıncı kabinden ayarlayın."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: lastik sırtı delik ve hava kaçırıyor. Onarın."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: lastik sırtı delik ve lastik havasız. Hareket etmeden önce onarın."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: lastik havasız. Hareket etmeden önce şişirin."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: lastik kesilmiş, değiştirilmelidir."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: lastik havasız sürülmüş, değiştirilmelidir."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: lastik delik ve onarılamayacak kadar eski. Değiştirin."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: geçici onarım. Lastiği atölyede onartın."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: hızlı aşınıyor, basınç yol için çok düşük."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: yük çok fazla. %s hızını aşmayın veya yükü azaltın."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: yük çok fazla. Azaltın."/>
         <text name="rms_footcheck_radiator" text="Radyatör"/>
         <text name="rms_footcheck_air_filter" text="Hava Filtresi"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Olağandışı bir şey yok"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="%d. aks"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="İyi durumda"/>
-        <text name="rms_tyre_hours_left" text="yaklaşık %d sa kaldı"/>
-        <text name="rms_tyre_hours_last" text="bir saatten az kaldı"/>
-        <text name="rms_tyre_cause_road" text="en çok yolda aşındı"/>
-        <text name="rms_tyre_cause_slip" text="en çok patinajdan aşındı"/>
-        <text name="rms_tyre_cause_load" text="en çok aşırı yükten aşındı"/>
-        <text name="rms_tyre_cause_age" text="lastik çok eski"/>
-        <text name="rms_tyre_cause_hours" text="normal aşınma"/>
-        <text name="rms_tyre_effect_none" text="Yenisi gibi tutunuyor."/>
-        <text name="rms_tyre_effect_due" text="Hâlâ tutunuyor ama fazla sürmez."/>
-        <text name="rms_tyre_effect_less" text="Tarlada daha az tutunuyor."/>
-        <text name="rms_tyre_effect_half" text="Tarlada ancak yarı yarıya tutunuyor."/>
+        <text name="rms_tyre_hours_left" text="Yaklaşık %d sa kaldı"/>
+        <text name="rms_tyre_hours_last" text="Bir saatten az kaldı"/>
+        <text name="rms_tyre_cause_road" text="Yol nedeniyle aşınma"/>
+        <text name="rms_tyre_cause_slip" text="Patinaj nedeniyle aşınma"/>
+        <text name="rms_tyre_cause_load" text="Aşırı yük nedeniyle aşınma"/>
+        <text name="rms_tyre_cause_age" text="Lastik çok eski"/>
+        <text name="rms_tyre_cause_hours" text="Normal aşınma"/>
+        <text name="rms_tyre_effect_none" text="En iyi tutunma."/>
+        <text name="rms_tyre_effect_due" text="Tutunma yakında azalacak."/>
+        <text name="rms_tyre_effect_less" text="Tarlada tutunma azaldı."/>
+        <text name="rms_tyre_effect_half" text="Tarlada tutunma yarıya indi."/>
         <text name="rms_tyre_effect_cracked" text="Kauçuk yaşlanıp çatlamış."/>
         <text name="rms_tyre_legend" text="Beyaz çizgi: değişim yüksekliği"/>
         <text name="rms_tyre_side_left" text="Sol"/>
         <text name="rms_tyre_side_right" text="Sağ"/>
-        <text name="rms_tyre_refit_note" text="Yeşil: yeni diş. Bir aksın lastikleri birlikte değiştirilir."/>
-        <text name="rms_tyre_refit_gain" text="Yeni diş tarladaki tutunmayı geri getirir ve makine daha iyi fiyata satılır."/>
         <text name="rms_tyre_refit_action" text="Lastikleri değiştir"/>
         <text name="rms_tyre_order_all" text="Tüm akslar"/>
+        <text name="rms_tyre_job_new" text="Yeni"/>
+        <text name="rms_tyre_job_used" text="Kullanılmış"/>
+        <text name="rms_tyre_job_repair" text="Onarım"/>
+        <text name="rms_tyre_job_pressure" text="Basınç"/>
+        <text name="rms_tyre_job_wear" text="Aşınma"/>
+        <text name="rms_tyre_job_age" text="Yaş: %s"/>
+        <text name="rms_tyre_year" text="%d yıl"/>
+        <text name="rms_tyre_years_few" text="%d yıl"/>
+        <text name="rms_tyre_years" text="%d yıl"/>
+        <text name="rms_tyre_job_delta" text="Yenisine göre %s"/>
+        <text name="rms_tyre_job_repair_same" text="Değişim yok"/>
+        <text name="rms_tyre_job_repair_none" text="Onarılacak lastik yok"/>
+        <text name="rms_tyre_job_minutes" text="Lastik başına %d dk"/>
+        <text name="rms_tyre_job_repair_first" text="Önce lastiği onarın"/>
+        <text name="rms_tyre_job_pressure_right" text="Basınç zaten doğru"/>
+        <text name="rms_tyre_job_lost" text="Lastik değiştirilmeli"/>
+        <text name="rms_tyre_job_pressure_cab" text="Kabinden ayarlanır"/>
+        <text name="rms_tyre_order_result" text="Yeşil: işlemden sonraki durum."/>
+        <text name="rms_tyre_order_lost" text="Kesilen veya havasız sürülen bir lastik değiştirilmelidir."/>
+        <text name="rms_tyre_quote_used" text="Kullanılmış: aşınma %%%d, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Kullanılmış, %d. aks: aşınma %%%d, %s"/>
+        <text name="rms_tyre_quote_repair" text="Lastik sırtında delik"/>
+        <text name="rms_tyre_quote_pressure" text="Basınç ayarı"/>
+        <text name="rms_tyre_quote_check" text="Lastik basınçlarının kontrolü ve ayarı"/>
+        <text name="rms_tyre_quote_leaking" text="Patlak lastik: ayrıca onarılmalı"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Doğru"/>
+        <text name="rms_tyre_air_field" text="Tarla"/>
+        <text name="rms_tyre_air_low" text="Çok düşük"/>
+        <text name="rms_tyre_air_high" text="Çok yüksek"/>
+        <text name="rms_tyre_air_overloaded" text="Aşırı yüklü"/>
+        <text name="rms_tyre_air_leak" text="Kaçak"/>
+        <text name="rms_tyre_air_flat" text="Havasız"/>
+        <text name="rms_tyre_air_road" text="Yol: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Tarla: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Tarla: %s - %s bar"/>
+        <text name="rms_tyre_air_repair" text="Fitille veya atölyede onarılmalı"/>
+        <text name="rms_tyre_air_replace" text="Atölyede değiştirilmeli"/>
+        <text name="rms_tyre_air_allowed_speed" text="Azami hız: %s"/>
+        <text name="rms_tyre_air_unload" text="Yükü azaltın."/>
+        <text name="rms_tyre_air_effect_field" text="Yola çıkmadan önce lastiği şişirin."/>
+        <text name="rms_tyre_air_effect_low" text="Basıncı düşük bir lastik daha hızlı aşınır."/>
+        <text name="rms_tyre_air_effect_high" text="Basıncı yüksek bir lastik tarlada daha az tutunur."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Yük, hızlı gitmek için çok fazla."/>
+        <text name="rms_tyre_air_effect_workshop" text="Bu basınç yalnızca atölyede ayarlanır."/>
+        <text name="rms_tyre_air_effect_leak" text="Lastik delik ve hava kaçırıyor."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Lastik delik ve onarılamayacak kadar eski."/>
+        <text name="rms_tyre_air_effect_cut" text="Lastik kesilmiş, değiştirilmelidir."/>
+        <text name="rms_tyre_air_effect_flat" text="Hareket etmeden önce lastiği şişirin."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Havasız lastikle gitmeyin."/>
+        <text name="rms_tyre_air_effect_ruined" text="Lastik havasız sürülmüş, değiştirilmelidir."/>
+        <text name="rms_tyre_air_effect_plug" text="Geçici onarım. Lastiği atölyede onartın."/>
+        <text name="rms_inflator_name" text="Lastik şişirme kiti"/>
+        <text name="rms_inflator_function" text="Bu kitle lastiklerinizin basıncını kontrol edip ayarlayabilirsiniz. Bir traktöre veya kompresöre bağlanmalıdır."/>
+        <text name="rms_inflator_inflate" text="Şişir"/>
+        <text name="rms_inflator_deflate" text="İndir"/>
+        <text name="rms_inflator_inflating" text="Şişiriliyor..."/>
+        <text name="rms_inflator_deflating" text="İndiriliyor..."/>
+        <text name="rms_inflator_time_left" text="Kalan süre: %s"/>
+        <text name="rms_hose_plug" text="Hortumu bağla"/>
+        <text name="rms_hose_unplug" text="Hortumu çıkar"/>
+        <text name="rms_hose_missing" text="Önce hortumu bir traktörün kırmızı hava bağlantısına veya bir kompresöre bağlayın."/>
+        <text name="rms_hose_engine_off" text="Traktörün motoru kapalı. Hava sağlamak için çalıştırın."/>
+        <text name="rms_inflator_minutes" text="%d dk %d sn"/>
+        <text name="rms_inflator_seconds" text="%d sn"/>
+        <text name="rms_inflator_limit" text="Bu kit en fazla %s bar basar. Basıncı atölyede ayarlatın."/>
+        <text name="rms_inflator_lost" text="Bu lastik değiştirilmelidir."/>
+        <text name="rms_inflator_cab" text="Bu lastiğin basıncı kabinden ayarlanır."/>
+        <text name="rms_hose_reach" text="Hava hortumu daha ileri gitmenizi engelliyor. %.1f m sonra ayrılacak!"/>
+        <text name="rms_plugkit_name" text="Fitilli lastik tamir kiti"/>
+        <text name="rms_plugkit_function" text="Bu kit, delik bir lastiği tekerleği sökmeden onarmanızı sağlar. İçinde 10 fitil vardır."/>
+        <text name="rms_plugkit_action" text="Fitil tak"/>
+        <text name="rms_plugkit_working" text="Onarılıyor..."/>
+        <text name="rms_plugkit_left" text="Kalan fitil: %d"/>
+        <text name="rms_plugkit_no_hole" text="Bu lastik delik değil."/>
+        <text name="rms_plugkit_lost" text="Bu lastik onarılamaz. Değiştirilmelidir."/>
+        <text name="rms_plugkit_empty" text="Bu kitte fitil kalmadı."/>
+        <text name="rms_compressor_name" text="Kompresör 200 l"/>
+        <text name="rms_compressor_function" text="Bu kompresör, araçlarınızın ve ekipmanlarınızın lastiklerini şişirmek ve radyatörlerini temizlemek için şişirme kitine ve hava üfleyiciye hava sağlar."/>
+        <text name="rms_compressor_pressure" text="Tank basıncı"/>
+        <text name="rms_tyre_cause_pressure" text="Çok düşük basınç nedeniyle aşınma"/>
+        <text name="rms_tyre_legend_air" text="Yeşil bölge: tarla ve yol basınçları"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mekanik gösterge paneli"/>
         <text name="rms_page_section_active" text="Makine parkı"/>

@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Peniup Udara Bertekanan"/>
         <text name="rms_blower_no_vehicle" text="Tidak ada mesin di depan peniup"/>
-        <text name="rms_blower_function" text="Meniup debu dari radiator dan filter udara"/>
+        <text name="rms_blower_function" text="Meniup debu dari radiator dan filter udara. Alat ini harus disambungkan ke traktor atau kompresor."/>
         <text name="rms_blower_action" text="Bersihkan radiator dan filter udara."/>
         <text name="rms_blower_action_radiator" text="Bersihkan radiator."/>
         <text name="rms_blower_action_air_filter" text="Bersihkan filter udara."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: cepat aus, mesin ini banyak melaju di jalan."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: cepat aus, roda ini sering selip."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: cepat aus, bebannya melebihi yang diizinkan ukurannya."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: tekanan ladang. Pompa sampai %s bar sebelum turun ke jalan."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, seharusnya %s bar. Pompa ban."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, seharusnya %s bar. Setel tekanan di bengkel."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, seharusnya %s bar. Buang sedikit angin."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, seharusnya %s bar. Setel tekanan dari kabin."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: telapak ban berlubang dan ban kehilangan angin. Perbaiki ban."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: telapak ban berlubang dan ban kempis. Perbaiki sebelum melaju."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: ban kempis. Pompa sebelum melaju."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: ban robek dan harus diganti."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: ban pernah melaju kempis dan harus diganti."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: ban bocor dan terlalu tua untuk diperbaiki. Ganti ban."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: perbaikan sementara. Perbaiki ban di bengkel."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: cepat aus, tekanannya terlalu rendah untuk jalan."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: beban terlalu berat. Jangan melebihi %s atau kurangi beban."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: beban terlalu berat. Kurangi beban."/>
         <text name="rms_footcheck_radiator" text="Radiator"/>
         <text name="rms_footcheck_air_filter" text="Filter Udara"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Tidak ada yang aneh"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Poros %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Kondisi baik"/>
-        <text name="rms_tyre_hours_left" text="sisa sekitar %d jam"/>
-        <text name="rms_tyre_hours_last" text="sisa kurang dari satu jam"/>
-        <text name="rms_tyre_cause_road" text="aus terutama karena jalan"/>
-        <text name="rms_tyre_cause_slip" text="aus terutama karena selip"/>
-        <text name="rms_tyre_cause_load" text="aus terutama karena muatan"/>
-        <text name="rms_tyre_cause_age" text="karet terlalu tua"/>
-        <text name="rms_tyre_cause_hours" text="keausan normal"/>
-        <text name="rms_tyre_effect_none" text="Mencengkeram seperti baru."/>
-        <text name="rms_tyre_effect_due" text="Masih mencengkeram, tapi tidak lama lagi."/>
+        <text name="rms_tyre_hours_left" text="Sisa sekitar %d jam"/>
+        <text name="rms_tyre_hours_last" text="Sisa kurang dari satu jam"/>
+        <text name="rms_tyre_cause_road" text="Aus karena jalan"/>
+        <text name="rms_tyre_cause_slip" text="Aus karena selip"/>
+        <text name="rms_tyre_cause_load" text="Aus karena kelebihan beban"/>
+        <text name="rms_tyre_cause_age" text="Karet terlalu tua"/>
+        <text name="rms_tyre_cause_hours" text="Keausan normal"/>
+        <text name="rms_tyre_effect_none" text="Cengkeraman optimal."/>
+        <text name="rms_tyre_effect_due" text="Cengkeraman akan segera berkurang."/>
         <text name="rms_tyre_effect_less" text="Cengkeraman di ladang berkurang."/>
-        <text name="rms_tyre_effect_half" text="Di ladang cengkeraman tinggal separuh."/>
+        <text name="rms_tyre_effect_half" text="Cengkeraman di ladang tinggal separuh."/>
         <text name="rms_tyre_effect_cracked" text="Karet retak karena usia."/>
         <text name="rms_tyre_legend" text="Garis putih: tinggi penggantian"/>
         <text name="rms_tyre_side_left" text="Kiri"/>
         <text name="rms_tyre_side_right" text="Kanan"/>
-        <text name="rms_tyre_refit_note" text="Hijau: kembang baru. Ban pada satu poros diganti bersamaan."/>
-        <text name="rms_tyre_refit_gain" text="Kembang baru mengembalikan cengkeraman di ladang, dan harga jual mesin naik."/>
         <text name="rms_tyre_refit_action" text="Ganti ban"/>
         <text name="rms_tyre_order_all" text="Semua poros"/>
+        <text name="rms_tyre_job_new" text="Baru"/>
+        <text name="rms_tyre_job_used" text="Bekas"/>
+        <text name="rms_tyre_job_repair" text="Perbaikan"/>
+        <text name="rms_tyre_job_pressure" text="Tekanan"/>
+        <text name="rms_tyre_job_wear" text="Keausan"/>
+        <text name="rms_tyre_job_age" text="Usia: %s"/>
+        <text name="rms_tyre_year" text="%d tahun"/>
+        <text name="rms_tyre_years_few" text="%d tahun"/>
+        <text name="rms_tyre_years" text="%d tahun"/>
+        <text name="rms_tyre_job_delta" text="%s dibanding baru"/>
+        <text name="rms_tyre_job_repair_same" text="Tanpa penggantian"/>
+        <text name="rms_tyre_job_repair_none" text="Tidak ada ban untuk diperbaiki"/>
+        <text name="rms_tyre_job_minutes" text="%d mnt per ban"/>
+        <text name="rms_tyre_job_repair_first" text="Perbaiki ban lebih dulu"/>
+        <text name="rms_tyre_job_pressure_right" text="Tekanan sudah benar"/>
+        <text name="rms_tyre_job_lost" text="Ban harus diganti"/>
+        <text name="rms_tyre_job_pressure_cab" text="Diatur dari kabin"/>
+        <text name="rms_tyre_order_result" text="Hijau: kondisi setelah pengerjaan."/>
+        <text name="rms_tyre_order_lost" text="Ban yang robek atau pernah melaju kempis harus diganti."/>
+        <text name="rms_tyre_quote_used" text="Bekas: keausan %d%%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Bekas, poros %d: keausan %d%%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Lubang pada telapak ban"/>
+        <text name="rms_tyre_quote_pressure" text="Penyetelan tekanan"/>
+        <text name="rms_tyre_quote_check" text="Pemeriksaan dan penyetelan tekanan ban"/>
+        <text name="rms_tyre_quote_leaking" text="Ban bocor: diperbaiki terpisah"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Benar"/>
+        <text name="rms_tyre_air_field" text="Ladang"/>
+        <text name="rms_tyre_air_low" text="Terlalu rendah"/>
+        <text name="rms_tyre_air_high" text="Terlalu tinggi"/>
+        <text name="rms_tyre_air_overloaded" text="Kelebihan beban"/>
+        <text name="rms_tyre_air_leak" text="Bocor"/>
+        <text name="rms_tyre_air_flat" text="Kempis"/>
+        <text name="rms_tyre_air_road" text="Jalan: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Ladang: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Ladang: %s sampai %s bar"/>
+        <text name="rms_tyre_air_repair" text="Perbaiki dengan tambalan sumbat atau di bengkel"/>
+        <text name="rms_tyre_air_replace" text="Ganti di bengkel"/>
+        <text name="rms_tyre_air_allowed_speed" text="Kecepatan maksimum: %s"/>
+        <text name="rms_tyre_air_unload" text="Kurangi beban."/>
+        <text name="rms_tyre_air_effect_field" text="Pompa ban sebelum turun ke jalan."/>
+        <text name="rms_tyre_air_effect_low" text="Ban yang kurang angin lebih cepat aus."/>
+        <text name="rms_tyre_air_effect_high" text="Ban yang terlalu keras kurang mencengkeram di ladang."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Beban terlalu berat untuk melaju kencang."/>
+        <text name="rms_tyre_air_effect_workshop" text="Tekanan ini hanya bisa disetel di bengkel."/>
+        <text name="rms_tyre_air_effect_leak" text="Ban bocor dan kehilangan angin."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Ban bocor dan terlalu tua untuk diperbaiki."/>
+        <text name="rms_tyre_air_effect_cut" text="Ban robek dan harus diganti."/>
+        <text name="rms_tyre_air_effect_flat" text="Pompa ban sebelum melaju."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Jangan melaju dengan ban kempis."/>
+        <text name="rms_tyre_air_effect_ruined" text="Ban pernah melaju kempis dan harus diganti."/>
+        <text name="rms_tyre_air_effect_plug" text="Perbaikan sementara. Perbaiki ban di bengkel."/>
+        <text name="rms_inflator_name" text="Set pompa ban"/>
+        <text name="rms_inflator_function" text="Dengan set ini, Anda dapat memeriksa dan menyetel tekanan ban. Set ini harus disambungkan ke traktor atau kompresor."/>
+        <text name="rms_inflator_inflate" text="Pompa"/>
+        <text name="rms_inflator_deflate" text="Kempiskan"/>
+        <text name="rms_inflator_inflating" text="Sedang memompa..."/>
+        <text name="rms_inflator_deflating" text="Sedang mengempiskan..."/>
+        <text name="rms_inflator_time_left" text="Sisa waktu: %s"/>
+        <text name="rms_hose_plug" text="Sambungkan selang"/>
+        <text name="rms_hose_unplug" text="Lepas selang"/>
+        <text name="rms_hose_missing" text="Sambungkan dulu selang ke konektor angin merah pada traktor atau ke kompresor."/>
+        <text name="rms_hose_engine_off" text="Mesin traktor mati. Nyalakan untuk memasok angin."/>
+        <text name="rms_inflator_minutes" text="%d mnt %d dtk"/>
+        <text name="rms_inflator_seconds" text="%d dtk"/>
+        <text name="rms_inflator_limit" text="Set ini tidak dapat melebihi %s bar. Setel tekanan di bengkel."/>
+        <text name="rms_inflator_lost" text="Ban ini harus diganti."/>
+        <text name="rms_inflator_cab" text="Tekanan ban ini disetel dari kabin."/>
+        <text name="rms_hose_reach" text="Selang angin menahan Anda untuk pergi lebih jauh. Terlepas dalam %.1f m!"/>
+        <text name="rms_plugkit_name" text="Set tambal ban sumbat"/>
+        <text name="rms_plugkit_function" text="Set ini memperbaiki ban bocor tanpa melepas roda. Berisi 10 sumbat."/>
+        <text name="rms_plugkit_action" text="Pasang sumbat"/>
+        <text name="rms_plugkit_working" text="Sedang memperbaiki..."/>
+        <text name="rms_plugkit_left" text="Sisa sumbat: %d"/>
+        <text name="rms_plugkit_no_hole" text="Ban ini tidak bocor."/>
+        <text name="rms_plugkit_lost" text="Ban ini tidak dapat diperbaiki. Ban harus diganti."/>
+        <text name="rms_plugkit_empty" text="Set ini tidak punya sumbat lagi."/>
+        <text name="rms_compressor_name" text="Kompresor 200 l"/>
+        <text name="rms_compressor_function" text="Kompresor ini memasok angin ke set pompa ban dan peniup udara untuk memompa ban dan membersihkan radiator kendaraan dan peralatan Anda."/>
+        <text name="rms_compressor_pressure" text="Tekanan tangki"/>
+        <text name="rms_tyre_cause_pressure" text="Aus karena tekanan terlalu rendah"/>
+        <text name="rms_tyre_legend_air" text="Zona hijau: tekanan ladang dan jalan"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Dasbor Mekanis"/>
         <text name="rms_page_section_active" text="Armada peralatan"/>

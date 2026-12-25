@@ -1,0 +1,1247 @@
+-- Copyright © 2026 Squallqt. All rights reserved.
+
+---Air of the tyres of a vehicle: the pressure each needs and has, its leaks, and the squash, wear and grip that pressure gives
+RMS_TyreAir = {}
+
+RMS_TyreAir.LEAK = { TREAD = 1, STUBBLE = 2, STONE = 3 }
+RMS_TyreAir.LOAD_SOURCE = { GUESS = 0, OTHER_TOOLS = 1, DRIVING = 2, STANDING = 3 }
+
+local modDirectory = g_currentModDirectory
+
+local LEAK, SOURCE = RMS_TyreAir.LEAK, RMS_TyreAir.LOAD_SOURCE
+local MS_PER_DAY, MS_PER_HOUR, MS_PER_SECOND, SECONDS_PER_HOUR = 86400000, 3600000, 1000, 3600
+local KMH_PER_METER_MS = 3600
+local HUB_STEP = 0.001 -- m
+local REF_LOAD_STEP = 0.01 -- share
+local SENT_PRESSURE_STEP = 0.1 -- bar
+local GROUND_READ = 0.2 -- m
+local PAIR_GAP = 0.15 -- m, how far from facing each other two wheels of an axle still stand
+local MIN_WHEELBASE = 1 -- m
+local LIFT_GAP = 0.05 -- share of its travel under which the game takes a lift as arrived
+local AXLE_SWING = 2 -- times the lean its tyres give a vehicle, how far its front axle may swing
+local TOOL_CARRIERS = { TRACTOR = true, TELEHANDLER = true, WHEEL_LOADER = true, LOADER_COMPACT = true }
+local LOAD_BITS, LOAD_UNITS = 16, 1000 -- kg
+local PRESSURE_BITS, PRESSURE_UNITS = 11, 100 -- hundredths of a bar
+local SHOWN_BITS, SHOWN_UNITS = 7, 10 -- tenths of a bar
+local RADIUS_BITS, RADIUS_UNITS = 12, 1000 -- mm
+local DAY_TIME_BITS = 27 -- ms
+
+---Tells whether a tyre loses its air through a hole
+-- @param table tyre tyre
+-- @return boolean isSlow true for a hole that empties it overnight, false for a cut or none
+local function getIsSlowLeak(tyre)
+    return tyre.leak == LEAK.TREAD or tyre.leak == LEAK.STUBBLE
+end
+
+---Returns how fast a hole empties the tyre it is made in: overnight, no slower than at the lowest pressure of fields, or for a cut at the flow
+-- of an open valve
+-- @param table tyre tyre, at its pressure of the moment
+-- @return float rate pressure lost in an hour of the game (bar)
+local function getLeakRate(tyre)
+    if getIsSlowLeak(tyre) then
+        return math.max(tyre.pressure, tyre.fieldPressures[1]) / RMS_Config.TYRES.PUNCTURE.SLOW_LEAK_HOURS
+    end
+    return RMS_TyrePressure.getRate(tyre.volume, RMS_TyrePressure.getPurgeFlow(tyre.volume)) * SECONDS_PER_HOUR
+end
+
+---Tells whether a tyre lacks the air Variable Tire Pressure gives it, its wheel then standing apart from this mod
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return boolean isShort true from the start of a leak until its air is back, never on a wheel this mod does not set
+local function getIsShort(part, tyre)
+    return part.leakRadius ~= nil and tyre.leakPressure ~= nil
+end
+
+---Returns the axle whose pressure Variable Tire Pressure sets for a wheel
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @return string? axle front or rear, nil for a wheel it does not set
+local function getCabAxle(vehicle, part)
+    local spec = vehicle.spec_variableTirePressure
+    local groups = spec ~= nil and spec.isConfigEnabled and spec._vtpTractorGroups or nil
+    if groups == nil then
+        return nil
+    end
+    if part.cabGroups ~= groups then
+        part.cabGroups, part.cabAxle = groups, nil
+        for _, axle in ipairs({ "front", "rear" }) do
+            for _, item in ipairs(groups[axle].wheelPhys) do
+                if item.physics == part.wheels[1].wheel.physics and (spec.vtpAxleScope or "all") ~= (axle == "front" and "rear" or "front") then
+                    part.cabAxle = axle
+                end
+            end
+        end
+    end
+    return part.cabAxle
+end
+
+---Returns the pressure Variable Tire Pressure gives the tyres of a wheel
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @return float? pressure pressure (bar), nil for a wheel it does not set
+local function getCabPressure(vehicle, part)
+    local axle = getCabAxle(vehicle, part)
+    if axle == nil then
+        return nil
+    end
+    return axle == "front" and vehicle:vtpGetDashboardPressureBarFront() or vehicle:vtpGetDashboardPressureBarRear()
+end
+
+---Tells whether the pressure of a tyre is set from the cab
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @return boolean isSet true with Variable Tire Pressure on its wheel
+function RMS_TyreAir.getIsSetFromCab(vehicle, part)
+    return getCabAxle(vehicle, part) ~= nil
+end
+
+---Returns the pressure of a tyre whose load on roads is still to be known: the one of roads, less the air it lost
+-- @param table tyre tyre
+-- @return float? pressure pressure (bar), nil until its wheel is weighed for the first time
+local function getUnsetPressure(tyre)
+    return tyre.roadPressure ~= nil and math.max(tyre.roadPressure - (tyre.lostPressure or 0), 0) or nil
+end
+
+---Returns the pressure of a tyre
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return float? pressure pressure (bar), nil until its wheel is weighed for the first time
+function RMS_TyreAir.getPressure(vehicle, part, tyre)
+    local cabPressure = not getIsShort(part, tyre) and getCabPressure(vehicle, part) or nil
+    if cabPressure ~= nil or tyre.leak == nil or tyre.pressure == nil then
+        return cabPressure or tyre.pressure or getUnsetPressure(tyre)
+    end
+    return math.max(tyre.pressure - tyre.leakRate * math.max(RMS_Thermal.getWorldTimeMS() - tyre.leakStart, 0) / MS_PER_HOUR, 0)
+end
+
+---Gives a tyre its pressure of the moment, its leak going on from there
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @param float change pressure added (bar)
+local function rebase(vehicle, part, tyre, change)
+    tyre.pressure, tyre.lostPressure = math.max(RMS_TyreAir.getPressure(vehicle, part, tyre) + change, 0), nil
+    tyre.leakStart = tyre.leak ~= nil and RMS_Thermal.getWorldTimeMS() or nil
+end
+
+---Returns the load the tyres of a wheel carry together, those without air left out
+-- @param table part tyre part of RMS_TyreWear
+-- @param float speed speed (km/h)
+-- @param function getPressure called with a tyre, returns its pressure (bar)
+-- @return float load load (t)
+local function getCarriedLoad(part, speed, getPressure)
+    local load, count = 0, 0
+    for _, tyre in ipairs(part.tyres) do
+        local pressure = getPressure(tyre)
+        if pressure > 0 then
+            load, count = load + RMS_TyrePressure.getLoad(tyre.loadTable, pressure, speed), count + 1
+        end
+    end
+    return count > 1 and load * RMS_Config.TYRES.PRESSURE.DUAL_LOAD_SHARE or load
+end
+
+---Tells whether the loads of a wheel are known, at rest and on roads
+-- @param table part tyre part of RMS_TyreWear
+-- @return boolean isWeighed false until it is weighed for the first time
+local function getIsWeighed(part)
+    return part.restLoad ~= nil and part.refLoad ~= nil
+end
+
+---Returns the load a tyre is rated for under its wheel, twin tyres sharing it by what each may carry
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @param float? load load of the wheel (t), the heaviest on roads when nil
+-- @return float load load (t)
+local function getRatedLoad(part, tyre, load)
+    local share = tyre.loadTable.top / part.allowedLoad
+    return (load or part.refLoad) * share / (#part.tyres > 1 and RMS_Config.TYRES.PRESSURE.DUAL_LOAD_SHARE or 1)
+end
+
+---Returns the speed a tyre is rated for on roads
+-- @param table vehicle vehicle
+-- @param table tyre tyre
+-- @return float speed speed (km/h)
+local function getRoadSpeed(vehicle, tyre)
+    local C = RMS_Config.TYRES.PRESSURE
+    local speed = vehicle.spec_rmsTyreWear.topSpeed or tyre.isTruckTyre and C.TRUCK_SPEED or C.TOWED_SPEED
+    return math.min(speed, RMS_TyrePressure.getTopSpeed(tyre.loadTable))
+end
+
+---Works out the pressures the load of a wheel calls for, a tyre never weighed on roads before then having the one of roads
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+local function updateRightPressures(vehicle, part)
+    local C = RMS_Config.TYRES.PRESSURE
+    for _, tyre in ipairs(part.tyres) do
+        local load, speed = getRatedLoad(part, tyre), getRoadSpeed(vehicle, tyre)
+        tyre.roadPressure = RMS_TyrePressure.getPressure(tyre.loadTable, load, speed)
+        tyre.fieldPressures = {}
+        for index, fieldSpeed in ipairs(C.FIELD_SPEEDS) do
+            tyre.fieldPressures[index] = math.min(math.max(RMS_TyrePressure.getPressure(tyre.loadTable, load, fieldSpeed), C.FIELD_MIN),
+                tyre.roadPressure)
+        end
+        if part.loadSource > SOURCE.GUESS and tyre.pressure == nil then
+            tyre.pressure, tyre.lostPressure = getUnsetPressure(tyre), nil
+        end
+    end
+end
+
+---Returns the pressure factors of the wear of a wheel: its load against its tyres at their highest pressure, and its load against the
+-- pressure they have
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param float speed speed of the vehicle (km/h)
+-- @return float overload load over the one allowed at this speed
+-- @return float lack load the right pressure carries over the one of the pressure they have
+function RMS_TyreAir.getWearRatios(vehicle, part, speed)
+    if not getIsWeighed(part) then
+        return 1, 1
+    end
+    if vehicle.spec_rmsTyreWear.topSpeed ~= nil then
+        speed = math.min(speed, getRoadSpeed(vehicle, part.tyres[1]))
+    end
+    local highest = getCarriedLoad(part, speed, function(tyre)
+        return tyre.loadTable.pressures[#tyre.loadTable.pressures]
+    end)
+    local needed = getCarriedLoad(part, speed, function(tyre)
+        return RMS_TyrePressure.getPressure(tyre.loadTable, getRatedLoad(part, tyre), speed)
+    end)
+    local carried = getCarriedLoad(part, speed, function(tyre)
+        return RMS_TyreAir.getPressure(vehicle, part, tyre)
+    end)
+    -- a wheel without any air is lost as soon as it rolls
+    return part.restLoad / highest, carried > 0 and needed / carried * part.restLoad / math.max(part.refLoad, part.restLoad) or 1
+end
+
+---Returns how the pressure of the tyres of a wheel changes its grip in a field
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @return float share grip over the one at the pressure of roads
+function RMS_TyreAir.getGripShare(vehicle, part)
+    local C = RMS_Config.TYRES.PRESSURE.TRACTION
+    ---Returns the pull of a tractor at a pressure
+    -- @param float pressure pressure (bar)
+    -- @return float pull pull (kN)
+    local function getPull(pressure)
+        return C.limit - C.slope * math.clamp(pressure, C.low, C.high)
+    end
+    if not getIsWeighed(part) then
+        return 1
+    end
+    local share = 0
+    for _, tyre in ipairs(part.tyres) do
+        share = share + getPull(RMS_TyreAir.getPressure(vehicle, part, tyre)) / getPull(tyre.roadPressure) / #part.tyres
+    end
+    return share
+end
+
+---Returns the height the air of a wheel gives its hub once its load presses it
+-- @param table part tyre part of RMS_TyreWear
+-- @return float radius height (m)
+local function getHubRadius(part)
+    return part.wheels[1].wheel.physics.radius - part.drop
+end
+
+---Returns the lowest radius the air of a wheel leaves it: its rim laid on the folded tyre, by its lower edge once it leans
+-- @param table part tyre part of RMS_TyreWear
+-- @return float radius radius (m), the one of the wheel for a sidewall too low to fold
+local function getFlatRadius(part)
+    local C, physics = RMS_Config.TYRES.SQUASH, part.wheels[1].wheel.physics
+    local radius = 0
+    for _, tyre in ipairs(part.tyres) do
+        local _, axleY = localDirectionToWorld(tyre.visualPart.node, 1, 0, 0)
+        local slope = math.abs(axleY) / math.max(math.sqrt(1 - axleY * axleY), 0.2)
+        local lug = (1 - RMS_TyreWear.getTreadLost(part)) * tyre.shape.height
+        radius = math.max(radius, tyre.shape.rim + C.flange + C.fold + lug + C.halfRim * tyre.visualWheel.width * slope
+            + tyre.visualPart.initialDeformation)
+    end
+    return math.min(radius, physics.radiusOriginal)
+end
+
+---Returns how much lower the lack of air of its tyres puts a wheel
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param function getPressure called with a tyre, returns its pressure (bar)
+-- @param function getRightPressure called with a tyre, returns the pressure it stands whole at (bar)
+-- @return float drop drop (m), infinite without any air
+local function getDrop(vehicle, part, getPressure, getRightPressure)
+    local speed = getRoadSpeed(vehicle, part.tyres[1])
+    local carried = getCarriedLoad(part, speed, getPressure)
+    if carried <= 0 then
+        return math.huge
+    end
+    local tyre = part.tyres[1]
+    local sidewall = tyre.visualWheel.radius - tyre.shape.rim
+    return math.max(RMS_Config.TYRES.SQUASH.share * sidewall * part.restLoad * (1 / carried - 1 / getCarriedLoad(part, speed, getRightPressure)), 0)
+end
+
+---Returns the radius Variable Tire Pressure leaves a wheel once its tyre lacks air, going back to its own as the air does
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @return float radius radius (m)
+-- @return float lost share of its air the most empty tyre lacks
+local function getCabTarget(vehicle, part)
+    local lost, gained = 0, 1
+    for _, tyre in ipairs(part.tyres) do
+        if getIsShort(part, tyre) then
+            local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
+            local first, whole = tyre.refillStart or pressure, getCabPressure(vehicle, part) or tyre.leakPressure
+            local share = tyre.refillStart == nil and 0 or first < whole and math.clamp((pressure - first) / (whole - first), 0, 1) or 1
+            gained = math.min(gained, share)
+            lost = math.max(lost, (1 - math.min(first / tyre.leakPressure, 1)) * (1 - share))
+        end
+    end
+    -- the wheel comes down from where its first leak left it, whatever the cab sets since
+    local drop = getDrop(vehicle, part, function(tyre)
+        local share = getIsShort(part, tyre) and RMS_TyreAir.getPressure(vehicle, part, tyre) / tyre.leakPressure or 1
+        return part.heldPressure * math.min(share, 1)
+    end, function()
+        return part.heldPressure
+    end)
+    local held = math.max(part.leakRadius - drop, getFlatRadius(part))
+    return held + (part.wheels[1].wheel.physics.radius - held) * gained, lost
+end
+
+---Returns the height the air of its tyres is to give the hub of a wheel, no higher than its radius
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @return float radius height (m)
+-- @return float lost share of the air its drawing follows, 0 on a wheel Variable Tire Pressure does not set
+local function getTargetRadius(vehicle, part)
+    local radius = part.wheels[1].wheel.physics.radius
+    if part.leakRadius ~= nil then
+        return getCabTarget(vehicle, part)
+    elseif getCabAxle(vehicle, part) ~= nil then
+        return math.max(radius, getFlatRadius(part)), 0
+    elseif not getIsWeighed(part) then
+        return radius, 0
+    end
+    local drop = getDrop(vehicle, part, function(tyre)
+        return RMS_TyreAir.getPressure(vehicle, part, tyre)
+    end, function(tyre)
+        return tyre.roadPressure
+    end)
+    return drop < HUB_STEP and radius or math.max(radius - drop, getFlatRadius(part)), 0
+end
+
+---Returns the joint of the front axle the game blocks under a front loader, on the server
+-- @param table vehicle vehicle
+-- @return table? joint component joint, nil on a front axle that swings
+function RMS_TyreAir.getBlockedAxle(vehicle)
+    local spec = vehicle.spec_frontloaderAttacher
+    if not vehicle.isServer or spec == nil or spec.rotLimit == nil then
+        return nil
+    end
+    for _, implement in ipairs(vehicle:getAttachedImplements()) do
+        if vehicle:getAttacherJointByJointDescIndex(implement.jointDescIndex).jointType == AttacherJoints.JOINTTYPE_ATTACHABLEFRONTLOADER then
+            return vehicle.componentJoints[spec.frontAxisJoint]
+        end
+    end
+    return nil
+end
+
+---Lets the front axle the game blocks under a front loader swing as its tyres make a vehicle lean, on the server
+-- @param table vehicle vehicle
+function RMS_TyreAir.freeAxle(vehicle)
+    local joint = RMS_TyreAir.getBlockedAxle(vehicle)
+    if joint == nil then
+        return
+    end
+    local lean = 0
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        if part.partner ~= nil and part.side > 0 then
+            lean = math.max(lean, math.atan(math.abs(part.drop - part.partner.drop) / (part.side - part.partner.side)))
+        end
+    end
+    for axis = 1, 3 do
+        local limit = math.min(lean * AXLE_SWING, vehicle.spec_frontloaderAttacher.rotLimit[axis])
+        vehicle:setComponentJointRotLimit(joint, axis, -limit, limit)
+    end
+end
+
+---Has the hub of a wheel come down by the air it lacks and gives its tyres the squash that goes with it, but the part the game or Variable Tire
+-- Pressure draws
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param float drop height it comes down by once its load presses it (m), negative to stand over the radius Variable Tire Pressure sets
+-- @param float lost share of the air the drawing follows
+local function setDrop(vehicle, part, drop, lost)
+    if drop ~= part.drop then
+        part.drop = drop
+        vehicle:raiseActive()
+        if vehicle.isServer and vehicle.isAddedToPhysics then
+            vehicle:wakeUp()
+            RMS_TyreAir.freeAxle(vehicle)
+        end
+    end
+    local radius, radiusOriginal = getHubRadius(part), part.wheels[1].wheel.physics.radiusOriginal
+    local whole = part.leakRadius or getCabAxle(vehicle, part) == nil and radiusOriginal or radius
+    RMS_TyreLook.squash(part, whole - radius, radiusOriginal - radius, lost)
+end
+
+---Tells that a tyre has its air back, its wheel going back to Variable Tire Pressure once all its tyres have theirs
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+local function endShortage(part, tyre)
+    tyre.leakPressure, tyre.refillStart = nil, nil
+    for _, other in ipairs(part.tyres) do
+        if getIsShort(part, other) then
+            return
+        end
+    end
+    part.leakRadius, part.heldPressure = nil, nil
+end
+
+---Follows the air of the wheels of a vehicle while it moves, each coming down or up at the pace of its tyres
+local Follower = {}
+local Follower_mt = { __index = Follower }
+
+---Loads the noise of the air a tyre loses, where it stands
+-- @param table vehicle vehicle
+-- @param table tyre leaking tyre
+-- @return table sample sample
+local function loadLeakSample(vehicle, tyre)
+    local soundsFile = loadXMLFile("rmsSounds", modDirectory .. "sounds/rms_sounds.xml")
+    local source = g_soundManager:loadSampleFromXML(soundsFile, "sounds", getIsSlowLeak(tyre) and "tyreLeak" or "tyreCut", modDirectory,
+        vehicle.components, 0, AudioGroup.VEHICLE, vehicle.i3dMappings)
+    delete(soundsFile)
+    local sample = g_soundManager:cloneSample(source, tyre.visualPart.node)
+    g_soundManager:deleteSample(source)
+    return sample
+end
+
+---Makes the leaks of a wheel heard while they last
+-- @param table part tyre part of RMS_TyreWear
+-- @return boolean isLeaking false once its tyres with a hole are empty
+function Follower:followLeaks(part)
+    local isLeaking = false
+    for _, tyre in ipairs(part.tyres) do
+        local isHeard = tyre.leak ~= nil and RMS_TyreAir.getPressure(self.vehicle, part, tyre) > 0
+        if isHeard and self.vehicle.isClient and self.samples[tyre] == nil then
+            self.samples[tyre] = loadLeakSample(self.vehicle, tyre)
+            g_soundManager:playSample(self.samples[tyre])
+        elseif not isHeard and self.samples[tyre] ~= nil then
+            g_soundManager:deleteSample(self.samples[tyre])
+            self.samples[tyre] = nil
+        end
+        isLeaking = isLeaking or isHeard
+    end
+    return isLeaking
+end
+
+---
+function Follower:update(dt)
+    local reach = RMS_Config.TYRES.SQUASH.speed * dt / MS_PER_SECOND
+    for part in pairs(self.parts) do
+        local target, lost = getTargetRadius(self.vehicle, part)
+        local gap = getHubRadius(part) - target
+        local isStep = math.abs(gap) >= HUB_STEP
+        setDrop(self.vehicle, part, part.drop + (isStep and math.clamp(gap, -reach, reach) or 0), lost)
+        if not self:followLeaks(part) and not isStep then
+            self.parts[part] = nil
+        end
+    end
+    if next(self.parts) == nil then
+        RMS_TyreAir.release(self.vehicle)
+    end
+end
+
+---Follows the air of a wheel from now on, until it is settled
+-- @param table vehicle vehicle
+-- @param table? part tyre part of RMS_TyreWear, every one of the vehicle when nil
+function RMS_TyreAir.follow(vehicle, part)
+    local spec = vehicle.spec_rmsTyreWear
+    if spec.airFollower == nil then
+        spec.airFollower = setmetatable({ vehicle = vehicle, parts = {}, samples = {} }, Follower_mt)
+        g_currentMission:addUpdateable(spec.airFollower)
+    end
+    if part ~= nil then
+        spec.airFollower.parts[part] = true
+        return
+    end
+    for _, other in ipairs(spec.parts) do
+        spec.airFollower.parts[other] = other.hasAir or nil
+    end
+end
+
+---Leaves the air of a vehicle as it is
+-- @param table vehicle vehicle
+function RMS_TyreAir.release(vehicle)
+    local spec = vehicle.spec_rmsTyreWear
+    if spec.airFollower ~= nil then
+        g_currentMission:removeUpdateable(spec.airFollower)
+        g_soundManager:deleteSamples(spec.airFollower.samples)
+        spec.airFollower = nil
+    end
+end
+
+---Puts the wheels of a vehicle at the height of their air at once
+-- @param table vehicle vehicle
+function RMS_TyreAir.settle(vehicle)
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        if part.hasAir then
+            local physics = part.wheels[1].wheel.physics
+            local radius, lost = getTargetRadius(vehicle, part)
+            setDrop(vehicle, part, physics.radius - radius, lost)
+            physics.rmsSquash = part.drop
+        end
+    end
+end
+
+---Follows the air of a vehicle, or gives its wheels back to the game once it is left out
+-- @param table vehicle vehicle
+-- @param boolean isFollowed false for a vehicle left out
+function RMS_TyreAir.refresh(vehicle, isFollowed)
+    local spec = vehicle.spec_rmsTyreWear
+    if isFollowed and spec.hasAir then
+        RMS_TyreAir.follow(vehicle)
+    else
+        RMS_TyreAir.release(vehicle)
+    end
+    for _, part in ipairs(spec.isAirFollowed ~= isFollowed and spec.parts or {}) do
+        if part.hasAir then
+            if not isFollowed then
+                setDrop(vehicle, part, 0, 0)
+                -- the radius a leak still open started from is kept
+                RMS_TyreLook.squash(part, 0, 0, 0)
+            end
+            -- the grip Variable Tire Pressure adds comes and goes with the following
+            part.wheels[1].wheel.physics.isFrictionDirty = true
+        end
+    end
+    spec.isAirFollowed = isFollowed
+end
+
+---Lets Variable Tire Pressure set the radius of the wheels of a vehicle, their hub never under a flat tyre, those short of air standing apart
+function RMS_TyreAir.applyCabRadius(vehicle, superFunc, ...)
+    local spec, radiuses = vehicle.spec_rmsTyreWear, {}
+    for _, part in ipairs(spec.parts) do
+        radiuses[part] = part.leakRadius ~= nil and getHubRadius(part) or nil
+    end
+    superFunc(vehicle, ...)
+    if not RMS_TyreWear.getIsFollowed(vehicle) then
+        return
+    end
+    for _, part in ipairs(spec.parts) do
+        if part.hasAir and getCabAxle(vehicle, part) ~= nil then
+            local physics = part.wheels[1].wheel.physics
+            local drop = physics.radius - (radiuses[part] or getTargetRadius(vehicle, part))
+            physics.rmsSquash, part.drop = physics.rmsSquash + drop - part.drop, drop
+        end
+    end
+end
+
+---Adds air to a tyre or lets some out, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @param float change pressure added (bar), negative to let air out
+function RMS_TyreAir.addAir(vehicle, part, tyre, change)
+    local isShort = getIsShort(part, tyre)
+    if isShort then
+        tyre.refillStart = tyre.refillStart or RMS_TyreAir.getPressure(vehicle, part, tyre)
+    end
+    rebase(vehicle, part, tyre, change)
+    if isShort and tyre.pressure >= (getCabPressure(vehicle, part) or tyre.leakPressure) then
+        endShortage(part, tyre)
+    end
+    RMS_TyreAir.shareStep(vehicle, part, tyre)
+end
+
+---Moves the air of a tyre as the server does, on a client, no further than the step the server sends next
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @param float change pressure added (bar), negative to let air out
+function RMS_TyreAir.foreseeAir(vehicle, part, tyre, change)
+    local foreseen = tyre.foreseen or 0
+    tyre.foreseen = math.clamp(foreseen + change, -SENT_PRESSURE_STEP, SENT_PRESSURE_STEP)
+    rebase(vehicle, part, tyre, tyre.foreseen - foreseen)
+    RMS_TyreAir.follow(vehicle, part)
+end
+
+---Sends the pressure of a tyre once it moved by a step, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+function RMS_TyreAir.shareStep(vehicle, part, tyre)
+    local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
+    RMS_TyreAir.follow(vehicle, part)
+    if tyre.sentPressure == nil or math.abs(pressure - tyre.sentPressure) >= SENT_PRESSURE_STEP then
+        RMS_TyreWear.share(vehicle)
+    end
+end
+
+---Has a leaking wheel stand on its own air, apart from Variable Tire Pressure, until its tyres have theirs back, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part with the hole
+local function startShortage(vehicle, part, tyre)
+    local cabPressure = getCabPressure(vehicle, part)
+    if cabPressure ~= nil then
+        if part.leakRadius == nil then
+            part.leakRadius, part.heldPressure = getHubRadius(part), cabPressure
+        end
+        tyre.leakPressure = tyre.leakPressure or tyre.pressure
+    end
+    tyre.refillStart = nil
+    RMS_TyreWear.share(vehicle)
+end
+
+---Makes a hole in a tyre, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @param integer leak RMS_TyreAir.LEAK
+function RMS_TyreAir.puncture(vehicle, part, tyre, leak)
+    rebase(vehicle, part, tyre, 0)
+    tyre.leak, tyre.leakStart, tyre.isPlugged = leak, RMS_Thermal.getWorldTimeMS(), false
+    tyre.leakRate = getLeakRate(tyre)
+    startShortage(vehicle, part, tyre)
+end
+
+---Tells whether a tyre may be repaired
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return boolean isRepairable false for a cut, a tyre driven flat, one too old, and one without a hole
+function RMS_TyreAir.getIsRepairable(vehicle, part, tyre)
+    return (getIsSlowLeak(tyre) or tyre.isPlugged) and not tyre.isRuined and not RMS_TyreWear.getIsCracked(vehicle, part)
+end
+
+---Tells whether a tyre is to be replaced for a cut or for having been driven flat, whatever its tread
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return boolean isLost true for such a tyre, and for one too old to be repaired
+function RMS_TyreAir.getIsLost(vehicle, part, tyre)
+    return tyre.isRuined or tyre.leak == LEAK.STONE or getIsSlowLeak(tyre) and RMS_TyreWear.getIsCracked(vehicle, part)
+end
+
+---Closes the hole of a tyre, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @param boolean isPlugged true for a plug, that lasts until a workshop repairs the tyre
+function RMS_TyreAir.closeHole(vehicle, part, tyre, isPlugged)
+    if tyre.leak ~= nil then
+        rebase(vehicle, part, tyre, 0)
+    end
+    tyre.leak, tyre.leakRate, tyre.leakStart, tyre.isPlugged = nil, nil, nil, isPlugged
+end
+
+---Returns the pressure of roads of a tyre fitted or checked by a workshop
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+-- @return float? pressure pressure (bar), nil while its load on roads is only guessed: it follows the right one until then
+local function getWorkshopPressure(part, tyre)
+    return part.loadSource > SOURCE.GUESS and tyre.roadPressure or nil
+end
+
+---Gives a tyre the pressure of roads, on the server
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part
+function RMS_TyreAir.setRoadPressure(part, tyre)
+    tyre.pressure, tyre.lostPressure = getWorkshopPressure(part, tyre), nil
+    endShortage(part, tyre)
+end
+
+---Has the load of roads of a wheel weighed again
+-- @param table part tyre part of RMS_TyreWear
+local function reweigh(part)
+    part.loadSource, part.roadLoad = math.min(part.loadSource, SOURCE.OTHER_TOOLS), nil
+end
+
+---Fits whole tyres on a wheel, at the pressure of roads, on the server
+-- @param table part tyre part of RMS_TyreWear
+function RMS_TyreAir.renew(part)
+    for _, tyre in ipairs(part.tyres) do
+        tyre.leak, tyre.leakRate, tyre.leakStart, tyre.isRuined, tyre.isPlugged = nil, nil, nil, false, false
+        RMS_TyreAir.setRoadPressure(part, tyre)
+    end
+    reweigh(part)
+end
+
+---Takes the air the tyres of a vehicle lose in a month, more as their rubber ages, on the server
+-- @param table vehicle vehicle
+function RMS_TyreAir.loseMonth(vehicle)
+    local spec = vehicle.spec_rmsTyreWear
+    for _, part in ipairs(spec.parts) do
+        local loss = RMS_Config.TYRES.PRESSURE.MONTHLY_LOSS * (1 + math.clamp((vehicle.age - part.fittedAge) / spec.ageLimit, 0, 1))
+        for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+            local isSetFromCab = not getIsShort(part, tyre) and getCabAxle(vehicle, part) ~= nil
+            if not isSetFromCab and tyre.pressure == nil then
+                tyre.lostPressure = (tyre.lostPressure or 0) + loss
+            elseif not isSetFromCab then
+                rebase(vehicle, part, tyre, -loss)
+            end
+        end
+    end
+end
+
+---Returns what lies under a tyre that is pierced
+-- @param table physics physics of the wheel
+-- @param table tyre tyre
+-- @param boolean isLikely false for a draw only stones make a hole of
+-- @return integer? leak RMS_TyreAir.LEAK, nil without a hole
+local function readGround(physics, tyre, isLikely)
+    local x, _, z = getWorldTranslation(tyre.visualPart.node)
+    local reach = GROUND_READ / 2
+    if FSDensityMapUtil.getStoneArea(x - reach, z - reach, x + reach, z - reach, x - reach, z + reach) ~= 0 then
+        return LEAK.STONE
+    elseif not isLikely then
+        return nil
+    end
+    local ground = FieldState.new()
+    ground:update(x, z)
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(ground.fruitTypeIndex)
+    local isStubble = fruitType ~= nil and fruitType.cutStates[ground.growthState] and ground.stubbleShredLevel == 0 and physics:getIsOnField()
+    return isStubble and LEAK.STUBBLE or LEAK.TREAD
+end
+
+---Returns how long a tyre rolls between two holes, away from stones
+-- @param table vehicle vehicle
+-- @return float hours time on its hour meter (h)
+function RMS_TyreAir.getPunctureHours(vehicle)
+    return RMS_Config.TYRES.PUNCTURE.WORK_HOURS / RMS_Utils.getWorkHours(1, vehicle.spec_rmsTyreWear.categoryName)
+end
+
+---Draws the holes the tyres of a wheel take as they roll, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param float meterHours time its roll stands for on the hour meter (h)
+function RMS_TyreAir.drawPunctures(vehicle, part, meterHours)
+    local C = RMS_Config.TYRES.PUNCTURE
+    local chance, physics = meterHours / RMS_TyreAir.getPunctureHours(vehicle), part.wheels[1].wheel.physics
+    for _, tyre in ipairs(getIsWeighed(part) and part.tyres or {}) do
+        local draw = tyre.leak == nil and not tyre.isRuined and math.random() or 1
+        if draw < chance * C.STONE_FACTOR then
+            local leak = readGround(physics, tyre, draw < chance)
+            if leak ~= nil then
+                RMS_TyreAir.puncture(vehicle, part, tyre, leak)
+            end
+        end
+    end
+end
+
+---Loses the tyres of a wheel that roll without air, none of them carrying it, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+function RMS_TyreAir.ruinFlat(vehicle, part)
+    for _, tyre in ipairs(part.tyres) do
+        if RMS_TyreAir.getPressure(vehicle, part, tyre) ~= 0 then
+            return
+        end
+    end
+    local isNew = false
+    for _, tyre in ipairs(part.tyres) do
+        isNew = isNew or not tyre.isRuined
+        tyre.isRuined = true
+    end
+    if isNew then
+        RMS_TyreWear.share(vehicle)
+    end
+end
+
+---Has the compressor of Variable Tire Pressure keep or bring back the air of the tyres it sets, on the server
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param float elapsed game time since the last step (ms)
+local function runCabCompressor(vehicle, part, elapsed)
+    local engine = vehicle.rootVehicle
+    local isRunning = engine.getIsMotorStarted ~= nil and engine:getIsMotorStarted()
+    for _, tyre in ipairs(part.tyres) do
+        local isFillable = tyre.leak ~= LEAK.STONE and not tyre.isRuined
+        if tyre.leak ~= nil and not getIsShort(part, tyre) and not (isRunning and isFillable) then
+            rebase(vehicle, part, tyre, 0)
+            startShortage(vehicle, part, tyre)
+        elseif getIsShort(part, tyre) and isRunning and isFillable then
+            RMS_TyreAir.addAir(vehicle, part, tyre,
+                RMS_TyrePressure.getRate(tyre.volume, RMS_Config.TYRES.AIR.TRACTOR_FLOW) * elapsed / MS_PER_SECOND)
+        elseif tyre.refillStart ~= nil and tyre.leak ~= nil then
+            tyre.refillStart = nil
+            RMS_TyreWear.share(vehicle)
+        end
+    end
+end
+
+---Tells whether a tool of a vehicle is at work or on its way, by where its attacher stands: the game tells a tool it loads raised as moving
+-- until it is lowered once
+-- @param table vehicle vehicle
+-- @return boolean isDown true while an attacher that lowers is not all the way up
+local function getIsToolDown(vehicle)
+    for _, implement in ipairs(vehicle.getAttachedImplements ~= nil and vehicle:getAttachedImplements() or {}) do
+        local joint = vehicle:getAttacherJointByJointDescIndex(implement.jointDescIndex)
+        local isUp = not joint.moveDown and math.abs((joint.moveAlpha or 0) - (joint.upperAlpha or 0)) < LIFT_GAP
+        if joint.allowsLowering and implement.object:getActiveInputAttacherJoint().allowsLowering and not isUp then
+            return true
+        end
+    end
+    return false
+end
+
+---Tells whether a machine stands on its tool, a wheel of it in the air: the others then tell nothing of its load on roads
+-- @param table vehicle vehicle
+-- @param table loads load by part (t)
+-- @return boolean isPropped true for such a machine, never for a trailer or an implement, whose wheels may hang on roads
+local function getIsPropped(vehicle, loads)
+    for _, load in pairs(vehicle.spec_rmsTyreWear.topSpeed ~= nil and loads or {}) do
+        if load == 0 then
+            return true
+        end
+    end
+    return false
+end
+
+---Reads the weight of a vehicle, its tools left out
+-- @param table vehicle vehicle
+-- @return float mass weight now (t)
+-- @return float cargo weight of its load, its fuel left out (t)
+-- @return float full weight once full (t), as now for a vehicle without a tank
+local function readMasses(vehicle)
+    local mass, fuelUnits = vehicle:getTotalMass(true), {}
+    for _, consumer in ipairs(vehicle.spec_motorized ~= nil and vehicle.spec_motorized.consumers or {}) do
+        fuelUnits[consumer.fillUnitIndex] = true
+    end
+    local full, cargo, hasCargo = mass, 0, false
+    for index, unit in ipairs(vehicle.spec_fillUnit ~= nil and vehicle.spec_fillUnit.fillUnits or {}) do
+        if unit.updateMass and unit.capacity < math.huge then
+            local density, loadedDensity = 0, 0
+            if unit.fillType ~= FillType.UNKNOWN then
+                density = g_fillTypeManager:getFillTypeByIndex(unit.fillType).massPerLiter
+                loadedDensity = density
+            else
+                for fillType in pairs(unit.supportedFillTypes) do
+                    density = math.max(density, g_fillTypeManager:getFillTypeByIndex(fillType).massPerLiter)
+                end
+            end
+            full = full + unit.capacity * density - unit.fillLevel * loadedDensity
+            if not fuelUnits[index] then
+                cargo, hasCargo = cargo + unit.fillLevel * loadedDensity, true
+            end
+        end
+    end
+    -- the game never lets a vehicle weigh more than this
+    return mass, cargo, hasCargo and vehicle.maxComponentMass < math.huge and vehicle.maxComponentMass or full
+end
+
+---Returns the share of its load a vehicle weighs by itself, without the cargo of a trailer nor the tools a tractor or a loader carries
+-- @param table vehicle vehicle
+-- @return float? share share, nil for a vehicle the player adds nothing to
+local function getOwnShare(vehicle)
+    local mass, cargo = readMasses(vehicle)
+    if vehicle.spec_rmsTyreWear.topSpeed == nil then
+        return cargo > 0 and (mass - cargo) / mass or nil
+    end
+    local tools, isCarrier = 0, vehicle.getAttachedImplements ~= nil and TOOL_CARRIERS[RMS_Fluids.getProfileName(vehicle)]
+    for _, implement in ipairs(isCarrier and vehicle:getAttachedImplements() or {}) do
+        tools = tools + (implement.object:getActiveInputAttacherJoint().allowsLowering and implement.object:getTotalMass(true) or 0)
+    end
+    return tools > 0 and mass / (mass + tools) or nil
+end
+
+---Works out the speed the load of a wheel allows on roads, its tyres at their highest pressure, those the vehicle alone overloads left out
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param float load load of the wheel (t)
+-- @param float? ownShare share of getOwnShare
+-- @return boolean isChanged true once a tyre is overloaded, or no longer
+local function updateAllowedSpeed(vehicle, part, load, ownShare)
+    local isChanged = false
+    for _, tyre in ipairs(part.tyres) do
+        local speed, allowedSpeed = getRoadSpeed(vehicle, tyre), nil
+        if ownShare ~= nil and RMS_TyrePressure.getAllowedSpeed(tyre.loadTable, getRatedLoad(part, tyre, load * ownShare)) >= speed then
+            allowedSpeed = RMS_TyrePressure.getAllowedSpeed(tyre.loadTable, getRatedLoad(part, tyre, load))
+            allowedSpeed = allowedSpeed < speed and allowedSpeed or nil
+        end
+        isChanged = isChanged or allowedSpeed ~= tyre.allowedSpeed
+        tyre.allowedSpeed = allowedSpeed
+    end
+    return isChanged
+end
+
+---Works out the pressures of wheels weighed at rest. Until its load of roads is read, the one at rest stands for it, or on a wheel that hangs and
+-- under a machine propped on its tool the share of the weight its tyres may carry
+-- @param table vehicle vehicle
+-- @param table parts tyre parts of RMS_TyreWear
+function RMS_TyreAir.rate(vehicle, parts)
+    if #parts == 0 then
+        return
+    end
+    local mass, _, full = readMasses(vehicle)
+    local ownShare, restLoads, allowedLoad = getOwnShare(vehicle), {}, 0
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        if part.hasAir then
+            restLoads[part], allowedLoad = part.restLoad, allowedLoad + part.allowedLoad
+        end
+    end
+    local isPropped = getIsPropped(vehicle, restLoads)
+    for _, part in ipairs(parts) do
+        if part.loadSource == SOURCE.GUESS then
+            part.refLoad = (isPropped or part.restLoad == 0) and full * part.allowedLoad / allowedLoad or part.restLoad * full / mass
+        end
+        updateRightPressures(vehicle, part)
+        updateAllowedSpeed(vehicle, part, part.restLoad, ownShare)
+    end
+end
+
+---Pairs the wheels that face each other on an axle, weighed together
+-- @param table parts parts of RMS_TyreWear
+function RMS_TyreAir.pairWheels(parts)
+    for _, part in ipairs(parts) do
+        for _, other in ipairs(part.hasAir and part.partner == nil and parts or {}) do
+            if other.hasAir and other.partner == nil and other.axle == part.axle and other.side * part.side < 0
+                and math.abs(other.side + part.side) < PAIR_GAP then
+                part.partner, other.partner = other, part
+                break
+            end
+        end
+    end
+end
+
+---Reads the load of each wheel with air, a wheel and the one that faces it carrying half their axle
+-- @param table vehicle vehicle
+-- @return table? loads load by part (t), nil while the wheels do not stand yet
+local function readLoads(vehicle)
+    local loads = {}
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        if part.hasAir then
+            local physics = part.wheels[1].wheel.physics
+            if not physics.wheelShapeCreated then
+                -- the game only looks at the wheels of a vehicle in use
+                if g_updateLoopIndex - physics.wheelShapeCreationFrameIndex <= 2 then
+                    return nil
+                end
+                physics.wheelShapeCreated = true
+            end
+            loads[part] = math.max(physics:getTireLoad(), 0)
+        end
+    end
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        if part.partner ~= nil and part.side > 0 then
+            local load = (loads[part] + loads[part.partner]) / 2
+            loads[part], loads[part.partner] = load, load
+        end
+    end
+    return loads
+end
+
+---Returns a weighing that starts
+-- @return table weighing time and sum of the loads by part so far
+local function newWeighing()
+    return { time = 0, sums = {}, low = math.huge, high = -math.huge }
+end
+
+---Adds loads to a weighing
+-- @param table weighing weighing
+-- @param table loads load by part (t)
+-- @param float elapsed time they stand for (ms)
+-- @param float speed speed (km/h)
+local function addLoads(weighing, loads, elapsed, speed)
+    weighing.time, weighing.low, weighing.high = weighing.time + elapsed, math.min(weighing.low, speed), math.max(weighing.high, speed)
+    for part, load in pairs(loads) do
+        weighing.sums[part] = (weighing.sums[part] or 0) + load * elapsed
+    end
+end
+
+---Weighs a vehicle at rest: the last seconds before it leaves, or the first ones a vehicle never weighed stands still
+-- @param table vehicle vehicle
+-- @param table loads load by part (t)
+-- @param float elapsed time since the last step (ms)
+-- @param boolean isResting true at rest
+-- @param boolean isSteady true when its wheels carry what they did a step ago
+-- @return boolean isChanged true once its loads at rest are taken
+local function weighRest(vehicle, loads, elapsed, isResting, isSteady)
+    local spec, C = vehicle.spec_rmsTyreWear, RMS_Config.TYRES.PRESSURE
+    if isResting and (isSteady or spec.isRestWeighed) then
+        table.insert(spec.restLoads, { loads = loads, elapsed = elapsed })
+        while (#spec.restLoads - 1) * RMS_Config.TYRES.STEP_MS >= C.REST_MS do
+            table.remove(spec.restLoads, 1)
+        end
+    elseif isResting then
+        -- a vehicle just set down still bounces
+        spec.restLoads = {}
+    end
+    local isFull = #spec.restLoads * RMS_Config.TYRES.STEP_MS >= C.REST_MS
+    if not isFull or isResting and spec.isRestWeighed then
+        spec.restLoads = isResting and spec.restLoads or {}
+        return false
+    end
+    local weighing, guessedParts = newWeighing(), {}
+    for _, sample in ipairs(spec.restLoads) do
+        addLoads(weighing, sample.loads, sample.elapsed, 0)
+    end
+    for part, sum in pairs(weighing.sums) do
+        part.restLoad = sum / weighing.time
+        if part.loadSource == SOURCE.GUESS then
+            table.insert(guessedParts, part)
+        end
+    end
+    RMS_TyreAir.rate(vehicle, guessedParts)
+    spec.isRestWeighed = true
+    spec.restLoads = isResting and spec.restLoads or {}
+    return true
+end
+
+---Returns the slope of the ground from the first to the last axle a vehicle stands on, that shifts its weight
+-- @param table vehicle vehicle
+-- @param table loads load by part (t)
+-- @return float slope slope, 0 for a vehicle on a single axle or in the air
+local function getSlope(vehicle, loads)
+    local first, last = nil, nil
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        if (loads[part] or 0) > 0 then
+            first, last = first or part, part
+        end
+    end
+    local length = first ~= nil and first.place - last.place or 0
+    if length < MIN_WHEELBASE then
+        return 0
+    end
+
+    ---Returns the height of the ground under a wheel
+    -- @param table part tyre part of RMS_TyreWear
+    -- @return float height height in the world (m)
+    local function getGroundHeight(part)
+        local wheel = part.wheels[1].wheel
+        local _, hubY = getWorldTranslation(wheel.driveNode)
+        return hubY - wheel.physics.radius + wheel.physics.rmsSquash
+    end
+    return math.abs(getGroundHeight(first) - getGroundHeight(last)) / length
+end
+
+---Tells whether the wheels of a vehicle carry what they did a step ago: it neither lands nor pitches
+-- @param table spec specialization of the vehicle
+-- @param table loads load by part (t)
+-- @return boolean isSteady false on the first step
+local function getIsSteady(spec, loads)
+    local total, change = 0, 0
+    for part, load in pairs(loads) do
+        total, change = total + load, change + math.abs(load - (spec.lastLoads ~= nil and spec.lastLoads[part] or math.huge))
+    end
+    spec.lastLoads = loads
+    return change <= total * RMS_Config.TYRES.PRESSURE.STEADY_SHARE
+end
+
+---Weighs a vehicle with its tools raised, on flat ground, keeping the heaviest load of each wheel since its last tool: as it stands, or once as it
+-- drives when it left without having been weighed
+-- @param table vehicle vehicle
+-- @param table loads load by part (t)
+-- @param float elapsed time since the last step (ms)
+-- @param float speed speed (km/h)
+-- @param boolean isResting true at rest
+-- @param boolean isSteady true when its wheels carry what they did a step ago
+-- @return boolean isChanged true once a load of roads changed
+local function weighRoad(vehicle, loads, elapsed, speed, isResting, isSteady)
+    local spec, C = vehicle.spec_rmsTyreWear, RMS_Config.TYRES.PRESSURE
+    local source, isUseful = isResting and SOURCE.STANDING or SOURCE.DRIVING, isResting and isSteady and not getIsPropped(vehicle, loads)
+    for part, load in pairs(loads) do
+        isUseful = isUseful or not isResting and load > 0 and part.loadSource < source
+    end
+    if not isUseful or getIsToolDown(vehicle) or getSlope(vehicle, loads) > C.FLAT_SLOPE then
+        spec.roadLoads = nil
+        return false
+    end
+    local weighing = spec.roadLoads
+    if weighing == nil or weighing.isResting ~= isResting
+        or math.max(weighing.high, speed) - math.min(weighing.low, speed) > C.CRUISE_SPREAD then
+        weighing = newWeighing()
+        weighing.isResting = isResting
+        spec.roadLoads = weighing
+    end
+    addLoads(weighing, loads, elapsed, speed)
+    if weighing.time < (isResting and C.REST_MS or C.CRUISE_MS) then
+        return false
+    end
+    spec.roadLoads = nil
+    local mass, _, full = readMasses(vehicle)
+    local ownShare, isChanged = getOwnShare(vehicle), false
+    for part, sum in pairs(weighing.sums) do
+        local load = sum / weighing.time
+        local fullLoad = load * full / mass
+        -- a wheel that hangs tells nothing
+        if load > 0 and (source > part.loadSource or isResting and fullLoad > part.refLoad * (1 + REF_LOAD_STEP)) then
+            isChanged = true
+            part.loadSource, part.refLoad = source, fullLoad
+            updateRightPressures(vehicle, part)
+        end
+        if part.roadLoad == nil or math.abs(load - part.roadLoad) > part.roadLoad * REF_LOAD_STEP then
+            part.roadLoad = load
+            isChanged = updateAllowedSpeed(vehicle, part, load, ownShare) or isChanged
+        end
+    end
+    return isChanged
+end
+
+---Weighs the wheels of a vehicle and runs the compressor of Variable Tire Pressure, on the server
+-- @param table vehicle vehicle
+-- @param float elapsed time since the last step (ms)
+function RMS_TyreAir.advance(vehicle, elapsed)
+    local spec = vehicle.spec_rmsTyreWear
+    if not spec.hasAir then
+        return
+    end
+    local speed, loads = math.abs(vehicle.lastSpeedReal) * KMH_PER_METER_MS, readLoads(vehicle)
+    if loads ~= nil then
+        local isResting = math.abs(vehicle.lastSpeedReal) * MS_PER_SECOND < RMS_Config.TYRES.ROLLING_SPEED
+        local isSteady = getIsSteady(spec, loads)
+        local isRestChanged = weighRest(vehicle, loads, elapsed, isResting, isSteady)
+        local isRoadChanged = weighRoad(vehicle, loads, elapsed, speed, isResting, isSteady)
+        if isRestChanged or isRoadChanged then
+            RMS_TyreWear.share(vehicle)
+        end
+    end
+    local gameElapsed = elapsed * g_currentMission:getEffectiveTimeScale()
+    for _, part in ipairs(spec.parts) do
+        if part.hasAir and getCabAxle(vehicle, part) ~= nil then
+            runCabCompressor(vehicle, part, gameElapsed)
+        end
+    end
+end
+
+---Has the loads of roads of a vehicle weighed again, its tools having changed
+-- @param table vehicle vehicle
+function RMS_TyreAir.onToolChanged(vehicle)
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        reweigh(part)
+    end
+    vehicle.spec_rmsTyreWear.roadLoads = nil
+end
+
+---Sends a value known or not
+-- @param integer streamId stream id
+-- @param float? value value, nil while unknown
+-- @param integer bits bits of the value
+-- @param float units steps of the value by unit
+local function writeOptional(streamId, value, bits, units)
+    if streamWriteBool(streamId, value ~= nil) then
+        streamWriteUIntN(streamId, math.clamp(MathUtil.round(value * units), 0, 2 ^ bits - 1), bits)
+    end
+end
+
+---Receives a value of writeOptional
+-- @param integer streamId stream id
+-- @param integer bits bits of the value
+-- @param float units steps of the value by unit
+-- @return float? value value, nil while unknown
+local function readOptional(streamId, bits, units)
+    return streamReadBool(streamId) and streamReadUIntN(streamId, bits) / units or nil
+end
+
+---Sends the air of a wheel
+-- @param integer streamId stream id
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+function RMS_TyreAir.write(streamId, vehicle, part)
+    writeOptional(streamId, part.restLoad, LOAD_BITS, LOAD_UNITS)
+    writeOptional(streamId, part.refLoad, LOAD_BITS, LOAD_UNITS)
+    writeOptional(streamId, part.leakRadius, RADIUS_BITS, RADIUS_UNITS)
+    writeOptional(streamId, part.heldPressure, PRESSURE_BITS, PRESSURE_UNITS)
+    for _, tyre in ipairs(part.tyres) do
+        -- the pressure of a leaking tyre goes with the time it was read at, so that every player follows it on the clock of the world
+        writeOptional(streamId, tyre.leak ~= nil and tyre.pressure or RMS_TyreAir.getPressure(vehicle, part, tyre), PRESSURE_BITS, PRESSURE_UNITS)
+        writeOptional(streamId, tyre.leakPressure, PRESSURE_BITS, PRESSURE_UNITS)
+        writeOptional(streamId, tyre.refillStart, PRESSURE_BITS, PRESSURE_UNITS)
+        writeOptional(streamId, tyre.roadPressure, SHOWN_BITS, SHOWN_UNITS)
+        for index = 1, #RMS_Config.TYRES.PRESSURE.FIELD_SPEEDS do
+            writeOptional(streamId, tyre.fieldPressures[index], SHOWN_BITS, SHOWN_UNITS)
+        end
+        writeOptional(streamId, tyre.allowedSpeed, SHOWN_BITS, 1)
+        streamWriteUIntN(streamId, tyre.leak or 0, 2)
+        if tyre.leak ~= nil then
+            streamWriteFloat32(streamId, tyre.leakRate)
+            streamWriteInt32(streamId, math.floor(tyre.leakStart / MS_PER_DAY))
+            streamWriteUIntN(streamId, math.floor(tyre.leakStart % MS_PER_DAY), DAY_TIME_BITS)
+        end
+        streamWriteBool(streamId, tyre.isRuined)
+        streamWriteBool(streamId, tyre.isPlugged)
+    end
+end
+
+---Receives the air of a wheel
+-- @param integer streamId stream id
+-- @param table? part tyre part of RMS_TyreWear, nil for a wheel this game does not have
+-- @param integer tyreCount tyres sent
+function RMS_TyreAir.read(streamId, part, tyreCount)
+    part = part or { tyres = {} }
+    part.restLoad = readOptional(streamId, LOAD_BITS, LOAD_UNITS)
+    part.refLoad = readOptional(streamId, LOAD_BITS, LOAD_UNITS)
+    part.leakRadius = readOptional(streamId, RADIUS_BITS, RADIUS_UNITS)
+    part.heldPressure = readOptional(streamId, PRESSURE_BITS, PRESSURE_UNITS)
+    for index = 1, tyreCount do
+        local tyre = part.tyres[index] or {}
+        tyre.pressure, tyre.foreseen = readOptional(streamId, PRESSURE_BITS, PRESSURE_UNITS), 0
+        tyre.leakPressure = readOptional(streamId, PRESSURE_BITS, PRESSURE_UNITS)
+        tyre.refillStart = readOptional(streamId, PRESSURE_BITS, PRESSURE_UNITS)
+        tyre.roadPressure, tyre.fieldPressures = readOptional(streamId, SHOWN_BITS, SHOWN_UNITS), {}
+        for place = 1, #RMS_Config.TYRES.PRESSURE.FIELD_SPEEDS do
+            tyre.fieldPressures[place] = readOptional(streamId, SHOWN_BITS, SHOWN_UNITS)
+        end
+        tyre.allowedSpeed = readOptional(streamId, SHOWN_BITS, 1)
+        local leak = streamReadUIntN(streamId, 2)
+        tyre.leak = leak > 0 and leak or nil
+        if tyre.leak ~= nil then
+            tyre.leakRate = streamReadFloat32(streamId)
+            tyre.leakStart = streamReadInt32(streamId) * MS_PER_DAY + streamReadUIntN(streamId, DAY_TIME_BITS)
+        end
+        tyre.isRuined = streamReadBool(streamId)
+        tyre.isPlugged = streamReadBool(streamId)
+    end
+end
+
+local isFrictionWrapped = false
+
+---Hides the grip Variable Tire Pressure adds to the wheels RMS follows, their pressure already giving it
+function RMS_TyreAir.wrapFriction()
+    if isFrictionWrapped then
+        return
+    end
+    isFrictionWrapped = true
+    WheelPhysics.updateTireFriction = Utils.overwrittenFunction(WheelPhysics.updateTireFriction, function(physics, superFunc)
+        local bonus = physics.__vtpGripMul
+        if bonus == nil or not RMS_TyreWear.getIsFollowed(physics.vehicle) then
+            superFunc(physics)
+            return
+        end
+        physics.__vtpGripMul = nil
+        superFunc(physics)
+        physics.__vtpGripMul = bonus
+    end)
+end
+
+---Lets the hub of a wheel down as far as its load presses its tyre, that still carries some of it without air: a wheel the others hold up stays
+-- on the ground
+-- @param table physics physics of the wheel
+-- @param float dt time of the frame (ms)
+local function press(physics, dt)
+    local part, C = physics.rmsPart, RMS_Config.TYRES.SQUASH
+    local squash = part.drop
+    if squash > 0 then
+        local excess = physics:getTireLoad() - physics.wheel:getMass() - C.carcass * (part.restLoad or 0)
+        local reach = C.speed * dt / MS_PER_SECOND
+        -- half of the way its spring needs to shed that load, a full one bounces
+        squash = math.clamp(physics.rmsSquash + math.clamp(excess * 9.81 / math.max(physics.spring, 1) / 2, -reach, reach), 0, squash)
+    end
+    physics.rmsSquash = squash
+    physics.isPositionDirty = physics.isPositionDirty or squash == 0 and physics.rmsLaidSquash ~= 0
+        or math.abs(squash - physics.rmsLaidSquash) >= HUB_STEP
+end
+
+---
+WheelPhysics.postUpdate = Utils.prependedFunction(WheelPhysics.postUpdate, function(physics, dt)
+    local part = physics.rmsPart
+    if part ~= nil and physics.wheelShapeCreated and (part.drop ~= 0 or physics.rmsLaidSquash ~= 0) then
+        press(physics, dt)
+    end
+end)
+
+---
+WheelPhysics.updateBase = Utils.overwrittenFunction(WheelPhysics.updateBase, function(physics, superFunc)
+    local deltaY = physics.deltaY
+    physics.rmsLaidSquash = physics.rmsSquash or 0
+    -- the tread keeps its length: the wheel stands higher in its vehicle instead of growing smaller
+    physics.deltaY = deltaY + physics.rmsLaidSquash
+    superFunc(physics)
+    physics.deltaY = deltaY
+end)

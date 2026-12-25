@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Paineilmapuhallin"/>
         <text name="rms_blower_no_vehicle" text="Ei konetta puhaltimen edessä"/>
-        <text name="rms_blower_function" text="Puhaltaa pölyn jäähdyttimistä ja ilmansuodattimista"/>
+        <text name="rms_blower_function" text="Puhaltaa pölyn jäähdyttimistä ja ilmansuodattimista. Se on liitettävä traktoriin tai kompressoriin."/>
         <text name="rms_blower_action" text="Puhdista jäähdytin ja ilmansuodatin."/>
         <text name="rms_blower_action_radiator" text="Puhdista jäähdytin."/>
         <text name="rms_blower_action_air_filter" text="Puhdista ilmansuodatin."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: kuluu nopeasti, tällä koneella ajetaan paljon tiellä."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: kuluu nopeasti, tämä pyörä luistaa paljon."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: kuluu nopeasti, kuorma ylittää renkaan koon salliman."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: peltopaine. Täytä ne %s bariin ennen tielle lähtöä."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, pitäisi olla %s bar. Täytä rengas."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, pitäisi olla %s bar. Säädätä paine korjaamolla."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, pitäisi olla %s bar. Päästä ilmaa pois."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, pitäisi olla %s bar. Säädä paine ohjaamosta."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: kulutuspinnassa on reikä ja rengas vuotaa ilmaa. Korjaa se."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: kulutuspinnassa on reikä ja rengas on tyhjä. Korjaa se ennen ajoa."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: rengas on tyhjä. Täytä se ennen ajoa."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: rengas on viilletty ja se on vaihdettava."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: renkaalla on ajettu tyhjänä ja se on vaihdettava."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: renkaassa on reikä ja se on liian vanha korjattavaksi. Vaihda se."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: väliaikainen korjaus. Korjauta rengas korjaamolla."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: kuluu nopeasti, paine on liian matala tielle."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: liian suuri kuorma. Aja enintään %s tai vähennä kuormaa."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: liian suuri kuorma. Vähennä sitä."/>
         <text name="rms_footcheck_radiator" text="Jäähdytin"/>
         <text name="rms_footcheck_air_filter" text="Ilmasuodatin"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Ei mitään tavallisesta poikkeavaa"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Akseli %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Hyvä kunto"/>
-        <text name="rms_tyre_hours_left" text="jäljellä noin %d h"/>
-        <text name="rms_tyre_hours_last" text="jäljellä alle tunti"/>
-        <text name="rms_tyre_cause_road" text="kulunut eniten tiellä"/>
-        <text name="rms_tyre_cause_slip" text="kulunut eniten luistosta"/>
-        <text name="rms_tyre_cause_load" text="kulunut eniten ylikuormasta"/>
-        <text name="rms_tyre_cause_age" text="liian vanha kumi"/>
-        <text name="rms_tyre_cause_hours" text="normaali kuluminen"/>
-        <text name="rms_tyre_effect_none" text="Pitää kuin uusi."/>
-        <text name="rms_tyre_effect_due" text="Pitää vielä, mutta ei enää kauan."/>
-        <text name="rms_tyre_effect_less" text="Pitää pellolla huonommin."/>
-        <text name="rms_tyre_effect_half" text="Pitää pellolla enää puoliksi."/>
+        <text name="rms_tyre_hours_left" text="Jäljellä noin %d h"/>
+        <text name="rms_tyre_hours_last" text="Jäljellä alle tunti"/>
+        <text name="rms_tyre_cause_road" text="Kulunut tieajossa"/>
+        <text name="rms_tyre_cause_slip" text="Kulunut luistosta"/>
+        <text name="rms_tyre_cause_load" text="Kulunut ylikuormasta"/>
+        <text name="rms_tyre_cause_age" text="Liian vanha kumi"/>
+        <text name="rms_tyre_cause_hours" text="Normaali kuluminen"/>
+        <text name="rms_tyre_effect_none" text="Paras pito."/>
+        <text name="rms_tyre_effect_due" text="Pito heikkenee pian."/>
+        <text name="rms_tyre_effect_less" text="Heikompi pito pellolla."/>
+        <text name="rms_tyre_effect_half" text="Pito pellolla puolittunut."/>
         <text name="rms_tyre_effect_cracked" text="Kumi on halkeillut iän myötä."/>
         <text name="rms_tyre_legend" text="Valkoinen viiva: vaihtokorkeus"/>
         <text name="rms_tyre_side_left" text="Vasen"/>
         <text name="rms_tyre_side_right" text="Oikea"/>
-        <text name="rms_tyre_refit_note" text="Vihreällä: uusi kuvio. Saman akselin renkaat vaihdetaan yhdessä."/>
-        <text name="rms_tyre_refit_gain" text="Uusi kuvio palauttaa pidon pellolla, ja koneen jälleenmyyntiarvo nousee."/>
         <text name="rms_tyre_refit_action" text="Vaihda renkaat"/>
         <text name="rms_tyre_order_all" text="Kaikki akselit"/>
+        <text name="rms_tyre_job_new" text="Uusi"/>
+        <text name="rms_tyre_job_used" text="Käytetty"/>
+        <text name="rms_tyre_job_repair" text="Korjaus"/>
+        <text name="rms_tyre_job_pressure" text="Paine"/>
+        <text name="rms_tyre_job_wear" text="Kuluma"/>
+        <text name="rms_tyre_job_age" text="Ikä: %s"/>
+        <text name="rms_tyre_year" text="%d vuosi"/>
+        <text name="rms_tyre_years_few" text="%d vuotta"/>
+        <text name="rms_tyre_years" text="%d vuotta"/>
+        <text name="rms_tyre_job_delta" text="%s uuteen verrattuna"/>
+        <text name="rms_tyre_job_repair_same" text="Ilman vaihtoa"/>
+        <text name="rms_tyre_job_repair_none" text="Ei korjattavaa rengasta"/>
+        <text name="rms_tyre_job_minutes" text="%d min rengasta kohden"/>
+        <text name="rms_tyre_job_repair_first" text="Korjaa ensin rengas"/>
+        <text name="rms_tyre_job_pressure_right" text="Paine on jo oikea"/>
+        <text name="rms_tyre_job_lost" text="Rengas on vaihdettava"/>
+        <text name="rms_tyre_job_pressure_cab" text="Säätö ohjaamosta"/>
+        <text name="rms_tyre_order_result" text="Vihreällä: kunto työn jälkeen."/>
+        <text name="rms_tyre_order_lost" text="Viilletty tai tyhjänä ajettu rengas on vaihdettava."/>
+        <text name="rms_tyre_quote_used" text="Käytetty: kuluma %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Käytetty, akseli %d: kuluma %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Reikä kulutuspinnassa"/>
+        <text name="rms_tyre_quote_pressure" text="Paineen säätö"/>
+        <text name="rms_tyre_quote_check" text="Rengaspaineiden tarkistus ja säätö"/>
+        <text name="rms_tyre_quote_leaking" text="Puhjennut rengas: korjataan erikseen"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Oikea"/>
+        <text name="rms_tyre_air_field" text="Pelto"/>
+        <text name="rms_tyre_air_low" text="Liian matala"/>
+        <text name="rms_tyre_air_high" text="Liian korkea"/>
+        <text name="rms_tyre_air_overloaded" text="Ylikuormattu"/>
+        <text name="rms_tyre_air_leak" text="Vuoto"/>
+        <text name="rms_tyre_air_flat" text="Tyhjä"/>
+        <text name="rms_tyre_air_road" text="Tie: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Pelto: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Pelto: %s–%s bar"/>
+        <text name="rms_tyre_air_repair" text="Korjaa paikkatulpalla tai korjaamolla"/>
+        <text name="rms_tyre_air_replace" text="Vaihdettava korjaamolla"/>
+        <text name="rms_tyre_air_allowed_speed" text="Suurin nopeus: %s"/>
+        <text name="rms_tyre_air_unload" text="Vähennä kuormaa."/>
+        <text name="rms_tyre_air_effect_field" text="Täytä rengas ennen tielle lähtöä."/>
+        <text name="rms_tyre_air_effect_low" text="Vajaapaineinen rengas kuluu nopeammin."/>
+        <text name="rms_tyre_air_effect_high" text="Ylipaineinen rengas pitää pellolla huonommin."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Kuorma on liian suuri kovaan vauhtiin."/>
+        <text name="rms_tyre_air_effect_workshop" text="Tämän paineen voi säätää vain korjaamolla."/>
+        <text name="rms_tyre_air_effect_leak" text="Renkaassa on reikä ja se vuotaa ilmaa."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Renkaassa on reikä ja se on liian vanha korjattavaksi."/>
+        <text name="rms_tyre_air_effect_cut" text="Rengas on viilletty ja se on vaihdettava."/>
+        <text name="rms_tyre_air_effect_flat" text="Täytä rengas ennen ajoa."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Älä aja tyhjällä renkaalla."/>
+        <text name="rms_tyre_air_effect_ruined" text="Renkaalla on ajettu tyhjänä ja se on vaihdettava."/>
+        <text name="rms_tyre_air_effect_plug" text="Väliaikainen korjaus. Korjauta rengas korjaamolla."/>
+        <text name="rms_inflator_name" text="Renkaantäyttösarja"/>
+        <text name="rms_inflator_function" text="Tällä sarjalla voit tarkistaa ja säätää renkaidesi paineen. Se on liitettävä traktoriin tai kompressoriin."/>
+        <text name="rms_inflator_inflate" text="Täytä"/>
+        <text name="rms_inflator_deflate" text="Tyhjennä"/>
+        <text name="rms_inflator_inflating" text="Täytetään..."/>
+        <text name="rms_inflator_deflating" text="Tyhjennetään..."/>
+        <text name="rms_inflator_time_left" text="Aikaa jäljellä: %s"/>
+        <text name="rms_hose_plug" text="Liitä letku"/>
+        <text name="rms_hose_unplug" text="Irrota letku"/>
+        <text name="rms_hose_missing" text="Liitä letku ensin traktorin punaiseen ilmaliittimeen tai kompressoriin."/>
+        <text name="rms_hose_engine_off" text="Traktorin moottori on sammutettu. Käynnistä se, jotta saat ilmaa."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Tämän sarjan enimmäispaine on %s bar. Säädätä paine korjaamolla."/>
+        <text name="rms_inflator_lost" text="Tämä rengas on vaihdettava."/>
+        <text name="rms_inflator_cab" text="Tämän renkaan paine säädetään ohjaamosta."/>
+        <text name="rms_hose_reach" text="Ilmaletku estää sinua menemästä pidemmälle. Irtoaa %.1f m päästä!"/>
+        <text name="rms_plugkit_name" text="Renkaan paikkaussarja tulpilla"/>
+        <text name="rms_plugkit_function" text="Tällä sarjalla voit korjata reikäisen renkaan irrottamatta pyörää. Sarjassa on 10 paikkatulppaa."/>
+        <text name="rms_plugkit_action" text="Asenna paikkatulppa"/>
+        <text name="rms_plugkit_working" text="Korjataan..."/>
+        <text name="rms_plugkit_left" text="Paikkatulppia jäljellä: %d"/>
+        <text name="rms_plugkit_no_hole" text="Tässä renkaassa ei ole reikää."/>
+        <text name="rms_plugkit_lost" text="Tätä rengasta ei voi korjata. Se on vaihdettava."/>
+        <text name="rms_plugkit_empty" text="Sarjassa ei ole enää paikkatulppia."/>
+        <text name="rms_compressor_name" text="Kompressori 200 l"/>
+        <text name="rms_compressor_function" text="Tämä kompressori antaa renkaantäyttösarjalle ja paineilmapuhaltimelle ilmaa ajoneuvojesi ja laitteidesi renkaiden täyttöön ja jäähdyttimien puhdistukseen."/>
+        <text name="rms_compressor_pressure" text="Säiliön paine"/>
+        <text name="rms_tyre_cause_pressure" text="Kulunut liian matalasta paineesta"/>
+        <text name="rms_tyre_legend_air" text="Vihreä alue: pellon ja tien paineet"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Koneiden hallintapaneeli"/>
         <text name="rms_page_section_active" text="Konekalusto"/>

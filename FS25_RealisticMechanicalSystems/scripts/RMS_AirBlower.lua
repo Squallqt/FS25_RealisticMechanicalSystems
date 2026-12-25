@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Air blower clearing the dust of a radiator and an air filter
+---Air blower clearing the dust of a radiator and an air filter with the air of its hose
 RMS_AirBlower = {}
 
 local specName = "spec_" .. g_currentModName .. ".rmsAirBlower"
@@ -9,6 +9,8 @@ local modDirectory = g_currentModDirectory
 RMS_AirBlower.WARNING_DURATION = 2200
 RMS_AirBlower.DISTANCE_STEP = 0.05
 RMS_AirBlower.MIN_DUST_DISTANCE = 0.1
+
+local MS_PER_SECOND = 1000
 
 ---Returns the text key answering a blow at a machine, nil while there is dust to clear
 -- @param table machineSpec RMS specialization of the machine
@@ -50,26 +52,55 @@ local function stopDust(spec)
     end
 end
 
----Stops the blow and air resistance sounds
--- @param table spec blower specialization
-local function stopSounds(spec)
-    RMS_SoundManager.setSamplePlaying(spec.blowSample, false)
-    RMS_SoundManager.setSamplePlaying(spec.resistanceSample, false)
+---Shows a warning to the local player
+-- @param string textKey l10n key of the warning
+local function warn(textKey)
+    g_currentMission:showBlinkingWarning(g_i18n:getText(textKey), RMS_AirBlower.WARNING_DURATION)
 end
 
----Sends the blowing state to the other players once it changed
+---Sends what the blower does through the server to every player once it changed, its hose left where it hangs
 -- @param table blower air blower
 -- @param boolean isBlowing true while the blower blows
 -- @param table? target machine blown at
 -- @param float distance distance to the machine (m)
 local function share(blower, isBlowing, target, distance)
     local spec = blower[specName]
-    if isBlowing == spec.sentBlowing and target == spec.sentTarget
-        and math.abs(distance - spec.sentDistance) < RMS_AirBlower.DISTANCE_STEP then
-        return
+    if isBlowing ~= spec.isBlowing or target ~= spec.target or math.abs(distance - spec.distance) >= RMS_AirBlower.DISTANCE_STEP then
+        RMS_AirBlowerEvent.send(blower, isBlowing, target, distance, spec.line.source, spec.line.outletIndex)
     end
-    spec.sentBlowing, spec.sentTarget, spec.sentDistance = isBlowing, target, distance
-    RMS_AirBlowerEvent.send(blower, isBlowing, target, distance)
+end
+
+---Offers what the key does: the hose plugged or taken off at the outlet looked at, else the air blown while it is held
+-- @param table spec blower specialization
+-- @param table player player carrying the blower
+-- @param float dt time since the last frame (ms)
+local function offer(spec, player, dt)
+    local textKey = not spec.isBlowing and spec.line:getOffer(player, dt) or "rms_blower_action_short"
+    g_inputBinding:setActionEventText(spec.eventId, g_i18n:getText(textKey))
+    RMS_HeldKeys.set(InputAction.ACTIVATE_HANDTOOL, textKey == "rms_blower_action_short")
+end
+
+---Stops the blower once it has no more air, its hose past its end or the engine of the tractor off
+-- @param table blower air blower
+local function followAir(blower)
+    local spec = blower[specName]
+    local refusal = spec.isBlowing and spec.line:getRefusal() or nil
+    if spec.line.source ~= nil and spec.line:follow() then
+        RMS_AirBlowerEvent.send(blower, false, nil, 0)
+    elseif refusal ~= nil then
+        warn(refusal)
+        share(blower, false, nil, 0)
+    end
+end
+
+---Takes the air of a blow from the tank its hose hangs from, on the server
+-- @param table line air line of the blower
+-- @param float dt time since the last frame (ms)
+local function drawAir(line, dt)
+    local source = line.source
+    if source ~= nil and source.drawRMSAir ~= nil and not source.isDeleted then
+        source:drawRMSAir(RMS_TyrePressure.getRate(1, RMS_Config.UPKEEP.BLOWER_FLOW) * dt / MS_PER_SECOND, 0)
+    end
 end
 
 ---
@@ -84,21 +115,18 @@ end
 
 ---
 function RMS_AirBlower.registerEventListeners(handToolType)
-    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldStart", "onHeldEnd",
-        "onRegisterActionEvents" }) do
+    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldEnd",
+        "onCarryingPlayerEnteredVehicle", "onRegisterActionEvents" }) do
         SpecializationUtil.registerEventListener(handToolType, name, RMS_AirBlower)
     end
 end
 
----Called on loading
--- @param table xmlFile file of the hand tool
--- @param string baseDirectory directory of the hand tool
+---
 function RMS_AirBlower:onLoad(xmlFile, baseDirectory)
     local spec = self[specName]
     spec.raycastNode = I3DUtil.indexToObject(self.components, "raycastNode", self.i3dMappings)
-    spec.isActionDown = false
+    spec.line = RMS_AirLine.new(self, I3DUtil.indexToObject(self.components, "hoseCoupler", self.i3dMappings), nil, spec.raycastNode)
     spec.isBlowing, spec.target, spec.distance = false, nil, 0
-    spec.sentBlowing, spec.sentTarget, spec.sentDistance = false, nil, 0
 
     if self.isClient then
         local soundsFile = loadXMLFile("rmsAirBlowerSounds", modDirectory .. "sounds/rms_sounds.xml")
@@ -117,47 +145,52 @@ function RMS_AirBlower:onLoad(xmlFile, baseDirectory)
     end
 end
 
----Called on deleting
+---
 function RMS_AirBlower:onDelete()
     local spec = self[specName]
+    if spec.line ~= nil then
+        spec.line:delete()
+    end
     if self.isClient then
-        g_soundManager:deleteSample(spec.blowSample)
-        g_soundManager:deleteSample(spec.resistanceSample)
+        g_soundManager:deleteSamples({ spec.blowSample, spec.resistanceSample })
         ParticleUtil.deleteParticleSystem(spec.dust)
     end
 end
 
----Called on server side on join
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_AirBlower:onWriteStream(streamId, connection)
     local spec = self[specName]
-    streamWriteBool(streamId, spec.isBlowing)
-    NetworkUtil.writeNodeObject(streamId, spec.target)
-    streamWriteFloat32(streamId, spec.distance)
+    RMS_AirBlowerEvent.writeState(streamId, spec.isBlowing, spec.target, spec.distance, spec.line.source, spec.line.outletIndex)
 end
 
----Called on client side on join
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_AirBlower:onReadStream(streamId, connection)
-    local isBlowing = streamReadBool(streamId)
-    local target = NetworkUtil.readNodeObject(streamId)
-    self:setRMSAirBlowerState(isBlowing, target, streamReadFloat32(streamId))
+    self:setRMSAirBlowerState(RMS_AirBlowerEvent.readState(streamId))
 end
 
----Keeps whether a player blows with the blower and at which machine
+---Keeps what the blower does, its hose hanging from the source
 -- @param boolean isBlowing true while the blower blows
 -- @param table? target machine blown at
 -- @param float distance distance to the machine (m)
-function RMS_AirBlower:setRMSAirBlowerState(isBlowing, target, distance)
+-- @param table? source vehicle the hose hangs from, nil without a hose
+-- @param integer? outletIndex index of its outlet
+function RMS_AirBlower:setRMSAirBlowerState(isBlowing, target, distance, source, outletIndex)
     local spec = self[specName]
-    spec.isBlowing = isBlowing
-    spec.target = target
-    spec.distance = distance
+    spec.line:plug(source, outletIndex)
+    spec.isBlowing, spec.target, spec.distance = isBlowing, target, distance
+    if target == nil then
+        spec.answer = nil
+    end
+    if self.isClient then
+        RMS_SoundManager.setSamplePlaying(spec.blowSample, isBlowing)
+        RMS_SoundManager.setSamplePlaying(spec.resistanceSample, target ~= nil)
+        if target == nil then
+            stopDust(spec)
+        end
+    end
 end
 
----Registers the key blowing air
+---
 function RMS_AirBlower:onRegisterActionEvents()
     if not self:getIsActiveForInput(true) then
         return
@@ -165,54 +198,65 @@ function RMS_AirBlower:onRegisterActionEvents()
 
     local _, eventId = self:addActionEvent(InputAction.ACTIVATE_HANDTOOL, self, RMS_AirBlower.onAction, true, true, false, true, nil)
     g_inputBinding:setActionEventTextPriority(eventId, GS_PRIO_VERY_HIGH)
-    g_inputBinding:setActionEventText(eventId, g_i18n:getText("rms_blower_action_short"))
+    self[specName].eventId = eventId
 end
 
----Blows while the key is held, saying so when no machine is in reach
+---Plugs the hose on the outlet looked at or takes it off, else blows while the key is held or says why it does not
 -- @param string actionName input action
 -- @param float inputValue input value
 function RMS_AirBlower:onAction(actionName, inputValue)
     local spec = self[specName]
-    spec.isActionDown = inputValue > 0
-    if not spec.isActionDown then
+    if inputValue == 0 then
         share(self, false, nil, 0)
         return
     end
 
-    share(self, true, nil, 0)
-    if RMS_Utils.raycastMachine(spec.raycastNode) == nil then
-        g_currentMission:showBlinkingWarning(g_i18n:getText("rms_blower_no_vehicle"), RMS_AirBlower.WARNING_DURATION)
+    local source, outletIndex = spec.line:findOutlet(RMS_Utils.getLocalCarrier(self))
+    if source ~= nil then
+        if spec.line:getIsPlugged(source, outletIndex) then
+            source, outletIndex = nil, nil
+        end
+        RMS_AirBlowerEvent.send(self, false, nil, 0, source, outletIndex)
+        return
+    end
+
+    local refusal = spec.line:getRefusal()
+    if refusal ~= nil then
+        warn(refusal)
+        return
+    end
+    local machine, distance = RMS_Utils.raycastMachine(spec.raycastNode)
+    share(self, true, machine, distance or 0)
+    if machine == nil then
+        warn("rms_blower_no_vehicle")
     end
 end
 
----Called when the blower comes in hand
-function RMS_AirBlower:onHeldStart()
-    local spec = self[specName]
-    spec.isActionDown = false
-    spec.answer = nil
-end
-
----Stops blowing once the blower leaves the hand
+---
 function RMS_AirBlower:onHeldEnd()
-    local spec = self[specName]
     if RMS_Utils.getLocalCarrier(self) ~= nil then
-        share(self, false, nil, 0)
+        RMS_HeldKeys.set(InputAction.ACTIVATE_HANDTOOL, false)
     end
-    spec.isActionDown = false
-    stopSounds(spec)
-    stopDust(spec)
+    self:setRMSAirBlowerState(false, nil, 0)
 end
 
----Blows the dust out of the machine in reach, for every player
--- @param float dt time since the last frame (ms)
+---
+function RMS_AirBlower:onCarryingPlayerEnteredVehicle()
+    self:setRMSAirBlowerState(false, nil, 0)
+end
+
+---
 function RMS_AirBlower:onUpdate(dt)
-    local spec = self[specName]
-    local isLocal = RMS_Utils.getLocalCarrier(self) ~= nil
-    local isBlowing = isLocal and spec.isActionDown or not isLocal and spec.isBlowing
-    if not isBlowing then
-        spec.answer = nil
-        stopSounds(spec)
-        stopDust(spec)
+    local spec, player = self[specName], RMS_Utils.getLocalCarrier(self)
+    local isLocal = player ~= nil and self:getIsHeld()
+    if isLocal then
+        followAir(self)
+        offer(spec, player, dt)
+    end
+    if self.isClient then
+        spec.line:update()
+    end
+    if not spec.isBlowing then
         return
     end
 
@@ -221,11 +265,10 @@ function RMS_AirBlower:onUpdate(dt)
         machine, distance = RMS_Utils.raycastMachine(spec.raycastNode)
         share(self, true, machine, distance or 0)
     end
-    RMS_SoundManager.setSamplePlaying(spec.blowSample, true)
-    RMS_SoundManager.setSamplePlaying(spec.resistanceSample, machine ~= nil)
+    if self.isServer then
+        drawAir(spec.line, dt)
+    end
     if machine == nil then
-        spec.answer = nil
-        stopDust(spec)
         return
     end
 

@@ -12,6 +12,20 @@ function RMS_SoundManager.playSample(sample, afterSample)
     g_soundManager:playSample(sample, 0, afterSample)
 end
 
+---Plays a sample once from the place of a node, from its start again when it plays already
+-- @param table? sample sample loaded under the root of the world, a hidden node keeping it silent
+-- @param entityId node node, the last place kept once it is deleted
+function RMS_SoundManager.playSampleAt(sample, node)
+    if sample == nil then
+        return
+    end
+    if entityExists(node) then
+        setWorldTranslation(sample.soundNode, getWorldTranslation(node))
+    end
+    RMS_SoundManager.stopSample(sample, 0, 0)
+    RMS_SoundManager.playSample(sample)
+end
+
 ---Stops a sample, its delay and fade out in ms
 -- @param table? sample sample
 -- @param float? delay delay (ms)
@@ -147,11 +161,16 @@ source(g_currentModDirectory .. "scripts/RMS_ProgressRing.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProductionYearData.lua")
 source(g_currentModDirectory .. "scripts/RMS_ProductionYear.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreTreadData.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyreLoadData.lua")
+source(g_currentModDirectory .. "scripts/RMS_TyrePressure.lua")
+source(g_currentModDirectory .. "scripts/core/RMS_TyreAir.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreLabel.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreLook.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreWorkshop.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyrePanel.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreAim.lua")
+source(g_currentModDirectory .. "scripts/RMS_AirHose.lua")
+source(g_currentModDirectory .. "scripts/RMS_AirLine.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_BatteryChargerAimData.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_FaultMemory.lua")
 source(g_currentModDirectory .. "scripts/RMS_DebugReading.lua")

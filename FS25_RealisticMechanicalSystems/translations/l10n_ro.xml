@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Suflantă cu aer comprimat"/>
         <text name="rms_blower_no_vehicle" text="Niciun utilaj în fața suflantei"/>
-        <text name="rms_blower_function" text="Alungă praful din radiatoare și filtre de aer"/>
+        <text name="rms_blower_function" text="Alungă praful din radiatoare și filtre de aer. Trebuie conectată la un tractor sau la un compresor."/>
         <text name="rms_blower_action" text="Curăță radiatorul și filtrul de aer."/>
         <text name="rms_blower_action_radiator" text="Curăță radiatorul."/>
         <text name="rms_blower_action_air_filter" text="Curăță filtrul de aer."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: se uzează repede, acest utilaj merge mult pe drum."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: se uzează repede, această roată patinează mult."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: se uzează repede, sarcina depășește ce permite dimensiunea."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: presiune de câmp. Umflați-le la %s bar înainte de a ieși pe drum."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar în loc de %s bar. Umflați anvelopa."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar în loc de %s bar. Reglați presiunea la atelier."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar în loc de %s bar. Scoateți puțin aer."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar în loc de %s bar. Reglați presiunea din cabină."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: banda de rulare este perforată și anvelopa pierde aer. Reparați-o."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: banda de rulare este perforată și anvelopa este fără aer. Reparați-o înainte de a porni."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: anvelopa este fără aer. Umflați-o înainte de a porni."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: anvelopa este tăiată și trebuie înlocuită."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: anvelopa a rulat fără aer și trebuie înlocuită."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: anvelopa este spartă și prea veche pentru a fi reparată. Înlocuiți-o."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: reparație provizorie. Reparați anvelopa la atelier."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: se uzează repede, presiunea este prea mică pentru drum."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: sarcină prea mare. Nu depășiți %s sau reduceți sarcina."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: sarcină prea mare. Reduceți-o."/>
         <text name="rms_footcheck_radiator" text="Radiator"/>
         <text name="rms_footcheck_air_filter" text="Filtru de aer"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nimic anormal"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Axa %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Stare bună"/>
-        <text name="rms_tyre_hours_left" text="încă aproximativ %d h"/>
-        <text name="rms_tyre_hours_last" text="încă sub o oră"/>
-        <text name="rms_tyre_cause_road" text="uzată mai ales de drum"/>
-        <text name="rms_tyre_cause_slip" text="uzată mai ales de patinare"/>
-        <text name="rms_tyre_cause_load" text="uzată mai ales de suprasarcină"/>
-        <text name="rms_tyre_cause_age" text="cauciuc prea vechi"/>
-        <text name="rms_tyre_cause_hours" text="uzură normală"/>
-        <text name="rms_tyre_effect_none" text="Are aderență ca nouă."/>
-        <text name="rms_tyre_effect_due" text="Încă are aderență, dar nu pentru mult timp."/>
-        <text name="rms_tyre_effect_less" text="Are mai puțină aderență pe câmp."/>
-        <text name="rms_tyre_effect_half" text="Pe câmp mai are doar jumătate din aderență."/>
+        <text name="rms_tyre_hours_left" text="Rămân aproximativ %d h"/>
+        <text name="rms_tyre_hours_last" text="Rămâne mai puțin de o oră"/>
+        <text name="rms_tyre_cause_road" text="Uzură din cauza drumului"/>
+        <text name="rms_tyre_cause_slip" text="Uzură din cauza patinării"/>
+        <text name="rms_tyre_cause_load" text="Uzură din cauza suprasarcinii"/>
+        <text name="rms_tyre_cause_age" text="Cauciuc prea vechi"/>
+        <text name="rms_tyre_cause_hours" text="Uzură normală"/>
+        <text name="rms_tyre_effect_none" text="Aderență optimă."/>
+        <text name="rms_tyre_effect_due" text="Aderența va scădea în curând."/>
+        <text name="rms_tyre_effect_less" text="Aderență redusă pe câmp."/>
+        <text name="rms_tyre_effect_half" text="Aderență redusă la jumătate pe câmp."/>
         <text name="rms_tyre_effect_cracked" text="Cauciucul este crăpat de vechime."/>
         <text name="rms_tyre_legend" text="Linia albă: înălțimea de înlocuire"/>
         <text name="rms_tyre_side_left" text="Stânga"/>
         <text name="rms_tyre_side_right" text="Dreapta"/>
-        <text name="rms_tyre_refit_note" text="Cu verde: profilul nou. Anvelopele unei axe se schimbă împreună."/>
-        <text name="rms_tyre_refit_gain" text="Un profil nou redă aderența pe câmp, iar utilajul se revinde mai bine."/>
         <text name="rms_tyre_refit_action" text="Schimbă anvelopele"/>
         <text name="rms_tyre_order_all" text="Toate axele"/>
+        <text name="rms_tyre_job_new" text="Nouă"/>
+        <text name="rms_tyre_job_used" text="Folosită"/>
+        <text name="rms_tyre_job_repair" text="Reparație"/>
+        <text name="rms_tyre_job_pressure" text="Presiune"/>
+        <text name="rms_tyre_job_wear" text="Uzură"/>
+        <text name="rms_tyre_job_age" text="Vechime: %s"/>
+        <text name="rms_tyre_year" text="%d an"/>
+        <text name="rms_tyre_years_few" text="%d ani"/>
+        <text name="rms_tyre_years" text="%d ani"/>
+        <text name="rms_tyre_job_delta" text="%s față de nou"/>
+        <text name="rms_tyre_job_repair_same" text="Fără înlocuire"/>
+        <text name="rms_tyre_job_repair_none" text="Nicio anvelopă de reparat"/>
+        <text name="rms_tyre_job_minutes" text="%d min pe anvelopă"/>
+        <text name="rms_tyre_job_repair_first" text="Reparați întâi anvelopa"/>
+        <text name="rms_tyre_job_pressure_right" text="Presiune deja corectă"/>
+        <text name="rms_tyre_job_lost" text="Anvelopă de înlocuit"/>
+        <text name="rms_tyre_job_pressure_cab" text="Reglaj din cabină"/>
+        <text name="rms_tyre_order_result" text="Cu verde: starea după intervenție."/>
+        <text name="rms_tyre_order_lost" text="O anvelopă tăiată sau rulată fără aer trebuie înlocuită."/>
+        <text name="rms_tyre_quote_used" text="Folosită: uzură %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Folosită, axa %d: uzură %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Banda de rulare perforată"/>
+        <text name="rms_tyre_quote_pressure" text="Reglarea presiunii"/>
+        <text name="rms_tyre_quote_check" text="Controlul și reglarea presiunii în anvelope"/>
+        <text name="rms_tyre_quote_leaking" text="Anvelopă spartă: de reparat separat"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Corectă"/>
+        <text name="rms_tyre_air_field" text="Câmp"/>
+        <text name="rms_tyre_air_low" text="Prea mică"/>
+        <text name="rms_tyre_air_high" text="Prea mare"/>
+        <text name="rms_tyre_air_overloaded" text="Suprasarcină"/>
+        <text name="rms_tyre_air_leak" text="Scurgere"/>
+        <text name="rms_tyre_air_flat" text="Fără aer"/>
+        <text name="rms_tyre_air_road" text="Drum: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Câmp: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Câmp: %s până la %s bar"/>
+        <text name="rms_tyre_air_repair" text="De reparat cu un dop sau la atelier"/>
+        <text name="rms_tyre_air_replace" text="De înlocuit la atelier"/>
+        <text name="rms_tyre_air_allowed_speed" text="Viteză maximă: %s"/>
+        <text name="rms_tyre_air_unload" text="Reduceți sarcina."/>
+        <text name="rms_tyre_air_effect_field" text="Umflați anvelopa înainte de a ieși pe drum."/>
+        <text name="rms_tyre_air_effect_low" text="O anvelopă prea puțin umflată se uzează mai repede."/>
+        <text name="rms_tyre_air_effect_high" text="O anvelopă prea umflată are mai puțină aderență pe câmp."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Sarcina este prea mare pentru viteză mare."/>
+        <text name="rms_tyre_air_effect_workshop" text="Această presiune se reglează doar la atelier."/>
+        <text name="rms_tyre_air_effect_leak" text="Anvelopa este spartă și pierde aer."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Anvelopa este spartă și prea veche pentru a fi reparată."/>
+        <text name="rms_tyre_air_effect_cut" text="Anvelopa este tăiată și trebuie înlocuită."/>
+        <text name="rms_tyre_air_effect_flat" text="Umflați anvelopa înainte de a porni."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Nu circulați cu o anvelopă fără aer."/>
+        <text name="rms_tyre_air_effect_ruined" text="Anvelopa a rulat fără aer și trebuie înlocuită."/>
+        <text name="rms_tyre_air_effect_plug" text="Reparație provizorie. Reparați anvelopa la atelier."/>
+        <text name="rms_inflator_name" text="Set de umflare"/>
+        <text name="rms_inflator_function" text="Cu acest set, puteți verifica și regla presiunea anvelopelor. Trebuie conectat la un tractor sau la un compresor."/>
+        <text name="rms_inflator_inflate" text="Umflare"/>
+        <text name="rms_inflator_deflate" text="Dezumflare"/>
+        <text name="rms_inflator_inflating" text="Umflare în curs..."/>
+        <text name="rms_inflator_deflating" text="Dezumflare în curs..."/>
+        <text name="rms_inflator_time_left" text="Timp rămas: %s"/>
+        <text name="rms_hose_plug" text="Conectează furtunul"/>
+        <text name="rms_hose_unplug" text="Deconectează furtunul"/>
+        <text name="rms_hose_missing" text="Conectați mai întâi furtunul la cupla de aer roșie a unui tractor sau la un compresor."/>
+        <text name="rms_hose_engine_off" text="Motorul tractorului este oprit. Porniți-l pentru a furniza aer."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Acest set nu poate depăși %s bar. Reglați presiunea la atelier."/>
+        <text name="rms_inflator_lost" text="Această anvelopă trebuie înlocuită."/>
+        <text name="rms_inflator_cab" text="Presiunea acestei anvelope se reglează din cabină."/>
+        <text name="rms_hose_reach" text="Furtunul de aer vă împiedică să mergeți mai departe. Deconectare în %.1f m!"/>
+        <text name="rms_plugkit_name" text="Set de reparație cu dopuri"/>
+        <text name="rms_plugkit_function" text="Acest set permite repararea unei anvelope sparte fără a demonta roata. Conține 10 dopuri."/>
+        <text name="rms_plugkit_action" text="Montare dop"/>
+        <text name="rms_plugkit_working" text="Reparație în curs..."/>
+        <text name="rms_plugkit_left" text="Dopuri rămase: %d"/>
+        <text name="rms_plugkit_no_hole" text="Această anvelopă nu este spartă."/>
+        <text name="rms_plugkit_lost" text="Această anvelopă nu poate fi reparată. Trebuie înlocuită."/>
+        <text name="rms_plugkit_empty" text="Acest set nu mai conține dopuri."/>
+        <text name="rms_compressor_name" text="Compresor 200 l"/>
+        <text name="rms_compressor_function" text="Acest compresor furnizează aer setului de umflare și suflantei pentru a umfla anvelopele și a curăța radiatoarele vehiculelor și utilajelor."/>
+        <text name="rms_compressor_pressure" text="Presiunea din rezervor"/>
+        <text name="rms_tyre_cause_pressure" text="Uzură din cauza presiunii prea mici"/>
+        <text name="rms_tyre_legend_air" text="Zona verde: presiuni de câmp și de drum"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Panou mecanic"/>
         <text name="rms_page_section_active" text="Parc de utilaje"/>

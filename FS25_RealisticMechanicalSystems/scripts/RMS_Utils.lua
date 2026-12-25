@@ -2,6 +2,11 @@
 
 ---Shared RMS utilities
 RMS_Utils = {}
+
+-- what a thing lies on, the floor of a building included
+RMS_Utils.GROUND_MASK = CollisionFlag.TERRAIN + CollisionFlag.TERRAIN_DELTA + CollisionFlag.TERRAIN_DISPLACEMENT + CollisionFlag.STATIC_OBJECT
+    + CollisionFlag.BUILDING + CollisionFlag.ROAD
+
 ---Returns 1 for a set flag, 0 for an unset one
 -- @param any value flag
 -- @return integer flag 1 or 0

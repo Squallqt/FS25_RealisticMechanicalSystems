@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<handTool type="tyreInflator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/handTool.xsd">
+    <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
+    <storeData>
+        <name>$l10n_rms_inflator_name</name>
+        <functions>
+            <function>$l10n_rms_inflator_function</function>
+        </functions>
+        <image>objects/tyreInflator/store_tyreInflator.png</image>
+        <price>194</price>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>HANDTOOL</species>
+        <category>rmsMaintenance</category>
+        <storeIconRendering>
+            <settings cameraXRot="-14" cameraYRot="-3" zoomFactor="0.85"/>
+        </storeIconRendering>
+    </storeData>
+
+    <base>
+        <filename>objects/tyreInflator/tyreInflator.i3d</filename>
+        <typeDesc>$l10n_rms_inflator_name</typeDesc>
+        <graphics node="graphics" lockFirstPerson="true"/>
+        <handNode node="handNode"/>
+        <firstPersonNode node="firstPersonNode"/>
+    </base>
+
+    <storable>
+        <holderType type="TYREINFLATOR" node="0>"/>
+    </storable>
+
+    <i3dMappings>
+        <i3dMapping id="graphics" node="0>0"/>
+        <i3dMapping id="needle" node="0>0|1|0"/>
+        <i3dMapping id="valveHandle" node="0>0|2"/>
+        <i3dMapping id="hoseCoupler" node="0>0|3"/>
+        <i3dMapping id="hoseInlet" node="0>0|3|0"/>
+        <i3dMapping id="handNode" node="0>1"/>
+        <i3dMapping id="firstPersonNode" node="0>2"/>
+        <i3dMapping id="brakeHead" node="0>3"/>
+    </i3dMappings>
+</handTool>

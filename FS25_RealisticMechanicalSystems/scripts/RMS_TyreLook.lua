@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Look of the worn tyres and tracks: lugs shortened, rounded or cut flat, rubber cracked by its age
+---Look of the worn tyres and tracks: lugs shortened, rounded or cut flat, rubber cracked by its age, sidewall folded without air
 RMS_TyreLook = {}
 
 local MATERIAL_FILE = "objects/tyres/wornTyre.i3d"
@@ -14,7 +14,12 @@ local MUD_FREE_SHARE = 0.5
 local RIM_SHARE, RIM_LIMITS = 0.5, { 0.3, 0.75 } -- share of the radius of the tyre
 local NO_FLANK = { 0, 0, 0, 0 }
 local STEEL_FOOT = -1
-local LOST_STEP, ROAD_STEP = 0.0004, 0.03 -- m, share
+local LOST_STEP, ROAD_STEP, SQUASH_STEP = 0.0004, 0.03, 0.001 -- m, share, m
+local USUAL_SQUASH = { -0.57, -0.98 } -- share of the radius a tyre squashes from and to
+local HANGING_SQUASH = 0.01 -- m, less does not show under a wheel that hangs
+local SLOPE_STEP, SLOPE_TIME = 0.005, 100 -- share, ms a tyre takes to lie on the next slope
+-- a machine may stand on a low loader
+local STANDING_MASK = RMS_Utils.GROUND_MASK + CollisionFlag.VEHICLE
 local PARAMETER_NAMES = { "scratches_dirt_snow_wetness", "dirtColor", "colorScale", "smoothnessScale", "metalnessScale", "clearCoatIntensity",
     "clearCoatSmoothness", "porosity", "alphaBlendingClipThreshold", "ssrParameters", "morphPos", "prevMorphPos", "scrollPos", "prevScrollPos",
     "lengthAndRadius" }
@@ -156,25 +161,25 @@ end
 -- @return table mudNodes nodes of the mud, with the shape of their tread
 local function findNodes(part)
     local nodes, mudNodes, isAdded = {}, {}, {}
-    local function add(node, shape, isPlain)
+    local function add(node, shape, isPlain, tyre)
         local isWorn = false
         for index = 0, getNumOfMaterials(node) - 1 do
             isWorn = isWorn or getWornMaterial(node, index, isPlain) ~= nil
         end
         if isWorn then
-            table.insert(nodes, { node = node, shape = shape, isPlain = isPlain })
+            table.insert(nodes, { node = node, shape = shape, isPlain = isPlain, tyre = tyre })
             isAdded[node] = true
         elseif not isPlain and getHasShaderParameter(node, "mudAmount") then
-            table.insert(mudNodes, { node = node, shape = shape })
+            table.insert(mudNodes, { node = node, shape = shape, tyre = tyre })
         end
     end
     for _, tyre in ipairs(part.tyres) do
         for _, node in ipairs(tyre.shape ~= nil and tyre.visualPart.tireNodes or {}) do
-            add(node, tyre.shape, false)
+            add(node, tyre.shape, false, tyre)
         end
         for _, node in ipairs(tyre.shape ~= nil and getShapes(tyre.visualPart.node) or {}) do
             if not isAdded[node] then
-                add(node, tyre.shape, true)
+                add(node, tyre.shape, true, tyre)
             end
         end
     end
@@ -197,7 +202,8 @@ end
 -- @param entityId node node of a tyre or track
 -- @param integer index index of its material
 -- @param boolean isPlain true for a tyre or rigid links the game does not squash
-local function setWornMaterial(node, index, isPlain)
+-- @param float? radius radius of the tyre (m), nil for the links of a track
+local function setWornMaterial(node, index, isPlain, radius)
     local original, material = getMaterial(node, index), getWornMaterial(node, index, isPlain)
     if material == nil then
         return
@@ -222,9 +228,26 @@ local function setWornMaterial(node, index, isPlain)
         setShaderParameter(node, name, value[1], value[2], value[3], value[4], false, index)
     end
     if isPlain then
-        setShaderParameter(node, "morphPos", nil, nil, nil, 0, false, index)
-        setShaderParameter(node, "prevMorphPos", nil, nil, nil, 0, false, index)
+        local from = radius ~= nil and USUAL_SQUASH[1] * radius or nil
+        local to = radius ~= nil and USUAL_SQUASH[2] * radius or nil
+        setShaderParameter(node, "morphPos", from, to, nil, 0, false, index)
+        setShaderParameter(node, "prevMorphPos", from, to, nil, 0, false, index)
     end
+end
+
+---Gives a tyre or track the worn material
+-- @param table part tyre or track
+-- @return table look nodes drawn with it and nodes of the mud
+local function newLook(part)
+    local look = { lostAir = 0, drop = 0, space = 0, slopeX = 0, slopeZ = 0 }
+    look.nodes, look.mudNodes = findNodes(part)
+    for _, entry in ipairs(look.nodes) do
+        for index = 0, getNumOfMaterials(entry.node) - 1 do
+            setWornMaterial(entry.node, index, entry.isPlain, entry.tyre ~= nil and entry.tyre.visualWheel.radius or nil)
+        end
+    end
+    part.look = look
+    return look
 end
 
 ---Shows the wear of a tyre or track, its material staying the one of the game until it first wears
@@ -242,15 +265,8 @@ function RMS_TyreLook.apply(part, treadLost, cracks)
         if lost < LOST_STEP and cracks == 0 then
             return
         end
-        look = {}
-        look.nodes, look.mudNodes = findNodes(part)
-        for _, entry in ipairs(look.nodes) do
-            for index = 0, getNumOfMaterials(entry.node) - 1 do
-                setWornMaterial(entry.node, index, entry.isPlain)
-            end
-        end
-        part.look = look
-    elseif math.abs(lost - look.lost) < LOST_STEP and (lost > 0 or look.lost == 0) and math.abs(part.roadShare - look.roadShare) < ROAD_STEP
+        look = newLook(part)
+    elseif look.lost ~= nil and math.abs(lost - look.lost) < LOST_STEP and (lost > 0 or look.lost == 0) and math.abs(part.roadShare - look.roadShare) < ROAD_STEP
         and cracks == look.cracks then
         return
     end
@@ -274,3 +290,106 @@ function RMS_TyreLook.apply(part, treadLost, cracks)
     end
     look.lost, look.roadShare, look.cracks = lost, part.roadShare, cracks
 end
+
+local standing = {}
+
+---
+function standing:onRaycastHit(object, x, y, z, distance, normalX, normalY, normalZ)
+    local carrier = g_currentMission:getNodeObject(object)
+    if distance < self.distance and (carrier == nil or carrier.rootVehicle ~= self.rootVehicle) then
+        self.distance, self.normalX, self.normalY, self.normalZ = distance, normalX, math.max(normalY, 0.5), normalZ
+    end
+    return true
+end
+
+---Returns the height left under a squashed tyre whose wheel hangs, down to what is not of its own vehicle, and reads the slope it lies on
+-- @param table part tyre
+-- @param float share share of the way to that slope the tyre takes
+-- @return float space height (m), its whole squash without ground in reach
+local function getSpace(part, share)
+    local physics, visualPart, look = part.wheels[1].wheel.physics, part.tyres[1].visualPart, part.look
+    local x, y, z = getWorldTranslation(visualPart.node)
+    standing.rootVehicle, standing.distance = physics.vehicle.rootVehicle, math.huge
+    standing.normalX, standing.normalY, standing.normalZ = 0, 1, 0
+    raycastAll(x, y, z, 0, -1, 0, physics.radiusOriginal, "onRaycastHit", standing, STANDING_MASK)
+    standing.rootVehicle = nil
+    -- the game leaves no ground under a wheel for the frame it draws its track in
+    if standing.distance == math.huge and physics.contact ~= WheelContactType.NONE then
+        return look.space
+    end
+    look.slopeX = look.slopeX + (standing.normalX / standing.normalY - look.slopeX) * share
+    look.slopeZ = look.slopeZ + (standing.normalZ / standing.normalY - look.slopeZ) * share
+    return math.clamp(standing.distance * standing.normalY - physics.radius + part.drop + visualPart.deformation, 0, look.drop)
+end
+
+---Draws a tyre squashed by the air it lacks, down to the ground alone
+-- @param table part tyre
+-- @param float space height left under it (m)
+local function drawSquash(part, space)
+    local look = part.look
+    local drop, radius, treadLost = look.drop - space, part.wheels[1].wheel.physics.radiusOriginal, RMS_TyreWear.getTreadLost(part)
+    for _, entry in ipairs(look.nodes) do
+        local visualPart, tread = entry.tyre.visualPart, entry.shape
+        -- a smaller twin tyre squashes less on the same hub
+        local gap = math.max(radius + treadLost * tread.height - entry.tyre.visualWheel.radius, 0)
+        local hub = look.lostAir > 0 and math.max(look.descent - space + visualPart.deformation - gap, 0) or 0
+        setShaderParameter(entry.node, "tyreAir", hub, math.max(drop - gap, 0), look.lostAir, tread.rim + RMS_Config.TYRES.SQUASH.flange, false)
+        setShaderParameter(entry.node, "tyreSlope", look.slopeX, look.slopeZ, 0, 0, false)
+    end
+    -- the mud between the lugs does not flatten with them
+    for _, entry in ipairs(look.mudNodes) do
+        setVisibility(entry.node, drop < entry.shape.height)
+    end
+    look.space, look.shownX, look.shownZ = space, look.slopeX, look.slopeZ
+end
+
+---Squashes a tyre by the air it lacks, folding its sidewall as its rim comes down
+-- @param table part tyre
+-- @param float drop height its hub lost by the air it lacks (m)
+-- @param float descent height its hub lost, what Variable Tire Pressure lowers it by with it (m)
+-- @param float lostAir share of its air gone on a wheel this mod draws, 0 on any other
+function RMS_TyreLook.squash(part, drop, descent, lostAir)
+    if part.shape == nil or g_dedicatedServer ~= nil then
+        return
+    end
+    local look = part.look
+    if look == nil then
+        if drop < SQUASH_STEP and lostAir == 0 then
+            return
+        end
+        look = newLook(part)
+        RMS_TyreLook.apply(part, 0, 0)
+    elseif lostAir == 0 and look.lostAir == 0 and math.abs(drop - look.drop) < SQUASH_STEP and (drop > 0 or look.drop == 0) then
+        return
+    end
+
+    look.drop, look.descent, look.lostAir = drop, descent, lostAir
+    local isFollowed = drop >= HANGING_SQUASH
+    part.tyres[1].visualPart.rmsSquashedPart = isFollowed and part or nil
+    drawSquash(part, isFollowed and getSpace(part, 1) or 0)
+end
+
+---
+WheelVisualPartTire.update = Utils.overwrittenFunction(WheelVisualPartTire.update, function(self, superFunc, ...)
+    local changed, suspensionLength = superFunc(self, ...)
+    local part = self.rmsSquashedPart
+    if part ~= nil then
+        local look, space = part.look, getSpace(part, math.min(g_currentDt / SLOPE_TIME, 1))
+        if math.abs(space - look.space) >= SQUASH_STEP or math.abs(look.slopeX - look.shownX) + math.abs(look.slopeZ - look.shownZ) >= SLOPE_STEP then
+            drawSquash(part, space)
+            changed = true
+        end
+    end
+    return changed, suspensionLength
+end)
+
+---
+WheelChock.update = Utils.overwrittenFunction(WheelChock.update, function(self, superFunc, ...)
+    local part, offset = self.wheel.physics.rmsPart, self.wheelRadiusOffset
+    if part ~= nil then
+        self.wheelRadiusOffset = offset + part.drop - (part.look ~= nil and part.look.space or 0)
+    end
+    local isUpdated = superFunc(self, ...)
+    self.wheelRadiusOffset = offset
+    return isUpdated
+end)

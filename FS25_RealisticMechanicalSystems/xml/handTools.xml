@@ -15,6 +15,12 @@
         <type name="rmsDrumPump" parent="base">
             <specialization name="rmsDrumPump"/>
         </type>
+        <type name="tyreInflator" parent="base">
+            <specialization name="rmsTyreInflator"/>
+        </type>
+        <type name="plugKit" parent="base">
+            <specialization name="rmsPlugKit"/>
+        </type>
     </types>
 
     <specializations>
@@ -38,5 +44,13 @@
             name="rmsDrumPump"
             className="RMS_DrumPump"
             filename="scripts/RMS_DrumPump.lua"/>
+        <specialization
+            name="rmsTyreInflator"
+            className="RMS_TyreInflator"
+            filename="scripts/RMS_TyreInflator.lua"/>
+        <specialization
+            name="rmsPlugKit"
+            className="RMS_PlugKit"
+            filename="scripts/RMS_PlugKit.lua"/>
     </specializations>
 </handTools>

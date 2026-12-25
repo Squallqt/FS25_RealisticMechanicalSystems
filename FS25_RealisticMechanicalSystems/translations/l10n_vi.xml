@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Máy thổi khí nén"/>
         <text name="rms_blower_no_vehicle" text="Không có máy trước máy thổi"/>
-        <text name="rms_blower_function" text="Thổi bụi khỏi két nước và bộ lọc gió"/>
+        <text name="rms_blower_function" text="Thổi bụi khỏi két nước và bộ lọc gió. Cần nối nó với máy kéo hoặc máy nén khí."/>
         <text name="rms_blower_action" text="Vệ sinh két tản nhiệt và bộ lọc không khí."/>
         <text name="rms_blower_action_radiator" text="Vệ sinh két tản nhiệt."/>
         <text name="rms_blower_action_air_filter" text="Vệ sinh bộ lọc không khí."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: mòn nhanh, máy này chạy nhiều trên đường."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: mòn nhanh, bánh này trượt nhiều."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: mòn nhanh, tải vượt quá mức kích cỡ cho phép."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: áp suất đồng ruộng. Hãy bơm lên %s bar trước khi ra đường."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar thay vì %s bar. Hãy bơm lốp."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar thay vì %s bar. Hãy chỉnh áp suất tại xưởng."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar thay vì %s bar. Hãy xả bớt hơi."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar thay vì %s bar. Hãy chỉnh áp suất từ cabin."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: mặt lốp bị thủng và lốp đang mất hơi. Hãy sửa lốp."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: mặt lốp bị thủng và lốp đã xẹp. Hãy sửa trước khi chạy."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: lốp đã xẹp. Hãy bơm trước khi chạy."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: lốp bị rách và phải được thay."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: lốp đã chạy khi xẹp và phải được thay."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: lốp bị thủng và quá cũ để sửa. Hãy thay lốp."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: sửa tạm thời. Hãy sửa lốp tại xưởng."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: mòn nhanh, áp suất quá thấp khi chạy trên đường."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: tải quá nặng. Đừng vượt quá %s hoặc hãy giảm tải."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: tải quá nặng. Hãy giảm tải."/>
         <text name="rms_footcheck_radiator" text="Két tản nhiệt"/>
         <text name="rms_footcheck_air_filter" text="Bộ lọc không khí"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Không có gì bất thường"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Trục %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Tình trạng tốt"/>
-        <text name="rms_tyre_hours_left" text="còn khoảng %d giờ"/>
-        <text name="rms_tyre_hours_last" text="còn chưa đến một giờ"/>
-        <text name="rms_tyre_cause_road" text="mòn chủ yếu do đường"/>
-        <text name="rms_tyre_cause_slip" text="mòn chủ yếu do trượt bánh"/>
-        <text name="rms_tyre_cause_load" text="mòn chủ yếu do quá tải"/>
-        <text name="rms_tyre_cause_age" text="cao su quá cũ"/>
-        <text name="rms_tyre_cause_hours" text="mòn bình thường"/>
-        <text name="rms_tyre_effect_none" text="Bám như mới."/>
-        <text name="rms_tyre_effect_due" text="Vẫn còn bám, nhưng không lâu nữa."/>
-        <text name="rms_tyre_effect_less" text="Bám kém hơn trên ruộng."/>
-        <text name="rms_tyre_effect_half" text="Trên ruộng chỉ còn bám một nửa."/>
+        <text name="rms_tyre_hours_left" text="Còn khoảng %d giờ"/>
+        <text name="rms_tyre_hours_last" text="Còn chưa đến một giờ"/>
+        <text name="rms_tyre_cause_road" text="Mòn do đường"/>
+        <text name="rms_tyre_cause_slip" text="Mòn do trượt bánh"/>
+        <text name="rms_tyre_cause_load" text="Mòn do quá tải"/>
+        <text name="rms_tyre_cause_age" text="Cao su quá cũ"/>
+        <text name="rms_tyre_cause_hours" text="Mòn bình thường"/>
+        <text name="rms_tyre_effect_none" text="Độ bám tối ưu."/>
+        <text name="rms_tyre_effect_due" text="Độ bám sắp giảm."/>
+        <text name="rms_tyre_effect_less" text="Độ bám trên ruộng giảm."/>
+        <text name="rms_tyre_effect_half" text="Độ bám trên ruộng giảm một nửa."/>
         <text name="rms_tyre_effect_cracked" text="Cao su đã nứt vì lâu năm."/>
         <text name="rms_tyre_legend" text="Vạch trắng: độ cao cần thay"/>
         <text name="rms_tyre_side_left" text="Trái"/>
         <text name="rms_tyre_side_right" text="Phải"/>
-        <text name="rms_tyre_refit_note" text="Màu xanh: gai mới. Các lốp cùng một trục được thay cùng lúc."/>
-        <text name="rms_tyre_refit_gain" text="Gai mới lấy lại độ bám trên ruộng, và máy bán lại được giá hơn."/>
         <text name="rms_tyre_refit_action" text="Thay lốp"/>
         <text name="rms_tyre_order_all" text="Tất cả các trục"/>
+        <text name="rms_tyre_job_new" text="Mới"/>
+        <text name="rms_tyre_job_used" text="Đã qua sử dụng"/>
+        <text name="rms_tyre_job_repair" text="Sửa chữa"/>
+        <text name="rms_tyre_job_pressure" text="Áp suất"/>
+        <text name="rms_tyre_job_wear" text="Độ mòn"/>
+        <text name="rms_tyre_job_age" text="Tuổi: %s"/>
+        <text name="rms_tyre_year" text="%d năm"/>
+        <text name="rms_tyre_years_few" text="%d năm"/>
+        <text name="rms_tyre_years" text="%d năm"/>
+        <text name="rms_tyre_job_delta" text="%s so với lốp mới"/>
+        <text name="rms_tyre_job_repair_same" text="Không thay lốp"/>
+        <text name="rms_tyre_job_repair_none" text="Không có lốp cần sửa"/>
+        <text name="rms_tyre_job_minutes" text="%d phút mỗi lốp"/>
+        <text name="rms_tyre_job_repair_first" text="Hãy sửa lốp trước"/>
+        <text name="rms_tyre_job_pressure_right" text="Áp suất đã đúng"/>
+        <text name="rms_tyre_job_lost" text="Lốp cần thay"/>
+        <text name="rms_tyre_job_pressure_cab" text="Chỉnh từ cabin"/>
+        <text name="rms_tyre_order_result" text="Màu xanh: tình trạng sau khi làm."/>
+        <text name="rms_tyre_order_lost" text="Lốp bị rách hoặc đã chạy khi xẹp phải được thay."/>
+        <text name="rms_tyre_quote_used" text="Đã qua sử dụng: mòn %d%%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Đã qua sử dụng, trục %d: mòn %d%%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Thủng mặt lốp"/>
+        <text name="rms_tyre_quote_pressure" text="Chỉnh áp suất"/>
+        <text name="rms_tyre_quote_check" text="Kiểm tra và chỉnh áp suất lốp"/>
+        <text name="rms_tyre_quote_leaking" text="Lốp thủng: cần sửa riêng"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Đúng"/>
+        <text name="rms_tyre_air_field" text="Ruộng"/>
+        <text name="rms_tyre_air_low" text="Quá thấp"/>
+        <text name="rms_tyre_air_high" text="Quá cao"/>
+        <text name="rms_tyre_air_overloaded" text="Quá tải"/>
+        <text name="rms_tyre_air_leak" text="Rò hơi"/>
+        <text name="rms_tyre_air_flat" text="Xẹp"/>
+        <text name="rms_tyre_air_road" text="Đường: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Ruộng: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Ruộng: %s đến %s bar"/>
+        <text name="rms_tyre_air_repair" text="Sửa bằng dây vá hoặc tại xưởng"/>
+        <text name="rms_tyre_air_replace" text="Thay tại xưởng"/>
+        <text name="rms_tyre_air_allowed_speed" text="Tốc độ tối đa: %s"/>
+        <text name="rms_tyre_air_unload" text="Hãy giảm tải."/>
+        <text name="rms_tyre_air_effect_field" text="Hãy bơm lốp trước khi ra đường."/>
+        <text name="rms_tyre_air_effect_low" text="Lốp non hơi mòn nhanh hơn."/>
+        <text name="rms_tyre_air_effect_high" text="Lốp quá căng bám kém hơn trên ruộng."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Tải quá nặng để chạy nhanh."/>
+        <text name="rms_tyre_air_effect_workshop" text="Áp suất này chỉ chỉnh được tại xưởng."/>
+        <text name="rms_tyre_air_effect_leak" text="Lốp bị thủng và đang mất hơi."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Lốp bị thủng và quá cũ để sửa."/>
+        <text name="rms_tyre_air_effect_cut" text="Lốp bị rách và phải được thay."/>
+        <text name="rms_tyre_air_effect_flat" text="Hãy bơm lốp trước khi chạy."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Đừng chạy khi lốp xẹp."/>
+        <text name="rms_tyre_air_effect_ruined" text="Lốp đã chạy khi xẹp và phải được thay."/>
+        <text name="rms_tyre_air_effect_plug" text="Sửa tạm thời. Hãy sửa lốp tại xưởng."/>
+        <text name="rms_inflator_name" text="Bộ bơm lốp"/>
+        <text name="rms_inflator_function" text="Với bộ này, bạn có thể kiểm tra và chỉnh áp suất lốp. Cần nối nó với máy kéo hoặc máy nén khí."/>
+        <text name="rms_inflator_inflate" text="Bơm lốp"/>
+        <text name="rms_inflator_deflate" text="Xả bớt hơi"/>
+        <text name="rms_inflator_inflating" text="Đang bơm..."/>
+        <text name="rms_inflator_deflating" text="Đang xả..."/>
+        <text name="rms_inflator_time_left" text="Thời gian còn lại: %s"/>
+        <text name="rms_hose_plug" text="Nối ống"/>
+        <text name="rms_hose_unplug" text="Tháo ống"/>
+        <text name="rms_hose_missing" text="Trước tiên, hãy nối ống vào đầu nối khí màu đỏ của máy kéo hoặc vào máy nén khí."/>
+        <text name="rms_hose_engine_off" text="Động cơ máy kéo đang tắt. Hãy nổ máy để cấp khí."/>
+        <text name="rms_inflator_minutes" text="%d phút %d giây"/>
+        <text name="rms_inflator_seconds" text="%d giây"/>
+        <text name="rms_inflator_limit" text="Bộ này không thể vượt quá %s bar. Hãy chỉnh áp suất tại xưởng."/>
+        <text name="rms_inflator_lost" text="Lốp này phải được thay."/>
+        <text name="rms_inflator_cab" text="Áp suất của lốp này được chỉnh từ cabin."/>
+        <text name="rms_hose_reach" text="Ống khí không cho bạn đi xa hơn. Ngắt kết nối sau %.1f m!"/>
+        <text name="rms_plugkit_name" text="Bộ vá lốp bằng dây vá"/>
+        <text name="rms_plugkit_function" text="Bộ này giúp vá lốp bị thủng mà không cần tháo bánh xe. Có 10 dây vá."/>
+        <text name="rms_plugkit_action" text="Đặt dây vá"/>
+        <text name="rms_plugkit_working" text="Đang vá..."/>
+        <text name="rms_plugkit_left" text="Dây vá còn lại: %d"/>
+        <text name="rms_plugkit_no_hole" text="Lốp này không bị thủng."/>
+        <text name="rms_plugkit_lost" text="Lốp này không thể sửa được. Phải thay lốp."/>
+        <text name="rms_plugkit_empty" text="Bộ này đã hết dây vá."/>
+        <text name="rms_compressor_name" text="Máy nén khí 200 l"/>
+        <text name="rms_compressor_function" text="Máy nén khí này cấp khí cho bộ bơm lốp và máy thổi khí nén để bơm lốp và làm sạch két nước của xe và thiết bị của bạn."/>
+        <text name="rms_compressor_pressure" text="Áp suất bình"/>
+        <text name="rms_tyre_cause_pressure" text="Mòn do áp suất quá thấp"/>
+        <text name="rms_tyre_legend_air" text="Vùng xanh: áp suất cho ruộng và đường"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Bảng theo dõi máy móc"/>
         <text name="rms_page_section_active" text="Đội máy"/>

@@ -59,6 +59,8 @@
         <Parameter name="wearFlank"                   target="wearFlank"                   type="float4" group="tyreWear"             defaultValue="0.0 0.0 0.0 0.0"      minValue="0.0 0.0 0.0 0.0"          maxValue="1.0 1.0 2.0 2.0"                      description="X - half width of the shoulder where the tread ends (m), 0 without lugs on it\nY - half width of the sidewall where the lugs end (m)\nZ - radius where the tread ends (m)\nW - radius where the lugs end (m)"/>
         <Parameter name="wearFoot"                    target="wearFoot"                    type="float"  group="tyreWear"             defaultValue="0.0"                  minValue="-1.0"                     maxValue="2.0"                                  description="Radius of the foot of the lugs painted on the sidewall (m), 0 without any, negative for steel links"/>
         <Parameter name="wearRim"                     target="wearRim"                     type="float"  group="tyreWear"             defaultValue="0.0"                  minValue="0.0"                      maxValue="2.0"                                  description="Radius of the rim (m)"/>
+        <Parameter name="tyreAir"                     target="tyreAir"                     type="float4" group="tyreWear"             defaultValue="0.0 0.0 0.0 0.0"      minValue="0.0 0.0 0.0 0.0"          maxValue="2.0 1.0 1.0 2.0"                      description="X - height the hub came down by (m), 0 to read it in morphPos\nY - squash added by the air it lacks (m)\nZ - share of the squash given by X\nW - radius of the edge of the rim (m)"/>
+        <Parameter name="tyreSlope"                   target="tyreSlope"                   type="float2" group="tyreWear"             defaultValue="0.0 0.0"              minValue="-2.0 -2.0"                maxValue="2.0 2.0"                              description="Slope of the ground under the tyre, along X and Z of the world"/>
     </Parameters>
     <UvUsages>
         <UvUsage textureName="baseMap"         uvType="uv0" uvScale="1.0"/>
@@ -185,6 +187,8 @@
     float4 wearFlank;
     float  wearFoot;
     float  wearRim;
+    float4 tyreAir;
+    float2 tyreSlope;
 /*
     ssrParameters.X - ssrClearCoatThreshold
     ssrParameters.X - If the clear coat intensity at a pixel is above this threshold, this pixels clear coat data (instead of the base layer) is used for screen space reflections
@@ -547,6 +551,103 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
     #endif
     return worn;
 }
+#if defined( TIRE_PRESSURE_DEFORMATION )
+// Squash of the game, laid on the slope of the ground
+float3 getSquashedPosition(float3 position, float3 up, float4 morph){
+    float3 rise = normalize(float3(0.0, up.yz));
+    float place = dot(position, rise);
+    float squash = clamp(morph.w, 0.0, abs(morph.y - morph.x + 0.05));
+    float side = sin(saturate((place - morph.x) / (morph.y - morph.x)) * 3.14159265359);
+    float start = morph.y + squash + 0.05;
+    float share = saturate((place - start) / (morph.y - start));
+    position.x += (squash * 0.5 * side + min(squash, 0.125) * share) * sign(position.x);
+    return position + rise * (squash * share);
+}
+// Tyre short of air: its tread lies on the ground at its own length and thickness, up a tight corner at both ends, its sidewall bulges out, then
+// folds on the ground under the rim
+float3 getSettledPosition(float3 position, float3 up, float hub, ObjectParameters& object){
+    float steep = max(length(up.yz), 0.2);
+    float2 down = -up.yz / steep;
+    float2 along = float2(-down.y, down.x);
+    // a leaning wheel stands closer to the ground on one side
+    float lean = up.x / steep;
+    hub = hub / steep + position.x * lean;
+    float rim = object.tyreAir.w;
+    float across = abs(position.x) / object.wearLook.z;
+    float thick = object.wearShape.y - object.wearShape.x + 0.015;
+    float tread = object.wearShape.z - object.wearShape.x - object.wearShape.w * min(across * across, 1.44);
+    float foot = tread - thick;
+    float radius = length(position.yz);
+    float turn = atan2(dot(position.yz, along), dot(position.yz, down));
+    float ahead = turn < 0.0 ? -1.0 : 1.0;
+    turn = abs(turn);
+    float end = acos(min(hub / tread, 1.0)); // where a round tread would leave the ground
+    if (turn >= 1.55 * end) {
+        return position;
+    }
+
+    float lifted = smoothstep(0.95 * end, 1.55 * end, turn);
+    float2 spoke = float2(sin(turn), cos(turn));
+    float2 laid = float2(tread * lerp(spoke.x, turn, 0.75 - 0.75 * lifted), lerp(hub, tread * spoke.y, lifted));
+    laid -= float2(sin(turn * lifted), cos(turn * lifted)) * (tread - max(radius, foot));
+
+    float room = max(foot - rim, 0.01);
+    float left = max(hub - thick - rim, 0.0);
+    float share = saturate((radius - rim) / room);
+    float under = 1.0 - smoothstep(0.4 * end, end, turn);
+    float2 held = spoke * min(radius, rim);
+    float2 place = lerp(held, laid, share);
+    float fold = (hub - held.y) * (1.0 - smoothstep(0.0, 0.62, share)) + (hub - laid.y) * smoothstep(0.78, 1.0, share);
+    place.y = lerp(place.y, hub - fold, under * (1.0 - smoothstep(0.1, 0.45, left / room)));
+    float bulge = 0.5 * (sqrt(max(room * room + 0.0092 - left * left, 0.0)) - 0.0959) * under;
+    // the bead stays behind the edge of the rim
+    float side = sign(position.x) * bulge * sin(3.14159265 * share) * smoothstep(0.05, 0.4, share) * smoothstep(0.6, 0.9, across);
+    return float3(position.x + side, along * (place.x * ahead) + down * (place.y + side * lean));
+}
+// Share of its shape a tyre short of air takes from the ground: the game draws the first tenth of its way down to the rim
+float getSettledShare(float squash, ObjectParameters& object){
+    if (object.tyreAir.x > 0.0) {
+        return object.tyreAir.z; // another mod draws the squash apart from the wheel
+    }
+    float way = object.wearShape.z - object.wearShape.y - object.tyreAir.w - 0.043 - squash;
+    return smoothstep(0.1, 0.35, object.tyreAir.y / max(way, 0.01));
+}
+// Shape of a worn tyre squashed by its load, then laid on the ground by the air it lacks
+float3 getTyrePosition(PerInstanceParameters& instance, float3 position, float3 normal, float4 morph, ObjectParameters& object){
+    float3 worn = getWornPosition(position, normal, object);
+    if (object.tyreAir.y <= 0.0 && object.tyreAir.z <= 0.0) {
+        return getTirePressureDeformation(instance, position, morph) + worn - position;
+    }
+    float radius = object.wearShape.z - object.wearShape.x - 0.004;
+    float drop = object.tyreAir.x > 0.0 ? object.tyreAir.x : morph.w + object.tyreAir.y;
+    float settled = getSettledShare(morph.w, object);
+    // some tyres are drawn to squash from under their own tread
+    morph.y = lerp(morph.y, max(morph.y, -radius - object.wearShape.x), saturate(max(object.tyreAir.y * 20.0, object.tyreAir.z)));
+    morph.w = lerp(morph.w + object.tyreAir.y, drop, object.tyreAir.z);
+    float3 up = mul(normalize(float3(object.tyreSlope.x, 1.0, object.tyreSlope.y)), (float3x3)instance.modelMatrix);
+    up /= max(length(up), 0.0001);
+    float3 squashed = getSquashedPosition(position, up, morph) + worn - position;
+    if (settled <= 0.0) {
+        return squashed;
+    }
+    return lerp(squashed, getSettledPosition(worn, up, radius - drop, object), settled);
+}
+// Normal of a tyre short of air, turned as the points beside it move
+float3 getTyreNormal(PerInstanceParameters& instance, float3 position, float3 normal, float4 morph, ObjectParameters& object){
+    float3 worn = getWornNormal(normal, position, object);
+    float settled = object.tyreAir.y > 0.0 || object.tyreAir.z > 0.0 ? getSettledShare(morph.w, object) : 0.0;
+    if (settled <= 0.0) {
+        return worn;
+    }
+    float3 first = normalize(cross(worn, abs(worn.x) < 0.9 ? float3(1.0, 0.0, 0.0) : float3(0.0, 1.0, 0.0)));
+    float3 second = cross(worn, first);
+    float3 a = getTyrePosition(instance, position + first * 0.008, normal, morph, object) - getTyrePosition(instance, position - first * 0.008, normal, morph, object);
+    float3 b = getTyrePosition(instance, position + second * 0.008, normal, morph, object) - getTyrePosition(instance, position - second * 0.008, normal, morph, object);
+    float3 turned = cross(a, b);
+    float size = length(turned);
+    return size > 0.000001 ? normalize(lerp(worn, turned / size, settled)) : worn;
+}
+#endif
 
 // Extra functions related to the vehicleShader only
 
@@ -1077,7 +1178,7 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
     #endif
     {   // with motion blur support
         #if defined( TIRE_PRESSURE_DEFORMATION )
-            return getTirePressureDeformation(instance,In.position.xyz,object.morphPos)+getWornPosition(In.position.xyz,In.normal.xyz,object)-In.position.xyz;
+            return getTyrePosition(instance, In.position.xyz, In.normal.xyz, object.morphPos, object);
         #endif
         #if defined( MOTION_PATH ) || defined( MOTION_PATH_RUBBER ) || defined( VERTEX_ROTATE )
             return getMotionPathPos(In, object, In.gPosition, In.gOrient);
@@ -1125,7 +1226,7 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
     #endif
     {   // with motion blur support
         #if defined( TIRE_PRESSURE_DEFORMATION )
-            return getTirePressureDeformation(instance,In.position.xyz,object.prevMorphPos)+getWornPosition(In.position.xyz,In.normal.xyz,object)-In.position.xyz;
+            return getTyrePosition(instance, In.position.xyz, In.normal.xyz, object.prevMorphPos, object);
         #endif
         #if defined( MOTION_PATH ) || defined( MOTION_PATH_RUBBER ) || defined( VERTEX_ROTATE )
             return getMotionPathPos(In, object, In.gPrevPosition, In.gPrevOrient);
@@ -1216,7 +1317,7 @@ float3 getWornNormal(float3 normal, float3 position, ObjectParameters& object){
 {
     // no skinning support
     #if defined( TIRE_PRESSURE_DEFORMATION )
-        return getWornNormal(In.normal.xyz, In.position.xyz, object);
+        return getTyreNormal(instance, In.position.xyz, In.normal.xyz, object.morphPos, object);
     #endif
     #if defined( MESH_SCROLL )
         return getMeshScrollVector(In, object, object.scrollPos.x,In.normal.xyz);
@@ -1504,8 +1605,8 @@ float getWearFootprint(float2 stepX, float2 stepY){
         // the grain shows where the ground rubs alone
         if (wearTop > 0.0) {
             float grainStep = getWearFootprint(float2(aroundX.x, acrossX), float2(aroundY.x, acrossY));
-            wearScuff = getWearBlendSeen(float2(around.x, In.vs.localPosition.x / 3.0) * 60.0, grainStep * 60.0) * 0.6
-                + getWearBlendSeen(float2(around.x, In.vs.localPosition.x / 3.0) * 190.0, grainStep * 190.0) * 0.4;
+            wearScuff = getWearBlendSeen(float2(around.x, In.vs.localPosition.x) * 520.0, grainStep * 1560.0) * 0.65
+                + getWearBlendSeen(float2(around.x, In.vs.localPosition.x) * 1300.0, grainStep * 3900.0) * 0.35;
         }
         // zones of the cracks: the sidewall from the rim, denser near it and in its middle, and the foot of the lugs
         float age = object.wearLook.y;
@@ -1594,18 +1695,16 @@ float getWearFootprint(float2 stepX, float2 stepY){
             globals.gDetailSpecular = lerp(globals.gDetailSpecular, float3(0.72, 1.0, 1.0), wearPolish);
             globals.gDetailNormal.xy = lerp(globals.gDetailNormal.xy, float2(0.5, 0.5), wearPolish * 0.6);
         } else {
-            float wearField = wearTop * (1.0 - wearRoad);
             // grey and smoothness of the rubbed tops: darker and smoother on tyres
             #if defined( TIRE_PRESSURE_DEFORMATION )
-            float3 wearGrey = float3(0.085, 0.082, 0.078) * lerp(0.4 + lerp(0.6, 0.25, wearClosed) * wearScuff, 0.45 + 0.2 * wearScuff, wearRoad);
-            float wearSmooth = 0.8 + 0.3 * wearScuff;
+            float3 wearGrey = float3(0.082, 0.082, 0.082) * lerp(0.5 + 0.3 * wearScuff, 0.45 + 0.2 * wearScuff, wearRoad);
+            float wearSmooth = 0.8 + 0.2 * wearScuff;
             #else
             float3 wearGrey = float3(0.085, 0.082, 0.078) * lerp(0.55 + lerp(0.9, 0.3, wearClosed) * wearScuff, 0.45 + 0.2 * wearScuff, wearRoad);
             float wearSmooth = 0.6 + 0.4 * wearScuff;
             #endif
             globals.gDetailDiffuse = lerp(globals.gDetailDiffuse, max(globals.gDetailDiffuse, wearGrey), wearTop * lerp(0.85, 0.6, wearRoad));
             globals.gDetailSpecular.r *= lerp(1.0, lerp(wearSmooth, 1.3, wearRoad), wearTop);
-            globals.gDetailSpecular.g *= 1.0 - 0.5 * wearField * smoothstep(0.62, 0.75, wearScuff);
             globals.gDetailNormal.xy = lerp(globals.gDetailNormal.xy, float2(0.5, 0.5), wearTop * wearRoad * 0.7);
             globals.gDetailDiffuse *= 1.0 - 0.95 * wearCrack;
             globals.gDetailSpecular.rg *= 1.0 - 0.95 * wearCrack;

@@ -47,16 +47,6 @@ function RMS_BatteryCharger.getIsAlive(object)
 end
 local getIsAlive = RMS_BatteryCharger.getIsAlive
 
----Sets the push drive to automatic direction and gears
--- @param table charger battery charger
-local function configurePushDrive(charger)
-    local motorized = charger.spec_motorized
-    motorized.directionChangeMode = VehicleMotor.DIRECTION_CHANGE_MODE_AUTOMATIC
-    motorized.gearShiftMode = VehicleMotor.SHIFT_MODE_AUTOMATIC
-    motorized.motor:setDirectionChangeMode(motorized.directionChangeMode)
-    motorized.motor:setGearShiftMode(motorized.gearShiftMode)
-end
-
 ---Publishes the measurements and sends them to the clients
 -- @param table charger battery charger
 -- @param table spec charger specialization
@@ -172,8 +162,8 @@ end
 
 ---
 function RMS_BatteryCharger.registerEventListeners(vehicleType)
-    for _, name in ipairs({"onLoad", "onDelete", "onUpdate", "onRegisterActionEvents", "onVehicleSettingChanged", "saveToXMLFile", "onReadStream", "onWriteStream",
-        "onReadUpdateStream", "onWriteUpdateStream"}) do
+    for _, name in ipairs({"onLoad", "onDelete", "onUpdate", "saveToXMLFile", "onReadStream", "onWriteStream", "onReadUpdateStream",
+        "onWriteUpdateStream"}) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_BatteryCharger)
     end
 end
@@ -209,7 +199,6 @@ end
 ---Called on loading
 -- @param table? savegame savegame
 function RMS_BatteryCharger:onLoad(savegame)
-    configurePushDrive(self)
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
     spec.maxCurrent = self.xmlFile:getValue("vehicle.rmsBatteryCharger#maxCurrent", 150)
     spec.state = RMS_BatteryCharger.STATE.IDLE
@@ -431,15 +420,6 @@ end
 ---Called on update: restores the saved link, watches it, drives the display and sound
 function RMS_BatteryCharger:onUpdate()
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
-    -- Motorized supplies push physics only
-    if self.isServer then
-        local motorState = self:getMotorState()
-        if self:getIsControlled() and (motorState == MotorState.OFF or motorState == MotorState.IGNITION) then
-            self:startMotor(false)
-        elseif not self:getIsControlled() and (motorState == MotorState.STARTING or motorState == MotorState.ON) then
-            self:stopMotor(false)
-        end
-    end
     if self.isServer and spec.pendingTarget then
         local system = g_currentMission.vehicleSystem
         if system.loadedVehicles == nil then
@@ -533,22 +513,6 @@ function RMS_BatteryCharger:onUpdate()
             end
         end
         RMS_SoundManager.setSamplePlaying(spec.sample, spec.current > 0)
-    end
-end
-
----Clears the engine keys of the push drive
-function RMS_BatteryCharger:onRegisterActionEvents()
-    if self.isClient then
-        self:clearActionEventsTable(self.spec_motorized.actionEvents)
-    end
-end
-
----Keeps the push drive automatic on a setting change
--- @param integer gameSettingId setting changed
-function RMS_BatteryCharger:onVehicleSettingChanged(gameSettingId)
-    if gameSettingId == GameSettings.SETTING.DIRECTION_CHANGE_MODE
-        or gameSettingId == GameSettings.SETTING.GEAR_SHIFT_MODE then
-        configurePushDrive(self)
     end
 end
 

@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="压缩空气吹尘器"/>
         <text name="rms_blower_no_vehicle" text="吹尘器前没有机器"/>
-        <text name="rms_blower_function" text="吹走散热器和空气滤清器上的灰尘"/>
+        <text name="rms_blower_function" text="吹走散热器和空气滤清器上的灰尘。需要连接到拖拉机或空气压缩机。"/>
         <text name="rms_blower_action" text="清洁散热器和空气滤清器。"/>
         <text name="rms_blower_action_radiator" text="清洁散热器。"/>
         <text name="rms_blower_action_air_filter" text="清洁空气滤清器。"/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s：磨损很快，这台机器经常在公路上行驶。"/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s：磨损很快，这个车轮经常打滑。"/>
         <text name="rms_footcheck_hint_tyre_load" text="%s：磨损很快，载荷超过其尺寸允许的范围。"/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s：田间气压。上公路前请充气至 %s bar。"/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s：%s bar，应为 %s bar。请充气。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s：%s bar，应为 %s bar。请在维修车间调节气压。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s：%s bar，应为 %s bar。请放掉一些气。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s：%s bar，应为 %s bar。请在驾驶室调节气压。"/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s：胎面被扎破，正在漏气。请修理。"/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s：胎面被扎破，轮胎没气。行驶前请修理。"/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s：轮胎没气。行驶前请充气。"/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s：轮胎被割破，必须更换。"/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s：轮胎曾没气行驶，必须更换。"/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s：轮胎被扎破，且过旧无法修理。请更换。"/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s：临时修理。请在维修车间修理轮胎。"/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s：磨损很快，气压对公路行驶来说过低。"/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s：载荷过大。请勿超过 %s，或减轻载荷。"/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s：载荷过大。请减轻载荷。"/>
         <text name="rms_footcheck_radiator" text="散热器"/>
         <text name="rms_footcheck_air_filter" text="空气滤清器"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="没有异常"/>
@@ -948,23 +963,103 @@
         <text name="rms_tyre_status_good" text="状况良好"/>
         <text name="rms_tyre_hours_left" text="约剩 %d 小时"/>
         <text name="rms_tyre_hours_last" text="剩余不足一小时"/>
-        <text name="rms_tyre_cause_road" text="主要因公路行驶磨损"/>
-        <text name="rms_tyre_cause_slip" text="主要因打滑磨损"/>
-        <text name="rms_tyre_cause_load" text="主要因超载磨损"/>
+        <text name="rms_tyre_cause_road" text="公路行驶导致磨损"/>
+        <text name="rms_tyre_cause_slip" text="打滑导致磨损"/>
+        <text name="rms_tyre_cause_load" text="超载导致磨损"/>
         <text name="rms_tyre_cause_age" text="橡胶过旧"/>
         <text name="rms_tyre_cause_hours" text="正常磨损"/>
-        <text name="rms_tyre_effect_none" text="抓地力如新。"/>
-        <text name="rms_tyre_effect_due" text="仍有抓地力，但不会太久。"/>
-        <text name="rms_tyre_effect_less" text="在田间抓地力下降。"/>
-        <text name="rms_tyre_effect_half" text="在田间只剩一半抓地力。"/>
+        <text name="rms_tyre_effect_none" text="抓地力最佳。"/>
+        <text name="rms_tyre_effect_due" text="抓地力即将下降。"/>
+        <text name="rms_tyre_effect_less" text="田间抓地力下降。"/>
+        <text name="rms_tyre_effect_half" text="田间抓地力减半。"/>
         <text name="rms_tyre_effect_cracked" text="橡胶因老化而开裂。"/>
         <text name="rms_tyre_legend" text="白线：更换高度"/>
         <text name="rms_tyre_side_left" text="左"/>
         <text name="rms_tyre_side_right" text="右"/>
-        <text name="rms_tyre_refit_note" text="绿色：新花纹。同一车轴的轮胎一起更换。"/>
-        <text name="rms_tyre_refit_gain" text="新花纹可恢复田间抓地力，机器也能卖得更好。"/>
         <text name="rms_tyre_refit_action" text="更换轮胎"/>
         <text name="rms_tyre_order_all" text="所有车轴"/>
+        <text name="rms_tyre_job_new" text="全新"/>
+        <text name="rms_tyre_job_used" text="二手"/>
+        <text name="rms_tyre_job_repair" text="修理"/>
+        <text name="rms_tyre_job_pressure" text="气压"/>
+        <text name="rms_tyre_job_wear" text="磨损"/>
+        <text name="rms_tyre_job_age" text="使用年限：%s"/>
+        <text name="rms_tyre_year" text="%d 年"/>
+        <text name="rms_tyre_years_few" text="%d 年"/>
+        <text name="rms_tyre_years" text="%d 年"/>
+        <text name="rms_tyre_job_delta" text="较新胎 %s"/>
+        <text name="rms_tyre_job_repair_same" text="无需更换"/>
+        <text name="rms_tyre_job_repair_none" text="没有需要修理的轮胎"/>
+        <text name="rms_tyre_job_minutes" text="每条轮胎 %d 分钟"/>
+        <text name="rms_tyre_job_repair_first" text="请先修理轮胎"/>
+        <text name="rms_tyre_job_pressure_right" text="气压已正确"/>
+        <text name="rms_tyre_job_lost" text="需更换的轮胎"/>
+        <text name="rms_tyre_job_pressure_cab" text="在驾驶室调节"/>
+        <text name="rms_tyre_order_result" text="绿色：作业后的状态。"/>
+        <text name="rms_tyre_order_lost" text="被割破或没气行驶过的轮胎必须更换。"/>
+        <text name="rms_tyre_quote_used" text="二手：磨损 %d%%，%s"/>
+        <text name="rms_tyre_quote_used_axle" text="二手，第 %d 轴：磨损 %d%%，%s"/>
+        <text name="rms_tyre_quote_repair" text="胎面穿孔"/>
+        <text name="rms_tyre_quote_pressure" text="气压调节"/>
+        <text name="rms_tyre_quote_check" text="轮胎气压检查与调节"/>
+        <text name="rms_tyre_quote_leaking" text="被扎破的轮胎：需单独修理"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="正确"/>
+        <text name="rms_tyre_air_field" text="田间"/>
+        <text name="rms_tyre_air_low" text="过低"/>
+        <text name="rms_tyre_air_high" text="过高"/>
+        <text name="rms_tyre_air_overloaded" text="超载"/>
+        <text name="rms_tyre_air_leak" text="漏气"/>
+        <text name="rms_tyre_air_flat" text="没气"/>
+        <text name="rms_tyre_air_road" text="公路：%s bar"/>
+        <text name="rms_tyre_air_field_one" text="田间：%s bar"/>
+        <text name="rms_tyre_air_field_range" text="田间：%s 至 %s bar"/>
+        <text name="rms_tyre_air_repair" text="用胶条或在维修车间修理"/>
+        <text name="rms_tyre_air_replace" text="在维修车间更换"/>
+        <text name="rms_tyre_air_allowed_speed" text="最高速度：%s"/>
+        <text name="rms_tyre_air_unload" text="请减轻载荷。"/>
+        <text name="rms_tyre_air_effect_field" text="上公路前请给轮胎充气。"/>
+        <text name="rms_tyre_air_effect_low" text="气压不足的轮胎磨损更快。"/>
+        <text name="rms_tyre_air_effect_high" text="气压过高的轮胎在田间抓地力更差。"/>
+        <text name="rms_tyre_air_effect_overloaded" text="载荷过大，不能高速行驶。"/>
+        <text name="rms_tyre_air_effect_workshop" text="此气压只能在维修车间调节。"/>
+        <text name="rms_tyre_air_effect_leak" text="轮胎被扎破，正在漏气。"/>
+        <text name="rms_tyre_air_effect_old_leak" text="轮胎被扎破，且过旧无法修理。"/>
+        <text name="rms_tyre_air_effect_cut" text="轮胎被割破，必须更换。"/>
+        <text name="rms_tyre_air_effect_flat" text="行驶前请给轮胎充气。"/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="请勿使用没气的轮胎行驶。"/>
+        <text name="rms_tyre_air_effect_ruined" text="轮胎曾没气行驶，必须更换。"/>
+        <text name="rms_tyre_air_effect_plug" text="临时修理。请在维修车间修理轮胎。"/>
+        <text name="rms_inflator_name" text="轮胎充气套件"/>
+        <text name="rms_inflator_function" text="使用此套件可以检查和调节轮胎气压。需要连接到拖拉机或空气压缩机。"/>
+        <text name="rms_inflator_inflate" text="充气"/>
+        <text name="rms_inflator_deflate" text="放气"/>
+        <text name="rms_inflator_inflating" text="正在充气..."/>
+        <text name="rms_inflator_deflating" text="正在放气..."/>
+        <text name="rms_inflator_time_left" text="剩余时间：%s"/>
+        <text name="rms_hose_plug" text="连接软管"/>
+        <text name="rms_hose_unplug" text="断开软管"/>
+        <text name="rms_hose_missing" text="请先将软管连接到拖拉机的红色气路接头或空气压缩机。"/>
+        <text name="rms_hose_engine_off" text="拖拉机发动机已关闭。请启动发动机以供气。"/>
+        <text name="rms_inflator_minutes" text="%d 分 %d 秒"/>
+        <text name="rms_inflator_seconds" text="%d 秒"/>
+        <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。请到维修车间调节气压。"/>
+        <text name="rms_inflator_lost" text="此轮胎必须更换。"/>
+        <text name="rms_inflator_cab" text="此轮胎的气压在驾驶室调节。"/>
+        <text name="rms_hose_reach" text="空气软管限制您继续前进。%.1f 米后断开！"/>
+        <text name="rms_plugkit_name" text="轮胎胶条修补套件"/>
+        <text name="rms_plugkit_function" text="使用此套件无需拆下车轮即可修补扎破的轮胎。内含 10 根胶条。"/>
+        <text name="rms_plugkit_action" text="插入胶条"/>
+        <text name="rms_plugkit_working" text="正在修补..."/>
+        <text name="rms_plugkit_left" text="剩余胶条：%d"/>
+        <text name="rms_plugkit_no_hole" text="此轮胎没有被扎破。"/>
+        <text name="rms_plugkit_lost" text="此轮胎无法修补，必须更换。"/>
+        <text name="rms_plugkit_empty" text="此套件已没有胶条。"/>
+        <text name="rms_compressor_name" text="200 升空气压缩机"/>
+        <text name="rms_compressor_function" text="此空气压缩机为充气套件和压缩空气吹尘器供气，用于给您的车辆和农具的轮胎充气并清洁散热器。"/>
+        <text name="rms_compressor_pressure" text="储气罐压力"/>
+        <text name="rms_tyre_cause_pressure" text="气压过低导致磨损"/>
+        <text name="rms_tyre_legend_air" text="绿色区域：田间与公路气压"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="机械仪表板"/>
         <text name="rms_page_section_active" text="设备车队"/>

@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Druckluftgebläse"/>
         <text name="rms_blower_no_vehicle" text="Keine Maschine vor dem Gebläse"/>
-        <text name="rms_blower_function" text="Bläst den Staub aus Kühlern und Luftfiltern"/>
+        <text name="rms_blower_function" text="Bläst den Staub aus Kühlern und Luftfiltern. Es muss an einen Traktor oder einen Kompressor angeschlossen werden."/>
         <text name="rms_blower_action" text="Kühler und Luftfilter reinigen."/>
         <text name="rms_blower_action_radiator" text="Kühler reinigen."/>
         <text name="rms_blower_action_air_filter" text="Luftfilter reinigen."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: verschleißt schnell, diese Maschine fährt viel auf der Straße."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: verschleißt schnell, dieses Rad hat viel Schlupf."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: verschleißt schnell, die Last ist höher, als seine Größe erlaubt."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: Felddruck. Vor der Straßenfahrt auf %s bar aufpumpen."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar statt %s bar. Reifen aufpumpen."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar statt %s bar. Druck in der Werkstatt einstellen lassen."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar statt %s bar. Luft ablassen."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar statt %s bar. Druck in der Kabine einstellen."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: Die Lauffläche hat ein Loch und der Reifen verliert Luft. Reifen reparieren."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: Die Lauffläche hat ein Loch und der Reifen ist platt. Vor dem Fahren reparieren."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: Der Reifen ist platt. Vor dem Fahren aufpumpen."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: Der Reifen ist aufgeschnitten und muss ersetzt werden."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: Der Reifen wurde platt gefahren und muss ersetzt werden."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: Der Reifen hat ein Loch und ist zu alt für eine Reparatur. Reifen ersetzen."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: provisorische Reparatur. Reifen in der Werkstatt reparieren lassen."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: verschleißt schnell, der Druck ist zu niedrig für die Straße."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: Last zu hoch. %s nicht überschreiten oder Last verringern."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: Last zu hoch. Last verringern."/>
         <text name="rms_footcheck_radiator" text="Kühler"/>
         <text name="rms_footcheck_air_filter" text="Luftfilter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Nichts Auffälliges"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Achse %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Guter Zustand"/>
-        <text name="rms_tyre_hours_left" text="noch etwa %d Std."/>
-        <text name="rms_tyre_hours_last" text="noch unter einer Stunde"/>
-        <text name="rms_tyre_cause_road" text="vor allem durch Straße"/>
-        <text name="rms_tyre_cause_slip" text="vor allem durch Schlupf"/>
-        <text name="rms_tyre_cause_load" text="vor allem durch Überlast"/>
+        <text name="rms_tyre_hours_left" text="Noch etwa %d Std."/>
+        <text name="rms_tyre_hours_last" text="Noch unter einer Stunde"/>
+        <text name="rms_tyre_cause_road" text="Verschleiß durch Straßenfahrt"/>
+        <text name="rms_tyre_cause_slip" text="Verschleiß durch Schlupf"/>
+        <text name="rms_tyre_cause_load" text="Verschleiß durch Überlast"/>
         <text name="rms_tyre_cause_age" text="Gummi zu alt"/>
-        <text name="rms_tyre_cause_hours" text="normaler Verschleiß"/>
-        <text name="rms_tyre_effect_none" text="Greift wie neu."/>
-        <text name="rms_tyre_effect_due" text="Greift noch, aber nicht mehr lange."/>
-        <text name="rms_tyre_effect_less" text="Greift auf dem Feld schlechter."/>
-        <text name="rms_tyre_effect_half" text="Greift auf dem Feld nur noch halb so gut."/>
+        <text name="rms_tyre_cause_hours" text="Normaler Verschleiß"/>
+        <text name="rms_tyre_effect_none" text="Optimaler Grip."/>
+        <text name="rms_tyre_effect_due" text="Der Grip lässt bald nach."/>
+        <text name="rms_tyre_effect_less" text="Weniger Grip auf dem Feld."/>
+        <text name="rms_tyre_effect_half" text="Nur noch halber Grip auf dem Feld."/>
         <text name="rms_tyre_effect_cracked" text="Das Gummi ist altersbedingt rissig."/>
         <text name="rms_tyre_legend" text="Weiße Linie: Austauschhöhe"/>
         <text name="rms_tyre_side_left" text="Links"/>
         <text name="rms_tyre_side_right" text="Rechts"/>
-        <text name="rms_tyre_refit_note" text="Grün: das neue Profil. Die Reifen einer Achse werden zusammen ersetzt."/>
-        <text name="rms_tyre_refit_gain" text="Neues Profil bringt den Grip auf dem Feld zurück und hebt den Wiederverkaufswert."/>
         <text name="rms_tyre_refit_action" text="Reifen ersetzen"/>
         <text name="rms_tyre_order_all" text="Alle Achsen"/>
+        <text name="rms_tyre_job_new" text="Neu"/>
+        <text name="rms_tyre_job_used" text="Gebraucht"/>
+        <text name="rms_tyre_job_repair" text="Reparatur"/>
+        <text name="rms_tyre_job_pressure" text="Druck"/>
+        <text name="rms_tyre_job_wear" text="Verschleiß"/>
+        <text name="rms_tyre_job_age" text="Alter: %s"/>
+        <text name="rms_tyre_year" text="%d Jahr"/>
+        <text name="rms_tyre_years_few" text="%d Jahre"/>
+        <text name="rms_tyre_years" text="%d Jahre"/>
+        <text name="rms_tyre_job_delta" text="%s zum Neupreis"/>
+        <text name="rms_tyre_job_repair_same" text="Ohne Austausch"/>
+        <text name="rms_tyre_job_repair_none" text="Kein Reifen zu reparieren"/>
+        <text name="rms_tyre_job_minutes" text="%d Min. pro Reifen"/>
+        <text name="rms_tyre_job_repair_first" text="Zuerst den Reifen reparieren"/>
+        <text name="rms_tyre_job_pressure_right" text="Druck bereits korrekt"/>
+        <text name="rms_tyre_job_lost" text="Reifen muss ersetzt werden"/>
+        <text name="rms_tyre_job_pressure_cab" text="Einstellung in der Kabine"/>
+        <text name="rms_tyre_order_result" text="Grün: der Zustand nach der Arbeit."/>
+        <text name="rms_tyre_order_lost" text="Ein aufgeschnittener oder platt gefahrener Reifen muss ersetzt werden."/>
+        <text name="rms_tyre_quote_used" text="Gebraucht: %d %% Verschleiß, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Gebraucht, Achse %d: %d %% Verschleiß, %s"/>
+        <text name="rms_tyre_quote_repair" text="Loch in der Lauffläche"/>
+        <text name="rms_tyre_quote_pressure" text="Druck einstellen"/>
+        <text name="rms_tyre_quote_check" text="Reifendruck prüfen und einstellen"/>
+        <text name="rms_tyre_quote_leaking" text="Reifen mit Loch: separat zu reparieren"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Korrekt"/>
+        <text name="rms_tyre_air_field" text="Feld"/>
+        <text name="rms_tyre_air_low" text="Zu niedrig"/>
+        <text name="rms_tyre_air_high" text="Zu hoch"/>
+        <text name="rms_tyre_air_overloaded" text="Überladen"/>
+        <text name="rms_tyre_air_leak" text="Leck"/>
+        <text name="rms_tyre_air_flat" text="Platt"/>
+        <text name="rms_tyre_air_road" text="Straße: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Feld: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Feld: %s bis %s bar"/>
+        <text name="rms_tyre_air_repair" text="Mit Reparaturstopfen oder in der Werkstatt reparieren"/>
+        <text name="rms_tyre_air_replace" text="In der Werkstatt zu ersetzen"/>
+        <text name="rms_tyre_air_allowed_speed" text="Höchstgeschwindigkeit: %s"/>
+        <text name="rms_tyre_air_unload" text="Last verringern."/>
+        <text name="rms_tyre_air_effect_field" text="Reifen vor der Straßenfahrt aufpumpen."/>
+        <text name="rms_tyre_air_effect_low" text="Ein Reifen mit zu wenig Druck verschleißt schneller."/>
+        <text name="rms_tyre_air_effect_high" text="Ein Reifen mit zu viel Druck hat auf dem Feld weniger Grip."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Die Last ist zu hoch, um schnell zu fahren."/>
+        <text name="rms_tyre_air_effect_workshop" text="Dieser Druck lässt sich nur in der Werkstatt einstellen."/>
+        <text name="rms_tyre_air_effect_leak" text="Der Reifen hat ein Loch und verliert Luft."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Der Reifen hat ein Loch und ist zu alt für eine Reparatur."/>
+        <text name="rms_tyre_air_effect_cut" text="Der Reifen ist aufgeschnitten und muss ersetzt werden."/>
+        <text name="rms_tyre_air_effect_flat" text="Reifen vor dem Fahren aufpumpen."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Nicht mit plattem Reifen fahren."/>
+        <text name="rms_tyre_air_effect_ruined" text="Der Reifen wurde platt gefahren und muss ersetzt werden."/>
+        <text name="rms_tyre_air_effect_plug" text="Provisorische Reparatur. Reifen in der Werkstatt reparieren lassen."/>
+        <text name="rms_inflator_name" text="Reifenfüllset"/>
+        <text name="rms_inflator_function" text="Mit diesem Set lässt sich der Reifendruck prüfen und einstellen. Es muss an einen Traktor oder einen Kompressor angeschlossen werden."/>
+        <text name="rms_inflator_inflate" text="Aufpumpen"/>
+        <text name="rms_inflator_deflate" text="Luft ablassen"/>
+        <text name="rms_inflator_inflating" text="Wird aufgepumpt..."/>
+        <text name="rms_inflator_deflating" text="Luft wird abgelassen..."/>
+        <text name="rms_inflator_time_left" text="Verbleibende Zeit: %s"/>
+        <text name="rms_hose_plug" text="Schlauch anschließen"/>
+        <text name="rms_hose_unplug" text="Schlauch abnehmen"/>
+        <text name="rms_hose_missing" text="Zuerst den Schlauch an den roten Kupplungskopf eines Traktors oder an einen Kompressor anschließen."/>
+        <text name="rms_hose_engine_off" text="Der Motor des Traktors ist aus. Für die Luftversorgung starten."/>
+        <text name="rms_inflator_minutes" text="%d Min. %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Dieses Set schafft höchstens %s bar. Den Druck in der Werkstatt einstellen lassen."/>
+        <text name="rms_inflator_lost" text="Dieser Reifen muss ersetzt werden."/>
+        <text name="rms_inflator_cab" text="Der Druck dieses Reifens wird in der Kabine eingestellt."/>
+        <text name="rms_hose_reach" text="Der Luftschlauch reicht nicht weiter. Trennung in %.1f m!"/>
+        <text name="rms_plugkit_name" text="Reifenreparaturset mit Stopfen"/>
+        <text name="rms_plugkit_function" text="Mit diesem Set lässt sich ein Reifen mit Loch reparieren, ohne das Rad abzubauen. Es enthält 10 Reparaturstopfen."/>
+        <text name="rms_plugkit_action" text="Reparaturstopfen setzen"/>
+        <text name="rms_plugkit_working" text="Reparatur läuft..."/>
+        <text name="rms_plugkit_left" text="Verbleibende Stopfen: %d"/>
+        <text name="rms_plugkit_no_hole" text="Dieser Reifen hat kein Loch."/>
+        <text name="rms_plugkit_lost" text="Dieser Reifen lässt sich nicht reparieren. Er muss ersetzt werden."/>
+        <text name="rms_plugkit_empty" text="Dieses Set enthält keine Reparaturstopfen mehr."/>
+        <text name="rms_compressor_name" text="Kompressor 200 l"/>
+        <text name="rms_compressor_function" text="Dieser Kompressor versorgt das Reifenfüllset und das Druckluftgebläse mit Luft, um die Reifen von Fahrzeugen und Geräten aufzupumpen und ihre Kühler auszublasen."/>
+        <text name="rms_compressor_pressure" text="Kesseldruck"/>
+        <text name="rms_tyre_cause_pressure" text="Verschleiß durch zu wenig Druck"/>
+        <text name="rms_tyre_legend_air" text="Grüne Zone: Feld- und Straßendruck"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Technikübersicht"/>
         <text name="rms_page_section_active" text="Maschinenpark"/>

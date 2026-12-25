@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="В"/>
         <text name="rms_blower_name" text="Воздуходувка"/>
         <text name="rms_blower_no_vehicle" text="Нет машины перед воздуходувкой"/>
-        <text name="rms_blower_function" text="Выдувает пыль из радиаторов и воздушных фильтров"/>
+        <text name="rms_blower_function" text="Выдувает пыль из радиаторов и воздушных фильтров. Её нужно подключить к трактору или компрессору."/>
         <text name="rms_blower_action" text="Очистить радиатор и воздушный фильтр."/>
         <text name="rms_blower_action_radiator" text="Очистить радиатор."/>
         <text name="rms_blower_action_air_filter" text="Очистить воздушный фильтр."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: быстро изнашивается, эта машина много ездит по дорогам."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: быстро изнашивается, это колесо много буксует."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: быстро изнашивается, нагрузка больше, чем допускает размер."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: давление для поля. Подкачайте их до %s бар перед выездом на дорогу."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s бар вместо %s бар. Подкачайте шину."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s бар вместо %s бар. Настройте давление в мастерской."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s бар вместо %s бар. Выпустите немного воздуха."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s бар вместо %s бар. Настройте давление из кабины."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: протектор проколот, шина теряет воздух. Почините её."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: протектор проколот, шина спущена. Почините её, прежде чем ехать."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: шина спущена. Накачайте её, прежде чем ехать."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: шина разрезана, её нужно заменить."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: шина проехала без воздуха, её нужно заменить."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: шина проколота и слишком стара для ремонта. Замените её."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: временный ремонт. Почините шину в мастерской."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: быстро изнашивается, давление слишком низкое для дороги."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: слишком большая нагрузка. Не превышайте %s или уменьшите нагрузку."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: слишком большая нагрузка. Уменьшите её."/>
         <text name="rms_footcheck_radiator" text="Радиатор"/>
         <text name="rms_footcheck_air_filter" text="Воздушный фильтр"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Ничего необычного"/>
@@ -945,26 +960,106 @@
         <text name="rms_tyre_axle_right" text="Ось %d, справа"/>
         <text name="rms_tyre_axle_middle" text="Ось %d"/>
         <text name="rms_tyre_unit" text="мм"/>
-        <text name="rms_tyre_status_good" text="Хорошее состояние"/>
-        <text name="rms_tyre_hours_left" text="осталось около %d ч"/>
-        <text name="rms_tyre_hours_last" text="осталось меньше часа"/>
-        <text name="rms_tyre_cause_road" text="износ в основном от дорог"/>
-        <text name="rms_tyre_cause_slip" text="износ в основном от буксования"/>
-        <text name="rms_tyre_cause_load" text="износ в основном от перегрузки"/>
-        <text name="rms_tyre_cause_age" text="слишком старая резина"/>
-        <text name="rms_tyre_cause_hours" text="обычный износ"/>
-        <text name="rms_tyre_effect_none" text="Держит как новая."/>
-        <text name="rms_tyre_effect_due" text="Пока держит, но уже недолго."/>
-        <text name="rms_tyre_effect_less" text="В поле держит хуже."/>
-        <text name="rms_tyre_effect_half" text="В поле держит лишь наполовину."/>
+        <text name="rms_tyre_status_good" text="В норме"/>
+        <text name="rms_tyre_hours_left" text="Осталось около %d ч"/>
+        <text name="rms_tyre_hours_last" text="Осталось меньше часа"/>
+        <text name="rms_tyre_cause_road" text="Износ от езды по дорогам"/>
+        <text name="rms_tyre_cause_slip" text="Износ от буксования"/>
+        <text name="rms_tyre_cause_load" text="Износ от перегрузки"/>
+        <text name="rms_tyre_cause_age" text="Слишком старая резина"/>
+        <text name="rms_tyre_cause_hours" text="Обычный износ"/>
+        <text name="rms_tyre_effect_none" text="Наилучшее сцепление."/>
+        <text name="rms_tyre_effect_due" text="Сцепление скоро ухудшится."/>
+        <text name="rms_tyre_effect_less" text="Сцепление в поле снижено."/>
+        <text name="rms_tyre_effect_half" text="Сцепление в поле снижено вдвое."/>
         <text name="rms_tyre_effect_cracked" text="Резина потрескалась от старости."/>
         <text name="rms_tyre_legend" text="Белая линия: высота для замены"/>
         <text name="rms_tyre_side_left" text="Слева"/>
         <text name="rms_tyre_side_right" text="Справа"/>
-        <text name="rms_tyre_refit_note" text="Зелёным: новый протектор. Шины одной оси меняют вместе."/>
-        <text name="rms_tyre_refit_gain" text="Новый протектор возвращает сцепление в поле, и машина продаётся дороже."/>
         <text name="rms_tyre_refit_action" text="Заменить шины"/>
         <text name="rms_tyre_order_all" text="Все оси"/>
+        <text name="rms_tyre_job_new" text="Новые"/>
+        <text name="rms_tyre_job_used" text="Подержанные"/>
+        <text name="rms_tyre_job_repair" text="Ремонт"/>
+        <text name="rms_tyre_job_pressure" text="Давление"/>
+        <text name="rms_tyre_job_wear" text="Износ"/>
+        <text name="rms_tyre_job_age" text="Возраст: %s"/>
+        <text name="rms_tyre_year" text="%d год"/>
+        <text name="rms_tyre_years_few" text="%d года"/>
+        <text name="rms_tyre_years" text="%d лет"/>
+        <text name="rms_tyre_job_delta" text="%s к новым"/>
+        <text name="rms_tyre_job_repair_same" text="Без замены"/>
+        <text name="rms_tyre_job_repair_none" text="Нет шин для ремонта"/>
+        <text name="rms_tyre_job_minutes" text="%d мин на шину"/>
+        <text name="rms_tyre_job_repair_first" text="Сначала почините шину"/>
+        <text name="rms_tyre_job_pressure_right" text="Давление уже в норме"/>
+        <text name="rms_tyre_job_lost" text="Шину нужно заменить"/>
+        <text name="rms_tyre_job_pressure_cab" text="Настройка из кабины"/>
+        <text name="rms_tyre_order_result" text="Зелёным: состояние после работы."/>
+        <text name="rms_tyre_order_lost" text="Разрезанную или проехавшую без воздуха шину нужно заменить."/>
+        <text name="rms_tyre_quote_used" text="Подержанные: износ %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Подержанные, ось %d: износ %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Прокол протектора"/>
+        <text name="rms_tyre_quote_pressure" text="Настройка давления"/>
+        <text name="rms_tyre_quote_check" text="Проверка и настройка давления в шинах"/>
+        <text name="rms_tyre_quote_leaking" text="Проколотая шина: ремонтируется отдельно"/>
+        <text name="rms_tyre_air_unit" text="бар"/>
+        <text name="rms_tyre_air_right" text="В норме"/>
+        <text name="rms_tyre_air_field" text="Поле"/>
+        <text name="rms_tyre_air_low" text="Низкое"/>
+        <text name="rms_tyre_air_high" text="Высокое"/>
+        <text name="rms_tyre_air_overloaded" text="Перегрузка"/>
+        <text name="rms_tyre_air_leak" text="Утечка"/>
+        <text name="rms_tyre_air_flat" text="Спущена"/>
+        <text name="rms_tyre_air_road" text="Дорога: %s бар"/>
+        <text name="rms_tyre_air_field_one" text="Поле: %s бар"/>
+        <text name="rms_tyre_air_field_range" text="Поле: от %s до %s бар"/>
+        <text name="rms_tyre_air_repair" text="Починить жгутом или в мастерской"/>
+        <text name="rms_tyre_air_replace" text="Заменить в мастерской"/>
+        <text name="rms_tyre_air_allowed_speed" text="Макс. скорость: %s"/>
+        <text name="rms_tyre_air_unload" text="Уменьшите нагрузку."/>
+        <text name="rms_tyre_air_effect_field" text="Подкачайте шину перед выездом на дорогу."/>
+        <text name="rms_tyre_air_effect_low" text="Недокачанная шина изнашивается быстрее."/>
+        <text name="rms_tyre_air_effect_high" text="Перекачанная шина хуже держит в поле."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Нагрузка слишком велика для быстрой езды."/>
+        <text name="rms_tyre_air_effect_workshop" text="Это давление настраивается только в мастерской."/>
+        <text name="rms_tyre_air_effect_leak" text="Шина проколота и теряет воздух."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Шина проколота и слишком стара для ремонта."/>
+        <text name="rms_tyre_air_effect_cut" text="Шина разрезана, её нужно заменить."/>
+        <text name="rms_tyre_air_effect_flat" text="Накачайте шину, прежде чем ехать."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Не ездите на спущенной шине."/>
+        <text name="rms_tyre_air_effect_ruined" text="Шина проехала без воздуха, её нужно заменить."/>
+        <text name="rms_tyre_air_effect_plug" text="Временный ремонт. Почините шину в мастерской."/>
+        <text name="rms_inflator_name" text="Набор для подкачки шин"/>
+        <text name="rms_inflator_function" text="С этим набором можно проверить и настроить давление в шинах. Его нужно подключить к трактору или компрессору."/>
+        <text name="rms_inflator_inflate" text="Накачать"/>
+        <text name="rms_inflator_deflate" text="Спустить"/>
+        <text name="rms_inflator_inflating" text="Идёт накачка..."/>
+        <text name="rms_inflator_deflating" text="Идёт спуск воздуха..."/>
+        <text name="rms_inflator_time_left" text="Осталось времени: %s"/>
+        <text name="rms_hose_plug" text="Подключить шланг"/>
+        <text name="rms_hose_unplug" text="Отключить шланг"/>
+        <text name="rms_hose_missing" text="Сначала подключите шланг к красному пневморазъёму трактора или к компрессору."/>
+        <text name="rms_hose_engine_off" text="Двигатель трактора выключен. Запустите его, чтобы подать воздух."/>
+        <text name="rms_inflator_minutes" text="%d мин %d с"/>
+        <text name="rms_inflator_seconds" text="%d с"/>
+        <text name="rms_inflator_limit" text="Этот набор не поднимает давление выше %s бар. Настройте давление в мастерской."/>
+        <text name="rms_inflator_lost" text="Эту шину нужно заменить."/>
+        <text name="rms_inflator_cab" text="Давление в этой шине настраивается из кабины."/>
+        <text name="rms_hose_reach" text="Воздушный шланг не даёт отойти дальше. Отключение через %.1f м!"/>
+        <text name="rms_plugkit_name" text="Набор жгутов для шин"/>
+        <text name="rms_plugkit_function" text="С этим набором можно починить проколотую шину, не снимая колеса. В нём 10 жгутов."/>
+        <text name="rms_plugkit_action" text="Вставить жгут"/>
+        <text name="rms_plugkit_working" text="Идёт ремонт..."/>
+        <text name="rms_plugkit_left" text="Осталось жгутов: %d"/>
+        <text name="rms_plugkit_no_hole" text="Эта шина не проколота."/>
+        <text name="rms_plugkit_lost" text="Эту шину нельзя починить. Её нужно заменить."/>
+        <text name="rms_plugkit_empty" text="В этом наборе больше нет жгутов."/>
+        <text name="rms_compressor_name" text="Компрессор 200 л"/>
+        <text name="rms_compressor_function" text="Этот компрессор подаёт воздух в набор для подкачки и воздуходувку, чтобы накачать шины и продуть радиаторы вашей техники и оборудования."/>
+        <text name="rms_compressor_pressure" text="Давление в баке"/>
+        <text name="rms_tyre_cause_pressure" text="Износ от низкого давления"/>
+        <text name="rms_tyre_legend_air" text="Зелёная зона: давление для поля и дороги"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Панель состояния техники"/>
         <text name="rms_page_section_active" text="Парк техники"/>

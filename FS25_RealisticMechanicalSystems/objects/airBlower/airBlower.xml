@@ -13,6 +13,9 @@
         <brand>NONE</brand>
         <species>HANDTOOL</species>
         <category>rmsMaintenance</category>
+        <storeIconRendering>
+            <settings cameraXRot="-14" cameraYRot="60" zoomFactor="0.85"/>
+        </storeIconRendering>
     </storeData>
 
     <base>
@@ -33,5 +36,6 @@
         <i3dMapping id="firstPersonNode" node="0>2"/>
         <i3dMapping id="raycastNode" node="0>1|0"/>
         <i3dMapping id="dustOutlet" node="0>3|0"/>
+        <i3dMapping id="hoseCoupler" node="0>4"/>
     </i3dMappings>
 </handTool>

@@ -10,6 +10,7 @@ RMS_Gui.ATLASES = {
     { "rms_WorkshopFluids", "gui/rms_workshopFluids.xml" },
     { "rms_LevelGauge", "gui/rms_levelGauge.xml" },
     { "rms_Tyres", "gui/rms_tyres.xml" },
+    { "rms_Gauge", "gui/rms_gauge.xml" },
     { "rms_Machines", "gui/rms_machines.xml" },
     { "rms_Diagnostic", "gui/rms_diagnostic.xml" },
     { "rms_DiagnosticPc", "gui/rms_diagnosticPc.xml" },

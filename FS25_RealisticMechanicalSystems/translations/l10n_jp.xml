@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="エアブロワー"/>
         <text name="rms_blower_no_vehicle" text="ブロワーの前に機械がありません"/>
-        <text name="rms_blower_function" text="ラジエーターとエアフィルターのほこりを吹き飛ばします"/>
+        <text name="rms_blower_function" text="ラジエーターとエアフィルターのほこりを吹き飛ばします。トラクターかコンプレッサーに接続する必要があります。"/>
         <text name="rms_blower_action" text="ラジエーターとエアフィルターを清掃。"/>
         <text name="rms_blower_action_radiator" text="ラジエーターを清掃。"/>
         <text name="rms_blower_action_air_filter" text="エアフィルターを清掃。"/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s：摩耗が早いです。この機械は道路をよく走ります。"/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s：摩耗が早いです。この車輪はよくスリップします。"/>
         <text name="rms_footcheck_hint_tyre_load" text="%s：摩耗が早いです。荷重がサイズの許容を超えています。"/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s：畑用の空気圧です。道路に出る前に%s barまで空気を入れてください。"/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s：%s bar、適正は%s bar。空気を入れてください。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s：%s bar、適正は%s bar。整備工場で空気圧を調整してください。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s：%s bar、適正は%s bar。空気を少し抜いてください。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s：%s bar、適正は%s bar。キャブから空気圧を調整してください。"/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s：トレッドに穴があき、空気が漏れています。修理してください。"/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s：トレッドに穴があき、空気が抜けています。走る前に修理してください。"/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s：空気が抜けています。走る前に空気を入れてください。"/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s：タイヤが切れています。交換が必要です。"/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s：空気が抜けたまま走ったため、交換が必要です。"/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s：タイヤがパンクし、古すぎて修理できません。交換してください。"/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s：応急修理です。整備工場でタイヤを修理してください。"/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s：摩耗が早いです。道路には空気圧が低すぎます。"/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s：荷重が大きすぎます。%sを超えないか、荷重を減らしてください。"/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s：荷重が大きすぎます。減らしてください。"/>
         <text name="rms_footcheck_radiator" text="ラジエーター"/>
         <text name="rms_footcheck_air_filter" text="エアフィルター"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="変わったところはありません"/>
@@ -948,23 +963,103 @@
         <text name="rms_tyre_status_good" text="良好"/>
         <text name="rms_tyre_hours_left" text="残り約%d時間"/>
         <text name="rms_tyre_hours_last" text="残り1時間未満"/>
-        <text name="rms_tyre_cause_road" text="主に道路走行で摩耗"/>
-        <text name="rms_tyre_cause_slip" text="主にスリップで摩耗"/>
-        <text name="rms_tyre_cause_load" text="主に過荷重で摩耗"/>
+        <text name="rms_tyre_cause_road" text="道路走行による摩耗"/>
+        <text name="rms_tyre_cause_slip" text="スリップによる摩耗"/>
+        <text name="rms_tyre_cause_load" text="過荷重による摩耗"/>
         <text name="rms_tyre_cause_age" text="ゴムが古すぎます"/>
         <text name="rms_tyre_cause_hours" text="通常の摩耗"/>
-        <text name="rms_tyre_effect_none" text="新品同様のグリップです。"/>
-        <text name="rms_tyre_effect_due" text="まだグリップしますが、長くは持ちません。"/>
-        <text name="rms_tyre_effect_less" text="畑でのグリップが落ちています。"/>
-        <text name="rms_tyre_effect_half" text="畑でのグリップは半分だけです。"/>
+        <text name="rms_tyre_effect_none" text="最適なグリップです。"/>
+        <text name="rms_tyre_effect_due" text="グリップはまもなく落ちます。"/>
+        <text name="rms_tyre_effect_less" text="畑でのグリップが低下しています。"/>
+        <text name="rms_tyre_effect_half" text="畑でのグリップが半分に低下しています。"/>
         <text name="rms_tyre_effect_cracked" text="ゴムが経年でひび割れています。"/>
         <text name="rms_tyre_legend" text="白線：交換の目安の高さ"/>
         <text name="rms_tyre_side_left" text="左"/>
         <text name="rms_tyre_side_right" text="右"/>
-        <text name="rms_tyre_refit_note" text="緑：新品のトレッド。同じ車軸のタイヤは一緒に交換します。"/>
-        <text name="rms_tyre_refit_gain" text="新品のトレッドで畑のグリップが戻り、機械も高く売れます。"/>
         <text name="rms_tyre_refit_action" text="タイヤを交換"/>
         <text name="rms_tyre_order_all" text="すべての車軸"/>
+        <text name="rms_tyre_job_new" text="新品"/>
+        <text name="rms_tyre_job_used" text="中古"/>
+        <text name="rms_tyre_job_repair" text="修理"/>
+        <text name="rms_tyre_job_pressure" text="空気圧"/>
+        <text name="rms_tyre_job_wear" text="摩耗"/>
+        <text name="rms_tyre_job_age" text="使用年数：%s"/>
+        <text name="rms_tyre_year" text="%d年"/>
+        <text name="rms_tyre_years_few" text="%d年"/>
+        <text name="rms_tyre_years" text="%d年"/>
+        <text name="rms_tyre_job_delta" text="新品比 %s"/>
+        <text name="rms_tyre_job_repair_same" text="交換なし"/>
+        <text name="rms_tyre_job_repair_none" text="修理するタイヤはありません"/>
+        <text name="rms_tyre_job_minutes" text="1本あたり%d分"/>
+        <text name="rms_tyre_job_repair_first" text="先にタイヤを修理してください"/>
+        <text name="rms_tyre_job_pressure_right" text="空気圧は適正です"/>
+        <text name="rms_tyre_job_lost" text="交換が必要なタイヤ"/>
+        <text name="rms_tyre_job_pressure_cab" text="キャブで調整"/>
+        <text name="rms_tyre_order_result" text="緑：作業後の状態。"/>
+        <text name="rms_tyre_order_lost" text="切れたタイヤや空気が抜けたまま走ったタイヤは交換が必要です。"/>
+        <text name="rms_tyre_quote_used" text="中古：摩耗%d%%、%s"/>
+        <text name="rms_tyre_quote_used_axle" text="中古、第%d軸：摩耗%d%%、%s"/>
+        <text name="rms_tyre_quote_repair" text="トレッドのパンク穴"/>
+        <text name="rms_tyre_quote_pressure" text="空気圧の調整"/>
+        <text name="rms_tyre_quote_check" text="タイヤ空気圧の点検と調整"/>
+        <text name="rms_tyre_quote_leaking" text="パンクしたタイヤ：別に修理"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="適正"/>
+        <text name="rms_tyre_air_field" text="畑"/>
+        <text name="rms_tyre_air_low" text="低すぎ"/>
+        <text name="rms_tyre_air_high" text="高すぎ"/>
+        <text name="rms_tyre_air_overloaded" text="過荷重"/>
+        <text name="rms_tyre_air_leak" text="空気漏れ"/>
+        <text name="rms_tyre_air_flat" text="空気なし"/>
+        <text name="rms_tyre_air_road" text="道路：%s bar"/>
+        <text name="rms_tyre_air_field_one" text="畑：%s bar"/>
+        <text name="rms_tyre_air_field_range" text="畑：%s～%s bar"/>
+        <text name="rms_tyre_air_repair" text="プラグか整備工場で修理"/>
+        <text name="rms_tyre_air_replace" text="整備工場で交換"/>
+        <text name="rms_tyre_air_allowed_speed" text="最高速度：%s"/>
+        <text name="rms_tyre_air_unload" text="荷重を減らしてください。"/>
+        <text name="rms_tyre_air_effect_field" text="道路に出る前にタイヤに空気を入れてください。"/>
+        <text name="rms_tyre_air_effect_low" text="空気圧の低いタイヤは早く摩耗します。"/>
+        <text name="rms_tyre_air_effect_high" text="空気圧の高すぎるタイヤは畑でのグリップが落ちます。"/>
+        <text name="rms_tyre_air_effect_overloaded" text="荷重が大きすぎて速く走れません。"/>
+        <text name="rms_tyre_air_effect_workshop" text="この空気圧は整備工場でのみ調整できます。"/>
+        <text name="rms_tyre_air_effect_leak" text="タイヤがパンクして空気が漏れています。"/>
+        <text name="rms_tyre_air_effect_old_leak" text="タイヤがパンクし、古すぎて修理できません。"/>
+        <text name="rms_tyre_air_effect_cut" text="タイヤが切れています。交換が必要です。"/>
+        <text name="rms_tyre_air_effect_flat" text="走る前にタイヤに空気を入れてください。"/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="空気の抜けたタイヤで走らないでください。"/>
+        <text name="rms_tyre_air_effect_ruined" text="空気が抜けたまま走ったため、交換が必要です。"/>
+        <text name="rms_tyre_air_effect_plug" text="応急修理です。整備工場でタイヤを修理してください。"/>
+        <text name="rms_inflator_name" text="タイヤ空気入れキット"/>
+        <text name="rms_inflator_function" text="このキットで、タイヤの空気圧を確認して調整できます。トラクターかコンプレッサーに接続する必要があります。"/>
+        <text name="rms_inflator_inflate" text="空気を入れる"/>
+        <text name="rms_inflator_deflate" text="空気を抜く"/>
+        <text name="rms_inflator_inflating" text="空気を入れています..."/>
+        <text name="rms_inflator_deflating" text="空気を抜いています..."/>
+        <text name="rms_inflator_time_left" text="残り時間：%s"/>
+        <text name="rms_hose_plug" text="ホースを接続"/>
+        <text name="rms_hose_unplug" text="ホースを外す"/>
+        <text name="rms_hose_missing" text="まずホースをトラクターの赤いエアカプラーかコンプレッサーに接続してください。"/>
+        <text name="rms_hose_engine_off" text="トラクターのエンジンが止まっています。エンジンをかけて空気を送ってください。"/>
+        <text name="rms_inflator_minutes" text="%d分%d秒"/>
+        <text name="rms_inflator_seconds" text="%d秒"/>
+        <text name="rms_inflator_limit" text="このキットは%s barまでしか入れられません。整備工場で空気圧を調整してください。"/>
+        <text name="rms_inflator_lost" text="このタイヤは交換が必要です。"/>
+        <text name="rms_inflator_cab" text="このタイヤの空気圧はキャブで調整します。"/>
+        <text name="rms_hose_reach" text="エアホースがこれ以上進むのを妨げています。あと%.1f mで外れます！"/>
+        <text name="rms_plugkit_name" text="タイヤ修理プラグキット"/>
+        <text name="rms_plugkit_function" text="このキットで、ホイールを外さずにパンクしたタイヤを修理できます。プラグが10本入っています。"/>
+        <text name="rms_plugkit_action" text="プラグを差し込む"/>
+        <text name="rms_plugkit_working" text="修理しています..."/>
+        <text name="rms_plugkit_left" text="残りのプラグ：%d"/>
+        <text name="rms_plugkit_no_hole" text="このタイヤはパンクしていません。"/>
+        <text name="rms_plugkit_lost" text="このタイヤは修理できません。交換が必要です。"/>
+        <text name="rms_plugkit_empty" text="このキットにはもうプラグがありません。"/>
+        <text name="rms_compressor_name" text="コンプレッサー 200 L"/>
+        <text name="rms_compressor_function" text="このコンプレッサーは空気入れキットとエアブロワーに空気を供給し、車両や作業機のタイヤの空気入れとラジエーターの清掃に使います。"/>
+        <text name="rms_compressor_pressure" text="タンクの圧力"/>
+        <text name="rms_tyre_cause_pressure" text="空気圧不足による摩耗"/>
+        <text name="rms_tyre_legend_air" text="緑の範囲：畑と道路の空気圧"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="機械ダッシュボード"/>
         <text name="rms_page_section_active" text="保有機械"/>

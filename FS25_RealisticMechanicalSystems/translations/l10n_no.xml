@@ -655,7 +655,7 @@
         <text name="rms_unit_volt" text="V"/>
         <text name="rms_blower_name" text="Trykkluftblåser"/>
         <text name="rms_blower_no_vehicle" text="Ingen maskin foran blåseren"/>
-        <text name="rms_blower_function" text="Blåser støvet ut av kjølere og luftfiltre"/>
+        <text name="rms_blower_function" text="Blåser støvet ut av kjølere og luftfiltre. Den må kobles til en traktor eller en kompressor."/>
         <text name="rms_blower_action" text="Rens kjøleren og luftfilteret."/>
         <text name="rms_blower_action_radiator" text="Rens kjøleren."/>
         <text name="rms_blower_action_air_filter" text="Rens luftfilteret."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slites fort, denne maskinen kjører mye på vei."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slites fort, dette hjulet spinner mye."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slites fort, lasten er høyere enn størrelsen tillater."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: trykk for jordet. Pump dem til %s bar før du kjører ut på veien."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stedet for %s bar. Pump dekket."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stedet for %s bar. Få trykket stilt inn på verkstedet."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stedet for %s bar. Slipp ut litt luft."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar i stedet for %s bar. Still inn trykket fra hytta."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s: slitebanen har et hull og dekket mister luft. Reparer det."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s: slitebanen har et hull og dekket er flatt. Reparer det før du kjører."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s: dekket er flatt. Pump det før du kjører."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s: dekket er skåret opp og må byttes."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s: dekket er kjørt flatt og må byttes."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s: dekket har et hull og er for gammelt til å repareres. Bytt det."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s: midlertidig reparasjon. Få dekket reparert på verkstedet."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s: slites fort, trykket er for lavt for veien."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s: for høy last. Ikke kjør fortere enn %s, eller reduser lasten."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s: for høy last. Reduser den."/>
         <text name="rms_footcheck_radiator" text="Kjøler"/>
         <text name="rms_footcheck_air_filter" text="Luftfilter"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Ingenting uvanlig"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Aksel %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="God stand"/>
-        <text name="rms_tyre_hours_left" text="ca. %d t igjen"/>
-        <text name="rms_tyre_hours_last" text="under en time igjen"/>
-        <text name="rms_tyre_cause_road" text="mest slitt av vei"/>
-        <text name="rms_tyre_cause_slip" text="mest slitt av hjulspinn"/>
-        <text name="rms_tyre_cause_load" text="mest slitt av overlast"/>
-        <text name="rms_tyre_cause_age" text="gummien er for gammel"/>
-        <text name="rms_tyre_cause_hours" text="normal slitasje"/>
-        <text name="rms_tyre_effect_none" text="Griper som nytt."/>
-        <text name="rms_tyre_effect_due" text="Griper fortsatt, men ikke lenge til."/>
-        <text name="rms_tyre_effect_less" text="Griper dårligere på jordet."/>
-        <text name="rms_tyre_effect_half" text="Griper bare halvparten så godt på jordet."/>
+        <text name="rms_tyre_hours_left" text="Ca. %d t igjen"/>
+        <text name="rms_tyre_hours_last" text="Under en time igjen"/>
+        <text name="rms_tyre_cause_road" text="Slitasje av veikjøring"/>
+        <text name="rms_tyre_cause_slip" text="Slitasje av hjulspinn"/>
+        <text name="rms_tyre_cause_load" text="Slitasje av overlast"/>
+        <text name="rms_tyre_cause_age" text="For gammel gummi"/>
+        <text name="rms_tyre_cause_hours" text="Normal slitasje"/>
+        <text name="rms_tyre_effect_none" text="Optimalt grep."/>
+        <text name="rms_tyre_effect_due" text="Grepet blir snart dårligere."/>
+        <text name="rms_tyre_effect_less" text="Dårligere grep på jordet."/>
+        <text name="rms_tyre_effect_half" text="Halvert grep på jordet."/>
         <text name="rms_tyre_effect_cracked" text="Gummien er sprukket av alder."/>
         <text name="rms_tyre_legend" text="Hvit strek: utskiftingshøyde"/>
         <text name="rms_tyre_side_left" text="Venstre"/>
         <text name="rms_tyre_side_right" text="Høyre"/>
-        <text name="rms_tyre_refit_note" text="I grønt: det nye mønsteret. Dekkene på en aksel byttes sammen."/>
-        <text name="rms_tyre_refit_gain" text="Nytt mønster gir grepet på jordet tilbake, og maskinen selges for mer."/>
         <text name="rms_tyre_refit_action" text="Bytt dekkene"/>
         <text name="rms_tyre_order_all" text="Alle aksler"/>
+        <text name="rms_tyre_job_new" text="Nytt"/>
+        <text name="rms_tyre_job_used" text="Brukt"/>
+        <text name="rms_tyre_job_repair" text="Reparasjon"/>
+        <text name="rms_tyre_job_pressure" text="Trykk"/>
+        <text name="rms_tyre_job_wear" text="Slitasje"/>
+        <text name="rms_tyre_job_age" text="Alder: %s"/>
+        <text name="rms_tyre_year" text="%d år"/>
+        <text name="rms_tyre_years_few" text="%d år"/>
+        <text name="rms_tyre_years" text="%d år"/>
+        <text name="rms_tyre_job_delta" text="%s mot nytt"/>
+        <text name="rms_tyre_job_repair_same" text="Uten utskifting"/>
+        <text name="rms_tyre_job_repair_none" text="Ingen dekk å reparere"/>
+        <text name="rms_tyre_job_minutes" text="%d min per dekk"/>
+        <text name="rms_tyre_job_repair_first" text="Reparer dekket først"/>
+        <text name="rms_tyre_job_pressure_right" text="Trykket er allerede riktig"/>
+        <text name="rms_tyre_job_lost" text="Dekket må byttes"/>
+        <text name="rms_tyre_job_pressure_cab" text="Stilles inn fra hytta"/>
+        <text name="rms_tyre_order_result" text="I grønt: tilstanden etter arbeidet."/>
+        <text name="rms_tyre_order_lost" text="Et dekk som er skåret opp eller kjørt flatt, må byttes."/>
+        <text name="rms_tyre_quote_used" text="Brukt: slitasje %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Brukt, aksel %d: slitasje %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Hull i slitebanen"/>
+        <text name="rms_tyre_quote_pressure" text="Innstilling av trykket"/>
+        <text name="rms_tyre_quote_check" text="Kontroll og innstilling av dekktrykket"/>
+        <text name="rms_tyre_quote_leaking" text="Punktert dekk: repareres separat"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Riktig"/>
+        <text name="rms_tyre_air_field" text="Jorde"/>
+        <text name="rms_tyre_air_low" text="For lavt"/>
+        <text name="rms_tyre_air_high" text="For høyt"/>
+        <text name="rms_tyre_air_overloaded" text="Overbelastet"/>
+        <text name="rms_tyre_air_leak" text="Lekkasje"/>
+        <text name="rms_tyre_air_flat" text="Flatt"/>
+        <text name="rms_tyre_air_road" text="Vei: %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Jorde: %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Jorde: %s til %s bar"/>
+        <text name="rms_tyre_air_repair" text="Repareres med en plugg eller på verkstedet"/>
+        <text name="rms_tyre_air_replace" text="Byttes på verkstedet"/>
+        <text name="rms_tyre_air_allowed_speed" text="Høyeste hastighet: %s"/>
+        <text name="rms_tyre_air_unload" text="Reduser lasten."/>
+        <text name="rms_tyre_air_effect_field" text="Pump dekket før du kjører ut på veien."/>
+        <text name="rms_tyre_air_effect_low" text="Et dekk med for lavt trykk slites fortere."/>
+        <text name="rms_tyre_air_effect_high" text="Et dekk med for høyt trykk griper dårligere på jordet."/>
+        <text name="rms_tyre_air_effect_overloaded" text="Lasten er for høy til å kjøre fort."/>
+        <text name="rms_tyre_air_effect_workshop" text="Dette trykket kan bare stilles inn på verkstedet."/>
+        <text name="rms_tyre_air_effect_leak" text="Dekket har et hull og mister luft."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Dekket har et hull og er for gammelt til å repareres."/>
+        <text name="rms_tyre_air_effect_cut" text="Dekket er skåret opp og må byttes."/>
+        <text name="rms_tyre_air_effect_flat" text="Pump dekket før du kjører."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Ikke kjør med flatt dekk."/>
+        <text name="rms_tyre_air_effect_ruined" text="Dekket er kjørt flatt og må byttes."/>
+        <text name="rms_tyre_air_effect_plug" text="Midlertidig reparasjon. Få dekket reparert på verkstedet."/>
+        <text name="rms_inflator_name" text="Dekkpumpesett"/>
+        <text name="rms_inflator_function" text="Med dette settet kan du kontrollere og stille inn trykket i dekkene dine. Det må kobles til en traktor eller en kompressor."/>
+        <text name="rms_inflator_inflate" text="Pump opp"/>
+        <text name="rms_inflator_deflate" text="Slipp ut luft"/>
+        <text name="rms_inflator_inflating" text="Pumper opp..."/>
+        <text name="rms_inflator_deflating" text="Slipper ut luft..."/>
+        <text name="rms_inflator_time_left" text="Gjenstående tid: %s"/>
+        <text name="rms_hose_plug" text="Koble til slangen"/>
+        <text name="rms_hose_unplug" text="Koble fra slangen"/>
+        <text name="rms_hose_missing" text="Koble først slangen til den røde luftkoblingen på en traktor eller til en kompressor."/>
+        <text name="rms_hose_engine_off" text="Motoren på traktoren er av. Start den for å få luft."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Dette settet kan ikke gå over %s bar. Få trykket stilt inn på verkstedet."/>
+        <text name="rms_inflator_lost" text="Dette dekket må byttes."/>
+        <text name="rms_inflator_cab" text="Trykket i dette dekket stilles inn fra hytta."/>
+        <text name="rms_hose_reach" text="Luftslangen hindrer deg i å gå lenger. Kobles fra om %.1f m!"/>
+        <text name="rms_plugkit_name" text="Reparasjonssett med plugger"/>
+        <text name="rms_plugkit_function" text="Med dette settet kan du reparere et dekk med hull uten å ta av hjulet. Det inneholder 10 plugger."/>
+        <text name="rms_plugkit_action" text="Sett inn en plugg"/>
+        <text name="rms_plugkit_working" text="Reparerer..."/>
+        <text name="rms_plugkit_left" text="Gjenstående plugger: %d"/>
+        <text name="rms_plugkit_no_hole" text="Dette dekket har ikke hull."/>
+        <text name="rms_plugkit_lost" text="Dette dekket kan ikke repareres. Det må byttes."/>
+        <text name="rms_plugkit_empty" text="Dette settet har ingen plugger igjen."/>
+        <text name="rms_compressor_name" text="Kompressor 200 l"/>
+        <text name="rms_compressor_function" text="Denne kompressoren gir luft til dekkpumpesettet og trykkluftblåseren, slik at du kan pumpe dekkene og rense kjølerne på kjøretøyene og redskapene dine."/>
+        <text name="rms_compressor_pressure" text="Tanktrykk"/>
+        <text name="rms_tyre_cause_pressure" text="Slitasje av for lavt trykk"/>
+        <text name="rms_tyre_legend_air" text="Grønn sone: trykk for jorde og vei"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Mekanisk oversikt"/>
         <text name="rms_page_section_active" text="Maskinpark"/>

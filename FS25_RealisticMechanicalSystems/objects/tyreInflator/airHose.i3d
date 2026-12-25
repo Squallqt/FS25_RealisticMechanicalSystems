@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="airHose" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="1" filename="airHose_diffuse.png"/>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="2" filename="$data/shared/default_normal.png"/>
+    <File fileId="3" filename="$data/shared/default_vmask.png"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/metallic/scratched_diffuse.png"/>
+    <File fileId="13" filename="$data/shared/detailLibrary/metallic/scratched_specular.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="12" filename="$data/shared/white_diffuse.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="acier" materialId="2" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.6 0.58 0.53"/>
+    </Material>
+    <Material name="collier" materialId="3" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.7 0.7 0.69"/>
+    </Material>
+    <Material name="tuyau" materialId="1" customShaderId="4">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="airHose.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="airHose" nodeId="8">
+      <TransformGroup name="hose" nodeId="9">
+        <Shape name="hose1" shapeId="1" clipDistance="80" nodeId="10" castsShadows="true" receiveShadows="true" skinBindNodeIds="13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72" materialIds="1"/>
+        <Shape name="hose2" shapeId="2" clipDistance="80" nodeId="11" castsShadows="true" receiveShadows="true" skinBindNodeIds="70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="joints" nodeId="12">
+        <TransformGroup name="joint001" rotation="2.50448e-06 -0 0" nodeId="13"/>
+        <TransformGroup name="joint002" translation="0 0 0.0302632" rotation="2.50448e-06 -0 0" nodeId="14"/>
+        <TransformGroup name="joint003" translation="0 0 0.0907895" rotation="2.50448e-06 -0 0" nodeId="15"/>
+        <TransformGroup name="joint004" translation="0 0 0.181579" rotation="2.50448e-06 -0 0" nodeId="16"/>
+        <TransformGroup name="joint005" translation="0 0 0.272368" rotation="2.50448e-06 -0 0" nodeId="17"/>
+        <TransformGroup name="joint006" translation="0 0 0.363158" rotation="2.50448e-06 -0 0" nodeId="18"/>
+        <TransformGroup name="joint007" translation="0 0 0.453947" rotation="2.50448e-06 -0 0" nodeId="19"/>
+        <TransformGroup name="joint008" translation="0 0 0.544737" rotation="2.50448e-06 -0 0" nodeId="20"/>
+        <TransformGroup name="joint009" translation="0 0 0.635526" rotation="2.50448e-06 -0 0" nodeId="21"/>
+        <TransformGroup name="joint010" translation="0 0 0.726316" rotation="2.50448e-06 -0 0" nodeId="22"/>
+        <TransformGroup name="joint011" translation="0 0 0.817105" rotation="2.50448e-06 -0 0" nodeId="23"/>
+        <TransformGroup name="joint012" translation="0 0 0.907895" rotation="2.50448e-06 -0 0" nodeId="24"/>
+        <TransformGroup name="joint013" translation="0 0 0.998684" rotation="2.50448e-06 -0 0" nodeId="25"/>
+        <TransformGroup name="joint014" translation="0 0 1.08947" rotation="2.50448e-06 -0 0" nodeId="26"/>
+        <TransformGroup name="joint015" translation="0 0 1.18026" rotation="2.50448e-06 -0 0" nodeId="27"/>
+        <TransformGroup name="joint016" translation="0 0 1.27105" rotation="2.50448e-06 -0 0" nodeId="28"/>
+        <TransformGroup name="joint017" translation="0 0 1.36184" rotation="2.50448e-06 -0 0" nodeId="29"/>
+        <TransformGroup name="joint018" translation="0 0 1.45263" rotation="2.50448e-06 -0 0" nodeId="30"/>
+        <TransformGroup name="joint019" translation="0 0 1.54342" rotation="2.50448e-06 -0 0" nodeId="31"/>
+        <TransformGroup name="joint020" translation="0 0 1.63421" rotation="2.50448e-06 -0 0" nodeId="32"/>
+        <TransformGroup name="joint021" translation="0 0 1.725" rotation="2.50448e-06 -0 0" nodeId="33"/>
+        <TransformGroup name="joint022" translation="0 0 1.81579" rotation="2.50448e-06 -0 0" nodeId="34"/>
+        <TransformGroup name="joint023" translation="0 0 1.90658" rotation="2.50448e-06 -0 0" nodeId="35"/>
+        <TransformGroup name="joint024" translation="0 0 1.99737" rotation="2.50448e-06 -0 0" nodeId="36"/>
+        <TransformGroup name="joint025" translation="0 0 2.08816" rotation="2.50448e-06 -0 0" nodeId="37"/>
+        <TransformGroup name="joint026" translation="0 0 2.17895" rotation="2.50448e-06 -0 0" nodeId="38"/>
+        <TransformGroup name="joint027" translation="0 0 2.26974" rotation="2.50448e-06 -0 0" nodeId="39"/>
+        <TransformGroup name="joint028" translation="0 0 2.36053" rotation="2.50448e-06 -0 0" nodeId="40"/>
+        <TransformGroup name="joint029" translation="0 0 2.45132" rotation="2.50448e-06 -0 0" nodeId="41"/>
+        <TransformGroup name="joint030" translation="0 0 2.54211" rotation="2.50448e-06 -0 0" nodeId="42"/>
+        <TransformGroup name="joint031" translation="0 0 2.63289" rotation="2.50448e-06 -0 0" nodeId="43"/>
+        <TransformGroup name="joint032" translation="0 0 2.72368" rotation="2.50448e-06 -0 0" nodeId="44"/>
+        <TransformGroup name="joint033" translation="0 0 2.81447" rotation="2.50448e-06 -0 0" nodeId="45"/>
+        <TransformGroup name="joint034" translation="0 0 2.90526" rotation="2.50448e-06 -0 0" nodeId="46"/>
+        <TransformGroup name="joint035" translation="0 0 2.99605" rotation="2.50448e-06 -0 0" nodeId="47"/>
+        <TransformGroup name="joint036" translation="0 0 3.08684" rotation="2.50448e-06 -0 0" nodeId="48"/>
+        <TransformGroup name="joint037" translation="0 0 3.17763" rotation="2.50448e-06 -0 0" nodeId="49"/>
+        <TransformGroup name="joint038" translation="0 0 3.26842" rotation="2.50448e-06 -0 0" nodeId="50"/>
+        <TransformGroup name="joint039" translation="0 0 3.35921" rotation="2.50448e-06 -0 0" nodeId="51"/>
+        <TransformGroup name="joint040" translation="0 0 3.45" rotation="2.50448e-06 -0 0" nodeId="52"/>
+        <TransformGroup name="joint041" translation="0 0 3.54079" rotation="2.50448e-06 -0 0" nodeId="53"/>
+        <TransformGroup name="joint042" translation="0 0 3.63158" rotation="2.50448e-06 -0 0" nodeId="54"/>
+        <TransformGroup name="joint043" translation="0 0 3.72237" rotation="2.50448e-06 -0 0" nodeId="55"/>
+        <TransformGroup name="joint044" translation="0 0 3.81316" rotation="2.50448e-06 -0 0" nodeId="56"/>
+        <TransformGroup name="joint045" translation="0 0 3.90395" rotation="2.50448e-06 -0 0" nodeId="57"/>
+        <TransformGroup name="joint046" translation="0 0 3.99474" rotation="2.50448e-06 -0 0" nodeId="58"/>
+        <TransformGroup name="joint047" translation="0 0 4.08553" rotation="2.50448e-06 -0 0" nodeId="59"/>
+        <TransformGroup name="joint048" translation="0 0 4.17632" rotation="2.50448e-06 -0 0" nodeId="60"/>
+        <TransformGroup name="joint049" translation="0 0 4.26711" rotation="2.50448e-06 -0 0" nodeId="61"/>
+        <TransformGroup name="joint050" translation="0 0 4.35789" rotation="2.50448e-06 -0 0" nodeId="62"/>
+        <TransformGroup name="joint051" translation="0 0 4.44868" rotation="2.50448e-06 -0 0" nodeId="63"/>
+        <TransformGroup name="joint052" translation="0 0 4.53947" rotation="2.50448e-06 -0 0" nodeId="64"/>
+        <TransformGroup name="joint053" translation="0 0 4.63026" rotation="2.50448e-06 -0 0" nodeId="65"/>
+        <TransformGroup name="joint054" translation="0 0 4.72105" rotation="2.50448e-06 -0 0" nodeId="66"/>
+        <TransformGroup name="joint055" translation="0 0 4.81184" rotation="2.50448e-06 -0 0" nodeId="67"/>
+        <TransformGroup name="joint056" translation="0 0 4.90263" rotation="2.50448e-06 -0 0" nodeId="68"/>
+        <TransformGroup name="joint057" translation="0 0 4.99342" rotation="2.50448e-06 -0 0" nodeId="69"/>
+        <TransformGroup name="joint058" translation="0 0 5.08421" rotation="2.50448e-06 -0 0" nodeId="70"/>
+        <TransformGroup name="joint059" translation="0 0 5.175" rotation="2.50448e-06 -0 0" nodeId="71"/>
+        <TransformGroup name="joint060" translation="0 0 5.26579" rotation="2.50448e-06 -0 0" nodeId="72"/>
+        <TransformGroup name="joint061" translation="0 0 5.35658" rotation="2.50448e-06 -0 0" nodeId="73"/>
+        <TransformGroup name="joint062" translation="0 0 5.44737" rotation="2.50448e-06 -0 0" nodeId="74"/>
+        <TransformGroup name="joint063" translation="0 0 5.53816" rotation="2.50448e-06 -0 0" nodeId="75"/>
+        <TransformGroup name="joint064" translation="0 0 5.62895" rotation="2.50448e-06 -0 0" nodeId="76"/>
+        <TransformGroup name="joint065" translation="0 0 5.71974" rotation="2.50448e-06 -0 0" nodeId="77"/>
+        <TransformGroup name="joint066" translation="0 0 5.81053" rotation="2.50448e-06 -0 0" nodeId="78"/>
+        <TransformGroup name="joint067" translation="0 0 5.90132" rotation="2.50448e-06 -0 0" nodeId="79"/>
+        <TransformGroup name="joint068" translation="0 0 5.99211" rotation="2.50448e-06 -0 0" nodeId="80"/>
+        <TransformGroup name="joint069" translation="0 0 6.08289" rotation="2.50448e-06 -0 0" nodeId="81"/>
+        <TransformGroup name="joint070" translation="0 0 6.17368" rotation="2.50448e-06 -0 0" nodeId="82"/>
+        <TransformGroup name="joint071" translation="0 0 6.26447" rotation="2.50448e-06 -0 0" nodeId="83"/>
+        <TransformGroup name="joint072" translation="0 0 6.35526" rotation="2.50448e-06 -0 0" nodeId="84"/>
+        <TransformGroup name="joint073" translation="0 0 6.44605" rotation="2.50448e-06 -0 0" nodeId="85"/>
+        <TransformGroup name="joint074" translation="0 0 6.53684" rotation="2.50448e-06 -0 0" nodeId="86"/>
+        <TransformGroup name="joint075" translation="0 0 6.62763" rotation="2.50448e-06 -0 0" nodeId="87"/>
+        <TransformGroup name="joint076" translation="0 0 6.71842" rotation="2.50448e-06 -0 0" nodeId="88"/>
+        <TransformGroup name="joint077" translation="0 0 6.80921" rotation="2.50448e-06 -0 0" nodeId="89"/>
+        <TransformGroup name="joint078" translation="0 0 6.9" rotation="2.50448e-06 -0 0" nodeId="90"/>
+        <TransformGroup name="joint079" translation="0 0 6.99079" rotation="2.50448e-06 -0 0" nodeId="91"/>
+        <TransformGroup name="joint080" translation="0 0 7.08158" rotation="2.50448e-06 -0 0" nodeId="92"/>
+        <TransformGroup name="joint081" translation="0 0 7.17237" rotation="2.50448e-06 -0 0" nodeId="93"/>
+        <TransformGroup name="joint082" translation="0 0 7.26316" rotation="2.50448e-06 -0 0" nodeId="94"/>
+        <TransformGroup name="joint083" translation="0 0 7.35395" rotation="2.50448e-06 -0 0" nodeId="95"/>
+        <TransformGroup name="joint084" translation="0 0 7.44474" rotation="2.50448e-06 -0 0" nodeId="96"/>
+        <TransformGroup name="joint085" translation="0 0 7.53553" rotation="2.50448e-06 -0 0" nodeId="97"/>
+        <TransformGroup name="joint086" translation="0 0 7.62632" rotation="2.50448e-06 -0 0" nodeId="98"/>
+        <TransformGroup name="joint087" translation="0 0 7.71711" rotation="2.50448e-06 -0 0" nodeId="99"/>
+        <TransformGroup name="joint088" translation="0 0 7.80789" rotation="2.50448e-06 -0 0" nodeId="100"/>
+        <TransformGroup name="joint089" translation="0 0 7.89868" rotation="2.50448e-06 -0 0" nodeId="101"/>
+        <TransformGroup name="joint090" translation="0 0 7.98947" rotation="2.50448e-06 -0 0" nodeId="102"/>
+        <TransformGroup name="joint091" translation="0 0 8.08026" rotation="2.50448e-06 -0 0" nodeId="103"/>
+        <TransformGroup name="joint092" translation="0 0 8.17105" rotation="2.50448e-06 -0 0" nodeId="104"/>
+        <TransformGroup name="joint093" translation="0 0 8.26184" rotation="2.50448e-06 -0 0" nodeId="105"/>
+        <TransformGroup name="joint094" translation="0 0 8.35263" rotation="2.50448e-06 -0 0" nodeId="106"/>
+        <TransformGroup name="joint095" translation="0 0 8.44342" rotation="2.50448e-06 -0 0" nodeId="107"/>
+        <TransformGroup name="joint096" translation="0 0 8.53421" rotation="2.50448e-06 -0 0" nodeId="108"/>
+        <TransformGroup name="joint097" translation="0 0 8.625" rotation="2.50448e-06 -0 0" nodeId="109"/>
+        <TransformGroup name="joint098" translation="0 0 8.71579" rotation="2.50448e-06 -0 0" nodeId="110"/>
+        <TransformGroup name="joint099" translation="0 0 8.80658" rotation="2.50448e-06 -0 0" nodeId="111"/>
+        <TransformGroup name="joint100" translation="0 0 8.89737" rotation="2.50448e-06 -0 0" nodeId="112"/>
+        <TransformGroup name="joint101" translation="0 0 8.98816" rotation="2.50448e-06 -0 0" nodeId="113"/>
+        <TransformGroup name="joint102" translation="0 0 9.07895" rotation="2.50448e-06 -0 0" nodeId="114"/>
+        <TransformGroup name="joint103" translation="0 0 9.16974" rotation="2.50448e-06 -0 0" nodeId="115"/>
+        <TransformGroup name="joint104" translation="0 0 9.26053" rotation="2.50448e-06 -0 0" nodeId="116"/>
+        <TransformGroup name="joint105" translation="0 0 9.35132" rotation="2.50448e-06 -0 0" nodeId="117"/>
+        <TransformGroup name="joint106" translation="0 0 9.44211" rotation="2.50448e-06 -0 0" nodeId="118"/>
+        <TransformGroup name="joint107" translation="0 0 9.5329" rotation="2.50448e-06 -0 0" nodeId="119"/>
+        <TransformGroup name="joint108" translation="0 0 9.62368" rotation="2.50448e-06 -0 0" nodeId="120"/>
+        <TransformGroup name="joint109" translation="0 0 9.71447" rotation="2.50448e-06 -0 0" nodeId="121"/>
+        <TransformGroup name="joint110" translation="0 0 9.80526" rotation="2.50448e-06 -0 0" nodeId="122"/>
+        <TransformGroup name="joint111" translation="0 0 9.89605" rotation="2.50448e-06 -0 0" nodeId="123"/>
+        <TransformGroup name="joint112" translation="0 0 9.98684" rotation="2.50448e-06 -0 0" nodeId="124"/>
+        <TransformGroup name="joint113" translation="0 0 10.0776" rotation="2.50448e-06 -0 0" nodeId="125"/>
+        <TransformGroup name="joint114" translation="0 0 10.1684" rotation="2.50448e-06 -0 0" nodeId="126"/>
+        <TransformGroup name="joint115" translation="0 0 10.2592" rotation="2.50448e-06 -0 0" nodeId="127"/>
+        <TransformGroup name="joint116" translation="0 0 10.3197" rotation="2.50448e-06 -0 0" nodeId="128"/>
+        <TransformGroup name="joint117" translation="0 0 10.35" rotation="2.50448e-06 -0 0" nodeId="129"/>
+      </TransformGroup>
+      <Shape name="plug" shapeId="3" clipDistance="30" nodeId="130" castsShadows="true" receiveShadows="true" materialIds="2,3">
+        <TransformGroup name="plugEnd" translation="0 0 0.017" nodeId="131"/>
+      </Shape>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

@@ -668,8 +668,8 @@ function RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firs
             table.insert(lines, { kind = maintenanceLine.kind, key = maintenanceLine.key or "", liters = 0, price = maintenanceLine.price })
         end
     elseif serviceKind == RealisticMechanicalSystems.STATUS.TYRES then
-        for _, tyreLine in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, firstChoice, workshopKind)) do
-            table.insert(lines, { kind = "tyres", key = tyreLine.group, liters = 0, price = tyreLine.price, labour = tyreLine.labour,
+        for _, tyreLine in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, firstChoice, workshopKind, secondChoice)) do
+            table.insert(lines, { kind = "tyres", key = tyreLine.group, mode = tyreLine.mode, liters = 0, price = tyreLine.price, labour = tyreLine.labour,
                 hours = tyreLine.hours, parts = tyreLine.parts, kit = 0, worn = 0, gross = tyreLine.price, ownParts = {}, kitParts = {},
                 wornParts = {} })
         end
@@ -796,11 +796,11 @@ function RMS_FluidWorkshop.getConsumableQualityKey(partQuality)
     return CONSUMABLE_QUALITY_KEYS[RMS_Utils.getEnumKey(RealisticMechanicalSystems.PART_QUALITIES, partQuality) or ""]
 end
 
----Returns the labour text of a quote line, its hours to a tenth under ten
+---Returns the labour text of a quote line, its hours to a tenth under ten, to a hundredth under a tenth
 -- @param float hours labour hours
 -- @return string text labour
 function RMS_FluidWorkshop.formatLabour(hours)
-    return string.format(g_i18n:getText("rms_garage_quote_labour"), g_i18n:formatNumber(hours, hours < 10 and 1 or 0))
+    return string.format(g_i18n:getText("rms_garage_quote_labour"), g_i18n:formatNumber(hours, hours < 0.1 and 2 or hours < 10 and 1 or 0))
 end
 
 ---Adds to a repair group what its fault costs, then its warranty
@@ -913,6 +913,12 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceKind, firstChoice, sec
             if line.kind == "labour" then
                 table.insert(maintenance.lines, { kind = "sub", label = RMS_FluidWorkshop.formatLabour(R.getServiceWorkHours(vehicle, serviceKind, firstChoice)),
                     price = price })
+                if RMS_TyreWorkshop.getCheckHours(vehicle) > 0 then
+                    table.insert(maintenance.lines, { kind = "bullet", label = g_i18n:getText("rms_tyre_quote_check") })
+                end
+                if RMS_TyreWorkshop.getIsLeaking(vehicle) then
+                    table.insert(maintenance.lines, { isAlert = true, label = g_i18n:getText("rms_tyre_quote_leaking") })
+                end
             elseif line.kind == "filters" then
                 local qualityKey = RMS_FluidWorkshop.getConsumableQualityKey(secondChoice)
                 table.insert(maintenance.lines, { kind = "sub", price = price, label = qualityKey ~= nil

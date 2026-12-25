@@ -53,7 +53,7 @@ local function getFacedVehicle(player)
     return getFacedMachine(player) or getFacedImplement(player)
 end
 
----Tells whether the player on foot may look at a wheel, hands empty or holding a flashlight
+---Tells whether the player on foot may look at a wheel, hands empty, holding a flashlight or a tool for tyres
 -- @param table player player
 -- @return boolean canLook true when a look shows the tyre
 local function getCanLook(player)
@@ -62,7 +62,7 @@ local function getCanLook(player)
     end
     local tool = player:getHeldHandTool()
     return player.isControlled and not player:getIsInVehicle() and not player:getAreHandsHoldingObject() and state.inspected == nil
-        and (tool == nil or tool.spec_flashlight ~= nil)
+        and (tool == nil or tool.spec_flashlight ~= nil or tool.writeRMSTyreWork ~= nil)
 end
 
 ---Forgets the key held on a machine

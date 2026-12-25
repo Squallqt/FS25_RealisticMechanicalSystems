@@ -264,9 +264,10 @@ end
 
 ---Sets the inspection progress on the shared HUD instance
 -- @param float? ratio progress, 0 to 1, nil to hide it
-function RMS_Hud.showInspectionProgress(ratio)
+-- @param string? textKey l10n key of what goes on, the inspection by default
+function RMS_Hud.showInspectionProgress(ratio, textKey)
     if RMS_Main.hud ~= nil then
-        RMS_Main.hud:setInspectionProgress(ratio)
+        RMS_Main.hud:setInspectionProgress(ratio, textKey)
     end
 end
 
@@ -281,9 +282,10 @@ end
 
 ---Stores the progress the inspection ring draws, absent to hide it
 -- @param float? ratio progress, 0 to 1, nil to hide it
-function RMS_Hud:setInspectionProgress(ratio)
+-- @param string? textKey l10n key of what goes on, the inspection by default
+function RMS_Hud:setInspectionProgress(ratio, textKey)
     local progress = self.inspectionProgress
-    progress.ratio = ratio
+    progress.ratio, progress.textKey = ratio, textKey or "rms_footcheck_run_progress"
 
     if progress.ratio ~= nil then
         progress.messageText = nil
@@ -328,7 +330,7 @@ function RMS_Hud:drawInspectionProgress()
 
     local percentSize = ringHeight * RMS_Hud.INSPECTION_PERCENT_SHARE
     renderText(centerX, centerY - percentSize * 0.4, percentSize, string.format("%d%%", math.floor(ratio * 100 + 1e-6)))
-    renderText(centerX, centerY + ringHeight * 0.5 + labelSize * 0.6, labelSize, g_i18n:getText("rms_footcheck_run_progress"))
+    renderText(centerX, centerY + ringHeight * 0.5 + labelSize * 0.6, labelSize, g_i18n:getText(progress.textKey))
 end
 
 ---Sizes the icon of a card, in a square of px reference pixels

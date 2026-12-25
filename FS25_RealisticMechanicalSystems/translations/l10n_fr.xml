@@ -653,9 +653,9 @@
         <text name="rms_unit_bar" text="bar"/>
         <text name="rms_unit_rpm" text="tr/min"/>
         <text name="rms_unit_volt" text="V"/>
-        <text name="rms_blower_name" text="Souffleur d'air comprimé"/>
-        <text name="rms_blower_no_vehicle" text="Aucune machine devant le souffleur"/>
-        <text name="rms_blower_function" text="Chasse la poussière des radiateurs et des filtres à air"/>
+        <text name="rms_blower_name" text="Soufflette"/>
+        <text name="rms_blower_no_vehicle" text="Aucune machine devant la soufflette"/>
+        <text name="rms_blower_function" text="Chasse la poussière des radiateurs et des filtres à air. Elle doit être raccordée à un tracteur ou à un compresseur."/>
         <text name="rms_blower_action" text="Nettoyer le radiateur et le filtre à air."/>
         <text name="rms_blower_action_radiator" text="Nettoyer le radiateur."/>
         <text name="rms_blower_action_air_filter" text="Nettoyer le filtre à air."/>
@@ -909,6 +909,21 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s : usure rapide, cette machine roule beaucoup sur la route."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s : usure rapide, cette roue patine beaucoup."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s : usure rapide, la charge dépasse ce que sa taille permet."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s : pression de champ. Regonflez-les à %s bar avant de prendre la route."/>
+        <text name="rms_footcheck_hint_tyre_inflate" text="%s : %s bar au lieu de %s bar. Regonflez-le."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s : %s bar au lieu de %s bar. Faites régler la pression à l'atelier."/>
+        <text name="rms_footcheck_hint_tyre_inflate_high" text="%s : %s bar au lieu de %s bar. Dégonflez-le."/>
+        <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s : %s bar au lieu de %s bar. Réglez la pression depuis la cabine."/>
+        <text name="rms_footcheck_hint_tyre_leak" text="%s : la bande de roulement est percée et le pneu perd de l'air. Réparez-le."/>
+        <text name="rms_footcheck_hint_tyre_flat_pierced" text="%s : la bande de roulement est percée et le pneu est à plat. Réparez-le avant de rouler."/>
+        <text name="rms_footcheck_hint_tyre_flat" text="%s : le pneu est à plat. Regonflez-le avant de rouler."/>
+        <text name="rms_footcheck_hint_tyre_cut" text="%s : le pneu est coupé et doit être remplacé."/>
+        <text name="rms_footcheck_hint_tyre_ruined" text="%s : le pneu a roulé à plat et doit être remplacé."/>
+        <text name="rms_footcheck_hint_tyre_old_leak" text="%s : le pneu est percé et trop ancien pour être réparé. Remplacez-le."/>
+        <text name="rms_footcheck_hint_tyre_plug" text="%s : réparation provisoire. Faites réparer le pneu à l'atelier."/>
+        <text name="rms_footcheck_hint_tyre_pressure" text="%s : usure rapide, la pression est trop basse pour la route."/>
+        <text name="rms_footcheck_hint_tyre_overloaded" text="%s : charge trop élevée. Ne dépassez pas %s ou réduisez la charge."/>
+        <text name="rms_footcheck_hint_tyre_unload" text="%s : charge trop élevée. Réduisez-la."/>
         <text name="rms_footcheck_radiator" text="Radiateur"/>
         <text name="rms_footcheck_air_filter" text="Filtre à air"/>
         <text name="rms_footcheck_no_suspicious_symptoms" text="Rien d'anormal"/>
@@ -946,25 +961,105 @@
         <text name="rms_tyre_axle_middle" text="Essieu %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Bon état"/>
-        <text name="rms_tyre_hours_left" text="encore %d h environ"/>
-        <text name="rms_tyre_hours_last" text="encore moins d'une heure"/>
-        <text name="rms_tyre_cause_road" text="usé surtout par la route"/>
-        <text name="rms_tyre_cause_slip" text="usé surtout par le patinage"/>
-        <text name="rms_tyre_cause_load" text="usé surtout par la surcharge"/>
-        <text name="rms_tyre_cause_age" text="gomme trop vieille"/>
-        <text name="rms_tyre_cause_hours" text="usure normale"/>
-        <text name="rms_tyre_effect_none" text="Accroche comme à neuf."/>
-        <text name="rms_tyre_effect_due" text="Accroche encore, mais plus pour longtemps."/>
-        <text name="rms_tyre_effect_less" text="Accroche moins bien au champ."/>
-        <text name="rms_tyre_effect_half" text="N'accroche plus qu'à moitié au champ."/>
+        <text name="rms_tyre_hours_left" text="Reste environ %d h"/>
+        <text name="rms_tyre_hours_last" text="Reste moins d'une heure"/>
+        <text name="rms_tyre_cause_road" text="Usure due à la route"/>
+        <text name="rms_tyre_cause_slip" text="Usure due au patinage"/>
+        <text name="rms_tyre_cause_load" text="Usure due à la surcharge"/>
+        <text name="rms_tyre_cause_age" text="Gomme trop ancienne"/>
+        <text name="rms_tyre_cause_hours" text="Usure normale"/>
+        <text name="rms_tyre_effect_none" text="Adhérence optimale."/>
+        <text name="rms_tyre_effect_due" text="L'adhérence va bientôt diminuer."/>
+        <text name="rms_tyre_effect_less" text="Adhérence réduite dans les champs."/>
+        <text name="rms_tyre_effect_half" text="Adhérence réduite de moitié dans les champs."/>
         <text name="rms_tyre_effect_cracked" text="La gomme est craquelée par l'âge."/>
         <text name="rms_tyre_legend" text="Trait blanc : hauteur de remplacement"/>
         <text name="rms_tyre_side_left" text="Gauche"/>
         <text name="rms_tyre_side_right" text="Droite"/>
-        <text name="rms_tyre_refit_note" text="En vert : le crampon neuf. Les pneus d'un même essieu se changent ensemble."/>
-        <text name="rms_tyre_refit_gain" text="Des crampons neufs rendent l'adhérence au champ, et la machine se revend mieux."/>
         <text name="rms_tyre_refit_action" text="Changer les pneus"/>
         <text name="rms_tyre_order_all" text="Tous les essieux"/>
+        <text name="rms_tyre_job_new" text="Neuf"/>
+        <text name="rms_tyre_job_used" text="Occasion"/>
+        <text name="rms_tyre_job_repair" text="Réparation"/>
+        <text name="rms_tyre_job_pressure" text="Pression"/>
+        <text name="rms_tyre_job_wear" text="Usure"/>
+        <text name="rms_tyre_job_age" text="Âge : %s"/>
+        <text name="rms_tyre_year" text="%d an"/>
+        <text name="rms_tyre_years_few" text="%d ans"/>
+        <text name="rms_tyre_years" text="%d ans"/>
+        <text name="rms_tyre_job_delta" text="%s sur le neuf"/>
+        <text name="rms_tyre_job_repair_same" text="Sans remplacement"/>
+        <text name="rms_tyre_job_repair_none" text="Aucun pneu à réparer"/>
+        <text name="rms_tyre_job_minutes" text="%d min par pneu"/>
+        <text name="rms_tyre_job_repair_first" text="Réparez d'abord le pneu"/>
+        <text name="rms_tyre_job_pressure_right" text="Pression déjà correcte"/>
+        <text name="rms_tyre_job_lost" text="Pneu à remplacer"/>
+        <text name="rms_tyre_job_pressure_cab" text="Réglage en cabine"/>
+        <text name="rms_tyre_order_result" text="En vert : l'état après l'intervention."/>
+        <text name="rms_tyre_order_lost" text="Un pneu coupé ou qui a roulé à plat doit être remplacé."/>
+        <text name="rms_tyre_quote_used" text="Occasion : usure %d %%, %s"/>
+        <text name="rms_tyre_quote_used_axle" text="Occasion, essieu %d : usure %d %%, %s"/>
+        <text name="rms_tyre_quote_repair" text="Perforation de la bande de roulement"/>
+        <text name="rms_tyre_quote_pressure" text="Réglage de la pression"/>
+        <text name="rms_tyre_quote_check" text="Contrôle et réglage de la pression des pneus"/>
+        <text name="rms_tyre_quote_leaking" text="Pneu percé : à réparer séparément"/>
+        <text name="rms_tyre_air_unit" text="bar"/>
+        <text name="rms_tyre_air_right" text="Correcte"/>
+        <text name="rms_tyre_air_field" text="Champ"/>
+        <text name="rms_tyre_air_low" text="Sous-gonflé"/>
+        <text name="rms_tyre_air_high" text="Surgonflé"/>
+        <text name="rms_tyre_air_overloaded" text="Surchargé"/>
+        <text name="rms_tyre_air_leak" text="Fuite"/>
+        <text name="rms_tyre_air_flat" text="À plat"/>
+        <text name="rms_tyre_air_road" text="Route : %s bar"/>
+        <text name="rms_tyre_air_field_one" text="Champ : %s bar"/>
+        <text name="rms_tyre_air_field_range" text="Champ : %s à %s bar"/>
+        <text name="rms_tyre_air_repair" text="À réparer avec une mèche ou à l'atelier"/>
+        <text name="rms_tyre_air_replace" text="À remplacer à l'atelier"/>
+        <text name="rms_tyre_air_allowed_speed" text="Vitesse maximale : %s"/>
+        <text name="rms_tyre_air_unload" text="Réduisez la charge."/>
+        <text name="rms_tyre_air_effect_field" text="Regonflez le pneu avant de prendre la route."/>
+        <text name="rms_tyre_air_effect_low" text="Un pneu sous-gonflé s'use plus vite."/>
+        <text name="rms_tyre_air_effect_high" text="Un pneu surgonflé adhère moins dans les champs."/>
+        <text name="rms_tyre_air_effect_overloaded" text="La charge est trop élevée pour rouler vite."/>
+        <text name="rms_tyre_air_effect_workshop" text="Cette pression se règle uniquement à l'atelier."/>
+        <text name="rms_tyre_air_effect_leak" text="Le pneu est percé et perd de l'air."/>
+        <text name="rms_tyre_air_effect_old_leak" text="Le pneu est percé et trop ancien pour être réparé."/>
+        <text name="rms_tyre_air_effect_cut" text="Le pneu est coupé et doit être remplacé."/>
+        <text name="rms_tyre_air_effect_flat" text="Regonflez le pneu avant de rouler."/>
+        <text name="rms_tyre_air_effect_flat_pierced" text="Ne roulez pas avec un pneu à plat."/>
+        <text name="rms_tyre_air_effect_ruined" text="Le pneu a roulé à plat et doit être remplacé."/>
+        <text name="rms_tyre_air_effect_plug" text="Réparation provisoire. Faites réparer le pneu à l'atelier."/>
+        <text name="rms_inflator_name" text="Kit de gonflage"/>
+        <text name="rms_inflator_function" text="Avec ce kit, vous pouvez contrôler et régler la pression de vos pneus. Il doit être raccordé à un tracteur ou à un compresseur."/>
+        <text name="rms_inflator_inflate" text="Gonfler"/>
+        <text name="rms_inflator_deflate" text="Dégonfler"/>
+        <text name="rms_inflator_inflating" text="Gonflage en cours..."/>
+        <text name="rms_inflator_deflating" text="Dégonflage en cours..."/>
+        <text name="rms_inflator_time_left" text="Temps restant : %s"/>
+        <text name="rms_hose_plug" text="Brancher le tuyau"/>
+        <text name="rms_hose_unplug" text="Débrancher le tuyau"/>
+        <text name="rms_hose_missing" text="Branchez d'abord le tuyau à la prise d'air rouge d'un tracteur ou à un compresseur."/>
+        <text name="rms_hose_engine_off" text="Le moteur du tracteur est arrêté. Démarrez-le pour fournir de l'air."/>
+        <text name="rms_inflator_minutes" text="%d min %d s"/>
+        <text name="rms_inflator_seconds" text="%d s"/>
+        <text name="rms_inflator_limit" text="Ce kit ne peut pas dépasser %s bar. Faites régler la pression à l'atelier."/>
+        <text name="rms_inflator_lost" text="Ce pneu doit être remplacé."/>
+        <text name="rms_inflator_cab" text="La pression de ce pneu se règle depuis la cabine."/>
+        <text name="rms_hose_reach" text="Le tuyau d'air vous empêche d'aller plus loin. Désactivation dans %.1f m !"/>
+        <text name="rms_plugkit_name" text="Kit de réparation à mèches"/>
+        <text name="rms_plugkit_function" text="Ce kit permet de réparer un pneu percé sans démonter la roue. Il contient 10 mèches."/>
+        <text name="rms_plugkit_action" text="Poser une mèche"/>
+        <text name="rms_plugkit_working" text="Réparation en cours..."/>
+        <text name="rms_plugkit_left" text="Mèches restantes : %d"/>
+        <text name="rms_plugkit_no_hole" text="Ce pneu n'est pas percé."/>
+        <text name="rms_plugkit_lost" text="Ce pneu ne peut pas être réparé. Il doit être remplacé."/>
+        <text name="rms_plugkit_empty" text="Ce kit ne contient plus de mèches."/>
+        <text name="rms_compressor_name" text="Compresseur 200 l"/>
+        <text name="rms_compressor_function" text="Ce compresseur fournit de l'air au kit de gonflage et à la soufflette pour gonfler les pneus et nettoyer les radiateurs de vos véhicules et équipements."/>
+        <text name="rms_compressor_pressure" text="Pression de la cuve"/>
+        <text name="rms_tyre_cause_pressure" text="Usure due à une pression trop basse"/>
+        <text name="rms_tyre_legend_air" text="Zone verte : pressions de champ et de route"/>
         <!-- In-Game Menu -->
         <text name="rms_page_title" text="Tableau de bord mécanique"/>
         <text name="rms_page_section_active" text="Parc de matériel"/>
@@ -1041,7 +1136,7 @@
         <text name="rms_leasereturn_washing_penalty" text="Lavage"/>
         <text name="rms_leasereturn_deposit_refund" text="Caution rendue"/>
         <!-- Welcome -->
-        <text name="rms_welcome_message" text="Avec Realistic Mechanical Systems, vos machines s'usent et tombent en panne comme les vraies. Trois règles suffisent pour jouer sans pannes à répétition :&#10;&#10;1. Faites l'entretien à l'heure. Le Tableau de bord mécanique, dans le menu du jeu, montre le prochain entretien de chaque machine.&#10;2. Préparez vos machines chaque jour. Maintenez %s près d'une machine pour la contrôler : niveaux, radiateur, filtre à air, graissage. Nettoyez leur radiateur et leur filtre à air au souffleur d'air comprimé, graissez-les au pistolet à graisse. Vos outils et remorques se graissent aussi : le Tableau de bord mécanique liste ceux qui sont à graisser. Souffleur, pistolet, cartouches de graisse et chariot de diagnostic, avec sa valise en option, sont au magasin, catégorie Entretien.&#10;3. Ménagez vos machines : la surcharge, la surchauffe, le travail moteur froid et le patinage les usent.&#10;&#10;Si la partie vous paraît trop dure, augmentez la longévité des machines et l'espacement des entretiens dans l'onglet PARAMÈTRES RMS du Tableau de bord mécanique."/>
+        <text name="rms_welcome_message" text="Avec Realistic Mechanical Systems, vos machines s'usent et tombent en panne comme les vraies. Trois règles suffisent pour jouer sans pannes à répétition :&#10;&#10;1. Faites l'entretien à l'heure. Le Tableau de bord mécanique, dans le menu du jeu, montre le prochain entretien de chaque machine.&#10;2. Préparez vos machines chaque jour. Maintenez %s près d'une machine pour la contrôler : niveaux, radiateur, filtre à air, graissage. Nettoyez leur radiateur et leur filtre à air à la soufflette, graissez-les au pistolet à graisse. Vos outils et remorques se graissent aussi : le Tableau de bord mécanique liste ceux qui sont à graisser. Soufflette, pistolet, cartouches de graisse et chariot de diagnostic, avec sa valise en option, sont au magasin, catégorie Entretien.&#10;3. Ménagez vos machines : la surcharge, la surchauffe, le travail moteur froid et le patinage les usent.&#10;&#10;Si la partie vous paraît trop dure, augmentez la longévité des machines et l'espacement des entretiens dans l'onglet PARAMÈTRES RMS du Tableau de bord mécanique."/>
         <!-- Charger and diagnostic -->
         <text name="rms_trolley_name" text="Chariot de diagnostic"/>
         <text name="rms_charger_name" text="Doctor Charge 155 Connect"/>

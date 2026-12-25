@@ -415,7 +415,7 @@ function RealisticMechanicalSystems.getServiceWorkHours(vehicle, serviceKind, fi
         for _, partId in ipairs(getRenewedParts(vehicle, firstChoice)) do
             hours = hours + RealisticMechanicalSystems.getRepairLabourHours(vehicle, partId, RealisticMechanicalSystems.REPAIR_METHODS.MEDIUM)
         end
-        return hours
+        return hours + RMS_TyreWorkshop.getCheckHours(vehicle)
     elseif serviceKind == states.REPAIR then
         local ids = RealisticMechanicalSystems.getRepairQueue(vehicle, firstChoice, workshopKind)
         return getJointLabourHours(vehicle, getRepairJobs(vehicle, ids, firstChoice, secondChoice, workshopKind, true))
@@ -430,7 +430,7 @@ function RealisticMechanicalSystems.getServiceWorkHours(vehicle, serviceKind, fi
     elseif serviceKind == states.REMAP then
         return RMS_EngineRemap.getDurationHours(firstChoice)
     elseif serviceKind == states.TYRES then
-        return RMS_TyreWorkshop.getWorkHours(vehicle, firstChoice)
+        return RMS_TyreWorkshop.getWorkHours(vehicle, firstChoice, secondChoice)
     elseif serviceKind == states.REFILL then
         return C.REFILL_TIME / 3600000
     end
@@ -669,7 +669,7 @@ local function getIsServiceTaken(vehicle, serviceKind, workshopKind, firstChoice
     elseif serviceKind == STATUS.REMAP then
         return RMS_EngineRemap.getAvailability(vehicle, workshopKind, firstChoice)
     elseif serviceKind == STATUS.TYRES then
-        return RMS_TyreWear.getIsFollowed(vehicle)
+        return RMS_TyreWear.getIsFollowed(vehicle) and RMS_TyreWorkshop.getIsJobUseful(vehicle, firstChoice, secondChoice)
     end
     return true
 end
@@ -1213,6 +1213,7 @@ local function finishMaintenance(vehicle, spec)
         vehicle:refreshOverallCondition()
     end
 
+    RMS_TyreWorkshop.setPressures(vehicle)
     RMS_Consumables.renewFilters(vehicle, nil, level)
     if math.random() < RMS_Config.SERVICES.DEFECTIVE_PART_CHANCES[RMS_Utils.getEnumKey(R.PART_QUALITIES, quality)] then
         RMS_Consumables.addDefectiveFilter(vehicle, level)
@@ -1356,7 +1357,7 @@ function RealisticMechanicalSystems:finishWorkshopService()
     elseif serviceKind == STATUS.REMAP then
         RMS_EngineRemap.complete(self, spec.serviceChoice)
     elseif serviceKind == STATUS.TYRES then
-        RMS_TyreWorkshop.fit(self, spec.serviceChoice)
+        RMS_TyreWorkshop.fit(self, spec.serviceChoice, spec.serviceDetail)
     elseif serviceKind == STATUS.BODYWORK and not finishBodywork(self, spec) then
         self:abortWorkshopService()
         return
@@ -2624,7 +2625,8 @@ function RealisticMechanicalSystems:getWorkshopPrice(serviceKind, firstChoice, s
     elseif serviceKind == R.STATUS.REMAP then
         return RMS_EngineRemap.getPrice(self, firstChoice or spec.serviceChoice)
     elseif serviceKind == R.STATUS.TYRES then
-        return RMS_TyreWorkshop.getPrice(self, firstChoice or spec.serviceChoice, workshopKind) + R.getCallOutPrice(workshopKind)
+        local choice, job = firstChoice or spec.serviceChoice, firstChoice == nil and spec.serviceDetail or secondChoice
+        return RMS_TyreWorkshop.getPrice(self, choice, workshopKind, job) + R.getCallOutPrice(workshopKind)
     end
     return 0
 end

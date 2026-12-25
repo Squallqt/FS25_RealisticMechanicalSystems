@@ -116,7 +116,7 @@ local function getPresentation(vehicle, entry)
         return { summary = string.format(performed, g_i18n:getText("rms_garage_task_overhaul"), scope),
             detailLabel = "", detailItems = {} }
     elseif entry.type == STATUS.BODYWORK or entry.type == STATUS.TYRES then
-        return { summary = g_i18n:getText(entry.firstChoice), detailLabel = "", detailItems = {} }
+        return { summary = g_i18n:getText(entry.firstChoice) .. suffix, detailLabel = "", detailItems = {} }
     end
     return { summary = (RMS_Utils.getLogTypePresentation(entry)), detailLabel = "", detailItems = {} }
 end

@@ -188,6 +188,15 @@
         <volume indoor="0.25" outdoor="1.00" />
         <lowpassGain indoor="0.50" outdoor="1.0" />
     </parkBrakeTruckRelease>
+    <!-- Tyre leaks -->
+    <tyreLeak file="sounds/tyreAir.ogg" linkNode="0>" innerRadius="0.5" outerRadius="8.0" volumeScale="0.52" >
+        <volume indoor="0.25" outdoor="1.00" />
+        <lowpassGain indoor="0.50" outdoor="1.0" />
+    </tyreLeak>
+    <tyreCut file="sounds/tyreAir.ogg" linkNode="0>" innerRadius="2.0" outerRadius="25.0" volumeScale="1.50" >
+        <volume indoor="0.25" outdoor="1.00" />
+        <lowpassGain indoor="0.50" outdoor="1.0" />
+    </tyreCut>
     <!-- Machine noises -->
     <engineKnock file="sounds/engineKnocking.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="2.499" >
         <volume indoor="0.75" outdoor="1.00" />
@@ -403,10 +412,10 @@
         <sourceRandomization file="sounds/greaseGun_4.ogg" />
         <volume indoor="1.0" outdoor="1.0" />
     </greaseStroke>
-    <clampFastened file="sounds/jumperCablesConnect.ogg" linkNode="raycastNode" innerRadius="1.0" outerRadius="2.0" supportsReverb="false" volumeScale="0.80" >
+    <clampFastened file="sounds/jumperCablesConnect.ogg" innerRadius="1.0" outerRadius="15.0" supportsReverb="false" volumeScale="0.80" >
         <volume indoor="1.0" outdoor="1.0" />
     </clampFastened>
-    <clampReleased file="sounds/jumperCablesDisconnect.ogg" linkNode="raycastNode" innerRadius="1.0" outerRadius="2.0" supportsReverb="false" volumeScale="0.73" >
+    <clampReleased file="sounds/jumperCablesDisconnect.ogg" innerRadius="1.0" outerRadius="15.0" supportsReverb="false" volumeScale="0.73" >
         <volume indoor="1.0" outdoor="1.0" />
     </clampReleased>
     <!-- Fluid pouring -->
@@ -423,6 +432,23 @@
         <volume indoor="0.3" outdoor="1.00" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
     </drumPump>
+    <!-- Tyre inflator -->
+    <inflatorFlow file="sounds/tyreAir.ogg" linkNode="valveHandle" innerRadius="1.0" outerRadius="12.0" fadeOut="0.1" volumeScale="0.43" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.40" outdoor="0.60" />
+    </inflatorFlow>
+    <inflatorPurge file="sounds/tyreAir.ogg" linkNode="valveHandle" innerRadius="2.0" outerRadius="25.0" fadeOut="0.1" volumeScale="1.00" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </inflatorPurge>
+    <airHosePlug file="sounds/airHosePlug.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </airHosePlug>
+    <airHoseUnplug file="sounds/airHoseUnplug.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </airHoseUnplug>
     <!-- Battery isolator -->
     <batteryIsolator file="sounds/batteryIsolator.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" volumeScale="2.57" >
         <volume indoor="0.1" outdoor="1.0" />

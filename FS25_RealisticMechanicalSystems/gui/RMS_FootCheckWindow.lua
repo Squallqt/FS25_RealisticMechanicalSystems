@@ -7,7 +7,7 @@ local RMS_FootCheckWindow_mt = Class(RMS_FootCheckWindow, MessageDialog)
 
 local OK, NOT_DUE = "rms_footcheck_ok", "rms_footcheck_status_not_required"
 local LONG_OVERDUE_INTERVALS = 1.5
-local WATCH, STOP = 1, 4
+local WATCH, SERIOUS, STOP = 1, 3, 4
 -- colour of a line: advice, watch, settle now
 local ADVICE, ORANGE, RED = 0, 1, 2
 
@@ -351,11 +351,15 @@ function Report:readTyres(axles)
             if reading ~= nil then
                 self.points[reading] = newPoint(reading)
                 self:rate(reading, getSeverity(reading.status), reading.isDue)
+                if reading.air ~= nil then
+                    local isRed = reading.air.level == RED
+                    self:rate(reading, reading.isFlat and STOP or isRed and SERIOUS or reading.air.level, isRed)
+                end
             end
         end
     end
-    RMS_TyreWorkshop.noteRemarks(self.vehicle, axles, function(reading, ...)
-        self:note(reading == nil and ADVICE or reading.isDue and RED or ORANGE, ...)
+    RMS_TyreWorkshop.noteRemarks(self.vehicle, axles, function(level, ...)
+        self:note(level, ...)
     end)
 end
 
@@ -595,6 +599,8 @@ function RMS_FootCheckWindow:placeTyres()
     self.tyreBlock:setVisible(isShown)
     if isShown then
         self.tyreTitle:setText(RMS_TyreWorkshop.getTitle(self.vehicle))
+        local legend = g_i18n:getText("rms_tyre_legend")
+        self.tyreLegend:setText(self.vehicle.spec_rmsTyreWear.hasAir and legend .. "  ·  " .. g_i18n:getText("rms_tyre_legend_air") or legend)
     end
     self.fullHeight = self.fullHeight or self.dialogElement.size[2]
     self.dialogElement:setSize(nil, self.fullHeight - (isShown and 0 or TYRE_ROOM * g_pixelSizeScaledY))
