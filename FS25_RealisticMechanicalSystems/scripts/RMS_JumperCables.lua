@@ -170,7 +170,10 @@ end
 ---Called on deleting, unlinking the machines
 function RMS_JumperCables:onDelete()
     local spec = self[specName]
-    putLeftPairBack(spec)
+    -- also before onLoad when the game is left during loading
+    if spec.firstClamps ~= nil then
+        putLeftPairBack(spec)
+    end
     if self.isServer then
         unclamp(self)
     end

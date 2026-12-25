@@ -153,7 +153,9 @@ function RMS_AirBlower:onDelete()
     end
     if self.isClient then
         g_soundManager:deleteSamples({ spec.blowSample, spec.resistanceSample })
-        ParticleUtil.deleteParticleSystem(spec.dust)
+        if spec.dust ~= nil then
+            ParticleUtil.deleteParticleSystem(spec.dust)
+        end
     end
 end
 

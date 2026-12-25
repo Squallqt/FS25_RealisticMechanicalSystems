@@ -515,6 +515,11 @@ end
 
 ---Lets Variable Tire Pressure set the radius of the wheels of a vehicle, their hub never under a flat tyre, those short of air standing apart
 function RMS_TyreAir.applyCabRadius(vehicle, superFunc, ...)
+    if vehicle.isDeleting then
+        -- the nodes of its wheels are gone already
+        superFunc(vehicle, ...)
+        return
+    end
     local spec, radiuses = vehicle.spec_rmsTyreWear, {}
     for _, part in ipairs(spec.parts) do
         radiuses[part] = part.leakRadius ~= nil and getHubRadius(part) or nil

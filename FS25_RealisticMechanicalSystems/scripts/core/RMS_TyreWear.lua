@@ -52,7 +52,7 @@ end
 
 ---
 function RMS_TyreWear.registerEventListeners(vehicleType)
-    for _, name in ipairs({ "onLoad", "onLoadFinished", "onDelete", "onUpdateTick", "onReadStream", "onWriteStream", "onReadUpdateStream",
+    for _, name in ipairs({ "onLoad", "onLoadFinished", "onPreDelete", "onUpdateTick", "onReadStream", "onWriteStream", "onReadUpdateStream",
         "onWriteUpdateStream", "onSaleItemSet", "onPostAttachImplement", "onPostDetachImplement" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_TyreWear)
     end
@@ -1272,7 +1272,7 @@ function RMS_TyreWear:onLoadFinished(savegame)
 end
 
 ---
-function RMS_TyreWear:onDelete()
+function RMS_TyreWear:onPreDelete()
     RMS_TyreAir.release(self)
 end
 
