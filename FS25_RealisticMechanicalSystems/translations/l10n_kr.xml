@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d초"/>
         <text name="rms_inflator_limit" text="이 키트는 %s bar를 넘을 수 없습니다. 정비소에서 공기압을 조절하십시오."/>
         <text name="rms_inflator_lost" text="이 타이어는 교체해야 합니다."/>
-        <text name="rms_inflator_cab" text="이 타이어의 공기압은 운전실에서 조절합니다."/>
         <text name="rms_hose_reach" text="에어 호스 때문에 더 이상 갈 수 없습니다. %.1f m 후 분리됩니다!"/>
         <text name="rms_plugkit_name" text="타이어 플러그 수리 키트"/>
         <text name="rms_plugkit_function" text="이 키트로 바퀴를 분리하지 않고 구멍 난 타이어를 수리할 수 있습니다. 플러그 10개가 들어 있습니다."/>

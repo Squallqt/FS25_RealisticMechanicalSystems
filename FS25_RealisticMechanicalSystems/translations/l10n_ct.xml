@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d 秒"/>
         <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。請到維修廠調節氣壓。"/>
         <text name="rms_inflator_lost" text="此輪胎必須更換。"/>
-        <text name="rms_inflator_cab" text="此輪胎的氣壓在駕駛室調節。"/>
         <text name="rms_hose_reach" text="空氣軟管限制您繼續前進。%.1f 公尺後斷開！"/>
         <text name="rms_plugkit_name" text="輪胎膠條修補套件"/>
         <text name="rms_plugkit_function" text="使用此套件無需拆下車輪即可修補刺破的輪胎。內含 10 根膠條。"/>

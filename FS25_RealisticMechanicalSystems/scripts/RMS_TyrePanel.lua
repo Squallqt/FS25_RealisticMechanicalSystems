@@ -695,7 +695,8 @@ function RMS_TyrePanel.drawLookedAt(reading, left, right, bottom, top)
         writeValue(airX, cardTop - figureLine * py, form.figure, air.text, air.unit, getFigureColor(reading, true), false, form.unit)
         write(airX, stateLine, form.sentence, air.name, getLevelColor(air.level), true, false, lugRoom - (2 * radius + 9) * px)
         drawGauge(textX + room - radius * px, cardTop - (bandEnd + 2 - radius) * py, radius, reading)
-        write(textX, bandEnd, 12, air.roadText .. "  ·  " .. air.fieldText, LABEL, false, false, room - (2 * radius + 8) * px)
+        local rightText = air.fieldText ~= nil and air.roadText .. "  ·  " .. air.fieldText or air.roadText
+        write(textX, bandEnd, 12, rightText, LABEL, false, false, room - (2 * radius + 8) * px)
     end
     for index, sentence in ipairs(sentences) do
         local line = bandEnd + index * form.step

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Este kit não ultrapassa %s bar. Mande ajustar a pressão na oficina."/>
         <text name="rms_inflator_lost" text="Este pneu tem de ser substituído."/>
-        <text name="rms_inflator_cab" text="A pressão deste pneu ajusta-se na cabina."/>
         <text name="rms_hose_reach" text="A mangueira de ar impede-o de ir mais longe. Desativação em %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit de reparação com tacos"/>
         <text name="rms_plugkit_function" text="Este kit permite reparar um pneu furado sem desmontar a roda. Contém 10 tacos."/>

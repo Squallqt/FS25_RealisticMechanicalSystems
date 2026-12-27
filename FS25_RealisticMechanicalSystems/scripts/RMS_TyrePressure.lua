@@ -77,14 +77,14 @@ end
 ---Returns the load table of a tyre: the one of its maker, else the law of its family from the load its size carries
 -- @param table visualWheel visual wheel of the tyre
 -- @param string kind kind of tyre
--- @param boolean isTruckTyre true for a tyre of a truck
+-- @param string? roadLaw law of a road tyre, TRUCK or UTILITY, nil for the one of its kind
 -- @param float sizeLoad load its size carries at 10 km/h (t)
 -- @return table loadTable highest load at 10 km/h and loads at 30 km/h (t), their pressures (bar), share and lowest pressure by speed, exponent of
 -- the load under the first pressure
-function RMS_TyrePressure.getLoadTable(visualWheel, kind, isTruckTyre, sizeLoad)
+function RMS_TyrePressure.getLoadTable(visualWheel, kind, roadLaw, sizeLoad)
     local entry, path = getEntry(visualWheel.externalXMLFilename), visualWheel.externalXMLFilename or ""
     local isRadial = string.match(path, "__%d+_?%d?%.xml$") == nil
-    local lawName = isTruckTyre and "TRUCK" or LAWS[isRadial][kind] or "IMPLEMENT_BIAS"
+    local lawName = roadLaw or LAWS[isRadial][kind] or "IMPLEMENT_BIAS"
     local law = RMS_TyreLoadData.laws[entry ~= nil and entry.law or lawName]
     local loadTable = { exponent = law.exponent }
     if entry ~= nil and entry.pressures ~= nil then
@@ -100,7 +100,7 @@ function RMS_TyrePressure.getLoadTable(visualWheel, kind, isTruckTyre, sizeLoad)
         return loadTable
     end
 
-    loadTable.top = sizeLoad * (isTruckTyre and RMS_Config.TYRES.PRESSURE.TRUCK_LOAD_SCALE or 1)
+    loadTable.top = sizeLoad * (roadLaw == "TRUCK" and RMS_Config.TYRES.PRESSURE.TRUCK_LOAD_SCALE or 1)
     loadTable.pressures, loadTable.loads = { law.pressure }, { loadTable.top / law.top }
     loadTable.speeds, loadTable.shares = getSpeedCurve(law.speeds)
     loadTable.minimums = {}
@@ -130,6 +130,16 @@ function RMS_TyrePressure.getLoad(loadTable, pressure, speed)
     local load = pressure < first and loadTable.loads[1] * (pressure / first) ^ loadTable.exponent
         or readCurve(loadTable.pressures, loadTable.loads, pressure)
     return load * getSpeedShare(loadTable, speed)
+end
+
+---Returns the load a tyre stands under at a squash, going on past the highest pressure of its table, that allows no more
+-- @param table loadTable load table of the tyre
+-- @param float pressure pressure (bar)
+-- @param float speed speed (km/h)
+-- @return float load load (t)
+function RMS_TyrePressure.getStandingLoad(loadTable, pressure, speed)
+    local highest = loadTable.pressures[#loadTable.pressures]
+    return RMS_TyrePressure.getLoad(loadTable, pressure, speed) * math.max(pressure / highest, 1) ^ loadTable.exponent
 end
 
 ---Returns the lowest pressure a load calls for, to the tenth of a bar above, within the table

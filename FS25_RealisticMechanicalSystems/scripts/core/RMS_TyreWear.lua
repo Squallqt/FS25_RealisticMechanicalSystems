@@ -11,13 +11,13 @@ local AXLE_GAP = 0.35 -- m
 local GROUND_REACH = 0.1 -- m, height over the ground a support wheel still rolls at
 local UPRIGHT = 0.7 -- share of the axle of a wheel that points up, past which it lies flat
 local KMH_PER_MS = 3.6
+local UTILITY_SIZE, UTILITY_RIM = "^_?%d+x%d", 0.18 -- size in inches, m
 local KEY_KINDS = { "w", "c", "s" } -- wheel, crawler, support wheel
 local TYRE_COUNT_BITS, TREAD_BITS = 3, 7
 local SHARES = { "roadShare", "slipShare", "loadShare", "pressureShare" }
-local SAVED_VALUES = { "wear", "roadShare", "slipShare", "loadShare", "pressureShare", "fittedAge", "usedTread", "restLoad", "refLoad", "loadSource",
-    "leakRadius", "heldPressure" }
-local SAVED_TYRE_VALUES = { "pressure", "lostPressure", "leak", "leakRate", "leakStart", "leakPressure" }
-local SAVED_TYRE_STATES = { "isRuined", "isPlugged" }
+local SAVED_VALUES = { "wear", "roadShare", "slipShare", "loadShare", "pressureShare", "fittedAge", "usedTread", "restLoad", "refLoad", "loadSource" }
+local SAVED_TYRE_VALUES = { "pressure", "lostPressure", "leak", "leakRate", "leakStart" }
+local SAVED_TYRE_STATES = { "isRuined", "isPlugged", "isApart" }
 
 ---
 function RMS_TyreWear.prerequisitesPresent(specializations)
@@ -37,16 +37,14 @@ function RMS_TyreWear.initSpecialization()
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#restLoad", "Load of each wheel at rest, in tons")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#refLoad", "Heaviest load of each wheel on roads, in tons")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#loadSource", "Where the load of each wheel on roads comes from, the best last")
-    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#leakRadius", "Radius of each wheel when its tyre started to leak, in meters")
-    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#heldPressure", "Pressure set from the cab when each wheel started to leak, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#pressure", "Pressure of each tyre, when its leak started if it has one, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#lostPressure", "Pressure each tyre lost while its load on roads is not known, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#leak", "Leak of each tyre, 1 and 2 for a hole, 3 for a cut")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#leakRate", "Pressure the leak of each tyre takes in an hour of the game, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#leakStart", "World time the leak of each tyre counts from, in milliseconds")
-    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#leakPressure", "Pressure set from the cab as each tyre started to leak, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#isRuined", "1 for each tyre driven flat")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#isPlugged", "1 for each tyre with a plug")
+    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#isApart", "1 for each tyre with its own air on a wheel set from the cab")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#usedTread", "Tread left on the used tyres offered for the axle of each tyre, in percent")
 end
 
@@ -62,7 +60,7 @@ end
 function RMS_TyreWear.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getSellPrice", RMS_TyreWear.getSellPrice)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "periodChanged", RMS_TyreWear.periodChanged)
-    SpecializationUtil.registerOverwrittenFunction(vehicleType, "vtpApplyPhysicsRadius", RMS_TyreAir.applyCabRadius)
+    SpecializationUtil.registerOverwrittenFunction(vehicleType, "vtpApplyPressure", RMS_TyreAir.applyCabPressure)
 end
 
 ---
@@ -244,13 +242,37 @@ local function getSizeLoad(visualWheel, kind)
     return law.scale * visualWheel.radius ^ law.radius * visualWheel.width ^ law.width
 end
 
----Tells whether a tyre is one of a truck
--- @param table visualWheel visual wheel of the tyre
+---Tells whether a tyre is one of a quad or of a utility vehicle
+-- @param table tyre visual wheel, tyre and shape of its tread
 -- @param string kind kind of tyre
--- @return boolean isTruckTyre false for the one of a car
-local function getIsTruckTyre(visualWheel, kind)
-    local entry = kind == "ROAD" and getListedWheel(visualWheel.externalXMLFilename) or nil
-    return entry ~= nil and string.find(entry.category, "TRUCK", 1, true) ~= nil
+-- @return boolean isUtility true for a tyre the game lists so, or one sized in inches on a small rim it lists with those of cars or apart
+local function getIsUtilityTyre(tyre, kind)
+    local path = tyre.visualWheel.externalXMLFilename
+    local entry = getListedWheel(path)
+    local category = entry ~= nil and entry.category or ""
+    if string.find(category, "ATV", 1, true) ~= nil then
+        return true
+    end
+    local _, _, size = splitTyrePath(path)
+    return (kind == "ROAD" or category == "MISC") and string.find(size or "", UTILITY_SIZE) ~= nil and tyre.shape.rim < UTILITY_RIM
+end
+
+---Returns the law a tyre of a road or utility vehicle carries its load by, whatever its size
+-- @param table vehicle vehicle
+-- @param table tyre visual wheel, tyre and shape of its tread
+-- @param string kind kind of tyre
+-- @return string? law TRUCK or UTILITY, a law of RMS_TyreLoadData, nil for the tyre of a car and any other kind
+local function getRoadLaw(vehicle, tyre, kind)
+    if not getIsTowed(vehicle) and getIsUtilityTyre(tyre, kind) then
+        return "UTILITY"
+    elseif kind ~= "ROAD" then
+        return nil
+    end
+    local entry = getListedWheel(tyre.visualWheel.externalXMLFilename)
+    -- a tyre the game does not know is the one its vehicle calls for
+    local isTruckTyre = entry ~= nil and string.find(entry.category, "TRUCK", 1, true) ~= nil
+        or entry == nil and RMS_Drivetrain.getMainCategory(vehicle) == "TRUCKS"
+    return isTruckTyre and "TRUCK" or nil
 end
 
 ---Returns a wheel with the grip its file gives it
@@ -268,7 +290,7 @@ end
 -- @return table part tyre or track
 local function newPart(key, kind, height, isTowed)
     return { key = key, kind = kind, height = height, wornShare = getWornShare(kind, height, isTowed), wheels = {}, tyres = {},
-        wear = 0, roadShare = 0, slipShare = 0, loadShare = 0, pressureShare = 0, fittedAge = 0, sentWear = 0, drop = 0,
+        wear = 0, roadShare = 0, slipShare = 0, loadShare = 0, pressureShare = 0, fittedAge = 0, sentWear = 0, drop = 0, rise = 0,
         loadSource = RMS_TyreAir.LOAD_SOURCE.GUESS }
 end
 
@@ -462,17 +484,19 @@ local function buildTyre(vehicle, wheel, trackKind)
     part.usualHeight = getUsualHeight(part.kind, wheel.physics.radiusOriginal, wheel.physics.width)
     part.place, part.side = getWheelPlace(vehicle, wheel.driveNode)
     part.wheels[1], part.isCovered = newWheelEntry(wheel), trackKind ~= nil
-    part.hasAir = not part.isCovered and not RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
+    part.hasAir = not part.isCovered and vehicle.spec_motorbike == nil
     if part.hasAir then
         wheel.physics.rmsPart, wheel.physics.rmsSquash, wheel.physics.rmsLaidSquash = part, 0, 0
     end
-    part.allowedLoad = 0
+    part.allowedLoad, part.isRoadOnly = 0, part.kind == "ROAD" and RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
     for _, tyre in ipairs(part.tyres) do
-        tyre.isTruckTyre = getIsTruckTyre(tyre.visualWheel, part.kind)
-        tyre.loadTable = RMS_TyrePressure.getLoadTable(tyre.visualWheel, part.kind, tyre.isTruckTyre, getSizeLoad(tyre.visualWheel, part.kind))
+        local roadLaw = getRoadLaw(vehicle, tyre, part.kind)
+        tyre.isTruckTyre, part.isRoadOnly = roadLaw == "TRUCK", part.isRoadOnly or roadLaw == "UTILITY"
+        tyre.loadTable = RMS_TyrePressure.getLoadTable(tyre.visualWheel, part.kind, roadLaw, getSizeLoad(tyre.visualWheel, part.kind))
         tyre.volume, tyre.fieldPressures = RMS_TyrePressure.getVolume(tyre.visualWheel), {}
         part.allowedLoad = part.allowedLoad + tyre.loadTable.top
     end
+    part.isPulling = part.hasAir and not part.isRoadOnly and not getIsTowed(vehicle) and not RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
     return part
 end
 
@@ -925,6 +949,7 @@ function RMS_TyreWear.refresh(vehicle)
         return
     end
     local isFollowed = RMS_TyreWear.getIsFollowed(vehicle)
+    RMS_TyreAir.takeFromCab(vehicle, isFollowed)
     for _, part in ipairs(spec.parts) do
         local treadLost = isFollowed and RMS_TyreWear.getTreadLost(part) or 0
         if not part.isCovered then
@@ -1057,8 +1082,8 @@ local function advancePart(vehicle, part, elapsed, isWearing)
             slipSum, loadSum = slipSum + factor * (1 - 1 / slipFactor), loadSum + factor * (1 - 1 / loadFactor)
             pressureSum = pressureSum + factor * (1 - 1 / pressureFactor)
             if not part.isCovered then
-                -- pressure changes the grip of machines alone, and in fields alone
-                local isPulling = part.hasAir and not getIsTowed(vehicle) and physics.densityType ~= FieldGroundType.NONE
+                -- pressure changes the grip of machines that pull alone, in fields alone
+                local isPulling = part.isPulling and physics.densityType ~= FieldGroundType.NONE
                 setGripShare(entry, isOnRoad and 1 or gripShare * (isPulling and RMS_TyreAir.getGripShare(vehicle, part) or 1))
             end
         end
@@ -1161,21 +1186,17 @@ local function getConfigurationName(vehicle)
 end
 
 ---Gives a wheel the air it had in a savegame
--- @param table vehicle vehicle
 -- @param table part tyre part
 -- @param table set wheel set of the savegame
-local function mountAir(vehicle, part, set)
+local function mountAir(part, set)
     part.restLoad, part.refLoad = set.restLoad[part.key], set.refLoad[part.key]
     part.loadSource = part.refLoad ~= nil and set.loadSource[part.key] or RMS_TyreAir.LOAD_SOURCE.GUESS
-    -- without Variable Tire Pressure the wheel stands on its air alone
-    local isHeld = vehicle.spec_variableTirePressure ~= nil and set.heldPressure[part.key] ~= nil
-    part.leakRadius, part.heldPressure = isHeld and set.leakRadius[part.key] or nil, isHeld and set.heldPressure[part.key] or nil
     for index, tyre in ipairs(part.tyres) do
         local key = part.key .. "." .. index
         for _, name in ipairs(SAVED_TYRE_VALUES) do
             tyre[name] = set[name][key]
         end
-        tyre.leakPressure, tyre.leak = isHeld and tyre.leakPressure or nil, tyre.leakRate ~= nil and tyre.leak or nil
+        tyre.leak = tyre.leakRate ~= nil and tyre.leak or nil
         for _, name in ipairs(SAVED_TYRE_STATES) do
             tyre[name] = set[name][key] == 1
         end
@@ -1202,7 +1223,7 @@ local function mountSavedSet(vehicle)
             end
             part.fittedAge = set.fittedAge[part.key] or vehicle.age
             if part.hasAir then
-                mountAir(vehicle, part, set)
+                mountAir(part, set)
             end
         end
         if part.hasAir and part.restLoad ~= nil then
@@ -1241,9 +1262,13 @@ end
 function RMS_TyreWear:onLoad(savegame)
     local spec = self.spec_rmsTyreWear
     spec.parts, spec.partsByKey, spec.groups, spec.savedSets, spec.lastSetName = {}, {}, {}, {}, ""
-    spec.elapsed, spec.restLoads = 0, {}
+    spec.elapsed, spec.restLoads, spec.wheelsLeft, spec.drawnPressures = 0, {}, {}, {}
     spec.isUnseeded = true
     spec.dirtyFlag = self:getNextDirtyFlag()
+    if self.vtpApplyPressure ~= nil and self.vtpIsMotorRunning == nil then
+        -- Variable Tire Pressure asks for it before each setting but leaves it to others
+        self.vtpIsMotorRunning = RMS_TyreAir.getIsCabRunning
+    end
 end
 
 ---
@@ -1301,7 +1326,7 @@ function RMS_TyreWear:onSaleItemSet(saleItem)
     xmlFile:delete()
     -- the dealer hands it over with its tyres repaired and inflated
     for _, set in pairs(self.spec_rmsTyreWear.savedSets) do
-        for _, names in ipairs({ SAVED_TYRE_VALUES, SAVED_TYRE_STATES, { "leakRadius", "heldPressure" } }) do
+        for _, names in ipairs({ SAVED_TYRE_VALUES, SAVED_TYRE_STATES }) do
             for _, name in ipairs(names) do
                 set[name] = {}
             end
@@ -1349,7 +1374,7 @@ function RMS_TyreWear:saveToXMLFile(xmlFile, key, usedModNames)
             fitted[name] = {}
             for _, part in ipairs(spec.parts) do
                 for index, tyre in ipairs(part.hasAir and part.tyres or {}) do
-                    local value = tyre[name]
+                    local value = RMS_TyreAir.getSavedAir(self, part, tyre)[name]
                     fitted[name][part.key .. "." .. index] = value == true and 1 or value ~= false and value or nil
                 end
             end

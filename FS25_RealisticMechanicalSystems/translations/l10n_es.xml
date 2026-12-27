@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Este kit no supera los %s bar. Ajuste la presión en el taller."/>
         <text name="rms_inflator_lost" text="Este neumático debe sustituirse."/>
-        <text name="rms_inflator_cab" text="La presión de este neumático se ajusta desde la cabina."/>
         <text name="rms_hose_reach" text="La manguera de aire le impide ir más lejos. ¡Desactivación en %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit de reparación con mechas"/>
         <text name="rms_plugkit_function" text="Este kit permite reparar un neumático pinchado sin desmontar la rueda. Contiene 10 mechas."/>

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d dtk"/>
         <text name="rms_inflator_limit" text="Set ini tidak dapat melebihi %s bar. Setel tekanan di bengkel."/>
         <text name="rms_inflator_lost" text="Ban ini harus diganti."/>
-        <text name="rms_inflator_cab" text="Tekanan ban ini disetel dari kabin."/>
         <text name="rms_hose_reach" text="Selang angin menahan Anda untuk pergi lebih jauh. Terlepas dalam %.1f m!"/>
         <text name="rms_plugkit_name" text="Set tambal ban sumbat"/>
         <text name="rms_plugkit_function" text="Set ini memperbaiki ban bocor tanpa melepas roda. Berisi 10 sumbat."/>

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d秒"/>
         <text name="rms_inflator_limit" text="このキットは%s barまでしか入れられません。整備工場で空気圧を調整してください。"/>
         <text name="rms_inflator_lost" text="このタイヤは交換が必要です。"/>
-        <text name="rms_inflator_cab" text="このタイヤの空気圧はキャブで調整します。"/>
         <text name="rms_hose_reach" text="エアホースがこれ以上進むのを妨げています。あと%.1f mで外れます！"/>
         <text name="rms_plugkit_name" text="タイヤ修理プラグキット"/>
         <text name="rms_plugkit_function" text="このキットで、ホイールを外さずにパンクしたタイヤを修理できます。プラグが10本入っています。"/>

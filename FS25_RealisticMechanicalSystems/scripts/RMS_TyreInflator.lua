@@ -60,8 +60,6 @@ end
 local function getRefusal(spec, work, vehicle, part, tyre)
     if tyre.isRuined or tyre.leak == RMS_TyreAir.LEAK.STONE then
         return "rms_inflator_lost"
-    elseif RMS_TyreAir.getIsSetFromCab(vehicle, part) then
-        return "rms_inflator_cab"
     elseif work == WORK.DEFLATE then
         return nil
     elseif RMS_TyreAir.getPressure(vehicle, part, tyre) > LIMIT - PRESSURE_STEP then

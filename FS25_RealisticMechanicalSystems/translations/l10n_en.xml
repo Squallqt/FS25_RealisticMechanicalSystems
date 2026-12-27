@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="This kit cannot go above %s bar. Have the pressure set at the workshop."/>
         <text name="rms_inflator_lost" text="This tyre must be replaced."/>
-        <text name="rms_inflator_cab" text="The pressure of this tyre is set from the cab."/>
         <text name="rms_hose_reach" text="The air hose restricts you from going any further. Disconnecting in %.1f m!"/>
         <text name="rms_plugkit_name" text="Tyre plug kit"/>
         <text name="rms_plugkit_function" text="This kit repairs a punctured tyre without removing the wheel. It contains 10 plugs."/>

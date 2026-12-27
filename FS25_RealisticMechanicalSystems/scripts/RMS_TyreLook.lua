@@ -11,6 +11,7 @@ local MIN_DRAWN_HEIGHT = 10 -- mm
 local USUAL_SHAPE = { drop = 0.08, width = 0.45, floor = 0.257 }
 local USUAL_TRACKS = { [true] = { top = 87, height = 50 }, [false] = { top = 107, height = 42 } } -- mm, rubber or steel
 local MUD_FREE_SHARE = 0.5
+local MUD_SQUASH = 0.22 -- share of its sidewall a tyre squashes by before the mud no longer lies on it
 local RIM_SHARE, RIM_LIMITS = 0.5, { 0.3, 0.75 } -- share of the radius of the tyre
 local NO_FLANK = { 0, 0, 0, 0 }
 local STEEL_FOOT = -1
@@ -239,7 +240,7 @@ end
 -- @param table part tyre or track
 -- @return table look nodes drawn with it and nodes of the mud
 local function newLook(part)
-    local look = { lostAir = 0, drop = 0, space = 0, slopeX = 0, slopeZ = 0 }
+    local look = { drop = 0, space = 0, slopeX = 0, slopeZ = 0 }
     look.nodes, look.mudNodes = findNodes(part)
     for _, entry in ipairs(look.nodes) do
         for index = 0, getNumOfMaterials(entry.node) - 1 do
@@ -322,63 +323,125 @@ local function getSpace(part, share)
     return math.clamp(standing.distance * standing.normalY - physics.radius + part.drop + visualPart.deformation, 0, look.drop)
 end
 
+---Returns the squash a tyre shows for the air its wheel lacks
+-- @param table part tyre
+-- @param table tyre tyre of the part
+-- @return float squash squash (m), less for a smaller twin tyre on the same hub
+local function getShownSquash(part, tyre)
+    local look, radius = part.look, part.wheels[1].wheel.physics.radiusOriginal
+    local gap = math.max(radius + RMS_TyreWear.getTreadLost(part) * tyre.shape.height - tyre.visualWheel.radius, 0)
+    return math.max(look.drop - look.space - gap, 0)
+end
+
+---Squashes the mud of a wheel as much as its tyres, none left on a tyre that folds
+-- @param table part tyre
+local function drawMud(part)
+    for _, entry in ipairs(part.look.mudNodes) do
+        local tyre = entry.tyre
+        local shown = getShownSquash(part, tyre)
+        local squash = math.max(tyre.visualPart.deformation - part.rise, 0) + shown
+        setShaderParameter(entry.node, "morphPos", nil, nil, nil, squash, false)
+        setShaderParameter(entry.node, "prevMorphPos", nil, nil, nil, squash, false)
+        setVisibility(entry.node, shown < MUD_SQUASH * (tyre.visualWheel.radius - tyre.shape.rim))
+    end
+end
+
 ---Draws a tyre squashed by the air it lacks, down to the ground alone
 -- @param table part tyre
 -- @param float space height left under it (m)
 local function drawSquash(part, space)
     local look = part.look
-    local drop, radius, treadLost = look.drop - space, part.wheels[1].wheel.physics.radiusOriginal, RMS_TyreWear.getTreadLost(part)
+    look.space, look.shownX, look.shownZ = space, look.slopeX, look.slopeZ
     for _, entry in ipairs(look.nodes) do
-        local visualPart, tread = entry.tyre.visualPart, entry.shape
-        -- a smaller twin tyre squashes less on the same hub
-        local gap = math.max(radius + treadLost * tread.height - entry.tyre.visualWheel.radius, 0)
-        local hub = look.lostAir > 0 and math.max(look.descent - space + visualPart.deformation - gap, 0) or 0
-        setShaderParameter(entry.node, "tyreAir", hub, math.max(drop - gap, 0), look.lostAir, tread.rim + RMS_Config.TYRES.SQUASH.flange, false)
+        setShaderParameter(entry.node, "tyreAir", getShownSquash(part, entry.tyre), entry.shape.rim + RMS_Config.TYRES.SQUASH.flange, 0, 0, false)
         setShaderParameter(entry.node, "tyreSlope", look.slopeX, look.slopeZ, 0, 0, false)
     end
-    -- the mud between the lugs does not flatten with them
-    for _, entry in ipairs(look.mudNodes) do
-        setVisibility(entry.node, drop < entry.shape.height)
-    end
-    look.space, look.shownX, look.shownZ = space, look.slopeX, look.slopeZ
+    drawMud(part)
 end
 
 ---Squashes a tyre by the air it lacks, folding its sidewall as its rim comes down
 -- @param table part tyre
 -- @param float drop height its hub lost by the air it lacks (m)
--- @param float descent height its hub lost, what Variable Tire Pressure lowers it by with it (m)
--- @param float lostAir share of its air gone on a wheel this mod draws, 0 on any other
-function RMS_TyreLook.squash(part, drop, descent, lostAir)
+function RMS_TyreLook.squash(part, drop)
     if part.shape == nil or g_dedicatedServer ~= nil then
         return
     end
     local look = part.look
     if look == nil then
-        if drop < SQUASH_STEP and lostAir == 0 then
+        if drop < SQUASH_STEP then
             return
         end
         look = newLook(part)
         RMS_TyreLook.apply(part, 0, 0)
-    elseif lostAir == 0 and look.lostAir == 0 and math.abs(drop - look.drop) < SQUASH_STEP and (drop > 0 or look.drop == 0) then
+    elseif math.abs(drop - look.drop) < SQUASH_STEP and (drop > 0 or look.drop == 0) then
         return
     end
 
-    look.drop, look.descent, look.lostAir = drop, descent, lostAir
+    look.drop = drop
+    for _, tyre in ipairs(part.tyres) do
+        tyre.visualPart.rmsMuddyPart = drop > 0 and part or nil
+    end
     local isFollowed = drop >= HANGING_SQUASH
     part.tyres[1].visualPart.rmsSquashedPart = isFollowed and part or nil
     drawSquash(part, isFollowed and getSpace(part, 1) or 0)
 end
 
+---Draws the tyres of a wheel with the squash the game gives them, less the height their air raises it by
+-- @param table part tyre
+function RMS_TyreLook.drawLoad(part)
+    for _, tyre in ipairs(g_dedicatedServer == nil and part.tyres or {}) do
+        local squash = math.max(tyre.visualPart.deformation - part.rise, 0)
+        for _, node in ipairs(tyre.visualPart.tireNodes) do
+            setShaderParameter(node, "morphPos", nil, nil, nil, squash, false)
+            setShaderParameter(node, "prevMorphPos", nil, nil, nil, squash, false)
+        end
+    end
+end
+
+---Raises a wheel by the air it has too much of, its tyres less squashed by their load
+-- @param table part tyre
+-- @param float rise height its hub gained (m), 0 to give its tyres back to the game
+function RMS_TyreLook.raise(part, rise)
+    if rise == part.rise or g_dedicatedServer ~= nil then
+        return
+    end
+    part.rise = rise
+    for _, tyre in ipairs(part.tyres) do
+        tyre.visualPart.rmsRaisedPart = rise > 0 and part or nil
+    end
+    RMS_TyreLook.drawLoad(part)
+end
+
+---Returns how much lower than its physics a wheel is drawn, for its tyre to lie on the ground
+-- @param table part tyre
+-- @param table visualPart visual part of one of its tyres
+-- @return float height height (m)
+function RMS_TyreLook.getHubLoss(part, visualPart)
+    return math.max(visualPart.deformation, part.rise)
+end
+
 ---
 WheelVisualPartTire.update = Utils.overwrittenFunction(WheelVisualPartTire.update, function(self, superFunc, ...)
+    local deformation, isDrawnLate = self.deformation, self.derformationPrevDirty
     local changed, suspensionLength = superFunc(self, ...)
+    local isDrawn, isMudDrawn = self.deformation ~= deformation or isDrawnLate, false
     local part = self.rmsSquashedPart
     if part ~= nil then
         local look, space = part.look, getSpace(part, math.min(g_currentDt / SLOPE_TIME, 1))
         if math.abs(space - look.space) >= SQUASH_STEP or math.abs(look.slopeX - look.shownX) + math.abs(look.slopeZ - look.shownZ) >= SLOPE_STEP then
             drawSquash(part, space)
-            changed = true
+            changed, isMudDrawn = true, true
         end
+    end
+    local muddyPart, raisedPart = self.rmsMuddyPart, self.rmsRaisedPart
+    if muddyPart ~= nil and isDrawn and not isMudDrawn then
+        drawMud(muddyPart)
+    end
+    if raisedPart ~= nil then
+        if isDrawn then
+            RMS_TyreLook.drawLoad(raisedPart)
+        end
+        suspensionLength = suspensionLength + RMS_TyreLook.getHubLoss(raisedPart, self) - self.deformation
     end
     return changed, suspensionLength
 end)

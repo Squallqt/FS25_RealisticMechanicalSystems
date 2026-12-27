@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Acest set nu poate depăși %s bar. Reglați presiunea la atelier."/>
         <text name="rms_inflator_lost" text="Această anvelopă trebuie înlocuită."/>
-        <text name="rms_inflator_cab" text="Presiunea acestei anvelope se reglează din cabină."/>
         <text name="rms_hose_reach" text="Furtunul de aer vă împiedică să mergeți mai departe. Deconectare în %.1f m!"/>
         <text name="rms_plugkit_name" text="Set de reparație cu dopuri"/>
         <text name="rms_plugkit_function" text="Acest set permite repararea unei anvelope sparte fără a demonta roata. Conține 10 dopuri."/>

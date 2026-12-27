@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Ce kit ne peut pas dépasser %s bar. Faites régler la pression à l'atelier."/>
         <text name="rms_inflator_lost" text="Ce pneu doit être remplacé."/>
-        <text name="rms_inflator_cab" text="La pression de ce pneu se règle depuis la cabine."/>
         <text name="rms_hose_reach" text="Le tuyau d'air vous empêche d'aller plus loin. Désactivation dans %.1f m !"/>
         <text name="rms_plugkit_name" text="Kit de réparation à mèches"/>
         <text name="rms_plugkit_function" text="Ce kit permet de réparer un pneu percé sans démonter la roue. Il contient 10 mèches."/>

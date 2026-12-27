@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d giây"/>
         <text name="rms_inflator_limit" text="Bộ này không thể vượt quá %s bar. Hãy chỉnh áp suất tại xưởng."/>
         <text name="rms_inflator_lost" text="Lốp này phải được thay."/>
-        <text name="rms_inflator_cab" text="Áp suất của lốp này được chỉnh từ cabin."/>
         <text name="rms_hose_reach" text="Ống khí không cho bạn đi xa hơn. Ngắt kết nối sau %.1f m!"/>
         <text name="rms_plugkit_name" text="Bộ vá lốp bằng dây vá"/>
         <text name="rms_plugkit_function" text="Bộ này giúp vá lốp bị thủng mà không cần tháo bánh xe. Có 10 dây vá."/>

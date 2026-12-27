@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d mp"/>
         <text name="rms_inflator_limit" text="Ez a készlet legfeljebb %s bar nyomást ad. Állíttassa be a nyomást a műhelyben."/>
         <text name="rms_inflator_lost" text="Ezt a gumit ki kell cserélni."/>
-        <text name="rms_inflator_cab" text="Ennek a guminak a nyomása a fülkéből állítható be."/>
         <text name="rms_hose_reach" text="A levegőtömlő nem enged tovább menni. Lecsatlakozás %.1f m múlva!"/>
         <text name="rms_plugkit_name" text="Gumijavító készlet dugókkal"/>
         <text name="rms_plugkit_function" text="Ezzel a készlettel a kerék leszerelése nélkül megjavíthatja a kilyukadt gumit. 10 gumidugót tartalmaz."/>

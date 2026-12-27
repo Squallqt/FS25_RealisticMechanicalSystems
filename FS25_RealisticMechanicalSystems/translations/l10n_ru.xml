@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d с"/>
         <text name="rms_inflator_limit" text="Этот набор не поднимает давление выше %s бар. Настройте давление в мастерской."/>
         <text name="rms_inflator_lost" text="Эту шину нужно заменить."/>
-        <text name="rms_inflator_cab" text="Давление в этой шине настраивается из кабины."/>
         <text name="rms_hose_reach" text="Воздушный шланг не даёт отойти дальше. Отключение через %.1f м!"/>
         <text name="rms_plugkit_name" text="Набор жгутов для шин"/>
         <text name="rms_plugkit_function" text="С этим набором можно починить проколотую шину, не снимая колеса. В нём 10 жгутов."/>

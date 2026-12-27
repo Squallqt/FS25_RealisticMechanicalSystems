@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Tato sada nepřekročí %s bar. Nechte tlak nastavit v dílně."/>
         <text name="rms_inflator_lost" text="Tato pneumatika se musí vyměnit."/>
-        <text name="rms_inflator_cab" text="Tlak této pneumatiky se nastavuje z kabiny."/>
         <text name="rms_hose_reach" text="Vzduchová hadice vám nedovolí jít dál. Odpojení za %.1f m!"/>
         <text name="rms_plugkit_name" text="Opravná sada s knoty"/>
         <text name="rms_plugkit_function" text="S touto sadou opravíte proraženou pneumatiku bez demontáže kola. Obsahuje 10 knotů."/>

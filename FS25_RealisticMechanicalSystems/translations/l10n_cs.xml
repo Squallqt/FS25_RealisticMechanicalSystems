@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d 秒"/>
         <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。请到维修车间调节气压。"/>
         <text name="rms_inflator_lost" text="此轮胎必须更换。"/>
-        <text name="rms_inflator_cab" text="此轮胎的气压在驾驶室调节。"/>
         <text name="rms_hose_reach" text="空气软管限制您继续前进。%.1f 米后断开！"/>
         <text name="rms_plugkit_name" text="轮胎胶条修补套件"/>
         <text name="rms_plugkit_function" text="使用此套件无需拆下车轮即可修补扎破的轮胎。内含 10 根胶条。"/>

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Este kit não passa de %s bar. Ajuste a pressão na oficina."/>
         <text name="rms_inflator_lost" text="Este pneu precisa ser substituído."/>
-        <text name="rms_inflator_cab" text="A pressão deste pneu é ajustada na cabine."/>
         <text name="rms_hose_reach" text="A mangueira de ar impede você de ir mais longe. Desconexão em %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit macarrão para pneus"/>
         <text name="rms_plugkit_function" text="Este kit permite reparar um pneu furado sem tirar a roda. Ele contém 10 macarrões."/>

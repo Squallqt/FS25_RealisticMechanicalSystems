@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d с"/>
         <text name="rms_inflator_limit" text="Цей набір не піднімає тиск вище %s бар. Налаштуйте тиск у майстерні."/>
         <text name="rms_inflator_lost" text="Цю шину треба замінити."/>
-        <text name="rms_inflator_cab" text="Тиск у цій шині налаштовують із кабіни."/>
         <text name="rms_hose_reach" text="Повітряний шланг не дає відійти далі. Від'єднання через %.1f м!"/>
         <text name="rms_plugkit_name" text="Набір джгутів для шин"/>
         <text name="rms_plugkit_function" text="За допомогою цього набору можна полагодити проколоту шину, не знімаючи колеса. У ньому 10 джгутів."/>

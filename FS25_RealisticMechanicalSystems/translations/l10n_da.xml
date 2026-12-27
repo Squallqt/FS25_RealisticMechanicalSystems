@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d sek."/>
         <text name="rms_inflator_limit" text="Dette sæt kan ikke komme over %s bar. Få trykket indstillet på værkstedet."/>
         <text name="rms_inflator_lost" text="Dette dæk skal udskiftes."/>
-        <text name="rms_inflator_cab" text="Trykket i dette dæk indstilles fra kabinen."/>
         <text name="rms_hose_reach" text="Luftslangen forhindrer dig i at gå længere. Frakobles om %.1f m!"/>
         <text name="rms_plugkit_name" text="Reparationssæt med propper"/>
         <text name="rms_plugkit_function" text="Med dette sæt kan du reparere et dæk med hul uden at afmontere hjulet. Det indeholder 10 propper."/>

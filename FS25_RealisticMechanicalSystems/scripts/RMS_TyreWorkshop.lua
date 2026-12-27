@@ -262,7 +262,7 @@ local function readAir(vehicle, part, tyre)
     local isSetFromCab = RMS_TyreAir.getIsSetFromCab(vehicle, part)
     local air = { tyre = tyre, pressure = pressure, state = getAirState(tyre, MathUtil.round(pressure, 1)), road = tyre.roadPressure,
         low = tyre.fieldPressures[1], isLost = RMS_TyreAir.getIsLost(vehicle, part, tyre), isSetFromCab = isSetFromCab,
-        isPulling = vehicle.spec_rmsTyreWear.topSpeed ~= nil,
+        isPulling = part.isPulling, isRoadOnly = part.isRoadOnly,
         isWorkshopOnly = not isSetFromCab and tyre.roadPressure > RMS_Config.TYRES.AIR.INFLATOR_LIMIT }
     air.level = air.isLost and SETTLE or math.max(AIR_STATES[air.state].level, tyre.isPlugged and WATCH or FINE)
     return air
@@ -289,7 +289,7 @@ end
 
 ---Writes the texts of the air of a tyre
 -- @param table? air reading of readAir
--- @return table? air reading with its figure, unit, state, pressures of roads and fields, effect, detail and advice
+-- @return table? air reading with its figure, unit, state, pressures of roads and fields (none on road tyres), effect, detail and advice
 local function describeAir(air)
     if air == nil then
         return nil
@@ -299,8 +299,8 @@ local function describeAir(air)
     air.name = g_i18n:getText(state.name)
     air.roadText = string.format(g_i18n:getText("rms_tyre_air_road"), RMS_TyreWorkshop.formatPressure(air.road))
     local lowText, highText = RMS_TyreWorkshop.formatPressure(low), RMS_TyreWorkshop.formatPressure(high)
-    air.fieldText = lowText == highText and string.format(g_i18n:getText("rms_tyre_air_field_one"), lowText)
-        or string.format(g_i18n:getText("rms_tyre_air_field_range"), lowText, highText)
+    air.fieldText = not air.isRoadOnly and (lowText == highText and string.format(g_i18n:getText("rms_tyre_air_field_one"), lowText)
+        or string.format(g_i18n:getText("rms_tyre_air_field_range"), lowText, highText)) or nil
     air.effect, air.detail, air.advice = getAirTexts(air, air.tyre)
     return air
 end

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Den här satsen kan inte gå över %s bar. Låt verkstaden ställa in trycket."/>
         <text name="rms_inflator_lost" text="Det här däcket måste bytas."/>
-        <text name="rms_inflator_cab" text="Trycket i det här däcket ställs in från hytten."/>
         <text name="rms_hose_reach" text="Luftslangen hindrar dig från att gå längre. Kopplas från om %.1f m!"/>
         <text name="rms_plugkit_name" text="Däcklagningssats med pluggar"/>
         <text name="rms_plugkit_function" text="Med den här satsen kan du laga ett däck med hål utan att ta av hjulet. Den innehåller 10 pluggar."/>

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Dieses Set schafft höchstens %s bar. Den Druck in der Werkstatt einstellen lassen."/>
         <text name="rms_inflator_lost" text="Dieser Reifen muss ersetzt werden."/>
-        <text name="rms_inflator_cab" text="Der Druck dieses Reifens wird in der Kabine eingestellt."/>
         <text name="rms_hose_reach" text="Der Luftschlauch reicht nicht weiter. Trennung in %.1f m!"/>
         <text name="rms_plugkit_name" text="Reifenreparaturset mit Stopfen"/>
         <text name="rms_plugkit_function" text="Mit diesem Set lässt sich ein Reifen mit Loch reparieren, ohne das Rad abzubauen. Es enthält 10 Reparaturstopfen."/>

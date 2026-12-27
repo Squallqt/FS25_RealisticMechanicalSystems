@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Dette settet kan ikke gå over %s bar. Få trykket stilt inn på verkstedet."/>
         <text name="rms_inflator_lost" text="Dette dekket må byttes."/>
-        <text name="rms_inflator_cab" text="Trykket i dette dekket stilles inn fra hytta."/>
         <text name="rms_hose_reach" text="Luftslangen hindrer deg i å gå lenger. Kobles fra om %.1f m!"/>
         <text name="rms_plugkit_name" text="Reparasjonssett med plugger"/>
         <text name="rms_plugkit_function" text="Med dette settet kan du reparere et dekk med hull uten å ta av hjulet. Det inneholder 10 plugger."/>

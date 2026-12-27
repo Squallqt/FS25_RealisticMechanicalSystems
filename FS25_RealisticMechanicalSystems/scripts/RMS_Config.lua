@@ -959,7 +959,8 @@ RMS_Config = {
             CHECK_MINUTES = 1
         },
         PLUGS = { COUNT = 10, SECONDS = 10 },
-        SQUASH = { share = 0.19, flange = 0.0255, fold = 0.039, halfRim = 0.41, speed = 0.1, carcass = 0.2 },
+        SQUASH = { share = 0.19, flange = 0.0255, fold = 0.039, halfRim = 0.41, speed = 0.1, carcass = 0.2,
+            WHOLE_KINDS = { TRACTOR = true, HARVESTER = true, TRAILER = true } },
         USED = {
             TREADS = {
                 { 30, 3 }, { 37, 1 }, { 38, 2 }, { 40, 8 }, { 42, 1 }, { 45, 1 }, { 48, 1 }, { 49, 1 }, { 50, 8 }, { 52, 1 },

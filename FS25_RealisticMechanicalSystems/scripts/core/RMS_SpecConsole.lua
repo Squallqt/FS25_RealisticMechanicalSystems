@@ -430,7 +430,7 @@ local function setTyreAge(vehicle, word, place)
     end)
 end
 
----Sets the pressure of the tyres, those Variable Tire Pressure sets left to it
+---Sets the pressure of the tyres
 -- @param table vehicle vehicle
 -- @param string? word pressure in bar, road or field
 -- @param string? place front, rear, support, towed, left or right, several joined by a dash, every one when nil
@@ -442,7 +442,7 @@ local function setTyreAir(vehicle, word, place)
     end
     return changeTyres(vehicle, place, function(child, part)
         for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
-            if tyre.roadPressure ~= nil and not RMS_TyreAir.getIsSetFromCab(child, part) then
+            if tyre.roadPressure ~= nil then
                 local wanted = pressure or word == "road" and tyre.roadPressure or tyre.fieldPressures[1]
                 RMS_TyreAir.addAir(child, part, tyre, wanted - RMS_TyreAir.getPressure(child, part, tyre))
             end

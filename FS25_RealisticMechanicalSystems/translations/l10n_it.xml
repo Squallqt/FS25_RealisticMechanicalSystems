@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Questo kit non supera %s bar. Far regolare la pressione in officina."/>
         <text name="rms_inflator_lost" text="Questo pneumatico va sostituito."/>
-        <text name="rms_inflator_cab" text="La pressione di questo pneumatico si regola dalla cabina."/>
         <text name="rms_hose_reach" text="Il tubo dell'aria ti impedisce di andare oltre. Disattivazione tra %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit di riparazione a strisce"/>
         <text name="rms_plugkit_function" text="Questo kit permette di riparare un pneumatico forato senza smontare la ruota. Contiene 10 strisce."/>

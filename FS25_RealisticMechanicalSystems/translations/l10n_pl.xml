@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Ten zestaw nie przekroczy %s bar. Zleć ustawienie ciśnienia w warsztacie."/>
         <text name="rms_inflator_lost" text="Tę oponę trzeba wymienić."/>
-        <text name="rms_inflator_cab" text="Ciśnienie w tej oponie ustawia się z kabiny."/>
         <text name="rms_hose_reach" text="Wąż powietrza nie pozwala ci odejść dalej. Odłączenie za %.1f m!"/>
         <text name="rms_plugkit_name" text="Zestaw naprawczy z kołkami"/>
         <text name="rms_plugkit_function" text="Ten zestaw pozwala naprawić przebitą oponę bez zdejmowania koła. Zawiera 10 kołków."/>

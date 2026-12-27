@@ -1365,9 +1365,9 @@ end
 -- @param table vehicle vehicle
 -- @param table part tyre or track of RMS_TyreWear
 -- @return table pressure item of its pressure over the one of roads, a dash on a wheel without air
--- @return table items its pressures of fields, its loads at rest and on roads, and its hole or the chance of one, empty without air
+-- @return table items its pressures of fields, its loads, its hole or the chance of one, and what the cab does with it, empty without air
 local function readTyreAir(vehicle, part)
-    local lowest, least, hole = nil, math.huge, nil
+    local lowest, least, hole, cab = nil, math.huge, nil, nil
     for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
         local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
         if pressure ~= nil and pressure < least then
@@ -1375,14 +1375,21 @@ local function readTyreAir(vehicle, part)
         end
         hole = tyre.isRuined and "driven flat" or tyre.leak == RMS_TyreAir.LEAK.STONE and "cut" or tyre.leak ~= nil and "slow leak"
             or tyre.isPlugged and "plugged" or hole
+        if RMS_TyreAir.getIsSetFromCab(vehicle, part) then
+            cab = RMS_TyreAir.getIsApart(tyre) and "apart" or cab or "set"
+        end
     end
     if lowest == nil or part.restLoad == nil or part.refLoad == nil then
         return item("bar/road", "-"), {}
     end
-    return item("bar/road", string.format("%.1f/%.1f", least, lowest.roadPressure)),
-        {item("field", string.format("%.1f-%.1f bar", lowest.fieldPressures[1], lowest.fieldPressures[2])),
-            item("rest/road", string.format("%.1f/%.1f t", part.restLoad, part.refLoad)),
-            item("hole", hole or string.format("1 in %.0f h", RMS_TyreAir.getPunctureHours(vehicle)), hole ~= nil)}
+    local items = {
+        item("field", part.isRoadOnly and "-" or string.format("%.1f-%.1f bar", lowest.fieldPressures[1], lowest.fieldPressures[2])),
+        item("rest/road", string.format("%.1f/%.1f t", part.restLoad, part.refLoad)),
+        item("hole", hole or string.format("1 in %.0f h", RMS_TyreAir.getPunctureHours(vehicle)), hole ~= nil)}
+    if cab ~= nil then
+        table.insert(items, item("cab", cab))
+    end
+    return item("bar/road", string.format("%.1f/%.1f", least, lowest.roadPressure)), items
 end
 
 ---Reads each tyre and track of a vehicle and of what it tows

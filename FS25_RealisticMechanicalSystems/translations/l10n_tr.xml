@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d sn"/>
         <text name="rms_inflator_limit" text="Bu kit en fazla %s bar basar. Basıncı atölyede ayarlatın."/>
         <text name="rms_inflator_lost" text="Bu lastik değiştirilmelidir."/>
-        <text name="rms_inflator_cab" text="Bu lastiğin basıncı kabinden ayarlanır."/>
         <text name="rms_hose_reach" text="Hava hortumu daha ileri gitmenizi engelliyor. %.1f m sonra ayrılacak!"/>
         <text name="rms_plugkit_name" text="Fitilli lastik tamir kiti"/>
         <text name="rms_plugkit_function" text="Bu kit, delik bir lastiği tekerleği sökmeden onarmanızı sağlar. İçinde 10 fitil vardır."/>

@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Tämän sarjan enimmäispaine on %s bar. Säädätä paine korjaamolla."/>
         <text name="rms_inflator_lost" text="Tämä rengas on vaihdettava."/>
-        <text name="rms_inflator_cab" text="Tämän renkaan paine säädetään ohjaamosta."/>
         <text name="rms_hose_reach" text="Ilmaletku estää sinua menemästä pidemmälle. Irtoaa %.1f m päästä!"/>
         <text name="rms_plugkit_name" text="Renkaan paikkaussarja tulpilla"/>
         <text name="rms_plugkit_function" text="Tällä sarjalla voit korjata reikäisen renkaan irrottamatta pyörää. Sarjassa on 10 paikkatulppaa."/>

@@ -235,7 +235,8 @@ local function getGroundHeight(part, tyre)
         return -math.huge
     end
     local _, hubY = getWorldTranslation(tyre.visualPart.node)
-    return hubY - entry.wheel.physics.radius + part.drop + tyre.visualPart.deformation - (part.look ~= nil and part.look.space or 0)
+    return hubY - entry.wheel.physics.radius + part.drop + RMS_TyreLook.getHubLoss(part, tyre.visualPart)
+        - (part.look ~= nil and part.look.space or 0)
 end
 
 ---Returns the frame of an outline on the screen

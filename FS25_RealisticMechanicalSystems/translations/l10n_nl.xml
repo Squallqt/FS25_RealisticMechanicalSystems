@@ -1045,7 +1045,6 @@
         <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Deze set gaat niet hoger dan %s bar. Laat de druk in de werkplaats instellen."/>
         <text name="rms_inflator_lost" text="Deze band moet worden vervangen."/>
-        <text name="rms_inflator_cab" text="De druk van deze band stel je in de cabine in."/>
         <text name="rms_hose_reach" text="De luchtslang houdt je tegen. Loskoppeling over %.1f m!"/>
         <text name="rms_plugkit_name" text="Reparatieset met pluggen"/>
         <text name="rms_plugkit_function" text="Met deze set repareer je een lekke band zonder het wiel te demonteren. De set bevat 10 pluggen."/>
