@@ -3082,7 +3082,8 @@ RMS_Utils.ICON_DRAWINGS = {
     ["rms_Hud.maintenance"] = { 72, 72, 59 },
     ["rms_WorkshopFluids.crankcaseOil"] = { 128, 128, 111 },
     ["rms_WorkshopFluids.tyre"] = { 128, 128, 113 },
-    ["rms_Diagnostic.stethoscope"] = { 160, 160, 142 }
+    ["rms_Diagnostic.stethoscope"] = { 160, 160, 142 },
+    ["rms_Diagnostic.trash"] = { 64, 64, 51 }
 }
 -- share of its slot the drawing fills
 local ICON_FILL = 0.84
