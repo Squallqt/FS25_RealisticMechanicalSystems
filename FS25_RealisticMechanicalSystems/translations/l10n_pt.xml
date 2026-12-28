@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Define as horas entre duas mudanças de óleo do motor de um modelo lançado a partir de 2010. Um modelo mais antigo muda o óleo mais vezes:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevidade de uma máquina"/>
         <text name="rms_machineLife_tooltip" text="Define as horas de funcionamento após as quais o estado de uma máquina atinge 0%; quanto mais se aproxima, menos fiável se torna e mais o seu valor desce. Os pneus e as lagartas duram na mesma proporção. Uma alteração vale a partir desse momento: as máquinas mantêm o seu estado, apenas o valor é recalculado."/>
+        <text name="rms_toolPowerEnabled_label" text="Esforço realista das alfaias"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Determina se as alfaias exigem o esforço de alfaias reais, maior com a velocidade, a largura e o trabalho feito. Desligado, cada alfaia exige a potência prevista pelo jogo ou pelo seu mod."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de pneus e lagartas"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determina se os pneus e as lagartas se desgastam no campo e na estrada, perdem aderência e são substituídos na oficina. Desligado, comportam-se como novos e o desgaste fica guardado."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo do escape"/>

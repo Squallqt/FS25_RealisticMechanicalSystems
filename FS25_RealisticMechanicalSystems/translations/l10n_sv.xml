@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Anger timmarna mellan två motoroljebyten på en modell som lanserats från 2010. En äldre modell får oljebyte oftare:&#10;2000 till 2009: %s&#10;1980 till 1999: %s&#10;1960 till 1979: %s&#10;Före 1960: %s"/>
         <text name="rms_machineLife_label" text="En maskins livslängd"/>
         <text name="rms_machineLife_tooltip" text="Anger drifttimmarna efter vilka en maskins skick når 0 %; ju närmare den kommer, desto mindre pålitlig blir den och desto mer sjunker värdet. Däck och band håller i samma proportion. En ändring gäller framåt: maskinerna behåller sitt skick, bara värdet räknas om."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistisk belastning från redskap"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Avgör om redskap kräver lika mycket kraft som riktiga, mer med hastigheten, bredden och det utförda arbetet. Avstängt kräver varje redskap den effekt som spelet eller dess modd anger."/>
         <text name="rms_tyreWearEnabled_label" text="Slitage på däck och band"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Avgör om däck och band slits på fältet och på vägen, tappar grepp och byts på verkstaden. Avstängt beter de sig som nya och slitaget sparas."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Avgasrök"/>

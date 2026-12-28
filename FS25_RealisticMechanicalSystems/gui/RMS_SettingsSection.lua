@@ -38,6 +38,7 @@ local SETTINGS = {
         hours = listHours({ { 1, 20, 1 }, { 22, 50, 2 }, { 55, 100, 5 }, { 200, 1000, 100 } }) },
     { row = "rmsConditionWear", key = "lifeMeterHours", group = "MACHINE", field = "LIFE_METER_HOURS",
         hours = listHours({ { 40, 200, 10 }, { 220, 500, 20 }, { 550, 1000, 50 }, { 2000, 10000, 1000 }, { 20000, 50000, 10000 } }) },
+    { row = "rmsToolPowerEnabled", key = "toolPowerEnabled", group = "MACHINE", field = "REALISTIC_TOOL_POWER" },
     { row = "rmsTyreWearEnabled", key = "tyreWearEnabled", group = "TYRES", field = "ENABLED",
         isNeeded = hasTyreWear, lockReason = "rms_tyreWear_locked" },
     { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },

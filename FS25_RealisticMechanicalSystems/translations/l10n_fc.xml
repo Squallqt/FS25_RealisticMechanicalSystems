@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Définit les heures entre deux vidanges moteur d'un modèle lancé depuis 2010. Un modèle plus ancien est vidangé plus souvent :&#10;2000 à 2009 : %s&#10;1980 à 1999 : %s&#10;1960 à 1979 : %s&#10;Avant 1960 : %s"/>
         <text name="rms_machineLife_label" text="Longévité d'une machine"/>
         <text name="rms_machineLife_tooltip" text="Définit les heures de fonctionnement après lesquelles l'état d'une machine atteint 0 % ; plus elle s'en approche, moins elle est fiable et plus sa valeur baisse. Les pneus et les chenilles durent à proportion. Un changement vaut pour la suite : les machines gardent leur état, seule leur valeur est recalculée."/>
+        <text name="rms_toolPowerEnabled_label" text="Effort réaliste des outils"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Détermine si les outils demandent l'effort de vrais outils, plus fort avec la vitesse, la largeur et le travail fourni. Coupé, chaque outil demande la puissance prévue par le jeu ou par son mod."/>
         <text name="rms_tyreWearEnabled_label" text="Usure des pneus et des chenilles"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Détermine si les pneus et les chenilles s'usent au champ et sur la route, perdent de l'adhérence et se remplacent à l'atelier. Coupé, ils restent comme neufs et leur usure est gardée en mémoire."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumée d'échappement"/>

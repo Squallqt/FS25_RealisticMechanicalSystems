@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Stabilește orele între două schimburi de ulei de motor la un model lansat din 2010 încoace. Un model mai vechi are nevoie de schimb mai des:&#10;Între 2000 și 2009: %s&#10;Între 1980 și 1999: %s&#10;Între 1960 și 1979: %s&#10;Înainte de 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevitatea unui utilaj"/>
         <text name="rms_machineLife_tooltip" text="Stabilește orele de funcționare după care starea unui utilaj ajunge la 0%; cu cât se apropie, cu atât e mai puțin fiabil și valoarea lui scade. Anvelopele și șenilele țin în aceeași proporție. O schimbare se aplică de atunci înainte: utilajele își păstrează starea, doar valoarea se recalculează."/>
+        <text name="rms_toolPowerEnabled_label" text="Efort realist al utilajelor"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Stabilește dacă utilajele cer efortul unora reale, mai mare odată cu viteza, lățimea și munca depusă. Dezactivat, fiecare utilaj cere puterea prevăzută de joc sau de modul său."/>
         <text name="rms_tyreWearEnabled_label" text="Uzura anvelopelor și șenilelor"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Stabilește dacă anvelopele și șenilele se uzează pe câmp și pe drum, pierd aderență și se înlocuiesc la atelier. Dezactivată, acestea se comportă ca noi, iar uzura lor rămâne memorată."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fum de eșapament"/>

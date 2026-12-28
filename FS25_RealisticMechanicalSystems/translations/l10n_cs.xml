@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="设置2010年及以后推出的车型两次更换发动机机油之间的小时数。较旧的车型换油更频繁：&#10;2000年至2009年：%s&#10;1980年至1999年：%s&#10;1960年至1979年：%s&#10;1960年以前：%s"/>
         <text name="rms_machineLife_label" text="一台机器的使用年限"/>
         <text name="rms_machineLife_tooltip" text="设置机器状况降至0%所需的运行小时数；越接近此时数，机器越不可靠，价值也越低。轮胎和履带的使用时间按相同比例变化。更改从此刻起生效：机器保持当前状况，仅重新计算价值。"/>
+        <text name="rms_toolPowerEnabled_label" text="真实的农具负荷"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="决定农具是否需要与真实农具相同的动力，速度越快、幅宽越大、作业量越多，负荷越高。关闭后，每件农具需要游戏或其模组设定的功率。"/>
         <text name="rms_tyreWearEnabled_label" text="轮胎和履带磨损"/>
         <text name="rms_tyreWearEnabled_tooltip" text="决定轮胎和履带是否会在田间和道路上磨损、抓地力下降并需在维修车间更换。关闭后，它们的表现与全新时相同，磨损程度会保留。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="可见尾气"/>

@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Legt die Stunden zwischen zwei Motorölwechseln bei einem ab 2010 eingeführten Modell fest. Ältere Modelle bekommen den Ölwechsel öfter:&#10;2000 bis 2009: %s&#10;1980 bis 1999: %s&#10;1960 bis 1979: %s&#10;Vor 1960: %s"/>
         <text name="rms_machineLife_label" text="Lebensdauer einer Maschine"/>
         <text name="rms_machineLife_tooltip" text="Legt die Betriebsstunden fest, nach denen der Zustand einer Maschine 0 % erreicht; je näher sie diesem Wert kommt, desto unzuverlässiger wird sie und desto stärker sinkt ihr Wert. Reifen und Raupen halten im gleichen Verhältnis. Eine Änderung gilt ab dann: Die Maschinen behalten ihren Zustand, nur ihr Wert wird neu berechnet."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistischer Kraftbedarf der Geräte"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Legt fest, ob Geräte so viel Kraft verlangen wie echte, mehr mit der Geschwindigkeit, der Breite und der geleisteten Arbeit. Ausgeschaltet verlangt jedes Gerät die Leistung, die das Spiel oder sein Mod vorsieht."/>
         <text name="rms_tyreWearEnabled_label" text="Reifen- und Raupenverschleiß"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Legt fest, ob Reifen und Raupen auf dem Feld und auf der Straße verschleißen, an Grip verlieren und in der Werkstatt ersetzt werden. Ausgeschaltet verhalten sie sich wie neu und ihr Verschleiß bleibt gespeichert."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Abgasrauch"/>

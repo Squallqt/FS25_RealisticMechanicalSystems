@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="2010年以降に発売されたモデルで、エンジンオイルを交換する間隔の時間を設定します。古いモデルはより頻繁に交換します：&#10;2000年から2009年：%s&#10;1980年から1999年：%s&#10;1960年から1979年：%s&#10;1960年より前：%s"/>
         <text name="rms_machineLife_label" text="機械1台の使える年数"/>
         <text name="rms_machineLife_tooltip" text="車両の状態が0%に達する稼働時間を設定します。その時間に近づくほど信頼性が下がり、価値も下がります。タイヤとクローラーの使える年数も同じ割合で変わります。変更はその時点以降に適用され、車両の状態は維持され、価値だけが再計算されます。"/>
+        <text name="rms_toolPowerEnabled_label" text="作業機のリアルな負荷"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="作業機が実物と同じ負荷をかけるかどうかを決めます。負荷は速度、作業幅、作業量に応じて大きくなります。オフの場合、各作業機はゲームまたはそのMODで設定された出力を必要とします。"/>
         <text name="rms_tyreWearEnabled_label" text="タイヤとクローラーの摩耗"/>
         <text name="rms_tyreWearEnabled_tooltip" text="タイヤとクローラーが畑や道路で摩耗し、グリップが落ち、整備工場で交換するかどうかを決めます。オフの場合は新品同様に働き、摩耗は記録されたままです。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>

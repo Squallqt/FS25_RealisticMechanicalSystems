@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Określa godziny między dwiema wymianami oleju silnikowego w modelu wprowadzonym od 2010 roku. Starszy model wymaga wymiany częściej:&#10;Od 2000 do 2009: %s&#10;Od 1980 do 1999: %s&#10;Od 1960 do 1979: %s&#10;Przed 1960: %s"/>
         <text name="rms_machineLife_label" text="Długowieczność maszyny"/>
         <text name="rms_machineLife_tooltip" text="Określa godziny pracy, po których stan maszyny osiąga 0%; im bliżej tej granicy, tym maszyna jest mniej niezawodna i tym bardziej spada jej wartość. Trwałość opon i gąsienic zmienia się proporcjonalnie. Zmiana dotyczy przyszłości: maszyny zachowują swój stan, przeliczana jest tylko ich wartość."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistyczne obciążenie od narzędzi"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Określa, czy narzędzia wymagają takiej siły jak prawdziwe, tym większej, im większa prędkość, szerokość i ilość pracy. Po wyłączeniu każde narzędzie wymaga mocy ustalonej przez grę lub jego mod."/>
         <text name="rms_tyreWearEnabled_label" text="Zużycie opon i gąsienic"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Określa, czy opony i gąsienice zużywają się w polu i na drodze, tracą przyczepność i są wymieniane w warsztacie. Po wyłączeniu zachowują się jak nowe, a ich zużycie pozostaje zapisane."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>

@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Fastsætter timerne mellem to motorolieskift på en model lanceret fra 2010. En ældre model får olieskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
         <text name="rms_machineLife_label" text="En maskines levetid"/>
         <text name="rms_machineLife_tooltip" text="Angiver de driftstimer, hvorefter en maskines tilstand når 0 %; jo tættere den kommer på, desto mindre pålidelig bliver den, og desto mere falder værdien. Dæk og bælter holder i samme forhold. En ændring gælder fra da af: maskinerne beholder deres tilstand, kun værdien genberegnes."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistisk belastning fra redskaber"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Afgør, om redskaber kræver lige så meget som rigtige redskaber, mere med hastigheden, bredden og det udførte arbejde. Slået fra kræver hvert redskab den effekt, som spillet eller dets mod angiver."/>
         <text name="rms_tyreWearEnabled_label" text="Slid på dæk og bælter"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Afgør, om dæk og bælter slides i marken og på vejen, mister vejgreb og udskiftes på værkstedet. Slået fra opfører de sig som nye, og deres slid gemmes."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Udstødningsrøg"/>

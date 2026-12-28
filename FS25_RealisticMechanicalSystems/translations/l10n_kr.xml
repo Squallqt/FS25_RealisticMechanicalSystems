@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="2010년부터 출시된 모델의 엔진 오일 교환 간격을 시간으로 설정합니다. 더 오래된 모델은 더 자주 교환합니다.&#10;2000년부터 2009년까지: %s&#10;1980년부터 1999년까지: %s&#10;1960년부터 1979년까지: %s&#10;1960년 이전: %s"/>
         <text name="rms_machineLife_label" text="기계 한 대의 수명"/>
         <text name="rms_machineLife_tooltip" text="기계 상태가 0%에 도달하는 작동 시간을 설정합니다. 이 시간에 가까워질수록 작동 안정성과 가치가 떨어집니다. 타이어와 트랙의 수명도 같은 비율로 달라집니다. 변경은 그 시점부터 적용되며 기계 상태는 유지되고 가치만 다시 계산됩니다."/>
+        <text name="rms_toolPowerEnabled_label" text="작업기의 사실적인 부하"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="작업기가 실제 작업기와 같은 힘을 요구하는지 정합니다. 속도, 작업 폭, 작업량이 늘수록 부하가 커집니다. 끄면 각 작업기는 게임이나 해당 모드가 정한 출력을 요구합니다."/>
         <text name="rms_tyreWearEnabled_label" text="타이어와 트랙 마모"/>
         <text name="rms_tyreWearEnabled_tooltip" text="타이어와 트랙이 밭과 도로에서 마모되고 접지력을 잃으며 정비소에서 교체되는지 정합니다. 끄면 새것처럼 작동하고 마모 상태는 그대로 저장됩니다."/>
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>

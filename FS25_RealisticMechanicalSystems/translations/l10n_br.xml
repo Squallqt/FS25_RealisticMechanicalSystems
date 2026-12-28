@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Define as horas entre duas trocas de óleo do motor de um modelo lançado a partir de 2010. Modelos mais antigos trocam o óleo com mais frequência:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevidade de uma máquina"/>
         <text name="rms_machineLife_tooltip" text="Define as horas de funcionamento após as quais o estado de uma máquina chega a 0%; quanto mais se aproxima, menos confiável ela fica e mais seu valor cai. Pneus e esteiras duram na mesma proporção. Uma alteração vale a partir desse momento: as máquinas mantêm seu estado, apenas o valor é recalculado."/>
+        <text name="rms_toolPowerEnabled_label" text="Esforço realista dos implementos"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Determina se os implementos exigem o esforço de implementos reais, maior com a velocidade, a largura e o trabalho feito. Desligado, cada implemento exige a potência prevista pelo jogo ou pelo seu mod."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de pneus e esteiras"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determina se os pneus e as esteiras se desgastam no campo e na estrada, perdem aderência e são substituídos na oficina. Desligado, eles se comportam como novos e o desgaste fica guardado."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumaça do escapamento"/>

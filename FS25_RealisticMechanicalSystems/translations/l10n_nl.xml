@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Stelt de uren in tussen twee motorolieverversingen van een model dat vanaf 2010 is uitgebracht. Een ouder model krijgt vaker een verversing:&#10;2000 tot en met 2009: %s&#10;1980 tot en met 1999: %s&#10;1960 tot en met 1979: %s&#10;Vóór 1960: %s"/>
         <text name="rms_machineLife_label" text="Levensduur van een machine"/>
         <text name="rms_machineLife_tooltip" text="Stelt de bedrijfsuren in waarna de staat van een machine 0% bereikt; hoe dichter hij daarbij komt, hoe onbetrouwbaarder hij is en hoe meer de waarde daalt. Banden en rupsen gaan naar verhouding mee. Een wijziging geldt voortaan: machines behouden hun staat, alleen hun waarde wordt herberekend."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistische belasting van werktuigen"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Bepaalt of werktuigen evenveel kracht vragen als echte, meer naarmate de snelheid, de breedte en het geleverde werk toenemen. Uitgeschakeld vraagt elk werktuig het vermogen dat het spel of zijn mod voorziet."/>
         <text name="rms_tyreWearEnabled_label" text="Slijtage van banden en rupsen"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Bepaalt of banden en rupsen op het veld en op de weg slijten, grip verliezen en in de werkplaats worden vervangen. Uitgeschakeld gedragen ze zich als nieuw en blijft hun slijtage bewaard."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Uitlaatrook"/>

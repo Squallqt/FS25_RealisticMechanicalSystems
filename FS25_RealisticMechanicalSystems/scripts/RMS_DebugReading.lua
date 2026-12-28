@@ -868,7 +868,25 @@ local function readWork(spec, reading)
     table.sort(work.renewed, function(a, b) return a.label < b.label end)
 end
 
----Reads the implements attached and their greasing, through the chain
+---Reads where the draft and the PTO power of an implement at work come from
+-- @param table tool implement
+-- @param table items items of the implement
+local function readEffortSources(tool, items)
+    local powerConsumer = tool.spec_powerConsumer
+    if powerConsumer == nil then
+        return
+    end
+    -- a tool the game gives no draft gets the one of RMS once in the ground
+    local isDraftRealistic = RMS_ToolPower.getDraftFamily(tool) ~= nil
+    if powerConsumer.forceNode ~= nil and (isDraftRealistic or powerConsumer.maxForce > 0) then
+        table.insert(items, item("draft from", isDraftRealistic and "RMS" or "the game"))
+    end
+    if powerConsumer.ptoRpm > 0 then
+        table.insert(items, item("PTO from", RMS_ToolPower.getRealisticPtoPower(tool) ~= nil and "RMS" or "the game"))
+    end
+end
+
+---Reads the implements attached, their greasing and their effort, through the chain
 -- @param table vehicle vehicle
 -- @param table tools implements read
 -- @return table tools implements read
@@ -885,6 +903,7 @@ local function readTools(vehicle, tools)
                 item("late", pct(1 - greasing.greaseShare)), item("wears", string.format("×%.2f", wearFactor), wearFactor > 1),
                 item("day worked", yesNo(RMS_Greasing.getIsWorkedToday(tool)))}
         end
+        readEffortSources(tool, items)
         table.insert(tools, {name = tool:getFullName(), items = items})
         readTools(tool, tools)
     end

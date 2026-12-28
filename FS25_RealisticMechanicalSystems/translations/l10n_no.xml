@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Angir timene mellom to motoroljeskift på en modell lansert fra 2010. En eldre modell får oljeskift oftere:&#10;2000 til 2009: %s&#10;1980 til 1999: %s&#10;1960 til 1979: %s&#10;Før 1960: %s"/>
         <text name="rms_machineLife_label" text="Levetiden til en maskin"/>
         <text name="rms_machineLife_tooltip" text="Angir driftstimene etter hvilke tilstanden til en maskin når 0 %; jo nærmere den kommer, desto mindre pålitelig blir den og desto mer synker verdien. Dekk og belter varer i samme forhold. En endring gjelder fra da av: maskinene beholder tilstanden sin, bare verdien regnes om."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistisk belastning fra redskaper"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Bestemmer om redskaper krever like mye som ekte redskaper, mer med hastigheten, bredden og arbeidet som utføres. Når den er av, krever hvert redskap effekten som spillet eller modden angir."/>
         <text name="rms_tyreWearEnabled_label" text="Slitasje på dekk og belter"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Bestemmer om dekk og belter slites på jordet og på veien, mister veigrep og byttes på verkstedet. Når den er av, oppfører de seg som nye, og slitasjen blir lagret."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Eksosrøyk"/>

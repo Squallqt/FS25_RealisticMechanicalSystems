@@ -350,6 +350,15 @@
                     <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_machineLife_label"/>
                 </Bitmap>
                 <Bitmap profile="fs25_multiTextOptionContainer">
+                    <BinaryOption profile="fs25_settingsBinaryOption" id="rmsToolPowerEnabled" onClick="onClickRmsOption" useYesNoTexts="true">
+                        <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_toolPowerEnabled_tooltip"/>
+                    </BinaryOption>
+                    <Button profile="fs25_settingsMultiTextOptionLocked" name="rowPadlock" onClick="onClickLockedIcon" onFocus="onFocusLockedIcon">
+                        <Text profile="fs25_multiTextOptionTooltip" name="reason" position="940px 0px"/>
+                    </Button>
+                    <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rms_toolPowerEnabled_label"/>
+                </Bitmap>
+                <Bitmap profile="fs25_multiTextOptionContainer">
                     <BinaryOption profile="fs25_settingsBinaryOption" id="rmsTyreWearEnabled" onClick="onClickRmsOption" useYesNoTexts="true">
                         <Text profile="fs25_multiTextOptionTooltip" name="ignore" text="$l10n_rms_tyreWearEnabled_tooltip"/>
                     </BinaryOption>

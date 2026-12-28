@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Đặt số giờ giữa hai lần thay dầu động cơ của mẫu xe ra mắt từ năm 2010. Mẫu xe cũ hơn cần thay dầu thường xuyên hơn:&#10;Từ 2000 đến 2009: %s&#10;Từ 1980 đến 1999: %s&#10;Từ 1960 đến 1979: %s&#10;Trước 1960: %s"/>
         <text name="rms_machineLife_label" text="Tuổi thọ của một máy"/>
         <text name="rms_machineLife_tooltip" text="Đặt số giờ hoạt động để tình trạng của một máy đạt 0%; càng gần mốc này, máy càng kém tin cậy và giá trị càng giảm. Lốp và xích bền theo cùng tỷ lệ. Thay đổi có hiệu lực từ lúc đó: máy giữ nguyên tình trạng, chỉ giá trị được tính lại."/>
+        <text name="rms_toolPowerEnabled_label" text="Tải nông cụ thực tế"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Quyết định nông cụ có đòi hỏi sức kéo như nông cụ thật hay không, càng lớn khi tốc độ, bề rộng và khối lượng công việc tăng. Khi tắt, mỗi nông cụ cần công suất do trò chơi hoặc bản mod của nó quy định."/>
         <text name="rms_tyreWearEnabled_label" text="Độ mòn lốp và xích"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Quyết định lốp và xích có mòn trên đồng và trên đường, mất độ bám và được thay tại xưởng hay không. Khi tắt, chúng hoạt động như mới và độ mòn vẫn được lưu."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>

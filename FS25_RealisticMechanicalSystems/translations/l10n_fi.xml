@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Määrittää tunnit kahden moottoriöljynvaihdon välillä vuonna 2010 tai myöhemmin julkaistussa mallissa. Vanhempi malli tarvitsee öljynvaihdon useammin:&#10;2000–2009: %s&#10;1980–1999: %s&#10;1960–1979: %s&#10;Ennen vuotta 1960: %s"/>
         <text name="rms_machineLife_label" text="Koneen kestoikä"/>
         <text name="rms_machineLife_tooltip" text="Määrittää käyttötunnit, joiden jälkeen koneen kunto saavuttaa 0 %; mitä lähemmäs niitä tullaan, sitä epäluotettavampi kone on ja sitä enemmän sen arvo laskee. Renkaat ja telat kestävät samassa suhteessa. Muutos koskee tulevaa: koneiden kunto säilyy, vain arvo lasketaan uudelleen."/>
+        <text name="rms_toolPowerEnabled_label" text="Työkoneiden realistinen tehontarve"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Määrittää, vaativatko työkoneet saman verran voimaa kuin oikeat: sitä enemmän, mitä suurempi on nopeus, leveys ja työmäärä. Pois päältä jokainen työkone vaatii pelin tai sen modin määrittämän tehon."/>
         <text name="rms_tyreWearEnabled_label" text="Renkaiden ja telojen kuluminen"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Määrittää, kuluvatko renkaat ja telat pellolla ja tiellä, menettävätkö ne pitoa ja vaihdetaanko ne korjaamolla. Pois päältä ne toimivat kuin uudet ja niiden kuluma säilyy muistissa."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Pakokaasusavu"/>

@@ -30,6 +30,7 @@ function RMS_ToolPower.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RMS_ToolPower)
     SpecializationUtil.registerEventListener(vehicleType, "onPostAttach", RMS_ToolPower)
     SpecializationUtil.registerEventListener(vehicleType, "onUpdate", RMS_ToolPower)
+    SpecializationUtil.registerEventListener(vehicleType, "onWorkModeChanged", RMS_ToolPower)
 end
 
 ---
@@ -62,12 +63,30 @@ function RMS_ToolPower:onLoad(savegame)
     end
 end
 
+---Tells whether a tool asks the effort of a real one, the setting leaving alone what has its own engine
+-- @param table vehicle vehicle
+-- @return boolean isRealistic false on an implement with the setting off, or on a vehicle the player left out of RMS
+local function getIsRealistic(vehicle)
+    local machineSpec, implementSpec = vehicle.spec_RealisticMechanicalSystems, vehicle.spec_rmsImplementGreasing
+    if machineSpec ~= nil and machineSpec.playerExclusion or implementSpec ~= nil and implementSpec.isUntracked then
+        return false
+    end
+    return vehicle.spec_motorized ~= nil or RMS_Config.MACHINE.REALISTIC_TOOL_POWER
+end
+
+---Returns the hitch a tool hangs by
+-- @param table vehicle vehicle
+-- @return table? joint input attacher joint, nil on a tool detached or never attached
+local function getHitch(vehicle)
+    return vehicle.spec_attachable ~= nil and vehicle:getActiveInputAttacherJoint() or nil
+end
+
 ---Returns the soil family of the tool's draft, nil when the game's draft stays
 -- @param table vehicle vehicle
 -- @return string? family family of TOOL_POWER.SOIL
 local function getSoilFamily(vehicle)
     local spec = vehicle.spec_rmsToolPower
-    if vehicle.spec_plow ~= nil and not spec.isForestryMulcher then
+    if vehicle.spec_plow ~= nil and not spec.isRotor and not spec.isForestryMulcher then
         return "plough"
     end
     local cultivator = vehicle.spec_cultivator
@@ -87,7 +106,7 @@ local function getSoilFamily(vehicle)
         return vehicle.spec_weeder.isHoeWeeder and "hoe" or "tineWeeder"
     end
     if spec.seedingKind == "planter" then
-        local joint = vehicle:getActiveInputAttacherJoint()
+        local joint = getHitch(vehicle)
         return joint ~= nil and joint.jointType == AttacherJoints.JOINTTYPE_IMPLEMENT and "planterMounted" or "planterDrawn"
     elseif spec.seedingKind == "drill" and vehicle.spec_powerConsumer.ptoRpm > 0 then
         return "pneumaticDrill"
@@ -138,13 +157,13 @@ local function getIntakeRate(vehicle, fillUnitIndex, window)
     local gain = intake.lastLevel ~= nil and math.max(level - intake.lastLevel, 0) or 0
     intake.lastLevel = level
     local samples = intake.samples
-    samples[#samples + 1] = { g_time, gain }
+    samples[#samples + 1] = { g_time, intake.liters }
     intake.liters = intake.liters + gain
     while samples[1][1] < g_time - window do
-        intake.liters = intake.liters - samples[1][2]
         table.remove(samples, 1)
     end
-    return intake.liters / (window / 1000)
+    -- between two totals, a window without intake gives exactly 0
+    return (intake.liters - samples[1][2]) / (window / 1000)
 end
 
 ---Returns the mass of a litre baled into the game's bale of a crop
@@ -298,11 +317,53 @@ local function getPtoPower(vehicle)
     return nil
 end
 
+---Returns the soil family RMS computes the draft of a tool by
+-- @param table vehicle vehicle
+-- @return string? family family of TOOL_POWER.SOIL, nil when the game's draft stays
+function RMS_ToolPower.getDraftFamily(vehicle)
+    local spec = vehicle.spec_rmsToolPower
+    return spec.isRealistic and spec.width > 0 and getSoilFamily(vehicle) or nil
+end
+
+---Returns the PTO power RMS computes for a tool
+-- @param table vehicle vehicle
+-- @return float? power power (kW), nil when the game's power stays
+function RMS_ToolPower.getRealisticPtoPower(vehicle)
+    local spec = vehicle.spec_rmsToolPower
+    return spec.isRealistic and spec.ptoPower or nil
+end
+
+---Switches a tool between the draft of RMS and the one of the game
+-- @param table vehicle vehicle
+local function refreshEffortSource(vehicle)
+    local spec, powerConsumer = vehicle.spec_rmsToolPower, vehicle.spec_powerConsumer
+    spec.isRealistic = getIsRealistic(vehicle)
+    if spec.isRealistic then
+        local joint = getHitch(vehicle)
+        if joint ~= nil and powerConsumer.forceNode ~= nil and getSoilFamily(vehicle) == "plough" then
+            spec.gameForceNode = spec.gameForceNode or powerConsumer.forceNode
+            powerConsumer.forceNode = joint.rootNode
+        end
+        return
+    end
+    if spec.gameForce ~= nil then
+        powerConsumer.maxForce, spec.gameForce = spec.gameForce, nil
+    end
+    if spec.gameForceNode ~= nil then
+        powerConsumer.forceNode, spec.gameForceNode = spec.gameForceNode, nil
+    end
+end
+
 ---
 function RMS_ToolPower:onPostAttach(attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
-    local powerConsumer = self.spec_powerConsumer
-    if powerConsumer.forceNode ~= nil and getSoilFamily(self) == "plough" then
-        powerConsumer.forceNode = self:getInputAttacherJoints()[inputJointDescIndex].rootNode
+    refreshEffortSource(self)
+end
+
+---
+function RMS_ToolPower:onWorkModeChanged(workMode, oldWorkMode)
+    local spec = self.spec_rmsToolPower
+    if spec.gameForce ~= nil and workMode.forceScale ~= nil then
+        spec.gameForce = self.spec_powerConsumer.maxForce
     end
 end
 
@@ -310,14 +371,18 @@ end
 function RMS_ToolPower:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSelection, isSelected)
     local spec = self.spec_rmsToolPower
     local powerConsumer = self.spec_powerConsumer
-    local name = getSoilFamily(self)
-    if name ~= nil and spec.width > 0 and powerConsumer.forceNode ~= nil then
+    if getIsRealistic(self) ~= spec.isRealistic then
+        refreshEffortSource(self)
+    end
+    local name = RMS_ToolPower.getDraftFamily(self)
+    if name ~= nil and powerConsumer.forceNode ~= nil then
         local multiplier = self:getPowerMultiplier()
         if multiplier > 0 then
             local family = RMS_Config.MACHINE.TOOL_POWER.SOIL[name]
             local speed = math.abs(self:getLastSpeed())
             local draft = family.F * (family.A + family.B * speed + family.C * speed * speed) * getUnits(family, spec.width)
                 * getDepth(self, name) / 1000
+            spec.gameForce = spec.gameForce or powerConsumer.maxForce
             powerConsumer.maxForce = draft / multiplier
         end
     end
@@ -326,14 +391,9 @@ function RMS_ToolPower:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSele
     end
 end
 
----Returns the PTO torque of a tool whose family has a power
--- @param function superFunc game function
--- @param boolean? expected true for the torque once turned on
--- @param boolean? ignoreTurnOnPeak true without the turn-on peak
--- @return float torque torque (kNm)
--- @return float multiplier virtual multiplier
+---
 function RMS_ToolPower:getConsumedPtoTorque(superFunc, expected, ignoreTurnOnPeak)
-    local power = self.spec_rmsToolPower.ptoPower
+    local power = RMS_ToolPower.getRealisticPtoPower(self)
     if power == nil then
         return superFunc(self, expected, ignoreTurnOnPeak)
     end

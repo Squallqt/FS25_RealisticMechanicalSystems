@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="2010'dan itibaren piyasaya sürülen bir modelde iki motor yağı değişimi arasındaki saati belirler. Daha eski modellerde yağ daha sık değiştirilir:&#10;2000 ile 2009 arası: %s&#10;1980 ile 1999 arası: %s&#10;1960 ile 1979 arası: %s&#10;1960'tan önce: %s"/>
         <text name="rms_machineLife_label" text="Bir makinenin ömrü"/>
         <text name="rms_machineLife_tooltip" text="Bir makinenin durumunun %0'a ulaştığı çalışma saatini belirler; bu sınıra yaklaştıkça makine daha az güvenilir olur ve değeri düşer. Lastikler ve paletler de aynı oranda dayanır. Değişiklik o andan itibaren geçerlidir: makineler durumlarını korur, yalnızca değerleri yeniden hesaplanır."/>
+        <text name="rms_toolPowerEnabled_label" text="Gerçekçi Ekipman Yükü"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Ekipmanların gerçekleri kadar güç isteyip istemeyeceğini belirler; yük hız, genişlik ve yapılan işle artar. Kapalıyken her ekipman, oyunun veya kendi modunun belirlediği gücü ister."/>
         <text name="rms_tyreWearEnabled_label" text="Lastik ve Palet Aşınması"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Lastiklerin ve paletlerin tarlada ve yolda aşınıp aşınmayacağını, tutunma kaybedip atölyede değiştirilip değiştirilmeyeceğini belirler. Kapalıyken yeni gibi davranırlar ve aşınmaları bellekte kalır."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Egzoz Dumanı"/>

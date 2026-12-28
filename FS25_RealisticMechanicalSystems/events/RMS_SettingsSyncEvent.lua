@@ -47,11 +47,17 @@ function RMS_SettingsSyncEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Writes the received settings and refreshes what depends on them
+---Writes the received settings and refreshes what depends on them once one has changed
 -- @param table event settings event received
 local function applySettings(event)
+    local hasChanged = false
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        RMS_Config.getSettingTable(setting)[setting.field] = event.values[index]
+        local values = RMS_Config.getSettingTable(setting)
+        hasChanged = hasChanged or values[setting.field] ~= event.values[index]
+        values[setting.field] = event.values[index]
+    end
+    if not hasChanged then
+        return
     end
     RealisticMechanicalSystems.finishInstantServices()
     RMS_Drivetrain.refreshAllParkBrakePedals()
@@ -67,7 +73,8 @@ function RMS_SettingsSyncEvent:run(connection)
         end
 
         applySettings(self)
-        g_server:broadcastEvent(RMS_SettingsSyncEvent.new(), nil, connection)
+        -- the sender too, another admin may have changed the settings before it
+        g_server:broadcastEvent(RMS_SettingsSyncEvent.new())
     else
         applySettings(self)
     end

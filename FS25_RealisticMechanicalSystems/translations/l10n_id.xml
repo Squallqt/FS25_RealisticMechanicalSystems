@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Mengatur jumlah jam antara dua ganti oli mesin pada model yang diluncurkan sejak 2010. Model lebih tua perlu ganti oli lebih sering:&#10;2000 sampai 2009: %s&#10;1980 sampai 1999: %s&#10;1960 sampai 1979: %s&#10;Sebelum 1960: %s"/>
         <text name="rms_machineLife_label" text="Umur sebuah mesin"/>
         <text name="rms_machineLife_tooltip" text="Mengatur jam operasi hingga kondisi sebuah kendaraan mencapai 0%; makin mendekati batas ini, makin rendah keandalan dan nilainya. Umur ban dan trek mengikuti secara proporsional. Perubahan berlaku sejak saat itu: kondisi kendaraan tetap, hanya nilainya yang dihitung ulang."/>
+        <text name="rms_toolPowerEnabled_label" text="Beban Implemen yang Realistis"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Menentukan apakah implemen membutuhkan tenaga seperti implemen sungguhan, makin besar seiring kecepatan, lebar, dan pekerjaan yang dilakukan. Jika dimatikan, setiap implemen membutuhkan tenaga yang ditetapkan game atau mod-nya."/>
         <text name="rms_tyreWearEnabled_label" text="Keausan Ban dan Trek"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Menentukan apakah ban dan trek aus di ladang dan di jalan, kehilangan daya cengkeram, dan diganti di bengkel. Jika dimatikan, semuanya berperilaku seperti baru dan keausannya tetap tersimpan."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>

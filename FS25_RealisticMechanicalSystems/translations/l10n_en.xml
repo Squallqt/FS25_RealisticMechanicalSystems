@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Sets the hours between two engine oil changes on a model launched in 2010 or later. An older model has its oil changed more often:&#10;2000 to 2009: %s&#10;1980 to 1999: %s&#10;1960 to 1979: %s&#10;Before 1960: %s"/>
         <text name="rms_machineLife_label" text="Machine Service Life"/>
         <text name="rms_machineLife_tooltip" text="Sets the operating hours after which a machine's condition reaches 0%; the closer it gets, the less reliable it is and the lower its value. Tyres and tracks last in proportion. A change applies from then on: machines keep their condition, only their value is recalculated."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistic Implement Effort"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Determines whether implements demand the effort of real ones, higher with speed, width and the work done. When off, each implement demands the power set by the game or by its mod."/>
         <text name="rms_tyreWearEnabled_label" text="Tyre and Track Wear"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determines whether tyres and tracks wear in the field and on the road, lose grip and are replaced at the workshop. When off, they behave as new and their wear is kept in memory."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Exhaust Smoke"/>

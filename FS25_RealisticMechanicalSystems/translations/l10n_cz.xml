@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Určuje hodiny mezi dvěma výměnami motorového oleje u modelu uvedeného od roku 2010. Starší model potřebuje výměnu častěji:&#10;2000 až 2009: %s&#10;1980 až 1999: %s&#10;1960 až 1979: %s&#10;Před rokem 1960: %s"/>
         <text name="rms_machineLife_label" text="Dlouhověkost stroje"/>
         <text name="rms_machineLife_tooltip" text="Určuje provozní hodiny, po kterých stav stroje dosáhne 0 %; čím je jim blíže, tím je méně spolehlivý a tím více klesá jeho hodnota. Životnost pneumatik a pásů se mění ve stejném poměru. Změna platí od té chvíle: stroje si zachovají stav, přepočítá se jen jejich hodnota."/>
+        <text name="rms_toolPowerEnabled_label" text="Realistická náročnost nářadí"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Určuje, zda nářadí klade stejný odpor jako skutečné, tím větší, čím vyšší je rychlost, záběr a množství práce. Při vypnutí vyžaduje každé nářadí výkon daný hrou nebo jeho modem."/>
         <text name="rms_tyreWearEnabled_label" text="Opotřebení pneumatik a pásů"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Určuje, zda se pneumatiky a pásy opotřebovávají na poli i na silnici, ztrácejí přilnavost a vyměňují se v dílně. Při vypnutí se chovají jako nové a jejich opotřebení zůstává uložené."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>

@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Meghatározza a két motorolajcsere közötti órákat a 2010-ben vagy később bevezetett modelleknél. A régebbi modellek gyakrabban kapnak olajcserét:&#10;2000 és 2009 között: %s&#10;1980 és 1999 között: %s&#10;1960 és 1979 között: %s&#10;1960 előtt: %s"/>
         <text name="rms_machineLife_label" text="Egy gép élettartama"/>
         <text name="rms_machineLife_tooltip" text="Meghatározza, hány üzemóra után éri el egy gép állapota a 0%-ot; minél közelebb jár hozzá, annál kevésbé megbízható, és annál jobban csökken az értéke. A gumik és a lánctalpak élettartama ezzel arányos. A változás onnantól érvényes: a gépek megtartják állapotukat, csak az értéküket számolja újra."/>
+        <text name="rms_toolPowerEnabled_label" text="Munkagépek valósághű erőigénye"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Meghatározza, hogy a munkagépek erőigénye megegyezik-e a valódiakéval: a sebességgel, a szélességgel és az elvégzett munkával nő. Kikapcsolva minden munkagép a játék vagy a saját modja által megadott teljesítményt igényli."/>
         <text name="rms_tyreWearEnabled_label" text="Gumik és lánctalpak kopása"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Meghatározza, hogy a gumiabroncsok és a lánctalpak kopnak-e a földön és az úton, veszítenek-e a tapadásukból, és a műhelyben cserélendők-e. Kikapcsolva újként viselkednek, kopásuk pedig megőrződik."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>

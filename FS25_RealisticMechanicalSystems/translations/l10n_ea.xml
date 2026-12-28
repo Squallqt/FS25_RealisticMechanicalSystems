@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Establece las horas entre dos cambios de aceite del motor de un modelo lanzado desde 2010. Un modelo más antiguo cambia el aceite más a menudo:&#10;2000 a 2009: %s&#10;1980 a 1999: %s&#10;1960 a 1979: %s&#10;Antes de 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevidad de una máquina"/>
         <text name="rms_machineLife_tooltip" text="Establece las horas de funcionamiento tras las que el estado de una máquina alcanza el 0 %; cuanto más se acerca, menos confiable es y más baja su valor. Las llantas y las orugas duran en la misma proporción. Un cambio se aplica desde ese momento: las máquinas conservan su estado, solo se recalcula su valor."/>
+        <text name="rms_toolPowerEnabled_label" text="Esfuerzo realista de los implementos"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Determina si los implementos exigen el esfuerzo de implementos reales, mayor con la velocidad, el ancho y el trabajo realizado. Si se desactiva, cada implemento exige la potencia prevista por el juego o por su mod."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de llantas y orugas"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determina si las llantas y las orugas se desgastan en el campo y en el camino, pierden agarre y se reemplazan en el taller. Si se desactiva, se comportan como nuevas y su desgaste queda guardado."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Humo de escape"/>

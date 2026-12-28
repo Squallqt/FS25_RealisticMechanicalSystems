@@ -20,6 +20,7 @@ RMS_Config = {
         REFERENCE_SYSTEMS_WEAR = 0.01,
         SERVICE_INTERVAL_HOURS = 10,
         LIFE_METER_HOURS = 100,
+        REALISTIC_TOOL_POWER = true,
 
         DUE_SOON_RATIO = 0.8,
         OVERDUE_SERVICE_KNEE = { engine = { 1.3, 1.7 }, transmission = { 1.3, 1.7 }, hydraulics = { 1.3, 1.7 },
@@ -1934,6 +1935,7 @@ local PLAYER_FILE = "player.xml"
 RMS_Config.SHARED_SETTINGS = {
     { name = "serviceIntervalHours", group = "MACHINE", field = "SERVICE_INTERVAL_HOURS", isDecimal = true },
     { name = "lifeMeterHours", group = "MACHINE", field = "LIFE_METER_HOURS", isDecimal = true },
+    { name = "realisticToolPower", group = "MACHINE", field = "REALISTIC_TOOL_POWER" },
     { name = "immediateInspection", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
     { name = "immediateMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
     { name = "immediateBodywork", group = "SERVICES", field = "IMMEDIATE_BODYWORK" },

@@ -71,6 +71,8 @@
         <text name="rms_serviceSpacing_tooltip" text="Definisce le ore tra due cambi dell'olio motore di un modello lanciato dal 2010 in poi. Un modello più vecchio cambia l'olio più spesso:&#10;Dal 2000 al 2009: %s&#10;Dal 1980 al 1999: %s&#10;Dal 1960 al 1979: %s&#10;Prima del 1960: %s"/>
         <text name="rms_machineLife_label" text="Longevità di una macchina"/>
         <text name="rms_machineLife_tooltip" text="Definisce le ore di funzionamento dopo le quali lo stato di una macchina raggiunge lo 0%; più si avvicina, meno è affidabile e più scende il suo valore. Pneumatici e cingoli durano in proporzione. Una modifica vale da quel momento: le macchine mantengono il loro stato, viene ricalcolato solo il valore."/>
+        <text name="rms_toolPowerEnabled_label" text="Sforzo realistico degli attrezzi"/>
+        <text name="rms_toolPowerEnabled_tooltip" text="Stabilisce se gli attrezzi richiedono lo sforzo di quelli reali, maggiore con la velocità, la larghezza e il lavoro svolto. Se disattivato, ogni attrezzo richiede la potenza prevista dal gioco o dalla sua mod."/>
         <text name="rms_tyreWearEnabled_label" text="Usura di pneumatici e cingoli"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Stabilisce se pneumatici e cingoli si usurano in campo e su strada, perdono aderenza e si sostituiscono in officina. Se disattivata, si comportano come nuovi e la loro usura resta in memoria."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo di scarico"/>
