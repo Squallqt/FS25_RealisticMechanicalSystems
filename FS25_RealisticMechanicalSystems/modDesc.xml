@@ -20,11 +20,11 @@ Every tyre and track wears on its own, on machines, trailers and implements, and
 
 Workshops
 
-The dealer, your personal workshop and the mobile workshop offer inspection, maintenance, repair, overhaul, fluid top-up, tyre replacement and repair, repainting and engine remapping. Price, duration and result depend on the work and the options chosen, and every quote lists the parts it replaces, in used, aftermarket or original quality. A new machine comes with a factory warranty of 24 months or 2,000 hours, which can be extended at purchase. The dealer and the mobile workshop repair a covered fault; a neglected service or misuse leaves the fault it caused uncovered.
+The dealer, your personal workshop and the mobile workshop offer inspection, maintenance, repair, tyre replacement and repair, and engine remapping. By default, overhauls are done at the dealer or in your own workshop, and high-voltage work at the dealer only. Your own workshop also touches up the paint; a full repaint and the fluid top-up are left to the dealer. Price, duration and result depend on the work and the options chosen, and every quote lists the parts it replaces, in used, aftermarket or original quality. A new machine comes with a factory warranty of 24 months or 2,000 hours, which can be extended at purchase. The dealer and the mobile workshop repair a covered fault; a neglected service or misuse leaves the fault it caused uncovered.
 
 Care on the Farm
 
-The Pre-Use Check, on foot around the machine, shows its fluid levels, the clogging of its radiator and air filter, the state of its tyres and the grease points due, then tells whether it is fit for service. Trailers and implements have their own too: greasing, wear and tyres. Every machine and implement that needs greasing has its own points and intervals for the grease gun, and the air blower clears the radiator and the dust of the air filter. The tyre inflation kit sets the pressure of a tyre, and the plug kit closes a hole in its tread on the spot. The blower and the inflation kit take their air from a tractor or from the farm compressor, through a hose you connect yourself. Oils, coolants and AdBlue come in cans and drums, and a wrong product contaminates its circuit. The diagnostic trolley charges batteries and, with its diagnostic tool option, reads and clears fault codes, shows live readings, tests components and regenerates the particulate filter. Jumper cables start a machine from another one, and the tow bar brings a broken-down tractor home. The hose of the drum pump, the jumper cables, the leads of the charger and the cable of the diagnostic tool are all visible: they hang and lie on the ground, and those of a battery go in under the machine, on the side its type has it.
+The Pre-Use Check, on foot around the machine, shows its fluid levels, the clogging of its radiator and air filter, the state of its tyres and the grease points due, then tells whether it is fit for service. Trailers and implements have their own too: greasing, wear and tyres. Every machine and implement that needs greasing has its own points and intervals for the grease gun, and the air blower clears the radiator and the dust of the air filter. The tyre inflation kit sets the pressure of a tyre, and the plug kit closes a hole in its tread on the spot. The blower and the inflation kit take their air from a tractor or from the farm compressor, through a hose you connect yourself. Oils, coolants and AdBlue come in cans and drums, AdBlue also in a 1,000 l tank, and a wrong product contaminates its circuit. The diagnostic trolley charges batteries and, with its diagnostic tool option, reads and clears fault codes, shows live readings, tests components and regenerates the particulate filter. Jumper cables start a machine from another one, and the tow bar brings a broken-down tractor home. The hose of the drum pump, the jumper cables, the leads of the charger and the cable of the diagnostic tool are all visible: they hang and lie on the ground, and those of a battery go in under the machine, on the side its type has it.
 
 Machines of Their Era
 
@@ -40,7 +40,7 @@ Used machines are priced on their age and operating hours, and come with the wea
 
 Workers, Multiplayer and Settings
 
-Hired workers, including AutoDrive and Courseplay drivers, slow down when the engine is overloaded and stop when a fault stops the machine. RMS runs in singleplayer, multiplayer and on dedicated servers, in 27 languages. Workshop jobs take game time and can be made instant in the settings, and a machine that is not in the workshop can be left out of RMS from the fleet page, on a server by an admin only.
+Hired workers, including AutoDrive and Courseplay drivers, slow down when the engine is overloaded and stop when a fault stops the machine. RMS runs in singleplayer, multiplayer and on dedicated servers, in 27 languages. Workshop jobs take game time and can be made instant in the settings, and a machine that is not in the workshop, or an implement, can be left out of RMS from the fleet page, on a server by an admin only.
 
 Compatibility
 
@@ -58,13 +58,82 @@ Air Blower: $50
 Grease Gun: $32
 Grease cartridge: $17
 Battery Drum Pump: $350
-Engine, transmission and hydraulic oils and coolants from Motorex, Motul and Fuchs, AdBlue from TotalEnergies
+Engine, transmission and hydraulic oils and coolants from Motorex, Motul and FUCHS, AdBlue from TotalEnergies
 
 Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog Version 1.0.0.0-beta.6:
-
-Mod for Farming Simulator
+- Added tyre and track wear on machines, trailers and implements
+- Added visible cracks on old tyres
+- Added tyre pressure for roads and fields
+- Added a small monthly air loss to tyres
+- Added tyre punctures
+- Added new and used tyres to the workshop
+- Added tyre repairs to the workshop
+- Added new tracks to the workshop
+- Added an info card for the wheel you look at on foot
+- Added the pre-use check for trailers and implements
+- Added tyres to the pre-use check
+- Added more visible breakdowns to the pre-use check
+- Added engine oil leaks from the oil pan gasket and the rear crankshaft seal
+- Added visible hoses and cables to the drum pump, jumper cables, charger and diagnostic tool
+- Added the missing launch years of ModHub, base game and DLC machines
+- Added a setting for realistic implement effort
+- Added a setting for tyre and track wear
+- Added a setting for instant tyre and track changes
+- Added a setting for instant fluid top-up
+- Added grease points to implements that had none, such as bale forks and bale grabs
+- Added the reversible fan option to older machines
+- Added a 200 l compressor
+- Added a tyre inflation kit
+- Added a tyre plug kit
+- Improved the pre-use check screen
+- Improved the wear display of implements in the fleet menu
+- Improved the next service display, which is now the same on all screens
+- Improved the service recommendation to avoid unnecessary coolant changes
+- Improved the diagnostic tool, which now reopens on the last page used
+- Improved fault code details, which now tell whether the faulty part is identified
+- Updated the model of the battery charger on the diagnostic trolley
+- Improved texts in all 27 languages
+- Changed the overhaul, which now renews the selected systems or the whole machine
+- Changed the prices of the mobile workshop, which now charges a call-out fee
+- Changed the dashboard of cars and trucks to a simple dial
+- Changed the air blower, which now needs air from a tractor or the compressor
+- Changed jumper cables and charger, which now connect on the battery side of the machine
+- Changed menu keys to match the base game
+- Adjusted resale prices, new machines no longer lose most of their value in the first hours
+- Adjusted the duration of inspections
+- Adjusted the duration of overhauls
+- Adjusted service intervals to the year of the machine
+- Adjusted engine load to include the drag of tyres and gearbox
+- Adjusted engine oil ageing, which now depends on the fuel burnt
+- Adjusted brand reliability
+- Reduced labour costs in your personal workshop
+- Reduced the price of temporary repairs
+- Reduced the time a temporary repair lasts
+- Reduced cold engine wear with 10W-40 oil
+- Worn PTO clutches now slip on machines built before 1990
+- Faulty powershift transmissions can now refuse to shift
+- Worn knives now slow down sugar cane harvesters
+- Machines can no longer be sold during a workshop job
+- Removed AdBlue from mod machines too old to have it
+- Removed service and greasing from the info box on foot
+- Fixed forage wagons and square balers slowing tractors down too much in large swaths
+- Fixed semi-mounted ploughs losing their working angle
+- Fixed the pulling force of the TMC Cancela TFR 250
+- Fixed the engine load of sugar cane harvesters
+- Fixed derated machines not moving while the PTO is running
+- Fixed worn starters not starting a warm engine
+- Fixed the engine lamp turning off with a faulty ECU
+- Fixed gearbox noises that could not be heard in the cab
+- Fixed the workshop screen after clearing fault codes
+- Fixed the workshop screen after closing the service book while scrolling
+- Fixed used machines losing or mixing up their service book after reloading
+- Fixed repairs greyed out without a reason in multiplayer
+- Fixed workshop quotes not listing all fluids in multiplayer
+- RMS settings are reset to default with this version
+- Existing breakdowns may advance by one stage when a savegame is loaded for the first time
+- Load and save each savegame once with this version before installing the next one
 
 Please download this mod only from the official Farming Simulator ModHub and keep the original link. Reuploading, redistribution, modification or copying of this mod or any of its files, in whole or in part, is not permitted without the author's written consent.]]></en>
 
@@ -80,11 +149,11 @@ Jeder Reifen und jede Raupe verschleißt für sich, an Maschinen, Anhängern und
 
 Werkstätten
 
-Der Händler, eure eigene Werkstatt und die mobile Werkstatt bieten Inspektion, Wartung, Reparatur, Überholung, Nachfüllen, Reifenwechsel und -reparatur, Lackierung und Motoroptimierung an. Preis, Dauer und Ergebnis hängen von der Arbeit und den gewählten Optionen ab, und jeder Kostenvoranschlag nennt die Teile, die er ersetzt, als Gebraucht-, Nachbau- oder Originalteil. Eine neue Maschine hat eine Herstellergarantie von 24 Monaten oder 2.000 Stunden, die sich beim Kauf verlängern lässt. Der Händler und die mobile Werkstatt reparieren einen gedeckten Defekt; eine vernachlässigte Wartung oder ein falscher Einsatz lässt den dadurch verursachten Defekt ohne Garantie.
+Der Händler, eure eigene Werkstatt und die mobile Werkstatt bieten Inspektion, Wartung, Reparatur, Reifenwechsel und -reparatur sowie Motoroptimierung an. Standardmäßig übernimmt eine Überholung der Händler oder eure eigene Werkstatt, Hochvoltarbeiten nur der Händler. Eure eigene Werkstatt bessert auch den Lack aus; die komplette Neulackierung und das Nachfüllen bleiben dem Händler vorbehalten. Preis, Dauer und Ergebnis hängen von der Arbeit und den gewählten Optionen ab, und jeder Kostenvoranschlag nennt die Teile, die er ersetzt, als Gebraucht-, Nachbau- oder Originalteil. Eine neue Maschine hat eine Herstellergarantie von 24 Monaten oder 2.000 Stunden, die sich beim Kauf verlängern lässt. Der Händler und die mobile Werkstatt reparieren einen gedeckten Defekt; eine vernachlässigte Wartung oder ein falscher Einsatz lässt den dadurch verursachten Defekt ohne Garantie.
 
 Pflege auf dem Hof
 
-Die Kontrolle vor dem Einsatz, zu Fuß rund um die Maschine, zeigt die Füllstände, die Verschmutzung von Kühler und Luftfilter, den Zustand der Reifen und die fälligen Schmierstellen und sagt dann, ob die Maschine einsatzbereit ist. Auch Anhänger und Geräte haben ihre eigene: Schmierung, Verschleiß und Reifen. Jede Maschine und jedes Gerät, das geschmiert werden muss, hat eigene Schmierstellen und Intervalle für die Fettpresse, und das Druckluftgebläse befreit den Kühler und den Luftfilter von Staub. Das Reifenfüllset stellt den Reifendruck ein, und das Reparaturset mit Stopfen schließt ein Loch in der Lauffläche an Ort und Stelle. Druckluftgebläse und Reifenfüllset bekommen ihre Luft von einem Traktor oder vom Hofkompressor, über einen Schlauch, den man selbst anschließt. Öle, Kühlmittel und AdBlue gibt es in Kanistern und Fässern, und ein falsches Produkt verunreinigt seinen Kreislauf. Der Diagnosewagen lädt Batterien und liest mit seinem optionalen Diagnosegerät Fehlercodes aus, löscht sie, zeigt Live-Messwerte, testet Bauteile und regeneriert den Partikelfilter. Starthilfekabel starten eine Maschine von einer anderen aus, und die Abschleppstange bringt einen liegengebliebenen Traktor nach Hause. Der Schlauch der Fasspumpe, die Starthilfekabel, die Kabel des Ladegeräts und das Kabel des Diagnosegeräts sind zu sehen: Sie hängen durch und liegen auf dem Boden, und die Kabel zur Batterie verschwinden unter der Maschine, auf der Seite, auf der ihr Typ sie hat.
+Die Kontrolle vor dem Einsatz, zu Fuß rund um die Maschine, zeigt die Füllstände, die Verschmutzung von Kühler und Luftfilter, den Zustand der Reifen und die fälligen Schmierstellen und sagt dann, ob die Maschine einsatzbereit ist. Auch Anhänger und Geräte haben ihre eigene: Schmierung, Verschleiß und Reifen. Jede Maschine und jedes Gerät, das geschmiert werden muss, hat eigene Schmierstellen und Intervalle für die Fettpresse, und das Druckluftgebläse befreit den Kühler und den Luftfilter von Staub. Das Reifenfüllset stellt den Reifendruck ein, und das Reparaturset mit Stopfen schließt ein Loch in der Lauffläche an Ort und Stelle. Druckluftgebläse und Reifenfüllset bekommen ihre Luft von einem Traktor oder vom Hofkompressor, über einen Schlauch, den man selbst anschließt. Öle, Kühlmittel und AdBlue gibt es in Kanistern und Fässern, AdBlue auch im Tank mit 1.000 l, und ein falsches Produkt verunreinigt seinen Kreislauf. Der Diagnosewagen lädt Batterien und liest mit seinem optionalen Diagnosegerät Fehlercodes aus, löscht sie, zeigt Live-Messwerte, testet Bauteile und regeneriert den Partikelfilter. Starthilfekabel starten eine Maschine von einer anderen aus, und die Abschleppstange bringt einen liegengebliebenen Traktor nach Hause. Der Schlauch der Fasspumpe, die Starthilfekabel, die Kabel des Ladegeräts und das Kabel des Diagnosegeräts sind zu sehen: Sie hängen durch und liegen auf dem Boden, und die Kabel zur Batterie verschwinden unter der Maschine, auf der Seite, auf der ihr Typ sie hat.
 
 Maschinen ihrer Zeit
 
@@ -100,7 +169,7 @@ Gebrauchte Maschinen werden nach Alter und Betriebsstunden bewertet und kommen m
 
 Helfer, Mehrspieler und Einstellungen
 
-Helfer, auch die Fahrer von AutoDrive und Courseplay, werden langsamer, wenn der Motor überlastet ist, und halten an, wenn ein Defekt die Maschine stoppt. RMS läuft im Einzelspieler, im Mehrspieler und auf dedizierten Servern, in 27 Sprachen. Werkstattarbeiten brauchen Spielzeit und lassen sich in den Einstellungen sofort erledigen, und eine Maschine, die nicht in der Werkstatt ist, lässt sich auf der Fuhrparkseite von RMS ausnehmen, auf einem Server nur durch einen Admin.
+Helfer, auch die Fahrer von AutoDrive und Courseplay, werden langsamer, wenn der Motor überlastet ist, und halten an, wenn ein Defekt die Maschine stoppt. RMS läuft im Einzelspieler, im Mehrspieler und auf dedizierten Servern, in 27 Sprachen. Werkstattarbeiten brauchen Spielzeit und lassen sich in den Einstellungen sofort erledigen, und eine Maschine, die nicht in der Werkstatt ist, oder ein Gerät lässt sich auf der Fuhrparkseite von RMS ausnehmen, auf einem Server nur durch einen Admin.
 
 Kompatibilität
 
@@ -118,13 +187,82 @@ Druckluftgebläse: 50 €
 Fettpresse: 32 €
 Fettkartusche: 17 €
 Akku-Fasspumpe: 350 €
-Motor-, Getriebe- und Hydrauliköle sowie Kühlmittel von Motorex, Motul und Fuchs, AdBlue von TotalEnergies
+Motor-, Getriebe- und Hydrauliköle sowie Kühlmittel von Motorex, Motul und FUCHS, AdBlue von TotalEnergies
 
 Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog Version 1.0.0.0-beta.6:
-
-Mod for Farming Simulator
+- Verschleiß von Reifen und Raupen an Maschinen, Anhängern und Geräten hinzugefügt
+- Sichtbare Risse an alten Reifen hinzugefügt
+- Reifendruck für Straße und Feld hinzugefügt
+- Leichten monatlichen Luftverlust der Reifen hinzugefügt
+- Reifenpannen hinzugefügt
+- Neue und gebrauchte Reifen in der Werkstatt hinzugefügt
+- Reifenreparaturen in der Werkstatt hinzugefügt
+- Neue Raupen in der Werkstatt hinzugefügt
+- Infokarte für das Rad hinzugefügt, das ihr zu Fuß anseht
+- Kontrolle vor dem Einsatz für Anhänger und Geräte hinzugefügt
+- Reifen zur Kontrolle vor dem Einsatz hinzugefügt
+- Weitere sichtbare Defekte zur Kontrolle vor dem Einsatz hinzugefügt
+- Motorölverlust an Ölwannendichtung und hinterem Kurbelwellendichtring hinzugefügt
+- Sichtbare Schläuche und Kabel an Fasspumpe, Starthilfekabeln, Ladegerät und Diagnosegerät hinzugefügt
+- Fehlende Jahre der Markteinführung von Maschinen aus ModHub, Grundspiel und DLCs hinzugefügt
+- Einstellung für den realistischen Kraftbedarf der Geräte hinzugefügt
+- Einstellung für den Verschleiß von Reifen und Raupen hinzugefügt
+- Einstellung für den sofortigen Reifen- und Raupenwechsel hinzugefügt
+- Einstellung für das sofortige Nachfüllen der Flüssigkeiten hinzugefügt
+- Schmierstellen an Geräten hinzugefügt, die keine hatten, etwa Ballengabeln und Ballenzangen
+- Option Wendelüfter für ältere Maschinen hinzugefügt
+- Kompressor 200 l hinzugefügt
+- Reifenfüllset hinzugefügt
+- Reifenreparaturset mit Stopfen hinzugefügt
+- Fenster der Kontrolle vor dem Einsatz verbessert
+- Verschleißanzeige der Geräte im Fuhrparkmenü verbessert
+- Anzeige der nächsten Wartung verbessert, sie ist nun auf allen Bildschirmen gleich
+- Wartungsempfehlung verbessert, um unnötige Kühlmittelwechsel zu vermeiden
+- Diagnosegerät verbessert, es öffnet sich nun auf der zuletzt verwendeten Seite
+- Details der Fehlercodes verbessert, sie zeigen nun, ob das defekte Teil ermittelt ist
+- Modell des Batterieladegeräts auf dem Diagnosewagen aktualisiert
+- Texte in allen 27 Sprachen verbessert
+- Überholung geändert, sie erneuert nun die ausgewählten Systeme oder die ganze Maschine
+- Preise der mobilen Werkstatt geändert, sie berechnet nun eine Anfahrt
+- Armaturenbrett von Pkw und Lkw auf ein einfaches Rundinstrument geändert
+- Druckluftgebläse geändert, es benötigt nun Luft von einem Traktor oder vom Kompressor
+- Starthilfekabel und Ladegerät geändert, sie werden nun auf der Batterieseite der Maschine angeschlossen
+- Menütasten an das Grundspiel angepasst
+- Wiederverkaufspreise angepasst, neue Maschinen verlieren nicht mehr den Großteil ihres Werts in den ersten Stunden
+- Dauer der Inspektionen angepasst
+- Dauer der Überholungen angepasst
+- Wartungsintervalle an das Baujahr der Maschine angepasst
+- Motorlast angepasst, sie berücksichtigt nun den Widerstand von Reifen und Getriebe
+- Alterung des Motoröls angepasst, sie hängt nun vom verbrannten Kraftstoff ab
+- Zuverlässigkeit der Marken angepasst
+- Arbeitskosten in eurer eigenen Werkstatt reduziert
+- Preis der Behelfsreparaturen reduziert
+- Haltbarkeit der Behelfsreparaturen reduziert
+- Verschleiß des kalten Motors mit 10W-40-Öl reduziert
+- Verschlissene Zapfwellenkupplungen rutschen nun bei Maschinen vor Baujahr 1990 durch
+- Defekte Lastschaltgetriebe können nun das Schalten verweigern
+- Verschlissene Messer bremsen nun Zuckerrohrernter
+- Maschinen können während einer Werkstattarbeit nicht mehr verkauft werden
+- AdBlue bei Mod-Maschinen entfernt, die zu alt dafür sind
+- Wartung und Schmierung aus der Infobox zu Fuß entfernt
+- Zu starkes Abbremsen der Traktoren durch Ladewagen und Quaderballenpressen in großen Schwaden behoben
+- Verlust des Arbeitswinkels bei Aufsattelpflügen behoben
+- Zugkraftbedarf des TMC Cancela TFR 250 korrigiert
+- Motorlast der Zuckerrohrernter korrigiert
+- Stillstand gedrosselter Maschinen bei laufender Zapfwelle behoben
+- Verschlissene Anlasser, die einen warmen Motor nicht starteten, behoben
+- Erlöschen der Motorleuchte bei defektem Steuergerät behoben
+- In der Kabine unhörbare Getriebegeräusche behoben
+- Werkstattbildschirm nach dem Löschen der Fehlercodes korrigiert
+- Werkstattbildschirm nach dem Schließen des Servicehefts beim Scrollen korrigiert
+- Verlorene oder vertauschte Servicehefte gebrauchter Maschinen nach dem Neuladen behoben
+- Grundlos ausgegraute Reparaturen im Mehrspieler behoben
+- Fehlende Flüssigkeiten in Kostenvoranschlägen der Werkstatt im Mehrspieler behoben
+- Die RMS-Einstellungen werden mit dieser Version auf die Standardwerte zurückgesetzt
+- Vorhandene Defekte können beim ersten Laden eines Spielstands um eine Stufe fortschreiten
+- Ladet und speichert jeden Spielstand einmal mit dieser Version, bevor ihr die nächste installiert
 
 Bitte lade diesen Mod ausschließlich aus dem offiziellen Farming Simulator ModHub herunter und behalte den originalen Link bei. Das erneute Hochladen, die Weitergabe, Veränderung oder das Kopieren dieses Mods oder seiner Dateien, ganz oder teilweise, ist ohne die schriftliche Zustimmung des Autors nicht gestattet.]]></de>
 
@@ -140,11 +278,11 @@ Chaque pneu et chaque chenille s'use séparément, sur les machines, les remorqu
 
 Ateliers
 
-Le concessionnaire, votre atelier personnel et l'atelier mobile proposent inspection, entretien, réparation, remise à neuf, appoint des fluides, changement et réparation de pneus, peinture et reprogrammation moteur. Le prix, la durée et le résultat dépendent du travail et des options choisies, et chaque devis liste les pièces qu'il remplace, en qualité occasion, adaptable ou origine. Une machine neuve a une garantie constructeur de 24 mois ou 2 000 heures, prolongeable à l'achat. Le concessionnaire et l'atelier mobile réparent une panne couverte ; un entretien négligé ou une mauvaise utilisation laisse sans garantie la panne qu'il a causée.
+Le concessionnaire, votre atelier personnel et l'atelier mobile proposent inspection, entretien, réparation, changement et réparation de pneus et reprogrammation moteur. Par défaut, la remise à neuf se fait chez le concessionnaire ou dans votre atelier, et les travaux haute tension chez le concessionnaire seulement. Votre atelier fait aussi les retouches de peinture ; la peinture complète et l'appoint des fluides reviennent au concessionnaire. Le prix, la durée et le résultat dépendent du travail et des options choisies, et chaque devis liste les pièces qu'il remplace, en qualité occasion, adaptable ou origine. Une machine neuve a une garantie constructeur de 24 mois ou 2 000 heures, prolongeable à l'achat. Le concessionnaire et l'atelier mobile réparent une panne couverte ; un entretien négligé ou une mauvaise utilisation laisse sans garantie la panne qu'il a causée.
 
 L'entretien à la ferme
 
-Le contrôle avant utilisation, à pied autour de la machine, montre les niveaux des fluides, l'encrassement du radiateur et du filtre à air, l'état des pneus et les points de graissage dus, puis dit si elle est bonne pour le service. Les remorques et les outils ont aussi le leur : graissage, usure et pneus. Chaque machine et chaque outil à graisser a ses propres points et intervalles pour le pistolet à graisse, et la soufflette dégage le radiateur et la poussière du filtre à air. Le kit de gonflage règle la pression d'un pneu, et le kit à mèches bouche sur place un trou de la bande de roulement. La soufflette et le kit de gonflage prennent leur air sur un tracteur ou sur le compresseur de la ferme, par un tuyau à brancher soi-même. Huiles, liquides de refroidissement et AdBlue se vendent en bidons et en fûts, et un mauvais produit contamine son circuit. Le chariot de diagnostic recharge les batteries et, avec son option valise de diagnostic, lit et efface les codes défaut, affiche les mesures en direct, teste les composants et régénère le filtre à particules. Les câbles de démarrage relancent une machine depuis une autre, et la barre de remorquage ramène un tracteur en panne. Le tuyau de la pompe à fût, les câbles de démarrage, ceux du chargeur et celui de la valise de diagnostic se voient : ils pendent et reposent au sol, et ceux d'une batterie entrent sous la machine, du côté où son type la porte.
+Le contrôle avant utilisation, à pied autour de la machine, montre les niveaux des fluides, l'encrassement du radiateur et du filtre à air, l'état des pneus et les points de graissage dus, puis dit si elle est bonne pour le service. Les remorques et les outils ont aussi le leur : graissage, usure et pneus. Chaque machine et chaque outil à graisser a ses propres points et intervalles pour le pistolet à graisse, et la soufflette dégage le radiateur et la poussière du filtre à air. Le kit de gonflage règle la pression d'un pneu, et le kit à mèches bouche sur place un trou de la bande de roulement. La soufflette et le kit de gonflage prennent leur air sur un tracteur ou sur le compresseur de la ferme, par un tuyau à brancher soi-même. Huiles, liquides de refroidissement et AdBlue se vendent en bidons et en fûts, l'AdBlue aussi en cuve de 1 000 l, et un mauvais produit contamine son circuit. Le chariot de diagnostic recharge les batteries et, avec son option valise de diagnostic, lit et efface les codes défaut, affiche les mesures en direct, teste les composants et régénère le filtre à particules. Les câbles de démarrage relancent une machine depuis une autre, et la barre de remorquage ramène un tracteur en panne. Le tuyau de la pompe à fût, les câbles de démarrage, ceux du chargeur et celui de la valise de diagnostic se voient : ils pendent et reposent au sol, et ceux d'une batterie entrent sous la machine, du côté où son type la porte.
 
 Des machines de leur époque
 
@@ -160,7 +298,7 @@ Les machines d'occasion sont estimées sur leur âge et leurs heures, et arriven
 
 Ouvriers, multijoueur et réglages
 
-Les ouvriers, y compris les chauffeurs d'AutoDrive et de Courseplay, ralentissent quand le moteur est surchargé et s'arrêtent quand une panne arrête la machine. RMS fonctionne en solo, en multijoueur et sur serveur dédié, en 27 langues. Les travaux d'atelier prennent du temps de jeu et peuvent devenir instantanés dans les réglages, et une machine qui n'est pas à l'atelier peut être retirée de RMS depuis la page de la flotte, sur un serveur par un administrateur seulement.
+Les ouvriers, y compris les chauffeurs d'AutoDrive et de Courseplay, ralentissent quand le moteur est surchargé et s'arrêtent quand une panne arrête la machine. RMS fonctionne en solo, en multijoueur et sur serveur dédié, en 27 langues. Les travaux d'atelier prennent du temps de jeu et peuvent devenir instantanés dans les réglages, et une machine qui n'est pas à l'atelier, ou un outil, peut être retirée de RMS depuis la page de la flotte, sur un serveur par un administrateur seulement.
 
 Compatibilité
 
@@ -178,13 +316,82 @@ Soufflette : 50 €
 Pistolet à graisse : 32 €
 Cartouche de graisse : 17 €
 Pompe de fût à batterie : 350 €
-Huiles moteur, de transmission et hydrauliques et liquides de refroidissement Motorex, Motul et Fuchs, AdBlue TotalEnergies
+Huiles moteur, de transmission et hydrauliques et liquides de refroidissement Motorex, Motul et FUCHS, AdBlue TotalEnergies
 
 Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
 Changelog Version 1.0.0.0-beta.6 :
-
-Mod for Farming Simulator
+- Ajout de l'usure des pneus et des chenilles sur les machines, les remorques et les outils
+- Ajout de craquelures visibles sur les vieux pneus
+- Ajout de la pression des pneus pour la route et le champ
+- Ajout d'une légère perte d'air des pneus chaque mois
+- Ajout des crevaisons
+- Ajout des pneus neufs et d'occasion à l'atelier
+- Ajout de la réparation des pneus à l'atelier
+- Ajout des chenilles neuves à l'atelier
+- Ajout d'une fiche sur la roue regardée à pied
+- Ajout du contrôle avant utilisation pour les remorques et les outils
+- Ajout des pneus au contrôle avant utilisation
+- Ajout de pannes visibles au contrôle avant utilisation
+- Ajout des fuites d'huile moteur au joint de carter et au joint arrière de vilebrequin
+- Ajout de tuyaux et de câbles visibles sur la pompe de fût, les câbles de démarrage, le chargeur et la valise de diagnostic
+- Ajout des années de lancement manquantes des machines du ModHub, du jeu et des DLC
+- Ajout d'un réglage pour l'effort réaliste des outils
+- Ajout d'un réglage pour l'usure des pneus et des chenilles
+- Ajout d'un réglage pour le changement instantané des pneus et des chenilles
+- Ajout d'un réglage pour l'appoint instantané des fluides
+- Ajout de points de graissage aux outils qui n'en avaient pas, comme les fourches et les pinces à balles
+- Ajout de l'option ventilateur réversible aux machines plus anciennes
+- Ajout d'un compresseur de 200 l
+- Ajout d'un kit de gonflage
+- Ajout d'un kit de réparation à mèches
+- Amélioration de l'écran du contrôle avant utilisation
+- Amélioration de l'affichage de l'usure des outils dans le menu de la flotte
+- Amélioration de l'affichage du prochain entretien, désormais le même sur tous les écrans
+- Amélioration de l'entretien conseillé, pour éviter les changements inutiles de liquide de refroidissement
+- Amélioration de la valise de diagnostic, qui se rouvre sur la dernière page utilisée
+- Amélioration du détail des codes défaut, qui dit si la pièce en panne est identifiée
+- Mise à jour du modèle du chargeur de batterie sur le chariot de diagnostic
+- Amélioration des textes dans les 27 langues
+- Modification de la remise à neuf, qui refait les systèmes choisis ou la machine complète
+- Modification des prix de l'atelier mobile, qui facture désormais un déplacement
+- Modification du tableau de bord des voitures et des camions, désormais un cadran simple
+- Modification de la soufflette, qui a besoin de l'air d'un tracteur ou du compresseur
+- Modification des câbles de démarrage et du chargeur, qui se branchent du côté de la batterie
+- Modification des touches des menus, comme dans le jeu
+- Ajustement des prix de revente, les machines neuves ne perdent plus l'essentiel de leur valeur dès les premières heures
+- Ajustement de la durée des inspections
+- Ajustement de la durée des remises à neuf
+- Ajustement des intervalles d'entretien selon l'année de la machine
+- Ajustement de la charge moteur, qui compte la résistance des pneus et de la boîte
+- Ajustement du vieillissement de l'huile moteur, qui dépend du carburant brûlé
+- Ajustement de la fiabilité des marques
+- Réduction du coût de la main-d'œuvre dans votre atelier personnel
+- Réduction du prix des réparations de fortune
+- Réduction de la tenue des réparations de fortune
+- Réduction de l'usure du moteur froid avec une huile 10W-40
+- Les embrayages de prise de force usés patinent sur les machines d'avant 1990
+- Les transmissions powershift en panne peuvent refuser de changer de rapport
+- Les couteaux usés ralentissent les récolteuses de canne à sucre
+- Les machines ne peuvent plus être vendues pendant des travaux à l'atelier
+- Suppression de l'AdBlue sur les machines de mods trop anciennes pour en avoir
+- Suppression de l'entretien et du graissage dans l'encadré affiché à pied
+- Correction des autochargeuses et des presses carrées qui ralentissaient trop le tracteur dans les gros andains
+- Correction des charrues semi-portées qui perdaient leur angle de travail
+- Correction de l'effort de traction du TMC Cancela TFR 250
+- Correction de la charge moteur des récolteuses de canne à sucre
+- Correction des machines bridées qui n'avançaient plus prise de force en marche
+- Correction des démarreurs usés qui ne lançaient plus un moteur chaud
+- Correction du voyant moteur qui s'éteignait avec un calculateur en panne
+- Correction des bruits de boîte inaudibles en cabine
+- Correction de l'écran de l'atelier après l'effacement des codes défaut
+- Correction de l'écran de l'atelier après la fermeture du carnet d'entretien pendant un défilement
+- Correction des machines d'occasion qui perdaient ou échangeaient leur carnet d'entretien au rechargement
+- Correction des réparations grisées sans raison en multijoueur
+- Correction des devis de l'atelier qui n'affichaient pas tous les fluides en multijoueur
+- Les réglages de RMS reviennent à leurs valeurs par défaut avec cette version
+- Une panne déjà présente peut avancer d'un stade au premier chargement d'une partie
+- Chargez et enregistrez chaque partie une fois avec cette version avant d'installer la suivante
 
 Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Simulator et de conserver le lien original. La remise en ligne, la redistribution, la modification ou la copie de ce mod ou de l'un de ses fichiers, en tout ou partie, ne sont pas autorisées sans l'accord écrit de l'auteur.]]></fr>
     </description>
