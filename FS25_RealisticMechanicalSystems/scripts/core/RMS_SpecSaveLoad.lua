@@ -763,7 +763,6 @@ end
 -- @param string vehicleKey key of the vehicle
 -- @param float gameOperatingTime operating time of the vehicle (ms)
 local function loadSavedState(self, xmlFile, key, vehicleKey, gameOperatingTime)
-    RMS_OldSaves.convertMachine(xmlFile.handle, key)
     local spec = self.spec_RealisticMechanicalSystems
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         spec[clock.progressKey] = RealisticMechanicalSystems.toFiniteNumber(xmlFile:getValue(key .. "#" .. clock.progressKey, 0), 0, 0)

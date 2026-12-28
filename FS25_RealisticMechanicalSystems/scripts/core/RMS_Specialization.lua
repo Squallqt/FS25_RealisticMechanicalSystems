@@ -2000,7 +2000,6 @@ function RealisticMechanicalSystems.getMakeReliability(vehicle, storeItem)
     return index ~= nil and index / RMS_Config.BRAND_RELIABILITY_MEAN or 1
 end
 
-source(g_currentModDirectory .. "scripts/core/RMS_OldSaves.lua")
 source(g_currentModDirectory .. "scripts/core/RMS_SpecSaveLoad.lua")
 source(g_currentModDirectory .. "scripts/core/RMS_SpecStreams.lua")
 source(g_currentModDirectory .. "scripts/core/RMS_SpecVehicleState.lua")

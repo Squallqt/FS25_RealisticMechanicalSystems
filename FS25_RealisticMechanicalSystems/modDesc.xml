@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="117" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>Squallqt</author>
-    <version>1.0.0.0-beta.6</version>
+    <version>1.0.0.0-beta.7</version>
     <title>
         <en>Realistic Mechanical Systems</en>
         <de>Realistische Mechaniksysteme</de>
@@ -62,78 +62,7 @@ Engine, transmission and hydraulic oils and coolants from Motorex, Motul and FUC
 
 Issues & suggestions: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog Version 1.0.0.0-beta.6:
-- Added tyre and track wear on machines, trailers and implements
-- Added visible cracks on old tyres
-- Added tyre pressure for roads and fields
-- Added a small monthly air loss to tyres
-- Added tyre punctures
-- Added new and used tyres to the workshop
-- Added tyre repairs to the workshop
-- Added new tracks to the workshop
-- Added an info card for the wheel you look at on foot
-- Added the pre-use check for trailers and implements
-- Added tyres to the pre-use check
-- Added more visible breakdowns to the pre-use check
-- Added engine oil leaks from the oil pan gasket and the rear crankshaft seal
-- Added visible hoses and cables to the drum pump, jumper cables, charger and diagnostic tool
-- Added the missing launch years of ModHub, base game and DLC machines
-- Added a setting for realistic implement effort
-- Added a setting for tyre and track wear
-- Added a setting for instant tyre and track changes
-- Added a setting for instant fluid top-up
-- Added grease points to implements that had none, such as bale forks and bale grabs
-- Added the reversible fan option to older machines
-- Added a 200 l compressor
-- Added a tyre inflation kit
-- Added a tyre plug kit
-- Improved the pre-use check screen
-- Improved the wear display of implements in the fleet menu
-- Improved the next service display, which is now the same on all screens
-- Improved the service recommendation to avoid unnecessary coolant changes
-- Improved the diagnostic tool, which now reopens on the last page used
-- Improved fault code details, which now tell whether the faulty part is identified
-- Updated the model of the battery charger on the diagnostic trolley
-- Improved texts in all 27 languages
-- Changed the overhaul, which now renews the selected systems or the whole machine
-- Changed the prices of the mobile workshop, which now charges a call-out fee
-- Changed the dashboard of cars and trucks to a simple dial
-- Changed the air blower, which now needs air from a tractor or the compressor
-- Changed jumper cables and charger, which now connect on the battery side of the machine
-- Changed menu keys to match the base game
-- Adjusted resale prices, new machines no longer lose most of their value in the first hours
-- Adjusted the duration of inspections
-- Adjusted the duration of overhauls
-- Adjusted service intervals to the year of the machine
-- Adjusted engine load to include the drag of tyres and gearbox
-- Adjusted engine oil ageing, which now depends on the fuel burnt
-- Adjusted brand reliability
-- Reduced labour costs in your personal workshop
-- Reduced the price of temporary repairs
-- Reduced the time a temporary repair lasts
-- Reduced cold engine wear with 10W-40 oil
-- Worn PTO clutches now slip on machines built before 1990
-- Faulty powershift transmissions can now refuse to shift
-- Worn knives now slow down sugar cane harvesters
-- Machines can no longer be sold during a workshop job
-- Removed AdBlue from mod machines too old to have it
-- Removed service and greasing from the info box on foot
-- Fixed forage wagons and square balers slowing tractors down too much in large swaths
-- Fixed semi-mounted ploughs losing their working angle
-- Fixed the pulling force of the TMC Cancela TFR 250
-- Fixed the engine load of sugar cane harvesters
-- Fixed derated machines not moving while the PTO is running
-- Fixed worn starters not starting a warm engine
-- Fixed the engine lamp turning off with a faulty ECU
-- Fixed gearbox noises that could not be heard in the cab
-- Fixed the workshop screen after clearing fault codes
-- Fixed the workshop screen after closing the service book while scrolling
-- Fixed used machines losing or mixing up their service book after reloading
-- Fixed repairs greyed out without a reason in multiplayer
-- Fixed workshop quotes not listing all fluids in multiplayer
-- RMS settings are reset to default with this version
-- Existing breakdowns may advance by one stage when a savegame is loaded for the first time
-- Load and save each savegame once with this version before installing the next one
+Changelog Version 1.0.0.0-beta.7:
 
 Please download this mod only from the official Farming Simulator ModHub and keep the original link. Reuploading, redistribution, modification or copying of this mod or any of its files, in whole or in part, is not permitted without the author's written consent.]]></en>
 
@@ -191,78 +120,7 @@ Motor-, Getriebe- und Hydrauliköle sowie Kühlmittel von Motorex, Motul und FUC
 
 Issues & Vorschläge: https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog Version 1.0.0.0-beta.6:
-- Verschleiß von Reifen und Raupen an Maschinen, Anhängern und Geräten hinzugefügt
-- Sichtbare Risse an alten Reifen hinzugefügt
-- Reifendruck für Straße und Feld hinzugefügt
-- Leichten monatlichen Luftverlust der Reifen hinzugefügt
-- Reifenpannen hinzugefügt
-- Neue und gebrauchte Reifen in der Werkstatt hinzugefügt
-- Reifenreparaturen in der Werkstatt hinzugefügt
-- Neue Raupen in der Werkstatt hinzugefügt
-- Infokarte für das Rad hinzugefügt, das ihr zu Fuß anseht
-- Kontrolle vor dem Einsatz für Anhänger und Geräte hinzugefügt
-- Reifen zur Kontrolle vor dem Einsatz hinzugefügt
-- Weitere sichtbare Defekte zur Kontrolle vor dem Einsatz hinzugefügt
-- Motorölverlust an Ölwannendichtung und hinterem Kurbelwellendichtring hinzugefügt
-- Sichtbare Schläuche und Kabel an Fasspumpe, Starthilfekabeln, Ladegerät und Diagnosegerät hinzugefügt
-- Fehlende Jahre der Markteinführung von Maschinen aus ModHub, Grundspiel und DLCs hinzugefügt
-- Einstellung für den realistischen Kraftbedarf der Geräte hinzugefügt
-- Einstellung für den Verschleiß von Reifen und Raupen hinzugefügt
-- Einstellung für den sofortigen Reifen- und Raupenwechsel hinzugefügt
-- Einstellung für das sofortige Nachfüllen der Flüssigkeiten hinzugefügt
-- Schmierstellen an Geräten hinzugefügt, die keine hatten, etwa Ballengabeln und Ballenzangen
-- Option Wendelüfter für ältere Maschinen hinzugefügt
-- Kompressor 200 l hinzugefügt
-- Reifenfüllset hinzugefügt
-- Reifenreparaturset mit Stopfen hinzugefügt
-- Fenster der Kontrolle vor dem Einsatz verbessert
-- Verschleißanzeige der Geräte im Fuhrparkmenü verbessert
-- Anzeige der nächsten Wartung verbessert, sie ist nun auf allen Bildschirmen gleich
-- Wartungsempfehlung verbessert, um unnötige Kühlmittelwechsel zu vermeiden
-- Diagnosegerät verbessert, es öffnet sich nun auf der zuletzt verwendeten Seite
-- Details der Fehlercodes verbessert, sie zeigen nun, ob das defekte Teil ermittelt ist
-- Modell des Batterieladegeräts auf dem Diagnosewagen aktualisiert
-- Texte in allen 27 Sprachen verbessert
-- Überholung geändert, sie erneuert nun die ausgewählten Systeme oder die ganze Maschine
-- Preise der mobilen Werkstatt geändert, sie berechnet nun eine Anfahrt
-- Armaturenbrett von Pkw und Lkw auf ein einfaches Rundinstrument geändert
-- Druckluftgebläse geändert, es benötigt nun Luft von einem Traktor oder vom Kompressor
-- Starthilfekabel und Ladegerät geändert, sie werden nun auf der Batterieseite der Maschine angeschlossen
-- Menütasten an das Grundspiel angepasst
-- Wiederverkaufspreise angepasst, neue Maschinen verlieren nicht mehr den Großteil ihres Werts in den ersten Stunden
-- Dauer der Inspektionen angepasst
-- Dauer der Überholungen angepasst
-- Wartungsintervalle an das Baujahr der Maschine angepasst
-- Motorlast angepasst, sie berücksichtigt nun den Widerstand von Reifen und Getriebe
-- Alterung des Motoröls angepasst, sie hängt nun vom verbrannten Kraftstoff ab
-- Zuverlässigkeit der Marken angepasst
-- Arbeitskosten in eurer eigenen Werkstatt reduziert
-- Preis der Behelfsreparaturen reduziert
-- Haltbarkeit der Behelfsreparaturen reduziert
-- Verschleiß des kalten Motors mit 10W-40-Öl reduziert
-- Verschlissene Zapfwellenkupplungen rutschen nun bei Maschinen vor Baujahr 1990 durch
-- Defekte Lastschaltgetriebe können nun das Schalten verweigern
-- Verschlissene Messer bremsen nun Zuckerrohrernter
-- Maschinen können während einer Werkstattarbeit nicht mehr verkauft werden
-- AdBlue bei Mod-Maschinen entfernt, die zu alt dafür sind
-- Wartung und Schmierung aus der Infobox zu Fuß entfernt
-- Zu starkes Abbremsen der Traktoren durch Ladewagen und Quaderballenpressen in großen Schwaden behoben
-- Verlust des Arbeitswinkels bei Aufsattelpflügen behoben
-- Zugkraftbedarf des TMC Cancela TFR 250 korrigiert
-- Motorlast der Zuckerrohrernter korrigiert
-- Stillstand gedrosselter Maschinen bei laufender Zapfwelle behoben
-- Verschlissene Anlasser, die einen warmen Motor nicht starteten, behoben
-- Erlöschen der Motorleuchte bei defektem Steuergerät behoben
-- In der Kabine unhörbare Getriebegeräusche behoben
-- Werkstattbildschirm nach dem Löschen der Fehlercodes korrigiert
-- Werkstattbildschirm nach dem Schließen des Servicehefts beim Scrollen korrigiert
-- Verlorene oder vertauschte Servicehefte gebrauchter Maschinen nach dem Neuladen behoben
-- Grundlos ausgegraute Reparaturen im Mehrspieler behoben
-- Fehlende Flüssigkeiten in Kostenvoranschlägen der Werkstatt im Mehrspieler behoben
-- Die RMS-Einstellungen werden mit dieser Version auf die Standardwerte zurückgesetzt
-- Vorhandene Defekte können beim ersten Laden eines Spielstands um eine Stufe fortschreiten
-- Ladet und speichert jeden Spielstand einmal mit dieser Version, bevor ihr die nächste installiert
+Changelog Version 1.0.0.0-beta.7:
 
 Bitte lade diesen Mod ausschließlich aus dem offiziellen Farming Simulator ModHub herunter und behalte den originalen Link bei. Das erneute Hochladen, die Weitergabe, Veränderung oder das Kopieren dieses Mods oder seiner Dateien, ganz oder teilweise, ist ohne die schriftliche Zustimmung des Autors nicht gestattet.]]></de>
 
@@ -320,78 +178,7 @@ Huiles moteur, de transmission et hydrauliques et liquides de refroidissement Mo
 
 Issues & suggestions : https://github.com/Squallqt/FS25_RealisticMechanicalSystems
 
-Changelog Version 1.0.0.0-beta.6 :
-- Ajout de l'usure des pneus et des chenilles sur les machines, les remorques et les outils
-- Ajout de craquelures visibles sur les vieux pneus
-- Ajout de la pression des pneus pour la route et le champ
-- Ajout d'une légère perte d'air des pneus chaque mois
-- Ajout des crevaisons
-- Ajout des pneus neufs et d'occasion à l'atelier
-- Ajout de la réparation des pneus à l'atelier
-- Ajout des chenilles neuves à l'atelier
-- Ajout d'une fiche sur la roue regardée à pied
-- Ajout du contrôle avant utilisation pour les remorques et les outils
-- Ajout des pneus au contrôle avant utilisation
-- Ajout de pannes visibles au contrôle avant utilisation
-- Ajout des fuites d'huile moteur au joint de carter et au joint arrière de vilebrequin
-- Ajout de tuyaux et de câbles visibles sur la pompe de fût, les câbles de démarrage, le chargeur et la valise de diagnostic
-- Ajout des années de lancement manquantes des machines du ModHub, du jeu et des DLC
-- Ajout d'un réglage pour l'effort réaliste des outils
-- Ajout d'un réglage pour l'usure des pneus et des chenilles
-- Ajout d'un réglage pour le changement instantané des pneus et des chenilles
-- Ajout d'un réglage pour l'appoint instantané des fluides
-- Ajout de points de graissage aux outils qui n'en avaient pas, comme les fourches et les pinces à balles
-- Ajout de l'option ventilateur réversible aux machines plus anciennes
-- Ajout d'un compresseur de 200 l
-- Ajout d'un kit de gonflage
-- Ajout d'un kit de réparation à mèches
-- Amélioration de l'écran du contrôle avant utilisation
-- Amélioration de l'affichage de l'usure des outils dans le menu de la flotte
-- Amélioration de l'affichage du prochain entretien, désormais le même sur tous les écrans
-- Amélioration de l'entretien conseillé, pour éviter les changements inutiles de liquide de refroidissement
-- Amélioration de la valise de diagnostic, qui se rouvre sur la dernière page utilisée
-- Amélioration du détail des codes défaut, qui dit si la pièce en panne est identifiée
-- Mise à jour du modèle du chargeur de batterie sur le chariot de diagnostic
-- Amélioration des textes dans les 27 langues
-- Modification de la remise à neuf, qui refait les systèmes choisis ou la machine complète
-- Modification des prix de l'atelier mobile, qui facture désormais un déplacement
-- Modification du tableau de bord des voitures et des camions, désormais un cadran simple
-- Modification de la soufflette, qui a besoin de l'air d'un tracteur ou du compresseur
-- Modification des câbles de démarrage et du chargeur, qui se branchent du côté de la batterie
-- Modification des touches des menus, comme dans le jeu
-- Ajustement des prix de revente, les machines neuves ne perdent plus l'essentiel de leur valeur dès les premières heures
-- Ajustement de la durée des inspections
-- Ajustement de la durée des remises à neuf
-- Ajustement des intervalles d'entretien selon l'année de la machine
-- Ajustement de la charge moteur, qui compte la résistance des pneus et de la boîte
-- Ajustement du vieillissement de l'huile moteur, qui dépend du carburant brûlé
-- Ajustement de la fiabilité des marques
-- Réduction du coût de la main-d'œuvre dans votre atelier personnel
-- Réduction du prix des réparations de fortune
-- Réduction de la tenue des réparations de fortune
-- Réduction de l'usure du moteur froid avec une huile 10W-40
-- Les embrayages de prise de force usés patinent sur les machines d'avant 1990
-- Les transmissions powershift en panne peuvent refuser de changer de rapport
-- Les couteaux usés ralentissent les récolteuses de canne à sucre
-- Les machines ne peuvent plus être vendues pendant des travaux à l'atelier
-- Suppression de l'AdBlue sur les machines de mods trop anciennes pour en avoir
-- Suppression de l'entretien et du graissage dans l'encadré affiché à pied
-- Correction des autochargeuses et des presses carrées qui ralentissaient trop le tracteur dans les gros andains
-- Correction des charrues semi-portées qui perdaient leur angle de travail
-- Correction de l'effort de traction du TMC Cancela TFR 250
-- Correction de la charge moteur des récolteuses de canne à sucre
-- Correction des machines bridées qui n'avançaient plus prise de force en marche
-- Correction des démarreurs usés qui ne lançaient plus un moteur chaud
-- Correction du voyant moteur qui s'éteignait avec un calculateur en panne
-- Correction des bruits de boîte inaudibles en cabine
-- Correction de l'écran de l'atelier après l'effacement des codes défaut
-- Correction de l'écran de l'atelier après la fermeture du carnet d'entretien pendant un défilement
-- Correction des machines d'occasion qui perdaient ou échangeaient leur carnet d'entretien au rechargement
-- Correction des réparations grisées sans raison en multijoueur
-- Correction des devis de l'atelier qui n'affichaient pas tous les fluides en multijoueur
-- Les réglages de RMS reviennent à leurs valeurs par défaut avec cette version
-- Une panne déjà présente peut avancer d'un stade au premier chargement d'une partie
-- Chargez et enregistrez chaque partie une fois avec cette version avant d'installer la suivante
+Changelog Version 1.0.0.0-beta.7 :
 
 Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Simulator et de conserver le lien original. La remise en ligne, la redistribution, la modification ou la copie de ce mod ou de l'un de ses fichiers, en tout ou partie, ne sont pas autorisées sans l'accord écrit de l'auteur.]]></fr>
     </description>

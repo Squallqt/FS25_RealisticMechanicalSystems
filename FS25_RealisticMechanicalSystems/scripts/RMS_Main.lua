@@ -799,10 +799,7 @@ function RMS_Main.loadVehicleSales(saleSystem, superFunc, xmlFilename)
     local xmlFile = XMLFile.loadIfExists("rmsVehicleSales", xmlFilename)
     if xmlFile ~= nil then
         forEachSaleEntry(saleSystem, xmlFile, function(key, item)
-            local state = xmlFile:getString(key .. "#rmsState")
-            if state ~= nil then
-                item.rmsState = RMS_OldSaves.convertSale(state, RealisticMechanicalSystems.SALE_STATE_KEY)
-            end
+            item.rmsState = xmlFile:getString(key .. "#rmsState")
         end)
         xmlFile:delete()
     end

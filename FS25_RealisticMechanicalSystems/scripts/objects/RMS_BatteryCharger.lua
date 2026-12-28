@@ -233,7 +233,6 @@ function RMS_BatteryCharger:onLoad(savegame)
     spec.dirtyFlag = self:getNextDirtyFlag()
     if savegame ~= nil and not savegame.resetVehicles then
         local key = savegame.key .. "." .. RMS_BatteryCharger.SPEC_NAME
-        RMS_OldSaves.convertCharger(savegame.xmlFile.handle, key)
         spec.state = math.clamp(savegame.xmlFile:getValue(key .. "#state", 0), 0, 3)
         spec.mode = savegame.xmlFile:getValue(key .. "#mode", 0) == RMS_BatteryCharger.MODE.START
             and RMS_BatteryCharger.MODE.START or RMS_BatteryCharger.MODE.CHARGE
