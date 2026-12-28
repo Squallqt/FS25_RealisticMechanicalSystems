@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Jumper cables"/>
         <text name="rms_cables_connect" text="Connect jumper cables"/>
         <text name="rms_cables_disconnect" text="Disconnect jumper cables"/>
-        <text name="rms_cables_auto_disconnected" text="A machine moved: the cables came off"/>
+        <text name="rms_cables_auto_disconnected" text="The cables came off"/>
         <text name="rms_cables_connected" text="Clamps fastened to %s"/>
         <text name="rms_cables_impossible_to_connect" text="This machine cannot take the cables"/>
         <text name="rms_cables_is_too_far" text="Cables too short between %s and %s"/>
+        <text name="rms_cables_battery_too_far" text="Move closer to the battery: the cables are 6.1 m long."/>
         <text name="rms_cables_reach" text="Jumper cables: %.1f m left"/>
         <text name="rms_cables_electric_donor" text="An electric machine cannot jump-start a combustion engine"/>
         <text name="rms_cables_voltage_mismatch" text="A 12 V machine does not connect to a 24 V machine"/>
         <text name="rms_cables_both_already_connected" text="The cables already link %s and %s"/>
         <text name="rms_cables_disconnected" text="Clamps taken off %s"/>
+        <text name="rms_battery_side_left" text="The battery is on the left side of this machine."/>
+        <text name="rms_battery_side_right" text="The battery is on the right side of this machine."/>
+        <text name="rms_battery_side_front" text="The battery is at the front of this machine."/>
+        <text name="rms_battery_side_rear" text="The battery is at the rear of this machine."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Fluid Container"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Engine oil, for every machine, AdBlue and particulate filter included"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Renew license (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="License expired: the technical information for this code is no longer available. Renew the license to get it back."/>
         <text name="rms_diagnostic_reach" text="Reach: %s"/>
-        <text name="rms_diagnostic_no_machine" text="No farm machine within 4 m of the trolley"/>
+        <text name="rms_diagnostic_no_machine" text="No farm machine in reach of the 2.5 m cable"/>
         <text name="rms_diagnostic_state_ok" text="Ready to connect"/>
         <text name="rms_diagnostic_state_plugged" text="Tool connected"/>
         <text name="rms_diagnostic_state_moving" text="Moving: stop the machine to connect it"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Part not identified: no code tells where this light comes from. To identify it: inspection at the workshop."/>
         <text name="rms_diagnostic_uncoded" text="Warning light on with no stored code."/>
         <text name="rms_diagnostic_uncoded_title" text="Light Without Code"/>
-        <text name="rms_diagnostic_error_distance" text="Move the trolley within 4 m of the machine."/>
+        <text name="rms_diagnostic_error_distance" text="Move the trolley closer to the cab: the PC cable is 2.5 m long."/>
         <text name="rms_diagnostic_error_electronics" text="This machine has no controller to read."/>
         <text name="rms_diagnostic_error_busy" text="Another trolley's tool is already connected to this machine."/>
         <text name="rms_diagnostic_error_unplugged" text="The cable is no longer plugged into this machine."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Connect charger"/>
         <text name="rms_charger_disconnect" text="Disconnect charger"/>
         <text name="rms_charger_select" text="Choose the machine to plug in."/>
-        <text name="rms_charger_no_vehicle" text="No machine to plug in within 4 m. It must belong to your farm, stand still and have its engine off."/>
+        <text name="rms_charger_no_vehicle" text="No battery in reach of the 3 m cables. The machine must belong to your farm, stand still and have its engine off."/>
         <text name="rms_charger_idle" text="Available"/>
         <text name="rms_charger_charging" text="Charging"/>
         <text name="rms_charger_full" text="Battery charged"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Switch off lights and accessories."/>
         <text name="rms_charger_error_unavailable" text="Machine missing or not supported."/>
         <text name="rms_charger_error_access" text="This machine belongs to another farm."/>
-        <text name="rms_charger_error_distance" text="Move the charger within 4 m."/>
+        <text name="rms_charger_error_distance" text="Move the trolley closer to the battery: the cables are 3 m long."/>
         <text name="rms_charger_error_motor" text="Stop the engine before connecting the charger."/>
         <text name="rms_charger_error_moving" text="The machine is still moving."/>
         <text name="rms_charger_error_service" text="A workshop procedure is in progress."/>

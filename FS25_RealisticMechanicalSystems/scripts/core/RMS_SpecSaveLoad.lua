@@ -452,6 +452,8 @@ function RealisticMechanicalSystems:onLoad(savegame)
     spec.isTruck = getIsTruck(self)
     spec.needsGreasing = false
     spec.blowOutApplies = false
+    -- where its engine is, read here as the game loads the smoke of an exhaust on the clients only
+    spec.exhaustNode = self.xmlFile:getValue("vehicle.motorized.exhaustEffects.exhaustEffect(0)#node", nil, self.components, self.i3dMappings)
 
     for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
         spec[clock.progressKey] = 0
@@ -1042,7 +1044,7 @@ function RealisticMechanicalSystems:onSaleItemSet(saleItem)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP_ALL)
 end
 
----Called on deleting
+---
 function RealisticMechanicalSystems:onDelete()
     local spec = self.spec_RealisticMechanicalSystems
 
@@ -1055,5 +1057,6 @@ function RealisticMechanicalSystems:onDelete()
         g_soundManager:deleteSamples(spec.samples)
     end
 
+    RMS_Electrical.leavePartner(self)
     RMS_Main.removeVehicle(self)
 end

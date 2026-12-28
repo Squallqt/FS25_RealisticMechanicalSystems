@@ -71,7 +71,7 @@
           <Shape name="plug_LOD2" shapeId="6" clipDistance="60" nodeId="20" castsShadows="true" receiveShadows="true" materialIds="3"/>
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="handNode" translation="0 0.09 -0.077" rotation="-152.302 10.1778 94.6556" nodeId="21"/>
+      <TransformGroup name="handNode" translation="-0.024788 0.112286 -0.077424" rotation="-165.206032 20.262539 90.90914" nodeId="21"/>
       <TransformGroup name="firstPersonNode" translation="0.334379 0.0205089 -0.13557" rotation="37.0448 -40.3363 -51.0378" nodeId="22"/>
     </TransformGroup>
   </Scene>

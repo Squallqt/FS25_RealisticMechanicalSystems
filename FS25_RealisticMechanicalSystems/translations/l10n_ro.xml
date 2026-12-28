@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Cabluri de pornire"/>
         <text name="rms_cables_connect" text="Conectează cablurile"/>
         <text name="rms_cables_disconnect" text="Deconectează cablurile"/>
-        <text name="rms_cables_auto_disconnected" text="Un utilaj s-a mișcat: cablurile s-au desprins"/>
+        <text name="rms_cables_auto_disconnected" text="Cablurile s-au desprins"/>
         <text name="rms_cables_connected" text="Clești prinși pe %s"/>
         <text name="rms_cables_impossible_to_connect" text="Acest utilaj nu poate primi cablurile"/>
         <text name="rms_cables_is_too_far" text="Cabluri prea scurte între %s și %s"/>
+        <text name="rms_cables_battery_too_far" text="Apropie-te de baterie: cablurile au 6,1 m."/>
         <text name="rms_cables_reach" text="Cabluri de pornire: au mai rămas %.1f m"/>
         <text name="rms_cables_electric_donor" text="Un utilaj electric nu poate porni un motor cu ardere internă"/>
         <text name="rms_cables_voltage_mismatch" text="Un utilaj de 12 V nu se leagă la un utilaj de 24 V"/>
         <text name="rms_cables_both_already_connected" text="Cablurile leagă deja %s și %s"/>
         <text name="rms_cables_disconnected" text="Clești scoși de pe %s"/>
+        <text name="rms_battery_side_left" text="Bateria se află pe partea stângă a acestui utilaj."/>
+        <text name="rms_battery_side_right" text="Bateria se află pe partea dreaptă a acestui utilaj."/>
+        <text name="rms_battery_side_front" text="Bateria se află în partea din față a acestui utilaj."/>
+        <text name="rms_battery_side_rear" text="Bateria se află în partea din spate a acestui utilaj."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Canistră de fluid"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Ulei de motor, pentru toate utilajele, inclusiv cu AdBlue și filtru de particule"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Reînnoiește licența (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licență expirată: informațiile tehnice ale acestui cod nu mai sunt disponibile. Reînnoiește licența pentru a le recupera."/>
         <text name="rms_diagnostic_reach" text="Rază: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Niciun utilaj al fermei la mai puțin de 4 m de cărucior"/>
+        <text name="rms_diagnostic_no_machine" text="Niciun utilaj al fermei în raza cablului de 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Gata de conectare"/>
         <text name="rms_diagnostic_state_plugged" text="Echipament conectat"/>
         <text name="rms_diagnostic_state_moving" text="În mișcare: oprește utilajul pentru a-l conecta"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Piesă neidentificată: niciun cod nu spune de ce este aprins acest martor. Pentru a o identifica: inspecție la atelier."/>
         <text name="rms_diagnostic_uncoded" text="Martor aprins fără cod înregistrat."/>
         <text name="rms_diagnostic_uncoded_title" text="Martor fără cod"/>
-        <text name="rms_diagnostic_error_distance" text="Apropie căruciorul la mai puțin de 4 m de utilaj."/>
+        <text name="rms_diagnostic_error_distance" text="Apropie căruciorul de cabină: cablul PC-ului are 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Acest utilaj nu are unitate de comandă de citit."/>
         <text name="rms_diagnostic_error_busy" text="Echipamentul altui cărucior este deja conectat la acest utilaj."/>
         <text name="rms_diagnostic_error_unplugged" text="Cablul nu mai este conectat la acest utilaj."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Conectează încărcătorul"/>
         <text name="rms_charger_disconnect" text="Deconectează încărcătorul"/>
         <text name="rms_charger_select" text="Alege utilajul de conectat."/>
-        <text name="rms_charger_no_vehicle" text="Niciun utilaj de conectat la mai puțin de 4 m. Trebuie să fie al fermei tale, oprit și cu motorul oprit."/>
+        <text name="rms_charger_no_vehicle" text="Nicio baterie în raza cablurilor de 3 m. Utilajul trebuie să fie al fermei tale, pe loc și cu motorul oprit."/>
         <text name="rms_charger_idle" text="Disponibil"/>
         <text name="rms_charger_charging" text="Încărcare în curs"/>
         <text name="rms_charger_full" text="Baterie încărcată"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Oprește luminile și accesoriile."/>
         <text name="rms_charger_error_unavailable" text="Utilaj absent sau neacceptat."/>
         <text name="rms_charger_error_access" text="Acest utilaj aparține altei ferme."/>
-        <text name="rms_charger_error_distance" text="Apropie încărcătorul la mai puțin de 4 m."/>
+        <text name="rms_charger_error_distance" text="Apropie căruciorul de baterie: cablurile au 3 m."/>
         <text name="rms_charger_error_motor" text="Oprește motorul înainte de conectarea încărcătorului."/>
         <text name="rms_charger_error_moving" text="Utilajul încă se mișcă."/>
         <text name="rms_charger_error_service" text="O intervenție în atelier este în curs."/>

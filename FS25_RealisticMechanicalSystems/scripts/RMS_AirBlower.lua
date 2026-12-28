@@ -167,7 +167,9 @@ end
 
 ---
 function RMS_AirBlower:onReadStream(streamId, connection)
-    self:setRMSAirBlowerState(RMS_AirBlowerEvent.readState(streamId))
+    RMS_AirBlowerEvent.readState(streamId, self, function(...)
+        self:setRMSAirBlowerState(...)
+    end)
 end
 
 ---Keeps what the blower does, its hose hanging from the source
@@ -234,17 +236,25 @@ function RMS_AirBlower:onAction(actionName, inputValue)
     end
 end
 
+---Stops a blower and takes its hose off, after the states it still waits for
+-- @param table blower air blower
+local function putAway(blower)
+    RMS_Utils.applyOnceLoaded(blower, {}, function()
+        blower:setRMSAirBlowerState(false, nil, 0)
+    end)
+end
+
 ---
 function RMS_AirBlower:onHeldEnd()
     if RMS_Utils.getLocalCarrier(self) ~= nil then
         RMS_HeldKeys.set(InputAction.ACTIVATE_HANDTOOL, false)
     end
-    self:setRMSAirBlowerState(false, nil, 0)
+    putAway(self)
 end
 
 ---
 function RMS_AirBlower:onCarryingPlayerEnteredVehicle()
-    self:setRMSAirBlowerState(false, nil, 0)
+    putAway(self)
 end
 
 ---

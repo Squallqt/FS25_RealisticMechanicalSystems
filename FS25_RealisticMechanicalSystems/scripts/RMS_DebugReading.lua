@@ -1244,12 +1244,33 @@ local function readExhaust(vehicle, spec, groups)
     groups["Exhaust"] = {rows = rows}
 end
 
+---Returns the row of the battery posts and of the length each cable plugged in takes
+-- @param table vehicle vehicle
+-- @param table spec RMS specialization of the vehicle
+-- @return table row row
+local function readPosts(vehicle, spec)
+    local posts, partner = RMS_BatteryPosts.get(vehicle), spec.linkedPowerSource
+    local charger, tool = RMS_BatteryCharger.getConnectedCharger(vehicle), RMS_DiagnosticTool.getConnectedTool(vehicle)
+    ---Returns the text of the length of a cable
+    -- @param float? length length it takes (m), nil for none plugged in
+    -- @param table kind kind of cable
+    -- @return string text text
+    local function getText(length, kind)
+        return length ~= nil and string.format("%.2f / %.1f m", length, kind.length) or "none"
+    end
+    return itemsRow("Posts", {item("side", posts.sideName),
+        item("jumper cable", getText(partner ~= nil and RMS_BatteryPosts.getLengthBetween(vehicle, partner) or nil, RMS_Hose.KINDS.JUMPER)),
+        item("charger lead", getText(charger ~= nil and RMS_BatteryCharger.getLeadLength(charger, vehicle) or nil, RMS_Hose.KINDS.CHARGER)),
+        item("PC cable", getText(tool ~= nil and RMS_DiagnosticTool.getCableLength(tool, vehicle) or nil, RMS_Hose.KINDS.DIAGNOSTIC))})
+end
+
 ---Reads the battery, charging, rest, draw, currents and resistance
+-- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param table groups groups of the machine view by title
 -- @param table lamps lamps lit on the dashboard
 -- @param table? readCodes codes the controllers report, nil without power
-local function readElectrical(spec, groups, lamps, readCodes)
+local function readElectrical(vehicle, spec, groups, lamps, readCodes)
     local rating = spec.electricalRating
     local capacity = rating.ratedCapacityAh * spec.batteryShare
     local age = spec.partWear.BATTERY_PLATE_SULFATE
@@ -1265,7 +1286,7 @@ local function readElectrical(spec, groups, lamps, readCodes)
         local batteryA = math.floor(balance.batteryA * 10 + 0.5) / 10
         table.insert(battery, item("current", string.format("%+.1f A", batteryA == 0 and 0 or batteryA)))
     end
-    local rows = {itemsRow(label, battery)}
+    local rows = {itemsRow(label, battery), readPosts(vehicle, spec)}
     groups["Electrical"] = {rows = rows}
 
     local codes = {}
@@ -1713,7 +1734,7 @@ local function readMachine(vehicle, spec, reading, readCodes)
     reading.lean = readFluids(vehicle, spec, groups)
     readWarranty(vehicle, spec, groups)
     readExhaust(vehicle, spec, groups)
-    readElectrical(spec, groups, reading.alerts.lamps, readCodes)
+    readElectrical(vehicle, spec, groups, reading.alerts.lamps, readCodes)
     readStarting(vehicle, spec, groups)
     readDrive(vehicle, spec, groups)
     readWorkRows(vehicle, spec, groups)

@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Käynnistyskaapelit"/>
         <text name="rms_cables_connect" text="Kytke kaapelit"/>
         <text name="rms_cables_disconnect" text="Irrota kaapelit"/>
-        <text name="rms_cables_auto_disconnected" text="Kone liikahti: kaapelit irtosivat"/>
+        <text name="rms_cables_auto_disconnected" text="Kaapelit irtosivat"/>
         <text name="rms_cables_connected" text="Puristimet kiinni: %s"/>
         <text name="rms_cables_impossible_to_connect" text="Tähän koneeseen kaapeleita ei voi kiinnittää"/>
         <text name="rms_cables_is_too_far" text="Kaapelit liian lyhyet: %s ja %s"/>
+        <text name="rms_cables_battery_too_far" text="Siirry lähemmäs akkua: kaapelit ovat 6,1 m pitkät."/>
         <text name="rms_cables_reach" text="Käynnistyskaapelit: %.1f m jäljellä"/>
         <text name="rms_cables_electric_donor" text="Sähkökone ei voi käynnistää polttomoottoria"/>
         <text name="rms_cables_voltage_mismatch" text="12 V:n konetta ei kytketä 24 V:n koneeseen"/>
         <text name="rms_cables_both_already_connected" text="Kaapelit yhdistävät jo: %s ja %s"/>
         <text name="rms_cables_disconnected" text="Puristimet irrotettu: %s"/>
+        <text name="rms_battery_side_left" text="Akku on tämän koneen vasemmalla puolella."/>
+        <text name="rms_battery_side_right" text="Akku on tämän koneen oikealla puolella."/>
+        <text name="rms_battery_side_front" text="Akku on tämän koneen etuosassa."/>
+        <text name="rms_battery_side_rear" text="Akku on tämän koneen takaosassa."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Nestekanisteri"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Moottoriöljy, kaikkiin koneisiin, myös AdBlue- ja hiukkassuodatinkoneisiin"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Uusi lisenssi (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisenssi vanhentunut: tämän koodin tekniset tiedot eivät ole enää saatavilla. Uusi lisenssi saadaksesi ne takaisin."/>
         <text name="rms_diagnostic_reach" text="Ulottuvuus: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Ei tilan konetta 4 m:n säteellä kärrystä"/>
+        <text name="rms_diagnostic_no_machine" text="2,5 m pitkä kaapeli ei yllä mihinkään tilan koneeseen"/>
         <text name="rms_diagnostic_state_ok" text="Valmis kytkettäväksi"/>
         <text name="rms_diagnostic_state_plugged" text="Vianmäärityslaite kytketty"/>
         <text name="rms_diagnostic_state_moving" text="Liikkeessä: pysäytä kone kytkeäksesi sen"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Osaa ei tunnistettu: mikään koodi ei kerro, miksi valo palaa. Osan tunnistamiseksi: tarkastus korjaamolla."/>
         <text name="rms_diagnostic_uncoded" text="Varoitusvalo palaa ilman tallennettua koodia."/>
         <text name="rms_diagnostic_uncoded_title" text="Valo ilman koodia"/>
-        <text name="rms_diagnostic_error_distance" text="Siirrä kärry alle 4 m:n päähän koneesta."/>
+        <text name="rms_diagnostic_error_distance" text="Siirrä kärry lähemmäs ohjaamoa: tietokoneen kaapeli on 2,5 m pitkä."/>
         <text name="rms_diagnostic_error_electronics" text="Tässä koneessa ei ole luettavaa ohjausyksikköä."/>
         <text name="rms_diagnostic_error_busy" text="Toisen kärryn vianmäärityslaite on jo kytketty tähän koneeseen."/>
         <text name="rms_diagnostic_error_unplugged" text="Kaapeli ei ole enää kytkettynä tähän koneeseen."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Kytke laturi"/>
         <text name="rms_charger_disconnect" text="Irrota laturi"/>
         <text name="rms_charger_select" text="Valitse kytkettävä kone."/>
-        <text name="rms_charger_no_vehicle" text="Ei kytkettävää konetta 4 m:n säteellä. Sen on kuuluttava tilallesi ja oltava paikallaan moottori sammutettuna."/>
+        <text name="rms_charger_no_vehicle" text="3 m pitkät kaapelit eivät yllä mihinkään akkuun. Koneen on kuuluttava tilallesi ja oltava paikallaan moottori sammutettuna."/>
         <text name="rms_charger_idle" text="Käytettävissä"/>
         <text name="rms_charger_charging" text="Lataus käynnissä"/>
         <text name="rms_charger_full" text="Akku ladattu"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Sammuta valot ja lisälaitteet."/>
         <text name="rms_charger_error_unavailable" text="Kone puuttuu tai sitä ei tueta."/>
         <text name="rms_charger_error_access" text="Tämä kone kuuluu toiselle tilalle."/>
-        <text name="rms_charger_error_distance" text="Siirrä laturi alle 4 m:n päähän."/>
+        <text name="rms_charger_error_distance" text="Siirrä kärry lähemmäs akkua: kaapelit ovat 3 m pitkät."/>
         <text name="rms_charger_error_motor" text="Sammuta moottori ennen laturin kytkemistä."/>
         <text name="rms_charger_error_moving" text="Kone liikkuu vielä."/>
         <text name="rms_charger_error_service" text="Korjaamotoimenpide on käynnissä."/>

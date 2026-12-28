@@ -172,7 +172,7 @@
           <TransformGroup name="hoseInlet" translation="0 0 -0.146" nodeId="32"/>
         </Shape>
       </TransformGroup>
-      <TransformGroup name="handNode" translation="0 0.09 -0.077" rotation="-152.302 10.1778 94.6556" nodeId="33"/>
+      <TransformGroup name="handNode" translation="0.083292 0.094732 0.058997" rotation="-165.33551 12.26345 36.469922" nodeId="33"/>
       <TransformGroup name="firstPersonNode" translation="0.618562 0.0766779 -0.306576" rotation="-5.53867 -42.1177 -8.29352" nodeId="34"/>
       <Shape name="brakeHead" shapeId="7" visibility="false" clipDistance="80" nodeId="35" castsShadows="true" receiveShadows="true" materialIds="6,7,4,10,3,11,13">
         <TransformGroup name="headOutlet" translation="0 0 -0.137" rotation="180 0 90" nodeId="36"/>

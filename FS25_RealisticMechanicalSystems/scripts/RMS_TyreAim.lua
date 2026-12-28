@@ -10,6 +10,8 @@ local VEHICLE_RANGE = 15 -- m
 local PARALLEL = 0.000001
 local INTERVAL = 100 -- ms
 local OUTLINE_STEPS = 12
+local BELT_TURNS = 64 -- directions a track is measured in, half the sides of its outline
+local BELT_INSET = 0.04 -- m its outline is drawn in, so that none of its sides stands off the belt, up to 3 m long
 
 local target, timer = nil, 0
 
@@ -61,14 +63,21 @@ end
 -- @return entityId node node of the box
 -- @return table low lowest corner (m)
 -- @return table high highest corner (m)
+-- @return table circles y, z and radius of each wheel and roller (m)
 local function getTrackBox(part)
     local node = part.wheels[1].wheel.node
-    local low, high = { math.huge, math.huge, math.huge }, { -math.huge, -math.huge, -math.huge }
+    local low, high, circles = { math.huge, math.huge, math.huge }, { -math.huge, -math.huge, -math.huge }, {}
+
+    ---Adds a wheel or a roller to the box and to the circles
+    -- @param entityId turning node it turns on
+    -- @param float halfWidth half of its width (m)
+    -- @param float radius its radius (m)
     local function add(turning, halfWidth, radius)
-        local reach = { halfWidth, radius, radius }
-        for axis, place in ipairs({ localToLocal(turning, node, 0, 0, 0) }) do
+        local middle, reach = { localToLocal(turning, node, 0, 0, 0) }, { halfWidth, radius, radius }
+        for axis, place in ipairs(middle) do
             low[axis], high[axis] = math.min(low[axis], place - reach[axis]), math.max(high[axis], place + reach[axis])
         end
+        table.insert(circles, { y = middle[2], z = middle[3], radius = radius })
     end
     for _, entry in ipairs(part.wheels) do
         add(entry.wheel.driveNode, entry.wheel.physics.width / 2, entry.wheel.physics.radiusOriginal)
@@ -78,19 +87,27 @@ local function getTrackBox(part)
             add(roller.node, 0, roller.radius or 0)
         end
     end
-    return node, low, high
+    return node, low, high, circles
 end
 
----Returns where a ray enters a track
+---Returns where a ray enters a track, its belt tight around its wheels and its rollers
 -- @param table part track of RMS_TyreWear
 -- @param table ray origin and direction of the ray
 -- @return float? distance distance (m), nil when the ray misses
 local function getTrackEntry(part, ray)
-    local node, low, high = getTrackBox(part)
-    local position, direction = { worldToLocal(node, ray.x, ray.y, ray.z) }, { worldDirectionToLocal(node, ray.dx, ray.dy, ray.dz) }
-    local near, far = 0, REACH
-    for axis = 1, 3 do
-        near, far = clipRay(position[axis], direction[axis], low[axis], high[axis], near, far)
+    local node, low, high, circles = getTrackBox(part)
+    local x, y, z = worldToLocal(node, ray.x, ray.y, ray.z)
+    local dx, dy, dz = worldDirectionToLocal(node, ray.dx, ray.dy, ray.dz)
+    local near, far = clipRay(x, dx, low[1], high[1], 0, REACH)
+    for turn = 1, BELT_TURNS do
+        local up, along = math.sin(turn * math.pi / BELT_TURNS), math.cos(turn * math.pi / BELT_TURNS)
+        local first, last = math.huge, -math.huge
+        for _, circle in ipairs(circles) do
+            local place = circle.y * up + circle.z * along
+            first = math.min(first, place - circle.radius + BELT_INSET)
+            last = math.max(last, place + circle.radius - BELT_INSET)
+        end
+        near, far = clipRay(y * up + z * along, dy * up + dz * along, first, last, near, far)
     end
     return near <= far and near or nil
 end
@@ -121,6 +138,7 @@ end
 -- @return table? vehicle vehicle it is on, nil without any
 -- @return table? part tyre or track of RMS_TyreWear
 -- @return table? tyre tyre of the part, nil for a track
+-- @return float? distance distance from the eyes of the player (m)
 function RMS_TyreAim.getLookedAt(player)
     local ray = {}
     ray.x, ray.y, ray.z, ray.dx, ray.dy, ray.dz = player.targeter:getLastLookRay()
@@ -147,7 +165,7 @@ function RMS_TyreAim.getLookedAt(player)
     if lookedPart ~= nil and hit ~= nil and hit.distance < closest - 0.1 then
         return nil
     end
-    return lookedVehicle, lookedPart, lookedTyre
+    return lookedVehicle, lookedPart, lookedTyre, closest
 end
 
 ---Returns the outline of a tyre or track

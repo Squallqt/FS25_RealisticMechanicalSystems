@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Cavi di avviamento"/>
         <text name="rms_cables_connect" text="Collegare i cavi"/>
         <text name="rms_cables_disconnect" text="Scollegare i cavi"/>
-        <text name="rms_cables_auto_disconnected" text="Una macchina si è mossa: i cavi si sono staccati"/>
+        <text name="rms_cables_auto_disconnected" text="I cavi si sono staccati"/>
         <text name="rms_cables_connected" text="Pinze attaccate a %s"/>
         <text name="rms_cables_impossible_to_connect" text="Questa macchina non può ricevere i cavi"/>
         <text name="rms_cables_is_too_far" text="Cavi troppo corti tra %s e %s"/>
+        <text name="rms_cables_battery_too_far" text="Avvicinati alla batteria: i cavi misurano 6,1 m."/>
         <text name="rms_cables_reach" text="Cavi di avviamento: ancora %.1f m"/>
         <text name="rms_cables_electric_donor" text="Una macchina elettrica non può avviare un motore a combustione"/>
         <text name="rms_cables_voltage_mismatch" text="Una macchina a 12 V non si collega a una macchina a 24 V"/>
         <text name="rms_cables_both_already_connected" text="I cavi uniscono già %s e %s"/>
         <text name="rms_cables_disconnected" text="Pinze staccate da %s"/>
+        <text name="rms_battery_side_left" text="La batteria si trova sul lato sinistro di questa macchina."/>
+        <text name="rms_battery_side_right" text="La batteria si trova sul lato destro di questa macchina."/>
+        <text name="rms_battery_side_front" text="La batteria si trova nella parte anteriore di questa macchina."/>
+        <text name="rms_battery_side_rear" text="La batteria si trova nella parte posteriore di questa macchina."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Tanica di fluido"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Olio motore, per tutte le macchine, anche con AdBlue e filtro antiparticolato"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Rinnova la licenza (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licenza scaduta: le informazioni tecniche di questo codice non sono più disponibili. Rinnova la licenza per riaverle."/>
         <text name="rms_diagnostic_reach" text="Portata: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Nessuna macchina della fattoria a meno di 4 m dal carrello"/>
+        <text name="rms_diagnostic_no_machine" text="Nessuna macchina della fattoria a portata del cavo da 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Pronta per il collegamento"/>
         <text name="rms_diagnostic_state_plugged" text="Strumento collegato"/>
         <text name="rms_diagnostic_state_moving" text="In movimento: ferma la macchina per collegarla"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Componente non identificato: nessun codice dice da dove viene questa spia. Per identificarlo: ispezione in officina."/>
         <text name="rms_diagnostic_uncoded" text="Spia accesa senza codice registrato."/>
         <text name="rms_diagnostic_uncoded_title" text="Spia senza codice"/>
-        <text name="rms_diagnostic_error_distance" text="Avvicina il carrello entro 4 m dalla macchina."/>
+        <text name="rms_diagnostic_error_distance" text="Avvicina il carrello alla cabina: il cavo del PC misura 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Questa macchina non ha una centralina da leggere."/>
         <text name="rms_diagnostic_error_busy" text="Lo strumento di un altro carrello è già collegato a questa macchina."/>
         <text name="rms_diagnostic_error_unplugged" text="Il cavo non è più collegato a questa macchina."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Collegare il caricabatterie"/>
         <text name="rms_charger_disconnect" text="Scollegare il caricabatterie"/>
         <text name="rms_charger_select" text="Scegli la macchina da collegare."/>
-        <text name="rms_charger_no_vehicle" text="Nessuna macchina da collegare entro 4 m. Deve essere della tua fattoria, ferma e a motore spento."/>
+        <text name="rms_charger_no_vehicle" text="Nessuna batteria a portata dei cavi da 3 m. La macchina deve essere della tua fattoria, ferma e a motore spento."/>
         <text name="rms_charger_idle" text="Disponibile"/>
         <text name="rms_charger_charging" text="Ricarica in corso"/>
         <text name="rms_charger_full" text="Batteria carica"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Spegni luci e accessori."/>
         <text name="rms_charger_error_unavailable" text="Macchina assente o non supportata."/>
         <text name="rms_charger_error_access" text="Questa macchina appartiene a un'altra fattoria."/>
-        <text name="rms_charger_error_distance" text="Avvicina il caricabatterie entro 4 m."/>
+        <text name="rms_charger_error_distance" text="Avvicina il carrello alla batteria: i cavi misurano 3 m."/>
         <text name="rms_charger_error_motor" text="Spegni il motore prima di collegare il caricabatterie."/>
         <text name="rms_charger_error_moving" text="La macchina si muove ancora."/>
         <text name="rms_charger_error_service" text="È in corso un intervento in officina."/>

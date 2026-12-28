@@ -16,7 +16,6 @@ RMS_DiagnosticTool.PLUG_AND_SCAN = "scan"
 local CONFIGURATION_KEY = "vehicle.rmsDiagnosticTool.rmsDiagnosticPcConfigurations.rmsDiagnosticPcConfiguration"
 local WORN_PARTS = { ELECTRIC_MOTOR_BEARING_WEAR = true }
 local getIsAlive = RMS_BatteryCharger.getIsAlive
-local getDistanceToMachine = RMS_BatteryCharger.getDistanceToMachine
 local actuatingTools = {}
 
 ---Returns the diagnostic specialization of a vehicle, nil without one
@@ -72,8 +71,7 @@ function RMS_DiagnosticTool.registerEventListeners(vehicleType)
     end
 end
 
----Called on loading
--- @param table? savegame savegame
+---
 function RMS_DiagnosticTool:onLoad(savegame)
     local spec = self[RMS_DiagnosticTool.SPEC_TABLE_NAME]
     local option = self.configurations[RMS_DiagnosticTool.CONFIGURATION] or 1
@@ -83,6 +81,7 @@ function RMS_DiagnosticTool:onLoad(savegame)
     spec.scanState = RMS_DiagnosticTool.SCAN.NONE
     spec.scanFaults = {}
     spec.scanCodes = {}
+    spec.checkTime = 0
     spec.screenOn = I3DUtil.indexToObject(self.components, "diagnosticScreenOn", self.i3dMappings)
     spec.screenOff = I3DUtil.indexToObject(self.components, "diagnosticScreenOff", self.i3dMappings)
     spec.pcRoot = I3DUtil.indexToObject(self.components, "diagnosticPcRoot", self.i3dMappings)
@@ -111,11 +110,23 @@ function RMS_DiagnosticTool:onDelete()
     actuatingTools[self] = nil
 end
 
+---Returns the length of its cable the PC needs to reach the cab of a machine, and where it goes in
+-- @param table tool trolley
+-- @param table target machine
+-- @param table? sill place it already goes in by
+-- @return float length length (m), math.huge far from the machine
+-- @return table? place place of the sill it goes in by, nil far from the machine
+-- @return table? side side of the machine
+function RMS_DiagnosticTool.getCableLength(tool, target, sill)
+    return RMS_BatteryPosts.getLengthToCab(target, tool, tool.i3dMappings.diagnosticOutlet.nodeId, sill)
+end
+
 ---Returns why the PC may not be plugged into a machine, "ok" when it may
 -- @param table tool trolley
 -- @param table? target machine
+-- @param boolean? hasReach true when its cable is known to reach
 -- @return string result "ok" or an error code
-function RMS_DiagnosticTool.validate(tool, target)
+function RMS_DiagnosticTool.validate(tool, target, hasReach)
     if not getIsAlive(tool) or not getIsAlive(target) then
         return "unavailable"
     end
@@ -127,7 +138,7 @@ function RMS_DiagnosticTool.validate(tool, target)
     if not accessHandler:canFarmAccess(tool:getOwnerFarmId(), target) and not accessHandler:canFarmAccess(target:getOwnerFarmId(), tool) then
         return "access"
     end
-    if getDistanceToMachine(tool, target) > RMS_BatteryCharger.MAX_DISTANCE then
+    if not hasReach and RMS_DiagnosticTool.getCableLength(tool, target) > RMS_Hose.KINDS.DIAGNOSTIC.length then
         return "distance"
     end
     if not RMS_DiagnosticTool.getHasControllers(target) then
@@ -184,6 +195,7 @@ function RMS_DiagnosticTool.unplug(tool)
         spec.scanState, spec.scanFaults, spec.scanCodes = RMS_DiagnosticTool.SCAN.NONE, {}, {}
         writeScreen(spec)
         tool:raiseDirtyFlags(spec.dirtyFlag)
+        tool:raiseActive()
     end
 end
 
@@ -271,16 +283,22 @@ local function markLocatedFaultsFound(target, readCodes)
     end
 end
 
----Called on update: plugs the saved machine, runs and ends the scan, stops a forced regeneration on a machine that moves
-function RMS_DiagnosticTool:onUpdate()
+---
+function RMS_DiagnosticTool:onUpdate(dt)
     local spec = self[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    if self.isClient and spec.hasPc then
+        RMS_TrolleyCables.showDiagnostic(self, RMS_DiagnosticTool.getTarget(self))
+    end
     if not self.isServer then
+        if spec.targetObjectId ~= nil then
+            self:raiseActive()
+        end
         return
     end
     if spec.target == nil and spec.targetUniqueId ~= "" then
         local system = g_currentMission.vehicleSystem
-        if system.loadedVehicles == nil then
-            local target = system:getVehicleByUniqueId(spec.targetUniqueId)
+        local target = system:getVehicleByUniqueId(spec.targetUniqueId)
+        if system.loadedVehicles == nil and RMS_BatteryPosts.getIsReady(target) then
             spec.targetUniqueId = ""
             if target ~= nil then
                 RMS_DiagnosticTool.plug(self, target)
@@ -291,7 +309,12 @@ function RMS_DiagnosticTool:onUpdate()
             self:raiseActive()
         end
     elseif spec.target ~= nil then
-        if RMS_DiagnosticTool.validate(self, spec.target) ~= "ok" then
+        spec.checkTime = spec.checkTime + dt
+        local isDue = spec.checkTime >= RMS_BatteryCharger.CHECK_INTERVAL
+        if isDue then
+            spec.checkTime = 0
+        end
+        if not getIsAlive(spec.target) or isDue and RMS_DiagnosticTool.validate(self, spec.target) ~= "ok" then
             RMS_DiagnosticTool.unplug(self)
         else
             if spec.scanState == RMS_DiagnosticTool.SCAN.RUNNING then
@@ -1819,12 +1842,10 @@ function RMS_DiagnosticTool:onWriteUpdateStream(streamId, connection, dirtyMask)
     end
 end
 
----Called on client side on update
--- @param integer streamId stream id
--- @param integer timestamp timestamp
--- @param Connection connection connection
+---
 function RMS_DiagnosticTool:onReadUpdateStream(streamId, timestamp, connection)
     if connection:getIsServer() and streamReadBool(streamId) then
         readState(self[RMS_DiagnosticTool.SPEC_TABLE_NAME], streamId, self, true)
+        self:raiseActive()
     end
 end

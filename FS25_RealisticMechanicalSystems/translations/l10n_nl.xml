@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Startkabels"/>
         <text name="rms_cables_connect" text="Kabels aansluiten"/>
         <text name="rms_cables_disconnect" text="Kabels loskoppelen"/>
-        <text name="rms_cables_auto_disconnected" text="Een machine is verplaatst: de kabels zijn losgeraakt"/>
+        <text name="rms_cables_auto_disconnected" text="De kabels zijn losgeraakt"/>
         <text name="rms_cables_connected" text="Klemmen gezet op %s"/>
         <text name="rms_cables_impossible_to_connect" text="Deze machine kan de kabels niet aan"/>
         <text name="rms_cables_is_too_far" text="Kabels te kort tussen %s en %s"/>
+        <text name="rms_cables_battery_too_far" text="Ga dichter bij de accu staan: de kabels zijn 6,1 m lang."/>
         <text name="rms_cables_reach" text="Startkabels: nog %.1f m"/>
         <text name="rms_cables_electric_donor" text="Een elektrische machine kan geen verbrandingsmotor starten"/>
         <text name="rms_cables_voltage_mismatch" text="Een machine van 12 V sluit je niet aan op een machine van 24 V"/>
         <text name="rms_cables_both_already_connected" text="De kabels verbinden al %s en %s"/>
         <text name="rms_cables_disconnected" text="Klemmen verwijderd van %s"/>
+        <text name="rms_battery_side_left" text="De accu zit aan de linkerkant van deze machine."/>
+        <text name="rms_battery_side_right" text="De accu zit aan de rechterkant van deze machine."/>
+        <text name="rms_battery_side_front" text="De accu zit aan de voorkant van deze machine."/>
+        <text name="rms_battery_side_rear" text="De accu zit aan de achterkant van deze machine."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Vloeistofkan"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolie, voor alle machines, ook met AdBlue en roetfilter"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Licentie verlengen (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licentie verlopen: de technische informatie bij deze code is niet meer beschikbaar. Verleng de licentie om ze terug te krijgen."/>
         <text name="rms_diagnostic_reach" text="Bereik: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Geen machine van de boerderij binnen 4 m van de kar"/>
+        <text name="rms_diagnostic_no_machine" text="Geen machine van de boerderij binnen bereik van de kabel van 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Klaar om aan te sluiten"/>
         <text name="rms_diagnostic_state_plugged" text="Diagnoseapparatuur aangesloten"/>
         <text name="rms_diagnostic_state_moving" text="In beweging: zet de machine stil om ze aan te sluiten"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Onderdeel niet vastgesteld: geen enkele code zegt waar dit lampje vandaan komt. Om het vast te stellen: inspectie in de werkplaats."/>
         <text name="rms_diagnostic_uncoded" text="Waarschuwingslampje aan zonder opgeslagen code."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampje zonder code"/>
-        <text name="rms_diagnostic_error_distance" text="Zet de kar binnen 4 m van de machine."/>
+        <text name="rms_diagnostic_error_distance" text="Zet de kar dichter bij de cabine: de kabel van de pc is 2,5 m lang."/>
         <text name="rms_diagnostic_error_electronics" text="Deze machine heeft geen regeleenheid om uit te lezen."/>
         <text name="rms_diagnostic_error_busy" text="De diagnoseapparatuur van een andere kar is al op deze machine aangesloten."/>
         <text name="rms_diagnostic_error_unplugged" text="De kabel is niet meer op deze machine aangesloten."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Lader aansluiten"/>
         <text name="rms_charger_disconnect" text="Lader loskoppelen"/>
         <text name="rms_charger_select" text="Kies de machine die je wilt aansluiten."/>
-        <text name="rms_charger_no_vehicle" text="Geen machine om aan te sluiten binnen 4 m. Hij moet van je boerderij zijn en stilstaan met de motor uit."/>
+        <text name="rms_charger_no_vehicle" text="Geen accu binnen bereik van de kabels van 3 m. De machine moet van je boerderij zijn en stilstaan met de motor uit."/>
         <text name="rms_charger_idle" text="Beschikbaar"/>
         <text name="rms_charger_charging" text="Bezig met laden"/>
         <text name="rms_charger_full" text="Accu opgeladen"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Schakel verlichting en accessoires uit."/>
         <text name="rms_charger_error_unavailable" text="Machine ontbreekt of wordt niet ondersteund."/>
         <text name="rms_charger_error_access" text="Deze machine is van een andere boerderij."/>
-        <text name="rms_charger_error_distance" text="Plaats de lader binnen 4 m."/>
+        <text name="rms_charger_error_distance" text="Zet de kar dichter bij de accu: de kabels zijn 3 m lang."/>
         <text name="rms_charger_error_motor" text="Zet de motor uit voordat je de lader aansluit."/>
         <text name="rms_charger_error_moving" text="De machine beweegt nog."/>
         <text name="rms_charger_error_service" text="Er loopt een procedure in de werkplaats."/>

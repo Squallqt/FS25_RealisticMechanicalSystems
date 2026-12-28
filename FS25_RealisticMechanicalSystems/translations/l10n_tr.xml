@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Akü takviye kabloları"/>
         <text name="rms_cables_connect" text="Kabloları bağla"/>
         <text name="rms_cables_disconnect" text="Kabloları çıkar"/>
-        <text name="rms_cables_auto_disconnected" text="Bir makine kımıldadı: kablolar çıktı"/>
+        <text name="rms_cables_auto_disconnected" text="Kablolar çıktı"/>
         <text name="rms_cables_connected" text="Maşalar şuna takıldı: %s"/>
         <text name="rms_cables_impossible_to_connect" text="Bu makineye kablo bağlanamaz"/>
         <text name="rms_cables_is_too_far" text="Kablolar kısa kalıyor: %s ile %s arası"/>
+        <text name="rms_cables_battery_too_far" text="Aküye yaklaş: kablolar 6,1 m uzunluğunda."/>
         <text name="rms_cables_reach" text="Akü takviye kabloları: %.1f m kaldı"/>
         <text name="rms_cables_electric_donor" text="Elektrikli bir makine içten yanmalı bir motoru çalıştıramaz"/>
         <text name="rms_cables_voltage_mismatch" text="12 V'luk bir makine 24 V'luk bir makineye bağlanmaz"/>
         <text name="rms_cables_both_already_connected" text="Kablolar zaten şunları bağlıyor: %s ve %s"/>
         <text name="rms_cables_disconnected" text="Maşalar şundan çıkarıldı: %s"/>
+        <text name="rms_battery_side_left" text="Akü bu makinenin sol tarafındadır."/>
+        <text name="rms_battery_side_right" text="Akü bu makinenin sağ tarafındadır."/>
+        <text name="rms_battery_side_front" text="Akü bu makinenin ön tarafındadır."/>
+        <text name="rms_battery_side_rear" text="Akü bu makinenin arka tarafındadır."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Sıvı bidonu"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motor yağı, AdBlue ve partikül filtreli olanlar dahil tüm makineler için"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Lisansı yenile (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisans süresi doldu: bu koda ait teknik bilgiler artık kullanılamıyor. Geri almak için lisansı yenile."/>
         <text name="rms_diagnostic_reach" text="Erişim: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Arabanın 4 m yakınında çiftliğe ait makine yok"/>
+        <text name="rms_diagnostic_no_machine" text="2,5 m uzunluğundaki kablonun yetiştiği çiftlik makinesi yok"/>
         <text name="rms_diagnostic_state_ok" text="Bağlanmaya Hazır"/>
         <text name="rms_diagnostic_state_plugged" text="Cihaz Bağlı"/>
         <text name="rms_diagnostic_state_moving" text="Hareket ediyor: bağlamak için makineyi durdur"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Parça belirlenmedi: hiçbir kod bu lambanın neden yandığını söylemiyor. Belirlemek için: atölyede muayene."/>
         <text name="rms_diagnostic_uncoded" text="Uyarı lambası kayıtlı kod olmadan yanıyor."/>
         <text name="rms_diagnostic_uncoded_title" text="Kodsuz Lamba"/>
-        <text name="rms_diagnostic_error_distance" text="Arabayı makineye 4 m’den daha yakına getir."/>
+        <text name="rms_diagnostic_error_distance" text="Arabayı kabine yaklaştır: bilgisayarın kablosu 2,5 m uzunluğunda."/>
         <text name="rms_diagnostic_error_electronics" text="Bu makinede okunacak kontrol ünitesi yok."/>
         <text name="rms_diagnostic_error_busy" text="Bu makineye zaten başka bir arabanın cihazı bağlı."/>
         <text name="rms_diagnostic_error_unplugged" text="Kablo artık bu makineye bağlı değil."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Şarj cihazını bağla"/>
         <text name="rms_charger_disconnect" text="Şarj cihazını ayır"/>
         <text name="rms_charger_select" text="Bağlanacak makineyi seç."/>
-        <text name="rms_charger_no_vehicle" text="4 m içinde bağlanacak makine yok. Makine çiftliğine ait olmalı, durmalı ve motoru kapalı olmalı."/>
+        <text name="rms_charger_no_vehicle" text="3 m uzunluğundaki kabloların yetiştiği akü yok. Makine çiftliğine ait olmalı, durmalı ve motoru kapalı olmalı."/>
         <text name="rms_charger_idle" text="Kullanılabilir"/>
         <text name="rms_charger_charging" text="Şarj ediliyor"/>
         <text name="rms_charger_full" text="Akü şarj edildi"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Farları ve aksesuarları kapat."/>
         <text name="rms_charger_error_unavailable" text="Makine yok veya desteklenmiyor."/>
         <text name="rms_charger_error_access" text="Bu makine başka bir çiftliğe ait."/>
-        <text name="rms_charger_error_distance" text="Şarj cihazını 4 m içine yaklaştır."/>
+        <text name="rms_charger_error_distance" text="Arabayı aküye yaklaştır: kablolar 3 m uzunluğunda."/>
         <text name="rms_charger_error_motor" text="Şarj cihazını bağlamadan önce motoru durdur."/>
         <text name="rms_charger_error_moving" text="Makine hâlâ hareket ediyor."/>
         <text name="rms_charger_error_service" text="Atölye işlemi devam ediyor."/>

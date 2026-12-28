@@ -177,7 +177,9 @@ end
 
 ---
 function RMS_TyreInflator:onReadStream(streamId, connection)
-    self:setRMSTyreInflatorState(RMS_TyreInflatorEvent.readState(streamId))
+    RMS_TyreInflatorEvent.readState(streamId, self, function(...)
+        self:setRMSTyreInflatorState(...)
+    end)
 end
 
 ---Keeps what the inflator does, its hose hanging from the source
@@ -401,6 +403,14 @@ function RMS_TyreInflator:onHeldStart()
     end
 end
 
+---Stops an inflator and takes its hose off, after the states it still waits for
+-- @param table inflator tyre inflator
+local function putAway(inflator)
+    RMS_Utils.applyOnceLoaded(inflator, {}, function()
+        inflator:setRMSTyreInflatorState(WORK.NONE)
+    end)
+end
+
 ---
 function RMS_TyreInflator:onHeldEnd()
     local spec = self[specName]
@@ -409,10 +419,10 @@ function RMS_TyreInflator:onHeldEnd()
         RMS_HeldKeys.set(ACTIONS[WORK.INFLATE], false)
         RMS_HeldKeys.set(ACTIONS[WORK.DEFLATE], false)
     end
-    self:setRMSTyreInflatorState(WORK.NONE)
+    putAway(self)
 end
 
 ---
 function RMS_TyreInflator:onCarryingPlayerEnteredVehicle()
-    self:setRMSTyreInflatorState(WORK.NONE)
+    putAway(self)
 end

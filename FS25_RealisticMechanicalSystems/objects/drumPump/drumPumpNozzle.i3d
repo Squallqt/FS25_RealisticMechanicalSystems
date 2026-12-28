@@ -61,7 +61,7 @@
   <Scene>
     <TransformGroup name="drumPumpNozzle" nodeId="61">
       <TransformGroup name="graphics" nodeId="62">
-        <TransformGroup name="nozzleHoseInlet" translation="0 -0.184 0" rotation="90 -0 0" nodeId="63"/>
+        <TransformGroup name="nozzleHoseInlet" translation="0 -0.184 0" rotation="-90 0 0" nodeId="63"/>
         <TransformGroup name="nozzleLod" lodDistance="0 8 25" nodeId="64">
           <TransformGroup name="nozzleLod0" nodeId="65">
             <Shape name="bentStainlessSpout" shapeId="1" clipDistance="100" nodeId="66" castsShadows="true" receiveShadows="true" materialIds="1"/>

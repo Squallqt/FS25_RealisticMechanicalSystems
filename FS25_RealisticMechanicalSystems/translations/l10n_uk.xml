@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Пускові дроти"/>
         <text name="rms_cables_connect" text="Підключити дроти"/>
         <text name="rms_cables_disconnect" text="Від’єднати дроти"/>
-        <text name="rms_cables_auto_disconnected" text="Машина зрушила: дроти зіскочили"/>
+        <text name="rms_cables_auto_disconnected" text="Дроти зіскочили"/>
         <text name="rms_cables_connected" text="Затискачі надіто на %s"/>
         <text name="rms_cables_impossible_to_connect" text="Ця машина не приймає дроти"/>
         <text name="rms_cables_is_too_far" text="Дроти закороткі: від %s до %s"/>
+        <text name="rms_cables_battery_too_far" text="Підійдіть ближче до акумулятора: довжина дротів 6,1 м."/>
         <text name="rms_cables_reach" text="Пускові дроти: залишилося %.1f м"/>
         <text name="rms_cables_electric_donor" text="Електрична машина не може завести двигун внутрішнього згоряння"/>
         <text name="rms_cables_voltage_mismatch" text="Машину 12 В не можна під’єднати до машини 24 В"/>
         <text name="rms_cables_both_already_connected" text="Дроти вже з’єднують %s і %s"/>
         <text name="rms_cables_disconnected" text="Затискачі знято з %s"/>
+        <text name="rms_battery_side_left" text="Акумулятор розташований з лівого боку цієї машини."/>
+        <text name="rms_battery_side_right" text="Акумулятор розташований з правого боку цієї машини."/>
+        <text name="rms_battery_side_front" text="Акумулятор розташований у передній частині цієї машини."/>
+        <text name="rms_battery_side_rear" text="Акумулятор розташований у задній частині цієї машини."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Каністра з рідиною"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Моторна олива, для всіх машин, зокрема з AdBlue і сажовим фільтром"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Продовжити ліцензію (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Ліцензія закінчилася: технічна інформація щодо цього коду більше недоступна. Продовжте ліцензію, щоб повернути її."/>
         <text name="rms_diagnostic_reach" text="Дальність: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Немає машин ферми в межах 4 м від візка"/>
+        <text name="rms_diagnostic_no_machine" text="Кабель завдовжки 2,5 м не дістає до жодної машини ферми"/>
         <text name="rms_diagnostic_state_ok" text="Готова до під’єднання"/>
         <text name="rms_diagnostic_state_plugged" text="Обладнання під’єднано"/>
         <text name="rms_diagnostic_state_moving" text="У русі: зупиніть машину, щоб під’єднати її"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Деталь не визначено: жоден код не говорить, чому світиться цей індикатор. Щоб визначити її: огляд у майстерні."/>
         <text name="rms_diagnostic_uncoded" text="Індикатор світиться без збереженого коду."/>
         <text name="rms_diagnostic_uncoded_title" text="Індикатор без коду"/>
-        <text name="rms_diagnostic_error_distance" text="Підсуньте візок ближче до машини, у радіус 4 м."/>
+        <text name="rms_diagnostic_error_distance" text="Підсуньте візок ближче до кабіни: довжина кабелю ПК 2,5 м."/>
         <text name="rms_diagnostic_error_electronics" text="Ця машина не має блока керування для зчитування."/>
         <text name="rms_diagnostic_error_busy" text="До цієї машини вже під’єднано обладнання іншого візка."/>
         <text name="rms_diagnostic_error_unplugged" text="Кабель більше не під’єднано до цієї машини."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Підключити зарядний пристрій"/>
         <text name="rms_charger_disconnect" text="Від’єднати зарядний пристрій"/>
         <text name="rms_charger_select" text="Виберіть машину для під’єднання."/>
-        <text name="rms_charger_no_vehicle" text="У радіусі 4 м немає машини для під’єднання. Вона має належати вашій фермі, стояти на місці із заглушеним двигуном."/>
+        <text name="rms_charger_no_vehicle" text="Дроти завдовжки 3 м не дістають до жодного акумулятора. Машина має належати вашій фермі, стояти на місці із заглушеним двигуном."/>
         <text name="rms_charger_idle" text="Доступний"/>
         <text name="rms_charger_charging" text="Триває заряджання"/>
         <text name="rms_charger_full" text="Акумулятор заряджено"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Вимкніть фари та додаткове обладнання."/>
         <text name="rms_charger_error_unavailable" text="Машина відсутня або не підтримується."/>
         <text name="rms_charger_error_access" text="Ця машина належить іншій фермі."/>
-        <text name="rms_charger_error_distance" text="Підсуньте зарядний пристрій ближче, у радіус 4 м."/>
+        <text name="rms_charger_error_distance" text="Підсуньте візок ближче до акумулятора: довжина дротів 3 м."/>
         <text name="rms_charger_error_motor" text="Вимкніть двигун перед під’єднанням."/>
         <text name="rms_charger_error_moving" text="Машина ще рухається."/>
         <text name="rms_charger_error_service" text="Тривають роботи в майстерні."/>

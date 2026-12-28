@@ -42,10 +42,15 @@ end
 function RMS_CableClampEvent:readStream(streamId, connection)
     self.cables = NetworkUtil.readNodeObject(streamId)
     self.change = streamReadString(streamId)
-    self.target = NetworkUtil.readNodeObject(streamId)
-    self.machineA = NetworkUtil.readNodeObject(streamId)
-    self.machineB = NetworkUtil.readNodeObject(streamId)
-    self:run(connection)
+    local objectIds = {}
+    for index = 1, 3 do
+        objectIds[index] = NetworkUtil.readNodeObjectId(streamId)
+    end
+    RMS_Utils.applyOnceLoaded(self.cables, objectIds, function()
+        self.target, self.machineA = NetworkUtil.getObject(objectIds[1]), NetworkUtil.getObject(objectIds[2])
+        self.machineB = NetworkUtil.getObject(objectIds[3])
+        self:run(connection)
+    end)
 end
 
 ---

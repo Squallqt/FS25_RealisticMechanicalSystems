@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Startkabler"/>
         <text name="rms_cables_connect" text="Tilslut kablerne"/>
         <text name="rms_cables_disconnect" text="Frakobl kablerne"/>
-        <text name="rms_cables_auto_disconnected" text="En maskine flyttede sig: kablerne faldt af"/>
+        <text name="rms_cables_auto_disconnected" text="Kablerne faldt af"/>
         <text name="rms_cables_connected" text="Klemmer sat på %s"/>
         <text name="rms_cables_impossible_to_connect" text="Denne maskine kan ikke tage kablerne"/>
         <text name="rms_cables_is_too_far" text="Kablerne er for korte mellem %s og %s"/>
+        <text name="rms_cables_battery_too_far" text="Gå tættere på batteriet: kablerne er 6,1 m lange."/>
         <text name="rms_cables_reach" text="Startkabler: %.1f m tilbage"/>
         <text name="rms_cables_electric_donor" text="En elektrisk maskine kan ikke starte en forbrændingsmotor"/>
         <text name="rms_cables_voltage_mismatch" text="En 12 V-maskine tilsluttes ikke en 24 V-maskine"/>
         <text name="rms_cables_both_already_connected" text="Kablerne forbinder allerede %s og %s"/>
         <text name="rms_cables_disconnected" text="Klemmer taget af %s"/>
+        <text name="rms_battery_side_left" text="Batteriet sidder på venstre side af denne maskine."/>
+        <text name="rms_battery_side_right" text="Batteriet sidder på højre side af denne maskine."/>
+        <text name="rms_battery_side_front" text="Batteriet sidder foran på denne maskine."/>
+        <text name="rms_battery_side_rear" text="Batteriet sidder bag på denne maskine."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Væskedunk"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolie, til alle maskiner, også med AdBlue og partikelfilter"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Forny licensen (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licensen er udløbet: de tekniske oplysninger om denne kode er ikke længere tilgængelige. Forny licensen for at få dem tilbage."/>
         <text name="rms_diagnostic_reach" text="Rækkevidde: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Ingen af gårdens maskiner inden for 4 m af vognen"/>
+        <text name="rms_diagnostic_no_machine" text="Ingen af gårdens maskiner inden for rækkevidde af kablet på 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Klar til tilslutning"/>
         <text name="rms_diagnostic_state_plugged" text="Diagnoseudstyr tilsluttet"/>
         <text name="rms_diagnostic_state_moving" text="I bevægelse: stands maskinen for at tilslutte den"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Del ikke fastslået: ingen kode fortæller, hvad der får lampen til at lyse. For at fastslå den: inspektion på værkstedet."/>
         <text name="rms_diagnostic_uncoded" text="Advarselslampe tændt uden gemt kode."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampe uden kode"/>
-        <text name="rms_diagnostic_error_distance" text="Flyt vognen inden for 4 m af maskinen."/>
+        <text name="rms_diagnostic_error_distance" text="Flyt vognen tættere på kabinen: pc'ens kabel er 2,5 m langt."/>
         <text name="rms_diagnostic_error_electronics" text="Denne maskine har ingen styreenhed at aflæse."/>
         <text name="rms_diagnostic_error_busy" text="En anden vogns diagnoseudstyr er allerede tilsluttet denne maskine."/>
         <text name="rms_diagnostic_error_unplugged" text="Kablet er ikke længere tilsluttet denne maskine."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Tilslut laderen"/>
         <text name="rms_charger_disconnect" text="Frakobl opladeren"/>
         <text name="rms_charger_select" text="Vælg den maskine, der skal tilsluttes."/>
-        <text name="rms_charger_no_vehicle" text="Ingen maskine at tilslutte inden for 4 m. Den skal tilhøre din gård, holde stille og have motoren slukket."/>
+        <text name="rms_charger_no_vehicle" text="Intet batteri inden for rækkevidde af kablerne på 3 m. Maskinen skal tilhøre din gård, holde stille og have motoren slukket."/>
         <text name="rms_charger_idle" text="Tilgængelig"/>
         <text name="rms_charger_charging" text="Opladning i gang"/>
         <text name="rms_charger_full" text="Batteri opladet"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Sluk lys og tilbehør."/>
         <text name="rms_charger_error_unavailable" text="Maskinen mangler eller understøttes ikke."/>
         <text name="rms_charger_error_access" text="Denne maskine tilhører en anden gård."/>
-        <text name="rms_charger_error_distance" text="Flyt opladeren inden for 4 m."/>
+        <text name="rms_charger_error_distance" text="Flyt vognen tættere på batteriet: kablerne er 3 m lange."/>
         <text name="rms_charger_error_motor" text="Sluk motoren, før opladeren tilsluttes."/>
         <text name="rms_charger_error_moving" text="Maskinen bevæger sig stadig."/>
         <text name="rms_charger_error_service" text="En værkstedsprocedure er i gang."/>

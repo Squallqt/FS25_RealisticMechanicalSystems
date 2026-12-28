@@ -31,29 +31,26 @@ function RMS_TyreInflatorEvent.writeState(streamId, work, source, outlet, goal, 
     streamWriteInt32(streamId, number)
 end
 
----Reads what an inflator does, a vehicle this game does not have yet left out
+---Reads what an inflator does
 -- @param integer streamId stream id
--- @return integer work RMS_TyreInflator.WORK
--- @return table? source vehicle the hose hangs from
--- @return integer? outlet index of its outlet
--- @return float? goal pressure the work stops at (bar)
--- @return table? vehicle vehicle of the tyre at work
--- @return string? partKey key of its tyre part in RMS_TyreWear
--- @return integer? tyreIndex tyre of the part
--- @return integer number number of the last work
-function RMS_TyreInflatorEvent.readState(streamId)
+-- @param table? inflator tyre inflator
+-- @param function apply takes what it does, as writeState does
+function RMS_TyreInflatorEvent.readState(streamId, inflator, apply)
     local work = streamReadUIntN(streamId, WORK_BITS)
-    local source, outlet = RMS_AirLine.readOutlet(streamId)
-    local goal, vehicle, partKey, tyreIndex = nil, nil, nil, nil
+    local sourceId, outlet = RMS_AirLine.readOutlet(streamId)
+    local goal, vehicleId, partKey, tyreIndex = nil, 0, nil, nil
     if streamReadBool(streamId) then
         goal = streamReadUIntN(streamId, GOAL_BITS) / GOAL_UNITS
-        vehicle, partKey, tyreIndex = NetworkUtil.readNodeObject(streamId), streamReadString(streamId), streamReadUIntN(streamId, TYRE_BITS)
+        vehicleId, partKey, tyreIndex = NetworkUtil.readNodeObjectId(streamId), streamReadString(streamId), streamReadUIntN(streamId, TYRE_BITS)
     end
-    local WORK = RMS_TyreInflator.WORK
-    if work ~= WORK.DONE and (vehicle == nil or work == WORK.INFLATE and source == nil) then
-        work, vehicle = WORK.NONE, nil
-    end
-    return work, source, outlet, goal, vehicle, partKey, tyreIndex, streamReadInt32(streamId)
+    local number = streamReadInt32(streamId)
+    RMS_Utils.applyOnceLoaded(inflator, { sourceId, vehicleId }, function()
+        local WORK, source, vehicle = RMS_TyreInflator.WORK, NetworkUtil.getObject(sourceId), NetworkUtil.getObject(vehicleId)
+        if work ~= WORK.DONE and (vehicle == nil or work == WORK.INFLATE and source == nil) then
+            work, vehicle = WORK.NONE, nil
+        end
+        apply(work, source, source ~= nil and outlet or nil, goal, vehicle, partKey, tyreIndex, number)
+    end)
 end
 
 ---Create instance of Event class
@@ -82,8 +79,10 @@ end
 ---
 function RMS_TyreInflatorEvent:readStream(streamId, connection)
     self.inflator = NetworkUtil.readNodeObject(streamId)
-    self.state = table.pack(RMS_TyreInflatorEvent.readState(streamId))
-    self:run(connection)
+    RMS_TyreInflatorEvent.readState(streamId, self.inflator, function(...)
+        self.state = table.pack(...)
+        self:run(connection)
+    end)
 end
 
 ---

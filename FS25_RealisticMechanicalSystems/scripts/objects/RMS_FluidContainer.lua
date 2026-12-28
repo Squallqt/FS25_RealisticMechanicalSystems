@@ -14,7 +14,6 @@ RMS_FluidContainer.PUMP_TRANSLATION = { 0, 0.898252845, 0.1980392635 }
 RMS_FluidContainer.ADBLUE_DRUM_PUMP = { translation = { 0.2171, 0.9421, 0 }, rotationY = 90 }
 RMS_FluidContainer.ADBLUE_DRUM_PUMP_LEFT = { translation = { -0.2171, 0.9421, 0 }, rotationY = -90 }
 RMS_FluidContainer.TANK_PUMP = { translation = { 0, 1.558, 0 }, rotationY = 0 }
-RMS_FluidContainer.TANK_HOSE_I3D_FILENAME = "objects/drumPump/drumPumpTankHose.i3d"
 RMS_FluidContainer.DRUM_PLACES = {
     { { link = "drumVisualLink", collision = "drumCollision" } },
     { { link = "drumVisualLinkA", collision = "drumCollisionA", isLeft = true },
@@ -75,7 +74,9 @@ function RMS_FluidContainer.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "setRMSFluidPump", RMS_FluidContainer.setRMSFluidPump)
     SpecializationUtil.registerFunction(vehicleType, "setRMSFluidStored", RMS_FluidContainer.setRMSFluidStored)
     SpecializationUtil.registerFunction(vehicleType, "setRMSFluidNozzle", RMS_FluidContainer.setRMSFluidNozzle)
+    SpecializationUtil.registerFunction(vehicleType, "setRMSFluidHoseTool", RMS_FluidContainer.setRMSFluidHoseTool)
     SpecializationUtil.registerFunction(vehicleType, "getRMSFluidHoseSpan", RMS_FluidContainer.getRMSFluidHoseSpan)
+    SpecializationUtil.registerFunction(vehicleType, "getRMSFluidHoseReach", RMS_FluidContainer.getRMSFluidHoseReach)
     SpecializationUtil.registerFunction(vehicleType, "getRMSFluidSlotCount", RMS_FluidContainer.getRMSFluidSlotCount)
     SpecializationUtil.registerFunction(vehicleType, "getRMSFluidSlotAt", RMS_FluidContainer.getRMSFluidSlotAt)
     SpecializationUtil.registerFunction(vehicleType, "getHandsJointBreakForceFactor", RMS_FluidContainer.getHandsJointBreakForceFactor)
@@ -178,32 +179,46 @@ local function loadPump(container, drumLink, place)
     setRotation(node, 0, math.rad(place ~= nil and place.rotationY or 0), 0)
 
     local graphics = getChildAt(node, 0)
-    return { node = node, hoseOutlet = getChildAt(graphics, 2), restHose = getChildAt(graphics, 4), storedNozzle = getChildAt(graphics, 5) }
+    local storedNozzle = getChildAt(graphics, 4)
+    return { node = node, hoseOutlet = getChildAt(graphics, 2), storedNozzle = storedNozzle, hoseInlet = getChildAt(storedNozzle, 0) }
 end
 
----Swaps the parked hose of a pump for the one lying on the tank roof
+---Hangs the hose of a pump from it to its nozzle, hung up or in hand, or takes it away with the pump
 -- @param table container fluid container
--- @param table pump nodes of the pump
-local function loadTankHose(container, pump)
-    local filename = Utils.getFilename(RMS_FluidContainer.TANK_HOSE_I3D_FILENAME, container.baseDirectory)
-    local i3dRoot = g_i3DManager:loadI3DFile(filename, false, false)
-    if i3dRoot == 0 then
-        Logging.error("RMS: unable to load the tank hose '%s'", filename)
+-- @param table slot place of the container
+local function hangHose(container, slot)
+    local pump, tool = slot.pump, slot.hoseTool
+    if not container.isClient then
+        return
+    elseif not slot.hasPump then
+        if pump.hose ~= nil then
+            pump.hose:delete()
+            pump.hose, pump.heldInlet = nil, nil
+        end
         return
     end
-    local hose = getChildAt(i3dRoot, 0)
-    link(getParent(pump.restHose), hose)
-    delete(i3dRoot)
-    setVisibility(pump.restHose, false)
-    pump.restHose = hose
+
+    local inlet = { node = tool ~= nil and tool:getRMSHoseInlet() or pump.hoseInlet, tool = tool }
+    if pump.hose == nil then
+        local color = RMS_Fluids.PRODUCTS[container:getRMSFluidProductKey()].hoseColor
+        pump.hose = RMS_Hose.new(RMS_Hose.KINDS.PUMP, color == nil)
+        if color ~= nil then
+            pump.hose:setColor(unpack(color))
+        end
+        pump.hose:connect({ node = pump.hoseOutlet }, inlet, container.rootNode)
+    elseif pump.heldInlet ~= inlet.node then
+        pump.hose:setInlet(inlet)
+    end
+    pump.heldInlet = inlet.node
 end
 
----Shows the pump of a place, its nozzle and hose while hung up
+---Shows the pump of a place, its hose, and its nozzle while hung up
+-- @param table container fluid container
 -- @param table slot place of the container
-local function applyPump(slot)
+local function applyPump(container, slot)
     setVisibility(slot.pump.node, slot.hasPump)
     setVisibility(slot.pump.storedNozzle, not slot.isNozzleOut)
-    setVisibility(slot.pump.restHose, not slot.isNozzleOut)
+    hangHose(container, slot)
 end
 
 ---Returns a place: the can or jerrican, or one drum of the format
@@ -404,8 +419,7 @@ function RMS_FluidContainer:onLoad(savegame)
         local slot = { fillUnitIndex = 1, link = self.rootNode, hasPump = savedPumps[1], isNozzleOut = false }
         if dressGameTank(self) then
             slot.pump = loadPump(self, self.rootNode, RMS_FluidContainer.TANK_PUMP)
-            loadTankHose(self, slot.pump)
-            applyPump(slot)
+            applyPump(self, slot)
         end
         spec.slots[1] = slot
         return
@@ -426,7 +440,7 @@ function RMS_FluidContainer:onLoad(savegame)
                 pumpPlace = place.isLeft and RMS_FluidContainer.ADBLUE_DRUM_PUMP_LEFT or RMS_FluidContainer.ADBLUE_DRUM_PUMP
             end
             slot.pump = loadPump(self, link, pumpPlace)
-            applyPump(slot)
+            applyPump(self, slot)
         end
         spec.slots[index] = slot
     end
@@ -546,6 +560,10 @@ function RMS_FluidContainer:onDelete()
         if slot.carrierTool ~= nil then
             RMS_FluidHandTool.queueSetDown(slot.carrierTool)
         end
+        if slot.pump ~= nil and slot.pump.hose ~= nil then
+            slot.pump.hose:delete()
+            slot.pump.hose = nil
+        end
     end
 end
 
@@ -631,7 +649,7 @@ end
 function RMS_FluidContainer:setRMSFluidPump(hasPump, index)
     local slot = getSlot(self, index)
     slot.hasPump = hasPump
-    applyPump(slot)
+    applyPump(self, slot)
     self:raiseDirtyFlags(self[RMS_FluidContainer.SPEC_TABLE_NAME].pumpDirtyFlag)
     if not hasPump then
         deleteIfEmpty(self)
@@ -646,14 +664,30 @@ function RMS_FluidContainer:setRMSFluidNozzle(handTool, index)
     slot.carrierTool = handTool
     slot.isNozzleOut = handTool ~= nil
     RMS_FluidTransfer.cancel(self, index)
-    applyPump(slot)
+    applyPump(self, slot)
     self:raiseDirtyFlags(self[RMS_FluidContainer.SPEC_TABLE_NAME].pumpDirtyFlag)
 end
 
----Returns how much of the hose of a drum's pump a player has pulled out
+---Gives the hose of a drum's pump to the nozzle in hand, or back to the one hung up
+-- @param table? tool hand tool of the nozzle, nil for the one hung up
+-- @param integer index place
+function RMS_FluidContainer:setRMSFluidHoseTool(tool, index)
+    local slot = getSlot(self, index)
+    slot.hoseTool = tool
+    hangHose(self, slot)
+end
+
+---Returns how far the hose of a drum's pump goes to the nozzle in hand
+-- @param integer index place
+-- @return float reach length pulled out (m)
+function RMS_FluidContainer:getRMSFluidHoseReach(index)
+    return getSlot(self, index).pump.hose:getReach()
+end
+
+---Returns how far a player stands from a drum's pump
 -- @param table player player
 -- @param integer index place
--- @return float span length pulled out (m)
+-- @return float span distance on the ground (m)
 function RMS_FluidContainer:getRMSFluidHoseSpan(player, index)
     local x, _, z = player:getPosition()
     local outletX, _, outletZ = getWorldTranslation(getSlot(self, index).pump.hoseOutlet)
@@ -702,7 +736,7 @@ function RMS_FluidContainer:onReadStream(streamId, connection)
         slot.hasPump = streamReadBool(streamId)
         slot.isNozzleOut = streamReadBool(streamId)
         if slot.pump ~= nil then
-            applyPump(slot)
+            applyPump(self, slot)
         end
     end
     -- Native mass updates do not run on idle containers
@@ -762,7 +796,7 @@ function RMS_FluidContainer:onReadUpdateStream(streamId, timestamp, connection)
                 slot.hasPump = streamReadBool(streamId)
                 slot.isNozzleOut = streamReadBool(streamId)
                 if slot.pump ~= nil then
-                    applyPump(slot)
+                    applyPump(self, slot)
                 end
             end
         end

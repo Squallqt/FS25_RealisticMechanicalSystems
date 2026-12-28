@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="점프 케이블"/>
         <text name="rms_cables_connect" text="케이블 연결"/>
         <text name="rms_cables_disconnect" text="케이블 분리"/>
-        <text name="rms_cables_auto_disconnected" text="기계가 움직여 케이블이 빠졌음"/>
+        <text name="rms_cables_auto_disconnected" text="케이블이 빠졌음"/>
         <text name="rms_cables_connected" text="집게를 물림: %s"/>
         <text name="rms_cables_impossible_to_connect" text="이 기계에는 케이블을 물릴 수 없음"/>
         <text name="rms_cables_is_too_far" text="%s, %s 사이에 케이블이 짧음"/>
+        <text name="rms_cables_battery_too_far" text="배터리에 더 가까이 가십시오: 케이블 길이 6.1 m."/>
         <text name="rms_cables_reach" text="점프 케이블 %.1f m 남음"/>
         <text name="rms_cables_electric_donor" text="전기 기계로는 내연기관 시동을 걸 수 없습니다"/>
         <text name="rms_cables_voltage_mismatch" text="12 V 기계는 24 V 기계에 연결하지 않습니다"/>
         <text name="rms_cables_both_already_connected" text="케이블이 이미 이어져 있음: %s, %s"/>
         <text name="rms_cables_disconnected" text="집게를 제거함: %s"/>
+        <text name="rms_battery_side_left" text="이 기계의 배터리는 왼쪽에 있습니다."/>
+        <text name="rms_battery_side_right" text="이 기계의 배터리는 오른쪽에 있습니다."/>
+        <text name="rms_battery_side_front" text="이 기계의 배터리는 앞쪽에 있습니다."/>
+        <text name="rms_battery_side_rear" text="이 기계의 배터리는 뒤쪽에 있습니다."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="유체 용기"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="엔진 오일, AdBlue와 매연저감 필터가 있는 기계를 포함한 모든 기계용"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="라이선스 갱신 (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="라이선스 만료됨: 이 코드의 기술 정보를 더 이상 사용할 수 없습니다. 라이선스를 갱신하면 다시 볼 수 있습니다."/>
         <text name="rms_diagnostic_reach" text="연결 범위: %s"/>
-        <text name="rms_diagnostic_no_machine" text="카트에서 4 m 이내에 농장 기계가 없습니다"/>
+        <text name="rms_diagnostic_no_machine" text="2.5 m 케이블이 닿는 농장 기계가 없습니다"/>
         <text name="rms_diagnostic_state_ok" text="연결 준비 완료"/>
         <text name="rms_diagnostic_state_plugged" text="진단 장비 연결됨"/>
         <text name="rms_diagnostic_state_moving" text="이동 중: 연결하려면 기계를 정지하십시오"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="부품 미확인: 이 경고등이 켜진 이유를 알려 주는 코드가 없습니다. 확인하려면: 정비소에서 점검."/>
         <text name="rms_diagnostic_uncoded" text="저장된 코드 없이 경고등이 켜져 있습니다."/>
         <text name="rms_diagnostic_uncoded_title" text="코드 없는 경고등"/>
-        <text name="rms_diagnostic_error_distance" text="카트를 기계에서 4 m 이내로 옮기십시오."/>
+        <text name="rms_diagnostic_error_distance" text="카트를 운전실 가까이 옮기십시오: PC 케이블 길이 2.5 m."/>
         <text name="rms_diagnostic_error_electronics" text="이 기계에는 판독할 제어 장치가 없습니다."/>
         <text name="rms_diagnostic_error_busy" text="이 기계에는 이미 다른 카트의 진단 장비가 연결되어 있습니다."/>
         <text name="rms_diagnostic_error_unplugged" text="케이블이 더 이상 이 기계에 연결되어 있지 않습니다."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="충전기 연결"/>
         <text name="rms_charger_disconnect" text="충전기 분리"/>
         <text name="rms_charger_select" text="연결할 기계를 선택하십시오."/>
-        <text name="rms_charger_no_vehicle" text="4 m 이내에 연결할 기계가 없습니다. 자신의 농장 기계여야 하며, 정지 상태에서 엔진이 꺼져 있어야 합니다."/>
+        <text name="rms_charger_no_vehicle" text="3 m 케이블이 닿는 배터리가 없습니다. 자신의 농장 기계여야 하며, 정지 상태에서 엔진이 꺼져 있어야 합니다."/>
         <text name="rms_charger_idle" text="사용 가능"/>
         <text name="rms_charger_charging" text="충전 중"/>
         <text name="rms_charger_full" text="배터리 충전 완료"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="조명과 액세서리를 끄십시오."/>
         <text name="rms_charger_error_unavailable" text="기계가 없거나 지원되지 않습니다."/>
         <text name="rms_charger_error_access" text="이 기계는 다른 농장 소유입니다."/>
-        <text name="rms_charger_error_distance" text="충전기를 4 m 이내로 옮기십시오."/>
+        <text name="rms_charger_error_distance" text="카트를 배터리 가까이 옮기십시오: 케이블 길이 3 m."/>
         <text name="rms_charger_error_motor" text="충전기를 연결하기 전에 엔진을 끄십시오."/>
         <text name="rms_charger_error_moving" text="기계가 아직 움직이고 있습니다."/>
         <text name="rms_charger_error_service" text="정비소 작업이 진행 중입니다."/>

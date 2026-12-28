@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Cables de arranque"/>
         <text name="rms_cables_connect" text="Conectar los cables"/>
         <text name="rms_cables_disconnect" text="Desconectar los cables"/>
-        <text name="rms_cables_auto_disconnected" text="Una máquina se ha movido: los cables se han soltado"/>
+        <text name="rms_cables_auto_disconnected" text="Los cables se han soltado"/>
         <text name="rms_cables_connected" text="Pinzas puestas en %s"/>
         <text name="rms_cables_impossible_to_connect" text="Esta máquina no admite los cables"/>
         <text name="rms_cables_is_too_far" text="Cables demasiado cortos entre %s y %s"/>
+        <text name="rms_cables_battery_too_far" text="Acércate a la batería: los cables miden 6,1 m."/>
         <text name="rms_cables_reach" text="Cables de arranque: quedan %.1f m"/>
         <text name="rms_cables_electric_donor" text="Una máquina eléctrica no puede arrancar un motor de combustión"/>
         <text name="rms_cables_voltage_mismatch" text="Una máquina de 12 V no se conecta a una máquina de 24 V"/>
         <text name="rms_cables_both_already_connected" text="Los cables ya unen %s y %s"/>
         <text name="rms_cables_disconnected" text="Pinzas retiradas de %s"/>
+        <text name="rms_battery_side_left" text="La batería está en el lado izquierdo de esta máquina."/>
+        <text name="rms_battery_side_right" text="La batería está en el lado derecho de esta máquina."/>
+        <text name="rms_battery_side_front" text="La batería está en la parte delantera de esta máquina."/>
+        <text name="rms_battery_side_rear" text="La batería está en la parte trasera de esta máquina."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Bidón de fluido"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Aceite de motor, para todas las máquinas, también con AdBlue y filtro de partículas"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Renovar la licencia (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licencia caducada: la información técnica de este código ya no está disponible. Renueva la licencia para recuperarla."/>
         <text name="rms_diagnostic_reach" text="Alcance: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Ninguna máquina de la granja a menos de 4 m del carro"/>
+        <text name="rms_diagnostic_no_machine" text="Ninguna máquina de la granja al alcance del cable de 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Lista para conectar"/>
         <text name="rms_diagnostic_state_plugged" text="Equipo conectado"/>
         <text name="rms_diagnostic_state_moving" text="En movimiento: detén la máquina para conectarla"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Pieza no identificada: ningún código indica de dónde viene este testigo. Para identificarla: inspección en el taller."/>
         <text name="rms_diagnostic_uncoded" text="Testigo encendido sin código registrado."/>
         <text name="rms_diagnostic_uncoded_title" text="Testigo sin código"/>
-        <text name="rms_diagnostic_error_distance" text="Acerca el carro a menos de 4 m de la máquina."/>
+        <text name="rms_diagnostic_error_distance" text="Acerca el carro a la cabina: el cable del PC mide 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Esta máquina no tiene unidad de control que leer."/>
         <text name="rms_diagnostic_error_busy" text="El equipo de otro carro ya está conectado a esta máquina."/>
         <text name="rms_diagnostic_error_unplugged" text="El cable ya no está conectado a esta máquina."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Conectar el cargador"/>
         <text name="rms_charger_disconnect" text="Desconectar el cargador"/>
         <text name="rms_charger_select" text="Elige la máquina que quieres enchufar."/>
-        <text name="rms_charger_no_vehicle" text="No hay ninguna máquina que enchufar a menos de 4 m. Debe ser de tu granja, estar parada y con el motor apagado."/>
+        <text name="rms_charger_no_vehicle" text="Ninguna batería al alcance de los cables de 3 m. La máquina debe ser de tu granja, estar parada y con el motor apagado."/>
         <text name="rms_charger_idle" text="Disponible"/>
         <text name="rms_charger_charging" text="Recargando"/>
         <text name="rms_charger_full" text="Batería cargada"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Apaga las luces y los accesorios."/>
         <text name="rms_charger_error_unavailable" text="Máquina ausente o no compatible."/>
         <text name="rms_charger_error_access" text="Esta máquina pertenece a otra granja."/>
-        <text name="rms_charger_error_distance" text="Acerca el cargador a menos de 4 m."/>
+        <text name="rms_charger_error_distance" text="Acerca el carro a la batería: los cables miden 3 m."/>
         <text name="rms_charger_error_motor" text="Apaga el motor antes de conectar el cargador."/>
         <text name="rms_charger_error_moving" text="La máquina todavía se mueve."/>
         <text name="rms_charger_error_service" text="Hay un procedimiento de taller en curso."/>

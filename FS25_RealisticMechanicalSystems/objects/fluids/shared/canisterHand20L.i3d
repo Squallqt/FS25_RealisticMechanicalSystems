@@ -21,7 +21,7 @@
 
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="handNode" translation="0 0.294 0" rotation="0 0 90" nodeId="5"/>
+      <TransformGroup name="handNode" translation="-0.062917 0.588319 0.055701" rotation="-66.752138 -17.058615 102.362025" nodeId="5"/>
       <TransformGroup name="firstPersonNode" translation="0.2 0.424 -0.75" nodeId="6"/>
     </TransformGroup>
   </Scene>

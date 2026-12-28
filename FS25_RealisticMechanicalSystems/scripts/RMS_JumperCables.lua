@@ -8,7 +8,11 @@ local modDirectory = g_currentModDirectory
 
 RMS_JumperCables.WARNING_DURATION = 2200
 RMS_JumperCables.REACH_WARNING = 2 -- m left
-RMS_JumperCables.REACH_WARNING_DURATION = 100
+RMS_JumperCables.REACH_WARNING_DURATION = 250 -- ms, past the next look at the length left, for it not to blink
+RMS_JumperCables.LOOK_INTERVAL = 100 -- ms, between two looks at the machine aimed at and at the length left
+RMS_JumperCables.HAND_HEIGHT = 1 -- m
+RMS_JumperCables.LEAVING = 1 -- m a machine goes, however slowly, before the clamps left at its foot take the others off it
+RMS_JumperCables.GROUND_FILENAME = modDirectory .. "objects/jumperCables/clampsOnGround.i3d"
 RMS_JumperCables.REFUSALS = { OUT_OF_REACH = "clampsTooFar", ELECTRIC_DONOR = "jumperElectricDonor", VOLTAGE = "jumperVoltage" }
 
 ---Returns the machine a machine is linked to by cables
@@ -31,11 +35,117 @@ local function getAreLinked(machineA, machineB)
     return machineA ~= machineB and getPowerLink(machineA) == machineB and getPowerLink(machineB) == machineA
 end
 
----Shows the clamp pairs still free on the cables
--- @param table spec cables specialization
-local function showClamps(spec)
+---Returns the end of the cable between its red and its black strand, and where each of them comes in it
+-- @param entityId parent node the end goes under
+-- @param table tails end of each strand, its z axis along the cable
+-- @param integer way 1 for an end the cable leaves, -1 for one it comes to
+-- @return table cableEnd node and strands of the end
+local function createCableEnd(parent, tails, way)
+    local node = createTransformGroup("cableEnd")
+    link(parent, node)
+    local redX, redY, redZ = localToLocal(tails[1], parent, 0, 0, 0)
+    local blackX, blackY, blackZ = localToLocal(tails[2], parent, 0, 0, 0)
+    setTranslation(node, (redX + blackX) / 2, (redY + blackY) / 2, (redZ + blackZ) / 2)
+    local redDirX, redDirY, redDirZ = localDirectionToLocal(tails[1], parent, 0, 0, way)
+    local blackDirX, blackDirY, blackDirZ = localDirectionToLocal(tails[2], parent, 0, 0, way)
+    setDirection(node, redDirX + blackDirX, redDirY + blackDirY, redDirZ + blackDirZ, 0, 1, 0)
+
+    local strands = {}
+    for index, tail in ipairs(tails) do
+        local x, y, z = localToLocal(tail, node, 0, 0, 0)
+        local dx, dy, dz = localDirectionToLocal(tail, node, 0, 0, way)
+        strands[index] = { x = x, y = y, z = z, dx = dx, dy = dy, dz = dz }
+    end
+    return { node = node, strands = strands }
+end
+
+---Takes the clamps off a machine or off the ground
+-- @param table? placed clamps placed there, nil for none
+local function removeClamps(placed)
+    if placed ~= nil then
+        RMS_Utils.deleteNodes(placed.nodes)
+    end
+end
+
+---Puts an end of the cable under a machine by its battery, its clamps out of sight in there
+-- @param table machine clamped machine
+-- @param integer way 1 for the cable to leave it, -1 for it to come to it
+-- @return table placed nodes, machine and cable end
+local function placeUnderMachine(machine, way)
+    local posts, nodes, tails = RMS_BatteryPosts.get(machine), {}, {}
+    for index, place in ipairs(posts.places) do
+        nodes[index], tails[index] = RMS_BatteryPosts.createNode(place, posts.side), createTransformGroup("strandEnd")
+        link(nodes[index], tails[index])
+        setRotation(tails[index], math.pi, 0, 0)
+    end
+    local cableEnd = createCableEnd(nodes[1], tails, way)
+    cableEnd.machine = machine
+    return { nodes = nodes, machine = machine, cableEnd = cableEnd }
+end
+
+---Puts both free clamps on the ground at the foot of the battery of a machine, for cables put away with their other pair on it
+-- @param table machine clamped machine
+-- @return table placed nodes and cable end
+local function placeOnGround(machine)
+    local x, y, z, dx, dz = RMS_BatteryPosts.getFoot(machine)
+    local file = g_i3DManager:loadI3DFile(RMS_JumperCables.GROUND_FILENAME, false, false)
+    local node = getChildAt(file, 0)
+    link(getRootNode(), node)
+    delete(file)
+    setTranslation(node, x, y, z)
+    setDirection(node, dx, 0, dz, 0, 1, 0)
+    local blackClamp, redClamp = getChildAt(node, 0), getChildAt(node, 1)
+    return { nodes = { node }, cableEnd = createCableEnd(node, { getChildAt(redClamp, 1), getChildAt(blackClamp, 1) }, -1) }
+end
+
+---Shows the clamps in hand or on the ground, those put on a machine being out of sight, and the cable between them
+-- @param table cables jumper cables
+local function showCables(cables)
+    local spec = cables[specName]
     setVisibility(spec.firstClamps, spec.machineA == nil)
     setVisibility(spec.secondClamps, spec.machineB == nil)
+    for _, pair in ipairs(spec.pairs) do
+        setVisibility(pair.coil, spec.machineA == nil and spec.machineB == nil)
+    end
+    if not cables.isClient then
+        return
+    end
+
+    local first, second = spec.machineA or spec.machineB, nil
+    if spec.machineA ~= nil and spec.machineB ~= nil then
+        second = spec.machineB
+    end
+    local isHeld = second == nil and cables:getIsHeld()
+    if first == spec.shownFirst and second == spec.shownSecond and isHeld == spec.isShownHeld then
+        return
+    end
+    spec.shownFirst, spec.shownSecond, spec.isShownHeld = first, second, isHeld
+    if spec.hose ~= nil then
+        spec.hose:disconnect()
+    end
+    removeClamps(spec.placedFirst)
+    removeClamps(spec.placedSecond)
+    spec.placedFirst, spec.placedSecond = nil, nil
+    if first == nil then
+        return
+    end
+
+    spec.placedFirst = placeUnderMachine(first, 1)
+    local inlet
+    if second ~= nil then
+        spec.placedSecond = placeUnderMachine(second, -1)
+        inlet = spec.placedSecond.cableEnd
+    elseif isHeld then
+        inlet = spec.pairs[spec.machineA == nil and 1 or 2].cableEnd
+        inlet.tool = cables
+    else
+        spec.placedSecond = placeOnGround(first)
+        inlet = spec.placedSecond.cableEnd
+    end
+    if spec.hose == nil then
+        spec.hose = RMS_Hose.new(RMS_Hose.KINDS.JUMPER)
+    end
+    spec.hose:connect(spec.placedFirst.cableEnd, inlet)
 end
 
 ---Shows a warning to the local player
@@ -87,16 +197,46 @@ local function unclamp(cables)
     spec.machineA, spec.machineB = nil, nil
 end
 
+---Returns the length left on the cables from the hand of their carrier to the battery of a machine
+-- @param table cables jumper cables in hand
+-- @param table machine machine
+-- @return float left length left (m), under 0 past their end
+local function getLengthLeft(cables, machine)
+    local x, y, z = getWorldTranslation(cables:getCarryingPlayer().rootNode)
+    return RMS_Hose.KINDS.JUMPER.length
+        - RMS_BatteryPosts.getLengthTo(machine, x, y + RMS_JumperCables.HAND_HEIGHT, z, RMS_JumperCables.HAND_HEIGHT)
+end
+
+---Returns the machine the carrier may clamp or unclamp
+-- @param table cables jumper cables in hand
+-- @return table? machine machine aimed at from the side of its battery, nil without any in reach
+local function findMachine(cables)
+    local machine = RMS_BatteryPosts.findMachine(cables:getCarryingPlayer())
+    return machine ~= nil and getLengthLeft(cables, machine) >= 0 and machine or nil
+end
+
+---Tells whether a machine is gone from where it stood when the cables clamped to it were put away
+-- @param table cables jumper cables
+-- @param table machine clamped machine
+-- @return boolean isGone true once it is
+local function getIsGone(cables, machine)
+    local spec, x, _, z = cables[specName], getWorldTranslation(machine.rootNode)
+    if cables:getIsHeld() then
+        spec.standing = nil
+        return false
+    elseif spec.standing == nil or spec.standing.machine ~= machine then
+        spec.standing = { machine = machine, x = x, z = z }
+    end
+    return MathUtil.vector2Length(x - spec.standing.x, z - spec.standing.z) > RMS_JumperCables.LEAVING
+end
+
 ---Warns the carrier of the length left on cables clamped to one machine, the clamps coming off past their end
--- @param table cables jumper cables, held or in the pocket
+-- @param table cables jumper cables in hand
 -- @param table machine clamped machine
 local function updateReach(cables, machine)
     local left = -1
     if not machine.isDeleted then
-        local carrier = cables:getCarryingPlayer()
-        local vehicle = carrier:getCurrentVehicle()
-        local x, _, z = getWorldTranslation(vehicle ~= nil and vehicle.rootNode or carrier.rootNode)
-        left = RMS_Electrical.getCableLeft(machine, x, z)
+        left = getLengthLeft(cables, machine)
     end
 
     if left < 0 then
@@ -130,15 +270,13 @@ end
 
 ---
 function RMS_JumperCables.registerEventListeners(handToolType)
-    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldStart", "onHandToolHolderChanged",
-        "onRegisterActionEvents" }) do
+    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldStart", "onHeldEnd",
+        "onHandToolHolderChanged", "onRegisterActionEvents" }) do
         SpecializationUtil.registerEventListener(handToolType, name, RMS_JumperCables)
     end
 end
 
----Called on loading
--- @param table xmlFile file of the hand tool
--- @param string baseDirectory directory of the hand tool
+---
 function RMS_JumperCables:onLoad(xmlFile, baseDirectory)
     local spec = self[specName]
     ---Returns a node of the cables by its mapping
@@ -149,13 +287,19 @@ function RMS_JumperCables:onLoad(xmlFile, baseDirectory)
     end
     spec.raycastNode = node("raycastNode")
     spec.heldGraphics, spec.storedGraphics = node("heldGraphics"), node("storedGraphics")
+    setVisibility(spec.storedGraphics, false)
     spec.firstClamps, spec.secondClamps, spec.leftHandNode = node("firstClamps"), node("secondClamps"), node("leftHandNode")
     spec.leftPairParent = getParent(spec.firstClamps)
     spec.leftPairTranslation = { getTranslation(spec.firstClamps) }
     spec.leftPairRotation = { getRotation(spec.firstClamps) }
+    spec.pairs = {}
+    for index, name in ipairs({ "first", "second" }) do
+        local tails = { node(name .. "RedEnd"), node(name .. "BlackEnd") }
+        spec.pairs[index] = { coil = node(name .. "Coil"), cableEnd = createCableEnd(node(name .. "Clamps"), tails, -1) }
+    end
     spec.machineA, spec.machineB = nil, nil
-    spec.pendingIds = {}
-    showClamps(spec)
+    spec.lookTime, spec.reachTime = 0, 0
+    showCables(self)
 
     if self.isClient then
         local soundsFile = loadXMLFile("rmsJumperCablesSounds", modDirectory .. "sounds/rms_sounds.xml")
@@ -167,12 +311,17 @@ function RMS_JumperCables:onLoad(xmlFile, baseDirectory)
     end
 end
 
----Called on deleting, unlinking the machines
+---
 function RMS_JumperCables:onDelete()
     local spec = self[specName]
     -- also before onLoad when the game is left during loading
-    if spec.firstClamps ~= nil then
+    if spec.pairs ~= nil then
         putLeftPairBack(spec)
+        if spec.hose ~= nil then
+            spec.hose:delete()
+        end
+        removeClamps(spec.placedFirst)
+        removeClamps(spec.placedSecond)
     end
     if self.isServer then
         unclamp(self)
@@ -183,29 +332,22 @@ function RMS_JumperCables:onDelete()
     end
 end
 
----Called on server side on join
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_JumperCables:onWriteStream(streamId, connection)
     local spec = self[specName]
-    for _, machine in ipairs({ spec.machineA or false, spec.machineB or false }) do
-        if streamWriteBool(streamId, machine ~= false) then
-            NetworkUtil.writeNodeObject(streamId, machine)
-        end
-    end
+    NetworkUtil.writeNodeObject(streamId, spec.machineA)
+    NetworkUtil.writeNodeObject(streamId, spec.machineB)
 end
 
----Called on client side on join
--- @param integer streamId stream id
--- @param Connection connection connection
+---
 function RMS_JumperCables:onReadStream(streamId, connection)
-    local spec = self[specName]
-    -- the machines may join after the cables: kept as ids until they exist
-    spec.pendingIds.A = streamReadBool(streamId) and NetworkUtil.readNodeObjectId(streamId) or nil
-    spec.pendingIds.B = streamReadBool(streamId) and NetworkUtil.readNodeObjectId(streamId) or nil
-    if next(spec.pendingIds) ~= nil then
+    local idA, idB = NetworkUtil.readNodeObjectId(streamId), NetworkUtil.readNodeObjectId(streamId)
+    RMS_Utils.applyOnceLoaded(self, { idA, idB }, function()
+        local spec = self[specName]
+        spec.machineA, spec.machineB = NetworkUtil.getObject(idA), NetworkUtil.getObject(idB)
+        showCables(self)
         self:raiseActive()
-    end
+    end)
 end
 
 ---Holds the left clamp pair in the left hand of the character
@@ -245,12 +387,18 @@ function RMS_JumperCables:onHandToolHolderChanged(holder, lastHolder)
     end
 end
 
----Warns the carrier when both machines are already clamped
+---
 function RMS_JumperCables:onHeldStart()
     local spec = self[specName]
+    showCables(self)
     if RMS_Utils.getLocalCarrier(self) ~= nil and spec.machineA ~= nil and spec.machineB ~= nil then
         warn("rms_cables_both_already_connected", spec.machineA:getFullName(), spec.machineB:getFullName())
     end
+end
+
+---
+function RMS_JumperCables:onHeldEnd()
+    showCables(self)
 end
 
 ---Registers the key clamping a machine
@@ -266,12 +414,17 @@ function RMS_JumperCables:onRegisterActionEvents()
     spec.actionEventId = eventId
 end
 
----Clamps or unclamps the machine the cables point at
--- @param string actionName input action
--- @param float inputValue input value
+---
 function RMS_JumperCables:onAction(actionName, inputValue)
-    local machine = RMS_Utils.raycastMachine(self[specName].raycastNode)
-    if machine == nil then
+    local machine = findMachine(self)
+    if machine == nil and RMS_BatteryPosts.findMachine(self:getCarryingPlayer()) ~= nil then
+        warn("rms_cables_battery_too_far")
+        return
+    elseif machine == nil then
+        machine = RMS_Utils.raycastMachine(self[specName].raycastNode)
+        if machine ~= nil and not machine.spec_RealisticMechanicalSystems.isUntracked then
+            g_currentMission:showBlinkingWarning(RMS_BatteryPosts.getSideText(machine), RMS_JumperCables.WARNING_DURATION)
+        end
         return
     end
     if self.isServer then
@@ -289,8 +442,10 @@ function RMS_JumperCables:clampRMSJumperCables(machine)
     if machine == nil then
         state = "clampsRefused"
     elseif machine == spec.machineA or machine == spec.machineB then
-        local clamped = spec.machineA or spec.machineB
-        clamped:disconnectPowerSource(clamped == spec.machineA and spec.machineB or spec.machineA)
+        -- unless these cables link both machines, the link of this one is that of other cables
+        if getAreLinked(spec.machineA, spec.machineB) then
+            spec.machineA:disconnectPowerSource()
+        end
         if machine == spec.machineA then
             spec.machineA = nil
         else
@@ -307,18 +462,19 @@ function RMS_JumperCables:clampRMSJumperCables(machine)
         local isFit, reason = RMS_Electrical.getCanPairMachines(first, machine)
         if not isFit then
             state = RMS_JumperCables.REFUSALS[reason] or "clampsRefused"
-        elseif first:connectPowerSource(machine) then
+        else
+            first:connectPowerSource(machine)
             if spec.machineA == nil then
                 spec.machineA = machine
             else
                 spec.machineB = machine
             end
             state = "clampsJoined"
-        else
-            state = "clampsRefused"
         end
     end
     tell(self, state, machine)
+    -- the server watches the clamped machines, whoever carries the cables
+    self:raiseActive()
 end
 
 ---Shows and plays a state of the cables, told to their carrier
@@ -329,7 +485,7 @@ end
 function RMS_JumperCables:setRMSJumperCablesState(state, target, machineA, machineB)
     local spec = self[specName]
     spec.machineA, spec.machineB = machineA, machineB
-    showClamps(spec)
+    showCables(self)
 
     if state == "clampsStarted" or state == "clampsJoined" then
         playClamps(self, spec.connectSample, target)
@@ -362,22 +518,16 @@ end
 ---
 function RMS_JumperCables:onUpdate(dt)
     local spec = self[specName]
-    for side, objectId in pairs(spec.pendingIds) do
-        local machine = NetworkUtil.getObject(objectId)
-        if machine ~= nil then
-            spec["machine" .. side] = machine
-            spec.pendingIds[side] = nil
-            showClamps(spec)
-        else
-            self:raiseActive()
+    local player = RMS_Utils.getLocalCarrier(self)
+    if player ~= nil and self:getIsHeld() and spec.actionEventId ~= nil then
+        spec.lookTime = spec.lookTime + dt
+        if spec.lookTime >= RMS_JumperCables.LOOK_INTERVAL then
+            spec.lookTime = 0
+            local machine = findMachine(self)
+            local textKey = machine == nil and "rms_cables_action"
+                or (machine == spec.machineA or machine == spec.machineB) and "rms_cables_disconnect" or "rms_cables_connect"
+            g_inputBinding:setActionEventText(spec.actionEventId, g_i18n:getText(textKey))
         end
-    end
-
-    if RMS_Utils.getLocalCarrier(self) ~= nil and spec.actionEventId ~= nil then
-        local machine = RMS_Utils.raycastMachine(spec.raycastNode)
-        local textKey = machine == nil and "rms_cables_action"
-            or (machine == spec.machineA or machine == spec.machineB) and "rms_cables_disconnect" or "rms_cables_connect"
-        g_inputBinding:setActionEventText(spec.actionEventId, g_i18n:getText(textKey))
     end
 
     if self.isServer and spec.machineA ~= nil and spec.machineB ~= nil and not getAreLinked(spec.machineA, spec.machineB) then
@@ -388,11 +538,17 @@ function RMS_JumperCables:onUpdate(dt)
 
     local machine = spec.machineA or spec.machineB
     if machine ~= nil then
-        -- followed in the pocket of their carrier too
         self:raiseActive()
-        if (spec.machineA == nil or spec.machineB == nil) and self:getIsCarried()
-            and (self.isServer or RMS_Utils.getLocalCarrier(self) ~= nil) then
-            updateReach(self, machine)
+        if (spec.machineA == nil or spec.machineB == nil) and (self.isServer or player ~= nil) then
+            spec.reachTime = spec.reachTime + dt
+            if self.isServer and not machine.isDeleted
+                and (math.abs(machine:getLastSpeed()) > RMS_Electrical.CABLE_PULL_SPEED or getIsGone(self, machine)) then
+                spec.machineA, spec.machineB, spec.standing = nil, nil, nil
+                tell(self, "clampsPulledOff", machine)
+            elseif machine.isDeleted or self:getIsHeld() and spec.reachTime >= RMS_JumperCables.LOOK_INTERVAL then
+                spec.reachTime = 0
+                updateReach(self, machine)
+            end
         end
     end
 end

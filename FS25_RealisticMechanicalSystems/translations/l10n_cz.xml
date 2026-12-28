@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Startovací kabely"/>
         <text name="rms_cables_connect" text="Připojit kabely"/>
         <text name="rms_cables_disconnect" text="Odpojit kabely"/>
-        <text name="rms_cables_auto_disconnected" text="Stroj se pohnul: kabely se uvolnily"/>
+        <text name="rms_cables_auto_disconnected" text="Kabely se uvolnily"/>
         <text name="rms_cables_connected" text="Svorky nasazeny na %s"/>
         <text name="rms_cables_impossible_to_connect" text="Tento stroj kabely nepřijme"/>
         <text name="rms_cables_is_too_far" text="Kabely jsou mezi %s a %s příliš krátké"/>
+        <text name="rms_cables_battery_too_far" text="Přibliž se k baterii: kabely měří 6,1 m."/>
         <text name="rms_cables_reach" text="Startovací kabely: zbývá %.1f m"/>
         <text name="rms_cables_electric_donor" text="Elektrický stroj nemůže nastartovat spalovací motor"/>
         <text name="rms_cables_voltage_mismatch" text="Stroj 12 V se nepropojuje se strojem 24 V"/>
         <text name="rms_cables_both_already_connected" text="Kabely už spojují %s a %s"/>
         <text name="rms_cables_disconnected" text="Svorky sejmuty z %s"/>
+        <text name="rms_battery_side_left" text="Baterie je na levé straně tohoto stroje."/>
+        <text name="rms_battery_side_right" text="Baterie je na pravé straně tohoto stroje."/>
+        <text name="rms_battery_side_front" text="Baterie je v přední části tohoto stroje."/>
+        <text name="rms_battery_side_rear" text="Baterie je v zadní části tohoto stroje."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Kanystr na kapalinu"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorový olej, pro všechny stroje, i s AdBlue a filtrem pevných částic"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Obnovit licenci (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licence vypršela: technické informace k tomuto kódu už nejsou k dispozici. Obnov licenci, abys je znovu získal."/>
         <text name="rms_diagnostic_reach" text="Dosah: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Žádný stroj farmy do 4 m od vozíku"/>
+        <text name="rms_diagnostic_no_machine" text="V dosahu kabelu dlouhého 2,5 m není žádný stroj farmy"/>
         <text name="rms_diagnostic_state_ok" text="Připraveno k připojení"/>
         <text name="rms_diagnostic_state_plugged" text="Diagnostické zařízení připojeno"/>
         <text name="rms_diagnostic_state_moving" text="V pohybu: před připojením stroj zastav"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Díl neurčen: žádný kód neříká, proč tato kontrolka svítí. K jeho určení: prohlídka v dílně."/>
         <text name="rms_diagnostic_uncoded" text="Kontrolka svítí bez uloženého kódu."/>
         <text name="rms_diagnostic_uncoded_title" text="Kontrolka bez kódu"/>
-        <text name="rms_diagnostic_error_distance" text="Přisuň vozík do vzdálenosti 4 m od stroje."/>
+        <text name="rms_diagnostic_error_distance" text="Přisuň vozík ke kabině: kabel počítače měří 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Tento stroj nemá řídicí jednotku, kterou by šlo načíst."/>
         <text name="rms_diagnostic_error_busy" text="K tomuto stroji je už připojeno diagnostické zařízení jiného vozíku."/>
         <text name="rms_diagnostic_error_unplugged" text="Kabel už není připojen k tomuto stroji."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Připojit nabíječku"/>
         <text name="rms_charger_disconnect" text="Odpojit nabíječku"/>
         <text name="rms_charger_select" text="Vyber stroj k zapojení."/>
-        <text name="rms_charger_no_vehicle" text="Žádný stroj k zapojení do 4 m. Musí patřit tvé farmě, stát a mít vypnutý motor."/>
+        <text name="rms_charger_no_vehicle" text="V dosahu kabelů dlouhých 3 m není žádná baterie. Stroj musí patřit tvé farmě, stát a mít vypnutý motor."/>
         <text name="rms_charger_idle" text="K dispozici"/>
         <text name="rms_charger_charging" text="Probíhá nabíjení"/>
         <text name="rms_charger_full" text="Baterie nabitá"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Vypni světla a příslušenství."/>
         <text name="rms_charger_error_unavailable" text="Stroj chybí nebo není podporován."/>
         <text name="rms_charger_error_access" text="Tento stroj patří jiné farmě."/>
-        <text name="rms_charger_error_distance" text="Přesuň nabíječku do vzdálenosti 4 m."/>
+        <text name="rms_charger_error_distance" text="Přisuň vozík k baterii: kabely měří 3 m."/>
         <text name="rms_charger_error_motor" text="Před připojením nabíječky vypni motor."/>
         <text name="rms_charger_error_moving" text="Stroj se ještě pohybuje."/>
         <text name="rms_charger_error_service" text="V dílně probíhá úkon."/>

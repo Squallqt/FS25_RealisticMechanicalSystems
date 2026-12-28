@@ -18,6 +18,7 @@
         <specs>
             <weight ignore="true" />
         </specs>
+        <storeIconRendering><settings cameraXRot="-14" cameraYRot="205"/></storeIconRendering>
     </storeData>
     <base>
         <typeDesc>$l10n_rms_charger_name</typeDesc>
@@ -25,7 +26,7 @@
         <sounds filename="objects/batteryCharger/sounds.xml" />
         <size width="0.653" length="0.51" height="0.955" />
         <components>
-            <component centerOfMass="0 -0.200000 -0.025267" solverIterationCount="10" mass="297.20" />
+            <component centerOfMass="0 -0.200000 -0.025267" solverIterationCount="10" mass="260" />
         </components>
         <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT" />
         <mapHotspot type="TOOL" />
@@ -36,19 +37,19 @@
             <wheelConfiguration name="$l10n_configuration_valueDefault" price="0" brand="TRELLEBORG" saveId="TRELLEBORG_DEFAULT">
                 <wheels autoRotateBackSpeed="2.1">
                     <wheel isLeft="true" hasTireTracks="false" hasParticles="false">
-                        <physics rotSpeed="1" restLoad="0.0949367" radius="0.0475" width="0.025" mass="0.0004" repr="wheelFrontLeftRot" driveNode="wheelFrontLeft" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
+                        <physics rotSpeed="1" restLoad="0.0949367" radius="0.0475" width="0.025" mass="0.01" repr="wheelFrontLeftRot" driveNode="wheelFrontLeft" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
                         <tire tireTrackAtlasIndex="4" />
                     </wheel>
                     <wheel isLeft="false" hasTireTracks="false" hasParticles="false">
-                        <physics rotSpeed="1" restLoad="0.0949367" radius="0.0475" width="0.025" mass="0.0004" repr="wheelFrontRightRot" driveNode="wheelFrontRight" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
+                        <physics rotSpeed="1" restLoad="0.0949367" radius="0.0475" width="0.025" mass="0.01" repr="wheelFrontRightRot" driveNode="wheelFrontRight" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
                         <tire tireTrackAtlasIndex="4" />
                     </wheel>
                     <wheel isLeft="true" hasTireTracks="false" hasParticles="false">
-                        <physics rotSpeed="0" restLoad="0.0949367" radius="0.106" width="0.035" mass="0.001" repr="wheelBackLeft" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
+                        <physics rotSpeed="0" restLoad="0.0949367" radius="0.106" width="0.035" mass="0.01" repr="wheelBackLeft" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
                         <tire tireTrackAtlasIndex="4" />
                     </wheel>
                     <wheel isLeft="false" hasTireTracks="false" hasParticles="false">
-                        <physics rotSpeed="0" restLoad="0.0949367" radius="0.106" width="0.035" mass="0.001" repr="wheelBackRight" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
+                        <physics rotSpeed="0" restLoad="0.0949367" radius="0.106" width="0.035" mass="0.01" repr="wheelBackRight" forcePointRatio="0.5" initialCompression="10" suspTravel="0.05" spring="13.2911392" damper="18.9873418" yOffset="0" />
                         <tire tireTrackAtlasIndex="4" />
                     </wheel>
                 </wheels>
@@ -180,7 +181,6 @@
         <i3dMapping id="cameraRaycastNode1" node="0&gt;0|0" />
         <i3dMapping id="cameraRaycastNode2" node="0&gt;0|1" />
         <i3dMapping id="chargerDisplay" node="0&gt;0|2" />
-        <i3dMapping id="case" node="0&gt;0|3|0|13" />
         <i3dMapping id="diagnosticPcRoot" node="0&gt;0|4" />
         <i3dMapping id="diagnosticScreenOff" node="0&gt;0|4|1|1" />
         <i3dMapping id="diagnosticScreenOn" node="0&gt;0|4|1|2" />
@@ -210,6 +210,12 @@
         <i3dMapping id="greaseGunPlayerTrigger" node="0&gt;12" />
         <i3dMapping id="jumperCablesHolder" node="0&gt;15" />
         <i3dMapping id="jumperCablesPlayerTrigger" node="0&gt;16" />
+        <i3dMapping id="diagnosticCoil" node="0&gt;0|4|3|1" />
+        <i3dMapping id="chargerOutletRed" node="0&gt;0|16" />
+        <i3dMapping id="storedLeadsLod1" node="0&gt;0|3|1|117" />
+        <i3dMapping id="storedLeads" node="0&gt;0|3|0|69" />
+        <i3dMapping id="diagnosticOutlet" node="0&gt;0|4|3|0|0" />
+        <i3dMapping id="chargerOutletBlack" node="0&gt;0|17" />
     </i3dMappings>
     <rmsBatteryCharger maxCurrent="150" display="chargerDisplay">
         <sounds>

@@ -6,6 +6,8 @@ RMS_Utils = {}
 -- what a thing lies on, the floor of a building included
 RMS_Utils.GROUND_MASK = CollisionFlag.TERRAIN + CollisionFlag.TERRAIN_DELTA + CollisionFlag.TERRAIN_DISPLACEMENT + CollisionFlag.STATIC_OBJECT
     + CollisionFlag.BUILDING + CollisionFlag.ROAD
+RMS_Utils.WALL_MASK = CollisionFlag.VEHICLE + CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING + CollisionFlag.DYNAMIC_OBJECT + CollisionFlag.TREE
+RMS_Utils.FLOOR = 0.7 -- how far up the direction out of a surface points for a cable to lie on it
 
 ---Returns 1 for a set flag, 0 for an unset one
 -- @param any value flag
@@ -982,6 +984,99 @@ function RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, isTurnedOn, side)
     return changed
 end
 
+local obstacleHit = {}
+
+---Tells whether a cable passes by a part of its machine or, on the ground, of a tool that machine holds under itself
+-- @param table machine machine
+-- @param table vehicle vehicle of the part
+-- @param float x place of the part x (world)
+-- @param float y place of the part y (world)
+-- @param float z place of the part z (world)
+-- @param boolean isOnGround true for a cable on the ground
+-- @return boolean isPassed true for a part it passes by
+function RMS_Utils.getIsPassed(machine, vehicle, x, y, z, isOnGround)
+    if vehicle == machine then
+        return true
+    end
+    if not isOnGround or vehicle.getAttacherVehicle == nil or vehicle:getAttacherVehicle() ~= machine then
+        return false
+    end
+    local size = machine.size
+    local across, _, along = worldToLocal(machine.rootNode, x, y, z)
+    return math.abs(across - size.widthOffset) < size.width / 2 and math.abs(along - size.lengthOffset) < size.length / 2
+end
+
+---
+function obstacleHit:onObstacleHit(object, x, y, z, distance, nx, ny, nz, subShapeIndex, shapeId)
+    local vehicle = g_currentMission.vehicleSystem:getVehicleByNodeId(object, shapeId)
+    if getHasTrigger(object) or vehicle ~= nil and (RMS_Utils.getIsPassed(self.firstVehicle, vehicle, x, y, z, self.isOnGround)
+            or self.secondVehicle ~= nil and RMS_Utils.getIsPassed(self.secondVehicle, vehicle, x, y, z, self.isOnGround))
+        or ny > RMS_Utils.FLOOR and getRigidBodyType(object) == RigidBodyType.STATIC then
+        return true
+    end
+    self.isMet = true
+    return false
+end
+
+---Tells whether nothing stands between two places in the way of a cable, the ground left aside
+-- @param float x1 first place x (world)
+-- @param float y1 first place y (world)
+-- @param float z1 first place z (world)
+-- @param float x2 second place x (world)
+-- @param float y2 second place y (world)
+-- @param float z2 second place z (world)
+-- @param table firstVehicle first machine left aside
+-- @param table? secondVehicle second machine left aside
+-- @param boolean isOnGround true for a cable on the ground, that passes under what these machines hold under themselves
+-- @return boolean isClear true with nothing between them
+function RMS_Utils.getIsClear(x1, y1, z1, x2, y2, z2, firstVehicle, secondVehicle, isOnGround)
+    local dx, dy, dz = x2 - x1, y2 - y1, z2 - z1
+    local distance = MathUtil.vector3Length(dx, dy, dz)
+    if distance < 0.001 then
+        return true
+    end
+    obstacleHit.firstVehicle, obstacleHit.secondVehicle, obstacleHit.isOnGround, obstacleHit.isMet = firstVehicle, secondVehicle, isOnGround, false
+    raycastAll(x1, y1, z1, dx / distance, dy / distance, dz / distance, distance, "onObstacleHit", obstacleHit, RMS_Utils.WALL_MASK)
+    return not obstacleHit.isMet
+end
+
+---Returns the distance where a ray enters the first box, the limit when it misses them
+-- @param entityId node node the boxes are given in
+-- @param table boxes min x y z, max x y z of each box
+-- @param float x origin x (world)
+-- @param float y origin y (world)
+-- @param float z origin z (world)
+-- @param float dx direction x (world)
+-- @param float dy direction y (world)
+-- @param float dz direction z (world)
+-- @param float limit farthest distance looked at
+-- @return float distance distance along the ray
+function RMS_Utils.getRayBoxesEntry(node, boxes, x, y, z, dx, dy, dz, limit)
+    local origin = { worldToLocal(node, x, y, z) }
+    local direction = { worldDirectionToLocal(node, dx, dy, dz) }
+    for _, box in ipairs(boxes) do
+        local near, far = 0, limit
+        for axis = 1, 3 do
+            local low, high = box[axis], box[axis + 3]
+            if math.abs(direction[axis]) < 1e-9 then
+                if origin[axis] < low or origin[axis] > high then
+                    far = -1
+                end
+            else
+                local t1, t2 = (low - origin[axis]) / direction[axis], (high - origin[axis]) / direction[axis]
+                near, far = math.max(near, math.min(t1, t2)), math.min(far, math.max(t1, t2))
+            end
+            if near > far then
+                break
+            end
+        end
+        if near <= far and near < limit then
+            limit = near
+        end
+    end
+    return limit
+end
+
 local machineHit = {}
 
 ---
@@ -1004,6 +1099,33 @@ function RMS_Utils.raycastMachine(node)
     local dirX, dirY, dirZ = localDirectionToWorld(node, 0, 0, -1)
     raycastAll(x, y, z, dirX, dirY, dirZ, RMS_Config.UPKEEP.REACH, "onRaycastHit", machineHit)
     return machineHit.vehicle, machineHit.distance
+end
+
+---Returns how far a place is from the eyes of a player, and how straight it looks at it
+-- @param table player player
+-- @param float x place x (world)
+-- @param float y place y (world)
+-- @param float z place z (world)
+-- @return float distance distance (m), math.huge while the player looks nowhere
+-- @return float ahead cosine of the angle between its look and the place
+function RMS_Utils.getLookDistance(player, x, y, z)
+    local eyeX, eyeY, eyeZ, dx, dy, dz = player.targeter:getLastLookRay()
+    if eyeX == nil then
+        return math.huge, -1
+    end
+    local distance = MathUtil.vector3Length(x - eyeX, y - eyeY, z - eyeZ)
+    return distance, ((x - eyeX) * dx + (y - eyeY) * dy + (z - eyeZ) * dz) / distance
+end
+
+---Deletes nodes put on a machine, gone already once it is sold
+-- @param table nodes nodes
+function RMS_Utils.deleteNodes(nodes)
+    for index, node in pairs(nodes) do
+        if entityExists(node) then
+            delete(node)
+        end
+        nodes[index] = nil
+    end
 end
 
 ---Tells whether the player of a connection is an admin
@@ -1413,12 +1535,69 @@ function RMS_Utils.insetCardBackground(card)
     background:setSize(frame.size[1] - 2 * insetX, frame.size[2] - 2 * insetY)
 end
 
+local awaitedStates = {} -- by tool, in the order they came
+
+---Tells whether a client has loaded a vehicle, down to its hull
+-- @param table vehicle vehicle
+-- @return boolean isLoaded true once it has
+local function getIsLoaded(vehicle)
+    return vehicle:getIsSynchronized() and RMS_BatteryPosts.getIsReady(vehicle)
+end
+
+---Tells whether a client has the vehicles of a state, or lost them for good
+-- @param table objectIds network ids of the vehicles, 0 for none
+-- @return boolean areLoaded true once none is still to come
+local function getAreLoaded(objectIds)
+    -- it knows all of them once it plays
+    if not g_currentMission.isMissionStarted then
+        return false
+    end
+    for _, objectId in ipairs(objectIds) do
+        local object = NetworkUtil.getObject(objectId)
+        if object ~= nil and not getIsLoaded(object) then
+            return false
+        end
+    end
+    return true
+end
+
+---Gives a tool a state after those that came before, on a client once it has loaded the vehicles in it
+-- @param table? tool tool, nil for one this game does not have
+-- @param table objectIds network ids of the vehicles, 0 for none
+-- @param function apply gives it the state
+function RMS_Utils.applyOnceLoaded(tool, objectIds, apply)
+    if tool == nil then
+        return
+    elseif tool.isServer or tool:getIsSynchronized() and awaitedStates[tool] == nil and getAreLoaded(objectIds) then
+        apply()
+        return
+    end
+    awaitedStates[tool] = awaitedStates[tool] or {}
+    table.insert(awaitedStates[tool], { objectIds = objectIds, apply = apply })
+end
+
+---Gives the tools of a client the states whose vehicles have come since
+function RMS_Utils.applyAwaitedStates()
+    for tool, states in pairs(awaitedStates) do
+        while states[1] ~= nil and (tool.isDeleted or getAreLoaded(states[1].objectIds)) do
+            local state = table.remove(states, 1)
+            if not tool.isDeleted then
+                state.apply()
+            end
+        end
+        if states[1] == nil then
+            awaitedStates[tool] = nil
+        end
+    end
+end
+
 ---Returns the machine a tool is connected to, server or client
 -- @param table spec specialization of the tool
--- @return table? object machine connected
+-- @return table? object machine connected, nil while a client still loads it
 function RMS_Utils.getConnectedObject(spec)
     if spec.targetObjectId ~= nil then
-        return NetworkUtil.getObject(spec.targetObjectId)
+        local object = NetworkUtil.getObject(spec.targetObjectId)
+        return object ~= nil and getIsLoaded(object) and object or nil
     end
     return spec.target
 end

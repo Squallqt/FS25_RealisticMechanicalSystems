@@ -179,10 +179,10 @@ local function getMachines(tool)
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         local spec = vehicle.spec_RealisticMechanicalSystems
         if spec ~= nil and not spec.isUntracked and vehicle:getOwnerFarmId() == tool:getOwnerFarmId() then
-            local distance = RMS_BatteryCharger.getDistanceToMachine(tool, vehicle)
-            if distance <= RMS_BatteryCharger.MAX_DISTANCE then
-                local reason = vehicle == target and "plugged" or RMS_DiagnosticTool.validate(tool, vehicle)
-                if reason ~= "unavailable" and reason ~= "access" and reason ~= "distance" then
+            local distance = RMS_DiagnosticTool.getCableLength(tool, vehicle)
+            if distance <= RMS_Hose.KINDS.DIAGNOSTIC.length then
+                local reason = vehicle == target and "plugged" or RMS_DiagnosticTool.validate(tool, vehicle, true)
+                if reason ~= "unavailable" and reason ~= "access" then
                     table.insert(machines, { vehicle = vehicle, distance = distance, reason = reason, category = getCategory(vehicle),
                         brand = getBrandTitle(vehicle) })
                 end
@@ -659,7 +659,7 @@ function RMS_DiagnosticScreen:refreshBrowserPage(machines)
         self.modelList:reloadData()
     end
     self:setHeader(string.format(g_i18n:getText("rms_diagnostic_model_hint"), #models, total),
-        string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_BatteryCharger.MAX_DISTANCE, 0) .. " m"))
+        string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_Hose.KINDS.DIAGNOSTIC.length, 1) .. " m"))
 end
 
 ---Writes the system selection: the controllers of the browsed machine
@@ -688,7 +688,7 @@ function RMS_DiagnosticScreen:refreshSystemsPage(target)
         self.typeList:setSelectedItem(1, self.systemsType, false, true)
     end
     local value = target == vehicle and getVoltageText(target)
-        or string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_BatteryCharger.MAX_DISTANCE, 0) .. " m")
+        or string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_Hose.KINDS.DIAGNOSTIC.length, 1) .. " m")
     self:setHeader(string.format(g_i18n:getText("rms_diagnostic_system_hint"), #self.systems, #self.foundControllers), value)
 end
 
@@ -718,7 +718,7 @@ function RMS_DiagnosticScreen:refreshSpecialPage(target)
     end
     self.actionConnectButton:setDisabled(self:getSelectedSystem() == nil)
     local value = target == vehicle and getVoltageText(target)
-        or string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_BatteryCharger.MAX_DISTANCE, 0) .. " m")
+        or string.format(g_i18n:getText("rms_diagnostic_reach"), g_i18n:formatNumber(RMS_Hose.KINDS.DIAGNOSTIC.length, 1) .. " m")
     self:setHeader(string.format(g_i18n:getText("rms_diagnostic_special_hint"), #rows, #self.specialFunctions), value)
 end
 

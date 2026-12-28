@@ -16,7 +16,8 @@ end
 -- @param table? sample sample loaded under the root of the world, a hidden node keeping it silent
 -- @param entityId node node, the last place kept once it is deleted
 function RMS_SoundManager.playSampleAt(sample, node)
-    if sample == nil then
+    -- a dedicated server has no sound node
+    if sample == nil or sample.soundNode == nil then
         return
     end
     if entityExists(node) then
@@ -169,7 +170,10 @@ source(g_currentModDirectory .. "scripts/RMS_TyreLook.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreWorkshop.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyrePanel.lua")
 source(g_currentModDirectory .. "scripts/RMS_TyreAim.lua")
-source(g_currentModDirectory .. "scripts/RMS_AirHose.lua")
+source(g_currentModDirectory .. "scripts/RMS_Hose.lua")
+source(g_currentModDirectory .. "scripts/RMS_HoseWay.lua")
+source(g_currentModDirectory .. "scripts/RMS_BatteryPosts.lua")
+source(g_currentModDirectory .. "scripts/RMS_TrolleyCables.lua")
 source(g_currentModDirectory .. "scripts/RMS_AirLine.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_BatteryChargerAimData.lua")
 source(g_currentModDirectory .. "scripts/objects/RMS_FaultMemory.lua")
@@ -1187,6 +1191,7 @@ end
 
 ---
 function RMS_Main:update(dt)
+    RMS_Utils.applyAwaitedStates()
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         local spec = vehicle.spec_RealisticMechanicalSystems
         if spec ~= nil and not spec.isUntracked and vehicle.isActive ~= true then

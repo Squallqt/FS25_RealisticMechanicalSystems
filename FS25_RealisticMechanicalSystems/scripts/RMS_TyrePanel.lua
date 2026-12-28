@@ -34,7 +34,7 @@ local CARD_LAYOUTS = {
     [3] = { step = 96, height = 88, name = 3, tyre = 22, sides = 41, sidesHeight = 42,
         lug = 44, text = 54, side = { 10, 11 }, lines = { 25, 40 }, figure = 15, unit = 10, after = 11 }
 } -- px
-local LOOKED_AT = { width = 340, lowWidth = 290, name = 22, step = 15, band = 44, bandHeight = 44, lug = 49, gauge = 28, figure = 25, unit = 13,
+local LOOKED_AT = { width = 340, lowWidth = 290, name = 22, step = 15, band = 44, bandHeight = 44, lug = 49, gauge = 26, figure = 25, unit = 13,
     sentence = 12.5 } -- px
 local STILL = 2 -- px, move of a wheel on the screen its card does not follow
 local OFF_HALVES = 0.1 -- px the card stands off a whole pixel, for none of its parts to fall halfway between two
@@ -694,7 +694,7 @@ function RMS_TyrePanel.drawLookedAt(reading, left, right, bottom, top)
         drawRect(textX + lugRoom - 2 * px, bandY + 2 * py, px, (form.bandHeight - 4) * py, STEEL)
         writeValue(airX, cardTop - figureLine * py, form.figure, air.text, air.unit, getFigureColor(reading, true), false, form.unit)
         write(airX, stateLine, form.sentence, air.name, getLevelColor(air.level), true, false, lugRoom - (2 * radius + 9) * px)
-        drawGauge(textX + room - radius * px, cardTop - (bandEnd + 2 - radius) * py, radius, reading)
+        drawGauge(textX + room - radius * px, bandY + form.bandHeight * py / 2, radius, reading)
         local rightText = air.fieldText ~= nil and air.roadText .. "  ·  " .. air.fieldText or air.roadText
         write(textX, bandEnd, 12, rightText, LABEL, false, false, room - (2 * radius + 8) * px)
     end

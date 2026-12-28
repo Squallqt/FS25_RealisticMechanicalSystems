@@ -13,6 +13,7 @@
         <brand>MACNAUGHT</brand>
         <species>HANDTOOL</species>
         <category>rmsMaintenance</category>
+        <storeIconRendering><settings zoomFactor="0.85"/></storeIconRendering>
     </storeData>
 
     <base>

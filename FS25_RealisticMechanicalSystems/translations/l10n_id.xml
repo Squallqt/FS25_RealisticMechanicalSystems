@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Kabel starter"/>
         <text name="rms_cables_connect" text="Hubungkan kabel"/>
         <text name="rms_cables_disconnect" text="Lepas kabel"/>
-        <text name="rms_cables_auto_disconnected" text="Sebuah mesin bergeser: kabelnya terlepas"/>
+        <text name="rms_cables_auto_disconnected" text="Kabelnya terlepas"/>
         <text name="rms_cables_connected" text="Penjepit terpasang pada %s"/>
         <text name="rms_cables_impossible_to_connect" text="Mesin ini tidak bisa menerima kabel"/>
         <text name="rms_cables_is_too_far" text="Kabel terlalu pendek antara %s dan %s"/>
+        <text name="rms_cables_battery_too_far" text="Mendekatlah ke baterai: panjang kabel 6,1 m."/>
         <text name="rms_cables_reach" text="Kabel starter: sisa %.1f m"/>
         <text name="rms_cables_electric_donor" text="Kendaraan listrik tidak bisa menyalakan mesin pembakaran"/>
         <text name="rms_cables_voltage_mismatch" text="Kendaraan 12 V tidak disambungkan ke kendaraan 24 V"/>
         <text name="rms_cables_both_already_connected" text="Kabel sudah menghubungkan %s dan %s"/>
         <text name="rms_cables_disconnected" text="Penjepit dilepas dari %s"/>
+        <text name="rms_battery_side_left" text="Baterai berada di sisi kiri mesin ini."/>
+        <text name="rms_battery_side_right" text="Baterai berada di sisi kanan mesin ini."/>
+        <text name="rms_battery_side_front" text="Baterai berada di bagian depan mesin ini."/>
+        <text name="rms_battery_side_rear" text="Baterai berada di bagian belakang mesin ini."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Wadah Fluida"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Oli mesin, untuk semua mesin, termasuk yang memakai AdBlue dan filter partikulat"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Perpanjang lisensi (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lisensi kedaluwarsa: informasi teknis kode ini tidak lagi tersedia. Perpanjang lisensi untuk mendapatkannya kembali."/>
         <text name="rms_diagnostic_reach" text="Jangkauan: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Tidak ada mesin pertanian dalam jarak 4 m dari troli"/>
+        <text name="rms_diagnostic_no_machine" text="Tidak ada mesin pertanian dalam jangkauan kabel 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Siap Dihubungkan"/>
         <text name="rms_diagnostic_state_plugged" text="Alat Terhubung"/>
         <text name="rms_diagnostic_state_moving" text="Sedang bergerak: hentikan mesin untuk menghubungkannya"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Komponen belum teridentifikasi: tidak ada kode yang menunjukkan penyebab lampu ini menyala. Untuk mengidentifikasinya: inspeksi di bengkel."/>
         <text name="rms_diagnostic_uncoded" text="Lampu peringatan menyala tanpa kode tersimpan."/>
         <text name="rms_diagnostic_uncoded_title" text="Lampu Tanpa Kode"/>
-        <text name="rms_diagnostic_error_distance" text="Dekatkan troli hingga kurang dari 4 m dari mesin."/>
+        <text name="rms_diagnostic_error_distance" text="Dekatkan troli ke kabin: panjang kabel PC 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Mesin ini tidak memiliki unit kontrol untuk dibaca."/>
         <text name="rms_diagnostic_error_busy" text="Alat dari troli lain sudah terhubung ke mesin ini."/>
         <text name="rms_diagnostic_error_unplugged" text="Kabel tidak lagi terhubung ke mesin ini."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Hubungkan pengisi daya"/>
         <text name="rms_charger_disconnect" text="Lepaskan pengisi"/>
         <text name="rms_charger_select" text="Pilih kendaraan yang akan disambungkan."/>
-        <text name="rms_charger_no_vehicle" text="Tidak ada kendaraan untuk disambungkan dalam jarak 4 m. Kendaraan harus milik pertanianmu, berhenti, dan mesinnya mati."/>
+        <text name="rms_charger_no_vehicle" text="Tidak ada baterai dalam jangkauan kabel 3 m. Kendaraan harus milik pertanianmu, berhenti, dan mesinnya mati."/>
         <text name="rms_charger_idle" text="Tersedia"/>
         <text name="rms_charger_charging" text="Sedang mengisi"/>
         <text name="rms_charger_full" text="Baterai terisi"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Matikan lampu dan aksesori."/>
         <text name="rms_charger_error_unavailable" text="Kendaraan tidak ada atau tidak didukung."/>
         <text name="rms_charger_error_access" text="Kendaraan ini milik pertanian lain."/>
-        <text name="rms_charger_error_distance" text="Dekatkan pengisi hingga berjarak kurang dari 4 m."/>
+        <text name="rms_charger_error_distance" text="Dekatkan troli ke baterai: panjang kabel 3 m."/>
         <text name="rms_charger_error_motor" text="Matikan mesin sebelum menghubungkan pengisi."/>
         <text name="rms_charger_error_moving" text="Kendaraan masih bergerak."/>
         <text name="rms_charger_error_service" text="Prosedur bengkel sedang berlangsung."/>

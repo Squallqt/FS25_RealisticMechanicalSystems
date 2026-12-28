@@ -955,7 +955,6 @@ RMS_Config = {
             TRACTOR_FLOW = 240,
             COMPRESSOR_FLOW = 480,
             INFLATOR_LIMIT = 3.5,
-            HOSE_LENGTH = 10,
             TANK = { volume = 200, low = 8, high = 10, flow = 310 },
             CHECK_MINUTES = 1
         },
@@ -985,7 +984,6 @@ RMS_Config = {
         SPARK_PLUG_HOURS = 900,
         WALK_AROUND_MS = 5000,
         REACH = 5.0,
-        JUMPER_CABLE_LENGTH = 5,
     },
 
     GREASING = {

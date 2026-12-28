@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Starthilfekabel"/>
         <text name="rms_cables_connect" text="Kabel anschließen"/>
         <text name="rms_cables_disconnect" text="Kabel abklemmen"/>
-        <text name="rms_cables_auto_disconnected" text="Eine Maschine hat sich bewegt: Die Kabel sind abgegangen"/>
+        <text name="rms_cables_auto_disconnected" text="Die Kabel sind abgegangen"/>
         <text name="rms_cables_connected" text="Klemmen sitzen an %s"/>
         <text name="rms_cables_impossible_to_connect" text="Diese Maschine kann die Kabel nicht aufnehmen"/>
         <text name="rms_cables_is_too_far" text="Kabel zu kurz zwischen %s und %s"/>
+        <text name="rms_cables_battery_too_far" text="Gehe näher an die Batterie: Die Kabel sind 6,1 m lang."/>
         <text name="rms_cables_reach" text="Starthilfekabel: noch %.1f m"/>
         <text name="rms_cables_electric_donor" text="Eine Elektromaschine kann einem Verbrennungsmotor keine Starthilfe geben"/>
         <text name="rms_cables_voltage_mismatch" text="Eine 12-V-Maschine lässt sich nicht mit einer 24-V-Maschine verbinden"/>
         <text name="rms_cables_both_already_connected" text="Die Kabel verbinden schon %s und %s"/>
         <text name="rms_cables_disconnected" text="Klemmen abgenommen von %s"/>
+        <text name="rms_battery_side_left" text="Die Batterie sitzt auf der linken Seite dieser Maschine."/>
+        <text name="rms_battery_side_right" text="Die Batterie sitzt auf der rechten Seite dieser Maschine."/>
+        <text name="rms_battery_side_front" text="Die Batterie sitzt vorne an dieser Maschine."/>
+        <text name="rms_battery_side_rear" text="Die Batterie sitzt hinten an dieser Maschine."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Flüssigkeitskanister"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motoröl, für alle Maschinen, auch mit AdBlue und Partikelfilter"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Lizenz verlängern (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Lizenz abgelaufen: Die technischen Informationen zu diesem Code sind nicht mehr verfügbar. Verlängere die Lizenz, um sie wieder zu erhalten."/>
         <text name="rms_diagnostic_reach" text="Reichweite: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Keine Maschine des Hofs im Umkreis von 4 m um den Wagen"/>
+        <text name="rms_diagnostic_no_machine" text="Keine Maschine des Hofs in Reichweite des 2,5 m langen Kabels"/>
         <text name="rms_diagnostic_state_ok" text="Bereit zum Anschließen"/>
         <text name="rms_diagnostic_state_plugged" text="Diagnosegerät angeschlossen"/>
         <text name="rms_diagnostic_state_moving" text="In Bewegung: Halte die Maschine an, um sie anzuschließen"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Teil nicht identifiziert: Kein Code sagt, woher diese Leuchte kommt. Zum Identifizieren: Inspektion in der Werkstatt."/>
         <text name="rms_diagnostic_uncoded" text="Warnleuchte an, ohne gespeicherten Code."/>
         <text name="rms_diagnostic_uncoded_title" text="Leuchte ohne Code"/>
-        <text name="rms_diagnostic_error_distance" text="Stelle den Wagen höchstens 4 m von der Maschine entfernt auf."/>
+        <text name="rms_diagnostic_error_distance" text="Stelle den Wagen näher an die Kabine: Das Kabel des PCs ist 2,5 m lang."/>
         <text name="rms_diagnostic_error_electronics" text="Diese Maschine hat kein Steuergerät zum Auslesen."/>
         <text name="rms_diagnostic_error_busy" text="An dieser Maschine ist bereits das Diagnosegerät eines anderen Wagens angeschlossen."/>
         <text name="rms_diagnostic_error_unplugged" text="Das Kabel ist nicht mehr an diese Maschine angeschlossen."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Ladegerät anschließen"/>
         <text name="rms_charger_disconnect" text="Ladegerät abklemmen"/>
         <text name="rms_charger_select" text="Wähle die Maschine, die angeschlossen werden soll."/>
-        <text name="rms_charger_no_vehicle" text="Keine Maschine zum Anschließen im Umkreis von 4 m. Sie muss deinem Hof gehören und mit abgestelltem Motor stehen."/>
+        <text name="rms_charger_no_vehicle" text="Keine Batterie in Reichweite der 3 m langen Kabel. Die Maschine muss deinem Hof gehören und mit abgestelltem Motor stehen."/>
         <text name="rms_charger_idle" text="Verfügbar"/>
         <text name="rms_charger_charging" text="Ladevorgang läuft"/>
         <text name="rms_charger_full" text="Batterie geladen"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Licht und Zubehör ausschalten."/>
         <text name="rms_charger_error_unavailable" text="Maschine fehlt oder wird nicht unterstützt."/>
         <text name="rms_charger_error_access" text="Diese Maschine gehört einem anderen Hof."/>
-        <text name="rms_charger_error_distance" text="Stelle das Ladegerät höchstens 4 m entfernt auf."/>
+        <text name="rms_charger_error_distance" text="Stelle den Wagen näher an die Batterie: Die Kabel sind 3 m lang."/>
         <text name="rms_charger_error_motor" text="Stelle vor dem Anschließen den Motor ab."/>
         <text name="rms_charger_error_moving" text="Die Maschine bewegt sich noch."/>
         <text name="rms_charger_error_service" text="Ein Werkstattvorgang läuft."/>

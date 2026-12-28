@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Cabos de arranque"/>
         <text name="rms_cables_connect" text="Ligar os cabos"/>
         <text name="rms_cables_disconnect" text="Desligar os cabos"/>
-        <text name="rms_cables_auto_disconnected" text="Uma máquina mexeu-se: os cabos soltaram-se"/>
+        <text name="rms_cables_auto_disconnected" text="Os cabos soltaram-se"/>
         <text name="rms_cables_connected" text="Pinças presas em %s"/>
         <text name="rms_cables_impossible_to_connect" text="Esta máquina não aceita os cabos"/>
         <text name="rms_cables_is_too_far" text="Cabos demasiado curtos entre %s e %s"/>
+        <text name="rms_cables_battery_too_far" text="Aproxima-te da bateria: os cabos medem 6,1 m."/>
         <text name="rms_cables_reach" text="Cabos de arranque: restam %.1f m"/>
         <text name="rms_cables_electric_donor" text="Uma máquina elétrica não pode pôr a trabalhar um motor de combustão"/>
         <text name="rms_cables_voltage_mismatch" text="Uma máquina de 12 V não se liga a uma máquina de 24 V"/>
         <text name="rms_cables_both_already_connected" text="Os cabos já ligam %s e %s"/>
         <text name="rms_cables_disconnected" text="Pinças retiradas de %s"/>
+        <text name="rms_battery_side_left" text="A bateria fica do lado esquerdo desta máquina."/>
+        <text name="rms_battery_side_right" text="A bateria fica do lado direito desta máquina."/>
+        <text name="rms_battery_side_front" text="A bateria fica na frente desta máquina."/>
+        <text name="rms_battery_side_rear" text="A bateria fica na traseira desta máquina."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Bidão de fluido"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Óleo de motor, para todas as máquinas, incluindo com AdBlue e filtro de partículas"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Renovar a licença (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licença expirada: as informações técnicas deste código já não estão disponíveis. Renova a licença para as recuperares."/>
         <text name="rms_diagnostic_reach" text="Alcance: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Nenhuma máquina da quinta a menos de 4 m do carrinho"/>
+        <text name="rms_diagnostic_no_machine" text="Nenhuma máquina da quinta ao alcance do cabo de 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Pronta a ligar"/>
         <text name="rms_diagnostic_state_plugged" text="Equipamento ligado"/>
         <text name="rms_diagnostic_state_moving" text="Em movimento: para a máquina para a ligares"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Peça não identificada: nenhum código diz de onde vem esta luz. Para a identificar: inspeção na oficina."/>
         <text name="rms_diagnostic_uncoded" text="Luz de aviso acesa sem código registado."/>
         <text name="rms_diagnostic_uncoded_title" text="Luz sem código"/>
-        <text name="rms_diagnostic_error_distance" text="Aproxima o carrinho a menos de 4 m da máquina."/>
+        <text name="rms_diagnostic_error_distance" text="Aproxima o carrinho da cabina: o cabo do PC mede 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Esta máquina não tem unidade de controlo para ler."/>
         <text name="rms_diagnostic_error_busy" text="O equipamento de outro carrinho já está ligado a esta máquina."/>
         <text name="rms_diagnostic_error_unplugged" text="O cabo já não está ligado a esta máquina."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Conectar o carregador"/>
         <text name="rms_charger_disconnect" text="Desligar o carregador"/>
         <text name="rms_charger_select" text="Escolhe a máquina a ligar."/>
-        <text name="rms_charger_no_vehicle" text="Nenhuma máquina para ligar a menos de 4 m. Tem de ser da tua quinta, estar parada e com o motor desligado."/>
+        <text name="rms_charger_no_vehicle" text="Nenhuma bateria ao alcance dos cabos de 3 m. A máquina tem de ser da tua quinta, estar parada e com o motor desligado."/>
         <text name="rms_charger_idle" text="Disponível"/>
         <text name="rms_charger_charging" text="Carregamento em curso"/>
         <text name="rms_charger_full" text="Bateria carregada"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Desliga as luzes e os acessórios."/>
         <text name="rms_charger_error_unavailable" text="Máquina ausente ou não suportada."/>
         <text name="rms_charger_error_access" text="Esta máquina pertence a outra quinta."/>
-        <text name="rms_charger_error_distance" text="Aproxima o carregador a menos de 4 m."/>
+        <text name="rms_charger_error_distance" text="Aproxima o carrinho da bateria: os cabos medem 3 m."/>
         <text name="rms_charger_error_motor" text="Desliga o motor antes de ligar o carregador."/>
         <text name="rms_charger_error_moving" text="A máquina ainda se mexe."/>
         <text name="rms_charger_error_service" text="Está em curso uma intervenção na oficina."/>

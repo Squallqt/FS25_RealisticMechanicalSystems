@@ -13,6 +13,7 @@
         <brand>NONE</brand>
         <species>HANDTOOL</species>
         <category>rmsMaintenance</category>
+        <storeIconRendering><settings cameraXRot="-50" cameraYRot="20" zoomFactor="0.85"/></storeIconRendering>
     </storeData>
 
     <base>
@@ -32,8 +33,14 @@
         <i3dMapping id="heldGraphics" node="0>0"/>
         <i3dMapping id="storedGraphics" node="0>3"/>
         <i3dMapping id="firstClamps" node="0>0|0"/>
+        <i3dMapping id="firstCoil" node="0>0|0|1"/>
         <i3dMapping id="leftHandNode" node="0>0|0|2"/>
+        <i3dMapping id="firstRedEnd" node="0>0|0|3"/>
+        <i3dMapping id="firstBlackEnd" node="0>0|0|4"/>
         <i3dMapping id="secondClamps" node="0>0|1"/>
+        <i3dMapping id="secondCoil" node="0>0|1|1"/>
+        <i3dMapping id="secondRedEnd" node="0>0|1|2"/>
+        <i3dMapping id="secondBlackEnd" node="0>0|1|3"/>
         <i3dMapping id="handNode" node="0>1"/>
         <i3dMapping id="firstPersonNode" node="0>2"/>
         <i3dMapping id="raycastNode" node="0>1|0"/>

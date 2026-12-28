@@ -137,7 +137,9 @@
               <Shape name="firstCablesCablesLOD2_cableRed" shapeId="21" clipDistance="60" nodeId="86" castsShadows="true" receiveShadows="true" materialIds="2" />
             </TransformGroup>
           </TransformGroup>
-          <TransformGroup name="leftHandNode" translation="-0.019957 0.113 -0.0350295" rotation="-157.798996 4.761 -85.330002" nodeId="87" />
+          <TransformGroup name="leftHandNode" translation="-0.012858 0.112927 0.017757" rotation="-166.177085 14.458249 -94.2143" nodeId="87" />
+          <TransformGroup name="firstRedEnd" translation="-0.0499 0.015 0.0735" rotation="0 -3 0" nodeId="160" />
+          <TransformGroup name="firstBlackEnd" translation="-0.0028 -0.015 0.068" rotation="0 4 0" nodeId="161" />
         </TransformGroup>
         <TransformGroup name="secondCables" translation="0.14 0 0" nodeId="88">
           <TransformGroup name="rightClampAssembly" lodDistance="0 4 12" nodeId="89">
@@ -182,13 +184,15 @@
               <Shape name="secondCablesCablesLOD2_surgeCase" translation="0 -0.166535 0.164" shapeId="43" clipDistance="60" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="6" />
             </TransformGroup>
           </TransformGroup>
+          <TransformGroup name="secondRedEnd" translation="-0.0499 0.015 0.0735" rotation="0 -3 0" nodeId="162" />
+          <TransformGroup name="secondBlackEnd" translation="-0.0028 -0.015 0.068" rotation="0 4 0" nodeId="163" />
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="handNode" translation="0.159957 0.113 -0.0350295" rotation="22.201004 -4.761 85.330002" nodeId="123">
-        <TransformGroup name="raycastNode" translation="-0.126778939 -0.025692867 -0.130927374" rotation="-6.63667278 -21.7369588 -84.9890239" nodeId="124" />
+      <TransformGroup name="handNode" translation="0.176703 0.111781 0.00733" rotation="24.886132 -11.922866 86.980304" nodeId="123">
+        <TransformGroup name="raycastNode" translation="-0.149766 -0.02402 -0.160582" rotation="-13.269768 -24.227404 -86.759864" nodeId="124" />
       </TransformGroup>
       <TransformGroup name="firstPersonNode" translation="0 0.224 0.5999705" rotation="180 -0 180" nodeId="125" />
-    <TransformGroup name="storedGraphics" lodDistance="0 4 12" nodeId="126" visibility="false">
+    <TransformGroup name="storedGraphics" lodDistance="0 4 12" nodeId="126">
       <TransformGroup name="storedLOD0" nodeId="127">
         <Shape name="storedLOD0_brassTeeth" shapeId="44" clipDistance="60" nodeId="128" castsShadows="false" receiveShadows="false" materialIds="3" />
         <Shape name="storedLOD0_cableBlack" shapeId="45" clipDistance="60" nodeId="129" castsShadows="false" receiveShadows="false" materialIds="1" />

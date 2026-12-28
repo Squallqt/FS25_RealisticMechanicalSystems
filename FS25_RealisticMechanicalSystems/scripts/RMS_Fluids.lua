@@ -125,64 +125,76 @@ RMS_Fluids.COMMON_SUMP_TEXT_KEY = "rms_fluid_circuit_transmissionHydraulic"
 RMS_Fluids.PRODUCTS = {
     MOTOREX_FARMER_PRO_10W40 = {
         brand = "MOTOREX", name = "Farmer Pro SAE 10W/40", grade = "10W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 47, [20] = 123, [200] = 1076 },
         isLowAsh = true,
         compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_FARMER_UNI_15W40 = {
         brand = "MOTOREX", name = "Farmer UNI SAE 15W/40", grade = "15W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 37, [20] = 96, [200] = 836 },
         compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_FARMER_POLY_604 = {
         brand = "MOTOREX", name = "Farmer Poly 604",
+        hoseColor = { 0.9, 0.56, 0.055 },
         storePrices = { [5] = 50, [20] = 133, [200] = 902 },
         compatibleCircuits = { gearboxOil = true, hydraulicOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_COOLANT_M30_RTU = {
         brand = "MOTOREX", name = "Coolant M3.0 Ready To Use",
+        hoseColor = { 0.85, 0.22, 0.32 },
         storePrices = { [5] = 29, [20] = 91, [200] = 794 },
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 200 }
     },
     MOTUL_AGRI_TEKNO_15W40 = {
         brand = "MOTUL", name = "AGRI TEKNO 15W-40", grade = "15W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 29, [20] = 91, [208] = 827 },
         compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_AGRI_TEKNO_LA_10W40 = {
         brand = "MOTUL", name = "AGRI TEKNO LA 10W-40", grade = "10W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 43, [20] = 134, [208] = 1217 },
         isLowAsh = true,
         compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_TRH_97 = {
         brand = "MOTUL", name = "TRH 97",
+        hoseColor = { 0.9, 0.56, 0.055 },
         storePrices = { [5] = 31, [20] = 114, [208] = 888 },
         compatibleCircuits = { gearboxOil = true, hydraulicOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_AUTO_COOL_EXPERT_37C = {
         brand = "MOTUL", name = "AUTO COOL EXPERT -37°C",
+        hoseColor = { 0.05, 0.42, 0.4 },
         storePrices = { [5] = 16, [20] = 74, [208] = 788 },
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 208 }
     },
     FUCHS_AGRIFARM_MOT_XLA_10W40 = {
         brand = "FUCHS", name = "Agrifarm MOT X-LA 10W40", grade = "10W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 35, [20] = 109, [205] = 973 },
         isLowAsh = true,
         compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_AGRIFARM_MOT_15W40 = {
         brand = "FUCHS", name = "Agrifarm MOT 15W-40", grade = "15W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 25, [20] = 95, [205] = 834 },
         compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_AGRIFARM_UTTO_MP = {
         brand = "FUCHS", name = "Agrifarm UTTO MP",
+        hoseColor = { 0.9, 0.56, 0.055 },
         storePrices = { [5] = 30, [20] = 95, [205] = 883 },
         compatibleCircuits = { gearboxOil = true, hydraulicOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_FRICOFIN_LD50 = {
         brand = "FUCHS", name = "Fricofin LD50",
+        hoseColor = { 0.95, 0.34, 0.05 },
         storePrices = { [5] = 22, [20] = 69, [205] = 601 },
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 205 }
     },

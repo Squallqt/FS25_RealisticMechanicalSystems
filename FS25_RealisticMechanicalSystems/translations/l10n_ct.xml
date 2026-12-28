@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="跨接電線"/>
         <text name="rms_cables_connect" text="連接電線"/>
         <text name="rms_cables_disconnect" text="斷開電線"/>
-        <text name="rms_cables_auto_disconnected" text="有一台機器移動了：電線已經掉下"/>
+        <text name="rms_cables_auto_disconnected" text="電線已經掉下"/>
         <text name="rms_cables_connected" text="夾子已夾在%s"/>
         <text name="rms_cables_impossible_to_connect" text="這台機器不能連接電線"/>
         <text name="rms_cables_is_too_far" text="%s和%s之間電線太短"/>
+        <text name="rms_cables_battery_too_far" text="靠近電池：電線長6.1 m。"/>
         <text name="rms_cables_reach" text="跨接電線還剩%.1f公尺"/>
         <text name="rms_cables_electric_donor" text="電動機器無法啟動內燃發動機"/>
         <text name="rms_cables_voltage_mismatch" text="12 V機器不能連接24 V機器"/>
         <text name="rms_cables_both_already_connected" text="電線已經連著%s和%s"/>
         <text name="rms_cables_disconnected" text="夾子已從%s取下"/>
+        <text name="rms_battery_side_left" text="這台機器的電池在左側。"/>
+        <text name="rms_battery_side_right" text="這台機器的電池在右側。"/>
+        <text name="rms_battery_side_front" text="這台機器的電池在前部。"/>
+        <text name="rms_battery_side_rear" text="這台機器的電池在後部。"/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="油液容器"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="發動機機油，適用於所有機械，包括帶 AdBlue 和微粒過濾器的機械"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="續期授權（%s）"/>
         <text name="rms_diagnostic_note_no_licence" text="授權已過期：此代碼的技術資訊已不可用。續期授權即可恢復。"/>
         <text name="rms_diagnostic_reach" text="連接範圍：%s"/>
-        <text name="rms_diagnostic_no_machine" text="推車4 m範圍內沒有本農場的機器"/>
+        <text name="rms_diagnostic_no_machine" text="2.5 m長的電線接不到本農場的機器"/>
         <text name="rms_diagnostic_state_ok" text="可以連接"/>
         <text name="rms_diagnostic_state_plugged" text="檢測設備已連接"/>
         <text name="rms_diagnostic_state_moving" text="正在移動：停下機器後才能連接"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="部件未確定：沒有故障碼說明此警告燈為何亮起。如需確定：請在維修廠檢查。"/>
         <text name="rms_diagnostic_uncoded" text="警告燈亮起但未記錄故障碼。"/>
         <text name="rms_diagnostic_uncoded_title" text="無故障碼的警告燈"/>
-        <text name="rms_diagnostic_error_distance" text="將推車移至機器4 m範圍內。"/>
+        <text name="rms_diagnostic_error_distance" text="將推車移近駕駛室：電腦電線長2.5 m。"/>
         <text name="rms_diagnostic_error_electronics" text="這台機器沒有可讀取的控制單元。"/>
         <text name="rms_diagnostic_error_busy" text="這台機器已連接另一輛推車的檢測設備。"/>
         <text name="rms_diagnostic_error_unplugged" text="連接線已不再接到此機器。"/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="連接充電器"/>
         <text name="rms_charger_disconnect" text="斷開充電器"/>
         <text name="rms_charger_select" text="請選擇要連接的機器。"/>
-        <text name="rms_charger_no_vehicle" text="4 m範圍內沒有可連接的機器。機器必須屬於自己的農場，處於停止狀態並關閉發動機。"/>
+        <text name="rms_charger_no_vehicle" text="3 m長的電線接不到任何電池。機器必須屬於自己的農場，處於停止狀態並關閉發動機。"/>
         <text name="rms_charger_idle" text="可用"/>
         <text name="rms_charger_charging" text="正在充電"/>
         <text name="rms_charger_full" text="電池已充滿"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="關閉燈光和配件。"/>
         <text name="rms_charger_error_unavailable" text="機器不存在或不受支持。"/>
         <text name="rms_charger_error_access" text="此機器屬於另一個農場。"/>
-        <text name="rms_charger_error_distance" text="將充電器移至4 m範圍內。"/>
+        <text name="rms_charger_error_distance" text="將推車移近電池：電線長3 m。"/>
         <text name="rms_charger_error_motor" text="連接充電器前請關閉發動機。"/>
         <text name="rms_charger_error_moving" text="機器仍在移動。"/>
         <text name="rms_charger_error_service" text="維修廠正在作業。"/>

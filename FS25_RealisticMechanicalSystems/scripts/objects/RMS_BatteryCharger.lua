@@ -5,7 +5,12 @@ RMS_BatteryCharger = {}
 RMS_BatteryCharger.SPEC_NAME = "FS25_RealisticMechanicalSystems.rmsBatteryCharger"
 RMS_BatteryCharger.SPEC_TABLE_NAME = "spec_" .. RMS_BatteryCharger.SPEC_NAME
 RMS_BatteryCharger.MAX_DISTANCE = 4
+RMS_BatteryCharger.OUTLETS = { "chargerOutletRed", "chargerOutletBlack" } -- of the positive then the negative lead
+RMS_BatteryCharger.HINT_DISTANCE = 10 -- m from a machine at which the player is still told where its battery is
+RMS_BatteryCharger.PLAYER_DISTANCE = 2 -- m from its middle a player may use it at
+RMS_BatteryCharger.LOOK_HEIGHT, RMS_BatteryCharger.LOOK_VIEW = 0.7, math.cos(math.rad(60)) -- m above the ground, looked towards
 RMS_BatteryCharger.STOPPED_SPEED = 0.1
+RMS_BatteryCharger.CHECK_INTERVAL = 100 -- ms between two looks at whether a cable still reaches its machine
 RMS_BatteryCharger.STATE = { IDLE = 0, CHARGING = 1, FULL = 2, INTERRUPTED = 3 }
 RMS_BatteryCharger.MODE = { CHARGE = 0, START = 1 }
 RMS_BatteryCharger.START_CURRENT_A = 200
@@ -37,6 +42,18 @@ function RMS_BatteryCharger.getDistanceToMachine(object, machine)
     return RMS_FluidTransfer.getDistanceToVehicle(machine, object.rootNode)
 end
 local getDistanceToMachine = RMS_BatteryCharger.getDistanceToMachine
+
+---Returns the length of its leads the charger needs to reach the battery of a machine
+-- @param table charger battery charger
+-- @param table target machine
+-- @return float length length (m), math.huge far from the machine
+function RMS_BatteryCharger.getLeadLength(charger, target)
+    local outlets = {}
+    for index, name in ipairs(RMS_BatteryCharger.OUTLETS) do
+        outlets[index] = charger.i3dMappings[name].nodeId
+    end
+    return RMS_BatteryPosts.getLeadLength(target, charger, outlets)
+end
 
 ---Tells whether an object still stands in the world
 -- @param table? object object
@@ -171,14 +188,16 @@ end
 local DISPLAY_INDICATIONS = { "lcdUnitV", "lcdUnitA", "lcdVoltage12V", "lcdVoltage24V", "lcdPulseTronic", "lcdBatteryAUTO",
     "lcdCurrentBOOST", "lcdCurrentRangeOutline", "lcdSocOutline", "lcdPhase4", "lcdPhase5", "lcdPhase7",
     "lcdProcessSTART" }
+local DIGIT_MASKS, CHARGED_MASKS = { 63, 6, 91, 79, 102, 109, 125, 7, 127, 111 }, { 0, 63, 432 } -- segments lit, a bit each
 
 ---Returns the display indications lit for the state and the target
 -- @param table spec charger specialization
 -- @return table names names of the indications lit
 local function getShownIndications(spec)
-    local shown = { "lcdUnitV", "lcdUnitA" }
+    local isFull = spec.state == RMS_BatteryCharger.STATE.FULL
+    local shown = { "lcdUnitA", not isFull and "lcdUnitV" or nil }
     local target = RMS_Utils.getConnectedObject(spec)
-    if not canDisconnect(spec) or not getIsAlive(target) or not target.finishedLoading then
+    if not canDisconnect(spec) or not getIsAlive(target) then
         return shown
     end
     local isTwentyFourVolt = target.spec_RealisticMechanicalSystems.electricalRating.seriesBatteries > 1
@@ -192,12 +211,11 @@ local function getShownIndications(spec)
     table.insert(shown, "lcdCurrentBOOST")
     table.insert(shown, "lcdCurrentRangeOutline")
     table.insert(shown, "lcdSocOutline")
-    table.insert(shown, spec.state == RMS_BatteryCharger.STATE.FULL and "lcdPhase7" or spec.soc < 0.8 and "lcdPhase4" or "lcdPhase5")
+    table.insert(shown, isFull and "lcdPhase7" or spec.soc < 0.8 and "lcdPhase4" or "lcdPhase5")
     return shown
 end
 
----Called on loading
--- @param table? savegame savegame
+---
 function RMS_BatteryCharger:onLoad(savegame)
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
     spec.maxCurrent = self.xmlFile:getValue("vehicle.rmsBatteryCharger#maxCurrent", 150)
@@ -205,6 +223,7 @@ function RMS_BatteryCharger:onLoad(savegame)
     spec.mode = RMS_BatteryCharger.MODE.CHARGE
     spec.cooldownUntilMs = 0
     spec.wasCranking = false
+    spec.checkTime = 0
     spec.targetUniqueId = ""
     spec.reason = ""
     spec.current = 0
@@ -236,12 +255,13 @@ function RMS_BatteryCharger:onLoad(savegame)
             for digit = 0, 2 do
                 local node = getChild(display, measurement .. "Digit" .. digit)
                 local segments = {}
-                for segment = 0, 6 do
+                for segment = 0, measurement == "voltage" and digit == 2 and 8 or 6 do
                     segments[segment + 1] = getChild(node, measurement .. "Digit" .. digit .. "Segment" .. segment)
                 end
                 spec.display[measurement][digit + 1] = segments
             end
         end
+        spec.display.voltageDecimal = getChild(display, "voltageDecimal")
         for bar = 0, 4 do spec.display.bars[bar + 1] = getChild(display, "socBar" .. bar) end
         for _, name in ipairs(DISPLAY_INDICATIONS) do
             spec.display.indications[name] = getChild(display, name)
@@ -264,8 +284,10 @@ end
 -- @param table charger battery charger
 -- @param table? target machine
 -- @param integer? mode RMS_BatteryCharger.MODE, the charger's own by default
+-- @param boolean? hasReach true when its leads are known to reach
 -- @return string result "ok" or an error code
-function RMS_BatteryCharger.validate(charger, target, mode)
+-- @return float? length length of its leads it needs (m), nil when not measured or refused
+function RMS_BatteryCharger.validate(charger, target, mode, hasReach)
     if not getIsAlive(charger) or not getIsAlive(target) then
         return "unavailable"
     end
@@ -277,7 +299,8 @@ function RMS_BatteryCharger.validate(charger, target, mode)
     if not accessHandler:canFarmAccess(charger:getOwnerFarmId(), target) and not accessHandler:canFarmAccess(target:getOwnerFarmId(), charger) then
         return "access"
     end
-    if getDistanceToMachine(charger, target) > RMS_BatteryCharger.MAX_DISTANCE then
+    local length = not hasReach and RMS_BatteryCharger.getLeadLength(charger, target) or nil
+    if length ~= nil and length > RMS_Hose.KINDS.CHARGER.length then
         return "distance"
     end
     local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
@@ -294,7 +317,7 @@ function RMS_BatteryCharger.validate(charger, target, mode)
     end
     local other = RMS_BatteryCharger.getConnectedCharger(target)
     if other ~= nil and other ~= charger then return "busy" end
-    return "ok"
+    return "ok", length
 end
 
 ---Stops the charger in a state, disconnected unless full
@@ -380,8 +403,8 @@ end
 function RMS_BatteryCharger.getAvailableCurrent(target, starterTurns)
     local charger = target.spec_RealisticMechanicalSystems.batteryCharger
     if not RMS_BatteryCharger.getIsSupplying(charger, target) then return 0 end
-    -- A pending disconnect must supply no current
-    if RMS_BatteryCharger.validate(charger, target) ~= "ok" then return 0 end
+    -- a disconnect to come gives no current, the length of its leads being looked at on its own
+    if RMS_BatteryCharger.validate(charger, target, nil, true) ~= "ok" then return 0 end
     local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
     if spec.mode == RMS_BatteryCharger.MODE.START then
         return starterTurns and RMS_BatteryCharger.START_CURRENT_A or spec.maxCurrent
@@ -417,13 +440,13 @@ function RMS_BatteryCharger.onBatteryUpdated(target, current, netCurrent)
         and battery.batteryCharge >= 1 then RMS_BatteryCharger.stop(charger, RMS_BatteryCharger.STATE.FULL) end
 end
 
----Called on update: restores the saved link, watches it, drives the display and sound
-function RMS_BatteryCharger:onUpdate()
+---
+function RMS_BatteryCharger:onUpdate(dt)
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
     if self.isServer and spec.pendingTarget then
         local system = g_currentMission.vehicleSystem
-        if system.loadedVehicles == nil then
-            local target = system:getVehicleByUniqueId(spec.targetUniqueId)
+        local target = system:getVehicleByUniqueId(spec.targetUniqueId)
+        if system.loadedVehicles == nil and RMS_BatteryPosts.getIsReady(target) then
             spec.pendingTarget = false
             local reason = RMS_BatteryCharger.validate(self, target)
             if reason == "ok" then
@@ -437,8 +460,8 @@ function RMS_BatteryCharger:onUpdate()
     end
     if self.isServer and spec.pendingResume then
         local system = g_currentMission.vehicleSystem
-        if system.loadedVehicles == nil then
-            local target = system:getVehicleByUniqueId(spec.targetUniqueId)
+        local target = system:getVehicleByUniqueId(spec.targetUniqueId)
+        if system.loadedVehicles == nil and RMS_BatteryPosts.getIsReady(target) then
             local reason = RMS_BatteryCharger.tryStart(self, target, nil, true)
             if reason == "full" then
                 spec.target = target
@@ -451,7 +474,10 @@ function RMS_BatteryCharger:onUpdate()
             end
         end
     end
-    if self.isServer and canDisconnect(spec) and not spec.pendingResume and not spec.pendingTarget then
+    spec.checkTime = spec.checkTime + dt
+    if self.isServer and canDisconnect(spec) and not spec.pendingResume and not spec.pendingTarget
+        and (spec.checkTime >= RMS_BatteryCharger.CHECK_INTERVAL or not getIsAlive(spec.target)) then
+        spec.checkTime = 0
         local reason = RMS_BatteryCharger.validate(self, spec.target)
         if reason ~= "ok" then RMS_BatteryCharger.stop(self, RMS_BatteryCharger.STATE.INTERRUPTED, reason) end
     end
@@ -477,28 +503,33 @@ function RMS_BatteryCharger:onUpdate()
         end
     end
     if spec.state == RMS_BatteryCharger.STATE.CHARGING or spec.pendingResume or spec.pendingTarget
-        or spec.state == RMS_BatteryCharger.STATE.FULL and getIsAlive(RMS_Utils.getConnectedObject(spec)) then self:raiseActive() end
+        or spec.state == RMS_BatteryCharger.STATE.FULL and (spec.targetObjectId ~= nil or getIsAlive(spec.target)) then
+        self:raiseActive()
+    end
     if self.isClient then
+        local isFull = spec.state == RMS_BatteryCharger.STATE.FULL
         local voltage = math.floor(math.clamp(spec.voltage, 0, 99.9) * 10 + 0.5)
         local current = math.floor(math.clamp(spec.current, 0, 999) + 0.5)
         local bars = spec.soc <= 0 and 0 or math.min(math.ceil(spec.soc * 5), 5)
-        if voltage ~= spec.display.voltageValue or current ~= spec.display.currentValue or bars ~= spec.display.barCount then
-            -- seven segment masks of the digits 0 to 9
-            local masks = {63, 6, 91, 79, 102, 109, 125, 7, 127, 111}
+        if voltage ~= spec.display.voltageValue or current ~= spec.display.currentValue or bars ~= spec.display.barCount
+            or isFull ~= spec.display.isFull then
             for measurement, value in pairs({voltage = voltage, current = current}) do
                 for digit, segments in ipairs(spec.display[measurement]) do
-                    local number = math.floor(value / 10 ^ (3 - digit)) % 10
-                    local mask = masks[number + 1]
-                    local leadingBlank = digit == 1 and value < 100 or measurement == "current" and digit == 2 and value < 10
+                    local isBlank = digit == 1 and value < 100 or measurement == "current" and digit == 2 and value < 10
+                    local mask = isBlank and 0 or DIGIT_MASKS[math.floor(value / 10 ^ (3 - digit)) % 10 + 1]
+                    if isFull and measurement == "voltage" then
+                        mask = CHARGED_MASKS[digit]
+                    end
                     for segment, node in ipairs(segments) do
-                        setVisibility(node, not leadingBlank and math.floor(mask / 2 ^ (segment - 1)) % 2 == 1)
+                        setVisibility(node, math.floor(mask / 2 ^ (segment - 1)) % 2 == 1)
                     end
                 end
             end
+            setVisibility(spec.display.voltageDecimal, not isFull)
             for bar, node in ipairs(spec.display.bars) do
                 setVisibility(node, bar <= bars)
             end
-            spec.display.voltageValue, spec.display.currentValue, spec.display.barCount = voltage, current, bars
+            spec.display.voltageValue, spec.display.currentValue, spec.display.barCount, spec.display.isFull = voltage, current, bars, isFull
         end
         local shown = getShownIndications(spec)
         local signature = table.concat(shown, " ")
@@ -513,16 +544,19 @@ function RMS_BatteryCharger:onUpdate()
             end
         end
         RMS_SoundManager.setSamplePlaying(spec.sample, spec.current > 0)
+        local target = canDisconnect(spec) and RMS_Utils.getConnectedObject(spec) or nil
+        RMS_TrolleyCables.showCharger(self, getIsAlive(target) and target or nil)
     end
 end
 
----Called on deleting, also before onLoad when the game is left during loading
+---
 function RMS_BatteryCharger:onDelete()
     local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
     if self.isServer and spec.dirtyFlag ~= nil then
         RMS_BatteryCharger.stop(self, nil, nil, true)
     end
     if self.isClient then
+        RMS_TrolleyCables.delete(self)
         g_currentMission.activatableObjectsSystem:removeActivatable(spec.activatable)
         g_soundManager:deleteSamples({ spec.sample, spec.connectSample, spec.disconnectSample })
     end
@@ -575,23 +609,18 @@ local function readState(spec, streamId)
     spec.insufficient = streamReadBool(streamId)
 end
 
----Called on server side on join
--- @param integer streamId stream id
+---
 function RMS_BatteryCharger:onWriteStream(streamId)
     writeState(self[RMS_BatteryCharger.SPEC_TABLE_NAME], streamId)
 end
 
----Called on client side on join
--- @param integer streamId stream id
+---
 function RMS_BatteryCharger:onReadStream(streamId)
     readState(self[RMS_BatteryCharger.SPEC_TABLE_NAME], streamId)
     self:raiseActive()
 end
 
----Called on server side on update
--- @param integer streamId stream id
--- @param Connection connection connection
--- @param integer dirtyMask dirty mask
+---
 function RMS_BatteryCharger:onWriteUpdateStream(streamId, connection, dirtyMask)
     if not connection:getIsServer() then
         local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
@@ -601,10 +630,7 @@ function RMS_BatteryCharger:onWriteUpdateStream(streamId, connection, dirtyMask)
     end
 end
 
----Called on client side on update
--- @param integer streamId stream id
--- @param integer timestamp timestamp
--- @param Connection connection connection
+---
 function RMS_BatteryCharger:onReadUpdateStream(streamId, timestamp, connection)
     if connection:getIsServer() and streamReadBool(streamId) then
         local spec = self[RMS_BatteryCharger.SPEC_TABLE_NAME]
@@ -666,43 +692,6 @@ local function getIsInToolReach(charger)
     return false
 end
 
----Returns the distance where a ray enters the first box, the limit when it misses them
--- @param entityId node node the boxes are given in
--- @param table boxes min x y z, max x y z of each box
--- @param float x origin x (world)
--- @param float y origin y (world)
--- @param float z origin z (world)
--- @param float dx direction x (world)
--- @param float dy direction y (world)
--- @param float dz direction z (world)
--- @param float limit farthest distance looked at
--- @return float distance distance along the ray
-local function getRayBoxesEntry(node, boxes, x, y, z, dx, dy, dz, limit)
-    local origin = { worldToLocal(node, x, y, z) }
-    local direction = { worldDirectionToLocal(node, dx, dy, dz) }
-    for _, box in ipairs(boxes) do
-        local near, far = 0, limit
-        for axis = 1, 3 do
-            local low, high = box[axis], box[axis + 3]
-            if math.abs(direction[axis]) < 1e-9 then
-                if origin[axis] < low or origin[axis] > high then
-                    far = -1
-                end
-            else
-                local t1, t2 = (low - origin[axis]) / direction[axis], (high - origin[axis]) / direction[axis]
-                near, far = math.max(near, math.min(t1, t2)), math.min(far, math.max(t1, t2))
-            end
-            if near > far then
-                break
-            end
-        end
-        if near <= far and near < limit then
-            limit = near
-        end
-    end
-    return limit
-end
-
 ---Returns whether the player looks at the PC, and the tool space looked at
 -- @param table charger battery charger
 -- @param table player player
@@ -716,19 +705,19 @@ local function getLookedAt(charger, player)
     local first, isPc, space = math.huge, false, nil
     local pcRoot = RMS_DiagnosticTool.getPcRoot(charger)
     if pcRoot ~= nil then
-        first = getRayBoxesEntry(pcRoot, RMS_BatteryChargerAimData.PC, x, y, z, dx, dy, dz, first)
+        first = RMS_Utils.getRayBoxesEntry(pcRoot, RMS_BatteryChargerAimData.PC, x, y, z, dx, dy, dz, first)
         isPc = first < math.huge
     end
     for _, holder in ipairs(charger.spec_handToolHolders.handToolHolders) do
         local boxes = RMS_BatteryChargerAimData.TOOLS[holder.holderType]
         if holder:getHandTool() ~= nil then
-            local entry = getRayBoxesEntry(holder.holderNode, boxes, x, y, z, dx, dy, dz, first)
+            local entry = RMS_Utils.getRayBoxesEntry(holder.holderNode, boxes, x, y, z, dx, dy, dz, first)
             if entry < first then
                 first, isPc, space = entry, false, holder
             end
         end
     end
-    if first < math.huge and getRayBoxesEntry(charger.rootNode, RMS_BatteryChargerAimData.TROLLEY, x, y, z, dx, dy, dz, first) < first then
+    if first < math.huge and RMS_Utils.getRayBoxesEntry(charger.rootNode, RMS_BatteryChargerAimData.TROLLEY, x, y, z, dx, dy, dz, first) < first then
         return false, nil
     end
     return isPc, space
@@ -770,13 +759,16 @@ function RMS_BatteryChargerActivatable:getDistance(x, y, z)
     return MathUtil.vector3Length(tx - x, ty - y, tz - z)
 end
 
----Tells whether the local player may use the charger
--- @return boolean isActivatable true when the player may use it
+---
 function RMS_BatteryChargerActivatable:getIsActivatable()
-    return getIsAlive(self.charger) and g_localPlayer ~= nil and not g_localPlayer:getIsInVehicle()
-        and self.charger.isAddedToPhysics
-        and g_currentMission.accessHandler:canPlayerAccess(self.charger)
-        and calcDistanceFrom(self.charger.rootNode, g_localPlayer.rootNode) <= RMS_BatteryCharger.MAX_DISTANCE
+    if not getIsAlive(self.charger) or g_localPlayer == nil or g_localPlayer:getIsInVehicle() or not self.charger.isAddedToPhysics
+        or not g_currentMission.accessHandler:canPlayerAccess(self.charger)
+        or calcDistanceFrom(self.charger.rootNode, g_localPlayer.rootNode) > RMS_BatteryCharger.PLAYER_DISTANCE then
+        return false
+    end
+    local _, ahead = RMS_Utils.getLookDistance(g_localPlayer,
+        localToWorld(self.charger.rootNode, 0, RMS_BatteryCharger.LOOK_HEIGHT, 0))
+    return ahead > RMS_BatteryCharger.LOOK_VIEW
 end
 
 ---Picks the action and its text from what the player looks at
@@ -826,29 +818,31 @@ function RMS_BatteryChargerActivatable:connect(mode)
     local nearest, nearestReason, nearestDistance = nil, nil, math.huge
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         if getSpec(vehicle) == nil then
-            local reason = RMS_BatteryCharger.validate(self.charger, vehicle, mode)
+            local reason, length = RMS_BatteryCharger.validate(self.charger, vehicle, mode)
             if reason == "ok" and (mode == RMS_BatteryCharger.MODE.START
                 or vehicle.spec_RealisticMechanicalSystems.batteryCharge < 1) then
-                table.insert(candidates, vehicle)
+                table.insert(candidates, { vehicle = vehicle, length = length })
             elseif vehicle.spec_RealisticMechanicalSystems ~= nil then
                 local distance = getDistanceToMachine(self.charger, vehicle)
-                if distance <= RMS_BatteryCharger.MAX_DISTANCE and distance < nearestDistance then
+                local mostDistance = reason == "distance" and RMS_BatteryCharger.HINT_DISTANCE or RMS_BatteryCharger.MAX_DISTANCE
+                if distance <= mostDistance and distance < nearestDistance then
                     nearest, nearestReason, nearestDistance = vehicle, reason == "ok" and "full" or reason, distance
                 end
             end
         end
     end
-    table.sort(candidates, function(a, b) return getDistanceToMachine(self.charger, a) < getDistanceToMachine(self.charger, b) end)
+    table.sort(candidates, function(a, b) return a.length < b.length end)
     ---Sends the connection to the machine picked
     -- @param integer index machine picked, 0 when the dialog is closed
     local function choose(index)
         if candidates[index] ~= nil then
-            RMS_BatteryChargerRequestEvent.send(self.charger, candidates[index], false, mode)
+            RMS_BatteryChargerRequestEvent.send(self.charger, candidates[index].vehicle, false, mode)
         end
     end
     if #candidates == 0 then
         if nearest ~= nil then
-            InfoDialog.show(nearest:getFullName() .. "\n" .. g_i18n:getText("rms_charger_error_" .. nearestReason))
+            local text = nearest:getFullName() .. "\n" .. g_i18n:getText("rms_charger_error_" .. nearestReason)
+            InfoDialog.show(nearestReason == "distance" and text .. "\n" .. RMS_BatteryPosts.getSideText(nearest) or text)
         else
             InfoDialog.show(g_i18n:getText("rms_charger_no_vehicle"))
         end
@@ -856,10 +850,9 @@ function RMS_BatteryChargerActivatable:connect(mode)
         choose(1)
     else
         local options = {}
-        for _, vehicle in ipairs(candidates) do
-            table.insert(options, string.format("%s, %s m, %d%%", vehicle:getFullName(),
-                g_i18n:formatNumber(getDistanceToMachine(self.charger, vehicle), 1),
-                math.floor(vehicle.spec_RealisticMechanicalSystems.batteryCharge * 100)))
+        for _, candidate in ipairs(candidates) do
+            table.insert(options, string.format("%s, %s m, %d%%", candidate.vehicle:getFullName(), g_i18n:formatNumber(candidate.length, 1),
+                math.floor(candidate.vehicle.spec_RealisticMechanicalSystems.batteryCharge * 100)))
         end
         OptionDialog.show(choose, g_i18n:getText("rms_charger_select"), g_i18n:getText("rms_charger_name"), options)
     end

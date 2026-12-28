@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Kable rozruchowe"/>
         <text name="rms_cables_connect" text="Podłącz kable"/>
         <text name="rms_cables_disconnect" text="Odłącz kable"/>
-        <text name="rms_cables_auto_disconnected" text="Maszyna się ruszyła: przewody spadły"/>
+        <text name="rms_cables_auto_disconnected" text="Przewody spadły"/>
         <text name="rms_cables_connected" text="Zaciski założone na %s"/>
         <text name="rms_cables_impossible_to_connect" text="Ta maszyna nie przyjmie przewodów"/>
         <text name="rms_cables_is_too_far" text="Przewody za krótkie między %s a %s"/>
+        <text name="rms_cables_battery_too_far" text="Podejdź bliżej akumulatora: przewody mają 6,1 m."/>
         <text name="rms_cables_reach" text="Przewody rozruchowe: pozostało %.1f m"/>
         <text name="rms_cables_electric_donor" text="Maszyna elektryczna nie może uruchomić silnika spalinowego"/>
         <text name="rms_cables_voltage_mismatch" text="Maszyny 12 V nie podłącza się do maszyny 24 V"/>
         <text name="rms_cables_both_already_connected" text="Przewody już łączą %s i %s"/>
         <text name="rms_cables_disconnected" text="Zaciski zdjęte z %s"/>
+        <text name="rms_battery_side_left" text="Akumulator znajduje się po lewej stronie tej maszyny."/>
+        <text name="rms_battery_side_right" text="Akumulator znajduje się po prawej stronie tej maszyny."/>
+        <text name="rms_battery_side_front" text="Akumulator znajduje się z przodu tej maszyny."/>
+        <text name="rms_battery_side_rear" text="Akumulator znajduje się z tyłu tej maszyny."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Kanister z płynem"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Olej silnikowy, do wszystkich maszyn, także z AdBlue i filtrem cząstek stałych"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Odnów licencję (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="Licencja wygasła: informacje techniczne do tego kodu nie są już dostępne. Odnów licencję, aby je odzyskać."/>
         <text name="rms_diagnostic_reach" text="Zasięg: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Brak maszyny gospodarstwa w promieniu 4 m od wózka"/>
+        <text name="rms_diagnostic_no_machine" text="Brak maszyny gospodarstwa w zasięgu przewodu o długości 2,5 m"/>
         <text name="rms_diagnostic_state_ok" text="Gotowa do podłączenia"/>
         <text name="rms_diagnostic_state_plugged" text="Urządzenie diagnostyczne podłączone"/>
         <text name="rms_diagnostic_state_moving" text="W ruchu: zatrzymaj maszynę, aby ją podłączyć"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Część nierozpoznana: żaden kod nie mówi, dlaczego świeci ta kontrolka. Aby ją rozpoznać: przegląd w warsztacie."/>
         <text name="rms_diagnostic_uncoded" text="Kontrolka świeci bez zapisanego kodu."/>
         <text name="rms_diagnostic_uncoded_title" text="Kontrolka bez kodu"/>
-        <text name="rms_diagnostic_error_distance" text="Przesuń wózek na odległość poniżej 4 m od maszyny."/>
+        <text name="rms_diagnostic_error_distance" text="Przysuń wózek do kabiny: przewód komputera ma 2,5 m."/>
         <text name="rms_diagnostic_error_electronics" text="Ta maszyna nie ma sterownika do odczytu."/>
         <text name="rms_diagnostic_error_busy" text="Do tej maszyny jest już podłączone urządzenie diagnostyczne innego wózka."/>
         <text name="rms_diagnostic_error_unplugged" text="Kabel nie jest już podłączony do tej maszyny."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Podłącz ładowarkę"/>
         <text name="rms_charger_disconnect" text="Odłącz ładowarkę"/>
         <text name="rms_charger_select" text="Wybierz maszynę do podłączenia."/>
-        <text name="rms_charger_no_vehicle" text="Brak maszyny do podłączenia w promieniu 4 m. Musi należeć do twojego gospodarstwa, stać i mieć wyłączony silnik."/>
+        <text name="rms_charger_no_vehicle" text="Brak akumulatora w zasięgu przewodów o długości 3 m. Maszyna musi należeć do twojego gospodarstwa, stać i mieć wyłączony silnik."/>
         <text name="rms_charger_idle" text="Dostępna"/>
         <text name="rms_charger_charging" text="Ładowanie w toku"/>
         <text name="rms_charger_full" text="Akumulator naładowany"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Wyłącz światła i akcesoria."/>
         <text name="rms_charger_error_unavailable" text="Maszyny nie ma lub nie jest obsługiwana."/>
         <text name="rms_charger_error_access" text="Ta maszyna należy do innego gospodarstwa."/>
-        <text name="rms_charger_error_distance" text="Przesuń ładowarkę na odległość poniżej 4 m."/>
+        <text name="rms_charger_error_distance" text="Przysuń wózek do akumulatora: przewody mają 3 m."/>
         <text name="rms_charger_error_motor" text="Wyłącz silnik przed podłączeniem ładowarki."/>
         <text name="rms_charger_error_moving" text="Maszyna jeszcze się porusza."/>
         <text name="rms_charger_error_service" text="W warsztacie trwa czynność."/>

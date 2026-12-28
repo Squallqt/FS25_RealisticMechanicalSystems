@@ -3,12 +3,16 @@
 ---Low-voltage electrical system
 RMS_Electrical = {}
 
+RMS_Electrical.CABLE_PULL_SPEED = 1 -- km/h of a machine that takes the jumper cables off
+RMS_Electrical.CABLE_MOVE = 0.02 -- m an end of a linked machine moves by, however slowly, before the length of its cables is looked at again
+
 local DAY_MS = 24 * 60 * 60 * 1000
 local HOUR_MS = 60 * 60 * 1000
 local MIN_CAPACITY_AH = 0.01
 -- Substep linked batteries to limit charge-transfer overshoot
 local PAIR_STEP_MS = 30000
 local PAIR_MAX_STEPS = 120
+local LINK_ENDS = { 2, -2 } -- m ahead of the middle of a machine, places that tell where it stands and how it is turned
 local WEAK_BATTERY_STAGE = 1
 local EMPTY_BATTERY_STAGE = 2
 
@@ -615,6 +619,30 @@ local function commitNode(vehicle, node, spec, dt, days)
     end
 end
 
+---Reads where a linked machine stands and how it is turned
+-- @param table vehicle vehicle
+local function readLinkPlaces(vehicle)
+    local places = {}
+    for index, ahead in ipairs(LINK_ENDS) do
+        local x, y, z = localToWorld(vehicle.rootNode, 0, 0, ahead)
+        places[index] = { x = x, y = y, z = z }
+    end
+    vehicle.spec_RealisticMechanicalSystems.linkPlaces = places
+end
+
+---Tells whether a linked machine moved or turned since the length of its cables was looked at
+-- @param table vehicle vehicle
+-- @return boolean hasMoved true once it did
+local function getHasLinkMoved(vehicle)
+    for index, place in ipairs(vehicle.spec_RealisticMechanicalSystems.linkPlaces) do
+        local x, y, z = localToWorld(vehicle.rootNode, 0, 0, LINK_ENDS[index])
+        if MathUtil.vector3Length(x - place.x, y - place.y, z - place.z) > RMS_Electrical.CABLE_MOVE then
+            return true
+        end
+    end
+    return false
+end
+
 ---Returns the machine linked by cables, unlinked once one of them moves
 -- @param table vehicle vehicle
 -- @return table? partner machine linked
@@ -624,7 +652,14 @@ local function getCablePartner(vehicle)
         return nil
     end
 
-    if math.abs(vehicle:getLastSpeed()) > 1 or math.abs(partner:getLastSpeed()) > 1 then
+    local hasMoved = getHasLinkMoved(vehicle) or getHasLinkMoved(partner)
+    if hasMoved then
+        readLinkPlaces(vehicle)
+        readLinkPlaces(partner)
+    end
+    if math.abs(vehicle:getLastSpeed()) > RMS_Electrical.CABLE_PULL_SPEED
+        or math.abs(partner:getLastSpeed()) > RMS_Electrical.CABLE_PULL_SPEED
+        or hasMoved and RMS_BatteryPosts.getLengthBetween(vehicle, partner) > RMS_Hose.KINDS.JUMPER.length then
         vehicle:disconnectPowerSource()
         return nil
     end
@@ -974,75 +1009,23 @@ function RMS_Electrical.getDeadBatteryWarning(vehicle)
         or "rms_fault_dead_battery_message"
 end
 
-local OUTLINE_SIDES = { { 1, 1 }, { 1, -1 }, { -1, -1 }, { -1, 1 } } -- width and length sides, around the outline
-
----Returns the corners of the ground outline of a machine
--- @param table vehicle vehicle
--- @return table corners world x and z of each corner, around the outline
-local function getOutlineCorners(vehicle)
-    local size = vehicle.size
-    local corners = {}
-    for _, side in ipairs(OUTLINE_SIDES) do
-        local x, _, z = localToWorld(vehicle.rootNode, size.widthOffset + side[1] * size.width / 2, 0,
-            size.lengthOffset + side[2] * size.length / 2)
-        table.insert(corners, { x, z })
-    end
-    return corners
-end
-
----Returns the gap between a point and a ground outline
--- @param table outline corners of the outline
--- @param table point world x and z
--- @return float gap gap (m)
-local function getPointGap(outline, point)
-    local gap = math.huge
-    for index, start in ipairs(outline) do
-        local finish = outline[index % #outline + 1]
-        gap = math.min(gap, MathUtil.getDistanceToLineSegment2D(start[1], start[2], finish[1], finish[2], point[1], point[2]))
-    end
-    return gap
-end
-
----Returns the length left on jumper cables held at a point from a clamped machine
--- @param table machine clamped machine
--- @param float x world x
--- @param float z world z
--- @return float left length left (m), negative past their end
-function RMS_Electrical.getCableLeft(machine, x, z)
-    return RMS_Config.UPKEEP.JUMPER_CABLE_LENGTH - getPointGap(getOutlineCorners(machine:getRootVehicle()), { x, z })
-end
-
----Returns the gap between the ground outlines of two machines
--- @param table firstMachine first machine
--- @param table secondMachine second machine
--- @return float gap gap (m)
-local function getOutlineGap(firstMachine, secondMachine)
-    local cornersA, cornersB = getOutlineCorners(firstMachine), getOutlineCorners(secondMachine)
-    local gap = math.huge
-    for index, corner in ipairs(cornersA) do
-        gap = math.min(gap, getPointGap(cornersB, corner), getPointGap(cornersA, cornersB[index]))
-    end
-    return gap
-end
-
 ---Tells whether two vehicles may be linked by jumper cables
 -- @param table firstMachine first vehicle
 -- @param table secondMachine second vehicle
 -- @return boolean isValid true when they may
 -- @return string? reason reason of a refusal, "ELECTRIC_DONOR" for an electric donor
 function RMS_Electrical.getCanPairMachines(firstMachine, secondMachine)
-    firstMachine, secondMachine = firstMachine:getRootVehicle(), secondMachine:getRootVehicle()
-    local firstSpec, secondSpec = firstMachine.spec_RealisticMechanicalSystems, secondMachine.spec_RealisticMechanicalSystems
-    if firstMachine == secondMachine then
+    local firstRoot, secondRoot = firstMachine:getRootVehicle(), secondMachine:getRootVehicle()
+    local firstSpec, secondSpec = firstRoot.spec_RealisticMechanicalSystems, secondRoot.spec_RealisticMechanicalSystems
+    if firstRoot == secondRoot then
         return false, "SAME"
     elseif firstSpec == nil or secondSpec == nil then
         return false, "NO_RMS"
     elseif firstSpec.batteryCharger ~= nil or secondSpec.batteryCharger ~= nil then
         return false, "CHARGER"
-    elseif firstSpec.linkedPowerSource ~= nil and firstSpec.linkedPowerSource ~= secondMachine
-        or secondSpec.linkedPowerSource ~= nil and secondSpec.linkedPowerSource ~= firstMachine then
+    elseif firstSpec.linkedPowerSource ~= nil or secondSpec.linkedPowerSource ~= nil then
         return false, "BUSY"
-    elseif getOutlineGap(firstMachine, secondMachine) > RMS_Config.UPKEEP.JUMPER_CABLE_LENGTH then
+    elseif RMS_BatteryPosts.getLengthBetween(firstMachine, secondMachine) > RMS_Hose.KINDS.JUMPER.length then
         return false, "OUT_OF_REACH"
     elseif firstSpec.electricalRating.seriesBatteries ~= secondSpec.electricalRating.seriesBatteries then
         return false, "VOLTAGE"
@@ -1065,22 +1048,18 @@ local function setCableLink(vehicle, partner, isLinked)
     vehicle.spec_RealisticMechanicalSystems.linkedPowerSource = isLinked and partner or nil
     partner.spec_RealisticMechanicalSystems.linkedPowerSource = isLinked and vehicle or nil
     for _, machine in ipairs({ vehicle, partner }) do
+        if isLinked then
+            readLinkPlaces(machine)
+        end
         machine:syncDeadBattery()
         machine:raiseActive()
     end
 end
 
----Records the jumper cable link toward another vehicle
+---Records the jumper cable link toward another vehicle, one getCanPairMachines accepts
 -- @param table otherVehicle other machine
--- @return boolean canLink true once linked
 function RMS_Electrical:connectPowerSource(otherVehicle)
-    local canLink, reason = RMS_Electrical.getCanPairMachines(self, otherVehicle)
-    if canLink then
-        setCableLink(self, otherVehicle:getRootVehicle(), true)
-    elseif reason ~= "BUSY" then
-        self:disconnectPowerSource()
-    end
-    return canLink
+    setCableLink(self, otherVehicle:getRootVehicle(), true)
 end
 
 ---Drops the jumper cable link of a vehicle, on both ends
@@ -1088,5 +1067,20 @@ function RMS_Electrical:disconnectPowerSource()
     local partner = self.spec_RealisticMechanicalSystems.linkedPowerSource
     if partner ~= nil then
         setCableLink(self, partner, false)
+    end
+end
+
+---Unlinks the machine linked by cables to one that leaves the game
+-- @param table vehicle vehicle deleted
+function RMS_Electrical.leavePartner(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local partner = spec.linkedPowerSource
+    if partner == nil then
+        return
+    end
+    spec.linkedPowerSource, partner.spec_RealisticMechanicalSystems.linkedPowerSource = nil, nil
+    if not partner.isDeleted then
+        partner:syncDeadBattery()
+        partner:raiseActive()
     end
 end

@@ -6,7 +6,6 @@ RMS_FluidTransfer = {}
 RMS_FluidTransfer.MAX_DISTANCE = 4
 RMS_FluidTransfer.STOPPED_SPEED = 0.5
 RMS_FluidTransfer.LITERS_PER_SECOND = { medium = 0.2, large = 0.3, adBlueCan = 0.3, drum = 1, tank = 1 }
-RMS_FluidTransfer.HOSE_LENGTH = 4
 
 RMS_FluidTransfer.RESULT = {
     OK = "OK",
@@ -84,7 +83,7 @@ local function getRuntimeValidation(container, target, circuit, requester, index
 
     if RMS_FluidTransfer.getDistanceToVehicle(target, requester.player.rootNode) > RMS_FluidTransfer.MAX_DISTANCE
         or (container:getRMSFluidCapacity() > RMS_FluidContainer.CARRIED_CAPACITY
-            and RMS_FluidTransfer.getDistanceToVehicle(target, container.rootNode) > RMS_FluidTransfer.HOSE_LENGTH) then
+            and RMS_FluidTransfer.getDistanceToVehicle(target, container.rootNode) > RMS_Hose.KINDS.PUMP.length) then
         return RMS_FluidTransfer.RESULT.OUT_OF_RANGE
     end
 

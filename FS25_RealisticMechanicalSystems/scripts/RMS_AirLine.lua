@@ -66,9 +66,9 @@ local function hangHose(line)
         node = getChildAt(line.head, 0)
     end
     if line.hose == nil then
-        line.hose = RMS_AirHose.new()
+        line.hose = RMS_Hose.new(RMS_Hose.KINDS.AIR)
     end
-    line.hose:connect(node, getChildAt(line.coupler, 0), target == nil, line.tool)
+    line.hose:connect({ node = node, isPlugged = target == nil }, { node = getChildAt(line.coupler, 0), tool = line.tool })
     setVisibility(line.coupler, true)
     RMS_SoundManager.playSampleAt(line.plugSample, line.outlet.node)
 end
@@ -182,10 +182,6 @@ end
 -- @return table? source vehicle of the outlet, nil without any
 -- @return integer? outletIndex index of the outlet
 function RMS_AirLine:findOutlet(player)
-    local x, y, z, dx, dy, dz = player.targeter:getLastLookRay()
-    if x == nil then
-        return nil
-    end
     -- bodywork or a wheel may stand before it
     local hit = player.targeter.closestTargetsByKey[PlayerInputComponent]
     local nearest, source, outletIndex = math.min(OUTLET_REACH, hit ~= nil and hit.distance + OUTLET_DEPTH or OUTLET_REACH), nil, nil
@@ -194,13 +190,11 @@ function RMS_AirLine:findOutlet(player)
         if vehicle.rootNode ~= nil and calcDistanceFrom(vehicle.rootNode, player.rootNode) < VEHICLE_RANGE
             and g_currentMission.accessHandler:canPlayerAccess(vehicle, player) then
             for index, outlet in ipairs(getOutlets(vehicle)) do
-                local outletX, outletY, outletZ = getWorldTranslation(outlet.node)
-                local distance = MathUtil.vector3Length(outletX - x, outletY - y, outletZ - z)
-                local ahead = (outletX - x) * dx + (outletY - y) * dy + (outletZ - z) * dz
-                if distance < nearest and ahead > distance * OUTLET_VIEW and (self:getIsPlugged(vehicle, index)
+                local distance, ahead = RMS_Utils.getLookDistance(player, getWorldTranslation(outlet.node))
+                if distance < nearest and ahead > OUTLET_VIEW and (self:getIsPlugged(vehicle, index)
                     or getGivesAir(vehicle) and not RMS_AirLine.getIsTaken(self.tool, vehicle, index)) then
                     nearest, source, outletIndex = distance, vehicle, index
-                    isAimedAt = ahead > distance * OUTLET_AIM and self:getIsPlugged(vehicle, index)
+                    isAimedAt = ahead > OUTLET_AIM and self:getIsPlugged(vehicle, index)
                 end
             end
         end
@@ -252,7 +246,7 @@ end
 ---Warns the player of the length left on the hose
 -- @return boolean isPastEnd true for the hose to come off, its source gone too
 function RMS_AirLine:follow()
-    local left = self.source.isDeleted and -1 or RMS_Config.TYRES.AIR.HOSE_LENGTH - self.hose:getReach()
+    local left = self.source.isDeleted and -1 or RMS_Hose.KINDS.AIR.length - self.hose:getReach()
     if left >= 0 and left < REACH_WARNING and not g_gui:getIsGuiVisible() then
         g_currentMission:showBlinkingWarning(string.format(g_i18n:getText("rms_hose_reach"), left), REACH_WARNING_DURATION, "rmsAirHoseReach")
     end
@@ -277,14 +271,13 @@ function RMS_AirLine.writeOutlet(streamId, source, outletIndex)
     end
 end
 
----Reads an outlet, a vehicle this game does not have yet left out
+---Reads an outlet
 -- @param integer streamId stream id
--- @return table? source vehicle of the outlet, nil for none
+-- @return integer sourceId network id of its vehicle, 0 for none
 -- @return integer? outletIndex index of the outlet
 function RMS_AirLine.readOutlet(streamId)
     if not streamReadBool(streamId) then
-        return nil, nil
+        return 0, nil
     end
-    local source, outletIndex = NetworkUtil.readNodeObject(streamId), streamReadUIntN(streamId, OUTLET_BITS)
-    return source, source ~= nil and outletIndex or nil
+    return NetworkUtil.readNodeObjectId(streamId), streamReadUIntN(streamId, OUTLET_BITS)
 end

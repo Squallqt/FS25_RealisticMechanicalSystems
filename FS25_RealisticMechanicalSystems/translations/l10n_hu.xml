@@ -672,15 +672,20 @@
         <text name="rms_cables_action" text="Indítókábel"/>
         <text name="rms_cables_connect" text="Kábel csatlakoztatása"/>
         <text name="rms_cables_disconnect" text="Kábel leválasztása"/>
-        <text name="rms_cables_auto_disconnected" text="Egy gép elmozdult: a kábelek lejöttek"/>
+        <text name="rms_cables_auto_disconnected" text="A kábelek lejöttek"/>
         <text name="rms_cables_connected" text="Csipeszek feltéve: %s"/>
         <text name="rms_cables_impossible_to_connect" text="Ez a gép nem fogadja a kábeleket"/>
         <text name="rms_cables_is_too_far" text="A kábelek túl rövidek: %s és %s között"/>
+        <text name="rms_cables_battery_too_far" text="Menj közelebb az akkumulátorhoz: a kábelek 6,1 m hosszúak."/>
         <text name="rms_cables_reach" text="Indítókábel: még %.1f m"/>
         <text name="rms_cables_electric_donor" text="Elektromos gép nem tud beindítani belső égésű motort"/>
         <text name="rms_cables_voltage_mismatch" text="12 V-os gép nem köthető 24 V-os géphez"/>
         <text name="rms_cables_both_already_connected" text="A kábelek már összekötik: %s és %s"/>
         <text name="rms_cables_disconnected" text="Csipeszek levéve: %s"/>
+        <text name="rms_battery_side_left" text="Az akkumulátor ennek a gépnek a bal oldalán van."/>
+        <text name="rms_battery_side_right" text="Az akkumulátor ennek a gépnek a jobb oldalán van."/>
+        <text name="rms_battery_side_front" text="Az akkumulátor ennek a gépnek az elején van."/>
+        <text name="rms_battery_side_rear" text="Az akkumulátor ennek a gépnek a hátulján van."/>
         <!-- Fluid containers -->
         <text name="rms_fluid_container_typedesc" text="Folyadékos kanna"/>
         <text name="rms_fluid_function_engine_oil_low_ash" text="Motorolaj, minden géphez, AdBlue-val és részecskeszűrővel is"/>
@@ -1157,7 +1162,7 @@
         <text name="rms_diagnostic_licence_renew" text="Licenc megújítása (%s)"/>
         <text name="rms_diagnostic_note_no_licence" text="A licenc lejárt: a kód műszaki adatai már nem érhetők el. Újítsd meg a licencet, hogy újra elérd őket."/>
         <text name="rms_diagnostic_reach" text="Hatótáv: %s"/>
-        <text name="rms_diagnostic_no_machine" text="Nincs a gazdaság gépei közül egy sem 4 m-en belül a kocsitól"/>
+        <text name="rms_diagnostic_no_machine" text="A 2,5 m-es kábel a gazdaság egyetlen gépét sem éri el"/>
         <text name="rms_diagnostic_state_ok" text="Csatlakoztatható"/>
         <text name="rms_diagnostic_state_plugged" text="Diagnosztikai eszköz csatlakoztatva"/>
         <text name="rms_diagnostic_state_moving" text="Mozgásban: állítsd meg a gépet a csatlakoztatáshoz"/>
@@ -1327,7 +1332,7 @@
         <text name="rms_diagnostic_note_uncoded" text="Alkatrész nincs azonosítva: egyetlen kód sem mondja meg, miért világít ez a lámpa. Az azonosításhoz: átvizsgálás a műhelyben."/>
         <text name="rms_diagnostic_uncoded" text="Figyelmeztető lámpa világít tárolt kód nélkül."/>
         <text name="rms_diagnostic_uncoded_title" text="Lámpa kód nélkül"/>
-        <text name="rms_diagnostic_error_distance" text="Vidd a kocsit 4 m-en belülre a géptől."/>
+        <text name="rms_diagnostic_error_distance" text="Vidd közelebb a kocsit a fülkéhez: a PC kábele 2,5 m hosszú."/>
         <text name="rms_diagnostic_error_electronics" text="Ennek a gépnek nincs kiolvasható vezérlőegysége."/>
         <text name="rms_diagnostic_error_busy" text="Ehhez a géphez már egy másik kocsi diagnosztikai eszköze csatlakozik."/>
         <text name="rms_diagnostic_error_unplugged" text="A kábel már nem csatlakozik ehhez a géphez."/>
@@ -1417,7 +1422,7 @@
         <text name="rms_charger_start" text="Töltő csatlakoztatása"/>
         <text name="rms_charger_disconnect" text="Töltő leválasztása"/>
         <text name="rms_charger_select" text="Válaszd ki a csatlakoztatandó gépet."/>
-        <text name="rms_charger_no_vehicle" text="4 m-en belül nincs csatlakoztatható gép. A gazdaságodhoz kell tartoznia, állnia kell, és a motorja legyen leállítva."/>
+        <text name="rms_charger_no_vehicle" text="A 3 m-es kábelek egyetlen akkumulátort sem érnek el. A gépnek a gazdaságodhoz kell tartoznia, állnia kell, és a motorja legyen leállítva."/>
         <text name="rms_charger_idle" text="Elérhető"/>
         <text name="rms_charger_charging" text="Töltés folyamatban"/>
         <text name="rms_charger_full" text="Akkumulátor feltöltve"/>
@@ -1428,7 +1433,7 @@
         <text name="rms_charger_consumers" text="Kapcsold ki a lámpákat és a tartozékokat."/>
         <text name="rms_charger_error_unavailable" text="A gép hiányzik vagy nem támogatott."/>
         <text name="rms_charger_error_access" text="Ez a gép másik gazdasághoz tartozik."/>
-        <text name="rms_charger_error_distance" text="Vidd a töltőt 4 m-en belülre."/>
+        <text name="rms_charger_error_distance" text="Vidd közelebb a kocsit az akkumulátorhoz: a kábelek 3 m hosszúak."/>
         <text name="rms_charger_error_motor" text="Csatlakoztatás előtt állítsd le a motort."/>
         <text name="rms_charger_error_moving" text="A gép még mozog."/>
         <text name="rms_charger_error_service" text="Műhelyeljárás van folyamatban."/>

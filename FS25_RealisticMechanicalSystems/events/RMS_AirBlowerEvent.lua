@@ -20,16 +20,17 @@ function RMS_AirBlowerEvent.writeState(streamId, isBlowing, target, distance, so
     RMS_AirLine.writeOutlet(streamId, source, outletIndex)
 end
 
----Reads what a blower does, a vehicle this game does not have yet left out
+---Reads what a blower does
 -- @param integer streamId stream id
--- @return boolean isBlowing true while the blower blows
--- @return table? target machine blown at, nil for none
--- @return float distance distance to the machine (m)
--- @return table? source vehicle the hose hangs from
--- @return integer? outletIndex index of its outlet
-function RMS_AirBlowerEvent.readState(streamId)
-    local isBlowing, target, distance = streamReadBool(streamId), NetworkUtil.readNodeObject(streamId), streamReadFloat32(streamId)
-    return isBlowing, target, distance, RMS_AirLine.readOutlet(streamId)
+-- @param table? blower air blower
+-- @param function apply takes what it does, as writeState does
+function RMS_AirBlowerEvent.readState(streamId, blower, apply)
+    local isBlowing, targetId, distance = streamReadBool(streamId), NetworkUtil.readNodeObjectId(streamId), streamReadFloat32(streamId)
+    local sourceId, outletIndex = RMS_AirLine.readOutlet(streamId)
+    RMS_Utils.applyOnceLoaded(blower, { targetId, sourceId }, function()
+        local source = NetworkUtil.getObject(sourceId)
+        apply(isBlowing, NetworkUtil.getObject(targetId), distance, source, source ~= nil and outletIndex or nil)
+    end)
 end
 
 ---Create instance of Event class
@@ -58,8 +59,10 @@ end
 ---
 function RMS_AirBlowerEvent:readStream(streamId, connection)
     self.blower = NetworkUtil.readNodeObject(streamId)
-    self.state = table.pack(RMS_AirBlowerEvent.readState(streamId))
-    self:run(connection)
+    RMS_AirBlowerEvent.readState(streamId, self.blower, function(...)
+        self.state = table.pack(...)
+        self:run(connection)
+    end)
 end
 
 ---
