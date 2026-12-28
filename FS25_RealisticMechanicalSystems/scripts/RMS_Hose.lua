@@ -1150,7 +1150,8 @@ function RMS_Hose:forgetChecks()
     self.ways, self.best, self.checked, self.isCheckedAtRest, self.isLeft, self.tries, self.calmTime, self.checkTime = nil, nil, nil, false,
         false, 0, 0, 0
     -- each hose is looked at in its own time
-    self.watchTime, self.around, self.lastAround = math.random() * WATCH_INTERVAL, self:readAround(), nil
+    self.watchTime, self.around, self.lastAround = math.random() * WATCH_INTERVAL, nil, nil
+    self:readTyres()
     for _, fitting in ipairs(self.fittings) do
         fitting.checkX, fitting.checkY, fitting.checkZ = localToWorld(fitting.node, 0, 0, fitting.place)
     end
@@ -1217,6 +1218,7 @@ function RMS_Hose:check()
     elseif not isAtRest and self.calmTime < CALM_TIME then
         return
     end
+    self.around = self.around or self:readAround()
     self.checked, self.isCheckedAtRest = self:getPoints(), isAtRest
     local flaws = self:getFlaws(self.leastBendRadius)
     if flaws == 0 then
